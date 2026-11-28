@@ -85,7 +85,8 @@ public class ServiceRef
         UserIdentityName = userIdentityName;
         ActivateMessageBroker = activateMessageBroker;
         EnforceAuthorization = enforceAuthorization;
-        using (KntTimings.Measure("Open repository · database, schema and identity"))
+        // Its name is read from the database here: the measure says the one of its connection (its file or database).
+        using (KntTimings.Measure($"Open repository {repositoryRef?.GetDefaultName()} · database, schema and identity"))
         {
             Service.Logger = logger;
             LoadRepositoryInfo();
