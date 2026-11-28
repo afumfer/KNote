@@ -49,6 +49,7 @@ static class Program
         RegisterGlobalExceptionHandlers(appStore);
         SplashForm splashForm = new SplashForm(appStore);
         Exception loadException = null;
+        KntTimingsLog timings = null;
 
         try
         {
@@ -73,7 +74,12 @@ static class Program
             {
                 try
                 {
-                    if (!await LoadAppStore(appStore))
+                    // KNOTE_TIMINGS=1: the measure of what blocks the app (Core/KntTimingsLog), from here.
+                    timings = KntTimingsLog.StartIfRequested(appStore);
+                    bool loaded;
+                    using (KntTimings.Measure("Startup · configuration, sign-in and repositories"))
+                        loaded = await LoadAppStore(appStore);
+                    if (!loaded)
                     {
                         splashForm.Close();
                         return;
@@ -98,6 +104,8 @@ static class Program
                         try
                         {
                             knoteManagement.Run();
+                            KntTimingsLog.Mark("Startup · from the start of the process to the main window",
+                                DateTime.Now - Process.GetCurrentProcess().StartTime);
                         }
                         finally
                         {
@@ -138,6 +146,7 @@ static class Program
         }
         finally
         {
+            timings?.Dispose();
             LogManager.Shutdown();
         }
     }

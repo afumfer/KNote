@@ -85,10 +85,14 @@ public class ServiceRef
         UserIdentityName = userIdentityName;
         ActivateMessageBroker = activateMessageBroker;
         EnforceAuthorization = enforceAuthorization;
-        Service.Logger = logger;
-        LoadRepositoryInfo();
+        using (KntTimings.Measure("Open repository · database, schema and identity"))
+        {
+            Service.Logger = logger;
+            LoadRepositoryInfo();
+        }
         // The trash of the history, when the repository is opened (H9). It never fails: an error goes to the log.
-        Task.Run(() => KntHistory.PurgeDeletedNotesAsync(Service)).GetAwaiter().GetResult();
+        using (KntTimings.Measure($"Open repository {Name} · history trash emptied"))
+            Task.Run(() => KntHistory.PurgeDeletedNotesAsync(Service)).GetAwaiter().GetResult();
     }
 
     #endregion

@@ -97,7 +97,8 @@ public class MessagesManagementCtrl : CtrlBase
         kntTimerAlarms.Enabled = false;
         try
         {
-            await AlarmsWindows();
+            using (KntTimings.Measure("Alarms · check of every repository (timer)"))
+                await AlarmsWindows();
         }
         catch (Exception ex)
         {

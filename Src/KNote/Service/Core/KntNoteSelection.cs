@@ -33,7 +33,9 @@ internal static class KntNoteSelection
             return null;
         }
 
-        var resSources = await service.Repository.Notes.GetSelectionSourcesAsync(from, to);
+        Result<List<NoteSelectionSourceDto>> resSources;
+        using (KntTimings.Measure("Selection · notes of the period read"))
+            resSources = await service.Repository.Notes.GetSelectionSourcesAsync(from, to);
         if (!resSources.IsValid)
         {
             result.AddListErrorMessage(resSources.ListErrorMessage);
@@ -143,20 +145,22 @@ internal static class KntNoteSelection
         if (index == null)
             return null;
 
-        await KntSemanticIndexer.RunAsync(service, new KntSemanticIndexer.Options
-        {
-            SkipIfBusy = true,
-            MaxNotes = SemanticIndexRefreshRequest.DefaultMaxNotes,
-            MaxDuration = SemanticIndexRefreshRequest.DefaultMaxDuration,
-            MaxChunksPerNote = KntSemanticIndexer.QuickRefreshMaxChunks,
-            CancellationToken = cancellationToken
-        });
+        using (KntTimings.Measure("Selection «Talks about…» · index brought up to date"))
+            await KntSemanticIndexer.RunAsync(service, new KntSemanticIndexer.Options
+            {
+                SkipIfBusy = true,
+                MaxNotes = SemanticIndexRefreshRequest.DefaultMaxNotes,
+                MaxDuration = SemanticIndexRefreshRequest.DefaultMaxDuration,
+                MaxChunksPerNote = KntSemanticIndexer.QuickRefreshMaxChunks,
+                CancellationToken = cancellationToken
+            });
 
         float[] query;
         try
         {
-            query = await KntQueryVectorCache.GetAsync(index.Generator, SemanticSearchRules.QueryText(index.Models.QueryInstruction, text),
-                index.Models.EmbeddingDimensions, cancellationToken);
+            using (KntTimings.Measure("Selection «Talks about…» · vector of the text"))
+                query = await KntQueryVectorCache.GetAsync(index.Generator, SemanticSearchRules.QueryText(index.Models.QueryInstruction, text),
+                    index.Models.EmbeddingDimensions, cancellationToken);
         }
         catch (Exception ex) when (ex is not OperationCanceledException)
         {
@@ -164,7 +168,9 @@ internal static class KntNoteSelection
             return null;
         }
 
-        var snapshot = await KntSemanticSearcher.VectorsAsync(service, index, cancellationToken);
+        KntSemanticIndexCache.Snapshot snapshot;
+        using (KntTimings.Measure("Selection «Talks about…» · vectors of the index read"))
+            snapshot = await KntSemanticSearcher.VectorsAsync(service, index, cancellationToken);
         return SemanticSearchRules.Rank(snapshot.Chunks, query, SemanticSearchRules.MinSimilarity, candidates.Contains)
             .Select(m => m.NoteId).ToHashSet();
     }
