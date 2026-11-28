@@ -106,7 +106,11 @@ public class RepositoryResourcesCtrl : CtrlViewEmbeddableBase<IViewResourceProce
 
         try
         {
-            var result = await Service.ResourceContent.GetProcessingStatusAsync();
+            var service = Service;
+            var result = await OffUiThread.RunAsync(() => service.ResourceContent.GetProcessingStatusAsync());
+            // Another repository was chosen meanwhile: its own read shows it.
+            if (service != Service)
+                return false;
             if (!result.IsValid)
             {
                 ShowResultError(result);

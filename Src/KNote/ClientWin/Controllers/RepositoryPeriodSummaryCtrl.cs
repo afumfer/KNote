@@ -179,7 +179,8 @@ public class RepositoryPeriodSummaryCtrl : CtrlViewEmbeddableBase<IViewPeriodSum
 
     #region Public methods
 
-    // The repository of the window, with the fields as the user left them in it.
+    // The repository of the window, with the fields as the user left them in it. A «Talks about…» kept is counted with the index as it
+    // is: opening the section does not bring it up to date (T.0); a change of the fields does.
     public async Task LoadAsync(IKntService service)
     {
         var changed = service != Service;
@@ -194,8 +195,8 @@ public class RepositoryPeriodSummaryCtrl : CtrlViewEmbeddableBase<IViewPeriodSum
             ConceptChoices = await ConceptChoicesAsync(service);
             await ApplyParametersAsync(service);
         }
-        MeaningAvailable = await Store.CanSearchByMeaningAsync(service);
-        await PrepareAsync();
+        MeaningAvailable = await OffUiThread.RunAsync(() => Store.CanSearchByMeaningAsync(service));
+        await PrepareAsync(bringIndexUpToDate: false);
     }
 
     // The model of the summary: the one chosen or the repository's recommended one (else the first chat provider).
@@ -465,21 +466,24 @@ public class RepositoryPeriodSummaryCtrl : CtrlViewEmbeddableBase<IViewPeriodSum
         return true;
     }
 
-    // The selection of the fields as they are now; one left behind by a newer one is not shown.
-    public async Task PrepareAsync()
+    // The selection of the fields as they are now, off the UI thread; one left behind by a newer one is not shown. bringIndexUpToDate
+    // false: with «Talks about…», the index as it is (the selection is only shown again).
+    public async Task PrepareAsync(bool bringIndexUpToDate = true)
     {
         if (Service == null)
             return;
 
         var version = ++_version;
         var service = Service;
+        var request = Request;
+        request.BringIndexUpToDate = bringIndexUpToDate;
         Selection = null;
         LoadFailed = false;
         View.RefreshView();
 
         try
         {
-            var result = await service.Summaries.PrepareSelectionAsync(Request);
+            var result = await OffUiThread.RunAsync(() => service.Summaries.PrepareSelectionAsync(request));
             if (version != _version || service != Service)
                 return;
             if (result.IsValid)
@@ -511,7 +515,7 @@ public class RepositoryPeriodSummaryCtrl : CtrlViewEmbeddableBase<IViewPeriodSum
     {
         try
         {
-            var attributes = await service.KAttributes.GetAllAsync();
+            var attributes = await OffUiThread.RunAsync(() => service.KAttributes.GetAllAsync());
             return attributes.IsValid ? PeriodConceptRules.Choices(attributes.Entity) : new();
         }
         catch (Exception ex)
@@ -568,11 +572,11 @@ public class RepositoryPeriodSummaryCtrl : CtrlViewEmbeddableBase<IViewPeriodSum
             {
                 try
                 {
-                    var folder = await service.Folders.GetAsync(folderId);
+                    var folder = await OffUiThread.RunAsync(() => service.Folders.GetAsync(folderId));
                     if (folder.IsValid && folder.Entity != null)
                     {
                         Folder = folder.Entity;
-                        var path = await service.Folders.GetPathAsync(folderId);
+                        var path = await OffUiThread.RunAsync(() => service.Folders.GetPathAsync(folderId));
                         FolderText = path.IsValid && !string.IsNullOrEmpty(path.Entity) ? path.Entity : folder.Entity.Name;
                     }
                 }

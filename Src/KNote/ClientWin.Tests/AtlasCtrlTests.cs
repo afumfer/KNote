@@ -63,9 +63,10 @@ public class AtlasCtrlTests
             service.SummariesFake.CountNoiseAsyncImpl = _ => Task.FromResult(new Result<NoiseCountDto>(new NoiseCountDto()));
 
             // The period summary, for a Staff.
-            service.SummariesFake.PrepareSelectionAsyncImpl = (_, _) =>
+            service.SummariesFake.PrepareSelectionAsyncImpl = (request, _) =>
             {
                 SelectionReads++;
+                SelectionRequests.Add(request);
                 return Task.FromResult(new Result<NoteSelectionResultDto>(new NoteSelectionResultDto()));
             };
             service.NoteTypesFake.GetAllAsyncImpl = () => Task.FromResult(new Result<List<NoteTypeDto>>(new List<NoteTypeDto>
@@ -90,6 +91,7 @@ public class AtlasCtrlTests
         public int ResourceReads { get; private set; }
         public int NoiseReads { get; private set; }
         public int SelectionReads { get; private set; }
+        public List<NoteSelectionRequestDto> SelectionRequests { get; } = new();
         public List<AiComposeRequestDto> ComposeRequests { get; } = new();
     }
 
@@ -278,15 +280,78 @@ public class AtlasCtrlTests
         var (ctrl, _, first, second) = CreateCtrl(EnumRoles.Admin);
 
         await ctrl.LoadAsync();
+        await ReadEverySectionAsync(ctrl);
         await ctrl.SelectRepositoryAsync(second.Ref);
+        await ReadEverySectionAsync(ctrl);
 
         Assert.IsTrue(AtlasCtrl.Sections.All(ctrl.IsAvailable));
-        Assert.AreEqual(EnumAtlasSection.Personalization, ctrl.Section, "it starts in the one everybody can use");
         // The status of the index: the semantic index and, for «Talks about…», the period summary.
         Assert.AreEqual((1, 2, 1), (first.ModelReads, first.IndexReads, first.ResourceReads));
         Assert.AreEqual((1, 2, 1), (second.ModelReads, second.IndexReads, second.ResourceReads));
         Assert.AreSame(second.Ref.Service, ctrl.SemanticIndexCtrl.Service);
         Assert.AreSame(second.Ref.Service, ctrl.ResourcesCtrl.Service);
+    }
+
+    private static async Task ReadEverySectionAsync(AtlasCtrl ctrl)
+    {
+        foreach (var section in AtlasCtrl.Sections)
+            await ctrl.SelectSectionAsync(section);
+    }
+
+    // T.0: the window is shown at once, so it only reads the section shown; the others, the first time they are shown.
+    [TestMethod]
+    public async Task OpeningTheWindow_ReadsOnlyTheSectionShown_AndASectionIsReadTheFirstTimeItIsShown()
+    {
+        var (ctrl, _, first, _) = CreateCtrl(EnumRoles.Admin);
+
+        await ctrl.LoadAsync();
+
+        Assert.AreEqual(EnumAtlasSection.Personalization, ctrl.Section, "it starts in the one everybody can use");
+        Assert.AreEqual(1, first.Reads);
+        Assert.AreEqual((0, 0, 0, 0, 0), (first.ModelReads, first.IndexReads, first.ResourceReads, first.NoiseReads, first.SelectionReads));
+
+        await ctrl.SelectSectionAsync(EnumAtlasSection.SemanticIndex);
+        await ctrl.SelectSectionAsync(EnumAtlasSection.Personalization);
+        await ctrl.SelectSectionAsync(EnumAtlasSection.SemanticIndex);
+
+        Assert.AreEqual(EnumAtlasSection.SemanticIndex, ctrl.Section);
+        Assert.AreEqual((1, 1), (first.Reads, first.IndexReads), "a section already read is not read again");
+        Assert.IsFalse(ctrl.IsReading);
+    }
+
+    [TestMethod]
+    public async Task AnotherRepository_OrANoteSaved_ReadsOnlyTheSectionShown_AndTheOthersAgainWhenShown()
+    {
+        var (ctrl, _, first, second) = CreateCtrl(EnumRoles.Admin);
+        await ctrl.LoadAsync();
+        await ctrl.SelectSectionAsync(EnumAtlasSection.SemanticIndex);
+
+        await ctrl.SelectRepositoryAsync(second.Ref);
+
+        Assert.AreEqual(EnumAtlasSection.SemanticIndex, ctrl.Section);
+        Assert.AreEqual((1, 0), (second.IndexReads, second.Reads));
+
+        // A note saved in the editor reads the repository again: the section shown now, the others when they are shown.
+        await ctrl.LoadAsync();
+        Assert.AreEqual((2, 0), (second.IndexReads, second.Reads));
+        await ctrl.SelectSectionAsync(EnumAtlasSection.Personalization);
+        Assert.AreEqual(1, second.Reads);
+        Assert.AreEqual(1, first.IndexReads);
+    }
+
+    // T.0: the period summary opened with a «Talks about…» kept does not bring the index up to date; a change of a field does.
+    [TestMethod]
+    public async Task ThePeriodSummary_WhenItsSectionIsRead_DoesNotBringTheIndexUpToDate()
+    {
+        var (ctrl, _, first, _) = CreateCtrl(EnumRoles.Staff);
+        await ctrl.LoadAsync();
+
+        await ctrl.SelectSectionAsync(EnumAtlasSection.PeriodSummary);
+        await ctrl.PeriodSummaryCtrl.SetKeywordsAsync("KNote");
+
+        Assert.AreEqual(2, first.SelectionRequests.Count);
+        Assert.IsFalse(first.SelectionRequests[0].BringIndexUpToDate, "opening the section");
+        Assert.IsTrue(first.SelectionRequests[1].BringIndexUpToDate, "a field changed");
     }
 
     [TestMethod]
@@ -296,6 +361,7 @@ public class AtlasCtrlTests
     {
         var (ctrl, _, first, second) = CreateCtrl(EnumRoles.Admin);
         await ctrl.LoadAsync();
+        await ctrl.SelectSectionAsync(EnumAtlasSection.Models);
         modelsView.RefreshModelImpl = () => ctrl.ModelsCtrl.Model.LlmModel = "qwen3.5:9b";
         modelsView.ShowInfoImpl = (_, buttons) => buttons == MessageBoxButtons.YesNoCancel ? answer : DialogResult.OK;
         Assert.IsTrue(ctrl.HasPendingChanges);
@@ -313,6 +379,7 @@ public class AtlasCtrlTests
         var (ctrl, _, first, second) = CreateCtrl(EnumRoles.ProjectManager);
         await ctrl.LoadAsync();
         Assert.IsTrue(ctrl.IsAvailable(EnumAtlasSection.NoisePolicy));
+        await ctrl.SelectSectionAsync(EnumAtlasSection.NoisePolicy);
         Assert.AreEqual(1, first.NoiseReads);
         await ctrl.NoisePolicyCtrl.SetNoteTypeExcludedAsync(MeetingId, true);
         Assert.IsTrue(ctrl.HasPendingChanges);
@@ -340,9 +407,12 @@ public class AtlasCtrlTests
         var (ctrl, _, first, second) = CreateCtrl(role);
 
         await ctrl.LoadAsync();
+        await ctrl.SelectSectionAsync(EnumAtlasSection.PeriodSummary);
         await ctrl.SelectRepositoryAsync(second.Ref);
 
         Assert.AreEqual(available, ctrl.IsAvailable(EnumAtlasSection.PeriodSummary));
+        Assert.AreEqual(available ? EnumAtlasSection.PeriodSummary : EnumAtlasSection.Personalization, ctrl.Section,
+            "a section that can't be used is not shown");
         Assert.AreEqual(available ? (1, 1) : (0, 0), (first.SelectionReads, second.SelectionReads));
         Assert.AreEqual("Staff", AtlasCtrl.RoleText(EnumAtlasSection.PeriodSummary));
         StringAssert.Contains(AtlasCtrl.WhoCanUse(EnumAtlasSection.PeriodSummary), "Staff");

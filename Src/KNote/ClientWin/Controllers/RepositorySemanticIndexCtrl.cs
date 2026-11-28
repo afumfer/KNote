@@ -101,7 +101,12 @@ public class RepositorySemanticIndexCtrl : CtrlViewEmbeddableBase<IViewSemanticI
 
         try
         {
-            var result = await Service.SemanticSearch.GetIndexStatusAsync();
+            // It counts the pending notes: off the UI thread.
+            var service = Service;
+            var result = await OffUiThread.RunAsync(() => service.SemanticSearch.GetIndexStatusAsync());
+            // Another repository was chosen meanwhile: its own read shows it.
+            if (service != Service)
+                return false;
             if (!result.IsValid)
             {
                 ShowResultError(result);

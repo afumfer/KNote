@@ -66,7 +66,8 @@ internal static class KntNoteSelection
         var meaningUsed = !string.IsNullOrWhiteSpace(request.MeaningText);
         if (meaningUsed && sources.Count > 0)
         {
-            var ids = await AboutAsync(service, request.MeaningText, sources.Select(s => s.NoteId).ToHashSet(), cancellationToken, result);
+            var ids = await AboutAsync(service, request.MeaningText, sources.Select(s => s.NoteId).ToHashSet(), request.BringIndexUpToDate,
+                cancellationToken, result);
             if (ids == null)
                 return null;
             sources = sources.Where(s => ids.Contains(s.NoteId)).ToList();
@@ -137,23 +138,25 @@ internal static class KntNoteSelection
         return result;
     }
 
-    // The notes among candidates about text, by meaning (the index brought up to date first, as the search).
-    private static async Task<HashSet<Guid>> AboutAsync(IKntService service, string text, HashSet<Guid> candidates,
+    // The notes among candidates about text, by meaning (the index brought up to date first, as the search, unless the selection is
+    // only shown again: bringIndexUpToDate false).
+    private static async Task<HashSet<Guid>> AboutAsync(IKntService service, string text, HashSet<Guid> candidates, bool bringIndexUpToDate,
         CancellationToken cancellationToken, ResultBase result)
     {
         var index = await KntSemanticSearcher.OpenAsync(service, result);
         if (index == null)
             return null;
 
-        using (KntTimings.Measure("Selection «Talks about…» · index brought up to date"))
-            await KntSemanticIndexer.RunAsync(service, new KntSemanticIndexer.Options
-            {
-                SkipIfBusy = true,
-                MaxNotes = SemanticIndexRefreshRequest.DefaultMaxNotes,
-                MaxDuration = SemanticIndexRefreshRequest.DefaultMaxDuration,
-                MaxChunksPerNote = KntSemanticIndexer.QuickRefreshMaxChunks,
-                CancellationToken = cancellationToken
-            });
+        if (bringIndexUpToDate)
+            using (KntTimings.Measure("Selection «Talks about…» · index brought up to date"))
+                await KntSemanticIndexer.RunAsync(service, new KntSemanticIndexer.Options
+                {
+                    SkipIfBusy = true,
+                    MaxNotes = SemanticIndexRefreshRequest.DefaultMaxNotes,
+                    MaxDuration = SemanticIndexRefreshRequest.DefaultMaxDuration,
+                    MaxChunksPerNote = KntSemanticIndexer.QuickRefreshMaxChunks,
+                    CancellationToken = cancellationToken
+                });
 
         float[] query;
         try

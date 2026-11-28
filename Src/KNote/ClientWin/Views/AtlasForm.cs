@@ -51,7 +51,7 @@ public partial class AtlasForm : KntForm, IViewBase
 
     protected override void ModelToControls()
     {
-        Text = $"KNote Atlas · {_ctrl.RepositoryName}";
+        Text = $"KNote Atlas · {_ctrl.RepositoryName}{(_ctrl.IsReading ? " · Loading…" : "")}";
         ShowRepositories();
         ShowSections();
         ShowProfile();
@@ -179,11 +179,21 @@ public partial class AtlasForm : KntForm, IViewBase
             PanelOf(section).Visible = section == _ctrl.Section;
     }
 
-    private void listSections_SelectedIndexChanged(object sender, EventArgs e)
+    private async void listSections_SelectedIndexChanged(object sender, EventArgs e)
     {
-        // A section the user can't use is not shown: the list goes back to the one there was.
+        // A section the user can't use is not shown: the list goes back to the one there was. The first time, it is read.
         if (listSections.SelectedItem is EnumAtlasSection section && _ctrl.IsAvailable(section))
-            _ctrl.Section = section;
+        {
+            try
+            {
+                await _ctrl.SelectSectionAsync(section);
+            }
+            catch (Exception ex)
+            {
+                ShowInfo(ex.Message);
+            }
+            return;
+        }
         ShowSections();
     }
 
