@@ -55,7 +55,10 @@ public class RepositoryAiModelsCtrl : CtrlEditorBase<IViewEditorEmbeddable<Repos
         try
         {
             Service = service;
-            var result = await Service.SystemValues.GetRepositoryAiModelsAsync();
+            var result = await OffUiThread.RunAsync(() => service.SystemValues.GetRepositoryAiModelsAsync());
+            // Another repository was chosen meanwhile: its own read shows it.
+            if (service != Service)
+                return false;
             if (!result.IsValid)
             {
                 ShowResultError(result);

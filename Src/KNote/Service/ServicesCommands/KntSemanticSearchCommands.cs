@@ -206,21 +206,23 @@ public class KntSemanticSearchSearchAsyncCommand : KntCommandServiceBase<Semanti
         // D8. Its failures (a note, the provider) do not stop the search: the vectors there are serve. Not when the same search
         // is only shown again (BringIndexUpToDate false).
         if (Param.BringIndexUpToDate)
-            await KntSemanticIndexer.RunAsync(Service, new KntSemanticIndexer.Options
-            {
-                SkipIfBusy = true,
-                MaxNotes = SemanticIndexRefreshRequest.DefaultMaxNotes,
-                MaxDuration = SemanticIndexRefreshRequest.DefaultMaxDuration,
-                MaxChunksPerNote = KntSemanticIndexer.QuickRefreshMaxChunks,
-                CancellationToken = _cancellationToken
-            });
+            using (KntTimings.Measure("Search by meaning · index brought up to date"))
+                await KntSemanticIndexer.RunAsync(Service, new KntSemanticIndexer.Options
+                {
+                    SkipIfBusy = true,
+                    MaxNotes = SemanticIndexRefreshRequest.DefaultMaxNotes,
+                    MaxDuration = SemanticIndexRefreshRequest.DefaultMaxDuration,
+                    MaxChunksPerNote = KntSemanticIndexer.QuickRefreshMaxChunks,
+                    CancellationToken = _cancellationToken
+                });
 
         float[] query;
         try
         {
             var models = index.Models;
-            query = await KntQueryVectorCache.GetAsync(index.Generator, SemanticSearchRules.QueryText(models.QueryInstruction, Param.Text),
-                models.EmbeddingDimensions, _cancellationToken);
+            using (KntTimings.Measure("Search by meaning · vector of the text"))
+                query = await KntQueryVectorCache.GetAsync(index.Generator, SemanticSearchRules.QueryText(models.QueryInstruction, Param.Text),
+                    models.EmbeddingDimensions, _cancellationToken);
         }
         catch (Exception ex) when (ex is not OperationCanceledException)
         {
@@ -228,8 +230,12 @@ public class KntSemanticSearchSearchAsyncCommand : KntCommandServiceBase<Semanti
             return result;
         }
 
-        var snapshot = await KntSemanticSearcher.VectorsAsync(Service, index, _cancellationToken);
-        var notes = await KntSemanticSearcher.AllowedNotesAsync(Service, Param.Filter, result);
+        KntSemanticIndexCache.Snapshot snapshot;
+        using (KntTimings.Measure("Search by meaning · vectors of the index read"))
+            snapshot = await KntSemanticSearcher.VectorsAsync(Service, index, _cancellationToken);
+        Dictionary<Guid, NoteMinimalDto> notes;
+        using (KntTimings.Measure("Search by meaning · notes of the filter read"))
+            notes = await KntSemanticSearcher.AllowedNotesAsync(Service, Param.Filter, result);
         if (notes == null)
             return result;
 
@@ -247,11 +253,14 @@ public class KntSemanticSearchSearchAsyncCommand : KntCommandServiceBase<Semanti
             return result;
         }
 
-        var matches = SemanticSearchRules.Rank(snapshot.Chunks, query, SemanticSearchRules.MinSimilarity, notes.ContainsKey)
-            .Take(SemanticSearchRules.MaxResults)
-            .ToList();
+        List<SemanticSearchRules.NoteMatch> matches;
+        using (KntTimings.Measure("Search by meaning · notes ranked"))
+            matches = SemanticSearchRules.Rank(snapshot.Chunks, query, SemanticSearchRules.MinSimilarity, notes.ContainsKey)
+                .Take(SemanticSearchRules.MaxResults)
+                .ToList();
 
-        result.Entity = await KntSemanticSearcher.ResultAsync(Service, index, matches, notes, result);
+        using (KntTimings.Measure("Search by meaning · result and pending notes read"))
+            result.Entity = await KntSemanticSearcher.ResultAsync(Service, index, matches, notes, result);
         return result;
     }
 }
@@ -295,9 +304,12 @@ public class KntSemanticSearchGetSimilarNotesAsyncCommand : KntCommandServiceBas
             return result;
         }
 
-        await KntSemanticIndexer.RefreshNoteAsync(Service, Param, _cancellationToken);
+        using (KntTimings.Measure("Similar notes · the note brought up to date"))
+            await KntSemanticIndexer.RefreshNoteAsync(Service, Param, _cancellationToken);
 
-        var snapshot = await KntSemanticSearcher.VectorsAsync(Service, index, _cancellationToken);
+        KntSemanticIndexCache.Snapshot snapshot;
+        using (KntTimings.Measure("Similar notes · vectors of the index read"))
+            snapshot = await KntSemanticSearcher.VectorsAsync(Service, index, _cancellationToken);
         if (!snapshot.Notes.TryGetValue(Param, out var noteChunks))
         {
             result.AddErrorMessage("This note is not in the semantic index yet.");

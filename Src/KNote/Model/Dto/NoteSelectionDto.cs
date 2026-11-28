@@ -20,6 +20,10 @@ public class NoteSelectionRequestDto
     public string Keywords { get; set; }
     public string MeaningText { get; set; }
 
+    // With MeaningText, whether the semantic index is brought up to date first (50 notes or ~10 s with the model, as the search). False
+    // when the selection is only shown again with the index as it is: ClientWin, when KNote Atlas opens its section (T.0).
+    public bool BringIndexUpToDate { get; set; } = true;
+
     public override string ToString() =>
         $"{From:yyyy-MM-dd}..{To:yyyy-MM-dd} folder={FolderId} keywords={Keywords} meaning={MeaningText}";
 }

@@ -147,16 +147,76 @@ public class AtlasCtrl : CtrlViewBase<IViewBase>
     // The note editor can outlive the window, and it asks for a new read when a note is saved.
     private bool IsClosed => !PreconditionsMet || ControllerState == EControllerState.Finalized;
 
-    /// <summary>Reads everything of the repository; the user is told of the first thing that failed.</summary>
+    // The sections already read in the repository shown: each one is read the first time it is shown (T.0, F3).
+    private readonly HashSet<EnumAtlasSection> _read = new();
+
+    private int _reading;
+
+    // A section is being read: the window says it (its title).
+    public bool IsReading => _reading > 0;
+
+    /// <summary>
+    /// The repository again (opened, another one chosen, a note saved in the editor): the section shown is read and the others will be
+    /// read when they are shown. The window is already on screen, and the reads run off the UI thread (OffUiThread).
+    /// </summary>
     public async Task LoadAsync()
     {
         if (IsClosed)
             return;
 
+        _read.Clear();
+        if (!IsAvailable(Section))
+            Section = EnumAtlasSection.Personalization;
+        await ReadSectionAsync(Section);
+    }
+
+    /// <summary>Another section of the list: read the first time it is shown in the repository. A section the user can't use is not shown.</summary>
+    public async Task SelectSectionAsync(EnumAtlasSection section)
+    {
+        if (IsClosed || !IsAvailable(section))
+            return;
+
+        Section = section;
+        View.RefreshView();
+        if (!_read.Contains(section))
+            await ReadSectionAsync(section);
+    }
+
+    private async Task ReadSectionAsync(EnumAtlasSection section)
+    {
         var service = Service;
-        var profile = await service.AtlasContext.GetProfileInfoAsync();
-        var glossary = await service.AtlasContext.GetGlossaryInfoAsync();
-        var tasks = await service.AtlasContext.GetTaskPromptsAsync();
+        _read.Add(section);
+        _reading++;
+        View.RefreshView();
+        try
+        {
+            using (KntTimings.Measure($"KNote Atlas · section «{SectionText(section)}» read"))
+                await (section switch
+                {
+                    EnumAtlasSection.Models => ModelsCtrl.NewModel(service),
+                    EnumAtlasSection.SemanticIndex => SemanticIndexCtrl.LoadAsync(service, RepositoryName),
+                    EnumAtlasSection.Resources => ResourcesCtrl.LoadAsync(service, RepositoryName),
+                    // A note saved in the editor reads the repository again: the policy being edited is kept.
+                    EnumAtlasSection.NoisePolicy => NoisePolicyCtrl.Service != service || !NoisePolicyCtrl.HasPendingChanges()
+                        ? NoisePolicyCtrl.LoadAsync(service) : Task.CompletedTask,
+                    EnumAtlasSection.PeriodSummary => PeriodSummaryCtrl.LoadAsync(service),
+                    _ => ReadPersonalizationAsync(service)
+                });
+        }
+        finally
+        {
+            _reading--;
+            if (!IsClosed)
+                View.RefreshView();
+        }
+    }
+
+    // The profile, the glossary, the tasks and what the AI receives; the user is told of the first thing that failed.
+    private async Task ReadPersonalizationAsync(IKntService service)
+    {
+        var profile = await OffUiThread.RunAsync(() => service.AtlasContext.GetProfileInfoAsync());
+        var glossary = await OffUiThread.RunAsync(() => service.AtlasContext.GetGlossaryInfoAsync());
+        var tasks = await OffUiThread.RunAsync(() => service.AtlasContext.GetTaskPromptsAsync());
         var composed = CanCompose ? await ComposeResultAsync(service) : null;
 
         // Another repository was chosen meanwhile: its own read shows it.
@@ -171,23 +231,6 @@ public class AtlasCtrl : CtrlViewBase<IViewBase>
         var failed = new ResultBase[] { profile, glossary, tasks, composed }.FirstOrDefault(r => r?.IsValid == false);
         if (failed != null)
             ShowResultError(failed);
-
-        // The sections of the Admin, only for whom can use them (they would only meet errors).
-        if (IsAvailable(EnumAtlasSection.Models))
-            await ModelsCtrl.NewModel(service);
-        if (IsAvailable(EnumAtlasSection.SemanticIndex))
-            await SemanticIndexCtrl.LoadAsync(service, RepositoryName);
-        if (IsAvailable(EnumAtlasSection.Resources))
-            await ResourcesCtrl.LoadAsync(service, RepositoryName);
-        // A note saved in the editor reads everything again: the policy being edited is kept.
-        if (NoisePolicyCtrl.Service != service || !NoisePolicyCtrl.HasPendingChanges())
-            await NoisePolicyCtrl.LoadAsync(service);
-        if (IsAvailable(EnumAtlasSection.PeriodSummary))
-            await PeriodSummaryCtrl.LoadAsync(service);
-        if (!IsAvailable(Section))
-            Section = EnumAtlasSection.Personalization;
-
-        View.RefreshView();
     }
 
     /// <summary>Another repository: false if the AI models not saved keep this one.</summary>
@@ -241,12 +284,15 @@ public class AtlasCtrl : CtrlViewBase<IViewBase>
         return true;
     }
 
-    private Task<Result<AiComposedPromptDto>> ComposeResultAsync(IKntService service) =>
-        service.AtlasContext.ComposeAsync(new AiComposeRequestDto
+    private Task<Result<AiComposedPromptDto>> ComposeResultAsync(IKntService service)
+    {
+        var request = new AiComposeRequestDto
         {
             TaskKey = TaskKey,
             Texts = string.IsNullOrWhiteSpace(TestText) ? new List<string>() : new List<string> { TestText }
-        });
+        };
+        return OffUiThread.RunAsync(() => service.AtlasContext.ComposeAsync(request));
+    }
 
     private bool IsAllowed(Type command) => Service != null && Store.Security.IsAuthorized(command, Service);
 

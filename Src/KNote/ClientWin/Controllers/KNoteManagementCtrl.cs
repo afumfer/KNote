@@ -242,6 +242,7 @@ public class KNoteManagementCtrl : CtrlViewBase<IViewKNoteManagement>
         using var cancellation = new CancellationTokenSource();
         var what = isFilter ? "Filtering the notes" : "Searching the notes";
         var text = $"{what}: {description}" + (byMeaning && bringIndexUpToDate ? Environment.NewLine + "The semantic index is brought up to date first." : "");
+        using (KntTimings.Measure($"Notes list · {(isFilter ? "filter" : "search")}{(byMeaning ? " by meaning" : "")}{(byMeaning && !bringIndexUpToDate ? ", shown again" : "")}"))
         using (View.ShowWorkInProgress(isFilter ? "Filter" : "Search", text, cancellation))
         {
             if (isFilter)
@@ -1033,8 +1034,11 @@ public class KNoteManagementCtrl : CtrlViewBase<IViewKNoteManagement>
             atlasCtrl.Dispose();
             return;
         }
-        atlasCtrl.Run();
-        await atlasCtrl.LoadAsync();
+        using (KntTimings.Measure("KNote Atlas · window opened and read"))
+        {
+            atlasCtrl.Run();
+            await atlasCtrl.LoadAsync();
+        }
     }
 
     // KNoteAIAssistant plan (Phase 4): maintenance screen for the AI provider/model collection

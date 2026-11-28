@@ -88,8 +88,8 @@ public class RepositoryNoisePolicyCtrl : CtrlViewEmbeddableBase<IViewNoisePolicy
 
         try
         {
-            var policy = await service.Summaries.GetNoisePolicyAsync();
-            var noteTypes = await service.NoteTypes.GetAllAsync();
+            var policy = await OffUiThread.RunAsync(() => service.Summaries.GetNoisePolicyAsync());
+            var noteTypes = await OffUiThread.RunAsync(() => service.NoteTypes.GetAllAsync());
             // Another repository was chosen meanwhile: its own read shows it.
             if (service != Service)
                 return false;
@@ -234,7 +234,8 @@ public class RepositoryNoisePolicyCtrl : CtrlViewEmbeddableBase<IViewNoisePolicy
     {
         if (_folderPaths.ContainsKey(folderId))
             return;
-        var path = await Service.Folders.GetPathAsync(folderId);
+        var service = Service;
+        var path = await OffUiThread.RunAsync(() => service.Folders.GetPathAsync(folderId));
         if (path.IsValid && !string.IsNullOrEmpty(path.Entity))
             _folderPaths[folderId] = path.Entity;
     }
@@ -247,10 +248,12 @@ public class RepositoryNoisePolicyCtrl : CtrlViewEmbeddableBase<IViewNoisePolicy
 
         var version = ++_countVersion;
         var service = Service;
+        var policy = Copy(Policy);
         Count = null;
         View.RefreshView();
 
-        var result = await service.Summaries.CountNoiseAsync(Copy(Policy));
+        // It reads all the notes of the repository: off the UI thread.
+        var result = await OffUiThread.RunAsync(() => service.Summaries.CountNoiseAsync(policy));
         if (version != _countVersion || service != Service)
             return;
         Count = result.IsValid ? result.Entity : new NoiseCountDto();

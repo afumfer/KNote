@@ -178,6 +178,25 @@ public class NoteSelectionServiceTests
         Assert.IsTrue(about.MeaningUsed);
     }
 
+    // T.0 of the background jobs: KNote Atlas shows again a «Talks about…» kept with the index as it is; a change brings it up to date.
+    [TestMethod]
+    public async Task TalksAbout_WithoutBringingTheIndexUpToDate_LeavesThePendingNotesOut()
+    {
+        using var fixture = await SemanticIndexFixture.CreateAsync();
+        var volcano = await AddNoteAsync(fixture, "Mountain", "Lava eruption of the volcano.", fixture.HomeId, InPeriod);
+        await fixture.RunAsync();
+        var pending = await AddNoteAsync(fixture, "Another mountain", "Lava eruption of the volcano.", fixture.HomeId, InPeriod);
+
+        var asItIs = await SelectAsync(fixture, new NoteSelectionRequestDto
+        {
+            From = From, To = To, MeaningText = "lava eruption volcano", BringIndexUpToDate = false
+        });
+        var upToDate = await SelectAsync(fixture, new NoteSelectionRequestDto { From = From, To = To, MeaningText = "lava eruption volcano" });
+
+        CollectionAssert.AreEqual(new[] { volcano }, Ids(asItIs), "the pending note is not indexed");
+        CollectionAssert.AreEquivalent(new[] { volcano, pending }, Ids(upToDate));
+    }
+
     [TestMethod]
     public async Task APeriodThatEndsBeforeItStarts_IsRefused()
     {
