@@ -13,7 +13,7 @@ namespace KNote.Tests.InProcessIntegrationTests;
 /// <summary>
 /// The alarms that become due, in the Server: the Application info notices of the web app (api/alarms/check, consumed
 /// once, with the interval of the Server's configuration; api/alarms/notices, the ones the panel keeps that are still
-/// the user's notices), and the Email alarms sent by EmailAlarmsService (every repository; the SMTP server down puts the
+/// the user's notices), and the Email alarms sent by EmailAlarmsJob (every repository; the SMTP server down puts the
 /// alarm back; no email is written in the alarm's comment). Two repositories; the service's rounds are run by the tests
 /// (Alarms:Email:Enabled is off, so it doesn't run by itself).
 /// </summary>
@@ -100,7 +100,7 @@ public class AlarmsInProcessTests
     [TestMethod]
     public async Task EmailAlarms_SentOnceInEveryRepository_PutBackWhenTheSmtpServerFails_FailureWhenNoEmail()
     {
-        var alarms = _factory.Services.GetRequiredService<EmailAlarmsService>();
+        var alarms = _factory.Services.GetRequiredService<EmailAlarmsJob>();
         await alarms.SendDueAlarmsAsync();
         var (userA, _) = await NewUserAsync();
         var (failing, _) = await NewUserAsync();

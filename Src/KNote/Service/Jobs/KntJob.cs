@@ -29,8 +29,56 @@ public interface IKntJob
 }
 
 /// <summary>
+/// The id of an installation for its leases: the same in each run (its lease survives a restart), from what identifies it (the computer
+/// and the folder of the Server, the computer and the user of the desktop app), without keeping anything.
+/// </summary>
+public static class KntInstallationId
+{
+    public static string From(string prefix, params string[] parts)
+    {
+        var hash = System.Security.Cryptography.SHA256.HashData(System.Text.Encoding.UTF8.GetBytes(string.Join("|", parts).ToUpperInvariant()));
+        return $"{prefix}-{Convert.ToHexString(hash, 0, 8).ToLowerInvariant()}";
+    }
+}
+
+/// <summary>
+/// A kind of job made of a function: what a host wraps of its own (the runs of KNote Atlas of each app, which keep their progress and
+/// their windows as they were) without a class for each one.
+/// </summary>
+public sealed class KntDelegateJob : IKntJob
+{
+    private readonly Func<KntJobContext, Task<KntJobOutcome>> _run;
+
+    public KntDelegateJob(string kind, KntJobTraits traits, Func<KntJobContext, Task<KntJobOutcome>> run, JobSettingsDto defaultSettings = null)
+    {
+        Kind = kind;
+        Traits = traits;
+        DefaultSettings = defaultSettings;
+        _run = run ?? throw new ArgumentNullException(nameof(run));
+    }
+
+    public string Kind { get; }
+
+    public KntJobTraits Traits { get; }
+
+    public JobSettingsDto DefaultSettings { get; }
+
+    public Task<KntJobOutcome> RunAsync(KntJobContext context) => _run(context);
+}
+
+/// <summary>
+/// A job that can say by itself why it cannot run here now (its own settings of the host: the Email alarms off in a Server). The engine
+/// asks it, as it asks IKntJobHost.CannotRun, before the automatic work; null: it can.
+/// </summary>
+public interface IKntJobCondition
+{
+    string CannotRun(Guid? repositoryId);
+}
+
+/// <summary>
 /// What a kind of job is: whose (each repository or the installation), its lane, its urgency by default, whether only one installation
-/// does it (its lease), whether it is periodic (with settings and a state in the repository) and on which hosts it runs.
+/// does it (its lease), whether it is periodic (with settings and a state in the repository), on which hosts it runs and whether it also
+/// runs, automatically, when a repository is opened in the host (it appears in IKntJobHost.Repositories: the purge of the history).
 /// </summary>
 public sealed record KntJobTraits(
     EnumJobScope Scope,
@@ -38,7 +86,8 @@ public sealed record KntJobTraits(
     EnumJobPriority Priority,
     bool NeedsLease,
     bool Periodic,
-    EnumJobHosts RunsOn);
+    EnumJobHosts RunsOn,
+    bool RunOnOpen = false);
 
 /// <summary>How a run ended: its result, its message, how many items and failures, its details (JSON) and the notes it touched.</summary>
 public sealed record KntJobOutcome(
@@ -138,6 +187,9 @@ public interface IKntJobHost
 
     // The service of a repository to run a job with: userName null, the system (the automatic work); a user, the one who asked.
     IKntService CreateService(Guid repositoryId, string userName);
+
+    // The engine no longer uses a service it got from CreateService (the Server disposes it; the desktop app keeps its own).
+    void ReleaseService(IKntService service);
 
     // Null, or why the job cannot run here now (in words: a model this installation does not have...). Only for the automatic work.
     string CannotRun(Guid? repositoryId, IKntJob job);

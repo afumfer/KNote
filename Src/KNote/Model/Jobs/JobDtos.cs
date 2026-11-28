@@ -172,6 +172,8 @@ public class JobSnapshotDto
     public Guid? RepositoryId { get; set; }
     // Whose it is: null, the repository's; a user, his (one summary for each user).
     public string Owner { get; set; }
+    // Who asked for it (null: the schedule): the panel lets them cancel it.
+    public string RequestedBy { get; set; }
     public EnumJobPriority Priority { get; set; }
     public EnumJobLane Lane { get; set; }
     public EnumJobState State { get; set; }

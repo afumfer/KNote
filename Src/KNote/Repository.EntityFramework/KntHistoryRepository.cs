@@ -114,6 +114,25 @@ public class KntHistoryRepository : KntRepositoryEFBase, IKntHistoryRepository
         }
     }
 
+    public async Task<Result<List<Guid>>> GetEntitiesWithContentBeforeAsync(string entityName, DateTime before)
+    {
+        try
+        {
+            var ctx = GetOpenConnection();
+            var ids = await ctx.KLogs.AsNoTracking()
+                .Where(l => l.EntityName == entityName && l.PreviousContentSize != null && l.RegistryDateTime < before)
+                .Select(l => l.EntityId)
+                .Distinct()
+                .ToListAsync();
+            await CloseIsTempConnection(ctx);
+            return new Result<List<Guid>> { Entity = ids };
+        }
+        catch (Exception ex)
+        {
+            throw new KntRepositoryException($"KNote repository error. ({MethodBase.GetCurrentMethod().DeclaringType})", ex);
+        }
+    }
+
     public async Task<Result<List<KLogDto>>> GetDeletedAsync(string entityName)
     {
         try

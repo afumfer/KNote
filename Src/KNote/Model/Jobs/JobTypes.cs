@@ -6,6 +6,17 @@ namespace KNote.Model.Jobs;
 // common to the Server and the desktop app. These are its words; the rules are in Model/Core (JobScheduler, JobScheduleRules,
 // LeaseRules, JobTexts).
 
+/// <summary>The kinds of the background jobs of KNote, the same in both apps (the key of their settings and their state).</summary>
+public static class JobKinds
+{
+    public const string HistoryPurge = "HistoryPurge";
+    public const string EmailAlarms = "EmailAlarms";
+    public const string DesktopAlarms = "DesktopAlarms";
+    public const string SemanticIndex = "SemanticIndex";
+    public const string Resources = "Resources";
+    public const string DocumentProcess = "DocumentProcess";
+}
+
 /// <summary>Whose a job is: one for each repository, or one for the installation (the alarms of the desktop app).</summary>
 public enum EnumJobScope
 {

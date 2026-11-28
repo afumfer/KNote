@@ -1,5 +1,6 @@
 using KNote.Model;
 using KNote.Model.Dto;
+using KNote.Model.Jobs;
 using KNote.Service.Core;
 using KNote.Service.Interfaces;
 
@@ -18,15 +19,17 @@ public class SemanticIndexJob
     private static readonly TimeSpan PublishInterval = TimeSpan.FromMilliseconds(250);
 
     private readonly DomainEventBus _events;
+    private readonly DesktopJobs _jobs;
     private readonly object _lock = new();
     private SynchronizationContext _uiContext;
     private CancellationTokenSource _cancellation;
     private SemanticIndexProgressDto _progress;
     private DateTime _lastPublished;
 
-    public SemanticIndexJob(DomainEventBus events)
+    public SemanticIndexJob(DomainEventBus events, DesktopJobs jobs)
     {
         _events = events;
+        _jobs = jobs;
     }
 
     public bool IsRunning { get; private set; }
@@ -76,8 +79,10 @@ public class SemanticIndexJob
             _progress = new SemanticIndexProgressDto { RepositoryName = repositoryName, Rebuild = rebuild, Phase = EnumSemanticIndexPhase.Preparing };
         Publish(force: true);
 
+        // A job of the Ai lane of the app's engine (T.2a): off the UI thread, as before, and in the panel.
         var cancellation = _cancellation;
-        Completion = Task.Run(() => RunAsync(service, rebuild, cancellation));
+        Completion = _jobs.RunOwnAsync(JobKinds.SemanticIndex, service, cancellation, () => RunAsync(service, rebuild, cancellation),
+            notRun: () => End(new SemanticIndexProgressDto { Phase = EnumSemanticIndexPhase.Canceled }, cancellation));
         return true;
     }
 
@@ -106,6 +111,11 @@ public class SemanticIndexJob
             final = new SemanticIndexProgressDto { Phase = EnumSemanticIndexPhase.Failed, Message = ex.InnerException?.Message ?? ex.Message };
         }
 
+        End(final, cancellation);
+    }
+
+    private void End(SemanticIndexProgressDto final, CancellationTokenSource cancellation)
+    {
         final.RepositoryName = RepositoryName;
         lock (_lock)
             _progress = final;

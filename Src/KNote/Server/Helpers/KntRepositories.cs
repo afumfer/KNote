@@ -204,10 +204,7 @@ public class KntRepositories
 
             opened.Add((config, repositoryId));
             logger.LogInformation("Repository {repository} ({id}) opened.", label, repositoryId);
-
-            // The trash of the history, when the repository is opened (H9). It never fails: an error goes to the log.
-            using (var service = new KntService(KntRepositoryFactory.Create(config)) { Logger = logger })
-                await KntHistory.PurgeDeletedNotesAsync(service);
+            // The trash of the history: the job engine, when it sees the repository (HistoryPurgeJob, RunOnOpen, T4).
         }
 
         if (opened.Count == 0)

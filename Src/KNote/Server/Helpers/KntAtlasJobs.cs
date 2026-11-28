@@ -6,9 +6,11 @@ using KNote.Ai;
 using KNote.Model;
 using KNote.Model.Core;
 using KNote.Model.Dto;
+using KNote.Model.Jobs;
 using KNote.Server.Ai;
 using KNote.Service.Core;
 using KNote.Service.Interfaces;
+using KNote.Service.Jobs;
 using Microsoft.Extensions.DependencyInjection;
 using Microsoft.Extensions.Hosting;
 using Microsoft.Extensions.Logging;
@@ -34,13 +36,15 @@ public enum EnumAtlasJobKind
 }
 
 /// <summary>
-/// The long runs of KNote Atlas in the Server's repositories (D11): the semantic index (create, update or rebuild) and
-/// «Process pending resources» (stage 4), in one queue for the whole Server and one at a time, whatever the repository and
-/// the kind: with one Ollama, two runs at once would only compete for the same model. One run per repository and kind,
-/// running or queued: asking for another one gives the one there is. Each run has its own IKntService of its repository,
-/// with the user who asked for it (the request's service is gone when the request ends). A run that fails does not stop
-/// the queue. The progress of the last run of each repository and kind is kept (in memory) to be shown after it ends.
-/// When a run of resources describes something in a repository with a semantic index, its update is queued.
+/// The long runs of KNote Atlas in the Server's repositories (D11): the semantic index (create, update or rebuild),
+/// «Process pending resources» (stage 4) and the summaries (stage 2). Since T.2a of the background jobs, a facade of the Server's job
+/// engine (KntJobsService): each run is a job of the Ai lane, so one at a time in the whole Server, whatever the repository and the kind
+/// (with one Ollama, two runs at once would only compete for the same model), and the light work (the purge, the Email alarms) goes on
+/// in its own lane. Its methods and results are the same as before. One run per repository and kind (and user, for the summaries),
+/// running or queued: asking for another one gives the one there is. Each run has its own IKntService of its repository, with the user
+/// who asked for it (the request's service is gone when the request ends). A run that fails does not stop the queue. The progress of
+/// the last run of each repository and kind is kept (in memory) to be shown after it ends. When a run of resources describes something
+/// in a repository with a semantic index, its update is queued.
 /// </summary>
 public class KntAtlasJobs : BackgroundService
 {
@@ -53,15 +57,18 @@ public class KntAtlasJobs : BackgroundService
         IProgress<DocumentProcessProgressDto> progress, CancellationToken cancellationToken);
 
     private readonly object _lock = new();
-    private readonly List<KntAtlasJob> _queue = new();
     private readonly Dictionary<(Guid, EnumAtlasJobKind, string), KntAtlasJob> _lastJobs = new();
-    private readonly SemaphoreSlim _queued = new(0);
+    // The job of the engine of each run.
+    private readonly Dictionary<KntAtlasJob, Guid> _jobIds = new();
+    private readonly KntJobEngine _engine;
+    // The tests give their runners and the facade has its own engine (started and stopped with it).
+    private readonly bool _ownsEngine;
     private readonly IndexRunner _indexRunner;
     private readonly ResourcesRunner _resourcesRunner;
     private readonly DocumentRunner _documentRunner;
     private readonly ILogger<KntAtlasJobs> _logger;
 
-    public KntAtlasJobs(KntRepositories repositories, IAiChatClientProvider chatClients, ILogger<KntAtlasJobs> logger,
+    public KntAtlasJobs(KntRepositories repositories, IAiChatClientProvider chatClients, KntJobsService jobs, ILogger<KntAtlasJobs> logger,
         IKntEmbeddingGenerators generators = null, IKntDocumentReader documentReader = null)
     {
         _logger = logger;
@@ -71,6 +78,8 @@ public class KntAtlasJobs : BackgroundService
             RunResourcesWithServiceAsync(repositories, generators, chatClients, job, progress, cancellationToken);
         _documentRunner = (job, progress, cancellationToken) =>
             RunDocumentWithServiceAsync(repositories, generators, chatClients, job, progress, cancellationToken);
+        _engine = jobs.Engine;
+        RegisterKinds();
     }
 
     private readonly IKntDocumentReader _documentReader;
@@ -82,7 +91,27 @@ public class KntAtlasJobs : BackgroundService
         _resourcesRunner = resourcesRunner;
         _documentRunner = documentRunner;
         _logger = logger;
+        _engine = new KntJobEngine(new RunnersHost(), new KntJobEngineOptions { Logger = logger });
+        _ownsEngine = true;
+        RegisterKinds();
     }
+
+    // The three kinds of KNote Atlas in the engine: the Ai lane, asked for by a person; each one runs its KntAtlasJob (the request).
+    private void RegisterKinds()
+    {
+        foreach (var kind in Enum.GetValues<EnumAtlasJobKind>())
+            _engine.Register(new KntDelegateJob(KindOf(kind),
+                new KntJobTraits(EnumJobScope.Repository, EnumJobLane.Ai, EnumJobPriority.Interactive, NeedsLease: false, Periodic: false,
+                    RunsOn: EnumJobHosts.Server),
+                context => RunAsync((KntAtlasJob)context.Request, context.Cancel)));
+    }
+
+    public static string KindOf(EnumAtlasJobKind kind) => kind switch
+    {
+        EnumAtlasJobKind.SemanticIndex => JobKinds.SemanticIndex,
+        EnumAtlasJobKind.Resources => JobKinds.Resources,
+        _ => JobKinds.DocumentProcess
+    };
 
     #region Semantic index
 
@@ -182,9 +211,10 @@ public class KntAtlasJobs : BackgroundService
             if (_lastJobs.TryGetValue(key, out var current) && !current.IsFinished)
                 return Snapshot(current);
 
-            _queue.Add(job);
+            if (_lastJobs.TryGetValue(key, out var previous))
+                _jobIds.Remove(previous);
             _lastJobs[key] = job;
-            _queued.Release();
+            _jobIds[job] = _engine.Enqueue(job.RepositoryId, KindOf(job.Kind), request: job, owner: job.OwnerKey, userName: job.UserName);
             return Snapshot(job);
         }
     }
@@ -208,7 +238,8 @@ public class KntAtlasJobs : BackgroundService
             if (!_lastJobs.TryGetValue((repositoryId, kind, owner), out var job) || job.IsFinished)
                 return false;
 
-            if (_queue.Remove(job))
+            // Queued: it leaves the queue of the engine; running: it is asked to stop.
+            if (_jobIds.TryGetValue(job, out var jobId) && _engine.Get(jobId)?.State == EnumJobState.Ready && _engine.Cancel(jobId))
                 job.MarkCanceled();
             else
                 job.Cancellation.Cancel();
@@ -216,35 +247,32 @@ public class KntAtlasJobs : BackgroundService
         }
     }
 
+    // With the engine of the Server, KntJobsService starts and stops it; with its own (the tests), the facade.
     protected override async Task ExecuteAsync(CancellationToken stoppingToken)
     {
-        while (!stoppingToken.IsCancellationRequested)
+        if (!_ownsEngine)
+            return;
+        _engine.Start();
+        try
         {
-            try
-            {
-                await _queued.WaitAsync(stoppingToken);
-            }
-            catch (OperationCanceledException)
-            {
-                break;
-            }
-
-            KntAtlasJob job;
-            lock (_lock)
-            {
-                if (_queue.Count == 0)
-                    continue;
-                job = _queue[0];
-                _queue.RemoveAt(0);
-                job.MarkPreparing();
-            }
-
-            await RunAsync(job, stoppingToken);
+            await Task.Delay(Timeout.Infinite, stoppingToken);
+        }
+        catch (OperationCanceledException)
+        {
         }
     }
 
-    private async Task RunAsync(KntAtlasJob job, CancellationToken stoppingToken)
+    public override async Task StopAsync(CancellationToken cancellationToken)
     {
+        if (_ownsEngine)
+            await _engine.StopAsync();
+        await base.StopAsync(cancellationToken);
+    }
+
+    // A run, in the Ai lane of the engine (the engine's token: canceled from the facade, the engine or the Server stopping).
+    private async Task<KntJobOutcome> RunAsync(KntAtlasJob job, CancellationToken stoppingToken)
+    {
+        Update(job.MarkPreparing);
         using var cancellation = CancellationTokenSource.CreateLinkedTokenSource(job.Cancellation.Token, stoppingToken);
         try
         {
@@ -300,15 +328,18 @@ public class KntAtlasJobs : BackgroundService
                     break;
                 }
             }
+            return KntJobOutcome.Done();
         }
         catch (OperationCanceledException) when (cancellation.IsCancellationRequested)
         {
             Update(job.MarkCanceled);
+            return KntJobOutcome.Canceled();
         }
         catch (Exception ex)
         {
             _logger.LogError(ex, "KNote Atlas, {kind} of the repository {repositoryId}", job.Kind, job.RepositoryId);
             Update(() => job.MarkFailed(ex.Message));
+            return KntJobOutcome.Failed(ex.Message);
         }
     }
 
@@ -395,8 +426,23 @@ public class KntAtlasJobs : BackgroundService
             update();
     }
 
-    // A copy of the job's progress, with its position in the queue (1: the next one; 0: running or finished).
-    private object Snapshot(KntAtlasJob job) => job.Snapshot(_queue.IndexOf(job) + 1);
+    // A copy of the job's progress, with its position in the queue of the Ai lane (1: the next one; 0: running or finished).
+    private object Snapshot(KntAtlasJob job) =>
+        job.Snapshot(!job.IsFinished && _jobIds.TryGetValue(job, out var jobId) ? _engine.Get(jobId)?.QueuePosition ?? 0 : 0);
+
+    // The engine of the tests: no repositories of its own (each run makes its service with its runner).
+    private sealed class RunnersHost : IKntJobHost
+    {
+        public string InstallationId => "atlas-jobs-tests";
+        public string Computer => Environment.MachineName;
+        public EnumJobHosts Kind => EnumJobHosts.Server;
+        public string UserName => null;
+        public bool AutomaticWork => true;
+        public IReadOnlyList<Guid> Repositories() => Array.Empty<Guid>();
+        public IKntService CreateService(Guid repositoryId, string userName) => null;
+        public void ReleaseService(IKntService service) { }
+        public string CannotRun(Guid? repositoryId, IKntJob job) => null;
+    }
 
     // What the runner reports, kept with the job's own data (repository and user).
     private sealed class JobProgress<T> : IProgress<T>

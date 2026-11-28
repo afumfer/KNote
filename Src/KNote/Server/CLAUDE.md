@@ -54,8 +54,14 @@ Client (I*WebApiService) ──HTTP/JWT──► XxxController ──► IKntSer
 - `KntAddPasswordReset` (secciones `PasswordReset` y `Email`, `IEmailSender`, `Helpers/KntPasswordResetMail`) y
   `KntAddRateLimits` (`Helpers/KntRateLimits`, sección `RateLimits`; `UseRateLimiter` tras `UseRouting`), ver
   "Cuentas de usuario".
-- `KntAddAlarms` (`Helpers/KntAlarms`, sección `Alarms`): `AlarmsConfig` enlazado al usarse y `EmailAlarmsService`
-  (singleton y hosted service), ver "Alarmas".
+- `KntAddAlarms` (`Helpers/KntAlarms`, sección `Alarms`): `AlarmsConfig` enlazado al usarse y `EmailAlarmsJob` (singleton,
+  un trabajo del motor), ver "Alarmas".
+- `KntAddJobs` (`Helpers/KntJobs`): **el motor de trabajos del `Server`** (`KntJobsService`, singleton y hosted service, dueño de un
+  `KntJobEngine` con `ServerJobHost`; ver «Trabajos en segundo plano» en el `CLAUDE.md` raíz). Registra los trabajos de KNote
+  (`HistoryPurgeJob`, a las 03:00 y al abrir cada repositorio, también tras `ReloadAsync`; `EmailAlarmsJob`) y KNote Atlas los suyos
+  (`KntAtlasJobs`); se arranca y se para con el `Server` (parar cancela la cola, espera lo que corre y suelta los testigos). El host da los
+  repositorios de `KntRepositories` (leídos en cada tic), un servicio del sistema por uso (sin usuario, origen `KNote`; el motor lo libera
+  y el host lo cierra) y un id de instalación estable (`KntInstallationId`: el equipo y la carpeta de la app). Va antes de `KntAddAtlasJobs`.
 - **Raíz de contenido** = carpeta de la aplicación (`AppContext.BaseDirectory`, `KntLocal.ContentRootPath`) salvo en
   `Development` (la del proyecto): arrancado por el sistema, un servicio o el lanzador, el directorio de trabajo puede
   ser otro y la app saldría en blanco. En IIS no cambia nada (ANCM ya usa esa carpeta).
@@ -321,17 +327,18 @@ condicional y la recibe un solo consumidor, aunque consulten a la vez `ClientWin
   recibe los `KMessageId` que guarda el panel (en el navegador) y devuelve los datos actuales de los que siguen siendo
   avisos del usuario (`Notes.GetAlarmNoticesAsync`): se omiten los borrados o cambiados a otro usuario o tipo. El
   servidor no guarda qué se ha avisado: lo guarda el navegador, como `ClientWin` en la carpeta del usuario.
-- **Alarmas de correo** (`EmailAlarmsService`, `BackgroundService` con `PeriodicTimer`): **apagado por defecto**
-  (`Alarms:Email:Enabled`; cada `Alarms:Email:IntervalSeconds`, 60). Encendido, en cada vuelta y en cada repositorio de
-  `KntRepositories`, consume las alarmas *Email* de todos los usuarios (un servicio sin usuario: el `Server` no exige
+- **Alarmas de correo** (`EmailAlarmsJob`, un trabajo periódico de la mesa ligera del motor del `Server`; hasta la T.2a,
+  `EmailAlarmsService`): **apagado por defecto** (`Alarms:Email:Enabled`, leído cada vez; apagado o sin la sección `Email`, el trabajo
+  espera con su motivo, `IKntJobCondition`). Cada `Alarms:Email:IntervalSeconds` (60) en minutos enteros, 1 como mínimo (T13). Encendido,
+  en cada vuelta y en cada repositorio de `KntRepositories`, consume las alarmas *Email* de todos los usuarios (un servicio sin usuario: el `Server` no exige
   autorización) y envía cada una al correo de su usuario con la cuenta SMTP de la sección `Email` y el mismo correo que
   `ClientWin` (`Service/Core/KntAlarmEmail`: el tema de la nota, el comentario y la descripción). Sin `Email:Host` o
   `Email:FromAddress` no consume nada. Si el SMTP falla, la alarma se guarda como estaba al vencer, para reintentarla
   en la siguiente vuelta; un usuario sin correo es un fallo definitivo que se escribe en el comentario de la alarma
   (`KntAlarmEmail.FailedComment`, como `ClientWin`). Un repositorio o un correo que falla se registra en el log y los
   demás siguen. Si lo enciendes, desactiva "Process Email alarms" en las Opciones de `ClientWin` (si no, los dos
-  envían, aunque cada alarma una sola vez: la envía el primero que la consume). `SendDueAlarmsAsync` es una vuelta,
-  pública para los tests.
+  envían, aunque cada alarma una sola vez: la envía el primero que la consume). `SendDueAlarmsAsync` es una vuelta de todos los
+  repositorios, pública para los tests. Una vuelta sin nada que enviar no escribe en el estado del trabajo (T12).
 - Tests en `AlarmsInProcessTests` (dos repositorios; las vueltas del servicio las lanza el test) y
   `Tests/ServiceTests/AlarmNoticesServiceTests`.
 
@@ -401,7 +408,10 @@ repositorio de la sesión.
   columna Similarity.
 - **Trabajos de KNote Atlas** (`Helpers/KntAtlasJobs`, `KntAddAtlasJobs`, `BackgroundService` singleton; hasta la 4.3,
   `SemanticIndexJobs`): el índice semántico y «Process pending resources» (etapa 4, `api/resources/process`, Admin, con
-  `AiResourceProcessor`). **Una cola para todo el Server y un trabajo a la vez**, sea del repositorio y del tipo que sea
+  `AiResourceProcessor`). **Desde la T.2a es una fachada del motor** (`KntJobsService`): sus métodos y resultados son los de antes y cada
+  trabajo es uno de la mesa `Ai` (`KntDelegateJob` con el `KntAtlasJob` como lo pedido), así que la purga y las alarmas siguen en la mesa
+  ligera; con el constructor de los tests (sus `*Runner`) la fachada tiene su propio motor, que arranca y para con ella.
+  **Una cola para todo el Server y un trabajo a la vez**, sea del repositorio y del tipo que sea
   (con un solo Ollama, dos a la vez solo compiten por el modelo), y un trabajo por repositorio y tipo, en marcha o en cola (pedir otro devuelve el que hay; los que
   esperan salen «Queued» con su posición). Cada trabajo crea **su propio** `IKntService` del repositorio con el usuario
   que lo pidió (el de la petición se libera al terminarla) y los modelos del Server. El progreso del último trabajo de

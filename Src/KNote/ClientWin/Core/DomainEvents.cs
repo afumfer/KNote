@@ -38,6 +38,12 @@ public record ServiceCommandExecuting(CommandExecutingEventArgs Args);
 public record ServiceCommandExecuted(CommandExecutedEventArgs Args);
 
 /// <summary>
+/// A background job changed (KNote's job engine, Store.Jobs): its state, its progress (at most 4 a second) or why it waits. Published on the
+/// UI thread. For the panel «Background jobs» and the status bar.
+/// </summary>
+public record JobChanged(KNote.Model.Jobs.JobSnapshotDto Job);
+
+/// <summary>
 /// Republished on Store.Events by Store.AddController/RemoveController/AddServiceRef/RemoveServiceRef/
 /// OnControllerNotification - migrated from Store's own dedicated EventHandler&lt;T&gt; fields
 /// (AddedController/RemovedController/ControllerStateChanged/AddedServiceRef/RemovedServiceRef/

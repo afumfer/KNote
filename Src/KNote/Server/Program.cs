@@ -57,6 +57,8 @@ try
     builder.Services.KntAddAiAssistant(builder.Configuration);
     builder.Services.KntAddPasswordReset(builder.Configuration);
     builder.Services.KntAddAlarms(builder.Configuration);
+    // The job engine first: KNote Atlas registers its runs in it.
+    builder.Services.KntAddJobs();
     builder.Services.KntAddAtlasJobs();
     builder.Services.KntAddRateLimits(builder.Configuration);
     builder.Services.KntAddForwardedHeaders(builder.Configuration);

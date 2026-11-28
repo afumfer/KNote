@@ -1,6 +1,7 @@
 using KNote.Ai;
 using KNote.Model;
 using KNote.Model.Dto;
+using KNote.Model.Jobs;
 using KNote.Service.Core;
 
 namespace KNote.ClientWin.Core;
@@ -19,16 +20,18 @@ public class ResourceProcessingJob
 
     private readonly DomainEventBus _events;
     private readonly SemanticIndexJob _semanticIndex;
+    private readonly DesktopJobs _jobs;
     private readonly object _lock = new();
     private SynchronizationContext _uiContext;
     private CancellationTokenSource _cancellation;
     private ResourceProcessingProgressDto _progress;
     private DateTime _lastPublished;
 
-    public ResourceProcessingJob(DomainEventBus events, SemanticIndexJob semanticIndex)
+    public ResourceProcessingJob(DomainEventBus events, SemanticIndexJob semanticIndex, DesktopJobs jobs)
     {
         _events = events;
         _semanticIndex = semanticIndex;
+        _jobs = jobs;
     }
 
     public bool IsRunning { get; private set; }
@@ -97,9 +100,22 @@ public class ResourceProcessingJob
             };
         Publish(force: true);
 
+        // A job of the Ai lane of the app's engine (T.2a): off the UI thread, as before, and in the panel.
         var cancellation = _cancellation;
-        Completion = Task.Run(() => RunAsync(service, provider, options, hasSemanticIndex, cancellation));
+        Completion = _jobs.RunOwnAsync(JobKinds.Resources, service, cancellation,
+            () => RunAsync(service, provider, options, hasSemanticIndex, cancellation),
+            notRun: () => End(new ResourceProcessingProgressDto { Phase = EnumResourceProcessingPhase.Canceled }, cancellation));
         return true;
+    }
+
+    private void End(ResourceProcessingProgressDto final, CancellationTokenSource cancellation)
+    {
+        final.RepositoryName = RepositoryName;
+        lock (_lock)
+            _progress = final;
+        IsRunning = false;
+        cancellation.Dispose();
+        Publish(force: true);
     }
 
     public void Cancel() => _cancellation?.Cancel();

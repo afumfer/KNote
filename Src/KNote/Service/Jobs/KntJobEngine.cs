@@ -5,6 +5,7 @@ using System.Threading;
 using System.Threading.Tasks;
 using KNote.Model;
 using KNote.Model.Jobs;
+using KNote.Service.Core;
 using Microsoft.Extensions.Logging;
 
 namespace KNote.Service.Jobs;
@@ -108,6 +109,8 @@ public sealed class KntJobEngine : IAsyncDisposable
     private readonly Dictionary<(Guid? RepositoryId, string Kind), Slot> _slots = new();
     private readonly Dictionary<(Guid? RepositoryId, string Kind), DateTime> _nudges = new();
     private readonly HashSet<Task> _running = new();
+    // The repositories of the host at the last tick (a new one was opened: the jobs with RunOnOpen).
+    private readonly HashSet<Guid> _known = new();
     private readonly SemaphoreSlim _tickGate = new(1, 1);
     private CancellationTokenSource _stop;
     private Task _loop;
@@ -345,8 +348,23 @@ public sealed class KntJobEngine : IAsyncDisposable
             if (IsStopping)
                 return;
             var now = UtcNow;
+            var repositories = _host.Repositories() ?? Array.Empty<Guid>();
 
-            foreach (var slot in CurrentSlots())
+            // The repositories opened since the last tick (all of them at the first one): the jobs that run when one is opened.
+            List<(Guid RepositoryId, IKntJob Job)> onOpen;
+            lock (_lock)
+            {
+                var opened = repositories.Where(r => _known.Add(r)).ToList();
+                _known.IntersectWith(repositories);
+                onOpen = opened.SelectMany(r => _types.Values
+                        .Where(t => t.Traits.RunOnOpen && t.Traits.Scope == EnumJobScope.Repository && t.Traits.RunsOn.HasFlag(_host.Kind))
+                        .Select(t => (r, t)))
+                    .ToList();
+            }
+            foreach (var (repositoryId, job) in onOpen)
+                EnqueueCore(repositoryId, job.Kind, null, null, null, null, automatic: true);
+
+            foreach (var slot in CurrentSlots(repositories))
                 await EvaluateAsync(slot, now).ConfigureAwait(false);
 
             // The nudges of the jobs that are not periodic: an automatic run.
@@ -370,9 +388,8 @@ public sealed class KntJobEngine : IAsyncDisposable
     }
 
     // The periodic jobs of this host in each of its repositories (or in the installation); the repositories that left are forgotten.
-    private List<Slot> CurrentSlots()
+    private List<Slot> CurrentSlots(IReadOnlyList<Guid> repositories)
     {
-        var repositories = _host.Repositories() ?? Array.Empty<Guid>();
         lock (_lock)
         {
             var periodic = _types.Values.Where(t => t.Traits.Periodic && t.Traits.RunsOn.HasFlag(_host.Kind)).ToList();
@@ -407,6 +424,7 @@ public sealed class KntJobEngine : IAsyncDisposable
             var reason = !settings.Enabled ? JobTexts.TurnedOff
                 : job.Traits.Lane == EnumJobLane.Ai && !_host.AutomaticWork ? JobTexts.OffOnThisComputer
                 : _host.CannotRun(slot.RepositoryId, job) is { Length: > 0 } cannot ? cannot
+                : (job as IKntJobCondition)?.CannotRun(slot.RepositoryId) is { Length: > 0 } itself ? itself
                 : null;
             if (reason != null)
             {
@@ -428,8 +446,12 @@ public sealed class KntJobEngine : IAsyncDisposable
                 lastStart = slot.State?.LastRun?.Started is DateTime started ? Local(AsUtc(started)) : null;
                 nudged = _nudges.TryGetValue((slot.RepositoryId, job.Kind), out var at) && at <= now;
             }
+            // Queued or running (asked for, or when the repository was opened): its entry tells it, and when it ends, its next run.
             if (live)
+            {
+                SetSlot(slot, EnumJobState.Ready, null);
                 return;
+            }
 
             var nowLocal = Local(now);
             var schedule = settings.Schedule;
@@ -470,11 +492,9 @@ public sealed class KntJobEngine : IAsyncDisposable
         JobSettingsDto settings;
         JobStateDto state;
         if (slot.RepositoryId is Guid repositoryId)
-        {
-            var service = _host.CreateService(repositoryId, null);
-            settings = (await KntJobsState.ReadSettingsAsync(service).ConfigureAwait(false)).For(slot.Job.Kind, slot.Job.DefaultSettings);
-            state = (await KntJobsState.ReadStateAsync(service, slot.Job.Kind).ConfigureAwait(false)).State;
-        }
+            (settings, state) = await WithServiceAsync(repositoryId, async service => (
+                (await KntJobsState.ReadSettingsAsync(service).ConfigureAwait(false)).For(slot.Job.Kind, slot.Job.DefaultSettings),
+                (await KntJobsState.ReadStateAsync(service, slot.Job.Kind).ConfigureAwait(false)).State)).ConfigureAwait(false);
         else
         {
             settings = new JobsSettingsDto().For(slot.Job.Kind, slot.Job.DefaultSettings);
@@ -484,6 +504,9 @@ public sealed class KntJobEngine : IAsyncDisposable
 
         lock (_lock)
         {
+            // A run with nothing to do is only kept in memory (T12): the last run is the newest of both.
+            if (slot.State?.LastRun is { } remembered && (state.LastRun == null || remembered.Started > state.LastRun.Started))
+                state.LastRun = remembered;
             slot.Settings = settings;
             slot.State = state;
             slot.ReadAt = now;
@@ -494,26 +517,29 @@ public sealed class KntJobEngine : IAsyncDisposable
     private async Task<bool> TakeLeaseAsync(Slot slot, DateTime now)
     {
         var me = Holder;
-        var service = _host.CreateService(slot.RepositoryId!.Value, null);
-        var written = await KntJobsState.UpdateStateAsync(service, slot.Job.Kind, state =>
+        var (written, current) = await WithServiceAsync(slot.RepositoryId!.Value, async service =>
         {
-            if (!LeaseRules.CanTake(state.Lease, me, now))
-                return null;
-            state.Lease = LeaseRules.Take(me, now);
-            return state;
+            var taken = await KntJobsState.UpdateStateAsync(service, slot.Job.Kind, state =>
+            {
+                if (!LeaseRules.CanTake(state.Lease, me, now))
+                    return null;
+                state.Lease = LeaseRules.Take(me, now);
+                return state;
+            }).ConfigureAwait(false);
+            return (taken, taken != null ? null : (await KntJobsState.ReadStateAsync(service, slot.Job.Kind).ConfigureAwait(false)).State);
         }).ConfigureAwait(false);
 
         if (written != null)
         {
             lock (_lock)
             {
+                written.LastRun = Newest(written.LastRun, slot.State?.LastRun);
                 slot.State = written;
                 slot.HasLease = true;
             }
             return true;
         }
 
-        var (current, _) = await KntJobsState.ReadStateAsync(service, slot.Job.Kind).ConfigureAwait(false);
         lock (_lock)
         {
             slot.State = current;
@@ -529,14 +555,13 @@ public sealed class KntJobEngine : IAsyncDisposable
         var me = Holder;
         try
         {
-            var service = _host.CreateService(slot.RepositoryId!.Value, null);
-            await KntJobsState.UpdateStateAsync(service, slot.Job.Kind, state =>
+            await WithServiceAsync(slot.RepositoryId!.Value, service => KntJobsState.UpdateStateAsync(service, slot.Job.Kind, state =>
             {
                 if (!LeaseRules.IsMine(state.Lease, me))
                     return null;
                 state.Lease = null;
                 return state;
-            }).ConfigureAwait(false);
+            })).ConfigureAwait(false);
         }
         catch (Exception ex)
         {
@@ -568,12 +593,11 @@ public sealed class KntJobEngine : IAsyncDisposable
                 };
             try
             {
-                var service = _host.CreateService(entry.RepositoryId!.Value, null);
-                await KntJobsState.UpdateStateAsync(service, entry.Job.Kind, state =>
+                await WithServiceAsync(entry.RepositoryId!.Value, service => KntJobsState.UpdateStateAsync(service, entry.Job.Kind, state =>
                 {
                     state.Progress = progress;
                     return state;
-                }).ConfigureAwait(false);
+                })).ConfigureAwait(false);
             }
             catch (Exception ex)
             {
@@ -684,10 +708,11 @@ public sealed class KntJobEngine : IAsyncDisposable
     {
         KntJobOutcome outcome;
         JobSettingsDto settings = null;
+        IKntService service = null;
         try
         {
             settings = SettingsOf(entry);
-            var service = entry.RepositoryId is Guid repositoryId ? _host.CreateService(repositoryId, entry.Automatic ? null : entry.UserName) : null;
+            service = entry.RepositoryId is Guid repositoryId ? _host.CreateService(repositoryId, entry.Automatic ? null : entry.UserName) : null;
             var context = new KntJobContext(entry.JobId, entry.RepositoryId, entry.Owner, entry.Automatic, service, settings, entry.Request, _host,
                 entry.Cancel.Token, entry.Yield.Token, (done, total, text) => Report(entry, done, total, text));
             outcome = await entry.Job.RunAsync(context).ConfigureAwait(false) ?? KntJobOutcome.NothingToDo();
@@ -704,6 +729,10 @@ public sealed class KntJobEngine : IAsyncDisposable
         {
             _options.Logger?.LogError(ex, "The job {kind} of the repository {repository} failed.", entry.Job.Kind, entry.RepositoryId);
             outcome = KntJobOutcome.Failed(ex.Message);
+        }
+        finally
+        {
+            Release(service);
         }
 
         // Canceled while it was yielding its place: canceled.
@@ -783,16 +812,20 @@ public sealed class KntJobEngine : IAsyncDisposable
                 slot.State.NextDue = nextDue;
                 slot.State.Progress = null;
             }
+        // Nothing to do: only in memory (T12; the alarms would write every minute in each repository), unless a heartbeat wrote its progress.
+        bool write;
+        lock (_lock)
+            write = outcome.Result != EnumJobRunResult.NothingToDo || entry.LastHeartbeat > started;
         try
         {
-            if (entry.RepositoryId is Guid repositoryId)
-                await KntJobsState.UpdateStateAsync(_host.CreateService(repositoryId, null), entry.Job.Kind, state =>
+            if (write && entry.RepositoryId is Guid repositoryId)
+                await WithServiceAsync(repositoryId, service => KntJobsState.UpdateStateAsync(service, entry.Job.Kind, state =>
                 {
                     state.LastRun = run;
                     state.NextDue = nextDue;
                     state.Progress = null;
                     return state;
-                }).ConfigureAwait(false);
+                })).ConfigureAwait(false);
         }
         catch (Exception ex)
         {
@@ -846,7 +879,8 @@ public sealed class KntJobEngine : IAsyncDisposable
             && entry.Priority != EnumJobPriority.Interactive;
         return new JobSnapshotDto
         {
-            JobId = entry.JobId, Kind = entry.Job.Kind, RepositoryId = entry.RepositoryId, Owner = entry.Owner, Priority = entry.Priority,
+            JobId = entry.JobId, Kind = entry.Job.Kind, RepositoryId = entry.RepositoryId, Owner = entry.Owner,
+            RequestedBy = entry.Automatic ? null : entry.UserName, Priority = entry.Priority,
             Lane = entry.Job.Traits.Lane, State = waitsForPerson ? EnumJobState.Waiting : entry.State,
             Reason = waitsForPerson ? JobTexts.PersonUsingModel : position is int p ? JobTexts.Queued(p) : null,
             QueuePosition = position, Automatic = entry.Automatic, Done = entry.Done, Total = entry.Total, Text = entry.Text,
@@ -915,6 +949,37 @@ public sealed class KntJobEngine : IAsyncDisposable
     {
         get { lock (_lock) return _stopping; }
     }
+
+    // A service of the system for a repository, released after its use.
+    private async Task<T> WithServiceAsync<T>(Guid repositoryId, Func<IKntService, Task<T>> use)
+    {
+        var service = _host.CreateService(repositoryId, null);
+        try
+        {
+            return await use(service).ConfigureAwait(false);
+        }
+        finally
+        {
+            Release(service);
+        }
+    }
+
+    private void Release(IKntService service)
+    {
+        if (service == null)
+            return;
+        try
+        {
+            _host.ReleaseService(service);
+        }
+        catch (Exception ex)
+        {
+            _options.Logger?.LogWarning(ex, "The job engine could not release a service.");
+        }
+    }
+
+    private static JobRunDto Newest(JobRunDto stored, JobRunDto remembered) =>
+        remembered != null && (stored == null || remembered.Started > stored.Started) ? remembered : stored;
 
     private IKntJob TypeOf(string kind)
     {

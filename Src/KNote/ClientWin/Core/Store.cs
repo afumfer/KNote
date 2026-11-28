@@ -62,18 +62,26 @@ public class Store
 
     public DomainEventBus Events { get; } = new();
 
+    // The job engine of the app (KNote's background jobs, T.2a): everything the app does in the background goes through it. Started after
+    // linking the repositories (Program), stopped when the app closes.
+    private DesktopJobs _jobs;
+    public DesktopJobs Jobs => _jobs ??= new DesktopJobs(this);
+
+    // The app closes: the engine stops, if it was created (what is done is kept).
+    public void StopJobs() => _jobs?.Stop(TimeSpan.FromSeconds(10));
+
     // The run of the semantic index (KNote Atlas), one at a time in the app (see SemanticIndexJob).
     private SemanticIndexJob _semanticIndex;
-    public SemanticIndexJob SemanticIndex => _semanticIndex ??= new SemanticIndexJob(Events);
+    public SemanticIndexJob SemanticIndex => _semanticIndex ??= new SemanticIndexJob(Events, Jobs);
 
     // The run of «Process pending resources» (KNote Atlas, stage 4), one at a time in the app and never with the index's
     // (one Ollama): see ResourceProcessingJob.
     private ResourceProcessingJob _resourceProcessing;
-    public ResourceProcessingJob ResourceProcessing => _resourceProcessing ??= new ResourceProcessingJob(Events, SemanticIndex);
+    public ResourceProcessingJob ResourceProcessing => _resourceProcessing ??= new ResourceProcessingJob(Events, SemanticIndex, Jobs);
 
     // The summary of a long document (KNote Atlas, stage 2), one at a time and never with another run: see DocumentProcessingJob.
     private DocumentProcessingJob _documentProcessing;
-    public DocumentProcessingJob DocumentProcessing => _documentProcessing ??= new DocumentProcessingJob(Events, SemanticIndex, () => AtlasJobRunning);
+    public DocumentProcessingJob DocumentProcessing => _documentProcessing ??= new DocumentProcessingJob(Events, SemanticIndex, () => AtlasJobRunning, Jobs);
 
     // Whether a long run of KNote Atlas is going on (the index, the resources or a long document): another one waits.
     public bool AtlasJobRunning => SemanticIndex.IsRunning || ResourceProcessing.IsRunning || (_documentProcessing?.IsRunning ?? false);

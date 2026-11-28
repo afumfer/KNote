@@ -418,7 +418,7 @@ public static class KntHistory
 
     /// <summary>
     /// Empties every version of the notes deleted more than DeletedNotesDays ago (H8, H9); their rows stay. At every delete and
-    /// when a host opens the repository (ServiceRef, the Server's KntRepositories). Never fails: an error goes to the log.
+    /// in the daily purge of the history (HistoryPurgeJob, also when a host opens the repository). Never fails: an error goes to the log.
     /// Returns how many notes lost their versions.
     /// </summary>
     public static async Task<int> PurgeDeletedNotesAsync(IKntService service)
@@ -439,6 +439,34 @@ public static class KntHistory
             service.Logger?.LogError(ex, "The versions of the deleted notes could not be emptied.");
             return 0;
         }
+    }
+
+    /// <summary>
+    /// The retention of the versions of every note with copies older than the months that keep them all (C1, the daily purge of the
+    /// history): until now it was only applied when a note changed again. Between notes it stops if canceled (what is done is kept).
+    /// Returns how many notes lost copies and how many copies were emptied.
+    /// </summary>
+    public static async Task<(int Notes, int Copies)> ApplyRetentionToAllAsync(IKntService service, CancellationToken cancellationToken)
+    {
+        var retention = (await RetentionAsync(service)).Normalized();
+        var now = DateTime.Now;
+        var noteIds = (await service.Repository.History.GetEntitiesWithContentBeforeAsync(HistoryEntities.Note,
+            now.AddMonths(-retention.KeepAllMonths))).Entity ?? new();
+        var (notes, copies) = (0, 0);
+        foreach (var noteId in noteIds)
+        {
+            cancellationToken.ThrowIfCancellationRequested();
+            var rows = (await service.Repository.History.GetEntityHistoryAsync(HistoryEntities.Note, noteId)).Entity;
+            var empty = HistoryRules.CopiesToEmpty(rows, retention, now);
+            if (empty.Count == 0)
+                continue;
+            await service.Repository.History.ClearPreviousContentAsync(empty);
+            notes++;
+            copies += empty.Count;
+        }
+        if (copies > 0)
+            service.Logger?.LogInformation("History: the retention emptied {copies} versions of {notes} notes.", copies, notes);
+        return (notes, copies);
     }
 
     /// <summary>The retention of the repository (SYSTEM/HISTORY_RETENTION), or the default one.</summary>

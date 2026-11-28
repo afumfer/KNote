@@ -164,6 +164,12 @@ public class HistoryParityTests
 
         CollectionAssert.AreEqual(new[] { deletedLongAgo.NoteId },
             (await reader.History.GetDeletedWithContentAsync(HistoryEntities.Note, Start.AddDays(-30))).Entity);
+        // The daily purge (C1): the notes with a copy older than a moment, whatever they are.
+        CollectionAssert.AreEquivalent(new[] { deletedLongAgo.NoteId },
+            (await reader.History.GetEntitiesWithContentBeforeAsync(HistoryEntities.Note, Start)).Entity);
+        CollectionAssert.AreEquivalent(new[] { deletedLongAgo.NoteId, deletedToday.NoteId, kept.NoteId },
+            (await reader.History.GetEntitiesWithContentBeforeAsync(HistoryEntities.Note, Start.AddHours(2))).Entity, "once each");
+        Assert.IsEmpty((await reader.History.GetEntitiesWithContentBeforeAsync(HistoryEntities.Note, Start.AddDays(-50))).Entity);
         // «Recover deleted notes» (H24): the rows Deleted that keep their version, the newest first.
         CollectionAssert.AreEqual(new[] { deletedToday.NoteId, deletedLongAgo.NoteId },
             (await reader.History.GetDeletedAsync(HistoryEntities.Note)).Entity.Select(r => r.EntityId).ToArray());

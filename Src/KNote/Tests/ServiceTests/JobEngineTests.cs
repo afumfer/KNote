@@ -492,6 +492,49 @@ public class JobEngineTests
         Assert.AreEqual(1, alarms.Runs, "every minute, not at each tick");
     }
 
+    [TestMethod]
+    public async Task AJobThatRunsOnOpen_RunsWhenARepositoryAppears_OnceForEachOne()
+    {
+        var purge = new TestJob("Purge", EnumJobLane.Light, runOnOpen: true);
+        purge.RunImpl = _ => Task.FromResult(KntJobOutcome.Done(1));
+        var (engine, host) = NewEngine(purge);
+
+        await engine.TickAsync();
+        await JobTestWaits.Until(() => purge.Runs == 1, "the repository of the start");
+        await engine.TickAsync();
+        var other = Guid.NewGuid();
+        host.Add(other, null!);
+        await engine.TickAsync();
+
+        await JobTestWaits.Until(() => purge.Runs == 2, "the repository opened later");
+        Assert.AreEqual(other, purge.LastContext!.RepositoryId);
+        Assert.IsTrue(purge.LastContext.Automatic);
+        await engine.TickAsync();
+        Assert.AreEqual(2, purge.Runs, "once for each one");
+    }
+
+    [TestMethod]
+    public async Task ARunWithNothingToDo_IsOnlyRemembered_AndNotRepeatedAfterReadingTheStateAgain()
+    {
+        var db = NewDatabase();
+        var service = NewService(db, "Dapper");
+        var purge = new TestJob("Purge", EnumJobLane.Light, periodic: true,
+            defaultSettings: new JobSettingsDto { Schedule = new JobScheduleDto { At = TimeSpan.FromHours(3) } });
+        purge.RunImpl = _ => Task.FromResult(KntJobOutcome.NothingToDo());
+        var host = new TestJobHost("desktop-1");
+        host.Add(Repository, service);
+        var engine = Register(new KntJobEngine(host, new KntJobEngineOptions { Clock = clock }), purge);
+
+        await engine.TickAsync();
+        await JobTestWaits.Until(() => engine.Snapshot().Single().State == EnumJobState.Scheduled, "the missed run of 03:00");
+        Assert.AreEqual(0, (await service.Jobs.GetStatesAsync()).Entity.Count, "nothing written (T12)");
+
+        clock.Advance(TimeSpan.FromMinutes(5));
+        await engine.TickAsync();
+        Assert.AreEqual(1, purge.Runs, "the state read again does not forget the run");
+        await JobTestWaits.Until(() => host.ServicesInUse == 0, "every service released");
+    }
+
     // An installation with a periodic job with a lease, due every minute, on the shared database.
     private (KntJobEngine Engine, TestJob Job) Installation(RepositoryTestDatabase db, string orm, string id, EnumJobHosts kind = EnumJobHosts.Desktop)
     {

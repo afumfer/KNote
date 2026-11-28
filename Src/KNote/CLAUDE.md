@@ -258,7 +258,8 @@ independientes. Se configuran en `Server/appsettings.json` → sección `Reposit
   (`IKntService.HistoryOrigin`: `ServiceRef` Desktop, el `Server` Web, sus trabajos KNote) y lo cambia un ámbito (`KntHistoryOrigin.Begin`:
   el ejecutor de acciones y `create_task` del asistente, KntScript, el broker, los trabajos de `ClientWin`). Borrar guarda la última
   versión (la papelera, `DeletedNotesDays`); después del cambio, sin hacerlo fallar, la retención de esa nota (`HistoryRules.CopiesToEmpty`)
-  y la papelera (`KntHistory.PurgeDeletedNotesAsync`, también al abrir el repositorio: `ServiceRef` y `KntRepositories.OpenAsync`).
+  y la papelera (`KntHistory.PurgeDeletedNotesAsync`; también la purga diaria, `HistoryPurgeJob`, que el motor de cada host lanza al abrir el
+  repositorio y a las 03:00, y aplica la retención a todas las notas con copias antiguas).
   Retención: `SYSTEM/HISTORY_RETENTION` (`HistoryRetentionDto`, valores por defecto si no existe); `SYSTEM/HISTORY_START`, el día que
   empezó. Nada de las notas que escribe KNote (`KntConst.HistoryExcludedNoteTypeNames`). Tests en `Tests/LineDiffTests`,
   `NoteChangeDescriberTests`, `HistoryRulesTests`, `RepositoryParityTests/HistoryParityTests`, `SchemaUpdateTests/SchemaUpdaterRevision11Tests`
@@ -737,13 +738,21 @@ independientes. Se configuran en `Server/appsettings.json` → sección `Reposit
 Especificación en `C:\Dev\KNote-Atlas\03-Trabajos.md` (el diseño en palabras sencillas, en el § 0 de `03-Etapa-3-Motor-de-trabajos.md`).
 **Es de KNote, no de KNote Atlas**: un solo motor, `Service/Jobs/KntJobEngine`, común al `Server` y a `ClientWin`, por el que pasará todo
 lo que KNote hace solo. **Un trabajo nuevo de fondo es un `IKntJob` registrado en el motor, nunca un temporizador o un `Task.Run` propio.**
-Entrega T.1 (2026-11-28): el núcleo, probado, **todavía sin hosts** (la T.2 conecta las dos apps y pasa a él los trabajos de hoy).
+Entregas: T.1, el núcleo; **T.2a (2026-11-28), las dos apps sobre el motor, sin cambios para el usuario**: el `Server`
+(`KntJobsService`, ver `Server/CLAUDE.md`) y `ClientWin` (`Store.Jobs`, ver `ClientWin/CLAUDE.md`) tienen su motor; los trabajos de KNote Atlas de
+cada app son trabajos de la mesa `Ai` con sus fachadas de siempre (`KntAtlasJobs`, `SemanticIndexJob`...); las alarmas de correo del `Server`
+(`EmailAlarmsJob`) y las de la app (`DesktopAlarms`) van en la mesa ligera; y el primer trabajo nuevo, **`HistoryPurgeJob`** (C1): a las 03:00 y
+al abrir cada repositorio (`KntJobTraits.RunOnOpen`), vacía la papelera y aplica la retención a todas las notas con copias antiguas
+(`KntHistory.ApplyRetentionToAllAsync`, `IKntHistoryRepository.GetEntitiesWithContentBeforeAsync`). Ningún host vacía ya la papelera de forma
+síncrona al abrir un repositorio (T4). La T.2b: la búsqueda que no indexa, el panel *Now* y el indicador.
 
 - **Piezas** (`Service/Jobs/KntJob.cs`): `IKntJob` (`Kind`, `Traits`, `DefaultSettings`, `RunAsync`), `KntJobTraits` (ámbito repositorio o
-  instalación, mesa, urgencia, si necesita testigo, si es periódico, en qué hosts), `KntJobContext` (el `IKntService` del repositorio, los
-  ajustes, lo pedido, `Cancel`: parar ya; `Yield`: parar tras la unidad conservando lo hecho y devolver `MoreWork`; `Report`), `KntJobOutcome`
-  e `IKntJobHost` (lo que pone cada host: la instalación, sus repositorios, el servicio con que corre cada trabajo, `AutomaticWork` y
-  `CannotRun`). Tipos y DTO en `Model/Jobs`.
+  instalación, mesa, urgencia, si necesita testigo, si es periódico, en qué hosts, si corre al abrir un repositorio), `KntJobContext` (el
+  `IKntService` del repositorio, los ajustes, lo pedido, `Cancel`: parar ya; `Yield`: parar tras la unidad conservando lo hecho y devolver
+  `MoreWork`; `Report`), `KntJobOutcome`, `IKntJobHost` (lo que pone cada host: la instalación, sus repositorios, el servicio con que corre cada
+  trabajo y su `ReleaseService`, `AutomaticWork` y `CannotRun`), `IKntJobCondition` (un trabajo que dice él mismo por qué no puede correr aquí),
+  `KntDelegateJob` (un trabajo hecho con una función) y `KntInstallationId`. Los tipos (`JobKinds`) y DTO en `Model/Jobs`. Una ejecución sin nada
+  que hacer no escribe en la base de datos, solo en memoria (T12).
 - **Reglas puras** (`Model/Core`, con sus tests): `JobScheduler.Next` (dos mesas, `Ai` y `Light`, un trabajo a la vez en cada una; la urgencia,
   `Interactive` > `Maintenance` > `Idle`, y dentro, el orden de llegada; ceder: un `Maintenance`/`Idle` ante uno más urgente de su mesa o ante una
   persona usando el modelo en la mesa `Ai`; un `Interactive` nunca cede), `JobScheduleRules` (cada N minutos, a una hora con la ejecución perdida

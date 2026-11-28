@@ -30,6 +30,12 @@ public interface IKntHistoryRepository : IDisposable
     Task<Result<List<Guid>>> GetDeletedWithContentAsync(string entityName, DateTime deletedBefore);
 
     /// <summary>
+    /// The entities with some version (a copy) of a row older than a moment: the ones whose versions the retention could empty (the
+    /// daily purge of the history, C1, HistoryRules.CopiesToEmpty).
+    /// </summary>
+    Task<Result<List<Guid>>> GetEntitiesWithContentBeforeAsync(string entityName, DateTime before);
+
+    /// <summary>
     /// The row Deleted of each entity whose latest row is its deletion and still keeps its last version (it can be recovered: the
     /// deleted notes, H24), the newest first, without the versions.
     /// </summary>

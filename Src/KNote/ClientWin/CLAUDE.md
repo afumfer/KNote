@@ -276,7 +276,9 @@ ellas y manteniendo su API pública sin cambios para el resto del código:
 ## Alarmas (`MessagesManagementCtrl`)
 
 `MessagesManagementCtrl` comprueba las alarmas de cada repositorio con su temporizador (`General.AlarmSeconds`) y
-`Notes.GetAlarmNotesIdAsync` por tipo de notificación (PostIt, Email, AppInfo, KntScript). Comprobarlas las reprograma o
+`Notes.GetAlarmNotesIdAsync` por tipo de notificación (PostIt, Email, AppInfo, KntScript). Desde la T.2a del motor de trabajos (T11), el
+temporizador encola un trabajo `DesktopAlarms` (mesa ligera, de la instalación, `Store.Jobs.RunAsync`) que hace las consultas fuera del hilo
+de la UI; al terminar, de vuelta en él, se lanzan los eventos que abren las ventanas. El autoguardado espera mientras tanto, como antes. Comprobarlas las reprograma o
 desactiva, así que cada alarma la avisa un solo consumidor, también con la Web (`api/alarms/check`) o el servicio de
 correo del `Server` consumiendo a la vez (actualización condicional, ver `CLAUDE.md` raíz). Las de correo
 (`KNoteManagementCtrl.SendEmailAlarm`) se envían con la cuenta SMTP de las Opciones y el correo común
@@ -743,9 +745,17 @@ estado, del progreso y de las preguntas son los de `Model/Core/SemanticIndexText
   modelos con «Remove index») y **Process pending resources** (`RepositoryResourcesCtrl`, incluido, etapa 4: el lote con
   `Store.ResourceProcessing`, que nunca corre a la vez que el índice: `Store.AtlasJobRunning`). Guardar los modelos
   vuelve a leer el estado del índice.
+- **El motor de trabajos de la app** (`Core/DesktopJobs`, `Store.Jobs`; ver «Trabajos en segundo plano» en el `CLAUDE.md` raíz): creado
+  con el `Store`, arrancado tras enlazar los repositorios (`Program`, en el hilo de la UI: sus eventos vuelven a él como `JobChanged` en
+  `Store.Events`) y parado al cerrar la app (`Store.StopJobs`, 10 s como mucho). `DesktopJobHost` da los repositorios enlazados (leídos en cada
+  tic), el servicio de su `ServiceRef` (nunca se cierra) y un id de instalación estable (el equipo, el usuario y la carpeta de la app). Registra
+  `HistoryPurgeJob` (al abrir cada repositorio y a las 03:00: **`ServiceRef` ya no vacía la papelera al construirse**, T4) y, como
+  `KntDelegateJob` que ejecuta una función, los tres trabajos de KNote Atlas (mesa `Ai`) y las alarmas (mesa ligera). `RunOwnAsync` es lo de
+  cada ventana: su ejecución de siempre, con su propia cancelación (que el motor también cancela) y su aviso si se canceló en cola.
 - **Indexado** (`Core/SemanticIndexJob`, `Store.SemanticIndex`): un trabajo a la vez en la app, del `Store` y no del
-  editor (el editor se puede cerrar), en el thread pool con el `ServiceRef` del repositorio (el usuario y el rol de la
-  app; la autorización de comandos está activa). Publica el progreso en `Store.Events`
+  editor (el editor se puede cerrar), como un trabajo de la mesa `Ai` del motor de la app (T.2a; antes, su propio `Task.Run`) con el
+  `ServiceRef` del repositorio (el usuario y el rol de la app; la autorización de comandos está activa). `ResourceProcessingJob` y
+  `DocumentProcessingJob`, igual: sus ventanas no cambian. Publica el progreso en `Store.Events`
   (`SemanticIndexProgressChanged`, en el hilo de la UI, unas pocas veces por segundo) para la pestaña y la barra de
   estado de la ventana principal. Al cerrar la app se cancela (lo hecho se conserva). Mientras dura, la búsqueda de ese
   repositorio no pone pendientes al día.

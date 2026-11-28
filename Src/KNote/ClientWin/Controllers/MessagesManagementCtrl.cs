@@ -1,5 +1,6 @@
 ﻿using KNote.ClientWin.Core;
 using KNote.Model;
+using KNote.Model.Jobs;
 using KNote.Service.Core;
 using Microsoft.Extensions.Logging;
 
@@ -152,36 +153,35 @@ public class MessagesManagementCtrl : CtrlBase
             execAutoSave = false;
         try
         {
-            // Checking the alarms also updates them (KntNotesGetAlarmNotesIdAsyncCommand's role).
-            foreach (var serviceRef in RepositoriesAuthorizedFor(typeof(KNote.Service.ServicesCommands.KntNotesGetAlarmNotesIdAsyncCommand)))
+            // Checking the alarms also updates them (KntNotesGetAlarmNotesIdAsyncCommand's role). The queries, off the UI thread: a job of
+            // the light lane of the app's engine (T11); the windows, back on the UI thread.
+            var repositories = RepositoriesAuthorizedFor(typeof(KNote.Service.ServicesCommands.KntNotesGetAlarmNotesIdAsyncCommand));
+            var userName = Store.AppUserName;
+            // Not where the KNote Server sends them (Options: Process Email alarms off): left due for it.
+            var types = Store.Settings.Notifications.ProcessEmailAlarms
+                ? new[] { EnumNotificationType.PostIt, EnumNotificationType.Email, EnumNotificationType.AppInfo, EnumNotificationType.ExecuteKntScript }
+                : new[] { EnumNotificationType.PostIt, EnumNotificationType.AppInfo, EnumNotificationType.ExecuteKntScript };
+            var found = new List<(IKntService Service, EnumNotificationType Type, Guid NoteId)>();
+            await Store.Jobs.RunAsync(JobKinds.DesktopAlarms, null, token => QueryAlarmsAsync(repositories, userName, types, found, token),
+                EnumJobPriority.Maintenance);
+
+            foreach (var (service, type, noteId) in found)
             {
-                try
+                var alarm = new ControllerEventArgs<ServiceWithNoteId>(new ServiceWithNoteId { Service = service, NoteId = noteId });
+                switch (type)
                 {
-                    var service = serviceRef.Service;
-
-                    var resPostIt = await service.Notes.GetAlarmNotesIdAsync(Store.AppUserName, EnumNotificationType.PostIt);
-                    foreach (var id in NoteIdsOrEmpty(resPostIt, serviceRef, "PostIt alarms"))
-                        PostItAlarm?.Invoke(this, new ControllerEventArgs<ServiceWithNoteId>(new ServiceWithNoteId { Service = service, NoteId = id }));
-
-                    // Not where the KNote Server sends them (Options: Process Email alarms off): left due for it.
-                    if (Store.Settings.Notifications.ProcessEmailAlarms)
-                    {
-                        var resEMail = await service.Notes.GetAlarmNotesIdAsync(Store.AppUserName, EnumNotificationType.Email);
-                        foreach (var id in NoteIdsOrEmpty(resEMail, serviceRef, "Email alarms"))
-                            EMailAlarm?.Invoke(this, new ControllerEventArgs<ServiceWithNoteId>(new ServiceWithNoteId { Service = service, NoteId = id }));
-                    }
-
-                    var resAppInfo = await service.Notes.GetAlarmNotesIdAsync(Store.AppUserName, EnumNotificationType.AppInfo);
-                    foreach (var id in NoteIdsOrEmpty(resAppInfo, serviceRef, "AppInfo alarms"))
-                        AppAlarm?.Invoke(this, new ControllerEventArgs<ServiceWithNoteId>(new ServiceWithNoteId { Service = service, NoteId = id }));
-
-                    var resKntScript = await service.Notes.GetAlarmNotesIdAsync(Store.AppUserName, EnumNotificationType.ExecuteKntScript);
-                    foreach (var id in NoteIdsOrEmpty(resKntScript, serviceRef, "script alarms"))
-                        ExecuteKntScript?.Invoke(this, new ControllerEventArgs<ServiceWithNoteId>(new ServiceWithNoteId { Service = service, NoteId = id }));
-                }
-                catch (Exception ex)
-                {
-                    Store.Logger?.LogError(ex, "Checking the alarms of repository {alias} failed.", serviceRef.Name);
+                    case EnumNotificationType.PostIt:
+                        PostItAlarm?.Invoke(this, alarm);
+                        break;
+                    case EnumNotificationType.Email:
+                        EMailAlarm?.Invoke(this, alarm);
+                        break;
+                    case EnumNotificationType.AppInfo:
+                        AppAlarm?.Invoke(this, alarm);
+                        break;
+                    default:
+                        ExecuteKntScript?.Invoke(this, alarm);
+                        break;
                 }
             }
         }
@@ -189,6 +189,32 @@ public class MessagesManagementCtrl : CtrlBase
         {
             lock (lockObject)
                 execAutoSave = true;
+        }
+    }
+
+    // The due alarms of each repository and type, in found (in the job, on the engine's thread). A repository that fails is logged and
+    // the others go on.
+    private async Task QueryAlarmsAsync(List<ServiceRef> repositories, string userName, EnumNotificationType[] types,
+        List<(IKntService Service, EnumNotificationType Type, Guid NoteId)> found, CancellationToken cancellationToken)
+    {
+        foreach (var serviceRef in repositories)
+        {
+            if (cancellationToken.IsCancellationRequested)
+                return;
+            try
+            {
+                var service = serviceRef.Service;
+                foreach (var type in types)
+                {
+                    var res = await service.Notes.GetAlarmNotesIdAsync(userName, type).ConfigureAwait(false);
+                    foreach (var id in NoteIdsOrEmpty(res, serviceRef, $"{type} alarms"))
+                        found.Add((service, type, id));
+                }
+            }
+            catch (Exception ex)
+            {
+                Store.Logger?.LogError(ex, "Checking the alarms of repository {alias} failed.", serviceRef.Name);
+            }
         }
     }
 

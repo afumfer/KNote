@@ -146,6 +146,7 @@ static class Program
         }
         finally
         {
+            appStore.StopJobs();
             timings?.Dispose();
             LogManager.Shutdown();
         }
@@ -271,6 +272,10 @@ static class Program
 
         if (!await LinkRepositoriesAsync(store))
             return false;
+
+        // The job engine of the app (on the UI thread: its events come back to it). Its first look, at once, empties the trash of the
+        // history of each repository (HistoryPurgeJob, T4), in the background.
+        store.Jobs.Start();
 
         // LEGACY(repository-alias): rows saved when repositories were known by their alias (saved below).
         AppInfoAlarmRowRepositoryMigration.Apply(store.State.AppInfoAlarmsWindow.Rows,
