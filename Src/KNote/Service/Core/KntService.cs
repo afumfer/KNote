@@ -180,6 +180,9 @@ public class KntService : IKntService, IDisposable
         }
     }
 
+    private IKntJobsService _jobs;
+    public IKntJobsService Jobs => _jobs ??= new KntJobsService(this);
+
     private IKntAtlasContextService _atlasContext;
     public IKntAtlasContextService AtlasContext
     {

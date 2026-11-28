@@ -162,7 +162,8 @@ independientes. Se configuran en `Server/appsettings.json` → sección `Reposit
 - `Service/Core` — clases base `KntService`/`IKntService` más `ServiceRef` (selección de repo/ORM, ver
   arriba).
 - `Service/Interfaces` + `Service/Services` — un par interfaz/implementación por objeto de dominio (Note,
-  Folder, KAttribute, NoteType, TraceNoteType, SystemValues, User, AiSession, ChatRoom, SemanticSearch, AtlasContext).
+  Folder, KAttribute, NoteType, TraceNoteType, SystemValues, User, AiSession, ChatRoom, SemanticSearch, AtlasContext, Jobs).
+- `Service/Jobs` — el motor de trabajos en segundo plano (ver «Trabajos en segundo plano» más abajo).
 - `Service/ServicesCommands` — clases de comando (`KntNoteCommands`, `KntFolderCommands`, etc.) construidas
   sobre `IPluginCommand`/`KntCommandServiceBase`. Exponen las operaciones de servicio a `KntScript`, el
   "lenguaje minimalista de automatización" mencionado en el README, invocado desde la consola de scripts de
@@ -730,6 +731,41 @@ independientes. Se configuran en `Server/appsettings.json` → sección `Reposit
   nota por número pasa siempre por `IKntNoteService.GetCitedNoteAsync` (`api/notes/cited/{n}`), que no da las notas del
   sistema: los números son consecutivos y probarlos no debe llevar a las conversaciones de IA de otros. Web: ver
   `Client/CLAUDE.md`; `ClientWin`: ver `ClientWin/CLAUDE.md`.
+
+### Trabajos en segundo plano (el motor de trabajos)
+
+Especificación en `C:\Dev\KNote-Atlas\03-Trabajos.md` (el diseño en palabras sencillas, en el § 0 de `03-Etapa-3-Motor-de-trabajos.md`).
+**Es de KNote, no de KNote Atlas**: un solo motor, `Service/Jobs/KntJobEngine`, común al `Server` y a `ClientWin`, por el que pasará todo
+lo que KNote hace solo. **Un trabajo nuevo de fondo es un `IKntJob` registrado en el motor, nunca un temporizador o un `Task.Run` propio.**
+Entrega T.1 (2026-11-28): el núcleo, probado, **todavía sin hosts** (la T.2 conecta las dos apps y pasa a él los trabajos de hoy).
+
+- **Piezas** (`Service/Jobs/KntJob.cs`): `IKntJob` (`Kind`, `Traits`, `DefaultSettings`, `RunAsync`), `KntJobTraits` (ámbito repositorio o
+  instalación, mesa, urgencia, si necesita testigo, si es periódico, en qué hosts), `KntJobContext` (el `IKntService` del repositorio, los
+  ajustes, lo pedido, `Cancel`: parar ya; `Yield`: parar tras la unidad conservando lo hecho y devolver `MoreWork`; `Report`), `KntJobOutcome`
+  e `IKntJobHost` (lo que pone cada host: la instalación, sus repositorios, el servicio con que corre cada trabajo, `AutomaticWork` y
+  `CannotRun`). Tipos y DTO en `Model/Jobs`.
+- **Reglas puras** (`Model/Core`, con sus tests): `JobScheduler.Next` (dos mesas, `Ai` y `Light`, un trabajo a la vez en cada una; la urgencia,
+  `Interactive` > `Maintenance` > `Idle`, y dentro, el orden de llegada; ceder: un `Maintenance`/`Idle` ante uno más urgente de su mesa o ante una
+  persona usando el modelo en la mesa `Ai`; un `Interactive` nunca cede), `JobScheduleRules` (cada N minutos, a una hora con la ejecución perdida
+  hecha una vez, ventana que puede cruzar la medianoche, días; horas locales), `LeaseRules` (el testigo: pegajoso, 10 min, nadie toma uno
+  vigente, al caducar el `Server` lo toma al momento y la app de escritorio espera 2 min más, 30 s de margen entre relojes) y `JobTexts` (los
+  motivos de `Waiting`, en inglés).
+- **El motor** (`KntJobEngine`): `Register`, `Start`/`StopAsync` (parar cancela la cola, espera lo que corre y suelta los testigos), `Enqueue`
+  (lo pide una persona; uno como mucho por repositorio, tipo y dueño), `RunNow`, `Nudge` (se aplaza con cada empujón), `Cancel`,
+  `PersonUsingModel()` (un `IDisposable` por turno del asistente), `Snapshot`/`Get`/`CompletionAsync` y el evento `Changed` (los cambios de
+  estado al momento, el progreso ≤ 4/s; llega en los hilos del motor). `TickAsync` (cada 30 s, o cuando lo pida un host o un test): los
+  periódicos de cada repositorio, con sus ajustes y estados releídos cada 2 min, el testigo renovado en cada tic, los que tocan a la cola, los
+  empujones y el latido (el progreso en su estado cada minuto). Cada trabajo corre en su tarea (`ConfigureAwait(false)`), nunca en el hilo de
+  quien llama; una excepción es un `Failed` y la cola sigue. El reloj es un `TimeProvider` (`KntJobEngineOptions.Clock`).
+- **La tabla de trabajos** (J2, sin tabla nueva): `SystemValues`, ámbito `JOBS`, protegido entero en `KntSystemValueProtectedKeys`.
+  `SETTINGS` (`JobsSettingsDto`) con `IKntService.Jobs` (`KntJobsCommands.cs`: `GetSettingsAsync` y `GetStatesAsync` Guest, `SaveSettingsAsync`
+  Admin, validados y anotados en el historial con sus valores, `StructureChangeDescriber.JobsSettings`); `STATE:<tipo>` (`JobStateDto`: última
+  ejecución, próxima vez, testigo, progreso del latido) **solo lo escribe el motor** (`Service/Jobs/KntJobsState`, interno) con la escritura
+  condicional `IKntSystemValuesRepository.TryReplaceAsync` (comparar y sustituir, Dapper y EF con paridad: de dos a la vez gana uno), y nunca se
+  anota. Lo que pide una persona no se guarda.
+- Tests: `Tests/JobSchedulerTests`, `JobScheduleRulesTests`, `LeaseRulesTests`, `RepositoryParityTests/SystemValueReplaceParityTests`,
+  `ServiceTests/JobsServiceTests` y `ServiceTests/JobEngineTests` (trabajos falsos y un reloj manual, `Tests/Helpers/JobEngineTestKit`; dos
+  motores sobre la misma base de datos para el testigo).
 
 ### Client (Blazor) vs ClientWin (WinForms) — dos caminos de acceso a datos muy distintos
 

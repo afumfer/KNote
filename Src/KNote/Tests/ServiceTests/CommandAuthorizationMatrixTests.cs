@@ -74,6 +74,8 @@ public class CommandAuthorizationMatrixTests
             "KntHistoryGetNoteComparisonAsyncCommand",
             // The retention of the history (H25): reading it.
             "KntHistoryGetRetentionAsyncCommand",
+            // The background jobs: their settings and how each one is (the panel «Background jobs» is for everyone).
+            "KntJobsGetSettingsAsyncCommand", "KntJobsGetStatesAsyncCommand",
             // «Repository changes» (H28): the notes for any user; the structure, checked inside (H29).
             "KntHistoryGetRepositoryChangesAsyncCommand", "KntHistoryGetRepositoryChangesUsersAsyncCommand",
             "KntTraceNoteTypeGetAllAsyncCommand", "KntTraceNoteTypeGetAsyncCommand",
@@ -162,6 +164,9 @@ public class CommandAuthorizationMatrixTests
         // The history (H25, H27): its retention and removing a deleted note for good.
         Add(nameof(EnumRoles.Admin),
             "KntHistorySaveRetentionAsyncCommand", "KntHistoryRemoveDeletedNoteAsyncCommand");
+
+        // The settings of the background jobs of the repository (J11).
+        Add(nameof(EnumRoles.Admin), "KntJobsSaveSettingsAsyncCommand");
 
         return matrix;
     }

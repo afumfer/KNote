@@ -2,6 +2,7 @@ using System;
 using System.Collections.Generic;
 using System.Linq;
 using KNote.Model.Dto;
+using KNote.Model.Jobs;
 
 namespace KNote.Model.Core;
 
@@ -218,6 +219,48 @@ public static class StructureChangeDescriber
         AddText(fields, HistoryStructureFields.MaxCopiesPerNote, before.MaxCopiesPerNote.ToString(), after.MaxCopiesPerNote.ToString());
         AddText(fields, HistoryStructureFields.DeletedNotesDays, before.DeletedNotesDays.ToString(), after.DeletedNotesDays.ToString());
         return Changed(fields);
+    }
+
+    /// <summary>
+    /// The settings of the background jobs of the repository (JOBS/SETTINGS), with their values (they are not private): for each job,
+    /// whether it is on, its schedule, its limit and its options. A job not saved before had its defaults (defaults(kind)).
+    /// </summary>
+    public static StructureChangeDetailsDto JobsSettings(JobsSettingsDto before, JobsSettingsDto after,
+        Func<string, JobSettingsDto> defaults = null)
+    {
+        before ??= new JobsSettingsDto();
+        after ??= new JobsSettingsDto();
+        var fields = new List<HistoryFieldChangeDto>();
+        var kinds = (before.Jobs ?? new()).Concat(after.Jobs ?? new()).Select(j => j.Kind)
+            .Distinct(StringComparer.OrdinalIgnoreCase).OrderBy(k => k, StringComparer.OrdinalIgnoreCase);
+        foreach (var kind in kinds)
+        {
+            var old = before.For(kind, defaults?.Invoke(kind));
+            var now = after.For(kind, defaults?.Invoke(kind));
+            AddText(fields, $"{kind} · Enabled", old.Enabled ? Yes : No, now.Enabled ? Yes : No);
+            AddText(fields, $"{kind} · Schedule", JobScheduleText(old.Schedule), JobScheduleText(now.Schedule));
+            AddText(fields, $"{kind} · Limit", old.MaxItems?.ToString(), now.MaxItems?.ToString());
+            foreach (var option in (old.Options ?? new()).Keys.Concat((now.Options ?? new()).Keys).Distinct().OrderBy(o => o))
+                AddText(fields, $"{kind} · {option}", old.Options?.GetValueOrDefault(option), now.Options?.GetValueOrDefault(option));
+        }
+        return Changed(fields);
+    }
+
+    private static string JobScheduleText(JobScheduleDto schedule)
+    {
+        if (schedule == null)
+            return null;
+        static string Time(TimeSpan time) => $"{(int)time.TotalHours:00}:{time.Minutes:00}";
+        var parts = new List<string>();
+        if (schedule.At is TimeSpan at)
+            parts.Add($"at {Time(at)}");
+        else if (schedule.EveryMinutes is int minutes)
+            parts.Add($"every {minutes} min");
+        if (schedule.HasWindow)
+            parts.Add($"{Time(schedule.WindowFrom!.Value)}–{Time(schedule.WindowTo!.Value)}");
+        if (schedule.Days?.Count > 0)
+            parts.Add(string.Join(" ", schedule.Days.OrderBy(d => ((int)d + 6) % 7).Select(d => d.ToString()[..3])));
+        return parts.Count > 0 ? string.Join(", ", parts) : null;
     }
 
     /// <summary>The noise policy: the note types and folders that entered it or left it, by their names.</summary>

@@ -152,6 +152,38 @@ public class KntSystemValuesRepository : KntRepositoryDapperBase, IKntSystemValu
         }
     }
 
+    public async Task<Result<bool>> TryReplaceAsync(string scope, string key, string expected, string value)
+    {
+        try
+        {
+            var result = new Result<bool>();
+
+            var db = GetOpenConnection();
+
+            var sql = expected == null
+                ? @"INSERT INTO SystemValues (SystemValueId, Scope, [Key], [Value]) VALUES (@SystemValueId, @Scope, @Key, @Value)"
+                : @"UPDATE SystemValues SET [Value] = @Value WHERE Scope = @Scope AND [Key] = @Key AND [Value] = @Expected";
+            try
+            {
+                var r = await db.ExecuteAsync(sql, new { SystemValueId = Guid.NewGuid(), Scope = scope, Key = key, Value = value, Expected = expected });
+                result.Entity = r == 1;
+            }
+            catch (Exception ex) when (expected == null && ex.IsUniqueConstraintViolation())
+            {
+                // Another one created it first.
+                result.Entity = false;
+            }
+
+            await CloseIsTempConnection(db);
+
+            return result;
+        }
+        catch (Exception ex)
+        {
+            throw new KntRepositoryException($"KNote repository error. ({MethodBase.GetCurrentMethod().DeclaringType})", ex);
+        }
+    }
+
     public async Task<Result> DeleteAsync(Guid id)
     {
         try

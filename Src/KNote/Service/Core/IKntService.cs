@@ -80,6 +80,7 @@ public interface IKntService : IDisposable
     IKntResourceContentService ResourceContent { get; }
     IKntSummaryService Summaries { get; }
     IKntHistoryService History { get; }
+    IKntJobsService Jobs { get; }
     IKntMessageBroker MessageBroker { get; }
 
     string GetSystemVariable(string scope, string variable);

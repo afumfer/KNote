@@ -27,6 +27,7 @@ internal class FakeKntService : IKntService
     public FakeKntAtlasContextService AtlasContextFake { get; } = new();
     public FakeKntSystemValuesService SystemValuesFake { get; } = new();
     public FakeKntHistoryService HistoryFake { get; } = new();
+    public FakeKntJobsService JobsFake { get; } = new();
 
     public ILogger Logger { get; set; }
     public Guid IdServiceRef { get; } = Guid.NewGuid();
@@ -61,6 +62,7 @@ internal class FakeKntService : IKntService
     public IKntResourceContentService ResourceContent => ResourceContentFake;
     public IKntSummaryService Summaries => SummariesFake;
     public IKntHistoryService History => HistoryFake;
+    public IKntJobsService Jobs => JobsFake;
     public IKntMessageBroker MessageBroker => throw new NotSupportedException();
 
     public Task<bool> TestDbConnection() => throw new NotSupportedException();

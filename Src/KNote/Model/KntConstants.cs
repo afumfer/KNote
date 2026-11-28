@@ -117,6 +117,13 @@ public static class KntConst
     public static string HistoryRetentionKey { get; private set; } = "HISTORY_RETENTION";
     public static string HistoryStartKey { get; private set; } = "HISTORY_START";
 
+    // The table of the background jobs of a repository (KNote's job engine, J2), a protected scope as AI: the settings of the
+    // periodic jobs (JobsSettingsDto, JSON; IKntService.Jobs, saved by an Admin) and the state of each one (JobStateDto, JSON, in
+    // STATE:<kind>; only the engine writes it, with a conditional update, and it is never noted in the history).
+    public static string JobsScope { get; private set; } = "JOBS";
+    public static string JobsSettingsKey { get; private set; } = "SETTINGS";
+    public static string JobsStateKeyPrefix { get; private set; } = "STATE:";
+
     // SystemValues rows (scope AI) with the AI models the repository declares (KNote Atlas, RepositoryAiModelsDto): every
     // installation working with it must use the same embedding model. Where each model runs is installation settings.
     // Only SystemValues.SaveRepositoryAiModelsAsync changes them.

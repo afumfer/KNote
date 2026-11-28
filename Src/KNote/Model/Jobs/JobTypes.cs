@@ -1,0 +1,67 @@
+using System;
+
+namespace KNote.Model.Jobs;
+
+// KNote's background jobs (the job engine, Service/Jobs/KntJobEngine): everything KNote does on its own goes through one engine,
+// common to the Server and the desktop app. These are its words; the rules are in Model/Core (JobScheduler, JobScheduleRules,
+// LeaseRules, JobTexts).
+
+/// <summary>Whose a job is: one for each repository, or one for the installation (the alarms of the desktop app).</summary>
+public enum EnumJobScope
+{
+    Repository,
+    Installation
+}
+
+/// <summary>
+/// The two tables of work of an installation (J4): the AI one, for the long work with a model (the index, the photos, the summaries),
+/// and the light one (the alarms, the purge of the history). Each one runs one job at a time (configurable) and both run at once.
+/// </summary>
+public enum EnumJobLane
+{
+    Ai,
+    Light
+}
+
+/// <summary>
+/// How urgent a job is (J5), the most urgent first: a person asked for it and waits; keeping things up to date; what can wait. In a
+/// lane, a Maintenance or Idle job yields its place (after its unit of work) to a more urgent one; an Interactive one never yields.
+/// </summary>
+public enum EnumJobPriority
+{
+    Interactive = 0,
+    Maintenance = 1,
+    Idle = 2
+}
+
+/// <summary>Where a job is: Scheduled (not due yet), Ready (queued), Running, Waiting (it cannot run now, always with its reason), and how it ended.</summary>
+public enum EnumJobState
+{
+    Scheduled,
+    Ready,
+    Running,
+    Waiting,
+    Completed,
+    Failed,
+    Canceled
+}
+
+/// <summary>How a run ended: nothing to do, done, more work left (it yielded or reached its limit: back to the queue), failed or canceled.</summary>
+public enum EnumJobRunResult
+{
+    NothingToDo,
+    Done,
+    MoreWork,
+    Failed,
+    Canceled
+}
+
+/// <summary>The kinds of host of the engine: where a job runs (KntJobTraits.RunsOn) and who holds a lease (JobLeaseDto.Host).</summary>
+[Flags]
+public enum EnumJobHosts
+{
+    None = 0,
+    Server = 1,
+    Desktop = 2,
+    Both = Server | Desktop
+}

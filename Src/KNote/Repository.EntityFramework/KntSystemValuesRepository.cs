@@ -1,6 +1,7 @@
 ﻿using KNote.Model;
 using KNote.Model.Dto;
 using KNote.Repository.EntityFramework.Entities;
+using Microsoft.EntityFrameworkCore;
 using System;
 using System.Collections.Generic;
 using System.Linq;
@@ -154,6 +155,44 @@ public class KntSystemValuesRepository : KntRepositoryEFBase, IKntSystemValuesRe
 
             result.Entity = resGenRep.Entity?.GetSimpleDto<SystemValueDto>();
             result.AddListErrorMessage(resGenRep.ListErrorMessage);
+
+            await CloseIsTempConnection(ctx);
+        }
+        catch (Exception ex)
+        {
+            throw new KntRepositoryException($"KNote repository error. ({MethodBase.GetCurrentMethod().DeclaringType})", ex);
+        }
+
+        return result;
+    }
+
+    public async Task<Result<bool>> TryReplaceAsync(string scope, string key, string expected, string value)
+    {
+        var result = new Result<bool>();
+
+        try
+        {
+            var ctx = GetOpenConnection();
+
+            if (expected == null)
+            {
+                var entity = new SystemValue { SystemValueId = Guid.NewGuid(), Scope = scope, Key = key, Value = value };
+                try
+                {
+                    ctx.SystemValues.Add(entity);
+                    result.Entity = await ctx.SaveChangesAsync() == 1;
+                }
+                catch (Exception ex) when (ex.IsUniqueConstraintViolation())
+                {
+                    // Another one created it first.
+                    ctx.Entry(entity).State = EntityState.Detached;
+                    result.Entity = false;
+                }
+            }
+            else
+                result.Entity = await ctx.SystemValues
+                    .Where(sv => sv.Scope == scope && sv.Key == key && sv.Value == expected)
+                    .ExecuteUpdateAsync(s => s.SetProperty(sv => sv.Value, value)) == 1;
 
             await CloseIsTempConnection(ctx);
         }
