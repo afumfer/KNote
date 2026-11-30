@@ -67,11 +67,9 @@ public class LongDocumentSummaryCtrl : CtrlViewBase<IViewLongDocumentSummary>
 
     public bool IsRunning => Store.DocumentProcessing.IsRunning && Progress != null;
 
-    // Another run of KNote Atlas (the index, the resources, or the summary of another document): this one waits.
-    public bool OtherRunning => Store.AtlasJobRunning && !IsRunning;
-
-    // The index is being updated (also with the note of the summary or the translation just done).
-    public bool IndexRunning => Store.SemanticIndex.IsRunning;
+    // Another summary or translation going on (of another document, or a period summary): one at a time in the app. The index and the
+    // resources don't stop it: it waits in the queue of the app's engine (T.2b).
+    public bool OtherRunning => Store.DocumentProcessing.IsRunning && !IsRunning;
 
     // «Transcribe them first» (the window that has the transcription of the document opens it).
     public event EventHandler TranscribeRequested;

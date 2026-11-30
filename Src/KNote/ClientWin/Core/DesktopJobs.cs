@@ -1,3 +1,4 @@
+using KNote.Model;
 using KNote.Model.Jobs;
 using KNote.Service.Core;
 using KNote.Service.Jobs;
@@ -23,6 +24,8 @@ public sealed class DesktopJobs
         Host = new DesktopJobHost(store);
         Engine = new KntJobEngine(Host, new KntJobEngineOptions { Logger = store.Logger });
         Engine.Register(new HistoryPurgeJob());
+        // The quick update of the semantic index that a search asks for (J6, T5): the search does not wait for it.
+        Engine.Register(new IndexRefreshJob());
         // The runs of KNote Atlas: the Ai lane, asked for by a person.
         foreach (var kind in new[] { JobKinds.SemanticIndex, JobKinds.Resources, JobKinds.DocumentProcess })
             Engine.Register(new KntDelegateJob(kind,
@@ -40,6 +43,12 @@ public sealed class DesktopJobs
     public KntJobEngine Engine { get; }
 
     public DesktopJobHost Host { get; }
+
+    /// <summary>
+    /// A job runs in the Ai lane: a run of KNote Atlas started now waits in the queue (since T.2b the windows don't refuse it: the engine
+    /// queues it, one job at a time in the lane), and its window says it is queued until it starts.
+    /// </summary>
+    public bool AiLaneBusy => Engine.Snapshot().Any(j => j.Lane == EnumJobLane.Ai && j.State == EnumJobState.Running);
 
     /// <summary>Starts the tick of the engine (after linking the repositories, on the UI thread: its events come back to it).</summary>
     public void Start()
@@ -75,19 +84,27 @@ public sealed class DesktopJobs
     }
 
     /// <summary>
-    /// A run of a window of its own (the three of KNote Atlas) as a job: run gets the run's own cancellation, which the engine also
-    /// cancels (the job canceled, the app closing); notRun, on the UI thread, if the job ended without running it (canceled while queued).
+    /// A run of a window of its own (the three of KNote Atlas) as a job: its own cancellation, which the engine also cancels (the job
+    /// canceled, the app closing); run gets how to tell the engine its progress (T.2b: the column Progress and the state of the panel,
+    /// AtlasJobProgress); notRun, on the UI thread, if the job ended without running it (canceled while queued). automatic: KNote asks for it
+    /// itself, after another run (the index after a summary or the resources): the panel shows it as KNote's.
     /// </summary>
-    public Task RunOwnAsync(string kind, IKntService service, CancellationTokenSource own, Func<Task> run, Action notRun)
+    public Task RunOwnAsync(string kind, IKntService service, CancellationTokenSource own, Func<Action<AtlasJobProgress.Line>, Task> run,
+        Action notRun, bool automatic = false)
     {
         var ui = SynchronizationContext.Current;
         var ran = false;
-        var completion = RunAsync(kind, service, async token =>
+        Func<KntJobContext, Task> work = async context =>
         {
             ran = true;
-            using (token.Register(() => TryCancel(own)))
-                await run().ConfigureAwait(false);
-        });
+            using (context.Cancel.Register(() => TryCancel(own)))
+                await run(line => context.Report(line.Done, line.Total, line.Text)).ConfigureAwait(false);
+        };
+        var repositoryId = service?.RepositoryRef?.RepositoryId ?? Guid.Empty;
+        var jobId = automatic
+            ? Engine.EnqueueAutomatic(repositoryId, kind, request: work, userName: _store.AppUserName)
+            : Engine.Enqueue(repositoryId, kind, request: work, userName: _store.AppUserName);
+        var completion = Engine.CompletionAsync(jobId);
         return completion.ContinueWith(_ =>
         {
             if (ran)
@@ -110,9 +127,13 @@ public sealed class DesktopJobs
         }
     }
 
+    // What a job of these kinds runs: a function of its token (RunAsync) or of its context (RunOwnAsync, which reports its progress).
     private static async Task<KntJobOutcome> RunRequestAsync(KntJobContext context)
     {
-        await ((Func<CancellationToken, Task>)context.Request)(context.Cancel).ConfigureAwait(false);
+        if (context.Request is Func<KntJobContext, Task> withContext)
+            await withContext(context).ConfigureAwait(false);
+        else
+            await ((Func<CancellationToken, Task>)context.Request)(context.Cancel).ConfigureAwait(false);
         return KntJobOutcome.Done();
     }
 
@@ -162,4 +183,27 @@ public sealed class DesktopJobHost : IKntJobHost
     }
 
     public string CannotRun(Guid? repositoryId, IKntJob job) => null;
+}
+
+/// <summary>
+/// Who brings the semantic index up to date for the searches of the app (J6, T5, T14): the IndexRefreshJob of the repository of the
+/// service in the app's engine, asked for by the user of the app (one at most for each repository, queued or running).
+/// </summary>
+public sealed class DesktopIndexRefresher : IKntIndexRefresher
+{
+    private readonly Store _store;
+
+    public DesktopIndexRefresher(Store store)
+    {
+        _store = store;
+    }
+
+    public bool Request(IKntService service)
+    {
+        var repositoryId = service?.RepositoryRef?.RepositoryId ?? Guid.Empty;
+        if (repositoryId == Guid.Empty || _store.GetServiceRefByRepositoryId(repositoryId) == null)
+            return false;
+        _store.Jobs.Engine.Enqueue(repositoryId, JobKinds.IndexRefresh, userName: _store.AppUserName);
+        return true;
+    }
 }

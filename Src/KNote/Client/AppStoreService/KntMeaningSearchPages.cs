@@ -30,6 +30,9 @@ public sealed class KntMeaningSearchPages : IDisposable
 
     public int NotesWithoutFiles { get; private set; }
 
+    /// <summary>J6, T5: the search asked for the update of its pending notes in the background.</summary>
+    public bool IndexBeingUpdated { get; private set; }
+
     /// <summary>The search is done (PendingNotes is known), to show the notice.</summary>
     public event Action? Found;
 
@@ -72,6 +75,7 @@ public sealed class KntMeaningSearchPages : IDisposable
             PendingNotes = result.Entity.PendingNotes;
             NotesForFullRun = result.Entity.NotesForFullRun;
             NotesWithoutFiles = result.Entity.NotesWithoutFiles;
+            IndexBeingUpdated = result.Entity.IndexBeingUpdated;
             Found?.Invoke();
         }
         return result;

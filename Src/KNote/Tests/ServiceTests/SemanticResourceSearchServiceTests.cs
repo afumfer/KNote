@@ -70,10 +70,13 @@ public class SemanticResourceSearchServiceTests
         await AddResourceAsync(withoutFile.NoteId, "away.pdf", "away.pdf", TestDocuments.Pdf("Far away."), "application/pdf");
         foreach (var file in Directory.GetFiles(rootPath, "*away.pdf", SearchOption.AllDirectories))
             File.Delete(file);
+        // The quick update a search asks for (IndexRefreshJob): it doesn't read documents, so the note stays for the full indexing.
+        await fixture.RefreshAsync();
 
         var found = await SearchAsync("spectrum keyboard membrane", EnumResourceKind.All);
 
         Assert.AreEqual((2, 1, 1), (found.PendingNotes, found.NotesForFullRun, found.NotesWithoutFiles));
+        Assert.IsFalse(found.IndexBeingUpdated, "nothing a quick update can do: not asked for");
         Assert.IsTrue(SemanticIndexTexts.ShowsPendingNotice(found.PendingNotes, found.NotesWithoutFiles));
 
         await fixture.RunAsync();

@@ -11,11 +11,22 @@
    by themselves). For an Admin, «Update index» starts the full indexing in the server's queue (as «Update now» of KNote Atlas), its
    progress here, and Indexed when it ends if the list is still the one it was started from (ListKey): the page searches again. *@
 
-@if (SemanticIndexTexts.ShowsPendingNotice(Pending, WithoutFiles) || run != null)
+@if (updated)
+{
+    @* J6, T5: the update the search asked for ended with notes brought up to date: the same search again, when the user wants. *@
+    <RadzenAlert AlertStyle="AlertStyle.Info" Variant="Variant.Flat" Shade="Shade.Lighter" AllowClose="false" Size="AlertSize.Small" class="rz-m-0">
+        <RadzenStack Orientation="Orientation.Horizontal" AlignItems="AlignItems.Center" Gap="0.5rem" Wrap="FlexWrap.Wrap">
+            <span>@SemanticIndexTexts.IndexUpdated</span>
+            <RadzenButton Text="@SemanticIndexTexts.SearchAgain" Icon="search" Size="ButtonSize.ExtraSmall" ButtonStyle="ButtonStyle.Primary"
+                          Click="SearchAgainAsync" />
+        </RadzenStack>
+    </RadzenAlert>
+}
+else if (SemanticIndexTexts.ShowsPendingNotice(Pending, WithoutFiles) || run != null)
 {
     <RadzenAlert AlertStyle="AlertStyle.Info" Variant="Variant.Flat" Shade="Shade.Lighter" AllowClose="false" Size="AlertSize.Small" class="rz-m-0">
         <RadzenStack Orientation="Orientation.Horizontal" AlignItems="AlignItems.Center" Gap="0.5rem" Wrap="FlexWrap.Wrap">
-            <span>@SemanticIndexTexts.PendingInSearch(Pending, ForFullRun, WithoutFiles, canRun)</span>
+            <span>@SemanticIndexTexts.PendingInSearch(Pending, ForFullRun, WithoutFiles, canRun, waiting)</span>
             @if (run != null)
             {
                 <span><b>@RunText</b></span>
@@ -35,11 +46,18 @@
     [Parameter] public int Pending { get; set; }
     [Parameter] public int ForFullRun { get; set; }
     [Parameter] public int WithoutFiles { get; set; }
+    // J6, T5: the search asked for the update of its pending notes in the background (the hub says when it ends).
+    [Parameter] public bool BeingUpdated { get; set; }
     // The list shown (its key): the search is repeated only if it is still the same when the indexing ends.
     [Parameter] public string ListKey { get; set; } = "";
     [Parameter] public EventCallback Indexed { get; set; }
 
     private bool canRun;
+    // The update asked for by the search shown: still going on (waiting) or ended with notes brought up to date (updated).
+    private bool waiting;
+    private bool updated;
+    private string shownListKey = "";
+    private bool shownBeingUpdated;
     // The run started here, while it lasts.
     private SemanticIndexProgressDto? run;
     private string runListKey = "";
@@ -55,8 +73,38 @@
 
     protected override async Task OnInitializedAsync()
     {
+        store.JobsHub.JobReceived += OnJobReceived;
         var state = await AuthenticationState;
         canRun = KntAccess.HasRole(state.User, EnumRoles.Admin);
+    }
+
+    // Another search (or the same one again): what it says of its update.
+    protected override void OnParametersSet()
+    {
+        if (ListKey == shownListKey && BeingUpdated == shownBeingUpdated)
+            return;
+        shownListKey = ListKey;
+        shownBeingUpdated = BeingUpdated;
+        waiting = BeingUpdated;
+        updated = false;
+    }
+
+    // The update of the index of the session's repository ended (the hub only sends the jobs of that repository).
+    private void OnJobReceived(KNote.Model.Jobs.JobSnapshotDto job)
+    {
+        if (!waiting || job.Kind != KNote.Model.Jobs.JobKinds.IndexRefresh || job.Result == null)
+            return;
+        waiting = false;
+        updated = job.Result == KNote.Model.Jobs.EnumJobRunResult.Done;
+        InvokeAsync(StateHasChanged);
+    }
+
+    private async Task SearchAgainAsync()
+    {
+        updated = false;
+        // The search found again says what it asked for, also with the same list.
+        shownListKey = "\0";
+        await Indexed.InvokeAsync();
     }
 
     private Task OnUpdateIndex() => starting.RunAsync(UpdateIndexAsync);
@@ -104,6 +152,7 @@
 
     public void Dispose()
     {
+        store.JobsHub.JobReceived -= OnJobReceived;
         disposal.Cancel();
         disposal.Dispose();
     }

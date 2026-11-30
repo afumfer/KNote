@@ -98,6 +98,7 @@
         <SemanticPendingNotice Pending="@(ResourcesShown ? resourcesFound!.PendingNotes : meaningPages!.PendingNotes)"
                                ForFullRun="@(ResourcesShown ? resourcesFound!.NotesForFullRun : meaningPages!.NotesForFullRun)"
                                WithoutFiles="@(ResourcesShown ? resourcesFound!.NotesWithoutFiles : meaningPages!.NotesWithoutFiles)"
+                               BeingUpdated="@(ResourcesShown ? resourcesFound!.IndexBeingUpdated : meaningPages!.IndexBeingUpdated)"
                                ListKey="@ListKey()" Indexed="OnUpdateIndex" />
     }
 

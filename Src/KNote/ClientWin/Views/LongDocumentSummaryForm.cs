@@ -89,7 +89,7 @@ public partial class LongDocumentSummaryForm : KntForm, IViewLongDocumentSummary
         progressRun.Value = (int)Math.Round(SummaryTexts.Share(progress) * 100);
         labelProgress.Text = progress == null ? (_ctrl.OtherRunning ? SummaryTexts.OtherRunning : "")
             : running ? $"{SummaryTexts.Progress(progress)}{Environment.NewLine}{SummaryTexts.RunningOf(_ctrl.Kind)}"
-            : _ctrl.OtherRunning ? $"{SummaryTexts.Progress(progress)}{Environment.NewLine}{(_ctrl.IndexRunning ? SummaryTexts.IndexRunning : SummaryTexts.OtherRunning)}"
+            : _ctrl.OtherRunning ? $"{SummaryTexts.Progress(progress)}{Environment.NewLine}{SummaryTexts.OtherRunning}"
             : SummaryTexts.Progress(progress);
         labelProgress.ForeColor = progress?.Phase == EnumDocumentProcessPhase.Failed ? Color.Firebrick : SystemColors.ControlText;
 

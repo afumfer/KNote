@@ -41,8 +41,9 @@ public class RepositorySemanticIndexCtrl : CtrlViewEmbeddableBase<IViewSemanticI
     // Another repository's run: this one waits (one at a time in the app).
     public bool OtherRepositoryRunning => Store.SemanticIndex.IsRunning && !Store.SemanticIndex.IsOf(Service);
 
-    // One run of KNote Atlas at a time in the app (the index or the resources: one Ollama).
-    public bool CanRun => Status?.IndexKey != null && Status.EmbeddingModelAvailable && !Store.AtlasJobRunning;
+    // One run of the index at a time in the app; with another run of KNote Atlas going on (the resources, a summary), it waits in the
+    // queue of the app's engine (T.2b).
+    public bool CanRun => Status?.IndexKey != null && Status.EmbeddingModelAvailable && !Store.SemanticIndex.IsRunning;
 
     public bool CanUpdate => CanRun && !(Status.Status == EnumSemanticIndexStatus.Ready && Status.PendingNotes == 0);
 
@@ -65,7 +66,7 @@ public class RepositorySemanticIndexCtrl : CtrlViewEmbeddableBase<IViewSemanticI
             : OtherRepositoryRunning
                 ? $"The index of {Store.SemanticIndex.RepositoryName} is being created: one index at a time."
                 : Store.ResourceProcessing.IsRunning
-                    ? $"The resources of {Store.ResourceProcessing.RepositoryName} are being processed: one run of KNote Atlas at a time."
+                    ? $"The resources of {Store.ResourceProcessing.RepositoryName} are being processed: a run started now waits in the queue until they end."
                     : "";
 
     public string ProgressText => Progress is { } progress ? SemanticIndexTexts.Progress(progress) : "";

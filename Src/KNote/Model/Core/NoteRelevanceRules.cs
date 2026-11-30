@@ -139,6 +139,9 @@ public static class NoteRelevanceRules
             : $"{selection.In:N0} in, {selection.Doubtful:N0} doubtful, {selection.Out:N0} out.";
         if (selection.KNoteNotes > 0)
             text += $" {Count(selection.KNoteNotes, "note")} of KNote's own, always out, are not listed.";
+        // J6, T5: «Talks about…» asked for the update of the semantic index in the background.
+        if (selection.IndexBeingUpdated)
+            text += " " + SemanticIndexTexts.SelectionBeingUpdated;
         return text;
     }
 

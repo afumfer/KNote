@@ -66,6 +66,13 @@ public interface IKntService : IDisposable
     /// </summary>
     IKntDocumentReader DocumentReader { get; set; }
 
+    /// <summary>
+    /// Who brings the semantic index up to date in the background (KNote's background jobs, J6, T14), given by the host as
+    /// EmbeddingGenerators (ClientWin in Store.AddServiceRef, the Server in KntAddServices). The search, the similar notes and «Talks
+    /// about…» ask it for the update of the pending notes instead of doing it inside the request. Null: nobody (they only say which).
+    /// </summary>
+    IKntIndexRefresher IndexRefresher { get; set; }
+
     IKntUserService Users { get; }
     IKntKAttributeService KAttributes { get; }
     IKntSystemValuesService SystemValues { get; }

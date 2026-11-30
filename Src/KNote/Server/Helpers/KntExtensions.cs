@@ -39,6 +39,8 @@ public static class KntExtensions
             var service = repositories.CreateService(repositories.ForUser(httpContext?.User), null, httpContext?.Request);
             service.EmbeddingGenerators = provider.GetService<IKntEmbeddingGenerators>();
             service.DocumentReader = provider.GetService<IKntDocumentReader>();
+            // The search asks the engine for the update of the semantic index (J6, T14).
+            service.IndexRefresher = provider.GetService<IKntIndexRefresher>();
             return service;
         });
 

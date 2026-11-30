@@ -681,13 +681,27 @@ public class NoteEditorCtrl : CtrlNoteEditorEmbeddableBase<IViewNoteEditorEmbedd
     }
 
     /// <summary>
+    /// Whether the similar notes can be shown (an existing note, in a repository that can search by meaning): the Trace notes tab shows
+    /// their section, with its progress bar, before looking for them. availabilityChecked of GetSimilarNotesAsync: already asked.
+    /// </summary>
+    public async Task<bool> CanShowSimilarNotesAsync() =>
+        Service != null && !IsUnsavedNote && await Store.CanSearchByMeaningAsync(Service);
+
+    /// <summary>
+    /// No note, or one not saved yet. As the rest of the editor, by NoteId == Guid.Empty: a new note (NewExtendedAsync) doesn't come with
+    /// IsNew() set, and asking for its similar notes or its history gave «The note is required».
+    /// </summary>
+    private bool IsUnsavedNote => Model == null || Model.NoteId == Guid.Empty || Model.IsNew();
+
+    /// <summary>
     /// KNote Atlas: the notes most similar to this one (IKntSemanticSearchService.GetSimilarNotesAsync), for the Trace
     /// notes tab. The relations added in this editor and not saved yet leave their notes out too. Null when there is
     /// nothing to show: a new note, or a repository that can't search by meaning.
     /// </summary>
-    public async Task<Result<SemanticSearchResultDto>> GetSimilarNotesAsync()
+    public async Task<Result<SemanticSearchResultDto>> GetSimilarNotesAsync(bool availabilityChecked = false)
     {
-        if (Service == null || Model == null || Model.IsNew() || !await Store.CanSearchByMeaningAsync(Service))
+        // Also with the availability checked: the note may have changed meanwhile (another one loaded, a new one).
+        if (Service == null || IsUnsavedNote || (!availabilityChecked && !await CanShowSimilarNotesAsync()))
             return null;
 
         var result = await Service.SemanticSearch.GetSimilarNotesAsync(Model.NoteId);
@@ -708,7 +722,7 @@ public class NoteEditorCtrl : CtrlNoteEditorEmbeddableBase<IViewNoteEditorEmbedd
     /// </summary>
     public async Task<Result<NoteHistoryPageDto>> GetHistoryAsync(int skip = 0)
     {
-        if (Service == null || Model == null || Model.IsNew())
+        if (Service == null || IsUnsavedNote)
             return null;
         return await Service.History.GetNoteHistoryAsync(Model.NoteId, skip);
     }
@@ -753,7 +767,7 @@ public class NoteEditorCtrl : CtrlNoteEditorEmbeddableBase<IViewNoteEditorEmbedd
     /// </summary>
     public async Task<bool> RestoreVersionAsync(KLogDto row)
     {
-        if (row == null || Service == null || Model == null || Model.IsNew())
+        if (row == null || Service == null || IsUnsavedNote)
             return false;
         if (!CanRestoreVersions)
         {

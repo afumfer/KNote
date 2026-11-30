@@ -171,6 +171,14 @@ public sealed class KntJobEngine : IAsyncDisposable
         EnumJobPriority priority = EnumJobPriority.Interactive) =>
         EnqueueCore(repositoryId, kind, request, owner, userName, priority, automatic: false);
 
+    /// <summary>
+    /// A job that KNote asks for itself as a consequence of another one (T.2b: the update of the index after a summary or the resources), with
+    /// what it runs (request) and, if it needs one, the user whose work caused it (userName, for its service). The panel shows it as asked
+    /// for by KNote, with the urgency of its kind; only an Admin cancels it. As Enqueue, one at most for each repository, kind and owner.
+    /// </summary>
+    public Guid EnqueueAutomatic(Guid? repositoryId, string kind, object request = null, string owner = null, string userName = null) =>
+        EnqueueCore(repositoryId, kind, request, owner, userName, null, automatic: true);
+
     /// <summary>«Run now» of a periodic job: asked for by a person, without waiting for its schedule.</summary>
     public Guid RunNow(Guid? repositoryId, string kind, string userName = null) => Enqueue(repositoryId, kind, userName: userName);
 
@@ -712,7 +720,8 @@ public sealed class KntJobEngine : IAsyncDisposable
         try
         {
             settings = SettingsOf(entry);
-            service = entry.RepositoryId is Guid repositoryId ? _host.CreateService(repositoryId, entry.Automatic ? null : entry.UserName) : null;
+            // The user who asked for it, or whose work caused it (EnqueueAutomatic); the scheduled ones have none.
+            service = entry.RepositoryId is Guid repositoryId ? _host.CreateService(repositoryId, entry.UserName) : null;
             var context = new KntJobContext(entry.JobId, entry.RepositoryId, entry.Owner, entry.Automatic, service, settings, entry.Request, _host,
                 entry.Cancel.Token, entry.Yield.Token, (done, total, text) => Report(entry, done, total, text));
             outcome = await entry.Job.RunAsync(context).ConfigureAwait(false) ?? KntJobOutcome.NothingToDo();

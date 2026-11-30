@@ -138,6 +138,7 @@ public class KNoteManagementCtrl : CtrlViewBase<IViewKNoteManagement>
         Store.Events.Subscribe<SemanticIndexProgressChanged>(SemanticIndex_ProgressChanged);
         Store.Events.Subscribe<ResourceProcessingProgressChanged>(ResourceProcessing_ProgressChanged);
         Store.Events.Subscribe<DocumentProcessingProgressChanged>(DocumentProcessing_ProgressChanged);
+        Store.Events.Subscribe<JobChanged>(Jobs_Changed);
     }
 
     private async void Store_ChangedActiveFolderWithServiceRef(object sender, ControllerEventArgs<FolderWithServiceRef> e)
@@ -241,7 +242,9 @@ public class KNoteManagementCtrl : CtrlViewBase<IViewKNoteManagement>
 
         using var cancellation = new CancellationTokenSource();
         var what = isFilter ? "Filtering the notes" : "Searching the notes";
-        var text = $"{what}: {description}" + (byMeaning && bringIndexUpToDate ? Environment.NewLine + "The semantic index is brought up to date first." : "");
+        // By meaning, the search does not bring the index up to date (J6, T.2b: a background job does it). What makes the first one slower
+        // is reading the vectors of the index and, with Ollama, loading the model.
+        var text = $"{what}: {description}" + (byMeaning ? Environment.NewLine + SemanticIndexTexts.FirstSearchSlower : "");
         using (KntTimings.Measure($"Notes list · {(isFilter ? "filter" : "search")}{(byMeaning ? " by meaning" : "")}{(byMeaning && !bringIndexUpToDate ? ", shown again" : "")}"))
         using (View.ShowWorkInProgress(isFilter ? "Filter" : "Search", text, cancellation))
         {
@@ -330,6 +333,9 @@ public class KNoteManagementCtrl : CtrlViewBase<IViewKNoteManagement>
         Store.Events.Unsubscribe<SemanticIndexProgressChanged>(SemanticIndex_ProgressChanged);
         Store.Events.Unsubscribe<ResourceProcessingProgressChanged>(ResourceProcessing_ProgressChanged);
         Store.Events.Unsubscribe<DocumentProcessingProgressChanged>(DocumentProcessing_ProgressChanged);
+        Store.Events.Unsubscribe<JobChanged>(Jobs_Changed);
+        _jobsIndicatorTimer?.Dispose();
+        _jobsIndicatorTimer = null;
 
         // The app closes: the runs of KNote Atlas stop (what is done is kept).
         Store.SemanticIndex.Cancel();
@@ -1024,6 +1030,44 @@ public class KNoteManagementCtrl : CtrlViewBase<IViewKNoteManagement>
         kNoteAIAssistantCtrl.ShowAIAssistantView(autoCloseCtrlOnViewExit: true, persistSession: true);
     }
 
+    // KNote's background jobs (T.2b): the panel «Background jobs», one window, shown again if it is open (Tools menu and the indicator).
+    private BackgroundJobsCtrl _backgroundJobsCtrl;
+
+    public void ShowBackgroundJobs()
+    {
+        if (_backgroundJobsCtrl is { IsShown: true })
+        {
+            _backgroundJobsCtrl.View.ActivateView();
+            return;
+        }
+        _backgroundJobsCtrl = new BackgroundJobsCtrl(Store);
+        _backgroundJobsCtrl.Run();
+    }
+
+    // The indicator of the status bar (T15): the jobs running for JobPanelRules.IndicatorDelay, looked at again at each change of a job
+    // and when the first one not counted yet reaches it (the check of the alarms, of a few milliseconds, never shows).
+    private System.Windows.Forms.Timer _jobsIndicatorTimer;
+
+    private void Jobs_Changed(JobChanged message) => RefreshJobsIndicator();
+
+    private void RefreshJobsIndicator()
+    {
+        var jobs = Store.Jobs.Engine.Snapshot();
+        var now = DateTime.UtcNow;
+        View.ShowJobsIndicator(JobTexts.Indicator(JobPanelRules.Running(jobs, now)));
+
+        _jobsIndicatorTimer?.Stop();
+        if (JobPanelRules.NextCheck(jobs, now) is not DateTime next)
+            return;
+        if (_jobsIndicatorTimer == null)
+        {
+            _jobsIndicatorTimer = new System.Windows.Forms.Timer();
+            _jobsIndicatorTimer.Tick += (s, e) => { _jobsIndicatorTimer.Stop(); RefreshJobsIndicator(); };
+        }
+        _jobsIndicatorTimer.Interval = Math.Max(50, (int)Math.Ceiling((next - now).TotalMilliseconds));
+        _jobsIndicatorTimer.Start();
+    }
+
     // KNote Atlas: the context of the AI, starting in the active repository.
     public async Task ShowAtlasContextAsync()
     {
@@ -1181,12 +1225,15 @@ public class KNoteManagementCtrl : CtrlViewBase<IViewKNoteManagement>
 
     public async Task AddNote()
     {
-        if(SelectedFolderInfo == null)
+        // In the Search/Filter tab, SelectedServiceRef is the repository of the search or the filter: null until one is applied. The
+        // note goes to the selected folder, so then its repository.
+        var serviceRef = SelectedServiceRef ?? SelectedFolderWithServiceRef?.ServiceRef;
+        if (SelectedFolderInfo == null || serviceRef == null)
         {
             View.ShowInfo("There is no selected folder to create new note.");
             return;
         }
-        await AddNote(SelectedServiceRef.Service);
+        await AddNote(serviceRef.Service);
     }
 
     public async Task AddNote(IKntService service)
@@ -1232,16 +1279,26 @@ public class KNoteManagementCtrl : CtrlViewBase<IViewKNoteManagement>
         await noteEditorCtrl.DeleteModel(SelectedServiceRef.Service, SelectedNoteInfo.NoteId);            
     }
 
+    // The repository of the folder actions: the selected folder's, also in the Search/Filter tab (SelectedServiceRef is there the one of
+    // the search or the filter: null until one is applied, or another repository).
+    private ServiceRef SelectedFolderServiceRef => SelectedFolderWithServiceRef?.ServiceRef ?? SelectedServiceRef;
+
     public void NewFolder()
     {
+        var serviceRef = SelectedFolderServiceRef;
+        if (serviceRef == null)
+        {
+            View.ShowInfo("There is no repository selected to create a folder in.");
+            return;
+        }
         var folderEditorCtrl = new FolderEditorCtrl(Store);
-        folderEditorCtrl.NewModel(SelectedServiceRef.Service);
+        folderEditorCtrl.NewModel(serviceRef.Service);
         folderEditorCtrl.Model.ParentId = SelectedFolderInfo?.FolderId;
         folderEditorCtrl.Model.ParentFolderDto = SelectedFolderInfo?.GetSimpleDto<FolderDto>();
         var res = folderEditorCtrl.RunModal();
         if (res.Entity == EControllerResult.Executed)
-        {                
-            var fs = new FolderWithServiceRef { ServiceRef = SelectedServiceRef, FolderInfo = folderEditorCtrl.Model.GetSimpleDto<FolderInfoDto>() };
+        {
+            var fs = new FolderWithServiceRef { ServiceRef = serviceRef, FolderInfo = folderEditorCtrl.Model.GetSimpleDto<FolderInfoDto>() };
             FoldersSelectorCtrl.AddItem(fs);
         }            
     }
@@ -1255,7 +1312,7 @@ public class KNoteManagementCtrl : CtrlViewBase<IViewKNoteManagement>
         }
 
         var folderEditorCtrl = new FolderEditorCtrl(Store);
-        await folderEditorCtrl.LoadModelById(SelectedServiceRef.Service, SelectedFolderInfo.FolderId, false);
+        await folderEditorCtrl.LoadModelById(SelectedFolderServiceRef.Service, SelectedFolderInfo.FolderId, false);
         FoldersSelectorCtrl.OldParent = folderEditorCtrl.Model.ParentId;
         var res = folderEditorCtrl.RunModal();
         if (res.Entity == EControllerResult.Executed)
@@ -1274,7 +1331,7 @@ public class KNoteManagementCtrl : CtrlViewBase<IViewKNoteManagement>
         }
 
         var folderEditorCtrl = new FolderEditorCtrl(Store);
-        var res = await folderEditorCtrl.DeleteModel(SelectedServiceRef.Service, SelectedFolderInfo.FolderId);
+        var res = await folderEditorCtrl.DeleteModel(SelectedFolderServiceRef.Service, SelectedFolderInfo.FolderId);
         if (res)
         {                
             FoldersSelectorCtrl.DeleteItem(SelectedFolderWithServiceRef);
@@ -2076,8 +2133,13 @@ public class KNoteManagementCtrl : CtrlViewBase<IViewKNoteManagement>
 
         if (NotesSelectorCtrl.ListEntities.Count == 0)
         {
-            await NoteEditorCtrl.LoadModelById(SelectedServiceRef.Service, noteInfo.NoteId);
-            _selectedNoteInfo = noteInfo;
+            // The repository of the list (SelectedServiceRef is null in the Search/Filter tab until a search or a filter is applied).
+            var service = NotesSelectorCtrl.Service ?? SelectedFolderServiceRef?.Service;
+            if (service != null)
+            {
+                await NoteEditorCtrl.LoadModelById(service, noteInfo.NoteId);
+                _selectedNoteInfo = noteInfo;
+            }
         }
         NotesSelectorCtrl.AddItem(noteInfo);
     }
@@ -2104,8 +2166,9 @@ public class KNoteManagementCtrl : CtrlViewBase<IViewKNoteManagement>
 
     private async Task OnNoteEditorSaved(NoteMinimalDto noteInfo)
     {
-        if (NoteEditorCtrl.Model.NoteId == noteInfo.NoteId)
-            await NoteEditorCtrl.LoadModelById(SelectedServiceRef.Service, noteInfo.NoteId);
+        // The embedded editor shows this note: it reads it again with its own service (the repository of the note shown).
+        if (NoteEditorCtrl.Model.NoteId == noteInfo.NoteId && NoteEditorCtrl.Service != null)
+            await NoteEditorCtrl.LoadModelById(NoteEditorCtrl.Service, noteInfo.NoteId);
 
         NotesSelectorCtrl.RefreshItem(noteInfo);
 

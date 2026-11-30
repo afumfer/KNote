@@ -32,5 +32,60 @@ public static class JobTexts
 
     public static string Lane(EnumJobLane lane) => lane == EnumJobLane.Ai ? "AI" : "Light";
 
+    #region The panel «Background jobs» (T.2b: Now)
+
+    public const string PanelTitle = "Background jobs";
+
+    public const string PanelMenu = "Background jobs ...";
+
+    public const string NowTab = "Now";
+
+    public const string NothingNow = "Nothing runs or waits now.";
+
+    public const string CancelJob = "Cancel";
+
+    public const string ScheduledBy = "KNote";
+
+    /// <summary>The indicator of the status bar (ClientWin) and of the header (the Web): nothing without jobs.</summary>
+    public static string Indicator(int running) => running <= 0 ? "" : running == 1 ? "1 job running" : $"{running} jobs running";
+
+    public const string IndicatorHelp = "KNote's background jobs: click to see them.";
+
+    /// <summary>The name of a kind of job in the panel.</summary>
+    public static string KindName(string kind) => kind switch
+    {
+        JobKinds.HistoryPurge => "History purge",
+        JobKinds.EmailAlarms => "Email alarms",
+        JobKinds.DesktopAlarms => "Alarms check",
+        JobKinds.SemanticIndex => "Semantic index",
+        JobKinds.IndexRefresh => "Semantic index, quick update",
+        JobKinds.Resources => "Process pending resources",
+        JobKinds.DocumentProcess => "Summary or translation",
+        _ => kind
+    };
+
+    public static string Priority(EnumJobPriority priority) => priority switch
+    {
+        EnumJobPriority.Interactive => "Asked for",
+        EnumJobPriority.Maintenance => "Maintenance",
+        _ => "When idle"
+    };
+
+    /// <summary>The state of a job of the panel, with its reason: running (its progress text), queued (its place) or waiting (why).</summary>
+    public static string State(JobSnapshotDto job) => job.State switch
+    {
+        EnumJobState.Running => string.IsNullOrWhiteSpace(job.Text) ? "Running" : $"Running · {job.Text}",
+        EnumJobState.Ready => job.QueuePosition is int position ? Queued(position) : "Queued",
+        EnumJobState.Waiting => string.IsNullOrWhiteSpace(job.Reason) ? "Waiting" : $"Waiting · {job.Reason}",
+        _ => job.State.ToString()
+    };
+
+    public static string Progress(JobSnapshotDto job) => job.Total > 0 ? $"{job.Done:N0} of {job.Total:N0}" : job.Done > 0 ? $"{job.Done:N0}" : "";
+
+    /// <summary>Who asked for it: a user, or KNote (its schedule, the opening of a repository).</summary>
+    public static string RequestedBy(JobSnapshotDto job) => job.Automatic || string.IsNullOrEmpty(job.RequestedBy) ? ScheduledBy : job.RequestedBy;
+
+    #endregion
+
     private static string Time(TimeSpan time) => $"{(int)time.TotalHours:00}:{time.Minutes:00}";
 }

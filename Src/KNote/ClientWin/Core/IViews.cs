@@ -174,6 +174,12 @@ public interface IViewRepositoryChanges : IViewBase
 {
 }
 
+// The panel «Background jobs» (BackgroundJobsCtrl, T.2b): not modal, shown again when it is already open.
+public interface IViewBackgroundJobs : IViewBase
+{
+    void ActivateView();
+}
+
 public interface IViewKNoteManagement : IViewBase
 {
     void HideView();
@@ -185,6 +191,9 @@ public interface IViewKNoteManagement : IViewBase
 
     // The run of KNote Atlas in the status bar (SemanticIndexJob or ResourceProcessingJob.StatusBarText): null hides it.
     void ShowSemanticIndexProgress(string text);
+
+    // The indicator of the background jobs in the status bar (T.2b, T15: «2 jobs running»; empty hides it). A click opens the panel.
+    void ShowJobsIndicator(string text);
 
     // A long work over this window (a search or a filter of the notes list, KNote Atlas 4.6b): what is being done, a moving bar and
     // «Cancel», which cancels the source given (WorkProgressForm). Disposing the result ends it.

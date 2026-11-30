@@ -70,4 +70,24 @@ public class SemanticIndexTextsTests
         StringAssert.StartsWith(SemanticIndexTexts.PendingInSearch(1), "1 note is not up to date");
         StringAssert.StartsWith(SemanticIndexTexts.PendingInSearch(7), "7 notes are not up to date");
     }
+
+    // J6, T5, T14: the search asks for the quick update only for the notes it can bring up to date.
+    [TestMethod]
+    public void TheQuickUpdate_IsAskedFor_OnlyWithNotesItCanBringUpToDate()
+    {
+        Assert.IsFalse(SemanticIndexTexts.NeedsRefresh(0, 0, 0));
+        Assert.IsTrue(SemanticIndexTexts.NeedsRefresh(3, 1, 1));
+        Assert.IsFalse(SemanticIndexTexts.NeedsRefresh(2, 1, 1), "one waits for the full indexing, the other has no file here");
+        Assert.IsFalse(SemanticIndexTexts.NeedsRefresh(2, 2, 0));
+    }
+
+    [TestMethod]
+    public void TheNotice_SaysTheNotesAreBeingBroughtUpToDate()
+    {
+        StringAssert.Contains(SemanticIndexTexts.PendingInSearch(2, 0, 0, canRunIndex: true, beingUpdated: true),
+            "They are being brought up to date in the background: «Search again» when it ends.");
+        StringAssert.Contains(SemanticIndexTexts.PendingInSearch(1, 0, 0, canRunIndex: true, beingUpdated: true), "It is being brought");
+        StringAssert.Contains(SemanticIndexTexts.PendingInSearch(3, 1, 0, canRunIndex: true, beingUpdated: true), "The others are being brought");
+        Assert.IsFalse(SemanticIndexTexts.PendingInSearch(2, 0, 0, canRunIndex: true).Contains("background"));
+    }
 }

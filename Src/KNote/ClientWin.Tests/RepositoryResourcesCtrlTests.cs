@@ -167,30 +167,35 @@ public class RepositoryResourcesCtrlTests
     }
 
     [TestMethod]
-    public async Task TheIndexAndTheResources_RunOneAtATime()
+    // T.2b: the index and the resources are jobs of the Ai lane of the app's engine: one runs and the other one, started meanwhile, waits
+    // in the queue (before, the window refused it); each section says so.
+    public async Task TheIndexAndTheResources_OneRuns_AndTheOtherWaitsInTheQueue()
     {
         var (resources, _, service, store) = CreateCtrl();
         await resources.LoadAsync(service, "Notes");
         var index = new RepositorySemanticIndexCtrl(store);
         await index.LoadAsync(service, "Notes");
         var release = new TaskCompletionSource<Result<SemanticIndexProgressDto>>(TaskCreationOptions.RunContinuationsAsynchronously);
-        service.SemanticSearchFake.RunIndexAsyncImpl = _ => release.Task;
+        var indexRunning = new TaskCompletionSource(TaskCreationOptions.RunContinuationsAsynchronously);
+        service.SemanticSearchFake.RunIndexAsyncImpl = _ => { indexRunning.TrySetResult(); return release.Task; };
 
         Assert.IsTrue(store.SemanticIndex.Start(service, "Notes", rebuild: true));
+        await indexRunning.Task.WaitAsync(TimeSpan.FromSeconds(5));
 
-        Assert.IsFalse(resources.CanRun);
-        StringAssert.Contains(resources.WarningText, "The semantic index of Notes is being created");
-        Assert.IsFalse(store.ResourceProcessing.Start(service, "Notes", new AiProviderRef(), new ResourceProcessingOptionsDto(), false));
+        Assert.IsTrue(resources.CanRun, "not refused: it waits");
+        StringAssert.Contains(resources.WarningText, "waits in the queue");
+        var resourcesStarted = new TaskCompletionSource(TaskCreationOptions.RunContinuationsAsynchronously);
+        var held = new TaskCompletionSource<Result<ResourceProcessingProgressDto>>(TaskCreationOptions.RunContinuationsAsynchronously);
+        store.ResourceProcessing.Runner = (_, _, _, _, _) => { resourcesStarted.TrySetResult(); return held.Task; };
+        Assert.IsTrue(store.ResourceProcessing.Start(service, "Notes", new AiProviderRef(), new ResourceProcessingOptionsDto(), false));
+        Assert.AreEqual(EnumResourceProcessingPhase.Queued, store.ResourceProcessing.Progress.Phase);
+        Assert.IsFalse(resourcesStarted.Task.IsCompleted, "after the index");
+        Assert.IsFalse(index.CanUpdate || index.CanRebuild, "one run of the index at a time");
+        StringAssert.Contains(index.WarningText, "The resources of Notes are being processed");
 
         release.SetResult(new Result<SemanticIndexProgressDto>(new SemanticIndexProgressDto { Phase = EnumSemanticIndexPhase.Completed }));
         await store.SemanticIndex.Completion;
-        Assert.IsTrue(resources.CanRun);
-
-        var held = new TaskCompletionSource<Result<ResourceProcessingProgressDto>>(TaskCreationOptions.RunContinuationsAsynchronously);
-        store.ResourceProcessing.Runner = (_, _, _, _, _) => held.Task;
-        Assert.IsTrue(store.ResourceProcessing.Start(service, "Notes", new AiProviderRef(), new ResourceProcessingOptionsDto(), false));
-        Assert.IsFalse(index.CanUpdate || index.CanRebuild, "the index waits for the resources");
-        StringAssert.Contains(index.WarningText, "The resources of Notes are being processed");
+        await resourcesStarted.Task.WaitAsync(TimeSpan.FromSeconds(5));
         held.SetResult(new Result<ResourceProcessingProgressDto>(new ResourceProcessingProgressDto { Phase = EnumResourceProcessingPhase.Completed }));
         await store.ResourceProcessing.Completion;
     }

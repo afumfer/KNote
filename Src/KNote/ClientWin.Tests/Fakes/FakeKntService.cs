@@ -48,6 +48,8 @@ internal class FakeKntService : IKntService
     public IKntEmbeddingGenerators? EmbeddingGenerators { get; set; }
 
     public IKntDocumentReader? DocumentReader { get; set; }
+
+    public IKntIndexRefresher? IndexRefresher { get; set; }
     public IKntUserService Users => UsersFake;
     public IKntKAttributeService KAttributes => KAttributesFake;
     public IKntSystemValuesService SystemValues => SystemValuesFake;

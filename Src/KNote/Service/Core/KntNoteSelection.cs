@@ -64,13 +64,15 @@ internal static class KntNoteSelection
         }
 
         var meaningUsed = !string.IsNullOrWhiteSpace(request.MeaningText);
+        var indexBeingUpdated = false;
         if (meaningUsed && sources.Count > 0)
         {
-            var ids = await AboutAsync(service, request.MeaningText, sources.Select(s => s.NoteId).ToHashSet(), request.BringIndexUpToDate,
+            var about = await AboutAsync(service, request.MeaningText, sources.Select(s => s.NoteId).ToHashSet(), request.BringIndexUpToDate,
                 cancellationToken, result);
-            if (ids == null)
+            if (about.Ids == null)
                 return null;
-            sources = sources.Where(s => ids.Contains(s.NoteId)).ToList();
+            indexBeingUpdated = about.BeingUpdated;
+            sources = sources.Where(s => about.Ids.Contains(s.NoteId)).ToList();
         }
 
         var context = await KntNoisePolicy.LoadContextAsync(service);
@@ -81,7 +83,7 @@ internal static class KntNoteSelection
         if (!result.IsValid)
             return null;
 
-        var selection = new NoteSelectionResultDto { MeaningUsed = meaningUsed, RelevanceNote = relevanceNote };
+        var selection = new NoteSelectionResultDto { MeaningUsed = meaningUsed, IndexBeingUpdated = indexBeingUpdated, RelevanceNote = relevanceNote };
         var notes = new List<(NoteSelectionSourceDto Source, EnumNoiseReason Noise, string Text)>();
         foreach (var source in sources)
         {
@@ -138,25 +140,18 @@ internal static class KntNoteSelection
         return result;
     }
 
-    // The notes among candidates about text, by meaning (the index brought up to date first, as the search, unless the selection is
-    // only shown again: bringIndexUpToDate false).
-    private static async Task<HashSet<Guid>> AboutAsync(IKntService service, string text, HashSet<Guid> candidates, bool bringIndexUpToDate,
-        CancellationToken cancellationToken, ResultBase result)
+    // The notes among candidates about text, by meaning, with the vectors there are (J6, T5: the update of the pending notes is asked for
+    // in the background, BeingUpdated; not when the selection is only shown again, bringIndexUpToDate false). Ids null: an error.
+    private static async Task<(HashSet<Guid> Ids, bool BeingUpdated)> AboutAsync(IKntService service, string text, HashSet<Guid> candidates,
+        bool bringIndexUpToDate, CancellationToken cancellationToken, ResultBase result)
     {
         var index = await KntSemanticSearcher.OpenAsync(service, result);
         if (index == null)
-            return null;
+            return (null, false);
 
-        if (bringIndexUpToDate)
-            using (KntTimings.Measure("Selection «Talks about…» · index brought up to date"))
-                await KntSemanticIndexer.RunAsync(service, new KntSemanticIndexer.Options
-                {
-                    SkipIfBusy = true,
-                    MaxNotes = SemanticIndexRefreshRequest.DefaultMaxNotes,
-                    MaxDuration = SemanticIndexRefreshRequest.DefaultMaxDuration,
-                    MaxChunksPerNote = KntSemanticIndexer.QuickRefreshMaxChunks,
-                    CancellationToken = cancellationToken
-                });
+        bool beingUpdated;
+        using (KntTimings.Measure("Selection «Talks about…» · update of the index asked for"))
+            beingUpdated = await KntSemanticSearcher.RequestRefreshAsync(service, index, bringIndexUpToDate);
 
         float[] query;
         try
@@ -168,14 +163,14 @@ internal static class KntNoteSelection
         catch (Exception ex) when (ex is not OperationCanceledException)
         {
             result.AddErrorMessage($"The model {index.Models.EmbeddingModel} could not calculate the vector of «{text}»: {ex.Message}");
-            return null;
+            return (null, beingUpdated);
         }
 
         KntSemanticIndexCache.Snapshot snapshot;
         using (KntTimings.Measure("Selection «Talks about…» · vectors of the index read"))
             snapshot = await KntSemanticSearcher.VectorsAsync(service, index, cancellationToken);
-        return SemanticSearchRules.Rank(snapshot.Chunks, query, SemanticSearchRules.MinSimilarity, candidates.Contains)
-            .Select(m => m.NoteId).ToHashSet();
+        return (SemanticSearchRules.Rank(snapshot.Chunks, query, SemanticSearchRules.MinSimilarity, candidates.Contains)
+            .Select(m => m.NoteId).ToHashSet(), beingUpdated);
     }
 
     /// <summary>

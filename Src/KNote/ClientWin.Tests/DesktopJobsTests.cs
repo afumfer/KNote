@@ -42,6 +42,57 @@ public class DesktopJobsTests
         Assert.AreEqual(0, store.Jobs.Engine.Snapshot().Count);
     }
 
+    // T.2b: a run of KNote Atlas tells its progress to the engine (the column Progress and the state of the panel), and the update of the
+    // index it starts when it saves its note is KNote's (not of the user), saying why it is there.
+    [TestMethod]
+    public async Task ASummary_TellsItsProgressToThePanel_AndTheIndexAfterItIsKNotes()
+    {
+        var store = new Store(new TestFactoryViews()) { AppUserName = "armando" };
+        var service = new FakeKntService();
+        var seen = new List<JobSnapshotDto>();
+        store.Jobs.Engine.Changed += job => { lock (seen) seen.Add(job); };
+        var indexRelease = new TaskCompletionSource<Result<SemanticIndexProgressDto>>(TaskCreationOptions.RunContinuationsAsynchronously);
+        service.SemanticSearchFake.RunIndexAsyncImpl = request =>
+        {
+            request.Progress?.Report(new SemanticIndexProgressDto { Phase = EnumSemanticIndexPhase.Indexing, NotesDone = 0, NotesTotal = 1 });
+            return indexRelease.Task;
+        };
+        store.DocumentProcessing.Runner = (_, _, _, progress, _) =>
+        {
+            progress.Report(new DocumentProcessProgressDto { FileName = "manual.pdf", Phase = EnumDocumentProcessPhase.Reading, CallsDone = 3, CallsTotal = 12 });
+            return Task.FromResult(new Result<DocumentProcessProgressDto>(new DocumentProcessProgressDto
+            {
+                Phase = EnumDocumentProcessPhase.Completed, NoteId = Guid.NewGuid(), NoteNumber = 42
+            }));
+        };
+
+        Assert.IsTrue(store.DocumentProcessing.Start(service, "Notes", new AiProviderRef { Model = "qwen3.5:9b" },
+            new DocumentProcessRequestDto { ResourceId = Guid.NewGuid() }, hasSemanticIndex: true));
+        await store.DocumentProcessing.Completion.WaitAsync(TimeSpan.FromSeconds(5));
+        await WaitUntilAsync(() => store.Jobs.Engine.Snapshot().Any(j => j.Kind == JobKinds.SemanticIndex && j.Total == 1));
+
+        lock (seen)
+            Assert.IsTrue(seen.Any(j => j.Kind == JobKinds.DocumentProcess && (j.Done, j.Total) == (3, 12)), "the progress of the summary in the panel");
+        var index = store.Jobs.Engine.Snapshot().Single(j => j.Kind == JobKinds.SemanticIndex);
+        Assert.IsTrue(index.Automatic, "KNote asked for it, not armando");
+        Assert.AreEqual("KNote", JobTexts.RequestedBy(index));
+        StringAssert.StartsWith(index.Text, "For the note #42 just written");
+
+        indexRelease.SetResult(new Result<SemanticIndexProgressDto>(new SemanticIndexProgressDto { Phase = EnumSemanticIndexPhase.Completed }));
+        await store.SemanticIndex.Completion.WaitAsync(TimeSpan.FromSeconds(5));
+    }
+
+    private static async Task WaitUntilAsync(Func<bool> condition)
+    {
+        var until = DateTime.UtcNow.AddSeconds(5);
+        while (!condition())
+        {
+            if (DateTime.UtcNow > until)
+                Assert.Fail("It did not happen in time.");
+            await Task.Delay(20);
+        }
+    }
+
     [TestMethod]
     public async Task ARunCanceledWhileQueued_EndsAsCanceled_AndTheWindowCanStartAgain()
     {

@@ -7,8 +7,8 @@ using KNote.Service.Core;
 namespace KNote.ClientWin.Core;
 
 /// <summary>
-/// The summary or the translation (2.1b) of a long document of ClientWin (KNote Atlas, stage 2, CU-43, D18), one at a time in the app and never with another
-/// run of KNote Atlas (Store.AtlasJobRunning: one Ollama). Like ResourceProcessingJob, it belongs to the Store, not to the window
+/// The summary or the translation (2.1b) of a long document of ClientWin (KNote Atlas, stage 2, CU-43, D18), one at a time in the app, a job of the
+/// Ai lane of the app's engine: with another one running (the index, the resources), it waits in the queue (T.2b; one Ollama). Like ResourceProcessingJob, it belongs to the Store, not to the window
 /// that starts it; its progress is published on Store.Events (DocumentProcessingProgressChanged, on the UI thread, a few times a
 /// second at most). It runs in the thread pool with the repository's service (the app's user and role). Canceled when the app
 /// closes: nothing of a summary is kept (what was translated, is). When it keeps a note in a repository with a semantic index, it starts
@@ -20,19 +20,19 @@ public class DocumentProcessingJob
 
     private readonly DomainEventBus _events;
     private readonly SemanticIndexJob _semanticIndex;
-    private readonly Func<bool> _otherRunning;
     private readonly DesktopJobs _jobs;
     private readonly object _lock = new();
     private SynchronizationContext _uiContext;
     private CancellationTokenSource _cancellation;
     private DocumentProcessProgressDto _progress;
     private DateTime _lastPublished;
+    // The progress to the panel «Background jobs» (the engine, T.2b).
+    private Action<AtlasJobProgress.Line> _toEngine;
 
-    public DocumentProcessingJob(DomainEventBus events, SemanticIndexJob semanticIndex, Func<bool> otherRunning, DesktopJobs jobs)
+    public DocumentProcessingJob(DomainEventBus events, SemanticIndexJob semanticIndex, DesktopJobs jobs)
     {
         _events = events;
         _semanticIndex = semanticIndex;
-        _otherRunning = otherRunning;
         _jobs = jobs;
     }
 
@@ -79,12 +79,13 @@ public class DocumentProcessingJob
     public bool IsOf(IKntService service) => Service != null && service != null && Service.IdServiceRef == service.IdServiceRef;
 
     /// <summary>
-    /// Starts the summary or the translation of a document of the repository of the service with this model: false if there is a run of KNote Atlas
-    /// going on (of any repository). hasSemanticIndex: whether to update the index when it ends.
+    /// Starts the summary or the translation of a document of the repository of the service with this model: false if there is another one
+    /// going on (of any repository; one at a time in the app). With another job of the Ai lane running, it waits in the queue (T.2b).
+    /// hasSemanticIndex: whether to update the index when it ends.
     /// </summary>
     public bool Start(IKntService service, string repositoryName, AiProviderRef provider, DocumentProcessRequestDto request, bool hasSemanticIndex)
     {
-        if (IsRunning || _otherRunning())
+        if (IsRunning)
             return false;
 
         _uiContext = SynchronizationContext.Current;
@@ -96,14 +97,14 @@ public class DocumentProcessingJob
             _progress = new DocumentProcessProgressDto
             {
                 Kind = request.Kind, RepositoryName = repositoryName, ResourceId = request.ResourceId, Model = provider?.Model,
-                Phase = EnumDocumentProcessPhase.Preparing
+                Phase = _jobs.AiLaneBusy ? EnumDocumentProcessPhase.Queued : EnumDocumentProcessPhase.Preparing
             };
         Publish(force: true);
 
         // A job of the Ai lane of the app's engine (T.2a): off the UI thread, as before, and in the panel.
         var cancellation = _cancellation;
         Completion = _jobs.RunOwnAsync(JobKinds.DocumentProcess, service, cancellation,
-            () => RunAsync(service, provider, request, hasSemanticIndex, cancellation),
+            toEngine => { _toEngine = toEngine; return RunAsync(service, provider, request, hasSemanticIndex, cancellation); },
             notRun: () =>
             {
                 lock (_lock)
@@ -120,6 +121,13 @@ public class DocumentProcessingJob
     private async Task RunAsync(IKntService service, AiProviderRef provider, DocumentProcessRequestDto request, bool hasSemanticIndex,
         CancellationTokenSource cancellation)
     {
+        // Its turn in the Ai lane: no longer queued.
+        lock (_lock)
+            if (_progress.Phase == EnumDocumentProcessPhase.Queued)
+                _progress.Phase = EnumDocumentProcessPhase.Preparing;
+        Publish(force: true);
+        _toEngine?.Invoke(AtlasJobProgress.Of(Progress));
+
         DocumentProcessProgressDto final;
         // What it writes is KNote's work for the user, for the history (H11): the service is the app's, shared with the editors.
         using var origin = KntHistoryOrigin.Begin(EnumHistoryOrigin.KNote);
@@ -148,7 +156,7 @@ public class DocumentProcessingJob
 
         // The new note (also what was translated of a translation canceled), for the search by meaning (on the UI thread, as a click).
         if (final.NoteId != null && hasSemanticIndex)
-            Post(() => _semanticIndex.Start(service, RepositoryName, rebuild: false));
+            Post(() => _semanticIndex.Start(service, RepositoryName, rebuild: false, cause: AtlasJobProgress.AfterNote(final.NoteNumber)));
         Publish(force: true);
     }
 
@@ -158,6 +166,7 @@ public class DocumentProcessingJob
         lock (_lock)
             _progress = progress;
         Publish(force: false);
+        _toEngine?.Invoke(AtlasJobProgress.Of(progress));
     }
 
     private void Publish(bool force)

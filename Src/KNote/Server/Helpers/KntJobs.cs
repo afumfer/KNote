@@ -10,6 +10,8 @@ using KNote.Service.Jobs;
 using Microsoft.Extensions.DependencyInjection;
 using Microsoft.Extensions.Hosting;
 using Microsoft.Extensions.Logging;
+using KNote.Server.Hubs;
+using Microsoft.AspNetCore.SignalR;
 
 namespace KNote.Server.Helpers;
 
@@ -19,22 +21,53 @@ public static class KntJobsExtensions
     {
         services.AddSingleton<KntJobsService>();
         services.AddHostedService(provider => provider.GetRequiredService<KntJobsService>());
+        services.AddSingleton<IKntIndexRefresher, ServerIndexRefresher>();
         return services;
     }
 }
 
 /// <summary>
 /// The job engine of the Server (KNote's background jobs, 03-Trabajos.md, T.2a): created with the Server, with KNote's jobs registered
-/// (the purge of the history, the Email alarms); KNote Atlas registers its own (KntAtlasJobs). It starts and stops with the Server.
+/// (the purge of the history, the Email alarms, the quick update of the semantic index that a search asks for); KNote Atlas registers its
+/// own (KntAtlasJobs). It starts and stops with the Server. Each change of a job goes to the Web through JobsHub (T.2b), to the group of
+/// its repository.
 /// </summary>
 public sealed class KntJobsService : BackgroundService
 {
-    public KntJobsService(KntRepositories repositories, IHostEnvironment environment, EmailAlarmsJob emailAlarms, ILogger<KntJobsService> logger)
+    private readonly IHubContext<JobsHub> _hub;
+    private readonly ILogger _logger;
+
+    public KntJobsService(KntRepositories repositories, IHostEnvironment environment, EmailAlarmsJob emailAlarms, IServiceProvider provider,
+        IHubContext<JobsHub> hub, ILogger<KntJobsService> logger)
     {
-        Host = new ServerJobHost(repositories, environment.ContentRootPath, logger);
+        _hub = hub;
+        _logger = logger;
+        Host = new ServerJobHost(repositories, environment.ContentRootPath, provider, logger);
         Engine = new KntJobEngine(Host, new KntJobEngineOptions { Logger = logger });
         Engine.Register(new HistoryPurgeJob());
         Engine.Register(emailAlarms);
+        Engine.Register(new IndexRefreshJob());
+        Engine.Changed += OnChanged;
+    }
+
+    // To the Web (JobsHub): the jobs of a repository, to its group; the engine's events already come at most 4 a second for each job.
+    private void OnChanged(JobSnapshotDto job)
+    {
+        if (job.RepositoryId is not Guid repositoryId || repositoryId == Guid.Empty)
+            return;
+        _ = SendAsync(repositoryId, job);
+    }
+
+    private async Task SendAsync(Guid repositoryId, JobSnapshotDto job)
+    {
+        try
+        {
+            await _hub.Clients.Group(JobsHubContract.RepositoryGroup(repositoryId)).SendAsync(JobsHubContract.JobChanged, job);
+        }
+        catch (Exception ex)
+        {
+            _logger.LogWarning(ex, "The change of the job {kind} could not be sent to the Web.", job.Kind);
+        }
     }
 
     public KntJobEngine Engine { get; }
@@ -62,18 +95,21 @@ public sealed class KntJobsService : BackgroundService
 }
 
 /// <summary>
-/// What the Server gives its job engine: its repositories (KntRepositories, also after a reload), a service of the system for the
-/// automatic work (without user, the history origin KNote; disposed when the engine releases it) and who it is (an id stable between
-/// restarts: the computer and the folder of the application).
+/// What the Server gives its job engine: its repositories (KntRepositories, also after a reload), a service for each use (for the
+/// automatic work without user, or the one who asked for it; the history origin KNote; with the Server's embedding models and reader of
+/// documents, as the service of a request; disposed when the engine releases it) and who it is (an id stable between restarts: the
+/// computer and the folder of the application).
 /// </summary>
 public sealed class ServerJobHost : IKntJobHost
 {
     private readonly KntRepositories _repositories;
+    private readonly IServiceProvider _provider;
     private readonly ILogger _logger;
 
-    public ServerJobHost(KntRepositories repositories, string contentRootPath, ILogger logger)
+    public ServerJobHost(KntRepositories repositories, string contentRootPath, IServiceProvider provider, ILogger logger)
     {
         _repositories = repositories;
+        _provider = provider;
         _logger = logger;
         InstallationId = KntInstallationId.From("server", Environment.MachineName, contentRootPath);
     }
@@ -96,6 +132,8 @@ public sealed class ServerJobHost : IKntJobHost
             ?? throw new InvalidOperationException("The repository is no longer in this Server.");
         var service = _repositories.CreateService(repository, userName, null);
         service.Logger = _logger;
+        service.EmbeddingGenerators = _provider?.GetService<IKntEmbeddingGenerators>();
+        service.DocumentReader = _provider?.GetService<IKntDocumentReader>();
         // What a job writes is KNote's work, for the history (H11).
         service.HistoryOrigin = EnumHistoryOrigin.KNote;
         return service;
@@ -104,4 +142,27 @@ public sealed class ServerJobHost : IKntJobHost
     public void ReleaseService(IKntService service) => (service as IDisposable)?.Dispose();
 
     public string CannotRun(Guid? repositoryId, IKntJob job) => null;
+}
+
+/// <summary>
+/// Who brings the semantic index up to date for the searches of the Server (J6, T5, T14): the IndexRefreshJob of the repository of the
+/// service in the Server's engine, asked for by the user of the request (one at most for each repository, queued or running).
+/// </summary>
+public sealed class ServerIndexRefresher : IKntIndexRefresher
+{
+    private readonly KntJobsService _jobs;
+
+    public ServerIndexRefresher(KntJobsService jobs)
+    {
+        _jobs = jobs;
+    }
+
+    public bool Request(IKntService service)
+    {
+        var repositoryId = service?.RepositoryRef?.RepositoryId ?? Guid.Empty;
+        if (repositoryId == Guid.Empty)
+            return false;
+        _jobs.Engine.Enqueue(repositoryId, JobKinds.IndexRefresh, userName: service.UserIdentityName);
+        return true;
+    }
 }

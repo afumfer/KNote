@@ -207,6 +207,77 @@ public class KntAtlasJobsTests
         await jobs.StopAsync(CancellationToken.None);
     }
 
+    // T.2b: each run tells its progress to the engine (the column Progress and the state of the panel), and the update of the index that
+    // KNote queues itself after the resources is KNote's (not of the user who asked for the resources), saying why it is there.
+    [TestMethod]
+    public async Task TheIndexAfterTheResources_IsKNotes_SaysWhy_AndTellsItsProgressToThePanel()
+    {
+        var (_, runs) = Create();
+        var jobs = new KntAtlasJobs(runs.RunAsync, (job, progress, _) =>
+        {
+            job.HasSemanticIndex = true;
+            progress.Report(new ResourceProcessingProgressDto { Phase = EnumResourceProcessingPhase.Processing, PhotosTotal = 2, PhotosDone = 1 });
+            return Task.FromResult(new Result<ResourceProcessingProgressDto>(new ResourceProcessingProgressDto
+            {
+                Phase = EnumResourceProcessingPhase.Completed, PhotosTotal = 2, PhotosDone = 2, PhotosDescribed = 2
+            }));
+        }, NullLogger<KntAtlasJobs>.Instance);
+        await jobs.StartAsync(CancellationToken.None);
+        var repositoryId = Guid.NewGuid();
+        var resourcesSeen = new List<KNote.Model.Jobs.JobSnapshotDto>();
+        jobs.Engine.Changed += job =>
+        {
+            if (job.Kind == KNote.Model.Jobs.JobKinds.Resources)
+                lock (resourcesSeen)
+                    resourcesSeen.Add(job);
+        };
+
+        jobs.EnqueueResources(repositoryId, "Repo", "admin", new AiProviderRef { Model = "qwen3.5:9b" }, new ResourceProcessingOptionsDto());
+        await WaitForAsync(() => runs.HasStarted(repositoryId));
+        await WaitForAsync(() => jobs.Engine.Snapshot().Any(j => j.Kind == KNote.Model.Jobs.JobKinds.SemanticIndex && j.Total == 10));
+
+        var index = jobs.Engine.Snapshot().Single(j => j.Kind == KNote.Model.Jobs.JobKinds.SemanticIndex);
+        Assert.IsTrue(index.Automatic, "KNote asked for it, not «admin»");
+        Assert.IsNull(index.RequestedBy);
+        Assert.AreEqual("KNote", JobTexts.RequestedBy(index));
+        StringAssert.StartsWith(index.Text, AtlasJobProgress.AfterResources);
+        Assert.AreEqual((0, 10), (index.Done, index.Total), "the progress of the index, in the column Progress");
+        lock (resourcesSeen)
+            Assert.IsTrue(resourcesSeen.Any(j => j.Total == 2 && j.Done == 1), "the resources told their progress too");
+
+        runs.Complete(repositoryId);
+        await WaitForAsync(() => !jobs.IsIndexBusy(repositoryId));
+        await jobs.StopAsync(CancellationToken.None);
+    }
+
+    // Found by hand (T.2b): a queued run canceled from the panel «Background jobs» (api/jobs/cancel: the engine, not the facade) stayed
+    // «Queued» for ever in its window, its «Cancel» did nothing and a new run of the repository was never queued (the facade gave that one).
+    [TestMethod]
+    public async Task AQueuedRunCanceledInTheEngine_IsCanceledInItsWindow_AndANewOneCanBeQueued()
+    {
+        var (jobs, runs) = Create();
+        await jobs.StartAsync(CancellationToken.None);
+        var first = Guid.NewGuid();
+        var second = Guid.NewGuid();
+        jobs.EnqueueIndex(first, "First", "admin", false);
+        await WaitForAsync(() => runs.HasStarted(first));
+        jobs.EnqueueIndex(second, "Second", "admin", false);
+        var queued = jobs.Engine.Snapshot().Single(j => j.RepositoryId == second);
+
+        Assert.IsTrue(jobs.Engine.Cancel(queued.JobId), "as the panel does");
+
+        await WaitForAsync(() => jobs.GetIndexProgress(second)!.Phase == EnumSemanticIndexPhase.Canceled);
+        Assert.IsFalse(jobs.IsIndexBusy(second));
+        Assert.AreEqual(EnumSemanticIndexPhase.Queued, jobs.EnqueueIndex(second, "Second", "admin", false).Phase, "a new one");
+        Assert.AreEqual(2, jobs.Engine.Snapshot().Count(j => j.Kind == KNote.Model.Jobs.JobKinds.SemanticIndex));
+
+        runs.Complete(first);
+        await WaitForAsync(() => runs.HasStarted(second));
+        runs.Complete(second);
+        await WaitForAsync(() => !jobs.IsIndexBusy(second));
+        await jobs.StopAsync(CancellationToken.None);
+    }
+
     [TestMethod]
     public async Task CancelResources_AQueuedRun_LeavesTheQueue_AndTheIndexGoesOn()
     {

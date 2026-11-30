@@ -289,7 +289,10 @@ estado, del progreso y de las preguntas son los de `Model/Core/SemanticIndexText
   abre `NoteResourceViewer` (con `Page`: un PDF en esa página) y «Open note» su nota; sin «Delete» ni imprimir y exportar.
   El aviso de las notas no puestas al día es `SemanticPendingNotice` (búsqueda y filtro): por qué están pendientes y, para un Admin,
   «Update index», que lanza la indexación completa en la cola del `Server` (`RunIndexAsync`, como «Update now»), muestra su progreso y,
-  al terminar, la página repite la búsqueda si la lista es la misma (`ListKey`). Por significado no hay paginación en el Server: `KntMeaningSearchPages`
+  al terminar, la página repite la búsqueda si la lista es la misma (`ListKey`). **La búsqueda no espera al índice** (T.2b, J6, T5): con
+  `BeingUpdated` (`SemanticSearchResultDto.IndexBeingUpdated`) el aviso dice que se pone al día en segundo plano y, cuando el hub
+  (`JobsHubClient.JobReceived`) trae el fin del `IndexRefreshJob` con notas puestas al día, ofrece «Search again» (`Indexed`), sin cambiar la lista
+  sola; las notas parecidas lo dicen igual (`NoteSimilarNotes`). Por significado no hay paginación en el Server: `KntMeaningSearchPages`
   hace la búsqueda con la primera página que pide `NotesGrid` y le da las demás en memoria, ordenadas con
   `NoteListSorter` (sin orden, de más a menos parecida). `NotesGrid.ShowSimilarity` añade las columnas «Similarity» y
   «Fragment» (no se ordenan con su cabecera). Encima, el aviso de las notas sin poner al día con «Update index» (la
@@ -583,6 +586,13 @@ Patrones ya establecidos que hay que seguir:
   `Server` la acepta, como el de las notas trazadas. Los textos de la periodicidad y de los cuatro tipos de notificación
   (con la ayuda de cuáles avisa cada aplicación) están en `Shared/KntAlarmTexts`; los minutos solo se piden con "Every few
   minutes". La pestaña va después de Tasks (`ShowPanel(4)`; las notas trazadas son la 5).
+- **Trabajos en segundo plano** (T.2b del motor de trabajos, ver el `CLAUDE.md` raíz): `AppStoreService/JobsHubClient` (`IStore.JobsHub`) se
+  conecta a `/jobshub` (`JobsHubContract`) con el token del `HttpClient`; lo arranca `MainLayout` para cualquier usuario con sesión (como las
+  alarmas) y tiene lo que corre y espera en el repositorio de la sesión (`IStore.Jobs.GetNowAsync`, `api/jobs`, leído al conectar, al reconectar y
+  cuando un trabajo entra o sale de la lista; el progreso se aplica al llegar, `JobPanelRules.Apply`). En la cabecera, `Shared/KntJobsIndicator`: un
+  icono que abre el panel (la Web no tiene menú *Tools*) y, con trabajos que llevan 2 s en marcha (T15), «2 jobs running». El panel es
+  `Shared/BackgroundJobsDialog` (`Large`): la pestaña *Now* (T16) con «Cancel» (quien lo pidió o un Admin; el `Server` lo comprueba). Los diálogos
+  que consultan el progreso cada 1,5 s siguen así hasta la T.3 (T17).
 - **Avisos de alarmas** (`AppStoreService/AlarmNotices`, `Shared/KntAlarmNoticesButton` y `KntAlarmNoticesPanel`,
   `js/kntAlarms.js`): las alarmas *Application info* del usuario que vencen, como el panel de alarmas de `ClientWin`.
   `MainLayout` lo arranca para un usuario Staff+ con sesión y lo para al cerrarla (`StartForUserAsync`, como el chat

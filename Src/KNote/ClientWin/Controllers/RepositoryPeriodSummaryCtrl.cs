@@ -153,8 +153,9 @@ public class RepositoryPeriodSummaryCtrl : CtrlViewEmbeddableBase<IViewPeriodSum
 
     public bool IsRunning => Store.DocumentProcessing.IsRunning && Progress != null;
 
-    // Another run of KNote Atlas (the index, the resources, or a summary of a document or of another repository): this one waits.
-    public bool OtherRunning => Store.AtlasJobRunning && !IsRunning;
+    // Another summary or translation going on (of a document, or of another repository): one at a time in the app. The index and the
+    // resources don't stop it: it waits in the queue of the app's engine (T.2b).
+    public bool OtherRunning => Store.DocumentProcessing.IsRunning && !IsRunning;
 
     public string ProgressText => Progress == null ? "" : SummaryTexts.Progress(Progress);
 

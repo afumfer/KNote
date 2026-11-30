@@ -33,6 +33,8 @@ public partial class NotesSelectorForm : KntForm, IViewNotesSelector
     private Panel _panelMeaningNotice;
     private Label _labelMeaningNotice;
     private Button _buttonUpdateIndex;
+    // J6, T5: the update the search asked for ended: the same search again, when the user wants.
+    private Button _buttonSearchAgain;
     // KNote Atlas, stage 4 (D14): the photos or the documents found by meaning, a row for each one (ResourceSearchHitDto), with
     // their thumbnail (photos), title and page, «Gallery» (the photos in a window, ResourceGalleryForm) and opening the resource.
     private const string ThumbnailColumn = "Thumbnail";
@@ -79,6 +81,7 @@ public partial class NotesSelectorForm : KntForm, IViewNotesSelector
         dataGridNotes.DataBindingComplete += dataGridNotes_DataBindingComplete;
         _ctrl.Store.Events.Subscribe<NotesListViewOptionsChanged>(OnNotesListViewOptionsChanged);
         _ctrl.Store.Events.Subscribe<SemanticIndexProgressChanged>(OnIndexProgressChanged);
+        _ctrl.Store.Events.Subscribe<JobChanged>(OnJobChanged);
 
         buttonUndoFilter.SetKntIcon(KntIcon.FilterClear);
         buttonUndoFilter.AlignToTextBox(textFilter);
@@ -634,17 +637,29 @@ public partial class NotesSelectorForm : KntForm, IViewNotesSelector
     private void RefreshMeaningNotice()
     {
         var pending = _ctrl.ByMeaning && SemanticIndexTexts.ShowsPendingNotice(_ctrl.PendingNotes, _ctrl.NotesWithoutFiles);
+        var updated = _ctrl.ByMeaning && _ctrl.IndexUpdated;
         var photos = _ctrl.ResourceKind == EnumResourceKind.Photos;
         var count = _ctrl.ResourceHits.Count();
         var canRun = _ctrl.CanRunIndex;
-        _labelMeaningNotice.Text = pending
-            ? SemanticIndexTexts.PendingInSearch(_ctrl.PendingNotes, _ctrl.NotesForFullRun, _ctrl.NotesWithoutFiles, canRun)
+        // J6, T5: the update the search asked for, in the background; when it ended with notes brought up to date, «Search again».
+        _labelMeaningNotice.Text = updated
+            ? SemanticIndexTexts.IndexUpdated
+            : pending
+            ? SemanticIndexTexts.PendingInSearch(_ctrl.PendingNotes, _ctrl.NotesForFullRun, _ctrl.NotesWithoutFiles, canRun, _ctrl.IndexBeingUpdated)
                 + (_ctrl.IndexRunning ? " The index is being brought up to date: the search is repeated when it ends." : "")
             : photos ? $"{ResourceProcessingTexts.Photos(count)} found." : "";
-        _buttonUpdateIndex.Visible = pending && canRun;
-        _buttonUpdateIndex.Enabled = !_ctrl.Store.AtlasJobRunning;
+        _buttonSearchAgain.Visible = updated;
+        _buttonUpdateIndex.Visible = pending && canRun && !updated;
+        _buttonUpdateIndex.Enabled = !_ctrl.Store.SemanticIndex.IsRunning;
         _buttonGallery.Visible = photos && count > 0;
-        _panelMeaningNotice.Visible = pending || photos;
+        _panelMeaningNotice.Visible = pending || photos || updated;
+    }
+
+    // A job of the engine changed: the update the search asked for ended (T5).
+    private void OnJobChanged(JobChanged message)
+    {
+        if (!IsDisposed && _ctrl.ApplyJobChanged(message.Job))
+            RefreshMeaningNotice();
     }
 
     // A run of the index starts or ends: «Update index» is enabled again, and the notice says it.
@@ -767,6 +782,21 @@ public partial class NotesSelectorForm : KntForm, IViewNotesSelector
             _ctrl.RunFullIndex();
             RefreshMeaningNotice();
         };
+        _buttonSearchAgain = NoticeButton(SemanticIndexTexts.SearchAgain, KntIcon.Search, "The same search, with the index up to date");
+        _buttonSearchAgain.Visible = false;
+        _buttonSearchAgain.Click += async (s, e) =>
+        {
+            _buttonSearchAgain.Enabled = false;
+            try
+            {
+                await _ctrl.UpdateIndexAsync();
+            }
+            finally
+            {
+                _buttonSearchAgain.Enabled = true;
+            }
+            RefreshMeaningNotice();
+        };
         _buttonGallery = NoticeButton("Gallery", KntIcon.Image, "The photos found, with big thumbnails, in a window");
         _buttonGallery.Visible = false;
         _buttonGallery.Click += (s, e) => ShowGallery();
@@ -780,6 +810,7 @@ public partial class NotesSelectorForm : KntForm, IViewNotesSelector
         _panelMeaningNotice.Controls.Add(_buttonGallery);
         _panelMeaningNotice.Controls.Add(new Panel { Dock = DockStyle.Right, Width = LogicalToDeviceUnits(6) });
         _panelMeaningNotice.Controls.Add(buttonUpdateIndex);
+        _panelMeaningNotice.Controls.Add(_buttonSearchAgain);
         panelForm.Controls.Add(_panelMeaningNotice);
     }
 
@@ -826,6 +857,7 @@ public partial class NotesSelectorForm : KntForm, IViewNotesSelector
     {
         _ctrl.Store.Events.Unsubscribe<NotesListViewOptionsChanged>(OnNotesListViewOptionsChanged);
         _ctrl.Store.Events.Unsubscribe<SemanticIndexProgressChanged>(OnIndexProgressChanged);
+        _ctrl.Store.Events.Unsubscribe<JobChanged>(OnJobChanged);
         base.OnFormClosed(e);
     }
 

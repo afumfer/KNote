@@ -77,14 +77,16 @@ try
             IssuerSigningKey = new SymmetricSecurityKey(Encoding.ASCII.GetBytes(appSettings.Secret)),
             ClockSkew = TimeSpan.Zero
         };
-        // The chat room hub's connections can't send the Authorization header (WebSockets, server-sent events):
-        // SignalR clients send the token in the access_token query string instead.
+        // The hubs' connections (the chat room, the background jobs) can't send the Authorization header (WebSockets, server-sent
+        // events): SignalR clients send the token in the access_token query string instead.
         options.Events = new JwtBearerEvents
         {
             OnMessageReceived = context =>
             {
                 var accessToken = context.Request.Query["access_token"];
-                if (!string.IsNullOrEmpty(accessToken) && context.HttpContext.Request.Path.StartsWithSegments(ChatRoomHubContract.Path))
+                var path = context.HttpContext.Request.Path;
+                if (!string.IsNullOrEmpty(accessToken) &&
+                    (path.StartsWithSegments(ChatRoomHubContract.Path) || path.StartsWithSegments(KNote.Model.Jobs.JobsHubContract.Path)))
                     context.Token = accessToken;
                 return Task.CompletedTask;
             },
@@ -179,6 +181,7 @@ try
     app.MapRazorPages();
     app.MapControllers();
     app.MapHub<ChatHub>(ChatRoomHubContract.Path);
+    app.MapHub<JobsHub>(KNote.Model.Jobs.JobsHubContract.Path);
     app.MapKntRepositoryResources(appSettings);
     app.MapKntLocal();
     app.MapFallbackToFile("index.html", clientStaticFileOptions);

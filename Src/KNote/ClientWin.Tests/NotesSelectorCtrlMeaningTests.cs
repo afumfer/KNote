@@ -181,4 +181,55 @@ public class NotesSelectorCtrlMeaningTests
 
         CollectionAssert.AreEqual(new[] { false, true, false, true }, requests.Select(r => r.BringIndexUpToDate).ToList());
     }
+
+    // J6, T5: the search asked for the update of its pending notes in the background; when the job of its repository ends with notes
+    // brought up to date, the notice offers «Search again» (the list is not changed under the user's eyes).
+    [TestMethod]
+    public async Task TheUpdateTheSearchAskedFor_WhenItEndsWithNotesUpToDate_OffersToSearchAgain()
+    {
+        var store = new Store(new TestFactoryViews()) { AppUserName = "jdoe" };
+        var ctrl = new NotesSelectorCtrl(store);
+        var service = new FakeKntService();
+        var beingUpdated = true;
+        service.SemanticSearchFake.SearchAsyncImpl = _ => Task.FromResult(new Result<SemanticSearchResultDto>(new SemanticSearchResultDto
+        {
+            PendingNotes = 2, IndexBeingUpdated = beingUpdated
+        }));
+        await ctrl.LoadSearchEntities(service, new NotesSearchDto { TextSearch = "keyboard", Mode = EnumNotesSearchMode.Meaning }, refreshView: false);
+        var repositoryId = service.RepositoryRef.RepositoryId;
+        KNote.Model.Jobs.JobSnapshotDto Job(string kind, Guid? repository, KNote.Model.Jobs.EnumJobRunResult? result) =>
+            new() { Kind = kind, RepositoryId = repository, Result = result };
+
+        Assert.IsTrue(ctrl.IndexBeingUpdated);
+        Assert.IsFalse(ctrl.ApplyJobChanged(Job(KNote.Model.Jobs.JobKinds.SemanticIndex, repositoryId, KNote.Model.Jobs.EnumJobRunResult.Done)));
+        Assert.IsFalse(ctrl.ApplyJobChanged(Job(KNote.Model.Jobs.JobKinds.IndexRefresh, Guid.NewGuid(), KNote.Model.Jobs.EnumJobRunResult.Done)));
+        Assert.IsFalse(ctrl.ApplyJobChanged(Job(KNote.Model.Jobs.JobKinds.IndexRefresh, repositoryId, null)), "still running");
+        Assert.IsTrue(ctrl.ApplyJobChanged(Job(KNote.Model.Jobs.JobKinds.IndexRefresh, repositoryId, KNote.Model.Jobs.EnumJobRunResult.Done)));
+        Assert.AreEqual((false, true), (ctrl.IndexBeingUpdated, ctrl.IndexUpdated));
+        Assert.IsFalse(ctrl.ApplyJobChanged(Job(KNote.Model.Jobs.JobKinds.IndexRefresh, repositoryId, KNote.Model.Jobs.EnumJobRunResult.Done)),
+            "once");
+
+        beingUpdated = false;
+        await ctrl.UpdateIndexAsync();
+        Assert.AreEqual((false, false), (ctrl.IndexBeingUpdated, ctrl.IndexUpdated), "«Search again»: the new search says what it asked for");
+    }
+
+    [TestMethod]
+    public async Task AnUpdateThatEndsWithNothingDone_DoesNotOfferToSearchAgain()
+    {
+        var store = new Store(new TestFactoryViews());
+        var ctrl = new NotesSelectorCtrl(store);
+        var service = new FakeKntService();
+        service.SemanticSearchFake.SearchAsyncImpl = _ => Task.FromResult(new Result<SemanticSearchResultDto>(new SemanticSearchResultDto
+        {
+            PendingNotes = 1, IndexBeingUpdated = true
+        }));
+        await ctrl.LoadSearchEntities(service, new NotesSearchDto { TextSearch = "keyboard", Mode = EnumNotesSearchMode.Meaning }, refreshView: false);
+
+        Assert.IsTrue(ctrl.ApplyJobChanged(new KNote.Model.Jobs.JobSnapshotDto
+        {
+            Kind = KNote.Model.Jobs.JobKinds.IndexRefresh, RepositoryId = service.RepositoryRef.RepositoryId, Result = KNote.Model.Jobs.EnumJobRunResult.NothingToDo
+        }));
+        Assert.AreEqual((false, false), (ctrl.IndexBeingUpdated, ctrl.IndexUpdated));
+    }
 }

@@ -13,6 +13,8 @@ public static class JobKinds
     public const string EmailAlarms = "EmailAlarms";
     public const string DesktopAlarms = "DesktopAlarms";
     public const string SemanticIndex = "SemanticIndex";
+    // The quick update of the semantic index that a search asks for (J6, T5): the search never indexes inside the request.
+    public const string IndexRefresh = "IndexRefresh";
     public const string Resources = "Resources";
     public const string DocumentProcess = "DocumentProcess";
 }

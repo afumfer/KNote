@@ -17,6 +17,8 @@ public partial class KNoteManagementForm : KntForm, IViewKNoteManagement
     // The user's details, above the status bar (see ToolStripItemToolTip: the bar's own tooltip flashed there).
     private readonly ToolStripItemToolTip _userToolTip;
     private readonly ToolStripStatusLabel _statusLabelSemanticIndex;
+    private readonly ToolStripStatusLabel _statusLabelJobs;
+    private readonly ToolStripMenuItem menuBackgroundJobs;
     private readonly ToolStripMenuItem menuRecoverDeletedNotes;
     private readonly ToolStripMenuItem menuRepositoryChanges;
 
@@ -72,6 +74,21 @@ public partial class KNoteManagementForm : KntForm, IViewKNoteManagement
             ToolTipText = "Its progress, in the KNote Atlas window (Tools > KNote Atlas)."
         };
         statusBarManagement.Items.Insert(statusBarManagement.Items.IndexOf(statusLabelUser), _statusLabelSemanticIndex);
+
+        // KNote's background jobs (T.2b): Tools › «Background jobs ...», under «KNote Atlas», and the indicator of the status bar
+        // (only while some job runs, T15), which opens the same panel.
+        menuBackgroundJobs = new ToolStripMenuItem { Name = "menuBackgroundJobs", Text = JobTexts.PanelMenu };
+        menuBackgroundJobs.Click += (s, e) => _ctrl.ShowBackgroundJobs();
+        menuTools.DropDownItems.Insert(menuTools.DropDownItems.IndexOf(menuAtlas) + 1, menuBackgroundJobs);
+        _statusLabelJobs = new ToolStripStatusLabel
+        {
+            BorderSides = ToolStripStatusLabelBorderSides.Left,
+            Visible = false,
+            IsLink = true,
+            ToolTipText = JobTexts.IndicatorHelp
+        };
+        _statusLabelJobs.Click += (s, e) => _ctrl.ShowBackgroundJobs();
+        statusBarManagement.Items.Insert(statusBarManagement.Items.IndexOf(statusLabelUser), _statusLabelJobs);
     }
 
     private void SetIcons()
@@ -185,6 +202,12 @@ public partial class KNoteManagementForm : KntForm, IViewKNoteManagement
     {
         _statusLabelSemanticIndex.Text = text ?? "";
         _statusLabelSemanticIndex.Visible = !string.IsNullOrEmpty(text);
+    }
+
+    public void ShowJobsIndicator(string text)
+    {
+        _statusLabelJobs.Text = text ?? "";
+        _statusLabelJobs.Visible = !string.IsNullOrEmpty(text);
     }
 
     public string PromptForValue(string label, string caption)

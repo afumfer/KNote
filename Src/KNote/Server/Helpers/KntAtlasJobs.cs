@@ -1,5 +1,6 @@
 using System;
 using System.Collections.Generic;
+using System.Linq;
 using System.Threading;
 using System.Threading.Tasks;
 using KNote.Ai;
@@ -61,6 +62,10 @@ public class KntAtlasJobs : BackgroundService
     // The job of the engine of each run.
     private readonly Dictionary<KntAtlasJob, Guid> _jobIds = new();
     private readonly KntJobEngine _engine;
+
+    // The engine its runs go through (the Server's, or its own in the tests): what the panel «Background jobs» shows of them.
+    public KntJobEngine Engine => _engine;
+
     // The tests give their runners and the facade has its own engine (started and stopped with it).
     private readonly bool _ownsEngine;
     private readonly IndexRunner _indexRunner;
@@ -99,11 +104,12 @@ public class KntAtlasJobs : BackgroundService
     // The three kinds of KNote Atlas in the engine: the Ai lane, asked for by a person; each one runs its KntAtlasJob (the request).
     private void RegisterKinds()
     {
+        _engine.Changed += OnEngineChanged;
         foreach (var kind in Enum.GetValues<EnumAtlasJobKind>())
             _engine.Register(new KntDelegateJob(KindOf(kind),
                 new KntJobTraits(EnumJobScope.Repository, EnumJobLane.Ai, EnumJobPriority.Interactive, NeedsLease: false, Periodic: false,
                     RunsOn: EnumJobHosts.Server),
-                context => RunAsync((KntAtlasJob)context.Request, context.Cancel)));
+                context => RunAsync((KntAtlasJob)context.Request, context)));
     }
 
     public static string KindOf(EnumAtlasJobKind kind) => kind switch
@@ -115,10 +121,14 @@ public class KntAtlasJobs : BackgroundService
 
     #region Semantic index
 
-    /// <summary>Queues a run of the repository's index, or gives the one it already has (running or queued).</summary>
-    public SemanticIndexProgressDto EnqueueIndex(Guid repositoryId, string repositoryName, string userName, bool rebuild) =>
+    /// <summary>
+    /// Queues a run of the repository's index, or gives the one it already has (running or queued). cause: KNote asks for it itself, after
+    /// another run (a summary, the resources): the panel shows it as KNote's, with why it is there (T.2b).
+    /// </summary>
+    public SemanticIndexProgressDto EnqueueIndex(Guid repositoryId, string repositoryName, string userName, bool rebuild, string cause = null) =>
         (SemanticIndexProgressDto)Enqueue(new SemanticIndexJob(repositoryId, userName, rebuild)
         {
+            Cause = cause,
             Progress = new SemanticIndexProgressDto
             {
                 RepositoryId = repositoryId,
@@ -214,7 +224,9 @@ public class KntAtlasJobs : BackgroundService
             if (_lastJobs.TryGetValue(key, out var previous))
                 _jobIds.Remove(previous);
             _lastJobs[key] = job;
-            _jobIds[job] = _engine.Enqueue(job.RepositoryId, KindOf(job.Kind), request: job, owner: job.OwnerKey, userName: job.UserName);
+            _jobIds[job] = job is SemanticIndexJob { Cause: not null }
+                ? _engine.EnqueueAutomatic(job.RepositoryId, KindOf(job.Kind), request: job, owner: job.OwnerKey, userName: job.UserName)
+                : _engine.Enqueue(job.RepositoryId, KindOf(job.Kind), request: job, owner: job.OwnerKey, userName: job.UserName);
             return Snapshot(job);
         }
     }
@@ -269,11 +281,13 @@ public class KntAtlasJobs : BackgroundService
         await base.StopAsync(cancellationToken);
     }
 
-    // A run, in the Ai lane of the engine (the engine's token: canceled from the facade, the engine or the Server stopping).
-    private async Task<KntJobOutcome> RunAsync(KntAtlasJob job, CancellationToken stoppingToken)
+    // A run, in the Ai lane of the engine (the engine's token: canceled from the facade, the engine or the Server stopping). Its progress
+    // goes also to the engine (T.2b: the column Progress and the state of the panel, AtlasJobProgress).
+    private async Task<KntJobOutcome> RunAsync(KntAtlasJob job, KntJobContext context)
     {
         Update(job.MarkPreparing);
-        using var cancellation = CancellationTokenSource.CreateLinkedTokenSource(job.Cancellation.Token, stoppingToken);
+        using var cancellation = CancellationTokenSource.CreateLinkedTokenSource(job.Cancellation.Token, context.Cancel);
+        void Report(AtlasJobProgress.Line line) => context.Report(line.Done, line.Total, line.Text);
         try
         {
             switch (job)
@@ -287,7 +301,7 @@ public class KntAtlasJobs : BackgroundService
                         value.RequestedBy = current.RequestedBy;
                         value.Rebuild = current.Rebuild;
                         index.Progress = value;
-                    }, () => index.Progress, p => p.Copy());
+                    }, () => index.Progress, p => p.Copy(), p => Report(AtlasJobProgress.Of(p, index.Cause)));
                     var result = await _indexRunner(index, progress, cancellation.Token);
                     progress.Report(result.Entity ?? new SemanticIndexProgressDto { Phase = EnumSemanticIndexPhase.Failed, Message = result.ErrorMessage });
                     break;
@@ -301,13 +315,13 @@ public class KntAtlasJobs : BackgroundService
                         value.RequestedBy = current.RequestedBy;
                         value.Model ??= current.Model;
                         resources.Progress = value;
-                    }, () => resources.Progress, p => p.Copy());
+                    }, () => resources.Progress, p => p.Copy(), p => Report(AtlasJobProgress.Of(p)));
                     var result = await _resourcesRunner(resources, progress, cancellation.Token);
                     progress.Report(result.Entity ?? new ResourceProcessingProgressDto { Phase = EnumResourceProcessingPhase.Failed, Message = result.ErrorMessage });
                     // Something the index has to read again: a description, a summary or the text of a document.
                     if (result.Entity is { } done && (done.PhotosDescribed > 0 || done.DocumentsSummarized > 0 || done.DocumentsRead > 0 || done.PagesTranscribed > 0)
                         && resources.HasSemanticIndex)
-                        EnqueueIndex(resources.RepositoryId, resources.Progress.RepositoryName, resources.UserName, false);
+                        EnqueueIndex(resources.RepositoryId, resources.Progress.RepositoryName, resources.UserName, false, AtlasJobProgress.AfterResources);
                     break;
                 }
                 case DocumentProcessJob document:
@@ -319,12 +333,13 @@ public class KntAtlasJobs : BackgroundService
                         value.RequestedBy = current.RequestedBy;
                         value.Model ??= current.Model;
                         document.Progress = value;
-                    }, () => document.Progress, p => p.Copy());
+                    }, () => document.Progress, p => p.Copy(), p => Report(AtlasJobProgress.Of(p)));
                     var result = await _documentRunner(document, progress, cancellation.Token);
                     progress.Report(result.Entity ?? new DocumentProcessProgressDto { Phase = EnumDocumentProcessPhase.Failed, Message = result.ErrorMessage });
                     // The new note (also what was translated of a translation canceled), for the search by meaning.
                     if (result.Entity?.NoteId != null && document.HasSemanticIndex)
-                        EnqueueIndex(document.RepositoryId, document.Progress.RepositoryName, document.UserName, false);
+                        EnqueueIndex(document.RepositoryId, document.Progress.RepositoryName, document.UserName, false,
+                            AtlasJobProgress.AfterNote(result.Entity.NoteNumber));
                     break;
                 }
             }
@@ -426,6 +441,21 @@ public class KntAtlasJobs : BackgroundService
             update();
     }
 
+    // A run ended in the engine without running (canceled while queued from the panel «Background jobs», api/jobs/cancel, or the engine
+    // stopping): its window has to know it. Without this it stayed «Queued» for ever, its «Cancel» did nothing and a new run of its kind
+    // was never queued (the facade gave the one there was).
+    private void OnEngineChanged(JobSnapshotDto snapshot)
+    {
+        if (snapshot.Result == null)
+            return;
+        lock (_lock)
+        {
+            var job = _jobIds.FirstOrDefault(pair => pair.Value == snapshot.JobId).Key;
+            if (job != null && !job.IsFinished)
+                job.MarkCanceled();
+        }
+    }
+
     // A copy of the job's progress, with its position in the queue of the Ai lane (1: the next one; 0: running or finished).
     private object Snapshot(KntAtlasJob job) =>
         job.Snapshot(!job.IsFinished && _jobIds.TryGetValue(job, out var jobId) ? _engine.Get(jobId)?.QueuePosition ?? 0 : 0);
@@ -451,19 +481,22 @@ public class KntAtlasJobs : BackgroundService
         private readonly Action<T, T> _keep;
         private readonly Func<T> _current;
         private readonly Func<T, T> _copy;
+        private readonly Action<T> _toEngine;
 
-        public JobProgress(KntAtlasJobs jobs, KntAtlasJob job, Action<T, T> keep, Func<T> current, Func<T, T> copy)
+        public JobProgress(KntAtlasJobs jobs, KntAtlasJob job, Action<T, T> keep, Func<T> current, Func<T, T> copy, Action<T> toEngine)
         {
             _jobs = jobs;
             _keep = keep;
             _current = current;
             _copy = copy;
+            _toEngine = toEngine;
         }
 
         public void Report(T value)
         {
             var progress = _copy(value);
             _jobs.Update(() => _keep(_current(), progress));
+            _toEngine(progress);
         }
     }
 }
@@ -500,6 +533,8 @@ public sealed class SemanticIndexJob : KntAtlasJob
 
     public override EnumAtlasJobKind Kind => EnumAtlasJobKind.SemanticIndex;
     public bool Rebuild { get; }
+    // Why KNote updates the index itself (after a summary, the resources: AtlasJobProgress); null, asked for by a person.
+    public string Cause { get; init; }
     public SemanticIndexProgressDto Progress { get; set; }
 
     internal override bool IsFinished => Progress.IsFinished;

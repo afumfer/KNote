@@ -61,14 +61,20 @@ public class NotesSelectorCtrl : CtrlSyncableSelectorBase<IViewNotesSelector, No
 
     public int NotesWithoutFiles { get; private set; }
 
+    // J6, T5: the search asked for the update of its pending notes in the background (IndexBeingUpdated) and, when it ended with notes
+    // brought up to date (IndexUpdated), the notice offers «Search again» (the list is not changed under the user's eyes).
+    public bool IndexBeingUpdated { get; private set; }
+
+    public bool IndexUpdated { get; private set; }
+
     // «Update index»: the full indexing of the repository (as «Update now» of KNote Atlas, Admin), in the background; when it ends,
     // the same search again, if the list is still the one it was started from.
     public bool CanRunIndex => Service != null && Store.Security.IsAuthorized(typeof(KntSemanticSearchRunIndexAsyncCommand), Service);
 
     public bool IndexRunning => Store.SemanticIndex.IsRunning && Store.SemanticIndex.IsOf(Service);
 
-    // Another run of KNote Atlas (an index of another repository, the resources): one at a time.
-    public bool OtherAtlasJobRunning => Store.AtlasJobRunning && !IndexRunning;
+    // A run of the index of another repository: one at a time in the app (the other runs of KNote Atlas don't stop it, T.2b).
+    public bool OtherAtlasJobRunning => Store.SemanticIndex.IsRunning && !IndexRunning;
 
     private Func<CancellationToken, Task<bool>> _searchAfterIndex;
 
@@ -319,7 +325,7 @@ public class NotesSelectorCtrl : CtrlSyncableSelectorBase<IViewNotesSelector, No
     /// </summary>
     public bool RunFullIndex()
     {
-        if (!ByMeaning || !CanRunIndex || Store.AtlasJobRunning || _searchByMeaningAgain == null)
+        if (!ByMeaning || !CanRunIndex || Store.SemanticIndex.IsRunning || _searchByMeaningAgain == null)
             return false;
         if (View.ShowInfo(SemanticIndexTexts.UpdateIndexQuestion, SemanticIndexTexts.UpdateIndex, MessageBoxButtons.OKCancel,
                 MessageBoxIcon.Question) != DialogResult.OK)
@@ -329,6 +335,20 @@ public class NotesSelectorCtrl : CtrlSyncableSelectorBase<IViewNotesSelector, No
         if (!Store.SemanticIndex.Start(Service, repositoryName, rebuild: false))
             return false;
         _searchAfterIndex = _searchByMeaningAgain;
+        return true;
+    }
+
+    /// <summary>
+    /// A job of the engine changed (JobChanged): the update of the index that this search asked for ended (T5). True if the notice changes
+    /// (it says it ended and, with notes brought up to date, offers «Search again»).
+    /// </summary>
+    public bool ApplyJobChanged(KNote.Model.Jobs.JobSnapshotDto job)
+    {
+        if (!ByMeaning || !IndexBeingUpdated || job?.Kind != KNote.Model.Jobs.JobKinds.IndexRefresh ||
+            job.RepositoryId != Service?.RepositoryRef?.RepositoryId || job.Result == null)
+            return false;
+        IndexBeingUpdated = false;
+        IndexUpdated = job.Result == KNote.Model.Jobs.EnumJobRunResult.Done;
         return true;
     }
 
@@ -365,6 +385,8 @@ public class NotesSelectorCtrl : CtrlSyncableSelectorBase<IViewNotesSelector, No
         PendingNotes = found?.PendingNotes ?? 0;
         NotesForFullRun = found?.NotesForFullRun ?? 0;
         NotesWithoutFiles = found?.NotesWithoutFiles ?? 0;
+        IndexBeingUpdated = found?.IndexBeingUpdated ?? false;
+        IndexUpdated = false;
         ResourceKind = found != null ? kind : EnumResourceKind.All;
         _searchByMeaningAgain = found != null ? searchAgain : null;
     }

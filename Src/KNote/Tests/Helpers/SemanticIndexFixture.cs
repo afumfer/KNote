@@ -19,10 +19,13 @@ internal sealed class SemanticIndexFixture : IDisposable
     public Guid HomeId { get; private set; }
     public Guid UserId { get; private set; }
 
+    // J6, T14: the searches ask it for the update of the index; RefreshAsync does it, as IndexRefreshJob.
+    public TestIndexRefresher Refresher { get; } = new();
+
     public static async Task<SemanticIndexFixture> CreateAsync(string orm = "Dapper", int? dimensions = null, string model = Model)
     {
         var fixture = new SemanticIndexFixture();
-        fixture.Service = new KntService(fixture.Db.CreateRepository(orm)) { EmbeddingGenerators = fixture.Models };
+        fixture.Service = new KntService(fixture.Db.CreateRepository(orm)) { EmbeddingGenerators = fixture.Models, IndexRefresher = fixture.Refresher };
         await fixture.SetModelAsync(model, dimensions);
         fixture.HomeId = (await fixture.Service.Folders.GetHomeAsync()).Entity.FolderId;
         fixture.UserId = (await fixture.Service.Users.GetAllAsync()).Entity.First().UserId;
@@ -63,6 +66,14 @@ internal sealed class SemanticIndexFixture : IDisposable
             CancellationToken = cancellationToken
         });
         Assert.IsNotNull(res.Entity);
+        return res.Entity;
+    }
+
+    /// <summary>The quick update of the pending notes that a search asks for, as IndexRefreshJob does it in the background.</summary>
+    public async Task<SemanticIndexProgressDto> RefreshAsync()
+    {
+        var res = await Service.SemanticSearch.RefreshPendingAsync(new SemanticIndexRefreshRequest());
+        Assert.IsTrue(res.IsValid, res.ErrorMessage);
         return res.Entity;
     }
 

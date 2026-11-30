@@ -24,7 +24,8 @@ public static class SummaryTexts
         "The AI reads the whole document by parts and writes its extended summary in a new note, next to the note of the document and related " +
         "to it. The note of the document doesn't change.";
     public const string Running = "An extended summary is being written: it goes on if you close this window.";
-    public const string OtherRunning = "Another task of KNote Atlas is running: wait until it ends.";
+    // ClientWin: one summary or translation at a time in the app (the other runs of KNote Atlas don't stop it: it waits in the queue).
+    public const string OtherRunning = "Another extended summary, translation or period summary is running: wait until it ends.";
     public const string IndexRunning = "Updating the search index: wait until it ends.";
     public const string YoursRunning = "You have another extended summary or translation going on: wait until it ends.";
 

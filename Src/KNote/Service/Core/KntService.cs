@@ -59,6 +59,8 @@ public class KntService : IKntService, IDisposable
 
     public IKntDocumentReader DocumentReader { get; set; }
 
+    public IKntIndexRefresher IndexRefresher { get; set; }
+
     private IKntUserService _users;
     public IKntUserService Users
     {

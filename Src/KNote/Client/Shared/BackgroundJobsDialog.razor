@@ -1,0 +1,135 @@
+@using KNote.Model.Jobs
+
+@implements IDisposable
+
+@inject IStore store
+@inject DialogService dialogService
+
+@* The panel «Background jobs» (KNote's background jobs, T.2b; the header's indicator, KntJobsIndicator): the tab Now (T16: Scheduled
+   and Log come with the T.3), what runs and what is queued in the session's repository, as IStore.JobsHub has it (the hub moves it).
+   «Cancel»: the jobs the user asked for; an Admin, any (the Server checks it too). *@
+
+<KntDialogFrame Icon="pending_actions" Title="@JobTexts.PanelTitle" Subtitle="@store.AppState.RepositoryName" OnClose="Close">
+    <ChildContent>
+        <RadzenTabs>
+            <Tabs>
+                <RadzenTabsItem Text="@JobTexts.NowTab">
+                    <RadzenStack Gap="0.75rem">
+                        <div class="knt-list-header">
+                            <span>@(jobs.Count == 0 ? JobTexts.NothingNow : jobs.Count == 1 ? "1 job" : $"{jobs.Count} jobs")</span>
+                            <RadzenStack Orientation="Orientation.Horizontal" Gap="0.5rem">
+                                <RadzenButton Text="@JobTexts.CancelJob" Icon="cancel" ButtonStyle="ButtonStyle.Danger" Size="ButtonSize.Small"
+                                              Disabled="@(!CanCancel(Selected))" IsBusy="@canceling.IsBusy" Click="CancelAsync" />
+                                <RadzenButton Text="Refresh" Icon="refresh" Variant="Variant.Text" ButtonStyle="ButtonStyle.Base" Size="ButtonSize.Small"
+                                              Click="RefreshAsync" />
+                            </RadzenStack>
+                        </div>
+                        @if (store.JobsHub.ReadFailed)
+                        {
+                            <div class="knt-load-error">
+                                <span class="knt-load-error-text">The background jobs could not be read.</span>
+                                <RadzenButton Text="Retry" Icon="refresh" ButtonStyle="ButtonStyle.Base" Click="RefreshAsync" />
+                            </div>
+                        }
+                        else if (jobs.Count > 0)
+                        {
+                            <RadzenDataGrid TItem="JobSnapshotDto" Data="@jobs" Density="Density.Compact" AllowColumnResize="true"
+                                            AllowAlternatingRows="false" SelectionMode="DataGridSelectionMode.Single" @bind-Value="@selected" class="knt-list">
+                                <Columns>
+                                    <RadzenDataGridColumn TItem="JobSnapshotDto" Title="Job" Width="200px">
+                                        <Template Context="job">@JobTexts.KindName(job.Kind)</Template>
+                                    </RadzenDataGridColumn>
+                                    <RadzenDataGridColumn TItem="JobSnapshotDto" Title="Asked for by" Width="110px">
+                                        <Template Context="job">@JobTexts.RequestedBy(job)</Template>
+                                    </RadzenDataGridColumn>
+                                    <RadzenDataGridColumn TItem="JobSnapshotDto" Title="Urgency" Width="100px">
+                                        <Template Context="job">@JobTexts.Priority(job.Priority)</Template>
+                                    </RadzenDataGridColumn>
+                                    <RadzenDataGridColumn TItem="JobSnapshotDto" Title="Lane" Width="60px">
+                                        <Template Context="job">@JobTexts.Lane(job.Lane)</Template>
+                                    </RadzenDataGridColumn>
+                                    <RadzenDataGridColumn TItem="JobSnapshotDto" Title="State">
+                                        <Template Context="job">@JobTexts.State(job)</Template>
+                                    </RadzenDataGridColumn>
+                                    <RadzenDataGridColumn TItem="JobSnapshotDto" Title="Progress" Width="100px" TextAlign="TextAlign.Right">
+                                        <Template Context="job">@JobTexts.Progress(job)</Template>
+                                    </RadzenDataGridColumn>
+                                    <RadzenDataGridColumn TItem="JobSnapshotDto" Title="Since" Width="80px">
+                                        <Template Context="job">@((job.Started ?? job.Enqueued).ToLocalTime().ToString("t"))</Template>
+                                    </RadzenDataGridColumn>
+                                </Columns>
+                            </RadzenDataGrid>
+                        }
+                    </RadzenStack>
+                </RadzenTabsItem>
+            </Tabs>
+        </RadzenTabs>
+    </ChildContent>
+    <Footer>
+        <RadzenStack Orientation="Orientation.Horizontal" JustifyContent="JustifyContent.End" Gap="0.5rem">
+            <RadzenButton Text="Close" ButtonStyle="ButtonStyle.Base" Variant="Variant.Text" Click="Close" />
+        </RadzenStack>
+    </Footer>
+</KntDialogFrame>
+
+@code {
+    [CascadingParameter] private Task<AuthenticationState> AuthenticationState { get; set; } = null!;
+
+    private List<JobSnapshotDto> jobs = new();
+    private IList<JobSnapshotDto> selected = new List<JobSnapshotDto>();
+    private string? userName;
+    private bool isAdmin;
+    private bool closed;
+    private readonly KntSingleFlight canceling = new();
+
+    private JobSnapshotDto? Selected => selected.FirstOrDefault();
+
+    protected override async Task OnInitializedAsync()
+    {
+        var user = (await AuthenticationState).User;
+        userName = user.Identity?.Name;
+        isAdmin = user.IsInRole(nameof(EnumRoles.Admin));
+        store.JobsHub.Changed += OnChanged;
+        Show();
+        await store.JobsHub.ReadAsync();
+    }
+
+    private void OnChanged() => InvokeAsync(() => { Show(); StateHasChanged(); });
+
+    // The list as the hub has it, keeping the job selected while it is in it.
+    private void Show()
+    {
+        var selectedId = Selected?.JobId;
+        jobs = store.JobsHub.Jobs.ToList();
+        selected = jobs.Where(j => j.JobId == selectedId).Take(1).ToList();
+    }
+
+    private bool CanCancel(JobSnapshotDto? job) => job != null && JobPanelRules.CanCancel(job, userName, isAdmin);
+
+    private Task RefreshAsync() => store.JobsHub.ReadAsync();
+
+    private Task CancelAsync() => canceling.RunAsync(async () =>
+    {
+        var job = Selected;
+        if (!CanCancel(job))
+            return;
+        var confirmed = await dialogService.Confirm($"Cancel «{JobTexts.KindName(job!.Kind)}»? What is done is kept.", JobTexts.PanelTitle,
+            new ConfirmOptions { OkButtonText = JobTexts.CancelJob, CancelButtonText = "Keep it" });
+        if (confirmed == true && !closed)
+            await store.JobsHub.CancelAsync(job.JobId);
+    });
+
+    private void Close()
+    {
+        if (closed)
+            return;
+        closed = true;
+        dialogService.Close();
+    }
+
+    public void Dispose()
+    {
+        closed = true;
+        store.JobsHub.Changed -= OnChanged;
+    }
+}

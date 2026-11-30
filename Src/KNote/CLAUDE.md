@@ -422,8 +422,13 @@ independientes. Se configuran en `Server/appsettings.json` → sección `Reposit
     índices de varios modelos (la evaluación los compara; un Admin borra los que no son el actual).
   - **Indexado** (`Service/Core/KntSemanticIndexer`, independiente del host, con progreso y cancelación entre notas; lo
     hecho se conserva): *crear / actualizar* procesa las notas pendientes, *rehacer* recalcula todos los vectores
-    mientras la búsqueda sigue con los anteriores, ambos Admin; *poner al día* (antes de cada búsqueda: 50 notas o unos
-    10 s, nada si hay otra ejecución en marcha) es Guest; no se hace si la búsqueda solo se vuelve a mostrar
+    mientras la búsqueda sigue con los anteriores, ambos Admin; *poner al día* (`RefreshPendingAsync`: 50 notas o unos
+    10 s, nada si hay otra ejecución en marcha) es Guest. **La búsqueda nunca indexa dentro de la petición** (J6, T.2b del motor de
+    trabajos): la búsqueda, las parecidas y «Talks about…» buscan con los vectores que hay y **piden** la puesta al día al host
+    (`IKntService.IndexRefresher`, `IKntIndexRefresher`, que pone cada host como `EmbeddingGenerators`: el `IndexRefreshJob` de su motor,
+    mesa `Ai`, uno por repositorio), solo si hay pendientes que ella puede hacer (`SemanticIndexTexts.NeedsRefresh`), y lo dicen
+    (`SemanticSearchResultDto.IndexBeingUpdated`, `NoteSelectionResultDto.IndexBeingUpdated`): las apps ofrecen «Search again» al terminar.
+    Sin pedidor (KntScript, tests), solo informan. No se pide si la búsqueda solo se vuelve a mostrar
     (`SemanticSearchRequestDto.BringIndexUpToDate = false`, ClientWin al volver a la pestaña *Search/Filter*). Una nota que falla
     se reintenta en la siguiente ejecución: las puestas al día rápidas la dejan tras `MaxFailuresPerProcess` (3) fallos en el
     proceso (y el aviso de la búsqueda la cuenta en `NotesForFullRun`); *crear / actualizar* y *rehacer* la intentan siempre
@@ -744,7 +749,15 @@ cada app son trabajos de la mesa `Ai` con sus fachadas de siempre (`KntAtlasJobs
 (`EmailAlarmsJob`) y las de la app (`DesktopAlarms`) van en la mesa ligera; y el primer trabajo nuevo, **`HistoryPurgeJob`** (C1): a las 03:00 y
 al abrir cada repositorio (`KntJobTraits.RunOnOpen`), vacía la papelera y aplica la retención a todas las notas con copias antiguas
 (`KntHistory.ApplyRetentionToAllAsync`, `IKntHistoryRepository.GetEntitiesWithContentBeforeAsync`). Ningún host vacía ya la papelera de forma
-síncrona al abrir un repositorio (T4). La T.2b: la búsqueda que no indexa, el panel *Now* y el indicador.
+síncrona al abrir un repositorio (T4). **T.2b, lo que se ve**: la búsqueda que no indexa (`IndexRefreshJob`, ver «Indexado» más arriba),
+el panel «Background jobs» con la pestaña *Now* (lo que corre y espera; «Cancel», quien lo pidió o un Admin, `JobPanelRules.CanCancel`) y el
+indicador «2 jobs running» (`JobPanelRules.Running`: un trabajo cuenta tras 2 s en marcha, T15), en las dos apps (`BackgroundJobsCtrl` en
+`ClientWin`; `api/jobs` (`GET` y `cancel`), `/jobshub` y `BackgroundJobsDialog` en la Web). *Scheduled*, *Log*, los ajustes y «Run now», en la T.3 (T16).
+Los trabajos de KNote Atlas de las dos apps **pasan su progreso al motor** (`Model/Core/AtlasJobProgress`: hecho y total de la columna
+«Progress» y el texto de su ventana en una línea, con `KntJobContext.Report`); la puesta al día del índice que KNote lanza sola tras un resumen,
+una traducción o los recursos es **de KNote** (`KntJobEngine.EnqueueAutomatic`: «KNote» en el panel, solo un Admin la cancela) y su estado dice
+por qué está (`AtlasJobProgress.AfterNote`/`AfterResources`); y en `ClientWin` ya no hay «un trabajo de KNote Atlas a la vez» (T18): uno de cada
+tipo, y el de otro tipo espera en la cola de la mesa `Ai`.
 
 - **Piezas** (`Service/Jobs/KntJob.cs`): `IKntJob` (`Kind`, `Traits`, `DefaultSettings`, `RunAsync`), `KntJobTraits` (ámbito repositorio o
   instalación, mesa, urgencia, si necesita testigo, si es periódico, en qué hosts, si corre al abrir un repositorio), `KntJobContext` (el
@@ -757,8 +770,8 @@ síncrona al abrir un repositorio (T4). La T.2b: la búsqueda que no indexa, el 
   `Interactive` > `Maintenance` > `Idle`, y dentro, el orden de llegada; ceder: un `Maintenance`/`Idle` ante uno más urgente de su mesa o ante una
   persona usando el modelo en la mesa `Ai`; un `Interactive` nunca cede), `JobScheduleRules` (cada N minutos, a una hora con la ejecución perdida
   hecha una vez, ventana que puede cruzar la medianoche, días; horas locales), `LeaseRules` (el testigo: pegajoso, 10 min, nadie toma uno
-  vigente, al caducar el `Server` lo toma al momento y la app de escritorio espera 2 min más, 30 s de margen entre relojes) y `JobTexts` (los
-  motivos de `Waiting`, en inglés).
+  vigente, al caducar el `Server` lo toma al momento y la app de escritorio espera 2 min más, 30 s de margen entre relojes), `JobPanelRules` (qué
+  muestra *Now* y en qué orden, qué cuenta el indicador, quién cancela) y `JobTexts` (los motivos de `Waiting` y los textos del panel, en inglés).
 - **El motor** (`KntJobEngine`): `Register`, `Start`/`StopAsync` (parar cancela la cola, espera lo que corre y suelta los testigos), `Enqueue`
   (lo pide una persona; uno como mucho por repositorio, tipo y dueño), `RunNow`, `Nudge` (se aplaza con cada empujón), `Cancel`,
   `PersonUsingModel()` (un `IDisposable` por turno del asistente), `Snapshot`/`Get`/`CompletionAsync` y el evento `Changed` (los cambios de
@@ -774,7 +787,9 @@ síncrona al abrir un repositorio (T4). La T.2b: la búsqueda que no indexa, el 
   anota. Lo que pide una persona no se guarda.
 - Tests: `Tests/JobSchedulerTests`, `JobScheduleRulesTests`, `LeaseRulesTests`, `RepositoryParityTests/SystemValueReplaceParityTests`,
   `ServiceTests/JobsServiceTests` y `ServiceTests/JobEngineTests` (trabajos falsos y un reloj manual, `Tests/Helpers/JobEngineTestKit`; dos
-  motores sobre la misma base de datos para el testigo).
+  motores sobre la misma base de datos para el testigo). T.2b: `Tests/JobPanelRulesTests`, `ServiceTests/IndexRefreshJobTests`,
+  `InProcessIntegrationTests/JobsInProcessTests` (`api/jobs`, el hub y la búsqueda que pide la puesta al día) y `ClientWin.Tests/BackgroundJobsCtrlTests`;
+  los tests de la búsqueda usan `Tests/Helpers/TestIndexRefresher` (cuenta las peticiones) y `SemanticIndexFixture.RefreshAsync` (lo que hace el trabajo).
 
 ### Client (Blazor) vs ClientWin (WinForms) — dos caminos de acceso a datos muy distintos
 

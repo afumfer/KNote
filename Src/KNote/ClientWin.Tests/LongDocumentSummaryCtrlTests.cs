@@ -139,22 +139,31 @@ public class LongDocumentSummaryCtrlTests
     }
 
     [TestMethod]
-    public async Task Generate_IsRefused_WhileAnotherRunOfKNoteAtlasGoesOn()
+    // T.2b: only another summary or translation refuses it (one at a time in the app); the index and the resources don't (it waits in
+    // the queue of the Ai lane).
+    public async Task Generate_IsRefused_WhileAnotherSummaryGoesOn_NotWhileTheResourcesRun()
     {
         var (ctrl, view, service, store, document) = Create();
         await ctrl.LoadAsync(TestServiceRefFactory.CreateWithFakeService(service), document);
         service.SemanticSearchFake.GetIndexStatusAsyncImpl = () => Task.FromResult(new Result<SemanticIndexStatusDto>(new SemanticIndexStatusDto()));
-        var held = new TaskCompletionSource<Result<ResourceProcessingProgressDto>>(TaskCreationOptions.RunContinuationsAsynchronously);
-        store.ResourceProcessing.Runner = (_, _, _, _, _) => held.Task;
+        var resources = new TaskCompletionSource<Result<ResourceProcessingProgressDto>>(TaskCreationOptions.RunContinuationsAsynchronously);
+        store.ResourceProcessing.Runner = (_, _, _, _, _) => resources.Task;
         Assert.IsTrue(store.ResourceProcessing.Start(service, "Notes", new AiProviderRef(), new ResourceProcessingOptionsDto(), false));
+        Assert.IsFalse(ctrl.OtherRunning, "the resources don't stop it");
+        resources.SetResult(new Result<ResourceProcessingProgressDto>(new ResourceProcessingProgressDto { Phase = EnumResourceProcessingPhase.Completed }));
+        await store.ResourceProcessing.Completion;
 
-        Assert.IsTrue(ctrl.OtherRunning);
+        var other = new TaskCompletionSource<Result<DocumentProcessProgressDto>>(TaskCreationOptions.RunContinuationsAsynchronously);
+        store.DocumentProcessing.Runner = (_, _, _, _, _) => other.Task;
+        Assert.IsTrue(store.DocumentProcessing.Start(service, "Notes", new AiProviderRef(), new DocumentProcessRequestDto { ResourceId = Guid.NewGuid() }, false));
+
+        Assert.IsTrue(ctrl.OtherRunning, "the summary of another document");
         Assert.IsFalse(await ctrl.GenerateAsync());
         Assert.AreEqual(SummaryTexts.OtherRunning, view.LastShownInfo);
         Assert.IsNull(ctrl.Progress, "nothing of its document");
 
-        held.SetResult(new Result<ResourceProcessingProgressDto>(new ResourceProcessingProgressDto { Phase = EnumResourceProcessingPhase.Completed }));
-        await store.ResourceProcessing.Completion;
+        other.SetResult(new Result<DocumentProcessProgressDto>(new DocumentProcessProgressDto { Phase = EnumDocumentProcessPhase.Completed }));
+        await store.DocumentProcessing.Completion;
     }
 
     // Found by hand (2.1b2): after a translation canceled, the job updates the index with its note; «Continue» stayed disabled until
@@ -169,12 +178,10 @@ public class LongDocumentSummaryCtrlTests
         store.ResourceProcessing.Runner = (_, _, _, _, _) => held.Task;
         Assert.IsTrue(store.ResourceProcessing.Start(service, "Notes", new AiProviderRef(), new ResourceProcessingOptionsDto(), false));
         var whileRunning = view.RefreshProgressCallCount;
-        Assert.IsTrue(ctrl.OtherRunning);
 
         held.SetResult(new Result<ResourceProcessingProgressDto>(new ResourceProcessingProgressDto { Phase = EnumResourceProcessingPhase.Completed }));
         await store.ResourceProcessing.Completion;
 
-        Assert.IsFalse(ctrl.OtherRunning);
         Assert.IsGreaterThan(whileRunning, view.RefreshProgressCallCount, "the window hears that it ended");
     }
 

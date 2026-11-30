@@ -70,21 +70,24 @@ public class Store
     // The app closes: the engine stops, if it was created (what is done is kept).
     public void StopJobs() => _jobs?.Stop(TimeSpan.FromSeconds(10));
 
+    // Who brings the semantic index up to date for the searches of the app (J6, T5, T14): the IndexRefreshJob of the app's engine.
+    private DesktopIndexRefresher _indexRefresher;
+    public IKntIndexRefresher IndexRefresher => _indexRefresher ??= new DesktopIndexRefresher(this);
+
     // The run of the semantic index (KNote Atlas), one at a time in the app (see SemanticIndexJob).
     private SemanticIndexJob _semanticIndex;
     public SemanticIndexJob SemanticIndex => _semanticIndex ??= new SemanticIndexJob(Events, Jobs);
 
-    // The run of «Process pending resources» (KNote Atlas, stage 4), one at a time in the app and never with the index's
-    // (one Ollama): see ResourceProcessingJob.
+    // The run of «Process pending resources» (KNote Atlas, stage 4), one at a time in the app: see ResourceProcessingJob.
     private ResourceProcessingJob _resourceProcessing;
     public ResourceProcessingJob ResourceProcessing => _resourceProcessing ??= new ResourceProcessingJob(Events, SemanticIndex, Jobs);
 
-    // The summary of a long document (KNote Atlas, stage 2), one at a time and never with another run: see DocumentProcessingJob.
+    // The summary of a long document (KNote Atlas, stage 2), one at a time in the app: see DocumentProcessingJob.
     private DocumentProcessingJob _documentProcessing;
-    public DocumentProcessingJob DocumentProcessing => _documentProcessing ??= new DocumentProcessingJob(Events, SemanticIndex, () => AtlasJobRunning, Jobs);
+    public DocumentProcessingJob DocumentProcessing => _documentProcessing ??= new DocumentProcessingJob(Events, SemanticIndex, Jobs);
 
-    // Whether a long run of KNote Atlas is going on (the index, the resources or a long document): another one waits.
-    public bool AtlasJobRunning => SemanticIndex.IsRunning || ResourceProcessing.IsRunning || (_documentProcessing?.IsRunning ?? false);
+    // The three runs of KNote Atlas are jobs of the Ai lane of the app's engine: one of each kind at a time, and the engine runs them one
+    // after another (one Ollama). Since T.2b no window refuses a run because another kind runs: it waits in the queue (Jobs.AiLaneBusy).
 
     /// <summary>
     /// The model that describes the photos of a repository: its recommended LLM if it is configured here, else the provider
@@ -215,6 +218,8 @@ public class Store
 
         serviceRef.Service.EmbeddingGenerators = EmbeddingGenerators;
         serviceRef.Service.DocumentReader = DocumentReader;
+        // The search asks the app's engine for the update of the semantic index (J6, T14).
+        serviceRef.Service.IndexRefresher = IndexRefresher;
         serviceRef.Service.CommandExecuting += ServiceRef_CommandExecuting;
         serviceRef.Service.CommandExecuted += ServiceRef_CommandExecuted;
 

@@ -58,10 +58,17 @@ Client (I*WebApiService) ──HTTP/JWT──► XxxController ──► IKntSer
   un trabajo del motor), ver "Alarmas".
 - `KntAddJobs` (`Helpers/KntJobs`): **el motor de trabajos del `Server`** (`KntJobsService`, singleton y hosted service, dueño de un
   `KntJobEngine` con `ServerJobHost`; ver «Trabajos en segundo plano» en el `CLAUDE.md` raíz). Registra los trabajos de KNote
-  (`HistoryPurgeJob`, a las 03:00 y al abrir cada repositorio, también tras `ReloadAsync`; `EmailAlarmsJob`) y KNote Atlas los suyos
+  (`HistoryPurgeJob`, a las 03:00 y al abrir cada repositorio, también tras `ReloadAsync`; `EmailAlarmsJob`; `IndexRefreshJob`, la puesta al
+  día del índice que pide una búsqueda) y KNote Atlas los suyos
   (`KntAtlasJobs`); se arranca y se para con el `Server` (parar cancela la cola, espera lo que corre y suelta los testigos). El host da los
-  repositorios de `KntRepositories` (leídos en cada tic), un servicio del sistema por uso (sin usuario, origen `KNote`; el motor lo libera
-  y el host lo cierra) y un id de instalación estable (`KntInstallationId`: el equipo y la carpeta de la app). Va antes de `KntAddAtlasJobs`.
+  repositorios de `KntRepositories` (leídos en cada tic), un servicio por uso (sin usuario o el de quien lo pidió, origen `KNote`, con los
+  modelos de embeddings y el lector de documentos del `Server`; el motor lo libera y el host lo cierra) y un id de instalación estable
+  (`KntInstallationId`: el equipo y la carpeta de la app). Va antes de `KntAddAtlasJobs`. **T.2b**: `ServerIndexRefresher` (el
+  `IKntIndexRefresher` que `KntAddServices` pone en el servicio de cada petición: la búsqueda encola `IndexRefreshJob` con el usuario de la
+  petición, J6); cada cambio de un trabajo va a la Web por `Hubs/JobsHub` (`/jobshub`, `[Authorize]`, un grupo por repositorio,
+  `JobsHubContract`; el token en `access_token`, como el chat); `JobsController` (`api/jobs`, cualquier usuario con sesión): `GET` (lo que corre
+  y espera en el repositorio de la sesión, `JobPanelRules.Now`) y `POST cancel/{jobId}` (quien lo pidió o un Admin, `JobPanelRules.CanCancel`; un
+  trabajo de otro repositorio o que ya no está, 400). Tests en `Tests/InProcessIntegrationTests/JobsInProcessTests`.
 - **Raíz de contenido** = carpeta de la aplicación (`AppContext.BaseDirectory`, `KntLocal.ContentRootPath`) salvo en
   `Development` (la del proyecto): arrancado por el sistema, un servicio o el lanzador, el directorio de trabajo puede
   ser otro y la app saldría en blanco. En IIS no cambia nada (ANCM ya usa esa carpeta).
@@ -416,7 +423,7 @@ repositorio de la sesión.
   esperan salen «Queued» con su posición). Cada trabajo crea **su propio** `IKntService` del repositorio con el usuario
   que lo pidió (el de la petición se libera al terminarla) y los modelos del Server. El progreso del último trabajo de
   cada repositorio se guarda en memoria; cada usuario ve y cancela solo el del repositorio de su sesión. Un trabajo que
-  falla no para la cola. Mientras un repositorio tiene un trabajo, su búsqueda no pone pendientes al día.
+  falla no para la cola. La puesta al día que pide una búsqueda (`IndexRefreshJob`, T.2b) va en la misma mesa `Ai`: espera a que termine el trabajo en marcha. Cada trabajo pasa su progreso al motor (`AtlasJobProgress`, el panel); la puesta al día del índice que la fachada encola sola tras los recursos o un resumen con nota (`EnqueueIndex(..., cause)`) es de KNote (`EnqueueAutomatic`) y su estado dice por qué. `Engine` da el motor de la fachada (el del `Server` o, en los tests, el suyo).
 - **KNote Local**: `api/local` guarda `kind` y `contextWindow` de los proveedores y `POST api/local/ai/test` prueba uno
   (`AiProviderTester`; sin clave, con la guardada).
 - Tests: `Tests/InProcessIntegrationTests/SemanticIndexInProcessTests`, `KntAtlasJobsTests`, `ResourceContentInProcessTests`,

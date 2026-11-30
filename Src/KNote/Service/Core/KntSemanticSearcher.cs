@@ -215,6 +215,30 @@ internal static class KntSemanticSearcher
         return resources;
     }
 
+    /// <summary>
+    /// J6, T5, T14: the search never indexes inside the request. With notes that the quick update can bring up to date (not the ones left
+    /// for a full run nor the ones without files here), it asks the host for it in the background (IKntService.IndexRefresher), unless the
+    /// same search is only shown again; IndexBeingUpdated says it was asked for (or was running).
+    /// </summary>
+    public static void RequestRefresh(IKntService service, SemanticSearchResultDto found, bool bringIndexUpToDate)
+    {
+        if (found == null || !bringIndexUpToDate || service.IndexRefresher == null ||
+            !SemanticIndexTexts.NeedsRefresh(found.PendingNotes, found.NotesForFullRun, found.NotesWithoutFiles))
+            return;
+        found.IndexBeingUpdated = service.IndexRefresher.Request(service);
+    }
+
+    /// <summary>RequestRefresh for a use without a result of a search («Talks about…» of a selection): it counts the pending notes first.</summary>
+    public static async Task<bool> RequestRefreshAsync(IKntService service, Index index, bool bringIndexUpToDate)
+    {
+        if (!bringIndexUpToDate || service.IndexRefresher == null)
+            return false;
+        var pending = new SemanticSearchResultDto();
+        await PendingNotesAsync(service, index, pending);
+        RequestRefresh(service, pending, bringIndexUpToDate);
+        return pending.IndexBeingUpdated;
+    }
+
     // The notes not up to date and, of them (4.6b), the ones left for a full run and the ones that can't be indexed whole here.
     private static async Task PendingNotesAsync(IKntService service, Index index, SemanticSearchResultDto found)
     {

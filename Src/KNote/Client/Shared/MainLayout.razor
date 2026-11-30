@@ -95,6 +95,7 @@
         authenticationStateProvider.AuthenticationStateChanged += OnAuthenticationStateChanged;
         await UpdateChatRoomAsync(authenticationState);
         await UpdateAlarmNoticesAsync(authenticationState);
+        await store.JobsHub.StartForUserAsync(authenticationState.User);
     }
 
     public void Dispose()
@@ -154,6 +155,7 @@
         var authenticationState = await state;
         await UpdateChatRoomAsync(authenticationState);
         await UpdateAlarmNoticesAsync(authenticationState);
+        await store.JobsHub.StartForUserAsync(authenticationState.User);
     }
 
     // The alarms are checked for a Staff user while they are signed in (see AlarmNotices), in this window only (the

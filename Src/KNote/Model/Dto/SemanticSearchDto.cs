@@ -30,8 +30,8 @@ public class SemanticSearchRequestDto
     // (SemanticSearchResultDto.Resources), found only by their own fragments.
     public EnumResourceKind ResourceKind { get; set; }
 
-    // Whether the search brings the index up to date first (D8: some pending notes). False when the same search is only shown
-    // again (ClientWin, back to the Search/Filter tab): with a slow model, that update made every return wait for it.
+    // Whether the search asks for the update of the pending notes (D8; since T.2b, J6: a job of the background, the search does not
+    // wait for it). False when the same search is only shown again (ClientWin, back to the Search/Filter tab).
     public bool BringIndexUpToDate { get; set; } = true;
 
     // The filter by meaning: the text is its MeaningText.
@@ -83,11 +83,14 @@ public class ResourceSearchHitDto : NoteSearchHitDto
 }
 
 /// <summary>
-/// The notes found by meaning, the most similar first, and the notes of the index that are not up to date after the
-/// search brought it up to date (D8): they may be missing or found with their previous content.
+/// The notes found by meaning, the most similar first, and the notes of the index that are not up to date (D8): they may be
+/// missing or found with their previous content. The search does not bring them up to date: it asks for it (IndexBeingUpdated).
 /// </summary>
 public class SemanticSearchResultDto
 {
+    // The update of the pending notes was asked for (or was running) in the background (J6, T5): search again when it ends.
+    public bool IndexBeingUpdated { get; set; }
+
     public List<NoteSearchHitDto> Notes { get; set; } = new();
 
     // Of the PendingNotes (4.6b): the ones the update before a search leaves for a full indexing (documents not read yet, too many

@@ -37,11 +37,14 @@ public static class SemanticIndexTexts
     /// The notice (4.6b): the notes not up to date, how many wait for the full indexing, who can run it (an Admin, with «Update index»
     /// beside it) and, besides, the notes with documents whose file is not in this installation.
     /// </summary>
-    public static string PendingInSearch(int pendingNotes, int notesForFullRun, int notesWithoutFiles, bool canRunIndex)
+    public static string PendingInSearch(int pendingNotes, int notesForFullRun, int notesWithoutFiles, bool canRunIndex, bool beingUpdated = false)
     {
         var pending = Math.Max(0, pendingNotes - notesWithoutFiles);
         var forFullRun = Math.Min(Math.Max(0, notesForFullRun), pending);
         var text = PendingInSearch(pending);
+        if (beingUpdated)
+            text += $" {(forFullRun > 0 ? "The others are" : pending == 1 ? "It is" : "They are")} being brought up to date in the background: " +
+                $"«{SearchAgain}» when it ends.";
         if (forFullRun > 0)
             text += $" {(forFullRun == pending ? (pending == 1 ? "It waits" : "They wait") : $"{forFullRun} of them {(forFullRun == 1 ? "waits" : "wait")}")} for the full " +
                 "indexing (documents not read yet, too long, or failed several times here).";
@@ -51,6 +54,32 @@ public static class SemanticIndexTexts
             text += $" Besides, {notesWithoutFiles} {(notesWithoutFiles == 1 ? "note has" : "notes have")} documents whose file is not in this installation.";
         return text;
     }
+
+    /// <summary>
+    /// Whether a search asks for the quick update of the index in the background (J6, T5, T14): only for the notes it can bring up to
+    /// date (not the ones that wait for the full indexing, nor the ones with documents whose file is not here).
+    /// </summary>
+    public static bool NeedsRefresh(int pendingNotes, int notesForFullRun, int notesWithoutFiles) =>
+        pendingNotes - Math.Max(0, notesWithoutFiles) - Math.Max(0, notesForFullRun) > 0;
+
+    public const string SearchAgain = "Search again";
+
+    // The window of a long search by meaning (ClientWin): what it is waiting for (never the index: a background job brings it up to date).
+    public const string FirstSearchSlower =
+        "The first search after starting KNote reads the vectors of the index and loads the model: it takes longer.";
+
+    // The update a search asked for ended: the notice offers to repeat it (the results are not changed under the user's eyes).
+    public const string IndexUpdated = "The semantic index has been brought up to date.";
+
+    // The similar notes of a note that is not up to date in the index (T5): calculated with what there is.
+    public const string NoteBeingUpdated = "This note is being brought up to date in the semantic index: its similar notes may change.";
+
+    public const string NoteNotIndexedYet = "This note is not in the semantic index yet.";
+
+    public const string NoteNotIndexedBeingUpdated = "This note is not in the semantic index yet: it is being brought up to date, try again in a moment.";
+
+    // «Talks about…» of a selection (T5).
+    public const string SelectionBeingUpdated = "Some notes are being brought up to date in the semantic index: «Talks about…» may change when it ends.";
 
     public const string UpdateIndex = "Update index";
 
