@@ -437,24 +437,30 @@ de la sesión, con `EnforceAuthorization` como el asistente. El modelo es el pro
 predeterminado del Server.
 
 - `POST documents/estimate` (`DocumentProcessRequestDto` → `DocumentProcessEstimateDto`: páginas, llamadas, contexto, páginas
-  escaneadas sin texto y, con el ritmo del modelo, el tiempo).
-- `POST documents` encola el resumen en `KntAtlasJobs` (tipo `DocumentProcess`, **uno por usuario**: la clave de la cola es
-  repositorio + tipo + dueño, `KntAtlasJob.OwnerKey`; el índice y los recursos siguen con uno por repositorio), `GET
-  documents/progress` (el del usuario: en marcha, en cola o el último; `null`, ninguno) y `POST documents/cancel`. Al terminar
-  con una nota (también una traducción cancelada, que guarda lo traducido), si el repositorio tiene índice, encola su puesta al día.
+  escaneadas sin texto y, con el ritmo del modelo, el tiempo; desde la T.3a, `JobsAhead`: los trabajos de la mesa `Ai` delante).
+- `POST documents` encola el resumen en `KntAtlasJobs` (tipo `DocumentProcess`; desde la T.3a, **varios por usuario**, T24, uno tras otro
+  en la mesa `Ai`: la clave de la cola es repositorio + tipo + dueño, y el dueño de un resumen es el usuario y **la petición entera**,
+  `DocumentProcessRules.RunKey`, T27: la misma petición da la ejecución que hay; como mucho `DocumentProcessRules.MaxPerUser` (5) en cola o
+  en marcha por usuario y repositorio, T28, y con más, `SummaryTexts.TooMany`; el índice y los recursos siguen con uno por repositorio),
+  `GET documents/runs` (las del usuario en ese repositorio: en marcha, en cola y las últimas terminadas, 20 como mucho
+  (`KeepFinished`, en memoria), la más nueva primero, T29/T30; cada una con su `JobId` y, en cola, su `QueuePosition`) y
+  `POST documents/cancel/{jobId}` (una suya; `false` si no es suya o ya terminó). Cada pantalla sigue la última de su documento y tipo
+  (`DocumentProcessRules.ForDocument`) o del periodo (`ForPeriod`). Al terminar con una nota (también una traducción cancelada, que guarda
+  lo traducido), si el repositorio tiene índice, encola su puesta al día.
 - Resumir o traducir lo dice `DocumentProcessRequestDto.Kind` (2.1b), en las mismas rutas; `ContinueNoteId` sigue una traducción.
   `GET documents/{resourceId}/translations` da las traducciones de un documento, la última primero, terminadas o no («Continue»).
 - **Desde el asistente** (2.1b2b, `process_document`): `AiAssistantController` crea `ServerAiToolsHost` con `KntAtlasJobs`,
   `AiProvidersCatalog`, `KntRepositories` y el usuario de la petición; aceptada la tarjeta (`POST api/aiassistant/actions`), el host
   encola el mismo trabajo para ese usuario en el repositorio de su sesión, con el modelo de `SummaryController` sin alias (el LLM
-  recomendado del repositorio o el predeterminado). Con otro suyo en marcha o en cola, falla con `SummaryTexts.YoursRunning`.
+  recomendado del repositorio o el predeterminado). Detrás de otros trabajos queda en cola: la tarjeta dice cuántos hay delante
+  (`IKNoteAiToolsHost.AiJobsAhead`) y al modelo se le dice su puesto; con 5 suyos, `SummaryTexts.TooMany`.
 - **Política de ruido** (2.2): `GET noise-policy` y `POST noise-policy/count` (el recuento de una política sin guardar), para cualquier
   usuario con sesión (`[Authorize]` de la clase); `POST noise-policy` la guarda, `[Authorize(Roles = "ProjectManager, Admin")]`, y
   devuelve lo que se guardó (sin los ids que no existen ni los de KNote).
 - **Selección** (2.3): `POST selection` (`NoteSelectionRequestDto` → `NoteSelectionResultDto`, sin IA, cancelada si se cierra la petición) y
   `POST relevance/corrections` (los cambios de «Review selection», guardados en «Note relevance»), Staff+, con `EnforceAuthorization`.
-- **El resumen de un periodo** (2.5): las mismas rutas de los documentos (`documents/estimate`, `documents`, `documents/progress`,
-  `documents/cancel`) con `Kind = PeriodSummary` y `Period` (sin documento); el trabajo es el mismo `DocumentProcess` de la cola, con el
+- **El resumen de un periodo** (2.5): las mismas rutas de los documentos (`documents/estimate`, `documents`, `documents/runs`,
+  `documents/cancel/{jobId}`) con `Kind = PeriodSummary` y `Period` (sin documento); el trabajo es el mismo `DocumentProcess` de la cola, con el
   asunto como `FileName` del progreso.
 - **Las dudosas con IA** (2.4): `POST selection/classify` (`NoteClassificationRequestDto`: hasta 10 notas y el alias del modelo; sin él, el
   LLM recomendado del repositorio o el predeterminado, como los documentos) hace un lote con `AiNoteClassifier` y devuelve las respuestas

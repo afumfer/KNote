@@ -298,20 +298,21 @@ public class KntAtlasJobsTests
         await jobs.StopAsync(CancellationToken.None);
     }
 
-    // KNote Atlas, stage 2 (D18): the summaries of documents are one per user, in the same queue; each user sees and cancels
-    // their own.
+    // KNote Atlas, stage 2 (D18) and T.3a (T24, T27-T29): a user can queue several summaries of documents, one after another in the same
+    // queue (exactly the same request gives the run there is; 5 at most); each user sees and cancels their own, one by one.
     [TestMethod]
-    public async Task TheSummariesOfDocuments_AreOnePerUser_InTheSameQueue()
+    public async Task TheSummariesOfDocuments_AreSeveralPerUser_InTheSameQueue()
     {
+        var held = Guid.NewGuid();
         var release = new TaskCompletionSource<Result<DocumentProcessProgressDto>>(TaskCreationOptions.RunContinuationsAsynchronously);
-        var started = new List<string>();
+        var started = new List<Guid>();
         var jobs = new KntAtlasJobs(new HeldRuns().RunAsync, NoResources, NullLogger<KntAtlasJobs>.Instance,
             async (job, progress, cancellationToken) =>
             {
                 lock (started)
-                    started.Add(job.UserName);
+                    started.Add(job.Request.ResourceId);
                 progress.Report(new DocumentProcessProgressDto { Phase = EnumDocumentProcessPhase.Reading, CallsTotal = 5 });
-                if (job.UserName == "ana")
+                if (job.Request.ResourceId == held && string.IsNullOrEmpty(job.Request.Language))
                     using (cancellationToken.Register(() => release.TrySetCanceled(cancellationToken)))
                         return await release.Task;
                 return new Result<DocumentProcessProgressDto>(new DocumentProcessProgressDto { Phase = EnumDocumentProcessPhase.Completed, NoteNumber = 7 });
@@ -319,23 +320,45 @@ public class KntAtlasJobsTests
         await jobs.StartAsync(CancellationToken.None);
         var repositoryId = Guid.NewGuid();
         var provider = new AiProviderRef { Model = "m" };
+        DocumentProcessRequestDto Request(Guid resourceId, string language = "") => new() { ResourceId = resourceId, Language = language };
 
-        jobs.EnqueueDocument(repositoryId, "Repo", "ana", provider, new DocumentProcessRequestDto { ResourceId = Guid.NewGuid() });
-        await WaitForAsync(() => { lock (started) return started.Contains("ana"); });
-        var again = jobs.EnqueueDocument(repositoryId, "Repo", "ana", provider, new DocumentProcessRequestDto { ResourceId = Guid.NewGuid() });
-        var luis = jobs.EnqueueDocument(repositoryId, "Repo", "luis", provider, new DocumentProcessRequestDto { ResourceId = Guid.NewGuid() });
+        var first = jobs.EnqueueDocument(repositoryId, "Repo", "ana", provider, Request(held)).Entity;
+        await WaitForAsync(() => { lock (started) return started.Contains(held); });
+        var again = jobs.EnqueueDocument(repositoryId, "Repo", "ana", provider, Request(held));
+        var second = jobs.EnqueueDocument(repositoryId, "Repo", "ana", provider, Request(held, "Spanish"));
+        var luis = jobs.EnqueueDocument(repositoryId, "Repo", "luis", provider, Request(Guid.NewGuid()));
 
-        Assert.AreEqual(EnumDocumentProcessPhase.Reading, again.Phase, "the one she already has");
-        Assert.AreEqual(EnumDocumentProcessPhase.Queued, luis.Phase, "his own, waiting in the queue");
-        Assert.AreEqual(1, luis.QueuePosition);
-        Assert.IsNull(jobs.GetDocumentProgress(repositoryId, "eva"));
-        Assert.IsFalse(jobs.CancelDocument(repositoryId, "eva"), "nothing of hers to cancel");
+        Assert.AreEqual(first.JobId, again.Entity.JobId, "exactly the same request: the run she has");
+        Assert.AreEqual(EnumDocumentProcessPhase.Reading, again.Entity.Phase);
+        Assert.AreNotEqual(first.JobId, second.Entity.JobId, "the same document into another language: another run");
+        Assert.AreEqual(EnumDocumentProcessPhase.Queued, second.Entity.Phase);
+        Assert.AreEqual(1, second.Entity.QueuePosition);
+        Assert.AreEqual(2, luis.Entity.QueuePosition, "his own, behind hers");
 
-        Assert.IsTrue(jobs.CancelDocument(repositoryId, "ana"));
-        await WaitForAsync(() => jobs.GetDocumentProgress(repositoryId, "luis")?.Phase == EnumDocumentProcessPhase.Completed);
-        Assert.AreEqual(EnumDocumentProcessPhase.Canceled, jobs.GetDocumentProgress(repositoryId, "ana")!.Phase);
-        Assert.AreEqual(7, jobs.GetDocumentProgress(repositoryId, "luis")!.NoteNumber);
-        Assert.AreEqual("luis", jobs.GetDocumentProgress(repositoryId, "luis")!.RequestedBy);
+        // Five of hers at most, queued or running.
+        for (var i = 0; i < 3; i++)
+            Assert.IsTrue(jobs.EnqueueDocument(repositoryId, "Repo", "ana", provider, Request(Guid.NewGuid())).IsValid);
+        var tooMany = jobs.EnqueueDocument(repositoryId, "Repo", "ana", provider, Request(Guid.NewGuid()));
+        Assert.IsFalse(tooMany.IsValid);
+        Assert.AreEqual(SummaryTexts.TooMany, tooMany.ErrorMessage);
+        Assert.IsTrue(jobs.EnqueueDocument(repositoryId, "Repo", "ana", provider, Request(held)).IsValid, "the same one is not one more");
+
+        var anas = jobs.GetDocumentRuns(repositoryId, "ana");
+        Assert.AreEqual(5, anas.Count);
+        Assert.AreEqual(first.JobId, anas.Last().JobId, "the newest first");
+        Assert.AreEqual(0, jobs.GetDocumentRuns(repositoryId, "eva").Count);
+        Assert.IsFalse(jobs.CancelDocument(repositoryId, "eva", first.JobId), "not hers");
+        Assert.IsFalse(jobs.CancelDocument(repositoryId, "luis", first.JobId), "not his");
+
+        // Canceling one, the others go on.
+        Assert.IsTrue(jobs.CancelDocument(repositoryId, "ana", first.JobId));
+        await WaitForAsync(() => jobs.GetDocumentRuns(repositoryId, "luis").Single().Phase == EnumDocumentProcessPhase.Completed);
+        anas = jobs.GetDocumentRuns(repositoryId, "ana");
+        Assert.AreEqual(EnumDocumentProcessPhase.Canceled, anas.Single(r => r.JobId == first.JobId).Phase);
+        Assert.IsTrue(anas.Where(r => r.JobId != first.JobId).All(r => r.Phase == EnumDocumentProcessPhase.Completed));
+        var luisRun = jobs.GetDocumentRuns(repositoryId, "luis").Single();
+        Assert.AreEqual(7, luisRun.NoteNumber);
+        Assert.AreEqual("luis", luisRun.RequestedBy);
         await jobs.StopAsync(CancellationToken.None);
     }
 }

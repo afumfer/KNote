@@ -700,8 +700,8 @@ como «Tipo de nota · Atributo»; si no se pueden leer, ninguno; los elegidos, 
 resumen) se guardan en cada cambio (`Remember`, en memoria) en `AppUserState.Session.PeriodSummaries` por repositorio y usuario
 (`Store.AppUserName`), se escriben a disco con `SaveSettings` al estimar, generar, cambiar de repositorio o cerrar la sección (y la app al
 salir) y vuelven al cargar el repositorio (`ApplyParametersAsync`: la carpeta y el modelo, si siguen existiendo; sin ellos, el idioma de la
-versión anterior, `PeriodSummaryLanguages`, que ya solo se lee); «Estimate» (`AiDocumentProcessor.EstimateAsync`), «Generate» (`Store.DocumentProcessing.Start` con `Kind = PeriodSummary`, nunca a la
-vez que otro trabajo de KNote Atlas), su progreso (`DocumentProcessingProgressChanged`), «Cancel» y «Open the note»; cada campo pasa al
+versión anterior, `PeriodSummaryLanguages`, que ya solo se lee); «Estimate» (`AiDocumentProcessor.EstimateAsync`), «Generate» (`Store.DocumentProcessing.Start` con `Kind = PeriodSummary`, en la cola
+de la mesa `Ai` tras los que haya; la sección sigue `FindPeriod`, T.3a), su progreso (`DocumentProcessingProgressChanged` de su ejecución), «Cancel» (solo la suya) y «Open the note»; cada campo pasa al
 `Ctrl` al cambiar (un refresco de la vista no lo pisa) y el panel tiene scroll. Lo que hay debajo de los campos de la selección se coloca
 en código (`RepositoryPeriodSummaryForm.LayoutSections`, en cada refresco y al cambiar de tamaño): cada parte mide lo que su texto y las
 vacías u ocultas (las dudosas, la estimación, el progreso) no dejan hueco; qué se ve lo decide el estado del `Ctrl`, no `Visible`, que es
@@ -765,7 +765,13 @@ estado, del progreso y de las preguntas son los de `Model/Core/SemanticIndexText
 - **Indexado** (`Core/SemanticIndexJob`, `Store.SemanticIndex`): un trabajo a la vez en la app, del `Store` y no del
   editor (el editor se puede cerrar), como un trabajo de la mesa `Ai` del motor de la app (T.2a; antes, su propio `Task.Run`) con el
   `ServiceRef` del repositorio (el usuario y el rol de la app; la autorización de comandos está activa). `ResourceProcessingJob` y
-  `DocumentProcessingJob`, igual: sus ventanas no cambian. Publica el progreso en `Store.Events`
+  `DocumentProcessingJob`, igual: sus ventanas no cambian. **`DocumentProcessingJob` tiene varias ejecuciones** (T.3a, T24): una
+  `DocumentProcessRun` por resumen, traducción o resumen de un periodo (su servicio, repositorio, petición, `JobId` del motor y progreso, con su
+  puesto mientras espera), la más nueva primero; la misma petición (`DocumentProcessRules.RunKey` con el modelo) da la que hay, 5 vivas como
+  mucho por repositorio, y se olvidan las terminadas pasadas las 20. Cada una es un trabajo propio del motor (`DesktopJobs.RunOwn`, dueño = su
+  clave); `Find`/`FindPeriod` dan la que sigue cada ventana (la viva o la última), `DocumentProcessRun.Cancel` la quita de la cola o la para, y
+  `CancelAll` las cancela al cerrar la app. `DocumentProcessingProgressChanged` lleva la ejecución (`Run`): cada ventana solo atiende la suya, y
+  un cambio en la mesa `Ai` vuelve a publicar las que esperan (su puesto). `StatusBarText`: la que corre y «(+N queued)». El del índice publica su progreso en `Store.Events`
   (`SemanticIndexProgressChanged`, en el hilo de la UI, unas pocas veces por segundo) para la pestaña y la barra de
   estado de la ventana principal. Al cerrar la app se cancela (lo hecho se conserva). Mientras dura, la puesta al día que pide la búsqueda de ese
   repositorio (`IndexRefreshJob`, en la misma mesa `Ai`) espera su turno.
@@ -869,8 +875,8 @@ estado, del progreso y de las preguntas son los de `Model/Core/SemanticIndexText
   (`[KntAuthorize(Staff)]`, `IViewLongDocumentSummary`, `Views/LongDocumentSummaryForm`, no modal): idioma (lista de
   `SummaryTexts.Languages` y texto libre; el último del repositorio en `AppUserState.Session.SummaryLanguages`), extensión y modelo
   (por defecto el de `Store.GetPhotoDescriberAsync`: el LLM recomendado del repositorio o el último elegido); «Estimate»
-  (`AiDocumentProcessor.EstimateAsync`), «Generate» (`Store.DocumentProcessing`, uno a la vez en la app: con otro resumen o traducción, el aviso
-  `SummaryTexts.OtherRunning`; con el índice o los recursos en marcha, espera en la cola), el progreso por `DocumentProcessingProgressChanged` y en la barra de estado de la ventana principal,
+  (`AiDocumentProcessor.EstimateAsync`), «Generate» (`Store.DocumentProcessing.Start`; desde la T.3a, varios en la cola de la mesa `Ai`, uno tras otro, 5 como mucho:
+  `SummaryTexts.TooMany`; la estimación dice cuántos trabajos hay delante, `DesktopJobs.AiJobsAhead`), el progreso de la ejecución de su documento y tipo (`Run`, `Store.DocumentProcessing.Find`) por `DocumentProcessingProgressChanged` y en la barra de estado de la ventana principal,
   «Cancel» y «Open the note» (`NoteEditorCtrl`). Cerrar la ventana no para el trabajo; abrirla otra vez para ese documento lo muestra.
   «Transcribe them first» lanza `TranscribeRequested`, que abre `DocumentTextForm` transcribiendo. `SaveSettings` es `internal` para
   los tests (`Store.SaveConfig` escribe la configuración real). Tests en `LongDocumentSummaryCtrlTests` y `DocumentProcessingJobTests`.
@@ -884,7 +890,7 @@ estado, del progreso y de las preguntas son los de `Model/Core/SemanticIndexText
   y «Continue» seguían desactivados hasta tocar otro control.
   **Desde el asistente** (2.1b2b, `process_document`): `Core/KNoteAiToolsHost` (con el repositorio del asistente) da el modelo de la
   ventana (`Store.GetPhotoDescriberAsync`) y, aceptada la tarjeta, lanza `Store.DocumentProcessing` en el hilo de la UI (como un clic:
-  el trabajo publica ahí su progreso); con otro resumen o traducción en marcha, falla con `SummaryTexts.OtherRunning` (el índice o los recursos no lo impiden: espera en la cola). Tests en
+  el trabajo publica ahí su progreso); detrás de otros trabajos queda en cola y la tarjeta dice cuántos hay delante (`AiJobsAhead`); con 5, `SummaryTexts.TooMany`. Tests en
   `KNoteAiToolsHostDocumentTests`.
   **Copiar a la descripción** (2.1b2): `DocumentTextForm` recibe de `NoteEditorForm` (solo en modo edición) `InsertTextInDescription`,
   y su botón «Copy to description» (activo con texto seleccionado) le pasa la selección: limpia (`DocumentTexts.ForDescription`, sin

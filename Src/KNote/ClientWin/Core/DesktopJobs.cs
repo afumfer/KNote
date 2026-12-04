@@ -90,7 +90,15 @@ public sealed class DesktopJobs
     /// itself, after another run (the index after a summary or the resources): the panel shows it as KNote's.
     /// </summary>
     public Task RunOwnAsync(string kind, IKntService service, CancellationTokenSource own, Func<Action<AtlasJobProgress.Line>, Task> run,
-        Action notRun, bool automatic = false)
+        Action notRun, bool automatic = false) =>
+        RunOwn(kind, service, owner: null, own, run, notRun, automatic).Completion;
+
+    /// <summary>
+    /// As RunOwnAsync, with its owner (several of a kind in a repository, one per owner: the summaries and translations, T.3a, T24) and the
+    /// job in the engine (its place in the queue).
+    /// </summary>
+    public (Guid JobId, Task Completion) RunOwn(string kind, IKntService service, string owner, CancellationTokenSource own,
+        Func<Action<AtlasJobProgress.Line>, Task> run, Action notRun, bool automatic = false)
     {
         var ui = SynchronizationContext.Current;
         var ran = false;
@@ -102,10 +110,10 @@ public sealed class DesktopJobs
         };
         var repositoryId = service?.RepositoryRef?.RepositoryId ?? Guid.Empty;
         var jobId = automatic
-            ? Engine.EnqueueAutomatic(repositoryId, kind, request: work, userName: _store.AppUserName)
-            : Engine.Enqueue(repositoryId, kind, request: work, userName: _store.AppUserName);
+            ? Engine.EnqueueAutomatic(repositoryId, kind, request: work, owner: owner, userName: _store.AppUserName)
+            : Engine.Enqueue(repositoryId, kind, request: work, owner: owner, userName: _store.AppUserName);
         var completion = Engine.CompletionAsync(jobId);
-        return completion.ContinueWith(_ =>
+        return (jobId, completion.ContinueWith(_ =>
         {
             if (ran)
                 return;
@@ -113,8 +121,15 @@ public sealed class DesktopJobs
                 ui.Post(_ => notRun(), null);
             else
                 notRun();
-        }, TaskScheduler.Default);
+        }, TaskScheduler.Default));
     }
+
+    /// <summary>The jobs of the Ai lane running or queued now (what a new run of KNote Atlas would wait for, T24).</summary>
+    public int AiJobsAhead() =>
+        Engine.Snapshot().Count(j => j.Lane == EnumJobLane.Ai && (j.State == EnumJobState.Running || j.QueuePosition != null));
+
+    /// <summary>The place of a job in the queue of its lane (1 = the next one), or 0 if it is not queued.</summary>
+    public int QueuePositionOf(Guid jobId) => jobId == Guid.Empty ? 0 : Engine.Get(jobId)?.QueuePosition ?? 0;
 
     private static void TryCancel(CancellationTokenSource source)
     {

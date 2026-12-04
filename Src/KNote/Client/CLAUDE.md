@@ -247,7 +247,7 @@ estado, del progreso y de las preguntas son los de `Model/Core/SemanticIndexText
   la suya. Sin nada, *AI personalization*. Las pestañas de `KntSections` (`AtlasModels`...) dan el texto y el icono.
 - `AtlasRepositoryModels`: los modelos del repositorio, con los avisos de modelo que el Server no tiene o que es de pago
   (`installation-models`). `AtlasSemanticIndex`: estado, «Create index» / «Update now», «Rebuild», «Cancel», el progreso
-  con sus errores, que se consulta mientras dura, y los índices de otros modelos con su botón para borrarlos.
+  con sus errores, que se lee mientras dura con `KntJobWatch` (T.3a), y los índices de otros modelos con su botón para borrarlos.
   `AtlasResources` (etapa 4): «Process pending resources» (`api/resources`), con los textos de `ResourceProcessingTexts`.
 - **Noise policy** (etapa 2, 2.2; `KntSections.AtlasNoisePolicy`, `?tab=noise`, para todos): `AtlasNoisePolicy` (`IStore.Summaries`,
   `api/summaries/noise-policy`), con `CanSave` (ProjectManager, Admin; quien no, la ve con un aviso). Los tipos en un
@@ -275,8 +275,8 @@ estado, del progreso y de las preguntas son los de `Model/Core/SemanticIndexText
   `localStorage`, `KNotePeriodSummary:{RepositoryId}:{usuario}`, como un `PeriodSummaryParametersDto`, y se leen antes de pedir la primera
   selección (la carpeta, si sigue existiendo; el modelo y los atributos, si siguen en sus listas); sin ellos, el idioma de la clave anterior
   `KNotePeriodSummaryLanguage:{RepositoryId}`; «Estimate» y «Generate» van por `IStore.Summaries.EstimateDocumentAsync`/`SummarizeDocumentAsync` con
-  `Kind = PeriodSummary` (el mismo trabajo de la cola, uno por usuario: si el usuario tiene un documento en marcha, `SummaryTexts.YoursRunning`),
-  el progreso cada 1,5 s (`SummaryTexts.Progress`), «Cancel» y «Open the note» (`KntWindows.OpenEditAsync`); al terminar, la selección se
+  `Kind = PeriodSummary` (el mismo trabajo de la cola: varios por usuario, T.3a; la sección sigue la última de periodo, `DocumentProcessRules.ForPeriod`),
+  el progreso con `KntJobWatch` (`SummaryTexts.Progress`), «Cancel» (de esa ejecución, por su `JobId`) y «Open the note» (`KntWindows.OpenEditAsync`); al terminar, la selección se
   vuelve a pedir (la IA pudo clasificar dudosas).
 - **Búsqueda** (`NotesSearch.razor`): selector «Words / Meaning» (`RadzenSelectBar`); el modo va en la URL
   (`mode=meaning`) y en la posición de la lista. En «Words» (4.6a, D18, las mismas que `ClientWin`): «Search in note description»,
@@ -544,8 +544,8 @@ Patrones ya establecidos que hay que seguir:
   `summarize` de la tarjeta de un documento en `NoteKResources` (Staff+, `KntAccess` al pulsar) abren `LongDocumentSummaryDialog`
   (`IStore.Summaries`, `api/summaries`): idioma (`RadzenAutoComplete` sobre `SummaryTexts.Languages`, texto libre; el último del
   repositorio en `localStorage`, `KNoteSummaryLanguage:{RepositoryId}`), extensión y modelo (el recomendado del repositorio, alias
-  vacío, que resuelve el `Server`, u otro de `GetProvidersAsync`); «Estimate», «Generate» y el progreso, pedido cada 1,5 s sin
-  notificar errores. El trabajo está en la cola del `Server` (uno por usuario): sigue si se cierra el diálogo y, al abrirlo otra vez,
+  vacío, que resuelve el `Server`, u otro de `GetProvidersAsync`); «Estimate» (con los trabajos de delante), «Generate» y el progreso, leído con `KntJobWatch` sin
+  notificar errores. El trabajo está en la cola del `Server` (varios por usuario, T.3a; el diálogo sigue la última de su documento y tipo, `DocumentProcessRules.ForDocument`): sigue si se cierra el diálogo y, al abrirlo otra vez,
   se ve. «Open the note» al terminar (`KntWindows.OpenEditAsync`, en el mismo clic). «Transcribe them first» cierra el diálogo con
   `TranscribeResult`: el visor pasa a «Text» y transcribe; desde la tarjeta se abre el visor con `StartInText`. Textos en
   `Model/Core/SummaryTexts`, comunes con `ClientWin`.
@@ -592,7 +592,9 @@ Patrones ya establecidos que hay que seguir:
   cuando un trabajo entra o sale de la lista; el progreso se aplica al llegar, `JobPanelRules.Apply`). En la cabecera, `Shared/KntJobsIndicator`: un
   icono que abre el panel (la Web no tiene menú *Tools*) y, con trabajos que llevan 2 s en marcha (T15), «2 jobs running». El panel es
   `Shared/BackgroundJobsDialog` (`Large`): la pestaña *Now* (T16) con «Cancel» (quien lo pidió o un Admin; el `Server` lo comprueba). Los diálogos
-  que consultan el progreso cada 1,5 s siguen así hasta la T.3 (T17).
+  que siguen un trabajo de KNote Atlas (el índice, los recursos, los resúmenes, «Update index» del aviso) lo hacen con
+  `AppStoreService/KntJobWatch` (T.3a, T23): vuelven a leer su progreso cuando el hub trae un cambio de un trabajo de la mesa `Ai`, uno a la
+  vez y como mucho una vez por segundo; sin hub, cada 10 s (T31). La lectura dice si queda algo que seguir; antes preguntaban cada 1-1,5 s.
 - **Avisos de alarmas** (`AppStoreService/AlarmNotices`, `Shared/KntAlarmNoticesButton` y `KntAlarmNoticesPanel`,
   `js/kntAlarms.js`): las alarmas *Application info* del usuario que vencen, como el panel de alarmas de `ClientWin`.
   `MainLayout` lo arranca para un usuario Staff+ con sesión y lo para al cerrarla (`StartForUserAsync`, como el chat

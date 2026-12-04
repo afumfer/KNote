@@ -60,16 +60,14 @@ public class LongDocumentSummaryCtrl : CtrlViewBase<IViewLongDocumentSummary>
 
     public DocumentTranslationDto Unfinished => IsTranslation ? Translations.FirstOrDefault(t => !t.Finished) : null;
 
-    // The run of the Store, if it is the summary or the translation (as this window) of this document (running or the last one).
-    public DocumentProcessProgressDto Progress =>
-        Store.DocumentProcessing.IsOf(Service) && Store.DocumentProcessing.Progress is { } progress
-            && progress.ResourceId == Document?.ResourceId && progress.Kind == Kind ? progress : null;
+    // The run of the Store this window follows (T30): the summary or the translation (as this window) of this document of the repository,
+    // queued or running or, without any, the last one. Others of the user go on in the queue (T.3a, T24).
+    public DocumentProcessRun Run =>
+        Document == null || Service == null ? null : Store.DocumentProcessing.Find(Service, Document.ResourceId, Kind);
 
-    public bool IsRunning => Store.DocumentProcessing.IsRunning && Progress != null;
+    public DocumentProcessProgressDto Progress => Run?.Progress;
 
-    // Another summary or translation going on (of another document, or a period summary): one at a time in the app. The index and the
-    // resources don't stop it: it waits in the queue of the app's engine (T.2b).
-    public bool OtherRunning => Store.DocumentProcessing.IsRunning && !IsRunning;
+    public bool IsRunning => Run?.IsRunning == true;
 
     // «Transcribe them first» (the window that has the transcription of the document opens it).
     public event EventHandler TranscribeRequested;
@@ -123,7 +121,12 @@ public class LongDocumentSummaryCtrl : CtrlViewBase<IViewLongDocumentSummary>
                 return;
             }
             if (estimate.IsValid)
+            {
                 Estimate = estimate.Entity;
+                // What it would wait for in the queue of the app (T.3a, T24).
+                if (Estimate != null)
+                    Estimate.JobsAhead = Store.Jobs.AiJobsAhead();
+            }
             else
                 EstimateError = estimate.ErrorMessage;
         }
@@ -135,8 +138,8 @@ public class LongDocumentSummaryCtrl : CtrlViewBase<IViewLongDocumentSummary>
     }
 
     /// <summary>
-    /// Starts the summary or the translation in the Store: false (and why, in the view) if another run of KNote Atlas is going on. A
-    /// translation into the language of one not finished asks first whether to continue that one.
+    /// Queues the summary or the translation in the Store (T.3a, T24: after the others of the queue): false (and why, in the view) with too
+    /// many queued. A translation into the language of one not finished asks first whether to continue that one.
     /// </summary>
     public async Task<bool> GenerateAsync()
     {
@@ -173,9 +176,10 @@ public class LongDocumentSummaryCtrl : CtrlViewBase<IViewLongDocumentSummary>
     {
         var index = await Service.SemanticSearch.GetIndexStatusAsync();
         var hasIndex = index.IsValid && index.Entity?.Status != EnumSemanticIndexStatus.None;
-        if (!Store.DocumentProcessing.Start(Service, ServiceRef.Name, Provider, request, hasIndex))
+        var started = Store.DocumentProcessing.Start(Service, ServiceRef.Name, Provider, request, hasIndex);
+        if (!started.IsValid)
         {
-            View.ShowInfo(SummaryTexts.OtherRunning);
+            View.ShowInfo(started.ErrorMessage);
             return false;
         }
 
@@ -184,10 +188,11 @@ public class LongDocumentSummaryCtrl : CtrlViewBase<IViewLongDocumentSummary>
         return true;
     }
 
+    // Only the run of this window: the others go on.
     public void Cancel()
     {
-        if (IsRunning)
-            Store.DocumentProcessing.Cancel();
+        if (Run is { IsRunning: true } run)
+            Store.DocumentProcessing.Cancel(run);
     }
 
     public void RequestTranscription() => TranscribeRequested?.Invoke(this, EventArgs.Empty);
@@ -233,12 +238,13 @@ public class LongDocumentSummaryCtrl : CtrlViewBase<IViewLongDocumentSummary>
 
     private async void OnProgressChanged(DocumentProcessingProgressChanged change)
     {
-        if (!PreconditionsMet || ControllerState == EControllerState.Finalized || Document == null)
+        // Only the run of this window (the others of the queue also publish theirs).
+        if (!PreconditionsMet || ControllerState == EControllerState.Finalized || Document == null || change.Run != Run)
             return;
         View.RefreshProgress();
 
         // A translation that stopped (or ended): how far it went, for «Continue».
-        if (IsTranslation && Progress?.IsFinished == true && !IsRunning)
+        if (IsTranslation && !change.Run.IsRunning)
         {
             await LoadTranslationsAsync();
             if (ControllerState != EControllerState.Finalized)

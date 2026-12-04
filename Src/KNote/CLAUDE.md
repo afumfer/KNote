@@ -615,7 +615,10 @@ independientes. Se configuran en `Server/appsettings.json` → sección `Reposit
   las claves siguen igual, y una tarea renombrada guarda su nombre anterior en `AiTask.FormerNames` (el atributo «Task» de las notas
   de instrucciones guarda el nombre, y `AiTaskCatalog.Find` lo encuentra). **El motor** es `Ai/AiSummaryEngine`,
   genérico sobre piezas (`Model/Core/SummaryPieces`: las páginas de un PDF con su etiqueta «p. N», o trozos por párrafos sin
-  ella): lotes que caben en el contexto (`SummaryBatches`, unos 4 caracteres por token), apuntes de cada lote, «resúmenes de
+  ella): lotes que caben en el contexto (`SummaryBatches`, unos 3 caracteres por token: un manual técnico en español da 3,2-3,5 con
+  `qwen3.5:9b`, y con 4 sus lotes no cabían; Ollama recortaba antes en silencio lo que no cabía y ahora rechaza la llamada, «the prompt
+  is longer than the context length…», 2026-12-04; un lote rechazado así, `SummaryBatches.IsContextExceeded`, se lee en dos mitades,
+  `AiSummaryEngine.AskFittingAsync`, también en las uniones; una pieza sola que no cabe es el error del proveedor), apuntes de cada lote, «resúmenes de
   resúmenes» mientras no caben juntos y la redacción final, con las tareas sin herramientas de la etapa 4 (`AiResourceTask`) y la
   tarea `SummarizeLongDocument`; la 2.5 lo usará con notas sin cambiarlo. **KNote fija el contexto** de esas llamadas
   (`Ai/AiSummaryContext`: el «Context size» del proveedor o min(`/api/show`, 16.384) en Ollama; 32.000 en OpenAI y Anthropic).
@@ -624,7 +627,7 @@ independientes. Se configuran en `Server/appsettings.json` → sección `Reposit
   (`@DerivedFrom`, de la nota nueva a la del documento), con la versión original de la IA adjunta y bloqueada; los textos, en
   `LongDocumentRules`. La nota del documento no cambia (ni su fecha). Cancelado o fallido, no se guarda nada; un documento cambiado
   mientras se resumía, tampoco. Las páginas escaneadas sin texto se dejan fuera y la nota lo dice. Trabajos: `KntAtlasJobs`
-  (`DocumentProcess`, uno por usuario) y `Store.DocumentProcessing` en `ClientWin`. Tests en `Tests/SummaryRulesTests`,
+  (`DocumentProcess`) y `Store.DocumentProcessing` en `ClientWin`, varios por usuario en la cola (ver «Varios resúmenes en la cola»). Tests en `Tests/SummaryRulesTests`,
   `ServiceTests/DocumentSummaryServiceTests`, `InProcessIntegrationTests/SummaryInProcessTests`, `KntAtlasJobsTests` y
   `ClientWin.Tests/DocumentProcessingJobTests`; con un modelo real, `ServiceTests/AiDocumentProcessorSmokeTests` y la medida
   `ServiceTests/LongDocumentMeasure` (ver `ClientWin.Tests/CLAUDE.md`).
@@ -696,7 +699,7 @@ independientes. Se configuran en `Server/appsettings.json` → sección `Reposit
   y el smoke `ServiceTests/AiNoteClassifierSmokeTests` (`RequiresRealAiProvider`, `KNOTE_RESOURCE_SMOKE_MODEL`).
 - **El resumen de un periodo (KNote Atlas, etapa 2, 2.5, CU-16, CU-17, P1-P7)**: **un tipo más del trabajo de los resúmenes**
   (`EnumDocumentProcessKind.PeriodSummary`, `DocumentProcessRequestDto.Period`): la misma cola del `Server` (`KntAtlasJobs`,
-  `DocumentProcess`, uno por usuario: un resumen de un documento o de un periodo), el mismo trabajo de `ClientWin`, el mismo progreso
+  `DocumentProcess`: resúmenes de documentos y de periodos, varios por usuario), el mismo trabajo de `ClientWin`, el mismo progreso
   y la misma cancelación, y las mismas rutas (`api/summaries/documents/...`). `Ai/AiPeriodSummarizer` (desde `AiDocumentProcessor`):
   `IKntSummaryService.PreparePeriodAsync` (Staff: la selección y, de cada nota que entra, su ruta, su texto limpio, sus tareas con
   actividad en el periodo y las descripciones de sus recursos, sin el texto de sus documentos), las dudosas que queden preguntadas antes
@@ -758,6 +761,17 @@ Los trabajos de KNote Atlas de las dos apps **pasan su progreso al motor** (`Mod
 una traducción o los recursos es **de KNote** (`KntJobEngine.EnqueueAutomatic`: «KNote» en el panel, solo un Admin la cancela) y su estado dice
 por qué está (`AtlasJobProgress.AfterNote`/`AfterResources`); y en `ClientWin` ya no hay «un trabajo de KNote Atlas a la vez» (T18): uno de cada
 tipo, y el de otro tipo espera en la cola de la mesa `Ai`.
+**T.3a, varios resúmenes en la cola** (T23-T31): los resúmenes extendidos, las traducciones y los resúmenes de un periodo son **varios por
+usuario**, uno tras otro en la mesa `Ai` (T24). La regla pura es `Model/Core/DocumentProcessRules`: `RunKey` (la petición entera: tipo,
+documento, idioma sin mayúsculas ni espacios, extensión salvo en una traducción, modelo, `ContinueNoteId` y todos los campos del periodo, los
+atributos en cualquier orden; la misma petición es la misma ejecución, T27), `MaxPerUser` (5 en cola o en marcha por usuario y repositorio,
+`CanQueue`, `SummaryTexts.TooMany`, T28), `KeepFinished` (20 terminadas en memoria) y qué sigue cada ventana (`ForDocument`: la última de su
+documento y tipo; `ForPeriod`, T30). La estimación dice cuántos trabajos hay delante (`DocumentProcessEstimateDto.JobsAhead`,
+`SummaryTexts.JobsAhead`) y el asistente, su puesto (`SummaryTexts.QueuedAs`, `AiActionRules.Outcome`). `Server`: `GET documents/runs` y
+`POST documents/cancel/{jobId}` (T29, ver `Server/CLAUDE.md`); la Web sigue cada ejecución con el hub de trabajos (`KntJobWatch`, T23; sin hub,
+cada 10 s, T31). `ClientWin`: `Store.DocumentProcessing` guarda una `DocumentProcessRun` por ejecución (ver `ClientWin/CLAUDE.md`). Tests en
+`Tests/DocumentProcessRulesTests`, `InProcessIntegrationTests/KntAtlasJobsTests` y `SummaryInProcessTests`, `ServiceTests/AiProcessDocumentToolTests`
+y `ClientWin.Tests/DocumentProcessingJobTests`.
 
 - **Piezas** (`Service/Jobs/KntJob.cs`): `IKntJob` (`Kind`, `Traits`, `DefaultSettings`, `RunAsync`), `KntJobTraits` (ámbito repositorio o
   instalación, mesa, urgencia, si necesita testigo, si es periódico, en qué hosts, si corre al abrir un repositorio), `KntJobContext` (el

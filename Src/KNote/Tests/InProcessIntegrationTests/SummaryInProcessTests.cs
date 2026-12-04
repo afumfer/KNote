@@ -76,12 +76,12 @@ public class SummaryInProcessTests
         for (var i = 0; i < 200 && progress?.IsFinished != true; i++)
         {
             await Task.Delay(50);
-            progress = (await staff.GetFromJsonAsync<Result<DocumentProcessProgressDto>>("api/summaries/documents/progress", _json))!.Entity;
+            progress = await LastRunAsync(staff);
         }
         Assert.AreEqual(EnumDocumentProcessPhase.Completed, progress!.Phase, progress.Message);
         Assert.AreEqual(staffName, progress.RequestedBy);
         Assert.AreEqual(0, _chatClients.LastTools.Count, "No tools.");
-        Assert.IsNull((await _admin.GetFromJsonAsync<Result<DocumentProcessProgressDto>>("api/summaries/documents/progress", _json))!.Entity,
+        Assert.IsNull(await LastRunAsync(_admin),
             "each user sees their own");
 
         using var service = _factory.CreateServiceForRepository(0);
@@ -182,7 +182,7 @@ public class SummaryInProcessTests
         for (var i = 0; i < 200 && progress?.IsFinished != true; i++)
         {
             await Task.Delay(50);
-            progress = (await staff.GetFromJsonAsync<Result<DocumentProcessProgressDto>>("api/summaries/documents/progress", _json))!.Entity;
+            progress = await LastRunAsync(staff);
         }
         Assert.AreEqual(EnumDocumentProcessPhase.Completed, progress!.Phase, progress.Message);
         Assert.AreEqual(EnumDocumentProcessKind.PeriodSummary, progress.Kind);
@@ -253,7 +253,7 @@ public class SummaryInProcessTests
         for (var i = 0; i < 200 && progress?.IsFinished != true; i++)
         {
             await Task.Delay(50);
-            progress = (await staff.GetFromJsonAsync<Result<DocumentProcessProgressDto>>("api/summaries/documents/progress", _json))!.Entity;
+            progress = await LastRunAsync(staff);
         }
         Assert.AreEqual(EnumDocumentProcessPhase.Completed, progress!.Phase, progress.Message);
         Assert.AreEqual(staffName, progress.RequestedBy);
@@ -281,7 +281,7 @@ public class SummaryInProcessTests
         for (var i = 0; i < 200 && progress?.IsFinished != true; i++)
         {
             await Task.Delay(50);
-            progress = (await staff.GetFromJsonAsync<Result<DocumentProcessProgressDto>>("api/summaries/documents/progress", _json))!.Entity;
+            progress = await LastRunAsync(staff);
         }
         Assert.AreEqual(EnumDocumentProcessPhase.Completed, progress!.Phase, progress.Message);
         Assert.AreEqual(EnumDocumentProcessKind.Translate, progress.Kind);
@@ -313,6 +313,51 @@ public class SummaryInProcessTests
         Assert.AreEqual(HttpStatusCode.BadRequest, response.StatusCode);
         StringAssert.Contains(await response.Content.ReadAsStringAsync(), "is not configured in this Server");
     }
+
+    // T.3a (T29): the user's runs, the newest first; several of a user, each one followed and canceled by its job.
+    [TestMethod]
+    public async Task AUserQueuesSeveralSummaries_AndEachIsFollowedAndCanceledByItsJob()
+    {
+        var (_, documentId) = await AddDocumentAsync();
+        _chatClients.Script = () => Enumerable.Range(0, 20).Select(_ => new List<ChatResponseUpdate> { new(ChatRole.Assistant, "The manual of the Sinclair QL.") }).ToList();
+        var (staff, _) = await NewClientAsync(nameof(EnumRoles.Staff));
+        using var _ = staff;
+        var (other, _) = await NewClientAsync(nameof(EnumRoles.Staff));
+        using var __ = other;
+
+        var english = await StartAsync(staff, new DocumentProcessRequestDto { ResourceId = documentId, Language = "English", Length = EnumSummaryLength.Short });
+        var spanish = await StartAsync(staff, new DocumentProcessRequestDto { ResourceId = documentId, Language = "Spanish", Length = EnumSummaryLength.Short });
+
+        Assert.AreNotEqual(english.JobId, spanish.JobId, "the same document in two languages: two runs");
+        var cancel = await other.PostAsync($"api/summaries/documents/cancel/{english.JobId}", null);
+        Assert.IsFalse((await cancel.Content.ReadFromJsonAsync<Result<bool>>(_json))!.Entity, "not theirs");
+        Assert.AreEqual(0, (await RunsAsync(other)).Count, "each user sees their own");
+
+        List<DocumentProcessProgressDto> runs = new();
+        for (var i = 0; i < 200 && (runs.Count < 2 || runs.Any(r => !r.IsFinished)); i++)
+        {
+            await Task.Delay(50);
+            runs = await RunsAsync(staff);
+        }
+        CollectionAssert.AreEqual(new[] { spanish.JobId, english.JobId }, runs.Select(r => r.JobId).ToArray(), "the newest first");
+        Assert.IsTrue(runs.All(r => r.Phase == EnumDocumentProcessPhase.Completed), string.Join("; ", runs.Select(r => r.Message)));
+        cancel = await staff.PostAsync($"api/summaries/documents/cancel/{english.JobId}", null);
+        Assert.IsFalse((await cancel.Content.ReadFromJsonAsync<Result<bool>>(_json))!.Entity, "it ended");
+    }
+
+    private static async Task<DocumentProcessProgressDto> StartAsync(HttpClient client, DocumentProcessRequestDto request)
+    {
+        var response = await client.PostAsJsonAsync("api/summaries/documents", request);
+        var body = await response.Content.ReadAsStringAsync();
+        Assert.IsTrue(response.IsSuccessStatusCode, body);
+        return JsonSerializer.Deserialize<Result<DocumentProcessProgressDto>>(body, _json)!.Entity;
+    }
+
+    private static async Task<List<DocumentProcessProgressDto>> RunsAsync(HttpClient client) =>
+        (await client.GetFromJsonAsync<Result<List<DocumentProcessProgressDto>>>("api/summaries/documents/runs", _json))!.Entity ?? new();
+
+    // The user's newest run (T29), or null.
+    private static async Task<DocumentProcessProgressDto?> LastRunAsync(HttpClient client) => (await RunsAsync(client)).FirstOrDefault();
 
     private static async Task<(Guid NoteId, Guid DocumentId)> AddDocumentAsync()
     {

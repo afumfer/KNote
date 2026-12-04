@@ -59,6 +59,12 @@ public partial class RepositorySemanticIndexForm : KntForm, IViewSemanticIndex
             progressBarIndex.Maximum = progress.NotesTotal;
             progressBarIndex.Value = Math.Min(progress.NotesDone, progress.NotesTotal);
         }
+        else if (progress?.Phase == EnumSemanticIndexPhase.Queued)
+        {
+            // Waiting in the queue: the bar stays still until it starts.
+            progressBarIndex.Style = ProgressBarStyle.Continuous;
+            progressBarIndex.Value = 0;
+        }
         else
             progressBarIndex.Style = ProgressBarStyle.Marquee;
 

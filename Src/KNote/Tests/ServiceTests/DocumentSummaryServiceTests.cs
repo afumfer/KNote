@@ -117,6 +117,45 @@ public class DocumentSummaryServiceTests
         StringAssert.Contains(model.Requests[0].Text, "[p. 1]");
     }
 
+    // The characters per token are an estimate: a batch the provider refuses as longer than the context is read in two halves, and
+    // no page is left out (Ollama used to cut it without saying it; now it refuses the call, 2026-12-04).
+    [TestMethod]
+    public async Task ABatchRefusedAsLongerThanTheContext_IsReadInTwoHalves()
+    {
+        Open("EntityFramework");
+        var pages = string.Join(Page, Enumerable.Range(1, 30).Select(i => $"Page {i}. " + new string('x', 3_000)));
+        var (_, _, resourceId) = await AddDocumentAsync("Long manual", pages);
+        const string refused = "the prompt is longer than the context length currently available to the model; shorten the prompt, adjust the context length in settings, or use a model with a longer context length";
+        var model = new FakeModel(request =>
+            request.Length > 10_000 ? throw new InvalidOperationException(refused)
+            : request.Contains("Write its summary") ? "The summary." : "- A note.");
+
+        var run = await AiDocumentProcessor.SummarizeAsync(service, _ => model, Ollama(),
+            new DocumentProcessRequestDto { ResourceId = resourceId, Length = EnumSummaryLength.Short });
+
+        Assert.AreEqual(EnumDocumentProcessPhase.Completed, run.Entity.Phase, run.ErrorMessage);
+        var batches = model.Requests.Where(r => r.Text.StartsWith("Read this part")).ToList();
+        Assert.IsTrue(batches.Any(r => r.Text.Length > 10_000), "some batch was refused");
+        var read = batches.Where(r => r.Text.Length <= 10_000).ToList();
+        foreach (var page in Enumerable.Range(1, 30))
+            Assert.AreEqual(1, read.Count(r => r.Text.Contains($"Page {page}. ")), $"page {page}, read once");
+    }
+
+    [TestMethod]
+    public async Task APieceLongerThanTheContext_IsTheProvidersError()
+    {
+        Open("EntityFramework");
+        var (_, _, resourceId) = await AddDocumentAsync("Long manual", "Page 1. " + new string('x', 3_000));
+        var model = new FakeModel(_ => throw new InvalidOperationException("the prompt is longer than the context length currently available to the model"));
+
+        var run = await AiDocumentProcessor.SummarizeAsync(service, _ => model, Ollama(),
+            new DocumentProcessRequestDto { ResourceId = resourceId, Length = EnumSummaryLength.Short });
+
+        Assert.AreEqual(EnumDocumentProcessPhase.Failed, run.Entity.Phase);
+        StringAssert.Contains(run.ErrorMessage, "context length");
+        Assert.AreEqual(1, model.Requests.Count, "a single page is not split");
+    }
+
     [TestMethod]
     public async Task Canceling_KeepsNothing()
     {

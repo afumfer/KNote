@@ -65,6 +65,12 @@ public partial class RepositoryResourcesForm : KntForm, IViewResourceProcessing
             progressBarRun.Maximum = barMax;
             progressBarRun.Value = Math.Min(barValue, barMax);
         }
+        else if (progress?.Phase == EnumResourceProcessingPhase.Queued)
+        {
+            // Waiting in the queue: the bar stays still until it starts.
+            progressBarRun.Style = ProgressBarStyle.Continuous;
+            progressBarRun.Value = 0;
+        }
         else
             progressBarRun.Style = ProgressBarStyle.Marquee;
 

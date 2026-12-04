@@ -65,7 +65,7 @@ public class DocumentTranslationRulesTests
         Assert.IsNotNull(DocumentTranslationRules.ContextTooSmall(2_048, DocumentTranslationRules.CallCharacters(2_048, 2_000)));
 
         // A call and its translation fit in the context.
-        var tokens = small / 4.0 + DocumentTranslationRules.OutputTokens(small) + 2_000 / 4.0 + SummaryBatches.RequestOverheadTokens;
+        var tokens = small / (double)SummaryBatches.CharactersPerToken + DocumentTranslationRules.OutputTokens(small) + 2_000 / (double)SummaryBatches.CharactersPerToken + SummaryBatches.RequestOverheadTokens;
         Assert.IsLessThanOrEqualTo(4_096, tokens);
     }
 

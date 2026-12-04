@@ -24,6 +24,9 @@ public class AiProcessDocumentToolTests
         public bool CanProcess { get; set; } = true;
         public AiProviderRef Provider { get; set; } = Model;
         public string? StartError { get; set; }
+        // Queued at this place of the AI queue (T.3a, T24); 0: it started.
+        public int QueuedAt { get; set; }
+        public int JobsAhead { get; set; }
         public List<(AiProviderRef Provider, DocumentProcessRequestDto Request)> Started { get; } = new();
 
         public Task<AiNoteDestination> GetNewNoteDestinationAsync() => Task.FromResult<AiNoteDestination>(null!);
@@ -31,11 +34,22 @@ public class AiProcessDocumentToolTests
         public bool CanProcessDocuments => CanProcess;
         public Task<AiProviderRef> GetDocumentModelAsync(IKntService service) => Task.FromResult(Provider);
 
-        public Task<string> StartDocumentProcessAsync(IKntService service, AiProviderRef provider, DocumentProcessRequestDto request)
+        public int AiJobsAhead() => JobsAhead;
+
+        public Task<Result<DocumentProcessProgressDto>> StartDocumentProcessAsync(IKntService service, AiProviderRef provider, DocumentProcessRequestDto request)
         {
-            if (StartError == null)
-                Started.Add((provider, request));
-            return Task.FromResult(StartError);
+            var result = new Result<DocumentProcessProgressDto>();
+            if (StartError != null)
+            {
+                result.AddErrorMessage(StartError);
+                return Task.FromResult(result);
+            }
+            Started.Add((provider, request));
+            result.Entity = new DocumentProcessProgressDto
+            {
+                Phase = QueuedAt > 0 ? EnumDocumentProcessPhase.Queued : EnumDocumentProcessPhase.Preparing, QueuePosition = QueuedAt
+            };
+            return Task.FromResult(result);
         }
     }
 
@@ -110,6 +124,27 @@ public class AiProcessDocumentToolTests
         StringAssert.StartsWith(AiActionRules.Line(action), "▶ Started:");
     }
 
+    // T.3a (T24): with jobs in the AI queue, the card says how many are ahead and, queued, the model is told its place.
+    [TestMethod]
+    public async Task ASummaryBehindOtherJobs_TheCardSaysHowManyAreAhead_AndTheModelItsPlace()
+    {
+        using var setup = await SetupAsync();
+        var (note, _) = await AddDocumentAsync(setup);
+        setup.Host.JobsAhead = 2;
+        setup.Host.QueuedAt = 3;
+
+        await setup.CallAsync(AiActionRules.ProcessDocument, ("noteNumber", note.NoteNumber), ("task", "summary"));
+        var action = setup.Tools.TurnActions.Single();
+        StringAssert.Contains(AiActionRules.CardText(action), SummaryTexts.JobsAhead(2));
+
+        await setup.Tools.ExecuteActionsAsync([action]);
+
+        Assert.AreEqual(EnumAiActionStatus.Done, action.Status);
+        Assert.AreEqual("queued, number 3 in the AI queue", action.Result);
+        StringAssert.Contains(AiActionRules.Outcome(action), "It is queued, number 3 in the AI queue: it starts when the jobs ahead of it end.");
+        StringAssert.StartsWith(AiActionRules.Line(action), "▶ Started (queued, number 3 in the AI queue):");
+    }
+
     [TestMethod]
     public async Task ItAlwaysAsks_EvenWithItsKindApproved_AndTheCardHasNoDontAskAgain()
     {
@@ -176,12 +211,12 @@ public class AiProcessDocumentToolTests
         var (note, _) = await AddDocumentAsync(setup);
         await setup.CallAsync(AiActionRules.ProcessDocument, ("noteNumber", note.NoteNumber), ("task", "summary"));
         var action = setup.Tools.TurnActions.Single();
-        setup.Host.StartError = SummaryTexts.OtherRunning;
+        setup.Host.StartError = SummaryTexts.TooMany;
 
         await setup.Tools.ExecuteActionsAsync([action]);
 
         Assert.AreEqual(EnumAiActionStatus.Failed, action.Status);
-        Assert.AreEqual(SummaryTexts.OtherRunning, action.Result);
+        Assert.AreEqual(SummaryTexts.TooMany, action.Result);
 
         setup.Tools.BeginTurn(null, null);
         setup.Host.Provider = null!;

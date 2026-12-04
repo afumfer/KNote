@@ -89,7 +89,7 @@ public record SemanticIndexProgressChanged(SemanticIndexJob Job);
 public record ResourceProcessingProgressChanged(ResourceProcessingJob Job);
 
 /// <summary>
-/// Published by Store.DocumentProcessing (on the UI thread) when its summary of a long document starts, goes on or ends (KNote
-/// Atlas, stage 2): its window and the status bar of the main window show it.
+/// Published by Store.DocumentProcessing (on the UI thread) when one of its runs (an extended summary, a translation or a period summary;
+/// KNote Atlas, stage 2) starts, goes on, moves in the queue or ends (T.3a): its window and the status bar of the main window show it.
 /// </summary>
-public record DocumentProcessingProgressChanged(DocumentProcessingJob Job);
+public record DocumentProcessingProgressChanged(DocumentProcessingJob Job, DocumentProcessRun Run);

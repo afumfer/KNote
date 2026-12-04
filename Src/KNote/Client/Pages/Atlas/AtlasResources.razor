@@ -74,6 +74,10 @@
                     var (barValue, barMax) = ResourceProcessingTexts.Bar(progress);
                     <RadzenProgressBar Value="@barValue" Max="@Math.Max(1, barMax)" ShowValue="false" Style="height: 0.5rem;" />
                 }
+                else if (progress.Phase == EnumResourceProcessingPhase.Queued)
+                {
+                    <RadzenProgressBar Value="0" ShowValue="false" Style="height: 0.5rem;" />
+                }
                 else if (Running)
                 {
                     <RadzenProgressBar Value="100" Mode="ProgressBarMode.Indeterminate" ShowValue="false" Style="height: 0.5rem;" />
@@ -119,7 +123,7 @@
         Photos = photos, Documents = documents, ScannedPages = pages, OcrPages = ocrPages, PersonDescriptions = choice
     };
     private bool loadFailed;
-    private bool polling;
+    private KntJobWatch? watch;
     private bool justFinished;
     private readonly KntSingleFlight acting = new();
     private readonly CancellationTokenSource disposal = new();
@@ -136,12 +140,11 @@
         // Closed meanwhile (another tab chosen): its token is not there any more.
         if (disposal.IsCancellationRequested)
             return;
-        var resProgress = await store.Notes.GetResourceProcessingProgressAsync(disposal.Token);
-        if (resProgress.IsValid && resProgress.Entity != null)
-        {
-            progress = resProgress.Entity;
-            StartPolling();
-        }
+        // A run going on: followed while it goes on (any change of the AI lane moves its place in the queue, T.3a).
+        watch = new KntJobWatch(store.JobsHub, job => job.Lane == KNote.Model.Jobs.EnumJobLane.Ai, ReadProgressAsync);
+        if (await ReadProgressAsync(disposal.Token))
+            watch.Start();
+        StateHasChanged();
     }
 
     public async Task RefreshAsync()
@@ -181,54 +184,38 @@
         {
             progress = res.Entity;
             justFinished = false;
-            StartPolling();
+            watch?.Start();
         }
     });
 
     private Task OnCancel() => acting.RunAsync(async () =>
     {
         await store.Notes.CancelResourceProcessingAsync();
-        await PollOnceAsync();
+        await ReadProgressAsync(disposal.Token);
     });
 
-    // Asks for the progress every second while the run goes on; at its end, what is pending again.
-    private async void StartPolling()
+    // The progress of the run, when the jobs hub says a job of the AI changed (KntJobWatch; without the hub, every 10 s); at its end, what
+    // is pending again. True while it goes on.
+    private async Task<bool> ReadProgressAsync(CancellationToken cancellationToken)
     {
-        if (polling || !Running)
-            return;
-        polling = true;
-        try
-        {
-            while (Running && !disposal.IsCancellationRequested)
-            {
-                StateHasChanged();
-                await Task.Delay(1000, disposal.Token);
-                await PollOnceAsync();
-            }
-            if (!disposal.IsCancellationRequested)
-            {
-                justFinished = true;
-                await RefreshAsync();
-            }
-        }
-        catch (OperationCanceledException)
-        {
-        }
-        finally
-        {
-            polling = false;
-        }
-    }
-
-    private async Task PollOnceAsync()
-    {
-        var res = await store.Notes.GetResourceProcessingProgressAsync(disposal.Token);
+        var wasRunning = Running;
+        var res = await store.Notes.GetResourceProcessingProgressAsync(cancellationToken);
+        if (cancellationToken.IsCancellationRequested)
+            return false;
         if (res.IsValid && res.Entity != null)
             progress = res.Entity;
+        if (wasRunning && !Running)
+        {
+            justFinished = true;
+            await RefreshAsync();
+        }
+        await InvokeAsync(StateHasChanged);
+        return Running;
     }
 
     public void Dispose()
     {
+        watch?.Dispose();
         disposal.Cancel();
         disposal.Dispose();
     }

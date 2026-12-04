@@ -20,12 +20,12 @@ public class SummaryWebApiService : BaseService, ISummaryWebApiService
         SendAsync<DocumentProcessProgressDto>(ct => _httpClient.PostAsJsonAsync("api/summaries/documents", request, ct),
             "Summarize or translate document", cancellationToken: cancellationToken);
 
-    public Task<Result<DocumentProcessProgressDto>> GetDocumentProgressAsync(CancellationToken cancellationToken = default) =>
-        SendAsync<DocumentProcessProgressDto>(ct => _httpClient.GetAsync("api/summaries/documents/progress", ct),
-            "Progress of the summary", cancellationToken: cancellationToken, notifyErrors: false);
+    public Task<Result<List<DocumentProcessProgressDto>>> GetDocumentRunsAsync(CancellationToken cancellationToken = default) =>
+        SendAsync<List<DocumentProcessProgressDto>>(ct => _httpClient.GetAsync("api/summaries/documents/runs", ct),
+            "Progress of the summaries", cancellationToken: cancellationToken, notifyErrors: false);
 
-    public Task<Result<bool>> CancelDocumentAsync(CancellationToken cancellationToken = default) =>
-        SendAsync<bool>(ct => _httpClient.PostAsync("api/summaries/documents/cancel", null, ct),
+    public Task<Result<bool>> CancelDocumentAsync(Guid jobId, CancellationToken cancellationToken = default) =>
+        SendAsync<bool>(ct => _httpClient.PostAsync($"api/summaries/documents/cancel/{jobId}", null, ct),
             "Cancel the summary", cancellationToken: cancellationToken);
 
     public Task<Result<List<DocumentTranslationDto>>> GetDocumentTranslationsAsync(Guid resourceId, CancellationToken cancellationToken = default) =>

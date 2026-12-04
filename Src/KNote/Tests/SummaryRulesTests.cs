@@ -68,8 +68,19 @@ public class SummaryRulesTests
     [TestMethod]
     public void TheBudget_IsTheContextLessTheAnswerTheRequestAndTheSystemPrompt()
     {
-        Assert.AreEqual((8_192 - 800 - SummaryBatches.RequestOverheadTokens) * 4 - 2_000, SummaryBatches.InputCharacters(8_192, 2_000, 800));
+        Assert.AreEqual((8_192 - 800 - SummaryBatches.RequestOverheadTokens) * SummaryBatches.CharactersPerToken - 2_000, SummaryBatches.InputCharacters(8_192, 2_000, 800));
         Assert.AreEqual(300 * 2 + 200, SummaryBatches.OutputTokens((int)EnumSummaryLength.Short));
+    }
+
+    [TestMethod]
+    public void ACallRefusedAsLongerThanTheContext_IsRecognized()
+    {
+        Assert.IsTrue(SummaryBatches.IsContextExceeded("the prompt is longer than the context length currently available to the model; shorten the prompt, adjust the context length in settings, or use a model with a longer context length"));
+        Assert.IsTrue(SummaryBatches.IsContextExceeded("the input length exceeds the context length"));
+        Assert.IsTrue(SummaryBatches.IsContextExceeded("HTTP 400 (invalid_request_error: context_length_exceeded) This model's maximum context length is 128000 tokens."));
+        Assert.IsTrue(SummaryBatches.IsContextExceeded("prompt is too long: 210000 tokens > 200000 maximum"));
+        Assert.IsFalse(SummaryBatches.IsContextExceeded("model 'qwen3.5:9b' not found"));
+        Assert.IsFalse(SummaryBatches.IsContextExceeded(null));
     }
 
     [TestMethod]

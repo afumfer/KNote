@@ -56,10 +56,15 @@ public class SummaryController : ControllerBase
                 return error.As<DocumentProcessEstimateDto>();
 
             _service.EnforceAuthorization = true;
-            return await AiDocumentProcessor.EstimateAsync(_service, provider, request, _logger, cancellationToken);
+            var estimate = await AiDocumentProcessor.EstimateAsync(_service, provider, request, _logger, cancellationToken);
+            // What it would wait for in the queue of the Server (T.3a, T24).
+            if (estimate.IsValid && estimate.Entity != null)
+                estimate.Entity.JobsAhead = _jobs.AiJobsAhead();
+            return estimate;
         });
 
-    // Queues the summary or the translation of a document, or a period summary (2.5, Kind PeriodSummary), for the user (or gives the one the user already has in this repository).
+    // Queues the summary or the translation of a document, or a period summary (2.5, Kind PeriodSummary), for the user: several, one after
+    // another (T.3a, T24); exactly the same request gives the run there is, and too many of the user, an error.
     [HttpPost("documents")]
     [Authorize(Roles = StaffRoles)]
     public Task<IActionResult> SummarizeDocument([FromBody] DocumentProcessRequestDto request) =>
@@ -70,15 +75,14 @@ public class SummaryController : ControllerBase
                 return error.As<DocumentProcessProgressDto>();
 
             var repository = _repositories.ForUser(User);
-            return new Result<DocumentProcessProgressDto>(
-                _jobs.EnqueueDocument(repository.RepositoryId, repository.RepositoryRef.Name, User?.Identity?.Name, provider, request));
+            return _jobs.EnqueueDocument(repository.RepositoryId, repository.RepositoryRef.Name, User?.Identity?.Name, provider, request);
         });
 
-    // The user's summary of a document in this repository: running, queued or the last one (null, none).
-    [HttpGet("documents/progress")]
+    // The user's runs in this repository (T29): running, queued and the last finished ones, the newest first.
+    [HttpGet("documents/runs")]
     [Authorize(Roles = StaffRoles)]
-    public IActionResult GetDocumentProgress() =>
-        Ok(new Result<DocumentProcessProgressDto>(_jobs.GetDocumentProgress(_repositories.ForUser(User).RepositoryId, User?.Identity?.Name)));
+    public IActionResult GetDocumentRuns() =>
+        Ok(new Result<List<DocumentProcessProgressDto>>(_jobs.GetDocumentRuns(_repositories.ForUser(User).RepositoryId, User?.Identity?.Name)));
 
     // The translations of a document, the last one first (2.1b: «Continue» goes on with one not finished).
     [HttpGet("documents/{resourceId:guid}/translations")]
@@ -90,10 +94,11 @@ public class SummaryController : ControllerBase
             return await _service.Summaries.GetDocumentTranslationsAsync(resourceId);
         });
 
-    [HttpPost("documents/cancel")]
+    // Cancels one run of the user (T29): false if it is not theirs or it ended.
+    [HttpPost("documents/cancel/{jobId:guid}")]
     [Authorize(Roles = StaffRoles)]
-    public IActionResult CancelDocument() =>
-        Ok(new Result<bool>(_jobs.CancelDocument(_repositories.ForUser(User).RepositoryId, User?.Identity?.Name)));
+    public IActionResult CancelDocument(Guid jobId) =>
+        Ok(new Result<bool>(_jobs.CancelDocument(_repositories.ForUser(User).RepositoryId, User?.Identity?.Name, jobId)));
 
     // KNote Atlas 2.2 (D3): the noise policy of the session's repository. Reading it and its recount, anyone with a session;
     // keeping it, ProjectManager and Admin, as its command.

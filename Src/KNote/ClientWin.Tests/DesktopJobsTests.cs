@@ -28,7 +28,7 @@ public class DesktopJobsTests
         };
 
         Assert.IsTrue(store.DocumentProcessing.Start(service, "Notes", new AiProviderRef { Model = "qwen3.5:9b" },
-            new DocumentProcessRequestDto { ResourceId = Guid.NewGuid() }, hasSemanticIndex: false));
+            new DocumentProcessRequestDto { ResourceId = Guid.NewGuid() }, hasSemanticIndex: false).IsValid);
         await running.Task.WaitAsync(TimeSpan.FromSeconds(5));
 
         var job = store.Jobs.Engine.Snapshot().Single();
@@ -67,7 +67,7 @@ public class DesktopJobsTests
         };
 
         Assert.IsTrue(store.DocumentProcessing.Start(service, "Notes", new AiProviderRef { Model = "qwen3.5:9b" },
-            new DocumentProcessRequestDto { ResourceId = Guid.NewGuid() }, hasSemanticIndex: true));
+            new DocumentProcessRequestDto { ResourceId = Guid.NewGuid() }, hasSemanticIndex: true).IsValid);
         await store.DocumentProcessing.Completion.WaitAsync(TimeSpan.FromSeconds(5));
         await WaitUntilAsync(() => store.Jobs.Engine.Snapshot().Any(j => j.Kind == JobKinds.SemanticIndex && j.Total == 1));
 

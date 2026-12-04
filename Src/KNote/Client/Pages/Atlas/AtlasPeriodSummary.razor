@@ -5,8 +5,9 @@
    and «Review selection» (AtlasReviewSelectionDialog). The selection is asked for again at each change of the period or the folder,
    and of the texts when they are left or Enter is pressed (the last one wins). The doubtful notes are asked to the AI on demand (2.4),
    a batch per request, with the repository's recommended model. Below (2.5b), the summary: its subject, words, language, model and
-   the attributes of «By concept». Every field is kept in the browser for the user and the repository as it changes, and comes back; «Estimate», «Generate» and its progress, asked to the Server every second and a half
-   (the run is in the Server's queue, one summary per user, and goes on if the page is left; back, it shows it), «Cancel» and «Open the
+   the attributes of «By concept». Every field is kept in the browser for the user and the repository as it changes, and comes back; «Estimate», «Generate» and its progress, read again
+   when the jobs hub says a job of the AI changed (KntJobWatch, T.3a; the run is in the Server's queue, several of a user one after another,
+   T24, and goes on if the page is left; back, it shows the last period summary, DocumentProcessRules.ForPeriod), «Cancel» and «Open the
    note». *@
 
 @implements IDisposable
@@ -158,7 +159,7 @@
         <RadzenStack Gap="0.25rem" class="rz-mt-2">
             @if (Running)
             {
-                <RadzenProgressBar Value="@(SummaryTexts.Share(progress) * 100)" ShowValue="false" Mode="@(progress.CallsTotal > 0 ? ProgressBarMode.Determinate : ProgressBarMode.Indeterminate)" />
+                <RadzenProgressBar Value="@(SummaryTexts.Share(progress) * 100)" ShowValue="false" Mode="@(progress.CallsTotal > 0 || progress.Phase == EnumDocumentProcessPhase.Queued ? ProgressBarMode.Determinate : ProgressBarMode.Indeterminate)" />
             }
             <RadzenText TextStyle="TextStyle.Body2" class="@(progress.Phase == EnumDocumentProcessPhase.Failed ? "rz-color-danger rz-my-0" : "rz-my-0")">
                 @SummaryTexts.Progress(progress)
@@ -222,6 +223,7 @@
     private readonly KntSingleFlight estimating = new();
     private readonly KntSingleFlight starting = new();
     private readonly KntSingleFlight canceling = new();
+    private KntJobWatch? watch;
 
     private string DefaultSubject => PeriodSummaryRules.DefaultSubject(Request());
 
@@ -332,16 +334,27 @@
             providerAlias = providers.Any(p => p.Alias == saved?.ProviderAlias) ? saved!.ProviderAlias : null;
         }
 
-        var current = await store.Summaries.GetDocumentProgressAsync(disposal.Token);
-        if (disposal.IsCancellationRequested)
-            return;
-        if (current.IsValid && current.Entity?.Kind == EnumDocumentProcessKind.PeriodSummary)
-        {
-            progress = current.Entity;
-            if (Running)
-                _ = FollowAsync();
-        }
+        // A period summary going on (or the last one): followed while it goes on (any change of the AI lane moves its place in the queue).
+        watch = new KntJobWatch(store.JobsHub, job => job.Lane == KNote.Model.Jobs.EnumJobLane.Ai, ReadRunAsync);
+        if (await ReadRunAsync(disposal.Token))
+            watch.Start();
         StateHasChanged();
+    }
+
+    // The period summary followed, from the user's runs (T.3a, T24); true while it goes on. At the end, the selection again (the answers of
+    // the AI about the doubtful notes).
+    private async Task<bool> ReadRunAsync(CancellationToken cancellationToken)
+    {
+        var runs = await store.Summaries.GetDocumentRunsAsync(cancellationToken);
+        if (cancellationToken.IsCancellationRequested)
+            return false;
+        var wasRunning = Running;
+        if (runs.IsValid && DocumentProcessRules.ForPeriod(runs.Entity) is { } run)
+            progress = run;
+        if (wasRunning && !Running)
+            await PrepareAsync();
+        await InvokeAsync(StateHasChanged);
+        return Running;
     }
 
     private DocumentProcessRequestDto SummaryRequest() => new()
@@ -376,41 +389,17 @@
         var result = await store.Summaries.SummarizeDocumentAsync(SummaryRequest(), disposal.Token);
         if (disposal.IsCancellationRequested || !result.IsValid)
             return;
-        progress = result.Entity?.Kind == EnumDocumentProcessKind.PeriodSummary
-            ? result.Entity
-            : new DocumentProcessProgressDto { Kind = EnumDocumentProcessKind.PeriodSummary, Phase = EnumDocumentProcessPhase.Failed, Message = SummaryTexts.YoursRunning };
-        if (Running)
-            _ = FollowAsync();
+        // Queued (behind other jobs) or started: followed until it ends.
+        progress = result.Entity;
+        watch?.Start();
     });
 
+    // Only this run: the others of the user go on.
     private Task OnCancelSummary() => canceling.RunAsync(async () =>
     {
-        await store.Summaries.CancelDocumentAsync(disposal.Token);
+        if (progress is { } run)
+            await store.Summaries.CancelDocumentAsync(run.JobId, disposal.Token);
     });
-
-    // The progress of the run, every second and a half, until it ends or the page is left; at the end, the selection again (the
-    // answers of the AI about the doubtful notes).
-    private async Task FollowAsync()
-    {
-        try
-        {
-            while (!disposal.IsCancellationRequested && Running)
-            {
-                await Task.Delay(1500, disposal.Token);
-                var current = await store.Summaries.GetDocumentProgressAsync(disposal.Token);
-                if (disposal.IsCancellationRequested)
-                    return;
-                if (current.IsValid && current.Entity?.Kind == EnumDocumentProcessKind.PeriodSummary)
-                    progress = current.Entity;
-                if (!Running)
-                    await PrepareAsync();
-                await InvokeAsync(StateHasChanged);
-            }
-        }
-        catch (OperationCanceledException)
-        {
-        }
-    }
 
     private NoteSelectionRequestDto Request() => new()
     {
@@ -573,6 +562,7 @@
     public void Dispose()
     {
         selectionRequest.Dispose();
+        watch?.Dispose();
         disposal.Cancel();
         disposal.Dispose();
     }

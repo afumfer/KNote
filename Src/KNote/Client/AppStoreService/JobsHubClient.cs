@@ -38,6 +38,9 @@ public class JobsHubClient : IAsyncDisposable
 
     public bool Started => _connection != null;
 
+    /// <summary>Connected to the hub now: without it, the screens that follow a job ask for its progress themselves (KntJobWatch, T31).</summary>
+    public bool Connected => _connection?.State == HubConnectionState.Connected;
+
     public string? UserName => _connectedUserName;
 
     /// <summary>What runs and what is queued in the session's repository (JobPanelRules.Now).</summary>

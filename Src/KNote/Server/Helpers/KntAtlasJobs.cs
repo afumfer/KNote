@@ -61,6 +61,8 @@ public class KntAtlasJobs : BackgroundService
     private readonly Dictionary<(Guid, EnumAtlasJobKind, string), KntAtlasJob> _lastJobs = new();
     // The job of the engine of each run.
     private readonly Dictionary<KntAtlasJob, Guid> _jobIds = new();
+    // The order the runs were asked for (the newest first in the lists).
+    private long _sequence;
     private readonly KntJobEngine _engine;
 
     // The engine its runs go through (the Server's, or its own in the tests): what the panel «Background jobs» shows of them.
@@ -181,12 +183,14 @@ public class KntAtlasJobs : BackgroundService
     #region Long documents (stage 2)
 
     /// <summary>
-    /// Queues the summary of a long document with this model for this user, or gives the one the user already has in the
-    /// repository (running or queued): each user has their own (D18).
+    /// Queues an extended summary, a translation or a period summary with this model for this user (T.3a, T24): several of a user, one
+    /// after another. Exactly the same request (DocumentProcessRules.RunKey, T27) gives the run there is, queued or running; a user with
+    /// DocumentProcessRules.MaxPerUser queued or running in the repository can't queue another one (T28).
     /// </summary>
-    public DocumentProcessProgressDto EnqueueDocument(Guid repositoryId, string repositoryName, string userName,
-        AiProviderRef provider, DocumentProcessRequestDto request) =>
-        (DocumentProcessProgressDto)Enqueue(new DocumentProcessJob(repositoryId, userName, provider, request)
+    public Result<DocumentProcessProgressDto> EnqueueDocument(Guid repositoryId, string repositoryName, string userName,
+        AiProviderRef provider, DocumentProcessRequestDto request)
+    {
+        var job = new DocumentProcessJob(repositoryId, userName, provider, request)
         {
             Progress = new DocumentProcessProgressDto
             {
@@ -202,14 +206,62 @@ public class KntAtlasJobs : BackgroundService
                 Model = provider?.Model,
                 Phase = EnumDocumentProcessPhase.Queued
             }
-        });
+        };
+        lock (_lock)
+        {
+            var result = new Result<DocumentProcessProgressDto>();
+            var runs = DocumentRunsOf(repositoryId, userName);
+            if (!runs.Any(r => r.OwnerKey == job.OwnerKey && !r.IsFinished) && !DocumentProcessRules.CanQueue(runs.Count(r => !r.IsFinished)))
+            {
+                result.AddErrorMessage(SummaryTexts.TooMany);
+                return result;
+            }
+            result.Entity = (DocumentProcessProgressDto)Enqueue(job);
+            ForgetOldDocumentRuns(repositoryId, userName);
+            return result;
+        }
+    }
 
-    /// <summary>The progress of the user's summary of a document in the repository (running, queued or the last one), or null.</summary>
-    public DocumentProcessProgressDto GetDocumentProgress(Guid repositoryId, string userName) =>
-        (DocumentProcessProgressDto)GetProgress(repositoryId, EnumAtlasJobKind.DocumentProcess, userName);
+    /// <summary>
+    /// The user's extended summaries, translations and period summaries in the repository (T29, T30): the ones running and queued and the
+    /// last finished ones (DocumentProcessRules.KeepFinished, in memory), the newest first.
+    /// </summary>
+    public List<DocumentProcessProgressDto> GetDocumentRuns(Guid repositoryId, string userName)
+    {
+        lock (_lock)
+            return DocumentRunsOf(repositoryId, userName).Select(job => (DocumentProcessProgressDto)Snapshot(job)).ToList();
+    }
 
-    /// <summary>Cancels the user's summary of a document: a queued one leaves the queue, a running one stops after its call.</summary>
-    public bool CancelDocument(Guid repositoryId, string userName) => Cancel(repositoryId, EnumAtlasJobKind.DocumentProcess, userName);
+    /// <summary>Cancels one run of the user (T24): a queued one leaves the queue, a running one stops after its call. False if it is not theirs or ended.</summary>
+    public bool CancelDocument(Guid repositoryId, string userName, Guid jobId)
+    {
+        lock (_lock)
+        {
+            var job = DocumentRunsOf(repositoryId, userName).FirstOrDefault(j => _jobIds.TryGetValue(j, out var id) && id == jobId);
+            return job != null && Cancel(job);
+        }
+    }
+
+    /// <summary>The jobs of the Ai lane running or queued now in the Server (T24): what a new run would wait for (the estimates).</summary>
+    public int AiJobsAhead() =>
+        _engine.Snapshot().Count(j => j.Lane == EnumJobLane.Ai && (j.State == EnumJobState.Running || j.QueuePosition != null));
+
+    // The runs of documents of a user in a repository, the newest first (under the lock).
+    private List<DocumentProcessJob> DocumentRunsOf(Guid repositoryId, string userName) =>
+        _lastJobs.Values.OfType<DocumentProcessJob>()
+            .Where(j => j.RepositoryId == repositoryId && string.Equals(j.UserName, userName, StringComparison.OrdinalIgnoreCase))
+            .OrderByDescending(j => j.Sequence)
+            .ToList();
+
+    // Only the last finished runs of a user are kept (T30).
+    private void ForgetOldDocumentRuns(Guid repositoryId, string userName)
+    {
+        foreach (var old in DocumentRunsOf(repositoryId, userName).Where(j => j.IsFinished).Skip(DocumentProcessRules.KeepFinished))
+        {
+            _lastJobs.Remove((old.RepositoryId, old.Kind, old.OwnerKey));
+            _jobIds.Remove(old);
+        }
+    }
 
     #endregion
 
@@ -223,10 +275,14 @@ public class KntAtlasJobs : BackgroundService
 
             if (_lastJobs.TryGetValue(key, out var previous))
                 _jobIds.Remove(previous);
+            job.Sequence = ++_sequence;
             _lastJobs[key] = job;
-            _jobIds[job] = job is SemanticIndexJob { Cause: not null }
+            var jobId = job is SemanticIndexJob { Cause: not null }
                 ? _engine.EnqueueAutomatic(job.RepositoryId, KindOf(job.Kind), request: job, owner: job.OwnerKey, userName: job.UserName)
                 : _engine.Enqueue(job.RepositoryId, KindOf(job.Kind), request: job, owner: job.OwnerKey, userName: job.UserName);
+            _jobIds[job] = jobId;
+            if (job is DocumentProcessJob document)
+                document.Progress.JobId = jobId;
             return Snapshot(job);
         }
     }
@@ -246,8 +302,14 @@ public class KntAtlasJobs : BackgroundService
     private bool Cancel(Guid repositoryId, EnumAtlasJobKind kind, string owner = null)
     {
         lock (_lock)
+            return _lastJobs.TryGetValue((repositoryId, kind, owner), out var job) && Cancel(job);
+    }
+
+    private bool Cancel(KntAtlasJob job)
+    {
+        lock (_lock)
         {
-            if (!_lastJobs.TryGetValue((repositoryId, kind, owner), out var job) || job.IsFinished)
+            if (job.IsFinished)
                 return false;
 
             // Queued: it leaves the queue of the engine; running: it is asked to stop.
@@ -328,6 +390,7 @@ public class KntAtlasJobs : BackgroundService
                 {
                     var progress = new JobProgress<DocumentProcessProgressDto>(this, document, (current, value) =>
                     {
+                        value.JobId = current.JobId;
                         value.RepositoryId = current.RepositoryId;
                         value.RepositoryName = current.RepositoryName ?? value.RepositoryName;
                         value.RequestedBy = current.RequestedBy;
@@ -513,9 +576,12 @@ public abstract class KntAtlasJob
     public abstract EnumAtlasJobKind Kind { get; }
     public Guid RepositoryId { get; }
     public string UserName { get; }
-    // Whose run it is, besides the repository and the kind: null, of the repository (one for all); the user, one per user (D18).
+    // Whose run it is, besides the repository and the kind: null, of the repository (one for all); of the documents, the user and the
+    // request (several of a user since T.3a, T24: one for each different request).
     public virtual string OwnerKey => null;
     public CancellationTokenSource Cancellation { get; } = new();
+    // When it was asked for, among the runs of the facade.
+    public long Sequence { get; internal set; }
 
     internal abstract bool IsFinished { get; }
     internal abstract void MarkPreparing();
@@ -596,10 +662,14 @@ public sealed class DocumentProcessJob : KntAtlasJob
     {
         Provider = provider;
         Request = request;
+        _ownerKey = $"{userName}|{DocumentProcessRules.RunKey(request)}";
     }
 
+    private readonly string _ownerKey;
+
     public override EnumAtlasJobKind Kind => EnumAtlasJobKind.DocumentProcess;
-    public override string OwnerKey => UserName;
+    // The user and the request (T27): exactly the same request gives the same run.
+    public override string OwnerKey => _ownerKey;
     public AiProviderRef Provider { get; }
     public DocumentProcessRequestDto Request { get; }
     public DocumentProcessProgressDto Progress { get; set; }
