@@ -44,7 +44,7 @@ public sealed class KntJobEngineOptions
 ///   unit of work to a more urgent one or to a person using the model (PersonUsingModel), and goes back to the end of the queue.
 /// - The periodic jobs of each repository (IKntJob with Traits.Periodic): their settings and their state in the repository
 ///   (SystemValues JOBS, KntJobsState); at each tick, the ones due (JobScheduleRules) are queued. Those with a lease (Traits.NeedsLease)
-///   only run in the installation that holds it (LeaseRules): taken when free, renewed at each tick, released when the engine stops.
+///   only run in the installation that holds it (LeaseRules): taken when free, renewed when half of its time is gone (T33), released when the engine stops.
 /// - A running periodic job writes its progress in its state every Heartbeat, and its last run when it ends.
 /// - Changed: an event at each change of state and, at most MaxProgressEventsPerSecond times a second, of progress.
 /// - A job that throws is a Failed run: the queue goes on.
@@ -229,6 +229,32 @@ public sealed class KntJobEngine : IAsyncDisposable
         return new PersonTurn(this);
     }
 
+    /// <summary>
+    /// The periodic jobs of a repository that this installation runs (T.3b, the tab Scheduled and the settings of an Admin): their kind,
+    /// whether they need a lease and their default settings.
+    /// </summary>
+    public IReadOnlyList<JobScheduledRules.Periodic> PeriodicKinds()
+    {
+        lock (_lock)
+            return _types.Values
+                .Where(t => t.Traits.Periodic && t.Traits.Scope == EnumJobScope.Repository && t.Traits.RunsOn.HasFlag(_host.Kind))
+                .OrderBy(t => t.Kind, StringComparer.OrdinalIgnoreCase)
+                .Select(t => new JobScheduledRules.Periodic(t.Kind, t.Traits.NeedsLease, (t.DefaultSettings ?? new JobSettingsDto()).Copy()))
+                .ToList();
+    }
+
+    /// <summary>
+    /// Reads again, now, the settings and the states of the periodic jobs of a repository (an Admin saved its settings) and looks at its
+    /// jobs; the other installations read them within Refresh.
+    /// </summary>
+    public async Task RefreshAsync(Guid repositoryId)
+    {
+        lock (_lock)
+            foreach (var slot in _slots.Values.Where(s => s.RepositoryId == repositoryId))
+                slot.ReadAt = null;
+        await TickAsync().ConfigureAwait(false);
+    }
+
     /// <summary>The live table of the installation: what runs, what is queued and the periodic jobs that are not (scheduled or waiting).</summary>
     public IReadOnlyList<JobSnapshotDto> Snapshot()
     {
@@ -383,6 +409,9 @@ public sealed class KntJobEngine : IAsyncDisposable
             {
                 lock (_lock)
                     _nudges.Remove(key);
+                // The automatic work of the Ai lane, off on this computer (T1); not what KNote asks for after a person's work (T22).
+                if (_types[key.Kind].Traits.Lane == EnumJobLane.Ai && !_host.AutomaticWork)
+                    continue;
                 EnqueueCore(key.RepositoryId, key.Kind, null, null, null, null, automatic: true);
             }
 
@@ -525,6 +554,10 @@ public sealed class KntJobEngine : IAsyncDisposable
     private async Task<bool> TakeLeaseAsync(Slot slot, DateTime now)
     {
         var me = Holder;
+        // Mine and with half of its time left: nobody can take it, and it is not written again yet (T33).
+        lock (_lock)
+            if (slot.HasLease && !LeaseRules.NeedsRenewal(slot.State?.Lease, me, now))
+                return true;
         var (written, current) = await WithServiceAsync(slot.RepositoryId!.Value, async service =>
         {
             var taken = await KntJobsState.UpdateStateAsync(service, slot.Job.Kind, state =>

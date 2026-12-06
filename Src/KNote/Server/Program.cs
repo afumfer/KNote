@@ -158,16 +158,8 @@ try
         app.UseHttpsRedirection();
     app.UseBlazorFrameworkFiles();
 
-    // index.html and the Client's css/js keep their URLs from one version to the next, so browsers must
-    // revalidate them (ETag, 304 when unchanged) or they keep using the old ones until a hard refresh.
-    var clientStaticFileOptions = new StaticFileOptions
-    {
-        OnPrepareResponse = context =>
-        {
-            if (!context.Context.Request.Path.StartsWithSegments("/_framework"))
-                context.Context.Response.Headers.CacheControl = "no-cache";
-        }
-    };
+    // Revalidated by the browsers (Cache-Control: no-cache), also _framework: see KntClientStaticFileOptions.
+    var clientStaticFileOptions = KntExtensions.KntClientStaticFileOptions();
 
     app.UseStaticFiles(clientStaticFileOptions);
     app.KntAddResourcesStaticFiles(appSettings, repositories);

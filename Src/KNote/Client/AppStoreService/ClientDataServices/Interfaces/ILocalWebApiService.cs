@@ -25,5 +25,6 @@ public interface ILocalWebApiService
 
     Task<Result<LocalServerSettingsDto>> GetServerAsync(CancellationToken cancellationToken = default);
     Task<Result<LocalServerSettingsDto>> SavePortAsync(int port);
+    Task<Result<LocalServerSettingsDto>> SaveBackgroundWorkAsync(bool backgroundWork);
     Task<Result<bool>> StopAsync();
 }

@@ -121,7 +121,7 @@ There is a difference between systems worth knowing:
 
 The alarms work as in the web app. The in-app notices (*Application info*) appear in the bell at the top and, as the connection with your own computer counts as secure, the browser allows the system's notifications: you see them even when KNote isn't in front.
 
-The e-mail alarms (*Email*) are sent by the local server itself if you set up your e-mail account and turn the switch on. It is **off by default**, because the desktop app can send them too; if you turn it on, uncheck **Process Email alarms** in the desktop app's options so that they all go out from one place.
+The e-mail alarms (*Email*) are sent by the local server itself if you set up your e-mail account (**This computer → E-mail**) and turn them on in the repository, in **Background jobs → Scheduled → Settings ...** (as Admin). They are **off by default**, because the desktop app can send them too; if you turn them on, uncheck **Process Email alarms** in the desktop app's options so that they all go out from one place.
 
 ## Security without complications
 

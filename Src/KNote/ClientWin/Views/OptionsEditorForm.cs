@@ -1,4 +1,4 @@
-﻿using KNote.ClientWin.Controllers;
+using KNote.ClientWin.Controllers;
 using KNote.ClientWin.Core;
 using KNote.Service.Core;
 using KNote.Model;
@@ -41,6 +41,7 @@ public partial class OptionsEditorForm : KntEditorForm, IViewEditor<OptionsModel
         this.Text = $"{KntConst.AppName} options";
         comboColorMode.Items.AddRange(ColorModes.Select(c => (object)c.Text).ToArray());
         comboAuthenticationMode.Items.AddRange(AuthenticationModes.Select(a => (object)a.Text).ToArray());
+        new ToolTip().SetToolTip(checkBackgroundWork, JobTexts.BackgroundWorkHelp);
 
         _ctrl = ctrl;
     }
@@ -192,6 +193,7 @@ public partial class OptionsEditorForm : KntEditorForm, IViewEditor<OptionsModel
         checkAlarmActivated.Checked = _ctrl.Model.AlarmActivated;
         textAlarmSeconds.Text = _ctrl.Model.AlarmSeconds.ToString();
         checkAutoSaveActivated.Checked = _ctrl.Model.AutoSaveActivated;
+        checkBackgroundWork.Checked = _ctrl.Model.BackgroundWork;
         textAutosaveSeconds.Text = _ctrl.Model.AutoSaveSeconds.ToString();
         textChatHubUrl.Text = _ctrl.Model.ChatHubUrl;
         textChatUserName.Text = _ctrl.Model.ChatHubUserName;
@@ -218,6 +220,7 @@ public partial class OptionsEditorForm : KntEditorForm, IViewEditor<OptionsModel
         _ctrl.Model.AlarmActivated = checkAlarmActivated.Checked;
         _ctrl.Model.AlarmSeconds = int.Parse(textAlarmSeconds.Text);
         _ctrl.Model.AutoSaveActivated = checkAutoSaveActivated.Checked;
+        _ctrl.Model.BackgroundWork = checkBackgroundWork.Checked;
         _ctrl.Model.AutoSaveSeconds = int.Parse(textAutosaveSeconds.Text);
         _ctrl.Model.ChatHubUrl = textChatHubUrl.Text?.Trim();
         // The tokens belong to the Server they were given by: another url needs signing in again.

@@ -1,4 +1,6 @@
 using System;
+using System.Collections.Generic;
+using System.Linq;
 using KNote.Model.Jobs;
 
 namespace KNote.Model;
@@ -84,6 +86,145 @@ public static class JobTexts
 
     /// <summary>Who asked for it: a user, or KNote (its schedule, the opening of a repository).</summary>
     public static string RequestedBy(JobSnapshotDto job) => job.Automatic || string.IsNullOrEmpty(job.RequestedBy) ? ScheduledBy : job.RequestedBy;
+
+    #endregion
+
+    #region The tab Scheduled (T.3b)
+
+    public const string ScheduledTab = "Scheduled";
+
+    public const string NothingScheduled = "This repository has no scheduled jobs.";
+
+    public const string RunNow = "Run now";
+
+    public const string RunNowHelp = "Runs the job now, without waiting for its schedule (Project manager and up).";
+
+    public const string SettingsButton = "Settings ...";
+
+    public const string SettingsHelp = "The schedule of the jobs of this repository (Admin).";
+
+    public const string SettingsTitle = "Scheduled jobs settings";
+
+    public const string SettingsSaved = "The settings of the scheduled jobs were saved.";
+
+    public const string RunAsked = "Asked for: it is in the panel, tab Now.";
+
+    public const string NotRunHere = "Another installation runs this job: it cannot be run or set from here.";
+
+    public const string ThisComputer = "This computer";
+
+    public const string ThisServer = "This Server";
+
+    public const string TheServer = "The Server";
+
+    public const string AnotherComputer = "Another computer";
+
+    public const string AnotherInstallation = "Another installation";
+
+    public const string NobodyNow = "Nobody now: the first installation that looks takes it";
+
+    public const string ThisComputerTasks = "This computer";
+
+    public const string AutoSave = "Autosave of the notes";
+
+    public const string AlarmsCheck = "Alarms check";
+
+    public const string ThisBrowser = "This browser";
+
+    public const string ThisBrowserHelp =
+        "The Web's own task: this browser checks the alarms of the app while KNote is open in it (Staff and up). It is not a job of the Server.";
+
+    public const string Never = "Not yet";
+
+    public const string Off = "Off";
+
+    // «Background work on this computer» (T1, T36).
+    public const string BackgroundWork = "Background work on this computer";
+
+    public const string BackgroundWorkHelp =
+        "The automatic work of KNote Atlas with the AI (keeping the index up to date...) runs on this computer. What a person asks for always runs.";
+
+    // The window of the editor «Scheduled jobs settings»: only with «every N minutes» (a time of the day says already when it runs).
+    public const string WindowHelp = "Empty: any time.";
+
+    public const string WindowOnlyEveryMinutes = "Only with \"Every N minutes\".";
+
+    /// <summary>A schedule in words: «Every day at 03:00», «Every 5 minutes, 22:00–06:00, Mon, Tue».</summary>
+    public static string Schedule(JobSettingsDto settings)
+    {
+        if (settings == null)
+            return "";
+        if (!settings.Enabled)
+            return Off;
+        // A time of the day: without the window of settings saved before it went only with «every N minutes».
+        var schedule = (settings.Schedule ?? new JobScheduleDto()).Effective();
+        var when = schedule.At is TimeSpan at ? $"Every day at {Time(at)}"
+            : schedule.EveryMinutes is int minutes ? Every(minutes)
+            : "No schedule";
+        var parts = new List<string> { when };
+        if (schedule.HasWindow)
+            parts.Add($"{Time(schedule.WindowFrom!.Value)}–{Time(schedule.WindowTo!.Value)}");
+        var days = (schedule.Days ?? new List<DayOfWeek>()).Distinct().ToList();
+        if (days.Count is > 0 and < 7)
+            parts.Add(string.Join(", ", days.OrderBy(d => ((int)d + 6) % 7).Select(Day)));
+        return string.Join(", ", parts);
+    }
+
+    /// <summary>«Every minute», «Every 5 minutes», «Every 2 hours».</summary>
+    public static string Every(int minutes) =>
+        minutes == 1 ? "Every minute"
+        : minutes % 60 == 0 ? (minutes == 60 ? "Every hour" : $"Every {minutes / 60} hours")
+        : $"Every {minutes} minutes";
+
+    public static string Day(DayOfWeek day) => day.ToString()[..3];
+
+    /// <summary>The last run, in local time: «04/12/2026 3:00 · Done: 12 copies emptied».</summary>
+    public static string LastRun(JobRunDto run)
+    {
+        if (run == null)
+            return Never;
+        var message = string.IsNullOrWhiteSpace(run.Message) ? "" : $": {run.Message}";
+        return $"{Local(run.Started):g} · {Result(run.Result)}{message}";
+    }
+
+    public static string Result(EnumJobRunResult result) => result switch
+    {
+        EnumJobRunResult.NothingToDo => "Nothing to do",
+        EnumJobRunResult.Done => "Done",
+        EnumJobRunResult.MoreWork => "Done, more left",
+        EnumJobRunResult.Failed => "Failed",
+        EnumJobRunResult.Canceled => "Canceled",
+        _ => result.ToString()
+    };
+
+    /// <summary>The state of a row of Scheduled in this installation: running, queued, waiting (why) or its next run (local time).</summary>
+    public static string ScheduledState(JobScheduledDto row)
+    {
+        if (row == null || !row.RunsHere)
+            return "";
+        return row.State switch
+        {
+            EnumJobState.Running => "Running",
+            EnumJobState.Ready => "Queued",
+            EnumJobState.Waiting => string.IsNullOrWhiteSpace(row.Reason) ? "Waiting" : $"Waiting · {row.Reason}",
+            EnumJobState.Scheduled when row.NextDue is DateTime due => $"Next run {Local(due):g}",
+            _ => ""
+        };
+    }
+
+    /// <summary>The schedule of a task of the app (T32): «Every 60 seconds» (or off).</summary>
+    public static string AppTaskSchedule(bool activated, int seconds) => !activated ? Off : seconds == 1 ? "Every second" : $"Every {seconds} seconds";
+
+    /// <summary>The last time a task of the app ran (local time, today: only the time).</summary>
+    public static string AppTaskLast(DateTime? last, DateTime now) =>
+        last is not DateTime at ? Never : at.Date == now.Date ? $"{at:T}" : $"{at:g}";
+
+    public static string Ago(TimeSpan elapsed) =>
+        elapsed < TimeSpan.FromMinutes(1) ? "just now"
+        : elapsed < TimeSpan.FromHours(1) ? $"{(int)elapsed.TotalMinutes} min ago"
+        : $"{(int)elapsed.TotalHours} h ago";
+
+    private static DateTime Local(DateTime utc) => (utc.Kind == DateTimeKind.Local ? utc : DateTime.SpecifyKind(utc, DateTimeKind.Utc)).ToLocalTime();
 
     #endregion
 

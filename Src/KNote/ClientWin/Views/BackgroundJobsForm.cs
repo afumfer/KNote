@@ -3,13 +3,15 @@ using KNote.ClientWin.Core;
 using KNote.ClientWin.Utils;
 using KNote.Model;
 using KNote.Model.Jobs;
+using static KNote.ClientWin.Controllers.BackgroundJobsCtrl;
 
 namespace KNote.ClientWin.Views;
 
 // «Background jobs» (BackgroundJobsCtrl, KNote's background jobs, T.2b): a window built here and not in the Designer, not modal. The tab
-// Now (T16: Scheduled and Log come with the T.3): what runs and what is queued in the app (the job, its repository, who asked for it, its
+// Now (T16): what runs and what is queued in the app (the job, its repository, who asked for it, its
 // urgency and lane, its state with its reason or place in the queue, its progress and since when), read again at each change of a job;
-// at the foot «Cancel» (the jobs the user asked for; an Admin, any) and «Close».
+// at the foot «Cancel» (the jobs the user asked for; an Admin, any) and «Close». T.3b, the tab Scheduled: the periodic jobs
+// of each linked repository and the tasks of this computer, read when the tab is shown, with «Run now» and «Settings ...» at the foot.
 public class BackgroundJobsForm : KntForm, IViewBackgroundJobs
 {
     #region Private fields
@@ -18,6 +20,12 @@ public class BackgroundJobsForm : KntForm, IViewBackgroundJobs
     private readonly ListView _list;
     private readonly Label _empty;
     private readonly Button _cancel;
+    private readonly TabControl _tabs;
+    private readonly ListView _scheduled;
+    private readonly Label _scheduledError;
+    private readonly Button _runNow;
+    private readonly Button _settings;
+    private const int ScheduledLastRunColumnIndex = 4;
     private const int StateColumnIndex = 5;
 
     #endregion
@@ -36,7 +44,7 @@ public class BackgroundJobsForm : KntForm, IViewBackgroundJobs
         MinimumSize = new Size(560, 240);
         Text = JobTexts.PanelTitle;
 
-        var tabs = new TabControl { Dock = DockStyle.Fill };
+        var tabs = _tabs = new TabControl { Dock = DockStyle.Fill };
         var now = new TabPage(JobTexts.NowTab) { Padding = new Padding(3) };
         tabs.TabPages.Add(now);
 
@@ -58,13 +66,44 @@ public class BackgroundJobsForm : KntForm, IViewBackgroundJobs
         now.Controls.Add(_list);
         now.Controls.Add(_empty);
 
+        // T.3b, the tab Scheduled: the periodic jobs of each linked repository and the tasks of this computer.
+        var scheduledPage = new TabPage(JobTexts.ScheduledTab) { Padding = new Padding(3) };
+        tabs.TabPages.Add(scheduledPage);
+        _scheduled = new ListView { Dock = DockStyle.Fill, MultiSelect = false, HideSelection = false, FullRowSelect = true, ShowItemToolTips = true };
+        ListViewStyle.ApplyStandard(_scheduled);
+        _scheduled.Columns.Add("Repository", 130, HorizontalAlignment.Left);
+        _scheduled.Columns.Add("Job", 150, HorizontalAlignment.Left);
+        _scheduled.Columns.Add("Schedule", 170, HorizontalAlignment.Left);
+        _scheduled.Columns.Add("Handled by", 170, HorizontalAlignment.Left);
+        _scheduled.Columns.Add("Last run", 230, HorizontalAlignment.Left);
+        _scheduled.Columns.Add("State", 150, HorizontalAlignment.Left);
+        _scheduled.Resize += (s, e) => ListViewColumnResizer.Resize(_scheduled, ScheduledLastRunColumnIndex);
+        _scheduled.SelectedIndexChanged += (s, e) => UpdateButtons();
+        _scheduledError = new Label { Dock = DockStyle.Top, AutoSize = true, ForeColor = SystemColors.GrayText, Padding = new Padding(6, 4, 6, 4), Visible = false };
+        scheduledPage.Controls.Add(_scheduled);
+        scheduledPage.Controls.Add(_scheduledError);
+        tabs.SelectedIndexChanged += async (s, e) =>
+        {
+            UpdateButtons();
+            if (tabs.SelectedTab == scheduledPage)
+                await LoadScheduledAsync();
+        };
         var buttons = new FlowLayoutPanel { Dock = DockStyle.Bottom, FlowDirection = FlowDirection.RightToLeft, AutoSize = true, Padding = new Padding(6) };
         var close = FooterButtons.Create("Close");
         close.Click += (s, e) => Close();
         _cancel = FooterButtons.Create(JobTexts.CancelJob);
         _cancel.Click += (s, e) => CancelSelected();
+        _settings = FooterButtons.Create(JobTexts.SettingsButton);
+        _settings.Click += async (s, e) => await _ctrl.OpenSettingsAsync(SelectedScheduled());
+        _runNow = FooterButtons.Create(JobTexts.RunNow);
+        _runNow.Click += (s, e) => RunNowSelected();
+        var toolTip = new ToolTip();
+        toolTip.SetToolTip(_runNow, JobTexts.RunNowHelp);
+        toolTip.SetToolTip(_settings, JobTexts.SettingsHelp);
         buttons.Controls.Add(close);
         buttons.Controls.Add(_cancel);
+        buttons.Controls.Add(_settings);
+        buttons.Controls.Add(_runNow);
         CancelButton = close;
 
         // A small margin around the tabs, as the other tab controls of the app; the same as the buttons at the foot.
@@ -103,9 +142,31 @@ public class BackgroundJobsForm : KntForm, IViewBackgroundJobs
         _list.EndUpdate();
         _empty.Visible = _ctrl.Jobs.Count == 0;
         ListViewColumnResizer.Resize(_list, StateColumnIndex);
+        RefreshScheduled();
         UpdateButtons();
     }
 
+    private void RefreshScheduled()
+    {
+        var selected = SelectedScheduled();
+        _scheduled.BeginUpdate();
+        _scheduled.Items.Clear();
+        foreach (var line in _ctrl.Scheduled)
+        {
+            var item = new ListViewItem(line.Repository) { Tag = line, ToolTipText = line.Row?.Reason ?? "" };
+            item.SubItems.Add(line.Job);
+            item.SubItems.Add(line.Schedule);
+            item.SubItems.Add(line.HandledBy);
+            item.SubItems.Add(line.LastRun);
+            item.SubItems.Add(line.State);
+            item.Selected = selected != null && line.RepositoryId == selected.RepositoryId && line.Job == selected.Job;
+            _scheduled.Items.Add(item);
+        }
+        _scheduled.EndUpdate();
+        _scheduledError.Text = _ctrl.ScheduledError ?? "";
+        _scheduledError.Visible = !string.IsNullOrEmpty(_ctrl.ScheduledError);
+        ListViewColumnResizer.Resize(_scheduled, ScheduledLastRunColumnIndex);
+    }
     public void ActivateView()
     {
         if (WindowState == FormWindowState.Minimized)
@@ -133,7 +194,37 @@ public class BackgroundJobsForm : KntForm, IViewBackgroundJobs
         ? null
         : _ctrl.Jobs.FirstOrDefault(j => j.JobId.ToString() == _list.SelectedItems[0].Name);
 
-    private void UpdateButtons() => _cancel.Enabled = Selected() is { } job && _ctrl.CanCancel(job);
+    private bool OnScheduled => _tabs.SelectedIndex == 1;
+
+    private ScheduledLine SelectedScheduled() => _scheduled.SelectedItems.Count == 0 ? null : _scheduled.SelectedItems[0].Tag as ScheduledLine;
+
+    private void UpdateButtons()
+    {
+        _cancel.Visible = !OnScheduled;
+        _runNow.Visible = _settings.Visible = OnScheduled;
+        _cancel.Enabled = Selected() is { } job && _ctrl.CanCancel(job);
+        _runNow.Enabled = SelectedScheduled()?.CanRunNow == true;
+    }
+
+    private async Task LoadScheduledAsync()
+    {
+        try
+        {
+            await _ctrl.LoadScheduledAsync();
+        }
+        catch (Exception ex)
+        {
+            if (!IsDisposed)
+                ShowInfo($"The scheduled jobs could not be read: {ex.Message}");
+        }
+    }
+
+    private void RunNowSelected()
+    {
+        var line = SelectedScheduled();
+        if (line != null && _ctrl.RunNow(line))
+            ShowInfo(JobTexts.RunAsked, line.Job);
+    }
 
     private void CancelSelected()
     {

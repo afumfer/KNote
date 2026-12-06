@@ -8,13 +8,15 @@ namespace KNote.Model;
 /// - every N minutes since its last run (never run: now);
 /// - once a day at a time (At): due from the last time of the day that has passed if it did not run after it, so a run missed while
 ///   the app was closed is made once, as soon as it can;
-/// - with a window, only inside it (it can cross midnight), and with days, only on them (the day the window or the time starts).
+/// - every N minutes with a window, only inside it (it can cross midnight); at a time, the window is not used (JobScheduleDto.Effective);
+/// - with days, only on them (the day the window or the time starts).
 /// </summary>
 public static class JobScheduleRules
 {
     /// <summary>When the job is due: a time before or equal to now means now (if it is in its window). Null: never (no valid schedule).</summary>
     public static DateTime? NextDue(JobScheduleDto schedule, DateTime? lastStart, DateTime now)
     {
+        schedule = schedule?.Effective();
         if (schedule == null || schedule.GetErrorMessage() != null)
             return null;
 
@@ -42,6 +44,7 @@ public static class JobScheduleRules
     /// <summary>Whether now is inside the window and the days of the schedule (with none, always).</summary>
     public static bool InWindow(JobScheduleDto schedule, DateTime now)
     {
+        schedule = schedule?.Effective();
         if (schedule == null)
             return false;
         // At a time: its days are those of the time (NextDue), not those of now (a Monday run missed is made on Wednesday).

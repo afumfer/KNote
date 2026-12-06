@@ -594,7 +594,7 @@ En KNote Local el **panel de administración** tiene una pestaña más, **This c
 
 - **Repositories**: **New repository** (una base de datos SQLite vacía en la carpeta de datos), **Link existing database** (una base de datos SQLite del equipo, por ejemplo la de la aplicación de escritorio: las dos aplicaciones pueden usarla a la vez), **Link SQL Server**, y en cada fila **Rename**, **Make default** (el repositorio de los registros y de los visitantes) y **Unlink** (solo se quita de la lista: la base de datos nunca se borra). Los cambios se aplican al momento.
 - **AI providers** del asistente (**Kind** **Chat**; el primero es el predeterminado) y de la búsqueda por significado (**Kind** **Embeddings**), con sus claves de acceso guardadas cifradas y que nunca se vuelven a mostrar (vacía conserva la guardada; la clave de búsqueda web de un proveedor de Ollama también se puede quitar), y **Test** para comprobar cada uno.
-- **E-mail**: la cuenta SMTP y **Send the Email alarms** (apagado de serie; si lo activas, desmarca **Process Email alarms** en las opciones de la aplicación de escritorio).
+- **E-mail**: la cuenta SMTP desde la que salen las alarmas *Email*. Las alarmas se activan en cada repositorio, en **Background jobs → Scheduled → Settings ...** (apagadas de serie; si las activas, desmarca **Process Email alarms** en las opciones de la aplicación de escritorio).
 - **Local server**: su dirección, carpeta de datos y versión, su **Port** (se aplica la próxima vez que arranque) y **Stop local server**.
 
 Para entrar en una base de datos de la aplicación de escritorio necesitas una contraseña: si en la aplicación de escritorio entras con tu cuenta de Windows, ponte una allí antes (**My account → Change password**).
@@ -682,23 +682,23 @@ Sin `PublicBaseUrl`, `Email:Host` o `Email:FromAddress`, restablecer la contrase
 
 **Gmail.** Gmail no acepta la contraseña de la cuenta: activa la verificación en dos pasos en tu cuenta de Google, crea una *contraseña de aplicación* en <https://myaccount.google.com/apppasswords> y usa sus 16 letras, sin espacios, como `Email:Password`. `FromAddress` tiene que ser la dirección de la cuenta. Cambiar la contraseña de Google revoca las contraseñas de aplicación. La misma contraseña de aplicación sirve en la aplicación de escritorio (**Options → Email**).
 
-### Alarmas de correo enviadas por el servidor (configuración del servidor)
+### Alarmas de correo enviadas por el servidor
 
-El servidor Web puede enviar las alarmas *Email* de todos los usuarios de todos sus repositorios, sin que nadie tenga abierta la aplicación de escritorio ni la aplicación Web. Está desactivado por defecto, ya que la aplicación de escritorio también las envía:
+El servidor Web puede enviar las alarmas *Email* de todos los usuarios de un repositorio, sin que nadie tenga abierta la aplicación de escritorio ni la aplicación Web. Se activan en cada repositorio y vienen apagadas de serie, ya que la aplicación de escritorio también las envía: un Admin abre **Background jobs** (el icono de la parte superior) → **Scheduled** → **Settings ...**, activa **Email alarms** y elige cada cuánto busca el servidor las que han vencido (cada minuto de serie). Si varios servidores usan el mismo repositorio, solo uno de ellos envía sus alarmas: **Handled by** dice cuál.
+
+Las versiones anteriores las activaban en la configuración del servidor, con `Alarms:Email:Enabled` y `Alarms:Email:IntervalSeconds`. Esos ajustes ya no se usan (el servidor escribe un aviso en su log si los encuentra): activa las alarmas en cada repositorio.
+
+El único ajuste de las alarmas que sigue en la configuración del servidor es cada cuánto consulta la aplicación Web las alarmas *Application info* de su usuario:
 
 ```json
-"Alarms:AppInfoCheckSeconds": "60",
-"Alarms:Email:Enabled": "true",
-"Alarms:Email:IntervalSeconds": "60"
+"Alarms:AppInfoCheckSeconds": "60"
 ```
 
 | Ajuste | Significado |
 |---|---|
 | `Alarms:AppInfoCheckSeconds` | Cada cuánto consulta la aplicación Web las alarmas *Application info* de su usuario (de 15 segundos a una hora; 60 por defecto). |
-| `Alarms:Email:Enabled` | El servidor envía las alarmas *Email* (`false` por defecto). |
-| `Alarms:Email:IntervalSeconds` | Cada cuánto busca las que han vencido (de 15 segundos a una hora; 60 por defecto). |
 
-Los correos salen por la cuenta SMTP del servidor (la sección `Email:*` de *Restablecer la contraseña por correo*; sin `Email:Host` o `Email:FromAddress` no se envía ninguno) al correo del usuario de cada alarma, con el tema de la nota como asunto y el comentario de la alarma y la descripción de la nota como texto, como los envía la aplicación de escritorio. Si falla el servidor SMTP, la alarma se vuelve a enviar la siguiente vez; si el usuario no tiene correo, el fallo se escribe en el comentario de la alarma. Las horas de las alarmas son la hora local del servidor.
+Los correos salen por la cuenta SMTP del servidor (la sección `Email:*` de *Restablecer la contraseña por correo*; sin `Email:Host` o `Email:FromAddress` no se envía ninguno, y **Scheduled** lo dice) al correo del usuario de cada alarma, con el tema de la nota como asunto y el comentario de la alarma y la descripción de la nota como texto, como los envía la aplicación de escritorio. Si falla el servidor SMTP, la alarma se vuelve a enviar la siguiente vez; si el usuario no tiene correo, el fallo se escribe en el comentario de la alarma. Las horas de las alarmas son la hora local del servidor.
 
 Cuando las envía el servidor, desmarca **Process Email alarms** en las opciones de la aplicación de escritorio (**Options → Email**) en todos los equipos: cada alarma se envía una sola vez de todos modos (la envía quien la recibe primero), pero así salen todas desde la cuenta del servidor.
 

@@ -10,7 +10,9 @@ namespace KNote.Model.Jobs;
 // saved by an Admin) and the state of each one (STATE:<kind>, only written by the engine). Times in UTC, except the hours of a
 // schedule, which are the local hours of each installation.
 
-/// <summary>When a periodic job is due (JobScheduleRules): every N minutes, at a time of the day, inside a window, on some days.</summary>
+/// <summary>
+/// When a periodic job is due (JobScheduleRules): every N minutes (inside a window, if it has one) or at a time of the day, on some days.
+/// </summary>
 public class JobScheduleDto
 {
     // Every N minutes since its last run.
@@ -19,7 +21,8 @@ public class JobScheduleDto
     // Once a day at this local time (then EveryMinutes is not used); a run missed (the app was closed) is made once, as soon as it can.
     public TimeSpan? At { get; set; }
 
-    // Only inside this local window (it can cross midnight: 22:00–06:00); both or none.
+    // Only with EveryMinutes: only inside this local window (it can cross midnight: 22:00–06:00); both or none. A time of the day says
+    // already when the job runs: a window with it could only move it (12:00 with 22:00–06:00 ran at 22:00), so they don't go together.
     public TimeSpan? WindowFrom { get; set; }
     public TimeSpan? WindowTo { get; set; }
 
@@ -48,7 +51,21 @@ public class JobScheduleDto
         if (HasWindow && (WindowFrom < TimeSpan.Zero || WindowFrom >= TimeSpan.FromDays(1) || WindowTo < TimeSpan.Zero
             || WindowTo >= TimeSpan.FromDays(1) || WindowFrom == WindowTo))
             return "A window goes from one time of the day to another.";
+        if (At != null && HasWindow)
+            return "A window is only for \"every N minutes\": a time of the day says already when the job runs.";
         return null;
+    }
+
+    /// <summary>
+    /// The schedule that counts: at a time of the day, without a window. Settings saved before a window went only with «every N minutes»
+    /// may have both: their window is not used (and they are not refused, so the job still runs).
+    /// </summary>
+    public JobScheduleDto Effective()
+    {
+        var copy = Copy();
+        if (copy.At != null)
+            copy.WindowFrom = copy.WindowTo = null;
+        return copy;
     }
 }
 
@@ -59,7 +76,9 @@ public class JobSettingsDto
     public bool Enabled { get; set; } = true;
     public JobScheduleDto Schedule { get; set; } = new();
 
-    // The most items of a run (notes, resources...); null: the job's own limit. More left is MoreWork: back to the queue.
+    // The most items of a run (notes, resources...); null: the job's own limit. More left is MoreWork: back to the end of the queue at once,
+    // so it does not limit the work, it only splits it (other jobs of its lane go in between). Not in the editor: it is the job's own value,
+    // kept as saved.
     public int? MaxItems { get; set; }
 
     public Dictionary<string, string> Options { get; set; } = new();
@@ -192,6 +211,31 @@ public class JobSnapshotDto
     public DateTime? NextDue { get; set; }
     public EnumJobRunResult? Result { get; set; }
     public string Message { get; set; }
+}
+
+/// <summary>
+/// A periodic job of a repository in the tab Scheduled of the panel «Background jobs» (T.3b, JobScheduledRules): its settings, its last
+/// run, when it is due, how it is in this installation and who takes care of it.
+/// </summary>
+public class JobScheduledDto
+{
+    public string Kind { get; set; }
+    public Guid RepositoryId { get; set; }
+    // This installation runs it (it is registered here): «Run now» and its settings are given here (T34). False: another installation
+    // runs it (its state is in the repository), only seen (T35).
+    public bool RunsHere { get; set; }
+    // Its settings: the saved ones or the defaults of the kind (null if it is not run here and nothing was saved).
+    public JobSettingsDto Settings { get; set; }
+    public JobRunDto LastRun { get; set; }
+    // When it is due here (UTC); null if it is not scheduled here.
+    public DateTime? NextDue { get; set; }
+    // How it is in the engine of this installation (null if it is not run here) and its reason.
+    public EnumJobState? State { get; set; }
+    public string Reason { get; set; }
+    // Who takes care of it, in words: «This computer», «The Server (PC-01)»...
+    public string HandledBy { get; set; }
+    // How it goes in another installation, from its last heartbeat (empty if it is not running there).
+    public string Progress { get; set; }
 }
 
 /// <summary>The JSON of the table of the jobs: the names of the enums, not their numbers.</summary>

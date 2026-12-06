@@ -1,4 +1,4 @@
-﻿using KNote.ClientWin.Core;
+using KNote.ClientWin.Core;
 using KNote.Model;
 using KNote.Model.Jobs;
 using KNote.Service.Core;
@@ -100,6 +100,7 @@ public class MessagesManagementCtrl : CtrlBase
         {
             using (KntTimings.Measure("Alarms · check of every repository (timer)"))
                 await AlarmsWindows();
+            Store.Jobs.LastAlarmsCheck = DateTime.Now;
         }
         catch (Exception ex)
         {
@@ -232,7 +233,10 @@ public class MessagesManagementCtrl : CtrlBase
     private async Task SaveNotes()
     {        
         if (execAutoSave)
+        {
             await Store.SaveActiveNotes();
+            Store.Jobs.LastAutoSave = DateTime.Now;
+        }
         else
         {
             kntTimerAutoSave.Enabled = false;

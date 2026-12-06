@@ -535,13 +535,124 @@ public class JobEngineTests
         await JobTestWaits.Until(() => host.ServicesInUse == 0, "every service released");
     }
 
+    #region T.3b: the tab Scheduled, the lease at half, the switch
+
+    [TestMethod]
+    public async Task TheLease_IsWrittenAgainOnlyWhenHalfOfItIsGone()
+    {
+        var db = NewDatabase();
+        var service = NewService(db, "Dapper");
+        var (engine, _) = Installation(db, "Dapper", "laptop", service: service);
+
+        await engine.TickAsync();
+        await JobTestWaits.Until(() => engine.Snapshot().Single().State == EnumJobState.Scheduled, "the first run");
+        var until = (await service.Jobs.GetStatesAsync()).Entity.Single().Lease.Until;
+        Assert.AreEqual(Start + LeaseRules.Duration, until);
+
+        clock.Advance(TimeSpan.FromMinutes(1));
+        await engine.TickAsync();
+        await JobTestWaits.Until(() => engine.Snapshot().Single().State == EnumJobState.Scheduled, "the second run");
+        Assert.AreEqual(until, (await service.Jobs.GetStatesAsync()).Entity.Single().Lease.Until, "T33: not written at each tick");
+
+        clock.Advance(TimeSpan.FromMinutes(5));
+        await engine.TickAsync();
+        await JobTestWaits.Until(() => engine.Snapshot().Single().State == EnumJobState.Scheduled, "the third run");
+        Assert.AreEqual(Start.AddMinutes(6) + LeaseRules.Duration, (await service.Jobs.GetStatesAsync()).Entity.Single().Lease.Until,
+            "renewed with half of it gone");
+    }
+
+    [TestMethod]
+    public async Task TheSettingsSaved_AreReadAtOnce_WithRefresh()
+    {
+        var db = NewDatabase();
+        var service = NewService(db, "Dapper");
+        var purge = new TestJob("Purge", EnumJobLane.Light, periodic: true, defaultSettings: Every(15));
+        purge.RunImpl = _ => Task.FromResult(KntJobOutcome.Done(1));
+        var host = new TestJobHost("desktop-1");
+        host.Add(Repository, service);
+        var engine = Register(new KntJobEngine(host, new KntJobEngineOptions { Clock = clock }), purge);
+        await engine.TickAsync();
+        await JobTestWaits.Until(() => engine.Snapshot().Single().State == EnumJobState.Scheduled, "the first run");
+
+        Assert.IsTrue((await service.Jobs.SaveSettingsAsync(new JobsSettingsDto
+        {
+            Jobs = { new JobSettingsDto { Kind = "Purge", Enabled = false, Schedule = new JobScheduleDto { EveryMinutes = 15 } } }
+        })).IsValid);
+        await engine.TickAsync();
+        Assert.AreEqual(EnumJobState.Scheduled, engine.Snapshot().Single().State, "read again every 2 minutes");
+
+        await engine.RefreshAsync(Repository);
+
+        Assert.AreEqual((EnumJobState.Waiting, JobTexts.TurnedOff), (engine.Snapshot().Single().State, engine.Snapshot().Single().Reason));
+    }
+
+    [TestMethod]
+    public void PeriodicKinds_AreThePeriodicJobsOfARepository_ThatRunHere()
+    {
+        var purge = new TestJob("Purge", EnumJobLane.Light, periodic: true, needsLease: true, defaultSettings: Every(15));
+        var alarms = new TestJob("DesktopAlarms", EnumJobLane.Light, periodic: true, defaultSettings: Every(1), scope: EnumJobScope.Installation);
+        var asked = new TestJob("Index");
+        var (engine, _) = NewEngine(asked, purge, alarms);
+
+        var periodic = engine.PeriodicKinds().Single();
+
+        Assert.AreEqual(("Purge", true, 15), (periodic.Kind, periodic.NeedsLease, periodic.Defaults.Schedule.EveryMinutes));
+    }
+
+    [TestMethod]
+    public async Task OffOnThisComputer_ANudgeOfTheAiLane_DoesNotRun_ButWhatKNoteAsksForAfterAPersonsWork_Does()
+    {
+        var index = new TestJob("Index");
+        index.RunImpl = _ => Task.FromResult(KntJobOutcome.Done(1));
+        var (engine, host) = NewEngine(index);
+        host.AutomaticWork = false;
+
+        engine.Nudge(Repository, "Index", TimeSpan.FromMinutes(1));
+        clock.Advance(TimeSpan.FromMinutes(2));
+        await engine.TickAsync();
+        await Task.Delay(100);
+        Assert.AreEqual(0, index.Runs, "the automatic work of the Ai lane, off (T1)");
+
+        Assert.AreEqual(EnumJobRunResult.Done, (await engine.CompletionAsync(engine.EnqueueAutomatic(Repository, "Index")).Within()).Result,
+            "the index after a summary (T22)");
+    }
+
+    [TestMethod]
+    public async Task TheHistoryPurge_HasALease_ButItsRunWhenARepositoryIsOpened_DoesNotWaitForIt()
+    {
+        var purge = new HistoryPurgeJob();
+        Assert.IsTrue(purge.Traits.NeedsLease && purge.Traits.RunOnOpen, "T21");
+
+        var db = NewDatabase();
+        var (laptop, laptopJob) = Installation(db, "Dapper", "laptop");
+        await laptop.TickAsync();
+        await JobTestWaits.Until(() => laptopJob.Runs == 1, "the laptop holds the lease");
+
+        var desktopJob = new TestJob("Index", EnumJobLane.Light, periodic: true, needsLease: true, defaultSettings: Every(1), runOnOpen: true);
+        desktopJob.RunImpl = _ => Task.FromResult(KntJobOutcome.Done(1));
+        var host = new TestJobHost("desktop");
+        host.Add(Repository, NewService(db, "Dapper"));
+        var desktop = Register(new KntJobEngine(host, new KntJobEngineOptions { Clock = clock }), desktopJob);
+
+        await desktop.TickAsync();
+        await JobTestWaits.Until(() => desktopJob.Runs == 1, "its run when the repository is opened");
+        clock.Advance(TimeSpan.FromMinutes(1));
+        await desktop.TickAsync();
+        await Task.Delay(100);
+        Assert.AreEqual(1, desktopJob.Runs, "its schedule waits for the lease");
+        StringAssert.Contains(desktop.Snapshot().Single().Reason, "PC-laptop");
+    }
+
+    #endregion
+
     // An installation with a periodic job with a lease, due every minute, on the shared database.
-    private (KntJobEngine Engine, TestJob Job) Installation(RepositoryTestDatabase db, string orm, string id, EnumJobHosts kind = EnumJobHosts.Desktop)
+    private (KntJobEngine Engine, TestJob Job) Installation(RepositoryTestDatabase db, string orm, string id, EnumJobHosts kind = EnumJobHosts.Desktop,
+        KntService? service = null)
     {
         var job = new TestJob("Index", EnumJobLane.Light, periodic: true, needsLease: true, defaultSettings: Every(1));
         job.RunImpl = _ => Task.FromResult(KntJobOutcome.Done(1));
         var host = new TestJobHost(id, kind);
-        host.Add(Repository, NewService(db, orm));
+        host.Add(Repository, service ?? NewService(db, orm));
         return (Register(new KntJobEngine(host, new KntJobEngineOptions { Clock = clock }), job), job);
     }
 

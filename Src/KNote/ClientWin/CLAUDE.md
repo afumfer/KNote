@@ -285,7 +285,7 @@ correo del `Server` consumiendo a la vez (actualización condicional, ver `CLAUD
 `Service/Core/KntAlarmEmail` (el mismo que el `Server`); un usuario sin correo deja el fallo en el comentario. La opción
 **"Process Email alarms"** (pestaña Email de las Opciones, `NotificationsConfig.ProcessEmailAlarms`, activada por
 defecto, también en un `KNoteData.config` anterior a ella) decide si esta instalación envía las de correo: se desactiva
-cuando las envía el `Server` (`Alarms:Email:Enabled`, ver `Server/CLAUDE.md`) y entonces se dejan vencidas para él. Va
+cuando las envía el `Server` (encendidas en el repositorio, *Background jobs* › *Scheduled* › *Settings ...* de la Web, T40; ver `Server/CLAUDE.md`) y entonces se dejan vencidas para él. Va
 en `NotificationsConfig` y no en `EmailConfig`, que el `Server` también lee de su sección `Email`.
 
 ## Configuración persistida (`Settings` / `State`)
@@ -762,6 +762,17 @@ estado, del progreso y de las preguntas son los de `Model/Core/SemanticIndexText
   «Cancel» (quien lo pidió, `Store.AppUserName`; un Admin del repositorio del trabajo o, uno de la instalación, de la app). El indicador
   (`KNoteManagementCtrl.RefreshJobsIndicator`) cuenta con `JobPanelRules.Running` en cada `JobChanged` y vuelve a mirar con un temporizador cuando
   el primero que aún no cuenta llega a los 2 s (T15: el tic de las alarmas no lo hace parpadear). Tests en `BackgroundJobsCtrlTests`.
+  **T.3b**: la pestaña *Scheduled* del panel (`BackgroundJobsCtrl.LoadScheduledAsync`, fuera del hilo de la UI, la última respuesta gana; se lee al
+  elegir la pestaña y otra vez cuando un trabajo programado empieza o termina): una línea por trabajo periódico de cada repositorio vinculado
+  (`JobScheduledRules.Rows`, con `Jobs.GetSettingsAsync`/`GetStatesAsync` de su servicio; uno que falla se dice en `ScheduledError`), las de otra
+  instalación solo para ver (T35) y, como «This computer» (T32), el autoguardado y la revisión de alarmas, con lo que anota la app
+  (`DesktopJobs.LastAutoSave`, que pone `SaveNotes` solo en el autoguardado, y `LastAlarmsCheck`, `MessagesManagementCtrl`). «Run now»
+  (ProjectManager+ en su repositorio, `Store.Security.IsAuthorized`; si no, `NotifyAccessDenied`) y «Settings ...»: `JobSettingsCtrl`
+  (`[KntAuthorize(Admin)]`, el repositorio de la línea o el activo; modal, `Views/JobSettingsForm` en código, un grupo por trabajo con las reglas de
+  `JobSettingsEdit`: la ventana, vacía y desactivada con «Every day at», y sin el límite de cada ejecución, T38-T39; guardar junta con `JobScheduledRules.Merge` y llama a `KntJobEngine.RefreshAsync`). La opción «Background work on this
+  computer» (*Options*, `GeneralConfig.BackgroundWork`, `OptionsModel.BackgroundWork`; **apagada por defecto**, T36) es
+  `DesktopJobHost.AutomaticWork`: encendida, la app hace también el trabajo automático de la mesa `Ai` (sus periódicos y empujones); la purga del
+  historial y las alarmas, mesa ligera, corren siempre. Tests en `JobSettingsCtrlTests` y `OptionsModelTests`.
 - **Indexado** (`Core/SemanticIndexJob`, `Store.SemanticIndex`): un trabajo a la vez en la app, del `Store` y no del
   editor (el editor se puede cerrar), como un trabajo de la mesa `Ai` del motor de la app (T.2a; antes, su propio `Task.Run`) con el
   `ServiceRef` del repositorio (el usuario y el rol de la app; la autorización de comandos está activa). `ResourceProcessingJob` y

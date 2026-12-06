@@ -1,10 +1,10 @@
-@* The e-mail account of KNote Local's computer (SMTP) and the switch of the Email alarms, sent by the local server. The
-   password is never shown: empty keeps the saved one. *@
+@* The e-mail account of KNote Local's computer (SMTP), the one the local server sends the Email alarms from. The alarms are turned on in
+   each repository (Background jobs › Scheduled › Settings, T40). The password is never shown: empty keeps the saved one. *@
 
 @inject IStore store
 
 <KntFormSection Icon="mail" Title="E-mail"
-                Description="The account the Email alarms are sent from. Gmail needs an app password (see the manual).">
+                Description="The account the Email alarms are sent from. They are turned on in each repository: Background jobs › Scheduled › Settings. Gmail needs an app password (see the manual).">
     @if (email == null)
     {
         <RadzenProgressBarCircular ShowValue="false" Mode="ProgressBarMode.Indeterminate" Size="ProgressBarCircularSize.Small" />
@@ -33,10 +33,6 @@
         </div>
         <KntField Label="Secure connection (SSL/TLS)" Component="EnableSsl">
             <RadzenSwitch Name="EnableSsl" @bind-Value="@email.EnableSsl" />
-        </KntField>
-        <KntField Label="Send the Email alarms" Component="SendEmailAlarms"
-                  Help="Off by default: the desktop app can send them too. If you turn it on, uncheck Process Email alarms in the desktop app's options.">
-            <RadzenSwitch Name="SendEmailAlarms" @bind-Value="@email.SendEmailAlarms" />
         </KntField>
         <div class="knt-local-actions">
             <RadzenButton Text="Save e-mail" Icon="save" Size="ButtonSize.Small" Click="OnSave" IsBusy="@saving.IsBusy" />

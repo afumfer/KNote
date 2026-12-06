@@ -6,7 +6,7 @@ namespace KNote.Model;
 /// <summary>
 /// The lease of a job in a repository (KNote's job engine, J3): only the installation that holds it does the job, so two that open the
 /// same database (the Server and a desktop app, two desktop apps) do not do it twice. In UTC.
-/// - Sticky: its holder renews it at each tick while it lives (also without work), for Duration.
+/// - Sticky: its holder renews it while it lives (also without work), for Duration, when half of it is gone (NeedsRenewal, T33).
 /// - Nobody takes a lease still valid. When it expires (its holder stopped or hung), a Server takes it at once and a desktop app waits
 ///   DesktopExtraWait more: with both alive, the Server always does it.
 /// - The clocks of two computers are not the same: a lease of another one is still valid ClockMargin after its end.
@@ -41,6 +41,13 @@ public static class LeaseRules
     {
         InstallationId = me.InstallationId, Computer = me.Computer, Host = me.Host, UserName = me.UserName, Until = nowUtc + Duration
     };
+
+    /// <summary>
+    /// Whether my lease has to be written again now (T33): it is not mine, or half of its time is gone. A lease renewed at each tick
+    /// wrote the state of its job every 30 s in each repository; this way, once every 5 minutes.
+    /// </summary>
+    public static bool NeedsRenewal(JobLeaseDto lease, Holder me, DateTime nowUtc) =>
+        !IsMine(lease, me) || lease.Until - nowUtc < TimeSpan.FromTicks(Duration.Ticks / 2);
 
     /// <summary>What is left after I release it: nothing if it was mine, the other's if not.</summary>
     public static JobLeaseDto Release(JobLeaseDto lease, Holder me) => IsMine(lease, me) ? null : lease;

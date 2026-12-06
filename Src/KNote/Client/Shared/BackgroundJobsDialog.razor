@@ -1,12 +1,17 @@
 @using KNote.Model.Jobs
+@using KNote.Client.Auth
 
 @implements IDisposable
 
 @inject IStore store
 @inject DialogService dialogService
+@inject NotificationService notificationService
+@inject TooltipService tooltipService
+@inject KntAccess access
+@inject AlarmNotices alarmNotices
 
-@* The panel «Background jobs» (KNote's background jobs, T.2b; the header's indicator, KntJobsIndicator): the tab Now (T16: Scheduled
-   and Log come with the T.3), what runs and what is queued in the session's repository, as IStore.JobsHub has it (the hub moves it).
+@* The panel «Background jobs» (KNote's background jobs, T.2b; the header's indicator, KntJobsIndicator): the tab Now (T16) and, T.3b,
+   the tab Scheduled (its rows from the Server, «Run now» for ProjectManager and up, «Settings ...» for Admin), what runs and what is queued in the session's repository, as IStore.JobsHub has it (the hub moves it).
    «Cancel»: the jobs the user asked for; an Admin, any (the Server checks it too). *@
 
 <KntDialogFrame Icon="pending_actions" Title="@JobTexts.PanelTitle" Subtitle="@store.AppState.RepositoryName" OnClose="Close">
@@ -62,6 +67,70 @@
                         }
                     </RadzenStack>
                 </RadzenTabsItem>
+                <RadzenTabsItem Text="@JobTexts.ScheduledTab">
+                    <RadzenStack Gap="0.75rem">
+                        <div class="knt-list-header">
+                            <span>@(scheduled == null ? "" : scheduled.Count == 0 ? JobTexts.NothingScheduled : scheduled.Count == 1 ? "1 job" : $"{scheduled.Count} jobs")</span>
+                            <RadzenStack Orientation="Orientation.Horizontal" Gap="0.5rem">
+                                <RadzenButton Text="@JobTexts.RunNow" Icon="play_arrow" Size="ButtonSize.Small" Disabled="@(SelectedScheduled?.RunsHere != true)"
+                                              IsBusy="@running.IsBusy" Click="RunNowAsync"
+                                              MouseEnter="@(args => tooltipService.Open(args, JobTexts.RunNowHelp))" />
+                                <RadzenButton Text="@JobTexts.SettingsButton" Icon="schedule" Size="ButtonSize.Small" ButtonStyle="ButtonStyle.Base"
+                                              Click="OpenSettingsAsync" MouseEnter="@(args => tooltipService.Open(args, JobTexts.SettingsHelp))" />
+                                <RadzenButton Text="Refresh" Icon="refresh" Variant="Variant.Text" ButtonStyle="ButtonStyle.Base" Size="ButtonSize.Small"
+                                              Click="LoadScheduledAsync" />
+                            </RadzenStack>
+                        </div>
+                        @if (scheduledFailed)
+                        {
+                            <div class="knt-load-error">
+                                <span class="knt-load-error-text">The scheduled jobs could not be read.</span>
+                                <RadzenButton Text="Retry" Icon="refresh" ButtonStyle="ButtonStyle.Base" Click="LoadScheduledAsync" />
+                            </div>
+                        }
+                        else if (scheduled == null)
+                        {
+                            <RadzenProgressBarCircular ShowValue="false" Mode="ProgressBarMode.Indeterminate" Size="ProgressBarCircularSize.Small" />
+                        }
+                        else if (scheduled.Count > 0)
+                        {
+                            <RadzenDataGrid TItem="JobScheduledDto" Data="@scheduled" Density="Density.Compact" AllowColumnResize="true"
+                                            AllowAlternatingRows="false" SelectionMode="DataGridSelectionMode.Single" @bind-Value="@selectedScheduled" class="knt-list">
+                                <Columns>
+                                    <RadzenDataGridColumn TItem="JobScheduledDto" Title="Job" Width="160px">
+                                        <Template Context="row">@JobTexts.KindName(row.Kind)</Template>
+                                    </RadzenDataGridColumn>
+                                    <RadzenDataGridColumn TItem="JobScheduledDto" Title="Schedule" Width="170px">
+                                        <Template Context="row"><span class="knt-wrap">@JobTexts.Schedule(row.Settings)</span></Template>
+                                    </RadzenDataGridColumn>
+                                    <RadzenDataGridColumn TItem="JobScheduledDto" Title="Handled by" Width="170px">
+                                        <Template Context="row"><span class="knt-wrap">@row.HandledBy</span></Template>
+                                    </RadzenDataGridColumn>
+                                    <RadzenDataGridColumn TItem="JobScheduledDto" Title="Last run">
+                                        <Template Context="row"><span class="knt-wrap">@JobTexts.LastRun(row.LastRun)</span></Template>
+                                    </RadzenDataGridColumn>
+                                    <RadzenDataGridColumn TItem="JobScheduledDto" Title="State" Width="170px">
+                                        <Template Context="row"><span class="knt-wrap">@(row.RunsHere ? JobTexts.ScheduledState(row) : row.Progress)</span></Template>
+                                    </RadzenDataGridColumn>
+                                </Columns>
+                            </RadzenDataGrid>
+                        }
+                        @* The Web's own task (T32): the alarms of the app, checked by this browser, not by the Server's engine. *@
+                        <RadzenText TextStyle="TextStyle.Subtitle2" class="rz-mt-2 rz-mb-0">@JobTexts.ThisBrowser</RadzenText>
+                        <RadzenDataGrid TItem="BrowserTask" Data="@BrowserTasks" Density="Density.Compact" AllowColumnResize="true"
+                                        AllowAlternatingRows="false" class="knt-list">
+                            <Columns>
+                                <RadzenDataGridColumn TItem="BrowserTask" Title="Job" Width="160px" Property="@nameof(BrowserTask.Job)" />
+                                <RadzenDataGridColumn TItem="BrowserTask" Title="Schedule" Width="170px">
+                                    <Template Context="row"><span class="knt-wrap">@row.Schedule</span></Template>
+                                </RadzenDataGridColumn>
+                                <RadzenDataGridColumn TItem="BrowserTask" Title="Handled by" Width="170px" Property="@nameof(BrowserTask.HandledBy)" />
+                                <RadzenDataGridColumn TItem="BrowserTask" Title="Last run" Property="@nameof(BrowserTask.LastRun)" />
+                            </Columns>
+                        </RadzenDataGrid>
+                        <RadzenText TextStyle="TextStyle.Caption" class="rz-mb-0">@JobTexts.ThisBrowserHelp</RadzenText>
+                    </RadzenStack>
+                </RadzenTabsItem>
             </Tabs>
         </RadzenTabs>
     </ChildContent>
@@ -81,6 +150,26 @@
     private bool isAdmin;
     private bool closed;
     private readonly KntSingleFlight canceling = new();
+    private List<JobScheduledDto>? scheduled;
+    private IList<JobScheduledDto> selectedScheduled = new List<JobScheduledDto>();
+    private bool scheduledFailed;
+    private readonly Dictionary<Guid, EnumJobState> lastStates = new();
+    // One read of Scheduled at a time, never canceled by the next one: a «Run now» brings its changes one after another (queued, running,
+    // finished, in milliseconds) and canceling the previous request aborted fetches in the browser. Asked for meanwhile: once more after.
+    private bool readingScheduled;
+    private bool readScheduledAgain;
+    private readonly KntSingleFlight running = new();
+
+    private JobScheduledDto? SelectedScheduled => selectedScheduled.FirstOrDefault();
+
+    // The task of this browser (T32): the check of the alarms of the app (AlarmNotices), off if it is not started (a Guest).
+    private sealed record BrowserTask(string Job, string Schedule, string HandledBy, string LastRun);
+
+    private List<BrowserTask> BrowserTasks =>
+        new() { new BrowserTask(JobTexts.AlarmsCheck, JobTexts.AppTaskSchedule(alarmNotices.Started, alarmNotices.CheckSeconds), JobTexts.ThisBrowser,
+            alarmNotices.Started ? JobTexts.AppTaskLast(alarmNotices.LastCheck, DateTime.Now) : JobTexts.Off) };
+
+    private void OnAlarmsChecked() => InvokeAsync(StateHasChanged);
 
     private JobSnapshotDto? Selected => selected.FirstOrDefault();
 
@@ -90,11 +179,82 @@
         userName = user.Identity?.Name;
         isAdmin = user.IsInRole(nameof(EnumRoles.Admin));
         store.JobsHub.Changed += OnChanged;
+        store.JobsHub.JobReceived += OnJobReceived;
+        alarmNotices.Checked += OnAlarmsChecked;
         Show();
-        await store.JobsHub.ReadAsync();
+        await Task.WhenAll(store.JobsHub.ReadAsync(), LoadScheduledAsync());
     }
 
     private void OnChanged() => InvokeAsync(() => { Show(); StateHasChanged(); });
+
+    // A periodic job of the list that starts or ends: Scheduled is read again (its last run, its state), not with each progress.
+    private void OnJobReceived(JobSnapshotDto job)
+    {
+        if (scheduled?.Any(r => r.RunsHere && string.Equals(r.Kind, job.Kind, StringComparison.OrdinalIgnoreCase)) != true)
+            return;
+        if (lastStates.TryGetValue(job.JobId, out var state) && state == job.State)
+            return;
+        lastStates[job.JobId] = job.State;
+        _ = InvokeAsync(LoadScheduledAsync);
+    }
+
+    private async Task LoadScheduledAsync()
+    {
+        if (readingScheduled)
+        {
+            readScheduledAgain = true;
+            return;
+        }
+        readingScheduled = true;
+        try
+        {
+            do
+            {
+                readScheduledAgain = false;
+                var result = await store.Jobs.GetScheduledAsync();
+                if (closed)
+                    return;
+                scheduledFailed = !result.IsValid;
+                if (result.IsValid)
+                {
+                    var kind = SelectedScheduled?.Kind;
+                    scheduled = result.Entity!.ToList();
+                    selectedScheduled = scheduled.Where(s => s.Kind == kind).Take(1).ToList();
+                }
+                StateHasChanged();
+            }
+            while (readScheduledAgain && !closed);
+        }
+        finally
+        {
+            readingScheduled = false;
+        }
+    }
+
+    private Task RunNowAsync() => running.RunAsync(async () =>
+    {
+        var row = SelectedScheduled;
+        if (row?.RunsHere != true || !await access.CheckAsync(AuthenticationState, EnumRoles.ProjectManager, "Running a scheduled job now"))
+            return;
+        var result = await store.Jobs.RunNowAsync(row.Kind);
+        if (result.IsValid && !closed)
+            notificationService.Notify(new NotificationMessage { Severity = NotificationSeverity.Info, Summary = JobTexts.KindName(row.Kind), Detail = JobTexts.RunAsked,
+                Duration = KntNotifications.SuccessDuration });
+    });
+
+    private async Task OpenSettingsAsync()
+    {
+        if (!await access.CheckAsync(AuthenticationState, EnumRoles.Admin, "Changing the settings of the scheduled jobs"))
+            return;
+        var saved = await dialogService.OpenAsync<JobSettingsDialog>(JobTexts.SettingsTitle, new Dictionary<string, object?>(),
+            KntDialogs.Framed(KntDialogs.Medium()));
+        if (saved is true && !closed)
+        {
+            notificationService.Notify(new NotificationMessage { Severity = NotificationSeverity.Success, Summary = JobTexts.SettingsTitle, Detail = JobTexts.SettingsSaved,
+                Duration = KntNotifications.SuccessDuration });
+            await LoadScheduledAsync();
+        }
+    }
 
     // The list as the hub has it, keeping the job selected while it is in it.
     private void Show()
@@ -131,5 +291,7 @@
     {
         closed = true;
         store.JobsHub.Changed -= OnChanged;
+        store.JobsHub.JobReceived -= OnJobReceived;
+        alarmNotices.Checked -= OnAlarmsChecked;
     }
 }

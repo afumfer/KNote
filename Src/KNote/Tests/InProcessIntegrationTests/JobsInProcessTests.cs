@@ -106,6 +106,120 @@ public class JobsInProcessTests
         Assert.AreEqual(HttpStatusCode.Unauthorized, (await _factory.CreateClient().GetAsync("api/jobs")).StatusCode);
     }
 
+    [TestMethod]
+    public async Task Scheduled_IsSeenByAnyUser_RunNowIsForProjectManagersAndUp()
+    {
+        var (guest, _) = await GuestClientAsync();
+        using var __ = guest;
+        using var manager = await NewClientAsync(nameof(EnumRoles.ProjectManager));
+
+        var rows = await ReadAsync<List<JobScheduledDto>>(await guest.GetAsync("api/jobs/scheduled"));
+        var purge = rows.Single(r => r.Kind == JobKinds.HistoryPurge);
+        Assert.IsTrue(purge.RunsHere);
+        Assert.AreEqual(TimeSpan.FromHours(3), purge.Settings.Schedule.At);
+        Assert.IsFalse(string.IsNullOrEmpty(purge.HandledBy));
+
+        Assert.AreEqual(HttpStatusCode.Forbidden, (await guest.PostAsync($"api/jobs/run/{JobKinds.HistoryPurge}", null)).StatusCode);
+        var jobId = await ReadAsync<Guid>(await manager.PostAsync($"api/jobs/run/{JobKinds.HistoryPurge}", null));
+        var jobs = _factory.Services.GetRequiredService<KntJobsService>();
+        var outcome = await jobs.Engine.CompletionAsync(jobId).WaitAsync(TimeSpan.FromSeconds(20));
+        Assert.AreNotEqual(EnumJobRunResult.Failed, outcome.Result, outcome.Message);
+        Assert.AreEqual(HttpStatusCode.BadRequest, (await manager.PostAsync($"api/jobs/run/{JobKinds.SemanticIndex}", null)).StatusCode,
+            "only the periodic jobs of this Server");
+    }
+
+    [TestMethod]
+    public async Task TheSettings_AreForAdmins_AndAJobLeftAsItsDefaults_IsNotKept()
+    {
+        using var manager = await NewClientAsync(nameof(EnumRoles.ProjectManager));
+        Assert.AreEqual(HttpStatusCode.Forbidden, (await manager.GetAsync("api/jobs/settings")).StatusCode);
+        Assert.AreEqual(HttpStatusCode.Forbidden, (await manager.PutAsJsonAsync("api/jobs/settings", new List<JobSettingsDto>())).StatusCode);
+
+        var settings = await ReadAsync<List<JobSettingsDto>>(await _admin.GetAsync("api/jobs/settings"));
+        var purge = settings.Single(s => s.Kind == JobKinds.HistoryPurge);
+        purge.Schedule.At = TimeSpan.FromHours(4);
+        await ReadAsync<List<JobSettingsDto>>(await _admin.PutAsJsonAsync("api/jobs/settings", new List<JobSettingsDto> { purge }));
+
+        var rows = await ReadAsync<List<JobScheduledDto>>(await _admin.GetAsync("api/jobs/scheduled"));
+        Assert.AreEqual("Every day at 04:00", JobTexts.Schedule(rows.Single(r => r.Kind == JobKinds.HistoryPurge).Settings));
+        using (var service = _factory.CreateServiceForRepository(0))
+            Assert.AreEqual(TimeSpan.FromHours(4), (await service.Jobs.GetSettingsAsync()).Entity.Jobs.Single(j => j.Kind == JobKinds.HistoryPurge).Schedule.At);
+
+        purge.Schedule.At = TimeSpan.FromHours(3);
+        await ReadAsync<List<JobSettingsDto>>(await _admin.PutAsJsonAsync("api/jobs/settings", new List<JobSettingsDto> { purge }));
+        using (var service = _factory.CreateServiceForRepository(0))
+            Assert.IsFalse((await service.Jobs.GetSettingsAsync()).Entity.Jobs.Any(j => j.Kind == JobKinds.HistoryPurge), "back to its defaults (T34)");
+
+        purge.Schedule = new JobScheduleDto();
+        Assert.AreEqual(HttpStatusCode.BadRequest, (await _admin.PutAsJsonAsync("api/jobs/settings", new List<JobSettingsDto> { purge })).StatusCode);
+        Assert.AreEqual(HttpStatusCode.BadRequest, (await _admin.PutAsJsonAsync("api/jobs/settings",
+            new List<JobSettingsDto> { new() { Kind = JobKinds.SemanticIndex, Schedule = new JobScheduleDto { EveryMinutes = 5 } } })).StatusCode);
+    }
+
+    [TestMethod]
+    public async Task TheEmailAlarms_AreOffInTheRepositoryUntilAnAdminTurnsThemOn_AndThenWaitForTheEmailAccountOfTheServer()
+    {
+        // T40: turned on and scheduled in the repository, not in the Server's configuration; off by default, with a lease.
+        var rows = await ReadAsync<List<JobScheduledDto>>(await _admin.GetAsync("api/jobs/scheduled"));
+        var alarms = rows.Single(r => r.Kind == JobKinds.EmailAlarms);
+        Assert.IsFalse(alarms.Settings.Enabled);
+        Assert.AreEqual(1, alarms.Settings.Schedule.EveryMinutes);
+        Assert.AreEqual(JobTexts.Off, JobTexts.Schedule(alarms.Settings));
+
+        // «Run now» of the alarms turned off sends nothing.
+        using var manager = await NewClientAsync(nameof(EnumRoles.ProjectManager));
+        var jobs = _factory.Services.GetRequiredService<KntJobsService>();
+        var jobId = await ReadAsync<Guid>(await manager.PostAsync($"api/jobs/run/{JobKinds.EmailAlarms}", null));
+        var outcome = await jobs.Engine.CompletionAsync(jobId).WaitAsync(TimeSpan.FromSeconds(20));
+        Assert.AreEqual((EnumJobRunResult.NothingToDo, JobTexts.TurnedOff), (outcome.Result, outcome.Message));
+
+        // Turned on: without the Server's email account (the "Email" section of the tests is empty), it waits and says why.
+        var on = alarms.Settings.Copy();
+        on.Kind = JobKinds.EmailAlarms;
+        on.Enabled = true;
+        try
+        {
+            await ReadAsync<List<JobSettingsDto>>(await _admin.PutAsJsonAsync("api/jobs/settings", new List<JobSettingsDto> { on }));
+            JobScheduledDto row = null;
+            for (var i = 0; i < 50 && row?.Reason?.Contains("email account") != true; i++)
+            {
+                if (i > 0)
+                    await Task.Delay(100);
+                row = (await ReadAsync<List<JobScheduledDto>>(await _admin.GetAsync("api/jobs/scheduled"))).Single(r => r.Kind == JobKinds.EmailAlarms);
+            }
+            Assert.IsTrue(row!.Settings.Enabled);
+            Assert.AreEqual((EnumJobState.Waiting, "The email account of this Server is not configured (the \"Email\" section: Host, FromAddress)"),
+                (row.State, row.Reason));
+        }
+        finally
+        {
+            // Back to its defaults: not kept.
+            await ReadAsync<List<JobSettingsDto>>(await _admin.PutAsJsonAsync("api/jobs/settings", new List<JobSettingsDto> { alarms.Settings }));
+        }
+    }
+
+    private const string Password = "InProcess-Test-Password-1!";
+
+    private static async Task<HttpClient> NewClientAsync(string role)
+    {
+        var id = Guid.NewGuid();
+        var userName = $"job-{id:N}"[..24];
+        using (var service = _factory.CreateServiceForRepository(0))
+        {
+            var res = await service.Users.CreateAsync(new UserRegisterDto
+            {
+                UserName = userName, EMail = $"{id:N}@knote.tests", FullName = $"Jobs user {id:N}"[..24], RoleDefinition = role, Password = Password
+            });
+            Assert.IsTrue(res.IsValid, res.ErrorMessage);
+        }
+        var client = _factory.CreateClient();
+        var token = await (await client.PostAsJsonAsync("api/users/login", new UserCredentialsDto { UserName = userName, Password = Password }))
+            .Content.ReadFromJsonAsync<UserTokenDto>();
+        Assert.IsTrue(token!.success, token.error);
+        client.DefaultRequestHeaders.Authorization = new AuthenticationHeaderValue("bearer", token.token);
+        return client;
+    }
+
     private static Guid RepositoryId => _factory.Services.GetRequiredService<KntRepositories>().All.First().RepositoryId;
 
     private static KntService Service()

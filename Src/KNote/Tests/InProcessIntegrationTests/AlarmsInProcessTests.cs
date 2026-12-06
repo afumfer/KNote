@@ -15,7 +15,7 @@ namespace KNote.Tests.InProcessIntegrationTests;
 /// once, with the interval of the Server's configuration; api/alarms/notices, the ones the panel keeps that are still
 /// the user's notices), and the Email alarms sent by EmailAlarmsJob (every repository; the SMTP server down puts the
 /// alarm back; no email is written in the alarm's comment). Two repositories; the service's rounds are run by the tests
-/// (Alarms:Email:Enabled is off, so it doesn't run by itself).
+/// (the job is off in the repositories by default, T40, so it doesn't run by itself).
 /// </summary>
 [TestClass]
 public class AlarmsInProcessTests

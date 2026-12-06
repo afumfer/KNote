@@ -7,7 +7,8 @@ namespace KNote.Service.Jobs;
 
 /// <summary>
 /// The purge of the history (KNote's first background job, C1): every day at 03:00 and when a repository is opened, in the light lane and
-/// in both apps (without lease: it is idempotent). It empties the trash (the versions of the notes deleted DeletedNotesDays ago, as it was
+/// in both apps. Its daily run has a lease (T21): with a Server and a desktop app on the same database, only one purges at its time, and
+/// the tab Scheduled says which; the run when a repository is opened has none (it is cheap and idempotent). It empties the trash (the versions of the notes deleted DeletedNotesDays ago, as it was
 /// done when opening a repository) and applies the retention to every note with old copies (until now only to a note that changed again).
 /// The rows stay; only their copies are emptied.
 /// </summary>
@@ -18,7 +19,7 @@ public sealed class HistoryPurgeJob : IKntJob
     public string Kind => JobKind;
 
     public KntJobTraits Traits { get; } = new(EnumJobScope.Repository, EnumJobLane.Light, EnumJobPriority.Maintenance,
-        NeedsLease: false, Periodic: true, RunsOn: EnumJobHosts.Both, RunOnOpen: true);
+        NeedsLease: true, Periodic: true, RunsOn: EnumJobHosts.Both, RunOnOpen: true);
 
     public JobSettingsDto DefaultSettings { get; } = new() { Schedule = new JobScheduleDto { At = TimeSpan.FromHours(3) } };
 

@@ -31,6 +31,9 @@
             <KntField Label="Port" Component="Port" Help="Applies the next time the local server starts.">
                 <RadzenNumeric Name="Port" TValue="int" @bind-Value="@port" Min="1024" Max="65535" ShowUpDown="false" />
             </KntField>
+            <KntField Label="@JobTexts.BackgroundWork" Component="BackgroundWork" Help="@JobTexts.BackgroundWorkHelp">
+                <RadzenSwitch Name="BackgroundWork" Value="@server.BackgroundWork" Change="OnBackgroundWork" Disabled="@savingWork.IsBusy" />
+            </KntField>
         </div>
         <div class="knt-local-actions">
             <RadzenButton Text="Save port" Icon="save" Size="ButtonSize.Small" Click="OnSavePort" IsBusy="@saving.IsBusy" Disabled="@(port == server.Port)" />
@@ -64,6 +67,16 @@
             server = result.Entity;
             port = server!.Port;
         }
+    });
+
+    private readonly KntSingleFlight savingWork = new();
+
+    // Applied at once: no restart (the engine reads it each time).
+    private Task OnBackgroundWork(bool value) => savingWork.RunAsync(async () =>
+    {
+        var result = await store.Local.SaveBackgroundWorkAsync(value);
+        if (result.IsValid)
+            server!.BackgroundWork = result.Entity!.BackgroundWork;
     });
 
     private async Task OnStop()

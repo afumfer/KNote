@@ -88,6 +88,34 @@ public class JobScheduleRulesTests
     }
 
     [TestMethod]
+    public void AtATime_AWindow_IsRefused_AndOneSavedBefore_IsNotUsed()
+    {
+        var noon = new JobScheduleDto { At = TimeSpan.FromHours(12), WindowFrom = TimeSpan.FromHours(22), WindowTo = TimeSpan.FromHours(6) };
+        StringAssert.Contains(noon.GetErrorMessage(), "only for \"every N minutes\"");
+
+        // Saved before: it runs at its time, not when the window opens (it ran at 22:00), and it is not refused (it would never run).
+        Assert.AreEqual(Wednesday.AddHours(12), JobScheduleRules.NextDue(noon, Wednesday.AddDays(-1).AddHours(12), Wednesday.AddHours(11)));
+        Assert.IsTrue(JobScheduleRules.IsDue(noon, Wednesday.AddDays(-1).AddHours(12), Wednesday.AddHours(12)));
+        Assert.IsNull(noon.Effective().GetErrorMessage());
+        Assert.IsFalse(noon.Effective().HasWindow);
+        Assert.IsTrue(noon.HasWindow, "Effective gives a copy");
+    }
+
+    [TestMethod]
+    public void AtATime_ARunMissed_IsMadeOnlyOnce_AlsoWithAWindowSavedBefore()
+    {
+        // 03:00 with 01:00–07:00 saved before, the app closed at 03:00 on Tuesday: the window made the missed run wait to Wednesday
+        // 01:00, and it ran again at 03:00. Now it is made on Tuesday, as soon as it can, and on Wednesday at 03:00.
+        var purge = new JobScheduleDto { At = TimeSpan.FromHours(3), WindowFrom = TimeSpan.FromHours(1), WindowTo = TimeSpan.FromHours(7) };
+        var lastRun = Wednesday.AddDays(-2).AddHours(3);
+
+        Assert.IsTrue(JobScheduleRules.IsDue(purge, lastRun, Wednesday.AddDays(-1).AddHours(10)), "Tuesday, as soon as it can");
+        var ranTuesday = Wednesday.AddDays(-1).AddHours(10);
+        Assert.IsFalse(JobScheduleRules.IsDue(purge, ranTuesday, Wednesday.AddHours(1)));
+        Assert.AreEqual(Wednesday.AddHours(3), JobScheduleRules.NextDue(purge, ranTuesday, Wednesday.AddHours(1)));
+    }
+
+    [TestMethod]
     public void ASchedule_NotValid_IsNeverDue_AndSaysWhy()
     {
         Assert.IsNull(JobScheduleRules.NextDue(new JobScheduleDto(), null, Wednesday));

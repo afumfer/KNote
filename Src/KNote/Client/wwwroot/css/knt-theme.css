@@ -365,3 +365,9 @@
     font-size: 0.8125rem;
     color: var(--rz-text-secondary-color);
 }
+
+/* A cell of a list whose text wraps (the tab Scheduled of «Background jobs»): Radzen cuts it with an ellipsis. */
+.rz-cell-data .knt-wrap {
+    white-space: normal;
+    overflow-wrap: break-word;
+}

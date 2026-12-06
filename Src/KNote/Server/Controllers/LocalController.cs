@@ -85,6 +85,10 @@ public class LocalController : ControllerBase
     public Task<IActionResult> SavePort([FromBody] int port) =>
         RunAsync("Save port", () => _settings.SavePortAsync(port));
 
+    [HttpPut("server/background-work")]
+    public Task<IActionResult> SaveBackgroundWork([FromBody] bool backgroundWork) =>
+        RunAsync("Save background work", () => _settings.SaveBackgroundWorkAsync(backgroundWork));
+
     [HttpPost("stop")]
     public IActionResult Stop([FromServices] IHostApplicationLifetime lifetime)
     {

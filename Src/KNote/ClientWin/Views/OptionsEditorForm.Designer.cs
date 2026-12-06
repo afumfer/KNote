@@ -1,4 +1,4 @@
-﻿
+
 namespace KNote.ClientWin.Views
 {
     partial class OptionsEditorForm
@@ -58,6 +58,7 @@ namespace KNote.ClientWin.Views
             this.label2 = new System.Windows.Forms.Label();
             this.labelAlarmSeconds = new System.Windows.Forms.Label();
             this.checkAutoSaveActivated = new System.Windows.Forms.CheckBox();
+            this.checkBackgroundWork = new System.Windows.Forms.CheckBox();
             this.checkAlarmActivated = new System.Windows.Forms.CheckBox();
             this.openFileDialog = new System.Windows.Forms.OpenFileDialog();
             this.tabChatRoomOptions = new System.Windows.Forms.TabPage();
@@ -124,6 +125,7 @@ namespace KNote.ClientWin.Views
             // 
             // tabGlobalOptions
             // 
+            this.tabGlobalOptions.Controls.Add(this.checkBackgroundWork);
             this.tabGlobalOptions.Controls.Add(this.comboAuthenticationMode);
             this.tabGlobalOptions.Controls.Add(this.labelAuthenticationMode);
             this.tabGlobalOptions.Controls.Add(this.comboColorMode);
@@ -346,6 +348,15 @@ namespace KNote.ClientWin.Views
             this.labelAlarmSeconds.Text = "Alarm seconds:";
             this.labelAlarmSeconds.TextAlign = System.Drawing.ContentAlignment.MiddleLeft;
             // 
+            // checkBackgroundWork
+            // 
+            this.checkBackgroundWork.AutoSize = true;
+            this.checkBackgroundWork.Location = new System.Drawing.Point(13, 166);
+            this.checkBackgroundWork.Name = "checkBackgroundWork";
+            this.checkBackgroundWork.Size = new System.Drawing.Size(219, 19);
+            this.checkBackgroundWork.TabIndex = 14;
+            this.checkBackgroundWork.Text = "Background work on this computer";
+            this.checkBackgroundWork.UseVisualStyleBackColor = true;            // 
             // checkAutoSaveActivated
             // 
             this.checkAutoSaveActivated.AutoSize = true;
@@ -548,6 +559,7 @@ namespace KNote.ClientWin.Views
         private System.Windows.Forms.Label label2;
         private System.Windows.Forms.Label labelAlarmSeconds;
         private System.Windows.Forms.CheckBox checkAutoSaveActivated;
+        private System.Windows.Forms.CheckBox checkBackgroundWork;
         private System.Windows.Forms.CheckBox checkAlarmActivated;
         private OpenFileDialog openFileDialog;
         private System.Windows.Forms.TabPage tabChatRoomOptions;

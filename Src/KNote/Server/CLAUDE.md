@@ -69,6 +69,13 @@ Client (I*WebApiService) ──HTTP/JWT──► XxxController ──► IKntSer
   `JobsHubContract`; el token en `access_token`, como el chat); `JobsController` (`api/jobs`, cualquier usuario con sesión): `GET` (lo que corre
   y espera en el repositorio de la sesión, `JobPanelRules.Now`) y `POST cancel/{jobId}` (quien lo pidió o un Admin, `JobPanelRules.CanCancel`; un
   trabajo de otro repositorio o que ya no está, 400). Tests en `Tests/InProcessIntegrationTests/JobsInProcessTests`.
+  **T.3b** (la pestaña *Scheduled*, ver el `CLAUDE.md` raíz): `GET api/jobs/scheduled` (cualquier usuario: `JobScheduledRules.Rows` del
+  repositorio de la sesión), `POST run/{kind}` («Run now», ProjectManager+; solo un tipo de `KntJobEngine.PeriodicKinds`, si no `JobTexts.NotRunHere`)
+  y `GET`/`PUT settings` (Admin: los periódicos del `Server` con sus ajustes o los de serie; al guardar rechaza un tipo desconocido, junta con
+  `JobScheduledRules.Merge`, que no guarda uno que queda como sus valores de serie ni toca los de otras instalaciones, y `KntJobEngine.RefreshAsync`).
+  `EmailAlarms` se enciende y se programa solo aquí, en el repositorio (T40). `Jobs:AutomaticWork`
+  (por defecto `true`, T36): `ServerJobHost.AutomaticWork` lo lee cada vez; apagado, el `Server` no hace el trabajo automático de la
+  mesa `Ai` (periódicos y empujones), pero sí lo que pide una persona; la mesa ligera no cambia.
 - **Raíz de contenido** = carpeta de la aplicación (`AppContext.BaseDirectory`, `KntLocal.ContentRootPath`) salvo en
   `Development` (la del proyecto): arrancado por el sistema, un servicio o el lanzador, el directorio de trabajo puede
   ser otro y la app saldría en blanco. En IIS no cambia nada (ANCM ya usa esa carpeta).
@@ -77,7 +84,12 @@ Client (I*WebApiService) ──HTTP/JWT──► XxxController ──► IKntSer
 - Los estáticos de `Client` (`UseStaticFiles` y `MapFallbackToFile("index.html")`) se sirven con
   `Cache-Control: no-cache`: sus URLs no cambian entre versiones (`index.html`, `css/*.css`,
   `KNote.Client.styles.css`) y sin esa cabecera el navegador sigue usando los antiguos tras un despliegue (HTML
-  nuevo con CSS viejo). Con `no-cache` revalida por ETag y recibe `304` si no han cambiado.
+  nuevo con CSS viejo). Con `no-cache` revalida por ETag y recibe `304` si no han cambiado. **También `_framework`**: desde .NET 10,
+  `_framework/dotnet.js` (siempre esa URL) lleva la configuración de arranque con los nombres con huella y los hashes de los
+  ensamblados, y uno guardado de una compilación o versión anterior pide ensamblados que ya no están (la app no arranca; en Visual
+  Studio, el depurador se para en `dotnet.js`). Los ensamblados ya los pide así el cargador. Las opciones están en
+  `KntExtensions.KntClientStaticFileOptions`; test en `ClientStaticFilesInProcessTests` (sobre las opciones: el host de los tests no sirve
+  los ficheros de `Client`).
 - `IFileStore` → `LocalFileStore` (ficheros en disco; solo lo usa ya la acción obsoleta `NotesController.SaveFile`).
   `KntAddResourcesStaticFiles`, solo si `MountResourceContainerOnStartup`, monta como estáticos la carpeta de recursos
   de cada repositorio cuya `ResourcesContainerRootUrl` es una ruta de este host (`/...`).
@@ -335,9 +347,13 @@ condicional y la recibe un solo consumidor, aunque consulten a la vez `ClientWin
   avisos del usuario (`Notes.GetAlarmNoticesAsync`): se omiten los borrados o cambiados a otro usuario o tipo. El
   servidor no guarda qué se ha avisado: lo guarda el navegador, como `ClientWin` en la carpeta del usuario.
 - **Alarmas de correo** (`EmailAlarmsJob`, un trabajo periódico de la mesa ligera del motor del `Server`; hasta la T.2a,
-  `EmailAlarmsService`): **apagado por defecto** (`Alarms:Email:Enabled`, leído cada vez; apagado o sin la sección `Email`, el trabajo
-  espera con su motivo, `IKntJobCondition`). Cada `Alarms:Email:IntervalSeconds` (60) en minutos enteros, 1 como mínimo (T13). Encendido,
-  en cada vuelta y en cada repositorio de `KntRepositories`, consume las alarmas *Email* de todos los usuarios (un servicio sin usuario: el `Server` no exige
+  `EmailAlarmsService`): **se encienden y se programan en cada repositorio** (T40, *Background jobs* › *Scheduled* › *Settings ...*, Admin):
+  apagadas de serie, cada minuto encendidas. `Alarms:Email:Enabled` e `IntervalSeconds` ya no se leen (si están, un aviso en el log al
+  arrancar, `LEGACY(email-alarms-config)`; KNote Local quita su interruptor antiguo de `knote-local.json` al guardar el correo). **Con testigo**: un
+  solo `Server` envía las de un repositorio (dos sobre la misma base de datos las enviarían desde dos cuentas). Sin la sección `Email`
+  (`Host`, `FromAddress`) espera con su motivo (`IKntJobCondition`: «The email account of this Server is not configured», en KNote Local «of
+  this computer ... (This computer › Email)») y deja el testigo a otro `Server`; «Run now» de unas apagadas no envía nada. Encendido,
+  en cada vuelta, en su repositorio, consume las alarmas *Email* de todos los usuarios (un servicio sin usuario: el `Server` no exige
   autorización) y envía cada una al correo de su usuario con la cuenta SMTP de la sección `Email` y el mismo correo que
   `ClientWin` (`Service/Core/KntAlarmEmail`: el tema de la nota, el comentario y la descripción). Sin `Email:Host` o
   `Email:FromAddress` no consume nada. Si el SMTP falla, la alarma se guarda como estaba al vencer, para reintentarla
@@ -346,8 +362,8 @@ condicional y la recibe un solo consumidor, aunque consulten a la vez `ClientWin
   demás siguen. Si lo enciendes, desactiva "Process Email alarms" en las Opciones de `ClientWin` (si no, los dos
   envían, aunque cada alarma una sola vez: la envía el primero que la consume). `SendDueAlarmsAsync` es una vuelta de todos los
   repositorios, pública para los tests. Una vuelta sin nada que enviar no escribe en el estado del trabajo (T12).
-- Tests en `AlarmsInProcessTests` (dos repositorios; las vueltas del servicio las lanza el test) y
-  `Tests/ServiceTests/AlarmNoticesServiceTests`.
+- Tests en `AlarmsInProcessTests` (dos repositorios; las vueltas del servicio las lanza el test),
+  `Tests/ServiceTests/AlarmNoticesServiceTests` y, el encendido por repositorio, `JobsInProcessTests`.
 
 ## Asistente de IA (`AiAssistantController`, `api/aiassistant`)
 
@@ -559,7 +575,8 @@ nada de lo que sigue y el modo servidor no cambia.
 - **API del equipo** (`LocalController`, `api/local`; `KntLocalSettings`): repositorios (añadir SQLite nuevo, SQLite
   existente o SQL Server; renombrar en su BD con `SaveRepositoryNameAsync`; predeterminado; desvincular, nunca el último
   ni el de la sesión, nunca borra la BD), proveedores de IA (la lista entera, la clave nunca se devuelve y vacía la
-  conserva), correo y el interruptor de las alarmas Email, puerto (tras reiniciar) y `stop`. **Admin de la sesión y solo
+  conserva), correo (la cuenta SMTP: las alarmas se encienden en cada repositorio, T40), puerto (tras reiniciar), «Background work on this computer»
+  (`PUT server/background-work`, `Jobs:AutomaticWork` en `knote-local.json`, al momento; T.3b, T36) y `stop`. **Admin de la sesión y solo
   desde el propio equipo** (`KntLocalOnly`, filtro de recursos: 404 fuera del modo local, 403 desde la red): son del
   equipo, no de un repositorio, y así quedan a salvo si algún día se abre el servidor a la intranet. Un repositorio
   nuevo se abre antes de escribirlo (rechazado si ya está vinculado) y, si al recargar queda fuera, se deshace.

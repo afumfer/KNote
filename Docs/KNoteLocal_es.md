@@ -121,7 +121,7 @@ Hay una diferencia entre sistemas que conviene saber:
 
 Las alarmas funcionan igual que en la aplicación Web. Las de aviso en la aplicación (*Application info*) aparecen en la campana de la parte superior y, como la conexión con tu propio ordenador se considera segura, el navegador permite las notificaciones del sistema: las ves aunque KNote no esté en primer plano.
 
-Las alarmas por correo (*Email*) las envía el propio servidor local si configuras tu cuenta de correo y activas el interruptor. Viene **apagado de serie**, porque la aplicación de escritorio también puede enviarlas; si lo activas, desmarca **Process Email alarms** en las opciones de la aplicación de escritorio para que salgan todas desde un mismo sitio.
+Las alarmas por correo (*Email*) las envía el propio servidor local si configuras tu cuenta de correo (**This computer → E-mail**) y las activas en el repositorio, en **Background jobs → Scheduled → Settings ...** (como Admin). Vienen **apagadas de serie**, porque la aplicación de escritorio también puede enviarlas; si las activas, desmarca **Process Email alarms** en las opciones de la aplicación de escritorio para que salgan todas desde un mismo sitio.
 
 ## Seguridad sin complicaciones
 

@@ -180,6 +180,11 @@ public interface IViewBackgroundJobs : IViewBase
     void ActivateView();
 }
 
+// «Scheduled jobs settings» (JobSettingsCtrl, T.3b): modal.
+public interface IViewJobSettings : IViewBase
+{
+}
+
 public interface IViewKNoteManagement : IViewBase
 {
     void HideView();

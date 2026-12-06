@@ -7,6 +7,7 @@ using KNote.Model;
 using KNote.Model.Jobs;
 using KNote.Service.Core;
 using KNote.Service.Jobs;
+using Microsoft.Extensions.Configuration;
 using Microsoft.Extensions.DependencyInjection;
 using Microsoft.Extensions.Hosting;
 using Microsoft.Extensions.Logging;
@@ -122,7 +123,8 @@ public sealed class ServerJobHost : IKntJobHost
 
     public string UserName => null;
 
-    public bool AutomaticWork => true;
+    // «Background work on this computer» (T1, T36): Jobs:AutomaticWork, on by default (KNote Local keeps it in knote-local.json).
+    public bool AutomaticWork => _provider?.GetService<IConfiguration>()?.GetValue("Jobs:AutomaticWork", true) ?? true;
 
     public IReadOnlyList<Guid> Repositories() => _repositories.All.Select(r => r.RepositoryId).ToList();
 

@@ -45,6 +45,14 @@ public sealed class DesktopJobs
     public DesktopJobHost Host { get; }
 
     /// <summary>
+    /// The last autosave of the notes and the last check of the alarms of the app (T32): their timers note them (MessagesManagementCtrl), and
+    /// the tab Scheduled shows them as «This computer» (they are not jobs of the engine; the check of the alarms runs as one, DesktopAlarms).
+    /// </summary>
+    public DateTime? LastAutoSave { get; set; }
+
+    public DateTime? LastAlarmsCheck { get; set; }
+
+    /// <summary>
     /// A job runs in the Ai lane: a run of KNote Atlas started now waits in the queue (since T.2b the windows don't refuse it: the engine
     /// queues it, one job at a time in the lane), and its window says it is queued until it starts.
     /// </summary>
@@ -183,8 +191,8 @@ public sealed class DesktopJobHost : IKntJobHost
 
     public string UserName => _store.AppUserName;
 
-    // «Background work on this computer» (T1) comes with the panel (T.3); nothing automatic of the Ai lane runs yet.
-    public bool AutomaticWork => true;
+    // «Background work on this computer» (T1, T36, Options: GeneralConfig.BackgroundWork, off by default): read each time.
+    public bool AutomaticWork => _store.Settings?.General?.BackgroundWork ?? false;
 
     public IReadOnlyList<Guid> Repositories() =>
         _store.GetAllServiceRef().Select(s => s.RepositoryRef?.RepositoryId ?? Guid.Empty).Where(id => id != Guid.Empty).Distinct().ToList();

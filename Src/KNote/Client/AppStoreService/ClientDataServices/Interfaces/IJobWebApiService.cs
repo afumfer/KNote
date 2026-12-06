@@ -9,4 +9,10 @@ public interface IJobWebApiService
 {
     Task<Result<List<JobSnapshotDto>>> GetNowAsync(CancellationToken cancellationToken = default);
     Task<Result> CancelAsync(Guid jobId);
+
+    // T.3b, the tab Scheduled: its rows (any user), «Run now» (ProjectManager and up) and the settings (Admin).
+    Task<Result<List<JobScheduledDto>>> GetScheduledAsync(CancellationToken cancellationToken = default);
+    Task<Result<Guid>> RunNowAsync(string kind);
+    Task<Result<List<JobSettingsDto>>> GetSettingsAsync(CancellationToken cancellationToken = default);
+    Task<Result<List<JobSettingsDto>>> SaveSettingsAsync(List<JobSettingsDto> settings);
 }

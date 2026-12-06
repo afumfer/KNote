@@ -594,7 +594,7 @@ In KNote Local the **Admin panel** has one more tab, **This computer**, for an A
 
 - **Repositories**: **New repository** (an empty SQLite database in the data folder), **Link existing database** (a SQLite database of the computer, for example the desktop app's: both apps can use it at the same time), **Link SQL Server**, and in each row **Rename**, **Make default** (the repository of the sign-ups and of the visitors) and **Unlink** (it is only removed from the list: the database is never deleted). The changes apply at once.
 - **AI providers** of the assistant (**Kind** **Chat**; the first one is the default) and of the search by meaning (**Kind** **Embeddings**), with their API keys kept encrypted and never shown again (empty keeps the saved one; the web search key of an Ollama provider can also be removed), and **Test** to check each one.
-- **E-mail**: the SMTP account and **Send the Email alarms** (off by default; if you turn it on, uncheck **Process Email alarms** in the desktop app's options).
+- **E-mail**: the SMTP account the *Email* alarms are sent from. The alarms themselves are turned on in each repository, in **Background jobs → Scheduled → Settings ...** (off by default; if you turn them on, uncheck **Process Email alarms** in the desktop app's options).
 - **Local server**: its address, data folder and version, its **Port** (applies the next time it starts) and **Stop local server**.
 
 To sign in to a desktop app's database you need a password: if you sign in to the desktop app with your Windows account, set one there first (**My account → Change password**).
@@ -682,23 +682,23 @@ Without `PublicBaseUrl`, `Email:Host` or `Email:FromAddress`, password reset by 
 
 **Gmail.** Gmail doesn't accept the account's password: turn on 2-Step Verification in your Google account, create an *app password* at <https://myaccount.google.com/apppasswords> and use its 16 letters, without spaces, as `Email:Password`. `FromAddress` must be the account's address. Changing the Google password revokes the app passwords. The same app password works in the desktop app (**Options → Email**).
 
-### E-mail alarms sent by the server (server configuration)
+### E-mail alarms sent by the server
 
-The web server can send the *Email* alarms of every user of all its repositories, without anybody having the desktop app or the web app open. It is off by default, as the desktop app sends them too:
+The web server can send the *Email* alarms of every user of a repository, without anybody having the desktop app or the web app open. They are turned on in each repository and are off by default, as the desktop app sends them too: an Admin opens **Background jobs** (the icon at the top) → **Scheduled** → **Settings ...**, turns on **Email alarms** and chooses how often the server looks for the ones that are due (every minute by default). If several servers use the same repository, only one of them sends its alarms: **Handled by** says which.
+
+Earlier versions turned them on in the server's configuration, with `Alarms:Email:Enabled` and `Alarms:Email:IntervalSeconds`. Those settings are no longer used (the server writes a warning in its log if it finds them): turn the alarms on in each repository.
+
+The only setting of the alarms that stays in the server's configuration is how often the web app checks the *Application info* alarms of its user:
 
 ```json
-"Alarms:AppInfoCheckSeconds": "60",
-"Alarms:Email:Enabled": "true",
-"Alarms:Email:IntervalSeconds": "60"
+"Alarms:AppInfoCheckSeconds": "60"
 ```
 
 | Setting | Meaning |
 |---|---|
 | `Alarms:AppInfoCheckSeconds` | How often the web app checks the *Application info* alarms of its user (15 seconds to an hour; 60 by default). |
-| `Alarms:Email:Enabled` | The server sends the *Email* alarms (`false` by default). |
-| `Alarms:Email:IntervalSeconds` | How often it looks for the ones that are due (15 seconds to an hour; 60 by default). |
 
-The e-mails go through the server's SMTP account (the `Email:*` section of *Password reset by e-mail*; without `Email:Host` or `Email:FromAddress` none is sent) to the e-mail of each alarm's user, with the note's topic as subject and the alarm's comment and the note's description as text, as the desktop app sends them. If the SMTP server fails, the alarm is sent again the next time; if the user has no e-mail, the failure is written in the alarm's comment. Alarm times are the server's local time.
+The e-mails go through the server's SMTP account (the `Email:*` section of *Password reset by e-mail*; without `Email:Host` or `Email:FromAddress` none is sent, and **Scheduled** says so) to the e-mail of each alarm's user, with the note's topic as subject and the alarm's comment and the note's description as text, as the desktop app sends them. If the SMTP server fails, the alarm is sent again the next time; if the user has no e-mail, the failure is written in the alarm's comment. Alarm times are the server's local time.
 
 When the server sends them, uncheck **Process Email alarms** in the options of the desktop app (**Options → Email**) on every computer: each alarm is sent only once anyway (by whoever gets it first), but this way they all go out from the server's account.
 

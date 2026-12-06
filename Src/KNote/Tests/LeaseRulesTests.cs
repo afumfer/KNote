@@ -48,6 +48,19 @@ public class LeaseRulesTests
     }
 
     [TestMethod]
+    public void Mine_IsRenewedWhenHalfOfItIsGone_NotAtEachTick()
+    {
+        var lease = LeaseRules.Take(Desktop, Now);
+        var half = TimeSpan.FromTicks(LeaseRules.Duration.Ticks / 2);
+
+        Assert.IsFalse(LeaseRules.NeedsRenewal(lease, Desktop, Now.AddSeconds(30)), "T33: not at each tick");
+        Assert.IsFalse(LeaseRules.NeedsRenewal(lease, Desktop, Now + half - TimeSpan.FromSeconds(1)));
+        Assert.IsTrue(LeaseRules.NeedsRenewal(lease, Desktop, Now + half + TimeSpan.FromSeconds(1)));
+        Assert.IsTrue(LeaseRules.NeedsRenewal(lease, OtherDesktop, Now), "not mine: it has to be taken");
+        Assert.IsTrue(LeaseRules.NeedsRenewal(null, Desktop, Now));
+    }
+
+    [TestMethod]
     public void Released_OnlyIfItIsMine()
     {
         var lease = LeaseRules.Take(Server, Now);

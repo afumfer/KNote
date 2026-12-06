@@ -755,7 +755,7 @@ al abrir cada repositorio (`KntJobTraits.RunOnOpen`), vacía la papelera y aplic
 síncrona al abrir un repositorio (T4). **T.2b, lo que se ve**: la búsqueda que no indexa (`IndexRefreshJob`, ver «Indexado» más arriba),
 el panel «Background jobs» con la pestaña *Now* (lo que corre y espera; «Cancel», quien lo pidió o un Admin, `JobPanelRules.CanCancel`) y el
 indicador «2 jobs running» (`JobPanelRules.Running`: un trabajo cuenta tras 2 s en marcha, T15), en las dos apps (`BackgroundJobsCtrl` en
-`ClientWin`; `api/jobs` (`GET` y `cancel`), `/jobshub` y `BackgroundJobsDialog` en la Web). *Scheduled*, *Log*, los ajustes y «Run now», en la T.3 (T16).
+`ClientWin`; `api/jobs` (`GET` y `cancel`), `/jobshub` y `BackgroundJobsDialog` en la Web). *Scheduled*, los ajustes y «Run now», en la T.3b; *Log*, en la T.3c (T16).
 Los trabajos de KNote Atlas de las dos apps **pasan su progreso al motor** (`Model/Core/AtlasJobProgress`: hecho y total de la columna
 «Progress» y el texto de su ventana en una línea, con `KntJobContext.Report`); la puesta al día del índice que KNote lanza sola tras un resumen,
 una traducción o los recursos es **de KNote** (`KntJobEngine.EnqueueAutomatic`: «KNote» en el panel, solo un Admin la cancela) y su estado dice
@@ -772,6 +772,31 @@ documento y tipo; `ForPeriod`, T30). La estimación dice cuántos trabajos hay d
 cada 10 s, T31). `ClientWin`: `Store.DocumentProcessing` guarda una `DocumentProcessRun` por ejecución (ver `ClientWin/CLAUDE.md`). Tests en
 `Tests/DocumentProcessRulesTests`, `InProcessIntegrationTests/KntAtlasJobsTests` y `SummaryInProcessTests`, `ServiceTests/AiProcessDocumentToolTests`
 y `ClientWin.Tests/DocumentProcessingJobTests`.
+**T.3b, lo programado** (T32-T37): la pestaña *Scheduled* del panel en las dos apps. Sus filas son `Model/Core/JobScheduledRules.Rows`: los
+trabajos periódicos de repositorio de **esta** instalación (`KntJobEngine.PeriodicKinds`), con sus ajustes (los guardados o los de serie), quién se
+ocupa (`HandledBy`: quien tiene su testigo, «Nobody right now» si nadie), la última ejecución (la más nueva entre la guardada y la del motor) y su
+estado; y, solo para ver, los que hace otra instalación (T35: las alarmas de correo del `Server` vistas desde `ClientWin`, con su latido,
+`OtherProgress`). En `ClientWin` también el autoguardado y la revisión de alarmas, como «This computer», y en la Web la revisión de alarmas
+de ese navegador, como «This browser» (`AlarmNotices.CheckSeconds`/`LastCheck`; no es un trabajo del `Server`) (T32, lo que la app anota:
+`DesktopJobs.LastAutoSave`/`LastAlarmsCheck`). «Run now» (ProjectManager+, `KntJobEngine.RunNow`; el `Server` solo acepta un tipo de
+`PeriodicKinds`) y «Settings ...» (Admin, T34): el editor de los trabajos periódicos de la instalación, con las reglas comunes de
+`Model/Core/JobSettingsEdit` (hora `HH:mm`, cada N minutos, ventana, días: los siete se guardan como ninguno, y uno activo sin días es un error,
+con el nombre del trabajo delante). **La ventana solo va con «cada N minutos»** (T38): con «cada día a las» se ve vacía y desactivada y no se guarda,
+`JobScheduleDto.GetErrorMessage` rechaza una hora con ventana y, en unos ajustes guardados antes con las dos, la ventana no se usa
+(`JobScheduleDto.Effective`, en `JobScheduleRules`, `JobTexts.Schedule` y `Merge`: con ella, 12:00 con 22:00–06:00 corría a las 22:00 y una
+ejecución perdida podía hacerse dos veces). **El límite de cada ejecución (`MaxItems`) no está en el editor** (T39): no limita el trabajo,
+solo lo parte (`MoreWork` vuelve al final de la cola al momento); es un valor de cada trabajo y el editor lo conserva como viene.
+`JobScheduledRules.Merge` no guarda un trabajo que queda como sus valores de serie (`SameSettings`) ni toca los de otras instalaciones; guardado, `KntJobEngine.RefreshAsync` lo lee al momento (las demás instalaciones, en su relectura de 2 min). **Las alarmas de
+correo del `Server` se encienden y se programan solo en el repositorio** (T40: apagadas de serie, con testigo; `Alarms:Email:Enabled` e
+`IntervalSeconds` ya no se leen, y KNote Local ya no tiene su interruptor). El testigo se renueva cuando ha pasado la mitad de su
+tiempo, no en cada tic (T33, `LeaseRules.NeedsRenewal`); `HistoryPurgeJob` lleva testigo (su ejecución al abrir un repositorio no lo espera).
+**«Background work on this computer»** (T36, `IKntJobHost.AutomaticWork`): apagado en `ClientWin` (`GeneralConfig.BackgroundWork`, *Options*) y
+encendido en el `Server` y KNote Local (`Jobs:AutomaticWork`; en KNote Local, el interruptor de *This computer* › *Server*). Apagado, la
+instalación no hace el trabajo automático de la mesa `Ai` (sus periódicos y empujones: «Off on this computer»), pero sí lo que pide una
+persona y lo que KNote lanza tras su trabajo (T22); la mesa ligera (la purga del historial, las alarmas) no cambia.
+`Jobs:Lanes` espera a la 3a (T37). Textos en `JobTexts` (región «The tab Scheduled»). Tests en `Tests/JobScheduledRulesTests`, `LeaseRulesTests`,
+`ServiceTests/JobEngineTests` (región T.3b), `InProcessIntegrationTests/JobsInProcessTests` y `LocalSettingsInProcessTests`, y
+`ClientWin.Tests/JobSettingsCtrlTests` y `OptionsModelTests`. *Log* y el manual, en la T.3c.
 
 - **Piezas** (`Service/Jobs/KntJob.cs`): `IKntJob` (`Kind`, `Traits`, `DefaultSettings`, `RunAsync`), `KntJobTraits` (ámbito repositorio o
   instalación, mesa, urgencia, si necesita testigo, si es periódico, en qué hosts, si corre al abrir un repositorio), `KntJobContext` (el

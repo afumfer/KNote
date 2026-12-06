@@ -273,6 +273,21 @@ public class OptionsModel : SmartModelDtoBase
         }
     }
 
+    // «Background work on this computer» (GeneralConfig.BackgroundWork, T36).
+    private bool _backgroundWork;
+    public bool BackgroundWork
+    {
+        get { return _backgroundWork; }
+        set
+        {
+            if (_backgroundWork != value)
+            {
+                _backgroundWork = value;
+                OnPropertyChanged("BackgroundWork");
+            }
+        }
+    }
+
     public static OptionsModel From(AppUserSettings settings, AppUserState state)
     {
         var email = settings.Notifications.Email;
@@ -284,6 +299,7 @@ public class OptionsModel : SmartModelDtoBase
             AutoSaveActivated = settings.General.AutoSaveActivated,
             AutoSaveSeconds = settings.General.AutoSaveSeconds,
             ColorMode = settings.General.ColorMode,
+            BackgroundWork = settings.General.BackgroundWork,
             AuthenticationMode = settings.Security.AuthenticationMode,
             ChatHubUrl = settings.Connectivity.ChatHub.Url,
             ChatHubUserName = settings.Connectivity.ChatHub.UserName,
@@ -311,6 +327,7 @@ public class OptionsModel : SmartModelDtoBase
         settings.General.AutoSaveActivated = AutoSaveActivated;
         settings.General.AutoSaveSeconds = AutoSaveSeconds;
         settings.General.ColorMode = ColorMode;
+        settings.General.BackgroundWork = BackgroundWork;
         settings.Security.AuthenticationMode = AuthenticationMode;
         settings.Connectivity.ChatHub.Url = ChatHubUrl;
         settings.Connectivity.ChatHub.UserName = ChatHubUserName;

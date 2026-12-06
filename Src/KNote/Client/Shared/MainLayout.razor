@@ -194,11 +194,11 @@
 
     private void NotifyError(string summary, string details)
     {
-        notificationService.Notify(new NotificationMessage { Severity = NotificationSeverity.Error, Summary = summary, Detail = details, Duration = 12000 });
+        notificationService.Notify(new NotificationMessage { Severity = NotificationSeverity.Error, Summary = summary, Detail = details, Duration = KntNotifications.ErrorDuration });
     }
 
     private void NotifySuccess(string summary, string details)
     {
-        notificationService.Notify(new NotificationMessage { Severity = NotificationSeverity.Success, Summary = summary, Detail = details, Duration = 3000 });
+        notificationService.Notify(new NotificationMessage { Severity = NotificationSeverity.Success, Summary = summary, Detail = details, Duration = KntNotifications.SuccessDuration });
     }
 }

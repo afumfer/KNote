@@ -59,6 +59,8 @@ public class ControllerAuthorizationMatrixTests
         // KNote Atlas: the window of the context of the AI (any user; its buttons ask the role of each command).
         ["AtlasCtrl"] = Requirement(EnumRoles.Guest, AuthorizationScope.Repository),
         ["BackgroundJobsCtrl"] = Requirement(EnumRoles.Guest, AuthorizationScope.Application),
+        // The settings of the scheduled jobs of a repository (T.3b, T34).
+        ["JobSettingsCtrl"] = Requirement(EnumRoles.Admin, AuthorizationScope.Repository),
         // KNote Atlas, stage 2: summarizing a long document of a note in a new note (who edits the notes).
         ["LongDocumentSummaryCtrl"] = Requirement(EnumRoles.Staff, AuthorizationScope.Repository),
 
