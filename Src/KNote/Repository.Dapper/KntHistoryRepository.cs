@@ -43,6 +43,23 @@ public class KntHistoryRepository : KntRepositoryDapperBase, IKntHistoryReposito
         }
     }
 
+    public async Task<Result<List<KLogDto>>> GetRowsSinceAsync(string entityName, Guid entityId, DateTime since)
+    {
+        try
+        {
+            var db = GetOpenConnection();
+            var rows = await db.QueryAsync<KLogDto>($@"SELECT {LightColumns} FROM KLogs
+                WHERE EntityName = @entityName AND EntityId = @entityId AND LastDateTime >= @since
+                ORDER BY LastDateTime DESC, RegistryDateTime DESC", new { entityName, entityId, since });
+            await CloseIsTempConnection(db);
+            return new Result<List<KLogDto>> { Entity = rows.ToList() };
+        }
+        catch (Exception ex)
+        {
+            throw new KntRepositoryException($"KNote repository error. ({MethodBase.GetCurrentMethod().DeclaringType})", ex);
+        }
+    }
+
     public async Task<Result<List<KLogDto>>> GetEntityHistoryAsync(string entityName, Guid entityId)
     {
         try

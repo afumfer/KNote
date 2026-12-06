@@ -126,6 +126,27 @@ public class JobLogServiceTests
         Assert.AreEqual(2, byKNote.Single(d => d.Host == EnumJobHosts.Server).Runs, "the Server's runs of the day");
     }
 
+    // Found by the measure (T.3c2): on a Server the users interleave, and grouping with the newest row of the job opened a row at each change.
+    [TestMethod]
+    [DataRow("Dapper")]
+    [DataRow("EntityFramework")]
+    public async Task InterleavedUsersAndInstallations_EachGoIntoTheirOwnRowOfTheDay(string orm)
+    {
+        await OpenAsync(orm);
+        var server = Engine(Job(() => KntJobOutcome.Done(1)));
+        var desktop = Engine(Job(() => KntJobOutcome.Done(1)), "desktop-1", EnumJobHosts.Desktop);
+
+        foreach (var (engine, user) in new[] { (server, "ana"), (server, "luis"), (desktop, "ana"), (server, "ana"), (server, "luis"), (desktop, "ana"), (server, "ana") })
+            await engine.CompletionAsync(engine.Enqueue(Repository, JobKinds.Resources, userName: user)).Within();
+
+        var rows = await JobRowsAsync();
+        Assert.HasCount(3, rows, "ana and luis on the Server, ana on the desktop app");
+        var runs = rows.ToDictionary(r => (r.UserName, JobRunDetailsDto.FromJson(r.ChangeDetails).InstallationId), r => JobRunDetailsDto.FromJson(r.ChangeDetails).Runs);
+        Assert.AreEqual(3, runs[("ana", "server-1")]);
+        Assert.AreEqual(2, runs[("luis", "server-1")]);
+        Assert.AreEqual(2, runs[("ana", "desktop-1")]);
+    }
+
     [TestMethod]
     [DataRow("Dapper")]
     [DataRow("EntityFramework")]

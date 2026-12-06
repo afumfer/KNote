@@ -14,6 +14,9 @@ public interface IKntHistoryRepository : IDisposable
     /// <summary>The latest row of an entity (the last change: LastDateTime), without its version, or null.</summary>
     Task<Result<KLogDto>> GetLastAsync(string entityName, Guid entityId);
 
+    /// <summary>The rows of an entity whose last change is since a time (a day of a background job), the newest first, without their versions.</summary>
+    Task<Result<List<KLogDto>>> GetRowsSinceAsync(string entityName, Guid entityId, DateTime since);
+
     /// <summary>The rows of an entity, the newest first, without their versions.</summary>
     Task<Result<List<KLogDto>>> GetEntityHistoryAsync(string entityName, Guid entityId);
 

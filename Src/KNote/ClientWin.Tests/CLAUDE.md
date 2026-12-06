@@ -257,6 +257,17 @@ $env:KNOTE_RESOURCE_MEASURE_FOLDER = "C:\Dev\KNote-Atlas\Medidas-Historial"
 dotnet test KNoteTest.slnx --filter "FullyQualifiedName~HistoryMeasure"
 ```
 
+**El motor de trabajos**: `Tests/ServiceTests/JobsStateMeasure`, sin IA, contra una **copia** (`KNOTE_JOBS_MEASURE_DB`: un SQLite o una cadena de SQL Server;
+sin ella, Inconclusive), con Dapper y EF: A, renovar un testigo; B, un tic del motor; C, lo que haría la purga diaria del historial, sin vaciar
+nada; D y E (T.3c), lo que cuesta anotar una ejecución en el historial y las filas que deja un día movido (un `Server` y dos apps, cinco usuarios,
+en orden aleatorio). Solo escribe su clave (`JOBS/STATE:__Measure__`) y las filas de sus propios tipos de trabajo, y las borra al terminar. El
+informe va a `results\jobs-measure-*.md` bajo `KNOTE_RESOURCE_MEASURE_FOLDER`:
+```powershell
+$env:KNOTE_JOBS_MEASURE_DB = "Server=.;Database=KNote05DB;Trusted_Connection=True;TrustServerCertificate=True"
+$env:KNOTE_RESOURCE_MEASURE_FOLDER = "C:\Dev\KNote-Atlas\Medidas-Trabajos"
+dotnet test KNoteTest.slnx --filter "FullyQualifiedName~JobsStateMeasure"
+```
+
 ## Cómo configurar las ApiKeys para correr la Capa 2
 
 `Helpers/AiTestConfig.cs` resuelve cada proveedor con la misma precedencia que usa producción

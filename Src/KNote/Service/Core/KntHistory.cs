@@ -367,8 +367,10 @@ public static class KntHistory
             var title = HistoryRules.Title(JobTexts.KindName(run.Kind));
             var standalone = JobRow(Guid.NewGuid(), entityId, title, run, now, now, JobLogRules.Add(null, run));
 
-            var last = (await service.Repository.History.GetLastAsync(HistoryEntities.Job, entityId)).Entity;
-            if (!JobLogRules.CanGroup(last, run, now))
+            // The row of the day of its installation and its user (on a Server they interleave), not the newest of the job.
+            var rowsOfTheDay = (await service.Repository.History.GetRowsSinceAsync(HistoryEntities.Job, entityId, now.Date)).Entity;
+            var last = JobLogRules.RowToGroupWith(rowsOfTheDay, run, now);
+            if (last == null)
             {
                 await service.Repository.History.WriteAsync(new KLogWriteDto { Row = standalone });
                 return;

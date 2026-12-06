@@ -66,14 +66,32 @@ public class JobsStateMeasure
 
         using (var service = Open("EntityFramework"))
             report.Append("\n## C · The daily purge of the history, without emptying anything\n\n").Append(await PurgeDryRunAsync(service)).Append('\n');
-        // The jobs of T.2a: the purge of the history, the Email alarms of the Server and the runs of KNote Atlas; none has a lease.
-        var writesADay = 2 * 60 * 24;
+        // The jobs with a lease since T.3b: the purge of the history and the Email alarms of the Server. The lease is renewed when half of its
+        // time has gone (T33), not at each tick: one write of its state every 5 minutes per job, plus its runs.
+        var renewalsADay = (int)(TimeSpan.FromDays(1) / (LeaseRules.Duration / 2));
         report.Append($"\nFirst call of each series (the connection is opened) not counted. " +
-            $"Jobs with a lease today: none (the purge of the history: {(new HistoryPurgeJob().Traits.NeedsLease ? "yes" : "no")}; the Email alarms " +
-            "and the runs of KNote Atlas: no), so no write at each tick. A job with a lease would write its state at each tick (every 30 s) " +
-            $"in each repository: {writesADay:N0} writes a day, about {writesADay * renewalAverages.Max() / 1000:N1} s of the database a day. " +
-            "The purge writes its state once a day and when the repository is opened; the Email alarms, only when they send or fail: " +
-            "a run with nothing to do writes nothing (T12).\n");
+            $"Jobs with a lease: the purge of the history ({(new HistoryPurgeJob().Traits.NeedsLease ? "yes" : "no")}) and the Email alarms of the Server. " +
+            $"Each one renews its lease when half of it has gone (T33): {renewalsADay:N0} writes a day per job and repository, about " +
+            $"{renewalsADay * renewalAverages.Max() / 1000:N1} s of the database a day. A run with nothing to do writes nothing (T12).\n");
+
+        // D and E (T.3c): what noting a run in the history costs, and the rows that a busy day leaves.
+        report.Append("\n## D · Noting the runs in the history (T.3c)\n\n")
+            .Append("A run of a job through the engine, from its enqueue to its end: noted (its row of the day, merged) and with nothing to do (not noted).\n\n")
+            .Append("| ORM | Noted (avg / p95 / max ms) | Not noted (avg / p95 / max ms) | Runs of the day | Rows | Bytes of a row (avg / max) |\n|---|---|---|---|---|---|\n");
+        foreach (var orm in new[] { "Dapper", "EntityFramework" })
+        {
+            using var service = Open(orm);
+            try
+            {
+                var day = await DayAsync(service);
+                report.Append($"| {orm} | {Stats(day.Noted)} | {Stats(day.NotNoted)} | {day.Runs:N0} | {day.Rows:N0} | {day.AverageBytes:N0} / {day.MaxBytes:N0} |\n");
+            }
+            finally
+            {
+                await DeleteDayRowsAsync();
+            }
+        }
+        report.Append($"\n## E · A busy day\n\n{DayDescription}\n");
 
         var file = Path.Combine(results, $"jobs-measure-{DateTime.Now:yyyyMMdd-HHmm}.md");
         await File.WriteAllTextAsync(file, report.ToString());
@@ -153,6 +171,120 @@ public class JobsStateMeasure
         }
         return $"Notes with copies older than {retention.KeepAllMonths} months: {noteIds.Count:N0} (query {query:N0} ms). " +
             $"The retention would empty {copies:N0} copies of {notes:N0} notes. Reading them all: {watch.Elapsed.TotalMilliseconds:N0} ms.";
+    }
+
+    // D and E: a busy day of a repository with a Server and two desktop apps, through real engines on the copy, with jobs of the measure (their
+    // own kinds: their rows are deleted at the end, those of the copy are not touched).
+    private const string IndexKind = "__Measure.Index__";
+    private const string EmailKind = "__Measure.Email__";
+    private const string NoticesKind = "__Measure.Notices__";
+    private const string PurgeKind = "__Measure.Purge__";
+    private static readonly string[] DayKinds = { IndexKind, EmailKind, NoticesKind, PurgeKind };
+    private static readonly string[] Users = { "ana", "luis", "marta", "pablo", "sara" };
+    private const int NotNotedRuns = 100;
+
+    private const string DayDescription =
+        "The runs of a busy day of a repository, in random order: on the Server, 300 quick updates of the index asked for by 5 users (2 failed), " +
+        "20 runs of the Email alarms and 30 checks of the alarm notices of those users, and the purge; on each of two desktop apps, 50 quick " +
+        "updates of its user (1 failed on the first) and, on the first, 10 checks of its notices. Each run with 1-3 items and 1-3 notes of the " +
+        "copy (none in the purge). The rows are those of one job, installation and user a day, plus one for each failure and one after it (T44).";
+
+    private sealed record DayResult(List<double> Noted, List<double> NotNoted, int Runs, int Rows, int AverageBytes, int MaxBytes);
+
+    private sealed record DayRun(string Installation, string Kind, string? UserName, KntJobOutcome Outcome);
+
+    private static async Task<DayResult> DayAsync(KntService service)
+    {
+        var random = new Random(1);
+        var noteIds = (await service.Repository.Notes.GetClassificationsAsync()).Entity?.Take(50).Select(n => n.NoteId).ToList() ?? new();
+        IReadOnlyList<Guid> Notes() => noteIds.Count == 0 ? Array.Empty<Guid>() : Enumerable.Range(0, random.Next(1, 4)).Select(_ => noteIds[random.Next(noteIds.Count)]).ToList();
+        KntJobOutcome Done(string message) => KntJobOutcome.Done(random.Next(1, 4), message) with { Notes = Notes() };
+
+        var runs = new List<DayRun>();
+        for (var i = 0; i < 300; i++)
+            runs.Add(new("server-1", IndexKind, Users[i % Users.Length], i is 100 or 200 ? KntJobOutcome.Failed("The model did not answer") : Done("2 notes indexed")));
+        for (var i = 0; i < 20; i++)
+            runs.Add(new("server-1", EmailKind, null, KntJobOutcome.Done(1, "1 email sent") with { Notes = Notes() }));
+        for (var i = 0; i < 30; i++)
+            runs.Add(new("server-1", NoticesKind, Users[i % Users.Length], Done("1 notice delivered")));
+        runs.Add(new("server-1", PurgeKind, null, KntJobOutcome.Done(12, "12 copies emptied")));
+        for (var i = 0; i < 50; i++)
+        {
+            runs.Add(new("desktop-1", IndexKind, "ana", i == 30 ? KntJobOutcome.Failed("The model did not answer") : Done("1 note indexed")));
+            runs.Add(new("desktop-2", IndexKind, "luis", Done("1 note indexed")));
+        }
+        for (var i = 0; i < 10; i++)
+            runs.Add(new("desktop-1", NoticesKind, "ana", Done("1 notice delivered")));
+        runs = runs.OrderBy(_ => random.Next()).ToList();
+
+        var repository = Guid.NewGuid();
+        KntJobOutcome next = KntJobOutcome.NothingToDo();
+        var engines = new Dictionary<string, KntJobEngine>();
+        foreach (var installation in new[] { "server-1", "desktop-1", "desktop-2" })
+        {
+            var host = new TestJobHost(installation, installation.StartsWith("server") ? EnumJobHosts.Server : EnumJobHosts.Desktop);
+            host.Add(repository, service);
+            var engine = new KntJobEngine(host);
+            foreach (var kind in DayKinds)
+                engine.Register(new TestJob(kind, EnumJobLane.Light) { RunImpl = _ => Task.FromResult(next) });
+            engines[installation] = engine;
+        }
+        try
+        {
+            async Task<double> RunAsync(string installation, string kind, string? userName, KntJobOutcome outcome)
+            {
+                next = outcome;
+                var watch = Stopwatch.StartNew();
+                await engines[installation].CompletionAsync(engines[installation].Enqueue(repository, kind, userName: userName));
+                return watch.Elapsed.TotalMilliseconds;
+            }
+
+            // The first run of each installation opens what it needs: not counted.
+            foreach (var installation in engines.Keys)
+                await RunAsync(installation, IndexKind, "warm-up", KntJobOutcome.NothingToDo());
+            var noted = new List<double>();
+            foreach (var run in runs)
+                noted.Add(await RunAsync(run.Installation, run.Kind, run.UserName, run.Outcome));
+            var notNoted = new List<double>();
+            for (var i = 0; i < NotNotedRuns; i++)
+                notNoted.Add(await RunAsync("server-1", IndexKind, "ana", KntJobOutcome.NothingToDo()));
+
+            var rows = new List<KLogDto>();
+            foreach (var kind in DayKinds)
+                rows.AddRange((await service.Repository.History.GetEntityHistoryAsync(HistoryEntities.Job, JobLogRules.JobId(kind))).Entity ?? new());
+            var bytes = rows.Select(r => Encoding.UTF8.GetByteCount(r.ChangeDetails ?? "") + Encoding.UTF8.GetByteCount(r.RegistryMessage ?? "")).ToList();
+            return new DayResult(noted, notNoted, runs.Count, rows.Count, bytes.Count == 0 ? 0 : (int)bytes.Average(), bytes.Count == 0 ? 0 : bytes.Max());
+        }
+        finally
+        {
+            foreach (var engine in engines.Values)
+                await engine.StopAsync();
+        }
+    }
+
+    // The rows of the jobs of the measure, deleted with their own connection (the history keeps no way to delete the rows of one job).
+    private static async Task DeleteDayRowsAsync()
+    {
+        await using System.Data.Common.DbConnection connection = IsFile
+            ? new Microsoft.Data.Sqlite.SqliteConnection($"Data Source={Database}")
+            : new SqlConnection(Database);
+        await connection.OpenAsync();
+        foreach (var kind in DayKinds)
+        {
+            await using var command = connection.CreateCommand();
+            command.CommandText = "DELETE FROM KLogs WHERE EntityName = @entityName AND EntityTitle = @title";
+            AddParameter(command, "@entityName", HistoryEntities.Job);
+            AddParameter(command, "@title", HistoryRules.Title(JobTexts.KindName(kind)));
+            await command.ExecuteNonQueryAsync();
+        }
+    }
+
+    private static void AddParameter(System.Data.Common.DbCommand command, string name, object value)
+    {
+        var parameter = command.CreateParameter();
+        parameter.ParameterName = name;
+        parameter.Value = value;
+        command.Parameters.Add(parameter);
     }
 
     private static async Task DeleteKeyAsync(KntService service)

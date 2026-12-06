@@ -40,6 +40,24 @@ public class KntHistoryRepository : KntRepositoryEFBase, IKntHistoryRepository
         }
     }
 
+    public async Task<Result<List<KLogDto>>> GetRowsSinceAsync(string entityName, Guid entityId, DateTime since)
+    {
+        try
+        {
+            var ctx = GetOpenConnection();
+            var rows = await ctx.KLogs.AsNoTracking()
+                .Where(l => l.EntityName == entityName && l.EntityId == entityId && l.LastDateTime >= since)
+                .OrderByDescending(l => l.LastDateTime).ThenByDescending(l => l.RegistryDateTime)
+                .ToListAsync();
+            await CloseIsTempConnection(ctx);
+            return new Result<List<KLogDto>> { Entity = rows.Select(ToDto).ToList() };
+        }
+        catch (Exception ex)
+        {
+            throw new KntRepositoryException($"KNote repository error. ({MethodBase.GetCurrentMethod().DeclaringType})", ex);
+        }
+    }
+
     public async Task<Result<List<KLogDto>>> GetEntityHistoryAsync(string entityName, Guid entityId)
     {
         try

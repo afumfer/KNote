@@ -806,7 +806,9 @@ cada ejecución, con el servicio con que corrió y **antes de cambiar su estado*
 hace fallar el trabajo: un error va al log). Reglas puras en `Model/Core/JobLogRules`: se anota lo que hizo algo o falló, nunca «nada que hacer»
 (`IsNoted`); las de un día, una instalación y un usuario (el que lo pidió; sin él, KNote) van en una fila (`CanGroup`, `Add`: ejecuciones,
 elementos, fallos, canceladas, los últimos errores y las notas que tocó, la más nueva primero, `JobRunDetailsDto` en `ChangeDetails`); un fallo
-abre la suya y lo que viene detrás, otra; la línea legible es `Line`. Las notas las da cada trabajo (`KntJobOutcome.Notes`; los de KNote Atlas, con
+abre la suya y lo que viene detrás, otra; la línea legible es `Line`. **La fila de una ejecución es la más reciente del día de su instalación y su usuario** (`RowToGroupWith`, entre las
+filas del día del trabajo, `IKntHistoryRepository.GetRowsSinceAsync`, con paridad), no la última del trabajo: en un `Server` se intercalan, y así
+abría una fila en cada cambio (lo encontró la medida de la T.3c2: 461 ejecuciones de un día, 371 filas; ahora 21). Las notas las da cada trabajo (`KntJobOutcome.Notes`; los de KNote Atlas, con
 `Service/Jobs/KntAtlasOutcomes`, el mismo en las dos apps) y se guardan con su número y tema, solo las que existen y no son del sistema
 (`IKntNoteRepository.GetNoteTitlesAsync`, Dapper y EF). Retención: `HistoryRetentionDto.JobLogDays` (90 por defecto, de 0 a 3.650; 0 no anota
 nada); la purga diaria (`HistoryPurgeJob`, `KntHistory.PurgeJobRowsAsync`, `IKntHistoryRepository.DeleteRowsBeforeAsync`, con paridad en
@@ -817,7 +819,7 @@ nada); la purga diaria (`HistoryPurgeJob`, `KntHistory.PurgeJobRowsAsync`, `IKnt
 ver «Alarmas que vencen»): no son un trabajo del motor, los anota el comando que los consume. Tests en `Tests/JobLogRulesTests`, `HistoryRulesTests`, `RepositoryParityTests/HistoryParityTests`,
 `ServiceTests/JobLogServiceTests`, `InProcessIntegrationTests/JobsInProcessTests` y `ClientWin.Tests/BackgroundJobsCtrlTests` y
 `RepositoryChangesCtrlTests`. Un test que mira la base de datos tras una ejecución espera a que **termine** (estado `Scheduled` o la
-`CompletionAsync`), no a que empiece: la anotación retrasa el final. El manual y la medida, en la T.3c2.
+`CompletionAsync`), no a que empiece: la anotación retrasa el final. La medida es `Tests/ServiceTests/JobsStateMeasure` (ver `ClientWin.Tests/CLAUDE.md`) y las pruebas a mano, la parte 4 de `C:\Dev\KNote-Atlas\Guia-evaluaciones.md`.
 
 - **Piezas** (`Service/Jobs/KntJob.cs`): `IKntJob` (`Kind`, `Traits`, `DefaultSettings`, `RunAsync`), `KntJobTraits` (ámbito repositorio o
   instalación, mesa, urgencia, si necesita testigo, si es periódico, en qué hosts, si corre al abrir un repositorio), `KntJobContext` (el

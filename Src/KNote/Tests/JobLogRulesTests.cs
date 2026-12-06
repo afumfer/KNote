@@ -65,6 +65,26 @@ public class JobLogRulesTests
         Assert.IsTrue(JobLogRules.CanGroup(asked, Run(user: "marta"), Today), "the user without case");
     }
 
+    // On a Server the users and the installations interleave: a run goes into the row of its own installation and user, not the newest of the job.
+    [TestMethod]
+    public void ARunGoesIntoItsOwnRowOfTheDay_AlthoughOthersCameAfter()
+    {
+        var marta = Row(JobLogRules.Add(null, Run(user: "marta")), last: Today.AddHours(-3), user: "marta");
+        var luis = Row(JobLogRules.Add(null, Run(user: "luis")), last: Today.AddHours(-1), user: "luis");
+        var otherComputer = Row(JobLogRules.Add(null, Run(installation: "pc-2", user: "marta")), last: Today.AddMinutes(-5), user: "marta");
+        var rows = new[] { otherComputer, luis, marta };
+
+        Assert.AreSame(marta, JobLogRules.RowToGroupWith(rows, Run(user: "marta"), Today));
+        Assert.AreSame(luis, JobLogRules.RowToGroupWith(rows, Run(user: "LUIS"), Today), "the user without case");
+        Assert.IsNull(JobLogRules.RowToGroupWith(rows, Run(user: "sara"), Today), "a user without a row of the day opens one");
+        Assert.IsNull(JobLogRules.RowToGroupWith(rows, Run(EnumJobRunResult.Failed, "Timeout", user: "marta"), Today), "a failure, its own row");
+
+        var failed = Row(JobLogRules.Add(null, Run(EnumJobRunResult.Failed, "Timeout", user: "marta")), nameof(EnumHistoryAction.Failed),
+            Today.AddMinutes(-2), "marta");
+        Assert.IsNull(JobLogRules.RowToGroupWith(rows.Append(failed), Run(user: "marta"), Today), "after its failure, a new row");
+        Assert.IsNull(JobLogRules.RowToGroupWith(Array.Empty<KLogDto>(), Run(), Today));
+    }
+
     [TestMethod]
     public void TheRowAddsItsRuns_TheNotesNewestFirstWithoutRepeating_AndTheLastErrors()
     {

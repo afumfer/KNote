@@ -31,6 +31,23 @@ public static class JobLogRules
     /// Whether a run at now goes into last, the latest row of its job (T44): a row Ran of the same day, installation and user (the one
     /// who asked; none, KNote). A failure opens its own row, and the runs after it open a new one.
     /// </summary>
+    /// <summary>
+    /// The row of the day a run goes into, among the rows of its job of that day (any order), or null for a row of its own: the newest of
+    /// its installation and its user, if it can be grouped with (not a failure, the same day). The newest row of the job is not enough: on a
+    /// Server several users and installations interleave, and each change would open a new row.
+    /// </summary>
+    public static KLogDto RowToGroupWith(IEnumerable<KLogDto> rowsOfTheDay, JobRun run, DateTime now)
+    {
+        if (rowsOfTheDay == null || run == null)
+            return null;
+        var mine = rowsOfTheDay
+            .Where(r => r != null && string.Equals(r.UserName ?? "", run.UserName ?? "", StringComparison.OrdinalIgnoreCase)
+                && string.Equals(JobRunDetailsDto.FromJson(r.ChangeDetails)?.InstallationId ?? "", run.InstallationId ?? "", StringComparison.OrdinalIgnoreCase))
+            .OrderByDescending(r => r.LastDateTime).ThenByDescending(r => r.RegistryDateTime)
+            .FirstOrDefault();
+        return CanGroup(mine, run, now) ? mine : null;
+    }
+
     public static bool CanGroup(KLogDto last, JobRun run, DateTime now)
     {
         if (last == null || run == null || run.Result == EnumJobRunResult.Failed)

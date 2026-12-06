@@ -274,6 +274,36 @@ public class HistoryParityTests
         Assert.HasCount(0, (await reader.Notes.GetNoteTitlesAsync(Array.Empty<Guid>())).Entity);
     }
 
+    // The rows of the day of a job (T.3c: the one a run goes into is chosen among them), the newest first.
+    [TestMethod]
+    [DataRow("Dapper", "EntityFramework")]
+    [DataRow("EntityFramework", "Dapper")]
+    public async Task TheRowsOfAJobSinceATime_ComeNewestFirst_OnlyThatJobs(string writerOrm, string readerOrm)
+    {
+        using var db = new RepositoryTestDatabase();
+        using var writer = db.CreateRepository(writerOrm);
+        using var reader = db.CreateRepository(readerOrm);
+        var jobId = Guid.NewGuid();
+        KLogDto JobRow(Guid entityId, DateTime when, string userName)
+        {
+            var row = Row(entityId, EnumHistoryAction.Ran, when);
+            row.EntityName = HistoryEntities.Job;
+            row.UserName = userName;
+            return row;
+        }
+        var yesterday = JobRow(jobId, Start.AddDays(-1), "ana");
+        var morning = JobRow(jobId, Start.AddHours(-2), "ana");
+        var later = JobRow(jobId, Start.AddMinutes(-5), "luis");
+        var otherJob = JobRow(Guid.NewGuid(), Start.AddMinutes(-1), "ana");
+        foreach (var row in new[] { yesterday, morning, later, otherJob })
+            Assert.IsTrue((await writer.History.WriteAsync(new KLogWriteDto { Row = row })).IsValid);
+
+        var rows = (await reader.History.GetRowsSinceAsync(HistoryEntities.Job, jobId, Start.Date)).Entity;
+
+        CollectionAssert.AreEqual(new[] { later.KLogId, morning.KLogId }, rows.Select(r => r.KLogId).ToArray());
+        Assert.AreEqual(("luis", later.ChangeDetails), (rows[0].UserName, rows[0].ChangeDetails), "with what the rule reads");
+    }
+
     private static KLogDto Row(Guid noteId, EnumHistoryAction action, DateTime when) => new()
     {
         KLogId = Guid.NewGuid(),
