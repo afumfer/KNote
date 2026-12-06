@@ -61,6 +61,8 @@ public class KntService : IKntService, IDisposable
 
     public IKntIndexRefresher IndexRefresher { get; set; }
 
+    public KNote.Service.Jobs.IKntJobHost JobHost { get; set; }
+
     private IKntUserService _users;
     public IKntUserService Users
     {

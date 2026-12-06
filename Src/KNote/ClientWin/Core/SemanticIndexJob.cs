@@ -3,6 +3,7 @@ using KNote.Model.Dto;
 using KNote.Model.Jobs;
 using KNote.Service.Core;
 using KNote.Service.Interfaces;
+using KNote.Service.Jobs;
 
 namespace KNote.ClientWin.Core;
 
@@ -102,7 +103,7 @@ public class SemanticIndexJob
 
     public void Cancel() => _cancellation?.Cancel();
 
-    private async Task RunAsync(IKntService service, bool rebuild, CancellationTokenSource cancellation)
+    private async Task<KntJobOutcome> RunAsync(IKntService service, bool rebuild, CancellationTokenSource cancellation)
     {
         // Its turn in the Ai lane: no longer queued.
         lock (_lock)
@@ -133,6 +134,7 @@ public class SemanticIndexJob
         }
 
         End(final, cancellation);
+        return KntAtlasOutcomes.Of(final);
     }
 
     private void End(SemanticIndexProgressDto final, CancellationTokenSource cancellation)

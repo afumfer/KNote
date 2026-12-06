@@ -51,6 +51,11 @@ public interface IKntHistoryRepository : IDisposable
     /// <summary>The users of the rows of a period (of these entities; null or empty: all), in alphabetical order.</summary>
     Task<Result<List<string>>> GetChangeUserNamesAsync(DateTime from, DateTime toExclusive, IReadOnlyCollection<string> entityNames);
 
+    /// <summary>
+    /// Deletes the rows of an entity kind whose last change (LastDateTime) is older than a moment, and says how many: the rows of the
+    /// background jobs past their retention (JobLogDays, T50). Never the rows of the notes (H7).
+    /// </summary>
+    Task<Result<int>> DeleteRowsBeforeAsync(string entityName, DateTime before);
     /// <summary>Empties every version of an entity.</summary>
     Task<Result> ClearEntityContentAsync(string entityName, Guid entityId);
 

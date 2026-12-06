@@ -79,7 +79,10 @@ public static class AiResourceProcessor
                 var described = await AiPhotoDescriber.DescribeAsync(service, chatClient, provider, photo.ResourceId,
                     plan.Entity.ReplacePersonDescriptions, logger, cancellationToken);
                 if (described.IsValid)
+                {
                     run.PhotosDescribed++;
+                    run.AddNote(photo.NoteId);
+                }
                 else if (described.ListErrorMessage.Contains(AiPhotoRules.FileNotAvailableMessage))
                     run.NotAvailable++;
                 else
@@ -113,6 +116,8 @@ public static class AiResourceProcessor
                 }
                 else if (!read.IsValid)
                     return read.ErrorMessage;
+                else
+                    run.AddNote(document.NoteId);
                 return null;
             });
             run.DocumentsRead++;
@@ -146,7 +151,10 @@ public static class AiResourceProcessor
                                 logger, cancellationToken);
                             var errors = transcribed.ListErrorMessage;
                             if (transcribed.IsValid)
+                            {
                                 run.PagesTranscribed++;
+                                run.AddNote(document.NoteId);
+                            }
                             else if (errors.Contains(AiDocumentRules.FileNotAvailableMessage))
                             {
                                 // Nor its other pages: counted once for the document.
@@ -176,7 +184,10 @@ public static class AiResourceProcessor
                         plan.Entity.ReplacePersonDescriptions, logger, cancellationToken);
                     var errors = summarized.ListErrorMessage;
                     if (summarized.IsValid)
+                    {
                         run.DocumentsSummarized++;
+                        run.AddNote(document.NoteId);
+                    }
                     else if (errors.Contains(AiDocumentRules.FileNotAvailableMessage))
                         run.NotAvailable++;
                     else if (errors.Contains(AiDocumentRules.NeedsTranscriptionMessage))

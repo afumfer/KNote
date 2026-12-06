@@ -1,4 +1,5 @@
 using System;
+using System.Collections.Generic;
 using System.Threading.Tasks;
 using KNote.Model.Jobs;
 using KNote.Service.Core;
@@ -9,8 +10,9 @@ namespace KNote.Service.Jobs;
 /// The purge of the history (KNote's first background job, C1): every day at 03:00 and when a repository is opened, in the light lane and
 /// in both apps. Its daily run has a lease (T21): with a Server and a desktop app on the same database, only one purges at its time, and
 /// the tab Scheduled says which; the run when a repository is opened has none (it is cheap and idempotent). It empties the trash (the versions of the notes deleted DeletedNotesDays ago, as it was
-/// done when opening a repository) and applies the retention to every note with old copies (until now only to a note that changed again).
-/// The rows stay; only their copies are emptied.
+/// done when opening a repository), applies the retention to every note with old copies (until now only to a note that changed again)
+/// and deletes the rows of the background jobs older than JobLogDays (T50). The rows of the notes stay; only their copies are emptied.
+/// The notes that lost copies are the notes it touched (T46).
 /// </summary>
 public sealed class HistoryPurgeJob : IKntJob
 {
@@ -28,24 +30,30 @@ public sealed class HistoryPurgeJob : IKntJob
         var service = context.Service;
         if (service == null)
             return KntJobOutcome.Failed("The repository is no longer open here.");
-        context.Report(0, 2, "Emptying the deleted notes");
-        var trash = await KntHistory.PurgeDeletedNotesAsync(service).ConfigureAwait(false);
-        context.Report(1, 2, "Applying the retention");
-        var (notes, copies) = await KntHistory.ApplyRetentionToAllAsync(service, context.Cancel).ConfigureAwait(false);
-        context.Report(2, 2, null);
+        var touched = new List<Guid>();
+        context.Report(0, 3, "Emptying the deleted notes");
+        var trash = await KntHistory.PurgeDeletedNotesAsync(service, touched).ConfigureAwait(false);
+        context.Report(1, 3, "Applying the retention");
+        var (notes, copies) = await KntHistory.ApplyRetentionToAllAsync(service, context.Cancel, touched).ConfigureAwait(false);
+        context.Report(2, 3, "Deleting the old rows of the jobs");
+        var retention = await KntHistory.RetentionAsync(service).ConfigureAwait(false);
+        var jobRows = await KntHistory.PurgeJobRowsAsync(service, retention, DateTime.Now).ConfigureAwait(false);
+        context.Report(3, 3, null);
 
-        if (trash == 0 && copies == 0)
+        if (trash == 0 && copies == 0 && jobRows == 0)
             return KntJobOutcome.NothingToDo();
-        return KntJobOutcome.Done(trash + copies, Message(trash, notes, copies));
+        return new KntJobOutcome(EnumJobRunResult.Done, Message(trash, notes, copies, jobRows), trash + copies + jobRows, Notes: touched);
     }
 
-    public static string Message(int trash, int notes, int copies)
+    public static string Message(int trash, int notes, int copies, int jobRows = 0)
     {
-        var parts = new System.Collections.Generic.List<string>();
+        var parts = new List<string>();
         if (copies > 0)
             parts.Add($"Emptied {copies} {(copies == 1 ? "copy" : "copies")} of {notes} {(notes == 1 ? "note" : "notes")}");
         if (trash > 0)
             parts.Add($"{trash} deleted {(trash == 1 ? "note" : "notes")} emptied");
+        if (jobRows > 0)
+            parts.Add($"{jobRows} job {(jobRows == 1 ? "row" : "rows")} removed");
         return string.Join(" · ", parts);
     }
 }

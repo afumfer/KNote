@@ -461,6 +461,8 @@ public class JobEngineTests
 
         await desktop.TickAsync();
         await JobTestWaits.Until(() => desktopJob.Runs == 1, "the desktop app holds it");
+        // Ended (its row in the history and its state written), so that its state is not written after the Server's.
+        await JobTestWaits.Until(() => desktop.Snapshot().Single().State == EnumJobState.Scheduled, "its run ended");
         await server.TickAsync();
         Assert.AreEqual(0, serverJob.Runs, "not even the Server takes a valid lease");
 
@@ -636,6 +638,7 @@ public class JobEngineTests
 
         await desktop.TickAsync();
         await JobTestWaits.Until(() => desktopJob.Runs == 1, "its run when the repository is opened");
+        await JobTestWaits.Until(() => desktop.Snapshot().Count() == 1 && desktop.Snapshot().All(s => s.State != EnumJobState.Running), "that run ended");
         clock.Advance(TimeSpan.FromMinutes(1));
         await desktop.TickAsync();
         await Task.Delay(100);

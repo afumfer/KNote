@@ -1,5 +1,6 @@
 using KNote.ClientWin.Core;
 using KNote.Model;
+using KNote.Model.Jobs;
 
 namespace KNote.ClientWin.Tests.Fakes;
 
@@ -17,6 +18,17 @@ internal sealed class FakeBackgroundJobsView : IViewBackgroundJobs
     public void RefreshView() => RefreshViewCallCount++;
 
     public void ActivateView() => ActivateViewCallCount++;
+
+    /// <summary>The notes offered by «Open note ...» and the one it answers (the first, or Choice).</summary>
+    public List<JobNoteDto>? OfferedNotes { get; private set; }
+
+    public Func<List<JobNoteDto>, JobNoteDto?>? Choice { get; set; }
+
+    public JobNoteDto? ChooseJobNote(List<JobNoteDto> notes, string title)
+    {
+        OfferedNotes = notes;
+        return Choice != null ? Choice(notes) : notes.FirstOrDefault();
+    }
 
     public void OnClosingView() { }
 

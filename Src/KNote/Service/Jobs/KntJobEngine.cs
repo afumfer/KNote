@@ -4,6 +4,7 @@ using System.Linq;
 using System.Threading;
 using System.Threading.Tasks;
 using KNote.Model;
+using KNote.Model.Core;
 using KNote.Model.Jobs;
 using KNote.Service.Core;
 using Microsoft.Extensions.Logging;
@@ -772,14 +773,23 @@ public sealed class KntJobEngine : IAsyncDisposable
             _options.Logger?.LogError(ex, "The job {kind} of the repository {repository} failed.", entry.Job.Kind, entry.RepositoryId);
             outcome = KntJobOutcome.Failed(ex.Message);
         }
+
+        // Canceled while it was yielding its place: canceled (what it did is kept, and noted).
+        if (outcome.Result == EnumJobRunResult.MoreWork && entry.Cancel.IsCancellationRequested)
+            outcome = outcome with { Result = EnumJobRunResult.Canceled };
+
+        try
+        {
+            // Its row in the history (T43), with the service it ran with, before releasing it. It never fails the run.
+            if (service != null && entry.RepositoryId != null)
+                await KntHistory.NoteJobRunAsync(service, new JobLogRules.JobRun(entry.Job.Kind, outcome.Result, outcome.Message, outcome.Items,
+                    outcome.Failures, _host.InstallationId, _host.Computer, _host.Kind, entry.Automatic ? null : entry.UserName),
+                    outcome.Notes).ConfigureAwait(false);
+        }
         finally
         {
             Release(service);
         }
-
-        // Canceled while it was yielding its place: canceled.
-        if (outcome.Result == EnumJobRunResult.MoreWork && entry.Cancel.IsCancellationRequested)
-            outcome = KntJobOutcome.Canceled(outcome.Message);
 
         await EndRunAsync(entry, outcome, settings).ConfigureAwait(false);
     }

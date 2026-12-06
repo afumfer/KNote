@@ -350,6 +350,8 @@ public class KntAtlasJobs : BackgroundService
         Update(job.MarkPreparing);
         using var cancellation = CancellationTokenSource.CreateLinkedTokenSource(job.Cancellation.Token, context.Cancel);
         void Report(AtlasJobProgress.Line line) => context.Report(line.Done, line.Total, line.Text);
+        // How it ended, for the engine and its row in the history (T46).
+        var outcome = KntJobOutcome.Done();
         try
         {
             switch (job)
@@ -366,6 +368,7 @@ public class KntAtlasJobs : BackgroundService
                     }, () => index.Progress, p => p.Copy(), p => Report(AtlasJobProgress.Of(p, index.Cause)));
                     var result = await _indexRunner(index, progress, cancellation.Token);
                     progress.Report(result.Entity ?? new SemanticIndexProgressDto { Phase = EnumSemanticIndexPhase.Failed, Message = result.ErrorMessage });
+                    outcome = KntAtlasOutcomes.Of(index.Progress);
                     break;
                 }
                 case ResourceProcessingJob resources:
@@ -380,6 +383,7 @@ public class KntAtlasJobs : BackgroundService
                     }, () => resources.Progress, p => p.Copy(), p => Report(AtlasJobProgress.Of(p)));
                     var result = await _resourcesRunner(resources, progress, cancellation.Token);
                     progress.Report(result.Entity ?? new ResourceProcessingProgressDto { Phase = EnumResourceProcessingPhase.Failed, Message = result.ErrorMessage });
+                    outcome = KntAtlasOutcomes.Of(resources.Progress);
                     // Something the index has to read again: a description, a summary or the text of a document.
                     if (result.Entity is { } done && (done.PhotosDescribed > 0 || done.DocumentsSummarized > 0 || done.DocumentsRead > 0 || done.PagesTranscribed > 0)
                         && resources.HasSemanticIndex)
@@ -399,6 +403,7 @@ public class KntAtlasJobs : BackgroundService
                     }, () => document.Progress, p => p.Copy(), p => Report(AtlasJobProgress.Of(p)));
                     var result = await _documentRunner(document, progress, cancellation.Token);
                     progress.Report(result.Entity ?? new DocumentProcessProgressDto { Phase = EnumDocumentProcessPhase.Failed, Message = result.ErrorMessage });
+                    outcome = KntAtlasOutcomes.Of(document.Progress);
                     // The new note (also what was translated of a translation canceled), for the search by meaning.
                     if (result.Entity?.NoteId != null && document.HasSemanticIndex)
                         EnqueueIndex(document.RepositoryId, document.Progress.RepositoryName, document.UserName, false,
@@ -406,7 +411,7 @@ public class KntAtlasJobs : BackgroundService
                     break;
                 }
             }
-            return KntJobOutcome.Done();
+            return outcome;
         }
         catch (OperationCanceledException) when (cancellation.IsCancellationRequested)
         {

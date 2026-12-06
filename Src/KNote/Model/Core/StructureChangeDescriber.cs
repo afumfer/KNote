@@ -35,6 +35,7 @@ public static class HistoryStructureFields
     public const string MaxContentSizeMB = "MaxContentSizeMB";
     public const string MaxCopiesPerNote = "MaxCopiesPerNote";
     public const string DeletedNotesDays = "DeletedNotesDays";
+    public const string JobLogDays = "JobLogDays";
 
     // Lists
     public const string Values = "Values";
@@ -218,6 +219,7 @@ public static class StructureChangeDescriber
         AddText(fields, HistoryStructureFields.MaxContentSizeMB, before.MaxContentSizeMB.ToString(), after.MaxContentSizeMB.ToString());
         AddText(fields, HistoryStructureFields.MaxCopiesPerNote, before.MaxCopiesPerNote.ToString(), after.MaxCopiesPerNote.ToString());
         AddText(fields, HistoryStructureFields.DeletedNotesDays, before.DeletedNotesDays.ToString(), after.DeletedNotesDays.ToString());
+        AddText(fields, HistoryStructureFields.JobLogDays, before.JobLogDays.ToString(), after.JobLogDays.ToString());
         return Changed(fields);
     }
 
@@ -405,6 +407,7 @@ public static class StructureChangeDescriber
         HistoryEntities.User => "User",
         HistoryEntities.SystemValue => "Setting",
         HistoryEntities.Note => "Note",
+        HistoryEntities.Job => "Background job",
         _ => entityName
     };
 
@@ -438,6 +441,7 @@ public static class StructureChangeDescriber
             HistoryStructureFields.MaxContentSizeMB => Change("Largest note copied (MB)"),
             HistoryStructureFields.MaxCopiesPerNote => Change("Versions per note"),
             HistoryStructureFields.DeletedNotesDays => Change("Days in the deleted notes"),
+            HistoryStructureFields.JobLogDays => Change("Days of the background jobs log"),
             _ => Change(field.Field)
         };
     }

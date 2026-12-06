@@ -105,7 +105,8 @@ public static class HistoryRules
             : text;
     }
 
-    /// <summary>The kinds of «What» in «Repository changes» (H28): the notes for everybody, the rest for ProjectManager and up (H29).</summary>
+    /// <summary>The kinds of «What» in «Repository changes» (H28): the notes and the background jobs for everybody (T47), the rest for
+    /// ProjectManager and up (H29).</summary>
     public static IReadOnlyList<(string EntityName, string Text)> ChangeKinds(bool structure)
     {
         var kinds = new List<(string, string)> { (HistoryEntities.Note, "Notes") };
@@ -115,8 +116,18 @@ public static class HistoryRules
                 (HistoryEntities.Folder, "Folders"), (HistoryEntities.NoteType, "Note types"), (HistoryEntities.KAttribute, "Attributes"),
                 (HistoryEntities.TraceNoteType, "Relation types"), (HistoryEntities.User, "Users"), (HistoryEntities.SystemValue, "Settings")
             });
+        // The background jobs, for everybody (T47): their rows say what KNote did, with no private data.
+        kinds.Add((HistoryEntities.Job, "Background jobs"));
         return kinds;
     }
+
+    /// <summary>The kinds of «Action» in «Repository changes»: those of the notes and the structure, and those of the background jobs (T47).</summary>
+    public static IReadOnlyList<(string ActionType, string Text)> ChangeActions { get; } = new[]
+    {
+        (nameof(EnumHistoryAction.Created), "Created"), (nameof(EnumHistoryAction.Updated), "Updated"),
+        (nameof(EnumHistoryAction.Deleted), "Deleted"), (nameof(EnumHistoryAction.Restored), "Restored"),
+        (nameof(EnumHistoryAction.Removed), "Removed"), (nameof(EnumHistoryAction.Ran), "Ran"), (nameof(EnumHistoryAction.Failed), "Failed")
+    };
 
     /// <summary>When the retention empties versions (H9): said under the warning of a shorter retention.</summary>
     public const string RetentionApplies = "The versions are emptied in each note the next time it is saved, and those of the deleted notes "
@@ -139,6 +150,10 @@ public static class HistoryRules
             lines.Add($"Versions per note: {before.MaxCopiesPerNote} → {after.MaxCopiesPerNote}. The oldest ones above it are emptied.");
         if (after.DeletedNotesDays < before.DeletedNotesDays)
             lines.Add($"Days in the deleted notes: {before.DeletedNotesDays} → {after.DeletedNotesDays}. Notes deleted before can no longer be recovered.");
+        if (after.JobLogDays < before.JobLogDays)
+            lines.Add(after.JobLogDays == 0
+                ? $"Days of the background jobs log: {before.JobLogDays} → 0. The jobs are no longer noted, and their rows are deleted."
+                : $"Days of the background jobs log: {before.JobLogDays} → {after.JobLogDays}. Older rows of the jobs are deleted.");
         if (after.MaxContentSizeMB < before.MaxContentSizeMB)
             lines.Add($"Largest note copied: {before.MaxContentSizeMB} → {after.MaxContentSizeMB} MB. Bigger notes will be noted without their copy.");
         return lines;

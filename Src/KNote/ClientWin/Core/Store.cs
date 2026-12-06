@@ -220,6 +220,8 @@ public class Store
         serviceRef.Service.DocumentReader = DocumentReader;
         // The search asks the app's engine for the update of the semantic index (J6, T14).
         serviceRef.Service.IndexRefresher = IndexRefresher;
+        // The installation it runs in (T51: the Application info notices it consumes are noted with it).
+        serviceRef.Service.JobHost = Jobs.Host;
         serviceRef.Service.CommandExecuting += ServiceRef_CommandExecuting;
         serviceRef.Service.CommandExecuted += ServiceRef_CommandExecuted;
 

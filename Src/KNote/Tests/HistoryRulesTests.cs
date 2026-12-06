@@ -99,8 +99,9 @@ public class HistoryRulesTests
         Assert.IsFalse(new HistoryRetentionDto { DeletedNotesDays = HistoryRetentionDto.MaxDeletedNotesDays + 1 }.IsValid());
         Assert.IsFalse(new HistoryRetentionDto { KeepAllMonths = 6, DailyUntilMonths = 3 }.IsValid());
 
-        Assert.AreEqual("{\"keepAllMonths\":3,\"dailyUntilMonths\":12,\"maxContentSizeMB\":2,\"maxCopiesPerNote\":500,\"deletedNotesDays\":30}",
+        Assert.AreEqual("{\"keepAllMonths\":3,\"dailyUntilMonths\":12,\"maxContentSizeMB\":2,\"maxCopiesPerNote\":500,\"deletedNotesDays\":30,\"jobLogDays\":90}",
             new HistoryRetentionDto().ToJson());
+        Assert.AreEqual(90, HistoryRetentionDto.FromJson("{\"keepAllMonths\":3}").JobLogDays, "a retention saved before T.3c reads 90 days");
     }
 
     [TestMethod]
@@ -252,6 +253,22 @@ public class HistoryRulesTests
         }, lines);
         Assert.AreEqual(0, HistoryRules.RetentionReductions(before, new HistoryRetentionDto { KeepAllMonths = 6, DailyUntilMonths = 24 }).Count,
             "keeping more says nothing");
+    }
+
+    [TestMethod]
+    public void TheDaysOfTheJobsLog_90ByDefault_0To3650_AndAShorterOneIsTold()
+    {
+        var before = new HistoryRetentionDto();
+        Assert.AreEqual(90, before.JobLogDays);
+        Assert.IsTrue(string.IsNullOrEmpty(new HistoryRetentionDto { JobLogDays = 0 }.GetErrorMessage()));
+        Assert.IsFalse(string.IsNullOrEmpty(new HistoryRetentionDto { JobLogDays = HistoryRetentionDto.MaxJobLogDays + 1 }.GetErrorMessage()));
+        Assert.AreEqual(HistoryRetentionDto.MaxJobLogDays, new HistoryRetentionDto { JobLogDays = 99999 }.Normalized().JobLogDays);
+
+        CollectionAssert.AreEqual(new[] { "Days of the background jobs log: 90 → 30. Older rows of the jobs are deleted." },
+            HistoryRules.RetentionReductions(before, new HistoryRetentionDto { JobLogDays = 30 }));
+        CollectionAssert.AreEqual(new[] { "Days of the background jobs log: 90 → 0. The jobs are no longer noted, and their rows are deleted." },
+            HistoryRules.RetentionReductions(before, new HistoryRetentionDto { JobLogDays = 0 }));
+        Assert.AreEqual(0, HistoryRules.RetentionReductions(before, new HistoryRetentionDto { JobLogDays = 365 }).Count);
     }
 
     [TestMethod]

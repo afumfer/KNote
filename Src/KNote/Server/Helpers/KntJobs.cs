@@ -23,6 +23,8 @@ public static class KntJobsExtensions
         services.AddSingleton<KntJobsService>();
         services.AddHostedService(provider => provider.GetRequiredService<KntJobsService>());
         services.AddSingleton<IKntIndexRefresher, ServerIndexRefresher>();
+        // Where the service of each request runs (T51: the Application info notices it hands over are noted with it).
+        services.AddSingleton<IKntJobHost>(provider => provider.GetRequiredService<KntJobsService>().Host);
         return services;
     }
 }

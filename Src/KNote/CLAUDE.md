@@ -209,14 +209,16 @@ independientes. Se configuran en `Server/appsettings.json` → sección `Reposit
   tupla. El envío de correo (`Service/Core/EmailSender`: `SmtpSettings`, `IEmailSender`) lo comparten `ClientWin` y
   `Server`. Tests en `Tests/ServiceTests/UserAccountServiceTests` y `UserPasswordResetServiceTests`.
 - **Alarmas que vencen** (`IKntNoteService`, comandos en `KntNoteCommands.cs`): `GetAlarmNotesIdAsync` (ids de nota,
-  `ClientWin`), `ConsumeDueAlarmsAsync` (las del usuario actual, Staff) y `ConsumeAllUsersDueAlarmsAsync` (de todos,
+  `ClientWin`, salvo las *Application info*), `ConsumeDueAlarmsAsync` (las del usuario actual, Staff; las *Application info* de la Web y de `ClientWin`) y `ConsumeAllUsersDueAlarmsAsync` (de todos,
   Admin) devuelven los mensajes vencidos de un tipo **tal como estaban al vencer** y los reprograman o desactivan
   (`KMessageDto.ApplyAlarmControl`) con una actualización condicional (`IKntNoteRepository.ConsumeDueMessagesAsync`:
   solo si siguen activados y vencidos), así que cada alarma la recibe un solo consumidor aunque consulten a la vez
   `ClientWin`, el `Server` y varias pestañas de la Web; quien no pudo avisar (el SMTP caído) la guarda como estaba.
   `GetAlarmNoticesAsync` da los datos actuales (`AlarmNoticeDto`) de los avisos *Application info* del usuario de una
   lista de ids (`KMessageDto.IsAppInfoNoticeFor`). El correo de una alarma *Email* es común
-  (`Service/Core/KntAlarmEmail`). Tests en `Tests/ServiceTests/AlarmNoticesServiceTests`. Usos: el panel de alarmas de
+  (`Service/Core/KntAlarmEmail`). Los avisos *Application info* que entrega `ConsumeDueAlarmsAsync` se anotan en el registro
+  de los trabajos como «Alarm notices» (T51, `JobKinds.AlarmNotices`): solo los que consumió esa llamada, con su usuario, sus notas y la
+  instalación (`IKntService.JobHost`, que pone cada host como `EmbeddingGenerators`; sin él, como en los tests, nada). Tests en `Tests/ServiceTests/AlarmNoticesServiceTests`. Usos: el panel de alarmas de
   `ClientWin`, la campana de la Web y el servicio de correo del `Server` (ver los `CLAUDE.md` de cada uno).
 - **Calendario de alarmas y panel de tareas de la Web** (`IKntNoteService.GetAlarmsCalendarAsync` y
   `GetTasksPanelAsync`, Guest, solo lectura). Las reglas son lógica pura de `Model/Core`, comunes al `Server` y a la Web,
@@ -261,7 +263,8 @@ independientes. Se configuran en `Server/appsettings.json` → sección `Reposit
   y la papelera (`KntHistory.PurgeDeletedNotesAsync`; también la purga diaria, `HistoryPurgeJob`, que el motor de cada host lanza al abrir el
   repositorio y a las 03:00, y aplica la retención a todas las notas con copias antiguas).
   Retención: `SYSTEM/HISTORY_RETENTION` (`HistoryRetentionDto`, valores por defecto si no existe); `SYSTEM/HISTORY_START`, el día que
-  empezó. Nada de las notas que escribe KNote (`KntConst.HistoryExcludedNoteTypeNames`). Tests en `Tests/LineDiffTests`,
+  empezó. Nada de las notas que escribe KNote (`KntConst.HistoryExcludedNoteTypeNames`). Las ejecuciones de los trabajos en segundo plano
+  también son filas de `KLogs` (`EntityName` = `Job`, con su retención `JobLogDays`; ver «Trabajos en segundo plano», T.3c). Tests en `Tests/LineDiffTests`,
   `NoteChangeDescriberTests`, `HistoryRulesTests`, `RepositoryParityTests/HistoryParityTests`, `SchemaUpdateTests/SchemaUpdaterRevision11Tests`
   y `ServiceTests/NoteHistoryServiceTests`.
   **Las partes de una nota** (H.2a: tareas, recursos, alarmas, relaciones) son filas **de su nota** (H3), en la de su sesión, sin versión
@@ -755,7 +758,7 @@ al abrir cada repositorio (`KntJobTraits.RunOnOpen`), vacía la papelera y aplic
 síncrona al abrir un repositorio (T4). **T.2b, lo que se ve**: la búsqueda que no indexa (`IndexRefreshJob`, ver «Indexado» más arriba),
 el panel «Background jobs» con la pestaña *Now* (lo que corre y espera; «Cancel», quien lo pidió o un Admin, `JobPanelRules.CanCancel`) y el
 indicador «2 jobs running» (`JobPanelRules.Running`: un trabajo cuenta tras 2 s en marcha, T15), en las dos apps (`BackgroundJobsCtrl` en
-`ClientWin`; `api/jobs` (`GET` y `cancel`), `/jobshub` y `BackgroundJobsDialog` en la Web). *Scheduled*, los ajustes y «Run now», en la T.3b; *Log*, en la T.3c (T16).
+`ClientWin`; `api/jobs` (`GET` y `cancel`), `/jobshub` y `BackgroundJobsDialog` en la Web). *Scheduled*, los ajustes y «Run now», en la T.3b; *Log*, en la T.3c (T16, T49).
 Los trabajos de KNote Atlas de las dos apps **pasan su progreso al motor** (`Model/Core/AtlasJobProgress`: hecho y total de la columna
 «Progress» y el texto de su ventana en una línea, con `KntJobContext.Report`); la puesta al día del índice que KNote lanza sola tras un resumen,
 una traducción o los recursos es **de KNote** (`KntJobEngine.EnqueueAutomatic`: «KNote» en el panel, solo un Admin la cancela) y su estado dice
@@ -796,7 +799,25 @@ instalación no hace el trabajo automático de la mesa `Ai` (sus periódicos y e
 persona y lo que KNote lanza tras su trabajo (T22); la mesa ligera (la purga del historial, las alarmas) no cambia.
 `Jobs:Lanes` espera a la 3a (T37). Textos en `JobTexts` (región «The tab Scheduled»). Tests en `Tests/JobScheduledRulesTests`, `LeaseRulesTests`,
 `ServiceTests/JobEngineTests` (región T.3b), `InProcessIntegrationTests/JobsInProcessTests` y `LocalSettingsInProcessTests`, y
-`ClientWin.Tests/JobSettingsCtrlTests` y `OptionsModelTests`. *Log* y el manual, en la T.3c.
+`ClientWin.Tests/JobSettingsCtrlTests` y `OptionsModelTests`.
+**T.3c, el registro** (T41-T50): **las ejecuciones de los trabajos de un repositorio son filas del historial** (`KLogs`, `EntityName` =
+`HistoryEntities.Job`, `EntityId` = `JobLogRules.JobId(tipo)`, `EnumHistoryAction.Ran`/`Failed`; sin tabla nueva). El motor las anota al terminar
+cada ejecución, con el servicio con que corrió y **antes de cambiar su estado** (`KntJobEngine.RunAsync` → `KntHistory.NoteJobRunAsync`; nunca
+hace fallar el trabajo: un error va al log). Reglas puras en `Model/Core/JobLogRules`: se anota lo que hizo algo o falló, nunca «nada que hacer»
+(`IsNoted`); las de un día, una instalación y un usuario (el que lo pidió; sin él, KNote) van en una fila (`CanGroup`, `Add`: ejecuciones,
+elementos, fallos, canceladas, los últimos errores y las notas que tocó, la más nueva primero, `JobRunDetailsDto` en `ChangeDetails`); un fallo
+abre la suya y lo que viene detrás, otra; la línea legible es `Line`. Las notas las da cada trabajo (`KntJobOutcome.Notes`; los de KNote Atlas, con
+`Service/Jobs/KntAtlasOutcomes`, el mismo en las dos apps) y se guardan con su número y tema, solo las que existen y no son del sistema
+(`IKntNoteRepository.GetNoteTitlesAsync`, Dapper y EF). Retención: `HistoryRetentionDto.JobLogDays` (90 por defecto, de 0 a 3.650; 0 no anota
+nada); la purga diaria (`HistoryPurgeJob`, `KntHistory.PurgeJobRowsAsync`, `IKntHistoryRepository.DeleteRowsBeforeAsync`, con paridad en
+`HistoryParityTests`) borra las más antiguas (con 0, todas) y anota su propia ejecución. **Se ven en «Repository changes»** para cualquier usuario
+(«Background jobs» en «What», sin estado ni versión; `HistoryRules.ChangeKinds`/`WhatText`), con «Open note» / «Open note ...» (T48:
+`JobLogRules.NotesToOpen`, las que siguen existiendo), y en la pestaña *Log* del panel (T49, las dos apps: la misma consulta, los últimos 7 días,
+`JobTexts` región «The tab Log»). **Los avisos *Application info* entregados** (T51) también son filas `Job` («Alarm notices»,
+ver «Alarmas que vencen»): no son un trabajo del motor, los anota el comando que los consume. Tests en `Tests/JobLogRulesTests`, `HistoryRulesTests`, `RepositoryParityTests/HistoryParityTests`,
+`ServiceTests/JobLogServiceTests`, `InProcessIntegrationTests/JobsInProcessTests` y `ClientWin.Tests/BackgroundJobsCtrlTests` y
+`RepositoryChangesCtrlTests`. Un test que mira la base de datos tras una ejecución espera a que **termine** (estado `Scheduled` o la
+`CompletionAsync`), no a que empiece: la anotación retrasa el final. El manual y la medida, en la T.3c2.
 
 - **Piezas** (`Service/Jobs/KntJob.cs`): `IKntJob` (`Kind`, `Traits`, `DefaultSettings`, `RunAsync`), `KntJobTraits` (ámbito repositorio o
   instalación, mesa, urgencia, si necesita testigo, si es periódico, en qué hosts, si corre al abrir un repositorio), `KntJobContext` (el

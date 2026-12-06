@@ -41,6 +41,8 @@ public static class KntExtensions
             service.DocumentReader = provider.GetService<IKntDocumentReader>();
             // The search asks the engine for the update of the semantic index (J6, T14).
             service.IndexRefresher = provider.GetService<IKntIndexRefresher>();
+            // The installation it runs in (T51).
+            service.JobHost = provider.GetService<KNote.Service.Jobs.IKntJobHost>();
             return service;
         });
 

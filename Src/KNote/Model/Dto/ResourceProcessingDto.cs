@@ -162,6 +162,15 @@ public class ResourceProcessingProgressDto
     public List<string> Errors { get; set; } = new();
     // Why the run failed (Phase Failed).
     public string Message { get; set; }
+    // The notes whose resources it described, read, transcribed or summarized (the row of the job in the history, T46), MaxNotes at most.
+    public List<Guid> NoteIds { get; set; } = new();
+    public const int MaxNotes = 100;
+
+    public void AddNote(Guid noteId)
+    {
+        if (noteId != Guid.Empty && NoteIds.Count < MaxNotes && !NoteIds.Contains(noteId))
+            NoteIds.Add(noteId);
+    }
 
     public bool IsFinished => Phase is EnumResourceProcessingPhase.Completed or EnumResourceProcessingPhase.Canceled or EnumResourceProcessingPhase.Failed;
 
@@ -169,6 +178,7 @@ public class ResourceProcessingProgressDto
     {
         var copy = (ResourceProcessingProgressDto)MemberwiseClone();
         copy.Errors = new List<string>(Errors);
+        copy.NoteIds = new List<Guid>(NoteIds ?? new());
         return copy;
     }
 }

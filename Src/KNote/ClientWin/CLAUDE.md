@@ -276,7 +276,9 @@ ellas y manteniendo su API pública sin cambios para el resto del código:
 ## Alarmas (`MessagesManagementCtrl`)
 
 `MessagesManagementCtrl` comprueba las alarmas de cada repositorio con su temporizador (`General.AlarmSeconds`) y
-`Notes.GetAlarmNotesIdAsync` por tipo de notificación (PostIt, Email, AppInfo, KntScript). Desde la T.2a del motor de trabajos (T11), el
+`Notes.GetAlarmNotesIdAsync` por tipo de notificación (PostIt, Email, KntScript); las *Application info*, desde la T51, con
+`Notes.ConsumeDueAlarmsAsync`, como la Web (`DueNoteIdsAsync`): cada una la recibe un solo consumidor y el `Service` anota las entregadas en el
+registro de los trabajos («Alarm notices», con la instalación de `Store.Jobs.Host`, que `Store.AddServiceRef` pone en cada servicio como `JobHost`). Desde la T.2a del motor de trabajos (T11), el
 temporizador encola un trabajo `DesktopAlarms` (mesa ligera, de la instalación, `Store.Jobs.RunAsync`) que hace las consultas fuera del hilo
 de la UI; al terminar, de vuelta en él, se lanzan los eventos que abren las ventanas. El autoguardado espera mientras tanto, como antes. Comprobarlas las reprograma o
 desactiva, así que cada alarma la avisa un solo consumidor, también con la Web (`api/alarms/check`) o el servicio de
@@ -761,7 +763,9 @@ estado, del progreso y de las preguntas son los de `Model/Core/SemanticIndexText
   mostrar si está abierta) y `Views/BackgroundJobsForm` (en código): la pestaña *Now* (T16), leída otra vez del motor en cada `JobChanged`, con
   «Cancel» (quien lo pidió, `Store.AppUserName`; un Admin del repositorio del trabajo o, uno de la instalación, de la app). El indicador
   (`KNoteManagementCtrl.RefreshJobsIndicator`) cuenta con `JobPanelRules.Running` en cada `JobChanged` y vuelve a mirar con un temporizador cuando
-  el primero que aún no cuenta llega a los 2 s (T15: el tic de las alarmas no lo hace parpadear). Tests en `BackgroundJobsCtrlTests`.
+  el primero que aún no cuenta llega a los 2 s (T15: el tic de las alarmas no lo hace parpadear). Las columnas de *Now* y *Scheduled* se ajustan a sus textos
+  (`ListViewColumnResizer.FitToContent`: cabecera y celdas medidas con la fuente de la lista, cada una como mucho el 30 %, la principal el resto; no
+  encogen mientras la ventana está abierta, para que no salten con cada cambio de un trabajo). Tests en `BackgroundJobsCtrlTests`.
   **T.3b**: la pestaña *Scheduled* del panel (`BackgroundJobsCtrl.LoadScheduledAsync`, fuera del hilo de la UI, la última respuesta gana; se lee al
   elegir la pestaña y otra vez cuando un trabajo programado empieza o termina): una línea por trabajo periódico de cada repositorio vinculado
   (`JobScheduledRules.Rows`, con `Jobs.GetSettingsAsync`/`GetStatesAsync` de su servicio; uno que falla se dice en `ScheduledError`), las de otra
@@ -773,6 +777,12 @@ estado, del progreso y de las preguntas son los de `Model/Core/SemanticIndexText
   computer» (*Options*, `GeneralConfig.BackgroundWork`, `OptionsModel.BackgroundWork`; **apagada por defecto**, T36) es
   `DesktopJobHost.AutomaticWork`: encendida, la app hace también el trabajo automático de la mesa `Ai` (sus periódicos y empujones); la purga del
   historial y las alarmas, mesa ligera, corren siempre. Tests en `JobSettingsCtrlTests` y `OptionsModelTests`.
+  **T.3c, la pestaña *Log*** (T49): las filas `Job` del historial de un repositorio vinculado (el combo, el activo primero, `LogRepositories`) en
+  los últimos 7 días, con la consulta de «Repository changes» (`EntityName = HistoryEntities.Job`), 100 cada vez con «Show more»
+  (`BackgroundJobsCtrl.LoadLogAsync`/`LoadMoreLogAsync`, fuera del hilo de la UI, la última respuesta gana; el error, en `LogError`): cuándo,
+  el trabajo («(failed)» si falló), quién lo pidió («KNote» sin usuario) y la línea (`JobTexts.Log*`). Se lee al elegir la pestaña la primera vez,
+  con «Refresh» y cuando un trabajo de su repositorio deja de correr (el motor anota la ejecución antes de cambiar su estado). «Open note» /
+  «Open note ...» con `Controllers/JobNotesOpener` (ver abajo). Tests en `BackgroundJobsCtrlTests`.
 - **Indexado** (`Core/SemanticIndexJob`, `Store.SemanticIndex`): un trabajo a la vez en la app, del `Store` y no del
   editor (el editor se puede cerrar), como un trabajo de la mesa `Ai` del motor de la app (T.2a; antes, su propio `Task.Run`) con el
   `ServiceRef` del repositorio (el usuario y el rol de la app; la autorización de comandos está activa). `ResourceProcessingJob` y
@@ -853,13 +863,17 @@ estado, del progreso y de las preguntas son los de `Model/Core/SemanticIndexText
   (`RepositoryChangesCtrl.CanRecover`). **El estado de cada línea** (H31, también en la pestaña «History» del editor): la columna «State»
   (`StateText`), el color de la fila (`Utils/HistoryRowColors`, con su versión oscura) y la leyenda debajo (`Views/HistoryStatesLegend`, solo
   los estados que aparecen); los estados los da el `Service`. La estructura solo sale para ProjectManager o superior: la deja fuera el
-  `Service`. Tests en `RepositoryChangesCtrlTests`.
+  `Service`. **Las ejecuciones de los trabajos** (T48, «Background jobs», para cualquier usuario), sin estado ni
+  versión: «Open note» abre la nota que tocó y, con varias, el botón dice «Open note ...» (`OpenText`) y `Controllers/JobNotesOpener` pregunta
+  cuál con `Views/JobNotesForm` (`IViewJobNotesChooser.ChooseJobNote`, que implementan las vistas de «Repository changes» y «Background jobs»):
+  las que siguen existiendo, `JobLogRules.NotesToOpen`. Sus botones se crean con el texto más largo, porque `FitTexts` mide el inicial. Tests en `RepositoryChangesCtrlTests`.
 - **Botones al pie de las ventanas hechas en código** (`Views/FooterButtons`): 75 × 29 como los del Designer, escalados con el formulario,
   y más anchos (`FitTexts` en `OnLoad`) solo si su texto no cabe. **No `AutoSize`**: se medía a la escala de Windows y el formulario lo volvía a
   escalar (al 200 %, 96 de alto en lugar de 62).
 - **Retención del historial** (H25): la pestaña «History» de *Edit repository properties* (`RepositoryEditorForm.CreateHistoryTab`, en
   código; solo en modo `Management`, que pide Admin). `RepositoryEditorCtrl` la lee con las demás pestañas de administración y la guarda con
-  «Accept», tras sus validaciones y, si se acorta algo, el aviso de `HistoryRules.RetentionReductions` (Sí/No).
+  «Accept», tras sus validaciones y, si se acorta algo, el aviso de `HistoryRules.RetentionReductions` (Sí/No). También «Days of the
+  background jobs log» (`JobLogDays`, T50: 0 no anota los trabajos).
 - **Notas parecidas**: tercera lista «Similar notes» en la pestaña «Trace notes» de `NoteEditorForm`, debajo de las
   relaciones (creada en código, envuelve el `SplitContainer` del Designer), plegada si no hay índice utilizable o la nota
   es nueva; se calcula al abrir la pestaña y al cambiar de nota o de relaciones con ella abierta.

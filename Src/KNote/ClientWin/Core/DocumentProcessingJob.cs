@@ -4,6 +4,7 @@ using KNote.Model.Core;
 using KNote.Model.Dto;
 using KNote.Model.Jobs;
 using KNote.Service.Core;
+using KNote.Service.Jobs;
 
 namespace KNote.ClientWin.Core;
 
@@ -168,7 +169,7 @@ public class DocumentProcessingJob
             _runs.Remove(run);
     }
 
-    private async Task RunAsync(DocumentProcessRun run, AiProviderRef provider, bool hasSemanticIndex)
+    private async Task<KntJobOutcome> RunAsync(DocumentProcessRun run, AiProviderRef provider, bool hasSemanticIndex)
     {
         var request = run.Request;
         // Its turn in the Ai lane: no longer queued.
@@ -209,6 +210,7 @@ public class DocumentProcessingJob
         if (final.NoteId != null && hasSemanticIndex)
             Post(() => _semanticIndex.Start(run.Service, run.RepositoryName, rebuild: false, cause: AtlasJobProgress.AfterNote(final.NoteNumber)));
         Publish(run, force: true);
+        return KntAtlasOutcomes.Of(final);
     }
 
     private void Report(DocumentProcessRun run, DocumentProcessProgressDto progress)

@@ -1492,6 +1492,31 @@ public class KntNoteRepository: KntRepositoryEFBase, IKntNoteRepository
         }
     }
 
+    public async Task<Result<List<NoteTitleDto>>> GetNoteTitlesAsync(IReadOnlyCollection<Guid> noteIds)
+    {
+        try
+        {
+            var titles = new List<NoteTitleDto>();
+            if (noteIds == null || noteIds.Count == 0)
+                return new Result<List<NoteTitleDto>> { Entity = titles };
+
+            var ctx = GetOpenConnection();
+            foreach (var chunk in noteIds.Distinct().Chunk(500))
+            {
+                var ids = chunk.ToList();
+                titles.AddRange(await ctx.Notes.AsNoTracking().Where(n => ids.Contains(n.NoteId))
+                    .Select(n => new NoteTitleDto { NoteId = n.NoteId, NoteNumber = n.NoteNumber, Topic = n.Topic, NoteTypeId = n.NoteTypeId })
+                    .ToListAsync());
+            }
+            await CloseIsTempConnection(ctx);
+            return new Result<List<NoteTitleDto>> { Entity = titles };
+        }
+        catch (Exception ex)
+        {
+            throw new KntRepositoryException($"KNote repository error. ({MethodBase.GetCurrentMethod().DeclaringType})", ex);
+        }
+    }
+
     public async Task<Result<List<Guid>>> GetVisibleNotesIdAsync(Guid userId)
     {
         try

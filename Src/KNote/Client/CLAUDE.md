@@ -608,12 +608,19 @@ Patrones ya establecidos que hay que seguir:
   intervalo que da el `Server` y la última que funcionó, evento `Checked`; «Off» si no está arrancado, un Guest), que no es un trabajo del
   `Server`. En *This computer* › `LocalServerSettings` de KNote Local, el interruptor «Background work on this computer»
   (`PUT api/local/server/background-work`, T36).
+  **T.3c, la pestaña *Log*** (T49): las filas `Job` del historial del repositorio de la sesión en los últimos 7 días
+  (`IStore.History.GetRepositoryChangesAsync` con `EntityName = HistoryEntities.Job`, la consulta de «Repository changes»), 100 cada vez con
+  «Show more»: cuándo, el trabajo (con un icono si falló), quién lo pidió («KNote» sin usuario) y la línea (`JobTexts.Log*`). Se lee la primera vez
+  que se abre la pestaña (`OnTabChanged`), con «Refresh» y cuando el hub trae que un trabajo del repositorio dejó de correr (el motor anota antes de
+  cambiar el estado), con la misma regla de una lectura a la vez de *Scheduled*. «Open note» / «Open note ...» abre las notas que tocó y siguen
+  existiendo (`Shared/JobNotesDialog`).
 - **Avisos de alarmas** (`AppStoreService/AlarmNotices`, `Shared/KntAlarmNoticesButton` y `KntAlarmNoticesPanel`,
   `js/kntAlarms.js`): las alarmas *Application info* del usuario que vencen, como el panel de alarmas de `ClientWin`.
   `MainLayout` lo arranca para un usuario Staff+ con sesión y lo para al cerrarla (`StartForUserAsync`, como el chat
   room); `KntWindowLayout` no (solo consulta la ventana principal). Arrancado, consulta `IStore.Alarms.CheckAsync`
   (`POST api/alarms/check`, ver `Server/CLAUDE.md`) cada `CheckSeconds` que dice el servidor: cada alarma vencida la
-  recibe una sola consulta, aunque haya varias pestañas o `ClientWin` abierto. Los avisos se quedan hasta que el usuario
+  recibe una sola consulta, aunque haya varias pestañas o `ClientWin` abierto. Lo entregado queda en el registro de los trabajos
+  («Alarm notices», T51: pestaña *Log* y «Repository changes»). Los avisos se quedan hasta que el usuario
   los quita y **se guardan en el navegador** (`localStorage`, clave `KNoteAlarmNotices:{RepositoryId}:{usuario}`: solo
   el `KMessageId` y cuándo se avisó, como `ClientWin` los guarda en la carpeta del usuario); los demás datos se piden al
   arrancar (`GetNoticesAsync`, `POST api/alarms/notices`, que omite los que ya no son avisos del usuario y los olvida).
@@ -660,7 +667,10 @@ Patrones ya establecidos que hay que seguir:
   copia (`HistoryRules.CanSeeVersion`, con el texto de ayuda «Its copy is no longer kept»; `NoteVersionDialog` enseña el motivo del `Server` y,
   si es definitivo, sin «Retry») y «Recover deleted
   notes ...», que abre `DeletedNotesDialog` con `SelectedNoteId` (la nota de la línea de borrado elegida, seleccionada si está en la lista);
-  sin «Recover» propio (solo Staff+: `RepositoryChangesPageDto.CanRecover`). También se cierra con `true` si recuperó alguna. **El estado de cada
+  sin «Recover» propio (solo Staff+: `RepositoryChangesPageDto.CanRecover`). También se cierra con `true` si recuperó alguna. **Las
+  ejecuciones de los trabajos** (T48, «What» = «Background jobs», para cualquier usuario): sin estado ni versión; en su fila, «Open note» abre la
+  nota que tocó o, con varias, «Open note ...» (`Shared/JobNotesDialog.OpenAsync`, `Small`: número y tema de las que siguen existiendo,
+  `JobLogRules.NotesToOpen`; el diálogo se queda abierto y cada nota se abre en su ventana en el mismo clic). **El estado de cada
   línea** (H31, también en `NoteHistory`): la columna «State» (`Shared/KntHistoryState`: icono, texto de `HistoryRowStates.Text` y la leyenda
   como tooltip), el tono de la fila (`KntHistoryStates.PaintCell` en `CellRender`: una sombra interior translúcida con las variables
   `--knt-history-amber`/`-orange`/`-grey` de `knt-theme.css`, para que la fila seleccionada se siga viendo) y la leyenda debajo
@@ -671,7 +681,8 @@ Patrones ya establecidos que hay que seguir:
   (`KntDialogFrame Fill`): los filtros y los botones quedan a la vista y **solo la lista tiene scroll** (`knt-changes-layout`, el grid con
   `height: 100%` en un hueco `flex: 1`), como en las páginas de notas.
 - **Retención del historial** (H25): la pestaña «History» del panel Admin (`Notes/HistoryRetentionSettings`, `KntSections.HistoryRetention`),
-  con los límites de `HistoryRetentionDto` antes de guardar y, si se acorta algo, el aviso de `HistoryRules.RetentionReductions`.
+  con los límites de `HistoryRetentionDto` antes de guardar y, si se acorta algo, el aviso de `HistoryRules.RetentionReductions`; también
+  «Days of the background jobs log» (`JobLogDays`, T50: 0 no anota los trabajos).
 - **Notificaciones**: para errores de la API ya salen solas (ver arriba); para validaciones de la propia
   página, `notificationService.Notify(new NotificationMessage { Severity = ..., ... })`.
 - **Calendario de alarmas** (`Notes/NotesAlarmsCalendar` + `AlarmDetailPane`, menú "Alarms calendar", Guest+, solo

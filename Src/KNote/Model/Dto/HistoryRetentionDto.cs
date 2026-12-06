@@ -10,7 +10,9 @@ namespace KNote.Model.Dto;
 /// How long the versions of the notes are kept (H7, H8): the system value SYSTEM/HISTORY_RETENTION (KntConst.HistoryRetentionKey),
 /// as JSON. All of them for KeepAllMonths; then one a day until DailyUntilMonths; then one a month. A note bigger than
 /// MaxContentSizeMB is noted without its copy, and a note keeps MaxCopiesPerNote copies at most (the oldest go first). A deleted
-/// note keeps its last version DeletedNotesDays, then all its copies go. Applying it empties copies: it never deletes rows.
+/// note keeps its last version DeletedNotesDays, then all its copies go. The rows of the background jobs (KLogs, Job, T50) are kept
+/// JobLogDays (0: the jobs are not noted); the daily purge deletes the older ones. For
+/// the notes it only empties copies: it never deletes their rows.
 /// The Admin edits it (H.4): its limits are its validations.
 /// </summary>
 public class HistoryRetentionDto : SmartModelDtoBase
@@ -19,6 +21,7 @@ public class HistoryRetentionDto : SmartModelDtoBase
     public const int MaxContentSizeLimitMB = 100;
     public const int MaxCopiesLimit = 10000;
     public const int MaxDeletedNotesDays = 3650;
+    public const int MaxJobLogDays = 3650;
 
     private static readonly JsonSerializerOptions JsonOptions = new(JsonSerializerDefaults.Web);
 
@@ -99,6 +102,21 @@ public class HistoryRetentionDto : SmartModelDtoBase
         }
     }
 
+    private int _jobLogDays = 90;
+    [Range(0, MaxJobLogDays)]
+    public int JobLogDays
+    {
+        get { return _jobLogDays; }
+        set
+        {
+            if (_jobLogDays != value)
+            {
+                _jobLogDays = value;
+                OnPropertyChanged("JobLogDays");
+            }
+        }
+    }
+
     [JsonIgnore]
     public long MaxContentSizeBytes => (long)MaxContentSizeMB * 1024 * 1024;
 
@@ -114,7 +132,8 @@ public class HistoryRetentionDto : SmartModelDtoBase
         DailyUntilMonths = Math.Max(Math.Max(0, KeepAllMonths), DailyUntilMonths),
         MaxContentSizeMB = Math.Max(0, MaxContentSizeMB),
         MaxCopiesPerNote = Math.Max(1, MaxCopiesPerNote),
-        DeletedNotesDays = Math.Max(0, DeletedNotesDays)
+        DeletedNotesDays = Math.Max(0, DeletedNotesDays),
+        JobLogDays = Math.Clamp(JobLogDays, 0, MaxJobLogDays)
     };
 
     public string ToJson() => JsonSerializer.Serialize(this, JsonOptions);
@@ -140,7 +159,7 @@ public class HistoryRetentionDto : SmartModelDtoBase
     {
         var results = new List<ValidationResult>();
 
-        foreach (var member in new[] { nameof(KeepAllMonths), nameof(DailyUntilMonths), nameof(MaxContentSizeMB), nameof(MaxCopiesPerNote), nameof(DeletedNotesDays) })
+        foreach (var member in new[] { nameof(KeepAllMonths), nameof(DailyUntilMonths), nameof(MaxContentSizeMB), nameof(MaxCopiesPerNote), nameof(DeletedNotesDays), nameof(JobLogDays) })
             Validator.TryValidateProperty(GetType().GetProperty(member).GetValue(this),
                 new ValidationContext(this, null, null) { MemberName = member }, results);
 

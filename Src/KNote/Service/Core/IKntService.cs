@@ -73,6 +73,13 @@ public interface IKntService : IDisposable
     /// </summary>
     IKntIndexRefresher IndexRefresher { get; set; }
 
+    /// <summary>
+    /// The installation this service runs in (its jobs host: its id, its computer and whether it is a Server or a desktop app), given by
+    /// the host as EmbeddingGenerators. The rows of the history that are not of a job of the engine say where they were made with it: the
+    /// Application info notices a user receives (T51). Null: they are not noted.
+    /// </summary>
+    KNote.Service.Jobs.IKntJobHost JobHost { get; set; }
+
     IKntUserService Users { get; }
     IKntKAttributeService KAttributes { get; }
     IKntSystemValuesService SystemValues { get; }

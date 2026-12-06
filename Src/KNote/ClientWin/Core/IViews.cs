@@ -170,12 +170,18 @@ public interface IViewDeletedNotes : IViewBase
 {
 }
 
-public interface IViewRepositoryChanges : IViewBase
+public interface IViewRepositoryChanges : IViewBase, IViewJobNotesChooser
 {
 }
 
+// «Open note ...» of a row of a background job with several notes (JobNotesOpener, T48): the note chosen, or null.
+public interface IViewJobNotesChooser
+{
+    KNote.Model.Jobs.JobNoteDto ChooseJobNote(List<KNote.Model.Jobs.JobNoteDto> notes, string title);
+}
+
 // The panel «Background jobs» (BackgroundJobsCtrl, T.2b): not modal, shown again when it is already open.
-public interface IViewBackgroundJobs : IViewBase
+public interface IViewBackgroundJobs : IViewBase, IViewJobNotesChooser
 {
     void ActivateView();
 }

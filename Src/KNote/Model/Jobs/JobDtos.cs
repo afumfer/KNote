@@ -238,6 +238,45 @@ public class JobScheduledDto
     public string Progress { get; set; }
 }
 
+/// <summary>A note a background job touched, as it was then (the row of the job in the history, T45; «Open note ...», T48).</summary>
+public class JobNoteDto
+{
+    public Guid NoteId { get; set; }
+    public int NoteNumber { get; set; }
+    public string Topic { get; set; }
+}
+
+/// <summary>
+/// The details of the row of a background job in the history (KLogs.ChangeDetails, J9, T45): the runs of a day of a job in a repository,
+/// by one installation and one user (JobLogRules): where it ran, how many runs, items and failures, its last message, its last errors and
+/// the notes it touched (with their number and topic as they were then).
+/// </summary>
+public class JobRunDetailsDto
+{
+    public const int MaxErrors = 10;
+    public const int MaxNotes = 100;
+    public const int MaxErrorLength = 500;
+
+    public string Kind { get; set; }
+    public string InstallationId { get; set; }
+    public string Computer { get; set; }
+    public EnumJobHosts Host { get; set; }
+    public int Runs { get; set; }
+    public int Items { get; set; }
+    public int Failures { get; set; }
+    public int Canceled { get; set; }
+    // The message of its last run that did not fail (what it did).
+    public string LastMessage { get; set; }
+    // The last errors, the newest last.
+    public List<string> Errors { get; set; } = new();
+    // The notes it touched, the newest first, MaxNotes at most.
+    public List<JobNoteDto> Notes { get; set; } = new();
+
+    public string ToJson() => JsonSerializer.Serialize(this, JobsJson.Options);
+
+    public static JobRunDetailsDto FromJson(string json) => JobsJson.Read<JobRunDetailsDto>(json);
+}
+
 /// <summary>The JSON of the table of the jobs: the names of the enums, not their numbers.</summary>
 public static class JobsJson
 {

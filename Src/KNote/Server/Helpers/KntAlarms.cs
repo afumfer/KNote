@@ -1,4 +1,5 @@
 using System;
+using System.Collections.Generic;
 using System.Threading;
 using System.Threading.Tasks;
 using KNote.Model;
@@ -97,10 +98,10 @@ public class EmailAlarmsJob : IKntJob, IKntJobCondition
             return KntJobOutcome.NothingToDo(JobTexts.TurnedOff);
         if (CannotRun(context.RepositoryId) is string reason)
             return KntJobOutcome.NothingToDo(reason);
-        var (sent, failed) = await SendDueAlarmsAsync(context.Service, SmtpSettings.FromConfig(_email.Value));
+        var (sent, failed, notes) = await SendDueAlarmsAsync(context.Service, SmtpSettings.FromConfig(_email.Value));
         return sent == 0 && failed == 0 ? KntJobOutcome.NothingToDo()
             : new KntJobOutcome(failed > 0 && sent == 0 ? EnumJobRunResult.Failed : EnumJobRunResult.Done,
-                $"{sent} sent{(failed > 0 ? $", {failed} not sent" : "")}", sent, failed);
+                $"{sent} sent{(failed > 0 ? $", {failed} not sent" : "")}", sent, failed, Notes: notes);
     }
 
     /// <summary>One round of every repository (for the tests): the due Email alarms. The number of emails sent.</summary>
@@ -134,20 +135,26 @@ public class EmailAlarmsJob : IKntJob, IKntJobCondition
         return sent;
     }
 
-    // The due Email alarms of the repository of the service: how many were sent and how many could not be.
-    private async Task<(int Sent, int Failed)> SendDueAlarmsAsync(IKntService service, SmtpSettings settings)
+    // The due Email alarms of the repository of the service: how many were sent and how many could not be, and the notes of the sent
+    // ones (the row of the job in the history, T46).
+    private async Task<(int Sent, int Failed, List<Guid> Notes)> SendDueAlarmsAsync(IKntService service, SmtpSettings settings)
     {
         var due = await service.Notes.ConsumeAllUsersDueAlarmsAsync(EnumNotificationType.Email);
         if (!due.IsValid)
             throw new InvalidOperationException($"The Email alarms could not be read: {due.ErrorMessage}");
 
         var (sent, failed) = (0, 0);
+        var notes = new List<Guid>();
         foreach (var message in due.Entity)
         {
             try
             {
                 if (await SendAsync(service, message, settings))
+                {
                     sent++;
+                    if (message.NoteId is Guid noteId)
+                        notes.Add(noteId);
+                }
                 else
                     failed++;
             }
@@ -157,7 +164,7 @@ public class EmailAlarmsJob : IKntJob, IKntJobCondition
                 _logger.LogError(ex, "The Email alarm {message} could not be sent.", message.KMessageId);
             }
         }
-        return (sent, failed);
+        return (sent, failed, notes);
     }
 
     private async Task<bool> SendAsync(IKntService service, KMessageDto message, SmtpSettings settings)

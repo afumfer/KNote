@@ -91,6 +91,8 @@ public interface IKntNoteRepository : IDisposable
     Task<Result<List<Guid>>> GetVisibleNotesIdAsync(Guid userId);
     /// <summary>Which of these notes exist (the history: «Repository changes», H28).</summary>
     Task<Result<List<Guid>>> GetExistingNoteIdsAsync(IReadOnlyCollection<Guid> noteIds);
+    /// <summary>The number, topic and type of these notes, those that exist (the notes a background job touched, T45).</summary>
+    Task<Result<List<NoteTitleDto>>> GetNoteTitlesAsync(IReadOnlyCollection<Guid> noteIds);
     Task<Result<List<Guid>>> GetAlarmNotesIdAsync(Guid userId, EnumNotificationType? notificationType = null);
     // The due alarms of a type (activated, AlarmDateTime <= now, of a note) of a user or, with userId null, of every
     // user, consumed: each one rescheduled or deactivated (ApplyAlarmControl) with a conditional update (still activated

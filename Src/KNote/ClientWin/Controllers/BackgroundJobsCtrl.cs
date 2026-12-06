@@ -1,6 +1,8 @@
 using KNote.ClientWin.Core;
 using KNote.Model;
+using KNote.Model.Dto;
 using KNote.Model.Jobs;
+using KNote.Service.Core;
 using Microsoft.Extensions.Logging;
 
 namespace KNote.ClientWin.Controllers;
@@ -10,7 +12,9 @@ namespace KNote.ClientWin.Controllers;
 /// indicator of the status bar: what runs and what is queued in the app's engine (Store.Jobs), read again at each change of a job
 /// (JobChanged). «Cancel»: the jobs the user of the app asked for; an Admin of the repository of the job, any (of the installation, an
 /// Admin of the app). T.3b, the tab Scheduled (LoadScheduledAsync, off the UI thread): «Run now» (ProjectManager in the repository of the
-/// job) and «Settings ...» (JobSettingsCtrl, Admin). One window, not modal: KNoteManagementCtrl keeps it and shows it again. Any user.
+/// job) and «Settings ...» (JobSettingsCtrl, Admin). T.3c, the tab Log (T49): the rows of the background jobs of a linked repository (the
+/// active one first) in the last days, read again when one of its jobs stops running, with «Open note ...» (T48). One window, not modal:
+/// KNoteManagementCtrl keeps it and shows it again. Any user.
 /// </summary>
 [KntAuthorize(EnumRoles.Guest, AuthorizationScope.Application)]
 public class BackgroundJobsCtrl : CtrlViewBase<IViewBackgroundJobs>
@@ -46,6 +50,42 @@ public class BackgroundJobsCtrl : CtrlViewBase<IViewBackgroundJobs>
     {
         public bool CanRunNow => Row?.RunsHere == true;
     }
+
+    /// <summary>A linked repository of the tab Log: its id and its name.</summary>
+    public sealed record LogRepository(Guid RepositoryId, string Name)
+    {
+        public override string ToString() => Name;
+    }
+
+    /// <summary>The tab Log (T49): the linked repositories, the active one first.</summary>
+    public List<LogRepository> LogRepositories
+    {
+        get
+        {
+            var active = Store.GetActiveOrDefaultServiceRef()?.RepositoryRef?.RepositoryId;
+            return Store.GetAllServiceRef()
+                .Where(s => s.RepositoryRef?.RepositoryId is Guid id && id != Guid.Empty)
+                .Select(s => new LogRepository(s.RepositoryRef.RepositoryId, s.Name))
+                .OrderBy(r => r.RepositoryId == active ? 0 : 1)
+                .ToList();
+        }
+    }
+
+    /// <summary>The repository of the tab Log (null: the first of LogRepositories).</summary>
+    public Guid? LogRepositoryId { get; set; }
+
+    /// <summary>The rows read of the tab Log, the newest first; null until it is read.</summary>
+    public List<KLogDto> Log { get; private set; }
+
+    public int LogTotal { get; private set; }
+
+    public bool LogHasMore => Log != null && Log.Count < LogTotal;
+
+    /// <summary>Why the tab Log could not be read, or null.</summary>
+    public string LogError { get; private set; }
+
+    /// <summary>The header of the tab Log: how many rows, or that there are none.</summary>
+    public string LogSummary => Log == null ? "" : LogTotal == 0 ? JobTexts.NothingLogged : JobTexts.LogSummary(LogTotal);
 
     #endregion
 
@@ -195,11 +235,106 @@ public class BackgroundJobsCtrl : CtrlViewBase<IViewBackgroundJobs>
             await LoadScheduledAsync();
     }
 
+    /// <summary>
+    /// Reads the tab Log again (T49): the first 100 rows of the background jobs of its repository in the last days, with the query of
+    /// «Repository changes» (EntityName Job), off the UI thread; the last answer wins. False if it could not (LogError says why).
+    /// </summary>
+    public Task<bool> LoadLogAsync() => ReadLogAsync(more: false);
+
+    /// <summary>«Show more»: the next 100 rows of the tab Log.</summary>
+    public Task<bool> LoadMoreLogAsync() => LogHasMore ? ReadLogAsync(more: true) : Task.FromResult(true);
+
+    public bool CanOpenLog(KLogDto row) => JobNotesOpener.CanOpen(row, _logNotes);
+
+    public string LogOpenText(KLogDto row) => JobNotesOpener.OpenText(row, _logNotes);
+
+    /// <summary>«Open note ...» of a row of the tab Log: its note or, with several, the one chosen (T48).</summary>
+    public async Task OpenLogNoteAsync(KLogDto row)
+    {
+        if (CanOpenLog(row))
+            await JobNotesOpener.OpenAsync(Store, LogService(), row, _logNotes, View);
+    }
+
     #endregion
 
     #region Private methods
 
     private int _scheduledVersion;
+    private int _logVersion;
+    private readonly HashSet<Guid> _logNotes = new();
+    // The last state seen of each job (the tab Log is read again when one stops running).
+    private readonly Dictionary<Guid, EnumJobState> _seenStates = new();
+
+    private IKntService LogService()
+    {
+        var repositories = LogRepositories;
+        var repository = repositories.FirstOrDefault(r => r.RepositoryId == LogRepositoryId) ?? repositories.FirstOrDefault();
+        return repository == null ? null : Store.GetServiceRefByRepositoryId(repository.RepositoryId)?.Service;
+    }
+
+    private async Task<bool> ReadLogAsync(bool more)
+    {
+        var version = ++_logVersion;
+        var service = LogService();
+        if (service == null)
+        {
+            Log = new();
+            LogTotal = 0;
+            _logNotes.Clear();
+            LogError = null;
+            return true;
+        }
+        var query = new RepositoryChangesQueryDto { EntityName = HistoryEntities.Job, Skip = more ? Log?.Count ?? 0 : 0 };
+        Result<RepositoryChangesPageDto> result;
+        try
+        {
+            result = await Task.Run(() => service.History.GetRepositoryChangesAsync(query));
+        }
+        catch (Exception ex)
+        {
+            result = new Result<RepositoryChangesPageDto>(null);
+            result.AddErrorMessage(ex.Message);
+        }
+        if (version != _logVersion)
+            return false;
+        if (!result.IsValid || result.Entity == null)
+        {
+            LogError = $"The log of the background jobs could not be read: {result.ErrorMessage}";
+            return false;
+        }
+        LogError = null;
+        var page = result.Entity;
+        if (!more || Log == null)
+        {
+            Log = page.Rows.ToList();
+            _logNotes.Clear();
+        }
+        else
+            Log = Log.Concat(page.Rows.Where(r => Log.All(k => k.KLogId != r.KLogId))).ToList();
+        _logNotes.UnionWith(page.ExistingNotes ?? new());
+        LogTotal = page.Total;
+        return true;
+    }
+
+    // A job of the repository of the tab Log that stops running (the engine notes its run before): the tab, if it was read, is read again.
+    private async void ReloadLogOnChange(JobSnapshotDto job, EnumJobState? previous)
+    {
+        var stopped = job.State is EnumJobState.Completed or EnumJobState.Failed or EnumJobState.Canceled
+            || (previous == EnumJobState.Running && job.State != EnumJobState.Running);
+        if (Log == null || !stopped || job.RepositoryId is not Guid id)
+            return;
+        if (LogService() is not IKntService service || service.RepositoryRef?.RepositoryId != id)
+            return;
+        try
+        {
+            if (await LoadLogAsync() && IsShown)
+                View.RefreshView();
+        }
+        catch (Exception ex)
+        {
+            Store.Logger?.LogWarning(ex, "Reading the log of the background jobs failed.");
+        }
+    }
 
     // A periodic job that starts or ends (not each progress): Scheduled is read again.
     private readonly Dictionary<Guid, EnumJobState> _lastStates = new();
@@ -233,9 +368,14 @@ public class BackgroundJobsCtrl : CtrlViewBase<IViewBackgroundJobs>
     {
         if (!IsShown)
             return;
+        var job = message.Job;
+        EnumJobState? previous = _seenStates.TryGetValue(job.JobId, out var state) ? state : null;
+        _seenStates[job.JobId] = job.State;
         Load();
         View.RefreshView();
-        ReloadScheduledOnChange(message.Job);
+        ReloadScheduledOnChange(job);
+        if (previous != job.State)
+            ReloadLogOnChange(job, previous);
     }
 
     #endregion

@@ -5,6 +5,7 @@ using System.Threading.Tasks;
 using KNote.Model;
 using KNote.Model.Core;
 using KNote.Model.Dto;
+using KNote.Model.Jobs;
 using KNote.Service.Core;
 using Microsoft.Extensions.Logging;
 
@@ -611,9 +612,9 @@ public class KntHistorySaveRetentionAsyncCommand : KntCommandServiceBase<History
 
 /// <summary>
 /// «Repository changes» (H28, H29): a page of the rows of the repository whose last change is in the period (whole days), the
-/// newest first, with the filters asked for. The changes of the notes, for any user; those of the structure, for ProjectManager
-/// and up (checked here with the user's role, also in the Server, which doesn't enforce the commands' roles). It says which notes
-/// of the page exist («Open note»); a deleted one is recovered from «Recover deleted notes» (H28).
+/// newest first, with the filters asked for. The changes of the notes and the rows of the background jobs (T47), for any user; those of
+/// the structure, for ProjectManager and up (checked here with the user's role, also in the Server, which doesn't enforce the commands' roles). It says which notes
+/// of the page exist («Open note») and which of the notes its jobs touched («Open note ...», T48); a deleted one is recovered from «Recover deleted notes» (H28).
 /// </summary>
 [KntAuthorize(EnumRoles.Guest)]
 public class KntHistoryGetRepositoryChangesAsyncCommand : KntCommandServiceBase<RepositoryChangesQueryDto, Result<RepositoryChangesPageDto>>
@@ -650,19 +651,22 @@ public class KntHistoryGetRepositoryChangesAsyncCommand : KntCommandServiceBase<
         page.Total = rows.Entity.Total;
 
         var noteIds = page.Rows.Where(r => r.EntityName == HistoryEntities.Note).Select(r => r.EntityId).Distinct().ToList();
-        page.ExistingNotes = (await Repository.Notes.GetExistingNoteIdsAsync(noteIds)).Entity ?? new();
+        // And the notes the background jobs touched («Open note ...», T48).
+        var jobNoteIds = page.Rows.Where(r => r.EntityName == HistoryEntities.Job)
+            .SelectMany(r => JobRunDetailsDto.FromJson(r.ChangeDetails)?.Notes ?? new()).Select(n => n.NoteId);
+        page.ExistingNotes = (await Repository.Notes.GetExistingNoteIdsAsync(noteIds.Concat(jobNoteIds).Distinct().ToList())).Entity ?? new();
+        var existing = page.ExistingNotes.ToHashSet();
 
         // What can be brought back of each row, by its note as it is now: in the deleted notes (until DeletedNotesDays after its
         // deletion), gone, or there; the structure is only noted. Recovering is for Staff and up.
         page.CanRecover = string.IsNullOrWhiteSpace(Service.UserIdentityName) || await Service.GetCurrentUserRoleAsync() >= EnumRoles.Staff;
         var deletedUntil = new Dictionary<Guid, DateTime>();
-        if (noteIds.Count > page.ExistingNotes.Count)
+        if (noteIds.Any(id => !existing.Contains(id)))
         {
             var days = (await KntHistory.RetentionAsync(Service)).DeletedNotesDays;
             foreach (var deleted in (await Repository.History.GetDeletedAsync(HistoryEntities.Note)).Entity ?? new())
                 deletedUntil[deleted.EntityId] = deleted.LastDateTime.Date.AddDays(days);
         }
-        var existing = page.ExistingNotes.ToHashSet();
         page.States = page.Rows
             .Select(r => new HistoryRowStateDto
             {
@@ -719,11 +723,11 @@ internal static class KntHistoryChanges
         if (!string.IsNullOrWhiteSpace(entityName))
         {
             var name = entityName.Trim();
-            if (name == HistoryEntities.Note)
+            if (name == HistoryEntities.Note || name == HistoryEntities.Job)
                 return new[] { name };
             return structure && StructureEntities.Contains(name) ? new[] { name } : null;
         }
-        return structure ? Array.Empty<string>() : new[] { HistoryEntities.Note };
+        return structure ? Array.Empty<string>() : new[] { HistoryEntities.Note, HistoryEntities.Job };
     }
 
     /// <summary>The period of the query by whole days: [From, To + 1 day).</summary>

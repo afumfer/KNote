@@ -50,6 +50,8 @@ internal class FakeKntService : IKntService
     public IKntDocumentReader? DocumentReader { get; set; }
 
     public IKntIndexRefresher? IndexRefresher { get; set; }
+
+    public KNote.Service.Jobs.IKntJobHost? JobHost { get; set; }
     public IKntUserService Users => UsersFake;
     public IKntKAttributeService KAttributes => KAttributesFake;
     public IKntSystemValuesService SystemValues => SystemValuesFake;

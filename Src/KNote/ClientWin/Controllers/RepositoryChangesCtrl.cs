@@ -134,7 +134,12 @@ public class RepositoryChangesCtrl : CtrlViewBase<IViewRepositoryChanges>
     /// <summary>The states of the rows read, for the legend.</summary>
     public IEnumerable<EnumHistoryRowState> States => _states.Values.Select(s => s.State);
 
-    public bool CanOpen(KLogDto row) => row?.EntityName == HistoryEntities.Note && _existingNotes.Contains(row.EntityId);
+    public bool CanOpen(KLogDto row) => row?.EntityName == HistoryEntities.Job
+        ? JobNotesOpener.CanOpen(row, _existingNotes)
+        : row?.EntityName == HistoryEntities.Note && _existingNotes.Contains(row.EntityId);
+
+    /// <summary>The text of «Open note»: «Open note ...» on a row of a background job with several notes (T48: it asks which).</summary>
+    public string OpenText(KLogDto row) => row?.EntityName == HistoryEntities.Job ? JobNotesOpener.OpenText(row, _existingNotes) : "Open note";
 
     /// <summary>The deleted note of a row, to select it in «Recover deleted notes» (null if the row isn't a deletion of a note).</summary>
     public static Guid? DeletedNoteOf(KLogDto row) =>
@@ -146,11 +151,16 @@ public class RepositoryChangesCtrl : CtrlViewBase<IViewRepositoryChanges>
     /// </summary>
     public bool CanSeeVersion(KLogDto row) => row != null && HistoryRules.CanSeeVersion(row, CanOpen(row));
 
-    /// <summary>«Open note»: in its editor.</summary>
+    /// <summary>«Open note»: in its editor. A row of a background job, its note or, with several, the one chosen (T48).</summary>
     public async Task OpenNoteAsync(KLogDto row)
     {
         if (!CanOpen(row))
             return;
+        if (row.EntityName == HistoryEntities.Job)
+        {
+            await JobNotesOpener.OpenAsync(Store, Service, row, _existingNotes, View);
+            return;
+        }
         var editor = new NoteEditorCtrl(Store);
         if (await editor.LoadModelById(Service, row.EntityId, false))
             editor.Run();

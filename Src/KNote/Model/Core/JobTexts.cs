@@ -63,6 +63,7 @@ public static class JobTexts
         JobKinds.IndexRefresh => "Semantic index, quick update",
         JobKinds.Resources => "Process pending resources",
         JobKinds.DocumentProcess => "Summary or translation",
+        JobKinds.AlarmNotices => "Alarm notices",
         _ => kind
     };
 
@@ -225,6 +226,35 @@ public static class JobTexts
         : $"{(int)elapsed.TotalHours} h ago";
 
     private static DateTime Local(DateTime utc) => (utc.Kind == DateTimeKind.Local ? utc : DateTime.SpecifyKind(utc, DateTimeKind.Utc)).ToLocalTime();
+
+    #endregion
+
+    #region The tab Log (T.3c, T49)
+
+    public const string LogTab = "Log";
+
+    /// <summary>The days the tab Log shows: those of «Repository changes» by default.</summary>
+    public const int LogDays = Dto.RepositoryChangesQueryDto.DefaultDays;
+
+    public const string NothingLogged = "No background job did anything in this repository in the last 7 days.";
+
+    public const string LogHelp = "One row for the runs of a day of a job in an installation, by whom asked for them; a failure has its own row. " +
+        "The runs with nothing to do are not noted.";
+
+    /// <summary>The header of the tab: how many rows in the last days.</summary>
+    public static string LogSummary(int total) => total == 1 ? $"1 row in the last {LogDays} days" : $"{total:N0} rows in the last {LogDays} days";
+
+    /// <summary>Who asked for the runs of a row: a user, or KNote (its schedule, a nudge, the opening of a repository).</summary>
+    public static string LogRequestedBy(Dto.KLogDto row) => string.IsNullOrEmpty(row?.UserName) ? ScheduledBy : row.UserName;
+
+    /// <summary>The job of a row: its name as it was noted (EntityTitle), or the name of its kind.</summary>
+    public static string LogJob(Dto.KLogDto row) => row == null ? "" : !string.IsNullOrWhiteSpace(row.EntityTitle) ? row.EntityTitle : "Background job";
+
+    /// <summary>Whether the row is of a failure (its own row, T44).</summary>
+    public static bool LogFailed(Dto.KLogDto row) => row?.ActionType == nameof(EnumHistoryAction.Failed);
+
+    /// <summary>The message of a check of the Application info alarms that handed over some notices (T51).</summary>
+    public static string AlarmNoticesDelivered(int count) => count == 1 ? "1 notice delivered" : $"{count:N0} notices delivered";
 
     #endregion
 

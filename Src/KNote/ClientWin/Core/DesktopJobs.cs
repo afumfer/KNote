@@ -97,7 +97,7 @@ public sealed class DesktopJobs
     /// AtlasJobProgress); notRun, on the UI thread, if the job ended without running it (canceled while queued). automatic: KNote asks for it
     /// itself, after another run (the index after a summary or the resources): the panel shows it as KNote's.
     /// </summary>
-    public Task RunOwnAsync(string kind, IKntService service, CancellationTokenSource own, Func<Action<AtlasJobProgress.Line>, Task> run,
+    public Task RunOwnAsync(string kind, IKntService service, CancellationTokenSource own, Func<Action<AtlasJobProgress.Line>, Task<KntJobOutcome>> run,
         Action notRun, bool automatic = false) =>
         RunOwn(kind, service, owner: null, own, run, notRun, automatic).Completion;
 
@@ -106,15 +106,15 @@ public sealed class DesktopJobs
     /// job in the engine (its place in the queue).
     /// </summary>
     public (Guid JobId, Task Completion) RunOwn(string kind, IKntService service, string owner, CancellationTokenSource own,
-        Func<Action<AtlasJobProgress.Line>, Task> run, Action notRun, bool automatic = false)
+        Func<Action<AtlasJobProgress.Line>, Task<KntJobOutcome>> run, Action notRun, bool automatic = false)
     {
         var ui = SynchronizationContext.Current;
         var ran = false;
-        Func<KntJobContext, Task> work = async context =>
+        Func<KntJobContext, Task<KntJobOutcome>> work = async context =>
         {
             ran = true;
             using (context.Cancel.Register(() => TryCancel(own)))
-                await run(line => context.Report(line.Done, line.Total, line.Text)).ConfigureAwait(false);
+                return await run(line => context.Report(line.Done, line.Total, line.Text)).ConfigureAwait(false);
         };
         var repositoryId = service?.RepositoryRef?.RepositoryId ?? Guid.Empty;
         var jobId = automatic
@@ -150,11 +150,11 @@ public sealed class DesktopJobs
         }
     }
 
-    // What a job of these kinds runs: a function of its token (RunAsync) or of its context (RunOwnAsync, which reports its progress).
+    // What a job of these kinds runs: a function of its token (RunAsync) or of its context (RunOwnAsync, which reports its progress and how it ended).
     private static async Task<KntJobOutcome> RunRequestAsync(KntJobContext context)
     {
-        if (context.Request is Func<KntJobContext, Task> withContext)
-            await withContext(context).ConfigureAwait(false);
+        if (context.Request is Func<KntJobContext, Task<KntJobOutcome>> withContext)
+            return await withContext(context).ConfigureAwait(false) ?? KntJobOutcome.Done();
         else
             await ((Func<CancellationToken, Task>)context.Request)(context.Cancel).ConfigureAwait(false);
         return KntJobOutcome.Done();

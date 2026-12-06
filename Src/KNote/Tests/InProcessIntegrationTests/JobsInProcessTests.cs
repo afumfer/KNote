@@ -2,6 +2,7 @@ using System.Net;
 using System.Net.Http.Headers;
 using System.Net.Http.Json;
 using KNote.Model;
+using KNote.Model.Core;
 using KNote.Model.Dto;
 using KNote.Model.Jobs;
 using KNote.Server.Helpers;
@@ -126,6 +127,47 @@ public class JobsInProcessTests
         Assert.AreNotEqual(EnumJobRunResult.Failed, outcome.Result, outcome.Message);
         Assert.AreEqual(HttpStatusCode.BadRequest, (await manager.PostAsync($"api/jobs/run/{JobKinds.SemanticIndex}", null)).StatusCode,
             "only the periodic jobs of this Server");
+    }
+
+    [TestMethod]
+    public async Task TheRunsOfTheServersJobs_AreInRepositoryChanges_ForAnyUser_WithTheNotesTheyTouched()
+    {
+        // An old row of a job (past the 90 days) and a note: «Run now» of the purge deletes the row and notes its own run (T.3c).
+        var service = Service();
+        var note = await AddNoteAsync(service, "Touched by a job", "Text");
+        var old = new KLogDto
+        {
+            KLogId = Guid.NewGuid(), EntityName = HistoryEntities.Job, EntityId = JobLogRules.JobId(JobKinds.Resources),
+            ActionType = nameof(EnumHistoryAction.Ran), Origin = nameof(EnumHistoryOrigin.KNote), RegistryDateTime = DateTime.Now.AddDays(-120),
+            LastDateTime = DateTime.Now.AddDays(-120), RegistryMessage = "1 run", EntityTitle = "Process pending resources",
+            ChangeDetails = new JobRunDetailsDto { Runs = 1, Notes = { new JobNoteDto { NoteId = note.NoteId, NoteNumber = note.NoteNumber, Topic = note.Topic } } }.ToJson()
+        };
+        Assert.IsTrue((await service.Repository.History.WriteAsync(new KLogWriteDto { Row = old })).IsValid);
+        var recent = new KLogDto
+        {
+            KLogId = Guid.NewGuid(), EntityName = HistoryEntities.Job, EntityId = JobLogRules.JobId(JobKinds.DocumentProcess),
+            ActionType = nameof(EnumHistoryAction.Ran), Origin = nameof(EnumHistoryOrigin.KNote), RegistryDateTime = DateTime.Now.AddMinutes(-5),
+            LastDateTime = DateTime.Now.AddMinutes(-5), RegistryMessage = "1 run", EntityTitle = "Summary or translation",
+            ChangeDetails = new JobRunDetailsDto { Runs = 1, Notes = { new JobNoteDto { NoteId = note.NoteId, NoteNumber = note.NoteNumber, Topic = note.Topic } } }.ToJson()
+        };
+        Assert.IsTrue((await service.Repository.History.WriteAsync(new KLogWriteDto { Row = recent })).IsValid);
+        using var manager = await NewClientAsync(nameof(EnumRoles.ProjectManager));
+        var jobId = await ReadAsync<Guid>(await manager.PostAsync($"api/jobs/run/{JobKinds.HistoryPurge}", null));
+        var outcome = await _factory.Services.GetRequiredService<KntJobsService>().Engine.CompletionAsync(jobId).WaitAsync(TimeSpan.FromSeconds(20));
+        Assert.AreEqual(EnumJobRunResult.Done, outcome.Result, outcome.Message);
+
+        var (guest, _) = await GuestClientAsync();
+        using var __ = guest;
+        var page = await ReadAsync<RepositoryChangesPageDto>(await guest.PostAsJsonAsync("api/history/changes",
+            new RepositoryChangesQueryDto { EntityName = HistoryEntities.Job, From = DateTime.Today.AddDays(-200) }));
+
+        Assert.IsFalse(page.Rows.Any(r => r.KLogId == old.KLogId), "deleted by the purge");
+        var purge = page.Rows.First(r => r.EntityTitle == "History purge");
+        StringAssert.Contains(purge.RegistryMessage, "job row removed");
+        Assert.IsFalse(string.IsNullOrEmpty(purge.UserName), "asked for by the manager");
+        Assert.AreEqual(nameof(EnumHistoryOrigin.KNote), purge.Origin);
+        CollectionAssert.AreEqual(new[] { note.NoteId },
+            JobLogRules.NotesToOpen(page.Rows.Single(r => r.KLogId == recent.KLogId), page.ExistingNotes).Select(n => n.NoteId).ToList());
     }
 
     [TestMethod]

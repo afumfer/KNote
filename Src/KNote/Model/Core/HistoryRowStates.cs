@@ -52,6 +52,9 @@ public static class HistoryRowStates
     {
         if (row == null)
             return EnumHistoryRowState.None;
+        // A row of a background job says what KNote did: there is nothing to bring back, nor a state to say (T47).
+        if (row.EntityName == HistoryEntities.Job)
+            return EnumHistoryRowState.None;
         if (row.EntityName != HistoryEntities.Note)
             return EnumHistoryRowState.OnlyNoted;
         if (noteExists)

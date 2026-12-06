@@ -219,6 +219,24 @@ public class KntHistoryRepository : KntRepositoryDapperBase, IKntHistoryReposito
         return (where, parameters);
     }
 
+    public async Task<Result<int>> DeleteRowsBeforeAsync(string entityName, DateTime before)
+    {
+        try
+        {
+            if (entityName == HistoryEntities.Note)
+                throw new ArgumentException("The rows of the notes are never deleted.", nameof(entityName));
+            var db = GetOpenConnection();
+            var deleted = await db.ExecuteAsync("DELETE FROM KLogs WHERE EntityName = @entityName AND LastDateTime < @before",
+                new { entityName, before });
+            await CloseIsTempConnection(db);
+            return new Result<int> { Entity = deleted };
+        }
+        catch (Exception ex)
+        {
+            throw new KntRepositoryException($"KNote repository error. ({MethodBase.GetCurrentMethod().DeclaringType})", ex);
+        }
+    }
+
     public async Task<Result> ClearEntityContentAsync(string entityName, Guid entityId)
     {
         try

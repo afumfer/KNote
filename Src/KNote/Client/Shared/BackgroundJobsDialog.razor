@@ -1,5 +1,6 @@
 @using KNote.Model.Jobs
 @using KNote.Client.Auth
+@using KNote.Model.Core
 
 @implements IDisposable
 
@@ -9,14 +10,16 @@
 @inject TooltipService tooltipService
 @inject KntAccess access
 @inject AlarmNotices alarmNotices
+@inject KntWindows kntWindows
 
 @* The panel «Background jobs» (KNote's background jobs, T.2b; the header's indicator, KntJobsIndicator): the tab Now (T16) and, T.3b,
    the tab Scheduled (its rows from the Server, «Run now» for ProjectManager and up, «Settings ...» for Admin), what runs and what is queued in the session's repository, as IStore.JobsHub has it (the hub moves it).
-   «Cancel»: the jobs the user asked for; an Admin, any (the Server checks it too). *@
+   «Cancel»: the jobs the user asked for; an Admin, any (the Server checks it too). T.3c, the tab Log (T49): what the jobs of the repository
+   did in the last days (their rows in the history), read when the tab is first shown and again when a job stops running; «Open note ...». *@
 
 <KntDialogFrame Icon="pending_actions" Title="@JobTexts.PanelTitle" Subtitle="@store.AppState.RepositoryName" OnClose="Close">
     <ChildContent>
-        <RadzenTabs>
+        <RadzenTabs Change="OnTabChanged">
             <Tabs>
                 <RadzenTabsItem Text="@JobTexts.NowTab">
                     <RadzenStack Gap="0.75rem">
@@ -131,6 +134,65 @@
                         <RadzenText TextStyle="TextStyle.Caption" class="rz-mb-0">@JobTexts.ThisBrowserHelp</RadzenText>
                     </RadzenStack>
                 </RadzenTabsItem>
+                <RadzenTabsItem Text="@JobTexts.LogTab">
+                    <RadzenStack Gap="0.75rem">
+                        <div class="knt-list-header">
+                            <span>@(log == null ? "" : log.Total == 0 ? JobTexts.NothingLogged : JobTexts.LogSummary(log.Total))</span>
+                            <RadzenStack Orientation="Orientation.Horizontal" Gap="0.5rem">
+                                <RadzenButton Text="@LogOpenText" Icon="open_in_new" Size="ButtonSize.Small" Disabled="@(!CanOpenLog(SelectedLog))"
+                                              Click="() => OpenLogAsync(SelectedLog)" />
+                                <RadzenButton Text="Refresh" Icon="refresh" Variant="Variant.Text" ButtonStyle="ButtonStyle.Base" Size="ButtonSize.Small"
+                                              Click="LoadLogAsync" />
+                            </RadzenStack>
+                        </div>
+                        @if (logFailed)
+                        {
+                            <div class="knt-load-error">
+                                <span class="knt-load-error-text">The log of the background jobs could not be read.</span>
+                                <RadzenButton Text="Retry" Icon="refresh" ButtonStyle="ButtonStyle.Base" Click="LoadLogAsync" />
+                            </div>
+                        }
+                        else if (log == null)
+                        {
+                            <RadzenProgressBarCircular ShowValue="false" Mode="ProgressBarMode.Indeterminate" Size="ProgressBarCircularSize.Small" />
+                        }
+                        else if (logRows.Count > 0)
+                        {
+                            <RadzenDataGrid TItem="KLogDto" Data="@logRows" Density="Density.Compact" AllowColumnResize="true" Style="max-height: 50vh"
+                                            AllowAlternatingRows="false" SelectionMode="DataGridSelectionMode.Single" @bind-Value="@selectedLog" class="knt-list"
+                                            RowDoubleClick="args => OpenLogAsync(args.Data)">
+                                <Columns>
+                                    <RadzenDataGridColumn TItem="KLogDto" Title="When" Width="150px">
+                                        <Template Context="row">@HistoryRules.WhenText(row)</Template>
+                                    </RadzenDataGridColumn>
+                                    <RadzenDataGridColumn TItem="KLogDto" Title="Job" Width="160px">
+                                        <Template Context="row">
+                                            @if (JobTexts.LogFailed(row))
+                                            {
+                                                <RadzenIcon Icon="error" IconStyle="IconStyle.Danger" Style="font-size: 1rem; vertical-align: middle" />
+                                            }
+                                            @JobTexts.LogJob(row)
+                                        </Template>
+                                    </RadzenDataGridColumn>
+                                    <RadzenDataGridColumn TItem="KLogDto" Title="Asked for by" Width="110px">
+                                        <Template Context="row">@JobTexts.LogRequestedBy(row)</Template>
+                                    </RadzenDataGridColumn>
+                                    <RadzenDataGridColumn TItem="KLogDto" Title="What happened">
+                                        <Template Context="row"><span class="knt-wrap">@row.RegistryMessage</span></Template>
+                                    </RadzenDataGridColumn>
+                                </Columns>
+                            </RadzenDataGrid>
+                            @if (log.HasMore)
+                            {
+                                <RadzenStack Orientation="Orientation.Horizontal" JustifyContent="JustifyContent.Center">
+                                    <RadzenButton Text="Show more" Icon="expand_more" Variant="Variant.Text" ButtonStyle="ButtonStyle.Base"
+                                                  IsBusy="@loadingMoreLog" Click="ShowMoreLogAsync" />
+                                </RadzenStack>
+                            }
+                        }
+                        <RadzenText TextStyle="TextStyle.Caption" class="rz-mb-0">@JobTexts.LogHelp</RadzenText>
+                    </RadzenStack>
+                </RadzenTabsItem>
             </Tabs>
         </RadzenTabs>
     </ChildContent>
@@ -159,6 +221,18 @@
     private bool readingScheduled;
     private bool readScheduledAgain;
     private readonly KntSingleFlight running = new();
+    private const int LogTabIndex = 2;
+    private RepositoryChangesPageDto? log;
+    // Always a new list when it changes (RadzenDataGrid reads its Data again only if it is another instance).
+    private List<KLogDto> logRows = new();
+    private HashSet<Guid> logNotes = new();
+    private IList<KLogDto> selectedLog = new List<KLogDto>();
+    private bool logFailed;
+    private bool readingLog;
+    private bool readLogAgain;
+    private bool loadingMoreLog;
+
+    private KLogDto? SelectedLog => selectedLog.FirstOrDefault();
 
     private JobScheduledDto? SelectedScheduled => selectedScheduled.FirstOrDefault();
 
@@ -187,16 +261,93 @@
 
     private void OnChanged() => InvokeAsync(() => { Show(); StateHasChanged(); });
 
-    // A periodic job of the list that starts or ends: Scheduled is read again (its last run, its state), not with each progress.
+    // A periodic job of the list that starts or ends: Scheduled is read again (its last run, its state), not with each progress. A job of
+    // the repository that stops running (the engine notes its run before): the tab Log, if it was read, is read again.
     private void OnJobReceived(JobSnapshotDto job)
     {
-        if (scheduled?.Any(r => r.RunsHere && string.Equals(r.Kind, job.Kind, StringComparison.OrdinalIgnoreCase)) != true)
-            return;
-        if (lastStates.TryGetValue(job.JobId, out var state) && state == job.State)
+        var known = lastStates.TryGetValue(job.JobId, out var state);
+        if (known && state == job.State)
             return;
         lastStates[job.JobId] = job.State;
-        _ = InvokeAsync(LoadScheduledAsync);
+        if (scheduled?.Any(r => r.RunsHere && string.Equals(r.Kind, job.Kind, StringComparison.OrdinalIgnoreCase)) == true)
+            _ = InvokeAsync(LoadScheduledAsync);
+        var stopped = job.State is EnumJobState.Completed or EnumJobState.Failed or EnumJobState.Canceled
+            || (known && state == EnumJobState.Running && job.State != EnumJobState.Running);
+        if (log != null && job.RepositoryId != null && stopped)
+            _ = InvokeAsync(LoadLogAsync);
     }
+
+    private void OnTabChanged(int index)
+    {
+        if (index == LogTabIndex && log == null && !readingLog)
+            _ = LoadLogAsync();
+    }
+
+    // The tab Log (T49): the rows of the background jobs of the session's repository in the last days, 100 at a time, with the query of
+    // «Repository changes». One read at a time and once more if asked for meanwhile, as Scheduled (the hub brings the ends of jobs in a row).
+    private async Task LoadLogAsync()
+    {
+        if (readingLog)
+        {
+            readLogAgain = true;
+            return;
+        }
+        readingLog = true;
+        try
+        {
+            do
+            {
+                readLogAgain = false;
+                var result = await store.History.GetRepositoryChangesAsync(new RepositoryChangesQueryDto { EntityName = HistoryEntities.Job });
+                if (closed)
+                    return;
+                logFailed = !result.IsValid;
+                if (result.IsValid)
+                {
+                    var id = SelectedLog?.KLogId;
+                    log = result.Entity!;
+                    logRows = log.Rows.ToList();
+                    logNotes = log.ExistingNotes.ToHashSet();
+                    selectedLog = logRows.Where(r => r.KLogId == id).Take(1).ToList();
+                }
+                StateHasChanged();
+            }
+            while (readLogAgain && !closed);
+        }
+        finally
+        {
+            readingLog = false;
+        }
+    }
+
+    private async Task ShowMoreLogAsync()
+    {
+        if (log == null || loadingMoreLog)
+            return;
+        loadingMoreLog = true;
+        try
+        {
+            var result = await store.History.GetRepositoryChangesAsync(new RepositoryChangesQueryDto { EntityName = HistoryEntities.Job, Skip = logRows.Count });
+            if (closed || !result.IsValid || result.Entity == null)
+                return;
+            log = result.Entity;
+            logRows = logRows.Concat(log.Rows.Where(r => logRows.All(k => k.KLogId != r.KLogId))).ToList();
+            logNotes.UnionWith(log.ExistingNotes);
+            log.Skip = 0;
+            log.Rows = logRows;
+        }
+        finally
+        {
+            loadingMoreLog = false;
+        }
+    }
+
+    private bool CanOpenLog(KLogDto? row) => JobLogRules.NotesToOpen(row!, logNotes).Count > 0;
+
+    private string LogOpenText => JobLogRules.NotesToOpen(SelectedLog!, logNotes).Count > 1 ? "Open note ..." : "Open note";
+
+    // The only note, at once in the same click; several, chosen in a list (T48).
+    private Task OpenLogAsync(KLogDto? row) => CanOpenLog(row) ? JobNotesDialog.OpenAsync(row, logNotes, kntWindows, dialogService) : Task.CompletedTask;
 
     private async Task LoadScheduledAsync()
     {

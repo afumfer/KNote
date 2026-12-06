@@ -17,6 +17,8 @@ public static class JobKinds
     public const string IndexRefresh = "IndexRefresh";
     public const string Resources = "Resources";
     public const string DocumentProcess = "DocumentProcess";
+    // Not a job of the engine: the Application info notices a user received (T51). Its runs go to the history as the jobs' do.
+    public const string AlarmNotices = "AlarmNotices";
 }
 
 /// <summary>Whose a job is: one for each repository, or one for the installation (the alarms of the desktop app).</summary>

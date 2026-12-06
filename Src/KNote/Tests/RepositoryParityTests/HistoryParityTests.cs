@@ -238,6 +238,42 @@ public class HistoryParityTests
             (await reader.Notes.GetExistingNoteIdsAsync(new[] { note.NoteId, Guid.NewGuid() })).Entity);
     }
 
+    [TestMethod]
+    [DataRow("Dapper", "EntityFramework")]
+    [DataRow("EntityFramework", "Dapper")]
+    public async Task TheOldRowsOfTheJobs_AreDeleted_OnlyThoseOfTheJobs_AndTheTitlesOfNotesAreRead(string writerOrm, string readerOrm)
+    {
+        using var db = new RepositoryTestDatabase();
+        using var writer = db.CreateRepository(writerOrm);
+        using var reader = db.CreateRepository(readerOrm);
+        var note = NewNote(await AddFolderAsync(writer), "Amstrad CPC");
+        Assert.IsTrue((await writer.Notes.AddAsync(note)).IsValid);
+        var noteRow = Row(note.NoteId, EnumHistoryAction.Updated, Start.AddDays(-30));
+        Assert.IsTrue((await writer.Notes.UpdateAsync(note, history: new KLogWriteDto { Row = noteRow })).IsValid);
+        KLogDto JobRow(DateTime when)
+        {
+            var row = Row(Guid.NewGuid(), EnumHistoryAction.Ran, when);
+            row.EntityName = HistoryEntities.Job;
+            return row;
+        }
+        var old = JobRow(Start.AddDays(-30));
+        var recent = JobRow(Start.AddDays(-1));
+        foreach (var row in new[] { old, recent })
+            Assert.IsTrue((await writer.History.WriteAsync(new KLogWriteDto { Row = row })).IsValid);
+
+        var deleted = await reader.History.DeleteRowsBeforeAsync(HistoryEntities.Job, Start.AddDays(-7));
+
+        Assert.AreEqual(1, deleted.Entity);
+        Assert.IsNull((await writer.History.GetLastAsync(HistoryEntities.Job, old.EntityId)).Entity);
+        Assert.IsNotNull((await writer.History.GetLastAsync(HistoryEntities.Job, recent.EntityId)).Entity);
+        Assert.HasCount(1, (await writer.History.GetEntityHistoryAsync(HistoryEntities.Note, note.NoteId)).Entity, "the rows of the notes stay");
+        await AssertThrowsAsync(() => reader.History.DeleteRowsBeforeAsync(HistoryEntities.Note, Start));
+
+        var titles = (await reader.Notes.GetNoteTitlesAsync(new[] { note.NoteId, Guid.NewGuid() })).Entity;
+        Assert.AreEqual((note.NoteId, note.NoteNumber, "Amstrad CPC"), (titles.Single().NoteId, titles.Single().NoteNumber, titles.Single().Topic));
+        Assert.HasCount(0, (await reader.Notes.GetNoteTitlesAsync(Array.Empty<Guid>())).Entity);
+    }
+
     private static KLogDto Row(Guid noteId, EnumHistoryAction action, DateTime when) => new()
     {
         KLogId = Guid.NewGuid(),

@@ -28,6 +28,8 @@ internal class FakeKntNoteService : IKntNoteService
     public Func<Guid, Guid, Task<Result<WindowDto>>>? GetWindowAsyncImpl { get; set; }
     public Func<WindowDto, Task<Result<WindowDto>>>? SaveWindowAsyncImpl { get; set; }
     public Func<int, Task<Result<NoteDto>>>? GetByNumberAsyncImpl { get; set; }
+    public Func<string, EnumNotificationType?, Task<Result<List<Guid>>>>? GetAlarmNotesIdAsyncImpl { get; set; }
+    public Func<EnumNotificationType, Task<Result<List<KMessageDto>>>>? ConsumeDueAlarmsAsyncImpl { get; set; }
     public Func<NoteInfoDto, Task<Result<NoteExtendedDto>>>? NewExtendedAsyncImpl { get; set; }
     public Func<NotesFilterDto, Task<Result<List<NoteInfoDto>>>>? GetFilterAsyncImpl { get; set; }
     public Func<Guid, Task<Result<List<NoteMinimalDto>>>>? GetByFolderMinimalAsyncImpl { get; set; }
@@ -105,8 +107,10 @@ internal class FakeKntNoteService : IKntNoteService
     public Task<Result<WindowDto>> SaveWindowAsync(WindowDto entity, bool forceNew = false) =>
         (SaveWindowAsyncImpl ?? throw new NotSupportedException($"{nameof(SaveWindowAsync)} not configured for this test"))(entity);
     public Task<Result<List<Guid>>> GetVisibleNotesIdAsync(string userName) => throw new NotSupportedException();
-    public Task<Result<List<Guid>>> GetAlarmNotesIdAsync(string userName, EnumNotificationType? notificationType = null) => throw new NotSupportedException();
-    public Task<Result<List<KMessageDto>>> ConsumeDueAlarmsAsync(EnumNotificationType notificationType) => throw new NotSupportedException();
+    public Task<Result<List<Guid>>> GetAlarmNotesIdAsync(string userName, EnumNotificationType? notificationType = null) =>
+        GetAlarmNotesIdAsyncImpl?.Invoke(userName, notificationType) ?? throw new NotSupportedException();
+    public Task<Result<List<KMessageDto>>> ConsumeDueAlarmsAsync(EnumNotificationType notificationType) =>
+        ConsumeDueAlarmsAsyncImpl?.Invoke(notificationType) ?? throw new NotSupportedException();
     public Task<Result<List<KMessageDto>>> ConsumeAllUsersDueAlarmsAsync(EnumNotificationType notificationType) => throw new NotSupportedException();
     public Task<Result<List<AlarmNoticeDto>>> GetAlarmNoticesAsync(List<Guid> messageIds) => throw new NotSupportedException();
     public Task<Result<AlarmsCalendarDto>> GetAlarmsCalendarAsync(AlarmsCalendarFilterDto filter) => throw new NotSupportedException();

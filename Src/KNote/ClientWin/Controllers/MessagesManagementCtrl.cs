@@ -207,8 +207,7 @@ public class MessagesManagementCtrl : CtrlBase
                 var service = serviceRef.Service;
                 foreach (var type in types)
                 {
-                    var res = await service.Notes.GetAlarmNotesIdAsync(userName, type).ConfigureAwait(false);
-                    foreach (var id in NoteIdsOrEmpty(res, serviceRef, $"{type} alarms"))
+                    foreach (var id in await DueNoteIdsAsync(service, serviceRef, userName, type).ConfigureAwait(false))
                         found.Add((service, type, id));
                 }
             }
@@ -219,6 +218,24 @@ public class MessagesManagementCtrl : CtrlBase
         }
     }
 
+    // The notes of the due alarms of a type, which this check consumes. The Application info ones, as the web app does
+    // (ConsumeDueAlarmsAsync, T51): each one goes to a single consumer, even with the web app checking at the same time, and the
+    // Service notes the notices handed over in the history. The others, as always.
+    internal async Task<List<Guid>> DueNoteIdsAsync(IKntService service, ServiceRef serviceRef, string userName,
+        EnumNotificationType type)
+    {
+        if (type != EnumNotificationType.AppInfo)
+            return NoteIdsOrEmpty(await service.Notes.GetAlarmNotesIdAsync(userName, type).ConfigureAwait(false), serviceRef, $"{type} alarms");
+
+        var res = await service.Notes.ConsumeDueAlarmsAsync(type).ConfigureAwait(false);
+        if (res.Entity == null)
+        {
+            Store.Logger?.LogWarning("Getting the {query} of repository {alias} failed: {error}", "AppInfo alarms", serviceRef?.Name, res.ErrorMessage);
+            return new List<Guid>();
+        }
+        return res.Entity.Where(m => m.NoteId != null).Select(m => m.NoteId.Value).ToList();
+    }
+
     // Entity is null when the repository caught a database error itself (see GenericRepositoryEF)
     // instead of throwing it - the error is then only in the result's error message.
     private List<Guid> NoteIdsOrEmpty(Result<List<Guid>> res, ServiceRef serviceRef, string query)
@@ -226,7 +243,7 @@ public class MessagesManagementCtrl : CtrlBase
         if (res.Entity != null)
             return res.Entity;
 
-        Store.Logger?.LogWarning("Getting the {query} of repository {alias} failed: {error}", query, serviceRef.Name, res.ErrorMessage);
+        Store.Logger?.LogWarning("Getting the {query} of repository {alias} failed: {error}", query, serviceRef?.Name, res.ErrorMessage);
         return new List<Guid>();
     }
 

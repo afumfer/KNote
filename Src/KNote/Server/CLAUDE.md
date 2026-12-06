@@ -76,6 +76,9 @@ Client (I*WebApiService) ──HTTP/JWT──► XxxController ──► IKntSer
   `EmailAlarms` se enciende y se programa solo aquí, en el repositorio (T40). `Jobs:AutomaticWork`
   (por defecto `true`, T36): `ServerJobHost.AutomaticWork` lo lee cada vez; apagado, el `Server` no hace el trabajo automático de la
   mesa `Ai` (periódicos y empujones), pero sí lo que pide una persona; la mesa ligera no cambia.
+  **T.3c** (el registro, ver el `CLAUDE.md` raíz): sin rutas nuevas. Las ejecuciones de los trabajos del `Server` se anotan en el historial del
+  repositorio (el motor, con el servicio de cada ejecución) y la Web las lee con `POST api/history/changes` (`EntityName = Job`): la pestaña *Log*
+  y «Repository changes», para cualquier usuario. Los trabajos de KNote Atlas dan su resultado con `KntAtlasOutcomes` (las notas que tocaron).
 - **Raíz de contenido** = carpeta de la aplicación (`AppContext.BaseDirectory`, `KntLocal.ContentRootPath`) salvo en
   `Development` (la del proyecto): arrancado por el sistema, un servicio o el lanzador, el directorio de trabajo puede
   ser otro y la app saldría en blanco. En IIS no cambia nada (ANCM ya usa esa carpeta).
@@ -345,7 +348,9 @@ condicional y la recibe un solo consumidor, aunque consulten a la vez `ClientWin
   y cada cuántos segundos volver a consultar (`Alarms:AppInfoCheckSeconds`, 60; entre 15 y 3600). `POST notices`
   recibe los `KMessageId` que guarda el panel (en el navegador) y devuelve los datos actuales de los que siguen siendo
   avisos del usuario (`Notes.GetAlarmNoticesAsync`): se omiten los borrados o cambiados a otro usuario o tipo. El
-  servidor no guarda qué se ha avisado: lo guarda el navegador, como `ClientWin` en la carpeta del usuario.
+  servidor no guarda qué se ha avisado: lo guarda el navegador, como `ClientWin` en la carpeta del usuario. Lo que
+  entrega `check` queda en el registro de los trabajos como «Alarm notices» (T51): `KntAddServices` pone en cada servicio el
+  `IKntJobHost` del motor (`IKntService.JobHost`), y el comando anota los avisos que consumió esa petición.
 - **Alarmas de correo** (`EmailAlarmsJob`, un trabajo periódico de la mesa ligera del motor del `Server`; hasta la T.2a,
   `EmailAlarmsService`): **se encienden y se programan en cada repositorio** (T40, *Background jobs* › *Scheduled* › *Settings ...*, Admin):
   apagadas de serie, cada minuto encendidas. `Alarms:Email:Enabled` e `IntervalSeconds` ya no se leen (si están, un aviso en el log al
@@ -521,7 +526,7 @@ sin `UtilUpdateResourceInDescriptionForRead`: no se dibuja) y `POST notes/{noteI
 `Admin, Staff, ProjectManager`), `DELETE deleted/{noteId}` («Remove permanently», `Admin`), `GET retention` (con sesión) y `PUT retention`
 (`Admin`). Desde la H.5a: `POST changes` y `POST changes/users` («Repository changes», con sesión; la consulta en el cuerpo,
 `RepositoryChangesQueryDto`): **la estructura la deja fuera el propio comando** para quien no es ProjectManager o superior, porque el
-`Server` no aplica los roles de los comandos. Tests en `Tests/InProcessIntegrationTests/HistoryInProcessTests`.
+`Server` no aplica los roles de los comandos. Las filas de los trabajos (T.3c) salen ahí para cualquier usuario. Tests en `Tests/InProcessIntegrationTests/HistoryInProcessTests`.
 
 ## Calendario de alarmas y panel de tareas (`NotesController`)
 

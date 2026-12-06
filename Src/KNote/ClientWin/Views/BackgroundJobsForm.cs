@@ -2,6 +2,8 @@ using KNote.ClientWin.Controllers;
 using KNote.ClientWin.Core;
 using KNote.ClientWin.Utils;
 using KNote.Model;
+using KNote.Model.Core;
+using KNote.Model.Dto;
 using KNote.Model.Jobs;
 using static KNote.ClientWin.Controllers.BackgroundJobsCtrl;
 
@@ -11,7 +13,9 @@ namespace KNote.ClientWin.Views;
 // Now (T16): what runs and what is queued in the app (the job, its repository, who asked for it, its
 // urgency and lane, its state with its reason or place in the queue, its progress and since when), read again at each change of a job;
 // at the foot «Cancel» (the jobs the user asked for; an Admin, any) and «Close». T.3b, the tab Scheduled: the periodic jobs
-// of each linked repository and the tasks of this computer, read when the tab is shown, with «Run now» and «Settings ...» at the foot.
+// of each linked repository and the tasks of this computer, read when the tab is shown, with «Run now» and «Settings ...» at the foot. T.3c,
+// the tab Log (T49): a combo with the linked repositories (the active one first), the rows of its background jobs in the last days, read when
+// the tab is first shown, and «Open note ...», «Show more» and «Refresh» at the foot.
 public class BackgroundJobsForm : KntForm, IViewBackgroundJobs
 {
     #region Private fields
@@ -25,6 +29,16 @@ public class BackgroundJobsForm : KntForm, IViewBackgroundJobs
     private readonly Label _scheduledError;
     private readonly Button _runNow;
     private readonly Button _settings;
+    private readonly ListView _log;
+    private readonly ComboBox _logRepository;
+    private readonly Label _logSummary;
+    private readonly Label _logError;
+    private readonly Button _openNote;
+    private readonly Button _moreLog;
+    private readonly Button _refreshLog;
+    private bool _settingLogRepository;
+    private const int LogTabIndex = 2;
+    private const int LogWhatColumnIndex = 3;
     private const int ScheduledLastRunColumnIndex = 4;
     private const int StateColumnIndex = 5;
 
@@ -58,7 +72,7 @@ public class BackgroundJobsForm : KntForm, IViewBackgroundJobs
         _list.Columns.Add("State", 260, HorizontalAlignment.Left);
         _list.Columns.Add("Progress", 90, HorizontalAlignment.Right);
         _list.Columns.Add("Since", 80, HorizontalAlignment.Left);
-        _list.Resize += (s, e) => ListViewColumnResizer.Resize(_list, StateColumnIndex);
+        _list.Resize += (s, e) => ListViewColumnResizer.FitToContent(_list, StateColumnIndex);
         _list.SelectedIndexChanged += (s, e) => UpdateButtons();
 
         _empty = new Label { Dock = DockStyle.Top, AutoSize = false, Height = 28, Text = JobTexts.NothingNow, ForeColor = SystemColors.GrayText,
@@ -77,16 +91,52 @@ public class BackgroundJobsForm : KntForm, IViewBackgroundJobs
         _scheduled.Columns.Add("Handled by", 170, HorizontalAlignment.Left);
         _scheduled.Columns.Add("Last run", 230, HorizontalAlignment.Left);
         _scheduled.Columns.Add("State", 150, HorizontalAlignment.Left);
-        _scheduled.Resize += (s, e) => ListViewColumnResizer.Resize(_scheduled, ScheduledLastRunColumnIndex);
+        _scheduled.Resize += (s, e) => ListViewColumnResizer.FitToContent(_scheduled, ScheduledLastRunColumnIndex);
         _scheduled.SelectedIndexChanged += (s, e) => UpdateButtons();
         _scheduledError = new Label { Dock = DockStyle.Top, AutoSize = true, ForeColor = SystemColors.GrayText, Padding = new Padding(6, 4, 6, 4), Visible = false };
         scheduledPage.Controls.Add(_scheduled);
         scheduledPage.Controls.Add(_scheduledError);
+        // T.3c, the tab Log (T49): the rows of the background jobs of a linked repository (the active one first) in the last days.
+        var logPage = new TabPage(JobTexts.LogTab) { Padding = new Padding(3) };
+        tabs.TabPages.Add(logPage);
+        _logRepository = new ComboBox { DropDownStyle = ComboBoxStyle.DropDownList, Width = 200, Margin = new Padding(0, 3, 12, 3) };
+        _logRepository.SelectedIndexChanged += async (s, e) =>
+        {
+            if (_settingLogRepository || _logRepository.SelectedItem is not LogRepository repository)
+                return;
+            _ctrl.LogRepositoryId = repository.RepositoryId;
+            await LoadLogAsync();
+        };
+        _logSummary = new Label { AutoSize = true, ForeColor = SystemColors.GrayText, Margin = new Padding(3, 7, 3, 3) };
+        var logTop = new FlowLayoutPanel { Dock = DockStyle.Top, AutoSize = true, WrapContents = false, Padding = new Padding(3, 3, 3, 3) };
+        logTop.Controls.Add(new Label { Text = "Repository:", AutoSize = true, Margin = new Padding(3, 7, 3, 3) });
+        logTop.Controls.Add(_logRepository);
+        logTop.Controls.Add(_logSummary);
+        _log = new ListView { Dock = DockStyle.Fill, MultiSelect = false, HideSelection = false, FullRowSelect = true, ShowItemToolTips = true };
+        ListViewStyle.ApplyStandard(_log);
+        _log.Columns.Add("When", 150, HorizontalAlignment.Left);
+        _log.Columns.Add("Job", 170, HorizontalAlignment.Left);
+        _log.Columns.Add("Asked for by", 110, HorizontalAlignment.Left);
+        _log.Columns.Add("What happened", 450, HorizontalAlignment.Left);
+        _log.Resize += (s, e) => ListViewColumnResizer.Resize(_log, LogWhatColumnIndex);
+        _log.SelectedIndexChanged += (s, e) => UpdateButtons();
+        _log.DoubleClick += async (s, e) => await _ctrl.OpenLogNoteAsync(SelectedLog());
+        _logError = new Label { Dock = DockStyle.Top, AutoSize = true, ForeColor = SystemColors.GrayText, Padding = new Padding(6, 4, 6, 4), Visible = false };
+        var logHelp = new Label { Dock = DockStyle.Bottom, AutoSize = true, ForeColor = SystemColors.GrayText, Padding = new Padding(3, 4, 3, 2),
+            Text = JobTexts.LogHelp };
+        logPage.Controls.Add(_log);
+        logPage.Controls.Add(_logError);
+        logPage.Controls.Add(logTop);
+        logPage.Controls.Add(logHelp);
+        logPage.Resize += (s, e) => logHelp.MaximumSize = new Size(Math.Max(100, logPage.ClientSize.Width - 8), 0);
+
         tabs.SelectedIndexChanged += async (s, e) =>
         {
             UpdateButtons();
             if (tabs.SelectedTab == scheduledPage)
                 await LoadScheduledAsync();
+            else if (tabs.SelectedTab == logPage && _ctrl.Log == null)
+                await LoadLogAsync();
         };
         var buttons = new FlowLayoutPanel { Dock = DockStyle.Bottom, FlowDirection = FlowDirection.RightToLeft, AutoSize = true, Padding = new Padding(6) };
         var close = FooterButtons.Create("Close");
@@ -97,6 +147,13 @@ public class BackgroundJobsForm : KntForm, IViewBackgroundJobs
         _settings.Click += async (s, e) => await _ctrl.OpenSettingsAsync(SelectedScheduled());
         _runNow = FooterButtons.Create(JobTexts.RunNow);
         _runNow.Click += (s, e) => RunNowSelected();
+        // Measured with the longest of its texts (FitTexts): a row with several notes says «Open note ...».
+        _openNote = FooterButtons.Create("Open note ...");
+        _openNote.Click += async (s, e) => await _ctrl.OpenLogNoteAsync(SelectedLog());
+        _moreLog = FooterButtons.Create("Show more");
+        _moreLog.Click += async (s, e) => await MoreLogAsync();
+        _refreshLog = FooterButtons.Create("Refresh");
+        _refreshLog.Click += async (s, e) => await LoadLogAsync();
         var toolTip = new ToolTip();
         toolTip.SetToolTip(_runNow, JobTexts.RunNowHelp);
         toolTip.SetToolTip(_settings, JobTexts.SettingsHelp);
@@ -104,6 +161,9 @@ public class BackgroundJobsForm : KntForm, IViewBackgroundJobs
         buttons.Controls.Add(_cancel);
         buttons.Controls.Add(_settings);
         buttons.Controls.Add(_runNow);
+        buttons.Controls.Add(_refreshLog);
+        buttons.Controls.Add(_moreLog);
+        buttons.Controls.Add(_openNote);
         CancelButton = close;
 
         // A small margin around the tabs, as the other tab controls of the app; the same as the buttons at the foot.
@@ -141,8 +201,9 @@ public class BackgroundJobsForm : KntForm, IViewBackgroundJobs
         }
         _list.EndUpdate();
         _empty.Visible = _ctrl.Jobs.Count == 0;
-        ListViewColumnResizer.Resize(_list, StateColumnIndex);
+        ListViewColumnResizer.FitToContent(_list, StateColumnIndex);
         RefreshScheduled();
+        RefreshLog();
         UpdateButtons();
     }
 
@@ -165,8 +226,51 @@ public class BackgroundJobsForm : KntForm, IViewBackgroundJobs
         _scheduled.EndUpdate();
         _scheduledError.Text = _ctrl.ScheduledError ?? "";
         _scheduledError.Visible = !string.IsNullOrEmpty(_ctrl.ScheduledError);
-        ListViewColumnResizer.Resize(_scheduled, ScheduledLastRunColumnIndex);
+        ListViewColumnResizer.FitToContent(_scheduled, ScheduledLastRunColumnIndex);
     }
+
+    // The tab Log: its repositories (the active one first), its rows and its header.
+    private void RefreshLog()
+    {
+        var repositories = _ctrl.LogRepositories;
+        _settingLogRepository = true;
+        try
+        {
+            _logRepository.BeginUpdate();
+            _logRepository.Items.Clear();
+            foreach (var repository in repositories)
+                _logRepository.Items.Add(repository);
+            _logRepository.EndUpdate();
+            var index = repositories.FindIndex(r => r.RepositoryId == _ctrl.LogRepositoryId);
+            _logRepository.SelectedIndex = repositories.Count == 0 ? -1 : Math.Max(0, index);
+            _logRepository.Enabled = repositories.Count > 1;
+        }
+        finally
+        {
+            _settingLogRepository = false;
+        }
+
+        var selected = SelectedLog()?.KLogId;
+        _log.BeginUpdate();
+        _log.Items.Clear();
+        foreach (var row in _ctrl.Log ?? new())
+        {
+            var item = new ListViewItem(HistoryRules.WhenText(row)) { Tag = row, ToolTipText = row.RegistryMessage };
+            item.SubItems.Add(JobTexts.LogFailed(row) ? $"{JobTexts.LogJob(row)} (failed)" : JobTexts.LogJob(row));
+            item.SubItems.Add(JobTexts.LogRequestedBy(row));
+            item.SubItems.Add(row.RegistryMessage ?? "");
+            item.Selected = row.KLogId == selected;
+            _log.Items.Add(item);
+        }
+        _log.EndUpdate();
+        _logSummary.Text = _ctrl.LogSummary;
+        _logError.Text = _ctrl.LogError ?? "";
+        _logError.Visible = !string.IsNullOrEmpty(_ctrl.LogError);
+        ListViewColumnResizer.Resize(_log, LogWhatColumnIndex);
+    }
+
+    public JobNoteDto ChooseJobNote(List<JobNoteDto> notes, string title) => JobNotesForm.Choose(this, notes, title);
+
     public void ActivateView()
     {
         if (WindowState == FormWindowState.Minimized)
@@ -198,12 +302,46 @@ public class BackgroundJobsForm : KntForm, IViewBackgroundJobs
 
     private ScheduledLine SelectedScheduled() => _scheduled.SelectedItems.Count == 0 ? null : _scheduled.SelectedItems[0].Tag as ScheduledLine;
 
+    private bool OnLog => _tabs.SelectedIndex == LogTabIndex;
+
+    private KLogDto SelectedLog() => _log.SelectedItems.Count == 0 ? null : _log.SelectedItems[0].Tag as KLogDto;
+
     private void UpdateButtons()
     {
-        _cancel.Visible = !OnScheduled;
+        _cancel.Visible = !OnScheduled && !OnLog;
         _runNow.Visible = _settings.Visible = OnScheduled;
+        _openNote.Visible = _refreshLog.Visible = OnLog;
+        _moreLog.Visible = OnLog && _ctrl.LogHasMore;
+        var row = SelectedLog();
+        _openNote.Text = _ctrl.LogOpenText(row);
+        _openNote.Enabled = _ctrl.CanOpenLog(row);
         _cancel.Enabled = Selected() is { } job && _ctrl.CanCancel(job);
         _runNow.Enabled = SelectedScheduled()?.CanRunNow == true;
+    }
+
+    // The tab Log again (its first page); a failure is said in the tab.
+    private async Task LoadLogAsync()
+    {
+        _logSummary.Text = "Loading the log ...";
+        await _ctrl.LoadLogAsync();
+        if (!IsDisposed)
+            RefreshView();
+    }
+
+    private async Task MoreLogAsync()
+    {
+        _moreLog.Enabled = false;
+        try
+        {
+            await _ctrl.LoadMoreLogAsync();
+            if (!IsDisposed)
+                RefreshView();
+        }
+        finally
+        {
+            if (!IsDisposed)
+                _moreLog.Enabled = true;
+        }
     }
 
     private async Task LoadScheduledAsync()

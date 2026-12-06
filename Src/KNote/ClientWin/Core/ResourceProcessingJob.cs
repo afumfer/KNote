@@ -3,6 +3,7 @@ using KNote.Model;
 using KNote.Model.Dto;
 using KNote.Model.Jobs;
 using KNote.Service.Core;
+using KNote.Service.Jobs;
 
 namespace KNote.ClientWin.Core;
 
@@ -124,7 +125,7 @@ public class ResourceProcessingJob
 
     public void Cancel() => _cancellation?.Cancel();
 
-    private async Task RunAsync(IKntService service, AiProviderRef provider, ResourceProcessingOptionsDto options, bool hasSemanticIndex,
+    private async Task<KntJobOutcome> RunAsync(IKntService service, AiProviderRef provider, ResourceProcessingOptionsDto options, bool hasSemanticIndex,
         CancellationTokenSource cancellation)
     {
         // Its turn in the Ai lane: no longer queued.
@@ -161,6 +162,7 @@ public class ResourceProcessingJob
         if ((final.PhotosDescribed > 0 || final.DocumentsSummarized > 0 || final.DocumentsRead > 0 || final.PagesTranscribed > 0) && hasSemanticIndex)
             Post(() => _semanticIndex.Start(service, RepositoryName, rebuild: false, cause: AtlasJobProgress.AfterResources));
         Publish(force: true);
+        return KntAtlasOutcomes.Of(final);
     }
 
     private void Report(ResourceProcessingProgressDto progress)
