@@ -31,6 +31,12 @@ public class KntResourceContentService : KntServiceBase, IKntResourceContentServ
     public async Task<Result> SaveProcessingRunAsync(ResourceProcessingRunDto run) =>
         await ExecuteCommand(new KntResourceContentSaveProcessingRunAsyncCommand(Service, run));
 
+    public async Task<Result<ResourceProcessingPlanDto>> PrepareMaintenanceAsync(ResourceProcessingOptionsDto options) =>
+        await ExecuteCommand(new KntResourceContentPrepareMaintenanceAsyncCommand(Service, options));
+
+    public async Task<Result> SaveMaintenanceRunAsync(ResourceProcessingRunDto run) =>
+        await ExecuteCommand(new KntResourceContentSaveMaintenanceRunAsyncCommand(Service, run));
+
     public async Task<Result<DocumentSummaryContextDto>> GetDocumentContextAsync(Guid resourceId) =>
         await ExecuteCommand(new KntResourceContentGetDocumentContextAsyncCommand(Service, resourceId));
 

@@ -89,6 +89,8 @@ public class CommandAuthorizationMatrixTests
         // is here too: besides reading the due alarms it updates them (alarm processing).
         // KNote Atlas, stage 3a (A4): the maintenance of the index, only with the job on and its lease in this installation.
         Add(nameof(EnumRoles.Staff), "KntSemanticSearchMaintainIndexAsyncCommand");
+        // KNote Atlas, stage 3a (A4): the maintenance of the photos and the documents (only with the job on and its lease here).
+        Add(nameof(EnumRoles.Staff), "KntResourceContentPrepareMaintenanceAsyncCommand", "KntResourceContentSaveMaintenanceRunAsyncCommand");
 
         Add(nameof(EnumRoles.Staff),
             "KntFoldersUpdateOrderNotesAsyncCommand",

@@ -837,6 +837,25 @@ las parecidas y «Talks about…» **no piden** la puesta al día y dicen quién
 puesta al día que KNote lanzaba sola tras un resumen o los recursos pasa a ser un empujón inmediato si esta instalación tiene el testigo y nada
 si lo tiene otra (`KntJobEngine.Keeper`, lo que el motor leyó). Sin mantenimiento, todo sigue igual. Tests en `Tests/ServiceTests/IndexMaintenanceJobTests`,
 `JobTextsMaintainerTests`, `SemanticIndexTextsTests`, `InProcessIntegrationTests/JobsInProcessTests` y `ClientWin.Tests/IndexMaintenanceDesktopTests`.
+**KNote Atlas 3a.2, las fotos y los documentos** (A1, A2, A4, A6): **`Ai/Jobs/ResourcesMaintenanceJob`** (en `KNote.Ai`: necesita un modelo de chat;
+lo que sabe el `Service`, tipo, valores de serie y la comprobación, en `Service/Jobs/ResourcesMaintenance`), mesa `Ai`, **`Idle`**, con testigo,
+periódico, en los dos hosts; **apagado de serie**, cada 30 min **entre 01:00 y 06:00**, 20 recursos por ejecución. Cada ejecución es el lote de la
+etapa 4 (`AiResourceProcessor.ProcessAsync(..., maxItems, maintenance: true, yield)`: una foto, un documento leído, una página o un resumen cuentan
+uno; lo que no hace nada no cuenta: un fichero que no está en esta instalación o un documento escaneado que espera sus páginas; al llegar al
+límite o al ceder, que se mira **entre dos recursos** sin cancelar el que está haciendo, `LimitReached` → `MoreWork`), nunca con
+las descripciones de personas (`Skip`), por los comandos Staff `PrepareMaintenanceAsync`/`SaveMaintenanceRunAsync` de `IKntResourceContentService`
+(solo con el trabajo encendido y su testigo aquí, `KntJobsState.CannotMaintainAsync`, común con el índice, dentro de `KntAuthorizationBypass`).
+**El modelo es el LLM recomendado del repositorio y solo ese** (sin el predeterminado como reserva: lo eligió el Admin para el repositorio, A7):
+sin él, `JobTexts.NoRecommendedLlm`; sin ese modelo en la instalación, `ModelNotHere` (`IKntJobServiceCondition`: no toma el testigo). Si no ve
+imágenes (`AiModelCapabilities`), solo los documentos, y la línea del registro lo dice (`JobTexts.NoImages`). Cada host da sus proveedores de chat
+y cómo crear un cliente, y lo que hace con el índice cuando hizo algo (lo de siempre tras «Process pending resources»: `IndexAfter` en el `Server`,
+`SemanticIndexJob.Start` con causa en `ClientWin`; con el mantenimiento del índice, sus descripciones ya lo empujan al marcar las notas).
+`ResourceProcessingProgressDto.DocumentsRead` son los documentos leídos de verdad (lo que cuenta el registro y decide si se pone al día el índice);
+la barra de progreso usa `DocumentsReadDone`, los intentados. **Un testigo de otra instalación dice hasta cuándo** (`LeaseRules.FreeFor`,
+`JobTexts.HeldBy(lease, me)`: «The Server keeps this job until 21:07»): un `Server` parado sin soltarlo («Stop» de Visual Studio) lo conserva hasta
+caducar, y la app de escritorio espera 2 min más (hasta unos 12,5 min). La pestaña *Scheduled* de las dos apps se vuelve a leer cada
+`JobPanelRules.ScheduledRefresh` (30 s) mientras se ve, sin avisar de los errores de esa relectura. Tests en
+`Tests/ServiceTests/ResourcesMaintenanceJobTests`, `LeaseRulesTests`, `CommandAuthorizationMatrixTests` y `ClientWin.Tests/IndexMaintenanceDesktopTests`.
 
 - **Piezas** (`Service/Jobs/KntJob.cs`): `IKntJob` (`Kind`, `Traits`, `DefaultSettings`, `RunAsync`), `KntJobTraits` (ámbito repositorio o
   instalación, mesa, urgencia, si necesita testigo, si es periódico, en qué hosts, si corre al abrir un repositorio), `KntJobContext` (el

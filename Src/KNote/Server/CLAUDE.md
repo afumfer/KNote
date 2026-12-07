@@ -83,6 +83,8 @@ Client (I*WebApiService) ──HTTP/JWT──► XxxController ──► IKntSer
   *Settings ...*); `ServerIndexRefresher.Nudge` lo empuja a 5 min con cada nota guardada desde la Web; con el mantenimiento activo, la puesta al día
   que `KntAtlasJobs` lanzaba tras un resumen o los recursos (`IndexAfter`) es un empujón inmediato si este `Server` tiene su testigo, y nada si lo
   tiene otra instalación. Sin rutas nuevas: la búsqueda (`api/semantic/search`, `notes/{id}/similar`, la selección) lleva `IndexMaintainedBy`.
+  **3a.2**: `KntAtlasJobs` registra `ResourcesMaintenanceJob` (las fotos y los documentos, apagado de serie, de noche) con los proveedores de chat
+  de `AiProvidersCatalog` (el LLM recomendado del repositorio, sin reserva) y `IAiChatClientProvider`; cuando hizo algo, `IndexAfter`. Sin rutas nuevas.
 - **Raíz de contenido** = carpeta de la aplicación (`AppContext.BaseDirectory`, `KntLocal.ContentRootPath`) salvo en
   `Development` (la del proyecto): arrancado por el sistema, un servicio o el lanzador, el directorio de trabajo puede
   ser otro y la app saldría en blanco. En IIS no cambia nada (ANCM ya usa esa carpeta).

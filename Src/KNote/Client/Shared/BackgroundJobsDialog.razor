@@ -12,13 +12,14 @@
 @inject AlarmNotices alarmNotices
 @inject KntWindows kntWindows
 
-@* The panel «Background jobs» (KNote's background jobs, T.2b; the header's indicator, KntJobsIndicator): the tab Now (T16) and, T.3b,
+@* The panel «Background jobs» (KNote's background jobs, T.2b; the header's indicator, KntJobsIndicator; closed with the header's button or Esc, without a footer): the tab Now (T16) and, T.3b,
    the tab Scheduled (its rows from the Server, «Run now» for ProjectManager and up, «Settings ...» for Admin), what runs and what is queued in the session's repository, as IStore.JobsHub has it (the hub moves it).
    «Cancel»: the jobs the user asked for; an Admin, any (the Server checks it too). T.3c, the tab Log (T49): what the jobs of the repository
    did in the last days (their rows in the history), read when the tab is first shown and again when a job stops running; «Open note ...». *@
 
 <KntDialogFrame Icon="pending_actions" Title="@JobTexts.PanelTitle" Subtitle="@store.AppState.RepositoryName" OnClose="Close">
     <ChildContent>
+        <div class="knt-jobs">
         <RadzenTabs Change="OnTabChanged">
             <Tabs>
                 <RadzenTabsItem Text="@JobTexts.NowTab">
@@ -195,12 +196,8 @@
                 </RadzenTabsItem>
             </Tabs>
         </RadzenTabs>
+        </div>
     </ChildContent>
-    <Footer>
-        <RadzenStack Orientation="Orientation.Horizontal" JustifyContent="JustifyContent.End" Gap="0.5rem">
-            <RadzenButton Text="Close" ButtonStyle="ButtonStyle.Base" Variant="Variant.Text" Click="Close" />
-        </RadzenStack>
-    </Footer>
 </KntDialogFrame>
 
 @code {
@@ -221,7 +218,11 @@
     private bool readingScheduled;
     private bool readScheduledAgain;
     private readonly KntSingleFlight running = new();
+    private const int ScheduledTabIndex = 1;
     private const int LogTabIndex = 2;
+    private int tabIndex;
+    // 3a.2: Scheduled is read again while it is shown (JobPanelRules.ScheduledRefresh): a lease that expires changes it without a job event.
+    private System.Threading.Timer? scheduledTimer;
     private RepositoryChangesPageDto? log;
     // Always a new list when it changes (RadzenDataGrid reads its Data again only if it is another instance).
     private List<KLogDto> logRows = new();
@@ -256,6 +257,8 @@
         store.JobsHub.JobReceived += OnJobReceived;
         alarmNotices.Checked += OnAlarmsChecked;
         Show();
+        scheduledTimer = new System.Threading.Timer(_ => InvokeAsync(RefreshScheduledIfShownAsync), null, JobPanelRules.ScheduledRefresh,
+            JobPanelRules.ScheduledRefresh);
         await Task.WhenAll(store.JobsHub.ReadAsync(), LoadScheduledAsync());
     }
 
@@ -277,8 +280,12 @@
             _ = InvokeAsync(LoadLogAsync);
     }
 
+    // The timer of Scheduled: only with the tab shown and the dialog open (LoadScheduledAsync already reads one at a time).
+    private Task RefreshScheduledIfShownAsync() => !closed && tabIndex == ScheduledTabIndex ? ReadScheduledAsync(quiet: true) : Task.CompletedTask;
+
     private void OnTabChanged(int index)
     {
+        tabIndex = index;
         if (index == LogTabIndex && log == null && !readingLog)
             _ = LoadLogAsync();
     }
@@ -349,7 +356,10 @@
     // The only note, at once in the same click; several, chosen in a list (T48).
     private Task OpenLogAsync(KLogDto? row) => CanOpenLog(row) ? JobNotesDialog.OpenAsync(row, logNotes, kntWindows, dialogService) : Task.CompletedTask;
 
-    private async Task LoadScheduledAsync()
+    private Task LoadScheduledAsync() => ReadScheduledAsync(quiet: false);
+
+    // quiet: the reading of the timer (3a.2), without notices; a failure keeps what the tab had.
+    private async Task ReadScheduledAsync(bool quiet)
     {
         if (readingScheduled)
         {
@@ -362,10 +372,11 @@
             do
             {
                 readScheduledAgain = false;
-                var result = await store.Jobs.GetScheduledAsync();
+                var result = await store.Jobs.GetScheduledAsync(notifyErrors: !quiet);
                 if (closed)
                     return;
-                scheduledFailed = !result.IsValid;
+                if (!quiet || result.IsValid)
+                    scheduledFailed = !result.IsValid;
                 if (result.IsValid)
                 {
                     var kind = SelectedScheduled?.Kind;
@@ -441,6 +452,7 @@
     public void Dispose()
     {
         closed = true;
+        scheduledTimer?.Dispose();
         store.JobsHub.Changed -= OnChanged;
         store.JobsHub.JobReceived -= OnJobReceived;
         alarmNotices.Checked -= OnAlarmsChecked;

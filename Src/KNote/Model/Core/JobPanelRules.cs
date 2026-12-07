@@ -15,6 +15,12 @@ public static class JobPanelRules
     public static readonly TimeSpan IndicatorDelay = TimeSpan.FromSeconds(2);
 
     /// <summary>
+    /// The tab Scheduled is read again this often while it is shown (3a.2): who keeps each job changes without a change of a job (a lease
+    /// that expires, another installation that takes it), and so do the times of «Last run».
+    /// </summary>
+    public static readonly TimeSpan ScheduledRefresh = TimeSpan.FromSeconds(30);
+
+    /// <summary>
     /// The tab Now: what runs and what is queued (not the periodic jobs that are only scheduled or waiting for their time: Scheduled, T.3).
     /// What runs first, then the queue of each lane in its order.
     /// </summary>

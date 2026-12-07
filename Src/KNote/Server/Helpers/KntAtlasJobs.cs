@@ -4,6 +4,7 @@ using System.Linq;
 using System.Threading;
 using System.Threading.Tasks;
 using KNote.Ai;
+using KNote.Ai.Jobs;
 using KNote.Model;
 using KNote.Model.Core;
 using KNote.Model.Dto;
@@ -76,7 +77,7 @@ public class KntAtlasJobs : BackgroundService
     private readonly ILogger<KntAtlasJobs> _logger;
 
     public KntAtlasJobs(KntRepositories repositories, IAiChatClientProvider chatClients, KntJobsService jobs, ILogger<KntAtlasJobs> logger,
-        IKntEmbeddingGenerators generators = null, IKntDocumentReader documentReader = null)
+        IKntEmbeddingGenerators generators = null, IKntDocumentReader documentReader = null, AiProvidersCatalog providers = null)
     {
         _logger = logger;
         _documentReader = documentReader;
@@ -87,6 +88,10 @@ public class KntAtlasJobs : BackgroundService
             RunDocumentWithServiceAsync(repositories, generators, chatClients, job, progress, cancellationToken);
         _engine = jobs.Engine;
         RegisterKinds();
+        // KNote Atlas, stage 3a (A1): the maintenance of the photos and the documents, off by default, with the Server's chat providers
+        // (the repository's recommended LLM among them); when it did something, the index as after «Process pending resources».
+        _engine.Register(new ResourcesMaintenanceJob(() => providers?.ChatProviders ?? [], provider => chatClients.Create(provider, []),
+            service => IndexAfter(service.RepositoryRef?.RepositoryId ?? Guid.Empty, service.RepositoryRef?.Name, null, AtlasJobProgress.AfterResources)));
     }
 
     private readonly IKntDocumentReader _documentReader;

@@ -40,6 +40,14 @@ public interface IKntResourceContentService
     Task<Result> SaveProcessingRunAsync(ResourceProcessingRunDto run);
 
     /// <summary>
+    /// The same two for the maintenance of the photos and the documents (stage 3a, A4; ResourcesMaintenanceJob): Staff, only with the job
+    /// on in the repository and its lease in this installation; the descriptions written by people are never replaced.
+    /// </summary>
+    Task<Result<ResourceProcessingPlanDto>> PrepareMaintenanceAsync(ResourceProcessingOptionsDto options);
+
+    Task<Result> SaveMaintenanceRunAsync(ResourceProcessingRunDto run);
+
+    /// <summary>
     /// Reads a document of a note now and keeps its text (D2), also in a repository without a semantic index (D10, D18): its
     /// file must be in this installation. Marks its note for the index. Staff (who edits the resources).
     /// </summary>

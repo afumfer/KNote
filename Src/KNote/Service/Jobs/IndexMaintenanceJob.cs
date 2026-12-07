@@ -47,17 +47,7 @@ public sealed class IndexMaintenanceJob : IKntJob, IKntJobServiceCondition
     public static Task<JobLeaseDto> KeeperAsync(IKntService service) => KntJobsState.KeeperAsync(service, JobKind, Defaults);
 
     /// <summary>Why this installation cannot maintain the index of the repository now (off, or its lease is not here), or null.</summary>
-    public static async Task<string> CannotMaintainAsync(IKntService service)
-    {
-        var settings = (await KntJobsState.ReadSettingsAsync(service).ConfigureAwait(false)).For(JobKind, Defaults);
-        if (!settings.Enabled)
-            return JobTexts.TurnedOff;
-        var host = service.JobHost;
-        var lease = (await KntJobsState.ReadStateAsync(service, JobKind).ConfigureAwait(false)).State.Lease;
-        if (host == null || !LeaseRules.IsMine(lease, new LeaseRules.Holder(host.InstallationId, host.Computer, host.Kind, host.UserName)))
-            return lease != null ? JobTexts.HeldBy(lease) : JobTexts.NotHeldHere;
-        return null;
-    }
+    public static Task<string> CannotMaintainAsync(IKntService service) => KntJobsState.CannotMaintainAsync(service, JobKind, Defaults);
 
     /// <summary>A5: the repository's embedding model, resolved by this installation.</summary>
     public async Task<string> CannotRunAsync(IKntService service)

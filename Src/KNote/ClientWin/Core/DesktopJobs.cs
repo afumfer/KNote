@@ -1,4 +1,7 @@
+using KNote.Ai;
+using KNote.Ai.Jobs;
 using KNote.Model;
+using KNote.Model.Core;
 using KNote.Model.Jobs;
 using KNote.Service.Core;
 using KNote.Service.Jobs;
@@ -29,6 +32,10 @@ public sealed class DesktopJobs
         Engine.Register(new IndexRefreshJob());
         // KNote Atlas, stage 3a (A1): the maintenance of the semantic index, off by default; with Staff in the repository (DesktopJobHost.CannotRun).
         Engine.Register(new IndexMaintenanceJob());
+        // And the maintenance of the photos and the documents, off by default; with the app's chat providers (the repository's recommended LLM
+        // among them) and Staff; when it did something, the index as after «Process pending resources» (on the UI thread, as a click).
+        Engine.Register(new ResourcesMaintenanceJob(() => _store.Settings?.Ai?.Providers ?? [], provider => AiChatClientFactory.Create(provider),
+            service => PostToUi(() => _store.SemanticIndex.Start(service, service.RepositoryRef?.Name, rebuild: false, cause: AtlasJobProgress.AfterResources))));
         // The runs of KNote Atlas: the Ai lane, asked for by a person.
         foreach (var kind in new[] { JobKinds.SemanticIndex, JobKinds.Resources, JobKinds.DocumentProcess })
             Engine.Register(new KntDelegateJob(kind,
@@ -163,6 +170,14 @@ public sealed class DesktopJobs
         return KntJobOutcome.Done();
     }
 
+    private void PostToUi(Action action)
+    {
+        if (_uiContext != null)
+            _uiContext.Post(_ => action(), null);
+        else
+            action();
+    }
+
     private void OnChanged(JobSnapshotDto snapshot)
     {
         if (_uiContext != null)
@@ -208,13 +223,20 @@ public sealed class DesktopJobHost : IKntJobHost
     {
     }
 
-    // Stage 3a, A5: the maintenance of the index runs with the user of the app, Staff or higher in that repository (the role of its command).
+    // Stage 3a, A5: the maintenance of the index and of the photos and documents runs with the user of the app, Staff or higher in that
+    // repository (the role of its command).
     public string CannotRun(Guid? repositoryId, IKntJob job)
     {
-        if (job is not IndexMaintenanceJob || repositoryId is not Guid id)
+        var command = job switch
+        {
+            IndexMaintenanceJob => typeof(KntSemanticSearchMaintainIndexAsyncCommand),
+            ResourcesMaintenanceJob => typeof(KntResourceContentPrepareMaintenanceAsyncCommand),
+            _ => null
+        };
+        if (command == null || repositoryId is not Guid id)
             return null;
         var service = _store.GetServiceRefByRepositoryId(id)?.Service;
-        return service != null && _store.Security.IsAuthorized(typeof(KntSemanticSearchMaintainIndexAsyncCommand), service) ? null : JobTexts.NeedsStaff;
+        return service != null && _store.Security.IsAuthorized(command, service) ? null : JobTexts.NeedsStaff;
     }
 }
 

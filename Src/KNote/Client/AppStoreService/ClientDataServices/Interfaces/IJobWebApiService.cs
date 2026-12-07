@@ -11,7 +11,8 @@ public interface IJobWebApiService
     Task<Result> CancelAsync(Guid jobId);
 
     // T.3b, the tab Scheduled: its rows (any user), «Run now» (ProjectManager and up) and the settings (Admin).
-    Task<Result<List<JobScheduledDto>>> GetScheduledAsync(CancellationToken cancellationToken = default);
+    // notifyErrors false: the reading the panel repeats by itself while the tab is shown (3a.2).
+    Task<Result<List<JobScheduledDto>>> GetScheduledAsync(CancellationToken cancellationToken = default, bool notifyErrors = true);
     Task<Result<Guid>> RunNowAsync(string kind);
     Task<Result<List<JobSettingsDto>>> GetSettingsAsync(CancellationToken cancellationToken = default);
     Task<Result<List<JobSettingsDto>>> SaveSettingsAsync(List<JobSettingsDto> settings);

@@ -22,11 +22,15 @@ public static class JobTexts
     public static string OutsideWindow(JobScheduleDto schedule) =>
         schedule?.HasWindow == true ? $"Outside its window ({Time(schedule.WindowFrom!.Value)}–{Time(schedule.WindowTo!.Value)})" : "Outside its window";
 
-    /// <summary>Who keeps a job of the repository when another installation holds its lease.</summary>
-    public static string HeldBy(JobLeaseDto lease) =>
+    /// <summary>
+    /// Who keeps a job of the repository when another installation holds its lease and, for me (this installation), until when if it is
+    /// not renewed (LeaseRules.FreeFor): a Server stopped without releasing it (Stop in Visual Studio) keeps it some minutes.
+    /// </summary>
+    public static string HeldBy(JobLeaseDto lease, LeaseRules.Holder me = null) =>
         lease == null ? "" :
-        lease.Host == EnumJobHosts.Server ? "The Server keeps this job"
-        : $"Another computer keeps this job ({lease.Computer}{(string.IsNullOrEmpty(lease.UserName) ? "" : $", {lease.UserName}")})";
+        (lease.Host == EnumJobHosts.Server ? "The Server keeps this job"
+            : $"Another computer keeps this job ({lease.Computer}{(string.IsNullOrEmpty(lease.UserName) ? "" : $", {lease.UserName}")})")
+        + (me == null ? "" : $" until {Local(LeaseRules.FreeFor(lease, me)):t}");
 
     /// <summary>
     /// Who maintains a job of the repository, in a sentence (stage 3a, A8: the notice of the search): «the Server», «this computer» or
@@ -44,6 +48,12 @@ public static class JobTexts
 
     // A job that needs a role of the user of the desktop app (stage 3a, A5): the maintenance of KNote Atlas, Staff and up.
     public const string NeedsStaff = "Needs the role Staff or higher in this repository";
+
+    // The maintenance of the photos and the documents (stage 3a, A6) only uses the repository's recommended LLM: without one, it does not run.
+    public const string NoRecommendedLlm = "The repository has no recommended LLM (KNote Atlas › Repository models)";
+
+    // A6: a recommended LLM that does not see images: the maintenance does only the documents that have text.
+    public static string NoImages(string model) => $"{model} can't see images: only the documents with text were processed";
 
     // A job whose model is not configured in this installation (stage 3a, A5): it does not take its lease, another one does it.
     public static string ModelNotHere(string model) =>
@@ -85,6 +95,7 @@ public static class JobTexts
         JobKinds.IndexRefresh => "Semantic index, quick update",
         JobKinds.IndexMaintenance => "Semantic index maintenance",
         JobKinds.Resources => "Process pending resources",
+        JobKinds.ResourcesMaintenance => "Photos and documents",
         JobKinds.DocumentProcess => "Summary or translation",
         JobKinds.AlarmNotices => "Alarm notices",
         _ => kind

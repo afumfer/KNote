@@ -1,0 +1,5 @@
+/* The tabs of the panel with half of Radzen's padding (--rz-tabs-padding, 1.25rem): more room for the lists. */
+
+.knt-jobs ::deep .rz-tabview-panel {
+    padding: 0.625rem;
+}

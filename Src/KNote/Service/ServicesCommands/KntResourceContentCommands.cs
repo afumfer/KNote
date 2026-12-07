@@ -5,6 +5,7 @@ using System.Threading.Tasks;
 using KNote.Model;
 using KNote.Model.Dto;
 using KNote.Service.Core;
+using KNote.Service.Jobs;
 
 namespace KNote.Service.ServicesCommands;
 
@@ -235,6 +236,71 @@ public class KntResourceContentSaveProcessingRunAsyncCommand : KntCommandService
         state.SecondsPerDocument = ResourceProcessingRules.Pace(Param.DocumentsSummarized, Param.DocumentSeconds) ?? state.SecondsPerDocument;
         state.SecondsPerPage = ResourceProcessingRules.Pace(Param.PagesTranscribed, Param.PageSeconds) ?? state.SecondsPerPage;
         return await KntResourceProcessingState.WriteAsync(Service, state);
+    }
+}
+
+// KNote Atlas, stage 3a (A4): the run of the maintenance of the photos and the documents (ResourcesMaintenanceJob), Staff: the same as
+// «Process pending resources» (whose preparing and keeping the pace are Admin), only with the job on in the repository and its lease in
+// this installation, so it does nothing outside the engine. Its steps go inside KntAuthorizationBypass; the descriptions written by people
+// are never replaced (PersonDescriptions = Skip, whatever comes).
+[KntAuthorize(EnumRoles.Staff)]
+public class KntResourceContentPrepareMaintenanceAsyncCommand : KntCommandServiceBase<ResourceProcessingOptionsDto, Result<ResourceProcessingPlanDto>>
+{
+    public KntResourceContentPrepareMaintenanceAsyncCommand(IKntService service, ResourceProcessingOptionsDto options) : base(service, options)
+    {
+
+    }
+
+    public override Result ValidateParam()
+    {
+        var result = new Result();
+        if (Param == null || !Param.Any)
+            result.AddErrorMessage("Choose what to process.");
+        return result;
+    }
+
+    public override async Task<Result<ResourceProcessingPlanDto>> Execute()
+    {
+        if (await ResourcesMaintenance.CannotMaintainAsync(Service) is string reason)
+        {
+            var refused = new Result<ResourceProcessingPlanDto>();
+            refused.AddErrorMessage(reason);
+            return refused;
+        }
+
+        Param.PersonDescriptions = EnumPersonDescriptions.Skip;
+        using var bypass = KntAuthorizationBypass.Begin(Service, "the maintenance of the photos and the documents (ResourcesMaintenance)");
+        return await Service.ResourceContent.PrepareProcessingAsync(Param);
+    }
+}
+
+[KntAuthorize(EnumRoles.Staff)]
+public class KntResourceContentSaveMaintenanceRunAsyncCommand : KntCommandServiceBase<ResourceProcessingRunDto, Result>
+{
+    public KntResourceContentSaveMaintenanceRunAsyncCommand(IKntService service, ResourceProcessingRunDto run) : base(service, run)
+    {
+
+    }
+
+    public override Result ValidateParam()
+    {
+        var result = new Result();
+        if (Param == null)
+            result.AddErrorMessage("The run is not valid.");
+        return result;
+    }
+
+    public override async Task<Result> Execute()
+    {
+        if (await ResourcesMaintenance.CannotMaintainAsync(Service) is string reason)
+        {
+            var refused = new Result();
+            refused.AddErrorMessage(reason);
+            return refused;
+        }
+
+        using var bypass = KntAuthorizationBypass.Begin(Service, "the maintenance of the photos and the documents (ResourcesMaintenance)");
+        return await Service.ResourceContent.SaveProcessingRunAsync(Param);
     }
 }
 

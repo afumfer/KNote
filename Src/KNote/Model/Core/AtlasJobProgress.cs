@@ -16,7 +16,7 @@ public static class AtlasJobProgress
         new(progress.NotesDone, progress.NotesTotal, WithCause(cause, SemanticIndexTexts.Progress(progress)));
 
     public static Line Of(ResourceProcessingProgressDto progress) =>
-        new(progress.PhotosDone + progress.DocumentsRead + progress.PagesDone + progress.DocumentsDone,
+        new(progress.PhotosDone + progress.DocumentsReadDone + progress.PagesDone + progress.DocumentsDone,
             progress.PhotosTotal + progress.DocumentsToReadTotal + progress.PagesTotal + progress.DocumentsTotal,
             OneLine(ResourceProcessingTexts.Progress(progress)));
 

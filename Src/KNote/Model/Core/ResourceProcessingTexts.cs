@@ -129,7 +129,7 @@ public static class ResourceProcessingTexts
         EnumResourceProcessingPhase.Preparing => "Preparing…",
         EnumResourceProcessingPhase.Processing => progress.Step switch
         {
-            EnumResourceProcessingStep.ReadingDocuments => $"Reading documents: {progress.DocumentsRead} of {progress.DocumentsToReadTotal}",
+            EnumResourceProcessingStep.ReadingDocuments => $"Reading documents: {progress.DocumentsReadDone} of {progress.DocumentsToReadTotal}",
             EnumResourceProcessingStep.Pages => $"Transcribing scanned pages: {progress.PagesDone} of {progress.PagesTotal}",
             EnumResourceProcessingStep.Documents => $"Short summaries of documents: {progress.DocumentsDone} of {progress.DocumentsTotal}",
             _ => $"Describing photos: {progress.PhotosDone} of {progress.PhotosTotal}"
@@ -142,7 +142,7 @@ public static class ResourceProcessingTexts
     /// <summary>The value and the maximum of the progress bar of the step being done.</summary>
     public static (int Value, int Max) Bar(ResourceProcessingProgressDto progress) => progress.Step switch
     {
-        EnumResourceProcessingStep.ReadingDocuments => (progress.DocumentsRead, progress.DocumentsToReadTotal),
+        EnumResourceProcessingStep.ReadingDocuments => (progress.DocumentsReadDone, progress.DocumentsToReadTotal),
         EnumResourceProcessingStep.Pages => (progress.PagesDone, progress.PagesTotal),
         EnumResourceProcessingStep.Documents => (progress.DocumentsDone, progress.DocumentsTotal),
         _ => (progress.PhotosDone, progress.PhotosTotal)

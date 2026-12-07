@@ -29,7 +29,7 @@ public class AtlasJobProgressTests
     {
         var line = AtlasJobProgress.Of(new ResourceProcessingProgressDto
         {
-            Phase = EnumResourceProcessingPhase.Processing, PhotosTotal = 4, PhotosDone = 4, DocumentsToReadTotal = 2, DocumentsRead = 1,
+            Phase = EnumResourceProcessingPhase.Processing, PhotosTotal = 4, PhotosDone = 4, DocumentsToReadTotal = 2, DocumentsReadDone = 1,
             PagesTotal = 10, PagesDone = 3, DocumentsTotal = 2
         });
 

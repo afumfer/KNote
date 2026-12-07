@@ -72,6 +72,23 @@ internal static class KntJobsState
     }
 
     /// <summary>
+    /// Why this installation cannot do now the work of a maintenance job of the repository (stage 3a, A4: its Staff commands check it
+    /// again, so they do nothing outside the engine): it is off, or its lease is not this installation's. Null: it can.
+    /// </summary>
+    public static async Task<string> CannotMaintainAsync(IKntService service, string kind, JobSettingsDto defaults)
+    {
+        var settings = (await ReadSettingsAsync(service).ConfigureAwait(false)).For(kind, defaults);
+        if (!settings.Enabled)
+            return JobTexts.TurnedOff;
+        var host = service.JobHost;
+        var lease = (await ReadStateAsync(service, kind).ConfigureAwait(false)).State.Lease;
+        var me = host == null ? null : new LeaseRules.Holder(host.InstallationId, host.Computer, host.Kind, host.UserName);
+        if (me == null || !LeaseRules.IsMine(lease, me))
+            return lease != null ? JobTexts.HeldBy(lease, me) : JobTexts.NotHeldHere;
+        return null;
+    }
+
+    /// <summary>
     /// Applies a change to the state of a job with a conditional update: read, change, write if nobody wrote meanwhile; if somebody
     /// did, again (MaxAttempts times). change returns null to write nothing (the state read says it cannot be done, a lease of another
     /// one). The state written, or null if nothing was written.

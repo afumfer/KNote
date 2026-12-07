@@ -21,8 +21,9 @@ public class JobWebApiService : BaseService, IJobWebApiService
     public async Task<Result> CancelAsync(Guid jobId) =>
         await SendAsync<bool>(ct => _httpClient.PostAsync($"api/jobs/cancel/{jobId}", null, ct), "Cancel the background job");
 
-    public Task<Result<List<JobScheduledDto>>> GetScheduledAsync(CancellationToken cancellationToken = default) =>
-        SendAsync<List<JobScheduledDto>>(ct => _httpClient.GetAsync("api/jobs/scheduled", ct), "Get the scheduled jobs", cancellationToken: cancellationToken);
+    public Task<Result<List<JobScheduledDto>>> GetScheduledAsync(CancellationToken cancellationToken = default, bool notifyErrors = true) =>
+        SendAsync<List<JobScheduledDto>>(ct => _httpClient.GetAsync("api/jobs/scheduled", ct), "Get the scheduled jobs", cancellationToken: cancellationToken,
+            notifyErrors: notifyErrors);
 
     public Task<Result<Guid>> RunNowAsync(string kind) =>
         SendAsync<Guid>(ct => _httpClient.PostAsync($"api/jobs/run/{Uri.EscapeDataString(kind)}", null, ct), "Run the job now");

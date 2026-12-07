@@ -48,6 +48,23 @@ public class LeaseRulesTests
     }
 
     [TestMethod]
+    public void ALeaseOfAnother_SaysUntilWhenItKeepsTheJob_ForEachKindOfHost()
+    {
+        // 3a.2: a Server stopped without releasing its lease (Stop in Visual Studio) keeps it some minutes; the panel says until when.
+        var lease = LeaseRules.Take(Server, Now);
+
+        Assert.AreEqual(lease.Until + LeaseRules.ClockMargin + LeaseRules.DesktopExtraWait, LeaseRules.FreeFor(lease, Desktop));
+        Assert.AreEqual(lease.Until + LeaseRules.ClockMargin, LeaseRules.FreeFor(LeaseRules.Take(Desktop, Now), Server));
+        Assert.IsTrue(LeaseRules.IsHeldByAnother(lease, Desktop, LeaseRules.FreeFor(lease, Desktop).AddSeconds(-1)));
+        Assert.IsFalse(LeaseRules.IsHeldByAnother(lease, Desktop, LeaseRules.FreeFor(lease, Desktop)));
+
+        var until = LeaseRules.FreeFor(lease, Desktop).ToLocalTime().ToString("t");
+        Assert.AreEqual($"The Server keeps this job until {until}", JobTexts.HeldBy(lease, Desktop));
+        Assert.AreEqual("The Server keeps this job", JobTexts.HeldBy(lease), "without who asks, no time");
+        StringAssert.StartsWith(JobTexts.HeldBy(LeaseRules.Take(OtherDesktop, Now), Desktop), "Another computer keeps this job (PC, ana) until ");
+    }
+
+    [TestMethod]
     public void Mine_IsRenewedWhenHalfOfItIsGone_NotAtEachTick()
     {
         var lease = LeaseRules.Take(Desktop, Now);

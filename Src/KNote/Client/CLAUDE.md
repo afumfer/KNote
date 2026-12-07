@@ -596,13 +596,15 @@ Patrones ya establecidos que hay que seguir:
   alarmas) y tiene lo que corre y espera en el repositorio de la sesión (`IStore.Jobs.GetNowAsync`, `api/jobs`, leído al conectar, al reconectar y
   cuando un trabajo entra o sale de la lista; el progreso se aplica al llegar, `JobPanelRules.Apply`). En la cabecera, `Shared/KntJobsIndicator`: un
   icono que abre el panel (la Web no tiene menú *Tools*) y, con trabajos que llevan 2 s en marcha (T15), «2 jobs running». El panel es
-  `Shared/BackgroundJobsDialog` (`Large`): la pestaña *Now* (T16) con «Cancel» (quien lo pidió o un Admin; el `Server` lo comprueba). Los diálogos
+  `Shared/BackgroundJobsDialog` (`Large`, sin pie: se cierra con la X de la cabecera o Esc; sus pestañas con la mitad del padding de Radzen,
+  `BackgroundJobsDialog.razor.css`): la pestaña *Now* (T16) con «Cancel» (quien lo pidió o un Admin; el `Server` lo comprueba). Los diálogos
   que siguen un trabajo de KNote Atlas (el índice, los recursos, los resúmenes, «Update index» del aviso) lo hacen con
   `AppStoreService/KntJobWatch` (T.3a, T23): vuelven a leer su progreso cuando el hub trae un cambio de un trabajo de la mesa `Ai`, uno a la
   vez y como mucho una vez por segundo; sin hub, cada 10 s (T31). La lectura dice si queda algo que seguir; antes preguntaban cada 1-1,5 s.
   **T.3b**: la pestaña *Scheduled* del panel (`IStore.Jobs.GetScheduledAsync`, `api/jobs/scheduled`; una lectura a la vez y otra al final si se
   pidió mientras tanto, como `JobsHubClient.ReadAsync`: nunca se cancela, porque los cambios de un «Run now» llegan seguidos y cancelar
-  abortaba los `fetch`, y Visual Studio paraba la página en `http_wasm_abort`; se vuelve a leer cuando el hub trae que un trabajo de un tipo programado empezó o terminó): trabajo, cuándo (`JobTexts.Schedule`), quién se ocupa, última
+  abortaba los `fetch`, y Visual Studio paraba la página en `http_wasm_abort`; se vuelve a leer cuando el hub trae que un trabajo de un tipo programado empezó o terminó
+y, 3a.2, cada `JobPanelRules.ScheduledRefresh` (30 s) mientras la pestaña se ve, con `notifyErrors: false` y sin cambiar lo mostrado si falla): trabajo, cuándo (`JobTexts.Schedule`), quién se ocupa, última
   ejecución y estado; «Run now» (ProjectManager+, `KntAccess.CheckAsync`) y «Settings ...» (Admin): `Shared/JobSettingsDialog` (`Medium`), una
   sección por trabajo periódico del `Server` con las reglas de `JobSettingsEdit` (las mismas que `ClientWin`; la ventana, vacía y desactivada con
   «Every day at», y sin el límite de cada ejecución, T38-T39); guardar valida antes con `ToSettings`. Guardar da un solo aviso, el del panel («The settings of the scheduled jobs were saved.»): `SaveSettingsAsync` no

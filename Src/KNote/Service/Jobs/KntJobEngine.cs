@@ -627,7 +627,7 @@ public sealed class KntJobEngine : IAsyncDisposable
             slot.State = current;
             slot.HasLease = false;
         }
-        SetSlot(slot, EnumJobState.Waiting, LeaseRules.IsHeldByAnother(current.Lease, me, now) ? JobTexts.HeldBy(current.Lease)
+        SetSlot(slot, EnumJobState.Waiting, LeaseRules.IsHeldByAnother(current.Lease, me, now) ? JobTexts.HeldBy(current.Lease, me)
             : "Its lease could not be written: it is tried again");
         return false;
     }

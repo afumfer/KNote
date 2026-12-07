@@ -29,9 +29,15 @@ public static class LeaseRules
     {
         if (lease == null || IsMine(lease, me))
             return false;
-        var until = lease.Until + ClockMargin + (me.Host == EnumJobHosts.Server ? TimeSpan.Zero : DesktopExtraWait);
-        return nowUtc < until;
+        return nowUtc < FreeFor(lease, me);
     }
+
+    /// <summary>
+    /// When I can take a lease of another installation if it is not renewed (UTC): its end, the margin of the clocks and, for a desktop app,
+    /// the extra wait. A holder that is alive renews it before, so it moves.
+    /// </summary>
+    public static DateTime FreeFor(JobLeaseDto lease, Holder me) =>
+        lease.Until + ClockMargin + (me?.Host == EnumJobHosts.Server ? TimeSpan.Zero : DesktopExtraWait);
 
     /// <summary>Whether I can take it (or renew it): it is free, mine or expired for me.</summary>
     public static bool CanTake(JobLeaseDto lease, Holder me, DateTime nowUtc) => me != null && !IsHeldByAnother(lease, me, nowUtc);

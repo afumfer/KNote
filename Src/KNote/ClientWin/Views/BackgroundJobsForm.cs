@@ -37,6 +37,8 @@ public class BackgroundJobsForm : KntForm, IViewBackgroundJobs
     private readonly Button _moreLog;
     private readonly Button _refreshLog;
     private bool _settingLogRepository;
+    // 3a.2: Scheduled is read again while it is shown (JobPanelRules.ScheduledRefresh): a lease that expires changes it without a job event.
+    private readonly System.Windows.Forms.Timer _scheduledTimer;
     private const int LogTabIndex = 2;
     private const int LogWhatColumnIndex = 3;
     private const int ScheduledLastRunColumnIndex = 4;
@@ -62,7 +64,7 @@ public class BackgroundJobsForm : KntForm, IViewBackgroundJobs
         var now = new TabPage(JobTexts.NowTab) { Padding = new Padding(3) };
         tabs.TabPages.Add(now);
 
-        _list = new ListView { Dock = DockStyle.Fill, MultiSelect = false, HideSelection = false, FullRowSelect = true, ShowItemToolTips = true };
+        _list = new KntListView { Dock = DockStyle.Fill, MultiSelect = false, HideSelection = false, FullRowSelect = true, ShowItemToolTips = true };
         ListViewStyle.ApplyStandard(_list);
         _list.Columns.Add("Job", 200, HorizontalAlignment.Left);
         _list.Columns.Add("Repository", 130, HorizontalAlignment.Left);
@@ -83,7 +85,7 @@ public class BackgroundJobsForm : KntForm, IViewBackgroundJobs
         // T.3b, the tab Scheduled: the periodic jobs of each linked repository and the tasks of this computer.
         var scheduledPage = new TabPage(JobTexts.ScheduledTab) { Padding = new Padding(3) };
         tabs.TabPages.Add(scheduledPage);
-        _scheduled = new ListView { Dock = DockStyle.Fill, MultiSelect = false, HideSelection = false, FullRowSelect = true, ShowItemToolTips = true };
+        _scheduled = new KntListView { Dock = DockStyle.Fill, MultiSelect = false, HideSelection = false, FullRowSelect = true, ShowItemToolTips = true };
         ListViewStyle.ApplyStandard(_scheduled);
         _scheduled.Columns.Add("Repository", 130, HorizontalAlignment.Left);
         _scheduled.Columns.Add("Job", 150, HorizontalAlignment.Left);
@@ -96,6 +98,12 @@ public class BackgroundJobsForm : KntForm, IViewBackgroundJobs
         _scheduledError = new Label { Dock = DockStyle.Top, AutoSize = true, ForeColor = SystemColors.GrayText, Padding = new Padding(6, 4, 6, 4), Visible = false };
         scheduledPage.Controls.Add(_scheduled);
         scheduledPage.Controls.Add(_scheduledError);
+        _scheduledTimer = new System.Windows.Forms.Timer { Interval = (int)JobPanelRules.ScheduledRefresh.TotalMilliseconds };
+        _scheduledTimer.Tick += async (s, e) =>
+        {
+            if (!IsDisposed && Visible && WindowState != FormWindowState.Minimized && OnScheduled)
+                await LoadScheduledAsync(quiet: true);
+        };
         // T.3c, the tab Log (T49): the rows of the background jobs of a linked repository (the active one first) in the last days.
         var logPage = new TabPage(JobTexts.LogTab) { Padding = new Padding(3) };
         tabs.TabPages.Add(logPage);
@@ -112,7 +120,7 @@ public class BackgroundJobsForm : KntForm, IViewBackgroundJobs
         logTop.Controls.Add(new Label { Text = "Repository:", AutoSize = true, Margin = new Padding(3, 7, 3, 3) });
         logTop.Controls.Add(_logRepository);
         logTop.Controls.Add(_logSummary);
-        _log = new ListView { Dock = DockStyle.Fill, MultiSelect = false, HideSelection = false, FullRowSelect = true, ShowItemToolTips = true };
+        _log = new KntListView { Dock = DockStyle.Fill, MultiSelect = false, HideSelection = false, FullRowSelect = true, ShowItemToolTips = true };
         ListViewStyle.ApplyStandard(_log);
         _log.Columns.Add("When", 150, HorizontalAlignment.Left);
         _log.Columns.Add("Job", 170, HorizontalAlignment.Left);
@@ -288,9 +296,16 @@ public class BackgroundJobsForm : KntForm, IViewBackgroundJobs
         base.OnLoad(e);
         FooterButtons.FitTexts(this);
         RefreshView();
+        _scheduledTimer.Start();
     }
 
     protected override void OnUserClosing(FormClosingEventArgs e) => _ctrl.Finalize();
+
+    protected override void OnFormClosed(FormClosedEventArgs e)
+    {
+        _scheduledTimer.Dispose();
+        base.OnFormClosed(e);
+    }
 
     #endregion
 
@@ -344,7 +359,8 @@ public class BackgroundJobsForm : KntForm, IViewBackgroundJobs
         }
     }
 
-    private async Task LoadScheduledAsync()
+    // quiet: the reading of the timer (a failure is not shown each 30 s; the tab keeps what it had).
+    private async Task LoadScheduledAsync(bool quiet = false)
     {
         try
         {
@@ -352,7 +368,7 @@ public class BackgroundJobsForm : KntForm, IViewBackgroundJobs
         }
         catch (Exception ex)
         {
-            if (!IsDisposed)
+            if (!IsDisposed && !quiet)
                 ShowInfo($"The scheduled jobs could not be read: {ex.Message}");
         }
     }

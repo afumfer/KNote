@@ -765,9 +765,12 @@ estado, del progreso y de las preguntas son los de `Model/Core/SemanticIndexText
   (`KNoteManagementCtrl.RefreshJobsIndicator`) cuenta con `JobPanelRules.Running` en cada `JobChanged` y vuelve a mirar con un temporizador cuando
   el primero que aún no cuenta llega a los 2 s (T15: el tic de las alarmas no lo hace parpadear). Las columnas de *Now* y *Scheduled* se ajustan a sus textos
   (`ListViewColumnResizer.FitToContent`: cabecera y celdas medidas con la fuente de la lista, cada una como mucho el 30 %, la principal el resto; no
-  encogen mientras la ventana está abierta, para que no salten con cada cambio de un trabajo). Tests en `BackgroundJobsCtrlTests`.
+  encogen mientras la ventana está abierta, para que no salten con cada cambio de un trabajo). Sus tres listas son `Utils/KntListView` (3a.2): WinForms
+  falla (`ListViewSubItemCollection[-1]` en el hit test de accesibilidad de `WmMouseDown`) si la lista se rellena mientras se pulsa, y esa lista solo
+  traga ese error, tras haberse tratado el clic. Tests en `BackgroundJobsCtrlTests` y `KntListViewTests`.
   **T.3b**: la pestaña *Scheduled* del panel (`BackgroundJobsCtrl.LoadScheduledAsync`, fuera del hilo de la UI, la última respuesta gana; se lee al
-  elegir la pestaña y otra vez cuando un trabajo programado empieza o termina): una línea por trabajo periódico de cada repositorio vinculado
+  elegir la pestaña, otra vez cuando un trabajo programado empieza o termina y, 3a.2, cada `JobPanelRules.ScheduledRefresh` mientras se ve, sin
+  mensajes si falla, porque un testigo que caduca no es un cambio de un trabajo): una línea por trabajo periódico de cada repositorio vinculado
   (`JobScheduledRules.Rows`, con `Jobs.GetSettingsAsync`/`GetStatesAsync` de su servicio; uno que falla se dice en `ScheduledError`), las de otra
   instalación solo para ver (T35) y, como «This computer» (T32), el autoguardado y la revisión de alarmas, con lo que anota la app
   (`DesktopJobs.LastAutoSave`, que pone `SaveNotes` solo en el autoguardado, y `LastAlarmsCheck`, `MessagesManagementCtrl`). «Run now»
@@ -824,6 +827,9 @@ estado, del progreso y de las preguntas son los de `Model/Core/SemanticIndexText
   `IndexMaintenanceJob` (apagado de serie): solo corre con «Background work on this computer» y Staff en su repositorio (`DesktopJobHost.CannotRun`);
   `DesktopIndexRefresher.Nudge` lo empuja con cada nota guardada, y `SemanticIndexJob.Start(..., cause)` (la puesta al día tras un resumen o los
   recursos) es un empujón si esta app tiene su testigo, y nada si lo tiene otra instalación. Tests en `IndexMaintenanceDesktopTests`.
+  **3a.2**: también registra `ResourcesMaintenanceJob` (las fotos y los documentos, apagado de serie, de noche), con los proveedores de chat de
+  `Settings.Ai.Providers` (el LLM recomendado del repositorio, sin reserva) y Staff (`DesktopJobHost.CannotRun`); cuando hizo algo, la puesta al día
+  del índice de siempre en el hilo de la UI (`SemanticIndexJob.Start` con `AtlasJobProgress.AfterResources`).
 - **Búsqueda y filtro largos** (4.6b, pedido por el propietario): la pestaña *Search/Filter* (`KNoteManagementCtrl.RefreshActiveFilterWithServiceRef`)
   no usa el cursor de espera, sino `Views/WorkProgressForm` (`IViewKNoteManagement.ShowWorkInProgress`): una ventana sobre
   la principal, que se muestra si dura más de 400 ms, con barra en movimiento y «Cancel». `NotesSelectorCtrl.LoadSearchEntities`/
