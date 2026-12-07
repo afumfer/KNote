@@ -35,7 +35,7 @@
 @if (meaningPages != null)
 {
     <SemanticPendingNotice Pending="@meaningPages.PendingNotes" ForFullRun="@meaningPages.NotesForFullRun" WithoutFiles="@meaningPages.NotesWithoutFiles"
-                           BeingUpdated="@meaningPages.IndexBeingUpdated" ListKey="@filterVersion.ToString()" Indexed="OnUpdateIndex" />
+                           BeingUpdated="@meaningPages.IndexBeingUpdated" MaintainedBy="@meaningPages.IndexMaintainedBy" ListKey="@filterVersion.ToString()" Indexed="OnUpdateIndex" />
 }
 <RadzenCard class="rz-p-1" Style="flex: 1; min-height: 0">
     <RadzenSplitter class="@(appState.NotesPreviewVisible == true ? null : "knt-preview-hidden")" Resize="paneSizes.Resized">

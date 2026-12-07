@@ -645,7 +645,8 @@ public partial class NotesSelectorForm : KntForm, IViewNotesSelector
         _labelMeaningNotice.Text = updated
             ? SemanticIndexTexts.IndexUpdated
             : pending
-            ? SemanticIndexTexts.PendingInSearch(_ctrl.PendingNotes, _ctrl.NotesForFullRun, _ctrl.NotesWithoutFiles, canRun, _ctrl.IndexBeingUpdated)
+            ? SemanticIndexTexts.PendingInSearch(_ctrl.PendingNotes, _ctrl.NotesForFullRun, _ctrl.NotesWithoutFiles, canRun, _ctrl.IndexBeingUpdated,
+                _ctrl.IndexMaintainedBy)
                 + (_ctrl.IndexRunning ? " The index is being brought up to date: the search is repeated when it ends." : "")
             : photos ? $"{ResourceProcessingTexts.Photos(count)} found." : "";
         _buttonSearchAgain.Visible = updated;

@@ -79,6 +79,10 @@ Client (I*WebApiService) ──HTTP/JWT──► XxxController ──► IKntSer
   **T.3c** (el registro, ver el `CLAUDE.md` raíz): sin rutas nuevas. Las ejecuciones de los trabajos del `Server` se anotan en el historial del
   repositorio (el motor, con el servicio de cada ejecución) y la Web las lee con `POST api/history/changes` (`EntityName = Job`): la pestaña *Log*
   y «Repository changes», para cualquier usuario. Los trabajos de KNote Atlas dan su resultado con `KntAtlasOutcomes` (las notas que tocaron).
+  **KNote Atlas 3a.1** (ver el `CLAUDE.md` raíz): registra `IndexMaintenanceJob` (apagado de serie; se enciende en *Background jobs* › *Scheduled* ›
+  *Settings ...*); `ServerIndexRefresher.Nudge` lo empuja a 5 min con cada nota guardada desde la Web; con el mantenimiento activo, la puesta al día
+  que `KntAtlasJobs` lanzaba tras un resumen o los recursos (`IndexAfter`) es un empujón inmediato si este `Server` tiene su testigo, y nada si lo
+  tiene otra instalación. Sin rutas nuevas: la búsqueda (`api/semantic/search`, `notes/{id}/similar`, la selección) lleva `IndexMaintainedBy`.
 - **Raíz de contenido** = carpeta de la aplicación (`AppContext.BaseDirectory`, `KntLocal.ContentRootPath`) salvo en
   `Development` (la del proyecto): arrancado por el sistema, un servicio o el lanzador, el directorio de trabajo puede
   ser otro y la app saldría en blanco. En IIS no cambia nada (ANCM ya usa esa carpeta).

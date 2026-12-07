@@ -55,6 +55,8 @@ public class CommandAuthorizationMatrixTests
             // search by meaning.
             "KntSemanticSearchGetIndexStatusAsyncCommand", "KntSemanticSearchRefreshPendingAsyncCommand",
             "KntSemanticSearchSearchAsyncCommand", "KntSemanticSearchGetSimilarNotesAsyncCommand",
+            // KNote Atlas, stage 3a (A8): who maintains the index (the notices of the searches).
+            "KntSemanticSearchGetIndexMaintainerAsyncCommand",
             // KNote Atlas, stage 4: what «Process pending resources» would process (counts, no content).
             "KntResourceContentGetProcessingStatusAsyncCommand",
             // KNote Atlas, stage 4: the text read of a document (the same notes the user sees).
@@ -85,6 +87,9 @@ public class CommandAuthorizationMatrixTests
 
         // Creating, editing and deleting notes and everything inside them. KntNotesGetAlarmNotesIdAsyncCommand
         // is here too: besides reading the due alarms it updates them (alarm processing).
+        // KNote Atlas, stage 3a (A4): the maintenance of the index, only with the job on and its lease in this installation.
+        Add(nameof(EnumRoles.Staff), "KntSemanticSearchMaintainIndexAsyncCommand");
+
         Add(nameof(EnumRoles.Staff),
             "KntFoldersUpdateOrderNotesAsyncCommand",
             "KntNotesNewAsyncCommand", "KntNotesNewExtendedAsyncCommand", "KntNotesSaveAsyncCommand",

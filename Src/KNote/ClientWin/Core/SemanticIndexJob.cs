@@ -76,6 +76,18 @@ public class SemanticIndexJob
     {
         if (IsRunning)
             return false;
+        // Stage 3a, A8: started by KNote with the maintenance of the index active, a nudge of the maintenance if this app keeps it, and
+        // nothing if another installation does.
+        if (cause != null && service?.RepositoryRef?.RepositoryId is Guid repositoryId && _jobs.Engine is { } engine)
+        {
+            var (keeper, mine) = engine.Keeper(repositoryId, JobKinds.IndexMaintenance);
+            if (keeper != null)
+            {
+                if (mine)
+                    engine.Nudge(repositoryId, JobKinds.IndexMaintenance, TimeSpan.Zero);
+                return false;
+            }
+        }
         _cause = cause;
 
         _uiContext = SynchronizationContext.Current;

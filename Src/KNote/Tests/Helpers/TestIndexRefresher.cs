@@ -15,4 +15,9 @@ internal sealed class TestIndexRefresher : IKntIndexRefresher
         Requests++;
         return true;
     }
+
+    // Stage 3a, A3: the notes marked as changed (each save of a note that is indexed).
+    public int Nudges { get; private set; }
+
+    public void Nudge(IKntService service) => Nudges++;
 }

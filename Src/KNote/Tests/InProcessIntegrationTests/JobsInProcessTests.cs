@@ -242,6 +242,44 @@ public class JobsInProcessTests
 
     private const string Password = "InProcess-Test-Password-1!";
 
+    // KNote Atlas, stage 3a (A8): with the maintenance of the index on and kept by this Server, the search does not ask for the update and
+    // says who brings the notes up to date.
+    [TestMethod]
+    public async Task WithTheIndexMaintenanceOn_TheSearchDoesNotAskForTheUpdate_AndSaysThisServerBringsTheNotesUpToDate()
+    {
+        var service = Service();
+        var engine = _factory.Services.GetRequiredService<KntJobsService>().Engine;
+        var settings = (await service.Jobs.GetSettingsAsync()).Entity;
+        try
+        {
+            settings.Jobs.Add(new JobSettingsDto
+            {
+                Kind = JobKinds.IndexMaintenance, Enabled = true, Schedule = new JobScheduleDto { EveryMinutes = 15 }, MaxItems = 50
+            });
+            Assert.IsTrue((await service.Jobs.SaveSettingsAsync(settings)).IsValid);
+            await engine.RefreshAsync(RepositoryId);
+            await engine.TickAsync();
+            await JobTestWaits.Until(() => engine.Keeper(RepositoryId, JobKinds.IndexMaintenance).Mine
+                && engine.Snapshot().Any(j => j.Kind == JobKinds.IndexMaintenance && j.State == EnumJobState.Scheduled),
+                "the Server keeps the maintenance and its first run ends");
+            var (guest, _) = await GuestClientAsync();
+            using var client = guest;
+            await AddNoteAsync(service, "Glacier", "Ice of the glacier in the high mountains.");
+
+            var found = await ReadAsync<SemanticSearchResultDto>(await guest.PostAsJsonAsync("api/semantic/search",
+                new SemanticSearchRequestDto { Text = "glacier ice mountains" }));
+
+            Assert.IsTrue(found.PendingNotes >= 1);
+            Assert.AreEqual(("this Server", false), (found.IndexMaintainedBy, found.IndexBeingUpdated));
+        }
+        finally
+        {
+            settings.Jobs.RemoveAll(j => j.Kind == JobKinds.IndexMaintenance);
+            Assert.IsTrue((await service.Jobs.SaveSettingsAsync(settings)).IsValid);
+            await engine.RefreshAsync(RepositoryId);
+        }
+    }
+
     private static async Task<HttpClient> NewClientAsync(string role)
     {
         var id = Guid.NewGuid();

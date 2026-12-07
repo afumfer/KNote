@@ -295,7 +295,9 @@ estado, del progreso y de las preguntas son los de `Model/Core/SemanticIndexText
   al terminar, la página repite la búsqueda si la lista es la misma (`ListKey`). **La búsqueda no espera al índice** (T.2b, J6, T5): con
   `BeingUpdated` (`SemanticSearchResultDto.IndexBeingUpdated`) el aviso dice que se pone al día en segundo plano y, cuando el hub
   (`JobsHubClient.JobReceived`) trae el fin del `IndexRefreshJob` con notas puestas al día, ofrece «Search again» (`Indexed`), sin cambiar la lista
-  sola; las notas parecidas lo dicen igual (`NoteSimilarNotes`). Por significado no hay paginación en el Server: `KntMeaningSearchPages`
+  sola; las notas parecidas lo dicen igual (`NoteSimilarNotes`). Con el mantenimiento del índice activo (KNote Atlas 3a.1,
+  `MaintainedBy` = `SemanticSearchResultDto.IndexMaintainedBy`) no se pide nada: el aviso dice quién las pondrá al día, sin «Search again», y las
+  parecidas, `NoteMaintained`. Por significado no hay paginación en el Server: `KntMeaningSearchPages`
   hace la búsqueda con la primera página que pide `NotesGrid` y le da las demás en memoria, ordenadas con
   `NoteListSorter` (sin orden, de más a menos parecida). `NotesGrid.ShowSimilarity` añade las columnas «Similarity» y
   «Fragment» (no se ordenan con su cabecera). Encima, el aviso de las notas sin poner al día con «Update index» (la

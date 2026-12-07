@@ -431,7 +431,7 @@ independientes. Se configuran en `Server/appsettings.json` → sección `Reposit
     (`IKntService.IndexRefresher`, `IKntIndexRefresher`, que pone cada host como `EmbeddingGenerators`: el `IndexRefreshJob` de su motor,
     mesa `Ai`, uno por repositorio), solo si hay pendientes que ella puede hacer (`SemanticIndexTexts.NeedsRefresh`), y lo dicen
     (`SemanticSearchResultDto.IndexBeingUpdated`, `NoteSelectionResultDto.IndexBeingUpdated`): las apps ofrecen «Search again» al terminar.
-    Sin pedidor (KntScript, tests), solo informan. No se pide si la búsqueda solo se vuelve a mostrar
+    Sin pedidor (KntScript, tests), solo informan. Con el mantenimiento del índice activo (3a.1, ver «Trabajos en segundo plano») no se pide nada: dicen quién las pondrá al día. No se pide si la búsqueda solo se vuelve a mostrar
     (`SemanticSearchRequestDto.BringIndexUpToDate = false`, ClientWin al volver a la pestaña *Search/Filter*). Una nota que falla
     se reintenta en la siguiente ejecución: las puestas al día rápidas la dejan tras `MaxFailuresPerProcess` (3) fallos en el
     proceso (y el aviso de la búsqueda la cuenta en `NotesForFullRun`); *crear / actualizar* y *rehacer* la intentan siempre
@@ -820,6 +820,23 @@ ver «Alarmas que vencen»): no son un trabajo del motor, los anota el comando q
 `ServiceTests/JobLogServiceTests`, `InProcessIntegrationTests/JobsInProcessTests` y `ClientWin.Tests/BackgroundJobsCtrlTests` y
 `RepositoryChangesCtrlTests`. Un test que mira la base de datos tras una ejecución espera a que **termine** (estado `Scheduled` o la
 `CompletionAsync`), no a que empiece: la anotación retrasa el final. La medida es `Tests/ServiceTests/JobsStateMeasure` (ver `ClientWin.Tests/CLAUDE.md`) y las pruebas a mano, la parte 4 de `C:\Dev\KNote-Atlas\Guia-evaluaciones.md`.
+**KNote Atlas 3a.1, el índice mantenido** (especificación en `C:\Dev\KNote-Atlas\03-Etapa-3a.md`, A1-A5, A8): **`Service/Jobs/IndexMaintenanceJob`**, un
+periódico de la mesa `Ai`, `Maintenance`, con testigo, en los dos hosts; **apagado de serie**, cada 15 min, 50 notas por ejecución (`MaxItems`). Cada
+ejecución pasa por el comando Staff `SemanticSearch.MaintainIndexAsync`, que **solo** trabaja con el trabajo encendido y el testigo de esta
+instalación (`IndexMaintenanceJob.CannotMaintainAsync`, con `IKntService.JobHost`; el motor lo pone en el servicio con que corre un trabajo si no lo
+tiene), dentro de `KntAuthorizationBypass`: `KntSemanticIndexer` con su límite, también las notas de más de 64 fragmentos, sin reintentar las que
+fallaron 3 veces en el proceso, cediendo entre notas (`Yield` → `MoreWork`, como al llegar al límite); con el índice sin terminar de crear o rehacer,
+lo termina y lo marca listo (`KeepState`), y con el índice listo no escribe su estado. **Condiciones** (A5): el modelo de embeddings del repositorio
+resoluble aquí (`IKntJobServiceCondition`, nuevo: el motor la pregunta, asíncrona, al releer los ajustes y el estado; sin él no toma el testigo,
+`JobTexts.ModelNotHere`) y, en `ClientWin`, Staff en ese repositorio (`DesktopJobHost.CannotRun`, `JobTexts.NeedsStaff`). **El empujón** (A3):
+marcar una nota (`KntSemanticIndexer.MarkStaleAsync`) o crearla (`NoteAdded`) llama a `IKntIndexRefresher.Nudge`, que el host pasa al motor
+(`Nudge` de `IndexMaintenance` a 5 min, `IndexMaintenanceJob.NudgeDelay`; cada cambio lo aplaza). **Con el mantenimiento activo** (A8: encendido y
+su testigo vigente, de cualquier instalación; `IndexMaintenanceJob.KeeperAsync`, `SemanticSearch.GetIndexMaintainerAsync`, Guest) la búsqueda,
+las parecidas y «Talks about…» **no piden** la puesta al día y dicen quién pondrá al día las notas (`IndexMaintainedBy`, `JobTexts.Maintainer`:
+«this Server», «this computer», «the Server», «another computer: PC, user»; textos en `SemanticIndexTexts.Maintained*`, sin «Search again»), y la
+puesta al día que KNote lanzaba sola tras un resumen o los recursos pasa a ser un empujón inmediato si esta instalación tiene el testigo y nada
+si lo tiene otra (`KntJobEngine.Keeper`, lo que el motor leyó). Sin mantenimiento, todo sigue igual. Tests en `Tests/ServiceTests/IndexMaintenanceJobTests`,
+`JobTextsMaintainerTests`, `SemanticIndexTextsTests`, `InProcessIntegrationTests/JobsInProcessTests` y `ClientWin.Tests/IndexMaintenanceDesktopTests`.
 
 - **Piezas** (`Service/Jobs/KntJob.cs`): `IKntJob` (`Kind`, `Traits`, `DefaultSettings`, `RunAsync`), `KntJobTraits` (ámbito repositorio o
   instalación, mesa, urgencia, si necesita testigo, si es periódico, en qué hosts, si corre al abrir un repositorio), `KntJobContext` (el

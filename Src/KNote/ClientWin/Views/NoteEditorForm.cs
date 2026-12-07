@@ -1680,7 +1680,9 @@ public partial class NoteEditorForm : KntForm, IViewNoteEditorEmbeddable<NoteExt
             listViewSimilarNotes.Items.Add(item);
         }
         // T5: the note is being brought up to date in the background; its similar notes, with the vectors there are.
-        labelSimilarNotesStatus.Text = result.Entity.IndexBeingUpdated
+        labelSimilarNotesStatus.Text = !string.IsNullOrEmpty(result.Entity.IndexMaintainedBy)
+            ? SemanticIndexTexts.NoteMaintained(result.Entity.IndexMaintainedBy)
+            : result.Entity.IndexBeingUpdated
             ? SemanticIndexTexts.NoteBeingUpdated
             : _similarNotes.Count == 0
             ? $"None {SemanticSearchRules.MinSimilarNotes:0.00} or more similar, not related to this note yet."

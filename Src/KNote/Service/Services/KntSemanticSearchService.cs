@@ -3,6 +3,7 @@ using System.Threading;
 using System.Threading.Tasks;
 using KNote.Model;
 using KNote.Model.Dto;
+using KNote.Model.Jobs;
 using KNote.Service.Core;
 using KNote.Service.Interfaces;
 using KNote.Service.ServicesCommands;
@@ -37,6 +38,18 @@ public class KntSemanticSearchService : KntServiceBase, IKntSemanticSearchServic
     public async Task<Result<SemanticIndexProgressDto>> RefreshPendingAsync(SemanticIndexRefreshRequest request)
     {
         var command = new KntSemanticSearchRefreshPendingAsyncCommand(Service, request);
+        return await ExecuteCommand(command);
+    }
+
+    public async Task<Result<SemanticIndexProgressDto>> MaintainIndexAsync(SemanticIndexMaintainRequest request)
+    {
+        var command = new KntSemanticSearchMaintainIndexAsyncCommand(Service, request);
+        return await ExecuteCommand(command);
+    }
+
+    public async Task<Result<JobLeaseDto>> GetIndexMaintainerAsync()
+    {
+        var command = new KntSemanticSearchGetIndexMaintainerAsyncCommand(Service);
         return await ExecuteCommand(command);
     }
 

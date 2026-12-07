@@ -76,6 +76,17 @@ public interface IKntJobCondition
 }
 
 /// <summary>
+/// A job that needs to read its repository to say whether it can run here (stage 3a, A5: the repository's model, configured in this
+/// installation). The engine asks it with a service of the system of the repository when it reads again the settings and the state of the
+/// job (every KntJobEngineOptions.Refresh, and at once after RefreshAsync), and keeps the answer: a job that cannot run here does not take
+/// its lease, so another installation does it. Null: it can.
+/// </summary>
+public interface IKntJobServiceCondition
+{
+    Task<string> CannotRunAsync(IKntService service);
+}
+
+/// <summary>
 /// What a kind of job is: whose (each repository or the installation), its lane, its urgency by default, whether only one installation
 /// does it (its lease), whether it is periodic (with settings and a state in the repository), on which hosts it runs and whether it also
 /// runs, automatically, when a repository is opened in the host (it appears in IKntJobHost.Repositories: the purge of the history).

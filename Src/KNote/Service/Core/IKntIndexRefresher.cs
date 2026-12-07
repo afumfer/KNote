@@ -9,4 +9,13 @@ public interface IKntIndexRefresher
 {
     /// <summary>Asks for the quick update of the pending notes of the repository of the service. True: it is queued or running.</summary>
     bool Request(IKntService service);
+
+    /// <summary>
+    /// A note of the repository of the service changed (stage 3a, A3): the maintenance of the index (IndexMaintenanceJob) runs a while
+    /// after, and each change postpones it (the index waits until the editing ends). The engine does nothing with it while the maintenance
+    /// is off or another installation holds it.
+    /// </summary>
+    void Nudge(IKntService service)
+    {
+    }
 }

@@ -3,6 +3,7 @@ using System.Threading;
 using System.Threading.Tasks;
 using KNote.Model;
 using KNote.Model.Dto;
+using KNote.Model.Jobs;
 
 namespace KNote.Service.Interfaces;
 
@@ -27,6 +28,19 @@ public interface IKntSemanticSearchService
     /// goes on. Any user.
     /// </summary>
     Task<Result<SemanticIndexProgressDto>> RefreshPendingAsync(SemanticIndexRefreshRequest request);
+
+    /// <summary>
+    /// The maintenance of the index (stage 3a, A2, A4: the job IndexMaintenance): the pending notes up to a limit, also the ones with many
+    /// fragments, nothing while another run goes on. Only if the job is on in the repository and this installation (IKntService.JobHost)
+    /// holds its lease. Staff (the desktop app runs it with its user).
+    /// </summary>
+    Task<Result<SemanticIndexProgressDto>> MaintainIndexAsync(SemanticIndexMaintainRequest request);
+
+    /// <summary>
+    /// Who maintains the index of the repository now (stage 3a, A8): the lease of the job IndexMaintenance if it is on and the lease is
+    /// valid, of any installation; null (a valid result) without maintenance. Guest.
+    /// </summary>
+    Task<Result<JobLeaseDto>> GetIndexMaintainerAsync();
 
     /// <summary>Removes the index of another model than the repository's (that one is rebuilt, not removed). Admin.</summary>
     Task<Result> DeleteModelIndexAsync(string indexKey);
@@ -77,4 +91,16 @@ public class SemanticIndexRefreshRequest
     public CancellationToken CancellationToken { get; set; }
 
     public override string ToString() => $"MaxNotes: {MaxNotes}, MaxDuration: {MaxDuration}";
+}
+
+public class SemanticIndexMaintainRequest
+{
+    // A1: 50 notes for each run of the maintenance (the job's MaxItems).
+    public const int DefaultMaxNotes = 50;
+
+    public int MaxNotes { get; set; } = DefaultMaxNotes;
+    public IProgress<SemanticIndexProgressDto> Progress { get; set; }
+    public CancellationToken CancellationToken { get; set; }
+
+    public override string ToString() => $"MaxNotes: {MaxNotes}";
 }

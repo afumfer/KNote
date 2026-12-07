@@ -26,7 +26,7 @@ else if (SemanticIndexTexts.ShowsPendingNotice(Pending, WithoutFiles) || run != 
 {
     <RadzenAlert AlertStyle="AlertStyle.Info" Variant="Variant.Flat" Shade="Shade.Lighter" AllowClose="false" Size="AlertSize.Small" class="rz-m-0">
         <RadzenStack Orientation="Orientation.Horizontal" AlignItems="AlignItems.Center" Gap="0.5rem" Wrap="FlexWrap.Wrap">
-            <span>@SemanticIndexTexts.PendingInSearch(Pending, ForFullRun, WithoutFiles, canRun, waiting)</span>
+            <span>@SemanticIndexTexts.PendingInSearch(Pending, ForFullRun, WithoutFiles, canRun, waiting, MaintainedBy)</span>
             @if (run != null)
             {
                 <span><b>@RunText</b></span>
@@ -48,6 +48,8 @@ else if (SemanticIndexTexts.ShowsPendingNotice(Pending, WithoutFiles) || run != 
     [Parameter] public int WithoutFiles { get; set; }
     // J6, T5: the search asked for the update of its pending notes in the background (the hub says when it ends).
     [Parameter] public bool BeingUpdated { get; set; }
+    // Stage 3a, A8: the maintenance of the index brings them up to date (who, in words); nothing was asked, no «Search again».
+    [Parameter] public string? MaintainedBy { get; set; }
     // The list shown (its key): the search is repeated only if it is still the same when the indexing ends.
     [Parameter] public string ListKey { get; set; } = "";
     [Parameter] public EventCallback Indexed { get; set; }

@@ -329,6 +329,27 @@ internal static class KntSemanticIndexer
         {
             service.Logger?.LogWarning(ex, "Semantic index: the notes could not be marked as changed.");
         }
+
+        // Stage 3a, A3: the maintenance of the index, a while after the last change (also a note whose mark failed: it changed).
+        Nudge(service);
+    }
+
+    /// <summary>
+    /// A new note (stage 3a, A3): it is pending because it has no rows (nothing to mark), and the maintenance of the index is nudged as for a
+    /// change. A failure is logged: the save goes on.
+    /// </summary>
+    public static void NoteAdded(IKntService service) => Nudge(service);
+
+    private static void Nudge(IKntService service)
+    {
+        try
+        {
+            service.IndexRefresher?.Nudge(service);
+        }
+        catch (Exception ex)
+        {
+            service.Logger?.LogWarning(ex, "Semantic index: the maintenance could not be nudged.");
+        }
     }
 
     #endregion

@@ -142,6 +142,8 @@ public static class NoteRelevanceRules
         // J6, T5: «Talks about…» asked for the update of the semantic index in the background.
         if (selection.IndexBeingUpdated)
             text += " " + SemanticIndexTexts.SelectionBeingUpdated;
+        else if (!string.IsNullOrEmpty(selection.IndexMaintainedBy))
+            text += " " + SemanticIndexTexts.SelectionMaintained(selection.IndexMaintainedBy);
         return text;
     }
 

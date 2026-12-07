@@ -99,6 +99,7 @@
                                ForFullRun="@(ResourcesShown ? resourcesFound!.NotesForFullRun : meaningPages!.NotesForFullRun)"
                                WithoutFiles="@(ResourcesShown ? resourcesFound!.NotesWithoutFiles : meaningPages!.NotesWithoutFiles)"
                                BeingUpdated="@(ResourcesShown ? resourcesFound!.IndexBeingUpdated : meaningPages!.IndexBeingUpdated)"
+                               MaintainedBy="@(ResourcesShown ? resourcesFound!.IndexMaintainedBy : meaningPages!.IndexMaintainedBy)"
                                ListKey="@ListKey()" Indexed="OnUpdateIndex" />
     }
 

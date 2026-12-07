@@ -338,6 +338,8 @@ public class KntNotesSaveAsyncCommand : KntCommandSaveServiceBase<NoteDto, Resul
             Param.NoteId = Guid.NewGuid();
             history = await KntHistory.PrepareSaveAsync(Service, null, Param);
             res = await Repository.Notes.AddAsync(Param, history);
+            if (res.IsValid)
+                KntSemanticIndexer.NoteAdded(Service);
             return res;
         }
         else
@@ -351,6 +353,8 @@ public class KntNotesSaveAsyncCommand : KntCommandSaveServiceBase<NoteDto, Resul
             {
                 history = await KntHistory.PrepareSaveAsync(Service, null, Param);
                 res = await Repository.Notes.AddAsync(Param, history);
+                if (res.IsValid)
+                    KntSemanticIndexer.NoteAdded(Service);
             }
             else
             {

@@ -65,6 +65,7 @@ internal static class KntNoteSelection
 
         var meaningUsed = !string.IsNullOrWhiteSpace(request.MeaningText);
         var indexBeingUpdated = false;
+        string indexMaintainedBy = null;
         if (meaningUsed && sources.Count > 0)
         {
             var about = await AboutAsync(service, request.MeaningText, sources.Select(s => s.NoteId).ToHashSet(), request.BringIndexUpToDate,
@@ -72,6 +73,7 @@ internal static class KntNoteSelection
             if (about.Ids == null)
                 return null;
             indexBeingUpdated = about.BeingUpdated;
+            indexMaintainedBy = about.MaintainedBy;
             sources = sources.Where(s => about.Ids.Contains(s.NoteId)).ToList();
         }
 
@@ -83,7 +85,7 @@ internal static class KntNoteSelection
         if (!result.IsValid)
             return null;
 
-        var selection = new NoteSelectionResultDto { MeaningUsed = meaningUsed, IndexBeingUpdated = indexBeingUpdated, RelevanceNote = relevanceNote };
+        var selection = new NoteSelectionResultDto { MeaningUsed = meaningUsed, IndexBeingUpdated = indexBeingUpdated, IndexMaintainedBy = indexMaintainedBy, RelevanceNote = relevanceNote };
         var notes = new List<(NoteSelectionSourceDto Source, EnumNoiseReason Noise, string Text)>();
         foreach (var source in sources)
         {
@@ -142,16 +144,16 @@ internal static class KntNoteSelection
 
     // The notes among candidates about text, by meaning, with the vectors there are (J6, T5: the update of the pending notes is asked for
     // in the background, BeingUpdated; not when the selection is only shown again, bringIndexUpToDate false). Ids null: an error.
-    private static async Task<(HashSet<Guid> Ids, bool BeingUpdated)> AboutAsync(IKntService service, string text, HashSet<Guid> candidates,
+    private static async Task<(HashSet<Guid> Ids, bool BeingUpdated, string MaintainedBy)> AboutAsync(IKntService service, string text, HashSet<Guid> candidates,
         bool bringIndexUpToDate, CancellationToken cancellationToken, ResultBase result)
     {
         var index = await KntSemanticSearcher.OpenAsync(service, result);
         if (index == null)
-            return (null, false);
+            return (null, false, null);
 
-        bool beingUpdated;
+        (bool beingUpdated, string maintainedBy) refresh;
         using (KntTimings.Measure("Selection «Talks about…» · update of the index asked for"))
-            beingUpdated = await KntSemanticSearcher.RequestRefreshAsync(service, index, bringIndexUpToDate);
+            refresh = await KntSemanticSearcher.RequestRefreshAsync(service, index, bringIndexUpToDate);
 
         float[] query;
         try
@@ -163,14 +165,14 @@ internal static class KntNoteSelection
         catch (Exception ex) when (ex is not OperationCanceledException)
         {
             result.AddErrorMessage($"The model {index.Models.EmbeddingModel} could not calculate the vector of «{text}»: {ex.Message}");
-            return (null, beingUpdated);
+            return (null, refresh.beingUpdated, refresh.maintainedBy);
         }
 
         KntSemanticIndexCache.Snapshot snapshot;
         using (KntTimings.Measure("Selection «Talks about…» · vectors of the index read"))
             snapshot = await KntSemanticSearcher.VectorsAsync(service, index, cancellationToken);
         return (SemanticSearchRules.Rank(snapshot.Chunks, query, SemanticSearchRules.MinSimilarity, candidates.Contains)
-            .Select(m => m.NoteId).ToHashSet(), beingUpdated);
+            .Select(m => m.NoteId).ToHashSet(), refresh.beingUpdated, refresh.maintainedBy);
     }
 
     /// <summary>

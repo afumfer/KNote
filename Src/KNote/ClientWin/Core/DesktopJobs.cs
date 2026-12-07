@@ -2,6 +2,7 @@ using KNote.Model;
 using KNote.Model.Jobs;
 using KNote.Service.Core;
 using KNote.Service.Jobs;
+using KNote.Service.ServicesCommands;
 using Microsoft.Extensions.Logging;
 
 namespace KNote.ClientWin.Core;
@@ -26,6 +27,8 @@ public sealed class DesktopJobs
         Engine.Register(new HistoryPurgeJob());
         // The quick update of the semantic index that a search asks for (J6, T5): the search does not wait for it.
         Engine.Register(new IndexRefreshJob());
+        // KNote Atlas, stage 3a (A1): the maintenance of the semantic index, off by default; with Staff in the repository (DesktopJobHost.CannotRun).
+        Engine.Register(new IndexMaintenanceJob());
         // The runs of KNote Atlas: the Ai lane, asked for by a person.
         foreach (var kind in new[] { JobKinds.SemanticIndex, JobKinds.Resources, JobKinds.DocumentProcess })
             Engine.Register(new KntDelegateJob(kind,
@@ -205,7 +208,14 @@ public sealed class DesktopJobHost : IKntJobHost
     {
     }
 
-    public string CannotRun(Guid? repositoryId, IKntJob job) => null;
+    // Stage 3a, A5: the maintenance of the index runs with the user of the app, Staff or higher in that repository (the role of its command).
+    public string CannotRun(Guid? repositoryId, IKntJob job)
+    {
+        if (job is not IndexMaintenanceJob || repositoryId is not Guid id)
+            return null;
+        var service = _store.GetServiceRefByRepositoryId(id)?.Service;
+        return service != null && _store.Security.IsAuthorized(typeof(KntSemanticSearchMaintainIndexAsyncCommand), service) ? null : JobTexts.NeedsStaff;
+    }
 }
 
 /// <summary>
@@ -228,5 +238,13 @@ public sealed class DesktopIndexRefresher : IKntIndexRefresher
             return false;
         _store.Jobs.Engine.Enqueue(repositoryId, JobKinds.IndexRefresh, userName: _store.AppUserName);
         return true;
+    }
+
+    // Stage 3a, A3: a note changed; the maintenance of the index runs 5 minutes after the last change (if this app keeps it).
+    public void Nudge(IKntService service)
+    {
+        var repositoryId = service?.RepositoryRef?.RepositoryId ?? Guid.Empty;
+        if (repositoryId != Guid.Empty && _store.Jobs?.Engine != null)
+            _store.Jobs.Engine.Nudge(repositoryId, JobKinds.IndexMaintenance, IndexMaintenanceJob.NudgeDelay);
     }
 }

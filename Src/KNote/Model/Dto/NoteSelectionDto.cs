@@ -98,6 +98,8 @@ public class NoteSelectionResultDto
     public bool MeaningUsed { get; set; }
     // «Talks about…» asked for the update of the pending notes of the semantic index, in the background (J6, T5).
     public bool IndexBeingUpdated { get; set; }
+    // Who maintains the semantic index (stage 3a, A8), when «Talks about…» found notes pending and its maintenance is on: nothing was asked.
+    public string IndexMaintainedBy { get; set; }
     // «Note relevance», where the corrections and the answers of the AI are kept (null until the first one): the link of the section.
     public AtlasNoteRefDto RelevanceNote { get; set; }
 

@@ -50,6 +50,8 @@ public sealed class KntJobsService : BackgroundService
         Engine.Register(new HistoryPurgeJob());
         Engine.Register(emailAlarms);
         Engine.Register(new IndexRefreshJob());
+        // KNote Atlas, stage 3a (A1): the maintenance of the semantic index, off by default.
+        Engine.Register(new IndexMaintenanceJob());
         Engine.Changed += OnChanged;
     }
 
@@ -168,5 +170,14 @@ public sealed class ServerIndexRefresher : IKntIndexRefresher
             return false;
         _jobs.Engine.Enqueue(repositoryId, JobKinds.IndexRefresh, userName: service.UserIdentityName);
         return true;
+    }
+
+    // Stage 3a, A3: a note changed; the maintenance of the index runs 5 minutes after the last change (if it is kept here: the engine
+    // does nothing with a nudge of a job it does not run).
+    public void Nudge(IKntService service)
+    {
+        var repositoryId = service?.RepositoryRef?.RepositoryId ?? Guid.Empty;
+        if (repositoryId != Guid.Empty)
+            _jobs.Engine.Nudge(repositoryId, JobKinds.IndexMaintenance, IndexMaintenanceJob.NudgeDelay);
     }
 }

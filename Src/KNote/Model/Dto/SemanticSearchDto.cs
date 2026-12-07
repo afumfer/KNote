@@ -91,6 +91,10 @@ public class SemanticSearchResultDto
     // The update of the pending notes was asked for (or was running) in the background (J6, T5): search again when it ends.
     public bool IndexBeingUpdated { get; set; }
 
+    // Who maintains the index of the repository (stage 3a, A8: «the Server», «this computer»...), when its maintenance is on and someone
+    // holds it; then the search asks for nothing: the maintenance brings the pending notes up to date. Null: no maintenance.
+    public string IndexMaintainedBy { get; set; }
+
     public List<NoteSearchHitDto> Notes { get; set; } = new();
 
     // Of the PendingNotes (4.6b): the ones the update before a search leaves for a full indexing (documents not read yet, too many

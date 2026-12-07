@@ -1,5 +1,6 @@
 using KNote.Model;
 using KNote.Model.Dto;
+using KNote.Model.Jobs;
 using KNote.Service.Interfaces;
 
 namespace KNote.ClientWin.Tests.Fakes;
@@ -14,6 +15,9 @@ internal class FakeKntSemanticSearchService : IKntSemanticSearchService
     public Func<Task<Result<SemanticIndexStatusDto>>>? GetIndexStatusAsyncImpl { get; set; }
     public Func<SemanticIndexRunRequest, Task<Result<SemanticIndexProgressDto>>>? RunIndexAsyncImpl { get; set; }
     public Func<SemanticIndexRefreshRequest, Task<Result<SemanticIndexProgressDto>>>? RefreshPendingAsyncImpl { get; set; }
+    public Func<SemanticIndexMaintainRequest, Task<Result<SemanticIndexProgressDto>>>? MaintainIndexAsyncImpl { get; set; }
+    // Null: without maintenance.
+    public JobLeaseDto? IndexMaintainer { get; set; }
     public Func<string, Task<Result>>? DeleteModelIndexAsyncImpl { get; set; }
     public Func<SemanticSearchRequestDto, Task<Result<SemanticSearchResultDto>>>? SearchAsyncImpl { get; set; }
     public Func<Guid, Task<Result<SemanticSearchResultDto>>>? GetSimilarNotesAsyncImpl { get; set; }
@@ -26,6 +30,11 @@ internal class FakeKntSemanticSearchService : IKntSemanticSearchService
 
     public Task<Result<SemanticIndexProgressDto>> RefreshPendingAsync(SemanticIndexRefreshRequest request) =>
         (RefreshPendingAsyncImpl ?? throw new NotSupportedException($"{nameof(RefreshPendingAsync)} not configured for this test"))(request);
+
+    public Task<Result<SemanticIndexProgressDto>> MaintainIndexAsync(SemanticIndexMaintainRequest request) =>
+        (MaintainIndexAsyncImpl ?? throw new NotSupportedException($"{nameof(MaintainIndexAsync)} not configured for this test"))(request);
+
+    public Task<Result<JobLeaseDto>> GetIndexMaintainerAsync() => Task.FromResult(new Result<JobLeaseDto>(IndexMaintainer!));
 
     public Task<Result> DeleteModelIndexAsync(string indexKey) =>
         (DeleteModelIndexAsyncImpl ?? throw new NotSupportedException($"{nameof(DeleteModelIndexAsync)} not configured for this test"))(indexKey);

@@ -65,6 +65,9 @@ public class NotesSelectorCtrl : CtrlSyncableSelectorBase<IViewNotesSelector, No
     // brought up to date (IndexUpdated), the notice offers «Search again» (the list is not changed under the user's eyes).
     public bool IndexBeingUpdated { get; private set; }
 
+    // Stage 3a, A8: the maintenance of the index brings the pending notes up to date (who, in words): nothing was asked.
+    public string IndexMaintainedBy { get; private set; }
+
     public bool IndexUpdated { get; private set; }
 
     // «Update index»: the full indexing of the repository (as «Update now» of KNote Atlas, Admin), in the background; when it ends,
@@ -386,6 +389,7 @@ public class NotesSelectorCtrl : CtrlSyncableSelectorBase<IViewNotesSelector, No
         NotesForFullRun = found?.NotesForFullRun ?? 0;
         NotesWithoutFiles = found?.NotesWithoutFiles ?? 0;
         IndexBeingUpdated = found?.IndexBeingUpdated ?? false;
+        IndexMaintainedBy = found?.IndexMaintainedBy;
         IndexUpdated = false;
         ResourceKind = found != null ? kind : EnumResourceKind.All;
         _searchByMeaningAgain = found != null ? searchAgain : null;

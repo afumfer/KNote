@@ -15,6 +15,8 @@ public static class JobKinds
     public const string SemanticIndex = "SemanticIndex";
     // The quick update of the semantic index that a search asks for (J6, T5): the search never indexes inside the request.
     public const string IndexRefresh = "IndexRefresh";
+    // The semantic index kept up to date by itself (KNote Atlas, stage 3a, A1): periodic, with a nudge when a note changes, with a lease.
+    public const string IndexMaintenance = "IndexMaintenance";
     public const string Resources = "Resources";
     public const string DocumentProcess = "DocumentProcess";
     // Not a job of the engine: the Application info notices a user received (T51). Its runs go to the history as the jobs' do.

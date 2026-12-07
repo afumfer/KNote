@@ -141,6 +141,19 @@ public class KntAtlasJobs : BackgroundService
             }
         });
 
+    /// <summary>
+    /// The index after a summary, a translation or the resources (T.2b), started by KNote: the update of always or, with the maintenance of
+    /// the index active (stage 3a, A8), a nudge of the maintenance if this Server keeps it, and nothing if another installation does.
+    /// </summary>
+    private void IndexAfter(Guid repositoryId, string repositoryName, string userName, string cause)
+    {
+        var (keeper, mine) = _engine.Keeper(repositoryId, JobKinds.IndexMaintenance);
+        if (keeper == null)
+            EnqueueIndex(repositoryId, repositoryName, userName, false, cause);
+        else if (mine)
+            _engine.Nudge(repositoryId, JobKinds.IndexMaintenance, TimeSpan.Zero);
+    }
+
     /// <summary>The progress of the repository's index run (running, queued or the last one finished), or null.</summary>
     public SemanticIndexProgressDto GetIndexProgress(Guid repositoryId) =>
         (SemanticIndexProgressDto)GetProgress(repositoryId, EnumAtlasJobKind.SemanticIndex);
@@ -387,7 +400,7 @@ public class KntAtlasJobs : BackgroundService
                     // Something the index has to read again: a description, a summary or the text of a document.
                     if (result.Entity is { } done && (done.PhotosDescribed > 0 || done.DocumentsSummarized > 0 || done.DocumentsRead > 0 || done.PagesTranscribed > 0)
                         && resources.HasSemanticIndex)
-                        EnqueueIndex(resources.RepositoryId, resources.Progress.RepositoryName, resources.UserName, false, AtlasJobProgress.AfterResources);
+                        IndexAfter(resources.RepositoryId, resources.Progress.RepositoryName, resources.UserName, AtlasJobProgress.AfterResources);
                     break;
                 }
                 case DocumentProcessJob document:
@@ -406,7 +419,7 @@ public class KntAtlasJobs : BackgroundService
                     outcome = KntAtlasOutcomes.Of(document.Progress);
                     // The new note (also what was translated of a translation canceled), for the search by meaning.
                     if (result.Entity?.NoteId != null && document.HasSemanticIndex)
-                        EnqueueIndex(document.RepositoryId, document.Progress.RepositoryName, document.UserName, false,
+                        IndexAfter(document.RepositoryId, document.Progress.RepositoryName, document.UserName,
                             AtlasJobProgress.AfterNote(result.Entity.NoteNumber));
                     break;
                 }

@@ -3,6 +3,7 @@ using System.Collections.Generic;
 using System.Linq;
 using System.Threading.Tasks;
 using KNote.Model;
+using KNote.Model.Core;
 using KNote.Model.Dto;
 using KNote.Model.Jobs;
 using KNote.Service.Core;
@@ -47,6 +48,27 @@ internal static class KntJobsState
             .Where(s => s != null)
             .OrderBy(s => s.Kind, StringComparer.OrdinalIgnoreCase)
             .ToList();
+    }
+
+    /// <summary>
+    /// Who keeps a periodic job of the repository now (stage 3a, A8: «the maintenance is active»): its lease, if the job is on in the
+    /// repository (its settings, or defaults when nothing was saved) and the lease is still valid (with the margin of the clocks), of any
+    /// installation; null otherwise. A failure to read is null: without maintenance, everything goes on as always.
+    /// </summary>
+    public static async Task<JobLeaseDto> KeeperAsync(IKntService service, string kind, JobSettingsDto defaults, DateTime? nowUtc = null)
+    {
+        try
+        {
+            var settings = (await ReadSettingsAsync(service).ConfigureAwait(false)).For(kind, defaults);
+            if (!settings.Enabled)
+                return null;
+            var lease = (await ReadStateAsync(service, kind).ConfigureAwait(false)).State.Lease;
+            return lease != null && (nowUtc ?? DateTime.UtcNow) < lease.Until + LeaseRules.ClockMargin ? lease : null;
+        }
+        catch (Exception)
+        {
+            return null;
+        }
     }
 
     /// <summary>

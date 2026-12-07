@@ -37,11 +37,20 @@ public static class SemanticIndexTexts
     /// The notice (4.6b): the notes not up to date, how many wait for the full indexing, who can run it (an Admin, with «Update index»
     /// beside it) and, besides, the notes with documents whose file is not in this installation.
     /// </summary>
-    public static string PendingInSearch(int pendingNotes, int notesForFullRun, int notesWithoutFiles, bool canRunIndex, bool beingUpdated = false)
+    public static string PendingInSearch(int pendingNotes, int notesForFullRun, int notesWithoutFiles, bool canRunIndex, bool beingUpdated = false,
+        string maintainedBy = null)
     {
         var pending = Math.Max(0, pendingNotes - notesWithoutFiles);
         var forFullRun = Math.Min(Math.Max(0, notesForFullRun), pending);
         var text = PendingInSearch(pending);
+        // Stage 3a, A8: with the maintenance of the index on, it brings them all up to date (also the long ones): nothing was asked.
+        if (!string.IsNullOrEmpty(maintainedBy))
+        {
+            text += " " + Maintained(maintainedBy, pending);
+            if (notesWithoutFiles > 0)
+                text += $" Besides, {notesWithoutFiles} {(notesWithoutFiles == 1 ? "note has" : "notes have")} documents whose file is not in this installation.";
+            return text;
+        }
         if (beingUpdated)
             text += $" {(forFullRun > 0 ? "The others are" : pending == 1 ? "It is" : "They are")} being brought up to date in the background: " +
                 $"«{SearchAgain}» when it ends.";
@@ -80,6 +89,22 @@ public static class SemanticIndexTexts
 
     // «Talks about…» of a selection (T5).
     public const string SelectionBeingUpdated = "Some notes are being brought up to date in the semantic index: «Talks about…» may change when it ends.";
+
+    /// <summary>
+    /// Stage 3a, A8: the pending notes are brought up to date by the maintenance of the index (maintainedBy: JobTexts.Maintainer, «the Server»,
+    /// «this computer»...), within a few minutes; the search asked for nothing.
+    /// </summary>
+    public static string Maintained(string maintainedBy, int pendingNotes = 2) =>
+        $"The index maintenance ({maintainedBy}) brings {(pendingNotes == 1 ? "it" : "them")} up to date: search again in a few minutes.";
+
+    public static string NoteMaintained(string maintainedBy) =>
+        $"This note is not up to date in the semantic index: the index maintenance ({maintainedBy}) brings it up to date, and its similar notes may change.";
+
+    public static string NoteNotIndexedMaintained(string maintainedBy) =>
+        $"This note is not in the semantic index yet: the index maintenance ({maintainedBy}) adds it, try again in a few minutes.";
+
+    public static string SelectionMaintained(string maintainedBy) =>
+        $"Some notes are not up to date in the semantic index: the index maintenance ({maintainedBy}) brings them up to date, and «Talks about…» may change.";
 
     public const string UpdateIndex = "Update index";
 

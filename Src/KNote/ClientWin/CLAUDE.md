@@ -819,6 +819,11 @@ estado, del progreso y de las preguntas son los de `Model/Core/SemanticIndexText
   (`NotesSelectorCtrl.IndexBeingUpdated`, el aviso lo dice); cuando el `IndexRefreshJob` de su repositorio termina con notas puestas al día
   (`ApplyJobChanged`, desde `JobChanged`), el aviso dice `SemanticIndexTexts.IndexUpdated` con «Search again» (`UpdateIndexAsync`), sin cambiar la
   lista sola. Las notas parecidas de una nota pendiente se calculan con sus vectores anteriores y lo dicen (`NoteBeingUpdated`).
+  **Con el mantenimiento del índice activo** (KNote Atlas 3a.1, ver el `CLAUDE.md` raíz) no se pide nada: el aviso dice quién las pondrá al día
+  (`NotesSelectorCtrl.IndexMaintainedBy`, sin «Search again»; «Update index» sigue para un Admin), y las parecidas, `NoteMaintained`. La app registra
+  `IndexMaintenanceJob` (apagado de serie): solo corre con «Background work on this computer» y Staff en su repositorio (`DesktopJobHost.CannotRun`);
+  `DesktopIndexRefresher.Nudge` lo empuja con cada nota guardada, y `SemanticIndexJob.Start(..., cause)` (la puesta al día tras un resumen o los
+  recursos) es un empujón si esta app tiene su testigo, y nada si lo tiene otra instalación. Tests en `IndexMaintenanceDesktopTests`.
 - **Búsqueda y filtro largos** (4.6b, pedido por el propietario): la pestaña *Search/Filter* (`KNoteManagementCtrl.RefreshActiveFilterWithServiceRef`)
   no usa el cursor de espera, sino `Views/WorkProgressForm` (`IViewKNoteManagement.ShowWorkInProgress`): una ventana sobre
   la principal, que se muestra si dura más de 400 ms, con barra en movimiento y «Cancel». `NotesSelectorCtrl.LoadSearchEntities`/

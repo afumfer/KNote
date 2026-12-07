@@ -95,6 +95,8 @@ public sealed class KntJobEngine : IAsyncDisposable
         public JobSettingsDto Settings { get; set; }
         public JobStateDto State { get; set; }
         public DateTime? ReadAt { get; set; }
+        // Why it cannot run here, as its IKntJobServiceCondition said when it was read (null: it can).
+        public string Condition { get; set; }
         public bool HasLease { get; set; }
         public EnumJobState View { get; set; } = EnumJobState.Scheduled;
         public string Reason { get; set; }
@@ -192,6 +194,25 @@ public sealed class KntJobEngine : IAsyncDisposable
         var job = TypeOf(kind);
         lock (_lock)
             _nudges[(repositoryId, job.Kind)] = UtcNow + delay;
+    }
+
+    /// <summary>
+    /// Who keeps a periodic job of a repository, as the engine last read it (stage 3a, A8: the update of the index after a summary or the
+    /// resources): its lease if the job is on and the lease is still valid, of any installation, and whether it is this one; Lease null if
+    /// nobody keeps it (or the engine has not read it yet). Without reading the repository.
+    /// </summary>
+    public (JobLeaseDto Lease, bool Mine) Keeper(Guid? repositoryId, string kind)
+    {
+        lock (_lock)
+        {
+            if (kind == null || !_types.TryGetValue(kind, out var job) || !_slots.TryGetValue((repositoryId, job.Kind), out var slot)
+                || slot.Settings is not { Enabled: true })
+                return (null, false);
+            var lease = slot.State?.Lease;
+            if (lease == null || UtcNow >= lease.Until + LeaseRules.ClockMargin)
+                return (null, false);
+            return (lease, LeaseRules.IsMine(lease, Holder));
+        }
     }
 
     /// <summary>Cancels a job: a queued one is taken out; a running one is asked to stop now (what is done is kept). False if it is not there.</summary>
@@ -463,6 +484,7 @@ public sealed class KntJobEngine : IAsyncDisposable
                 : job.Traits.Lane == EnumJobLane.Ai && !_host.AutomaticWork ? JobTexts.OffOnThisComputer
                 : _host.CannotRun(slot.RepositoryId, job) is { Length: > 0 } cannot ? cannot
                 : (job as IKntJobCondition)?.CannotRun(slot.RepositoryId) is { Length: > 0 } itself ? itself
+                : slot.Condition is { Length: > 0 } condition ? condition
                 : null;
             if (reason != null)
             {
@@ -529,10 +551,13 @@ public sealed class KntJobEngine : IAsyncDisposable
 
         JobSettingsDto settings;
         JobStateDto state;
+        string condition = null;
         if (slot.RepositoryId is Guid repositoryId)
-            (settings, state) = await WithServiceAsync(repositoryId, async service => (
+            (settings, state, condition) = await WithServiceAsync(repositoryId, async service => (
                 (await KntJobsState.ReadSettingsAsync(service).ConfigureAwait(false)).For(slot.Job.Kind, slot.Job.DefaultSettings),
-                (await KntJobsState.ReadStateAsync(service, slot.Job.Kind).ConfigureAwait(false)).State)).ConfigureAwait(false);
+                (await KntJobsState.ReadStateAsync(service, slot.Job.Kind).ConfigureAwait(false)).State,
+                slot.Job is IKntJobServiceCondition conditioned ? await ConditionAsync(conditioned, service).ConfigureAwait(false) : null))
+                .ConfigureAwait(false);
         else
         {
             settings = new JobsSettingsDto().For(slot.Job.Kind, slot.Job.DefaultSettings);
@@ -547,7 +572,22 @@ public sealed class KntJobEngine : IAsyncDisposable
                 state.LastRun = remembered;
             slot.Settings = settings;
             slot.State = state;
+            slot.Condition = condition;
             slot.ReadAt = now;
+        }
+    }
+
+    // What an IKntJobServiceCondition says; if it fails, the job cannot run here (said with the error), and it is asked again at the next read.
+    private async Task<string> ConditionAsync(IKntJobServiceCondition job, IKntService service)
+    {
+        try
+        {
+            return await job.CannotRunAsync(service).ConfigureAwait(false);
+        }
+        catch (Exception ex)
+        {
+            _options.Logger?.LogWarning(ex, "The job engine could not ask {kind} whether it can run.", (job as IKntJob)?.Kind);
+            return $"It could not be looked at: {ex.Message}";
         }
     }
 
@@ -756,6 +796,10 @@ public sealed class KntJobEngine : IAsyncDisposable
             settings = SettingsOf(entry);
             // The user who asked for it, or whose work caused it (EnqueueAutomatic); the scheduled ones have none.
             service = entry.RepositoryId is Guid repositoryId ? _host.CreateService(repositoryId, entry.UserName) : null;
+            // Where it runs, for what the job does with its service (stage 3a, A4: the maintenance commands check that this installation
+            // holds the lease). The desktop app's services already have it.
+            if (service != null)
+                service.JobHost ??= _host;
             var context = new KntJobContext(entry.JobId, entry.RepositoryId, entry.Owner, entry.Automatic, service, settings, entry.Request, _host,
                 entry.Cancel.Token, entry.Yield.Token, (done, total, text) => Report(entry, done, total, text));
             outcome = await entry.Job.RunAsync(context).ConfigureAwait(false) ?? KntJobOutcome.NothingToDo();

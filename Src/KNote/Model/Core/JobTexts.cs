@@ -28,6 +28,28 @@ public static class JobTexts
         lease.Host == EnumJobHosts.Server ? "The Server keeps this job"
         : $"Another computer keeps this job ({lease.Computer}{(string.IsNullOrEmpty(lease.UserName) ? "" : $", {lease.UserName}")})";
 
+    /// <summary>
+    /// Who maintains a job of the repository, in a sentence (stage 3a, A8: the notice of the search): «the Server», «this computer» or
+    /// «another computer (PC, user)». me: this installation (null: not known, never «this computer»).
+    /// </summary>
+    public static string Maintainer(JobLeaseDto lease, string myInstallationId) =>
+        lease == null ? "" :
+        !string.IsNullOrEmpty(myInstallationId) && string.Equals(lease.InstallationId, myInstallationId, StringComparison.OrdinalIgnoreCase)
+            ? (lease.Host == EnumJobHosts.Server ? "this Server" : "this computer")
+        : lease.Host == EnumJobHosts.Server ? "the Server"
+        : $"another computer: {lease.Computer}{(string.IsNullOrEmpty(lease.UserName) ? "" : $", {lease.UserName}")}";
+
+    // A periodic job asked for here («Run now») whose lease nobody holds yet: the engine takes it at its next look (30 s).
+    public const string NotHeldHere = "This installation does not keep this job yet: it is tried again in a moment";
+
+    // A job that needs a role of the user of the desktop app (stage 3a, A5): the maintenance of KNote Atlas, Staff and up.
+    public const string NeedsStaff = "Needs the role Staff or higher in this repository";
+
+    // A job whose model is not configured in this installation (stage 3a, A5): it does not take its lease, another one does it.
+    public static string ModelNotHere(string model) =>
+        string.IsNullOrWhiteSpace(model) ? "The repository has no embedding model (KNote Atlas › Repository models)"
+        : $"The model {model} is not configured on this computer";
+
     public static string Due(DateTime due) => $"Next run {due:g}";
 
     public static string Queued(int position) => position <= 1 ? "Next in its lane" : $"Queued ({position} in its lane)";
@@ -61,6 +83,7 @@ public static class JobTexts
         JobKinds.DesktopAlarms => "Alarms check",
         JobKinds.SemanticIndex => "Semantic index",
         JobKinds.IndexRefresh => "Semantic index, quick update",
+        JobKinds.IndexMaintenance => "Semantic index maintenance",
         JobKinds.Resources => "Process pending resources",
         JobKinds.DocumentProcess => "Summary or translation",
         JobKinds.AlarmNotices => "Alarm notices",
