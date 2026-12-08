@@ -23,6 +23,8 @@ public static class SemanticSearchRules
     public const float MinSimilarNotes = 0.60f;
     public const int MaxSimilarNotes = 10;
     public const float PossibleDuplicateSimilarity = 0.95f;
+    // KNote Atlas, stage 3b (B5): the similar notes kept of each note as suggested relations (@Similar), from MinSimilarNotes.
+    public const int MaxSavedSimilarNotes = 5;
 
     public static bool IsPossibleDuplicate(float similarity) => similarity >= PossibleDuplicateSimilarity;
 

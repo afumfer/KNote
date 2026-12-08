@@ -72,6 +72,31 @@ public static class KntConst
     // where it comes from with a trace note of this type (D17, D21).
     public static string SummaryTag { get; private set; } = "@KNoteSummary";
     public static string DerivedFromTraceNoteType { get; private set; } = "@DerivedFrom";
+    // The relations KNote Atlas suggests (stage 3b, B1): a note cites another one with #123 (@Mentions) or both talk about the same
+    // (@Similar), written only by the job «Suggested relations», and the pairs of notes a person dismissed (@Dismissed: not suggested
+    // again). Read apart from the people's relations (B2), never noted in the history (B14).
+    public static string MentionsTraceNoteType { get; private set; } = "@Mentions";
+    public static string SimilarTraceNoteType { get; private set; } = "@Similar";
+    public static string DismissedTraceNoteType { get; private set; } = "@Dismissed";
+
+    // The relation types of KNote (B1): out of the pickers of the people's relations, never renamed or deleted, never noted in the
+    // history. By their whole names: a type of the people's can also start with '@' (@IncludeCode).
+    public static IReadOnlyList<string> KNoteTraceNoteTypeNames { get; } = new[]
+    {
+        DerivedFromTraceNoteType, MentionsTraceNoteType, SimilarTraceNoteType, DismissedTraceNoteType
+    };
+
+    // The ones only the job of the suggested relations writes, never a person (B2): out of the readings of always.
+    public static IReadOnlyList<string> SuggestionTraceNoteTypeNames { get; } = new[]
+    {
+        MentionsTraceNoteType, SimilarTraceNoteType, DismissedTraceNoteType
+    };
+
+    public static bool IsKNoteTraceNoteType(string traceNoteTypeName) =>
+        traceNoteTypeName != null && KNoteTraceNoteTypeNames.Contains(traceNoteTypeName);
+
+    public static bool IsSuggestionTraceNoteType(string traceNoteTypeName) =>
+        traceNoteTypeName != null && SuggestionTraceNoteTypeNames.Contains(traceNoteTypeName);
     // The folder of the period summaries (2.5, D5): not a system folder, they are notes as any other.
     public static string SummaryFolderName { get; private set; } = "KNote Summary";
     // The translations of a long document (CU-43, D21): as the summaries, notes of the people's own, with the translation attached.
@@ -138,6 +163,9 @@ public static class KntConst
     public static string AiResourcesStateKey { get; private set; } = "AI_RESOURCES_STATE";
     // The summaries (KNote Atlas, stage 2, SummaryStateDto, JSON): the pace of each model, for the estimates (D18).
     public static string AiSummaryStateKey { get; private set; } = "AI_SUMMARY_STATE";
+    // The suggested relations (KNote Atlas, stage 3b, B7, RelationsStateDto, JSON): where the job «Suggested relations» is (the changes
+    // already seen, the rotation, the index its similar notes come from). Only the job writes it; never noted.
+    public static string AiRelationsStateKey { get; private set; } = "AI_RELATIONS_STATE";
 
     // KNote Atlas, stage 2 (2.2, D2, D3): the noise policy (the note types and the folders left out of the summaries, by their
     // ids) and the two tags of a note that put it out or in. The tags start with '#': '@' is for KNote's note types. They are

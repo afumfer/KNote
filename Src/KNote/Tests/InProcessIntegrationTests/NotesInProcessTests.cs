@@ -431,6 +431,37 @@ public class NotesInProcessTests
         }
     }
 
+    // KNote Atlas, stage 3b (B2): the suggestions of KNote are not in api/notes/{id}/tracenotes, and a note with them is deleted.
+    [TestMethod]
+    public async Task TraceNotes_DoNotGiveTheSuggestionsOfKNote_AndANoteWithThemIsDeleted()
+    {
+        var noteA = await CreateNoteAsync("__TEST SUGGESTED A__");
+        var noteB = await CreateNoteAsync("__TEST SUGGESTED B__");
+        using (var service = _factory.CreateServiceForRepository(0))
+        {
+            var types = (await service.Repository.TraceNoteTypes.GetAllAsync()).Entity;
+            var similar = types.FirstOrDefault(t => t.Name == KntConst.SimilarTraceNoteType)
+                ?? (await service.Repository.TraceNoteTypes.AddAsync(new TraceNoteTypeDto { TraceNoteTypeId = Guid.NewGuid(), Name = KntConst.SimilarTraceNoteType })).Entity;
+            foreach (var (from, to) in new[] { (noteA.NoteId, noteB.NoteId), (noteB.NoteId, noteA.NoteId) })
+                Assert.IsTrue((await service.Repository.TraceNotes.AddAsync(new TraceNoteDto
+                {
+                    TraceNoteId = Guid.NewGuid(), FromId = from, ToId = to, Order = 1, Weight = 0.8, TraceNoteTypeId = similar.TraceNoteTypeId
+                })).IsValid);
+        }
+        var httpRes = await _httpClient.PostAsJsonAsync("api/notes/tracenotes", new TraceNoteDto { FromId = noteA.NoteId, ToId = noteB.NoteId, Weight = 1 });
+        Assert.IsTrue(httpRes.IsSuccessStatusCode, await httpRes.Content.ReadAsStringAsync());
+
+        var fromA = await GetTraceNotesAsync(noteA.NoteId);
+
+        Assert.HasCount(1, fromA.TraceNotesTo, "the person's relation");
+        Assert.AreEqual("", fromA.TraceNotesTo[0].TraceNoteTypeName);
+        Assert.IsEmpty(fromA.TraceNotesFrom);
+        httpRes = await _httpClient.DeleteAsync($"api/notes/{noteA.NoteId}");
+        Assert.IsTrue(httpRes.IsSuccessStatusCode, await httpRes.Content.ReadAsStringAsync());
+        httpRes = await _httpClient.DeleteAsync($"api/notes/{noteB.NoteId}");
+        Assert.IsTrue(httpRes.IsSuccessStatusCode, await httpRes.Content.ReadAsStringAsync());
+    }
+
     private static async Task<NoteTraceNotesDto> GetTraceNotesAsync(Guid noteId)
     {
         var httpRes = await _httpClient.GetAsync($"api/notes/{noteId}/tracenotes");

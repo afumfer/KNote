@@ -140,8 +140,8 @@ public static class KntHistory
     }
 
     /// <summary>
-    /// The rows of a relation added, removed or changed: one in each of its notes. None for the ones KNote makes (@DerivedFrom of
-    /// a summary or a translation); while a note is deleted, only the other one notes it (H14).
+    /// The rows of a relation added, removed or changed: one in each of its notes. None for the ones of KNote (@DerivedFrom of
+    /// a summary or a translation; @Mentions, @Similar and @Dismissed, stage 3b, B14); while a note is deleted, only the other one notes it (H14).
     /// </summary>
     internal static async Task<IReadOnlyList<KLogWriteDto>> PrepareRelationAsync(IKntService service, TraceNoteDto stored, TraceNoteDto after)
     {
@@ -154,7 +154,7 @@ public static class KntHistory
         foreach (var typeId in new[] { stored?.TraceNoteTypeId, after?.TraceNoteTypeId }.OfType<Guid>().Distinct())
         {
             var type = (await service.Repository.TraceNoteTypes.GetAsync(typeId)).Entity;
-            if (type?.Name == KntConst.DerivedFromTraceNoteType)
+            if (KntConst.IsKNoteTraceNoteType(type?.Name))
                 return writes;
             if (type != null)
                 names.TraceNoteTypes[typeId] = type.Name;

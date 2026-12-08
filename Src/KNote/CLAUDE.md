@@ -88,7 +88,7 @@ Server → Client, Model, Service, KNote.Ai, KNote.Reports
   conexiones no se enlistan; comprobado).
 - **Notas del sistema** (`KntConst.SystemNoteTypeNames`, `IsSystemNoteType`, `SystemFolderNames`: sesiones de IA, chat room,
   notas de KNote Atlas): fuera del índice semántico, de las herramientas del asistente, de la búsqueda de recursos, del panel de
-  tareas, de las citas `#123` y del historial. Un uso nuevo de las notas las excluye igual.
+  tareas, de las citas `#123`, del historial y de las relaciones sugeridas. Un uso nuevo de las notas las excluye igual.
 - **Lo que escribe una persona nunca lo pisa la IA**, y describir o leer un recurso nunca cambia la fecha de modificación de la nota.
 - **Texto de la IA con CR LF**: todo lo que KNote guarda escrito por la IA pasa por `Model/Core/TextLineEndings.ToCrLf` en el
   punto de guardado del `Service`. No `ReplaceLineEndings`, que también cambiaría el `\f` que separa las páginas de un documento.
@@ -131,7 +131,7 @@ No se carga sola: **léela antes de tocar** lo que dice cada línea. Ver `Docs/D
 | Documento | Léelo antes de tocar |
 |---|---|
 | `Docs/Dev/Autorizacion-y-cuentas.md` | roles, `[KntAuthorize]`, usuarios, contraseñas, tokens, sesión por repositorio |
-| `Docs/Dev/Notas.md` | guardar una nota, fecha de modificación, recursos, HTML, Mermaid, citas, alarmas, tareas, notas trazadas |
+| `Docs/Dev/Notas.md` | guardar una nota, fecha de modificación, recursos, HTML, Mermaid, citas, alarmas, tareas, notas trazadas y las relaciones de KNote |
 | `Docs/Dev/Historial.md` | `KLogs`, historial de notas y estructura, versiones, restaurar, borradas, «Repository changes» |
 | `Docs/Dev/Trabajos-en-segundo-plano.md` | el motor de trabajos, sus hosts, el panel «Background jobs», el mantenimiento |
 | `Docs/Dev/Atlas-busqueda.md` | índice semántico, búsqueda por significado, notas parecidas, evaluación |

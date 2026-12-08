@@ -10,7 +10,7 @@ using KNote.Service.Jobs;
 namespace KNote.ClientWin.Tests;
 
 /// <summary>
-/// The maintenance of the semantic index in the app (KNote Atlas, stage 3a; and, 3a.2, of the photos and the documents): the app's engine
+/// The maintenance of the semantic index in the app (KNote Atlas, stage 3a; and, 3a.2, of the photos and the documents; and, 3b, the suggested relations): the app's engine
 /// has it (A1), it runs only with Staff or higher in its repository (A5, DesktopJobHost.CannotRun) and the search shows who brings the
 /// pending notes up to date instead of asking for the update (A8).
 /// </summary>
@@ -36,6 +36,9 @@ public class IndexMaintenanceDesktopTests
         // 3a.2: the maintenance of the photos and the documents, the same.
         var resources = store.Jobs.Engine.Kinds.Single(k => k.Kind == JobKinds.ResourcesMaintenance);
         Assert.AreEqual(runs ? null : JobTexts.NeedsStaff, store.Jobs.Host.CannotRun(repositoryId, resources));
+        // Stage 3b (B6): the suggested relations, the same.
+        var relations = store.Jobs.Engine.Kinds.Single(k => k.Kind == JobKinds.RelationsMaintenance);
+        Assert.AreEqual(runs ? null : JobTexts.NeedsStaff, store.Jobs.Host.CannotRun(repositoryId, relations));
         Assert.IsNull(store.Jobs.Host.CannotRun(repositoryId, store.Jobs.Engine.Kinds.Single(k => k.Kind == JobKinds.IndexRefresh)),
             "the other jobs do not need it");
         Assert.AreEqual(JobTexts.NeedsStaff, store.Jobs.Host.CannotRun(Guid.NewGuid(), maintenance), "a repository that is not linked");

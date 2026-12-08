@@ -78,6 +78,24 @@ Detalle para trabajar en las notas y sus partes. Reglas generales en el `CLAUDE.
 - Tests: `Tests/AlarmOccurrencesTests`, `TasksWindowTests`, `TaskPanelRulesTests`, `ServiceTests/AlarmsCalendarServiceTests` y
   `TasksPanelServiceTests`.
 
+## Relaciones de KNote (KNote Atlas 3b)
+
+- **Tipos de KNote** (`KntConst.KNoteTraceNoteTypeNames`): `@DerivedFrom` (resúmenes y traducciones) y las sugerencias `@Mentions`,
+  `@Similar` y `@Dismissed` (`SuggestionTraceNoteTypeNames`), **por su nombre exacto**, no por la `@` (`@IncludeCode` es un tipo de las
+  personas). Los crea `KntSystemNotes.EnsureTraceNoteTypeAsync` dentro de su bypass; el comando de tipos no deja crearlos, renombrarlos,
+  cambiarlos ni borrarlos, y los selectores de tipo de las dos apps no los ofrecen (salvo el de la relación que se edita).
+- **Las lecturas de siempre no traen las sugerencias** (`GetTraceNotesFromAsync`/`ToAsync` y todo lo que pasa por ellas: el editor, los
+  informes, el asistente, KntScript): `IKntTraceNoteRepository.GetAllBy*Async(id, excludedTypeIds)` con `KntRelationTypes.SuggestionTypeIdsAsync`.
+  Lo que necesite verlas las lee del repositorio o, desde la 3b.2, con su lectura propia.
+- **Guardar una relación de una persona** con un tipo de sugerencia se rechaza (también desde el asistente, que no ve los tipos de KNote).
+- **Borrar una nota** borra sus relaciones de KNote, en las dos direcciones, **en la transacción del borrado**
+  (`IKntNoteRepository.DeleteAsync(id, history, alsoTraceNoteTypeIds)`): `DeleteExtendedAsync` solo borra una a una las que lee.
+- **El historial no anota las relaciones de KNote** (`KntHistory.PrepareRelationAsync`, B14).
+- Las calcula el trabajo «Suggested relations» (ver `Trabajos-en-segundo-plano.md` y `Atlas-busqueda.md`) y las escribe con
+  `IKntTraceNoteRepository.ReplaceSuggestedAsync` (las salientes de un tipo de una nota, en una transacción, solo hacia notas que existen) y
+  `DeleteAllOfTypeAsync`, sin historial.
+- Tests: `RepositoryParityTests/TraceNotesParityTests`, `ServiceTests/RelationsMaintenanceJobTests`, `NotesInProcessTests`.
+
 ## En el `Server`
 
 - **Alarmas de una nota** (pestaña «Alarms» de la Web): se guardan al momento, como las tareas. Lectura para cualquier usuario con sesión;
@@ -101,7 +119,8 @@ Detalle para trabajar en las notas y sus partes. Reglas generales en el `CLAUDE.
   `data:`.
 - **Notas trazadas**: `GET api/notes/{id}/tracenotes` da las dos direcciones (`NoteTraceNotesDto`), resueltas con `TraceNoteRows` de
   `KNote.Reports` (las mismas filas que `ClientWin`). En la Web **una relación se guarda al momento** (`Guid.Empty` = nueva; en `ClientWin`
-  con la nota). `Service` rechaza una nota trazada consigo misma y una relación repetida. Un tipo en uso no se borra (la clave ajena).
+  con la nota). `Service` rechaza una nota trazada consigo misma y una relación repetida. Un tipo en uso no se borra (la clave ajena). Sin las
+  sugerencias de KNote (ver «Relaciones de KNote»).
 - **Calendario y panel de tareas**: las fechas de las alarmas son la hora del servidor; el «hoy» del panel lo manda el navegador (`Today`);
   las descripciones de las tareas pasan por `UtilUpdateResourceInDescriptionForRead`.
 

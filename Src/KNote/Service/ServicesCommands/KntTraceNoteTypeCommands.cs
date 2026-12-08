@@ -39,6 +39,8 @@ public class KntTraceNoteTypeGetAsyncCommand : KntCommandServiceBase<Guid, Resul
 [KntAuthorize(EnumRoles.Admin)]
 public class KntTraceNoteTypeSaveAsyncCommand : KntCommandSaveServiceBase<TraceNoteTypeDto, Result<TraceNoteTypeDto>>
 {
+    internal const string KNoteTypeMessage = "This type of relation is KNote's: it cannot be created, changed or deleted.";
+
     public KntTraceNoteTypeSaveAsyncCommand(IKntService service, TraceNoteTypeDto entity) : base(service, entity)
     {
 
@@ -48,17 +50,27 @@ public class KntTraceNoteTypeSaveAsyncCommand : KntCommandSaveServiceBase<TraceN
     {
         TraceNoteTypeDto before = null;
         Result<TraceNoteTypeDto> result;
+        // Stage 3b (B1): the types of KNote are created only by KNote (KntSystemNotes.EnsureTraceNoteTypeAsync, inside its bypass), and are
+        // never renamed nor changed; a type of the people is never given one of their names.
+        if (Param.TraceNoteTypeId != Guid.Empty)
+        {
+            var resOld = await Repository.TraceNoteTypes.GetAsync(Param.TraceNoteTypeId);
+            before = resOld.IsValid ? resOld.Entity : null;
+        }
+        if (KntConst.IsKNoteTraceNoteType(before?.Name) || KntConst.IsKNoteTraceNoteType(Param.Name) && !KntAuthorizationBypass.IsActive)
+        {
+            var refused = new Result<TraceNoteTypeDto>();
+            refused.AddErrorMessage(KNoteTypeMessage);
+            return refused;
+        }
+
         if (Param.TraceNoteTypeId == Guid.Empty)
         {
             Param.TraceNoteTypeId = Guid.NewGuid();
             result = await Repository.TraceNoteTypes.AddAsync(Param);
         }
         else
-        {
-            var resOld = await Repository.TraceNoteTypes.GetAsync(Param.TraceNoteTypeId);
-            before = resOld.IsValid ? resOld.Entity : null;
             result = await Repository.TraceNoteTypes.UpdateAsync(Param);
-        }
 
         if (result.IsValid)
             await KntHistory.NoteStructureAsync(Service, HistoryEntities.TraceNoteType, Param.TraceNoteTypeId, Param.Name,
@@ -84,6 +96,11 @@ public class KntTraceNoteTypeDeleteAsyncCommand : KntCommandServiceBase<Guid, Re
         if (!resGetEntity.IsValid)
         {
             result.AddListErrorMessage(resGetEntity.ListErrorMessage);
+            return result;
+        }
+        if (KntConst.IsKNoteTraceNoteType(resGetEntity.Entity?.Name))
+        {
+            result.AddErrorMessage(KntTraceNoteTypeSaveAsyncCommand.KNoteTypeMessage);
             return result;
         }
 

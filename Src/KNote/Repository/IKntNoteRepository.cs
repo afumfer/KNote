@@ -24,7 +24,9 @@ public interface IKntNoteRepository : IDisposable
     // keepModificationDate: only what belongs to the note but isn't its own data changed (its status, from its tasks and alarms):
     // it isn't «modified» (KNote Atlas, stage 2, D6).
     Task<Result<NoteDto>> UpdateAsync(NoteDto entity, bool keepModificationDate = false, KLogWriteDto history = null);
-    Task<Result> DeleteAsync(Guid id, KLogWriteDto history = null);
+    // alsoTraceNoteTypeIds: the relations of the note (both ways) of these types, deleted in the same transaction (KNote Atlas, stage 3b:
+    // the relations of KNote, which the readings of always do not give, B2; and no suggestion is left pointing to a deleted note).
+    Task<Result> DeleteAsync(Guid id, KLogWriteDto history = null, IReadOnlyCollection<Guid> alsoTraceNoteTypeIds = null);
     Task<List<NoteKAttributeDto>> CompleteNoteAttributesAsync(List<NoteKAttributeDto> attributesNotes, Guid noteId, Guid? noteTypeId = null);
     Task<Result<List<ResourceDto>>> GetResourcesAsync(Guid noteId);
     // KNote Atlas, stage 4 (D14): these resources without their file (ContentArrayBytes null), for the lists of the search.

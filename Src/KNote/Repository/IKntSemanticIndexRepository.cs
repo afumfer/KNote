@@ -58,6 +58,10 @@ public interface IKntSemanticIndexRepository : IDisposable
     /// </summary>
     Task<Result<List<NoteChunkVectorDto>>> GetVectorsAsync(string model, DateTime? changedSince = null);
 
+    /// <summary>KNote Atlas, stage 3b (B7): the notes with rows of a model written since a time (IndexedDateTime equal or later), each with the
+    /// last one, without the vectors.</summary>
+    Task<Result<List<NoteIndexedDto>>> GetNotesIndexedSinceAsync(string model, DateTime since);
+
     /// <summary>The number of rows of a model and the last time one was written.</summary>
     Task<Result<SemanticIndexWatermarkDto>> GetIndexWatermarkAsync(string model);
 

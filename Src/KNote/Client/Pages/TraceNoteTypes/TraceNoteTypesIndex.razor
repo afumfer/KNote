@@ -62,7 +62,8 @@
         loadFailed = !result.IsValid;
         if (result.IsValid)
         {
-            traceNoteTypes = result.Entity;
+            // KNote Atlas, stage 3b (B1): the types of KNote are not managed by the people.
+            traceNoteTypes = result.Entity.Where(t => !KntConst.IsKNoteTraceNoteType(t.Name)).ToList();
             selection = traceNoteTypes!.Where(x => selection.Any(s => s.TraceNoteTypeId == x.TraceNoteTypeId)).ToList();
         }
 

@@ -52,6 +52,8 @@ public sealed class KntJobsService : BackgroundService
         Engine.Register(new IndexRefreshJob());
         // KNote Atlas, stage 3a (A1): the maintenance of the semantic index, off by default.
         Engine.Register(new IndexMaintenanceJob());
+        // KNote Atlas, stage 3b (B6): the suggested relations, off by default.
+        Engine.Register(new RelationsMaintenanceJob());
         Engine.Changed += OnChanged;
     }
 
@@ -172,12 +174,17 @@ public sealed class ServerIndexRefresher : IKntIndexRefresher
         return true;
     }
 
-    // Stage 3a, A3: a note changed; the maintenance of the index runs 5 minutes after the last change (if it is kept here: the engine
-    // does nothing with a nudge of a job it does not run).
+    // Stage 3a, A3: a note changed; the maintenance of the index runs 5 minutes after the last change, and the suggested relations 6
+    // (stage 3b, B24), if they are kept here: the engine
+    // does nothing with a nudge of a job it does not run.
     public void Nudge(IKntService service)
     {
         var repositoryId = service?.RepositoryRef?.RepositoryId ?? Guid.Empty;
         if (repositoryId != Guid.Empty)
+        {
             _jobs.Engine.Nudge(repositoryId, JobKinds.IndexMaintenance, IndexMaintenanceJob.NudgeDelay);
+            // Stage 3b, B24: the suggested relations, after the index.
+            _jobs.Engine.Nudge(repositoryId, JobKinds.RelationsMaintenance, RelationsMaintenanceJob.NudgeDelay);
+        }
     }
 }

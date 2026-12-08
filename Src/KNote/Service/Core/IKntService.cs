@@ -95,6 +95,8 @@ public interface IKntService : IDisposable
     IKntSummaryService Summaries { get; }
     IKntHistoryService History { get; }
     IKntJobsService Jobs { get; }
+    // KNote Atlas, stage 3b: the relations KNote suggests.
+    IKntRelationsService Relations { get; }
     IKntMessageBroker MessageBroker { get; }
 
     string GetSystemVariable(string scope, string variable);

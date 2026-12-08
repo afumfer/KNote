@@ -57,6 +57,11 @@ Especificación: `C:\Dev\KNote-Atlas\03-Etapa-0.md` (y la etapa 4 para los recur
   Nunca los recursos de las notas del sistema.
 - **Notas parecidas** (`GetSimilarNotesAsync`): `SemanticSearchRules.RankSimilar`, desde 0,60, 10 como mucho, sin las ya relacionadas;
   «Possible duplicate» desde 0,95. Al vuelo; solo esa nota se pone al día.
+- **Parecidas guardadas** (KNote Atlas 3b, `@Similar`): el trabajo «Suggested relations» guarda las 5 primeras de cada nota
+  (`MaxSavedSimilarNotes`) desde 0,60, con `RankSimilar` sobre la instantánea de `KntSemanticIndexCache` (sin el generador), solo entre notas
+  de las personas y sin los pares con relación de una persona o descartados; peso = parecido con 3 decimales, orden = puesto. Las
+  reindexadas desde su marca se repasan (`IKntSemanticIndexRepository.GetNotesIndexedSinceAsync`); otro índice borra todas. Ver
+  `Notas.md` («Relaciones de KNote») y `Trabajos-en-segundo-plano.md`.
 - Los textos del estado, el progreso y las preguntas son los de `Model/Core/SemanticIndexTexts`, comunes a las dos apps.
 
 ## Evaluación de la búsqueda (ProjectManager, solo en la Web)

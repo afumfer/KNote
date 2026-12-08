@@ -91,6 +91,8 @@ public class CommandAuthorizationMatrixTests
         Add(nameof(EnumRoles.Staff), "KntSemanticSearchMaintainIndexAsyncCommand");
         // KNote Atlas, stage 3a (A4): the maintenance of the photos and the documents (only with the job on and its lease here).
         Add(nameof(EnumRoles.Staff), "KntResourceContentPrepareMaintenanceAsyncCommand", "KntResourceContentSaveMaintenanceRunAsyncCommand");
+        // KNote Atlas, stage 3b (B6): the suggested relations (only with the job on and its lease here).
+        Add(nameof(EnumRoles.Staff), "KntRelationsMaintainAsyncCommand");
 
         Add(nameof(EnumRoles.Staff),
             "KntFoldersUpdateOrderNotesAsyncCommand",

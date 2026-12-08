@@ -53,6 +53,13 @@ public class NoteChunkVectorDto
     public float[] Vector { get; set; }
 }
 
+/// <summary>A note and the last time a row of it was written in the index of a model (IKntSemanticIndexRepository.GetNotesIndexedSinceAsync).</summary>
+public class NoteIndexedDto
+{
+    public Guid NoteId { get; set; }
+    public DateTime IndexedDateTime { get; set; }
+}
+
 /// <summary>
 /// How the semantic index of a model is (IKntSemanticIndexRepository.GetIndexWatermarkAsync): the number of rows and the
 /// last time one was written, which tell the cache of vectors whether it has to read anything again.

@@ -18,7 +18,7 @@ public class KntTraceNoteRepository : KntRepositoryDapperBase, IKntTraceNoteRepo
     {
     }
 
-    public async Task<Result<List<TraceNoteDto>>> GetAllByFromIdAsync(Guid fromId)
+    public async Task<Result<List<TraceNoteDto>>> GetAllByFromIdAsync(Guid fromId, IReadOnlyCollection<Guid> excludedTypeIds = null)
     {
         try
         {
@@ -27,8 +27,8 @@ public class KntTraceNoteRepository : KntRepositoryDapperBase, IKntTraceNoteRepo
             var db = GetOpenConnection();
 
             var sql = @"SELECT TraceNoteId, FromId, ToId, [Order], Weight, TraceNoteTypeId FROM TraceNotes
-                    WHERE FromId = @FromId ORDER BY [Order]";
-            var entity = await db.QueryAsync<TraceNoteDto>(sql.ToString(), new { FromId = fromId });
+                    WHERE FromId = @FromId" + ExcludedTypesFilter(excludedTypeIds) + " ORDER BY [Order]";
+            var entity = await db.QueryAsync<TraceNoteDto>(sql, new { FromId = fromId, Excluded = excludedTypeIds?.ToList() });
             result.Entity = entity.ToList();
 
             await CloseIsTempConnection(db);
@@ -41,7 +41,7 @@ public class KntTraceNoteRepository : KntRepositoryDapperBase, IKntTraceNoteRepo
         }
     }
 
-    public async Task<Result<List<TraceNoteDto>>> GetAllByToIdAsync(Guid toId)
+    public async Task<Result<List<TraceNoteDto>>> GetAllByToIdAsync(Guid toId, IReadOnlyCollection<Guid> excludedTypeIds = null)
     {
         try
         {
@@ -50,8 +50,8 @@ public class KntTraceNoteRepository : KntRepositoryDapperBase, IKntTraceNoteRepo
             var db = GetOpenConnection();
 
             var sql = @"SELECT TraceNoteId, FromId, ToId, [Order], Weight, TraceNoteTypeId FROM TraceNotes
-                    WHERE ToId = @ToId ORDER BY [Order]";
-            var entity = await db.QueryAsync<TraceNoteDto>(sql.ToString(), new { ToId = toId });
+                    WHERE ToId = @ToId" + ExcludedTypesFilter(excludedTypeIds) + " ORDER BY [Order]";
+            var entity = await db.QueryAsync<TraceNoteDto>(sql, new { ToId = toId, Excluded = excludedTypeIds?.ToList() });
             result.Entity = entity.ToList();
 
             await CloseIsTempConnection(db);
@@ -168,4 +168,72 @@ public class KntTraceNoteRepository : KntRepositoryDapperBase, IKntTraceNoteRepo
             throw new KntRepositoryException($"KNote repository error. ({MethodBase.GetCurrentMethod().DeclaringType})", ex);
         }
     }
+
+    public async Task<Result> ReplaceSuggestedAsync(Guid fromId, Guid traceNoteTypeId, IReadOnlyList<TraceNoteDto> traceNotes)
+    {
+        try
+        {
+            var db = GetOpenConnection();
+            try
+            {
+                await using var transaction = await BeginTransactionAsync(db);
+
+                await db.ExecuteAsync("DELETE FROM TraceNotes WHERE FromId = @FromId AND TraceNoteTypeId = @TypeId",
+                    new { FromId = fromId, TypeId = traceNoteTypeId }, transaction);
+
+                // Only to a note that exists (it may have been deleted since it was read).
+                var sql = @"INSERT INTO TraceNotes (TraceNoteId, FromId, ToId, [Order], Weight, TraceNoteTypeId)
+                    SELECT @TraceNoteId, @FromId, @ToId, @Order, @Weight, @TraceNoteTypeId
+                    WHERE EXISTS (SELECT 1 FROM Notes WHERE NoteId = @ToId)";
+                await db.ExecuteAsync(sql, (traceNotes ?? Array.Empty<TraceNoteDto>())
+                    .Where(t => t.ToId != fromId)
+                    .GroupBy(t => t.ToId).Select(g => g.First())
+                    .Select(t => new
+                    {
+                        TraceNoteId = t.TraceNoteId == Guid.Empty ? Guid.NewGuid() : t.TraceNoteId,
+                        FromId = fromId,
+                        t.ToId,
+                        t.Order,
+                        t.Weight,
+                        TraceNoteTypeId = traceNoteTypeId
+                    }).ToList(), transaction);
+
+                await transaction.CommitAsync();
+            }
+            finally
+            {
+                await CloseIsTempConnection(db);
+            }
+
+            return new Result();
+        }
+        catch (Exception ex)
+        {
+            throw new KntRepositoryException($"KNote repository error. ({MethodBase.GetCurrentMethod().DeclaringType})", ex);
+        }
+    }
+
+    public async Task<Result<int>> DeleteAllOfTypeAsync(Guid traceNoteTypeId)
+    {
+        try
+        {
+            var db = GetOpenConnection();
+
+            var rows = await db.ExecuteAsync("DELETE FROM TraceNotes WHERE TraceNoteTypeId = @TypeId", new { TypeId = traceNoteTypeId });
+
+            await CloseIsTempConnection(db);
+
+            return new Result<int> { Entity = rows };
+        }
+        catch (Exception ex)
+        {
+            throw new KntRepositoryException($"KNote repository error. ({MethodBase.GetCurrentMethod().DeclaringType})", ex);
+        }
+    }
+
+    // B2: without the relations of these types (the ones without a type are kept).
+    private static string ExcludedTypesFilter(IReadOnlyCollection<Guid> excludedTypeIds) =>
+        excludedTypeIds == null || excludedTypeIds.Count == 0
+            ? ""
+            : " AND (TraceNoteTypeId IS NULL OR TraceNoteTypeId NOT IN @Excluded)";
 }

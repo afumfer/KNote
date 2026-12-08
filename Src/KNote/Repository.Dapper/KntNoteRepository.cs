@@ -502,7 +502,7 @@ public class KntNoteRepository : KntRepositoryDapperBase, IKntNoteRepository
         }
     }
 
-    public async Task<Result> DeleteAsync(Guid id, KLogWriteDto history = null)
+    public async Task<Result> DeleteAsync(Guid id, KLogWriteDto history = null, IReadOnlyCollection<Guid> alsoTraceNoteTypeIds = null)
     {
         try
         {
@@ -510,10 +510,14 @@ public class KntNoteRepository : KntRepositoryDapperBase, IKntNoteRepository
             var db = GetOpenConnection();
             DbTransaction transaction = null;
 
-            // The note and its row of the history (with its last version: the trash), in one transaction.
+            // The note, its relations of KNote (alsoTraceNoteTypeIds) and its row of the history (with its last version: the trash), in one transaction.
             try
             {
                 transaction = await BeginTransactionAsync(db);
+
+                if (alsoTraceNoteTypeIds != null && alsoTraceNoteTypeIds.Count > 0)
+                    await db.ExecuteAsync(@"DELETE FROM TraceNotes WHERE (FromId = @Id OR ToId = @Id) AND TraceNoteTypeId IN @TypeIds",
+                        new { Id = id, TypeIds = alsoTraceNoteTypeIds.ToList() }, transaction);
 
                 var sql = @"DELETE FROM Notes WHERE NoteId = @Id";
                 var r = await db.ExecuteAsync(sql.ToString(), new { Id = id }, transaction);
