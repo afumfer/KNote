@@ -131,8 +131,9 @@ cambia también `ClientWin` y el JSON de la API.
 
 `Client` no se ejecuta solo: arranca siempre `Server` (perfil `KNote.Server` en VS; `KNote.Web (Server + Client WASM)` en VS Code, que
 depura los dos; `dotnet watch run --project Server/KNote.Server.csproj` para iterar). Blazor WASM no se detiene en los breakpoints de
-`Program.cs` ni del `OnInitialized{Async}` de la primera página. **`DisableBuildCompression`** (`KNote.Client.csproj`) no se quita: una
-compilación incremental dejaba vieja la copia `.gz` de `_framework/dotnet.js` y la app no arrancaba hasta un Clean. No hay tests de
+`Program.cs` ni del `OnInitialized{Async}` de la primera página. **`DisableBuildCompression`** (`KNote.Client.csproj` y `KNote.Server.csproj`, los
+dos) no se quita: una compilación incremental dejaba vieja la copia `.gz` de `_framework/dotnet.js` y la app no arrancaba hasta un
+Clean; solo en `Client`, la publicación falla (ver `Docs/Dev/Web-UI.md`). No hay tests de
 `Client`: su API se prueba en `Tests/`.
 
 ## Añadir una funcionalidad a la Web
