@@ -31,6 +31,12 @@ public class TraceNoteEditorCtrl : CtrlEditorBase<IViewEditor<TraceNoteDto>, Tra
     // KNoteManagementCtrl.TraceSelectedNotes, which reuses this dialog as a template for several notes.
     public string Caption { get; set; } = "";
 
+    // KNote Atlas, stage 3b (B11): confirming a suggestion of KNote (NoteEditorCtrl.ConfirmSuggestionAsync): SaveModel saves through it, at
+    // once, instead of staging the change; the other note is fixed (the pair suggested).
+    public Func<TraceNoteDto, Task<Result<TraceNoteDto>>> SaveAction { get; set; }
+
+    public bool RelatedNoteFixed => SaveAction != null;
+
     #endregion
 
     #region Constructor
@@ -116,7 +122,7 @@ public class TraceNoteEditorCtrl : CtrlEditorBase<IViewEditor<TraceNoteDto>, Tra
         else
             Model.FromId = RelatedNoteId;
 
-        if (!Model.IsDirty())
+        if (!Model.IsDirty() && SaveAction == null)
             return true;
 
         var isNew = Model.IsNew();
@@ -131,7 +137,16 @@ public class TraceNoteEditorCtrl : CtrlEditorBase<IViewEditor<TraceNoteDto>, Tra
         try
         {
             Result<TraceNoteDto> response;
-            if (AutoDBSave)
+            if (SaveAction != null)
+            {
+                response = await SaveAction(Model);
+                if (response.IsValid)
+                {
+                    Model = response.Entity;
+                    Model.SetIsDirty(false);
+                }
+            }
+            else if (AutoDBSave)
             {
                 response = await Service.Notes.SaveTraceNoteAsync(Model, true);
                 Model = response.Entity;
@@ -155,7 +170,7 @@ public class TraceNoteEditorCtrl : CtrlEditorBase<IViewEditor<TraceNoteDto>, Tra
             }
             else
             {
-                View.ShowInfo(response.ErrorMessage);
+                ShowResultError(response);
                 return false;
             }
         }

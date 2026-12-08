@@ -40,6 +40,8 @@ public static class HistoryPartFields
     public const string Type = "Type";
     public const string Order = "Order";
     public const string Weight = "Weight";
+    // KNote Atlas, stage 3b (B11): what KNote suggested, of a relation confirmed (in the row of the relation added).
+    public const string SuggestedBy = "SuggestedBy";
 }
 
 /// <summary>
@@ -159,7 +161,7 @@ public static class NotePartChangeDescriber
     /// (also because the other note was deleted, H14) or changed (its type, order or weight).
     /// </summary>
     public static HistoryPartChangeDto Relation(TraceNoteDto before, TraceNoteDto after, string otherNote, HistoryNames names,
-        bool otherNoteDeleted = false)
+        bool otherNoteDeleted = false, string suggestedBy = null)
     {
         names ??= new HistoryNames();
         if (before == null && after == null)
@@ -168,12 +170,18 @@ public static class NotePartChangeDescriber
         if (before == null)
         {
             var type = names.TraceNoteType(after.TraceNoteTypeId);
+            var added = new List<HistoryFieldChangeDto>();
+            if (type != null)
+                added.Add(Field(HistoryPartFields.Type, null, type));
+            // Stage 3b (B11): a suggestion of KNote confirmed by a person.
+            if (!string.IsNullOrWhiteSpace(suggestedBy))
+                added.Add(Field(HistoryPartFields.SuggestedBy, null, suggestedBy));
             return new HistoryPartChangeDto
             {
                 Id = after.TraceNoteId,
                 Action = HistoryPartActions.Added,
                 Name = name,
-                Changes = type == null ? null : new List<HistoryFieldChangeDto> { Field(HistoryPartFields.Type, null, type) }
+                Changes = added.Count == 0 ? null : added
             };
         }
         if (after == null)
@@ -380,7 +388,9 @@ public static class NotePartChangeDescriber
         {
             case HistoryPartActions.Added:
                 var type = relation.Changes?.FirstOrDefault(c => c.Field == HistoryPartFields.Type)?.After;
-                return $"Related to {relation.Name}" + (type != null ? $" ({type})" : "");
+                var suggestedBy = relation.Changes?.FirstOrDefault(c => c.Field == HistoryPartFields.SuggestedBy)?.After;
+                return $"Related to {relation.Name}" + (type != null ? $" ({type})" : "")
+                    + (suggestedBy != null ? $" (suggested by KNote · {suggestedBy})" : "");
             case HistoryPartActions.Removed:
                 return $"Relation removed: {relation.Name}" + (relation.OtherNoteDeleted == true ? " (note deleted)" : "");
             default:

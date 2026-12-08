@@ -23,4 +23,18 @@ public interface IKntTraceNoteRepository : IDisposable
     /// <summary>KNote Atlas, stage 3b (B7): every relation of a type deleted, without the history (the @Similar of another semantic index).
     /// Entity: how many.</summary>
     Task<Result<int>> DeleteAllOfTypeAsync(Guid traceNoteTypeId);
+
+    /// <summary>
+    /// KNote Atlas, stage 3b (B2, B13): the suggested relations of a note (of the types given: @Mentions, @Similar), in both directions,
+    /// with the other note resolved (its number and topic) and the name of their type, without the pairs that have a relation of another
+    /// type or without a type (of a person, @DerivedFrom, dismissed).
+    /// </summary>
+    Task<Result<List<SuggestedRelationRowDto>>> GetSuggestedAsync(Guid noteId, IReadOnlyCollection<Guid> suggestedTypeIds);
+
+    /// <summary>
+    /// KNote Atlas, stage 3b (B11, B12): a relation added in place of the relations of some types between its two notes (in both
+    /// directions), in one transaction, with the rows of the history given (none: not noted).
+    /// </summary>
+    Task<Result<TraceNoteDto>> AddReplacingAsync(TraceNoteDto entity, IReadOnlyCollection<Guid> replacedTypeIds,
+        IReadOnlyList<KLogWriteDto> history = null);
 }

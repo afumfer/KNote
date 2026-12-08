@@ -1,5 +1,6 @@
 using System;
 using System.Collections.Generic;
+using System.Globalization;
 using System.Linq;
 using System.Text.RegularExpressions;
 using KNote.Model.Dto;
@@ -165,6 +166,102 @@ public static class RelationSuggestionRules
         if (done >= changedAt.Count)
             return MarkFrom(runStarted);
         return done <= 0 ? mark : changedAt[done - 1];
+    }
+
+    /// <summary>
+    /// B9: whether the suggestions kept of a note may be out of date (pending), so the group calculates them at the moment: the job has not
+    /// gone through it yet (none of its state; in its first pass, a number after the cursor), it changed after the mark (lastChange: its last
+    /// row of the history or its last indexing; in the first pass, since it began) or the similar notes kept are of another index.
+    /// </summary>
+    public static bool IsPending(RelationsStateDto state, int noteNumber, DateTime? lastChange, string indexKey)
+    {
+        if (state == null || state.IndexKey != indexKey)
+            return true;
+        if (!state.FirstPassDone)
+            return noteNumber > state.Cursor
+                || lastChange != null && (state.FirstPassStarted == null || lastChange >= MarkFrom(state.FirstPassStarted.Value));
+        return lastChange != null && (state.ChangesSeenUntil == null || lastChange >= state.ChangesSeenUntil);
+    }
+
+    /// <summary>
+    /// B10: the lines of the group «Suggested by KNote» from the suggestions of a note (in both directions): one for each other note, with
+    /// its two kinds. First the similar ones, the most similar first; then the ones only mentioned, the ones this note cites in the order
+    /// of their first citation, then the ones that cite it, by their number.
+    /// </summary>
+    public static List<SuggestedRelationDto> Lines(Guid noteId, IEnumerable<SuggestedRelationRowDto> rows)
+    {
+        var lines = new Dictionary<Guid, SuggestedRelationDto>();
+        var citesOrder = new Dictionary<Guid, int>();
+        var timesOut = new Dictionary<Guid, int>();
+        var timesIn = new Dictionary<Guid, int>();
+        foreach (var row in rows ?? Enumerable.Empty<SuggestedRelationRowDto>())
+        {
+            if (row == null || row.OtherNoteId == noteId)
+                continue;
+            if (!lines.TryGetValue(row.OtherNoteId, out var line))
+                lines[row.OtherNoteId] = line = new SuggestedRelationDto
+                {
+                    NoteId = row.OtherNoteId,
+                    NoteNumber = row.OtherNoteNumber,
+                    Topic = row.OtherNoteTopic
+                };
+            var outgoing = row.FromId == noteId;
+            if (row.TraceNoteTypeName == KntConst.MentionsTraceNoteType)
+            {
+                var times = Math.Max(1, (int)Math.Round(row.Weight));
+                if (outgoing)
+                {
+                    line.Cites = true;
+                    timesOut[row.OtherNoteId] = times;
+                    citesOrder[row.OtherNoteId] = row.Order;
+                }
+                else
+                {
+                    line.CitedBy = true;
+                    timesIn[row.OtherNoteId] = times;
+                }
+            }
+            else if (row.TraceNoteTypeName == KntConst.SimilarTraceNoteType)
+                line.Similarity = Math.Max(line.Similarity ?? 0, row.Weight);
+        }
+
+        foreach (var line in lines.Values)
+            line.Times = timesOut.TryGetValue(line.NoteId, out var times) ? times : timesIn.TryGetValue(line.NoteId, out times) ? times : 0;
+
+        return lines.Values
+            .OrderBy(l => l.Similarity.HasValue ? 0 : 1)
+            .ThenByDescending(l => l.Similarity ?? 0)
+            .ThenBy(l => l.Cites ? 0 : 1)
+            .ThenBy(l => citesOrder.TryGetValue(l.NoteId, out var order) ? order : int.MaxValue)
+            .ThenBy(l => l.NoteNumber)
+            .ToList();
+    }
+
+    /// <summary>B11: the direction of the relation of a person that confirms a line: from the note that cites to the cited one; a similar
+    /// one, from the note seen.</summary>
+    public static bool ConfirmOutgoing(SuggestedRelationDto line) => line == null || line.Cites || !line.CitedBy;
+
+    /// <summary>B10: the kinds of a line: «Mentions ×2 · Similar 0.91».</summary>
+    public static string KindText(SuggestedRelationDto line) => line == null ? "" : SuggestedText(line.Cites || line.CitedBy, line.Similarity, line.Times);
+
+    /// <summary>B10: the direction of the mentions of a line (nothing for a similar one: it is so both ways).</summary>
+    public static string DirectionText(SuggestedRelationDto line) => line switch
+    {
+        { Cites: true, CitedBy: true } => "They cite each other",
+        { Cites: true } => "This note cites it",
+        { CitedBy: true } => "It cites this note",
+        _ => ""
+    };
+
+    /// <summary>B11: what was suggested, for the history of a suggestion confirmed: «Mentions · Similar 0.87».</summary>
+    public static string SuggestedText(bool mentions, double? similarity, int times = 1)
+    {
+        var parts = new List<string>();
+        if (mentions)
+            parts.Add(times > 1 ? $"Mentions ×{times}" : "Mentions");
+        if (similarity is double value)
+            parts.Add("Similar " + value.ToString("0.00", CultureInfo.InvariantCulture));
+        return string.Join(" · ", parts);
     }
 
     /// <summary>The line of a run of the job (the panel and the history): «120 notes · Similar +34 −12 · Mentions +5 −1».</summary>

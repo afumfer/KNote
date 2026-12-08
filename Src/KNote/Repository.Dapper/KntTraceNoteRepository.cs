@@ -231,6 +231,85 @@ public class KntTraceNoteRepository : KntRepositoryDapperBase, IKntTraceNoteRepo
         }
     }
 
+    public async Task<Result<List<SuggestedRelationRowDto>>> GetSuggestedAsync(Guid noteId, IReadOnlyCollection<Guid> suggestedTypeIds)
+    {
+        try
+        {
+            var result = new Result<List<SuggestedRelationRowDto>> { Entity = new() };
+            var types = suggestedTypeIds?.Distinct().ToList() ?? new List<Guid>();
+            if (types.Count == 0)
+                return result;
+
+            var db = GetOpenConnection();
+
+            // B13: not a pair with a relation of another type (or without one), in either direction.
+            var sql = @"SELECT t.FromId, t.ToId, t.[Order], t.Weight, tt.Name AS TraceNoteTypeName,
+                    n.NoteId AS OtherNoteId, n.NoteNumber AS OtherNoteNumber, n.Topic AS OtherNoteTopic
+                FROM TraceNotes t
+                    INNER JOIN TraceNoteTypes tt ON tt.TraceNoteTypeId = t.TraceNoteTypeId
+                    INNER JOIN Notes n ON n.NoteId = CASE WHEN t.FromId = @NoteId THEN t.ToId ELSE t.FromId END
+                WHERE (t.FromId = @NoteId OR t.ToId = @NoteId) AND t.TraceNoteTypeId IN @Types
+                    AND NOT EXISTS (SELECT 1 FROM TraceNotes o
+                        WHERE ((o.FromId = t.FromId AND o.ToId = t.ToId) OR (o.FromId = t.ToId AND o.ToId = t.FromId))
+                            AND (o.TraceNoteTypeId IS NULL OR o.TraceNoteTypeId NOT IN @Types))";
+            var rows = await db.QueryAsync<SuggestedRelationRowDto>(sql, new { NoteId = noteId, Types = types });
+            result.Entity = rows.ToList();
+
+            await CloseIsTempConnection(db);
+
+            return result;
+        }
+        catch (Exception ex)
+        {
+            throw new KntRepositoryException($"KNote repository error. ({MethodBase.GetCurrentMethod().DeclaringType})", ex);
+        }
+    }
+
+    public async Task<Result<TraceNoteDto>> AddReplacingAsync(TraceNoteDto entity, IReadOnlyCollection<Guid> replacedTypeIds,
+        IReadOnlyList<KLogWriteDto> history = null)
+    {
+        try
+        {
+            var result = new Result<TraceNoteDto>();
+            var types = replacedTypeIds?.Distinct().ToList() ?? new List<Guid>();
+
+            var db = GetOpenConnection();
+            try
+            {
+                await using var transaction = await BeginTransactionAsync(db);
+
+                if (types.Count > 0)
+                    await db.ExecuteAsync(@"DELETE FROM TraceNotes
+                        WHERE ((FromId = @FromId AND ToId = @ToId) OR (FromId = @ToId AND ToId = @FromId)) AND TraceNoteTypeId IN @Types",
+                        new { entity.FromId, entity.ToId, Types = types }, transaction);
+
+                var sql = @"INSERT INTO TraceNotes (TraceNoteId, FromId, ToId, [Order], Weight, TraceNoteTypeId)
+                        VALUES (@TraceNoteId, @FromId, @ToId, @Order, @Weight, @TraceNoteTypeId)";
+                var r = await db.ExecuteAsync(sql,
+                    new { entity.TraceNoteId, entity.FromId, entity.ToId, entity.Order, entity.Weight, entity.TraceNoteTypeId }, transaction);
+                if (r == 0)
+                    result.AddErrorMessage("Entity not inserted");
+                else
+                {
+                    foreach (var write in history?.Where(w => w?.Row != null) ?? Enumerable.Empty<KLogWriteDto>())
+                        await KntHistoryWriter.WriteAsync(db, transaction, write);
+                    await transaction.CommitAsync();
+                }
+                result.Entity = entity;
+            }
+            finally
+            {
+                await CloseIsTempConnection(db);
+            }
+
+            return result;
+        }
+        catch (Exception ex)
+        {
+            throw new KntRepositoryException($"KNote repository error. ({MethodBase.GetCurrentMethod().DeclaringType})", ex);
+        }
+    }
+
     // B2: without the relations of these types (the ones without a type are kept).
     private static string ExcludedTypesFilter(IReadOnlyCollection<Guid> excludedTypeIds) =>
         excludedTypeIds == null || excludedTypeIds.Count == 0

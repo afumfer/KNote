@@ -116,6 +116,51 @@ internal static class KntSemanticSearcher
     }
 
     /// <summary>
+    /// The notes similar to a note (delivery 0.5, D1-D4; stage 3b, B9): Found, or NotIndexed (why the note has no similar notes: it is not
+    /// in the index yet, who brings it up to date) when it is not in the index; null with the reason in result.
+    /// </summary>
+    public sealed record SimilarNotes(SemanticSearchResultDto Found, string NotIndexed);
+
+    /// <summary>
+    /// The notes similar to a note: its fragments compared with the other notes' ones in the cache of vectors (RankSimilar), at most max
+    /// from MinSimilarNotes, of the notes that can be found (notes) and allowed. T5: the note is not brought up to date here: if it is
+    /// pending, its update is asked for in the background and its similar notes are calculated with the vectors there are. Stage 3a, A8:
+    /// with the maintenance of the index active, nothing is asked: it says who brings the note up to date.
+    /// </summary>
+    public static async Task<SimilarNotes> SimilarNotesAsync(IKntService service, Index index, Guid noteId, int max,
+        IReadOnlyDictionary<Guid, NoteMinimalDto> notes, Func<Guid, bool> allowed, ResultBase result, CancellationToken cancellationToken)
+    {
+        var beingUpdated = false;
+        string maintainedBy = null;
+        using (KntTimings.Measure("Similar notes · is the note up to date"))
+            if (await KntSemanticIndexer.IsNotePendingAsync(service, noteId))
+            {
+                maintainedBy = await MaintainedByAsync(service);
+                if (maintainedBy == null)
+                    beingUpdated = service.IndexRefresher?.Request(service) == true;
+            }
+
+        KntSemanticIndexCache.Snapshot snapshot;
+        using (KntTimings.Measure("Similar notes · vectors of the index read"))
+            snapshot = await VectorsAsync(service, index, cancellationToken);
+        if (!snapshot.Notes.TryGetValue(noteId, out var noteChunks))
+            return new SimilarNotes(null, maintainedBy != null ? SemanticIndexTexts.NoteNotIndexedMaintained(maintainedBy)
+                : beingUpdated ? SemanticIndexTexts.NoteNotIndexedBeingUpdated : SemanticIndexTexts.NoteNotIndexedYet);
+
+        var matches = SemanticSearchRules.RankSimilar(noteChunks, snapshot.Chunks, SemanticSearchRules.MinSimilarNotes,
+                id => id != noteId && notes.ContainsKey(id) && (allowed == null || allowed(id)))
+            .Take(max)
+            .ToList();
+
+        var found = await ResultAsync(service, index, matches, notes, result);
+        if (found == null)
+            return null;
+        found.IndexBeingUpdated = beingUpdated;
+        found.IndexMaintainedBy = maintainedBy;
+        return new SimilarNotes(found, null);
+    }
+
+    /// <summary>
     /// The photos or the documents found (KNote Atlas, stage 4, D14), in the order of the matches, each with its note, its similarity,
     /// the start of its fragment and its page, and the notes of the index still pending. Null with the reason in result.
     /// </summary>

@@ -143,7 +143,8 @@ public static class KntHistory
     /// The rows of a relation added, removed or changed: one in each of its notes. None for the ones of KNote (@DerivedFrom of
     /// a summary or a translation; @Mentions, @Similar and @Dismissed, stage 3b, B14); while a note is deleted, only the other one notes it (H14).
     /// </summary>
-    internal static async Task<IReadOnlyList<KLogWriteDto>> PrepareRelationAsync(IKntService service, TraceNoteDto stored, TraceNoteDto after)
+    internal static async Task<IReadOnlyList<KLogWriteDto>> PrepareRelationAsync(IKntService service, TraceNoteDto stored, TraceNoteDto after,
+        string suggestedBy = null)
     {
         var writes = new List<KLogWriteDto>();
         var relation = after ?? stored;
@@ -173,7 +174,8 @@ public static class KntHistory
             }
             var other = (await service.Repository.Notes.GetAsync(otherId)).Entity;
             var otherTitle = other == null ? "(unknown note)" : HistoryRules.NoteTitle(other.NoteNumber, other.Topic);
-            var change = NotePartChangeDescriber.Relation(stored, after, otherTitle, names, otherNoteDeleted: deleting?.NoteId == otherId);
+            var change = NotePartChangeDescriber.Relation(stored, after, otherTitle, names, otherNoteDeleted: deleting?.NoteId == otherId,
+                suggestedBy: suggestedBy);
             if (await PreparePartAsync(service, noteId, EnumHistoryFields.Relations, change) is { } write)
                 writes.Add(write);
         }

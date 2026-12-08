@@ -18,6 +18,28 @@ internal static class KntRelationTypes
     /// <summary>B2: the ids of the types of the suggestions (@Mentions, @Similar, @Dismissed), out of the readings of always.</summary>
     public static Task<List<Guid>> SuggestionTypeIdsAsync(IKntService service) => IdsAsync(service, KntConst.IsSuggestionTraceNoteType);
 
+    /// <summary>The ids of the types of the suggested relations themselves: @Mentions and @Similar (not @Dismissed).</summary>
+    public static Task<List<Guid>> SuggestedTypeIdsAsync(IKntService service) => IdsAsync(service, IsSuggested);
+
+    /// <summary>
+    /// B13: the other notes of the pairs of a note that are never suggested: the ones related to it by a person (any type, or none, either
+    /// direction), by KNote (@DerivedFrom) or dismissed.
+    /// </summary>
+    public static async Task<HashSet<Guid>> PairedNoteIdsAsync(IKntService service, Guid noteId)
+    {
+        var suggested = (await SuggestedTypeIdsAsync(service)).ToHashSet();
+        bool Paired(Model.Dto.TraceNoteDto t) => !(t.TraceNoteTypeId is Guid typeId && suggested.Contains(typeId));
+        var outgoing = await service.Repository.TraceNotes.GetAllByFromIdAsync(noteId);
+        var incoming = await service.Repository.TraceNotes.GetAllByToIdAsync(noteId);
+        if (!outgoing.IsValid || !incoming.IsValid)
+            throw new KntServiceException(string.Join(" ", outgoing.ListErrorMessage.Concat(incoming.ListErrorMessage)));
+        return (outgoing.Entity ?? new()).Where(Paired).Select(t => t.ToId)
+            .Concat((incoming.Entity ?? new()).Where(Paired).Select(t => t.FromId))
+            .ToHashSet();
+    }
+
+    private static bool IsSuggested(string name) => name == KntConst.MentionsTraceNoteType || name == KntConst.SimilarTraceNoteType;
+
     /// <summary>Whether a type is one of KNote's (null: a relation without a type, of the people).</summary>
     public static async Task<bool> IsKNoteTypeAsync(IKntService service, Guid? traceNoteTypeId, Func<string, bool> which = null)
     {

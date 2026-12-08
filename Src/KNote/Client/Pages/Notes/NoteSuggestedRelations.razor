@@ -1,0 +1,201 @@
+@using KNote.Model
+@using KNote.Model.Core
+
+@implements IDisposable
+
+@inject IStore store
+@inject IJSRuntime js
+@inject TooltipService tooltipService
+
+@* The group «Suggested by KNote» of a note (KNote Atlas, stage 3b, B9, B10), read when shown (the Trace notes tab of the editor, the dialog
+   «Suggested» of the viewers). With the job «Suggested relations» on, what it keeps: the notes this one cites or that cite it (Mentions)
+   and the similar ones, one line for each note; in a note changed after the job went through it, calculated at the moment («Not saved
+   yet»). With the job off, the similar notes at the moment, as always. Nothing at all where the server says there is no group (without the
+   job and without a semantic index, a note of the system). A double click (or Enter) opens the note; in the editor, «Confirm ...» makes
+   it a relation of the person and «Dismiss» says KNote never suggests it again. The editor can fold it (the browser remembers it). *@
+
+@if (group?.Available == true || loading || error != null)
+{
+    <section class="knt-similar-panel" aria-label="Suggested by KNote">
+        @if (ShowHeader)
+        {
+            <div class="knt-similar-panel-head">
+                <span class="knt-similar-panel-icon"><RadzenIcon Icon="@Icon" /></span>
+                <div class="knt-similar-panel-heading">
+                    <h3 class="knt-similar-panel-title">
+                        Suggested by KNote
+                        @if (group?.NotSavedYet == true)
+                        {
+                            <RadzenBadge BadgeStyle="BadgeStyle.Info" Shade="Shade.Lighter" Text="Not saved yet" class="rz-ms-2"
+                                         MouseEnter="@(args => tooltipService.Open(args, "The note changed: calculated now, KNote will save them soon."))" />
+                        }
+                    </h3>
+                    <div class="knt-similar-panel-description">The notes it cites or that cite it, and the ones that talk about the same.</div>
+                </div>
+                <RadzenButton Icon="@(collapsed ? "expand_more" : "expand_less")" Variant="Variant.Text" ButtonStyle="ButtonStyle.Base"
+                              Size="ButtonSize.Small" Click="ToggleAsync"
+                              MouseEnter="@(args => tooltipService.Open(args, collapsed ? "Show the suggestions" : "Hide the suggestions"))" />
+            </div>
+        }
+
+        @if (!collapsed || !ShowHeader)
+        {
+            @if (loading)
+            {
+                <RadzenProgressBar Mode="ProgressBarMode.Indeterminate" ShowValue="false" Style="height: 0.25rem" />
+                <div class="knt-similar-panel-description rz-pt-2">Looking for suggestions…</div>
+            }
+            else if (error != null)
+            {
+                <div class="knt-load-error">
+                    <span class="knt-load-error-text"><RadzenIcon Icon="error" /> @error</span>
+                    <RadzenButton Text="Retry" Icon="refresh" ButtonStyle="ButtonStyle.Primary" Size="ButtonSize.Small" Click="ReloadAsync" />
+                </div>
+            }
+            else if (group != null)
+            {
+                @if (!string.IsNullOrEmpty(group.SimilarNotice))
+                {
+                    <div class="knt-similar-panel-description rz-pb-2">@group.SimilarNotice</div>
+                }
+                @if (group.Relations.Count == 0)
+                {
+                    <div class="knt-empty-state">
+                        <RadzenIcon Icon="@Icon" />
+                        <div class="knt-empty-state-title">No suggestions</div>
+                        <div class="knt-empty-state-text">
+                            @(group.JobOn ? "KNote finds no note this one cites, that cites it or that is similar to it, not related to it yet."
+                                : $"No other note not related to this one is {SemanticSearchRules.MinSimilarNotes:0.00} or more similar.")
+                        </div>
+                    </div>
+                }
+                else
+                {
+                    <div class="knt-similar-list" role="list">
+                        @foreach (var line in group.Relations)
+                        {
+                            <div class="knt-similar" role="listitem" tabindex="0"
+                                 @ondblclick="() => OnOpenNote.InvokeAsync(line)" @onkeydown="@(e => OnKey(e, line))">
+                                <span class="knt-similar-value">@(line.Similarity?.ToString("0.00") ?? (line.Times > 1 ? $"×{line.Times}" : "#"))</span>
+                                <div class="knt-similar-body">
+                                    <div class="knt-similar-title">
+                                        <span class="knt-similar-number">#@line.NoteNumber</span> @line.Topic
+                                        @if (line.Similarity is double similarity && SemanticSearchRules.IsPossibleDuplicate((float)similarity))
+                                        {
+                                            <RadzenBadge BadgeStyle="BadgeStyle.Warning" Shade="Shade.Lighter" Text="Possible duplicate" class="rz-ms-2" />
+                                        }
+                                    </div>
+                                    <div class="knt-similar-kind">
+                                        @RelationSuggestionRules.KindText(line)
+                                        @if (RelationSuggestionRules.DirectionText(line) is { Length: > 0 } direction)
+                                        {
+                                            <span> · @direction</span>
+                                        }
+                                    </div>
+                                    @if (!string.IsNullOrEmpty(line.Fragment))
+                                    {
+                                        <RadzenText TagName="TagName.Div" class="knt-similar-fragment"
+                                                    MouseEnter="@(args => tooltipService.Open(args, line.Fragment, FragmentTooltip))">@line.Fragment</RadzenText>
+                                    }
+                                </div>
+                                <div class="knt-similar-actions">
+                                    <RadzenButton Icon="open_in_new" Variant="Variant.Text" ButtonStyle="ButtonStyle.Base" Size="ButtonSize.Small"
+                                                  Click="() => OnOpenNote.InvokeAsync(line)" MouseEnter="@(args => tooltipService.Open(args, "Open note"))" />
+                                    @if (OnConfirm.HasDelegate)
+                                    {
+                                        <RadzenButton Text="Confirm ..." Icon="add_link" Variant="Variant.Text" ButtonStyle="ButtonStyle.Primary" Size="ButtonSize.Small"
+                                                      Click="() => OnConfirm.InvokeAsync(line)" Disabled="@Busy"
+                                                      MouseEnter="@(args => tooltipService.Open(args, "Relate it to this note, with the type you choose"))" />
+                                    }
+                                    @if (OnDismiss.HasDelegate)
+                                    {
+                                        <RadzenButton Text="Dismiss" Icon="link_off" Variant="Variant.Text" ButtonStyle="ButtonStyle.Base" Size="ButtonSize.Small"
+                                                      Click="() => OnDismiss.InvokeAsync(line)" Disabled="@Busy"
+                                                      MouseEnter="@(args => tooltipService.Open(args, "KNote will not suggest it again"))" />
+                                    }
+                                </div>
+                            </div>
+                        }
+                    </div>
+                }
+            }
+        }
+    </section>
+}
+
+@code {
+    public const string Icon = "join_inner";
+
+    [Parameter][EditorRequired] public Guid NoteId { get; set; }
+    // The title, the line of what it is and the fold (not in the dialog, which has its own title).
+    [Parameter] public bool ShowHeader { get; set; } = true;
+    // Opens the note (its editor or its viewer).
+    [Parameter] public EventCallback<SuggestedRelationDto> OnOpenNote { get; set; }
+    // Confirm and dismiss: only where this note can be edited (the editor).
+    [Parameter] public EventCallback<SuggestedRelationDto> OnConfirm { get; set; }
+    [Parameter] public EventCallback<SuggestedRelationDto> OnDismiss { get; set; }
+    // A change being saved (NoteForm): confirming and dismissing wait for it.
+    [Parameter] public bool Busy { get; set; }
+
+    private const string CollapsedKey = "KNoteSuggestedCollapsed";
+    private static readonly TooltipOptions FragmentTooltip = new() { Position = TooltipPosition.Bottom, Style = "max-width: 32rem; white-space: normal" };
+
+    private bool loading;
+    private string? error;
+    private NoteSuggestionsDto? group;
+    private bool collapsed;
+    private bool collapsedRead;
+    private Guid loadedNoteId;
+    private readonly KntLatestRequest suggested = new();
+
+    protected override async Task OnParametersSetAsync()
+    {
+        if (!collapsedRead && ShowHeader)
+        {
+            collapsedRead = true;
+            collapsed = await js.LocalStorageGetItem(CollapsedKey) == "true";
+        }
+        if (NoteId == loadedNoteId)
+            return;
+        loadedNoteId = NoteId;
+        await ReloadAsync();
+    }
+
+    /// <summary>Reads them again (after confirming or dismissing one, or relating a note: it is not suggested any more).</summary>
+    public async Task ReloadAsync()
+    {
+        if (NoteId == Guid.Empty)
+            return;
+
+        loading = true;
+        error = null;
+        StateHasChanged();
+        var noteId = NoteId;
+        var result = await suggested.RunAsync(ct => store.Relations.GetSuggestedAsync(noteId, ct));
+        if (result.Canceled)
+            return;
+        loading = false;
+        if (result.Value.IsValid)
+            group = result.Value.Entity;
+        else
+        {
+            group = null;
+            error = result.Value.ErrorMessage;
+        }
+        StateHasChanged();
+    }
+
+    private async Task ToggleAsync()
+    {
+        collapsed = !collapsed;
+        await js.LocalStorageSetItem(CollapsedKey, collapsed ? "true" : "false");
+    }
+
+    private async Task OnKey(KeyboardEventArgs e, SuggestedRelationDto line)
+    {
+        if (e.Key == "Enter")
+            await OnOpenNote.InvokeAsync(line);
+    }
+
+    public void Dispose() => suggested.Dispose();
+}

@@ -55,7 +55,9 @@ Especificación: `C:\Dev\KNote-Atlas\03-Etapa-0.md` (y la etapa 4 para los recur
 - **Fotos y documentos**: `SemanticSearchRequestDto.ResourceKind` (`All`, `Photos`, `Documents`); con `All`, el fragmento de un recurso
   dice cuál y su página; con los otros, `SemanticSearchRules.RankResources` y `SemanticSearchResultDto.Resources` (`ResourceSearchHitDto`).
   Nunca los recursos de las notas del sistema.
-- **Notas parecidas** (`GetSimilarNotesAsync`): `SemanticSearchRules.RankSimilar`, desde 0,60, 10 como mucho, sin las ya relacionadas;
+- **Notas parecidas** (`GetSimilarNotesAsync`): `SemanticSearchRules.RankSimilar`, desde 0,60, 10 como mucho, sin las ya relacionadas
+  (por una persona o `@DerivedFrom`) ni las descartadas (`KntRelationTypes.PairedNoteIdsAsync`); lo común con el grupo «Suggested by KNote»
+  (que las usa con el trabajo apagado o la nota pendiente) está en `KntSemanticSearcher.SimilarNotesAsync`;
   «Possible duplicate» desde 0,95. Al vuelo; solo esa nota se pone al día.
 - **Parecidas guardadas** (KNote Atlas 3b, `@Similar`): el trabajo «Suggested relations» guarda las 5 primeras de cada nota
   (`MaxSavedSimilarNotes`) desde 0,60, con `RankSimilar` sobre la instantánea de `KntSemanticIndexCache` (sin el generador), solo entre notas
@@ -103,12 +105,11 @@ de `TestServices`).
   (miniaturas pedidas una a una a `api/resources/{id}/thumbnail`; doble clic, `NoteResourceViewer` con `Page`).
 - **La búsqueda no espera al índice**: con `IndexBeingUpdated` el aviso (`SemanticPendingNotice`) lo dice y, cuando `JobsHubClient.JobReceived`
   trae el fin del `IndexRefreshJob` con notas puestas al día, ofrece «Search again» **sin cambiar la lista sola**; con `IndexMaintainedBy` no
-  se pide nada. Igual en las parecidas (`NoteSimilarNotes`).
+  se pide nada. Igual en las parecidas (`NoteSuggestedRelations`).
 - **Por significado no hay paginación en el `Server`**: `KntMeaningSearchPages` busca con la primera página que pide `NotesGrid` y da las
   demás en memoria (`NoteListSorter`). `NotesGrid.ShowSimilarity` añade «Similarity» y «Fragment» (sin orden por cabecera). Filtro: «Talks
   about…» (`NotesFilterDto.MeaningText`). Imprimir y exportar repiten la búsqueda en el `Server`.
-- **Notas parecidas**: `Pages/Notes/NoteSimilarNotes` en la pestaña «Trace notes» de `NoteForm` (con «Relate», que abre `NoteTraceNoteEditor`)
-  y `NoteSimilarNotesDialog` desde `NoteViewer` (sin «Relate»).
+- **Notas parecidas**: dentro del grupo «Suggested by KNote» (`Pages/Notes/NoteSuggestedRelations`, ver `Notas.md`, «Relaciones de KNote»).
 - **Search evaluation** (`Pages/Atlas/SearchEvaluation`, ProjectManager+): una petición por consulta con progreso y «Cancel» (deja el informe
   de las hechas); el informe con `ViewMarkdown`.
 
@@ -137,9 +138,9 @@ de `TestServices`).
   (`ApplyJobChanged`), «Search again» sin cambiar la lista sola. Con el mantenimiento activo, `IndexMaintainedBy`.
 - **Volver a la pestaña *Search/Filter*** (`GoActiveFilter`) repite la última búsqueda con `bringIndexUpToDate: false`: con Ollama sin GPU,
   cada vuelta esperaba a la puesta al día. Búsqueda y filtro largos con `WorkProgressForm` (ver `ClientWin-UI.md`).
-- **Notas parecidas**: tercera lista de la pestaña «Trace notes» de `NoteEditorForm` (creada en código, envuelve el `SplitContainer` del
-  Designer), plegada sin índice utilizable o con la nota nueva. `NoteEditorCtrl.GetSimilarNotesAsync` quita también las relaciones añadidas
-  sin guardar. «Relate», no en el editor incrustado ni en consulta.
+- **Notas parecidas**: dentro del grupo «Suggested by KNote», tercera lista de la pestaña «Trace notes» de `NoteEditorForm` (creada en
+  código, envuelve el `SplitContainer` del Designer), oculta si no hay nada que sugerir o con la nota nueva.
+  `NoteEditorCtrl.GetSuggestedRelationsAsync` quita también las relaciones añadidas sin guardar. «Confirm ...» y «Dismiss», no en consulta.
 - No hay evaluación de la búsqueda (solo la Web).
 - Tests: `RepositoryAiModelsCtrlTests`, `RepositorySemanticIndexCtrlTests`, `NotesSelectorCtrlMeaningTests`,
-  `NoteEditorCtrlSimilarNotesTests`, `AiEmbeddingGeneratorsTests`, `AtlasCtrlTests`.
+  `NoteEditorCtrlSuggestedRelationsTests`, `AiEmbeddingGeneratorsTests`, `AtlasCtrlTests`.

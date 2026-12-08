@@ -42,6 +42,10 @@ public sealed class RelationsMaintenanceJob : IKntJob
     /// <summary>Why this installation cannot keep the suggested relations of the repository now (off, or its lease is not here), or null.</summary>
     public static Task<string> CannotMaintainAsync(IKntService service) => KntJobsState.CannotMaintainAsync(service, JobKind, Defaults);
 
+    /// <summary>B9: whether the job is on in the repository (its settings, or its defaults), whoever keeps it.</summary>
+    public static async Task<bool> IsOnAsync(IKntService service) =>
+        (await KntJobsState.ReadSettingsAsync(service).ConfigureAwait(false)).For(JobKind, Defaults).Enabled;
+
     public async Task<KntJobOutcome> RunAsync(KntJobContext context)
     {
         var service = context.Service;

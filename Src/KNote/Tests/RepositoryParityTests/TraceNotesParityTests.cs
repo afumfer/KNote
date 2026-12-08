@@ -312,4 +312,87 @@ public class TraceNotesParityTests
         Assert.IsEmpty((await reader.TraceNotes.GetAllByFromIdAsync(c)).Entity);
         Assert.HasCount(1, (await reader.TraceNotes.GetAllByFromIdAsync(b)).Entity);
     }
+
+    [TestMethod]
+    [DataRow("Dapper", "EntityFramework")]
+    [DataRow("EntityFramework", "Dapper")]
+    public async Task GetSuggested_GivesBothDirections_Resolved_WithoutThePairsWithAnotherRelation(string writerOrm, string readerOrm)
+    {
+        using var db = new RepositoryTestDatabase();
+        using var writer = db.CreateRepository(writerOrm);
+        using var reader = db.CreateRepository(readerOrm);
+        var mentions = Guid.NewGuid();
+        var similar = Guid.NewGuid();
+        var dismissed = Guid.NewGuid();
+        InsertTraceNoteTypeDirectly(db, mentions, "@Mentions");
+        InsertTraceNoteTypeDirectly(db, similar, "@Similar");
+        InsertTraceNoteTypeDirectly(db, dismissed, "@Dismissed");
+
+        var me = await AddNoteAsync(writer, "Me");
+        var a = await AddNoteAsync(writer, "A");
+        var b = await AddNoteAsync(writer, "B");
+        var related = await AddNoteAsync(writer, "Related");
+        var gone = await AddNoteAsync(writer, "Dismissed");
+        await AddTraceNoteAsync(writer, me, a, mentions, order: 1, weight: 2);
+        await AddTraceNoteAsync(writer, b, me, mentions);
+        await AddTraceNoteAsync(writer, me, b, similar, order: 1, weight: 0.8);
+        await AddTraceNoteAsync(writer, me, related, similar);
+        await AddTraceNoteAsync(writer, related, me, null);
+        await AddTraceNoteAsync(writer, gone, me, similar);
+        await AddTraceNoteAsync(writer, me, gone, dismissed);
+
+        var res = await reader.TraceNotes.GetSuggestedAsync(me, new[] { mentions, similar });
+
+        Assert.IsTrue(res.IsValid, res.ErrorMessage);
+        var rows = res.Entity.OrderBy(r => r.TraceNoteTypeName).ThenBy(r => r.OtherNoteNumber)
+            .Select(r => (r.FromId, r.ToId, r.TraceNoteTypeName, r.Order, r.Weight, r.OtherNoteId, r.OtherNoteTopic)).ToArray();
+        var aNumber = (await reader.Notes.GetAsync(a)).Entity.NoteNumber;
+        CollectionAssert.AreEqual(new[]
+        {
+            (me, a, "@Mentions", 1, 2.0, a, "A"),
+            (b, me, "@Mentions", 1, 1.0, b, "B"),
+            (me, b, "@Similar", 1, 0.8, b, "B")
+        }, rows);
+        Assert.AreEqual(aNumber, res.Entity.Single(r => r.OtherNoteId == a).OtherNoteNumber);
+        var writerRows = (await writer.TraceNotes.GetSuggestedAsync(me, new[] { mentions, similar })).Entity;
+        Assert.HasCount(3, writerRows, "the same with the other ORM");
+        Assert.IsEmpty((await reader.TraceNotes.GetSuggestedAsync(me, Array.Empty<Guid>())).Entity);
+    }
+
+    [TestMethod]
+    [DataRow("Dapper", "EntityFramework")]
+    [DataRow("EntityFramework", "Dapper")]
+    public async Task AddReplacing_ReplacesThoseTypesBetweenThePairInBothWays_Only_WithItsHistory(string writerOrm, string readerOrm)
+    {
+        using var db = new RepositoryTestDatabase();
+        using var writer = db.CreateRepository(writerOrm);
+        using var reader = db.CreateRepository(readerOrm);
+        var mentions = Guid.NewGuid();
+        var similar = Guid.NewGuid();
+        var person = Guid.NewGuid();
+        InsertTraceNoteTypeDirectly(db, mentions, "@Mentions");
+        InsertTraceNoteTypeDirectly(db, similar, "@Similar");
+        InsertTraceNoteTypeDirectly(db, person, "Same repair");
+
+        var me = await AddNoteAsync(writer, "Me");
+        var a = await AddNoteAsync(writer, "A");
+        var b = await AddNoteAsync(writer, "B");
+        await AddTraceNoteAsync(writer, me, a, mentions);
+        await AddTraceNoteAsync(writer, a, me, similar);
+        await AddTraceNoteAsync(writer, me, b, mentions);
+        var relation = new TraceNoteDto { TraceNoteId = Guid.NewGuid(), FromId = a, ToId = me, Weight = 1, TraceNoteTypeId = person };
+        var row = new KLogDto
+        {
+            KLogId = Guid.NewGuid(), EntityName = "Note", EntityId = me, EntityTitle = "#1 Me", RegistryDateTime = DateTime.Now,
+            LastDateTime = DateTime.Now, UserName = "test", RegistryMessage = "Related to #2 A"
+        };
+
+        var res = await writer.TraceNotes.AddReplacingAsync(relation, new[] { mentions, similar }, new[] { new KLogWriteDto { Row = row } });
+
+        Assert.IsTrue(res.IsValid, res.ErrorMessage);
+        var between = (await reader.TraceNotes.GetAllByFromIdAsync(a)).Entity.Concat((await reader.TraceNotes.GetAllByToIdAsync(a)).Entity).ToList();
+        Assert.AreEqual(relation.TraceNoteId, between.Single().TraceNoteId);
+        Assert.AreEqual(mentions, (await reader.TraceNotes.GetAllByFromIdAsync(me)).Entity.Single().TraceNoteTypeId, "the pair with B, untouched");
+        Assert.AreEqual("Related to #2 A", (await reader.History.GetLastAsync("Note", me)).Entity.RegistryMessage);
+    }
 }

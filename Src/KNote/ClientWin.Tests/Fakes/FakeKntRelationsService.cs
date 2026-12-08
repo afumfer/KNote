@@ -14,4 +14,19 @@ internal class FakeKntRelationsService : IKntRelationsService
 
     public Task<Result<RelationsProgressDto>> MaintainAsync(RelationsMaintainRequest request) =>
         (MaintainAsyncImpl ?? throw new NotSupportedException($"{nameof(MaintainAsync)} not configured for this test"))(request);
+
+    public Func<Guid, Task<Result<NoteSuggestionsDto>>>? GetSuggestedAsyncImpl { get; set; }
+
+    public Task<Result<NoteSuggestionsDto>> GetSuggestedAsync(Guid noteId, CancellationToken cancellationToken = default) =>
+        (GetSuggestedAsyncImpl ?? throw new NotSupportedException($"{nameof(GetSuggestedAsync)} not configured for this test"))(noteId);
+
+    public Func<RelationConfirmDto, Task<Result<TraceNoteDto>>>? ConfirmAsyncImpl { get; set; }
+
+    public Task<Result<TraceNoteDto>> ConfirmAsync(RelationConfirmDto request) =>
+        (ConfirmAsyncImpl ?? throw new NotSupportedException($"{nameof(ConfirmAsync)} not configured for this test"))(request);
+
+    public Func<RelationPairDto, Task<Result>>? DismissAsyncImpl { get; set; }
+
+    public Task<Result> DismissAsync(RelationPairDto pair) =>
+        (DismissAsyncImpl ?? throw new NotSupportedException($"{nameof(DismissAsync)} not configured for this test"))(pair);
 }

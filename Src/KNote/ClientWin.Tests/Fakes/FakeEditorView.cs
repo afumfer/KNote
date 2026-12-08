@@ -19,7 +19,10 @@ internal class FakeEditorView<T> : IViewEditor<T>, IViewEditorEmbeddable<T>
 
     public void ShowView() { }
 
-    public Result<EControllerResult> ShowModalView() => new(EControllerResult.Executed);
+    // What the dialog does while it is open (its OK: the controller's SaveModel); Executed when not set.
+    public Func<Result<EControllerResult>>? ShowModalViewImpl { get; set; }
+
+    public Result<EControllerResult> ShowModalView() => ShowModalViewImpl?.Invoke() ?? new(EControllerResult.Executed);
 
     public void RefreshView() => RefreshViewCount++;
     public void OnClosingView() { }

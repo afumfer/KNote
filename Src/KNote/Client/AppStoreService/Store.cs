@@ -209,6 +209,17 @@ public class Store : IStore, IDisposable
         }
     }
 
+    private IRelationsWebApiService? _relations;
+    public IRelationsWebApiService Relations
+    {
+        get
+        {
+            if (_relations == null)
+                _relations = new RelationsWebApiService(AppState, _httpClient);
+            return _relations;
+        }
+    }
+
     private IAtlasWebApiService? _atlas;
     public IAtlasWebApiService Atlas
     {

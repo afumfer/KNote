@@ -19,6 +19,21 @@ public interface IKntRelationsService
     /// again and written only if they change. Only with the job on and its lease held by this installation. Staff.
     /// </summary>
     Task<Result<RelationsProgressDto>> MaintainAsync(RelationsMaintainRequest request);
+
+    /// <summary>
+    /// B9, B10: the group «Suggested by KNote» of a note: what the job keeps or, in a note pending (changed after the job went through it)
+    /// and with the job off, what is calculated at the moment (NotSavedYet). Without the pairs related by a person or dismissed. Guest.
+    /// </summary>
+    Task<Result<NoteSuggestionsDto>> GetSuggestedAsync(Guid noteId, CancellationToken cancellationToken = default);
+
+    /// <summary>
+    /// B11: a suggestion confirmed, on the pair of notes: a relation of the person (of the type chosen, or none) in place of the
+    /// suggestions of the pair, noted in the two notes. Entity: the relation added. Staff.
+    /// </summary>
+    Task<Result<TraceNoteDto>> ConfirmAsync(RelationConfirmDto request);
+
+    /// <summary>B12: a suggestion dismissed, the whole pair of notes: KNote does not suggest it again. Not noted. Staff.</summary>
+    Task<Result> DismissAsync(RelationPairDto pair);
 }
 
 /// <summary>What is asked to a run of the suggested relations (IKntRelationsService.MaintainAsync).</summary>

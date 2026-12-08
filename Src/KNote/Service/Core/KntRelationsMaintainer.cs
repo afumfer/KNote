@@ -59,16 +59,9 @@ internal static class KntRelationsMaintainer
         }
 
         // B3, B5: only between the people's notes.
-        var noise = await KntNoisePolicy.LoadContextAsync(service);
-        var resNotes = await service.Repository.Notes.GetClassificationsAsync();
-        if (!resNotes.IsValid)
-        {
-            result.AddListErrorMessage(resNotes.ListErrorMessage);
+        var eligible = await EligibleNotesAsync(service, result);
+        if (eligible == null)
             return result;
-        }
-        var eligible = (resNotes.Entity ?? new())
-            .Where(n => !(n.NoteTypeId is Guid typeId && noise.KNoteNoteTypeIds.Contains(typeId)) && !noise.KNoteFolderIds.Contains(n.FolderId))
-            .ToList();
         var eligibleIds = eligible.Select(n => n.NoteId).ToHashSet();
         var eligibleByNumber = eligible.GroupBy(n => n.NoteNumber).ToDictionary(g => g.Key, g => g.First().NoteId);
         var numbers = eligible.ToDictionary(n => n.NoteId, n => n.NoteNumber);
@@ -191,6 +184,33 @@ internal static class KntRelationsMaintainer
         return result;
     }
 
+    /// <summary>B3, B5: the notes that can be suggested: the people's (out the system notes and KNote's: summaries, translations). Null with
+    /// the reason in result.</summary>
+    internal static async Task<List<NoteClassificationDto>> EligibleNotesAsync(IKntService service, ResultBase result)
+    {
+        var noise = await KntNoisePolicy.LoadContextAsync(service);
+        var resNotes = await service.Repository.Notes.GetClassificationsAsync();
+        if (!resNotes.IsValid)
+        {
+            result.AddListErrorMessage(resNotes.ListErrorMessage);
+            return null;
+        }
+        return (resNotes.Entity ?? new())
+            .Where(n => !(n.NoteTypeId is Guid typeId && noise.KNoteNoteTypeIds.Contains(typeId)) && !noise.KNoteFolderIds.Contains(n.FolderId))
+            .ToList();
+    }
+
+    /// <summary>B3: the mentions of a note from what a person writes in it (its topic, its text and its tasks), to the eligible notes, without
+    /// the pairs excluded (B13).</summary>
+    internal static List<RelationSuggestionRules.Suggestion> Mentions(NoteDto note, IEnumerable<NoteTaskDto> tasks,
+        IReadOnlyDictionary<int, Guid> eligibleByNumber, ISet<Guid> excluded)
+    {
+        var isHtml = string.Equals(note.GetContentTypeExt().ForDescription, "html", StringComparison.OrdinalIgnoreCase);
+        var cited = RelationSuggestionRules.CitedNumbers(note.Topic, note.Description, isHtml, (tasks ?? Enumerable.Empty<NoteTaskDto>())
+            .Select(t => t.Description));
+        return RelationSuggestionRules.Mentions(note.NoteId, cited, eligibleByNumber, excluded.Contains);
+    }
+
     /// <summary>B7: the people's notes changed since a time (their history or their index), each with its last change, the oldest first.</summary>
     private static async Task<List<(Guid NoteId, DateTime ChangedAt)>> ChangedNotesAsync(IKntService service, DateTime since, string indexKey,
         ISet<Guid> eligibleIds)
@@ -240,9 +260,7 @@ internal static class KntRelationsMaintainer
             .Concat(incoming.Where(t => !Suggested(t)).Select(t => t.FromId))
             .ToHashSet();
 
-        var isHtml = string.Equals(note.GetContentTypeExt().ForDescription, "html", StringComparison.OrdinalIgnoreCase);
-        var cited = RelationSuggestionRules.CitedNumbers(note.Topic, note.Description, isHtml, tasks.Select(t => t.Description));
-        var mentions = RelationSuggestionRules.Mentions(noteId, cited, context.EligibleByNumber, excluded.Contains);
+        var mentions = Mentions(note, tasks, context.EligibleByNumber, excluded);
         var (mentionsAdded, mentionsRemoved) = await ReplaceAsync(service, noteId, context.MentionsId,
             outgoing.Where(t => t.TraceNoteTypeId == context.MentionsId), mentions);
         progress.MentionsAdded += mentionsAdded;

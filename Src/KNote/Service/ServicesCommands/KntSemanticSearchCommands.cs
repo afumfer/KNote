@@ -357,49 +357,23 @@ public class KntSemanticSearchGetSimilarNotesAsyncCommand : KntCommandServiceBas
             return result;
         }
 
-        // T5: the note is not brought up to date here: if it is pending, its update is asked for in the background and its similar
-        // notes are calculated with the vectors there are.
-        // Stage 3a, A8: with the maintenance of the index active, nothing is asked: it says who brings the note up to date.
-        var beingUpdated = false;
-        string maintainedBy = null;
-        using (KntTimings.Measure("Similar notes · is the note up to date"))
-            if (await KntSemanticIndexer.IsNotePendingAsync(Service, Param))
-            {
-                maintainedBy = await KntSemanticSearcher.MaintainedByAsync(Service);
-                if (maintainedBy == null)
-                    beingUpdated = Service.IndexRefresher?.Request(Service) == true;
-            }
-
-        KntSemanticIndexCache.Snapshot snapshot;
-        using (KntTimings.Measure("Similar notes · vectors of the index read"))
-            snapshot = await KntSemanticSearcher.VectorsAsync(Service, index, _cancellationToken);
-        if (!snapshot.Notes.TryGetValue(Param, out var noteChunks))
-        {
-            result.AddErrorMessage(maintainedBy != null ? SemanticIndexTexts.NoteNotIndexedMaintained(maintainedBy)
-                : beingUpdated ? SemanticIndexTexts.NoteNotIndexedBeingUpdated : SemanticIndexTexts.NoteNotIndexedYet);
-            return result;
-        }
-
-        var related = new HashSet<Guid>();
-        foreach (var traceNotes in new[] { await Service.Notes.GetTraceNotesFromAsync(Param), await Service.Notes.GetTraceNotesToAsync(Param) })
-            foreach (var traceNote in traceNotes.Entity ?? new List<TraceNoteDto>())
-                related.Add(traceNote.FromId == Param ? traceNote.ToId : traceNote.FromId);
+        // Stage 3b (B9, B12): not the notes related to it, of a person or of KNote (@DerivedFrom), nor the pairs dismissed.
+        var paired = await KntRelationTypes.PairedNoteIdsAsync(Service, Param);
 
         var notes = await KntSemanticSearcher.AllowedNotesAsync(Service, null, result);
         if (notes == null)
             return result;
 
-        var matches = SemanticSearchRules.RankSimilar(noteChunks, snapshot.Chunks, SemanticSearchRules.MinSimilarNotes,
-                id => notes.ContainsKey(id) && !related.Contains(id))
-            .Take(SemanticSearchRules.MaxSimilarNotes)
-            .ToList();
-
-        result.Entity = await KntSemanticSearcher.ResultAsync(Service, index, matches, notes, result);
-        if (result.Entity != null)
+        var similar = await KntSemanticSearcher.SimilarNotesAsync(Service, index, Param, SemanticSearchRules.MaxSimilarNotes, notes,
+            id => !paired.Contains(id), result, _cancellationToken);
+        if (similar == null)
+            return result;
+        if (similar.NotIndexed != null)
         {
-            result.Entity.IndexBeingUpdated = beingUpdated;
-            result.Entity.IndexMaintainedBy = maintainedBy;
+            result.AddErrorMessage(similar.NotIndexed);
+            return result;
         }
+        result.Entity = similar.Found;
         return result;
     }
 }

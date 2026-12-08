@@ -160,4 +160,65 @@ public class RelationSuggestionRulesTests
             NotesDone = 1, WithoutIndex = true, Errors = 1, LastError = "#7: boom"
         }));
     }
+
+    [TestMethod]
+    public void IsPending_WithoutItsState_InTheFirstPassAfterTheCursor_ChangedSinceTheMark_OrOfAnotherIndex()
+    {
+        var mark = new DateTime(2026, 12, 8, 10, 0, 0);
+        var done = new RelationsStateDto { FirstPassDone = true, ChangesSeenUntil = mark, IndexKey = "model" };
+
+        Assert.IsTrue(RelationSuggestionRules.IsPending(null, 5, null, "model"));
+        Assert.IsFalse(RelationSuggestionRules.IsPending(done, 5, mark.AddMinutes(-1), "model"));
+        Assert.IsFalse(RelationSuggestionRules.IsPending(done, 5, null, "model"), "never changed");
+        Assert.IsTrue(RelationSuggestionRules.IsPending(done, 5, mark, "model"), "the changes are seen from the mark");
+        Assert.IsTrue(RelationSuggestionRules.IsPending(done, 5, mark.AddMinutes(-1), "another"), "the similar notes kept are of another index");
+
+        var firstPass = new RelationsStateDto { Cursor = 10, FirstPassStarted = mark, IndexKey = "model" };
+        Assert.IsTrue(RelationSuggestionRules.IsPending(firstPass, 11, null, "model"), "not done yet");
+        Assert.IsFalse(RelationSuggestionRules.IsPending(firstPass, 10, mark.AddMinutes(-6), "model"));
+        Assert.IsTrue(RelationSuggestionRules.IsPending(firstPass, 10, mark.AddMinutes(-4), "model"), "changed since the pass began (its margin)");
+    }
+
+    [TestMethod]
+    public void Lines_OneForEachPair_SimilarFirst_ThenTheOnesItCites_ThenTheOnesThatCiteIt()
+    {
+        var a = Guid.NewGuid();
+        var b = Guid.NewGuid();
+        var c = Guid.NewGuid();
+        var d = Guid.NewGuid();
+        SuggestedRelationRowDto Row(Guid from, Guid to, string type, int order, double weight, Guid other, int number) =>
+            new() { FromId = from, ToId = to, TraceNoteTypeName = type, Order = order, Weight = weight, OtherNoteId = other, OtherNoteNumber = number, OtherNoteTopic = $"#{number}" };
+
+        var lines = RelationSuggestionRules.Lines(Me, new[]
+        {
+            Row(d, Me, KntConst.MentionsTraceNoteType, 1, 1, d, 4),
+            Row(Me, c, KntConst.MentionsTraceNoteType, 2, 1, c, 3),
+            Row(Me, b, KntConst.MentionsTraceNoteType, 1, 3, b, 2),
+            Row(b, Me, KntConst.MentionsTraceNoteType, 1, 1, b, 2),
+            Row(Me, a, KntConst.SimilarTraceNoteType, 1, 0.71, a, 1),
+            Row(a, Me, KntConst.SimilarTraceNoteType, 2, 0.72, a, 1),
+            Row(Me, b, KntConst.SimilarTraceNoteType, 2, 0.91, b, 2)
+        });
+
+        CollectionAssert.AreEqual(new[] { b, a, c, d }, lines.Select(l => l.NoteId).ToArray());
+        Assert.AreEqual((true, true, 3, 0.91), (lines[0].Cites, lines[0].CitedBy, lines[0].Times, lines[0].Similarity));
+        Assert.AreEqual(0.72, lines[1].Similarity, "the greater of the two directions");
+        Assert.AreEqual((false, true, 1), (lines[3].Cites, lines[3].CitedBy, lines[3].Times));
+    }
+
+    [TestMethod]
+    public void TheTextsOfALine_AndTheDirectionToConfirmIt()
+    {
+        var both = new SuggestedRelationDto { Cites = true, CitedBy = true, Times = 2, Similarity = 0.874 };
+        var citedBy = new SuggestedRelationDto { CitedBy = true, Times = 1 };
+        var similar = new SuggestedRelationDto { Similarity = 0.6 };
+
+        Assert.AreEqual("Mentions ×2 · Similar 0.87", RelationSuggestionRules.KindText(both));
+        Assert.AreEqual(("They cite each other", "It cites this note", ""),
+            (RelationSuggestionRules.DirectionText(both), RelationSuggestionRules.DirectionText(citedBy), RelationSuggestionRules.DirectionText(similar)));
+        Assert.AreEqual((true, false, true),
+            (RelationSuggestionRules.ConfirmOutgoing(both), RelationSuggestionRules.ConfirmOutgoing(citedBy), RelationSuggestionRules.ConfirmOutgoing(similar)));
+        Assert.AreEqual("Similar 0.60", RelationSuggestionRules.SuggestedText(false, 0.6));
+        Assert.AreEqual("", RelationSuggestionRules.SuggestedText(false, null));
+    }
 }
