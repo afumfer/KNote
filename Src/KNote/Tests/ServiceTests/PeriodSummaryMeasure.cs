@@ -58,15 +58,7 @@ public class PeriodSummaryMeasure
         Directory.CreateDirectory(results);
         var seed = int.TryParse(Env("KNOTE_PERIOD_MEASURE_SEED"), out var s) ? s : 2;
 
-        using var service = new KntService(KntRepositoryFactory.Create(new RepositoryRef
-        {
-            Orm = "EntityFramework",
-            Provider = IsFile ? "Microsoft.Data.Sqlite" : "Microsoft.Data.SqlClient",
-            ConnectionString = IsFile ? $"Data Source={Database}" : Database
-        }), activateMessageBroker: false);
-        // A user of the copy writes the answers of the AI and the summary (its first Admin).
-        var users = (await service.Users.GetAllAsync()).Entity;
-        service.UserIdentityName = users.FirstOrDefault(u => KntRoles.Parse(u.RoleDefinition).Contains(EnumRoles.Admin))?.UserName ?? users.First().UserName;
+        using var service = await OpenAsync("EntityFramework");
 
         var runs = new List<Run>();
         var overview = new StringBuilder($"# Stage 2 measure · {RepositoryLabel} · {model} · {DateTime.Now:yyyy-MM-dd HH:mm}\n\n");
@@ -87,6 +79,110 @@ public class PeriodSummaryMeasure
         await File.WriteAllTextAsync(file, overview.ToString());
         Console.WriteLine(overview);
         Assert.AreEqual(0, failed.Count, $"Not completed: {string.Join(", ", failed)} (see its period-*.md).");
+    }
+
+    /// <summary>
+    /// The selection with the history (KNote Atlas 3a.3 and 3a.4, A10, A13; Guia-evaluaciones.md, part 5), without the AI and without
+    /// writing anything: for each period, with Dapper and with EF, the time of the history queries, of the selection and of the period
+    /// ready to be read; the notes that go in only by the history (in / doubtful / out), the ones read as they were at the end of the
+    /// period, the ones not exact, the ones that no longer exist and the lines «Changes in the period»; and the notes added, with their
+    /// topic then and now and the beginning of what the AI reads, to judge them. Both ORMs have to give the same counts.
+    /// Variables: KNOTE_PERIOD_MEASURE_DB and KNOTE_PERIOD_MEASURE_PERIODS (or _FROM and _TO); optional _ATTRIBUTES.
+    /// </summary>
+    [TestMethod]
+    public async Task History()
+    {
+        var periods = Periods();
+        if (string.IsNullOrWhiteSpace(Database) || periods.Count == 0)
+        {
+            Assert.Inconclusive("KNOTE_PERIOD_MEASURE_DB and KNOTE_PERIOD_MEASURE_PERIODS (or _FROM and _TO) are not set - skipping the measure.");
+            return;
+        }
+        var folder = Env("KNOTE_RESOURCE_MEASURE_FOLDER", IsFile ? Path.GetDirectoryName(Database)! : Path.GetTempPath());
+        var results = Path.Combine(folder, "results");
+        Directory.CreateDirectory(results);
+
+        var report = new StringBuilder($"# Period summary with the history (3a.3) · {RepositoryLabel} · {DateTime.Now:yyyy-MM-dd HH:mm}\n\n");
+        var table = new StringBuilder("| Period | ORM | History queries | Selection | Prepared | Notes | Only by the history (in / doubtful / out) | " +
+            "Read as at the end | Not exact | No longer exist | Change lines |\n|---|---|---:|---:|---:|---:|---|---:|---:|---:|---:|\n");
+        var notes = new StringBuilder();
+        var counts = new Dictionary<string, List<string>>();
+        var historyStartNoted = false;
+        foreach (var orm in new[] { "Dapper", "EntityFramework" })
+        {
+            using var service = await OpenAsync(orm);
+            var attributes = await ConceptAttributeIdsAsync(service);
+            // The first selection opens the connections and reads the caches: not measured.
+            await service.Summaries.PrepareSelectionAsync(new NoteSelectionRequestDto { From = periods[0].From, To = periods[0].To });
+            counts[orm] = new List<string>();
+            foreach (var (fromDay, toDay) in periods)
+            {
+                var from = fromDay.Date;
+                var to = toDay.Date.AddDays(1);
+                var queries = Stopwatch.StartNew();
+                await service.Repository.History.GetNotesChangedBetweenAsync(from, to);
+                await service.Repository.History.GetNotesChangedBetweenAsync(to, null);
+                queries.Stop();
+                var plain = (await service.Repository.Notes.GetSelectionSourcesAsync(from, to)).Entity.Select(s => s.NoteId).ToHashSet();
+
+                var request = new NoteSelectionRequestDto { From = from, To = toDay.Date };
+                var selectionClock = Stopwatch.StartNew();
+                var selection = await service.Summaries.PrepareSelectionAsync(request);
+                selectionClock.Stop();
+                var preparedClock = Stopwatch.StartNew();
+                var prepared = await service.Summaries.PreparePeriodAsync(new PeriodSummaryRequestDto { Selection = request, ConceptAttributeIds = attributes });
+                preparedClock.Stop();
+                Assert.IsTrue(selection.IsValid && prepared.IsValid, selection.ErrorMessage + prepared.ErrorMessage);
+
+                var added = selection.Entity.Notes.Where(n => !plain.Contains(n.NoteId)).ToList();
+                var read = prepared.Entity.Notes;
+                var line = $"{added.Count(n => n.Decision == EnumSelectionDecision.In)} / {added.Count(n => n.Decision == EnumSelectionDecision.Doubtful)} / " +
+                    $"{added.Count(n => n.Decision == EnumSelectionDecision.Out)} | {read.Count(n => n.ReadAsAtEnd)} | {read.Count(n => n.ReadAsAtEnd && n.VersionNotExact)} | " +
+                    $"{selection.Entity.NoLongerExist} | {read.Sum(n => n.Changes.Count)}";
+                counts[orm].Add($"{selection.Entity.Notes.Count} | {line}");
+                table.Append($"| {from:yyyy-MM-dd} – {toDay:yyyy-MM-dd} | {orm} | {queries.ElapsedMilliseconds:N0} ms | {selectionClock.ElapsedMilliseconds:N0} ms | " +
+                    $"{preparedClock.ElapsedMilliseconds:N0} ms | {selection.Entity.Notes.Count} | {line} |\n");
+
+                if (orm != "Dapper")
+                    continue;
+                if (!historyStartNoted)
+                    report.Append($"History of the notes since {selection.Entity.HistoryStart:yyyy-MM-dd HH:mm}.\n\n");
+                historyStartNoted = true;
+                notes.Append($"\n## {from:yyyy-MM-dd} – {toDay:yyyy-MM-dd}\n\n");
+                notes.Append(added.Count == 0 ? "No note goes in only by the history.\n" :
+                    "Only by the history: " + string.Join(", ", added.Select(n => $"#{n.NoteNumber} ({n.Decision}, modified {n.ModificationDateTime:yyyy-MM-dd})")) + "\n");
+                foreach (var note in read.Where(n => n.ReadAsAtEnd))
+                {
+                    var now = selection.Entity.Notes.First(n => n.NoteId == note.NoteId);
+                    var text = note.Text.Length > NoteTextShown ? note.Text[..NoteTextShown] + " …" : note.Text;
+                    notes.Append($"\n### #{note.NoteNumber} · read as it was at the end{(note.VersionNotExact ? " (not exact)" : "")}\n\n");
+                    notes.Append($"- Topic then: {note.Topic}\n- Topic now: {now.Topic}\n- Folder then: {note.FolderPath} · modified then {note.ModificationDateTime:yyyy-MM-dd}, now {now.ModificationDateTime:yyyy-MM-dd}\n");
+                    if (note.Changes.Count > 0)
+                        notes.Append("- Changes in the period:\n").Append(string.Concat(note.Changes.Select(c => $"  - {c}\n")));
+                    notes.Append($"\n```text\n{text}\n```\n");
+                }
+            }
+        }
+
+        report.Append(table).Append(notes);
+        var file = Path.Combine(results, $"history-selection-{DateTime.Now:yyyyMMdd-HHmm}.md");
+        await File.WriteAllTextAsync(file, report.ToString());
+        Console.WriteLine(report);
+        CollectionAssert.AreEqual(counts["Dapper"], counts["EntityFramework"], "both ORMs give the same notes and counts");
+    }
+
+    // The copy with an ORM, as the apps open it, with its first Admin as the user (the summaries write the answers of the AI and the note).
+    private static async Task<KntService> OpenAsync(string orm)
+    {
+        var service = new KntService(KntRepositoryFactory.Create(new RepositoryRef
+        {
+            Orm = orm,
+            Provider = IsFile ? "Microsoft.Data.Sqlite" : "Microsoft.Data.SqlClient",
+            ConnectionString = IsFile ? $"Data Source={Database}" : Database
+        }), activateMessageBroker: false);
+        var users = (await service.Users.GetAllAsync()).Entity;
+        service.UserIdentityName = users.FirstOrDefault(u => KntRoles.Parse(u.RoleDefinition).Contains(EnumRoles.Admin))?.UserName ?? users.First().UserName;
+        return service;
     }
 
     private static List<(DateTime From, DateTime To)> Periods()

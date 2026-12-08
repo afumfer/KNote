@@ -750,7 +750,8 @@ independientes. Se configuran en `Server/appsettings.json` → sección `Reposit
   mucho). Las borradas después quedan fuera y se cuentan sin filtros (`NoteSelectionResultDto.NoLongerExist`); los datos del resumen dicen
   desde cuándo hay historial (`HistoryStart`, `KntHistory.StartAsync`) y cuántas se leyeron así (`PeriodSummaryRules.HistoryText`). Tests en
   `Tests/HistoryRulesTests`, `PeriodSummaryRulesTests`, `PeriodSummaryDocumentTests`, `RepositoryParityTests/HistoryParityTests`,
-  `NoteSelectionSourcesParityTests` y `ServiceTests/PeriodSummaryServiceTests`.
+  `NoteSelectionSourcesParityTests` y `ServiceTests/PeriodSummaryServiceTests`. La medida de la 3a (A13) es `ServiceTests/PeriodSummaryMeasure.History`
+  (sin IA, contra una copia; ver `ClientWin.Tests/CLAUDE.md`) y las pruebas a mano, la parte 5 de `C:\Dev\KNote-Atlas\Guia-evaluaciones.md`.
 - **Citas `#123` como enlaces** (`Model/Core/NoteCitationLinker`, sobre el HTML ya saneado, sin consultar si la nota
   existe): solo en texto (no en etiquetas, enlaces ni código; no `#urgente`, `C#123`, `#0` ni entidades `&#123;`). Abrir una
   nota por número pasa siempre por `IKntNoteService.GetCitedNoteAsync` (`api/notes/cited/{n}`), que no da las notas del
