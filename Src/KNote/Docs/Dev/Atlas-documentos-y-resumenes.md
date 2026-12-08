@@ -1,0 +1,182 @@
+# KNote Atlas: fotos, documentos y resúmenes
+
+Especificaciones: `C:\Dev\KNote-Atlas\03-Etapa-4.md` (fotos y documentos) y `03-Etapa-2.md` (resúmenes). **Lo que escribe una persona
+nunca lo pisa la IA, y describir o leer un recurso nunca cambia la fecha de modificación de la nota.**
+
+## Fotos y documentos
+
+- **Esquema**: `Resources.DescriptionByUser` (bloqueada) y `DescriptionModel` (el modelo que la escribió); `Resources.ExtractedText`/
+  `ExtractedState` y `NoteChunks.Page`. **`ExtractedText` no está en el modelo de EF ni en las consultas de recursos de siempre** (se lee
+  aparte, `GetResourceTextAsync`), para que no viaje en las listas.
+- **Reglas puras** (`Model/Core`): `ResourceDescriptionRules` (la casilla manda; `ResourceInfoDto.LoadedDescription` en toda lectura, así
+  que guardar un recurso sin tocar su texto no pisa lo que escribió la IA mientras), `AiPhotoRules`/`AiDocumentRules` (qué se describe o
+  resume y qué se hace con las descripciones de personas sin bloquear), `DocumentTextRules` (formatos y el formato de `ExtractedText`:
+  páginas separadas por `\f`, `\u0001` pendiente de transcribir, `\u0002` transcrita por la IA; sin letras ni números, para que buscar
+  no los encuentre; `IsPaged`: un PDF o un documento con más de una página), `AiTranscriptionRules`, `ResourceProcessingRules` (el lote y
+  su estimación), `ResourceFileRules` (200 MB) y los textos comunes (`DocumentTexts`, `ResourceProcessingTexts`).
+- **`KNote.Ai`**: `AiDocumentReader` (`IKntDocumentReader`: PdfPig para el texto, PDFtoImage/PDFium para dibujar páginas, un lector propio
+  de DOCX y ODT; sin IA, solo marca las páginas escaneadas); las tareas sin herramientas (`AiResourceTask`): `AiPhotoDescriber`,
+  `AiDocumentSummarizer`, `AiPageTranscriber`; `AiResourceProcessor`, el lote «Process pending resources» (fotos, documentos por leer,
+  páginas escaneadas y resúmenes), el mismo en las dos apps, que al terminar pone al día el índice.
+- **`Service`**: `IKntService.ResourceContent` (`KntResourceContentCommands.cs`; leer y dibujar Guest; guardar descripciones, textos y
+  transcripciones Staff; preparar el lote Admin), con **escrituras condicionales** (si el recurso cambió, no se guarda) y `MarkStaleAsync` de
+  su nota. El host pone `IKntService.DocumentReader`. Los recursos de las notas del sistema quedan fuera de todo. El indexador lee los
+  documentos sin leer (un fichero que no está en esta instalación se cuenta, no es un error).
+- Tests: `Tests/*Rules*Tests`, `ServiceTests/Resource*`, `AiPhotoDescriber*`, `AiDocument*`, `AiPage*`,
+  `InProcessIntegrationTests/ResourceContentInProcessTests` y `ResourceUploadInProcessTests`.
+
+## Resumir o traducir un documento largo (`IKntService.Summaries`, `KntSummaryCommands.cs`)
+
+- **Nombres en la interfaz**: el «resumen corto» (*Short summary*) es la descripción de un documento que escribe la IA; el «resumen
+  extendido» (*Extended summary*), el de todo el documento en una nota nueva. Solo cambian los textos: el código y las claves siguen igual,
+  y una tarea renombrada guarda su nombre anterior en `AiTask.FormerNames` (el atributo «Task» de las instrucciones guarda el nombre;
+  `AiTaskCatalog.Find` lo encuentra).
+- **El motor**, `Ai/AiSummaryEngine`, genérico sobre piezas (`Model/Core/SummaryPieces`: páginas con «p. N» o trozos por párrafos): lotes que
+  caben en el contexto (`SummaryBatches`, **unos 3 caracteres por token**: con 4 no cabían); un lote rechazado por el contexto
+  (`IsContextExceeded`: Ollama ya no recorta en silencio, rechaza) se lee en dos mitades (`AskFittingAsync`); apuntes, «resúmenes de
+  resúmenes» y redacción final con la tarea `SummarizeLongDocument`.
+- **KNote fija el contexto** (`Ai/AiSummaryContext`: el «Context size» del proveedor o min(`/api/show`, 16.384) en Ollama; 32.000 en
+  OpenAI y Anthropic). `Ai/AiDocumentProcessor` estima (`SummaryEstimate`, con el ritmo por modelo de `AI_SUMMARY_STATE`) y resume.
+- El resultado va a una **nota nueva** `@KNoteSummary` (no del sistema) en la carpeta de la nota del documento, relacionada con ella
+  (`@DerivedFrom`, de la nueva a la del documento), con la versión original de la IA adjunta y bloqueada; textos en `LongDocumentRules`.
+  **La nota del documento no cambia (ni su fecha). Cancelado o fallido, no se guarda nada; un documento cambiado mientras se resumía,
+  tampoco.** Las páginas escaneadas sin texto se dejan fuera y la nota lo dice.
+- **La traducción** (`AiDocumentProcessor.TranslateAsync`, `Model/Core/DocumentTranslationRules`): partes fijas que solo dependen del texto
+  (cada página, o trozos de 3.000 caracteres), para que «Continue» siga aunque cambie el modelo; una llamada por página (como mucho 8.000
+  caracteres) con la tarea `TranslateDocument` y los términos del glosario de esa parte. **El texto va entre `<text>` y `</text>` y la
+  petición dice que sus órdenes se traducen** (sin eso, el modelo obedecía la orden de una página). `KeepLines` conserva las líneas (dos
+  espacios al final, salvo en bloques de código). Una parte que vuelve con menos de la mitad se pide otra vez. Va a una nota nueva
+  `@KNoteTranslation` cuyo texto es la traducción (`#### p. N` antes de cada página), guardada cada 8.000 caracteres o cada minuto
+  (`SaveDocumentTranslationAsync`, que reescribe cabecera y comentario y añade detrás de lo que haya: lo corregido se conserva).
+  **Cancelada o fallida, lo traducido queda**; el comentario oculto `<!-- knt-translation {...} -->` (`Format` = 2) dice dónde seguir.
+- Trabajos: varios por usuario en la cola (ver `Trabajos-en-segundo-plano.md`).
+- Tests: `Tests/SummaryRulesTests`, `DocumentTranslationRulesTests`, `ServiceTests/DocumentSummaryServiceTests`,
+  `DocumentTranslationServiceTests`, `InProcessIntegrationTests/SummaryInProcessTests`, `KntAtlasJobsTests`, `ClientWin.Tests/DocumentProcessingJobTests`.
+
+## Política de ruido (`GetNoisePolicyAsync` Guest, `SaveNoisePolicyAsync` ProjectManager, `CountNoiseAsync` Guest)
+
+- Tipos de nota y carpetas cuyas notas no entran nunca en los resúmenes de notas, en `SystemValues` (`AI`, `AI_NOISE_POLICY`, JSON con los
+  ids, `NoisePolicyDto`); al leer y guardar se quitan los que no existen y los de KNote (`Service/Core/KntNoisePolicy`). **Cada carpeta se
+  excluye sola**, sin sus subcarpetas; Home es una más.
+- Regla pura `Model/Core/NoiseRules.Classify`, en este orden: notas de KNote (`SystemNoteTypeNames` + `@KNoteSummary`/`@KNoteTranslation`,
+  `NoiseRules.KNoteNoteTypeNames`, y `SystemFolderNames`) → `#NoKnowledge` (fuera) → `#Knowledge` (dentro, gana a la política) → tipo
+  excluido → carpeta excluida. Etiquetas enteras, sin mayúsculas (`HasTag`). El recuento lee todas las notas con una consulta ligera
+  (`GetClassificationsAsync`, paridad). **Guardarla no cambia ninguna nota.**
+
+## Selección de un resumen (`PrepareSelectionAsync`, `SaveRelevanceCorrectionsAsync`, Staff; `Service/Core/KntNoteSelection`)
+
+- Sin IA y sin escribir nada: las notas **modificadas en el periodo o con una tarea que empezó o terminó en él**
+  (`GetSelectionSourcesAsync`, paridad), más las que tienen **una fila del historial cuya sesión se solapa con el periodo**
+  (`GetNotesChangedBetweenAsync`), y con carpeta, palabras clave y «Talks about…».
+- Cada nota la decide `Model/Core/NoteRelevanceRules` (In / Doubtful / Out, motivo y puntuación), la primera que decide: notas de KNote
+  (solo se cuentan) → la corrección de una persona → política de ruido y etiquetas → la respuesta de la IA a una dudosa → las señales
+  (tareas, citas `#n`, relaciones, recursos, tamaño del texto limpio con `Model/NoteReadingCleaner`). `CorrectionFor` da lo que guarda
+  «Review selection».
+- **Las correcciones van en la nota del sistema «Note relevance»** (`@KNoteRelevance`, `Model/Core/RelevanceNote`: tablas legibles y una
+  marca oculta por fila; `Service/Core/KntRelevanceNotes`): una por repositorio, escrituras una a una releyendo la nota, quitando las filas
+  de notas borradas y las respuestas de la IA con otra huella. Es protegida: el comando la escribe para un Staff dentro de
+  `KntAuthorizationBypass`. **Las personas nunca tocan sus notas al corregir.** Leer no la crea.
+- **Las dudosas con IA** (a petición, nunca al preparar): `Model/Core/NoteClassificationRules` (las de más puntuación, 100 como mucho, lotes de
+  10, cada nota entre `<note>` y `</note>`, respuesta `#123 | In | motivo`) y `Ai/AiNoteClassifier` (tarea `ClassifyNote`). **La huella**
+  (`NoteRelevanceRules.ContentHash`: tema y texto limpio) la calcula igual la selección: una respuesta con otra huella no vale.
+- Tests: `Tests/NoiseRulesTests`, `NoteReadingCleanerTests`, `NoteRelevanceRulesTests`, `RelevanceNoteTests`, `NoteClassificationRulesTests`,
+  `ServiceTests/NoisePolicyServiceTests`, `NoteSelectionServiceTests`, `NoteClassificationServiceTests`.
+
+## El resumen de un periodo
+
+- Un tipo más del trabajo de los resúmenes (`EnumDocumentProcessKind.PeriodSummary`, `DocumentProcessRequestDto.Period`): la misma cola,
+  progreso, cancelación y rutas. `Ai/AiPeriodSummarizer`: `PreparePeriodAsync` (Staff: la selección y, de cada nota que entra, su ruta, su
+  texto limpio, sus tareas con actividad y las descripciones de sus recursos), las dudosas preguntadas antes a la IA (sus respuestas se
+  guardan aunque luego se cancele), las piezas `#123` ordenadas por carpeta y fecha (`PeriodSummaryRules`) con la tarea `SummarizePeriod`
+  (100 a 10.000 palabras) y `SavePeriodSummaryAsync`: una nota `@KNoteSummary` en «KNote Summary» (no del sistema). **Las notas del periodo
+  no cambian.** Sin notas que entren, un error claro (`PeriodSummaryRules.NoNotes`).
+- **Por apartados** (`Model/Core/PeriodSummarySections`): por carpeta hasta el segundo nivel, 8 como mucho, palabras repartidas; cada apartado
+  es una ejecución de `AiSummaryEngine.RunAsync`; ejecutivo y pendientes, dos llamadas con los apuntes de todos.
+- **El documento** lo monta `Model/Core/PeriodSummaryDocument` (títulos en inglés): datos, ejecutivo, índices por carpeta y concepto, lo
+  ocurrido, pendientes, estadísticas, incluidas y omitidas. **«By concept»** (`Model/Core/PeriodConceptRules`): solo atributos que agrupan
+  (`IsGrouper`), una tabla por atributo; valores leídos de una vez (`GetAttributeValuesAsync`, paridad).
+- **Citas** (`Model/Core/SummaryCitationRules`): la de una nota no leída queda sin enlace y se cuenta. **Relaciones** `@DerivedFrom` hacia
+  cada nota leída que sigue existiendo y no es de KNote: **el comando no se fía de quien llama**. El original adjunto, las partes tal como
+  las escribió la IA.
+- **Con el historial**: la relevancia se decide con la nota actual; las que cambiaron después del final se leen **como estaban al final**
+  (`HistoryRules.VersionAt`) en sus datos propios, con `ReadAsAtEnd`/`VersionNotExact` y la línea `Changes in the period:`
+  (`PeriodSummaryRules.Changes`); las borradas después quedan fuera y se cuentan (`NoLongerExist`).
+- Los campos de «Period summary» se guardan en cada cambio por usuario y repositorio (`PeriodSummaryParametersDto`; ClientWin en
+  `AppUserState.Session.PeriodSummaries`, la Web en el navegador).
+- Tests: `Tests/PeriodSummaryRulesTests`, `PeriodSummaryDocumentTests`, `PeriodConceptRulesTests`, `ServiceTests/PeriodSummaryServiceTests`,
+  `InProcessIntegrationTests/SummaryInProcessTests`. Smoke y medidas: `Pruebas-IA-y-medidas.md`; pruebas a mano: `Guia-evaluaciones.md`.
+
+## En el `Server` (`SummaryController`, `api/summaries`; recursos en `api/resources`)
+
+- Staff+ en el repositorio de la sesión, con `EnforceAuthorization`. El modelo es el proveedor de chat de `ProviderAlias` o, sin él, el LLM
+  recomendado del repositorio o el predeterminado del `Server`.
+- Documentos y periodos por las mismas rutas (`documents/estimate`, `documents`, `documents/runs`, `documents/cancel/{jobId}`) según
+  `DocumentProcessRequestDto.Kind`; `documents/{resourceId}/translations` para «Continue». Con más de `MaxPerUser`, `SummaryTexts.TooMany`.
+- Política de ruido: leer y contar, cualquier usuario con sesión; guardar, `ProjectManager, Admin` (devuelve lo guardado). Selección,
+  correcciones y `selection/classify` (hasta 10 notas por petición, el cliente pide los lotes uno a uno): Staff+, cancelados con la petición.
+- Recursos: subir en streaming (ver `Server/CLAUDE.md`), leer el texto (`POST api/resources/{id}/read`, Staff+), su comienzo
+  (`GET .../text`), resumen corto (`POST .../summarize?replace=`, Staff+), páginas escaneadas (`GET .../scanned`, `POST .../transcribe?page=N`,
+  una página por petición) y el lote (`POST api/resources/process`, Admin, con `Photos`, `Documents`, `ScannedPages`, `OcrPages`; transcribir
+  necesita un modelo que vea imágenes).
+
+## En la Web
+
+- **Documentos** (`NoteResourceViewer`): «File / Text» para los documentos (`DocumentTextRules.IsDocument`; DOCX y ODT abren en «Text»),
+  textos de `DocumentTexts`. «Read document» y «Transcribe scanned pages» (Staff+, `KntAccess` al pulsar): `TranscribePagesDialog` y una
+  petición por página (`TranscribePageAsync`) con progreso y «Cancel» (tras la página en curso; cerrar el visor también para); si el documento
+  esperaba su resumen (`AiDocumentRules.WaitsForSummary`), se resume al final y se actualiza su `ResourceInfoDto`. «See the original page»
+  muestra el PDF en `#page=N`.
+- **«Describe with AI»** (`NoteForm`, `DescribeWithAiDialog`): una petición por recurso (`DescribePhotoAsync`/`SummarizeDocumentAsync`). El
+  lote es la pestaña `AtlasResources` de la página KNote Atlas.
+- **Resumir o traducir** (`LongDocumentSummaryDialog`, `IStore.Summaries`; desde el pie del visor y los botones de la tarjeta en
+  `NoteKResources`, Staff+): idioma con `RadzenAutoComplete` sobre `SummaryTexts.Languages`, el último del repositorio en `localStorage`
+  (`KNoteSummaryLanguage:{RepositoryId}`, `KNoteTranslationLanguage:{RepositoryId}`); modelo recomendado (alias vacío, lo resuelve el
+  `Server`) u otro de `GetProvidersAsync`. El progreso con `KntJobWatch` sin notificar errores; el trabajo sigue si se cierra el diálogo, que
+  sigue la última ejecución de su documento **y** tipo (`DocumentProcessRules.ForDocument`). «Transcribe them first» cierra con
+  `TranscribeResult` (el visor pasa a «Text»; desde la tarjeta, `StartInText`). Traducción sin terminar: «Continue» (`ContinueNoteId`).
+  Textos en `Model/Core/SummaryTexts`.
+- **Copiar a la descripción**: solo con el visor abierto desde el editor (`NoteKResources.OnCopyToDescription` → `NoteForm.CopyToDescription`):
+  la selección se lee con `kntElements.js` (`selectedTextIn`; los títulos de página llevan `user-select: none`), se limpia con
+  `DocumentTexts.ForDescription` y se inserta con `descriptionState.InsertBlock` (no si el contenido está bloqueado).
+- **Noise policy** (`AtlasNoisePolicy`, `api/summaries/noise-policy`; `CanSave` ProjectManager+): cada cambio vuelve a contar sin guardar
+  (`KntLatestRequest`, `NoiseRules.CountLines`); una carpeta de KNote se rechaza.
+- **Period summary** (`AtlasPeriodSummary`, Staff+): la selección se pide otra vez (`KntLatestRequest`) al cambiar el periodo o la carpeta, y
+  con los textos al salir de ellos o con Enter. `AtlasReviewSelectionDialog` guarda las casillas cambiadas (`NoteRelevanceRules.CorrectionFor`).
+  «Classify doubtful notes with AI…»: lotes uno a uno (`ClassifyDoubtfulAsync`, sin notificar: los errores se dicen una vez al final) con
+  «Cancel» (lo respondido queda). **Todos los campos se guardan en cada cambio** en `localStorage` (`KNotePeriodSummary:{RepositoryId}:{usuario}`,
+  un `PeriodSummaryParametersDto`) y se leen antes de la primera selección (carpeta, modelo y atributos, solo si siguen existiendo).
+  «Estimate»/«Generate» van por `EstimateDocumentAsync`/`SummarizeDocumentAsync` con `Kind = PeriodSummary` (la sección sigue la última de
+  periodo, `DocumentProcessRules.ForPeriod`); al terminar se vuelve a pedir la selección.
+
+## En ClientWin
+
+- **Trabajos** (`Store.ResourceProcessing`, `Store.DocumentProcessing`): de la mesa `Ai` del motor de la app. **`DocumentProcessingJob`
+  tiene varias ejecuciones**: una `DocumentProcessRun` por resumen, traducción o resumen de un periodo (servicio, repositorio, petición,
+  `JobId` y progreso), la más nueva primero; la misma petición (`DocumentProcessRules.RunKey` con el modelo) da la que hay; 5 vivas como mucho
+  por repositorio (`SummaryTexts.TooMany`), las terminadas se olvidan pasadas las 20. Cada una es un trabajo propio (`DesktopJobs.RunOwn`);
+  `Find`/`FindPeriod` dan la que sigue cada ventana; `Cancel` la quita de la cola o la para; `CancelAll` al cerrar la app.
+  `DocumentProcessingProgressChanged` lleva su `Run` y cada ventana atiende solo la suya. `StatusBarText`: la que corre y «(+N queued)».
+- **El texto de un documento** (`Views/DocumentTextForm`, sin `Ctrl` propio: `NoteEditorCtrl.GetDocumentTextAsync`/`ReadDocumentAsync`;
+  solo un documento guardado, `CanReadNow`): el texto entero (`DocumentTexts.Readable`), metido en la caja a trozos con progreso.
+- **Describir y transcribir**: «Describe ▾» del editor (`NoteEditorCtrl.DescribePhotosAsync`, `AiDocumentSummarizer`).
+  `TranscribePagesAsync` (página a página con `AiPageTranscriber`; cancela al momento, y cerrar la ventana también) y el resumen al final si
+  lo esperaba. El modelo, `NoteEditorCtrl.ChatClientFactory` (`internal`). «See the original page» → `Views/DocumentPageForm` (`#page=N`).
+- **Resumir o traducir** (`NoteEditorCtrl.ShowLongDocumentSummaryAsync` → `LongDocumentSummaryCtrl`, `[KntAuthorize(Staff)]`, no modal):
+  idiomas en `AppUserState.Session.SummaryLanguages`/`TranslationLanguages`; modelo por defecto `Store.GetPhotoDescriberAsync` (el LLM
+  recomendado del repositorio o el último elegido); «Estimate» (`AiDocumentProcessor.EstimateAsync`, con los trabajos de delante,
+  `DesktopJobs.AiJobsAhead`). Cerrar la ventana no para el trabajo. «Transcribe them first» lanza `TranscribeRequested`. La ventana escucha
+  también los trabajos del índice y de los recursos (`OnOtherJobChanged`): sin eso, «Generate» y «Continue» seguían desactivados hasta tocar
+  otro control. `SaveSettings` es `internal` (los tests). Tests: `LongDocumentSummaryCtrlTests`, `DocumentProcessingJobTests`.
+- **Copiar a la descripción**: `DocumentTextForm` recibe de `NoteEditorForm` (solo en edición) `InsertTextInDescription`; inserta con
+  `DocumentTexts.InsertBlock` (en HTML, como párrafos) y, desde la vista de navegación, abre antes el editor Markdown. No si está bloqueada.
+- **Noise policy** (`AtlasCtrl.NoisePolicyCtrl` = `RepositoryNoisePolicyCtrl`, incluido, `Views/RepositoryNoisePolicyForm`): recuento sin
+  guardar en cada cambio (gana el último); `CanSave` según el rol del comando. Releer la ventana tras guardar una nota no pierde los cambios.
+  `ChooseFolder` es `internal`. Tests `RepositoryNoisePolicyCtrlTests`.
+- **Period summary** (`AtlasCtrl.PeriodSummaryCtrl` = `RepositoryPeriodSummaryCtrl`, incluido, `Views/RepositoryPeriodSummaryForm`;
+  `IsAvailable` por `KntSummaryPrepareSelectionAsyncCommand`): `ReviewSelectionCtrl` (modal); «Classify doubtful notes with AI...»
+  (`ClassifyAsync`, `AiNoteClassifier` sobre el `Service` del repositorio de la ventana, `CancelClassification` entre lotes y en la llamada
+  en curso). **Todos los campos se recuerdan en cada cambio** (`Remember`, en memoria) en `AppUserState.Session.PeriodSummaries` por
+  repositorio y usuario, y se escriben con `SaveSettings` al estimar, generar, cambiar de repositorio o cerrar la sección; vuelven con
+  `ApplyParametersAsync`. Cada campo pasa al `Ctrl` al cambiar (un refresco no lo pisa). Maquetado: `LayoutSections` (ver `ClientWin-UI.md`).
+  `ChooseFolder`, `RunReview`, `ChooseModel`, `CreateChatClient` y `SaveSettings` son `internal`. Tests: `RepositoryPeriodSummaryCtrlTests`,
+  `...ClassifyTests`, `...SummaryTests`.

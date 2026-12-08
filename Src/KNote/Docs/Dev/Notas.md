@@ -1,0 +1,163 @@
+# Notas: guardado, recursos, HTML, alarmas y tareas
+
+Detalle para trabajar en las notas y sus partes. Reglas generales en el `CLAUDE.md` raíz y en `Service/CLAUDE.md`.
+
+## Fecha de modificación
+
+- Solo la cambian **los datos propios de la nota**: tema, texto, etiquetas, tipo, carpeta y atributos (también moverla y
+  cambiar sus etiquetas, `PatchFolderAsync`/`PatchChangeTagsAsync`). Sus recursos, tareas, alarmas, relaciones, su ventana de
+  post-it y lo que escribe la IA en los recursos, no. Igual en la Web, `ClientWin` y el asistente.
+- Lo decide un solo punto, `KntNotesSaveAsyncCommand`, **comparando con lo guardado** (`Model/Core/NoteChangeRules`: sin valor =
+  vacío, CR LF = LF, sin los espacios del final; el estado, `InternalTags`, no cuenta), no con las marcas `IsDirty` del editor,
+  que se activan con valores que nadie cambió. Si conserva la fecha, `UpdateAsync(..., keepModificationDate: true)`. El log de
+  Trace dice qué campo la cambió. `IsDirty()` sigue decidiendo **si** se guarda.
+- Crear una nota conserva las fechas que trae (las dos ORM).
+- Los editores cargan la nota con `SetEmptyTextsForEditing` antes de `SetIsDirty(false)`; el editor de `ClientWin` no devuelve
+  el estado al modelo.
+- Tests: `Tests/NoteChangeRulesTests`, `RepositoryParityTests/NoteDatesParityTests`, `ServiceTests/NoteModificationDateServiceTests`,
+  `ClientWin.Tests/NoteEditorsModificationDateTests`.
+
+## Recursos
+
+- **Nombre único en su nota** (índice `NoteId + Name`). `KntNotesSaveResourceAsyncCommand`, por donde pasan todos los guardados de
+  recursos, lo comprueba **antes de escribir el fichero** (`IKntNoteRepository.GetResourceIdByNameAsync`) y devuelve un `Result`
+  no válido con `ResourceFileRules.DuplicateNameError` (sin eso, se sobrescribía el fichero del otro recurso). El índice queda como
+  última defensa.
+- **Contenido**: `GetResourcesAsync`/`GetExtendedAsync` dan los recursos sin el contenido de sus ficheros
+  (`UtilManageResourceContent(r, readContent: false)`); los guardados en la BD (`ContentInDB`) lo traen con su fila. Quien lo
+  necesita lo lee: `GetResourceAsync` (también la IA), el editor de recursos y «Save as», los informes (la ruta del fichero) y la
+  fusión del *message broker* (`KntNotesSaveExtendedAsyncCommand`). Guardar un recurso sin contenido conserva su fichero. **Un uso
+  nuevo del contenido tiene que leerlo él.**
+- Tamaño máximo: `KntConst.MaxLenNoteResourceFile` (200 MB, `ResourceFileRules`).
+- Tests: `Tests/ServiceTests/NoteResourceFilesServiceTests`, `RepositoryParityTests/ResourceNameParityTests`.
+
+## HTML de las notas, Mermaid y citas
+
+- **Saneado**: el HTML de las descripciones (tras Markdig) pasa por `Service/Core/KntHtmlSanitizer` (paquete HtmlSanitizer) con
+  las mismas reglas en las dos apps: `IKntNoteService.UtilMarkdownToHtml`/`UtilSanitizeHtml` en `ClientWin` y
+  `POST api/notes/html` en la Web. Escribe los colores como `#rrggbb` (el editor HTML de `ClientWin` es IE7, sin `rgba()`).
+  Tests en `Tests/KntHtmlSanitizerTests`.
+- **Mermaid**: Markdig escribe un bloque ` ```mermaid ` como `<pre class="mermaid">` con la definición como texto (escapada por el
+  saneador; `Tests/ServiceTests/NoteHtmlMarkdownTests`) y cada app lo dibuja con `mermaid.min.js` + `kntMermaid.js` (tema según el
+  color del texto, cola de dibujos, redibujo al cambiar el tema). **Una sola copia** en `Client/wwwroot/lib/mermaid/` (Mermaid
+  11.17.2, MIT); `ClientWin` la enlaza en su `.csproj` a `Resources\mermaid\`. Para subir de versión: sustituir `mermaid.min.js`
+  (el de `dist/` del paquete npm, script clásico, sin `eval`) y su `LICENSE`, y probar las dos apps.
+- **Citas `#123`** (`Model/Core/NoteCitationLinker`, sobre el HTML ya saneado, sin consultar si la nota existe): solo en texto
+  (no en etiquetas, enlaces ni código; no `#urgente`, `C#123`, `#0` ni `&#123;`). Abrir una nota por número pasa siempre por
+  `IKntNoteService.GetCitedNoteAsync` (`api/notes/cited/{n}`), que no da las notas del sistema: los números son consecutivos y
+  probarlos no debe llevar a las conversaciones de IA de otros.
+- Ruta de una carpeta (`Home\Proyectos\KNote`): `IKntFolderService.GetPathAsync`, la única, para las dos apps.
+
+## Alarmas que vencen
+
+- `GetAlarmNotesIdAsync` (ids de nota, `ClientWin`, salvo las *Application info*), `ConsumeDueAlarmsAsync` (las del usuario
+  actual, Staff) y `ConsumeAllUsersDueAlarmsAsync` (de todos, Admin) devuelven los mensajes vencidos de un tipo **tal como estaban
+  al vencer** y los reprograman o desactivan (`KMessageDto.ApplyAlarmControl`) con una actualización condicional
+  (`IKntNoteRepository.ConsumeDueMessagesAsync`: solo si siguen activados y vencidos). Así **cada alarma la recibe un solo
+  consumidor** aunque consulten a la vez `ClientWin`, el `Server` y varias pestañas. Quien no pudo avisar (SMTP caído) la guarda
+  como estaba al vencer.
+- `GetAlarmNoticesAsync` da los datos actuales (`AlarmNoticeDto`) de los avisos *Application info* del usuario de una lista de ids.
+- El correo de una alarma *Email* es común (`Service/Core/KntAlarmEmail`); un usuario sin correo es un fallo definitivo que se
+  escribe en el comentario de la alarma (`KntAlarmEmail.FailedComment`).
+- Los avisos *Application info* que entrega `ConsumeDueAlarmsAsync` se anotan en el registro de los trabajos como «Alarm notices»
+  (`JobKinds.AlarmNotices`, solo los que consumió esa llamada), con la instalación de `IKntService.JobHost` (sin él, nada).
+- Guardar una alarma no recalcula el estado de la nota («Alarms pending», `InternalTags`): lo hace el guardado de la nota.
+- Tests en `Tests/ServiceTests/AlarmNoticesServiceTests`.
+
+## Calendario de alarmas y panel de tareas
+
+- `IKntNoteService.GetAlarmsCalendarAsync` y `GetTasksPanelAsync` (Guest, solo lectura). Reglas puras en `Model/Core`, comunes al
+  `Server` y a la Web: `AlarmOccurrences.Expand` (las fechas en que salta una alarma en un rango, la periódica desde la creación de
+  su nota con los mismos pasos que `ApplyAlarmControl`), `TasksWindow` (la ventana de N días, semanas o meses alrededor de una
+  fecha y la fecha de corte D = min(hoy, fin)) y `TaskPanelRules` (resuelta si y solo si tiene `EndDate`; sin `StartDate` empieza
+  en su creación; solape, columna, indicadores, inconsistencias).
+- Los repositorios hacen la versión SQL (`GetTasksPanelCountsAsync`/`PageAsync`/`NearestAsync`), **sin `GREATEST` ni `COALESCE`
+  en el solape** para usar los índices de `NoteTasks.StartDate`/`EndDate`. **Si cambia una regla, cambian las dos**:
+  `TasksPanelServiceTests` compara cada tarea devuelta con `TaskPanelRules`.
+- Las tareas de las notas del sistema nunca salen en el panel.
+- Tests: `Tests/AlarmOccurrencesTests`, `TasksWindowTests`, `TaskPanelRulesTests`, `ServiceTests/AlarmsCalendarServiceTests` y
+  `TasksPanelServiceTests`.
+
+## En el `Server`
+
+- **Alarmas de una nota** (pestaña «Alarms» de la Web): se guardan al momento, como las tareas. Lectura para cualquier usuario con sesión;
+  `GET api/notes/{id}/alarms/new` (valores de `Notes.NewMessageAsync`: usuario actual, activada, ahora, *Application info*), alta, cambio
+  y borrado Staff+. Reglas en `KMessageDto.Validate`. Las fechas de las alarmas son la hora local del servidor.
+- **Avisos de la Web** (`api/alarms`, Staff+): `POST check` consume las *Application info* vencidas del usuario y devuelve los avisos y
+  cada cuántos segundos volver (`Alarms:AppInfoCheckSeconds`, 60; de 15 a 3600); `POST notices` da los datos actuales de los que guarda el
+  navegador. **El servidor no guarda qué se ha avisado**: lo guarda el navegador.
+- **Alarmas de correo** (`EmailAlarmsJob`, mesa ligera del motor, **con testigo**: un solo `Server` envía las de un repositorio): **se
+  encienden y se programan en cada repositorio** (*Background jobs* › *Scheduled* › *Settings ...*), apagadas de serie;
+  `Alarms:Email:Enabled` e `IntervalSeconds` ya no se leen (un aviso en el log, `LEGACY(email-alarms-config)`). Sin la sección `Email`
+  (`Host`, `FromAddress`) espera con su motivo (`IKntJobCondition`) y no consume nada. Consume las de todos los usuarios y envía cada una
+  con `KntAlarmEmail`; si el SMTP falla, la alarma queda como estaba; un usuario sin correo es un fallo definitivo. **Si se encienden,
+  desactiva «Process Email alarms» en las Opciones de `ClientWin`** (si no, envían los dos, aunque cada alarma una sola vez).
+  `SendDueAlarmsAsync` es una vuelta de todos los repositorios, pública para los tests (`AlarmsInProcessTests`).
+- **Editar un recurso** (`PUT api/notes/resources`): uno que existe solo cambia su descripción y su orden; no se reenvía el fichero
+  (`ResourceInfoDto` solo exige `ContentBase64` a uno nuevo) y se conservan el fichero y el contenido en la BD. El alta en base64 (`POST
+  api/notes/resources`) sigue para los ficheros pequeños.
+- **Documentos**: PDFium dibuja las páginas en el `Server`; en un sistema donde no carga, las páginas dan un error claro y lo demás sigue.
+  Miniatura de una foto: `GET api/resources/{id}/thumbnail` (`AiImageReducer`, lado 320, nunca de una nota del sistema), dibujada como
+  `data:`.
+- **Notas trazadas**: `GET api/notes/{id}/tracenotes` da las dos direcciones (`NoteTraceNotesDto`), resueltas con `TraceNoteRows` de
+  `KNote.Reports` (las mismas filas que `ClientWin`). En la Web **una relación se guarda al momento** (`Guid.Empty` = nueva; en `ClientWin`
+  con la nota). `Service` rechaza una nota trazada consigo misma y una relación repetida. Un tipo en uso no se borra (la clave ajena).
+- **Calendario y panel de tareas**: las fechas de las alarmas son la hora del servidor; el «hoy» del panel lo manda el navegador (`Today`);
+  las descripciones de las tareas pasan por `UtilUpdateResourceInDescriptionForRead`.
+
+## En la Web (`Client/Pages/Notes`)
+
+- **Editor** (`NoteForm`, en su ventana; `NoteEdit` es el caso de uso): la ruta de la carpeta la da `Server` (`IStore.Folders.GetPathAsync`,
+  la misma de `ClientWin`; se vuelve a leer si la nota cambió de carpeta). El bloqueo del contenido va en `ContentType` (JSON con
+  `DescriptionBlocked`): bloqueado, la descripción solo se ve. Las pestañas de recursos y tareas se cargan al abrir y otra vez si cambia
+  `NoteId` (`OnParametersSetAsync`, p. ej. tras «Save and new»). `NoteEdit` oye `KntWindows.NoteSaved` y, si es su nota, solo avisa (ni
+  bloquea ni mezcla).
+- **Recursos** (`NoteKResources`, `NoteResourceEditor`, `NoteResourceViewer`): al editar solo cambian la descripción y el orden; el fichero no
+  se reenvía. Subir: `InputFileUpload` no lee el fichero (solo una imagen pequeña para verla); lo envía `IStore.Notes.UploadResourceAsync`
+  con `js/kntUpload.js` (`XMLHttpRequest`, token, progreso, `cancel`), hasta `ResourceFileRules` (200 MB). El visor: texto en un `iframe` con
+  `sandbox` (un fichero de texto puede ser HTML); los demás tipos, «Open in a new tab» en la ventana principal (la de la nota es emergente). El
+  tipo sale del MIME o de la extensión (`KntFileTypes.KindOf`: `ClientWin` solo guarda el de unos pocos). La lista
+  (`api/notes/{id}/resources`) no trae los ficheros: las imágenes se ven por su URL.
+- **Tareas** (`NoteKTasks`, `NoteTaskEditor`): título con `NoteTaskDto.GetTopic` (el mismo de `ClientWin`); una tarea nueva es del usuario,
+  prioridad n+1 y empezada ahora, y al resolverla sin fecha de fin se pone la actual, como en `ClientWin`. Paneles con `KntPaneSizes`
+  (`KNoteNoteTasksPanes`).
+- **Alarmas** (`NoteKMessages`, `NoteMessageEditor`) y **notas trazadas** (`NoteTraceNotes`, `NoteTraceNoteEditor`): **se guardan al momento**
+  (la nota tiene que estar guardada): el diálogo recibe `Save` y solo se cierra si `Server` acepta, para no perder lo escrito si `Service`
+  rechaza (p. ej. una relación repetida). Una alarma nueva la pide a `Server` con sus valores por defecto (`IStore.Notes.NewAlarmAsync` →
+  `Notes.NewMessageAsync`). Textos de alarmas en `Shared/KntAlarmTexts`. Las trazadas se vuelven a leer cada vez que se abre la pestaña (cambian
+  desde la otra nota); la otra nota se elige con `KntNotePicker` → `KntNoteSelector`, un `RadzenDataGrid` paginado en el servidor (**no
+  `NotesGrid`**: su virtualización no va bien en un diálogo). Los tipos están en `Pages/TraceNoteTypes`.
+- **Avisos de alarmas** (`AppStoreService/AlarmNotices`, `KntAlarmNoticesButton`/`Panel`, `js/kntAlarms.js`): `MainLayout` lo arranca para un
+  Staff+ (`StartForUserAsync`) y lo para al cerrar sesión; `KntWindowLayout` no. Consulta `IStore.Alarms.CheckAsync` cada `CheckSeconds` del
+  servidor con `notifyErrors: false`. Los avisos se guardan en `localStorage` (`KNoteAlarmNotices:{RepositoryId}:{usuario}`: solo
+  `KMessageId` y cuándo); lo demás se pide al arrancar (`GetNoticesAsync`, que olvida los que ya no son avisos). Las pestañas se enteran
+  por el evento `storage` (`watchStorage`). Notificación del sistema si la app no está en pantalla y se permitió; si no, una de Radzen
+  (`AlarmNotices.Arrived`). Abrir la nota del aviso, en el mismo clic (`KntWindows.OpenEditAsync`).
+- **Citas `#123`**: `ViewMarkdown` las enlaza (`NoteCitationLinker`, `LinkCitations`, apagado en el chat room); el clic lo oye
+  `js/kntWindows.js` (`listenNoteLinks`, fase de captura, antes que Blazor) para abrir la ventana en el mismo clic.
+- **Calendario de alarmas y panel de tareas** (Guest+, solo lectura):
+  `Notes/NotesAlarmsCalendar` (`RadzenScheduler` con `ShowHeader="false"`; la vista con `SelectView`, porque `SelectedIndex` solo fija la
+  inicial; cada `LoadData` pide el rango visible con `KntLatestRequest`; estilos en `AppointmentRender` con variables del tema) y
+  `Notes/NotesTasksPanel` (la ventana se manda con el hoy del navegador; páginas de 40 por columna; indicadores de `TaskPanelRules`, no
+  propios; `localStorage` `KNoteTasksPanelWindow`).
+
+## En ClientWin
+
+- **Alarmas** (`MessagesManagementCtrl`): su temporizador (`General.AlarmSeconds`) encola un trabajo `DesktopAlarms` (mesa ligera,
+  `Store.Jobs.RunAsync`) que consulta fuera del hilo de la UI (`GetAlarmNotesIdAsync` por tipo: PostIt, Email, KntScript; las *Application
+  info* con `ConsumeDueAlarmsAsync`, `DueNoteIdsAsync`); al terminar, en el hilo de la UI, se lanzan los eventos que abren las ventanas. El
+  autoguardado espera mientras tanto. `Store.AddServiceRef` pone `Store.Jobs.Host` en cada servicio como `JobHost` (para anotar «Alarm
+  notices»). Las de correo (`KNoteManagementCtrl.SendEmailAlarm`) usan la cuenta SMTP de las Opciones y `KntAlarmEmail`.
+- **«Process Email alarms»** (`NotificationsConfig.ProcessEmailAlarms`, activada por defecto, también en un fichero anterior a ella): decide
+  si esta instalación envía las de correo; se desactiva cuando las envía el `Server`, que entonces las encuentra vencidas. **Va en
+  `NotificationsConfig` y no en `EmailConfig`**, que el `Server` también lee de su sección `Email`.
+- **HTML, Mermaid y citas**: ver `ClientWin-UI.md`. Al pasar una nota HTML a Markdown (`UtilHtmlToMarkdown`, ReverseMarkdown), los colores y
+  fuentes dados con `style` se pasan antes a `<font style>` (`Service/Core/KntHtmlStylesForMarkdown`), que el conversor conserva.
+- **«Undo» del editor** («Discard the unsaved changes», `NoteEditorCtrl.DiscardChangesAsync`): pregunta y **vuelve a leer la nota**
+  (`LoadModelById`; una nueva vuelve a quedar en blanco en su carpeta con `NewModelCoreAsync` y un solo `RefreshView`): las tareas,
+  recursos, alarmas, relaciones, atributos y el tipo se editan sobre el mismo objeto en memoria, así que repintarla no deshacía nada. El botón
+  se activa con cualquier cambio (`NoteEditorForm.MarkUnsaved`) y se desactiva en `ModelToControls` y tras un guardado correcto (también el
+  autoguardado, `RefreshViewOnlyRequiredCtrl`). Tests en `NoteEditorCtrlDiscardChangesTests`.
+- **`ModelToControls` olvida la carpeta elegida a mano** (`_changedFolder`): era de la nota mostrada antes y, tras restaurar una versión de
+  otra carpeta, guardar la devolvía a la elegida.
+- Recursos: hasta 200 MB (`ResourceFileRules.SizeError` al elegirlos).
