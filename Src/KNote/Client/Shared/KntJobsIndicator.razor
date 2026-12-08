@@ -1,0 +1,53 @@
+@* KNote's background jobs in the header (T.2b, T15): with a session, an icon that opens the panel «Background jobs»
+   (BackgroundJobsDialog: the Web has no Tools menu) and, while some job of the session's repository has been running for
+   JobPanelRules.IndicatorDelay (the short ones never show), «2 jobs running» beside it. The jobs come from IStore.JobsHub, started by
+   MainLayout. *@
+
+@implements IDisposable
+
+@inject IStore store
+@inject DialogService dialogService
+@inject TooltipService tooltipService
+
+@if (store.JobsHub.Started)
+{
+    <RadzenButton Icon="pending_actions" Text="@(string.IsNullOrEmpty(text) ? null : text)" Variant="Variant.Text" ButtonStyle="ButtonStyle.Base" Size="ButtonSize.Small"
+                  Click="OpenPanel" MouseEnter="@(args => tooltipService.Open(args, JobTexts.PanelTitle, new TooltipOptions { Position = TooltipPosition.Bottom }))"
+                  class="knt-jobs-indicator" />
+}
+
+@code {
+    private string text = "";
+    private Timer? recheck;
+
+    protected override void OnInitialized()
+    {
+        store.JobsHub.Changed += OnChanged;
+        Refresh();
+    }
+
+    private void OnChanged() => InvokeAsync(() => { Refresh(); StateHasChanged(); });
+
+    // The jobs counted now and, if one is not counted yet, look again when it reaches the delay.
+    private void Refresh()
+    {
+        var jobs = store.JobsHub.Jobs;
+        var now = DateTime.UtcNow;
+        text = JobTexts.Indicator(JobPanelRules.Running(jobs, now));
+        recheck?.Dispose();
+        recheck = null;
+        if (JobPanelRules.NextCheck(jobs, now) is DateTime next)
+            recheck = new Timer(_ => OnChanged(), null, next - now + TimeSpan.FromMilliseconds(50), Timeout.InfiniteTimeSpan);
+    }
+
+    // Side panel without mask, like the alarms: what runs and what is queued, with «Cancel».
+    private async Task OpenPanel() =>
+        await dialogService.OpenAsync<BackgroundJobsDialog>(JobTexts.PanelTitle, new Dictionary<string, object?>(),
+            KntDialogs.Framed(KntDialogs.Large()));
+
+    public void Dispose()
+    {
+        store.JobsHub.Changed -= OnChanged;
+        recheck?.Dispose();
+    }
+}

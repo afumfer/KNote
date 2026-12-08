@@ -319,7 +319,9 @@ internal static class KntSystemValueProtectedKeys
                 // The history: its retention has its own command (H.4) and the day it started is KntSchemaUpdater's.
                 || string.Equals(value.Key, KntConst.HistoryRetentionKey, StringComparison.OrdinalIgnoreCase)
                 || string.Equals(value.Key, KntConst.HistoryStartKey, StringComparison.OrdinalIgnoreCase)))
-            || string.Equals(value.Scope, KntConst.AiScope, StringComparison.OrdinalIgnoreCase));
+            || string.Equals(value.Scope, KntConst.AiScope, StringComparison.OrdinalIgnoreCase)
+            // The table of the background jobs: its settings have their own command and its state is the engine's (IKntService.Jobs).
+            || string.Equals(value.Scope, KntConst.JobsScope, StringComparison.OrdinalIgnoreCase));
 
     public static string ErrorMessage(SystemValueDto value) =>
         $"The system value {value.Scope}/{value.Key} is managed by {KntConst.AppName} and cannot be changed or deleted this way.";

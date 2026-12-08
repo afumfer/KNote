@@ -49,6 +49,9 @@ public class LocalWebApiService : BaseService, ILocalWebApiService
     public Task<Result<LocalServerSettingsDto>> SavePortAsync(int port) =>
         SendAsync<LocalServerSettingsDto>(ct => _httpClient.PutAsJsonAsync("api/local/server/port", port, ct), "Save port", true);
 
+    public Task<Result<LocalServerSettingsDto>> SaveBackgroundWorkAsync(bool backgroundWork) =>
+        SendAsync<LocalServerSettingsDto>(ct => _httpClient.PutAsJsonAsync("api/local/server/background-work", backgroundWork, ct), "Save background work", true);
+
     public Task<Result<bool>> StopAsync() =>
         SendAsync<bool>(ct => _httpClient.PostAsync("api/local/stop", null, ct), "Stop local server");
 }

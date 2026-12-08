@@ -1,0 +1,174 @@
+@using KNote.Model.Jobs
+
+@implements IDisposable
+
+@inject IStore store
+@inject DialogService dialogService
+@inject NotificationService notificationService
+
+@* «Scheduled jobs settings» (KNote's background jobs, T.3b, T34; Admin): the schedule of the periodic jobs of this Server in the session's
+   repository. The editing rules are JobSettingsEdit (Model), the same as ClientWin's. Closes with true when saved. *@
+
+<KntDialogFrame Icon="schedule" Title="@JobTexts.SettingsTitle" Subtitle="@store.AppState.RepositoryName" OnClose="Close">
+    <ChildContent>
+        @if (loadFailed)
+        {
+            <div class="knt-load-error">
+                <span class="knt-load-error-text">The settings could not be read.</span>
+                <RadzenButton Text="Retry" Icon="refresh" ButtonStyle="ButtonStyle.Base" Click="LoadAsync" />
+            </div>
+        }
+        else if (jobs == null)
+        {
+            <RadzenProgressBarCircular ShowValue="false" Mode="ProgressBarMode.Indeterminate" Size="ProgressBarCircularSize.Small" />
+        }
+        else if (jobs.Count == 0)
+        {
+            <div class="knt-empty-state">@JobTexts.NothingScheduled</div>
+        }
+        else
+        {
+            @foreach (var job in jobs)
+            {
+                <KntFormSection Icon="schedule" Title="@JobTexts.KindName(job.Kind)" Description="@JobTexts.Schedule(job.ToSettings().Settings)">
+                    <RadzenRow Gap="1rem">
+                        <RadzenColumn Size="12" SizeSM="3">
+                            <KntField Label="Enabled">
+                                <RadzenSwitch @bind-Value="@job.Enabled" Disabled="@saving.IsBusy" />
+                            </KntField>
+                        </RadzenColumn>
+                        <RadzenColumn Size="12" SizeSM="5">
+                            <KntField Label="When">
+                                <RadzenSelectBar TValue="bool" @bind-Value="@job.Daily" Size="ButtonSize.Small" Disabled="@saving.IsBusy">
+                                    <Items>
+                                        <RadzenSelectBarItem Text="Every day at" Value="true" />
+                                        <RadzenSelectBarItem Text="Every N minutes" Value="false" />
+                                    </Items>
+                                </RadzenSelectBar>
+                            </KntField>
+                        </RadzenColumn>
+                        <RadzenColumn Size="12" SizeSM="4">
+                            @if (job.Daily)
+                            {
+                                <KntField Label="Time (HH:mm)">
+                                    <RadzenTextBox @bind-Value="@job.At" Placeholder="03:00" MaxLength="5" Disabled="@saving.IsBusy" />
+                                </KntField>
+                            }
+                            else
+                            {
+                                <KntField Label="Minutes">
+                                    <RadzenNumeric TValue="int" @bind-Value="@job.Minutes" Min="1" Max="10080" Disabled="@saving.IsBusy" />
+                                </KntField>
+                            }
+                        </RadzenColumn>
+                    </RadzenRow>
+                    @* The window only goes with «every N minutes»: with «every day at» it is shown empty and disabled (what was written in it
+                       comes back when going to «every N minutes» again, and it is not saved). *@
+                    <RadzenRow Gap="1rem">
+                        <RadzenColumn Size="12" SizeSM="3">
+                            <KntField Label="Window from" Help="@(job.Daily ? JobTexts.WindowOnlyEveryMinutes : JobTexts.WindowHelp)">
+                                @if (job.Daily)
+                                {
+                                    <RadzenTextBox Value="" Disabled="true" />
+                                }
+                                else
+                                {
+                                    <RadzenTextBox @bind-Value="@job.WindowFrom" Placeholder="22:00" MaxLength="5" Disabled="@saving.IsBusy" />
+                                }
+                            </KntField>
+                        </RadzenColumn>
+                        <RadzenColumn Size="12" SizeSM="3">
+                            <KntField Label="Window to">
+                                @if (job.Daily)
+                                {
+                                    <RadzenTextBox Value="" Disabled="true" />
+                                }
+                                else
+                                {
+                                    <RadzenTextBox @bind-Value="@job.WindowTo" Placeholder="06:00" MaxLength="5" Disabled="@saving.IsBusy" />
+                                }
+                            </KntField>
+                        </RadzenColumn>
+                    </RadzenRow>
+                    <KntField Label="Days">
+                        <RadzenCheckBoxList TValue="DayOfWeek" Value="@job.Days" ValueChanged="@((IEnumerable<DayOfWeek> days) => job.Days = days.ToList())"
+                                            Orientation="Orientation.Horizontal" Disabled="@saving.IsBusy">
+                            <Items>
+                                @foreach (var day in JobSettingsEdit.Week)
+                                {
+                                    <RadzenCheckBoxListItem Text="@JobTexts.Day(day)" Value="@day" />
+                                }
+                            </Items>
+                        </RadzenCheckBoxList>
+                    </KntField>
+                </KntFormSection>
+            }
+        }
+    </ChildContent>
+    <Footer>
+        <RadzenStack Orientation="Orientation.Horizontal" JustifyContent="JustifyContent.End" Gap="0.5rem">
+            <RadzenButton Text="Cancel" ButtonStyle="ButtonStyle.Base" Variant="Variant.Text" Click="Close" Disabled="@saving.IsBusy" />
+            <RadzenButton Text="Save" Icon="save" ButtonStyle="ButtonStyle.Primary" Click="SaveAsync" IsBusy="@saving.IsBusy"
+                          Disabled="@(jobs == null || jobs.Count == 0)" />
+        </RadzenStack>
+    </Footer>
+</KntDialogFrame>
+
+@code {
+    private List<JobSettingsEdit>? jobs;
+    private bool loadFailed;
+    private bool closed;
+    private readonly KntSingleFlight saving = new();
+    private readonly KntLatestRequest request = new();
+
+    protected override Task OnInitializedAsync() => LoadAsync();
+
+    private async Task LoadAsync()
+    {
+        loadFailed = false;
+        var r = await request.RunAsync(ct => store.Jobs.GetSettingsAsync(ct));
+        if (r.Canceled)
+            return;
+        if (r.Value.IsValid)
+            jobs = r.Value.Entity!.Select(JobSettingsEdit.From).ToList();
+        else
+            loadFailed = true;
+    }
+
+    private Task SaveAsync() => saving.RunAsync(async () =>
+    {
+        if (jobs == null)
+            return;
+        var edited = new List<JobSettingsDto>();
+        foreach (var job in jobs)
+        {
+            var (settings, error) = job.ToSettings();
+            if (error != null)
+            {
+                notificationService.Notify(new NotificationMessage { Severity = NotificationSeverity.Warning, Summary = JobTexts.SettingsTitle, Detail = error });
+                return;
+            }
+            edited.Add(settings);
+        }
+        var result = await store.Jobs.SaveSettingsAsync(edited);
+        if (result.IsValid && !closed)
+        {
+            closed = true;
+            dialogService.Close(true);
+        }
+    });
+
+    private void Close()
+    {
+        if (closed || saving.IsBusy)
+            return;
+        closed = true;
+        dialogService.Close();
+    }
+
+    public void Dispose()
+    {
+        closed = true;
+        request.Dispose();
+    }
+}

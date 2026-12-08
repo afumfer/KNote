@@ -141,8 +141,10 @@ public class ResourceProcessingProgressDto
     public int PhotosDone { get; set; }
     public int PhotosDescribed { get; set; }
     public int PhotosLocked { get; set; }
-    // Documents (4.4c): the ones to read (without AI) and the ones to summarize.
+    // Documents (4.4c): the ones to read (without AI) and the ones to summarize. DocumentsReadDone: the ones tried (the progress);
+    // DocumentsRead: the ones read (3a.2: not the ones that failed, can't be read or are not here, as the other counters of what is done).
     public int DocumentsToReadTotal { get; set; }
+    public int DocumentsReadDone { get; set; }
     public int DocumentsRead { get; set; }
     public int DocumentsTotal { get; set; }
     public int DocumentsDone { get; set; }
@@ -160,8 +162,19 @@ public class ResourceProcessingProgressDto
     public int ErrorsCount { get; set; }
     // The first MaxErrors errors.
     public List<string> Errors { get; set; } = new();
+    // The run stopped at its limit of resources with more to do (the maintenance of the resources, stage 3a, A2): back to the queue.
+    public bool LimitReached { get; set; }
     // Why the run failed (Phase Failed).
     public string Message { get; set; }
+    // The notes whose resources it described, read, transcribed or summarized (the row of the job in the history, T46), MaxNotes at most.
+    public List<Guid> NoteIds { get; set; } = new();
+    public const int MaxNotes = 100;
+
+    public void AddNote(Guid noteId)
+    {
+        if (noteId != Guid.Empty && NoteIds.Count < MaxNotes && !NoteIds.Contains(noteId))
+            NoteIds.Add(noteId);
+    }
 
     public bool IsFinished => Phase is EnumResourceProcessingPhase.Completed or EnumResourceProcessingPhase.Canceled or EnumResourceProcessingPhase.Failed;
 
@@ -169,6 +182,7 @@ public class ResourceProcessingProgressDto
     {
         var copy = (ResourceProcessingProgressDto)MemberwiseClone();
         copy.Errors = new List<string>(Errors);
+        copy.NoteIds = new List<Guid>(NoteIds ?? new());
         return copy;
     }
 }

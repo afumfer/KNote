@@ -452,8 +452,7 @@ public class KntLocalSettings
             FromAddress = Text(email, "FromAddress"),
             FromDisplayName = Text(email, "FromDisplayName") ?? "KNote",
             Username = Text(email, "Username"),
-            HasPassword = !string.IsNullOrEmpty(Text(email, "Password")),
-            SendEmailAlarms = file["Alarms"]?["Email"]?["Enabled"]?.GetValue<bool>() ?? false
+            HasPassword = !string.IsNullOrEmpty(Text(email, "Password"))
         };
     }
 
@@ -464,8 +463,6 @@ public class KntLocalSettings
         var result = new Result<LocalEmailSettingsDto>();
         if (settings.Port < 1 || settings.Port > 65535)
             return Failed(result, "The port of the SMTP server is not valid.");
-        if (settings.SendEmailAlarms && (string.IsNullOrWhiteSpace(settings.Host) || string.IsNullOrWhiteSpace(settings.FromAddress)))
-            return Failed(result, "The SMTP server and the sender's address are needed to send the Email alarms.");
 
         await _writing.WaitAsync();
         try
@@ -484,7 +481,8 @@ public class KntLocalSettings
                 ["Username"] = settings.Username?.Trim() ?? "",
                 ["Password"] = password
             };
-            Section(Section(file, "Alarms"), "Email")["Enabled"] = settings.SendEmailAlarms;
+            // LEGACY(email-alarms-config): the switch of the Email alarms of this computer, before they were of each repository (T40).
+            (file["Alarms"] as JsonObject)?.Remove("Email");
             _localData.WriteConfig(file);
             await ApplyAsync();
         }
@@ -503,14 +501,35 @@ public class KntLocalSettings
 
     public LocalServerSettingsDto GetServer()
     {
-        var url = _localData.ReadConfig()["Kestrel"]?["Endpoints"]?["Http"]?["Url"]?.GetValue<string>() ?? "";
+        var file = _localData.ReadConfig();
+        var url = file["Kestrel"]?["Endpoints"]?["Http"]?["Url"]?.GetValue<string>() ?? "";
         return new LocalServerSettingsDto
         {
             Url = url,
             Port = Uri.TryCreate(url, UriKind.Absolute, out var uri) ? uri.Port : KntLocalData.DefaultPort,
             DataPath = _localData.Path,
-            Version = typeof(KntLocalSettings).Assembly.GetName().Version?.ToString()
+            Version = typeof(KntLocalSettings).Assembly.GetName().Version?.ToString(),
+            BackgroundWork = file["Jobs"]?["AutomaticWork"]?.GetValue<bool>() ?? true
         };
+    }
+
+    // «Background work on this computer» (T.3b, T1, T36): applied at once (the engine reads Jobs:AutomaticWork each time).
+    public async Task<Result<LocalServerSettingsDto>> SaveBackgroundWorkAsync(bool backgroundWork)
+    {
+        await _writing.WaitAsync();
+        try
+        {
+            var file = _localData.ReadConfig();
+            Section(file, "Jobs")["AutomaticWork"] = backgroundWork;
+            _localData.WriteConfig(file);
+            ((IConfigurationRoot)_configuration).Reload();
+        }
+        finally
+        {
+            _writing.Release();
+        }
+
+        return new Result<LocalServerSettingsDto>(GetServer());
     }
 
     // The next time the server starts (the launcher reads it from the configuration too).

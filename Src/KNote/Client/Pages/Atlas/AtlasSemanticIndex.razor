@@ -52,6 +52,10 @@
                 {
                     <RadzenProgressBar Value="@progress.NotesDone" Max="@Math.Max(1, progress.NotesTotal)" ShowValue="false" Style="height: 0.5rem;" />
                 }
+                else if (progress.Phase == EnumSemanticIndexPhase.Queued)
+                {
+                    <RadzenProgressBar Value="0" ShowValue="false" Style="height: 0.5rem;" />
+                }
                 else if (Running)
                 {
                     <RadzenProgressBar Value="100" Mode="ProgressBarMode.Indeterminate" ShowValue="false" Style="height: 0.5rem;" />
@@ -108,13 +112,11 @@
     private SemanticIndexProgressDto? progress;
     private AiInstallationModelsDto installation = new();
     private bool loadFailed;
-    private bool polling;
+    private KntJobWatch? watch;
     private readonly KntSingleFlight acting = new();
     private readonly CancellationTokenSource disposal = new();
 
     private bool Running => progress != null && !progress.IsFinished;
-
-
 
     protected override async Task OnInitializedAsync()
     {
@@ -127,12 +129,11 @@
         await RefreshAsync();
         if (disposal.IsCancellationRequested)
             return;
-        var resProgress = await store.SemanticSearch.GetIndexProgressAsync(disposal.Token);
-        if (resProgress.IsValid && resProgress.Entity != null)
-        {
-            progress = resProgress.Entity;
-            StartPolling();
-        }
+        // A run going on: followed while it goes on (any change of the AI lane moves its place in the queue, T.3a).
+        watch = new KntJobWatch(store.JobsHub, job => job.Lane == KNote.Model.Jobs.EnumJobLane.Ai, ReadProgressAsync);
+        if (await ReadProgressAsync(disposal.Token))
+            watch.Start();
+        StateHasChanged();
     }
 
     // Reads the status again (after the repository's models are saved, too).
@@ -157,7 +158,7 @@
         if (res.IsValid && res.Entity != null)
         {
             progress = res.Entity;
-            StartPolling();
+            watch?.Start();
         }
     });
 
@@ -171,7 +172,7 @@
     private Task OnCancel() => acting.RunAsync(async () =>
     {
         await store.SemanticSearch.CancelIndexAsync();
-        await PollOnceAsync();
+        await ReadProgressAsync(disposal.Token);
     });
 
     private Task OnDelete(SemanticIndexModelDto index) => acting.RunAsync(async () =>
@@ -184,41 +185,25 @@
             await RefreshAsync();
     });
 
-    // Asks for the progress every second while the run goes on; at its end, the status again.
-    private async void StartPolling()
+    // The progress of the run, when the jobs hub says a job of the AI changed (KntJobWatch; without the hub, every 10 s); at its end, the
+    // status again. True while it goes on.
+    private async Task<bool> ReadProgressAsync(CancellationToken cancellationToken)
     {
-        if (polling || !Running)
-            return;
-        polling = true;
-        try
-        {
-            while (Running && !disposal.IsCancellationRequested)
-            {
-                StateHasChanged();
-                await Task.Delay(1000, disposal.Token);
-                await PollOnceAsync();
-            }
-            if (!disposal.IsCancellationRequested)
-                await RefreshAsync();
-        }
-        catch (OperationCanceledException)
-        {
-        }
-        finally
-        {
-            polling = false;
-        }
-    }
-
-    private async Task PollOnceAsync()
-    {
-        var res = await store.SemanticSearch.GetIndexProgressAsync(disposal.Token);
+        var wasRunning = Running;
+        var res = await store.SemanticSearch.GetIndexProgressAsync(cancellationToken);
+        if (cancellationToken.IsCancellationRequested)
+            return false;
         if (res.IsValid && res.Entity != null)
             progress = res.Entity;
+        if (wasRunning && !Running)
+            await RefreshAsync();
+        await InvokeAsync(StateHasChanged);
+        return Running;
     }
 
     public void Dispose()
     {
+        watch?.Dispose();
         disposal.Cancel();
         disposal.Dispose();
     }

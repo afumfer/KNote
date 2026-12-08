@@ -79,7 +79,8 @@ public interface IKntNoteRepository : IDisposable
     Task<Result<List<NoteClassificationDto>>> GetClassificationsAsync();
     // KNote Atlas 2.3 (D6): the notes modified in [from, to) or with a task that started (StartDate or, without it, its creation) or
     // ended (EndDate) in it, with their texts and how many tasks (and with activity in it), resources and relations (both ways).
-    Task<Result<List<NoteSelectionSourceDto>>> GetSelectionSourcesAsync(DateTime from, DateTime to);
+    // KNote Atlas 3a.3 (A10): also these notes (the ones the history says were changed in the period), with the same counts.
+    Task<Result<List<NoteSelectionSourceDto>>> GetSelectionSourcesAsync(DateTime from, DateTime to, IReadOnlyCollection<Guid> alsoNoteIds = null);
     // The index «By concept» of a period summary: the values (not empty) of these attributes in every note.
     Task<Result<List<NoteAttributeValueDto>>> GetAttributeValuesAsync(IReadOnlyCollection<Guid> kattributeIds);
     Task<Result<int>> CountMessagesByUserAsync(Guid userId);
@@ -91,6 +92,8 @@ public interface IKntNoteRepository : IDisposable
     Task<Result<List<Guid>>> GetVisibleNotesIdAsync(Guid userId);
     /// <summary>Which of these notes exist (the history: «Repository changes», H28).</summary>
     Task<Result<List<Guid>>> GetExistingNoteIdsAsync(IReadOnlyCollection<Guid> noteIds);
+    /// <summary>The number, topic and type of these notes, those that exist (the notes a background job touched, T45).</summary>
+    Task<Result<List<NoteTitleDto>>> GetNoteTitlesAsync(IReadOnlyCollection<Guid> noteIds);
     Task<Result<List<Guid>>> GetAlarmNotesIdAsync(Guid userId, EnumNotificationType? notificationType = null);
     // The due alarms of a type (activated, AlarmDateTime <= now, of a note) of a user or, with userId null, of every
     // user, consumed: each one rescheduled or deactivated (ApplyAlarmControl) with a conditional update (still activated

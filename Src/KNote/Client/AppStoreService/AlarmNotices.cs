@@ -61,6 +61,14 @@ public class AlarmNotices : IAsyncDisposable
     // New notices, while the app is on screen (otherwise they are a notification of the system, if allowed).
     public event Action<List<AlarmNotice>>? Arrived;
 
+    // The check of this browser (the tab Scheduled of «Background jobs», T32): how often the Server says, and the last one that worked.
+    public int CheckSeconds { get; private set; } = DefaultCheckSeconds;
+
+    public DateTime? LastCheck { get; private set; }
+
+    // After each check that worked (the panel «Background jobs» shows it).
+    public event Action? Checked;
+
     #endregion
 
     #region Start and stop
@@ -101,6 +109,7 @@ public class AlarmNotices : IAsyncDisposable
         _running?.Cancel();
         _running = null;
         _storageKey = null;
+        LastCheck = null;
         Notices = new();
         if (_storageListener != null)
         {
@@ -202,6 +211,9 @@ public class AlarmNotices : IAsyncDisposable
             if (res.IsValid)
             {
                 seconds = res.Entity.CheckSeconds > 0 ? res.Entity.CheckSeconds : DefaultCheckSeconds;
+                CheckSeconds = seconds;
+                LastCheck = DateTime.Now;
+                Checked?.Invoke();
                 try
                 {
                     if (res.Entity.Notices.Count > 0)

@@ -25,7 +25,11 @@ public interface IStore
     ISemanticSearchWebApiService SemanticSearch { get; }
     IAtlasWebApiService Atlas { get; }
     ISummaryWebApiService Summaries { get; }
+    IJobWebApiService Jobs { get; }
 
     ChatRoomHub ChatRoom { get; }
+
+    // KNote's background jobs of the session's repository (the hub, the indicator and the panel, T.2b).
+    JobsHubClient JobsHub { get; }
 }
 

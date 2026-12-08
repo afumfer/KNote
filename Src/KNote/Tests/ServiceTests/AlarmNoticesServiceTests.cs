@@ -1,5 +1,7 @@
 using KNote.Model;
+using KNote.Model.Core;
 using KNote.Model.Dto;
+using KNote.Model.Jobs;
 using KNote.Repository;
 using KNote.Service.Core;
 using KNote.Tests.Helpers;
@@ -111,6 +113,73 @@ public class AlarmNoticesServiceTests
         Assert.AreEqual("Notice note", only.NoteTopic);
         Assert.AreEqual("Call", only.Comment);
     }
+
+    [TestMethod]
+    [DataRow("Dapper")]
+    [DataRow("EntityFramework")]
+    public async Task ConsumeDueAlarms_TheAppInfoNoticesHandedOver_AreNotedInTheJobsLog(string orm)
+    {
+        var (service, _) = await CreateAsync(orm);
+        var user = await NewUserAsync(service);
+        service.UserIdentityName = user.UserName;
+        service.JobHost = new TestJobHost("browser-host", EnumJobHosts.Server);
+        var (one, two) = (await NewNoteAsync(service, "First notice"), await NewNoteAsync(service, "Second notice"));
+        await AddAlarmAsync(service, one, user.UserId, EnumNotificationType.AppInfo, DateTime.Now.AddMinutes(-5));
+        await AddAlarmAsync(service, two, user.UserId, EnumNotificationType.AppInfo, DateTime.Now.AddMinutes(-2));
+        await AddAlarmAsync(service, one, user.UserId, EnumNotificationType.AppInfo, DateTime.Now.AddHours(1));
+
+        Assert.HasCount(2, (await service.Notes.ConsumeDueAlarmsAsync(EnumNotificationType.AppInfo)).Entity);
+        Assert.IsEmpty((await service.Notes.ConsumeDueAlarmsAsync(EnumNotificationType.AppInfo)).Entity, "nothing more to hand over");
+
+        var row = (await JobRowsAsync(service)).Single();
+        var details = JobRunDetailsDto.FromJson(row.ChangeDetails);
+        Assert.AreEqual(JobLogRules.JobId(JobKinds.AlarmNotices), row.EntityId);
+        Assert.AreEqual(("Alarm notices", user.UserName, "2 notices delivered"), (row.EntityTitle, row.UserName, details.LastMessage));
+        Assert.AreEqual((1, 2, EnumJobHosts.Server, "browser-host"), (details.Runs, details.Items, details.Host, details.InstallationId),
+            "a check with nothing to hand over is not noted");
+        CollectionAssert.AreEquivalent(new[] { one, two }, details.Notes.Select(n => n.NoteId).ToArray());
+    }
+
+    [TestMethod]
+    [DataRow("Dapper")]
+    [DataRow("EntityFramework")]
+    public async Task ConsumeDueAlarms_WithoutAHost_OrOfAnotherType_IsNotNoted(string orm)
+    {
+        var (service, _) = await CreateAsync(orm);
+        var user = await NewUserAsync(service);
+        service.UserIdentityName = user.UserName;
+        var noteId = await NewNoteAsync(service);
+        await AddAlarmAsync(service, noteId, user.UserId, EnumNotificationType.AppInfo, DateTime.Now.AddMinutes(-5));
+        await AddAlarmAsync(service, noteId, user.UserId, EnumNotificationType.Email, DateTime.Now.AddMinutes(-5));
+
+        Assert.HasCount(1, (await service.Notes.ConsumeDueAlarmsAsync(EnumNotificationType.AppInfo)).Entity);
+        service.JobHost = new TestJobHost("server-1", EnumJobHosts.Server);
+        Assert.HasCount(1, (await service.Notes.ConsumeDueAlarmsAsync(EnumNotificationType.Email)).Entity);
+
+        Assert.IsEmpty(await JobRowsAsync(service), "without a host (tests, KntScript) nothing; the Email ones are their job's");
+    }
+
+    [TestMethod]
+    [DataRow("Dapper", "EntityFramework")]
+    [DataRow("EntityFramework", "Dapper")]
+    public async Task ConsumeDueAlarms_ByTwoConsumersAtOnce_EachNoticeNotedOnce(string orm, string otherOrm)
+    {
+        var (service, db) = await CreateAsync(orm);
+        var user = await NewUserAsync(service);
+        var noteId = await NewNoteAsync(service);
+        for (var i = 0; i < 20; i++)
+            await AddAlarmAsync(service, noteId, user.UserId, EnumNotificationType.AppInfo, DateTime.Now.AddMinutes(-i - 1));
+        using var web = new KntService(db.CreateRepository(orm)) { UserIdentityName = user.UserName, JobHost = new TestJobHost("server-1", EnumJobHosts.Server) };
+        using var desktop = new KntService(db.CreateRepository(otherOrm)) { UserIdentityName = user.UserName, JobHost = new TestJobHost("desktop-1") };
+
+        await Task.WhenAll(web.Notes.ConsumeDueAlarmsAsync(EnumNotificationType.AppInfo), desktop.Notes.ConsumeDueAlarmsAsync(EnumNotificationType.AppInfo));
+
+        var noted = (await JobRowsAsync(service)).Sum(r => JobRunDetailsDto.FromJson(r.ChangeDetails).Items);
+        Assert.AreEqual(20, noted, "each notice in the log of the one that handed it over, and only there");
+    }
+
+    private static async Task<List<KLogDto>> JobRowsAsync(KntService service) =>
+        (await service.History.GetRepositoryChangesAsync(new RepositoryChangesQueryDto { EntityName = HistoryEntities.Job })).Entity.Rows;
 
     [TestMethod]
     public void AlarmEmail_TheNotesTopic_AndTheCommentBeforeTheDescription()

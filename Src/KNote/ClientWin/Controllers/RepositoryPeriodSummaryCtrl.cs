@@ -18,7 +18,7 @@ namespace KNote.ClientWin.Controllers;
 /// repository's recommended model, cancelled between batches; what was asked stays). Below (2.5b), the summary: subject, words, language
 /// (the last one of the repository, AppUserState.Session.PeriodSummaryLanguages), model and the attributes of «By concept» (the last ones
 /// of the repository, AppUserState.Session.PeriodSummaryConceptAttributes); «Estimate» (AiDocumentProcessor), «Generate»
-/// (the run of the Store, Store.DocumentProcessing, as the extended summary of a document: never with another run of KNote Atlas, and it
+/// (a run of the Store, Store.DocumentProcessing, as the extended summary of a document: queued after the others, T.3a, and it
 /// goes on if the window is closed), its progress, «Cancel» and «Open the note». Included in the KNote Atlas window (no
 /// [KntAuthorize]: it decides, by the role of the command, Staff).
 /// </summary>
@@ -147,18 +147,17 @@ public class RepositoryPeriodSummaryCtrl : CtrlViewEmbeddableBase<IViewPeriodSum
 
     public string EstimateText => EstimateError ?? (Estimate == null ? "" : string.Join("\r\n", SummaryTexts.EstimateLines(Estimate, _usedProvider?.Provider)));
 
-    // The run of the Store, if it is a period summary of this repository (running or the last one).
-    public DocumentProcessProgressDto Progress =>
-        Service != null && Store.DocumentProcessing.IsOf(Service) && Store.DocumentProcessing.Progress is { Kind: EnumDocumentProcessKind.PeriodSummary } progress ? progress : null;
+    // The run of the Store this section follows (T30): the period summary of this repository queued or running or, without any, the last
+    // one. Others of the user go on in the queue (T.3a, T24).
+    public DocumentProcessRun Run => Service == null ? null : Store.DocumentProcessing.FindPeriod(Service);
 
-    public bool IsRunning => Store.DocumentProcessing.IsRunning && Progress != null;
+    public DocumentProcessProgressDto Progress => Run?.Progress;
 
-    // Another run of KNote Atlas (the index, the resources, or a summary of a document or of another repository): this one waits.
-    public bool OtherRunning => Store.AtlasJobRunning && !IsRunning;
+    public bool IsRunning => Run?.IsRunning == true;
 
     public string ProgressText => Progress == null ? "" : SummaryTexts.Progress(Progress);
 
-    public bool CanGenerate => !IsRunning && !OtherRunning && !IsClassifying && Providers.Count > 0 && Selection?.Notes.Any(n => n.IsIncluded) == true;
+    public bool CanGenerate => !IsRunning && !IsClassifying && Providers.Count > 0 && Selection?.Notes.Any(n => n.IsIncluded) == true;
 
     public bool CanOpenNote => !IsRunning && SummaryTexts.HasNote(Progress);
 
@@ -244,7 +243,12 @@ public class RepositoryPeriodSummaryCtrl : CtrlViewEmbeddableBase<IViewPeriodSum
                     return;
                 }
                 if (estimate.IsValid)
+                {
                     Estimate = estimate.Entity;
+                    // What it would wait for in the queue of the app (T.3a, T24).
+                    if (Estimate != null)
+                        Estimate.JobsAhead = Store.Jobs.AiJobsAhead();
+                }
                 else
                     EstimateError = estimate.ErrorMessage;
             }
@@ -256,7 +260,7 @@ public class RepositoryPeriodSummaryCtrl : CtrlViewEmbeddableBase<IViewPeriodSum
         View.RefreshView();
     }
 
-    /// <summary>Starts the summary in the Store: false (and why) if another run of KNote Atlas is going on.</summary>
+    /// <summary>Queues the summary in the Store (T.3a, T24: after the others of the queue): false (and why) with too many queued.</summary>
     public async Task<bool> GenerateAsync()
     {
         if (!CanGenerate)
@@ -267,9 +271,10 @@ public class RepositoryPeriodSummaryCtrl : CtrlViewEmbeddableBase<IViewPeriodSum
         var index = await Service.SemanticSearch.GetIndexStatusAsync();
         var hasIndex = index.IsValid && index.Entity?.Status != EnumSemanticIndexStatus.None;
         var repositoryName = Store.GetServiceRef(Service.IdServiceRef)?.Name;
-        if (!Store.DocumentProcessing.Start(Service, repositoryName, provider, SummaryRequest(), hasIndex))
+        var started = Store.DocumentProcessing.Start(Service, repositoryName, provider, SummaryRequest(), hasIndex);
+        if (!started.IsValid)
         {
-            View.ShowInfo(SummaryTexts.OtherRunning);
+            View.ShowInfo(started.ErrorMessage);
             return false;
         }
         SaveSettings?.Invoke();
@@ -277,10 +282,11 @@ public class RepositoryPeriodSummaryCtrl : CtrlViewEmbeddableBase<IViewPeriodSum
         return true;
     }
 
+    // Only the run of this section: the others go on.
     public void CancelSummary()
     {
-        if (IsRunning)
-            Store.DocumentProcessing.Cancel();
+        if (Run is { IsRunning: true } run)
+            Store.DocumentProcessing.Cancel(run);
     }
 
     /// <summary>The note with the summary, in the note editor.</summary>
@@ -595,10 +601,11 @@ public class RepositoryPeriodSummaryCtrl : CtrlViewEmbeddableBase<IViewPeriodSum
     // The progress of the summary; when it ends, the selection again (the answers of the AI about the doubtful notes).
     private async void OnProgressChanged(DocumentProcessingProgressChanged change)
     {
-        if (Service == null || ControllerState == EControllerState.Finalized)
+        // Only the run of this section (the others of the queue also publish theirs).
+        if (Service == null || ControllerState == EControllerState.Finalized || change.Run != Run)
             return;
         View.RefreshView();
-        if (Progress is { IsFinished: true } && !IsRunning)
+        if (!change.Run.IsRunning)
             await PrepareAsync();
     }
 

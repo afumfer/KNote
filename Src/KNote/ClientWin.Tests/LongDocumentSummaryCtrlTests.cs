@@ -9,8 +9,8 @@ namespace KNote.ClientWin.Tests;
 
 /// <summary>
 /// LongDocumentSummaryCtrl (KNote Atlas, stage 2, 2.1a2): the model and the language it proposes, the estimate (and why it can't be
-/// done), starting the summary in the Store with what was chosen (and remembering the language of the repository), refusing it
-/// while another run of KNote Atlas goes on, its progress only for its document, and the role it needs.
+/// done), starting the summary in the Store with what was chosen (and remembering the language of the repository), queued behind
+/// the other runs of KNote Atlas (T.3a), its progress only for its document, and the role it needs.
 /// </summary>
 [TestClass]
 public class LongDocumentSummaryCtrlTests
@@ -139,22 +139,37 @@ public class LongDocumentSummaryCtrlTests
     }
 
     [TestMethod]
-    public async Task Generate_IsRefused_WhileAnotherRunOfKNoteAtlasGoesOn()
+    // T.2b and T.3a (T24): neither the resources nor the summary of another document refuse it: it waits in the queue of the Ai lane,
+    // and the window follows only the run of its document.
+    public async Task Generate_IsQueued_WhileAnotherSummaryGoesOn()
     {
-        var (ctrl, view, service, store, document) = Create();
+        var (ctrl, _, service, store, document) = Create();
         await ctrl.LoadAsync(TestServiceRefFactory.CreateWithFakeService(service), document);
+        ctrl.Language = "Spanish";
         service.SemanticSearchFake.GetIndexStatusAsyncImpl = () => Task.FromResult(new Result<SemanticIndexStatusDto>(new SemanticIndexStatusDto()));
-        var held = new TaskCompletionSource<Result<ResourceProcessingProgressDto>>(TaskCreationOptions.RunContinuationsAsynchronously);
-        store.ResourceProcessing.Runner = (_, _, _, _, _) => held.Task;
-        Assert.IsTrue(store.ResourceProcessing.Start(service, "Notes", new AiProviderRef(), new ResourceProcessingOptionsDto(), false));
-
-        Assert.IsTrue(ctrl.OtherRunning);
-        Assert.IsFalse(await ctrl.GenerateAsync());
-        Assert.AreEqual(SummaryTexts.OtherRunning, view.LastShownInfo);
+        var other = new TaskCompletionSource<Result<DocumentProcessProgressDto>>(TaskCreationOptions.RunContinuationsAsynchronously);
+        var otherRunning = new TaskCompletionSource(TaskCreationOptions.RunContinuationsAsynchronously);
+        store.DocumentProcessing.Runner = (_, _, request, _, _) =>
+        {
+            if (request.ResourceId == document.ResourceId)
+                return Task.FromResult(new Result<DocumentProcessProgressDto>(new DocumentProcessProgressDto { Phase = EnumDocumentProcessPhase.Completed, NoteNumber = 7 }));
+            otherRunning.TrySetResult();
+            return other.Task;
+        };
+        Assert.IsTrue(store.DocumentProcessing.Start(service, "Notes", new AiProviderRef(), new DocumentProcessRequestDto { ResourceId = Guid.NewGuid() }, false).IsValid);
+        await otherRunning.Task.WaitAsync(TimeSpan.FromSeconds(5));
         Assert.IsNull(ctrl.Progress, "nothing of its document");
 
-        held.SetResult(new Result<ResourceProcessingProgressDto>(new ResourceProcessingProgressDto { Phase = EnumResourceProcessingPhase.Completed }));
-        await store.ResourceProcessing.Completion;
+        Assert.IsTrue(await ctrl.GenerateAsync(), "the summary of another document doesn't refuse it");
+
+        Assert.IsTrue(ctrl.IsRunning);
+        Assert.AreEqual(EnumDocumentProcessPhase.Queued, ctrl.Progress.Phase);
+        Assert.AreEqual(1, ctrl.Progress.QueuePosition);
+
+        other.SetResult(new Result<DocumentProcessProgressDto>(new DocumentProcessProgressDto { Phase = EnumDocumentProcessPhase.Completed }));
+        await store.DocumentProcessing.Completion.WaitAsync(TimeSpan.FromSeconds(5));
+        Assert.IsFalse(ctrl.IsRunning);
+        Assert.AreEqual(7, ctrl.Progress.NoteNumber, "its own run");
     }
 
     // Found by hand (2.1b2): after a translation canceled, the job updates the index with its note; «Continue» stayed disabled until
@@ -169,12 +184,10 @@ public class LongDocumentSummaryCtrlTests
         store.ResourceProcessing.Runner = (_, _, _, _, _) => held.Task;
         Assert.IsTrue(store.ResourceProcessing.Start(service, "Notes", new AiProviderRef(), new ResourceProcessingOptionsDto(), false));
         var whileRunning = view.RefreshProgressCallCount;
-        Assert.IsTrue(ctrl.OtherRunning);
 
         held.SetResult(new Result<ResourceProcessingProgressDto>(new ResourceProcessingProgressDto { Phase = EnumResourceProcessingPhase.Completed }));
         await store.ResourceProcessing.Completion;
 
-        Assert.IsFalse(ctrl.OtherRunning);
         Assert.IsGreaterThan(whileRunning, view.RefreshProgressCallCount, "the window hears that it ended");
     }
 

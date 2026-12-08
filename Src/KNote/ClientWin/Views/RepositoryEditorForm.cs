@@ -40,7 +40,7 @@ public partial class RepositoryEditorForm : KntEditorForm, IViewEditor<Repositor
 
     #region History tab (H25)
 
-    // The retention of the history of the notes: built here and not in the Designer, the last tab. Saved with «Accept».
+    // The retention of the history of the notes (and, T50, the days of the log of the background jobs): built here and not in the Designer, the last tab. Saved with «Accept».
     private TabPage tabPageHistory;
     private Label labelHistorySince;
     private NumericUpDown numericKeepAllMonths;
@@ -48,6 +48,7 @@ public partial class RepositoryEditorForm : KntEditorForm, IViewEditor<Repositor
     private NumericUpDown numericMaxCopiesPerNote;
     private NumericUpDown numericMaxContentSizeMB;
     private NumericUpDown numericDeletedNotesDays;
+    private NumericUpDown numericJobLogDays;
 
     private void CreateHistoryTab()
     {
@@ -78,6 +79,7 @@ public partial class RepositoryEditorForm : KntEditorForm, IViewEditor<Repositor
         numericMaxCopiesPerNote = AddValue("Versions per note:", HistoryRetentionDto.MaxCopiesLimit, 1, "The oldest ones go first.");
         numericMaxContentSizeMB = AddValue("Largest note copied (MB):", HistoryRetentionDto.MaxContentSizeLimitMB, 0, "A bigger note is noted without its copy.");
         numericDeletedNotesDays = AddValue("Days in the deleted notes:", HistoryRetentionDto.MaxDeletedNotesDays, 0, "Then it can no longer be recovered.");
+        numericJobLogDays = AddValue("Days of the background jobs log:", HistoryRetentionDto.MaxJobLogDays, 0, "0: the background jobs are not noted.");
 
         tabPageHistory = new TabPage("History") { Padding = tabPageAttributes.Padding, UseVisualStyleBackColor = true };
         tabPageHistory.Controls.Add(layout);
@@ -98,6 +100,7 @@ public partial class RepositoryEditorForm : KntEditorForm, IViewEditor<Repositor
         numericMaxCopiesPerNote.Value = Math.Max(1, retention.MaxCopiesPerNote);
         numericMaxContentSizeMB.Value = retention.MaxContentSizeMB;
         numericDeletedNotesDays.Value = retention.DeletedNotesDays;
+        numericJobLogDays.Value = Math.Clamp(retention.JobLogDays, 0, HistoryRetentionDto.MaxJobLogDays);
     }
 
     private void ControlsToRetention()
@@ -110,6 +113,7 @@ public partial class RepositoryEditorForm : KntEditorForm, IViewEditor<Repositor
         retention.MaxCopiesPerNote = (int)numericMaxCopiesPerNote.Value;
         retention.MaxContentSizeMB = (int)numericMaxContentSizeMB.Value;
         retention.DeletedNotesDays = (int)numericDeletedNotesDays.Value;
+        retention.JobLogDays = (int)numericJobLogDays.Value;
     }
 
     #endregion 

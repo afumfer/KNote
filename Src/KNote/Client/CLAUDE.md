@@ -84,7 +84,9 @@ Client/
   cuerpo sea cual sea el código de estado, y si no es válido llama a `AppState.NotifyError`, que `MainLayout`
   muestra como notificación de Radzen. Por tanto **una página no debe volver a notificar el error** de una
   llamada a `store.Xxx`: basta con comprobar `result.IsValid`. Para operaciones de escritura se pasa
-  `emitNotifySucess: true` y el aviso de éxito también sale solo. Los servicios nuevos heredan de
+  `emitNotifySucess: true` y el aviso de éxito también sale solo. Un aviso por acción: si la página avisa con su propio texto, el servicio no
+  pide el genérico (`SaveSettingsAsync` de los trabajos). Los avisos de éxito duran 6 s y los de error 12 s (`Shared/KntNotifications`;
+  con los 3 s de Radzen no daba tiempo a leerlos): un aviso propio de una página usa esas duraciones. Los servicios nuevos heredan de
   `BaseService`.
 - **Todas las peticiones pasan por `BaseService.SendAsync`**, que nunca lanza por la petición: sin respuesta del
   servidor (sin red, servidor parado, timeout del `HttpClient`) devuelve un `Result` no válido con el error, ya
@@ -218,8 +220,9 @@ validación que ambas UIs usan directamente:
   cuatro secciones (`KntFormSection`) que leen y guardan cada una lo suyo: `LocalRepositories` (lista con acciones
   Rename/Make default/Unlink y los diálogos `LocalRepositoryAdd`, según `LocalRepositoryKind`: nuevo, SQLite existente o
   SQL Server, y `LocalRepositoryRename`), `LocalAiProviders` (la lista entera se guarda en cada cambio; el primero es el
-  predeterminado; diálogo `LocalAiProviderEdit`, la clave nunca vuelve y vacía la conserva), `LocalEmailSettings` (SMTP y
-  el interruptor de las alarmas Email) y `LocalServerSettings` (dirección, carpeta de datos, versión, puerto y "Stop
+  predeterminado; diálogo `LocalAiProviderEdit`, la clave nunca vuelve y vacía la conserva), `LocalEmailSettings` (la cuenta
+  SMTP; las alarmas Email se encienden en cada repositorio, T40) y `LocalServerSettings` (dirección, carpeta de datos, versión, puerto, «Background work on
+  this computer» y "Stop
   local server"). El servidor responde con la lista tal como queda tras cada cambio de repositorios. Cada proveedor de
   IA tiene `Kind` («Chat» / «Embeddings», KNote Atlas), «Context size» (solo el chat de Ollama) y el botón «Test»
   (`POST api/local/ai/test`).
@@ -247,7 +250,7 @@ estado, del progreso y de las preguntas son los de `Model/Core/SemanticIndexText
   la suya. Sin nada, *AI personalization*. Las pestañas de `KntSections` (`AtlasModels`...) dan el texto y el icono.
 - `AtlasRepositoryModels`: los modelos del repositorio, con los avisos de modelo que el Server no tiene o que es de pago
   (`installation-models`). `AtlasSemanticIndex`: estado, «Create index» / «Update now», «Rebuild», «Cancel», el progreso
-  con sus errores, que se consulta mientras dura, y los índices de otros modelos con su botón para borrarlos.
+  con sus errores, que se lee mientras dura con `KntJobWatch` (T.3a), y los índices de otros modelos con su botón para borrarlos.
   `AtlasResources` (etapa 4): «Process pending resources» (`api/resources`), con los textos de `ResourceProcessingTexts`.
 - **Noise policy** (etapa 2, 2.2; `KntSections.AtlasNoisePolicy`, `?tab=noise`, para todos): `AtlasNoisePolicy` (`IStore.Summaries`,
   `api/summaries/noise-policy`), con `CanSave` (ProjectManager, Admin; quien no, la ve con un aviso). Los tipos en un
@@ -275,8 +278,8 @@ estado, del progreso y de las preguntas son los de `Model/Core/SemanticIndexText
   `localStorage`, `KNotePeriodSummary:{RepositoryId}:{usuario}`, como un `PeriodSummaryParametersDto`, y se leen antes de pedir la primera
   selección (la carpeta, si sigue existiendo; el modelo y los atributos, si siguen en sus listas); sin ellos, el idioma de la clave anterior
   `KNotePeriodSummaryLanguage:{RepositoryId}`; «Estimate» y «Generate» van por `IStore.Summaries.EstimateDocumentAsync`/`SummarizeDocumentAsync` con
-  `Kind = PeriodSummary` (el mismo trabajo de la cola, uno por usuario: si el usuario tiene un documento en marcha, `SummaryTexts.YoursRunning`),
-  el progreso cada 1,5 s (`SummaryTexts.Progress`), «Cancel» y «Open the note» (`KntWindows.OpenEditAsync`); al terminar, la selección se
+  `Kind = PeriodSummary` (el mismo trabajo de la cola: varios por usuario, T.3a; la sección sigue la última de periodo, `DocumentProcessRules.ForPeriod`),
+  el progreso con `KntJobWatch` (`SummaryTexts.Progress`), «Cancel» (de esa ejecución, por su `JobId`) y «Open the note» (`KntWindows.OpenEditAsync`); al terminar, la selección se
   vuelve a pedir (la IA pudo clasificar dudosas).
 - **Búsqueda** (`NotesSearch.razor`): selector «Words / Meaning» (`RadzenSelectBar`); el modo va en la URL
   (`mode=meaning`) y en la posición de la lista. En «Words» (4.6a, D18, las mismas que `ClientWin`): «Search in note description»,
@@ -289,7 +292,12 @@ estado, del progreso y de las preguntas son los de `Model/Core/SemanticIndexText
   abre `NoteResourceViewer` (con `Page`: un PDF en esa página) y «Open note» su nota; sin «Delete» ni imprimir y exportar.
   El aviso de las notas no puestas al día es `SemanticPendingNotice` (búsqueda y filtro): por qué están pendientes y, para un Admin,
   «Update index», que lanza la indexación completa en la cola del `Server` (`RunIndexAsync`, como «Update now»), muestra su progreso y,
-  al terminar, la página repite la búsqueda si la lista es la misma (`ListKey`). Por significado no hay paginación en el Server: `KntMeaningSearchPages`
+  al terminar, la página repite la búsqueda si la lista es la misma (`ListKey`). **La búsqueda no espera al índice** (T.2b, J6, T5): con
+  `BeingUpdated` (`SemanticSearchResultDto.IndexBeingUpdated`) el aviso dice que se pone al día en segundo plano y, cuando el hub
+  (`JobsHubClient.JobReceived`) trae el fin del `IndexRefreshJob` con notas puestas al día, ofrece «Search again» (`Indexed`), sin cambiar la lista
+  sola; las notas parecidas lo dicen igual (`NoteSimilarNotes`). Con el mantenimiento del índice activo (KNote Atlas 3a.1,
+  `MaintainedBy` = `SemanticSearchResultDto.IndexMaintainedBy`) no se pide nada: el aviso dice quién las pondrá al día, sin «Search again», y las
+  parecidas, `NoteMaintained`. Por significado no hay paginación en el Server: `KntMeaningSearchPages`
   hace la búsqueda con la primera página que pide `NotesGrid` y le da las demás en memoria, ordenadas con
   `NoteListSorter` (sin orden, de más a menos parecida). `NotesGrid.ShowSimilarity` añade las columnas «Similarity» y
   «Fragment» (no se ordenan con su cabecera). Encima, el aviso de las notas sin poner al día con «Update index» (la
@@ -541,8 +549,8 @@ Patrones ya establecidos que hay que seguir:
   `summarize` de la tarjeta de un documento en `NoteKResources` (Staff+, `KntAccess` al pulsar) abren `LongDocumentSummaryDialog`
   (`IStore.Summaries`, `api/summaries`): idioma (`RadzenAutoComplete` sobre `SummaryTexts.Languages`, texto libre; el último del
   repositorio en `localStorage`, `KNoteSummaryLanguage:{RepositoryId}`), extensión y modelo (el recomendado del repositorio, alias
-  vacío, que resuelve el `Server`, u otro de `GetProvidersAsync`); «Estimate», «Generate» y el progreso, pedido cada 1,5 s sin
-  notificar errores. El trabajo está en la cola del `Server` (uno por usuario): sigue si se cierra el diálogo y, al abrirlo otra vez,
+  vacío, que resuelve el `Server`, u otro de `GetProvidersAsync`); «Estimate» (con los trabajos de delante), «Generate» y el progreso, leído con `KntJobWatch` sin
+  notificar errores. El trabajo está en la cola del `Server` (varios por usuario, T.3a; el diálogo sigue la última de su documento y tipo, `DocumentProcessRules.ForDocument`): sigue si se cierra el diálogo y, al abrirlo otra vez,
   se ve. «Open the note» al terminar (`KntWindows.OpenEditAsync`, en el mismo clic). «Transcribe them first» cierra el diálogo con
   `TranscribeResult`: el visor pasa a «Text» y transcribe; desde la tarjeta se abre el visor con `StartInText`. Textos en
   `Model/Core/SummaryTexts`, comunes con `ClientWin`.
@@ -583,12 +591,40 @@ Patrones ya establecidos que hay que seguir:
   `Server` la acepta, como el de las notas trazadas. Los textos de la periodicidad y de los cuatro tipos de notificación
   (con la ayuda de cuáles avisa cada aplicación) están en `Shared/KntAlarmTexts`; los minutos solo se piden con "Every few
   minutes". La pestaña va después de Tasks (`ShowPanel(4)`; las notas trazadas son la 5).
+- **Trabajos en segundo plano** (T.2b del motor de trabajos, ver el `CLAUDE.md` raíz): `AppStoreService/JobsHubClient` (`IStore.JobsHub`) se
+  conecta a `/jobshub` (`JobsHubContract`) con el token del `HttpClient`; lo arranca `MainLayout` para cualquier usuario con sesión (como las
+  alarmas) y tiene lo que corre y espera en el repositorio de la sesión (`IStore.Jobs.GetNowAsync`, `api/jobs`, leído al conectar, al reconectar y
+  cuando un trabajo entra o sale de la lista; el progreso se aplica al llegar, `JobPanelRules.Apply`). En la cabecera, `Shared/KntJobsIndicator`: un
+  icono que abre el panel (la Web no tiene menú *Tools*) y, con trabajos que llevan 2 s en marcha (T15), «2 jobs running». El panel es
+  `Shared/BackgroundJobsDialog` (`Large`, sin pie: se cierra con la X de la cabecera o Esc; sus pestañas con la mitad del padding de Radzen,
+  `BackgroundJobsDialog.razor.css`): la pestaña *Now* (T16) con «Cancel» (quien lo pidió o un Admin; el `Server` lo comprueba). Los diálogos
+  que siguen un trabajo de KNote Atlas (el índice, los recursos, los resúmenes, «Update index» del aviso) lo hacen con
+  `AppStoreService/KntJobWatch` (T.3a, T23): vuelven a leer su progreso cuando el hub trae un cambio de un trabajo de la mesa `Ai`, uno a la
+  vez y como mucho una vez por segundo; sin hub, cada 10 s (T31). La lectura dice si queda algo que seguir; antes preguntaban cada 1-1,5 s.
+  **T.3b**: la pestaña *Scheduled* del panel (`IStore.Jobs.GetScheduledAsync`, `api/jobs/scheduled`; una lectura a la vez y otra al final si se
+  pidió mientras tanto, como `JobsHubClient.ReadAsync`: nunca se cancela, porque los cambios de un «Run now» llegan seguidos y cancelar
+  abortaba los `fetch`, y Visual Studio paraba la página en `http_wasm_abort`; se vuelve a leer cuando el hub trae que un trabajo de un tipo programado empezó o terminó
+y, 3a.2, cada `JobPanelRules.ScheduledRefresh` (30 s) mientras la pestaña se ve, con `notifyErrors: false` y sin cambiar lo mostrado si falla): trabajo, cuándo (`JobTexts.Schedule`), quién se ocupa, última
+  ejecución y estado; «Run now» (ProjectManager+, `KntAccess.CheckAsync`) y «Settings ...» (Admin): `Shared/JobSettingsDialog` (`Medium`), una
+  sección por trabajo periódico del `Server` con las reglas de `JobSettingsEdit` (las mismas que `ClientWin`; la ventana, vacía y desactivada con
+  «Every day at», y sin el límite de cada ejecución, T38-T39); guardar valida antes con `ToSettings`. Guardar da un solo aviso, el del panel («The settings of the scheduled jobs were saved.»): `SaveSettingsAsync` no
+  pide el genérico de `BaseService`, como «Run now». Debajo, «This browser» (T32): la revisión de las alarmas *Application info* que hace el navegador (`AlarmNotices`: el
+  intervalo que da el `Server` y la última que funcionó, evento `Checked`; «Off» si no está arrancado, un Guest), que no es un trabajo del
+  `Server`. En *This computer* › `LocalServerSettings` de KNote Local, el interruptor «Background work on this computer»
+  (`PUT api/local/server/background-work`, T36).
+  **T.3c, la pestaña *Log*** (T49): las filas `Job` del historial del repositorio de la sesión en los últimos 7 días
+  (`IStore.History.GetRepositoryChangesAsync` con `EntityName = HistoryEntities.Job`, la consulta de «Repository changes»), 100 cada vez con
+  «Show more»: cuándo, el trabajo (con un icono si falló), quién lo pidió («KNote» sin usuario) y la línea (`JobTexts.Log*`). Se lee la primera vez
+  que se abre la pestaña (`OnTabChanged`), con «Refresh» y cuando el hub trae que un trabajo del repositorio dejó de correr (el motor anota antes de
+  cambiar el estado), con la misma regla de una lectura a la vez de *Scheduled*. «Open note» / «Open note ...» abre las notas que tocó y siguen
+  existiendo (`Shared/JobNotesDialog`).
 - **Avisos de alarmas** (`AppStoreService/AlarmNotices`, `Shared/KntAlarmNoticesButton` y `KntAlarmNoticesPanel`,
   `js/kntAlarms.js`): las alarmas *Application info* del usuario que vencen, como el panel de alarmas de `ClientWin`.
   `MainLayout` lo arranca para un usuario Staff+ con sesión y lo para al cerrarla (`StartForUserAsync`, como el chat
   room); `KntWindowLayout` no (solo consulta la ventana principal). Arrancado, consulta `IStore.Alarms.CheckAsync`
   (`POST api/alarms/check`, ver `Server/CLAUDE.md`) cada `CheckSeconds` que dice el servidor: cada alarma vencida la
-  recibe una sola consulta, aunque haya varias pestañas o `ClientWin` abierto. Los avisos se quedan hasta que el usuario
+  recibe una sola consulta, aunque haya varias pestañas o `ClientWin` abierto. Lo entregado queda en el registro de los trabajos
+  («Alarm notices», T51: pestaña *Log* y «Repository changes»). Los avisos se quedan hasta que el usuario
   los quita y **se guardan en el navegador** (`localStorage`, clave `KNoteAlarmNotices:{RepositoryId}:{usuario}`: solo
   el `KMessageId` y cuándo se avisó, como `ClientWin` los guarda en la carpeta del usuario); los demás datos se piden al
   arrancar (`GetNoticesAsync`, `POST api/alarms/notices`, que omite los que ya no son avisos del usuario y los olvida).
@@ -635,7 +671,10 @@ Patrones ya establecidos que hay que seguir:
   copia (`HistoryRules.CanSeeVersion`, con el texto de ayuda «Its copy is no longer kept»; `NoteVersionDialog` enseña el motivo del `Server` y,
   si es definitivo, sin «Retry») y «Recover deleted
   notes ...», que abre `DeletedNotesDialog` con `SelectedNoteId` (la nota de la línea de borrado elegida, seleccionada si está en la lista);
-  sin «Recover» propio (solo Staff+: `RepositoryChangesPageDto.CanRecover`). También se cierra con `true` si recuperó alguna. **El estado de cada
+  sin «Recover» propio (solo Staff+: `RepositoryChangesPageDto.CanRecover`). También se cierra con `true` si recuperó alguna. **Las
+  ejecuciones de los trabajos** (T48, «What» = «Background jobs», para cualquier usuario): sin estado ni versión; en su fila, «Open note» abre la
+  nota que tocó o, con varias, «Open note ...» (`Shared/JobNotesDialog.OpenAsync`, `Small`: número y tema de las que siguen existiendo,
+  `JobLogRules.NotesToOpen`; el diálogo se queda abierto y cada nota se abre en su ventana en el mismo clic). **El estado de cada
   línea** (H31, también en `NoteHistory`): la columna «State» (`Shared/KntHistoryState`: icono, texto de `HistoryRowStates.Text` y la leyenda
   como tooltip), el tono de la fila (`KntHistoryStates.PaintCell` en `CellRender`: una sombra interior translúcida con las variables
   `--knt-history-amber`/`-orange`/`-grey` de `knt-theme.css`, para que la fila seleccionada se siga viendo) y la leyenda debajo
@@ -646,7 +685,8 @@ Patrones ya establecidos que hay que seguir:
   (`KntDialogFrame Fill`): los filtros y los botones quedan a la vista y **solo la lista tiene scroll** (`knt-changes-layout`, el grid con
   `height: 100%` en un hueco `flex: 1`), como en las páginas de notas.
 - **Retención del historial** (H25): la pestaña «History» del panel Admin (`Notes/HistoryRetentionSettings`, `KntSections.HistoryRetention`),
-  con los límites de `HistoryRetentionDto` antes de guardar y, si se acorta algo, el aviso de `HistoryRules.RetentionReductions`.
+  con los límites de `HistoryRetentionDto` antes de guardar y, si se acorta algo, el aviso de `HistoryRules.RetentionReductions`; también
+  «Days of the background jobs log» (`JobLogDays`, T50: 0 no anota los trabajos).
 - **Notificaciones**: para errores de la API ya salen solas (ver arriba); para validaciones de la propia
   página, `notificationService.Notify(new NotificationMessage { Severity = ..., ... })`.
 - **Calendario de alarmas** (`Notes/NotesAlarmsCalendar` + `AlarmDetailPane`, menú "Alarms calendar", Guest+, solo
@@ -873,6 +913,11 @@ más `wwwroot/css/app.css` (base `box-sizing`, tipografía, error de Blazor),
 - Limitación de Blazor WASM (también en VS): no se detienen los breakpoints en `Program.cs` ni en el
   `OnInitialized{Async}` de la primera página cargada, porque el proxy de depuración aún no está conectado.
 - `dotnet watch run --project Server/KNote.Server.csproj` (tarea `watch: Server`) para iterar en la UI.
+- **`DisableBuildCompression`** (`KNote.Client.csproj`): la compilación no hace las copias `.gz` de los ficheros (la
+  publicación sí, gzip y brotli). Con el SDK 11.0.100, una compilación incremental no actualizaba la copia comprimida de
+  `_framework/dotnet.js`, que desde .NET 10 lleva la configuración de arranque (los nombres con huella y la integridad de
+  los ensamblados): el `Server` servía la vieja, el navegador pedía `.wasm`/`.pdb` que ya no existían (404, fallos de SRI)
+  y la app no arrancaba hasta un Clean.
 
 No hay tests de `Client`. La API que consume se prueba en `Tests/` (ver `Server/CLAUDE.md`).
 

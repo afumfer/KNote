@@ -54,7 +54,8 @@ public class RepositoryResourcesCtrl : CtrlViewEmbeddableBase<IViewResourceProce
 
     // Something to do: photos to describe, documents to read or to summarize, scanned pages to transcribe or, with «Keep them and
     // lock them», descriptions to lock.
-    public bool CanRun => Status != null && !Store.AtlasJobRunning && Options.Any && ResourceProcessingTexts.HasWork(Status, Options);
+    // One at a time in the app; with another run of KNote Atlas going on, it waits in the queue of the app's engine (T.2b).
+    public bool CanRun => Status != null && !Store.ResourceProcessing.IsRunning && Options.Any && ResourceProcessingTexts.HasWork(Status, Options);
 
     public bool HasPersonPhotos => PersonPhotosText.Length > 0;
 
@@ -67,10 +68,11 @@ public class RepositoryResourcesCtrl : CtrlViewEmbeddableBase<IViewResourceProce
         : ResourceProcessingTexts.PersonDescriptions(Photos ? Status.PersonPhotos : 0, Documents ? Status.PersonDocuments : 0) ?? "";
 
     public string WarningText =>
-        Store.SemanticIndex.IsRunning
-            ? $"The semantic index of {Store.SemanticIndex.RepositoryName} is being created: one run of KNote Atlas at a time."
-            : Store.ResourceProcessing.IsRunning && !IsRunning
-                ? $"The resources of {Store.ResourceProcessing.RepositoryName} are being processed: one run of KNote Atlas at a time."
+        // T.2b: the index (or a summary) running doesn't stop it: it waits in the queue; another run of the resources does.
+        Store.ResourceProcessing.IsRunning && !IsRunning
+            ? $"The resources of {Store.ResourceProcessing.RepositoryName} are being processed: one run of the resources at a time."
+            : Store.SemanticIndex.IsRunning
+                ? $"The semantic index of {Store.SemanticIndex.RepositoryName} is being updated: a run started now waits in the queue until it ends."
                 : "";
 
     public string ProgressText => Progress is { } progress ? ResourceProcessingTexts.Progress(progress) : "";

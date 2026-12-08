@@ -8,6 +8,7 @@ using KNote.Server.Helpers;
 using KNote.Server.Local;
 using KNote.Tests.Helpers;
 using Microsoft.AspNetCore.Http;
+using Microsoft.Extensions.Configuration;
 using Microsoft.Extensions.DependencyInjection;
 using Microsoft.Extensions.Options;
 
@@ -240,27 +241,31 @@ public class LocalSettingsInProcessTests
     }
 
     [TestMethod]
-    public async Task Email_PasswordEncrypted_AndTheAlarmsSwitch_AppliedAtOnce()
+    public async Task Email_PasswordEncrypted_AppliedAtOnce_AndTheOldSwitchOfTheAlarmsRemoved()
     {
+        // LEGACY(email-alarms-config): the switch this computer had before the Email alarms were of each repository (T40).
+        var file = LocalData.ReadConfig();
+        file["Alarms"] = new JsonObject { ["Email"] = new JsonObject { ["Enabled"] = true } };
+        LocalData.WriteConfig(file);
+
         var saved = await ReadAsync<LocalEmailSettingsDto>(await _admin.PutAsJsonAsync("api/local/email", new LocalEmailSettingsDto
         {
-            Host = "smtp.local.tests", Port = 2525, EnableSsl = false, FromAddress = "knote@local.tests", Username = "user", Password = "smtp-secret", SendEmailAlarms = true
+            Host = "smtp.local.tests", Port = 2525, EnableSsl = false, FromAddress = "knote@local.tests", Username = "user", Password = "smtp-secret"
         }));
 
         Assert.IsTrue(saved.HasPassword);
         Assert.IsNull(saved.Password);
         Assert.IsTrue(KntSecretProtector.IsProtected(LocalData.ReadConfig()["Email"]!["Password"]!.GetValue<string>()));
+        Assert.IsNull(LocalData.ReadConfig()["Alarms"]?["Email"], "the old switch goes: the alarms are turned on in each repository");
         var email = _factory.Services.GetRequiredService<IOptions<EmailConfig>>().Value;
         Assert.AreEqual("smtp.local.tests", email.Host);
         Assert.AreEqual("smtp-secret", email.Password);
-        Assert.IsTrue(_factory.Services.GetRequiredService<IOptions<AlarmsConfig>>().Value.Email.Enabled);
 
-        var withoutServer = await _admin.PutAsJsonAsync("api/local/email", new LocalEmailSettingsDto { SendEmailAlarms = true });
-        Assert.AreEqual(HttpStatusCode.BadRequest, withoutServer.StatusCode);
+        // Without the SMTP server it is saved too: the Email alarms of the repositories wait for it.
+        Assert.IsTrue((await ReadAsync<LocalEmailSettingsDto>(await _admin.PutAsJsonAsync("api/local/email", new LocalEmailSettingsDto()))).HasPassword);
 
         await ReadAsync<LocalEmailSettingsDto>(await _admin.PutAsJsonAsync("api/local/email", new LocalEmailSettingsDto { Host = "smtp.local.tests", FromAddress = "knote@local.tests" }));
         Assert.AreEqual("smtp-secret", _factory.Services.GetRequiredService<IOptions<EmailConfig>>().Value.Password, "An empty password keeps it.");
-        Assert.IsFalse(_factory.Services.GetRequiredService<IOptions<AlarmsConfig>>().Value.Email.Enabled);
     }
 
     [TestMethod]
@@ -273,6 +278,26 @@ public class LocalSettingsInProcessTests
         Assert.AreEqual("http://127.0.0.1:6123", saved.Url);
         Assert.AreEqual(_dataPath, saved.DataPath);
         Assert.AreEqual(HttpStatusCode.BadRequest, invalid.StatusCode);
+    }
+
+    [TestMethod]
+    public async Task BackgroundWork_OnByDefault_AndAppliedAtOnce()
+    {
+        var before = await ReadAsync<LocalServerSettingsDto>(await _admin.GetAsync("api/local/server"));
+        Assert.IsTrue(before.BackgroundWork, "on in KNote Local (T36)");
+
+        try
+        {
+            var off = await ReadAsync<LocalServerSettingsDto>(await _admin.PutAsJsonAsync("api/local/server/background-work", false));
+            Assert.IsFalse(off.BackgroundWork);
+            Assert.IsFalse(_factory.Services.GetRequiredService<IConfiguration>().GetValue("Jobs:AutomaticWork", true),
+                "without restarting: ServerJobHost.AutomaticWork reads it each time");
+        }
+        finally
+        {
+            await _admin.PutAsJsonAsync("api/local/server/background-work", true);
+        }
+        Assert.IsTrue((await ReadAsync<LocalServerSettingsDto>(await _admin.GetAsync("api/local/server"))).BackgroundWork);
     }
 
     [TestMethod]

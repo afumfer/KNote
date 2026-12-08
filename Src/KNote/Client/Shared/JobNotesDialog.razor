@@ -1,0 +1,64 @@
+@using KNote.Model.Core
+@using KNote.Model.Jobs
+
+@inject DialogService dialogService
+@inject KntWindows kntWindows
+
+@* «Open note ...» of a row of a background job (T48: «Repository changes» and the tab Log of «Background jobs»): the notes it touched that
+   still exist, «#123 Its topic», the newest first. «Open note» (also a double click) opens the chosen one in its window; the dialog stays open,
+   so that several can be opened. OpenAsync opens the only one at once, without the dialog (in the same click: the browser blocks a window
+   opened later). *@
+
+<KntDialogFrame Icon="open_in_new" Title="Open note" Subtitle="@Subtitle" OnClose="Close">
+    <ChildContent>
+        <RadzenDataGrid TItem="JobNoteDto" Data="@Notes" Density="Density.Compact" AllowAlternatingRows="false" class="knt-list"
+                        Style="max-height: 50vh" SelectionMode="DataGridSelectionMode.Single" @bind-Value="@selected"
+                        RowDoubleClick="args => OpenAsync(args.Data)">
+            <Columns>
+                <RadzenDataGridColumn TItem="JobNoteDto" Title="Note">
+                    <Template Context="note">@JobLogRules.NoteText(note)</Template>
+                </RadzenDataGridColumn>
+            </Columns>
+        </RadzenDataGrid>
+    </ChildContent>
+    <Footer>
+        <RadzenStack Orientation="Orientation.Horizontal" JustifyContent="JustifyContent.End" Gap="0.5rem">
+            <RadzenButton Text="Close" ButtonStyle="ButtonStyle.Base" Variant="Variant.Text" Click="Close" />
+            <RadzenButton Text="Open note" Icon="open_in_new" ButtonStyle="ButtonStyle.Primary" Disabled="@(selected.Count == 0)"
+                          Click="() => OpenAsync(selected.FirstOrDefault())" />
+        </RadzenStack>
+    </Footer>
+</KntDialogFrame>
+
+@code {
+    [Parameter, EditorRequired] public List<JobNoteDto> Notes { get; set; } = null!;
+    [Parameter] public string? Subtitle { get; set; }
+
+    private IList<JobNoteDto> selected = new List<JobNoteDto>();
+
+    /// <summary>
+    /// The notes of a row of a job that still exist: the only one, opened at once; several, chosen in this dialog. False if it has none.
+    /// </summary>
+    public static async Task<bool> OpenAsync(KLogDto? row, IReadOnlyCollection<Guid> existingNotes, KntWindows windows, DialogService dialogs)
+    {
+        var notes = JobLogRules.NotesToOpen(row!, existingNotes);
+        if (notes.Count == 0)
+            return false;
+        if (notes.Count == 1)
+            return await windows.OpenEditAsync(notes[0].NoteId);
+        await dialogs.OpenAsync<JobNotesDialog>("Open note",
+            new Dictionary<string, object?> { { nameof(Notes), notes }, { nameof(Subtitle), HistoryRules.WhatText(row!) } },
+            KntDialogs.Framed(KntDialogs.Small()));
+        return true;
+    }
+
+    protected override void OnInitialized() => selected = Notes.Take(1).ToList();
+
+    private async Task OpenAsync(JobNoteDto? note)
+    {
+        if (note != null)
+            await kntWindows.OpenEditAsync(note.NoteId);
+    }
+
+    private void Close() => dialogService.Close();
+}

@@ -91,9 +91,8 @@ public class ServiceRef
             Service.Logger = logger;
             LoadRepositoryInfo();
         }
-        // The trash of the history, when the repository is opened (H9). It never fails: an error goes to the log.
-        using (KntTimings.Measure($"Open repository {Name} · history trash emptied"))
-            Task.Run(() => KntHistory.PurgeDeletedNotesAsync(Service)).GetAwaiter().GetResult();
+        // The trash of the history is emptied by the job engine of the host when it sees the repository (HistoryPurgeJob, RunOnOpen,
+        // T4), in the background: not here, on the thread that opens it.
     }
 
     #endregion

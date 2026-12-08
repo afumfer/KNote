@@ -215,6 +215,43 @@ internal static class KntSemanticSearcher
         return resources;
     }
 
+    /// <summary>
+    /// J6, T5, T14: the search never indexes inside the request. With notes that the quick update can bring up to date (not the ones left
+    /// for a full run nor the ones without files here), it asks the host for it in the background (IKntService.IndexRefresher), unless the
+    /// same search is only shown again; IndexBeingUpdated says it was asked for (or was running). Stage 3a, A8: with the maintenance of
+    /// the index active (on and its lease valid, of any installation), nothing is asked: IndexMaintainedBy says who brings them up to date.
+    /// </summary>
+    public static async Task RequestRefreshAsync(IKntService service, SemanticSearchResultDto found, bool bringIndexUpToDate)
+    {
+        if (found == null || found.PendingNotes - Math.Max(0, found.NotesWithoutFiles) <= 0)
+            return;
+        if (await MaintainedByAsync(service) is string maintainedBy)
+        {
+            found.IndexMaintainedBy = maintainedBy;
+            return;
+        }
+        if (!bringIndexUpToDate || service.IndexRefresher == null ||
+            !SemanticIndexTexts.NeedsRefresh(found.PendingNotes, found.NotesForFullRun, found.NotesWithoutFiles))
+            return;
+        found.IndexBeingUpdated = service.IndexRefresher.Request(service);
+    }
+
+    /// <summary>RequestRefreshAsync for a use without a result of a search («Talks about…» of a selection): it counts the pending notes first.</summary>
+    public static async Task<(bool BeingUpdated, string MaintainedBy)> RequestRefreshAsync(IKntService service, Index index, bool bringIndexUpToDate)
+    {
+        var pending = new SemanticSearchResultDto();
+        await PendingNotesAsync(service, index, pending);
+        await RequestRefreshAsync(service, pending, bringIndexUpToDate);
+        return (pending.IndexBeingUpdated, pending.IndexMaintainedBy);
+    }
+
+    /// <summary>
+    /// Who maintains the index of the repository (stage 3a, A8), in words for the notices («the Server», «this computer»...), or null
+    /// without maintenance.
+    /// </summary>
+    public static async Task<string> MaintainedByAsync(IKntService service) =>
+        await Jobs.IndexMaintenanceJob.KeeperAsync(service) is { } keeper ? JobTexts.Maintainer(keeper, service.JobHost?.InstallationId) : null;
+
     // The notes not up to date and, of them (4.6b), the ones left for a full run and the ones that can't be indexed whole here.
     private static async Task PendingNotesAsync(IKntService service, Index index, SemanticSearchResultDto found)
     {

@@ -170,7 +170,24 @@ public interface IViewDeletedNotes : IViewBase
 {
 }
 
-public interface IViewRepositoryChanges : IViewBase
+public interface IViewRepositoryChanges : IViewBase, IViewJobNotesChooser
+{
+}
+
+// «Open note ...» of a row of a background job with several notes (JobNotesOpener, T48): the note chosen, or null.
+public interface IViewJobNotesChooser
+{
+    KNote.Model.Jobs.JobNoteDto ChooseJobNote(List<KNote.Model.Jobs.JobNoteDto> notes, string title);
+}
+
+// The panel «Background jobs» (BackgroundJobsCtrl, T.2b): not modal, shown again when it is already open.
+public interface IViewBackgroundJobs : IViewBase, IViewJobNotesChooser
+{
+    void ActivateView();
+}
+
+// «Scheduled jobs settings» (JobSettingsCtrl, T.3b): modal.
+public interface IViewJobSettings : IViewBase
 {
 }
 
@@ -185,6 +202,9 @@ public interface IViewKNoteManagement : IViewBase
 
     // The run of KNote Atlas in the status bar (SemanticIndexJob or ResourceProcessingJob.StatusBarText): null hides it.
     void ShowSemanticIndexProgress(string text);
+
+    // The indicator of the background jobs in the status bar (T.2b, T15: «2 jobs running»; empty hides it). A click opens the panel.
+    void ShowJobsIndicator(string text);
 
     // A long work over this window (a search or a filter of the notes list, KNote Atlas 4.6b): what is being done, a moving bar and
     // «Cancel», which cancels the source given (WorkProgressForm). Disposing the result ends it.

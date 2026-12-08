@@ -7,11 +7,14 @@ namespace KNote.Model.Core;
 /// <summary>
 /// How what is summarized is read in calls that fit in the model's context (KNote Atlas, stage 2, D11): the pieces in order, in
 /// batches; the notes of the batches joined in batches again while they don't fit together in the final call («summaries of
-/// summaries»). Sizes in characters, about four per token.
+/// summaries»). Sizes in characters, about three per token.
 /// </summary>
 public static class SummaryBatches
 {
-    public const int CharactersPerToken = 4;
+    // Measured with qwen3.5:9b (2026-12-04): a technical manual in Spanish, with tables and figures, takes 3.2 to 3.5 characters
+    // per token; with four, its batches were longer than the context. Ollama used to cut what didn't fit without saying it; now it
+    // refuses the call («the prompt is longer than the context length…»), and the engine reads a refused batch in two halves.
+    public const int CharactersPerToken = 3;
 
     // Around the pieces of a call: the request's own text and the labels.
     public const int RequestOverheadTokens = 300;
@@ -58,6 +61,19 @@ public static class SummaryBatches
 
     /// <summary>What a piece takes in a batch: its text, its label ("[p. 12]" and a line) and the line between pieces.</summary>
     public static int PieceLength(SummaryPiece piece) => piece.Text.Length + (piece.Label == null ? 0 : piece.Label.Length + 3) + 2;
+
+    /// <summary>
+    /// Whether a provider refused a call as longer than the model's context: Ollama («the prompt is longer than the context length…»,
+    /// «the input length exceeds the context length»), OpenAI («context_length_exceeded», «maximum context length») and Anthropic
+    /// («prompt is too long»).
+    /// </summary>
+    public static bool IsContextExceeded(string errorMessage)
+    {
+        if (string.IsNullOrEmpty(errorMessage))
+            return false;
+        var message = errorMessage.ToLowerInvariant();
+        return message.Contains("context length") || message.Contains("context_length_exceeded") || message.Contains("prompt is too long");
+    }
 
     /// <summary>Whether these notes fit together in one call.</summary>
     public static bool Fit(IEnumerable<string> notes, int maxCharacters) => (notes ?? Enumerable.Empty<string>()).Sum(n => n?.Length ?? 0) <= maxCharacters;

@@ -27,6 +27,7 @@ internal class FakeKntService : IKntService
     public FakeKntAtlasContextService AtlasContextFake { get; } = new();
     public FakeKntSystemValuesService SystemValuesFake { get; } = new();
     public FakeKntHistoryService HistoryFake { get; } = new();
+    public FakeKntJobsService JobsFake { get; } = new();
 
     public ILogger Logger { get; set; }
     public Guid IdServiceRef { get; } = Guid.NewGuid();
@@ -47,6 +48,10 @@ internal class FakeKntService : IKntService
     public IKntEmbeddingGenerators? EmbeddingGenerators { get; set; }
 
     public IKntDocumentReader? DocumentReader { get; set; }
+
+    public IKntIndexRefresher? IndexRefresher { get; set; }
+
+    public KNote.Service.Jobs.IKntJobHost? JobHost { get; set; }
     public IKntUserService Users => UsersFake;
     public IKntKAttributeService KAttributes => KAttributesFake;
     public IKntSystemValuesService SystemValues => SystemValuesFake;
@@ -61,6 +66,7 @@ internal class FakeKntService : IKntService
     public IKntResourceContentService ResourceContent => ResourceContentFake;
     public IKntSummaryService Summaries => SummariesFake;
     public IKntHistoryService History => HistoryFake;
+    public IKntJobsService Jobs => JobsFake;
     public IKntMessageBroker MessageBroker => throw new NotSupportedException();
 
     public Task<bool> TestDbConnection() => throw new NotSupportedException();

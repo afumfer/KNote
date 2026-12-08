@@ -256,50 +256,33 @@ internal static class KntSemanticIndexer
     }
 
     /// <summary>
-    /// Brings one note up to date before its similar notes are calculated (D3 of delivery 0.5): only if it is pending
-    /// (no rows of the index, rows marked as Stale or the note modified after them) and no other run goes on in its
-    /// database. A failure is logged and its previous vectors serve; false then, or if nothing was done.
+    /// Whether a note is pending in the index of the repository's model (no rows, rows marked as Stale or the note modified after them),
+    /// before its similar notes are calculated (D3 of delivery 0.5; since T.2b its update is asked for in the background, T5). False
+    /// for a system note, a note that does not exist, or without a model and its generator here. A failure is logged: false.
     /// </summary>
-    public static async Task<bool> RefreshNoteAsync(IKntService service, Guid noteId, CancellationToken cancellationToken = default)
+    public static async Task<bool> IsNotePendingAsync(IKntService service, Guid noteId)
     {
-        var resModels = await service.SystemValues.GetRepositoryAiModelsAsync();
-        var indexKey = resModels.IsValid ? resModels.Entity.GetIndexKey() : null;
-        var generator = indexKey == null ? null : service.EmbeddingGenerators?.Find(resModels.Entity.EmbeddingModel);
-        if (generator == null)
-            return false;
-
-        var runLock = RunLocks.GetOrAdd(service.RepositoryRef?.ConnectionString ?? "", _ => new SemaphoreSlim(1, 1));
-        if (!await runLock.WaitAsync(0, cancellationToken))
-            return false;
         try
         {
-            var repository = service.Repository.SemanticIndex;
-            var resNote = await service.Notes.GetAsync(noteId);
-            var note = resNote.Entity;
+            var resModels = await service.SystemValues.GetRepositoryAiModelsAsync();
+            var indexKey = resModels.IsValid ? resModels.Entity.GetIndexKey() : null;
+            if (indexKey == null || service.EmbeddingGenerators?.Find(resModels.Entity.EmbeddingModel) == null)
+                return false;
+
+            var note = (await service.Notes.GetAsync(noteId)).Entity;
             if (note == null)
                 return false;
             var excluded = await KntSystemNotes.GetSystemNoteTypeIdsAsync(service.Repository);
             if (note.NoteTypeId != null && excluded.Contains(note.NoteTypeId.Value))
                 return false;
 
-            var rows = (await repository.GetNoteChunksAsync(noteId, indexKey)).Entity ?? new List<NoteChunkDto>();
-            var pending = rows.Count == 0 || rows.Any(r => r.Stale) || note.ModificationDateTime > rows.Min(r => r.IndexedDateTime);
-            if (!pending)
-                return false;
-
-            var state = await KntSemanticIndexState.ReadAsync(service);
-            var rebuildSince = state?.IndexKey == indexKey ? state.RebuildSince : null;
-            var run = new Run(service, repository, generator, indexKey, resModels.Entity.EmbeddingDimensions, rebuildSince);
-            return !(await run.IndexNoteAsync(noteId, cancellationToken, QuickRefreshMaxChunks)).LeftForFullRun;
+            var rows = (await service.Repository.SemanticIndex.GetNoteChunksAsync(noteId, indexKey)).Entity ?? new List<NoteChunkDto>();
+            return rows.Count == 0 || rows.Any(r => r.Stale) || note.ModificationDateTime > rows.Min(r => r.IndexedDateTime);
         }
-        catch (Exception ex) when (ex is not OperationCanceledException)
+        catch (Exception ex)
         {
             service.Logger?.LogWarning(ex, "Semantic index of the note {noteId} of {repository}", noteId, service.RepositoryRef?.Name);
             return false;
-        }
-        finally
-        {
-            runLock.Release();
         }
     }
 
@@ -345,6 +328,27 @@ internal static class KntSemanticIndexer
         catch (Exception ex)
         {
             service.Logger?.LogWarning(ex, "Semantic index: the notes could not be marked as changed.");
+        }
+
+        // Stage 3a, A3: the maintenance of the index, a while after the last change (also a note whose mark failed: it changed).
+        Nudge(service);
+    }
+
+    /// <summary>
+    /// A new note (stage 3a, A3): it is pending because it has no rows (nothing to mark), and the maintenance of the index is nudged as for a
+    /// change. A failure is logged: the save goes on.
+    /// </summary>
+    public static void NoteAdded(IKntService service) => Nudge(service);
+
+    private static void Nudge(IKntService service)
+    {
+        try
+        {
+            service.IndexRefresher?.Nudge(service);
+        }
+        catch (Exception ex)
+        {
+            service.Logger?.LogWarning(ex, "Semantic index: the maintenance could not be nudged.");
         }
     }
 

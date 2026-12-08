@@ -88,6 +88,7 @@ public partial class KNoteAiTools
         var estimate = await AiDocumentProcessor.EstimateAsync(_service, provider, request);
         if (!estimate.IsValid)
             return $"Error: {estimate.ErrorMessage}";
+        estimate.Entity.JobsAhead = _host.AiJobsAhead();
 
         return await ProposeAsync(new AiActionDto
         {
@@ -117,7 +118,7 @@ public partial class KNoteAiTools
                 return;
             }
 
-            var error = await _host.StartDocumentProcessAsync(service, provider, new DocumentProcessRequestDto
+            var run = await _host.StartDocumentProcessAsync(service, provider, new DocumentProcessRequestDto
             {
                 ResourceId = resourceId,
                 Kind = kind,
@@ -126,8 +127,9 @@ public partial class KNoteAiTools
                 Length = action.Length ?? EnumSummaryLength.Medium,
                 ContinueNoteId = action.ContinueNoteId
             });
-            action.Status = error == null ? EnumAiActionStatus.Done : EnumAiActionStatus.Failed;
-            action.Result = error;
+            // Done: started, or queued behind other jobs (T.3a, T24: Result says where it waits).
+            action.Status = run.IsValid ? EnumAiActionStatus.Done : EnumAiActionStatus.Failed;
+            action.Result = run.IsValid ? SummaryTexts.QueuedAs(run.Entity) : run.ErrorMessage;
         }
         catch (Exception ex)
         {

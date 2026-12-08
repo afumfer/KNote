@@ -5,6 +5,7 @@ using System.Threading;
 using System.Threading.Tasks;
 using KNote.Model;
 using KNote.Model.Dto;
+using KNote.Model.Jobs;
 using KNote.Service.Core;
 using KNote.Service.Interfaces;
 
@@ -135,6 +136,67 @@ public class KntSemanticSearchRefreshPendingAsyncCommand : KntCommandServiceBase
         });
 }
 
+/// <summary>
+/// The maintenance of the index (stage 3a, A2, A4): only with the job IndexMaintenance on in the repository and its lease held by this
+/// installation (IKntService.JobHost), so a Staff user of the desktop app cannot index the repository outside it. Also the notes with many
+/// fragments; a note that failed MaxFailuresPerProcess times in the process is left for «Update now». Its steps go inside
+/// KntAuthorizationBypass: the job, not the user, does them.
+/// </summary>
+[KntAuthorize(EnumRoles.Staff)]
+public class KntSemanticSearchMaintainIndexAsyncCommand : KntCommandServiceBase<SemanticIndexMaintainRequest, Result<SemanticIndexProgressDto>>
+{
+    public KntSemanticSearchMaintainIndexAsyncCommand(IKntService service, SemanticIndexMaintainRequest request) : base(service, request)
+    {
+
+    }
+
+    public override Result ValidateParam()
+    {
+        var result = new Result();
+        if (Param == null || Param.MaxNotes <= 0)
+            result.AddErrorMessage("The limit of the maintenance of the semantic index is required.");
+        return result;
+    }
+
+    public override async Task<Result<SemanticIndexProgressDto>> Execute()
+    {
+        if (await Jobs.IndexMaintenanceJob.CannotMaintainAsync(Service) is string reason)
+        {
+            var refused = new Result<SemanticIndexProgressDto>();
+            refused.AddErrorMessage(reason);
+            return refused;
+        }
+
+        using var bypass = KntAuthorizationBypass.Begin(Service, "the maintenance of the semantic index (IndexMaintenance)");
+        // The state of the index is only written while it is not ready (created or rebuilt and not finished: the maintenance finishes it,
+        // as «Update now»); a ready index is not written in each run (T12: a run with nothing to do writes nothing).
+        var resModels = await Service.SystemValues.GetRepositoryAiModelsAsync();
+        var state = await KntSemanticIndexState.ReadAsync(Service);
+        var ready = resModels.IsValid && state != null && state.IndexKey == resModels.Entity.GetIndexKey()
+            && state.Status == EnumSemanticIndexStatus.Ready && state.RebuildSince == null;
+        return await KntSemanticIndexer.RunAsync(Service, new KntSemanticIndexer.Options
+        {
+            SkipIfBusy = true,
+            KeepState = !ready,
+            MaxNotes = Param.MaxNotes,
+            Progress = Param.Progress,
+            CancellationToken = Param.CancellationToken
+        });
+    }
+}
+
+[KntAuthorize(EnumRoles.Guest)]
+public class KntSemanticSearchGetIndexMaintainerAsyncCommand : KntCommandServiceBase<Result<JobLeaseDto>>
+{
+    public KntSemanticSearchGetIndexMaintainerAsyncCommand(IKntService service) : base(service)
+    {
+
+    }
+
+    public override async Task<Result<JobLeaseDto>> Execute() =>
+        new Result<JobLeaseDto>(await Jobs.IndexMaintenanceJob.KeeperAsync(Service));
+}
+
 [KntAuthorize(EnumRoles.Admin)]
 public class KntSemanticSearchDeleteModelIndexAsyncCommand : KntCommandServiceBase<string, Result>
 {
@@ -168,9 +230,8 @@ public class KntSemanticSearchDeleteModelIndexAsyncCommand : KntCommandServiceBa
     }
 }
 
-// The search by meaning (D8, D4 and D6 of stage 0): it brings the index up to date (some pending notes, nothing while
-// another run goes on), calculates the vector of the text and ranks the notes of the cache of vectors by their best
-// fragment. The notes that can be found are the ones the filter of always gives (all, without a filter), read with
+// The search by meaning (D8, D4 and D6 of stage 0): it calculates the vector of the text and ranks the notes of the cache of
+// vectors by their best fragment, and asks for the update of the pending notes in the background (J6, T5: it does not wait). The notes that can be found are the ones the filter of always gives (all, without a filter), read with
 // it through the service: the same rules of who sees what as the search by words, and their data for the list. Never
 // before the index is created (its first rows come from an Admin's run: a search does not send the whole repository to
 // the model).
@@ -203,19 +264,9 @@ public class KntSemanticSearchSearchAsyncCommand : KntCommandServiceBase<Semanti
         if (index == null)
             return result;
 
-        // D8. Its failures (a note, the provider) do not stop the search: the vectors there are serve. Not when the same search
-        // is only shown again (BringIndexUpToDate false).
-        if (Param.BringIndexUpToDate)
-            using (KntTimings.Measure("Search by meaning · index brought up to date"))
-                await KntSemanticIndexer.RunAsync(Service, new KntSemanticIndexer.Options
-                {
-                    SkipIfBusy = true,
-                    MaxNotes = SemanticIndexRefreshRequest.DefaultMaxNotes,
-                    MaxDuration = SemanticIndexRefreshRequest.DefaultMaxDuration,
-                    MaxChunksPerNote = KntSemanticIndexer.QuickRefreshMaxChunks,
-                    CancellationToken = _cancellationToken
-                });
-
+        // D8, since T.2b J6: the search never indexes inside the request. It uses the vectors there are and, at the end, asks the host for
+        // the update of the pending notes in the background (KntSemanticSearcher.RequestRefresh). Not when the same search is only shown
+        // again (BringIndexUpToDate false).
         float[] query;
         try
         {
@@ -250,6 +301,7 @@ public class KntSemanticSearchSearchAsyncCommand : KntCommandServiceBase<Semanti
                 .Take(SemanticSearchRules.MaxResults)
                 .ToList();
             result.Entity = await KntSemanticSearcher.ResourceResultAsync(Service, index, resourceMatches, notes, result);
+            await KntSemanticSearcher.RequestRefreshAsync(Service, result.Entity, Param.BringIndexUpToDate);
             return result;
         }
 
@@ -261,13 +313,14 @@ public class KntSemanticSearchSearchAsyncCommand : KntCommandServiceBase<Semanti
 
         using (KntTimings.Measure("Search by meaning · result and pending notes read"))
             result.Entity = await KntSemanticSearcher.ResultAsync(Service, index, matches, notes, result);
+        await KntSemanticSearcher.RequestRefreshAsync(Service, result.Entity, Param.BringIndexUpToDate);
         return result;
     }
 }
 
 // The notes similar to a note (delivery 0.5, decisions D1-D4): its fragments compared with the other notes' ones in the
-// cache of vectors (SemanticSearchRules.RankSimilar), at most MaxSimilarNotes from MinSimilarNotes. Before, only this
-// note is brought up to date if it is pending (not 50 others: the Trace notes tab opens fast). The note itself, the
+// cache of vectors (SemanticSearchRules.RankSimilar), at most MaxSimilarNotes from MinSimilarNotes. If this note is pending,
+// its update is asked for in the background (T5) and the vectors there are serve (IndexBeingUpdated). The note itself, the
 // notes already related to it (both ways) and the system ones never come out; the notes that can come out are the
 // filter's of always, as in the search.
 [KntAuthorize(EnumRoles.Guest)]
@@ -304,15 +357,26 @@ public class KntSemanticSearchGetSimilarNotesAsyncCommand : KntCommandServiceBas
             return result;
         }
 
-        using (KntTimings.Measure("Similar notes · the note brought up to date"))
-            await KntSemanticIndexer.RefreshNoteAsync(Service, Param, _cancellationToken);
+        // T5: the note is not brought up to date here: if it is pending, its update is asked for in the background and its similar
+        // notes are calculated with the vectors there are.
+        // Stage 3a, A8: with the maintenance of the index active, nothing is asked: it says who brings the note up to date.
+        var beingUpdated = false;
+        string maintainedBy = null;
+        using (KntTimings.Measure("Similar notes · is the note up to date"))
+            if (await KntSemanticIndexer.IsNotePendingAsync(Service, Param))
+            {
+                maintainedBy = await KntSemanticSearcher.MaintainedByAsync(Service);
+                if (maintainedBy == null)
+                    beingUpdated = Service.IndexRefresher?.Request(Service) == true;
+            }
 
         KntSemanticIndexCache.Snapshot snapshot;
         using (KntTimings.Measure("Similar notes · vectors of the index read"))
             snapshot = await KntSemanticSearcher.VectorsAsync(Service, index, _cancellationToken);
         if (!snapshot.Notes.TryGetValue(Param, out var noteChunks))
         {
-            result.AddErrorMessage("This note is not in the semantic index yet.");
+            result.AddErrorMessage(maintainedBy != null ? SemanticIndexTexts.NoteNotIndexedMaintained(maintainedBy)
+                : beingUpdated ? SemanticIndexTexts.NoteNotIndexedBeingUpdated : SemanticIndexTexts.NoteNotIndexedYet);
             return result;
         }
 
@@ -331,6 +395,11 @@ public class KntSemanticSearchGetSimilarNotesAsyncCommand : KntCommandServiceBas
             .ToList();
 
         result.Entity = await KntSemanticSearcher.ResultAsync(Service, index, matches, notes, result);
+        if (result.Entity != null)
+        {
+            result.Entity.IndexBeingUpdated = beingUpdated;
+            result.Entity.IndexMaintainedBy = maintainedBy;
+        }
         return result;
     }
 }

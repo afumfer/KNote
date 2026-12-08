@@ -1,4 +1,5 @@
 using KNote.Model;
+using KNote.Model.Core;
 using KNote.Model.Dto;
 using KNote.Service.Core;
 using KNote.Tests.Helpers;
@@ -178,23 +179,32 @@ public class NoteSelectionServiceTests
         Assert.IsTrue(about.MeaningUsed);
     }
 
-    // T.0 of the background jobs: KNote Atlas shows again a «Talks about…» kept with the index as it is; a change brings it up to date.
+    // T.0 of the background jobs: KNote Atlas shows again a «Talks about…» kept with the index as it is. Since T.2b (J6, T5) a change
+    // asks for the update of the index in the background instead of doing it: the selection after it finds the pending note.
     [TestMethod]
-    public async Task TalksAbout_WithoutBringingTheIndexUpToDate_LeavesThePendingNotesOut()
+    public async Task TalksAbout_AsksForTheUpdateOfTheIndex_UnlessShownAgain_AndFindsThePendingNoteAfterIt()
     {
         using var fixture = await SemanticIndexFixture.CreateAsync();
         var volcano = await AddNoteAsync(fixture, "Mountain", "Lava eruption of the volcano.", fixture.HomeId, InPeriod);
         await fixture.RunAsync();
         var pending = await AddNoteAsync(fixture, "Another mountain", "Lava eruption of the volcano.", fixture.HomeId, InPeriod);
+        var request = new NoteSelectionRequestDto { From = From, To = To, MeaningText = "lava eruption volcano" };
 
         var asItIs = await SelectAsync(fixture, new NoteSelectionRequestDto
         {
             From = From, To = To, MeaningText = "lava eruption volcano", BringIndexUpToDate = false
         });
-        var upToDate = await SelectAsync(fixture, new NoteSelectionRequestDto { From = From, To = To, MeaningText = "lava eruption volcano" });
+        var changed = await SelectAsync(fixture, request);
+        await fixture.RefreshAsync();
+        var upToDate = await SelectAsync(fixture, request);
 
         CollectionAssert.AreEqual(new[] { volcano }, Ids(asItIs), "the pending note is not indexed");
+        Assert.IsFalse(asItIs.IndexBeingUpdated);
+        CollectionAssert.AreEqual(new[] { volcano }, Ids(changed), "not indexed inside the request");
+        Assert.IsTrue(changed.IndexBeingUpdated);
+        StringAssert.Contains(NoteRelevanceRules.CountText(changed), SemanticIndexTexts.SelectionBeingUpdated);
         CollectionAssert.AreEquivalent(new[] { volcano, pending }, Ids(upToDate));
+        Assert.IsFalse(upToDate.IndexBeingUpdated);
     }
 
     [TestMethod]

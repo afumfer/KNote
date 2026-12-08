@@ -276,14 +276,18 @@ ellas y manteniendo su API pública sin cambios para el resto del código:
 ## Alarmas (`MessagesManagementCtrl`)
 
 `MessagesManagementCtrl` comprueba las alarmas de cada repositorio con su temporizador (`General.AlarmSeconds`) y
-`Notes.GetAlarmNotesIdAsync` por tipo de notificación (PostIt, Email, AppInfo, KntScript). Comprobarlas las reprograma o
+`Notes.GetAlarmNotesIdAsync` por tipo de notificación (PostIt, Email, KntScript); las *Application info*, desde la T51, con
+`Notes.ConsumeDueAlarmsAsync`, como la Web (`DueNoteIdsAsync`): cada una la recibe un solo consumidor y el `Service` anota las entregadas en el
+registro de los trabajos («Alarm notices», con la instalación de `Store.Jobs.Host`, que `Store.AddServiceRef` pone en cada servicio como `JobHost`). Desde la T.2a del motor de trabajos (T11), el
+temporizador encola un trabajo `DesktopAlarms` (mesa ligera, de la instalación, `Store.Jobs.RunAsync`) que hace las consultas fuera del hilo
+de la UI; al terminar, de vuelta en él, se lanzan los eventos que abren las ventanas. El autoguardado espera mientras tanto, como antes. Comprobarlas las reprograma o
 desactiva, así que cada alarma la avisa un solo consumidor, también con la Web (`api/alarms/check`) o el servicio de
 correo del `Server` consumiendo a la vez (actualización condicional, ver `CLAUDE.md` raíz). Las de correo
 (`KNoteManagementCtrl.SendEmailAlarm`) se envían con la cuenta SMTP de las Opciones y el correo común
 `Service/Core/KntAlarmEmail` (el mismo que el `Server`); un usuario sin correo deja el fallo en el comentario. La opción
 **"Process Email alarms"** (pestaña Email de las Opciones, `NotificationsConfig.ProcessEmailAlarms`, activada por
 defecto, también en un `KNoteData.config` anterior a ella) decide si esta instalación envía las de correo: se desactiva
-cuando las envía el `Server` (`Alarms:Email:Enabled`, ver `Server/CLAUDE.md`) y entonces se dejan vencidas para él. Va
+cuando las envía el `Server` (encendidas en el repositorio, *Background jobs* › *Scheduled* › *Settings ...* de la Web, T40; ver `Server/CLAUDE.md`) y entonces se dejan vencidas para él. Va
 en `NotificationsConfig` y no en `EmailConfig`, que el `Server` también lee de su sección `Email`.
 
 ## Configuración persistida (`Settings` / `State`)
@@ -698,8 +702,8 @@ como «Tipo de nota · Atributo»; si no se pueden leer, ninguno; los elegidos, 
 resumen) se guardan en cada cambio (`Remember`, en memoria) en `AppUserState.Session.PeriodSummaries` por repositorio y usuario
 (`Store.AppUserName`), se escriben a disco con `SaveSettings` al estimar, generar, cambiar de repositorio o cerrar la sección (y la app al
 salir) y vuelven al cargar el repositorio (`ApplyParametersAsync`: la carpeta y el modelo, si siguen existiendo; sin ellos, el idioma de la
-versión anterior, `PeriodSummaryLanguages`, que ya solo se lee); «Estimate» (`AiDocumentProcessor.EstimateAsync`), «Generate» (`Store.DocumentProcessing.Start` con `Kind = PeriodSummary`, nunca a la
-vez que otro trabajo de KNote Atlas), su progreso (`DocumentProcessingProgressChanged`), «Cancel» y «Open the note»; cada campo pasa al
+versión anterior, `PeriodSummaryLanguages`, que ya solo se lee); «Estimate» (`AiDocumentProcessor.EstimateAsync`), «Generate» (`Store.DocumentProcessing.Start` con `Kind = PeriodSummary`, en la cola
+de la mesa `Ai` tras los que haya; la sección sigue `FindPeriod`, T.3a), su progreso (`DocumentProcessingProgressChanged` de su ejecución), «Cancel» (solo la suya) y «Open the note»; cada campo pasa al
 `Ctrl` al cambiar (un refresco de la vista no lo pisa) y el panel tiene scroll. Lo que hay debajo de los campos de la selección se coloca
 en código (`RepositoryPeriodSummaryForm.LayoutSections`, en cada refresco y al cambiar de tamaño): cada parte mide lo que su texto y las
 vacías u ocultas (las dudosas, la estimación, el progreso) no dejan hueco; qué se ve lo decide el estado del `Ctrl`, no `Visible`, que es
@@ -741,14 +745,60 @@ estado, del progreso y de las preguntas son los de `Model/Core/SemanticIndexText
   ventana pregunta antes de cambiar de repositorio o cerrarse), **Semantic index** (`RepositorySemanticIndexCtrl`,
   incluido: estado, «Create index» / «Update now», «Rebuild», «Cancel run», progreso con errores, índices de otros
   modelos con «Remove index») y **Process pending resources** (`RepositoryResourcesCtrl`, incluido, etapa 4: el lote con
-  `Store.ResourceProcessing`, que nunca corre a la vez que el índice: `Store.AtlasJobRunning`). Guardar los modelos
+  `Store.ResourceProcessing`). Desde la T.2b los tres trabajos de KNote Atlas de la app son trabajos de la mesa `Ai` del motor: uno de
+  cada tipo a la vez, y uno lanzado mientras corre otro de otro tipo **espera en la cola** (fase `Queued` hasta su turno; `DesktopJobs.AiLaneBusy`)
+  en lugar de rechazarse (antes, `Store.AtlasJobRunning`, ya quitado). Guardar los modelos
   vuelve a leer el estado del índice.
+- **El motor de trabajos de la app** (`Core/DesktopJobs`, `Store.Jobs`; ver «Trabajos en segundo plano» en el `CLAUDE.md` raíz): creado
+  con el `Store`, arrancado tras enlazar los repositorios (`Program`, en el hilo de la UI: sus eventos vuelven a él como `JobChanged` en
+  `Store.Events`) y parado al cerrar la app (`Store.StopJobs`, 10 s como mucho). `DesktopJobHost` da los repositorios enlazados (leídos en cada
+  tic), el servicio de su `ServiceRef` (nunca se cierra) y un id de instalación estable (el equipo, el usuario y la carpeta de la app). Registra
+  `HistoryPurgeJob` (al abrir cada repositorio y a las 03:00: **`ServiceRef` ya no vacía la papelera al construirse**, T4) y, como
+  `KntDelegateJob` que ejecuta una función, los tres trabajos de KNote Atlas (mesa `Ai`) y las alarmas (mesa ligera). `RunOwnAsync` es lo de
+  cada ventana: su ejecución de siempre, con su propia cancelación (que el motor también cancela) y su aviso si se canceló en cola. `run` recibe con qué pasar su progreso al motor (`AtlasJobProgress`, el panel), y `automatic` la encola como de KNote: la puesta al día del índice que el resumen o los recursos lanzan al acabar (`SemanticIndexJob.Start(..., cause)`).
+  **T.2b**: registra también `IndexRefreshJob`, que pide la búsqueda (`Store.IndexRefresher`, un `DesktopIndexRefresher` que `Store.AddServiceRef`
+  pone en cada servicio: encola la puesta al día del repositorio con el usuario de la app, J6). **El panel «Background jobs»** (*Tools* ›
+  «Background jobs ...», debajo de «KNote Atlas», y el indicador de la barra de estado, `IViewKNoteManagement.ShowJobsIndicator`, que lo abre con
+  un clic): `BackgroundJobsCtrl` (`[KntAuthorize(Guest, Application)]`, una ventana no modal que `KNoteManagementCtrl.ShowBackgroundJobs` vuelve a
+  mostrar si está abierta) y `Views/BackgroundJobsForm` (en código): la pestaña *Now* (T16), leída otra vez del motor en cada `JobChanged`, con
+  «Cancel» (quien lo pidió, `Store.AppUserName`; un Admin del repositorio del trabajo o, uno de la instalación, de la app). El indicador
+  (`KNoteManagementCtrl.RefreshJobsIndicator`) cuenta con `JobPanelRules.Running` en cada `JobChanged` y vuelve a mirar con un temporizador cuando
+  el primero que aún no cuenta llega a los 2 s (T15: el tic de las alarmas no lo hace parpadear). Las columnas de *Now* y *Scheduled* se ajustan a sus textos
+  (`ListViewColumnResizer.FitToContent`: cabecera y celdas medidas con la fuente de la lista, cada una como mucho el 30 %, la principal el resto; no
+  encogen mientras la ventana está abierta, para que no salten con cada cambio de un trabajo). Sus tres listas son `Utils/KntListView` (3a.2): WinForms
+  falla (`ListViewSubItemCollection[-1]` en el hit test de accesibilidad de `WmMouseDown`) si la lista se rellena mientras se pulsa, y esa lista solo
+  traga ese error, tras haberse tratado el clic. Tests en `BackgroundJobsCtrlTests` y `KntListViewTests`.
+  **T.3b**: la pestaña *Scheduled* del panel (`BackgroundJobsCtrl.LoadScheduledAsync`, fuera del hilo de la UI, la última respuesta gana; se lee al
+  elegir la pestaña, otra vez cuando un trabajo programado empieza o termina y, 3a.2, cada `JobPanelRules.ScheduledRefresh` mientras se ve, sin
+  mensajes si falla, porque un testigo que caduca no es un cambio de un trabajo): una línea por trabajo periódico de cada repositorio vinculado
+  (`JobScheduledRules.Rows`, con `Jobs.GetSettingsAsync`/`GetStatesAsync` de su servicio; uno que falla se dice en `ScheduledError`), las de otra
+  instalación solo para ver (T35) y, como «This computer» (T32), el autoguardado y la revisión de alarmas, con lo que anota la app
+  (`DesktopJobs.LastAutoSave`, que pone `SaveNotes` solo en el autoguardado, y `LastAlarmsCheck`, `MessagesManagementCtrl`). «Run now»
+  (ProjectManager+ en su repositorio, `Store.Security.IsAuthorized`; si no, `NotifyAccessDenied`) y «Settings ...»: `JobSettingsCtrl`
+  (`[KntAuthorize(Admin)]`, el repositorio de la línea o el activo; modal, `Views/JobSettingsForm` en código, un grupo por trabajo con las reglas de
+  `JobSettingsEdit`: la ventana, vacía y desactivada con «Every day at», y sin el límite de cada ejecución, T38-T39; guardar junta con `JobScheduledRules.Merge` y llama a `KntJobEngine.RefreshAsync`). La opción «Background work on this
+  computer» (*Options*, `GeneralConfig.BackgroundWork`, `OptionsModel.BackgroundWork`; **apagada por defecto**, T36) es
+  `DesktopJobHost.AutomaticWork`: encendida, la app hace también el trabajo automático de la mesa `Ai` (sus periódicos y empujones); la purga del
+  historial y las alarmas, mesa ligera, corren siempre. Tests en `JobSettingsCtrlTests` y `OptionsModelTests`.
+  **T.3c, la pestaña *Log*** (T49): las filas `Job` del historial de un repositorio vinculado (el combo, el activo primero, `LogRepositories`) en
+  los últimos 7 días, con la consulta de «Repository changes» (`EntityName = HistoryEntities.Job`), 100 cada vez con «Show more»
+  (`BackgroundJobsCtrl.LoadLogAsync`/`LoadMoreLogAsync`, fuera del hilo de la UI, la última respuesta gana; el error, en `LogError`): cuándo,
+  el trabajo («(failed)» si falló), quién lo pidió («KNote» sin usuario) y la línea (`JobTexts.Log*`). Se lee al elegir la pestaña la primera vez,
+  con «Refresh» y cuando un trabajo de su repositorio deja de correr (el motor anota la ejecución antes de cambiar su estado). «Open note» /
+  «Open note ...» con `Controllers/JobNotesOpener` (ver abajo). Tests en `BackgroundJobsCtrlTests`.
 - **Indexado** (`Core/SemanticIndexJob`, `Store.SemanticIndex`): un trabajo a la vez en la app, del `Store` y no del
-  editor (el editor se puede cerrar), en el thread pool con el `ServiceRef` del repositorio (el usuario y el rol de la
-  app; la autorización de comandos está activa). Publica el progreso en `Store.Events`
+  editor (el editor se puede cerrar), como un trabajo de la mesa `Ai` del motor de la app (T.2a; antes, su propio `Task.Run`) con el
+  `ServiceRef` del repositorio (el usuario y el rol de la app; la autorización de comandos está activa). `ResourceProcessingJob` y
+  `DocumentProcessingJob`, igual: sus ventanas no cambian. **`DocumentProcessingJob` tiene varias ejecuciones** (T.3a, T24): una
+  `DocumentProcessRun` por resumen, traducción o resumen de un periodo (su servicio, repositorio, petición, `JobId` del motor y progreso, con su
+  puesto mientras espera), la más nueva primero; la misma petición (`DocumentProcessRules.RunKey` con el modelo) da la que hay, 5 vivas como
+  mucho por repositorio, y se olvidan las terminadas pasadas las 20. Cada una es un trabajo propio del motor (`DesktopJobs.RunOwn`, dueño = su
+  clave); `Find`/`FindPeriod` dan la que sigue cada ventana (la viva o la última), `DocumentProcessRun.Cancel` la quita de la cola o la para, y
+  `CancelAll` las cancela al cerrar la app. `DocumentProcessingProgressChanged` lleva la ejecución (`Run`): cada ventana solo atiende la suya, y
+  un cambio en la mesa `Ai` vuelve a publicar las que esperan (su puesto). `StatusBarText`: la que corre y «(+N queued)». El del índice publica su progreso en `Store.Events`
   (`SemanticIndexProgressChanged`, en el hilo de la UI, unas pocas veces por segundo) para la pestaña y la barra de
-  estado de la ventana principal. Al cerrar la app se cancela (lo hecho se conserva). Mientras dura, la búsqueda de ese
-  repositorio no pone pendientes al día.
+  estado de la ventana principal. Al cerrar la app se cancela (lo hecho se conserva). Mientras dura, la puesta al día que pide la búsqueda de ese
+  repositorio (`IndexRefreshJob`, en la misma mesa `Ai`) espera su turno.
 - **Búsqueda** (`NotesSearchParamCtrl`): «Search by: Words / Meaning», solo si el repositorio elegido puede
   (`Store.CanSearchByMeaningAsync`: índice con filas y su modelo en esta instalación); con «Meaning» se desactivan las
   opciones de la búsqueda por palabras. `NotesSelectorCtrl` carga la lista con `SemanticSearch.SearchAsync`
@@ -765,9 +815,21 @@ estado, del progreso y de las preguntas son los de `Model/Core/SemanticIndexText
   tiene «Open resource» y «Open note». Con fotos, «Gallery» abre `Views/ResourceGalleryForm` (no modal, miniaturas grandes, sincronizada con
   la lista; posición en `AppUserState.ResourceGalleryWindow`). Imprimir y exportar se niegan con una lista de recursos.
 - **«Update index»** del aviso (4.6b): para un Admin, `NotesSelectorCtrl.RunFullIndex` lanza `Store.SemanticIndex` (como «Update now»),
-  con su progreso en la barra de estado y el botón desactivado mientras corre un trabajo de KNote Atlas; al terminar, la búsqueda se
+  con su progreso en la barra de estado y el botón desactivado mientras corre otra indexación; al terminar, la búsqueda se
   repite si la lista sigue siendo la misma (`_searchAfterIndex`, que anula cualquier carga nueva). El aviso (`SemanticIndexTexts.PendingInSearch`
   con `NotesForFullRun`/`NotesWithoutFiles`) solo sale si hay pendientes que una indexación completa puede poner al día.
+  **La búsqueda no espera al índice** (T.2b, J6, T5): busca con los vectores que hay y la puesta al día va en segundo plano
+  (`NotesSelectorCtrl.IndexBeingUpdated`, el aviso lo dice); cuando el `IndexRefreshJob` de su repositorio termina con notas puestas al día
+  (`ApplyJobChanged`, desde `JobChanged`), el aviso dice `SemanticIndexTexts.IndexUpdated` con «Search again» (`UpdateIndexAsync`), sin cambiar la
+  lista sola. Las notas parecidas de una nota pendiente se calculan con sus vectores anteriores y lo dicen (`NoteBeingUpdated`).
+  **Con el mantenimiento del índice activo** (KNote Atlas 3a.1, ver el `CLAUDE.md` raíz) no se pide nada: el aviso dice quién las pondrá al día
+  (`NotesSelectorCtrl.IndexMaintainedBy`, sin «Search again»; «Update index» sigue para un Admin), y las parecidas, `NoteMaintained`. La app registra
+  `IndexMaintenanceJob` (apagado de serie): solo corre con «Background work on this computer» y Staff en su repositorio (`DesktopJobHost.CannotRun`);
+  `DesktopIndexRefresher.Nudge` lo empuja con cada nota guardada, y `SemanticIndexJob.Start(..., cause)` (la puesta al día tras un resumen o los
+  recursos) es un empujón si esta app tiene su testigo, y nada si lo tiene otra instalación. Tests en `IndexMaintenanceDesktopTests`.
+  **3a.2**: también registra `ResourcesMaintenanceJob` (las fotos y los documentos, apagado de serie, de noche), con los proveedores de chat de
+  `Settings.Ai.Providers` (el LLM recomendado del repositorio, sin reserva) y Staff (`DesktopJobHost.CannotRun`); cuando hizo algo, la puesta al día
+  del índice de siempre en el hilo de la UI (`SemanticIndexJob.Start` con `AtlasJobProgress.AfterResources`).
 - **Búsqueda y filtro largos** (4.6b, pedido por el propietario): la pestaña *Search/Filter* (`KNoteManagementCtrl.RefreshActiveFilterWithServiceRef`)
   no usa el cursor de espera, sino `Views/WorkProgressForm` (`IViewKNoteManagement.ShowWorkInProgress`): una ventana sobre
   la principal, que se muestra si dura más de 400 ms, con barra en movimiento y «Cancel». `NotesSelectorCtrl.LoadSearchEntities`/
@@ -812,13 +874,17 @@ estado, del progreso y de las preguntas son los de `Model/Core/SemanticIndexText
   (`RepositoryChangesCtrl.CanRecover`). **El estado de cada línea** (H31, también en la pestaña «History» del editor): la columna «State»
   (`StateText`), el color de la fila (`Utils/HistoryRowColors`, con su versión oscura) y la leyenda debajo (`Views/HistoryStatesLegend`, solo
   los estados que aparecen); los estados los da el `Service`. La estructura solo sale para ProjectManager o superior: la deja fuera el
-  `Service`. Tests en `RepositoryChangesCtrlTests`.
+  `Service`. **Las ejecuciones de los trabajos** (T48, «Background jobs», para cualquier usuario), sin estado ni
+  versión: «Open note» abre la nota que tocó y, con varias, el botón dice «Open note ...» (`OpenText`) y `Controllers/JobNotesOpener` pregunta
+  cuál con `Views/JobNotesForm` (`IViewJobNotesChooser.ChooseJobNote`, que implementan las vistas de «Repository changes» y «Background jobs»):
+  las que siguen existiendo, `JobLogRules.NotesToOpen`. Sus botones se crean con el texto más largo, porque `FitTexts` mide el inicial. Tests en `RepositoryChangesCtrlTests`.
 - **Botones al pie de las ventanas hechas en código** (`Views/FooterButtons`): 75 × 29 como los del Designer, escalados con el formulario,
   y más anchos (`FitTexts` en `OnLoad`) solo si su texto no cabe. **No `AutoSize`**: se medía a la escala de Windows y el formulario lo volvía a
   escalar (al 200 %, 96 de alto en lugar de 62).
 - **Retención del historial** (H25): la pestaña «History» de *Edit repository properties* (`RepositoryEditorForm.CreateHistoryTab`, en
   código; solo en modo `Management`, que pide Admin). `RepositoryEditorCtrl` la lee con las demás pestañas de administración y la guarda con
-  «Accept», tras sus validaciones y, si se acorta algo, el aviso de `HistoryRules.RetentionReductions` (Sí/No).
+  «Accept», tras sus validaciones y, si se acorta algo, el aviso de `HistoryRules.RetentionReductions` (Sí/No). También «Days of the
+  background jobs log» (`JobLogDays`, T50: 0 no anota los trabajos).
 - **Notas parecidas**: tercera lista «Similar notes» en la pestaña «Trace notes» de `NoteEditorForm`, debajo de las
   relaciones (creada en código, envuelve el `SplitContainer` del Designer), plegada si no hay índice utilizable o la nota
   es nueva; se calcula al abrir la pestaña y al cambiar de nota o de relaciones con ella abierta.
@@ -845,8 +911,8 @@ estado, del progreso y de las preguntas son los de `Model/Core/SemanticIndexText
   (`[KntAuthorize(Staff)]`, `IViewLongDocumentSummary`, `Views/LongDocumentSummaryForm`, no modal): idioma (lista de
   `SummaryTexts.Languages` y texto libre; el último del repositorio en `AppUserState.Session.SummaryLanguages`), extensión y modelo
   (por defecto el de `Store.GetPhotoDescriberAsync`: el LLM recomendado del repositorio o el último elegido); «Estimate»
-  (`AiDocumentProcessor.EstimateAsync`), «Generate» (`Store.DocumentProcessing`, nunca con otro trabajo de KNote Atlas: el aviso
-  `SummaryTexts.OtherRunning`), el progreso por `DocumentProcessingProgressChanged` y en la barra de estado de la ventana principal,
+  (`AiDocumentProcessor.EstimateAsync`), «Generate» (`Store.DocumentProcessing.Start`; desde la T.3a, varios en la cola de la mesa `Ai`, uno tras otro, 5 como mucho:
+  `SummaryTexts.TooMany`; la estimación dice cuántos trabajos hay delante, `DesktopJobs.AiJobsAhead`), el progreso de la ejecución de su documento y tipo (`Run`, `Store.DocumentProcessing.Find`) por `DocumentProcessingProgressChanged` y en la barra de estado de la ventana principal,
   «Cancel» y «Open the note» (`NoteEditorCtrl`). Cerrar la ventana no para el trabajo; abrirla otra vez para ese documento lo muestra.
   «Transcribe them first» lanza `TranscribeRequested`, que abre `DocumentTextForm` transcribiendo. `SaveSettings` es `internal` para
   los tests (`Store.SaveConfig` escribe la configuración real). Tests en `LongDocumentSummaryCtrlTests` y `DocumentProcessingJobTests`.
@@ -857,10 +923,10 @@ estado, del progreso y de las preguntas son los de `Model/Core/SemanticIndexText
   otra; Cancelar: nada). `Progress` es el del documento y del mismo tipo; tras una traducción que para, recarga las traducciones.
   «Open the note» también tras cancelar o fallar una traducción (`SummaryTexts.HasNote`). La ventana escucha también los trabajos del
   índice y de los recursos (`OnOtherJobChanged`): al terminar, el trabajo pone al día el índice con la nota nueva y, sin eso, «Generate»
-  y «Continue» seguían desactivados hasta tocar otro control; mientras, dice `SummaryTexts.IndexRunning`.
+  y «Continue» seguían desactivados hasta tocar otro control.
   **Desde el asistente** (2.1b2b, `process_document`): `Core/KNoteAiToolsHost` (con el repositorio del asistente) da el modelo de la
   ventana (`Store.GetPhotoDescriberAsync`) y, aceptada la tarjeta, lanza `Store.DocumentProcessing` en el hilo de la UI (como un clic:
-  el trabajo publica ahí su progreso); con otro trabajo de KNote Atlas en marcha, falla con `SummaryTexts.OtherRunning`. Tests en
+  el trabajo publica ahí su progreso); detrás de otros trabajos queda en cola y la tarjeta dice cuántos hay delante (`AiJobsAhead`); con 5, `SummaryTexts.TooMany`. Tests en
   `KNoteAiToolsHostDocumentTests`.
   **Copiar a la descripción** (2.1b2): `DocumentTextForm` recibe de `NoteEditorForm` (solo en modo edición) `InsertTextInDescription`,
   y su botón «Copy to description» (activo con texto seleccionado) le pasa la selección: limpia (`DocumentTexts.ForDescription`, sin

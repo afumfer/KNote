@@ -9,6 +9,9 @@
     <!-- Windows Smart App Control blocks the freshly-generated, unsigned "ref" assembly on every
          rebuild (its hash never accumulates reputation). Skipping it avoids that block. -->
     <ProduceReferenceAssembly>false</ProduceReferenceAssembly>
+    <!-- The SDK (11.0.100) does not update the build's compressed copy of _framework/dotnet.js on an incremental build:
+         the Server served an old boot config and the app did not start until a Clean. Compressed only when publishing. -->
+    <DisableBuildCompression>true</DisableBuildCompression>
   </PropertyGroup>
   <ItemGroup>
     <PackageReference Include="Markdig" Version="1.5.0" />

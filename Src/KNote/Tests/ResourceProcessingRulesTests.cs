@@ -136,7 +136,7 @@ public class ResourceProcessingRulesTests
         };
         var reading = new ResourceProcessingProgressDto
         {
-            Phase = EnumResourceProcessingPhase.Processing, Step = EnumResourceProcessingStep.ReadingDocuments, DocumentsRead = 1, DocumentsToReadTotal = 3
+            Phase = EnumResourceProcessingPhase.Processing, Step = EnumResourceProcessingStep.ReadingDocuments, DocumentsReadDone = 1, DocumentsToReadTotal = 3
         };
 
         Assert.AreEqual("Done: 3 photos described in 9 s · 2 locked · 1 not available here.", ResourceProcessingTexts.Progress(photos));

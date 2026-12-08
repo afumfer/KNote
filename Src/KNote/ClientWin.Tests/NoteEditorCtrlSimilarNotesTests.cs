@@ -78,6 +78,25 @@ public class NoteEditorCtrlSimilarNotesTests
         Assert.AreEqual(0, asked.Count);
     }
 
+    // A note created in the editor (NewExtendedAsync) comes with NoteId empty but IsNew() not set: nothing is asked for it (before, its
+    // similar notes and its history gave «The note is required»).
+    [TestMethod]
+    public async Task ANoteCreatedInTheEditor_HasNoSimilarNotesNorHistory_UntilItIsSaved()
+    {
+        var (ctrl, service, asked) = CreateCtrl();
+        service.NotesFake.NewExtendedAsyncImpl = _ => Task.FromResult(new Result<NoteExtendedDto>(new NoteExtendedDto()));
+        service.FoldersFake.GetByNumberAsyncImpl = _ => Task.FromResult(new Result<FolderDto>(new FolderDto { FolderId = Guid.NewGuid(), Name = "Home" }));
+        Assert.IsTrue(await ctrl.NewModel(service));
+        Assert.AreEqual(Guid.Empty, ctrl.Model.NoteId);
+        Assert.IsFalse(ctrl.Model.IsNew(), "the case of the editor: only its id says it is new");
+
+        Assert.IsFalse(await ctrl.CanShowSimilarNotesAsync());
+        Assert.IsNull(await ctrl.GetSimilarNotesAsync());
+        Assert.IsNull(await ctrl.GetSimilarNotesAsync(availabilityChecked: true));
+        Assert.IsNull(await ctrl.GetHistoryAsync());
+        Assert.AreEqual(0, asked.Count);
+    }
+
     [TestMethod]
     public async Task TheRelationsNotSavedYet_LeaveTheirNotesOut()
     {

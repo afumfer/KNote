@@ -1,4 +1,4 @@
-﻿using KNote.ClientWin.Controllers;
+using KNote.ClientWin.Controllers;
 using KNote.ClientWin.Views;
 using KNote.Model;
 using KNote.Model.Dto;
@@ -62,6 +62,8 @@ public class FactoryViewsWinForms : IFactoryViews
         Registry.Register<NoteCompareCtrl, IViewNoteCompare>(c => new NoteCompareForm(c));
         Registry.Register<DeletedNotesCtrl, IViewDeletedNotes>(c => new DeletedNotesForm(c));
         Registry.Register<RepositoryChangesCtrl, IViewRepositoryChanges>(c => new RepositoryChangesForm(c));
+        Registry.Register<BackgroundJobsCtrl, IViewBackgroundJobs>(c => new BackgroundJobsForm(c));
+        Registry.Register<JobSettingsCtrl, IViewJobSettings>(c => new JobSettingsForm(c));
         Registry.Register<AiProvidersManageCtrl, IViewManageList<AiProviderRef>>(c => new AiProvidersManageForm(c));
         Registry.Register<KntChatCtrl, IViewChatRoom>(c => new KntChatForm(c));
         Registry.Register<KntServerCOMCtrl, IViewServerCOM>(c => new KntServerCOMForm(c));

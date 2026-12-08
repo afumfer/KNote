@@ -66,6 +66,20 @@ public interface IKntService : IDisposable
     /// </summary>
     IKntDocumentReader DocumentReader { get; set; }
 
+    /// <summary>
+    /// Who brings the semantic index up to date in the background (KNote's background jobs, J6, T14), given by the host as
+    /// EmbeddingGenerators (ClientWin in Store.AddServiceRef, the Server in KntAddServices). The search, the similar notes and «Talks
+    /// about…» ask it for the update of the pending notes instead of doing it inside the request. Null: nobody (they only say which).
+    /// </summary>
+    IKntIndexRefresher IndexRefresher { get; set; }
+
+    /// <summary>
+    /// The installation this service runs in (its jobs host: its id, its computer and whether it is a Server or a desktop app), given by
+    /// the host as EmbeddingGenerators. The rows of the history that are not of a job of the engine say where they were made with it: the
+    /// Application info notices a user receives (T51). Null: they are not noted.
+    /// </summary>
+    KNote.Service.Jobs.IKntJobHost JobHost { get; set; }
+
     IKntUserService Users { get; }
     IKntKAttributeService KAttributes { get; }
     IKntSystemValuesService SystemValues { get; }
@@ -80,6 +94,7 @@ public interface IKntService : IDisposable
     IKntResourceContentService ResourceContent { get; }
     IKntSummaryService Summaries { get; }
     IKntHistoryService History { get; }
+    IKntJobsService Jobs { get; }
     IKntMessageBroker MessageBroker { get; }
 
     string GetSystemVariable(string scope, string variable);

@@ -69,24 +69,51 @@ public class SemanticSearchServiceTests
     }
 
     [TestMethod]
-    public async Task Search_BringsThePendingNotesUpToDate_First()
+    public async Task Search_DoesNotIndexInsideTheRequest_ItAsksForTheUpdate_AndTheNextSearchFindsIt()
     {
         using var fixture = await SemanticIndexFixture.CreateAsync();
         var note = await fixture.AddNoteAsync("Mountain", "Nothing yet.");
         await fixture.RunAsync();
         Assert.AreEqual(0, (await SearchAsync(fixture, "lava eruption volcano")).Notes.Count);
+        var requestsBefore = fixture.Refresher.Requests;
 
         note.Description = "Lava eruption of the volcano.";
         Assert.IsTrue((await fixture.Service.Notes.SaveAsync(note)).IsValid);
         var found = await SearchAsync(fixture, "lava eruption volcano");
 
-        CollectionAssert.AreEqual(new[] { note.NoteId }, Ids(found));
-        StringAssert.Contains(found.Notes[0].Fragment, "volcano");
-        Assert.AreEqual(0, found.PendingNotes);
+        // J6: the vectors there are, the note pending and its update asked for in the background.
+        Assert.AreEqual(0, found.Notes.Count);
+        Assert.AreEqual(1, found.PendingNotes);
+        Assert.IsTrue(found.IndexBeingUpdated);
+        Assert.AreEqual(requestsBefore + 1, fixture.Refresher.Requests);
+
+        await fixture.RefreshAsync();
+        var again = await SearchAsync(fixture, "lava eruption volcano");
+
+        CollectionAssert.AreEqual(new[] { note.NoteId }, Ids(again));
+        StringAssert.Contains(again.Notes[0].Fragment, "volcano");
+        Assert.AreEqual(0, again.PendingNotes);
+        Assert.IsFalse(again.IndexBeingUpdated, "nothing pending: nothing asked for");
+        Assert.AreEqual(requestsBefore + 1, fixture.Refresher.Requests);
     }
 
     [TestMethod]
-    public async Task Search_SaysHowManyNotesAreStillPending()
+    public async Task Search_WithoutARefresher_OnlySaysWhichNotesArePending()
+    {
+        using var fixture = await SemanticIndexFixture.CreateAsync();
+        await fixture.AddNoteAsync("Spectrum", Query);
+        await fixture.RunAsync();
+        fixture.Service.IndexRefresher = null;
+        await fixture.AddNoteAsync("Spectrum again", Query);
+
+        var found = await SearchAsync(fixture, Query);
+
+        Assert.AreEqual(1, found.PendingNotes);
+        Assert.IsFalse(found.IndexBeingUpdated);
+    }
+
+    [TestMethod]
+    public async Task Search_SaysHowManyNotesAreStillPending_AfterTheUpdate()
     {
         using var fixture = await SemanticIndexFixture.CreateAsync();
         await fixture.AddNoteAsync("Spectrum", Query);
@@ -95,6 +122,8 @@ public class SemanticSearchServiceTests
         for (var i = 0; i < SemanticIndexRefreshRequest.DefaultMaxNotes + 3; i++)
             await fixture.AddNoteAsync($"Filler {i}", "Some text.");
 
+        Assert.AreEqual(pendingBefore + SemanticIndexRefreshRequest.DefaultMaxNotes + 3, (await SearchAsync(fixture, Query)).PendingNotes);
+        await fixture.RefreshAsync();
         var found = await SearchAsync(fixture, Query);
 
         Assert.AreEqual(pendingBefore + 3, found.PendingNotes);

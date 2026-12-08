@@ -91,6 +91,8 @@ public class DocumentProcessEstimateDto
     public int DoubtfulToClassify { get; set; }
     // The parts of «What happened» (2.6, D13).
     public int Sections { get; set; }
+    // The jobs of the AI lane ahead of it (running or queued) when it is asked for (T.3a, T24): filled by each host, not by the Service.
+    public int JobsAhead { get; set; }
 }
 
 public enum EnumDocumentProcessPhase
@@ -110,9 +112,11 @@ public enum EnumDocumentProcessPhase
     Classifying
 }
 
-/// <summary>How a summary or a translation of a document goes (the job of each app, D18).</summary>
+/// <summary>How a summary or a translation of a document goes (the job of each app, D18; several queued since T.3a, T24).</summary>
 public class DocumentProcessProgressDto
 {
+    // The run in the job engine of its app (T24): each window follows its own, and the changes of the jobs hub say which one changed.
+    public Guid JobId { get; set; }
     public EnumDocumentProcessKind Kind { get; set; }
     public Guid RepositoryId { get; set; }
     public string RepositoryName { get; set; }

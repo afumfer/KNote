@@ -7,6 +7,7 @@ using System.Threading.Tasks;
 using KNote.Model;
 using KNote.Model.Core;
 using KNote.Model.Dto;
+using KNote.Model.Jobs;
 using Microsoft.Extensions.Logging;
 
 namespace KNote.Service.Core;
@@ -234,6 +235,7 @@ public static class KntHistory
     public const string AiModelsTitle = "AI models";
     public const string NoisePolicyTitle = "Noise policy";
     public const string HistoryRetentionTitle = "History retention";
+    public const string JobsSettingsTitle = "Background jobs";
 
     /// <summary>
     /// The row of a change of an entity of the structure (HistoryEntities), or null if nothing changed: a new one, or into the
@@ -338,6 +340,102 @@ public static class KntHistory
 
     #endregion
 
+    #region The background jobs (T.3c)
+
+    /// <summary>
+    /// Notes a run of a background job (J9, T42-T45): the engine calls it when a run of a job of a repository ends, with the service it
+    /// ran with. A run with nothing to do, or with the log of the jobs turned off (JobLogDays 0), is not noted. The run goes into the row
+    /// of the day of its job (JobLogRules.CanGroup) or opens one. The notes it touched are noted with their number and topic, without the
+    /// notes of the system. Never fails the job: an error goes to the log (H10).
+    /// </summary>
+    internal static async Task NoteJobRunAsync(IKntService service, JobLogRules.JobRun run, IReadOnlyCollection<Guid> noteIds)
+    {
+        try
+        {
+            if (service == null || run == null || !JobLogRules.IsNoted(run.Result, run.Items))
+                return;
+            if ((await RetentionAsync(service)).JobLogDays == 0)
+                return;
+
+            run = run with
+            {
+                UserName = HistoryRules.Truncate(string.IsNullOrWhiteSpace(run.UserName) ? null : run.UserName.Trim(), KLogDto.MaxUserNameLength),
+                Notes = await JobNotesAsync(service, noteIds)
+            };
+            var now = HistoryRules.Timestamp(DateTime.Now);
+            var entityId = JobLogRules.JobId(run.Kind);
+            var title = HistoryRules.Title(JobTexts.KindName(run.Kind));
+            var standalone = JobRow(Guid.NewGuid(), entityId, title, run, now, now, JobLogRules.Add(null, run));
+
+            // The row of the day of its installation and its user (on a Server they interleave), not the newest of the job.
+            var rowsOfTheDay = (await service.Repository.History.GetRowsSinceAsync(HistoryEntities.Job, entityId, now.Date)).Entity;
+            var last = JobLogRules.RowToGroupWith(rowsOfTheDay, run, now);
+            if (last == null)
+            {
+                await service.Repository.History.WriteAsync(new KLogWriteDto { Row = standalone });
+                return;
+            }
+            var merged = JobRow(last.KLogId, entityId, title, run, last.RegistryDateTime, now,
+                JobLogRules.Add(JobRunDetailsDto.FromJson(last.ChangeDetails), run));
+            await service.Repository.History.WriteAsync(new KLogWriteDto
+            {
+                Row = merged,
+                MergeIntoKLogId = last.KLogId,
+                ExpectedLastDateTime = last.LastDateTime,
+                Standalone = standalone
+            });
+        }
+        catch (Exception ex)
+        {
+            service?.Logger?.LogError(ex, "The run of the job {kind} could not be noted in the history.", run?.Kind);
+        }
+    }
+
+    /// <summary>
+    /// Deletes the rows of the background jobs past their retention (JobLogDays: older than that many days; 0, all of them), and says
+    /// how many (the daily purge of the history, T50).
+    /// </summary>
+    internal static async Task<int> PurgeJobRowsAsync(IKntService service, HistoryRetentionDto retention, DateTime now)
+    {
+        var days = (retention ?? new HistoryRetentionDto()).Normalized().JobLogDays;
+        var before = days == 0 ? DateTime.MaxValue : now.Date.AddDays(-days);
+        return (await service.Repository.History.DeleteRowsBeforeAsync(HistoryEntities.Job, before)).Entity;
+    }
+
+    // The notes a job touched that exist and are not of the system, in the order it gave them, JobRunDetailsDto.MaxNotes at most.
+    private static async Task<List<JobNoteDto>> JobNotesAsync(IKntService service, IReadOnlyCollection<Guid> noteIds)
+    {
+        var ids = (noteIds ?? Array.Empty<Guid>()).Where(id => id != Guid.Empty).Distinct().ToList();
+        if (ids.Count == 0)
+            return new List<JobNoteDto>();
+        var system = (await KntSystemNotes.GetSystemNoteTypeIdsAsync(service.Repository)).ToHashSet();
+        var titles = ((await service.Repository.Notes.GetNoteTitlesAsync(ids)).Entity ?? new())
+            .Where(t => t.NoteTypeId is not Guid type || !system.Contains(type))
+            .ToDictionary(t => t.NoteId);
+        return ids.Where(titles.ContainsKey).Take(JobRunDetailsDto.MaxNotes)
+            .Select(id => new JobNoteDto { NoteId = id, NoteNumber = titles[id].NoteNumber, Topic = titles[id].Topic })
+            .ToList();
+    }
+
+    private static KLogDto JobRow(Guid klogId, Guid entityId, string title, JobLogRules.JobRun run, DateTime registered, DateTime last,
+        JobRunDetailsDto details) => new()
+    {
+        KLogId = klogId,
+        EntityName = HistoryEntities.Job,
+        EntityId = entityId,
+        RegistryDateTime = registered,
+        LastDateTime = last,
+        ActionType = (run.Result == EnumJobRunResult.Failed ? EnumHistoryAction.Failed : EnumHistoryAction.Ran).ToString(),
+        UserName = run.UserName,
+        Origin = EnumHistoryOrigin.KNote.ToString(),
+        Fields = EnumHistoryFields.None,
+        ChangeDetails = details.ToJson(),
+        RegistryMessage = JobLogRules.Line(details),
+        EntityTitle = title
+    };
+
+    #endregion
+
     #region Helpers
 
     // The names of the users of a task or an alarm, read from the repository (the history needs no role of its own).
@@ -417,10 +515,10 @@ public static class KntHistory
 
     /// <summary>
     /// Empties every version of the notes deleted more than DeletedNotesDays ago (H8, H9); their rows stay. At every delete and
-    /// when a host opens the repository (ServiceRef, the Server's KntRepositories). Never fails: an error goes to the log.
-    /// Returns how many notes lost their versions.
+    /// in the daily purge of the history (HistoryPurgeJob, also when a host opens the repository). Never fails: an error goes to the log.
+    /// Returns how many notes lost their versions (and adds them to touched, if given).
     /// </summary>
-    public static async Task<int> PurgeDeletedNotesAsync(IKntService service)
+    public static async Task<int> PurgeDeletedNotesAsync(IKntService service, List<Guid> touched = null)
     {
         try
         {
@@ -429,6 +527,7 @@ public static class KntHistory
             var noteIds = (await service.Repository.History.GetDeletedWithContentAsync(HistoryEntities.Note, limit)).Entity ?? new();
             foreach (var noteId in noteIds)
                 await service.Repository.History.ClearEntityContentAsync(HistoryEntities.Note, noteId);
+            touched?.AddRange(noteIds);
             if (noteIds.Count > 0)
                 service.Logger?.LogInformation("History: the versions of {count} notes deleted before {limit} were emptied.", noteIds.Count, limit);
             return noteIds.Count;
@@ -440,11 +539,48 @@ public static class KntHistory
         }
     }
 
+    /// <summary>
+    /// The retention of the versions of every note with copies older than the months that keep them all (C1, the daily purge of the
+    /// history): until now it was only applied when a note changed again. Between notes it stops if canceled (what is done is kept).
+    /// Returns how many notes lost copies and how many copies were emptied (and adds those notes to touched, if given).
+    /// </summary>
+    public static async Task<(int Notes, int Copies)> ApplyRetentionToAllAsync(IKntService service, CancellationToken cancellationToken,
+        List<Guid> touched = null)
+    {
+        var retention = (await RetentionAsync(service)).Normalized();
+        var now = DateTime.Now;
+        var noteIds = (await service.Repository.History.GetEntitiesWithContentBeforeAsync(HistoryEntities.Note,
+            now.AddMonths(-retention.KeepAllMonths))).Entity ?? new();
+        var (notes, copies) = (0, 0);
+        foreach (var noteId in noteIds)
+        {
+            cancellationToken.ThrowIfCancellationRequested();
+            var rows = (await service.Repository.History.GetEntityHistoryAsync(HistoryEntities.Note, noteId)).Entity;
+            var empty = HistoryRules.CopiesToEmpty(rows, retention, now);
+            if (empty.Count == 0)
+                continue;
+            await service.Repository.History.ClearPreviousContentAsync(empty);
+            touched?.Add(noteId);
+            notes++;
+            copies += empty.Count;
+        }
+        if (copies > 0)
+            service.Logger?.LogInformation("History: the retention emptied {copies} versions of {notes} notes.", copies, notes);
+        return (notes, copies);
+    }
+
     /// <summary>The retention of the repository (SYSTEM/HISTORY_RETENTION), or the default one.</summary>
     internal static async Task<HistoryRetentionDto> RetentionAsync(IKntService service)
     {
         var value = await service.Repository.SystemValues.GetAsync(KntConst.SystemScope, KntConst.HistoryRetentionKey);
         return HistoryRetentionDto.FromJson(value?.Entity?.Value);
+    }
+
+    /// <summary>The day the history started (SYSTEM/HISTORY_START), or null if it is not known.</summary>
+    internal static async Task<DateTime?> StartAsync(IKntService service)
+    {
+        var start = (await service.Repository.SystemValues.GetAsync(KntConst.SystemScope, KntConst.HistoryStartKey)).Entity?.Value;
+        return DateTime.TryParse(start, CultureInfo.InvariantCulture, DateTimeStyles.None, out var since) ? since : null;
     }
 
     private static async Task<KLogWriteDto> PrepareChangeAsync(IKntService service, Guid noteId, NoteDto stored, NoteVersionDto after,

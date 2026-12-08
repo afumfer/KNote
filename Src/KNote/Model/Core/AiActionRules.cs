@@ -162,7 +162,9 @@ public static class AiActionRules
     /// <summary>A line of the record of the conversation.</summary>
     public static string Line(AiActionDto action) => action.Status switch
     {
-        EnumAiActionStatus.Done when action.Kind == ProcessDocument => $"▶ Started: {action.Text}",
+        // Result: where it waits, if it was queued behind other jobs (T.3a, T24).
+        EnumAiActionStatus.Done when action.Kind == ProcessDocument => string.IsNullOrEmpty(action.Result)
+            ? $"▶ Started: {action.Text}" : $"▶ Started ({action.Result}): {action.Text}",
         EnumAiActionStatus.Done => $"✔ {action.Text}",
         EnumAiActionStatus.Failed => $"✖ {action.Text}: {action.Result}",
         EnumAiActionStatus.Rejected => $"✖ Rejected: {action.Text}",
@@ -173,7 +175,9 @@ public static class AiActionRules
     /// <summary>What the tool call of an action answers in the history of the conversation: how it ended.</summary>
     public static string Outcome(AiActionDto action) => action.Status switch
     {
-        EnumAiActionStatus.Done when action.Kind == ProcessDocument => $"{Core.AiDocumentProcessRules.Started} {action.Text}",
+        EnumAiActionStatus.Done when action.Kind == ProcessDocument => string.IsNullOrEmpty(action.Result)
+            ? $"{Core.AiDocumentProcessRules.Started} {action.Text}"
+            : $"{Core.AiDocumentProcessRules.Started} {action.Text} It is {action.Result}: it starts when the jobs ahead of it end.",
         EnumAiActionStatus.Done => $"Done: {action.Text}",
         EnumAiActionStatus.Failed => $"Failed: {action.Text} ({action.Result})",
         EnumAiActionStatus.Rejected => $"Rejected by the user, not done: {action.Text}",

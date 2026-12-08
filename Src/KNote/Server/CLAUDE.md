@@ -54,8 +54,37 @@ Client (I*WebApiService) ──HTTP/JWT──► XxxController ──► IKntSer
 - `KntAddPasswordReset` (secciones `PasswordReset` y `Email`, `IEmailSender`, `Helpers/KntPasswordResetMail`) y
   `KntAddRateLimits` (`Helpers/KntRateLimits`, sección `RateLimits`; `UseRateLimiter` tras `UseRouting`), ver
   "Cuentas de usuario".
-- `KntAddAlarms` (`Helpers/KntAlarms`, sección `Alarms`): `AlarmsConfig` enlazado al usarse y `EmailAlarmsService`
-  (singleton y hosted service), ver "Alarmas".
+- `KntAddAlarms` (`Helpers/KntAlarms`, sección `Alarms`): `AlarmsConfig` enlazado al usarse y `EmailAlarmsJob` (singleton,
+  un trabajo del motor), ver "Alarmas".
+- `KntAddJobs` (`Helpers/KntJobs`): **el motor de trabajos del `Server`** (`KntJobsService`, singleton y hosted service, dueño de un
+  `KntJobEngine` con `ServerJobHost`; ver «Trabajos en segundo plano» en el `CLAUDE.md` raíz). Registra los trabajos de KNote
+  (`HistoryPurgeJob`, a las 03:00 y al abrir cada repositorio, también tras `ReloadAsync`; `EmailAlarmsJob`; `IndexRefreshJob`, la puesta al
+  día del índice que pide una búsqueda) y KNote Atlas los suyos
+  (`KntAtlasJobs`); se arranca y se para con el `Server` (parar cancela la cola, espera lo que corre y suelta los testigos). El host da los
+  repositorios de `KntRepositories` (leídos en cada tic), un servicio por uso (sin usuario o el de quien lo pidió, origen `KNote`, con los
+  modelos de embeddings y el lector de documentos del `Server`; el motor lo libera y el host lo cierra) y un id de instalación estable
+  (`KntInstallationId`: el equipo y la carpeta de la app). Va antes de `KntAddAtlasJobs`. **T.2b**: `ServerIndexRefresher` (el
+  `IKntIndexRefresher` que `KntAddServices` pone en el servicio de cada petición: la búsqueda encola `IndexRefreshJob` con el usuario de la
+  petición, J6); cada cambio de un trabajo va a la Web por `Hubs/JobsHub` (`/jobshub`, `[Authorize]`, un grupo por repositorio,
+  `JobsHubContract`; el token en `access_token`, como el chat); `JobsController` (`api/jobs`, cualquier usuario con sesión): `GET` (lo que corre
+  y espera en el repositorio de la sesión, `JobPanelRules.Now`) y `POST cancel/{jobId}` (quien lo pidió o un Admin, `JobPanelRules.CanCancel`; un
+  trabajo de otro repositorio o que ya no está, 400). Tests en `Tests/InProcessIntegrationTests/JobsInProcessTests`.
+  **T.3b** (la pestaña *Scheduled*, ver el `CLAUDE.md` raíz): `GET api/jobs/scheduled` (cualquier usuario: `JobScheduledRules.Rows` del
+  repositorio de la sesión), `POST run/{kind}` («Run now», ProjectManager+; solo un tipo de `KntJobEngine.PeriodicKinds`, si no `JobTexts.NotRunHere`)
+  y `GET`/`PUT settings` (Admin: los periódicos del `Server` con sus ajustes o los de serie; al guardar rechaza un tipo desconocido, junta con
+  `JobScheduledRules.Merge`, que no guarda uno que queda como sus valores de serie ni toca los de otras instalaciones, y `KntJobEngine.RefreshAsync`).
+  `EmailAlarms` se enciende y se programa solo aquí, en el repositorio (T40). `Jobs:AutomaticWork`
+  (por defecto `true`, T36): `ServerJobHost.AutomaticWork` lo lee cada vez; apagado, el `Server` no hace el trabajo automático de la
+  mesa `Ai` (periódicos y empujones), pero sí lo que pide una persona; la mesa ligera no cambia.
+  **T.3c** (el registro, ver el `CLAUDE.md` raíz): sin rutas nuevas. Las ejecuciones de los trabajos del `Server` se anotan en el historial del
+  repositorio (el motor, con el servicio de cada ejecución) y la Web las lee con `POST api/history/changes` (`EntityName = Job`): la pestaña *Log*
+  y «Repository changes», para cualquier usuario. Los trabajos de KNote Atlas dan su resultado con `KntAtlasOutcomes` (las notas que tocaron).
+  **KNote Atlas 3a.1** (ver el `CLAUDE.md` raíz): registra `IndexMaintenanceJob` (apagado de serie; se enciende en *Background jobs* › *Scheduled* ›
+  *Settings ...*); `ServerIndexRefresher.Nudge` lo empuja a 5 min con cada nota guardada desde la Web; con el mantenimiento activo, la puesta al día
+  que `KntAtlasJobs` lanzaba tras un resumen o los recursos (`IndexAfter`) es un empujón inmediato si este `Server` tiene su testigo, y nada si lo
+  tiene otra instalación. Sin rutas nuevas: la búsqueda (`api/semantic/search`, `notes/{id}/similar`, la selección) lleva `IndexMaintainedBy`.
+  **3a.2**: `KntAtlasJobs` registra `ResourcesMaintenanceJob` (las fotos y los documentos, apagado de serie, de noche) con los proveedores de chat
+  de `AiProvidersCatalog` (el LLM recomendado del repositorio, sin reserva) y `IAiChatClientProvider`; cuando hizo algo, `IndexAfter`. Sin rutas nuevas.
 - **Raíz de contenido** = carpeta de la aplicación (`AppContext.BaseDirectory`, `KntLocal.ContentRootPath`) salvo en
   `Development` (la del proyecto): arrancado por el sistema, un servicio o el lanzador, el directorio de trabajo puede
   ser otro y la app saldría en blanco. En IIS no cambia nada (ANCM ya usa esa carpeta).
@@ -64,7 +93,12 @@ Client (I*WebApiService) ──HTTP/JWT──► XxxController ──► IKntSer
 - Los estáticos de `Client` (`UseStaticFiles` y `MapFallbackToFile("index.html")`) se sirven con
   `Cache-Control: no-cache`: sus URLs no cambian entre versiones (`index.html`, `css/*.css`,
   `KNote.Client.styles.css`) y sin esa cabecera el navegador sigue usando los antiguos tras un despliegue (HTML
-  nuevo con CSS viejo). Con `no-cache` revalida por ETag y recibe `304` si no han cambiado.
+  nuevo con CSS viejo). Con `no-cache` revalida por ETag y recibe `304` si no han cambiado. **También `_framework`**: desde .NET 10,
+  `_framework/dotnet.js` (siempre esa URL) lleva la configuración de arranque con los nombres con huella y los hashes de los
+  ensamblados, y uno guardado de una compilación o versión anterior pide ensamblados que ya no están (la app no arranca; en Visual
+  Studio, el depurador se para en `dotnet.js`). Los ensamblados ya los pide así el cargador. Las opciones están en
+  `KntExtensions.KntClientStaticFileOptions`; test en `ClientStaticFilesInProcessTests` (sobre las opciones: el host de los tests no sirve
+  los ficheros de `Client`).
 - `IFileStore` → `LocalFileStore` (ficheros en disco; solo lo usa ya la acción obsoleta `NotesController.SaveFile`).
   `KntAddResourcesStaticFiles`, solo si `MountResourceContainerOnStartup`, monta como estáticos la carpeta de recursos
   de cada repositorio cuya `ResourcesContainerRootUrl` es una ruta de este host (`/...`).
@@ -320,20 +354,27 @@ condicional y la recibe un solo consumidor, aunque consulten a la vez `ClientWin
   y cada cuántos segundos volver a consultar (`Alarms:AppInfoCheckSeconds`, 60; entre 15 y 3600). `POST notices`
   recibe los `KMessageId` que guarda el panel (en el navegador) y devuelve los datos actuales de los que siguen siendo
   avisos del usuario (`Notes.GetAlarmNoticesAsync`): se omiten los borrados o cambiados a otro usuario o tipo. El
-  servidor no guarda qué se ha avisado: lo guarda el navegador, como `ClientWin` en la carpeta del usuario.
-- **Alarmas de correo** (`EmailAlarmsService`, `BackgroundService` con `PeriodicTimer`): **apagado por defecto**
-  (`Alarms:Email:Enabled`; cada `Alarms:Email:IntervalSeconds`, 60). Encendido, en cada vuelta y en cada repositorio de
-  `KntRepositories`, consume las alarmas *Email* de todos los usuarios (un servicio sin usuario: el `Server` no exige
+  servidor no guarda qué se ha avisado: lo guarda el navegador, como `ClientWin` en la carpeta del usuario. Lo que
+  entrega `check` queda en el registro de los trabajos como «Alarm notices» (T51): `KntAddServices` pone en cada servicio el
+  `IKntJobHost` del motor (`IKntService.JobHost`), y el comando anota los avisos que consumió esa petición.
+- **Alarmas de correo** (`EmailAlarmsJob`, un trabajo periódico de la mesa ligera del motor del `Server`; hasta la T.2a,
+  `EmailAlarmsService`): **se encienden y se programan en cada repositorio** (T40, *Background jobs* › *Scheduled* › *Settings ...*, Admin):
+  apagadas de serie, cada minuto encendidas. `Alarms:Email:Enabled` e `IntervalSeconds` ya no se leen (si están, un aviso en el log al
+  arrancar, `LEGACY(email-alarms-config)`; KNote Local quita su interruptor antiguo de `knote-local.json` al guardar el correo). **Con testigo**: un
+  solo `Server` envía las de un repositorio (dos sobre la misma base de datos las enviarían desde dos cuentas). Sin la sección `Email`
+  (`Host`, `FromAddress`) espera con su motivo (`IKntJobCondition`: «The email account of this Server is not configured», en KNote Local «of
+  this computer ... (This computer › Email)») y deja el testigo a otro `Server`; «Run now» de unas apagadas no envía nada. Encendido,
+  en cada vuelta, en su repositorio, consume las alarmas *Email* de todos los usuarios (un servicio sin usuario: el `Server` no exige
   autorización) y envía cada una al correo de su usuario con la cuenta SMTP de la sección `Email` y el mismo correo que
   `ClientWin` (`Service/Core/KntAlarmEmail`: el tema de la nota, el comentario y la descripción). Sin `Email:Host` o
   `Email:FromAddress` no consume nada. Si el SMTP falla, la alarma se guarda como estaba al vencer, para reintentarla
   en la siguiente vuelta; un usuario sin correo es un fallo definitivo que se escribe en el comentario de la alarma
   (`KntAlarmEmail.FailedComment`, como `ClientWin`). Un repositorio o un correo que falla se registra en el log y los
   demás siguen. Si lo enciendes, desactiva "Process Email alarms" en las Opciones de `ClientWin` (si no, los dos
-  envían, aunque cada alarma una sola vez: la envía el primero que la consume). `SendDueAlarmsAsync` es una vuelta,
-  pública para los tests.
-- Tests en `AlarmsInProcessTests` (dos repositorios; las vueltas del servicio las lanza el test) y
-  `Tests/ServiceTests/AlarmNoticesServiceTests`.
+  envían, aunque cada alarma una sola vez: la envía el primero que la consume). `SendDueAlarmsAsync` es una vuelta de todos los
+  repositorios, pública para los tests. Una vuelta sin nada que enviar no escribe en el estado del trabajo (T12).
+- Tests en `AlarmsInProcessTests` (dos repositorios; las vueltas del servicio las lanza el test),
+  `Tests/ServiceTests/AlarmNoticesServiceTests` y, el encendido por repositorio, `JobsInProcessTests`.
 
 ## Asistente de IA (`AiAssistantController`, `api/aiassistant`)
 
@@ -401,12 +442,15 @@ repositorio de la sesión.
   columna Similarity.
 - **Trabajos de KNote Atlas** (`Helpers/KntAtlasJobs`, `KntAddAtlasJobs`, `BackgroundService` singleton; hasta la 4.3,
   `SemanticIndexJobs`): el índice semántico y «Process pending resources» (etapa 4, `api/resources/process`, Admin, con
-  `AiResourceProcessor`). **Una cola para todo el Server y un trabajo a la vez**, sea del repositorio y del tipo que sea
+  `AiResourceProcessor`). **Desde la T.2a es una fachada del motor** (`KntJobsService`): sus métodos y resultados son los de antes y cada
+  trabajo es uno de la mesa `Ai` (`KntDelegateJob` con el `KntAtlasJob` como lo pedido), así que la purga y las alarmas siguen en la mesa
+  ligera; con el constructor de los tests (sus `*Runner`) la fachada tiene su propio motor, que arranca y para con ella.
+  **Una cola para todo el Server y un trabajo a la vez**, sea del repositorio y del tipo que sea
   (con un solo Ollama, dos a la vez solo compiten por el modelo), y un trabajo por repositorio y tipo, en marcha o en cola (pedir otro devuelve el que hay; los que
   esperan salen «Queued» con su posición). Cada trabajo crea **su propio** `IKntService` del repositorio con el usuario
   que lo pidió (el de la petición se libera al terminarla) y los modelos del Server. El progreso del último trabajo de
   cada repositorio se guarda en memoria; cada usuario ve y cancela solo el del repositorio de su sesión. Un trabajo que
-  falla no para la cola. Mientras un repositorio tiene un trabajo, su búsqueda no pone pendientes al día.
+  falla no para la cola. La puesta al día que pide una búsqueda (`IndexRefreshJob`, T.2b) va en la misma mesa `Ai`: espera a que termine el trabajo en marcha. Cada trabajo pasa su progreso al motor (`AtlasJobProgress`, el panel); la puesta al día del índice que la fachada encola sola tras los recursos o un resumen con nota (`EnqueueIndex(..., cause)`) es de KNote (`EnqueueAutomatic`) y su estado dice por qué. `Engine` da el motor de la fachada (el del `Server` o, en los tests, el suyo).
 - **KNote Local**: `api/local` guarda `kind` y `contextWindow` de los proveedores y `POST api/local/ai/test` prueba uno
   (`AiProviderTester`; sin clave, con la guardada).
 - Tests: `Tests/InProcessIntegrationTests/SemanticIndexInProcessTests`, `KntAtlasJobsTests`, `ResourceContentInProcessTests`,
@@ -420,24 +464,30 @@ de la sesión, con `EnforceAuthorization` como el asistente. El modelo es el pro
 predeterminado del Server.
 
 - `POST documents/estimate` (`DocumentProcessRequestDto` → `DocumentProcessEstimateDto`: páginas, llamadas, contexto, páginas
-  escaneadas sin texto y, con el ritmo del modelo, el tiempo).
-- `POST documents` encola el resumen en `KntAtlasJobs` (tipo `DocumentProcess`, **uno por usuario**: la clave de la cola es
-  repositorio + tipo + dueño, `KntAtlasJob.OwnerKey`; el índice y los recursos siguen con uno por repositorio), `GET
-  documents/progress` (el del usuario: en marcha, en cola o el último; `null`, ninguno) y `POST documents/cancel`. Al terminar
-  con una nota (también una traducción cancelada, que guarda lo traducido), si el repositorio tiene índice, encola su puesta al día.
+  escaneadas sin texto y, con el ritmo del modelo, el tiempo; desde la T.3a, `JobsAhead`: los trabajos de la mesa `Ai` delante).
+- `POST documents` encola el resumen en `KntAtlasJobs` (tipo `DocumentProcess`; desde la T.3a, **varios por usuario**, T24, uno tras otro
+  en la mesa `Ai`: la clave de la cola es repositorio + tipo + dueño, y el dueño de un resumen es el usuario y **la petición entera**,
+  `DocumentProcessRules.RunKey`, T27: la misma petición da la ejecución que hay; como mucho `DocumentProcessRules.MaxPerUser` (5) en cola o
+  en marcha por usuario y repositorio, T28, y con más, `SummaryTexts.TooMany`; el índice y los recursos siguen con uno por repositorio),
+  `GET documents/runs` (las del usuario en ese repositorio: en marcha, en cola y las últimas terminadas, 20 como mucho
+  (`KeepFinished`, en memoria), la más nueva primero, T29/T30; cada una con su `JobId` y, en cola, su `QueuePosition`) y
+  `POST documents/cancel/{jobId}` (una suya; `false` si no es suya o ya terminó). Cada pantalla sigue la última de su documento y tipo
+  (`DocumentProcessRules.ForDocument`) o del periodo (`ForPeriod`). Al terminar con una nota (también una traducción cancelada, que guarda
+  lo traducido), si el repositorio tiene índice, encola su puesta al día.
 - Resumir o traducir lo dice `DocumentProcessRequestDto.Kind` (2.1b), en las mismas rutas; `ContinueNoteId` sigue una traducción.
   `GET documents/{resourceId}/translations` da las traducciones de un documento, la última primero, terminadas o no («Continue»).
 - **Desde el asistente** (2.1b2b, `process_document`): `AiAssistantController` crea `ServerAiToolsHost` con `KntAtlasJobs`,
   `AiProvidersCatalog`, `KntRepositories` y el usuario de la petición; aceptada la tarjeta (`POST api/aiassistant/actions`), el host
   encola el mismo trabajo para ese usuario en el repositorio de su sesión, con el modelo de `SummaryController` sin alias (el LLM
-  recomendado del repositorio o el predeterminado). Con otro suyo en marcha o en cola, falla con `SummaryTexts.YoursRunning`.
+  recomendado del repositorio o el predeterminado). Detrás de otros trabajos queda en cola: la tarjeta dice cuántos hay delante
+  (`IKNoteAiToolsHost.AiJobsAhead`) y al modelo se le dice su puesto; con 5 suyos, `SummaryTexts.TooMany`.
 - **Política de ruido** (2.2): `GET noise-policy` y `POST noise-policy/count` (el recuento de una política sin guardar), para cualquier
   usuario con sesión (`[Authorize]` de la clase); `POST noise-policy` la guarda, `[Authorize(Roles = "ProjectManager, Admin")]`, y
   devuelve lo que se guardó (sin los ids que no existen ni los de KNote).
 - **Selección** (2.3): `POST selection` (`NoteSelectionRequestDto` → `NoteSelectionResultDto`, sin IA, cancelada si se cierra la petición) y
   `POST relevance/corrections` (los cambios de «Review selection», guardados en «Note relevance»), Staff+, con `EnforceAuthorization`.
-- **El resumen de un periodo** (2.5): las mismas rutas de los documentos (`documents/estimate`, `documents`, `documents/progress`,
-  `documents/cancel`) con `Kind = PeriodSummary` y `Period` (sin documento); el trabajo es el mismo `DocumentProcess` de la cola, con el
+- **El resumen de un periodo** (2.5): las mismas rutas de los documentos (`documents/estimate`, `documents`, `documents/runs`,
+  `documents/cancel/{jobId}`) con `Kind = PeriodSummary` y `Period` (sin documento); el trabajo es el mismo `DocumentProcess` de la cola, con el
   asunto como `FileName` del progreso.
 - **Las dudosas con IA** (2.4): `POST selection/classify` (`NoteClassificationRequestDto`: hasta 10 notas y el alias del modelo; sin él, el
   LLM recomendado del repositorio o el predeterminado, como los documentos) hace un lote con `AiNoteClassifier` y devuelve las respuestas
@@ -482,7 +532,7 @@ sin `UtilUpdateResourceInDescriptionForRead`: no se dibuja) y `POST notes/{noteI
 `Admin, Staff, ProjectManager`), `DELETE deleted/{noteId}` («Remove permanently», `Admin`), `GET retention` (con sesión) y `PUT retention`
 (`Admin`). Desde la H.5a: `POST changes` y `POST changes/users` («Repository changes», con sesión; la consulta en el cuerpo,
 `RepositoryChangesQueryDto`): **la estructura la deja fuera el propio comando** para quien no es ProjectManager o superior, porque el
-`Server` no aplica los roles de los comandos. Tests en `Tests/InProcessIntegrationTests/HistoryInProcessTests`.
+`Server` no aplica los roles de los comandos. Las filas de los trabajos (T.3c) salen ahí para cualquier usuario. Tests en `Tests/InProcessIntegrationTests/HistoryInProcessTests`.
 
 ## Calendario de alarmas y panel de tareas (`NotesController`)
 
@@ -536,7 +586,8 @@ nada de lo que sigue y el modo servidor no cambia.
 - **API del equipo** (`LocalController`, `api/local`; `KntLocalSettings`): repositorios (añadir SQLite nuevo, SQLite
   existente o SQL Server; renombrar en su BD con `SaveRepositoryNameAsync`; predeterminado; desvincular, nunca el último
   ni el de la sesión, nunca borra la BD), proveedores de IA (la lista entera, la clave nunca se devuelve y vacía la
-  conserva), correo y el interruptor de las alarmas Email, puerto (tras reiniciar) y `stop`. **Admin de la sesión y solo
+  conserva), correo (la cuenta SMTP: las alarmas se encienden en cada repositorio, T40), puerto (tras reiniciar), «Background work on this computer»
+  (`PUT server/background-work`, `Jobs:AutomaticWork` en `knote-local.json`, al momento; T.3b, T36) y `stop`. **Admin de la sesión y solo
   desde el propio equipo** (`KntLocalOnly`, filtro de recursos: 404 fuera del modo local, 403 desde la red): son del
   equipo, no de un repositorio, y así quedan a salvo si algún día se abre el servidor a la intranet. Un repositorio
   nuevo se abre antes de escribirlo (rechazado si ya está vinculado) y, si al recargar queda fuera, se deshace.

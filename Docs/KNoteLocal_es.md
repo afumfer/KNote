@@ -100,7 +100,7 @@ Desde ella se gestionan:
 
 - **Los repositorios**, como se explica arriba.
 - **Los proveedores de inteligencia artificial**: los servicios (OpenAI, Anthropic u Ollama) que usa el asistente de KNote y, con el tipo **Embeddings**, la búsqueda por significado (ver *Búsqueda por significado (KNote Atlas)* en el [manual](Manual_es.md)), con sus **claves de acceso** y un botón **Test** que comprueba cada uno. Una clave de acceso es como la contraseña que te da uno de esos servicios para que puedas usarlo (y, a menudo, para cobrarte). Una vez guardada, la clave nunca se vuelve a mostrar.
-- **La cuenta de correo** (el servidor de envío, llamado **SMTP**) para que KNote pueda enviar las alarmas por correo, y el interruptor que activa ese envío.
+- **La cuenta de correo** (el servidor de envío, llamado **SMTP**) para que KNote pueda enviar las alarmas por correo (el envío se enciende en el repositorio, ver *Las alarmas, también en local*).
 - **El puerto**, por si necesitas cambiarlo (se aplica la próxima vez que arranque el servidor).
 - Un botón para **detener el servidor local** si quieres apagarlo del todo.
 
@@ -121,7 +121,7 @@ Hay una diferencia entre sistemas que conviene saber:
 
 Las alarmas funcionan igual que en la aplicación Web. Las de aviso en la aplicación (*Application info*) aparecen en la campana de la parte superior y, como la conexión con tu propio ordenador se considera segura, el navegador permite las notificaciones del sistema: las ves aunque KNote no esté en primer plano.
 
-Las alarmas por correo (*Email*) las envía el propio servidor local si configuras tu cuenta de correo y activas el interruptor. Viene **apagado de serie**, porque la aplicación de escritorio también puede enviarlas; si lo activas, desmarca **Process Email alarms** en las opciones de la aplicación de escritorio para que salgan todas desde un mismo sitio.
+Las alarmas por correo (*Email*) las envía el propio servidor local si configuras tu cuenta de correo (**This computer → E-mail**) y las activas en el repositorio, en **Background jobs → Scheduled → Settings ...** (como Admin). Vienen **apagadas de serie**, porque la aplicación de escritorio también puede enviarlas; si las activas, desmarca **Process Email alarms** en las opciones de la aplicación de escritorio para que salgan todas desde un mismo sitio.
 
 ## Seguridad sin complicaciones
 

@@ -9,7 +9,8 @@ namespace KNote.ClientWin.Views;
 
 // «Repository changes» (RepositoryChangesCtrl, the history, H28): a modal window built here and not in the Designer. On top the
 // filters (the period, what changed, the action, the user and the origin: any change reads the list again); in the middle the
-// changes (when, who, from, what and the change), 100 at a time with «Show more»; at the foot «Open note» (also a double click),
+// changes (when, who, from, what and the change), 100 at a time with «Show more»; at the foot «Open note» (also a double click; on a row of a
+// background job, its note or, with several, «Open note ...» asks which, T48),
 // «See this version» (any change of a note) and «Recover deleted notes ...» (Staff and up), with the note of the row chosen selected
 // there. Each row says in «State», with the tone of its row and the legend under the list, what can be brought back of it.
 public class RepositoryChangesForm : KntForm, IViewRepositoryChanges
@@ -62,12 +63,9 @@ public class RepositoryChangesForm : KntForm, IViewRepositoryChanges
         _action = new ComboBox { DropDownStyle = ComboBoxStyle.DropDownList, Width = 100 };
         _who = new ComboBox { DropDownStyle = ComboBoxStyle.DropDownList, Width = 130 };
         _origin = new ComboBox { DropDownStyle = ComboBoxStyle.DropDownList, Width = 100 };
-        _action.Items.AddRange(new object[]
-        {
-            new Choice("", "All"), new Choice(nameof(EnumHistoryAction.Created), "Created"), new Choice(nameof(EnumHistoryAction.Updated), "Updated"),
-            new Choice(nameof(EnumHistoryAction.Deleted), "Deleted"), new Choice(nameof(EnumHistoryAction.Restored), "Restored"),
-            new Choice(nameof(EnumHistoryAction.Removed), "Removed")
-        });
+        _action.Items.Add(new Choice("", "All"));
+        foreach (var action in HistoryRules.ChangeActions)
+            _action.Items.Add(new Choice(action.ActionType, action.Text));
         _origin.Items.Add(new Choice("", "Any"));
         foreach (var origin in Enum.GetNames<EnumHistoryOrigin>())
             _origin.Items.Add(new Choice(origin, origin));
@@ -109,7 +107,8 @@ public class RepositoryChangesForm : KntForm, IViewRepositoryChanges
         var refresh = FooterButtons.Create("Refresh");
         _more = FooterButtons.Create("Show more");
         _seeVersion = FooterButtons.Create("See this version");
-        _open = FooterButtons.Create("Open note");
+        // Measured with the longest of its texts (FitTexts): a row of a background job can say «Open note ...».
+        _open = FooterButtons.Create("Open note ...");
         _status = new Label { AutoSize = true, Anchor = AnchorStyles.Left, Margin = new Padding(3, 8, 12, 3), ForeColor = SystemColors.GrayText };
         _open.Click += async (s, e) => await _ctrl.OpenNoteAsync(Selected());
         _seeVersion.Click += async (s, e) => await _ctrl.ShowVersionAsync(Selected());
@@ -181,6 +180,8 @@ public class RepositoryChangesForm : KntForm, IViewRepositoryChanges
         UpdateButtons();
     }
 
+    public KNote.Model.Jobs.JobNoteDto ChooseJobNote(List<KNote.Model.Jobs.JobNoteDto> notes, string title) => JobNotesForm.Choose(this, notes, title);
+
     #endregion
 
     #region Form event handlers
@@ -221,6 +222,7 @@ public class RepositoryChangesForm : KntForm, IViewRepositoryChanges
     private void UpdateButtons()
     {
         var row = Selected();
+        _open.Text = _ctrl.OpenText(row);
         _open.Enabled = _ctrl.CanOpen(row);
         _seeVersion.Enabled = _ctrl.CanSeeVersion(row);
     }

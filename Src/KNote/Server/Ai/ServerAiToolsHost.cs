@@ -60,18 +60,19 @@ public class ServerAiToolsHost : IKNoteAiToolsHost
         return AiProviderSelection.ForRepository(_providers.ChatProviders, models.Entity?.LlmModel, _providers.Default);
     }
 
-    public Task<string> StartDocumentProcessAsync(IKntService service, AiProviderRef provider, DocumentProcessRequestDto request)
+    public int AiJobsAhead() => _jobs?.AiJobsAhead() ?? 0;
+
+    // In the queue of the Server, as «Generate» of the windows (T.3a, T24): queued behind other jobs, or refused with too many of the user.
+    public Task<Result<DocumentProcessProgressDto>> StartDocumentProcessAsync(IKntService service, AiProviderRef provider, DocumentProcessRequestDto request)
     {
         if (!CanProcessDocuments)
-            return Task.FromResult("This Server can't summarize or translate documents from the assistant.");
+        {
+            var refused = new Result<DocumentProcessProgressDto>();
+            refused.AddErrorMessage("This Server can't summarize or translate documents from the assistant.");
+            return Task.FromResult(refused);
+        }
 
         var repository = _repositories.ForUser(_user);
-        var userName = _user.Identity.Name;
-        var current = _jobs.GetDocumentProgress(repository.RepositoryId, userName);
-        if (current != null && !current.IsFinished)
-            return Task.FromResult(SummaryTexts.YoursRunning);
-
-        _jobs.EnqueueDocument(repository.RepositoryId, repository.RepositoryRef.Name, userName, provider, request);
-        return Task.FromResult<string>(null);
+        return Task.FromResult(_jobs.EnqueueDocument(repository.RepositoryId, repository.RepositoryRef.Name, _user.Identity.Name, provider, request));
     }
 }

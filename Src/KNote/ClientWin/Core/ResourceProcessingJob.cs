@@ -1,13 +1,15 @@
 using KNote.Ai;
 using KNote.Model;
 using KNote.Model.Dto;
+using KNote.Model.Jobs;
 using KNote.Service.Core;
+using KNote.Service.Jobs;
 
 namespace KNote.ClientWin.Core;
 
 /// <summary>
-/// The run of «Process pending resources» of ClientWin (KNote Atlas, stage 4, D10/D11), one at a time in the app and never
-/// with the semantic index's (Store.AtlasJobRunning: one Ollama). Like SemanticIndexJob, it belongs to the Store, not to the
+/// The run of «Process pending resources» of ClientWin (KNote Atlas, stage 4, D10/D11), one at a time in the app, a job of the Ai lane of
+/// the app's engine: with another one running (the index, a summary), it waits in the queue (T.2b; one Ollama). Like SemanticIndexJob, it belongs to the Store, not to the
 /// window that starts it; its progress is published on Store.Events (ResourceProcessingProgressChanged, on the
 /// UI thread, a few times a second at most). It runs in the thread pool with the repository's service, so with the app's
 /// user and role (preparing the run is an Admin command). Canceled when the app closes (what is done is kept). When it
@@ -19,16 +21,20 @@ public class ResourceProcessingJob
 
     private readonly DomainEventBus _events;
     private readonly SemanticIndexJob _semanticIndex;
+    private readonly DesktopJobs _jobs;
     private readonly object _lock = new();
     private SynchronizationContext _uiContext;
     private CancellationTokenSource _cancellation;
     private ResourceProcessingProgressDto _progress;
     private DateTime _lastPublished;
+    // The progress to the panel «Background jobs» (the engine, T.2b).
+    private Action<AtlasJobProgress.Line> _toEngine;
 
-    public ResourceProcessingJob(DomainEventBus events, SemanticIndexJob semanticIndex)
+    public ResourceProcessingJob(DomainEventBus events, SemanticIndexJob semanticIndex, DesktopJobs jobs)
     {
         _events = events;
         _semanticIndex = semanticIndex;
+        _jobs = jobs;
     }
 
     public bool IsRunning { get; private set; }
@@ -82,7 +88,8 @@ public class ResourceProcessingJob
     /// </summary>
     public bool Start(IKntService service, string repositoryName, AiProviderRef provider, ResourceProcessingOptionsDto options, bool hasSemanticIndex)
     {
-        if (IsRunning || _semanticIndex.IsRunning)
+        // One at a time in the app; with another job of the Ai lane running (the index, a summary), the engine queues it (T.2b).
+        if (IsRunning)
             return false;
 
         _uiContext = SynchronizationContext.Current;
@@ -93,20 +100,41 @@ public class ResourceProcessingJob
         lock (_lock)
             _progress = new ResourceProcessingProgressDto
             {
-                RepositoryName = repositoryName, Model = provider?.Model, Phase = EnumResourceProcessingPhase.Preparing
+                RepositoryName = repositoryName, Model = provider?.Model,
+                Phase = _jobs.AiLaneBusy ? EnumResourceProcessingPhase.Queued : EnumResourceProcessingPhase.Preparing
             };
         Publish(force: true);
 
+        // A job of the Ai lane of the app's engine (T.2a): off the UI thread, as before, and in the panel.
         var cancellation = _cancellation;
-        Completion = Task.Run(() => RunAsync(service, provider, options, hasSemanticIndex, cancellation));
+        Completion = _jobs.RunOwnAsync(JobKinds.Resources, service, cancellation,
+            toEngine => { _toEngine = toEngine; return RunAsync(service, provider, options, hasSemanticIndex, cancellation); },
+            notRun: () => End(new ResourceProcessingProgressDto { Phase = EnumResourceProcessingPhase.Canceled }, cancellation));
         return true;
+    }
+
+    private void End(ResourceProcessingProgressDto final, CancellationTokenSource cancellation)
+    {
+        final.RepositoryName = RepositoryName;
+        lock (_lock)
+            _progress = final;
+        IsRunning = false;
+        cancellation.Dispose();
+        Publish(force: true);
     }
 
     public void Cancel() => _cancellation?.Cancel();
 
-    private async Task RunAsync(IKntService service, AiProviderRef provider, ResourceProcessingOptionsDto options, bool hasSemanticIndex,
+    private async Task<KntJobOutcome> RunAsync(IKntService service, AiProviderRef provider, ResourceProcessingOptionsDto options, bool hasSemanticIndex,
         CancellationTokenSource cancellation)
     {
+        // Its turn in the Ai lane: no longer queued.
+        lock (_lock)
+            if (_progress.Phase == EnumResourceProcessingPhase.Queued)
+                _progress.Phase = EnumResourceProcessingPhase.Preparing;
+        Publish(force: true);
+        _toEngine?.Invoke(AtlasJobProgress.Of(Progress));
+
         ResourceProcessingProgressDto final;
         try
         {
@@ -132,8 +160,9 @@ public class ResourceProcessingJob
         // The descriptions written change the notes' fragments: the index is brought up to date (on the UI thread, as a click).
         // Something the index has to read again: a description, a summary or the text of a document.
         if ((final.PhotosDescribed > 0 || final.DocumentsSummarized > 0 || final.DocumentsRead > 0 || final.PagesTranscribed > 0) && hasSemanticIndex)
-            Post(() => _semanticIndex.Start(service, RepositoryName, rebuild: false));
+            Post(() => _semanticIndex.Start(service, RepositoryName, rebuild: false, cause: AtlasJobProgress.AfterResources));
         Publish(force: true);
+        return KntAtlasOutcomes.Of(final);
     }
 
     private void Report(ResourceProcessingProgressDto progress)
@@ -142,6 +171,7 @@ public class ResourceProcessingJob
         lock (_lock)
             _progress = progress;
         Publish(force: false);
+        _toEngine?.Invoke(AtlasJobProgress.Of(progress));
     }
 
     private void Publish(bool force)

@@ -92,7 +92,7 @@ public class LocalAiProviderDto
     public bool RemoveWebSearchApiKey { get; set; }
 }
 
-/// <summary>The SMTP account of the e-mails (Email alarms) and whether the server sends the Email alarms.</summary>
+/// <summary>The SMTP account of the e-mails (Email alarms). The alarms are turned on in each repository (Background jobs, T40).</summary>
 public class LocalEmailSettingsDto
 {
     public string Host { get; set; }
@@ -111,8 +111,6 @@ public class LocalEmailSettingsDto
     public string Password { get; set; }
 
     public bool HasPassword { get; set; }
-
-    public bool SendEmailAlarms { get; set; }
 }
 
 /// <summary>The local server: where it listens (the port applies the next time it starts) and its data folder.</summary>
@@ -125,4 +123,7 @@ public class LocalServerSettingsDto
     public string DataPath { get; set; }
 
     public string Version { get; set; }
+
+    // «Background work on this computer» (T.3b, T1, T36): the automatic work of KNote Atlas with the AI runs here (Jobs:AutomaticWork).
+    public bool BackgroundWork { get; set; } = true;
 }

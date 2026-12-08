@@ -1,4 +1,5 @@
 using KNote.Model;
+using KNote.Model.Core;
 using KNote.Model.Dto;
 
 namespace KNote.Tests;
@@ -69,5 +70,40 @@ public class SemanticIndexTextsTests
     {
         StringAssert.StartsWith(SemanticIndexTexts.PendingInSearch(1), "1 note is not up to date");
         StringAssert.StartsWith(SemanticIndexTexts.PendingInSearch(7), "7 notes are not up to date");
+    }
+
+    // J6, T5, T14: the search asks for the quick update only for the notes it can bring up to date.
+    [TestMethod]
+    public void TheQuickUpdate_IsAskedFor_OnlyWithNotesItCanBringUpToDate()
+    {
+        Assert.IsFalse(SemanticIndexTexts.NeedsRefresh(0, 0, 0));
+        Assert.IsTrue(SemanticIndexTexts.NeedsRefresh(3, 1, 1));
+        Assert.IsFalse(SemanticIndexTexts.NeedsRefresh(2, 1, 1), "one waits for the full indexing, the other has no file here");
+        Assert.IsFalse(SemanticIndexTexts.NeedsRefresh(2, 2, 0));
+    }
+
+    [TestMethod]
+    public void TheNotice_SaysTheNotesAreBeingBroughtUpToDate()
+    {
+        StringAssert.Contains(SemanticIndexTexts.PendingInSearch(2, 0, 0, canRunIndex: true, beingUpdated: true),
+            "They are being brought up to date in the background: «Search again» when it ends.");
+        StringAssert.Contains(SemanticIndexTexts.PendingInSearch(1, 0, 0, canRunIndex: true, beingUpdated: true), "It is being brought");
+        StringAssert.Contains(SemanticIndexTexts.PendingInSearch(3, 1, 0, canRunIndex: true, beingUpdated: true), "The others are being brought");
+        Assert.IsFalse(SemanticIndexTexts.PendingInSearch(2, 0, 0, canRunIndex: true).Contains("background"));
+    }
+
+    [TestMethod]
+    public void WithTheMaintenanceOfTheIndex_TheNoticeSaysWhoBringsThemUpToDate_WithoutTheFullIndexingNorTheAdmin()
+    {
+        var text = SemanticIndexTexts.PendingInSearch(5, 2, 1, canRunIndex: false, maintainedBy: "the Server");
+
+        Assert.AreEqual("4 notes are not up to date in the semantic index: they may be missing from the results or found by their previous content. "
+            + "The index maintenance (the Server) brings them up to date: search again in a few minutes. "
+            + "Besides, 1 note has documents whose file is not in this installation.", text);
+        StringAssert.Contains(SemanticIndexTexts.PendingInSearch(1, 0, 0, canRunIndex: true, maintainedBy: "this computer"), "brings it up to date");
+        StringAssert.Contains(SemanticIndexTexts.NoteMaintained("another computer: PC-2, ana"), "(another computer: PC-2, ana)");
+        StringAssert.Contains(SemanticIndexTexts.NoteNotIndexedMaintained("the Server"), "not in the semantic index yet");
+        StringAssert.Contains(NoteRelevanceRules.CountText(new NoteSelectionResultDto { IndexMaintainedBy = "the Server" }),
+            SemanticIndexTexts.SelectionMaintained("the Server"));
     }
 }

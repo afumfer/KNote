@@ -164,6 +164,12 @@ public class HistoryParityTests
 
         CollectionAssert.AreEqual(new[] { deletedLongAgo.NoteId },
             (await reader.History.GetDeletedWithContentAsync(HistoryEntities.Note, Start.AddDays(-30))).Entity);
+        // The daily purge (C1): the notes with a copy older than a moment, whatever they are.
+        CollectionAssert.AreEquivalent(new[] { deletedLongAgo.NoteId },
+            (await reader.History.GetEntitiesWithContentBeforeAsync(HistoryEntities.Note, Start)).Entity);
+        CollectionAssert.AreEquivalent(new[] { deletedLongAgo.NoteId, deletedToday.NoteId, kept.NoteId },
+            (await reader.History.GetEntitiesWithContentBeforeAsync(HistoryEntities.Note, Start.AddHours(2))).Entity, "once each");
+        Assert.IsEmpty((await reader.History.GetEntitiesWithContentBeforeAsync(HistoryEntities.Note, Start.AddDays(-50))).Entity);
         // «Recover deleted notes» (H24): the rows Deleted that keep their version, the newest first.
         CollectionAssert.AreEqual(new[] { deletedToday.NoteId, deletedLongAgo.NoteId },
             (await reader.History.GetDeletedAsync(HistoryEntities.Note)).Entity.Select(r => r.EntityId).ToArray());
@@ -230,6 +236,114 @@ public class HistoryParityTests
             (await reader.History.GetChangeUserNamesAsync(day, day.AddDays(1), null)).Entity);
         CollectionAssert.AreEquivalent(new[] { note.NoteId },
             (await reader.Notes.GetExistingNoteIdsAsync(new[] { note.NoteId, Guid.NewGuid() })).Entity);
+    }
+
+    [TestMethod]
+    [DataRow("Dapper", "EntityFramework")]
+    [DataRow("EntityFramework", "Dapper")]
+    public async Task TheOldRowsOfTheJobs_AreDeleted_OnlyThoseOfTheJobs_AndTheTitlesOfNotesAreRead(string writerOrm, string readerOrm)
+    {
+        using var db = new RepositoryTestDatabase();
+        using var writer = db.CreateRepository(writerOrm);
+        using var reader = db.CreateRepository(readerOrm);
+        var note = NewNote(await AddFolderAsync(writer), "Amstrad CPC");
+        Assert.IsTrue((await writer.Notes.AddAsync(note)).IsValid);
+        var noteRow = Row(note.NoteId, EnumHistoryAction.Updated, Start.AddDays(-30));
+        Assert.IsTrue((await writer.Notes.UpdateAsync(note, history: new KLogWriteDto { Row = noteRow })).IsValid);
+        KLogDto JobRow(DateTime when)
+        {
+            var row = Row(Guid.NewGuid(), EnumHistoryAction.Ran, when);
+            row.EntityName = HistoryEntities.Job;
+            return row;
+        }
+        var old = JobRow(Start.AddDays(-30));
+        var recent = JobRow(Start.AddDays(-1));
+        foreach (var row in new[] { old, recent })
+            Assert.IsTrue((await writer.History.WriteAsync(new KLogWriteDto { Row = row })).IsValid);
+
+        var deleted = await reader.History.DeleteRowsBeforeAsync(HistoryEntities.Job, Start.AddDays(-7));
+
+        Assert.AreEqual(1, deleted.Entity);
+        Assert.IsNull((await writer.History.GetLastAsync(HistoryEntities.Job, old.EntityId)).Entity);
+        Assert.IsNotNull((await writer.History.GetLastAsync(HistoryEntities.Job, recent.EntityId)).Entity);
+        Assert.HasCount(1, (await writer.History.GetEntityHistoryAsync(HistoryEntities.Note, note.NoteId)).Entity, "the rows of the notes stay");
+        await AssertThrowsAsync(() => reader.History.DeleteRowsBeforeAsync(HistoryEntities.Note, Start));
+
+        var titles = (await reader.Notes.GetNoteTitlesAsync(new[] { note.NoteId, Guid.NewGuid() })).Entity;
+        Assert.AreEqual((note.NoteId, note.NoteNumber, "Amstrad CPC"), (titles.Single().NoteId, titles.Single().NoteNumber, titles.Single().Topic));
+        Assert.HasCount(0, (await reader.Notes.GetNoteTitlesAsync(Array.Empty<Guid>())).Entity);
+    }
+
+    // 3a.3 (A10): the rows of the notes whose session overlaps a period, also a session that began before it and one that went on after
+    // it; the oldest first, without the versions; only of the notes. Without an end, every row from the start.
+    [TestMethod]
+    [DataRow("Dapper", "EntityFramework")]
+    [DataRow("EntityFramework", "Dapper")]
+    public async Task TheNotesChangedInAPeriod_AreTheRowsWhoseSessionOverlapsIt(string writerOrm, string readerOrm)
+    {
+        using var db = new RepositoryTestDatabase();
+        using var writer = db.CreateRepository(writerOrm);
+        using var reader = db.CreateRepository(readerOrm);
+        var folderId = await AddFolderAsync(writer);
+        var note = NewNote(folderId, "Period");
+        Assert.IsTrue((await writer.Notes.AddAsync(note)).IsValid);
+        var from = Start.Date;
+        var to = from.AddDays(7);
+
+        KLogDto Session(DateTime start, DateTime last)
+        {
+            var row = Row(note.NoteId, EnumHistoryAction.Updated, start);
+            row.LastDateTime = last;
+            return row;
+        }
+        var before = Session(from.AddDays(-2), from.AddDays(-2).AddMinutes(5));
+        var intoThePeriod = Session(from.AddMinutes(-5), from.AddMinutes(5));
+        var inside = Session(from.AddDays(2), from.AddDays(2).AddMinutes(1));
+        var afterTheEnd = Session(to.AddMinutes(-5), to.AddMinutes(5));
+        var after = Session(to.AddDays(1), to.AddDays(1));
+        foreach (var row in new[] { after, inside, before, afterTheEnd, intoThePeriod })
+            Assert.IsTrue((await writer.Notes.UpdateAsync(note, history: new KLogWriteDto { Row = row, PreviousContent = "v" })).IsValid);
+        var folderRow = Row(folderId, EnumHistoryAction.Updated, from.AddDays(1));
+        folderRow.EntityName = HistoryEntities.Folder;
+        Assert.IsTrue((await writer.History.WriteAsync(new KLogWriteDto { Row = folderRow })).IsValid);
+
+        var rows = (await reader.History.GetNotesChangedBetweenAsync(from, to)).Entity;
+
+        CollectionAssert.AreEqual(new[] { intoThePeriod.KLogId, inside.KLogId, afterTheEnd.KLogId }, rows.Select(r => r.KLogId).ToArray());
+        Assert.AreEqual((note.NoteId, inside.RegistryMessage, EnumHistoryFields.Topic, true),
+            (rows[1].EntityId, rows[1].RegistryMessage, rows[1].Fields, rows[1].HasPreviousContent), "with what the rules read");
+        CollectionAssert.AreEqual(new[] { afterTheEnd.KLogId, after.KLogId },
+            (await reader.History.GetNotesChangedBetweenAsync(to, null)).Entity.Select(r => r.KLogId).ToArray(), "without an end");
+    }
+
+    // The rows of the day of a job (T.3c: the one a run goes into is chosen among them), the newest first.
+    [TestMethod]
+    [DataRow("Dapper", "EntityFramework")]
+    [DataRow("EntityFramework", "Dapper")]
+    public async Task TheRowsOfAJobSinceATime_ComeNewestFirst_OnlyThatJobs(string writerOrm, string readerOrm)
+    {
+        using var db = new RepositoryTestDatabase();
+        using var writer = db.CreateRepository(writerOrm);
+        using var reader = db.CreateRepository(readerOrm);
+        var jobId = Guid.NewGuid();
+        KLogDto JobRow(Guid entityId, DateTime when, string userName)
+        {
+            var row = Row(entityId, EnumHistoryAction.Ran, when);
+            row.EntityName = HistoryEntities.Job;
+            row.UserName = userName;
+            return row;
+        }
+        var yesterday = JobRow(jobId, Start.AddDays(-1), "ana");
+        var morning = JobRow(jobId, Start.AddHours(-2), "ana");
+        var later = JobRow(jobId, Start.AddMinutes(-5), "luis");
+        var otherJob = JobRow(Guid.NewGuid(), Start.AddMinutes(-1), "ana");
+        foreach (var row in new[] { yesterday, morning, later, otherJob })
+            Assert.IsTrue((await writer.History.WriteAsync(new KLogWriteDto { Row = row })).IsValid);
+
+        var rows = (await reader.History.GetRowsSinceAsync(HistoryEntities.Job, jobId, Start.Date)).Entity;
+
+        CollectionAssert.AreEqual(new[] { later.KLogId, morning.KLogId }, rows.Select(r => r.KLogId).ToArray());
+        Assert.AreEqual(("luis", later.ChangeDetails), (rows[0].UserName, rows[0].ChangeDetails), "with what the rule reads");
     }
 
     private static KLogDto Row(Guid noteId, EnumHistoryAction action, DateTime when) => new()

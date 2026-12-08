@@ -39,6 +39,10 @@ public static class KntExtensions
             var service = repositories.CreateService(repositories.ForUser(httpContext?.User), null, httpContext?.Request);
             service.EmbeddingGenerators = provider.GetService<IKntEmbeddingGenerators>();
             service.DocumentReader = provider.GetService<IKntDocumentReader>();
+            // The search asks the engine for the update of the semantic index (J6, T14).
+            service.IndexRefresher = provider.GetService<IKntIndexRefresher>();
+            // The installation it runs in (T51).
+            service.JobHost = provider.GetService<KNote.Service.Jobs.IKntJobHost>();
             return service;
         });
 
@@ -114,6 +118,16 @@ public static class KntExtensions
         });
         return app;
     }
+
+    // The files of the Client (UseStaticFiles and the index.html fallback): index.html and its css/js keep their URLs from one
+    // version to the next, so browsers must revalidate them (ETag, 304 when unchanged) or they keep using the old ones until a
+    // hard refresh. The same for _framework: since .NET 10, _framework/dotnet.js (always that URL) carries the boot config, with
+    // the fingerprinted names and hashes of the assemblies; a cached one from a former build asks for assemblies that are no
+    // longer there and the app does not start. The loader already fetches the assemblies with "no-cache".
+    public static StaticFileOptions KntClientStaticFileOptions() => new()
+    {
+        OnPrepareResponse = context => context.Context.Response.Headers.CacheControl = "no-cache"
+    };
 
     // With MountResourceContainerOnStartup, the resources folder of each repository is served from its url (a path of
     // this host, e.g. /KNoteResources). Without it, they are served by the web server (IIS virtual directory) or, when

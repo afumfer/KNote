@@ -114,6 +114,23 @@ public class OptionsModelTests
     }
 
     [TestMethod]
+    public void BackgroundWork_IsEditedAndApplied_AndOffInAFileWrittenBeforeIt()
+    {
+        var (settings, state) = NewConfig();
+        settings.General.BackgroundWork = true;
+        var model = OptionsModel.From(settings, state);
+        Assert.IsTrue(model.BackgroundWork);
+
+        model.BackgroundWork = false;
+        model.ApplyTo(settings, state);
+        Assert.IsFalse(settings.General.BackgroundWork);
+
+        var oldFile = "<GeneralConfig><AlarmActivated>true</AlarmActivated></GeneralConfig>";
+        var read = (GeneralConfig)new System.Xml.Serialization.XmlSerializer(typeof(GeneralConfig)).Deserialize(new StringReader(oldFile))!;
+        Assert.IsFalse(read.BackgroundWork, "T36: off in ClientWin");
+    }
+
+    [TestMethod]
     public void ProcessEmailAlarms_IsOn_AlsoInAFileWrittenBeforeIt()
     {
         var oldFile = "<NotificationsConfig><Email><Host>smtp.example.com</Host></Email></NotificationsConfig>";

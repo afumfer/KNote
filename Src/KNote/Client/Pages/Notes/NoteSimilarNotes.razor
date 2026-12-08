@@ -36,6 +36,10 @@
                 <RadzenButton Text="Retry" Icon="refresh" ButtonStyle="ButtonStyle.Primary" Size="ButtonSize.Small" Click="ReloadAsync" />
             </div>
         }
+        else if (UpdateNotice != null && notes.Count == 0)
+        {
+            <div class="knt-similar-panel-description rz-pt-2">@UpdateNotice</div>
+        }
         else if (notes.Count == 0)
         {
             <div class="knt-empty-state">
@@ -46,6 +50,10 @@
         }
         else
         {
+            @if (UpdateNotice != null)
+            {
+                <div class="knt-similar-panel-description rz-pb-2">@UpdateNotice</div>
+            }
             <div class="knt-similar-list" role="list">
                 @foreach (var note in notes)
                 {
@@ -103,6 +111,12 @@
     private bool loading;
     private string? error;
     private List<NoteSearchHitDto> notes = new();
+    private bool beingUpdated;
+    // Stage 3a, A8: the maintenance of the index brings the note up to date (who, in words): nothing was asked.
+    private string? maintainedBy;
+
+    private string? UpdateNotice => !string.IsNullOrEmpty(maintainedBy) ? SemanticIndexTexts.NoteMaintained(maintainedBy)
+        : beingUpdated ? SemanticIndexTexts.NoteBeingUpdated : null;
     private Guid loadedNoteId;
     private readonly KntLatestRequest similar = new();
     private readonly CancellationTokenSource disposal = new();
@@ -138,7 +152,12 @@
             return;
         loading = false;
         if (result.Value.IsValid)
+        {
             notes = result.Value.Entity.Notes;
+            // T5: the note is being brought up to date in the background; its similar notes, with the vectors there are.
+            beingUpdated = result.Value.Entity.IndexBeingUpdated;
+            maintainedBy = result.Value.Entity.IndexMaintainedBy;
+        }
         else
             error = result.Value.ErrorMessage;
         StateHasChanged();

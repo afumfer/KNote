@@ -232,7 +232,18 @@ estimación, fases con su tiempo, citas no reconocidas, relaciones y el resumen)
 «Note relevance») y las tres hojas para valorar en el navegador (`Tests/Helpers/MeasureSheet`, como las de `Stage4Measure`):
 `stage2-summaries-*.html` (A, cada resumen), `stage2-claims-*.html` (B, 10 afirmaciones al azar con el comienzo de las notas que citan) y
 `stage2-selection-*.html` (C, 30 notas: 10 que entran, 10 que no y 10 que decidió la IA):
-`dotnet test KNoteTest.slnx --filter "FullyQualifiedName~PeriodSummaryMeasure"`.
+`dotnet test KNoteTest.slnx --filter "FullyQualifiedName~PeriodSummaryMeasure.Summarize"`.
+**La selección con el historial** (etapa 3a, A13; parte 5 de la guía): `PeriodSummaryMeasure.History`, sin IA y sin escribir en las notas, con las
+mismas `KNOTE_PERIOD_MEASURE_DB` y `_PERIODS` (o `_FROM` y `_TO`) y, opcional, `_ATTRIBUTES`: por periodo y ORM, el tiempo de las dos consultas del
+historial, de la selección y de lo que prepara el resumen, las notas que entran solo por el historial (con su decisión), las leídas como estaban al
+final (y las no exactas), las borradas después y las líneas de cambios; debajo, con Dapper, cada nota leída así (tema entonces y ahora, sus cambios
+y su texto). Falla si Dapper y EF no dan los mismos números. Deja `results\history-selection-*.md`:
+```powershell
+$env:KNOTE_PERIOD_MEASURE_DB = "Server=.;Database=KNote05DB;Trusted_Connection=True;TrustServerCertificate=True"
+$env:KNOTE_PERIOD_MEASURE_PERIODS = "2026-11-25..2026-11-25|2026-11-30..2026-12-06"
+$env:KNOTE_RESOURCE_MEASURE_FOLDER = "C:\Dev\KNote-Atlas\Medidas-Etapa-3a"
+dotnet test KNoteTest.slnx --filter "FullyQualifiedName~PeriodSummaryMeasure.History"
+```
 Los cinco con `KNOTE_RESOURCE_SMOKE_MODEL`:
 ```powershell
 $env:KNOTE_RESOURCE_SMOKE_MODEL = "qwen3.5:9b"
@@ -255,6 +266,17 @@ sin copias, y la carpeta se borra). El informe va a `results\history-measure-*.m
 $env:KNOTE_HISTORY_MEASURE_DB = "Server=.\sqlexpress;Database=KNoteTareasDB;Trusted_Connection=True;TrustServerCertificate=True"
 $env:KNOTE_RESOURCE_MEASURE_FOLDER = "C:\Dev\KNote-Atlas\Medidas-Historial"
 dotnet test KNoteTest.slnx --filter "FullyQualifiedName~HistoryMeasure"
+```
+
+**El motor de trabajos**: `Tests/ServiceTests/JobsStateMeasure`, sin IA, contra una **copia** (`KNOTE_JOBS_MEASURE_DB`: un SQLite o una cadena de SQL Server;
+sin ella, Inconclusive), con Dapper y EF: A, renovar un testigo; B, un tic del motor; C, lo que haría la purga diaria del historial, sin vaciar
+nada; D y E (T.3c), lo que cuesta anotar una ejecución en el historial y las filas que deja un día movido (un `Server` y dos apps, cinco usuarios,
+en orden aleatorio). Solo escribe su clave (`JOBS/STATE:__Measure__`) y las filas de sus propios tipos de trabajo, y las borra al terminar. El
+informe va a `results\jobs-measure-*.md` bajo `KNOTE_RESOURCE_MEASURE_FOLDER`:
+```powershell
+$env:KNOTE_JOBS_MEASURE_DB = "Server=.;Database=KNote05DB;Trusted_Connection=True;TrustServerCertificate=True"
+$env:KNOTE_RESOURCE_MEASURE_FOLDER = "C:\Dev\KNote-Atlas\Medidas-Trabajos"
+dotnet test KNoteTest.slnx --filter "FullyQualifiedName~JobsStateMeasure"
 ```
 
 ## Cómo configurar las ApiKeys para correr la Capa 2

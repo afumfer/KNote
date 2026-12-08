@@ -33,9 +33,17 @@ public interface IKNoteAiToolsHost
     // The model of the repository for them (its recommended LLM, as the window «Extended summary»), or null if there is none.
     Task<AiProviderRef> GetDocumentModelAsync(IKntService service) => Task.FromResult<AiProviderRef>(null);
 
-    // Starts one in the background, with that model: null if it started, or why not (another one going on...). Must not wait for it.
-    Task<string> StartDocumentProcessAsync(IKntService service, AiProviderRef provider, DocumentProcessRequestDto request) =>
-        Task.FromResult("This application can't summarize or translate documents from the assistant.");
+    // The jobs of the AI lane of this application running or queued now (T.3a, T24): what a new one would wait for (the estimate).
+    int AiJobsAhead() => 0;
+
+    // Starts one in the background, with that model, or queues it behind other jobs (T.3a, T24): its run (QueuePosition, if it waits), or
+    // why not (the user has too many queued...). Must not wait for it.
+    Task<Result<DocumentProcessProgressDto>> StartDocumentProcessAsync(IKntService service, AiProviderRef provider, DocumentProcessRequestDto request)
+    {
+        var result = new Result<DocumentProcessProgressDto>();
+        result.AddErrorMessage("This application can't summarize or translate documents from the assistant.");
+        return Task.FromResult(result);
+    }
 }
 
 public sealed record AiNoteDestination(IKntService Service, FolderInfoDto Folder);

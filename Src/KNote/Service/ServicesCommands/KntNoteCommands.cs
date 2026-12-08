@@ -338,6 +338,8 @@ public class KntNotesSaveAsyncCommand : KntCommandSaveServiceBase<NoteDto, Resul
             Param.NoteId = Guid.NewGuid();
             history = await KntHistory.PrepareSaveAsync(Service, null, Param);
             res = await Repository.Notes.AddAsync(Param, history);
+            if (res.IsValid)
+                KntSemanticIndexer.NoteAdded(Service);
             return res;
         }
         else
@@ -351,6 +353,8 @@ public class KntNotesSaveAsyncCommand : KntCommandSaveServiceBase<NoteDto, Resul
             {
                 history = await KntHistory.PrepareSaveAsync(Service, null, Param);
                 res = await Repository.Notes.AddAsync(Param, history);
+                if (res.IsValid)
+                    KntSemanticIndexer.NoteAdded(Service);
             }
             else
             {
@@ -1650,6 +1654,8 @@ public class KntNotesGetAlarmNotesIdAsyncCommand : KntCommandServiceBase<Result<
 /// <summary>
 /// The due alarms of a type of the user running the service, consumed: each one returned once, however many consumers
 /// check at the same time (see IKntNoteRepository.ConsumeDueMessagesAsync). None for a user not registered here.
+/// The Application info notices handed over (those this call consumed, never those another consumer won) are noted in the history
+/// as a run of «Alarm notices» of the user, in the installation of IKntService.JobHost (T51); a check with none writes nothing.
 /// </summary>
 [KntAuthorize(EnumRoles.Staff)]
 public class KntNotesConsumeDueAlarmsAsyncCommand : KntCommandServiceBase<EnumNotificationType, Result<List<KMessageDto>>>
@@ -1664,7 +1670,15 @@ public class KntNotesConsumeDueAlarmsAsyncCommand : KntCommandServiceBase<EnumNo
         if (user == null)
             return new Result<List<KMessageDto>>(new List<KMessageDto>());
 
-        return await Repository.Notes.ConsumeDueMessagesAsync(user.UserId, Param);
+        var due = await Repository.Notes.ConsumeDueMessagesAsync(user.UserId, Param);
+        if (Param == EnumNotificationType.AppInfo && due.IsValid && due.Entity?.Count > 0 && Service.JobHost is { } host)
+        {
+            var count = due.Entity.Count;
+            await KntHistory.NoteJobRunAsync(Service, new JobLogRules.JobRun(KNote.Model.Jobs.JobKinds.AlarmNotices,
+                KNote.Model.Jobs.EnumJobRunResult.Done, JobTexts.AlarmNoticesDelivered(count), count, 0, host.InstallationId, host.Computer,
+                host.Kind, user.UserName), due.Entity.Where(m => m.NoteId != null).Select(m => m.NoteId.Value).ToList());
+        }
+        return due;
     }
 }
 

@@ -25,6 +25,7 @@ public class Store : IStore, IDisposable
         _appState = new AppState();
 
         ChatRoom = new ChatRoomHub(_appState, httpClient, navigationManager.ToAbsoluteUri(ChatRoomHubContract.Path.TrimStart('/')));
+        JobsHub = new JobsHubClient(httpClient, Jobs, navigationManager.ToAbsoluteUri(KNote.Model.Jobs.JobsHubContract.Path.TrimStart('/')));
     }
 
     #endregion 
@@ -219,15 +220,21 @@ public class Store : IStore, IDisposable
         }
     }
 
+    private IJobWebApiService? _jobs;
+    public IJobWebApiService Jobs => _jobs ??= new JobWebApiService(AppState, _httpClient);
+
     public ChatRoomHub ChatRoom { get; }
+
+    public JobsHubClient JobsHub { get; }
 
     #endregion
 
-    #region IDisposable 
+    #region IDisposable
 
     public void Dispose()
     {
         _ = ChatRoom.DisposeAsync();
+        _ = JobsHub.DisposeAsync();
     }
 
     #endregion

@@ -8,8 +8,9 @@
 
 @* «Repository changes» (H28, menu Utils of the notes pages): the changes of the repository in a period, the newest first, 100 at a
    time, filtered by what changed, the action, the user and the origin (the period: the last 7 days at first). The structure only for
-   ProjectManager and up (H29: Server leaves it out, and its kinds are not offered). «Open note» opens a note that exists in its
-   window; «See this version», the note as it was after any change of it; a deleted note is recovered in «Recover deleted notes ...»,
+   ProjectManager and up (H29: Server leaves it out, and its kinds are not offered); the runs of the background jobs («Background jobs»,
+   T48) for everybody. «Open note» opens a note that exists in its window; on the row of a job, the notes it touched that still exist
+   («Open note ...» asks which with several, JobNotesDialog); «See this version», the note as it was after any change of it; a deleted note is recovered in «Recover deleted notes ...»,
    which opens with the note of the row chosen already selected (if it is still there; only for Staff and up, a Guest is told who can
    in the column «State»). Each row says in «State», with the tone of its row and the legend under the list, what can be brought
    back of it (HistoryRowStates: in the deleted notes until a day, can't be recovered, only noted). It closes with true if a note was recovered
@@ -50,7 +51,7 @@
             <div class="knt-list-header">
                 <span>@(page == null || loading ? "Loading the changes ..." : HistoryRules.ChangesSummary(page.Total, query.From, query.To, since))</span>
                 <RadzenStack Orientation="Orientation.Horizontal" Gap="0.5rem" Wrap="FlexWrap.Wrap">
-                    <RadzenButton Text="Open note" Icon="open_in_new" ButtonStyle="ButtonStyle.Primary" Size="ButtonSize.Small"
+                    <RadzenButton Text="@OpenText(Selected)" Icon="open_in_new" ButtonStyle="ButtonStyle.Primary" Size="ButtonSize.Small"
                                   Disabled="@(!CanOpen(Selected))" Click="() => OpenAsync(Selected)" />
                     <RadzenButton Text="See this version" Icon="history" ButtonStyle="ButtonStyle.Base" Size="ButtonSize.Small"
                                   Disabled="@(!CanSeeVersion(Selected))" Click="SeeVersionAsync"
@@ -126,12 +127,8 @@
 @code {
     private record Choice(string Value, string Text);
 
-    private static readonly List<Choice> Actions = new()
-    {
-        new("", "All"), new(nameof(EnumHistoryAction.Created), "Created"), new(nameof(EnumHistoryAction.Updated), "Updated"),
-        new(nameof(EnumHistoryAction.Deleted), "Deleted"), new(nameof(EnumHistoryAction.Restored), "Restored"),
-        new(nameof(EnumHistoryAction.Removed), "Removed")
-    };
+    private static readonly List<Choice> Actions =
+        new[] { new Choice("", "All") }.Concat(HistoryRules.ChangeActions.Select(a => new Choice(a.ActionType, a.Text))).ToList();
 
     private static readonly List<Choice> Origins = new[] { new Choice("", "Any") }
         .Concat(Enum.GetNames<EnumHistoryOrigin>().Select(o => new Choice(o, o))).ToList();
@@ -264,7 +261,13 @@
 
     private DateTime? UntilOf(KLogDto row) => states.TryGetValue(row.KLogId, out var s) ? s.Until : null;
 
-    private bool CanOpen(KLogDto? row) => row?.EntityName == HistoryEntities.Note && existingNotes.Contains(row.EntityId);
+    // A note that exists or, a row of a background job, the notes it touched that still exist (T48: «Open note ...», one or a chooser).
+    private bool CanOpen(KLogDto? row) => row?.EntityName == HistoryEntities.Job
+        ? JobLogRules.NotesToOpen(row, existingNotes).Count > 0
+        : row?.EntityName == HistoryEntities.Note && existingNotes.Contains(row.EntityId);
+
+    private string OpenText(KLogDto? row) => row?.EntityName == HistoryEntities.Job && JobLogRules.NotesToOpen(row, existingNotes).Count > 1
+        ? "Open note ..." : "Open note";
 
     // Any change of a note: the note as it was after it (H18), also of a note deleted or recovered since; not a deletion whose copy
     // is gone when the note doesn't exist (the trash emptied it, or «Remove permanently»), nor that removal.
@@ -275,8 +278,12 @@
 
     private async Task OpenAsync(KLogDto? row)
     {
-        if (CanOpen(row))
-            await kntWindows.OpenEditAsync(row!.EntityId);
+        if (!CanOpen(row))
+            return;
+        if (row!.EntityName == HistoryEntities.Job)
+            await JobNotesDialog.OpenAsync(row, existingNotes, kntWindows, dialogService);
+        else
+            await kntWindows.OpenEditAsync(row.EntityId);
     }
 
     private async Task SeeVersionAsync()

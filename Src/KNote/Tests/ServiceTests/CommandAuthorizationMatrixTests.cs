@@ -55,6 +55,8 @@ public class CommandAuthorizationMatrixTests
             // search by meaning.
             "KntSemanticSearchGetIndexStatusAsyncCommand", "KntSemanticSearchRefreshPendingAsyncCommand",
             "KntSemanticSearchSearchAsyncCommand", "KntSemanticSearchGetSimilarNotesAsyncCommand",
+            // KNote Atlas, stage 3a (A8): who maintains the index (the notices of the searches).
+            "KntSemanticSearchGetIndexMaintainerAsyncCommand",
             // KNote Atlas, stage 4: what «Process pending resources» would process (counts, no content).
             "KntResourceContentGetProcessingStatusAsyncCommand",
             // KNote Atlas, stage 4: the text read of a document (the same notes the user sees).
@@ -74,6 +76,8 @@ public class CommandAuthorizationMatrixTests
             "KntHistoryGetNoteComparisonAsyncCommand",
             // The retention of the history (H25): reading it.
             "KntHistoryGetRetentionAsyncCommand",
+            // The background jobs: their settings and how each one is (the panel «Background jobs» is for everyone).
+            "KntJobsGetSettingsAsyncCommand", "KntJobsGetStatesAsyncCommand",
             // «Repository changes» (H28): the notes for any user; the structure, checked inside (H29).
             "KntHistoryGetRepositoryChangesAsyncCommand", "KntHistoryGetRepositoryChangesUsersAsyncCommand",
             "KntTraceNoteTypeGetAllAsyncCommand", "KntTraceNoteTypeGetAsyncCommand",
@@ -83,6 +87,11 @@ public class CommandAuthorizationMatrixTests
 
         // Creating, editing and deleting notes and everything inside them. KntNotesGetAlarmNotesIdAsyncCommand
         // is here too: besides reading the due alarms it updates them (alarm processing).
+        // KNote Atlas, stage 3a (A4): the maintenance of the index, only with the job on and its lease in this installation.
+        Add(nameof(EnumRoles.Staff), "KntSemanticSearchMaintainIndexAsyncCommand");
+        // KNote Atlas, stage 3a (A4): the maintenance of the photos and the documents (only with the job on and its lease here).
+        Add(nameof(EnumRoles.Staff), "KntResourceContentPrepareMaintenanceAsyncCommand", "KntResourceContentSaveMaintenanceRunAsyncCommand");
+
         Add(nameof(EnumRoles.Staff),
             "KntFoldersUpdateOrderNotesAsyncCommand",
             "KntNotesNewAsyncCommand", "KntNotesNewExtendedAsyncCommand", "KntNotesSaveAsyncCommand",
@@ -162,6 +171,9 @@ public class CommandAuthorizationMatrixTests
         // The history (H25, H27): its retention and removing a deleted note for good.
         Add(nameof(EnumRoles.Admin),
             "KntHistorySaveRetentionAsyncCommand", "KntHistoryRemoveDeletedNoteAsyncCommand");
+
+        // The settings of the background jobs of the repository (J11).
+        Add(nameof(EnumRoles.Admin), "KntJobsSaveSettingsAsyncCommand");
 
         return matrix;
     }

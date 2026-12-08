@@ -8,9 +8,10 @@ public interface ISummaryWebApiService
 {
     Task<Result<DocumentProcessEstimateDto>> EstimateDocumentAsync(DocumentProcessRequestDto request, CancellationToken cancellationToken = default);
     Task<Result<DocumentProcessProgressDto>> SummarizeDocumentAsync(DocumentProcessRequestDto request, CancellationToken cancellationToken = default);
-    // The user's summary of a document in the repository of the session (null, none). Without notifying errors: it is asked every second.
-    Task<Result<DocumentProcessProgressDto>> GetDocumentProgressAsync(CancellationToken cancellationToken = default);
-    Task<Result<bool>> CancelDocumentAsync(CancellationToken cancellationToken = default);
+    // The user's runs in the repository of the session (T.3a, T29): running, queued and the last finished ones, the newest first. Without
+    // notifying errors: it is read at each change of the jobs hub.
+    Task<Result<List<DocumentProcessProgressDto>>> GetDocumentRunsAsync(CancellationToken cancellationToken = default);
+    Task<Result<bool>> CancelDocumentAsync(Guid jobId, CancellationToken cancellationToken = default);
     // The translations of a document, the last one first (2.1b2: «Continue» goes on with one not finished).
     Task<Result<List<DocumentTranslationDto>>> GetDocumentTranslationsAsync(Guid resourceId, CancellationToken cancellationToken = default);
     // The noise policy of the repository (2.2): read it, keep it (ProjectManager and Admin) and count what it leaves out.

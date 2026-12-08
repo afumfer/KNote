@@ -77,7 +77,7 @@ public class SimilarNotesServiceTests
     }
 
     [TestMethod]
-    public async Task ANoteChanged_IsIndexedAgainFirst()
+    public async Task ANoteChanged_AsksForItsUpdate_AndIsComparedWithItsPreviousVectorsMeanwhile()
     {
         using var fixture = await SemanticIndexFixture.CreateAsync();
         var note = await fixture.AddNoteAsync("Spectrum repair", Keyboard);
@@ -88,8 +88,17 @@ public class SimilarNotesServiceTests
         note.Topic = "Garden";
         note.Description = Garden;
         Assert.IsTrue((await fixture.Service.Notes.SaveAsync(note)).IsValid);
+        var meanwhile = await SimilarAsync(fixture, note.NoteId);
+
+        // T5: not indexed inside the request; the vectors there are (the previous text) serve, and its update is asked for.
+        Assert.IsTrue(meanwhile.IndexBeingUpdated);
+        CollectionAssert.Contains(Ids(meanwhile), keyboard.NoteId);
+        Assert.IsTrue(await fixture.IsPendingAsync(note.NoteId));
+
+        await fixture.RefreshAsync();
         var found = await SimilarAsync(fixture, note.NoteId);
 
+        Assert.IsFalse(found.IndexBeingUpdated);
         CollectionAssert.Contains(Ids(found), garden.NoteId);
         CollectionAssert.DoesNotContain(Ids(found), keyboard.NoteId);
         Assert.IsFalse(await fixture.IsPendingAsync(note.NoteId));

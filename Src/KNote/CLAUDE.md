@@ -162,7 +162,8 @@ independientes. Se configuran en `Server/appsettings.json` → sección `Reposit
 - `Service/Core` — clases base `KntService`/`IKntService` más `ServiceRef` (selección de repo/ORM, ver
   arriba).
 - `Service/Interfaces` + `Service/Services` — un par interfaz/implementación por objeto de dominio (Note,
-  Folder, KAttribute, NoteType, TraceNoteType, SystemValues, User, AiSession, ChatRoom, SemanticSearch, AtlasContext).
+  Folder, KAttribute, NoteType, TraceNoteType, SystemValues, User, AiSession, ChatRoom, SemanticSearch, AtlasContext, Jobs).
+- `Service/Jobs` — el motor de trabajos en segundo plano (ver «Trabajos en segundo plano» más abajo).
 - `Service/ServicesCommands` — clases de comando (`KntNoteCommands`, `KntFolderCommands`, etc.) construidas
   sobre `IPluginCommand`/`KntCommandServiceBase`. Exponen las operaciones de servicio a `KntScript`, el
   "lenguaje minimalista de automatización" mencionado en el README, invocado desde la consola de scripts de
@@ -208,14 +209,16 @@ independientes. Se configuran en `Server/appsettings.json` → sección `Reposit
   tupla. El envío de correo (`Service/Core/EmailSender`: `SmtpSettings`, `IEmailSender`) lo comparten `ClientWin` y
   `Server`. Tests en `Tests/ServiceTests/UserAccountServiceTests` y `UserPasswordResetServiceTests`.
 - **Alarmas que vencen** (`IKntNoteService`, comandos en `KntNoteCommands.cs`): `GetAlarmNotesIdAsync` (ids de nota,
-  `ClientWin`), `ConsumeDueAlarmsAsync` (las del usuario actual, Staff) y `ConsumeAllUsersDueAlarmsAsync` (de todos,
+  `ClientWin`, salvo las *Application info*), `ConsumeDueAlarmsAsync` (las del usuario actual, Staff; las *Application info* de la Web y de `ClientWin`) y `ConsumeAllUsersDueAlarmsAsync` (de todos,
   Admin) devuelven los mensajes vencidos de un tipo **tal como estaban al vencer** y los reprograman o desactivan
   (`KMessageDto.ApplyAlarmControl`) con una actualización condicional (`IKntNoteRepository.ConsumeDueMessagesAsync`:
   solo si siguen activados y vencidos), así que cada alarma la recibe un solo consumidor aunque consulten a la vez
   `ClientWin`, el `Server` y varias pestañas de la Web; quien no pudo avisar (el SMTP caído) la guarda como estaba.
   `GetAlarmNoticesAsync` da los datos actuales (`AlarmNoticeDto`) de los avisos *Application info* del usuario de una
   lista de ids (`KMessageDto.IsAppInfoNoticeFor`). El correo de una alarma *Email* es común
-  (`Service/Core/KntAlarmEmail`). Tests en `Tests/ServiceTests/AlarmNoticesServiceTests`. Usos: el panel de alarmas de
+  (`Service/Core/KntAlarmEmail`). Los avisos *Application info* que entrega `ConsumeDueAlarmsAsync` se anotan en el registro
+  de los trabajos como «Alarm notices» (T51, `JobKinds.AlarmNotices`): solo los que consumió esa llamada, con su usuario, sus notas y la
+  instalación (`IKntService.JobHost`, que pone cada host como `EmbeddingGenerators`; sin él, como en los tests, nada). Tests en `Tests/ServiceTests/AlarmNoticesServiceTests`. Usos: el panel de alarmas de
   `ClientWin`, la campana de la Web y el servicio de correo del `Server` (ver los `CLAUDE.md` de cada uno).
 - **Calendario de alarmas y panel de tareas de la Web** (`IKntNoteService.GetAlarmsCalendarAsync` y
   `GetTasksPanelAsync`, Guest, solo lectura). Las reglas son lógica pura de `Model/Core`, comunes al `Server` y a la Web,
@@ -257,9 +260,11 @@ independientes. Se configuran en `Server/appsettings.json` → sección `Reposit
   (`IKntService.HistoryOrigin`: `ServiceRef` Desktop, el `Server` Web, sus trabajos KNote) y lo cambia un ámbito (`KntHistoryOrigin.Begin`:
   el ejecutor de acciones y `create_task` del asistente, KntScript, el broker, los trabajos de `ClientWin`). Borrar guarda la última
   versión (la papelera, `DeletedNotesDays`); después del cambio, sin hacerlo fallar, la retención de esa nota (`HistoryRules.CopiesToEmpty`)
-  y la papelera (`KntHistory.PurgeDeletedNotesAsync`, también al abrir el repositorio: `ServiceRef` y `KntRepositories.OpenAsync`).
+  y la papelera (`KntHistory.PurgeDeletedNotesAsync`; también la purga diaria, `HistoryPurgeJob`, que el motor de cada host lanza al abrir el
+  repositorio y a las 03:00, y aplica la retención a todas las notas con copias antiguas).
   Retención: `SYSTEM/HISTORY_RETENTION` (`HistoryRetentionDto`, valores por defecto si no existe); `SYSTEM/HISTORY_START`, el día que
-  empezó. Nada de las notas que escribe KNote (`KntConst.HistoryExcludedNoteTypeNames`). Tests en `Tests/LineDiffTests`,
+  empezó. Nada de las notas que escribe KNote (`KntConst.HistoryExcludedNoteTypeNames`). Las ejecuciones de los trabajos en segundo plano
+  también son filas de `KLogs` (`EntityName` = `Job`, con su retención `JobLogDays`; ver «Trabajos en segundo plano», T.3c). Tests en `Tests/LineDiffTests`,
   `NoteChangeDescriberTests`, `HistoryRulesTests`, `RepositoryParityTests/HistoryParityTests`, `SchemaUpdateTests/SchemaUpdaterRevision11Tests`
   y `ServiceTests/NoteHistoryServiceTests`.
   **Las partes de una nota** (H.2a: tareas, recursos, alarmas, relaciones) son filas **de su nota** (H3), en la de su sesión, sin versión
@@ -420,8 +425,13 @@ independientes. Se configuran en `Server/appsettings.json` → sección `Reposit
     índices de varios modelos (la evaluación los compara; un Admin borra los que no son el actual).
   - **Indexado** (`Service/Core/KntSemanticIndexer`, independiente del host, con progreso y cancelación entre notas; lo
     hecho se conserva): *crear / actualizar* procesa las notas pendientes, *rehacer* recalcula todos los vectores
-    mientras la búsqueda sigue con los anteriores, ambos Admin; *poner al día* (antes de cada búsqueda: 50 notas o unos
-    10 s, nada si hay otra ejecución en marcha) es Guest; no se hace si la búsqueda solo se vuelve a mostrar
+    mientras la búsqueda sigue con los anteriores, ambos Admin; *poner al día* (`RefreshPendingAsync`: 50 notas o unos
+    10 s, nada si hay otra ejecución en marcha) es Guest. **La búsqueda nunca indexa dentro de la petición** (J6, T.2b del motor de
+    trabajos): la búsqueda, las parecidas y «Talks about…» buscan con los vectores que hay y **piden** la puesta al día al host
+    (`IKntService.IndexRefresher`, `IKntIndexRefresher`, que pone cada host como `EmbeddingGenerators`: el `IndexRefreshJob` de su motor,
+    mesa `Ai`, uno por repositorio), solo si hay pendientes que ella puede hacer (`SemanticIndexTexts.NeedsRefresh`), y lo dicen
+    (`SemanticSearchResultDto.IndexBeingUpdated`, `NoteSelectionResultDto.IndexBeingUpdated`): las apps ofrecen «Search again» al terminar.
+    Sin pedidor (KntScript, tests), solo informan. Con el mantenimiento del índice activo (3a.1, ver «Trabajos en segundo plano») no se pide nada: dicen quién las pondrá al día. No se pide si la búsqueda solo se vuelve a mostrar
     (`SemanticSearchRequestDto.BringIndexUpToDate = false`, ClientWin al volver a la pestaña *Search/Filter*). Una nota que falla
     se reintenta en la siguiente ejecución: las puestas al día rápidas la dejan tras `MaxFailuresPerProcess` (3) fallos en el
     proceso (y el aviso de la búsqueda la cuenta en `NotesForFullRun`); *crear / actualizar* y *rehacer* la intentan siempre
@@ -608,7 +618,10 @@ independientes. Se configuran en `Server/appsettings.json` → sección `Reposit
   las claves siguen igual, y una tarea renombrada guarda su nombre anterior en `AiTask.FormerNames` (el atributo «Task» de las notas
   de instrucciones guarda el nombre, y `AiTaskCatalog.Find` lo encuentra). **El motor** es `Ai/AiSummaryEngine`,
   genérico sobre piezas (`Model/Core/SummaryPieces`: las páginas de un PDF con su etiqueta «p. N», o trozos por párrafos sin
-  ella): lotes que caben en el contexto (`SummaryBatches`, unos 4 caracteres por token), apuntes de cada lote, «resúmenes de
+  ella): lotes que caben en el contexto (`SummaryBatches`, unos 3 caracteres por token: un manual técnico en español da 3,2-3,5 con
+  `qwen3.5:9b`, y con 4 sus lotes no cabían; Ollama recortaba antes en silencio lo que no cabía y ahora rechaza la llamada, «the prompt
+  is longer than the context length…», 2026-12-04; un lote rechazado así, `SummaryBatches.IsContextExceeded`, se lee en dos mitades,
+  `AiSummaryEngine.AskFittingAsync`, también en las uniones; una pieza sola que no cabe es el error del proveedor), apuntes de cada lote, «resúmenes de
   resúmenes» mientras no caben juntos y la redacción final, con las tareas sin herramientas de la etapa 4 (`AiResourceTask`) y la
   tarea `SummarizeLongDocument`; la 2.5 lo usará con notas sin cambiarlo. **KNote fija el contexto** de esas llamadas
   (`Ai/AiSummaryContext`: el «Context size» del proveedor o min(`/api/show`, 16.384) en Ollama; 32.000 en OpenAI y Anthropic).
@@ -617,7 +630,7 @@ independientes. Se configuran en `Server/appsettings.json` → sección `Reposit
   (`@DerivedFrom`, de la nota nueva a la del documento), con la versión original de la IA adjunta y bloqueada; los textos, en
   `LongDocumentRules`. La nota del documento no cambia (ni su fecha). Cancelado o fallido, no se guarda nada; un documento cambiado
   mientras se resumía, tampoco. Las páginas escaneadas sin texto se dejan fuera y la nota lo dice. Trabajos: `KntAtlasJobs`
-  (`DocumentProcess`, uno por usuario) y `Store.DocumentProcessing` en `ClientWin`. Tests en `Tests/SummaryRulesTests`,
+  (`DocumentProcess`) y `Store.DocumentProcessing` en `ClientWin`, varios por usuario en la cola (ver «Varios resúmenes en la cola»). Tests en `Tests/SummaryRulesTests`,
   `ServiceTests/DocumentSummaryServiceTests`, `InProcessIntegrationTests/SummaryInProcessTests`, `KntAtlasJobsTests` y
   `ClientWin.Tests/DocumentProcessingJobTests`; con un modelo real, `ServiceTests/AiDocumentProcessorSmokeTests` y la medida
   `ServiceTests/LongDocumentMeasure` (ver `ClientWin.Tests/CLAUDE.md`).
@@ -689,7 +702,7 @@ independientes. Se configuran en `Server/appsettings.json` → sección `Reposit
   y el smoke `ServiceTests/AiNoteClassifierSmokeTests` (`RequiresRealAiProvider`, `KNOTE_RESOURCE_SMOKE_MODEL`).
 - **El resumen de un periodo (KNote Atlas, etapa 2, 2.5, CU-16, CU-17, P1-P7)**: **un tipo más del trabajo de los resúmenes**
   (`EnumDocumentProcessKind.PeriodSummary`, `DocumentProcessRequestDto.Period`): la misma cola del `Server` (`KntAtlasJobs`,
-  `DocumentProcess`, uno por usuario: un resumen de un documento o de un periodo), el mismo trabajo de `ClientWin`, el mismo progreso
+  `DocumentProcess`: resúmenes de documentos y de periodos, varios por usuario), el mismo trabajo de `ClientWin`, el mismo progreso
   y la misma cancelación, y las mismas rutas (`api/summaries/documents/...`). `Ai/AiPeriodSummarizer` (desde `AiDocumentProcessor`):
   `IKntSummaryService.PreparePeriodAsync` (Staff: la selección y, de cada nota que entra, su ruta, su texto limpio, sus tareas con
   actividad en el periodo y las descripciones de sus recursos, sin el texto de sus documentos), las dudosas que queden preguntadas antes
@@ -725,11 +738,170 @@ independientes. Se configuran en `Server/appsettings.json` → sección `Reposit
   IA. Tests en `Tests/PeriodSummaryRulesTests`, `PeriodSummaryDocumentTests`, `PeriodConceptRulesTests`, `ServiceTests/PeriodSummaryServiceTests`,
   `InProcessIntegrationTests/SummaryInProcessTests`, el smoke `ServiceTests/PeriodSummarySmokeTests` y la medida
   `ServiceTests/PeriodSummaryMeasure` (ver `ClientWin.Tests/CLAUDE.md`).
+  **Con el historial** (KNote Atlas 3a.3, A10, A11): la selección (`KntNoteSelection.BuildAsync`) añade las notas con una fila del historial
+  cuya sesión se solapa con el periodo (`IKntHistoryRepository.GetNotesChangedBetweenAsync`, de `RegistryDateTime` a `LastDateTime`; sus fuentes,
+  con `GetSelectionSourcesAsync(..., alsoNoteIds)`; Dapper y EF con paridad), así entra una nota cambiada en el periodo y vuelta a cambiar
+  después. **La relevancia se decide con la nota actual** (la huella de las respuestas de la IA sigue valiendo); `PreparePeriodAsync` lee las
+  que cambiaron después del final **como estaban al final** (`HistoryRules.VersionAt`: la copia de la primera fila que empezó en el final o
+  después; una sesión que cruza el final se lee como quedó tras ella, no exacta; sin copia, la nota actual) en sus datos propios (tema, texto,
+  etiquetas, carpeta y atributos de «By concept»; las tareas y los recursos, los actuales), con `PeriodNoteDto.ReadAsAtEnd`/`VersionNotExact`,
+  la fecha de su último cambio en el periodo (`PeriodSummaryRules.ModifiedAtEnd`) y, en cada nota con filas en el periodo, la línea
+  `Changes in the period:` de su pieza (`PeriodSummaryRules.Changes`: los `RegistryMessage`, con su día, 10 líneas y 1.500 caracteres como
+  mucho). Las borradas después quedan fuera y se cuentan sin filtros (`NoteSelectionResultDto.NoLongerExist`); los datos del resumen dicen
+  desde cuándo hay historial (`HistoryStart`, `KntHistory.StartAsync`) y cuántas se leyeron así (`PeriodSummaryRules.HistoryText`). Tests en
+  `Tests/HistoryRulesTests`, `PeriodSummaryRulesTests`, `PeriodSummaryDocumentTests`, `RepositoryParityTests/HistoryParityTests`,
+  `NoteSelectionSourcesParityTests` y `ServiceTests/PeriodSummaryServiceTests`. La medida de la 3a (A13) es `ServiceTests/PeriodSummaryMeasure.History`
+  (sin IA, contra una copia; ver `ClientWin.Tests/CLAUDE.md`) y las pruebas a mano, la parte 5 de `C:\Dev\KNote-Atlas\Guia-evaluaciones.md`.
 - **Citas `#123` como enlaces** (`Model/Core/NoteCitationLinker`, sobre el HTML ya saneado, sin consultar si la nota
   existe): solo en texto (no en etiquetas, enlaces ni código; no `#urgente`, `C#123`, `#0` ni entidades `&#123;`). Abrir una
   nota por número pasa siempre por `IKntNoteService.GetCitedNoteAsync` (`api/notes/cited/{n}`), que no da las notas del
   sistema: los números son consecutivos y probarlos no debe llevar a las conversaciones de IA de otros. Web: ver
   `Client/CLAUDE.md`; `ClientWin`: ver `ClientWin/CLAUDE.md`.
+
+### Trabajos en segundo plano (el motor de trabajos)
+
+Especificación en `C:\Dev\KNote-Atlas\03-Trabajos.md` (el diseño en palabras sencillas, en el § 0 de `03-Etapa-3-Motor-de-trabajos.md`).
+**Es de KNote, no de KNote Atlas**: un solo motor, `Service/Jobs/KntJobEngine`, común al `Server` y a `ClientWin`, por el que pasará todo
+lo que KNote hace solo. **Un trabajo nuevo de fondo es un `IKntJob` registrado en el motor, nunca un temporizador o un `Task.Run` propio.**
+Entregas: T.1, el núcleo; **T.2a (2026-11-28), las dos apps sobre el motor, sin cambios para el usuario**: el `Server`
+(`KntJobsService`, ver `Server/CLAUDE.md`) y `ClientWin` (`Store.Jobs`, ver `ClientWin/CLAUDE.md`) tienen su motor; los trabajos de KNote Atlas de
+cada app son trabajos de la mesa `Ai` con sus fachadas de siempre (`KntAtlasJobs`, `SemanticIndexJob`...); las alarmas de correo del `Server`
+(`EmailAlarmsJob`) y las de la app (`DesktopAlarms`) van en la mesa ligera; y el primer trabajo nuevo, **`HistoryPurgeJob`** (C1): a las 03:00 y
+al abrir cada repositorio (`KntJobTraits.RunOnOpen`), vacía la papelera y aplica la retención a todas las notas con copias antiguas
+(`KntHistory.ApplyRetentionToAllAsync`, `IKntHistoryRepository.GetEntitiesWithContentBeforeAsync`). Ningún host vacía ya la papelera de forma
+síncrona al abrir un repositorio (T4). **T.2b, lo que se ve**: la búsqueda que no indexa (`IndexRefreshJob`, ver «Indexado» más arriba),
+el panel «Background jobs» con la pestaña *Now* (lo que corre y espera; «Cancel», quien lo pidió o un Admin, `JobPanelRules.CanCancel`) y el
+indicador «2 jobs running» (`JobPanelRules.Running`: un trabajo cuenta tras 2 s en marcha, T15), en las dos apps (`BackgroundJobsCtrl` en
+`ClientWin`; `api/jobs` (`GET` y `cancel`), `/jobshub` y `BackgroundJobsDialog` en la Web). *Scheduled*, los ajustes y «Run now», en la T.3b; *Log*, en la T.3c (T16, T49).
+Los trabajos de KNote Atlas de las dos apps **pasan su progreso al motor** (`Model/Core/AtlasJobProgress`: hecho y total de la columna
+«Progress» y el texto de su ventana en una línea, con `KntJobContext.Report`); la puesta al día del índice que KNote lanza sola tras un resumen,
+una traducción o los recursos es **de KNote** (`KntJobEngine.EnqueueAutomatic`: «KNote» en el panel, solo un Admin la cancela) y su estado dice
+por qué está (`AtlasJobProgress.AfterNote`/`AfterResources`); y en `ClientWin` ya no hay «un trabajo de KNote Atlas a la vez» (T18): uno de cada
+tipo, y el de otro tipo espera en la cola de la mesa `Ai`.
+**T.3a, varios resúmenes en la cola** (T23-T31): los resúmenes extendidos, las traducciones y los resúmenes de un periodo son **varios por
+usuario**, uno tras otro en la mesa `Ai` (T24). La regla pura es `Model/Core/DocumentProcessRules`: `RunKey` (la petición entera: tipo,
+documento, idioma sin mayúsculas ni espacios, extensión salvo en una traducción, modelo, `ContinueNoteId` y todos los campos del periodo, los
+atributos en cualquier orden; la misma petición es la misma ejecución, T27), `MaxPerUser` (5 en cola o en marcha por usuario y repositorio,
+`CanQueue`, `SummaryTexts.TooMany`, T28), `KeepFinished` (20 terminadas en memoria) y qué sigue cada ventana (`ForDocument`: la última de su
+documento y tipo; `ForPeriod`, T30). La estimación dice cuántos trabajos hay delante (`DocumentProcessEstimateDto.JobsAhead`,
+`SummaryTexts.JobsAhead`) y el asistente, su puesto (`SummaryTexts.QueuedAs`, `AiActionRules.Outcome`). `Server`: `GET documents/runs` y
+`POST documents/cancel/{jobId}` (T29, ver `Server/CLAUDE.md`); la Web sigue cada ejecución con el hub de trabajos (`KntJobWatch`, T23; sin hub,
+cada 10 s, T31). `ClientWin`: `Store.DocumentProcessing` guarda una `DocumentProcessRun` por ejecución (ver `ClientWin/CLAUDE.md`). Tests en
+`Tests/DocumentProcessRulesTests`, `InProcessIntegrationTests/KntAtlasJobsTests` y `SummaryInProcessTests`, `ServiceTests/AiProcessDocumentToolTests`
+y `ClientWin.Tests/DocumentProcessingJobTests`.
+**T.3b, lo programado** (T32-T37): la pestaña *Scheduled* del panel en las dos apps. Sus filas son `Model/Core/JobScheduledRules.Rows`: los
+trabajos periódicos de repositorio de **esta** instalación (`KntJobEngine.PeriodicKinds`), con sus ajustes (los guardados o los de serie), quién se
+ocupa (`HandledBy`: quien tiene su testigo, «Nobody right now» si nadie), la última ejecución (la más nueva entre la guardada y la del motor) y su
+estado; y, solo para ver, los que hace otra instalación (T35: las alarmas de correo del `Server` vistas desde `ClientWin`, con su latido,
+`OtherProgress`). En `ClientWin` también el autoguardado y la revisión de alarmas, como «This computer», y en la Web la revisión de alarmas
+de ese navegador, como «This browser» (`AlarmNotices.CheckSeconds`/`LastCheck`; no es un trabajo del `Server`) (T32, lo que la app anota:
+`DesktopJobs.LastAutoSave`/`LastAlarmsCheck`). «Run now» (ProjectManager+, `KntJobEngine.RunNow`; el `Server` solo acepta un tipo de
+`PeriodicKinds`) y «Settings ...» (Admin, T34): el editor de los trabajos periódicos de la instalación, con las reglas comunes de
+`Model/Core/JobSettingsEdit` (hora `HH:mm`, cada N minutos, ventana, días: los siete se guardan como ninguno, y uno activo sin días es un error,
+con el nombre del trabajo delante). **La ventana solo va con «cada N minutos»** (T38): con «cada día a las» se ve vacía y desactivada y no se guarda,
+`JobScheduleDto.GetErrorMessage` rechaza una hora con ventana y, en unos ajustes guardados antes con las dos, la ventana no se usa
+(`JobScheduleDto.Effective`, en `JobScheduleRules`, `JobTexts.Schedule` y `Merge`: con ella, 12:00 con 22:00–06:00 corría a las 22:00 y una
+ejecución perdida podía hacerse dos veces). **El límite de cada ejecución (`MaxItems`) no está en el editor** (T39): no limita el trabajo,
+solo lo parte (`MoreWork` vuelve al final de la cola al momento); es un valor de cada trabajo y el editor lo conserva como viene.
+`JobScheduledRules.Merge` no guarda un trabajo que queda como sus valores de serie (`SameSettings`) ni toca los de otras instalaciones; guardado, `KntJobEngine.RefreshAsync` lo lee al momento (las demás instalaciones, en su relectura de 2 min). **Las alarmas de
+correo del `Server` se encienden y se programan solo en el repositorio** (T40: apagadas de serie, con testigo; `Alarms:Email:Enabled` e
+`IntervalSeconds` ya no se leen, y KNote Local ya no tiene su interruptor). El testigo se renueva cuando ha pasado la mitad de su
+tiempo, no en cada tic (T33, `LeaseRules.NeedsRenewal`); `HistoryPurgeJob` lleva testigo (su ejecución al abrir un repositorio no lo espera).
+**«Background work on this computer»** (T36, `IKntJobHost.AutomaticWork`): apagado en `ClientWin` (`GeneralConfig.BackgroundWork`, *Options*) y
+encendido en el `Server` y KNote Local (`Jobs:AutomaticWork`; en KNote Local, el interruptor de *This computer* › *Server*). Apagado, la
+instalación no hace el trabajo automático de la mesa `Ai` (sus periódicos y empujones: «Off on this computer»), pero sí lo que pide una
+persona y lo que KNote lanza tras su trabajo (T22); la mesa ligera (la purga del historial, las alarmas) no cambia.
+`Jobs:Lanes` espera a la 3a (T37). Textos en `JobTexts` (región «The tab Scheduled»). Tests en `Tests/JobScheduledRulesTests`, `LeaseRulesTests`,
+`ServiceTests/JobEngineTests` (región T.3b), `InProcessIntegrationTests/JobsInProcessTests` y `LocalSettingsInProcessTests`, y
+`ClientWin.Tests/JobSettingsCtrlTests` y `OptionsModelTests`.
+**T.3c, el registro** (T41-T50): **las ejecuciones de los trabajos de un repositorio son filas del historial** (`KLogs`, `EntityName` =
+`HistoryEntities.Job`, `EntityId` = `JobLogRules.JobId(tipo)`, `EnumHistoryAction.Ran`/`Failed`; sin tabla nueva). El motor las anota al terminar
+cada ejecución, con el servicio con que corrió y **antes de cambiar su estado** (`KntJobEngine.RunAsync` → `KntHistory.NoteJobRunAsync`; nunca
+hace fallar el trabajo: un error va al log). Reglas puras en `Model/Core/JobLogRules`: se anota lo que hizo algo o falló, nunca «nada que hacer»
+(`IsNoted`); las de un día, una instalación y un usuario (el que lo pidió; sin él, KNote) van en una fila (`CanGroup`, `Add`: ejecuciones,
+elementos, fallos, canceladas, los últimos errores y las notas que tocó, la más nueva primero, `JobRunDetailsDto` en `ChangeDetails`); un fallo
+abre la suya y lo que viene detrás, otra; la línea legible es `Line`. **La fila de una ejecución es la más reciente del día de su instalación y su usuario** (`RowToGroupWith`, entre las
+filas del día del trabajo, `IKntHistoryRepository.GetRowsSinceAsync`, con paridad), no la última del trabajo: en un `Server` se intercalan, y así
+abría una fila en cada cambio (lo encontró la medida de la T.3c2: 461 ejecuciones de un día, 371 filas; ahora 21). Las notas las da cada trabajo (`KntJobOutcome.Notes`; los de KNote Atlas, con
+`Service/Jobs/KntAtlasOutcomes`, el mismo en las dos apps) y se guardan con su número y tema, solo las que existen y no son del sistema
+(`IKntNoteRepository.GetNoteTitlesAsync`, Dapper y EF). Retención: `HistoryRetentionDto.JobLogDays` (90 por defecto, de 0 a 3.650; 0 no anota
+nada); la purga diaria (`HistoryPurgeJob`, `KntHistory.PurgeJobRowsAsync`, `IKntHistoryRepository.DeleteRowsBeforeAsync`, con paridad en
+`HistoryParityTests`) borra las más antiguas (con 0, todas) y anota su propia ejecución. **Se ven en «Repository changes»** para cualquier usuario
+(«Background jobs» en «What», sin estado ni versión; `HistoryRules.ChangeKinds`/`WhatText`), con «Open note» / «Open note ...» (T48:
+`JobLogRules.NotesToOpen`, las que siguen existiendo), y en la pestaña *Log* del panel (T49, las dos apps: la misma consulta, los últimos 7 días,
+`JobTexts` región «The tab Log»). **Los avisos *Application info* entregados** (T51) también son filas `Job` («Alarm notices»,
+ver «Alarmas que vencen»): no son un trabajo del motor, los anota el comando que los consume. Tests en `Tests/JobLogRulesTests`, `HistoryRulesTests`, `RepositoryParityTests/HistoryParityTests`,
+`ServiceTests/JobLogServiceTests`, `InProcessIntegrationTests/JobsInProcessTests` y `ClientWin.Tests/BackgroundJobsCtrlTests` y
+`RepositoryChangesCtrlTests`. Un test que mira la base de datos tras una ejecución espera a que **termine** (estado `Scheduled` o la
+`CompletionAsync`), no a que empiece: la anotación retrasa el final. La medida es `Tests/ServiceTests/JobsStateMeasure` (ver `ClientWin.Tests/CLAUDE.md`) y las pruebas a mano, la parte 4 de `C:\Dev\KNote-Atlas\Guia-evaluaciones.md`.
+**KNote Atlas 3a.1, el índice mantenido** (especificación en `C:\Dev\KNote-Atlas\03-Etapa-3a.md`, A1-A5, A8): **`Service/Jobs/IndexMaintenanceJob`**, un
+periódico de la mesa `Ai`, `Maintenance`, con testigo, en los dos hosts; **apagado de serie**, cada 15 min, 50 notas por ejecución (`MaxItems`). Cada
+ejecución pasa por el comando Staff `SemanticSearch.MaintainIndexAsync`, que **solo** trabaja con el trabajo encendido y el testigo de esta
+instalación (`IndexMaintenanceJob.CannotMaintainAsync`, con `IKntService.JobHost`; el motor lo pone en el servicio con que corre un trabajo si no lo
+tiene), dentro de `KntAuthorizationBypass`: `KntSemanticIndexer` con su límite, también las notas de más de 64 fragmentos, sin reintentar las que
+fallaron 3 veces en el proceso, cediendo entre notas (`Yield` → `MoreWork`, como al llegar al límite); con el índice sin terminar de crear o rehacer,
+lo termina y lo marca listo (`KeepState`), y con el índice listo no escribe su estado. **Condiciones** (A5): el modelo de embeddings del repositorio
+resoluble aquí (`IKntJobServiceCondition`, nuevo: el motor la pregunta, asíncrona, al releer los ajustes y el estado; sin él no toma el testigo,
+`JobTexts.ModelNotHere`) y, en `ClientWin`, Staff en ese repositorio (`DesktopJobHost.CannotRun`, `JobTexts.NeedsStaff`). **El empujón** (A3):
+marcar una nota (`KntSemanticIndexer.MarkStaleAsync`) o crearla (`NoteAdded`) llama a `IKntIndexRefresher.Nudge`, que el host pasa al motor
+(`Nudge` de `IndexMaintenance` a 5 min, `IndexMaintenanceJob.NudgeDelay`; cada cambio lo aplaza). **Con el mantenimiento activo** (A8: encendido y
+su testigo vigente, de cualquier instalación; `IndexMaintenanceJob.KeeperAsync`, `SemanticSearch.GetIndexMaintainerAsync`, Guest) la búsqueda,
+las parecidas y «Talks about…» **no piden** la puesta al día y dicen quién pondrá al día las notas (`IndexMaintainedBy`, `JobTexts.Maintainer`:
+«this Server», «this computer», «the Server», «another computer: PC, user»; textos en `SemanticIndexTexts.Maintained*`, sin «Search again»), y la
+puesta al día que KNote lanzaba sola tras un resumen o los recursos pasa a ser un empujón inmediato si esta instalación tiene el testigo y nada
+si lo tiene otra (`KntJobEngine.Keeper`, lo que el motor leyó). Sin mantenimiento, todo sigue igual. Tests en `Tests/ServiceTests/IndexMaintenanceJobTests`,
+`JobTextsMaintainerTests`, `SemanticIndexTextsTests`, `InProcessIntegrationTests/JobsInProcessTests` y `ClientWin.Tests/IndexMaintenanceDesktopTests`.
+**KNote Atlas 3a.2, las fotos y los documentos** (A1, A2, A4, A6): **`Ai/Jobs/ResourcesMaintenanceJob`** (en `KNote.Ai`: necesita un modelo de chat;
+lo que sabe el `Service`, tipo, valores de serie y la comprobación, en `Service/Jobs/ResourcesMaintenance`), mesa `Ai`, **`Idle`**, con testigo,
+periódico, en los dos hosts; **apagado de serie**, cada 30 min **entre 01:00 y 06:00**, 20 recursos por ejecución. Cada ejecución es el lote de la
+etapa 4 (`AiResourceProcessor.ProcessAsync(..., maxItems, maintenance: true, yield)`: una foto, un documento leído, una página o un resumen cuentan
+uno; lo que no hace nada no cuenta: un fichero que no está en esta instalación o un documento escaneado que espera sus páginas; al llegar al
+límite o al ceder, que se mira **entre dos recursos** sin cancelar el que está haciendo, `LimitReached` → `MoreWork`), nunca con
+las descripciones de personas (`Skip`), por los comandos Staff `PrepareMaintenanceAsync`/`SaveMaintenanceRunAsync` de `IKntResourceContentService`
+(solo con el trabajo encendido y su testigo aquí, `KntJobsState.CannotMaintainAsync`, común con el índice, dentro de `KntAuthorizationBypass`).
+**El modelo es el LLM recomendado del repositorio y solo ese** (sin el predeterminado como reserva: lo eligió el Admin para el repositorio, A7):
+sin él, `JobTexts.NoRecommendedLlm`; sin ese modelo en la instalación, `ModelNotHere` (`IKntJobServiceCondition`: no toma el testigo). Si no ve
+imágenes (`AiModelCapabilities`), solo los documentos, y la línea del registro lo dice (`JobTexts.NoImages`). Cada host da sus proveedores de chat
+y cómo crear un cliente, y lo que hace con el índice cuando hizo algo (lo de siempre tras «Process pending resources»: `IndexAfter` en el `Server`,
+`SemanticIndexJob.Start` con causa en `ClientWin`; con el mantenimiento del índice, sus descripciones ya lo empujan al marcar las notas).
+`ResourceProcessingProgressDto.DocumentsRead` son los documentos leídos de verdad (lo que cuenta el registro y decide si se pone al día el índice);
+la barra de progreso usa `DocumentsReadDone`, los intentados. **Un testigo de otra instalación dice hasta cuándo** (`LeaseRules.FreeFor`,
+`JobTexts.HeldBy(lease, me)`: «The Server keeps this job until 21:07»): un `Server` parado sin soltarlo («Stop» de Visual Studio) lo conserva hasta
+caducar, y la app de escritorio espera 2 min más (hasta unos 12,5 min). La pestaña *Scheduled* de las dos apps se vuelve a leer cada
+`JobPanelRules.ScheduledRefresh` (30 s) mientras se ve, sin avisar de los errores de esa relectura. Tests en
+`Tests/ServiceTests/ResourcesMaintenanceJobTests`, `LeaseRulesTests`, `CommandAuthorizationMatrixTests` y `ClientWin.Tests/IndexMaintenanceDesktopTests`.
+
+- **Piezas** (`Service/Jobs/KntJob.cs`): `IKntJob` (`Kind`, `Traits`, `DefaultSettings`, `RunAsync`), `KntJobTraits` (ámbito repositorio o
+  instalación, mesa, urgencia, si necesita testigo, si es periódico, en qué hosts, si corre al abrir un repositorio), `KntJobContext` (el
+  `IKntService` del repositorio, los ajustes, lo pedido, `Cancel`: parar ya; `Yield`: parar tras la unidad conservando lo hecho y devolver
+  `MoreWork`; `Report`), `KntJobOutcome`, `IKntJobHost` (lo que pone cada host: la instalación, sus repositorios, el servicio con que corre cada
+  trabajo y su `ReleaseService`, `AutomaticWork` y `CannotRun`), `IKntJobCondition` (un trabajo que dice él mismo por qué no puede correr aquí),
+  `KntDelegateJob` (un trabajo hecho con una función) y `KntInstallationId`. Los tipos (`JobKinds`) y DTO en `Model/Jobs`. Una ejecución sin nada
+  que hacer no escribe en la base de datos, solo en memoria (T12).
+- **Reglas puras** (`Model/Core`, con sus tests): `JobScheduler.Next` (dos mesas, `Ai` y `Light`, un trabajo a la vez en cada una; la urgencia,
+  `Interactive` > `Maintenance` > `Idle`, y dentro, el orden de llegada; ceder: un `Maintenance`/`Idle` ante uno más urgente de su mesa o ante una
+  persona usando el modelo en la mesa `Ai`; un `Interactive` nunca cede), `JobScheduleRules` (cada N minutos, a una hora con la ejecución perdida
+  hecha una vez, ventana que puede cruzar la medianoche, días; horas locales), `LeaseRules` (el testigo: pegajoso, 10 min, nadie toma uno
+  vigente, al caducar el `Server` lo toma al momento y la app de escritorio espera 2 min más, 30 s de margen entre relojes), `JobPanelRules` (qué
+  muestra *Now* y en qué orden, qué cuenta el indicador, quién cancela) y `JobTexts` (los motivos de `Waiting` y los textos del panel, en inglés).
+- **El motor** (`KntJobEngine`): `Register`, `Start`/`StopAsync` (parar cancela la cola, espera lo que corre y suelta los testigos), `Enqueue`
+  (lo pide una persona; uno como mucho por repositorio, tipo y dueño), `RunNow`, `Nudge` (se aplaza con cada empujón), `Cancel`,
+  `PersonUsingModel()` (un `IDisposable` por turno del asistente), `Snapshot`/`Get`/`CompletionAsync` y el evento `Changed` (los cambios de
+  estado al momento, el progreso ≤ 4/s; llega en los hilos del motor). `TickAsync` (cada 30 s, o cuando lo pida un host o un test): los
+  periódicos de cada repositorio, con sus ajustes y estados releídos cada 2 min, el testigo renovado en cada tic, los que tocan a la cola, los
+  empujones y el latido (el progreso en su estado cada minuto). Cada trabajo corre en su tarea (`ConfigureAwait(false)`), nunca en el hilo de
+  quien llama; una excepción es un `Failed` y la cola sigue. El reloj es un `TimeProvider` (`KntJobEngineOptions.Clock`).
+- **La tabla de trabajos** (J2, sin tabla nueva): `SystemValues`, ámbito `JOBS`, protegido entero en `KntSystemValueProtectedKeys`.
+  `SETTINGS` (`JobsSettingsDto`) con `IKntService.Jobs` (`KntJobsCommands.cs`: `GetSettingsAsync` y `GetStatesAsync` Guest, `SaveSettingsAsync`
+  Admin, validados y anotados en el historial con sus valores, `StructureChangeDescriber.JobsSettings`); `STATE:<tipo>` (`JobStateDto`: última
+  ejecución, próxima vez, testigo, progreso del latido) **solo lo escribe el motor** (`Service/Jobs/KntJobsState`, interno) con la escritura
+  condicional `IKntSystemValuesRepository.TryReplaceAsync` (comparar y sustituir, Dapper y EF con paridad: de dos a la vez gana uno), y nunca se
+  anota. Lo que pide una persona no se guarda.
+- Tests: `Tests/JobSchedulerTests`, `JobScheduleRulesTests`, `LeaseRulesTests`, `RepositoryParityTests/SystemValueReplaceParityTests`,
+  `ServiceTests/JobsServiceTests` y `ServiceTests/JobEngineTests` (trabajos falsos y un reloj manual, `Tests/Helpers/JobEngineTestKit`; dos
+  motores sobre la misma base de datos para el testigo). T.2b: `Tests/JobPanelRulesTests`, `ServiceTests/IndexRefreshJobTests`,
+  `InProcessIntegrationTests/JobsInProcessTests` (`api/jobs`, el hub y la búsqueda que pide la puesta al día) y `ClientWin.Tests/BackgroundJobsCtrlTests`;
+  los tests de la búsqueda usan `Tests/Helpers/TestIndexRefresher` (cuenta las peticiones) y `SemanticIndexFixture.RefreshAsync` (lo que hace el trabajo).
 
 ### Client (Blazor) vs ClientWin (WinForms) — dos caminos de acceso a datos muy distintos
 

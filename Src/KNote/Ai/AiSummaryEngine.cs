@@ -10,7 +10,8 @@ namespace KNote.Ai;
 /// the model's context and writes notes of each one; joins the notes while they don't fit together («summaries of summaries»);
 /// and writes the final text from them. It doesn't know where the pieces come from: what each call asks is given by the caller
 /// (LongDocumentRules for a document). Tool-less calls (AiResourceTask), with the reasoning turned off; it stops between calls when
-/// canceled, and nothing is kept: what it writes is only the result.
+/// canceled, and nothing is kept: what it writes is only the result. A batch the provider refuses as longer than the context is read
+/// in two halves (AskFittingAsync).
 /// </summary>
 public static class AiSummaryEngine
 {
@@ -59,12 +60,20 @@ public static class AiSummaryEngine
         foreach (var batch in batches)
         {
             progress?.Invoke(new Step(EnumDocumentProcessPhase.Reading, callsDone, callsTotal));
-            var request = requests.Batch(batch);
-            var answer = await AskAsync(chatClient, provider, systemPrompt, request, SummaryBatches.NotesOutputTokens, cancellationToken);
-            read += request.Length;
-            callsDone++;
-            if (answer.Length > 0)
-                notes.Add(answer);
+            await AskFittingAsync(batch, requests.Batch,
+                request => AskAsync(chatClient, provider, systemPrompt, request, SummaryBatches.NotesOutputTokens, cancellationToken),
+                (_, answer, length) =>
+                {
+                    read += length;
+                    callsDone++;
+                    if (answer.Length > 0)
+                        notes.Add(answer);
+                },
+                () =>
+                {
+                    callsTotal++;
+                    progress?.Invoke(new Step(EnumDocumentProcessPhase.Reading, callsDone, callsTotal));
+                });
         }
         if (notes.Count == 0)
             throw new InvalidOperationException($"The model {provider.Model} gave no notes of the document.");
@@ -116,15 +125,62 @@ public static class AiSummaryEngine
                     continue;
                 }
                 progress?.Invoke(calls, planned);
-                var request = join(group);
-                var answer = await AskAsync(chatClient, provider, systemPrompt, request, SummaryBatches.NotesOutputTokens, cancellationToken);
-                read += request.Length;
-                calls++;
-                joined.Add(answer.Length > 0 ? answer : string.Join(LongDocumentRules.NotesSeparator, group));
+                await AskFittingAsync(group, join,
+                    request => AskAsync(chatClient, provider, systemPrompt, request, SummaryBatches.NotesOutputTokens, cancellationToken),
+                    (part, answer, length) =>
+                    {
+                        read += length;
+                        calls++;
+                        joined.Add(answer.Length > 0 ? answer : string.Join(LongDocumentRules.NotesSeparator, part));
+                    },
+                    () =>
+                    {
+                        planned++;
+                        progress?.Invoke(calls, planned);
+                    });
             }
+            // Split groups (AskFittingAsync) give more notes: a round that doesn't leave fewer would be repeated for ever.
+            var fewer = joined.Count < current.Count;
             current = joined;
+            if (!fewer)
+                break;
         }
         return new Joined(current, read, calls);
+    }
+
+    /// <summary>
+    /// The call of a batch (of pieces or of notes) and, if the provider refuses it as longer than the context (the characters per
+    /// token are an estimate: SummaryBatches.CharactersPerToken), the batch in two halves, each one read the same way. answered: each
+    /// call made, in order, with its items, its answer and the characters of its request; split: each batch split, before its halves.
+    /// A single item that doesn't fit is the provider's error.
+    /// </summary>
+    public static async Task AskFittingAsync<T>(IReadOnlyList<T> items, Func<IReadOnlyList<T>, string> request, Func<string, Task<string>> ask,
+        Action<IReadOnlyList<T>, string, int> answered, Action split)
+    {
+        var text = request(items);
+        string answer;
+        try
+        {
+            answer = await ask(text);
+        }
+        catch (Exception ex) when (items.Count > 1 && IsContextExceeded(ex))
+        {
+            split?.Invoke();
+            var half = items.Count / 2;
+            await AskFittingAsync(items.Take(half).ToList(), request, ask, answered, split);
+            await AskFittingAsync(items.Skip(half).ToList(), request, ask, answered, split);
+            return;
+        }
+        answered(items, answer, text.Length);
+    }
+
+    /// <summary>Whether the provider refused the call as longer than the context (the message of the exception or of an inner one).</summary>
+    public static bool IsContextExceeded(Exception exception)
+    {
+        for (var ex = exception; ex != null; ex = ex.InnerException)
+            if (ex is not OperationCanceledException && SummaryBatches.IsContextExceeded(ex.Message))
+                return true;
+        return false;
     }
 
     /// <summary>One call of the summary: a request with the system prompt, without tools; its answer, trimmed.</summary>

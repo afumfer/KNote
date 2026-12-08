@@ -112,22 +112,30 @@ public class KNoteAiToolsHost : IKNoteAiToolsHost
         return provider ?? _store.Settings.Ai.Providers.FirstOrDefault(p => p.IsChat);
     }
 
-    public async Task<string> StartDocumentProcessAsync(IKntService service, AiProviderRef provider, DocumentProcessRequestDto request)
+    // What a new run would wait for in the queue of the app (T.3a, T24).
+    public int AiJobsAhead() => _store.Jobs.AiJobsAhead();
+
+    public async Task<Result<DocumentProcessProgressDto>> StartDocumentProcessAsync(IKntService service, AiProviderRef provider,
+        DocumentProcessRequestDto request)
     {
         if (_repository == null)
-            return "The assistant has no repository.";
+        {
+            var noRepository = new Result<DocumentProcessProgressDto>();
+            noRepository.AddErrorMessage("The assistant has no repository.");
+            return noRepository;
+        }
 
         var index = await service.SemanticSearch.GetIndexStatusAsync();
         var hasIndex = index.IsValid && index.Entity?.Status != EnumSemanticIndexStatus.None;
 
-        // On the UI thread, as a click in its window: the job publishes its progress there.
-        bool Start() => _store.DocumentProcessing.Start(service, _repository.Name, provider, request, hasIndex);
-        bool started;
+        // On the UI thread, as a click in its window: the job publishes its progress there. Queued after the others (T.3a, T24).
+        Result<DocumentProcessRun> Start() => _store.DocumentProcessing.Start(service, _repository.Name, provider, request, hasIndex);
+        Result<DocumentProcessRun> started;
         if (_uiContext == null || SynchronizationContext.Current == _uiContext)
             started = Start();
         else
         {
-            var done = new TaskCompletionSource<bool>(TaskCreationOptions.RunContinuationsAsynchronously);
+            var done = new TaskCompletionSource<Result<DocumentProcessRun>>(TaskCreationOptions.RunContinuationsAsynchronously);
             _uiContext.Post(_ =>
             {
                 try { done.SetResult(Start()); }
@@ -135,7 +143,11 @@ public class KNoteAiToolsHost : IKNoteAiToolsHost
             }, null);
             started = await done.Task;
         }
-        return started ? null : SummaryTexts.OtherRunning;
+        if (started.IsValid)
+            return new Result<DocumentProcessProgressDto>(started.Entity.Progress);
+        var failed = new Result<DocumentProcessProgressDto>();
+        failed.AddErrorMessage(started.ErrorMessage);
+        return failed;
     }
 
     private async Task ShowNoteForEditingAsync(IKntService service, Guid noteId)

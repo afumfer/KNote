@@ -44,6 +44,8 @@ public partial class NoteEditorForm : KntForm, IViewNoteEditorEmbeddable<NoteExt
     private SplitContainer splitContainerTraceSimilar;
     private ListView listViewSimilarNotes;
     private Label labelSimilarNotesStatus;
+    // A thin moving bar under the header while they are looked for (as the Web).
+    private ProgressBar progressSimilarNotes;
     private Button buttonRelateSimilarNote;
     private List<NoteSearchHitDto> _similarNotes = new();
     private int _similarNotesVersion;
@@ -296,6 +298,7 @@ public partial class NoteEditorForm : KntForm, IViewNoteEditorEmbeddable<NoteExt
         _similarNotes = new();
         listViewSimilarNotes.Items.Clear();
         labelSimilarNotesStatus.Text = "";
+        progressSimilarNotes.Visible = false;
         _historyVersion++;
         _historyRows = new();
         _historyRestorable.Clear();
@@ -1582,24 +1585,45 @@ public partial class NoteEditorForm : KntForm, IViewNoteEditorEmbeddable<NoteExt
                 await OpenSimilarNoteAsync();
         };
 
-        var labelSimilarNotes = new Label { AutoSize = true, Text = "Similar notes:", Location = new Point(LogicalToDeviceUnits(5), LogicalToDeviceUnits(12)) };
+        // One line of three columns (not positions measured before the form is scaled): the caption, the status filling what is left
+        // (cut with «…» and its whole text as a tooltip if it doesn't fit) and «Relate». Anchored only left and right, each one is centered
+        // in the height of the line, so the two texts are on the same line at any scaling.
+        var labelSimilarNotes = new Label { AutoSize = true, Anchor = AnchorStyles.Left, Text = "Similar notes:", Margin = new Padding(LogicalToDeviceUnits(5), 0, 0, 0) };
         labelSimilarNotesStatus = new Label
         {
-            AutoSize = true, ForeColor = SystemColors.GrayText,
-            Location = new Point(labelSimilarNotes.Right + LogicalToDeviceUnits(12), LogicalToDeviceUnits(12))
+            // Not AutoSize (it would grow with its text and never cut it): as high as the line (its default height cut the text at 200 %)
+            // and its text centered in it, as the caption, centered in the line too.
+            AutoSize = false, Anchor = AnchorStyles.Top | AnchorStyles.Bottom | AnchorStyles.Left | AnchorStyles.Right, AutoEllipsis = true,
+            TextAlign = ContentAlignment.MiddleLeft,
+            ForeColor = SystemColors.GrayText,
+            Margin = new Padding(LogicalToDeviceUnits(12), 0, LogicalToDeviceUnits(6), 0)
         };
-        buttonRelateSimilarNote = new Button { Text = "Relate", Dock = DockStyle.Right, AutoSize = true, UseVisualStyleBackColor = true };
+        buttonRelateSimilarNote = new Button { Text = "Relate", Anchor = AnchorStyles.Right, AutoSize = true, UseVisualStyleBackColor = true, Margin = Padding.Empty };
         buttonRelateSimilarNote.Click += async (s, e) => await RelateSimilarNoteAsync();
-        var panelSimilarHeader = new Panel { Dock = DockStyle.Top, Height = LogicalToDeviceUnits(34), Padding = new Padding(0, LogicalToDeviceUnits(4), LogicalToDeviceUnits(4), LogicalToDeviceUnits(4)) };
-        panelSimilarHeader.Controls.Add(labelSimilarNotes);
-        panelSimilarHeader.Controls.Add(labelSimilarNotesStatus);
-        panelSimilarHeader.Controls.Add(buttonRelateSimilarNote);
+        var panelSimilarHeader = new TableLayoutPanel
+        {
+            Dock = DockStyle.Top, Height = LogicalToDeviceUnits(34), ColumnCount = 3, RowCount = 1,
+            Padding = new Padding(0, LogicalToDeviceUnits(4), LogicalToDeviceUnits(4), LogicalToDeviceUnits(4))
+        };
+        panelSimilarHeader.ColumnStyles.Add(new ColumnStyle(SizeType.AutoSize));
+        panelSimilarHeader.ColumnStyles.Add(new ColumnStyle(SizeType.Percent, 100));
+        panelSimilarHeader.ColumnStyles.Add(new ColumnStyle(SizeType.AutoSize));
+        panelSimilarHeader.RowStyles.Add(new RowStyle(SizeType.Percent, 100));
+        panelSimilarHeader.Controls.Add(labelSimilarNotes, 0, 0);
+        panelSimilarHeader.Controls.Add(labelSimilarNotesStatus, 1, 0);
+        panelSimilarHeader.Controls.Add(buttonRelateSimilarNote, 2, 0);
         new ToolTip().SetToolTip(buttonRelateSimilarNote, "Relate the selected note to this one");
 
         splitContainerTraceSimilar = new SplitContainer { Dock = DockStyle.Fill, Orientation = Orientation.Horizontal, Size = tabTraceNotes.ClientSize };
         tabTraceNotes.Controls.Remove(splitContainerTraceNotes);
         splitContainerTraceSimilar.Panel1.Controls.Add(splitContainerTraceNotes);
+        progressSimilarNotes = new ProgressBar
+        {
+            Dock = DockStyle.Top, Height = LogicalToDeviceUnits(4), Style = ProgressBarStyle.Marquee, MarqueeAnimationSpeed = 30, Visible = false
+        };
+        // Docked last to first: the header on top, the bar under it, the list filling the rest.
         splitContainerTraceSimilar.Panel2.Controls.Add(listViewSimilarNotes);
+        splitContainerTraceSimilar.Panel2.Controls.Add(progressSimilarNotes);
         splitContainerTraceSimilar.Panel2.Controls.Add(panelSimilarHeader);
         tabTraceNotes.Controls.Add(splitContainerTraceSimilar);
         splitContainerTraceSimilar.SplitterDistance = splitContainerTraceSimilar.Height * 62 / 100;
@@ -1617,7 +1641,15 @@ public partial class NoteEditorForm : KntForm, IViewNoteEditorEmbeddable<NoteExt
         Result<SemanticSearchResultDto> result;
         try
         {
-            result = await _ctrl.GetSimilarNotesAsync();
+            // First whether they can be shown (quick): the section is shown, with its moving bar, while they are looked for.
+            var available = await _ctrl.CanShowSimilarNotesAsync();
+            if (IsDisposed || version != _similarNotesVersion)
+                return; // another note, or asked again meanwhile
+            splitContainerTraceSimilar.Panel2Collapsed = !available;
+            if (!available)
+                return;
+            progressSimilarNotes.Visible = true;
+            result = await _ctrl.GetSimilarNotesAsync(availabilityChecked: true);
         }
         catch (Exception ex)
         {
@@ -1625,8 +1657,9 @@ public partial class NoteEditorForm : KntForm, IViewNoteEditorEmbeddable<NoteExt
             result.AddErrorMessage(ex.Message);
         }
         if (IsDisposed || version != _similarNotesVersion)
-            return; // another note, or asked again meanwhile
+            return; // another note, or asked again meanwhile (that one hides the bar)
 
+        progressSimilarNotes.Visible = false;
         splitContainerTraceSimilar.Panel2Collapsed = result == null;
         if (result == null)
             return;
@@ -1646,7 +1679,12 @@ public partial class NoteEditorForm : KntForm, IViewNoteEditorEmbeddable<NoteExt
             item.SubItems.Add(note.Fragment);
             listViewSimilarNotes.Items.Add(item);
         }
-        labelSimilarNotesStatus.Text = _similarNotes.Count == 0
+        // T5: the note is being brought up to date in the background; its similar notes, with the vectors there are.
+        labelSimilarNotesStatus.Text = !string.IsNullOrEmpty(result.Entity.IndexMaintainedBy)
+            ? SemanticIndexTexts.NoteMaintained(result.Entity.IndexMaintainedBy)
+            : result.Entity.IndexBeingUpdated
+            ? SemanticIndexTexts.NoteBeingUpdated
+            : _similarNotes.Count == 0
             ? $"None {SemanticSearchRules.MinSimilarNotes:0.00} or more similar, not related to this note yet."
             : "";
         ListViewColumnResizer.Resize(listViewSimilarNotes, SimilarNotesPrimaryColumnIndex);

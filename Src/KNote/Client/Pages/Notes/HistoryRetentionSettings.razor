@@ -5,7 +5,7 @@
 @attribute [Authorize(Roles = "Admin")]
 
 @* The retention of the history of the notes (H7, H25), a tab of the admin panel: how long the versions of the notes are kept and
-   the deleted notes can be recovered. Before saving a shorter one it says what it shortens and when it applies
+   the deleted notes can be recovered, and the days of the log of the background jobs (T50). Before saving a shorter one it says what it shortens and when it applies
    (HistoryRules.RetentionReductions): reducing a period empties versions. *@
 
 <KntIndexHeader Section="KntSections.HistoryRetention" Subtitle="How long the versions of the notes are kept" />
@@ -41,6 +41,9 @@
                 </KntField>
                 <KntField Label="Days in the deleted notes" Component="DeletedNotesDays" Help="Then a deleted note can no longer be recovered.">
                     <RadzenNumeric Name="DeletedNotesDays" TValue="int" @bind-Value="@edited.DeletedNotesDays" Min="0" Max="@HistoryRetentionDto.MaxDeletedNotesDays" />
+                </KntField>
+                <KntField Label="Days of the background jobs log" Component="JobLogDays" Help="0: the background jobs are not noted.">
+                    <RadzenNumeric Name="JobLogDays" TValue="int" @bind-Value="@edited.JobLogDays" Min="0" Max="@HistoryRetentionDto.MaxJobLogDays" />
                 </KntField>
             </div>
             @if (Error is string error)

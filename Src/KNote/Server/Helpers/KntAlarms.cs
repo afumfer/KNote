@@ -1,36 +1,30 @@
 using System;
+using System.Collections.Generic;
 using System.Threading;
 using System.Threading.Tasks;
 using KNote.Model;
 using KNote.Model.Dto;
+using KNote.Model.Jobs;
+using KNote.Server.Local;
 using KNote.Service.Core;
+using KNote.Service.Jobs;
 using Microsoft.Extensions.Configuration;
 using Microsoft.Extensions.DependencyInjection;
-using Microsoft.Extensions.Hosting;
 using Microsoft.Extensions.Logging;
 using Microsoft.Extensions.Options;
 
 namespace KNote.Server.Helpers;
 
 /// <summary>
-/// The "Alarms" configuration section: how often the web app checks the user's Application info alarms, and the
-/// service that sends the Email alarms (off by default: ClientWin may be sending them, see EmailAlarmsService).
+/// The "Alarms" configuration section: how often the web app checks the user's Application info alarms. The Email alarms are a job of
+/// each repository (EmailAlarmsJob), turned on and scheduled in its settings (Background jobs › Scheduled › Settings), not here (T40).
 /// </summary>
 public class AlarmsConfig
 {
     public int AppInfoCheckSeconds { get; set; } = 60;
 
-    public EmailAlarmsConfig Email { get; set; } = new();
-
     // Between 15 seconds and an hour, whatever is configured.
     public int CheckSeconds => Math.Clamp(AppInfoCheckSeconds, 15, 3600);
-}
-
-public class EmailAlarmsConfig
-{
-    public bool Enabled { get; set; }
-
-    public int IntervalSeconds { get; set; } = 60;
 }
 
 public static class KntAlarms
@@ -39,74 +33,78 @@ public static class KntAlarms
     {
         // Bound when used (the in-process tests can override it).
         services.Configure<AlarmsConfig>(configuration.GetSection("Alarms"));
-        services.AddSingleton<EmailAlarmsService>();
-        services.AddHostedService(provider => provider.GetRequiredService<EmailAlarmsService>());
+        // A job of the Server's engine (KntJobsService registers it).
+        services.AddSingleton<EmailAlarmsJob>();
         return services;
     }
 }
 
 /// <summary>
-/// Sends the Email alarms of every user of every repository of the Server (KntRepositories), every
-/// Alarms:Email:IntervalSeconds, without a browser open: each due one, consumed (Notes.ConsumeAllUsersDueAlarmsAsync:
-/// sent once, also with ClientWin sending them), is sent to its user's email through the Server's SMTP account (the
-/// "Email" section) with the same email as ClientWin (KntAlarmEmail). A repository or an email that fails is logged and
-/// the others go on. When the SMTP server fails, the alarm is put back as it was, to be sent the next time; a user
-/// without an email is a permanent failure, written in the alarm's comment (as ClientWin does). It runs without a user
-/// (the Server's services don't enforce authorization). Off unless Alarms:Email:Enabled.
+/// Sends the Email alarms of every user of a repository, without a browser open: a periodic job of the light lane of the Server's engine
+/// (KNote's background jobs, T.2a; before, EmailAlarmsService). **Turned on and scheduled in the repository** (T40): off by default (every
+/// minute when on), an Admin turns it on in Background jobs › Scheduled › Settings; before, Alarms:Email:Enabled and IntervalSeconds of the
+/// Server, no longer read. With a lease: one Server sends the ones of a repository (two Servers on the same database would send them from
+/// two accounts). Each due one, consumed (Notes.ConsumeAllUsersDueAlarmsAsync: sent once, also with ClientWin sending them), is sent to
+/// its user's email through the Server's SMTP account (the "Email" section) with the same email as ClientWin (KntAlarmEmail). An email that
+/// fails is logged and the others go on. When the SMTP server fails, the alarm is put back as it was, to be sent the next time; a user
+/// without an email is a permanent failure, written in the alarm's comment (as ClientWin does). It runs without a user (the Server's
+/// services don't enforce authorization). Without the Server's email account it consumes nothing: the job waits with its reason (and leaves
+/// its lease to a Server that has one).
 /// </summary>
-public class EmailAlarmsService : BackgroundService
+public class EmailAlarmsJob : IKntJob, IKntJobCondition
 {
     private readonly KntRepositories _repositories;
     private readonly IEmailSender _sender;
     private readonly IOptions<EmailConfig> _email;
-    private readonly IOptions<AlarmsConfig> _config;
-    private readonly ILogger<EmailAlarmsService> _logger;
+    private readonly ILogger<EmailAlarmsJob> _logger;
+    private readonly bool _local;
 
-    public EmailAlarmsService(KntRepositories repositories, IEmailSender sender, IOptions<EmailConfig> email,
-        IOptions<AlarmsConfig> config, ILogger<EmailAlarmsService> logger)
+    public EmailAlarmsJob(KntRepositories repositories, IEmailSender sender, IOptions<EmailConfig> email, IConfiguration configuration,
+        IServiceProvider services, ILogger<EmailAlarmsJob> logger)
     {
         _repositories = repositories;
         _sender = sender;
         _email = email;
-        _config = config;
         _logger = logger;
+        _local = services.GetService<KntLocalData>() != null;
+
+        // LEGACY(email-alarms-config): the Server's switch and interval of the Email alarms, before they were of each repository (T40).
+        if (configuration["Alarms:Email:Enabled"] != null || configuration["Alarms:Email:IntervalSeconds"] != null)
+            _logger.LogWarning("Alarms:Email:Enabled and Alarms:Email:IntervalSeconds are no longer used: the Email alarms are turned on and " +
+                "scheduled in each repository, in Background jobs › Scheduled › Settings (Admin).");
     }
 
-    // Whether it is on is read in each round: in KNote Local it is turned on and off from the app (the interval applies
-    // the next time the server starts).
-    protected override async Task ExecuteAsync(CancellationToken stoppingToken)
+    public string Kind => JobKinds.EmailAlarms;
+
+    public KntJobTraits Traits { get; } = new(EnumJobScope.Repository, EnumJobLane.Light, EnumJobPriority.Maintenance,
+        NeedsLease: true, Periodic: true, RunsOn: EnumJobHosts.Server);
+
+    // Off until an Admin turns them on in the repository: nobody starts sending emails by updating KNote.
+    public JobSettingsDto DefaultSettings => new() { Enabled = false, Schedule = new JobScheduleDto { EveryMinutes = 1 } };
+
+    public string CannotRun(Guid? repositoryId)
     {
-        var interval = TimeSpan.FromSeconds(Math.Clamp(_config.Value.Email.IntervalSeconds, 15, 3600));
-        bool? wasEnabled = null;
-
-        using var timer = new PeriodicTimer(interval);
-        try
-        {
-            do
-            {
-                var enabled = _config.Value.Email.Enabled;
-                if (enabled != wasEnabled)
-                {
-                    if (enabled)
-                        _logger.LogInformation("The Email alarms service sends the alarms of every repository every {seconds} seconds, without a user (authorization is not enforced).",
-                            interval.TotalSeconds);
-                    else
-                        _logger.LogInformation("The Email alarms service is off (Alarms:Email:Enabled).");
-                    wasEnabled = enabled;
-                }
-
-                if (enabled)
-                    await SendDueAlarmsAsync(stoppingToken);
-            }
-            while (await timer.WaitForNextTickAsync(stoppingToken));
-        }
-        catch (OperationCanceledException) when (stoppingToken.IsCancellationRequested)
-        {
-            // The Server is stopping: the service ends here, without the exception the debugger stops on.
-        }
+        var email = _email.Value;
+        if (!string.IsNullOrWhiteSpace(email.Host) && !string.IsNullOrWhiteSpace(email.FromAddress))
+            return null;
+        return _local ? "The email account of this computer is not configured (This computer › Email)"
+            : "The email account of this Server is not configured (the \"Email\" section: Host, FromAddress)";
     }
 
-    /// <summary>One round: the due Email alarms of every repository. The number of emails sent.</summary>
+    public async Task<KntJobOutcome> RunAsync(KntJobContext context)
+    {
+        // «Run now» of a job turned off in the repository does not send them either.
+        if (context.Settings is { Enabled: false })
+            return KntJobOutcome.NothingToDo(JobTexts.TurnedOff);
+        if (CannotRun(context.RepositoryId) is string reason)
+            return KntJobOutcome.NothingToDo(reason);
+        var (sent, failed, notes) = await SendDueAlarmsAsync(context.Service, SmtpSettings.FromConfig(_email.Value));
+        return sent == 0 && failed == 0 ? KntJobOutcome.NothingToDo()
+            : new KntJobOutcome(failed > 0 && sent == 0 ? EnumJobRunResult.Failed : EnumJobRunResult.Done,
+                $"{sent} sent{(failed > 0 ? $", {failed} not sent" : "")}", sent, failed, Notes: notes);
+    }
+
+    /// <summary>One round of every repository (for the tests): the due Email alarms. The number of emails sent.</summary>
     public async Task<int> SendDueAlarmsAsync(CancellationToken cancellationToken = default)
     {
         var email = _email.Value;
@@ -125,7 +123,9 @@ public class EmailAlarmsService : BackgroundService
                 break;
             try
             {
-                sent += await SendDueAlarmsAsync(repository, settings);
+                using var service = _repositories.CreateService(repository, null, null);
+                service.Logger = _logger;
+                sent += (await SendDueAlarmsAsync(service, settings)).Sent;
             }
             catch (Exception ex)
             {
@@ -135,32 +135,36 @@ public class EmailAlarmsService : BackgroundService
         return sent;
     }
 
-    private async Task<int> SendDueAlarmsAsync(KntRepositoryEntry repository, SmtpSettings settings)
+    // The due Email alarms of the repository of the service: how many were sent and how many could not be, and the notes of the sent
+    // ones (the row of the job in the history, T46).
+    private async Task<(int Sent, int Failed, List<Guid> Notes)> SendDueAlarmsAsync(IKntService service, SmtpSettings settings)
     {
-        using var service = _repositories.CreateService(repository, null, null);
-        service.Logger = _logger;
-
         var due = await service.Notes.ConsumeAllUsersDueAlarmsAsync(EnumNotificationType.Email);
         if (!due.IsValid)
-        {
-            _logger.LogError("The Email alarms of the repository {repository} could not be read: {error}", repository.RepositoryId, due.ErrorMessage);
-            return 0;
-        }
+            throw new InvalidOperationException($"The Email alarms could not be read: {due.ErrorMessage}");
 
-        var sent = 0;
+        var (sent, failed) = (0, 0);
+        var notes = new List<Guid>();
         foreach (var message in due.Entity)
         {
             try
             {
                 if (await SendAsync(service, message, settings))
+                {
                     sent++;
+                    if (message.NoteId is Guid noteId)
+                        notes.Add(noteId);
+                }
+                else
+                    failed++;
             }
             catch (Exception ex)
             {
+                failed++;
                 _logger.LogError(ex, "The Email alarm {message} could not be sent.", message.KMessageId);
             }
         }
-        return sent;
+        return (sent, failed, notes);
     }
 
     private async Task<bool> SendAsync(IKntService service, KMessageDto message, SmtpSettings settings)

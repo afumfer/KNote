@@ -29,7 +29,8 @@ public static class AiResourceProcessor
 
     public static async Task<Result<ResourceProcessingProgressDto>> ProcessAsync(IKntService service, IChatClient chatClient,
         AiProviderRef provider, ResourceProcessingOptionsDto options, IProgress<ResourceProcessingProgressDto> progress = null,
-        ILogger logger = null, CancellationToken cancellationToken = default)
+        ILogger logger = null, CancellationToken cancellationToken = default, int? maxItems = null, bool maintenance = false,
+        CancellationToken yield = default)
     {
         var result = new Result<ResourceProcessingProgressDto>();
         var run = new ResourceProcessingProgressDto
@@ -40,12 +41,35 @@ public static class AiResourceProcessor
         };
         progress?.Report(run.Copy());
 
+        // Stage 3a (A2): the maintenance does at most maxItems in a run (a photo described, a document read, a page transcribed or a
+        // document summarized: one each, also when it fails); with more to do, LimitReached. Yield (the engine asks it to give its place):
+        // the same, between two resources, without canceling the one it is doing. Its preparing and its pace go through its Staff commands
+        // (maintenance), which only work with the job on and its lease here.
+        // What does nothing does not count (3a.2): a file that is not in this installation, a scanned document waiting for its pages. With
+        // as many of them as the limit, each run tried only those and went back to the queue at once, with nothing done.
+        var budget = maxItems ?? int.MaxValue;
+        var used = 0;
+        bool Spent()
+        {
+            if (used < budget && !yield.IsCancellationRequested)
+                return false;
+            run.LimitReached = true;
+            return true;
+        }
+        int Idle() => run.NotAvailable + run.DocumentsWaiting;
+        void GiveBackIfIdle(int idleBefore)
+        {
+            if (Idle() > idleBefore)
+                used--;
+        }
+
         var status = await service.ResourceContent.GetProcessingStatusAsync();
         var known = status.IsValid ? status.Entity : null;
         var paces = new Paces(known?.SecondsPerPhoto, known?.SecondsPerDocument, known?.SecondsPerPage);
         // The pages of the documents not read yet are known once they are read.
         var pagesExpected = known != null && options != null ? ResourceProcessingTexts.ToProcess(known, options).Pages : 0;
-        var plan = await service.ResourceContent.PrepareProcessingAsync(options);
+        var plan = maintenance ? await service.ResourceContent.PrepareMaintenanceAsync(options)
+            : await service.ResourceContent.PrepareProcessingAsync(options);
         if (!plan.IsValid)
         {
             run.Phase = EnumResourceProcessingPhase.Failed;
@@ -72,20 +96,26 @@ public static class AiResourceProcessor
         run.Step = EnumResourceProcessingStep.Photos;
         foreach (var photo in photos)
         {
-            if (cancellationToken.IsCancellationRequested)
+            if (cancellationToken.IsCancellationRequested || Spent())
                 break;
+            used++;
+            var idle = Idle();
             await TryAsync(run, photo.GetTitle(), (photo.ResourceId, 0), logger, cancellationToken, async () =>
             {
                 var described = await AiPhotoDescriber.DescribeAsync(service, chatClient, provider, photo.ResourceId,
                     plan.Entity.ReplacePersonDescriptions, logger, cancellationToken);
                 if (described.IsValid)
+                {
                     run.PhotosDescribed++;
+                    run.AddNote(photo.NoteId);
+                }
                 else if (described.ListErrorMessage.Contains(AiPhotoRules.FileNotAvailableMessage))
                     run.NotAvailable++;
                 else
                     return described.ErrorMessage;
                 return null;
             });
+            GiveBackIfIdle(idle);
             run.PhotosDone++;
             Report(run, progress, clock, paces, pagesExpected, photoClock.Elapsed.TotalSeconds);
         }
@@ -96,8 +126,10 @@ public static class AiResourceProcessor
         run.Step = EnumResourceProcessingStep.ReadingDocuments;
         foreach (var document in toRead)
         {
-            if (cancellationToken.IsCancellationRequested)
+            if (cancellationToken.IsCancellationRequested || Spent())
                 break;
+            used++;
+            var idle = Idle();
             await TryAsync(run, ResourceInfoDto.FileNameOf(document.Name), (document.ResourceId, 0), logger, cancellationToken, async () =>
             {
                 var read = await service.ResourceContent.ReadDocumentAsync(document.ResourceId);
@@ -113,9 +145,15 @@ public static class AiResourceProcessor
                 }
                 else if (!read.IsValid)
                     return read.ErrorMessage;
+                else
+                {
+                    run.DocumentsRead++;
+                    run.AddNote(document.NoteId);
+                }
                 return null;
             });
-            run.DocumentsRead++;
+            GiveBackIfIdle(idle);
+            run.DocumentsReadDone++;
             Report(run, progress, clock, paces, pagesExpected, 0);
         }
 
@@ -136,9 +174,13 @@ public static class AiResourceProcessor
             Report(run, progress, clock, paces, pagesExpected, 0);
             foreach (var (document, page) in pages)
             {
-                if (cancellationToken.IsCancellationRequested)
+                var pending = !skip.Contains(document.ResourceId);
+                if (cancellationToken.IsCancellationRequested || pending && Spent())
                     break;
-                if (!skip.Contains(document.ResourceId))
+                if (pending)
+                {
+                    used++;
+                    var idle = Idle();
                     await TryAsync(run, $"{ResourceInfoDto.FileNameOf(document.Name)}, page {page}", (document.ResourceId, page), logger,
                         cancellationToken, async () =>
                         {
@@ -146,7 +188,10 @@ public static class AiResourceProcessor
                                 logger, cancellationToken);
                             var errors = transcribed.ListErrorMessage;
                             if (transcribed.IsValid)
+                            {
                                 run.PagesTranscribed++;
+                                run.AddNote(document.NoteId);
+                            }
                             else if (errors.Contains(AiDocumentRules.FileNotAvailableMessage))
                             {
                                 // Nor its other pages: counted once for the document.
@@ -157,6 +202,8 @@ public static class AiResourceProcessor
                                 return transcribed.ErrorMessage;
                             return null;
                         });
+                    GiveBackIfIdle(idle);
+                }
                 run.PagesDone++;
                 Report(run, progress, clock, paces, pagesExpected, pageClock.Elapsed.TotalSeconds);
             }
@@ -167,16 +214,23 @@ public static class AiResourceProcessor
         run.Step = EnumResourceProcessingStep.Documents;
         foreach (var document in documents)
         {
-            if (cancellationToken.IsCancellationRequested)
+            var pending = !skip.Contains(document.ResourceId);
+            if (cancellationToken.IsCancellationRequested || pending && Spent())
                 break;
-            if (!skip.Contains(document.ResourceId))
+            if (pending)
+            {
+                used++;
+                var idle = Idle();
                 await TryAsync(run, document.GetTitle(), (document.ResourceId, 0), logger, cancellationToken, async () =>
                 {
                     var summarized = await AiDocumentSummarizer.SummarizeAsync(service, chatClient, provider, document.ResourceId,
                         plan.Entity.ReplacePersonDescriptions, logger, cancellationToken);
                     var errors = summarized.ListErrorMessage;
                     if (summarized.IsValid)
+                    {
                         run.DocumentsSummarized++;
+                        run.AddNote(document.NoteId);
+                    }
                     else if (errors.Contains(AiDocumentRules.FileNotAvailableMessage))
                         run.NotAvailable++;
                     else if (errors.Contains(AiDocumentRules.NeedsTranscriptionMessage))
@@ -187,6 +241,8 @@ public static class AiResourceProcessor
                         return summarized.ErrorMessage;
                     return null;
                 });
+                GiveBackIfIdle(idle);
+            }
             run.DocumentsDone++;
             Report(run, progress, clock, paces, pagesExpected, documentClock.Elapsed.TotalSeconds);
         }
@@ -196,7 +252,7 @@ public static class AiResourceProcessor
         run.RemainingSeconds = null;
         run.Phase = cancellationToken.IsCancellationRequested ? EnumResourceProcessingPhase.Canceled : EnumResourceProcessingPhase.Completed;
 
-        var saved = await service.ResourceContent.SaveProcessingRunAsync(new ResourceProcessingRunDto
+        var runDone = new ResourceProcessingRunDto
         {
             PhotosDescribed = run.PhotosDescribed,
             PhotoSeconds = photoClock.Elapsed.TotalSeconds,
@@ -204,7 +260,9 @@ public static class AiResourceProcessor
             DocumentSeconds = documentClock.Elapsed.TotalSeconds,
             PagesTranscribed = run.PagesTranscribed,
             PageSeconds = pageClock.Elapsed.TotalSeconds
-        });
+        };
+        var saved = maintenance ? await service.ResourceContent.SaveMaintenanceRunAsync(runDone)
+            : await service.ResourceContent.SaveProcessingRunAsync(runDone);
         if (!saved.IsValid)
             logger?.LogWarning("«Process pending resources»: the pace of the run could not be kept: {error}", saved.ErrorMessage);
 

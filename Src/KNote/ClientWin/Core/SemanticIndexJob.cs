@@ -1,7 +1,9 @@
 using KNote.Model;
 using KNote.Model.Dto;
+using KNote.Model.Jobs;
 using KNote.Service.Core;
 using KNote.Service.Interfaces;
+using KNote.Service.Jobs;
 
 namespace KNote.ClientWin.Core;
 
@@ -18,15 +20,20 @@ public class SemanticIndexJob
     private static readonly TimeSpan PublishInterval = TimeSpan.FromMilliseconds(250);
 
     private readonly DomainEventBus _events;
+    private readonly DesktopJobs _jobs;
     private readonly object _lock = new();
     private SynchronizationContext _uiContext;
     private CancellationTokenSource _cancellation;
     private SemanticIndexProgressDto _progress;
     private DateTime _lastPublished;
+    // The progress to the panel «Background jobs» (the engine, T.2b) and why KNote started the run itself (null: a person did).
+    private Action<AtlasJobProgress.Line> _toEngine;
+    private string _cause;
 
-    public SemanticIndexJob(DomainEventBus events)
+    public SemanticIndexJob(DomainEventBus events, DesktopJobs jobs)
     {
         _events = events;
+        _jobs = jobs;
     }
 
     public bool IsRunning { get; private set; }
@@ -61,30 +68,62 @@ public class SemanticIndexJob
 
     public bool IsOf(IKntService service) => Service != null && service != null && Service.IdServiceRef == service.IdServiceRef;
 
-    /// <summary>Starts a run for the repository of the service: false if there is one running (of any repository).</summary>
-    public bool Start(IKntService service, string repositoryName, bool rebuild)
+    /// <summary>
+    /// Starts a run for the repository of the service: false if there is one running (of any repository). cause: KNote starts it itself,
+    /// after a summary or the resources (AtlasJobProgress): the panel shows it as KNote's, with why it is there (T.2b).
+    /// </summary>
+    public bool Start(IKntService service, string repositoryName, bool rebuild, string cause = null)
     {
         if (IsRunning)
             return false;
+        // Stage 3a, A8: started by KNote with the maintenance of the index active, a nudge of the maintenance if this app keeps it, and
+        // nothing if another installation does.
+        if (cause != null && service?.RepositoryRef?.RepositoryId is Guid repositoryId && _jobs.Engine is { } engine)
+        {
+            var (keeper, mine) = engine.Keeper(repositoryId, JobKinds.IndexMaintenance);
+            if (keeper != null)
+            {
+                if (mine)
+                    engine.Nudge(repositoryId, JobKinds.IndexMaintenance, TimeSpan.Zero);
+                return false;
+            }
+        }
+        _cause = cause;
 
         _uiContext = SynchronizationContext.Current;
         _cancellation = new CancellationTokenSource();
         Service = service;
         RepositoryName = repositoryName;
         IsRunning = true;
+        // Queued while another job of the Ai lane runs (T.2b: the engine queues it); Preparing when it starts.
         lock (_lock)
-            _progress = new SemanticIndexProgressDto { RepositoryName = repositoryName, Rebuild = rebuild, Phase = EnumSemanticIndexPhase.Preparing };
+            _progress = new SemanticIndexProgressDto
+            {
+                RepositoryName = repositoryName, Rebuild = rebuild,
+                Phase = _jobs.AiLaneBusy ? EnumSemanticIndexPhase.Queued : EnumSemanticIndexPhase.Preparing
+            };
         Publish(force: true);
 
+        // A job of the Ai lane of the app's engine (T.2a): off the UI thread, as before, and in the panel.
         var cancellation = _cancellation;
-        Completion = Task.Run(() => RunAsync(service, rebuild, cancellation));
+        Completion = _jobs.RunOwnAsync(JobKinds.SemanticIndex, service, cancellation,
+            toEngine => { _toEngine = toEngine; return RunAsync(service, rebuild, cancellation); },
+            notRun: () => End(new SemanticIndexProgressDto { Phase = EnumSemanticIndexPhase.Canceled }, cancellation),
+            automatic: cause != null);
         return true;
     }
 
     public void Cancel() => _cancellation?.Cancel();
 
-    private async Task RunAsync(IKntService service, bool rebuild, CancellationTokenSource cancellation)
+    private async Task<KntJobOutcome> RunAsync(IKntService service, bool rebuild, CancellationTokenSource cancellation)
     {
+        // Its turn in the Ai lane: no longer queued.
+        lock (_lock)
+            if (_progress.Phase == EnumSemanticIndexPhase.Queued)
+                _progress.Phase = EnumSemanticIndexPhase.Preparing;
+        Publish(force: true);
+        _toEngine?.Invoke(AtlasJobProgress.Of(Progress, _cause));
+
         SemanticIndexProgressDto final;
         try
         {
@@ -106,6 +145,12 @@ public class SemanticIndexJob
             final = new SemanticIndexProgressDto { Phase = EnumSemanticIndexPhase.Failed, Message = ex.InnerException?.Message ?? ex.Message };
         }
 
+        End(final, cancellation);
+        return KntAtlasOutcomes.Of(final);
+    }
+
+    private void End(SemanticIndexProgressDto final, CancellationTokenSource cancellation)
+    {
         final.RepositoryName = RepositoryName;
         lock (_lock)
             _progress = final;
@@ -120,6 +165,7 @@ public class SemanticIndexJob
         lock (_lock)
             _progress = progress;
         Publish(force: false);
+        _toEngine?.Invoke(AtlasJobProgress.Of(progress, _cause));
     }
 
     private void Publish(bool force)

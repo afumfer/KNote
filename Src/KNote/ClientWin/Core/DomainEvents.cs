@@ -38,6 +38,12 @@ public record ServiceCommandExecuting(CommandExecutingEventArgs Args);
 public record ServiceCommandExecuted(CommandExecutedEventArgs Args);
 
 /// <summary>
+/// A background job changed (KNote's job engine, Store.Jobs): its state, its progress (at most 4 a second) or why it waits. Published on the
+/// UI thread. For the panel «Background jobs» and the status bar.
+/// </summary>
+public record JobChanged(KNote.Model.Jobs.JobSnapshotDto Job);
+
+/// <summary>
 /// Republished on Store.Events by Store.AddController/RemoveController/AddServiceRef/RemoveServiceRef/
 /// OnControllerNotification - migrated from Store's own dedicated EventHandler&lt;T&gt; fields
 /// (AddedController/RemovedController/ControllerStateChanged/AddedServiceRef/RemovedServiceRef/
@@ -83,7 +89,7 @@ public record SemanticIndexProgressChanged(SemanticIndexJob Job);
 public record ResourceProcessingProgressChanged(ResourceProcessingJob Job);
 
 /// <summary>
-/// Published by Store.DocumentProcessing (on the UI thread) when its summary of a long document starts, goes on or ends (KNote
-/// Atlas, stage 2): its window and the status bar of the main window show it.
+/// Published by Store.DocumentProcessing (on the UI thread) when one of its runs (an extended summary, a translation or a period summary;
+/// KNote Atlas, stage 2) starts, goes on, moves in the queue or ends (T.3a): its window and the status bar of the main window show it.
 /// </summary>
-public record DocumentProcessingProgressChanged(DocumentProcessingJob Job);
+public record DocumentProcessingProgressChanged(DocumentProcessingJob Job, DocumentProcessRun Run);

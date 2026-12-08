@@ -87,14 +87,13 @@ public partial class LongDocumentSummaryForm : KntForm, IViewLongDocumentSummary
         var running = _ctrl.IsRunning;
         progressRun.Visible = running;
         progressRun.Value = (int)Math.Round(SummaryTexts.Share(progress) * 100);
-        labelProgress.Text = progress == null ? (_ctrl.OtherRunning ? SummaryTexts.OtherRunning : "")
+        labelProgress.Text = progress == null ? ""
             : running ? $"{SummaryTexts.Progress(progress)}{Environment.NewLine}{SummaryTexts.RunningOf(_ctrl.Kind)}"
-            : _ctrl.OtherRunning ? $"{SummaryTexts.Progress(progress)}{Environment.NewLine}{(_ctrl.IndexRunning ? SummaryTexts.IndexRunning : SummaryTexts.OtherRunning)}"
             : SummaryTexts.Progress(progress);
         labelProgress.ForeColor = progress?.Phase == EnumDocumentProcessPhase.Failed ? Color.Firebrick : SystemColors.ControlText;
 
         comboLanguage.Enabled = comboLength.Enabled = comboModel.Enabled = buttonEstimate.Enabled = !running;
-        buttonGenerate.Enabled = !running && !_ctrl.OtherRunning && _ctrl.Provider != null;
+        buttonGenerate.Enabled = !running && _ctrl.Provider != null;
         buttonCancelRun.Visible = running;
         buttonOpenNote.Visible = !running && SummaryTexts.HasNote(progress);
         labelUnfinished.Visible = buttonContinue.Visible = _ctrl.Unfinished != null;

@@ -24,9 +24,26 @@ public static class SummaryTexts
         "The AI reads the whole document by parts and writes its extended summary in a new note, next to the note of the document and related " +
         "to it. The note of the document doesn't change.";
     public const string Running = "An extended summary is being written: it goes on if you close this window.";
-    public const string OtherRunning = "Another task of KNote Atlas is running: wait until it ends.";
     public const string IndexRunning = "Updating the search index: wait until it ends.";
-    public const string YoursRunning = "You have another extended summary or translation going on: wait until it ends.";
+
+    // Several queued, one after another (T.3a, T24): the most of a user (DocumentProcessRules.MaxPerUser).
+    public static readonly string TooMany =
+        $"You already have {DocumentProcessRules.MaxPerUser} extended summaries, translations or period summaries queued or running: " +
+        "wait until one ends.";
+
+    /// <summary>What a new run would wait for (the estimate, T24): nothing if the AI queue is empty.</summary>
+    public static string JobsAhead(int jobs) => jobs switch
+    {
+        <= 0 => "",
+        1 => "It will start after 1 job of the AI queue.",
+        _ => $"It will start after {jobs} jobs of the AI queue."
+    };
+
+    /// <summary>Of a run the assistant started (process_document, T24): where it waits, if it is queued; null if it started.</summary>
+    public static string QueuedAs(DocumentProcessProgressDto run) =>
+        run is { Phase: EnumDocumentProcessPhase.Queued }
+            ? run.QueuePosition > 0 ? $"queued, number {run.QueuePosition} in the AI queue" : "queued in the AI queue"
+            : null;
 
     // The translation (2.1b2).
     public const string TranslateTitle = "Translate document";
@@ -115,6 +132,8 @@ public static class SummaryTexts
             lines.Add(MissingPages(estimate.MissingPages));
         if (estimate.IsPaid)
             lines.Add($"The whole document is sent to {providerName ?? "the provider"}, which charges for it.");
+        if (estimate.JobsAhead > 0)
+            lines.Add(JobsAhead(estimate.JobsAhead));
         return lines;
     }
 
@@ -132,6 +151,8 @@ public static class SummaryTexts
             lines.Insert(1, $"First, the AI is asked about {(estimate.DoubtfulToClassify == 1 ? "1 doubtful note" : $"{estimate.DoubtfulToClassify} doubtful notes")} (in those calls).");
         if (estimate.IsPaid)
             lines.Add($"The notes are sent to {providerName ?? "the provider"}, which charges for it.");
+        if (estimate.JobsAhead > 0)
+            lines.Add(JobsAhead(estimate.JobsAhead));
         return lines;
     }
 

@@ -3,6 +3,7 @@ using KNote.ClientWin.Core;
 using KNote.ClientWin.Utils;
 using KNote.Model;
 using KNote.Model.Core;
+using KNote.Model.Dto;
 
 namespace KNote.ClientWin.Views;
 
@@ -249,9 +250,11 @@ public partial class RepositoryPeriodSummaryForm : KntForm, IViewPeriodSummary
         var progress = _ctrl.Progress;
         progressSummary.Maximum = Math.Max(progress?.CallsTotal ?? 1, 1);
         progressSummary.Value = Math.Min(progress?.CallsDone ?? 0, progressSummary.Maximum);
-        progressSummary.Style = progress?.CallsTotal > 0 ? ProgressBarStyle.Continuous : ProgressBarStyle.Marquee;
+        // Waiting in the queue, the bar stays still until it starts.
+        progressSummary.Style = progress?.CallsTotal > 0 || progress?.Phase == EnumDocumentProcessPhase.Queued
+            ? ProgressBarStyle.Continuous : ProgressBarStyle.Marquee;
         labelProgress.Text = running ? $"{_ctrl.ProgressText}\r\n{SummaryTexts.PeriodRunning}"
-            : _ctrl.OtherRunning ? SummaryTexts.OtherRunning : _ctrl.ProgressText;
+            : _ctrl.ProgressText;
         buttonCancelSummary.Visible = running;
         linkOpenNote.Visible = _ctrl.CanOpenNote;
         buttonEstimate.Enabled = !running && _ctrl.Selection?.Notes.Any(n => n.IsIncluded) == true;

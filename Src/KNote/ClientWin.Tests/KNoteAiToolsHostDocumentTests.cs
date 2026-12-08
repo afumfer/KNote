@@ -8,8 +8,8 @@ namespace KNote.ClientWin.Tests;
 
 /// <summary>
 /// ClientWin's side of process_document (KNote Atlas 2.1b2b): the model is the one of «Extended summary» (the repository's
-/// recommended LLM), and starting it is the run of Store.DocumentProcessing in the assistant's repository, refused while another
-/// run of KNote Atlas goes on.
+/// recommended LLM), and starting it is a run of Store.DocumentProcessing in the assistant's repository: the same request gives the
+/// run there is, another one is queued behind it (T.3a).
 /// </summary>
 [TestClass]
 public class KNoteAiToolsHostDocumentTests
@@ -17,7 +17,7 @@ public class KNoteAiToolsHostDocumentTests
     private static readonly AiProviderRef Recommended = new() { Alias = "Good", Provider = EnumAiProvider.OpenAI, Model = "gpt-6-luna", Kind = EnumAiProviderKind.Chat };
 
     [TestMethod]
-    public async Task ItStartsTheRunOfTheStore_WithTheRepositorysModel_AndNotWhileAnotherOneGoesOn()
+    public async Task ItStartsTheRunOfTheStore_WithTheRepositorysModel_AndTheSameRequestIsTheSameRun()
     {
         var service = new FakeKntService();
         var store = TestStoreFactory.CreateEmpty().GrantAdmin(service);
@@ -41,9 +41,11 @@ public class KNoteAiToolsHostDocumentTests
         var again = await host.StartDocumentProcessAsync(service, model, request);
 
         Assert.AreEqual("Good", model.Alias, "the repository's recommended LLM");
-        Assert.IsNull(started);
+        Assert.IsTrue(started.IsValid);
         Assert.IsTrue(store.DocumentProcessing.IsRunning);
-        Assert.AreEqual(SummaryTexts.OtherRunning, again);
+        Assert.IsTrue(again.IsValid);
+        Assert.AreEqual(started.Entity.JobId, again.Entity.JobId, "the same request: the run there is");
+        Assert.AreEqual(1, store.DocumentProcessing.Runs.Count);
 
         release.SetResult(new Result<DocumentProcessProgressDto>(new DocumentProcessProgressDto { Kind = request.Kind, Phase = EnumDocumentProcessPhase.Completed }));
         await store.DocumentProcessing.Completion;

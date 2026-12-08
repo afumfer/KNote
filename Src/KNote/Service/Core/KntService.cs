@@ -59,6 +59,10 @@ public class KntService : IKntService, IDisposable
 
     public IKntDocumentReader DocumentReader { get; set; }
 
+    public IKntIndexRefresher IndexRefresher { get; set; }
+
+    public KNote.Service.Jobs.IKntJobHost JobHost { get; set; }
+
     private IKntUserService _users;
     public IKntUserService Users
     {
@@ -179,6 +183,9 @@ public class KntService : IKntService, IDisposable
             return _history;
         }
     }
+
+    private IKntJobsService _jobs;
+    public IKntJobsService Jobs => _jobs ??= new KntJobsService(this);
 
     private IKntAtlasContextService _atlasContext;
     public IKntAtlasContextService AtlasContext

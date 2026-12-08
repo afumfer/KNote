@@ -20,8 +20,8 @@ public class NoteSelectionRequestDto
     public string Keywords { get; set; }
     public string MeaningText { get; set; }
 
-    // With MeaningText, whether the semantic index is brought up to date first (50 notes or ~10 s with the model, as the search). False
-    // when the selection is only shown again with the index as it is: ClientWin, when KNote Atlas opens its section (T.0).
+    // With MeaningText, whether the update of the pending notes of the semantic index is asked for (since T.2b, J6: a background job, as
+    // the search). False when the selection is only shown again with the index as it is: ClientWin, when KNote Atlas opens its section (T.0).
     public bool BringIndexUpToDate { get; set; } = true;
 
     public override string ToString() =>
@@ -96,8 +96,16 @@ public class NoteSelectionResultDto
     public List<NoteSelectionDto> Notes { get; set; } = new();
     public int KNoteNotes { get; set; }
     public bool MeaningUsed { get; set; }
+    // «Talks about…» asked for the update of the pending notes of the semantic index, in the background (J6, T5).
+    public bool IndexBeingUpdated { get; set; }
+    // Who maintains the semantic index (stage 3a, A8), when «Talks about…» found notes pending and its maintenance is on: nothing was asked.
+    public string IndexMaintainedBy { get; set; }
     // «Note relevance», where the corrections and the answers of the AI are kept (null until the first one): the link of the section.
     public AtlasNoteRefDto RelevanceNote { get; set; }
+    // The history (KNote Atlas 3a.3, A10): the day it started (SYSTEM/HISTORY_START; null if unknown) and the notes it says were changed
+    // in the period that no longer exist (left out, only counted).
+    public DateTime? HistoryStart { get; set; }
+    public int NoLongerExist { get; set; }
 
     public int In => Notes.Count(n => n.Decision == EnumSelectionDecision.In);
     public int Doubtful => Notes.Count(n => n.Decision == EnumSelectionDecision.Doubtful);

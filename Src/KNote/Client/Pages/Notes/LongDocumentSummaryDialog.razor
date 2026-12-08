@@ -1,4 +1,5 @@
 @using KNote.Client.Auth
+@using KNote.Model.Core
 @using Microsoft.AspNetCore.Components.Authorization
 
 @inject DialogService dialogService
@@ -13,8 +14,9 @@
    document of a note in a new note, with the language (a list or free text; the last one of the repository for each, in the browser),
    the length (of a summary) and the model (the repository's recommended one, or another chat provider of the Server). A translation
    not finished of the document can go on («Continue»); starting another one into its language asks first. «Estimate», «Generate» and
-   its progress, asked to the Server every second and a half: the run is in the Server's queue (one per user) and goes on if the dialog
-   is closed; opened again, it shows it. «Open the note» at the end (of a translation stopped, too: what was translated is kept).
+   its progress, read again when the jobs hub says a job of the AI changed (KntJobWatch, T.3a): the run is in the Server's queue (several
+   of a user, one after another, T24) and goes on if the dialog is closed; opened again, it shows the one of this document and kind
+   (DocumentProcessRules.ForDocument). «Open the note» at the end (of a translation stopped, too: what was translated is kept).
    Result: "transcribe" if «Transcribe them first» was chosen, else null. *@
 
 <KntDialogFrame Icon="@(IsTranslation ? "translate" : "summarize")" Title="@SummaryTexts.TitleOf(Kind)" Subtitle="@Resource.NameOut">
@@ -83,7 +85,7 @@
                 <RadzenStack Gap="0.25rem">
                     @if (Running)
                     {
-                        <RadzenProgressBar Value="@(SummaryTexts.Share(progress) * 100)" ShowValue="false" Mode="@(progress.CallsTotal > 0 ? ProgressBarMode.Determinate : ProgressBarMode.Indeterminate)" />
+                        <RadzenProgressBar Value="@(SummaryTexts.Share(progress) * 100)" ShowValue="false" Mode="@(progress.CallsTotal > 0 || progress.Phase == EnumDocumentProcessPhase.Queued ? ProgressBarMode.Determinate : ProgressBarMode.Indeterminate)" />
                     }
                     <RadzenText TextStyle="TextStyle.Body2" class="@(progress.Phase == EnumDocumentProcessPhase.Failed ? "rz-color-danger" : "")">
                         @SummaryTexts.Progress(progress)
@@ -140,16 +142,15 @@
     private readonly KntSingleFlight starting = new();
     private readonly KntSingleFlight canceling = new();
     private readonly CancellationTokenSource disposal = new();
+    private KntJobWatch? watch;
 
     private bool IsTranslation => Kind == EnumDocumentProcessKind.Translate;
 
     // The translation not finished of the document (the last one), which «Continue» goes on with.
     private DocumentTranslationDto? Unfinished => IsTranslation ? translations.FirstOrDefault(t => !t.Finished) : null;
 
-    // The run of the Server is of this document and of this kind (the user may have another one going on).
-    private bool Running => progress is { IsFinished: false } && IsOfThisDialog(progress);
-
-    private bool IsOfThisDialog(DocumentProcessProgressDto? run) => run?.ResourceId == Resource.ResourceId && run.Kind == Kind;
+    // The run of this document and kind, queued or running (the user may have others: T24).
+    private bool Running => progress is { IsFinished: false };
 
     private string? ProviderName => providers.FirstOrDefault(p => p.Alias == providerAlias)?.Provider ?? providers.FirstOrDefault(p => p.IsDefault)?.Provider;
 
@@ -159,6 +160,8 @@
     {
         var user = (await authenticationStateProvider.GetAuthenticationStateAsync()).User;
         repositoryId = user.FindFirst(KntConst.RepositoryClaimType)?.Value;
+        // In a window of a note the jobs hub is not connected yet (KntWindowLayout doesn't): this dialog follows its run with it.
+        await store.JobsHub.StartForUserAsync(user);
         try
         {
             language = await js.LocalStorageGetItem(LanguageKey) ?? "";
@@ -179,16 +182,26 @@
 
         await LoadTranslationsAsync();
 
-        // A run of this document already going on (or the last one): its progress.
-        var current = await store.Summaries.GetDocumentProgressAsync(disposal.Token);
-        if (disposal.IsCancellationRequested)
-            return;
-        if (current.IsValid && IsOfThisDialog(current.Entity))
-        {
-            progress = current.Entity;
-            if (Running)
-                _ = FollowAsync();
-        }
+        // A run of this document already going on (or the last one): its progress, followed while it goes on (any change of the AI lane:
+        // another job starting or ending moves its place in the queue).
+        watch = new KntJobWatch(store.JobsHub, job => job.Lane == KNote.Model.Jobs.EnumJobLane.Ai, ReadRunAsync);
+        if (await ReadRunAsync(disposal.Token))
+            watch.Start();
+    }
+
+    // The run of this document and kind, from the user's runs; true while it goes on. A translation that stopped: how far it went.
+    private async Task<bool> ReadRunAsync(CancellationToken cancellationToken)
+    {
+        var runs = await store.Summaries.GetDocumentRunsAsync(cancellationToken);
+        if (cancellationToken.IsCancellationRequested)
+            return false;
+        var wasRunning = Running;
+        if (runs.IsValid && DocumentProcessRules.ForDocument(runs.Entity, Resource.ResourceId, Kind) is { } run)
+            progress = run;
+        if (wasRunning && !Running)
+            await LoadTranslationsAsync();
+        await InvokeAsync(StateHasChanged);
+        return Running;
     }
 
     // The translations of the document: the one not finished can go on.
@@ -260,45 +273,17 @@
         catch (JSException)
         {
         }
+        // Queued (behind other jobs) or started: followed until it ends.
         progress = result.Entity;
-        if (!IsOfThisDialog(progress))
-            progress = new DocumentProcessProgressDto
-            {
-                Kind = Kind, ResourceId = Resource.ResourceId, Phase = EnumDocumentProcessPhase.Failed,
-                Message = SummaryTexts.YoursRunning
-            };
-        else
-            _ = FollowAsync();
+        watch?.Start();
     }
 
+    // Only this run: the others of the user go on.
     private Task OnCancel() => canceling.RunAsync(async () =>
     {
-        await store.Summaries.CancelDocumentAsync(disposal.Token);
+        if (progress is { } run)
+            await store.Summaries.CancelDocumentAsync(run.JobId, disposal.Token);
     });
-
-    // The progress of the run, every second and a half, until it ends or the dialog is closed. A translation that stopped: how far it
-    // went, for «Continue».
-    private async Task FollowAsync()
-    {
-        try
-        {
-            while (!disposal.IsCancellationRequested && Running)
-            {
-                await Task.Delay(1500, disposal.Token);
-                var current = await store.Summaries.GetDocumentProgressAsync(disposal.Token);
-                if (disposal.IsCancellationRequested)
-                    return;
-                if (current.IsValid && IsOfThisDialog(current.Entity))
-                    progress = current.Entity;
-                if (!Running)
-                    await LoadTranslationsAsync();
-                await InvokeAsync(StateHasChanged);
-            }
-        }
-        catch (OperationCanceledException)
-        {
-        }
-    }
 
     private void CloseDialog(string? result)
     {
@@ -311,6 +296,7 @@
     public void Dispose()
     {
         closed = true;
+        watch?.Dispose();
         disposal.Cancel();
         disposal.Dispose();
     }

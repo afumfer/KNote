@@ -133,6 +133,10 @@ public static class PeriodSummaryDocument
         header.Append($"\n>\n> {(summary.Calls == 1 ? "1 call" : $"{summary.Calls:N0} calls")} to the model, {Duration(summary.Seconds)}");
         if (SummaryCitationRules.NotRecognizedText(notRecognized) is string citations)
             header.Append($" · {citations}");
+        var notes = prepared.Notes ?? new List<PeriodNoteDto>();
+        if (PeriodSummaryRules.HistoryText(prepared.Selection?.HistoryStart, notes.Count(n => n.ReadAsAtEnd),
+            notes.Count(n => n.ReadAsAtEnd && n.VersionNotExact), prepared.Selection?.NoLongerExist ?? 0) is string history)
+            header.Append($"\n>\n> {history}");
         return header.ToString();
     }
 

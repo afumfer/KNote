@@ -62,6 +62,11 @@ public class PeriodNoteDto
     public int TasksOpen { get; set; }
     public double? EstimatedTime { get; set; }
     public double? SpentTime { get; set; }
+    // The history (KNote Atlas 3a.3, A10): what changed in it in the period (PeriodSummaryRules.Changes); whether it is read as it was at
+    // the end of the period (it changed later) and whether that version is not exact (HistoryRules.VersionAt).
+    public List<string> Changes { get; set; } = new();
+    public bool ReadAsAtEnd { get; set; }
+    public bool VersionNotExact { get; set; }
 }
 
 /// <summary>A value of an attribute of a note as the repository gives it (IKntNoteRepository.GetAttributeValuesAsync).</summary>

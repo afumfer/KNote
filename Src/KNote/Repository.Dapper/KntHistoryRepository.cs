@@ -43,6 +43,23 @@ public class KntHistoryRepository : KntRepositoryDapperBase, IKntHistoryReposito
         }
     }
 
+    public async Task<Result<List<KLogDto>>> GetRowsSinceAsync(string entityName, Guid entityId, DateTime since)
+    {
+        try
+        {
+            var db = GetOpenConnection();
+            var rows = await db.QueryAsync<KLogDto>($@"SELECT {LightColumns} FROM KLogs
+                WHERE EntityName = @entityName AND EntityId = @entityId AND LastDateTime >= @since
+                ORDER BY LastDateTime DESC, RegistryDateTime DESC", new { entityName, entityId, since });
+            await CloseIsTempConnection(db);
+            return new Result<List<KLogDto>> { Entity = rows.ToList() };
+        }
+        catch (Exception ex)
+        {
+            throw new KntRepositoryException($"KNote repository error. ({MethodBase.GetCurrentMethod().DeclaringType})", ex);
+        }
+    }
+
     public async Task<Result<List<KLogDto>>> GetEntityHistoryAsync(string entityName, Guid entityId)
     {
         try
@@ -112,6 +129,23 @@ public class KntHistoryRepository : KntRepositoryDapperBase, IKntHistoryReposito
         }
     }
 
+    public async Task<Result<List<Guid>>> GetEntitiesWithContentBeforeAsync(string entityName, DateTime before)
+    {
+        try
+        {
+            var db = GetOpenConnection();
+            var ids = await db.QueryAsync<Guid>(@"SELECT DISTINCT EntityId FROM KLogs
+                WHERE EntityName = @entityName AND PreviousContentSize IS NOT NULL AND RegistryDateTime < @before",
+                new { entityName, before });
+            await CloseIsTempConnection(db);
+            return new Result<List<Guid>> { Entity = ids.ToList() };
+        }
+        catch (Exception ex)
+        {
+            throw new KntRepositoryException($"KNote repository error. ({MethodBase.GetCurrentMethod().DeclaringType})", ex);
+        }
+    }
+
     public async Task<Result<List<KLogDto>>> GetDeletedAsync(string entityName)
     {
         try
@@ -171,6 +205,31 @@ public class KntHistoryRepository : KntRepositoryDapperBase, IKntHistoryReposito
         }
     }
 
+    public async Task<Result<List<KLogDto>>> GetNotesChangedBetweenAsync(DateTime from, DateTime? toExclusive)
+    {
+        try
+        {
+            var db = GetOpenConnection();
+            var parameters = new DynamicParameters();
+            parameters.Add("entityName", HistoryEntities.Note);
+            parameters.Add("from", from, System.Data.DbType.DateTime2);
+            var where = "EntityName = @entityName AND LastDateTime >= @from";
+            if (toExclusive is DateTime to)
+            {
+                where += " AND RegistryDateTime < @toExclusive";
+                parameters.Add("toExclusive", to, System.Data.DbType.DateTime2);
+            }
+            var rows = await db.QueryAsync<KLogDto>($@"SELECT {LightColumns} FROM KLogs WHERE {where}
+                ORDER BY RegistryDateTime, LastDateTime", parameters);
+            await CloseIsTempConnection(db);
+            return new Result<List<KLogDto>> { Entity = rows.ToList() };
+        }
+        catch (Exception ex)
+        {
+            throw new KntRepositoryException($"KNote repository error. ({MethodBase.GetCurrentMethod().DeclaringType})", ex);
+        }
+    }
+
     // The conditions of «Repository changes»: the period by LastDateTime (its index) and the optional filters.
     private static (string Where, DynamicParameters Parameters) ChangesWhere(DateTime from, DateTime toExclusive,
         IReadOnlyCollection<string> entityNames, string actionType, string userName, string origin)
@@ -200,6 +259,24 @@ public class KntHistoryRepository : KntRepositoryDapperBase, IKntHistoryReposito
             parameters.Add("origin", origin);
         }
         return (where, parameters);
+    }
+
+    public async Task<Result<int>> DeleteRowsBeforeAsync(string entityName, DateTime before)
+    {
+        try
+        {
+            if (entityName == HistoryEntities.Note)
+                throw new ArgumentException("The rows of the notes are never deleted.", nameof(entityName));
+            var db = GetOpenConnection();
+            var deleted = await db.ExecuteAsync("DELETE FROM KLogs WHERE EntityName = @entityName AND LastDateTime < @before",
+                new { entityName, before });
+            await CloseIsTempConnection(db);
+            return new Result<int> { Entity = deleted };
+        }
+        catch (Exception ex)
+        {
+            throw new KntRepositoryException($"KNote repository error. ({MethodBase.GetCurrentMethod().DeclaringType})", ex);
+        }
     }
 
     public async Task<Result> ClearEntityContentAsync(string entityName, Guid entityId)

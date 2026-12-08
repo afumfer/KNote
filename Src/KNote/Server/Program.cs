@@ -57,6 +57,8 @@ try
     builder.Services.KntAddAiAssistant(builder.Configuration);
     builder.Services.KntAddPasswordReset(builder.Configuration);
     builder.Services.KntAddAlarms(builder.Configuration);
+    // The job engine first: KNote Atlas registers its runs in it.
+    builder.Services.KntAddJobs();
     builder.Services.KntAddAtlasJobs();
     builder.Services.KntAddRateLimits(builder.Configuration);
     builder.Services.KntAddForwardedHeaders(builder.Configuration);
@@ -75,14 +77,16 @@ try
             IssuerSigningKey = new SymmetricSecurityKey(Encoding.ASCII.GetBytes(appSettings.Secret)),
             ClockSkew = TimeSpan.Zero
         };
-        // The chat room hub's connections can't send the Authorization header (WebSockets, server-sent events):
-        // SignalR clients send the token in the access_token query string instead.
+        // The hubs' connections (the chat room, the background jobs) can't send the Authorization header (WebSockets, server-sent
+        // events): SignalR clients send the token in the access_token query string instead.
         options.Events = new JwtBearerEvents
         {
             OnMessageReceived = context =>
             {
                 var accessToken = context.Request.Query["access_token"];
-                if (!string.IsNullOrEmpty(accessToken) && context.HttpContext.Request.Path.StartsWithSegments(ChatRoomHubContract.Path))
+                var path = context.HttpContext.Request.Path;
+                if (!string.IsNullOrEmpty(accessToken) &&
+                    (path.StartsWithSegments(ChatRoomHubContract.Path) || path.StartsWithSegments(KNote.Model.Jobs.JobsHubContract.Path)))
                     context.Token = accessToken;
                 return Task.CompletedTask;
             },
@@ -154,16 +158,8 @@ try
         app.UseHttpsRedirection();
     app.UseBlazorFrameworkFiles();
 
-    // index.html and the Client's css/js keep their URLs from one version to the next, so browsers must
-    // revalidate them (ETag, 304 when unchanged) or they keep using the old ones until a hard refresh.
-    var clientStaticFileOptions = new StaticFileOptions
-    {
-        OnPrepareResponse = context =>
-        {
-            if (!context.Context.Request.Path.StartsWithSegments("/_framework"))
-                context.Context.Response.Headers.CacheControl = "no-cache";
-        }
-    };
+    // Revalidated by the browsers (Cache-Control: no-cache), also _framework: see KntClientStaticFileOptions.
+    var clientStaticFileOptions = KntExtensions.KntClientStaticFileOptions();
 
     app.UseStaticFiles(clientStaticFileOptions);
     app.KntAddResourcesStaticFiles(appSettings, repositories);
@@ -177,6 +173,7 @@ try
     app.MapRazorPages();
     app.MapControllers();
     app.MapHub<ChatHub>(ChatRoomHubContract.Path);
+    app.MapHub<JobsHub>(KNote.Model.Jobs.JobsHubContract.Path);
     app.MapKntRepositoryResources(appSettings);
     app.MapKntLocal();
     app.MapFallbackToFile("index.html", clientStaticFileOptions);
