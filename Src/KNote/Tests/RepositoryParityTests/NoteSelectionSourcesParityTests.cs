@@ -75,6 +75,32 @@ public class NoteSelectionSourcesParityTests
         Assert.IsFalse(past.Entity.Any(r => r.NoteId == noteId));
     }
 
+    // 3a.3 (A10): the notes the history adds, with the same counts; never twice, and an id that doesn't exist is not a note.
+    [TestMethod]
+    [DataRow("Dapper", "EntityFramework")]
+    [DataRow("EntityFramework", "Dapper")]
+    public async Task AlsoTheNotesOfTheHistory_WithTheSameCounts(string writerOrm, string readerOrm)
+    {
+        using var db = new RepositoryTestDatabase();
+        using var writer = db.CreateRepository(writerOrm);
+        using var reader = db.CreateRepository(readerOrm);
+        var folderId = await AddFolderAsync(writer);
+        var userId = (await writer.Users.GetByUserNameAsync("user1")).Entity.UserId;
+        var modified = await AddNoteAsync(writer, folderId, new DateTime(2020, 3, 10, 15, 0, 0));
+        var changedLater = await AddNoteAsync(writer, folderId, new DateTime(2020, 5, 1), "Changed again later");
+        await AddTaskAsync(writer, changedLater, userId, start: Before, end: new DateTime(2020, 4, 1));
+        await AddTaskAsync(writer, changedLater, userId, start: Before);
+
+        var rows = (await reader.Notes.GetSelectionSourcesAsync(From, To, new[] { changedLater, modified, Guid.NewGuid() })).Entity;
+
+        Assert.AreEqual(1, rows.Count(r => r.NoteId == modified), "never twice");
+        var row = rows.Single(r => r.NoteId == changedLater);
+        Assert.AreEqual(("Changed again later", 2, 0), (row.Description, row.Tasks, row.TasksWithActivity));
+        Assert.IsFalse((await reader.Notes.GetSelectionSourcesAsync(From, To)).Entity.Any(r => r.NoteId == changedLater), "only by the history");
+        Assert.AreEqual(new DateTime(2020, 5, 1), row.ModificationDateTime);
+        Assert.HasCount(rows.Count, rows.Select(r => r.NoteId).Distinct().ToList());
+    }
+
     private static async Task<Guid> AddFolderAsync(IKntRepository repository)
     {
         var folder = await repository.Folders.AddAsync(new FolderDto { FolderId = Guid.NewGuid(), FolderNumber = 0, Name = $"Selection {Guid.NewGuid():N}" });

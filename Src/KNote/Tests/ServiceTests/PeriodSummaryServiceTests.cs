@@ -1,6 +1,7 @@
 using System.Runtime.CompilerServices;
 using KNote.Ai;
 using KNote.Model;
+using KNote.Model.Core;
 using KNote.Model.Dto;
 using KNote.Tests.Helpers;
 using Microsoft.Extensions.AI;
@@ -194,6 +195,96 @@ public class PeriodSummaryServiceTests
         StringAssert.Contains(estimate.ErrorMessage, "No note of the selection goes into the summary");
         Assert.AreEqual(EnumDocumentProcessPhase.Failed, result.Entity.Phase);
         StringAssert.Contains(result.Entity.Message, "No note of the selection");
+    }
+
+    // KNote Atlas 3a.3 (A10, A11): with the history, a note changed in the period and again later goes in and is read as it was at its end,
+    // with what changed in it; one whose version at the end is not known exactly is read as it is now and said; one changed in the period
+    // and deleted later is left out and counted (only without filters); the relevance is decided with the note as it is now.
+    [TestMethod]
+    [DataRow("Dapper")]
+    [DataRow("EntityFramework")]
+    public async Task WithTheHistory_TheNotesChangedLater_AreReadAsTheyWereAtTheEnd(string orm)
+    {
+        using var fixture = await SemanticIndexFixture.CreateAsync(orm);
+        var work = await AddFolderAsync(fixture, "Work");
+        var archive = await AddFolderAsync(fixture, "Archive");
+        var notes = fixture.Service.Repository.Notes;
+        var end = To.AddDays(1);
+        var later = new DateTime(2020, 4, 1, 9, 0, 0);
+
+        // Changed in the period (its text) and later (topic, text and folder): now it is in «Archive», modified on 2020-04-01.
+        var retouched = new NoteDto
+        {
+            NoteId = Guid.NewGuid(), Topic = "Server purchase (bought)", Description = $"We bought it in April. {Words(50)}", FolderId = archive,
+            CreationDateTime = new DateTime(2020, 3, 1), ModificationDateTime = later
+        };
+        Assert.IsTrue((await notes.AddAsync(retouched)).IsValid);
+        var atEnd = new NoteVersionDto { Topic = "Server purchase", ContentType = "markdown", FolderId = work, Description = $"We chose the Dell R750. {Words(50)}" };
+        await NoteRowAsync(fixture, retouched, InPeriod, InPeriod.AddMinutes(20), EnumHistoryFields.Description, "Changes in «Plan» (+3 lines)", "{\"topic\":\"Before\"}");
+        await NoteRowAsync(fixture, retouched, later, later, EnumHistoryFields.Topic | EnumHistoryFields.Description | EnumHistoryFields.Folder, "Moved", atEnd.ToJson());
+
+        // Changed in the period and later without a copy (the retention emptied it): read as it is now, not exact.
+        var emptied = new NoteDto
+        {
+            NoteId = Guid.NewGuid(), Topic = "Network plan", Description = $"The new switches. {Words(50)}", FolderId = work,
+            CreationDateTime = new DateTime(2020, 3, 1), ModificationDateTime = later
+        };
+        Assert.IsTrue((await notes.AddAsync(emptied)).IsValid);
+        await NoteRowAsync(fixture, emptied, InPeriod, InPeriod, EnumHistoryFields.Description, "Text changed", "{}");
+        await NoteRowAsync(fixture, emptied, later, later, EnumHistoryFields.Description, "Text changed", null);
+
+        // Changed in the period and deleted later.
+        var deleted = new NoteDto
+        {
+            NoteId = Guid.NewGuid(), Topic = "Gone", Description = Words(60), FolderId = work, CreationDateTime = new DateTime(2020, 3, 1), ModificationDateTime = later
+        };
+        Assert.IsTrue((await notes.AddAsync(deleted)).IsValid);
+        await NoteRowAsync(fixture, deleted, InPeriod, InPeriod, EnumHistoryFields.Description, "Text changed", "{}");
+        Assert.IsTrue((await notes.DeleteAsync(deleted.NoteId)).IsValid);
+
+        var prepared = await fixture.Service.Summaries.PreparePeriodAsync(Request().Period);
+
+        Assert.IsTrue(prepared.IsValid, prepared.ErrorMessage);
+        var selection = prepared.Entity.Selection;
+        Assert.AreEqual(1, selection.NoLongerExist);
+        Assert.IsNotNull(selection.HistoryStart, "SYSTEM/HISTORY_START");
+        var chosen = selection.Notes.Single(n => n.NoteId == retouched.NoteId);
+        Assert.AreEqual(("Server purchase (bought)", EnumSelectionDecision.In), (chosen.Topic, chosen.Decision), "A11: the relevance, with the note now");
+
+        var read = prepared.Entity.Notes.Single(n => n.NoteId == retouched.NoteId);
+        Assert.AreEqual(("Server purchase", true, false), (read.Topic, read.ReadAsAtEnd, read.VersionNotExact));
+        StringAssert.StartsWith(read.Text, "We chose the Dell R750.");
+        StringAssert.EndsWith(read.FolderPath, "Work", "the folder it was in");
+        Assert.AreEqual(InPeriod.AddMinutes(20), read.ModificationDateTime, "its last change in the period");
+        CollectionAssert.AreEqual(new[] { "2020-03-10: Changes in «Plan» (+3 lines)" }, read.Changes);
+        StringAssert.Contains(PeriodSummaryRules.PieceText(read), "Changes in the period:\n- 2020-03-10: Changes in «Plan» (+3 lines)");
+
+        var now = prepared.Entity.Notes.Single(n => n.NoteId == emptied.NoteId);
+        Assert.AreEqual((true, true), (now.ReadAsAtEnd, now.VersionNotExact));
+        StringAssert.StartsWith(now.Text, "The new switches.");
+        Assert.IsFalse(prepared.Entity.Notes.Any(n => n.NoteId == deleted.NoteId));
+
+        var filtered = await fixture.Service.Summaries.PrepareSelectionAsync(new NoteSelectionRequestDto { From = From, To = To, FolderId = archive });
+        Assert.IsTrue(filtered.IsValid, filtered.ErrorMessage);
+        Assert.AreEqual((retouched.NoteId, 0), (filtered.Entity.Notes.Single().NoteId, filtered.Entity.NoLongerExist),
+            "filtered by its folder now; the ones that no longer exist are not counted with filters");
+        Assert.IsFalse((await fixture.Service.Summaries.PrepareSelectionAsync(new NoteSelectionRequestDto { From = end, To = end.AddDays(5) }))
+            .Entity.Notes.Any(n => n.NoteId == emptied.NoteId), "not changed in that period");
+    }
+
+    // A row of the history of a note, written with it (as KntHistory does), with how it was before (null: without a copy).
+    private static async Task NoteRowAsync(SemanticIndexFixture fixture, NoteDto note, DateTime start, DateTime last, EnumHistoryFields fields,
+        string message, string previousContent)
+    {
+        var row = new KLogDto
+        {
+            KLogId = Guid.NewGuid(), EntityName = HistoryEntities.Note, EntityId = note.NoteId, RegistryDateTime = start, LastDateTime = last,
+            ActionType = nameof(EnumHistoryAction.Updated), UserName = "armando", Origin = nameof(EnumHistoryOrigin.Desktop), Fields = fields,
+            ChangeDetails = "{}", RegistryMessage = message, EntityTitle = note.Topic
+        };
+        var saved = await fixture.Service.Repository.Notes.UpdateAsync(note, keepModificationDate: true,
+            history: new KLogWriteDto { Row = row, PreviousContent = previousContent });
+        Assert.IsTrue(saved.IsValid, saved.ErrorMessage);
     }
 
     private static async Task SignInAsync(SemanticIndexFixture fixture) =>

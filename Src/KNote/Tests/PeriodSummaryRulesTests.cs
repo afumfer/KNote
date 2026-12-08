@@ -52,6 +52,77 @@ public class PeriodSummaryRulesTests
     }
 
     [TestMethod]
+    public void TheChangesOfANoteInThePeriod_AreTheLinesOfItsHistory_OldestFirst_WithoutRepeating_UpToALimit()
+    {
+        // 3a.3 (A10).
+        var from = new DateTime(2026, 11, 10);
+        var to = new DateTime(2026, 11, 17);
+        KLogDto Row(DateTime start, DateTime last, string message) => new() { RegistryDateTime = start, LastDateTime = last, RegistryMessage = message };
+        var rows = new[]
+        {
+            Row(new DateTime(2026, 11, 12, 9, 0, 0), new DateTime(2026, 11, 12, 9, 5, 0), "Changes in «Plan» (+3 lines)"),
+            Row(new DateTime(2026, 11, 9, 23, 55, 0), new DateTime(2026, 11, 10, 0, 5, 0), "Topic: «A» → «B»"),
+            Row(new DateTime(2026, 11, 8), new DateTime(2026, 11, 8), "Before the period"),
+            Row(new DateTime(2026, 11, 17), new DateTime(2026, 11, 17), "After the period"),
+            Row(new DateTime(2026, 11, 13), new DateTime(2026, 11, 13), "Changes in «Plan» (+3 lines)"),
+            Row(new DateTime(2026, 11, 12, 18, 0, 0), new DateTime(2026, 11, 12, 18, 0, 0), "Changes in «Plan» (+3 lines)"),
+            Row(new DateTime(2026, 11, 14), new DateTime(2026, 11, 14), "  ")
+        };
+
+        CollectionAssert.AreEqual(new[] { "2026-11-09: Topic: «A» → «B»", "2026-11-12: Changes in «Plan» (+3 lines)", "2026-11-13: Changes in «Plan» (+3 lines)" },
+            PeriodSummaryRules.Changes(rows, from, to), "a session that began before the period and went on into it counts; the same line of a day, once");
+        Assert.IsEmpty(PeriodSummaryRules.Changes(null, from, to));
+
+        var many = Enumerable.Range(1, 14).Select(i => Row(from.AddHours(i), from.AddHours(i), $"Change {i}"));
+        var changes = PeriodSummaryRules.Changes(many, from, to);
+        Assert.HasCount(PeriodSummaryRules.MaxChanges + 1, changes);
+        Assert.AreEqual("(and 4 more changes)", changes[^1]);
+        var long_ = Enumerable.Range(1, 8).Select(i => Row(from.AddHours(i), from.AddHours(i), new string((char)('a' + i), 400)));
+        var cut = PeriodSummaryRules.Changes(long_, from, to);
+        Assert.IsTrue(cut.Take(cut.Count - 1).All(c => c.Length <= PeriodSummaryRules.MaxChangeLength + 1 && c.EndsWith('…')), "cut, with its ellipsis");
+        Assert.IsLessThanOrEqualTo(PeriodSummaryRules.MaxChangesLength, cut.Take(cut.Count - 1).Sum(c => c.Length));
+        Assert.AreEqual("(and 4 more changes)", cut[^1]);
+
+        var note = Note(12, "Home", new DateTime(2026, 11, 12), "We chose it.");
+        note.Changes.Add("2026-11-12: Text changed");
+        StringAssert.Contains(PeriodSummaryRules.PieceText(note), "We chose it.\n\nChanges in the period:\n- 2026-11-12: Text changed");
+    }
+
+    [TestMethod]
+    public void ANoteReadAsItWasAtTheEnd_IsModifiedWhenItsDataLastChangedInThePeriod()
+    {
+        var from = new DateTime(2026, 11, 10);
+        var to = new DateTime(2026, 11, 17);
+        var created = new DateTime(2026, 10, 1);
+        KLogDto Row(DateTime start, DateTime last, EnumHistoryFields fields) => new() { RegistryDateTime = start, LastDateTime = last, Fields = fields };
+
+        Assert.AreEqual(new DateTime(2026, 11, 12, 10, 0, 0), PeriodSummaryRules.ModifiedAtEnd(new[]
+        {
+            Row(new DateTime(2026, 11, 11), new DateTime(2026, 11, 11), EnumHistoryFields.Description),
+            Row(new DateTime(2026, 11, 12, 9, 0, 0), new DateTime(2026, 11, 12, 10, 0, 0), EnumHistoryFields.Topic),
+            Row(new DateTime(2026, 11, 14), new DateTime(2026, 11, 14), EnumHistoryFields.Tasks),
+            Row(new DateTime(2026, 11, 18), new DateTime(2026, 11, 18), EnumHistoryFields.Description)
+        }, from, to, created), "its own data, not its parts, nor later");
+        Assert.AreEqual(to.AddMilliseconds(-1), PeriodSummaryRules.ModifiedAtEnd(new[]
+        {
+            Row(new DateTime(2026, 11, 16, 23, 50, 0), new DateTime(2026, 11, 17, 0, 10, 0), EnumHistoryFields.Description)
+        }, from, to, created), "a session that went on after the end");
+        Assert.AreEqual(created, PeriodSummaryRules.ModifiedAtEnd(new[] { Row(new DateTime(2026, 11, 14), new DateTime(2026, 11, 14), EnumHistoryFields.Tasks) },
+            from, to, created));
+    }
+
+    [TestMethod]
+    public void TheDataOfTheHistory_SayWhatThereIsToSay()
+    {
+        Assert.IsNull(PeriodSummaryRules.HistoryText(null, 0, 0, 0));
+        Assert.AreEqual("History of the notes since 2026-11-25", PeriodSummaryRules.HistoryText(new DateTime(2026, 11, 25, 10, 3, 0), 0, 0, 0));
+        Assert.AreEqual("History of the notes since 2026-11-25 · 3 notes read as they were at the end of the period, 1 of them with later changes (not exact)" +
+            " · 2 notes changed in the period no longer exist", PeriodSummaryRules.HistoryText(new DateTime(2026, 11, 25), 3, 1, 2));
+        Assert.AreEqual("1 note read as it was at the end of the period · 1 note changed in the period no longer exists",
+            PeriodSummaryRules.HistoryText(null, 1, 0, 1));
+    }
+
+    [TestMethod]
     public void ATask_HasActivity_WhenItStartsOrEndsInThePeriod()
     {
         var from = new DateTime(2026, 11, 10);

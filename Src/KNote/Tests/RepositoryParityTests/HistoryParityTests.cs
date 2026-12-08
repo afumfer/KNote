@@ -274,6 +274,48 @@ public class HistoryParityTests
         Assert.HasCount(0, (await reader.Notes.GetNoteTitlesAsync(Array.Empty<Guid>())).Entity);
     }
 
+    // 3a.3 (A10): the rows of the notes whose session overlaps a period, also a session that began before it and one that went on after
+    // it; the oldest first, without the versions; only of the notes. Without an end, every row from the start.
+    [TestMethod]
+    [DataRow("Dapper", "EntityFramework")]
+    [DataRow("EntityFramework", "Dapper")]
+    public async Task TheNotesChangedInAPeriod_AreTheRowsWhoseSessionOverlapsIt(string writerOrm, string readerOrm)
+    {
+        using var db = new RepositoryTestDatabase();
+        using var writer = db.CreateRepository(writerOrm);
+        using var reader = db.CreateRepository(readerOrm);
+        var folderId = await AddFolderAsync(writer);
+        var note = NewNote(folderId, "Period");
+        Assert.IsTrue((await writer.Notes.AddAsync(note)).IsValid);
+        var from = Start.Date;
+        var to = from.AddDays(7);
+
+        KLogDto Session(DateTime start, DateTime last)
+        {
+            var row = Row(note.NoteId, EnumHistoryAction.Updated, start);
+            row.LastDateTime = last;
+            return row;
+        }
+        var before = Session(from.AddDays(-2), from.AddDays(-2).AddMinutes(5));
+        var intoThePeriod = Session(from.AddMinutes(-5), from.AddMinutes(5));
+        var inside = Session(from.AddDays(2), from.AddDays(2).AddMinutes(1));
+        var afterTheEnd = Session(to.AddMinutes(-5), to.AddMinutes(5));
+        var after = Session(to.AddDays(1), to.AddDays(1));
+        foreach (var row in new[] { after, inside, before, afterTheEnd, intoThePeriod })
+            Assert.IsTrue((await writer.Notes.UpdateAsync(note, history: new KLogWriteDto { Row = row, PreviousContent = "v" })).IsValid);
+        var folderRow = Row(folderId, EnumHistoryAction.Updated, from.AddDays(1));
+        folderRow.EntityName = HistoryEntities.Folder;
+        Assert.IsTrue((await writer.History.WriteAsync(new KLogWriteDto { Row = folderRow })).IsValid);
+
+        var rows = (await reader.History.GetNotesChangedBetweenAsync(from, to)).Entity;
+
+        CollectionAssert.AreEqual(new[] { intoThePeriod.KLogId, inside.KLogId, afterTheEnd.KLogId }, rows.Select(r => r.KLogId).ToArray());
+        Assert.AreEqual((note.NoteId, inside.RegistryMessage, EnumHistoryFields.Topic, true),
+            (rows[1].EntityId, rows[1].RegistryMessage, rows[1].Fields, rows[1].HasPreviousContent), "with what the rules read");
+        CollectionAssert.AreEqual(new[] { afterTheEnd.KLogId, after.KLogId },
+            (await reader.History.GetNotesChangedBetweenAsync(to, null)).Entity.Select(r => r.KLogId).ToArray(), "without an end");
+    }
+
     // The rows of the day of a job (T.3c: the one a run goes into is chosen among them), the newest first.
     [TestMethod]
     [DataRow("Dapper", "EntityFramework")]

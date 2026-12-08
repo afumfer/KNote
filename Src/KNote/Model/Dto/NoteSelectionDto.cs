@@ -102,6 +102,10 @@ public class NoteSelectionResultDto
     public string IndexMaintainedBy { get; set; }
     // «Note relevance», where the corrections and the answers of the AI are kept (null until the first one): the link of the section.
     public AtlasNoteRefDto RelevanceNote { get; set; }
+    // The history (KNote Atlas 3a.3, A10): the day it started (SYSTEM/HISTORY_START; null if unknown) and the notes it says were changed
+    // in the period that no longer exist (left out, only counted).
+    public DateTime? HistoryStart { get; set; }
+    public int NoLongerExist { get; set; }
 
     public int In => Notes.Count(n => n.Decision == EnumSelectionDecision.In);
     public int Doubtful => Notes.Count(n => n.Decision == EnumSelectionDecision.Doubtful);

@@ -23,7 +23,8 @@ internal static class KntNoteSelection
     public const string PeriodError = "The end of the period is before its start.";
 
     public static async Task<NoteSelectionResultDto> BuildAsync(IKntService service, NoteSelectionRequestDto request,
-        CancellationToken cancellationToken, ResultBase result, Dictionary<Guid, (NoteSelectionSourceDto Source, string Text)> texts = null)
+        CancellationToken cancellationToken, ResultBase result, Dictionary<Guid, (NoteSelectionSourceDto Source, string Text)> texts = null,
+        Dictionary<Guid, List<KLogDto>> changes = null)
     {
         var from = request.From.Date;
         var to = request.To.Date.AddDays(1);
@@ -33,15 +34,31 @@ internal static class KntNoteSelection
             return null;
         }
 
+        // 3a.3 (A10): the notes the history says were changed in the period (their session overlaps it), also the ones changed again
+        // later, whose modification date is no longer in it. Before the history started there are no rows: as until now.
+        Result<List<KLogDto>> resChanged;
+        using (KntTimings.Measure("Selection · history of the period read"))
+            resChanged = await service.Repository.History.GetNotesChangedBetweenAsync(from, to);
+        if (!resChanged.IsValid)
+        {
+            result.AddListErrorMessage(resChanged.ListErrorMessage);
+            return null;
+        }
+        var changedRows = resChanged.Entity.GroupBy(r => r.EntityId).ToDictionary(g => g.Key, g => g.ToList());
+
         Result<List<NoteSelectionSourceDto>> resSources;
         using (KntTimings.Measure("Selection · notes of the period read"))
-            resSources = await service.Repository.Notes.GetSelectionSourcesAsync(from, to);
+            resSources = await service.Repository.Notes.GetSelectionSourcesAsync(from, to, changedRows.Keys);
         if (!resSources.IsValid)
         {
             result.AddListErrorMessage(resSources.ListErrorMessage);
             return null;
         }
         var sources = resSources.Entity;
+        var existing = sources.Select(s => s.NoteId).ToHashSet();
+        // The ones that no longer exist are left out and counted, only without filters: their folder and their text are not known.
+        var noLongerExist = request.FolderId == null && string.IsNullOrWhiteSpace(request.Keywords) && string.IsNullOrWhiteSpace(request.MeaningText)
+            ? changedRows.Keys.Count(id => !existing.Contains(id)) : 0;
 
         var resFolders = await service.Repository.Folders.GetAllAsync();
         var folders = (resFolders.IsValid ? resFolders.Entity : null) ?? new List<FolderInfoDto>();
@@ -85,7 +102,11 @@ internal static class KntNoteSelection
         if (!result.IsValid)
             return null;
 
-        var selection = new NoteSelectionResultDto { MeaningUsed = meaningUsed, IndexBeingUpdated = indexBeingUpdated, IndexMaintainedBy = indexMaintainedBy, RelevanceNote = relevanceNote };
+        var selection = new NoteSelectionResultDto
+        {
+            MeaningUsed = meaningUsed, IndexBeingUpdated = indexBeingUpdated, IndexMaintainedBy = indexMaintainedBy, RelevanceNote = relevanceNote,
+            HistoryStart = await KntHistory.StartAsync(service), NoLongerExist = noLongerExist
+        };
         var notes = new List<(NoteSelectionSourceDto Source, EnumNoiseReason Noise, string Text)>();
         foreach (var source in sources)
         {
@@ -112,6 +133,8 @@ internal static class KntNoteSelection
         {
             if (texts != null)
                 texts[source.NoteId] = (source, text);
+            if (changes != null && changedRows.TryGetValue(source.NoteId, out var rows))
+                changes[source.NoteId] = rows;
             var note = new NoteSelectionDto
             {
                 NoteId = source.NoteId, NoteNumber = source.NoteNumber, Topic = source.Topic, FolderId = source.FolderId,
@@ -184,7 +207,8 @@ internal static class KntNoteSelection
         CancellationToken cancellationToken, ResultBase result)
     {
         var texts = new Dictionary<Guid, (NoteSelectionSourceDto Source, string Text)>();
-        var selection = await BuildAsync(service, request.Selection, cancellationToken, result, texts);
+        var changes = new Dictionary<Guid, List<KLogDto>>();
+        var selection = await BuildAsync(service, request.Selection, cancellationToken, result, texts, changes);
         if (selection == null)
             return null;
 
@@ -195,6 +219,8 @@ internal static class KntNoteSelection
 
         // The attributes of «By concept» (the ones asked for that still exist and group) and their values, read at once.
         var attributeValues = new Dictionary<Guid, Dictionary<string, string>>();
+        List<KAttributeInfoDto> allAttributes = null;
+        List<Guid> conceptIds = null;
         if (request.ConceptAttributeIds?.Count > 0)
         {
             var attributes = await service.Repository.KAttributes.GetAllAsync();
@@ -203,35 +229,72 @@ internal static class KntNoteSelection
                 result.AddListErrorMessage(attributes.ListErrorMessage);
                 return null;
             }
-            var ids = PeriodConceptRules.Chosen(request.ConceptAttributeIds, PeriodConceptRules.Choices(attributes.Entity));
-            prepared.ConceptAttributes = PeriodConceptRules.Columns(attributes.Entity, ids);
-            if (ids.Count > 0)
+            allAttributes = attributes.Entity;
+            conceptIds = PeriodConceptRules.Chosen(request.ConceptAttributeIds, PeriodConceptRules.Choices(attributes.Entity));
+            prepared.ConceptAttributes = PeriodConceptRules.Columns(attributes.Entity, conceptIds);
+            if (conceptIds.Count > 0)
             {
-                var values = await service.Repository.Notes.GetAttributeValuesAsync(ids);
+                var values = await service.Repository.Notes.GetAttributeValuesAsync(conceptIds);
                 if (!values.IsValid)
                 {
                     result.AddListErrorMessage(values.ListErrorMessage);
                     return null;
                 }
-                attributeValues = PeriodConceptRules.ValuesByNote(values.Entity, attributes.Entity, ids);
+                attributeValues = PeriodConceptRules.ValuesByNote(values.Entity, attributes.Entity, conceptIds);
             }
         }
+
+        // 3a.3 (A10): the rows of the notes changed after the period (and of the sessions that went on after its end), to read them as
+        // they were at its end (HistoryRules.VersionAt). Only their own data has versions.
+        var resLater = await service.Repository.History.GetNotesChangedBetweenAsync(to, null);
+        if (!resLater.IsValid)
+        {
+            result.AddListErrorMessage(resLater.ListErrorMessage);
+            return null;
+        }
+        var laterRows = resLater.Entity.Where(r => (r.Fields & EnumHistoryFields.NoteData) != 0)
+            .GroupBy(r => r.EntityId).ToDictionary(g => g.Key, g => g.ToList());
+
+        // The path of a folder, null if it no longer exists.
+        async Task<string> PathAsync(Guid folderId)
+        {
+            if (!paths.TryGetValue(folderId, out var path))
+            {
+                var resPath = await service.Folders.GetPathAsync(folderId);
+                paths[folderId] = path = resPath.IsValid ? resPath.Entity : null;
+            }
+            return path;
+        }
+
         foreach (var note in selection.Notes.Where(n => n.IsIncluded))
         {
             cancellationToken.ThrowIfCancellationRequested();
             var (source, text) = texts[note.NoteId];
-            if (!paths.TryGetValue(source.FolderId, out var path))
-            {
-                var resPath = await service.Folders.GetPathAsync(source.FolderId);
-                paths[source.FolderId] = path = resPath.IsValid ? resPath.Entity : note.FolderName;
-            }
-
             var period = new PeriodNoteDto
             {
-                NoteId = note.NoteId, NoteNumber = note.NoteNumber, Topic = note.Topic, FolderPath = path, Tags = source.Tags,
+                NoteId = note.NoteId, NoteNumber = note.NoteNumber, Topic = note.Topic, Tags = source.Tags,
                 ModificationDateTime = source.ModificationDateTime, Text = text, Score = note.Score,
-                Attributes = attributeValues.GetValueOrDefault(note.NoteId) ?? new()
+                Attributes = attributeValues.GetValueOrDefault(note.NoteId) ?? new(),
+                Changes = PeriodSummaryRules.Changes(changes.GetValueOrDefault(note.NoteId), from, to)
             };
+            string versionPath = null;
+            if (laterRows.TryGetValue(note.NoteId, out var later))
+            {
+                var version = await VersionAtEndAsync(service, period, later, to);
+                if (version != null)
+                {
+                    period.Topic = version.Topic;
+                    period.Tags = version.Tags;
+                    period.Text = ReadingText(service, version.ContentType, version.Description);
+                    if (conceptIds?.Count > 0)
+                        period.Attributes = PeriodConceptRules.ValuesByNote(version.Attributes
+                            .Select(a => new NoteAttributeValueDto { NoteId = note.NoteId, KAttributeId = a.Id, Value = a.Value }),
+                            allAttributes, conceptIds).GetValueOrDefault(note.NoteId) ?? new();
+                    versionPath = await PathAsync(version.FolderId);
+                }
+                period.ModificationDateTime = PeriodSummaryRules.ModifiedAtEnd(changes.GetValueOrDefault(note.NoteId), from, to, source.CreationDateTime);
+            }
+            period.FolderPath = versionPath ?? await PathAsync(source.FolderId) ?? note.FolderName;
             if (source.TasksWithActivity > 0)
             {
                 var tasks = await service.Repository.Notes.GetNoteTasksAsync(note.NoteId);
@@ -252,6 +315,23 @@ internal static class KntNoteSelection
             prepared.Notes.Add(period);
         }
         return prepared;
+    }
+
+    // A note changed after the period, as it was at its end (3a.3, A10, HistoryRules.VersionAt): the version of the copy, or null to read
+    // it as it is now (there is no copy after the end). Not exact if VersionAt says so or the copy can no longer be read.
+    private static async Task<NoteVersionDto> VersionAtEndAsync(IKntService service, PeriodNoteDto period, List<KLogDto> later, DateTime end)
+    {
+        var source = HistoryRules.VersionAt(later, end);
+        period.ReadAsAtEnd = true;
+        period.VersionNotExact = !source.Exact;
+        if (source.CopyRow == null)
+            return null;
+
+        var content = await service.Repository.History.GetPreviousContentAsync(source.CopyRow.KLogId);
+        var version = content.IsValid ? NoteVersionDto.FromJson(content.Entity) : null;
+        if (version == null)
+            period.VersionNotExact = true;
+        return version;
     }
 
     /// <summary>The doubtful notes as the AI reads them (2.4): their data and the beginning of their cleaned text, with the same

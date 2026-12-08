@@ -205,6 +205,31 @@ public class KntHistoryRepository : KntRepositoryDapperBase, IKntHistoryReposito
         }
     }
 
+    public async Task<Result<List<KLogDto>>> GetNotesChangedBetweenAsync(DateTime from, DateTime? toExclusive)
+    {
+        try
+        {
+            var db = GetOpenConnection();
+            var parameters = new DynamicParameters();
+            parameters.Add("entityName", HistoryEntities.Note);
+            parameters.Add("from", from, System.Data.DbType.DateTime2);
+            var where = "EntityName = @entityName AND LastDateTime >= @from";
+            if (toExclusive is DateTime to)
+            {
+                where += " AND RegistryDateTime < @toExclusive";
+                parameters.Add("toExclusive", to, System.Data.DbType.DateTime2);
+            }
+            var rows = await db.QueryAsync<KLogDto>($@"SELECT {LightColumns} FROM KLogs WHERE {where}
+                ORDER BY RegistryDateTime, LastDateTime", parameters);
+            await CloseIsTempConnection(db);
+            return new Result<List<KLogDto>> { Entity = rows.ToList() };
+        }
+        catch (Exception ex)
+        {
+            throw new KntRepositoryException($"KNote repository error. ({MethodBase.GetCurrentMethod().DeclaringType})", ex);
+        }
+    }
+
     // The conditions of «Repository changes»: the period by LastDateTime (its index) and the optional filters.
     private static (string Where, DynamicParameters Parameters) ChangesWhere(DateTime from, DateTime toExclusive,
         IReadOnlyCollection<string> entityNames, string actionType, string userName, string origin)

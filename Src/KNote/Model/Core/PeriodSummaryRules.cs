@@ -22,6 +22,10 @@ public static class PeriodSummaryRules
     public const int DefaultWords = 2000;
     public const int MaxTaskLength = 300;
     public const int MaxResourceLength = 500;
+    // The lines «Changes in the period» of a note (3a.3, A10).
+    public const int MaxChanges = 10;
+    public const int MaxChangesLength = 1500;
+    public const int MaxChangeLength = 300;
 
     public const string NoNotes = "No note of the selection goes into the summary: change the period or the filters.";
 
@@ -71,6 +75,12 @@ public static class PeriodSummaryRules
             text.Append("Attributes: ").Append(string.Join(" · ", note.Attributes.Select(a => $"{Line(a.Key)} = {Line(a.Value)}"))).Append('\n');
         if (!string.IsNullOrWhiteSpace(note.Text))
             text.Append('\n').Append(note.Text.Trim()).Append('\n');
+        if (note.Changes?.Count > 0)
+        {
+            text.Append("\nChanges in the period:\n");
+            foreach (var change in note.Changes)
+                text.Append($"- {Line(change)}\n");
+        }
         if (note.Tasks?.Count > 0)
         {
             text.Append("\nTasks with activity in the period:\n");
@@ -84,6 +94,70 @@ public static class PeriodSummaryRules
                 text.Append($"- {Line(resource)}\n");
         }
         return text.ToString().TrimEnd();
+    }
+
+    /// <summary>
+    /// What changed in a note in the period [from, to) (KNote Atlas 3a.3, A10): the readable line of each row of its history whose session
+    /// overlaps it (RegistryMessage, without comparing anything again), with its day, the oldest first, without repeating one, at most
+    /// MaxChanges lines and MaxChangesLength characters; the rest, counted in a last line.
+    /// </summary>
+    public static List<string> Changes(IEnumerable<KLogDto> rows, DateTime from, DateTime to)
+    {
+        var lines = new List<string>();
+        foreach (var row in (rows ?? Enumerable.Empty<KLogDto>())
+            .Where(r => r.RegistryDateTime < to && r.LastDateTime >= from && !string.IsNullOrWhiteSpace(r.RegistryMessage))
+            .OrderBy(r => r.RegistryDateTime).ThenBy(r => r.LastDateTime))
+        {
+            var line = Cut($"{Day(row.RegistryDateTime)}: {row.RegistryMessage}", MaxChangeLength);
+            if (!lines.Contains(line))
+                lines.Add(line);
+        }
+
+        var kept = new List<string>();
+        var length = 0;
+        foreach (var line in lines)
+        {
+            if (kept.Count == MaxChanges || length + line.Length > MaxChangesLength)
+                break;
+            kept.Add(line);
+            length += line.Length;
+        }
+        var more = lines.Count - kept.Count;
+        if (more > 0)
+            kept.Add(more == 1 ? "(and 1 more change)" : $"(and {more:N0} more changes)");
+        return kept;
+    }
+
+    /// <summary>
+    /// When a note read as it was at the end of the period [from, to) was last modified in it (3a.3, A10): the last change of its own data
+    /// in it (a session that went on after its end, its last moment); without any, the fallback (the note changed in the period only in
+    /// its parts, or before it).
+    /// </summary>
+    public static DateTime ModifiedAtEnd(IEnumerable<KLogDto> rows, DateTime from, DateTime to, DateTime fallback)
+    {
+        var changes = (rows ?? Enumerable.Empty<KLogDto>())
+            .Where(r => r.RegistryDateTime < to && r.LastDateTime >= from && (r.Fields & EnumHistoryFields.NoteData) != 0)
+            .Select(r => r.LastDateTime < to ? r.LastDateTime : to.AddMilliseconds(-1))
+            .ToList();
+        return changes.Count > 0 ? changes.Max() : fallback;
+    }
+
+    /// <summary>
+    /// The data of the history of a summary (3a.3, A10): since when there is history, how many notes were read as they were at the end of
+    /// the period (and how many of them in a version that is not exact) and how many changed in it no longer exist. Null if there is
+    /// nothing to say.
+    /// </summary>
+    public static string HistoryText(DateTime? historyStart, int readAsAtEnd, int notExact, int noLongerExist)
+    {
+        var parts = new List<string>();
+        if (historyStart is DateTime start)
+            parts.Add($"History of the notes since {Day(start)}");
+        if (readAsAtEnd > 0)
+            parts.Add($"{Notes(readAsAtEnd)} read as {(readAsAtEnd == 1 ? "it was" : "they were")} at the end of the period" +
+                (notExact > 0 ? $", {notExact:N0} of them with later changes (not exact)" : ""));
+        if (noLongerExist > 0)
+            parts.Add($"{Notes(noLongerExist)} changed in the period no longer exist{(noLongerExist == 1 ? "s" : "")}");
+        return parts.Count == 0 ? null : string.Join(" · ", parts);
     }
 
     /// <summary>Whether a task started (StartDate or, without it, its creation) or ended in [from, to) (D6, as the repositories' query).</summary>

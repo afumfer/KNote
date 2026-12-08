@@ -51,6 +51,13 @@ public interface IKntHistoryRepository : IDisposable
     Task<Result<KLogPageDto>> GetChangesAsync(DateTime from, DateTime toExclusive, IReadOnlyCollection<string> entityNames,
         string actionType, string userName, string origin, int skip, int take);
 
+    /// <summary>
+    /// The rows of the notes whose session overlaps [from, toExclusive) (it began before its end and its last change is not before its
+    /// start; toExclusive null: no end), the oldest first, without the versions: the notes changed in a period, also the ones changed
+    /// again later (the period summary with the history, KNote Atlas 3a.3, A10).
+    /// </summary>
+    Task<Result<List<KLogDto>>> GetNotesChangedBetweenAsync(DateTime from, DateTime? toExclusive);
+
     /// <summary>The users of the rows of a period (of these entities; null or empty: all), in alphabetical order.</summary>
     Task<Result<List<string>>> GetChangeUserNamesAsync(DateTime from, DateTime toExclusive, IReadOnlyCollection<string> entityNames);
 

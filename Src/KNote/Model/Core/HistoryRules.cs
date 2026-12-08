@@ -210,6 +210,28 @@ public static class HistoryRules
     }
 
     /// <summary>
+    /// The note as it was at the end of a period (the period summary with the history, KNote Atlas 3a.3, A10): the copy of the first row
+    /// that began at its end or later and has one (it is how the note was before that row) or, without any, the note as it is now. A
+    /// session that began before the end and went on after it is read as it was after the session (what was done in the period is in
+    /// it), not exact. Not exact either if some later row changed its own data and has no copy: then it includes changes up to the
+    /// last of those. The rows of its parts never have a copy and don't count.
+    /// </summary>
+    public static VersionSource VersionAt(IEnumerable<KLogDto> rows, DateTime end)
+    {
+        DateTime? includesUntil = null;
+        foreach (var row in (rows ?? Enumerable.Empty<KLogDto>()).Where(r => r.LastDateTime >= end)
+            .OrderBy(r => r.RegistryDateTime).ThenBy(r => r.LastDateTime))
+        {
+            var straddles = row.RegistryDateTime < end;
+            if (!straddles && row.HasPreviousContent)
+                return new VersionSource(row, false, includesUntil == null, includesUntil);
+            if ((row.Fields & EnumHistoryFields.NoteData) != 0)
+                includesUntil = row.LastDateTime;
+        }
+        return new VersionSource(null, true, includesUntil == null, includesUntil);
+    }
+
+    /// <summary>
     /// Whether «Compare» can show what a change did (H22): the first one (created) or one that changed the note's own data. Not one
     /// of its parts only, nor its deletion (there is no note after it).
     /// </summary>

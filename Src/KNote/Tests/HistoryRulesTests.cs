@@ -166,6 +166,55 @@ public class HistoryRulesTests
     }
 
     [TestMethod]
+    public void TheVersionAtTheEndOfAPeriod_IsTheCopyOfTheFirstLaterRowWithOne_OrTheNoteNow()
+    {
+        // 3a.3 (A10): the period ends at the minute 10.
+        var end = Now.AddMinutes(10);
+        var before = Row(2, "Updated", copy: true, EnumHistoryFields.Description);
+        var taskOnly = Row(12, "Updated", copy: false, EnumHistoryFields.Tasks);
+        var edited = Row(15, "Updated", copy: true, EnumHistoryFields.Description);
+        var renamed = Row(20, "Updated", copy: true, EnumHistoryFields.Topic);
+
+        var version = HistoryRules.VersionAt(new[] { renamed, before, edited, taskOnly }, end);
+        Assert.AreEqual(edited, version.CopyRow, "how the note was before its first change after the end; a row of its parts doesn't count");
+        Assert.IsTrue(version.Exact);
+
+        var unchanged = HistoryRules.VersionAt(new[] { before, taskOnly }, end);
+        Assert.IsTrue(unchanged.CurrentNote, "not changed after the end: the note now");
+        Assert.IsTrue(unchanged.Exact);
+        Assert.IsTrue(HistoryRules.VersionAt(null, end).CurrentNote);
+    }
+
+    [TestMethod]
+    public void AtTheEndOfAPeriod_AChangeWithoutCopyAfterIt_OrASessionThatWentOn_IsNotExact()
+    {
+        var end = Now.AddMinutes(10);
+        var emptied = Row(12, "Updated", copy: false, EnumHistoryFields.Description); // its copy emptied by the retention
+        var next = Row(15, "Updated", copy: true, EnumHistoryFields.Topic);
+
+        var version = HistoryRules.VersionAt(new[] { emptied, next }, end);
+        Assert.AreEqual(next, version.CopyRow);
+        Assert.IsFalse(version.Exact);
+        Assert.AreEqual(emptied.LastDateTime, version.IncludesUntil);
+
+        var withoutCopies = HistoryRules.VersionAt(new[] { emptied }, end);
+        Assert.IsTrue(withoutCopies.CurrentNote);
+        Assert.IsFalse(withoutCopies.Exact);
+
+        // A session from the minute 8 to the minute 13: its copy is how the note was before the minute 8; it is read after it.
+        var session = new KLogDto
+        {
+            KLogId = Guid.NewGuid(), ActionType = "Updated", Fields = EnumHistoryFields.Description, PreviousContentSize = 10,
+            RegistryDateTime = Now.AddMinutes(8), LastDateTime = Now.AddMinutes(13)
+        };
+        var straddling = HistoryRules.VersionAt(new[] { session, next }, end);
+        Assert.AreEqual(next, straddling.CopyRow);
+        Assert.IsFalse(straddling.Exact);
+        Assert.AreEqual(session.LastDateTime, straddling.IncludesUntil);
+        Assert.IsTrue(HistoryRules.VersionAt(new[] { session }, end) is { CurrentNote: true, Exact: false });
+    }
+
+    [TestMethod]
     public void WhenText_IsAMomentOrASession()
     {
         var culture = System.Globalization.CultureInfo.GetCultureInfo("es-ES");

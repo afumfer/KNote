@@ -152,6 +152,29 @@ public class PeriodSummaryDocumentTests
         StringAssert.Contains(original, "### Home\\Work\n\nThe R750 (#12, #99).\n## Purchase\nDone.");
     }
 
+    [TestMethod]
+    public void TheData_SayHowTheHistoryWasUsed()
+    {
+        // 3a.3 (A10).
+        var atEnd = Note(12, "Home", 10);
+        atEnd.ReadAsAtEnd = true;
+        var notExact = Note(13, "Home", 11);
+        notExact.ReadAsAtEnd = true;
+        notExact.VersionNotExact = true;
+        var summary = Summary(atEnd, notExact, Note(14, "Home", 12));
+        summary.Prepared.Selection.HistoryStart = new DateTime(2026, 11, 25);
+        summary.Prepared.Selection.NoLongerExist = 1;
+
+        StringAssert.Contains(PeriodSummaryDocument.Build(summary, null, new DateTime(2026, 12, 7)),
+            " s\n>\n> History of the notes since 2026-11-25 · 2 notes read as they were at the end of the period, 1 of them with later changes " +
+            "(not exact) · 1 note changed in the period no longer exists\n\n## Executive summary");
+
+        summary.Prepared.Selection.HistoryStart = null;
+        summary.Prepared.Selection.NoLongerExist = 0;
+        summary.Prepared.Notes.ForEach(n => n.ReadAsAtEnd = false);
+        Assert.DoesNotContain("History of the notes", PeriodSummaryDocument.Build(summary, null, new DateTime(2026, 12, 7)), "nothing to say");
+    }
+
     // A summary of these notes, with a part of the first folder.
     private static PeriodSummarySaveDto Summary(params PeriodNoteDto[] notes) => new()
     {

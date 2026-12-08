@@ -548,12 +548,10 @@ public class KntHistoryGetRetentionAsyncCommand : KntCommandServiceBase<Result<H
 
     public override async Task<Result<HistoryRetentionInfoDto>> Execute()
     {
-        var start = (await Repository.SystemValues.GetAsync(KntConst.SystemScope, KntConst.HistoryStartKey)).Entity?.Value;
         return new Result<HistoryRetentionInfoDto>(new HistoryRetentionInfoDto
         {
             Retention = await KntHistory.RetentionAsync(Service),
-            Since = DateTime.TryParse(start, System.Globalization.CultureInfo.InvariantCulture, System.Globalization.DateTimeStyles.None, out var since)
-                ? since : null
+            Since = await KntHistory.StartAsync(Service)
         });
     }
 }

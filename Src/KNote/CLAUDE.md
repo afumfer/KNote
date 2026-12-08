@@ -738,6 +738,19 @@ independientes. Se configuran en `Server/appsettings.json` → sección `Reposit
   IA. Tests en `Tests/PeriodSummaryRulesTests`, `PeriodSummaryDocumentTests`, `PeriodConceptRulesTests`, `ServiceTests/PeriodSummaryServiceTests`,
   `InProcessIntegrationTests/SummaryInProcessTests`, el smoke `ServiceTests/PeriodSummarySmokeTests` y la medida
   `ServiceTests/PeriodSummaryMeasure` (ver `ClientWin.Tests/CLAUDE.md`).
+  **Con el historial** (KNote Atlas 3a.3, A10, A11): la selección (`KntNoteSelection.BuildAsync`) añade las notas con una fila del historial
+  cuya sesión se solapa con el periodo (`IKntHistoryRepository.GetNotesChangedBetweenAsync`, de `RegistryDateTime` a `LastDateTime`; sus fuentes,
+  con `GetSelectionSourcesAsync(..., alsoNoteIds)`; Dapper y EF con paridad), así entra una nota cambiada en el periodo y vuelta a cambiar
+  después. **La relevancia se decide con la nota actual** (la huella de las respuestas de la IA sigue valiendo); `PreparePeriodAsync` lee las
+  que cambiaron después del final **como estaban al final** (`HistoryRules.VersionAt`: la copia de la primera fila que empezó en el final o
+  después; una sesión que cruza el final se lee como quedó tras ella, no exacta; sin copia, la nota actual) en sus datos propios (tema, texto,
+  etiquetas, carpeta y atributos de «By concept»; las tareas y los recursos, los actuales), con `PeriodNoteDto.ReadAsAtEnd`/`VersionNotExact`,
+  la fecha de su último cambio en el periodo (`PeriodSummaryRules.ModifiedAtEnd`) y, en cada nota con filas en el periodo, la línea
+  `Changes in the period:` de su pieza (`PeriodSummaryRules.Changes`: los `RegistryMessage`, con su día, 10 líneas y 1.500 caracteres como
+  mucho). Las borradas después quedan fuera y se cuentan sin filtros (`NoteSelectionResultDto.NoLongerExist`); los datos del resumen dicen
+  desde cuándo hay historial (`HistoryStart`, `KntHistory.StartAsync`) y cuántas se leyeron así (`PeriodSummaryRules.HistoryText`). Tests en
+  `Tests/HistoryRulesTests`, `PeriodSummaryRulesTests`, `PeriodSummaryDocumentTests`, `RepositoryParityTests/HistoryParityTests`,
+  `NoteSelectionSourcesParityTests` y `ServiceTests/PeriodSummaryServiceTests`.
 - **Citas `#123` como enlaces** (`Model/Core/NoteCitationLinker`, sobre el HTML ya saneado, sin consultar si la nota
   existe): solo en texto (no en etiquetas, enlaces ni código; no `#urgente`, `C#123`, `#0` ni entidades `&#123;`). Abrir una
   nota por número pasa siempre por `IKntNoteService.GetCitedNoteAsync` (`api/notes/cited/{n}`), que no da las notas del

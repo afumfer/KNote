@@ -212,6 +212,24 @@ public class KntHistoryRepository : KntRepositoryEFBase, IKntHistoryRepository
         }
     }
 
+    public async Task<Result<List<KLogDto>>> GetNotesChangedBetweenAsync(DateTime from, DateTime? toExclusive)
+    {
+        try
+        {
+            var ctx = GetOpenConnection();
+            var query = ctx.KLogs.AsNoTracking().Where(l => l.EntityName == HistoryEntities.Note && l.LastDateTime >= from);
+            if (toExclusive is DateTime to)
+                query = query.Where(l => l.RegistryDateTime < to);
+            var rows = await query.OrderBy(l => l.RegistryDateTime).ThenBy(l => l.LastDateTime).ToListAsync();
+            await CloseIsTempConnection(ctx);
+            return new Result<List<KLogDto>> { Entity = rows.Select(ToDto).ToList() };
+        }
+        catch (Exception ex)
+        {
+            throw new KntRepositoryException($"KNote repository error. ({MethodBase.GetCurrentMethod().DeclaringType})", ex);
+        }
+    }
+
     // The conditions of «Repository changes»: the period by LastDateTime (its index) and the optional filters.
     private static IQueryable<KLog> ChangesQuery(KntDbContext ctx, DateTime from, DateTime toExclusive, IReadOnlyCollection<string> entityNames,
         string actionType, string userName, string origin)

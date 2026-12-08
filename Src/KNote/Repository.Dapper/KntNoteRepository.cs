@@ -1673,7 +1673,7 @@ public class KntNoteRepository : KntRepositoryDapperBase, IKntNoteRepository
         }
     }
 
-    public async Task<Result<List<NoteSelectionSourceDto>>> GetSelectionSourcesAsync(DateTime from, DateTime to)
+    public async Task<Result<List<NoteSelectionSourceDto>>> GetSelectionSourcesAsync(DateTime from, DateTime to, IReadOnlyCollection<Guid> alsoNoteIds = null)
     {
         try
         {
@@ -1681,19 +1681,23 @@ public class KntNoteRepository : KntRepositoryDapperBase, IKntNoteRepository
             const string activity = @"((t.StartDate >= @from AND t.StartDate < @to)
                 OR (t.StartDate IS NULL AND t.CreationDateTime >= @from AND t.CreationDateTime < @to)
                 OR (t.EndDate >= @from AND t.EndDate < @to))";
-            var sql = $@"SELECT n.NoteId, n.NoteNumber, n.Topic, n.Description, n.ContentType, n.Tags, n.FolderId, n.NoteTypeId,
+            var select = $@"SELECT n.NoteId, n.NoteNumber, n.Topic, n.Description, n.ContentType, n.Tags, n.FolderId, n.NoteTypeId,
                     n.CreationDateTime, n.ModificationDateTime,
                     (SELECT COUNT(*) FROM NoteTasks t WHERE t.NoteId = n.NoteId) AS Tasks,
                     (SELECT COUNT(*) FROM NoteTasks t WHERE t.NoteId = n.NoteId AND {activity}) AS TasksWithActivity,
                     (SELECT COUNT(*) FROM Resources r WHERE r.NoteId = n.NoteId) AS Resources,
                     (SELECT COUNT(*) FROM TraceNotes tr WHERE tr.FromId = n.NoteId OR tr.ToId = n.NoteId) AS Relations
-                FROM Notes n
-                WHERE (n.ModificationDateTime >= @from AND n.ModificationDateTime < @to)
-                    OR EXISTS (SELECT 1 FROM NoteTasks t WHERE t.NoteId = n.NoteId AND {activity});";
+                FROM Notes n";
             var db = GetOpenConnection();
-            var rows = await db.QueryAsync<NoteSelectionSourceDto>(sql, new { from, to });
+            var rows = (await db.QueryAsync<NoteSelectionSourceDto>($@"{select}
+                WHERE (n.ModificationDateTime >= @from AND n.ModificationDateTime < @to)
+                    OR EXISTS (SELECT 1 FROM NoteTasks t WHERE t.NoteId = n.NoteId AND {activity});", new { from, to })).ToList();
+            // 3a.3 (A10): the notes the history adds, 500 ids per query (SQL Server allows 2100 parameters).
+            var found = rows.Select(r => r.NoteId).ToHashSet();
+            foreach (var ids in (alsoNoteIds ?? Array.Empty<Guid>()).Where(id => !found.Contains(id)).Distinct().Chunk(500))
+                rows.AddRange(await db.QueryAsync<NoteSelectionSourceDto>($"{select} WHERE n.NoteId IN @ids;", new { from, to, ids }));
             await CloseIsTempConnection(db);
-            return new Result<List<NoteSelectionSourceDto>>(rows.ToList());
+            return new Result<List<NoteSelectionSourceDto>>(rows);
         }
         catch (Exception ex)
         {

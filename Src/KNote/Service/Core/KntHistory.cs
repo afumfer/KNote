@@ -576,6 +576,13 @@ public static class KntHistory
         return HistoryRetentionDto.FromJson(value?.Entity?.Value);
     }
 
+    /// <summary>The day the history started (SYSTEM/HISTORY_START), or null if it is not known.</summary>
+    internal static async Task<DateTime?> StartAsync(IKntService service)
+    {
+        var start = (await service.Repository.SystemValues.GetAsync(KntConst.SystemScope, KntConst.HistoryStartKey)).Entity?.Value;
+        return DateTime.TryParse(start, CultureInfo.InvariantCulture, DateTimeStyles.None, out var since) ? since : null;
+    }
+
     private static async Task<KLogWriteDto> PrepareChangeAsync(IKntService service, Guid noteId, NoteDto stored, NoteVersionDto after,
         string title, IEnumerable<NoteKAttributeDto> attributes)
     {
