@@ -305,8 +305,10 @@ Con `tooltipService.Open(...)` en `MouseEnter`.
   - `KNote.Web (Server + Client WASM)` es de tipo `dotnet` y requiere C# Dev Kit;
   - `KNote.Server` (`coreclr`) solo depura `Server`.
 - `dotnet watch`: tarea `watch: Server`.
-- `DisableBuildCompression`:
+- `DisableBuildCompression`, en `Client` y en `Server`:
   - la compilación no hace las copias `.gz`, la publicación sí;
-  - con el SDK 11.0.100 la copia de `dotnet.js` quedaba vieja: el navegador pedía `.wasm` que ya no existían (404, fallos de SRI).
+  - con el SDK 11.0.100 la copia de `dotnet.js` quedaba vieja: el navegador pedía `.wasm` que ya no existían (404, fallos de SRI);
+  - si solo lo lleva `Client`, `Server` comprime los assets de `Client` al compilar y la publicación falla en
+    `ApplyCompressionNegotiation` («Endpoints not found for compressed asset: _framework/blazor.webassembly.js.gz»).
 - Instalable como app: `wwwroot/manifest.webmanifest`, `icons/` e `icon.svg`, enlazados en `index.html`. Sin *service worker*, porque no
   hace falta.
