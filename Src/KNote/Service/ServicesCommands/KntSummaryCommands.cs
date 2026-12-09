@@ -729,3 +729,252 @@ public static class KntSummaryTexts
         _ => NotADocument
     };
 }
+
+// KNote Atlas, stage 3b (3b.4, B16, B20): the scheduled summaries of the repository, with where each one is and the model that will make
+// them (the person in charge: they carry email addresses).
+[KntAuthorize(EnumRoles.ProjectManager)]
+public class KntSummaryGetScheduledSummariesAsyncCommand : KntCommandServiceBase<Result<ScheduledSummariesInfoDto>>
+{
+    public KntSummaryGetScheduledSummariesAsyncCommand(IKntService service) : base(service)
+    {
+
+    }
+
+    public override async Task<Result<ScheduledSummariesInfoDto>> Execute()
+    {
+        var schedules = await KntScheduledSummaries.ReadAsync(Service);
+        foreach (var schedule in schedules.Schedules)
+            schedule.FolderPath = await KntHistory.FolderPathAsync(Service, schedule.FolderId);
+        var (state, _) = await KntScheduledSummaries.ReadStateAsync(Service);
+        var models = await Repository.SystemValues.GetAsync(KntConst.AiScope, KntConst.AiLlmModelKey);
+        return new Result<ScheduledSummariesInfoDto>(new ScheduledSummariesInfoDto
+        {
+            Schedules = schedules.Schedules,
+            States = state.Schedules.Where(s => schedules.Schedules.Any(x => x.ScheduleId == s.ScheduleId)).ToList(),
+            LlmModel = models.IsValid && !string.IsNullOrWhiteSpace(models.Entity?.Value) ? models.Entity.Value.Trim() : null
+        });
+    }
+}
+
+// The scheduled summaries kept (B16): validated, each one with its id and its start (Since: now if it is new or its day or time changed,
+// so a new time starts at its next occurrence), without the state of the deleted ones, and noted with their values. It gives what was kept.
+[KntAuthorize(EnumRoles.ProjectManager)]
+public class KntSummarySaveScheduledSummariesAsyncCommand : KntCommandServiceBase<ScheduledSummariesDto, Result<ScheduledSummariesDto>>
+{
+    private readonly DateTime? _now;
+
+    public KntSummarySaveScheduledSummariesAsyncCommand(IKntService service, ScheduledSummariesDto schedules, DateTime? now = null)
+        : base(service, schedules)
+    {
+        _now = now;
+    }
+
+    public override Result ValidateParam()
+    {
+        var result = new Result();
+        if (Param == null)
+            result.AddErrorMessage("The schedules are not valid.");
+        else
+            foreach (var error in ScheduledSummaryRules.Errors(Param))
+                result.AddErrorMessage(error);
+        return result;
+    }
+
+    public override async Task<Result<ScheduledSummariesDto>> Execute()
+    {
+        var result = new Result<ScheduledSummariesDto>();
+        var now = _now ?? DateTime.Now;
+        var before = await KntScheduledSummaries.ReadAsync(Service);
+        var folders = ((await Repository.Folders.GetAllAsync()).Entity ?? new()).Select(f => f.FolderId).ToHashSet();
+
+        var schedules = new ScheduledSummariesDto();
+        foreach (var given in Param.Schedules)
+        {
+            var schedule = ScheduledSummaryRules.Normalized(given);
+            if (schedule.ScheduleId == Guid.Empty)
+                schedule.ScheduleId = Guid.NewGuid();
+            if (schedule.FolderId is Guid folder && !folders.Contains(folder))
+            {
+                result.AddErrorMessage($"«{schedule.Name}»: its folder no longer exists.");
+                return result;
+            }
+            var stored = before.Schedules.FirstOrDefault(s => s.ScheduleId == schedule.ScheduleId);
+            schedule.Since = ScheduledSummaryRules.TimingChanged(stored, schedule) ? now : stored.Since;
+            schedule.FolderPath = null;
+            schedules.Schedules.Add(schedule);
+        }
+
+        var written = await KntScheduledSummaries.WriteAsync(Service, schedules);
+        if (!written.IsValid)
+        {
+            result.AddListErrorMessage(written.ListErrorMessage);
+            return result;
+        }
+
+        // The state of the deleted ones, away (it is not noted). A failure here does not fail the save: their state is not shown.
+        var ids = schedules.Schedules.Select(s => s.ScheduleId).ToHashSet();
+        await KntScheduledSummaries.UpdateStateAsync(Service, state => state.Schedules.RemoveAll(s => !ids.Contains(s.ScheduleId)) > 0);
+
+        // Its history, with the values (the addresses too: B16).
+        var attributes = (await Repository.KAttributes.GetAllAsync()).Entity ?? new();
+        var paths = new Dictionary<Guid, string>();
+        foreach (var id in before.Schedules.Concat(schedules.Schedules).Where(s => s.FolderId != null).Select(s => s.FolderId.Value).Distinct())
+            paths[id] = await KntHistory.FolderPathAsync(Service, id);
+        await KntHistory.NoteStructureAsync(Service, HistoryEntities.SystemValue,
+            HistoryRules.SettingId(KntConst.AiScope, KntConst.AiScheduledSummariesKey), KntHistory.ScheduledSummariesTitle,
+            StructureChangeDescriber.ScheduledSummaries(before, schedules, id => paths.TryGetValue(id, out var path) ? path : null,
+                id => attributes.FirstOrDefault(a => a.KAttributeId == id)?.Name));
+
+        foreach (var schedule in schedules.Schedules)
+            schedule.FolderPath = schedule.FolderId is Guid folder && paths.TryGetValue(folder, out var path) ? path : null;
+        result.Entity = schedules;
+        return result;
+    }
+}
+
+// «Run now» (B20): the schedule is marked due with its last period (whatever was done; turned off too), for the job to make it at its
+// next run (who asks for it then nudges the engine of the installation). It gives a notice when it will not be made at once here: the
+// job is off, the repository has no recommended LLM, or another installation keeps the job (it makes it at its next run); null otherwise.
+[KntAuthorize(EnumRoles.ProjectManager)]
+public class KntSummaryRunScheduledSummaryNowAsyncCommand : KntCommandServiceBase<Guid, Result<string>>
+{
+    public KntSummaryRunScheduledSummaryNowAsyncCommand(IKntService service, Guid scheduleId) : base(service, scheduleId)
+    {
+
+    }
+
+    public override async Task<Result<string>> Execute()
+    {
+        var result = new Result<string>();
+        var schedules = await KntScheduledSummaries.ReadAsync(Service);
+        if (!schedules.Schedules.Any(s => s.ScheduleId == Param))
+        {
+            result.AddErrorMessage("The schedule no longer exists.");
+            return result;
+        }
+
+        var marked = await KntScheduledSummaries.UpdateStateAsync(Service, state =>
+        {
+            var schedule = ScheduledSummaryRules.Copy(ScheduledSummaryRules.StateOf(state, Param)) ?? new ScheduledSummaryStateDto { ScheduleId = Param };
+            schedule.RunNowRequested = true;
+            KntScheduledSummaries.Put(state, schedule);
+            return true;
+        });
+        if (!marked)
+        {
+            result.AddErrorMessage("The schedule could not be marked to run now: try again.");
+            return result;
+        }
+
+        var settings = (await Jobs.KntJobsState.ReadSettingsAsync(Service)).For(Jobs.ScheduledSummaries.JobKind, Jobs.ScheduledSummaries.Defaults);
+        var model = await Repository.SystemValues.GetAsync(KntConst.AiScope, KntConst.AiLlmModelKey);
+        var keeper = await Jobs.KntJobsState.KeeperAsync(Service, Jobs.ScheduledSummaries.JobKind, Jobs.ScheduledSummaries.Defaults);
+        var mine = Service.JobHost?.InstallationId;
+        result.Entity =
+            !settings.Enabled ? $"The job «{JobTexts.KindName(Jobs.ScheduledSummaries.JobKind)}» is turned off in this repository " +
+                "(Background jobs › Scheduled): it is made when the job is turned on."
+            : !model.IsValid || string.IsNullOrWhiteSpace(model.Entity?.Value) ? $"{JobTexts.NoRecommendedLlm}: it is made when it has one."
+            : keeper != null && !string.Equals(keeper.InstallationId, mine, StringComparison.OrdinalIgnoreCase)
+                ? $"It is made by {JobTexts.Maintainer(keeper, mine)} at its next run, within {Jobs.ScheduledSummaries.EveryMinutes} minutes."
+            : null;
+        return result;
+    }
+}
+
+// The job of the scheduled summaries (B17) takes the next due one: its state with this attempt counted (a conditional update: two
+// installations never take the same one). Only with the job on and its lease here. Null: nothing is due.
+[KntAuthorize(EnumRoles.Staff)]
+public class KntSummaryTakeScheduledSummaryAsyncCommand : KntCommandServiceBase<DateTime, Result<ScheduledSummaryRunDto>>
+{
+    public KntSummaryTakeScheduledSummaryAsyncCommand(IKntService service, DateTime now) : base(service, now)
+    {
+
+    }
+
+    public override async Task<Result<ScheduledSummaryRunDto>> Execute()
+    {
+        var result = new Result<ScheduledSummaryRunDto>();
+        if (await Jobs.ScheduledSummaries.CannotMaintainAsync(Service) is string reason)
+        {
+            result.AddErrorMessage(reason);
+            return result;
+        }
+
+        var schedules = await KntScheduledSummaries.ReadAsync(Service);
+        if (schedules.Schedules.Count == 0)
+            return result;
+        ScheduledSummaryRunDto run = null;
+        await KntScheduledSummaries.UpdateStateAsync(Service, state =>
+        {
+            run = null;
+            var due = ScheduledSummaryRules.AllDue(schedules, state, Param);
+            if (due.Count == 0)
+                return false;
+            var first = due[0];
+            var started = ScheduledSummaryRules.Started(ScheduledSummaryRules.StateOf(state, first.Schedule.ScheduleId), first, Param);
+            KntScheduledSummaries.Put(state, started);
+            run = new ScheduledSummaryRunDto
+            {
+                Schedule = first.Schedule, From = first.From, To = first.To, RunNow = first.RunNow,
+                State = ScheduledSummaryRules.Copy(started), MoreDue = due.Count - 1
+            };
+            return true;
+        });
+        result.Entity = run;
+        return result;
+    }
+}
+
+// How a scheduled summary ended (B17, B19), written by its job: its state in place of the one it had (if the schedule still exists). Only
+// with the job on and its lease here. It gives how many are still due.
+[KntAuthorize(EnumRoles.Staff)]
+public class KntSummarySaveScheduledSummaryRunAsyncCommand : KntCommandServiceBase<(ScheduledSummaryStateDto State, DateTime Now), Result<int>>
+{
+    public KntSummarySaveScheduledSummaryRunAsyncCommand(IKntService service, ScheduledSummaryStateDto state, DateTime now)
+        : base(service, (state, now))
+    {
+
+    }
+
+    public override Result ValidateParam()
+    {
+        var result = new Result();
+        if (Param.State == null || Param.State.ScheduleId == Guid.Empty)
+            result.AddErrorMessage("The run is not valid.");
+        return result;
+    }
+
+    public override async Task<Result<int>> Execute()
+    {
+        var result = new Result<int>();
+        if (await Jobs.ScheduledSummaries.CannotMaintainAsync(Service) is string reason)
+        {
+            result.AddErrorMessage(reason);
+            return result;
+        }
+
+        var schedules = await KntScheduledSummaries.ReadAsync(Service);
+        var exists = schedules.Schedules.Any(s => s.ScheduleId == Param.State.ScheduleId);
+        var due = 0;
+        var written = await KntScheduledSummaries.UpdateStateAsync(Service, state =>
+        {
+            if (exists)
+            {
+                // «Run now» asked again while it was being made: it is kept.
+                var current = ScheduledSummaryRules.StateOf(state, Param.State.ScheduleId);
+                var finished = ScheduledSummaryRules.Copy(Param.State);
+                finished.RunNowRequested |= current?.RunNowRequested == true;
+                KntScheduledSummaries.Put(state, finished);
+            }
+            due = ScheduledSummaryRules.AllDue(schedules, state, Param.Now).Count;
+            return exists;
+        });
+        if (exists && !written)
+        {
+            result.AddErrorMessage("The result of the scheduled summary could not be kept.");
+            return result;
+        }
+        result.Entity = due;
+        return result;
+    }
+}

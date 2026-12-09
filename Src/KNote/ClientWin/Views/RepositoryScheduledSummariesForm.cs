@@ -1,0 +1,182 @@
+using KNote.ClientWin.Controllers;
+using KNote.ClientWin.Core;
+using KNote.ClientWin.Utils;
+using KNote.Model.Core;
+using KNote.Model.Dto;
+
+namespace KNote.ClientWin.Views;
+
+// Section «Scheduled summaries» of the KNote Atlas window (RepositoryScheduledSummariesCtrl, stage 3b, B20), built here and not in the
+// Designer: what they are, the model they are made with, the buttons (New…, Edit…, Delete, Run now, Open last summary, Refresh) and the
+// list (name, when, next time, folder, last result, email), with the same actions in its context menu; double click edits. Always used
+// embedded (PanelView()) inside AtlasForm: the form never creates its window, so nothing here uses its BeginInvoke.
+public class RepositoryScheduledSummariesForm : KntForm, IViewScheduledSummaries
+{
+    #region Private fields
+
+    private const int ResultColumnIndex = 4;
+
+    private readonly RepositoryScheduledSummariesCtrl _ctrl;
+    private readonly TableLayoutPanel _panel;
+    private readonly Label _status;
+    private readonly ListView _list;
+    private readonly Button _new;
+    private readonly Button _edit;
+    private readonly Button _delete;
+    private readonly Button _runNow;
+    private readonly Button _openNote;
+    private readonly Button _refresh;
+    private readonly KntContextMenuStrip _menu;
+    private bool _fitted;
+
+    #endregion
+
+    #region Constructor
+
+    public RepositoryScheduledSummariesForm(RepositoryScheduledSummariesCtrl ctrl)
+    {
+        _ctrl = ctrl;
+
+        AutoScaleDimensions = new SizeF(7F, 15F);
+        AutoScaleMode = AutoScaleMode.Font;
+
+        _panel = new TableLayoutPanel { Dock = DockStyle.Fill, ColumnCount = 1, RowCount = 4, Padding = new Padding(8) };
+        _panel.ColumnStyles.Add(new ColumnStyle(SizeType.Percent, 100));
+        _panel.RowStyles.Add(new RowStyle(SizeType.AutoSize));
+        _panel.RowStyles.Add(new RowStyle(SizeType.AutoSize));
+        _panel.RowStyles.Add(new RowStyle(SizeType.AutoSize));
+        _panel.RowStyles.Add(new RowStyle(SizeType.Percent, 100));
+
+        // Labels anchored to both sides of their column: they wrap at its width.
+        var help = new Label { Text = ScheduledSummaryRules.Help, AutoSize = true, Anchor = AnchorStyles.Left | AnchorStyles.Right,
+            Margin = new Padding(3, 3, 3, 6) };
+        _status = new Label { AutoSize = true, Anchor = AnchorStyles.Left | AnchorStyles.Right, Margin = new Padding(3, 0, 3, 6) };
+
+        var buttons = new FlowLayoutPanel { AutoSize = true, WrapContents = true, Dock = DockStyle.Fill, Margin = new Padding(0, 0, 0, 4) };
+        _new = AddButton(buttons, "New…", async () => await _ctrl.NewAsync());
+        _edit = AddButton(buttons, "Edit…", async () => await _ctrl.EditAsync(Selected));
+        _delete = AddButton(buttons, "Delete", async () => await _ctrl.DeleteAsync(Selected));
+        _runNow = AddButton(buttons, "Run now", async () => await _ctrl.RunNowAsync(Selected));
+        _openNote = AddButton(buttons, "Open last summary", async () => await _ctrl.OpenLastSummaryAsync(Selected));
+        _refresh = AddButton(buttons, "Refresh", async () => await _ctrl.ReadAsync());
+
+        _list = new KntListView { Dock = DockStyle.Fill, MultiSelect = false, HideSelection = false, FullRowSelect = true, ShowItemToolTips = true };
+        ListViewStyle.ApplyStandard(_list);
+        _list.Columns.Add("Name", 150, HorizontalAlignment.Left);
+        _list.Columns.Add("When", 170, HorizontalAlignment.Left);
+        _list.Columns.Add("Next time", 120, HorizontalAlignment.Left);
+        _list.Columns.Add("Folder", 140, HorizontalAlignment.Left);
+        _list.Columns.Add("Last result", 300, HorizontalAlignment.Left);
+        _list.Columns.Add("Email", 200, HorizontalAlignment.Left);
+        _list.Resize += (s, e) => ListViewColumnResizer.FitToContent(_list, ResultColumnIndex, maxShare: 0.2);
+        _list.SelectedIndexChanged += (s, e) => UpdateButtons();
+        _list.DoubleClick += async (s, e) => await _ctrl.EditAsync(Selected);
+        _list.KeyDown += async (s, e) =>
+        {
+            if (e.KeyCode == Keys.Delete && Selected != null)
+            {
+                e.Handled = true;
+                await _ctrl.DeleteAsync(Selected);
+            }
+        };
+
+        _menu = new KntContextMenuStrip();
+        _menu.Opening += (s, e) =>
+        {
+            BuildMenu();
+            e.Cancel = Selected == null;
+        };
+        _list.ContextMenuStrip = _menu;
+
+        _panel.Controls.Add(help, 0, 0);
+        _panel.Controls.Add(_status, 0, 1);
+        _panel.Controls.Add(buttons, 0, 2);
+        _panel.Controls.Add(_list, 0, 3);
+        Controls.Add(_panel);
+
+        // The buttons as wide as their texts, once the window that holds the section is scaled (it is shown after its Load).
+        _panel.VisibleChanged += (s, e) =>
+        {
+            if (_fitted || !_panel.Visible)
+                return;
+            _fitted = true;
+            FooterButtons.FitTexts(buttons);
+        };
+    }
+
+    #endregion
+
+    #region IViewScheduledSummaries implementation
+
+    public Control PanelView()
+    {
+        return _panel;
+    }
+
+    public override void RefreshView()
+    {
+        _status.Text = _ctrl.StatusText;
+        _status.ForeColor = _ctrl.Info != null && !string.IsNullOrWhiteSpace(_ctrl.Info.LlmModel) ? SystemColors.ControlText : SystemColors.GrayText;
+
+        var selectedId = Selected?.ScheduleId;
+        _list.BeginUpdate();
+        _list.Items.Clear();
+        foreach (var schedule in _ctrl.Schedules)
+        {
+            var item = new ListViewItem(schedule.Name) { Tag = schedule, ToolTipText = _ctrl.ResultText(schedule) };
+            item.SubItems.Add(_ctrl.WhenText(schedule));
+            item.SubItems.Add(_ctrl.NextText(schedule));
+            item.SubItems.Add(_ctrl.FolderText(schedule));
+            item.SubItems.Add(_ctrl.ResultText(schedule));
+            item.SubItems.Add(_ctrl.EmailText(schedule));
+            item.Selected = schedule.ScheduleId == selectedId;
+            _list.Items.Add(item);
+        }
+        _list.EndUpdate();
+        ListViewColumnResizer.FitToContent(_list, ResultColumnIndex, maxShare: 0.2);
+        UpdateButtons();
+    }
+
+    #endregion
+
+    #region Private methods
+
+    private ScheduledSummaryDto Selected => _list.SelectedItems.Count > 0 ? _list.SelectedItems[0].Tag as ScheduledSummaryDto : null;
+
+    private void UpdateButtons()
+    {
+        var selected = Selected;
+        var ready = _ctrl.Info != null && !_ctrl.IsBusy;
+        _new.Enabled = ready;
+        _edit.Enabled = _delete.Enabled = ready && selected != null;
+        _runNow.Enabled = selected != null && !_ctrl.IsBusy;
+        _openNote.Enabled = selected != null && _ctrl.LastNote(selected) != null;
+        _refresh.Enabled = _ctrl.Service != null;
+    }
+
+    // The actions of the row clicked, as the buttons.
+    private void BuildMenu()
+    {
+        _menu.Items.Clear();
+        var selected = Selected;
+        if (selected == null)
+            return;
+        _menu.Items.Add("Edit…", null, async (s, e) => await _ctrl.EditAsync(selected));
+        _menu.Items.Add("Run now", null, async (s, e) => await _ctrl.RunNowAsync(selected));
+        if (_ctrl.LastNote(selected) != null)
+            _menu.Items.Add("Open last summary", null, async (s, e) => await _ctrl.OpenLastSummaryAsync(selected));
+        _menu.Items.Add(new ToolStripSeparator());
+        _menu.Items.Add("Delete", null, async (s, e) => await _ctrl.DeleteAsync(selected));
+    }
+
+    private static Button AddButton(FlowLayoutPanel buttons, string text, Func<Task> click)
+    {
+        var button = FooterButtons.Create(text);
+        button.Margin = new Padding(3, 3, 3, 3);
+        button.Click += async (s, e) => await click();
+        buttons.Controls.Add(button);
+        return button;
+    }
+
+    #endregion
+}

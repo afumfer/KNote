@@ -1,0 +1,191 @@
+@using KNote.Model.Core
+
+@* A scheduled summary (AtlasScheduledSummaries): its name and whether it is on; when (weekly with a day of the week, or monthly with a day
+   from 1 to 28, at a time); the selection of «Period summary» without its dates (folder, keywords, «Talks about…» only if the server can
+   search by meaning, the attributes of «By concept»); subject, words and language; and the email addresses. Checked with the rules of
+   both apps (ScheduledSummaryRules) before it is given back; the list saves it (and the server checks it again). Gives back a copy. *@
+
+@inject DialogService dialogService
+
+<KntDialogFrame Icon="@KntSections.AtlasScheduledSummaries.Icon" Title="Scheduled summary"
+                Subtitle="@(string.IsNullOrWhiteSpace(Schedule.Name) ? "A new scheduled summary." : Schedule.Name)"
+                OnClose="() => dialogService.Close(null)">
+    <ChildContent>
+        <KntFormSection Icon="schedule" Title="When">
+            <RadzenRow Gap="1rem">
+                <RadzenColumn Size="12" SizeSM="8">
+                    <KntField Label="Name" Component="ScheduleName" Required="true">
+                        <RadzenTextBox Name="ScheduleName" @bind-Value="@schedule.Name" MaxLength="@ScheduledSummaryRules.MaxNameLength" />
+                    </KntField>
+                </RadzenColumn>
+                <RadzenColumn Size="12" SizeSM="4">
+                    <KntField Label="Enabled" Component="ScheduleEnabled">
+                        <RadzenSwitch Name="ScheduleEnabled" @bind-Value="@schedule.Enabled" />
+                    </KntField>
+                </RadzenColumn>
+            </RadzenRow>
+            <RadzenRow Gap="1rem">
+                <RadzenColumn Size="12" SizeSM="4">
+                    <KntField Label="Frequency" Component="ScheduleFrequency">
+                        <RadzenSelectBar Name="ScheduleFrequency" TValue="EnumScheduleFrequency" @bind-Value="@schedule.Frequency" Size="ButtonSize.Small">
+                            <Items>
+                                <RadzenSelectBarItem Text="Weekly" Value="@EnumScheduleFrequency.Weekly" />
+                                <RadzenSelectBarItem Text="Monthly" Value="@EnumScheduleFrequency.Monthly" />
+                            </Items>
+                        </RadzenSelectBar>
+                    </KntField>
+                </RadzenColumn>
+                <RadzenColumn Size="12" SizeSM="4">
+                    @if (schedule.Frequency == EnumScheduleFrequency.Weekly)
+                    {
+                        <KntField Label="Day of the week" Component="ScheduleDayOfWeek" Help="It summarizes the previous week, Monday to Sunday.">
+                            <RadzenDropDown Name="ScheduleDayOfWeek" TValue="DayOfWeek" @bind-Value="@schedule.DayOfWeek" Data="@Days" />
+                        </KntField>
+                    }
+                    else
+                    {
+                        <KntField Label="Day of the month" Component="ScheduleDayOfMonth" Help="From 1 to 28. It summarizes the previous month.">
+                            <RadzenNumeric Name="ScheduleDayOfMonth" TValue="int" @bind-Value="@schedule.DayOfMonth"
+                                           Min="@ScheduledSummaryRules.MinDayOfMonth" Max="@ScheduledSummaryRules.MaxDayOfMonth" />
+                        </KntField>
+                    }
+                </RadzenColumn>
+                <RadzenColumn Size="12" SizeSM="4">
+                    <KntField Label="Time" Component="ScheduleTime" Help="Of the installation that makes it.">
+                        <RadzenDropDown Name="ScheduleTime" TValue="int" @bind-Value="@schedule.TimeOfDayMinutes" Data="@times"
+                                        TextProperty="Text" ValueProperty="Minutes" />
+                    </KntField>
+                </RadzenColumn>
+            </RadzenRow>
+        </KntFormSection>
+        <KntFormSection Icon="filter_list" Title="Notes" Description="The notes of the period, as in «Period summary».">
+            <KntField Label="Folder" Component="ScheduleFolder" Help="The folder and its subfolders.">
+                <KntFolderPicker FolderName="@(schedule.FolderPath ?? "All folders")" FolderSelected="OnFolderSelected" FolderReset="OnFolderReset"
+                                 ResetTitle="All folders" />
+            </KntField>
+            <RadzenRow Gap="1rem">
+                <RadzenColumn Size="12" SizeSM="@(ShowMeaning ? 6 : 12)">
+                    <KntField Label="Keywords" Component="ScheduleKeywords" Help="As in the search: ! to leave a word out, phrases in quotes.">
+                        <RadzenTextBox Name="ScheduleKeywords" @bind-Value="@schedule.Keywords" />
+                    </KntField>
+                </RadzenColumn>
+                @if (ShowMeaning)
+                {
+                    <RadzenColumn Size="12" SizeSM="6">
+                        <KntField Label="Talks about…" Component="ScheduleMeaning" Help="By meaning, among the notes of the period.">
+                            <RadzenTextBox Name="ScheduleMeaning" @bind-Value="@schedule.MeaningText" />
+                        </KntField>
+                    </RadzenColumn>
+                }
+            </RadzenRow>
+        </KntFormSection>
+        <KntFormSection Icon="summarize" Title="Summary">
+            <RadzenRow Gap="1rem">
+                <RadzenColumn Size="12" SizeSM="8">
+                    <KntField Label="Subject" Component="ScheduleSubject" Help="Empty: the name and the dates of the period.">
+                        <RadzenTextBox Name="ScheduleSubject" @bind-Value="@schedule.Subject" Placeholder="@DefaultSubject" />
+                    </KntField>
+                </RadzenColumn>
+                <RadzenColumn Size="12" SizeSM="4">
+                    <KntField Label="Words" Component="ScheduleWords" Help="@SummaryTexts.WordsHelp">
+                        <RadzenNumeric Name="ScheduleWords" TValue="int" @bind-Value="@schedule.Words" Min="@PeriodSummaryRules.MinWords"
+                                       Max="@PeriodSummaryRules.MaxWords" Step="100" />
+                    </KntField>
+                </RadzenColumn>
+            </RadzenRow>
+            <RadzenRow Gap="1rem">
+                <RadzenColumn Size="12" SizeSM="4">
+                    <KntField Label="Language" Component="ScheduleLanguage" Help="@SummaryTexts.PeriodLanguageHelp">
+                        <RadzenAutoComplete Name="ScheduleLanguage" @bind-Value="@schedule.Language" Data="@SummaryTexts.Languages"
+                                            FilterCaseSensitivity="FilterCaseSensitivity.CaseInsensitive" MinLength="0" OpenOnFocus="true" />
+                    </KntField>
+                </RadzenColumn>
+                <RadzenColumn Size="12" SizeSM="8">
+                    <KntField Label="@SummaryTexts.ConceptAttributesLabel" Component="ScheduleConceptAttributes" Help="@SummaryTexts.ConceptAttributesHelp">
+                        <RadzenDropDown Name="ScheduleConceptAttributes" TValue="IEnumerable<Guid>" @bind-Value="@conceptAttributes" Data="@ConceptChoices"
+                                        TextProperty="Label" ValueProperty="KAttributeId" Multiple="true" Chips="true" AllowClear="true"
+                                        AllowFiltering="true" FilterCaseSensitivity="FilterCaseSensitivity.CaseInsensitive"
+                                        Placeholder="@PeriodConceptRules.NoneChosen" />
+                    </KntField>
+                </RadzenColumn>
+            </RadzenRow>
+        </KntFormSection>
+        <KntFormSection Icon="mail" Title="Email">
+            <KntField Label="Email addresses" Component="ScheduleAddresses"
+                      Help="@ScheduledSummaryRules.AddressesHelp">
+                <RadzenTextArea Name="ScheduleAddresses" @bind-Value="@addresses" Rows="2" Style="width: 100%" />
+            </KntField>
+        </KntFormSection>
+        @if (errors.Count > 0)
+        {
+            <RadzenAlert AlertStyle="AlertStyle.Danger" Shade="Shade.Lighter" Variant="Variant.Flat" AllowClose="false" Size="AlertSize.Small" class="rz-mt-2">
+                @foreach (var error in errors)
+                {
+                    <div>@error</div>
+                }
+            </RadzenAlert>
+        }
+    </ChildContent>
+    <Footer>
+        <RadzenButton Text="Cancel" Click="() => dialogService.Close(null)" ButtonStyle="ButtonStyle.Base" Variant="Variant.Text" />
+        <RadzenButton Text="Accept" Icon="check" Click="OnAccept" ButtonStyle="ButtonStyle.Primary" />
+    </Footer>
+</KntDialogFrame>
+
+@code {
+    [Parameter][EditorRequired] public ScheduledSummaryDto Schedule { get; set; } = null!;
+    [Parameter] public List<ScheduledSummaryDto> Others { get; set; } = [];
+    [Parameter] public bool MeaningAvailable { get; set; }
+    [Parameter] public List<PeriodConceptRules.Choice> ConceptChoices { get; set; } = [];
+
+    private sealed record TimeOption(int Minutes, string Text);
+
+    private static readonly DayOfWeek[] Days =
+        [DayOfWeek.Monday, DayOfWeek.Tuesday, DayOfWeek.Wednesday, DayOfWeek.Thursday, DayOfWeek.Friday, DayOfWeek.Saturday, DayOfWeek.Sunday];
+
+    private ScheduledSummaryDto schedule = new();
+    private IEnumerable<Guid> conceptAttributes = [];
+    private string? addresses;
+    private List<TimeOption> times = [];
+    private List<string> errors = [];
+
+    // A schedule that already had «Talks about…» keeps showing it, even if the server cannot search by meaning now.
+    private bool ShowMeaning => MeaningAvailable || !string.IsNullOrWhiteSpace(schedule.MeaningText);
+
+    private string DefaultSubject => ScheduledSummaryRules.SubjectPlaceholder(schedule, DateTime.Now);
+
+    protected override void OnInitialized()
+    {
+        schedule = ScheduledSummaryRules.Copy(Schedule);
+        conceptAttributes = PeriodConceptRules.Chosen(schedule.ConceptAttributeIds, ConceptChoices);
+        addresses = ScheduledSummaryRules.AddressesText(schedule.EmailAddresses);
+        // Every quarter of an hour, and the time it has if it is another one.
+        times = Enumerable.Range(0, 24 * 4).Select(i => i * 15).Append(schedule.TimeOfDayMinutes).Distinct().Order()
+            .Select(m => new TimeOption(m, ScheduledSummaryRules.TimeText(m))).ToList();
+    }
+
+    private void OnFolderSelected(FolderDto folder)
+    {
+        schedule.FolderId = folder.FolderId;
+        schedule.FolderPath = folder.Name;
+    }
+
+    private void OnFolderReset()
+    {
+        schedule.FolderId = null;
+        schedule.FolderPath = null;
+    }
+
+    private void OnAccept()
+    {
+        var edited = ScheduledSummaryRules.Copy(schedule);
+        edited.ConceptAttributeIds = (conceptAttributes ?? []).ToList();
+        edited.EmailAddresses = ScheduledSummaryRules.ParseAddresses(addresses);
+        if (!ShowMeaning)
+            edited.MeaningText = null;
+        edited = ScheduledSummaryRules.Normalized(edited);
+        errors = ScheduledSummaryRules.Errors(edited, Others);
+        if (errors.Count == 0)
+            dialogService.Close(edited);
+    }
+}

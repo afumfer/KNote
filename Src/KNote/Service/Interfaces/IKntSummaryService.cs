@@ -69,4 +69,21 @@ public interface IKntSummaryService
     /// <summary>Keeps a period summary in a new note @KNoteSummary of «KNote Summary» (2.6: the document of PeriodSummaryDocument, with
     /// what KNote calculates), related to each note it comes from (@DerivedFrom), with the original of the AI attached. Staff.</summary>
     Task<Result<NoteDto>> SavePeriodSummaryAsync(PeriodSummarySaveDto summary);
+
+    /// <summary>The scheduled summaries (stage 3b, B16, B20) with where each one is and the model that makes them. ProjectManager.</summary>
+    Task<Result<ScheduledSummariesInfoDto>> GetScheduledSummariesAsync();
+
+    /// <summary>Keeps the scheduled summaries, validated: a new one, or one whose day or time changed, starts at its next time. ProjectManager.</summary>
+    Task<Result<ScheduledSummariesDto>> SaveScheduledSummariesAsync(ScheduledSummariesDto schedules);
+
+    /// <summary>«Run now»: marks a schedule due with its last period; who asks for it nudges the engine. A notice when it is not made at
+    /// once here (the job off, no recommended LLM, another installation keeps the job), or null. ProjectManager.</summary>
+    Task<Result<string>> RunScheduledSummaryNowAsync(Guid scheduleId);
+
+    /// <summary>The job of the scheduled summaries takes the next due one (null: none), with this attempt counted. Only with the job on and
+    /// its lease here. Staff.</summary>
+    Task<Result<ScheduledSummaryRunDto>> TakeScheduledSummaryAsync(DateTime now);
+
+    /// <summary>How a scheduled summary ended, written by its job: how many are still due. Only with the job on and its lease here. Staff.</summary>
+    Task<Result<int>> SaveScheduledSummaryRunAsync(ScheduledSummaryStateDto state, DateTime now);
 }

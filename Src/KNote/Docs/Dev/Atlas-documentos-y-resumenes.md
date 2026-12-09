@@ -106,6 +106,33 @@ nunca lo pisa la IA, y describir o leer un recurso nunca cambia la fecha de modi
 - Tests: `Tests/PeriodSummaryRulesTests`, `PeriodSummaryDocumentTests`, `PeriodConceptRulesTests`, `ServiceTests/PeriodSummaryServiceTests`,
   `InProcessIntegrationTests/SummaryInProcessTests`. Smoke y medidas: `Pruebas-IA-y-medidas.md`; pruebas a mano: `Guia-evaluaciones.md`.
 
+## Resúmenes programados (KNote Atlas 3b, B16–B20)
+
+- **Datos** (`Model/Dto/ScheduledSummaryDto`): las programaciones en `AI/AI_SCHEDULED_SUMMARIES` (`ScheduledSummariesDto`, protegida, **anotada
+  con sus valores**, direcciones incluidas: `StructureChangeDescriber.ScheduledSummaries`, título `KntHistory.ScheduledSummariesTitle`) y su
+  estado aparte en `AI/AI_SCHEDULED_SUMMARIES_STATE` (`ScheduledSummariesStateDto`: periodo, intentos, resultado, nota, error, error del
+  correo, «Run now» pedido), escrito solo con la escritura condicional (`Service/Core/KntScheduledSummaries.UpdateStateAsync`,
+  `TryReplaceAsync`) y **nunca anotado**. `Since` (cuándo empieza a contar) lo pone el guardado al crearla o al cambiar su día u hora.
+- **Reglas puras** (`Model/Core/ScheduledSummaryRules`, en la hora local de quien la hace): semanal, la semana anterior de lunes a domingo;
+  mensual, el mes anterior (día 1 a 28). `Due`: «Run now» da el periodo de ahora aunque esté apagada o hecha; si no, la última vez después
+  de `Since`, salvo que ese periodo esté hecho o haya llegado a `MaxAttempts` (3). Una ejecución perdida se hace una vez, con el último
+  periodo. `Started`/`Canceled` (cancelar no cuenta), validación (`Errors`: nombre único, 20 programaciones, 20 direcciones válidas) y los
+  textos de las dos apps (`FrequencyText`, `NextText`, `ResultText` con la marca del repositorio, `EmailText`, `Help`, `ModelText`...).
+- **Comandos** (`KntSummaryCommands`): leer (`GetScheduledSummariesAsync`, con sus estados y el LLM recomendado), guardar (validado,
+  sin carpetas que ya no existan; quita los estados de las borradas) y `RunScheduledSummaryNowAsync` (marca y devuelve por qué no se hará
+  aquí, o `null`), **ProjectManager**; `TakeScheduledSummaryAsync` y `SaveScheduledSummaryRunAsync`, **Staff**, solo con el trabajo
+  encendido y el testigo aquí (`KntJobsState.CannotMaintainAsync`): el trabajo los llama con el servicio de su host (en el `Server`, el
+  del sistema; en `ClientWin`, el usuario de la app, que necesita Staff: `DesktopJobHost.CannotRun`).
+- **El trabajo** `ScheduledSummariesJob` (`Ai/Jobs`; lo del `Service` en `Service/Jobs/ScheduledSummaries`): mesa `Ai`, `Maintenance`, con
+  testigo, cada 15 min, **encendido de serie**, en los dos hosts; condición, el LLM recomendado entre los proveedores de chat de la
+  instalación (`AiJobModels.RecommendedLlmAsync`). Cada ejecución toma **una** vencida, la hace con `AiPeriodSummarizer.SummarizeAsync`
+  (la nota la escribe KNote) y devuelve `MoreWork` si quedan; no cede a mitad. El correo (B19): `IEmailSender` con la cuenta de la
+  instalación, asunto el tema de la nota, cuerpo `ScheduledSummaryRules.EmailHtml` (sin enlace: el número de la nota y el repositorio). Si
+  falla o no hay cuenta, la nota queda y el error va al estado y a la línea del registro; sin reintentos.
+- Tests: `Tests/ScheduledSummaryRulesTests`, `ServiceTests/ScheduledSummariesJobTests` (un modelo y un `IEmailSender` falsos, un reloj
+  manual, el testigo entre dos motores), `InProcessIntegrationTests/SummaryInProcessTests`, `CommandAuthorizationMatrixTests` y en
+  `ClientWin.Tests`, `RepositoryScheduledSummariesCtrlTests`.
+
 ## En el `Server` (`SummaryController`, `api/summaries`; recursos en `api/resources`)
 
 - Staff+ en el repositorio de la sesión, con `EnforceAuthorization`. El modelo es el proveedor de chat de `ProviderAlias` o, sin él, el LLM
@@ -118,6 +145,8 @@ nunca lo pisa la IA, y describir o leer un recurso nunca cambia la fecha de modi
   (`GET .../text`), resumen corto (`POST .../summarize?replace=`, Staff+), páginas escaneadas (`GET .../scanned`, `POST .../transcribe?page=N`,
   una página por petición) y el lote (`POST api/resources/process`, Admin, con `Photos`, `Documents`, `ScannedPages`, `OcrPages`; transcribir
   necesita un modelo que vea imágenes).
+- Resúmenes programados: `GET/PUT api/summaries/schedules` y `POST schedules/{id}/run` (el comando y `KntJobEngine.RunNow`), los tres
+  `ProjectManager, Admin`. El trabajo lo registra `KntAtlasJobs` con la cuenta de la sección `Email` (con `Host` y `FromAddress`).
 
 ## En la Web
 
@@ -147,6 +176,9 @@ nunca lo pisa la IA, y describir o leer un recurso nunca cambia la fecha de modi
   un `PeriodSummaryParametersDto`) y se leen antes de la primera selección (carpeta, modelo y atributos, solo si siguen existiendo).
   «Estimate»/«Generate» van por `EstimateDocumentAsync`/`SummarizeDocumentAsync` con `Kind = PeriodSummary` (la sección sigue la última de
   periodo, `DocumentProcessRules.ForPeriod`); al terminar se vuelve a pedir la selección.
+- **Scheduled summaries** (`AtlasScheduledSummaries`, ProjectManager+; `AtlasScheduledSummaryEdit` en `KntDialogFrame`): cada cambio guarda
+  la lista entera (`KntSingleFlight`); «Run now» avisa con lo que dice el comando; la lista se relee con `KntJobWatch` mientras una está
+  pedida o en marcha. Textos de `ScheduledSummaryRules`.
 
 ## En ClientWin
 
@@ -180,3 +212,10 @@ nunca lo pisa la IA, y describir o leer un recurso nunca cambia la fecha de modi
   `ApplyParametersAsync`. Cada campo pasa al `Ctrl` al cambiar (un refresco no lo pisa). Maquetado: `LayoutSections` (ver `ClientWin-UI.md`).
   `ChooseFolder`, `RunReview`, `ChooseModel`, `CreateChatClient` y `SaveSettings` son `internal`. Tests: `RepositoryPeriodSummaryCtrlTests`,
   `...ClassifyTests`, `...SummaryTests`.
+- **Scheduled summaries** (`AtlasCtrl.ScheduledSummariesCtrl` = `RepositoryScheduledSummariesCtrl`, incluido, `Views/RepositoryScheduledSummariesForm`
+  en código; `IsAvailable` por `KntSummaryGetScheduledSummariesAsyncCommand`, ProjectManager): «New…»/«Edit…» abren
+  `ScheduledSummaryEditorCtrl` (incluido, modal, `Views/ScheduledSummaryEditorForm` en código, que valida con `ScheduledSummaryRules.Errors`
+  y no guarda) y cada cambio guarda la lista entera. «Run now»: el comando y `Store.Jobs.Engine.RunNow`, como el `Server`; sin aviso del
+  comando y con «Background work on this computer» apagado, dice que esta app no lo hace (`NotDoneHere`). La lista se relee cuando el trabajo
+  del repositorio cambia de estado (`JobChanged`), no con su progreso. El trabajo lo registra `DesktopJobs` con la cuenta de Options › Email.
+  `RunEditor` y `OpenNote` (y `ChooseFolder` del diálogo) son `internal`. Tests: `RepositoryScheduledSummariesCtrlTests`.

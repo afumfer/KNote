@@ -38,6 +38,10 @@ public sealed class DesktopJobs
         // among them) and Staff; when it did something, the index as after «Process pending resources» (on the UI thread, as a click).
         Engine.Register(new ResourcesMaintenanceJob(() => _store.Settings?.Ai?.Providers ?? [], provider => AiChatClientFactory.Create(provider),
             service => PostToUi(() => _store.SemanticIndex.Start(service, service.RepositoryRef?.Name, rebuild: false, cause: AtlasJobProgress.AfterResources))));
+        // KNote Atlas, stage 3b (B17-B19): the scheduled summaries, on by default (without schedules it does nothing), with the app's chat
+        // providers (the repository's recommended LLM among them) and Staff, emailed with the account of Options › Email (read each time).
+        Engine.Register(new ScheduledSummariesJob(() => _store.Settings?.Ai?.Providers ?? [], provider => AiChatClientFactory.Create(provider),
+            EmailAccount, new SmtpEmailSender(), NoEmailAccount));
         // The runs of KNote Atlas: the Ai lane, asked for by a person.
         foreach (var kind in new[] { JobKinds.SemanticIndex, JobKinds.Resources, JobKinds.DocumentProcess })
             Engine.Register(new KntDelegateJob(kind,
@@ -172,6 +176,13 @@ public sealed class DesktopJobs
         return KntJobOutcome.Done();
     }
 
+    internal const string NoEmailAccount = "The email account of this computer is not configured (Options › Email)";
+
+    // The account of Options › Email, if it has a server and a sender; null: the summary is kept in its note and not emailed.
+    private SmtpSettings EmailAccount() =>
+        _store.Settings?.Notifications?.Email is { } email && !string.IsNullOrWhiteSpace(email.Host) && !string.IsNullOrWhiteSpace(email.FromAddress)
+            ? SmtpSettings.FromConfig(email) : null;
+
     private void PostToUi(Action action)
     {
         if (_uiContext != null)
@@ -225,8 +236,8 @@ public sealed class DesktopJobHost : IKntJobHost
     {
     }
 
-    // Stage 3a, A5: the maintenance of the index and of the photos and documents runs (and the suggested relations, stage 3b) with the user of the app, Staff or higher in that
-    // repository (the role of its command).
+    // Stage 3a, A5: the maintenance of the index and of the photos and documents runs (and the suggested relations and the scheduled summaries,
+    // stage 3b) with the user of the app, Staff or higher in that repository (the role of its command).
     public string CannotRun(Guid? repositoryId, IKntJob job)
     {
         var command = job switch
@@ -234,6 +245,7 @@ public sealed class DesktopJobHost : IKntJobHost
             IndexMaintenanceJob => typeof(KntSemanticSearchMaintainIndexAsyncCommand),
             RelationsMaintenanceJob => typeof(KntRelationsMaintainAsyncCommand),
             ResourcesMaintenanceJob => typeof(KntResourceContentPrepareMaintenanceAsyncCommand),
+            ScheduledSummariesJob => typeof(KntSummaryTakeScheduledSummaryAsyncCommand),
             _ => null
         };
         if (command == null || repositoryId is not Guid id)

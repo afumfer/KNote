@@ -151,6 +151,17 @@ public interface IViewPeriodSummary : IViewEmbeddable
 {
 }
 
+// «Scheduled summaries» of the KNote Atlas window (RepositoryScheduledSummariesCtrl, stage 3b, B20): RefreshView shows the list.
+public interface IViewScheduledSummaries : IViewEmbeddable
+{
+}
+
+// A scheduled summary, new or edited (ScheduledSummaryEditorCtrl, stage 3b, B20): a modal window that closes with Executed when it is
+// accepted (the controller says what is not valid).
+public interface IViewScheduledSummaryEditor : IViewBase
+{
+}
+
 // «Review selection» (ReviewSelectionCtrl, 2.3b): a modal window with the three lists of the selection; it closes with Executed when
 // the changes are kept.
 public interface IViewReviewSelection : IViewBase

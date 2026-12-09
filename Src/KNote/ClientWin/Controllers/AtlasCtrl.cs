@@ -1,5 +1,6 @@
 using KNote.ClientWin.Core;
 using KNote.Model;
+using KNote.Model.Core;
 using KNote.Model.Dto;
 using KNote.Service.Core;
 using KNote.Service.ServicesCommands;
@@ -14,7 +15,8 @@ public enum EnumAtlasSection
     SemanticIndex,
     Resources,
     NoisePolicy,
-    PeriodSummary
+    PeriodSummary,
+    ScheduledSummaries
 }
 
 /// <summary>
@@ -22,7 +24,7 @@ public enum EnumAtlasSection
 /// each part, each one for its role: the repository's AI models (RepositoryAiModelsCtrl), the semantic index
 /// (RepositorySemanticIndexCtrl) and «Process pending resources» (RepositoryResourcesCtrl), for an Admin; the noise policy
 /// (RepositoryNoisePolicyCtrl, stage 2), seen by everyone and kept by a ProjectManager; the period summary (RepositoryPeriodSummaryCtrl,
-/// 2.3b, D19), for a Staff; and the AI personalization (chapters
+/// 2.3b, D19), for a Staff; the scheduled summaries (RepositoryScheduledSummariesCtrl, stage 3b, B20), for a ProjectManager; and the AI personalization (chapters
 /// 19–21), for everyone: the repository's profile, its glossary, the instructions of each task
 /// (notes written in the note editor of always, which only ProjectManager and Admin save: a rule of the Service) and what
 /// the AI receives. A section the user can't use is disabled, with who can (WhoCanUse). It starts in the active repository
@@ -46,6 +48,7 @@ public class AtlasCtrl : CtrlViewBase<IViewBase>
         EnumAtlasSection.SemanticIndex => "Semantic index",
         EnumAtlasSection.NoisePolicy => "Noise policy",
         EnumAtlasSection.PeriodSummary => "Period summary",
+        EnumAtlasSection.ScheduledSummaries => ScheduledSummaryRules.Title,
         _ => ResourceProcessingTexts.Title
     };
 
@@ -56,11 +59,17 @@ public class AtlasCtrl : CtrlViewBase<IViewBase>
         EnumAtlasSection.SemanticIndex => "Only an Admin creates or updates the semantic index.",
         EnumAtlasSection.Resources => "Only an Admin processes the pending resources of the repository.",
         EnumAtlasSection.PeriodSummary => "Only a Staff user or higher asks for summaries.",
+        EnumAtlasSection.ScheduledSummaries => ScheduledSummaryRules.WhoCanUse,
         _ => ""
     };
 
     // The role a section needs, said next to it when it is grayed out.
-    public static string RoleText(EnumAtlasSection section) => section == EnumAtlasSection.PeriodSummary ? "Staff" : "Admin";
+    public static string RoleText(EnumAtlasSection section) => section switch
+    {
+        EnumAtlasSection.PeriodSummary => "Staff",
+        EnumAtlasSection.ScheduledSummaries => "ProjectManager",
+        _ => "Admin"
+    };
 
     // The section shown; it starts in the one everybody can use.
     public EnumAtlasSection Section { get; set; } = EnumAtlasSection.Personalization;
@@ -72,6 +81,7 @@ public class AtlasCtrl : CtrlViewBase<IViewBase>
         EnumAtlasSection.SemanticIndex => IsAllowed(typeof(KntSemanticSearchRunIndexAsyncCommand)),
         EnumAtlasSection.Resources => IsAllowed(typeof(KntResourceContentPrepareProcessingAsyncCommand)),
         EnumAtlasSection.PeriodSummary => IsAllowed(typeof(KntSummaryPrepareSelectionAsyncCommand)),
+        EnumAtlasSection.ScheduledSummaries => IsAllowed(typeof(KntSummaryGetScheduledSummariesAsyncCommand)),
         _ => true
     };
 
@@ -101,6 +111,9 @@ public class AtlasCtrl : CtrlViewBase<IViewBase>
 
     private RepositoryPeriodSummaryCtrl _periodSummaryCtrl;
     public RepositoryPeriodSummaryCtrl PeriodSummaryCtrl => _periodSummaryCtrl ??= new RepositoryPeriodSummaryCtrl(Store);
+
+    private RepositoryScheduledSummariesCtrl _scheduledSummariesCtrl;
+    public RepositoryScheduledSummariesCtrl ScheduledSummariesCtrl => _scheduledSummariesCtrl ??= new RepositoryScheduledSummariesCtrl(Store);
 
     // AI models or a noise policy not saved (they are asked about before changing the repository or closing).
     public bool HasPendingChanges => _modelsCtrl?.HasPendingChanges() == true || _noisePolicyCtrl?.HasPendingChanges() == true;
@@ -200,6 +213,7 @@ public class AtlasCtrl : CtrlViewBase<IViewBase>
                     EnumAtlasSection.NoisePolicy => NoisePolicyCtrl.Service != service || !NoisePolicyCtrl.HasPendingChanges()
                         ? NoisePolicyCtrl.LoadAsync(service) : Task.CompletedTask,
                     EnumAtlasSection.PeriodSummary => PeriodSummaryCtrl.LoadAsync(service),
+                    EnumAtlasSection.ScheduledSummaries => ScheduledSummariesCtrl.LoadAsync(service),
                     _ => ReadPersonalizationAsync(service)
                 });
         }
@@ -304,6 +318,7 @@ public class AtlasCtrl : CtrlViewBase<IViewBase>
         _resourcesCtrl?.Dispose();
         _noisePolicyCtrl?.Dispose();
         _periodSummaryCtrl?.Dispose();
+        _scheduledSummariesCtrl?.Dispose();
         return base.OnFinalized();
     }
 
