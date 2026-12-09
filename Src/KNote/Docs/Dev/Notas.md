@@ -78,6 +78,69 @@ Detalle para trabajar en las notas y sus partes. Reglas generales en el `CLAUDE.
 - Tests: `Tests/AlarmOccurrencesTests`, `TasksWindowTests`, `TaskPanelRulesTests`, `ServiceTests/AlarmsCalendarServiceTests` y
   `TasksPanelServiceTests`.
 
+## Relaciones de KNote (KNote Atlas 3b)
+
+- **Tipos de KNote** (`KntConst.KNoteTraceNoteTypeNames`): `@DerivedFrom` (resúmenes y traducciones) y las sugerencias `@Mentions`,
+  `@Similar` y `@Dismissed` (`SuggestionTraceNoteTypeNames`), **por su nombre exacto**, no por la `@` (`@IncludeCode` es un tipo de las
+  personas). Los crea `KntSystemNotes.EnsureTraceNoteTypeAsync` dentro de su bypass; el comando de tipos no deja crearlos, renombrarlos,
+  cambiarlos ni borrarlos, y los selectores de tipo de las dos apps no los ofrecen (salvo el de la relación que se edita).
+- **Las lecturas de siempre no traen las sugerencias** (`GetTraceNotesFromAsync`/`ToAsync` y todo lo que pasa por ellas: el editor, los
+  informes, el asistente, KntScript): `IKntTraceNoteRepository.GetAllBy*Async(id, excludedTypeIds)` con `KntRelationTypes.SuggestionTypeIdsAsync`.
+  Lo que necesite verlas las lee del repositorio o, desde la 3b.2, con su lectura propia.
+- **Guardar una relación de una persona** con un tipo de sugerencia se rechaza (también desde el asistente, que no ve los tipos de KNote).
+- **Borrar una nota** borra sus relaciones de KNote, en las dos direcciones, **en la transacción del borrado**
+  (`IKntNoteRepository.DeleteAsync(id, history, alsoTraceNoteTypeIds)`): `DeleteExtendedAsync` solo borra una a una las que lee.
+- **El historial no anota las relaciones de KNote** (`KntHistory.PrepareRelationAsync`, B14).
+- Las calcula el trabajo «Suggested relations» (ver `Trabajos-en-segundo-plano.md` y `Atlas-busqueda.md`) y las escribe con
+  `IKntTraceNoteRepository.ReplaceSuggestedAsync` (las salientes de un tipo de una nota, en una transacción, solo hacia notas que existen) y
+  `DeleteAllOfTypeAsync`, sin historial.
+- **El grupo «Suggested by KNote»** (3b.2, `IKntRelationsService.GetSuggestedAsync`, `Service/Core/KntSuggestedRelations`, Guest): una
+  línea por nota (`RelationSuggestionRules.Lines`: las dos direcciones juntas; parecido, el mayor). Con el trabajo **encendido en sus
+  ajustes** (`RelationsMaintenanceJob.IsOnAsync`, lo corra quien lo corra) y la nota al día, las filas guardadas
+  (`IKntTraceNoteRepository.GetSuggestedAsync`, sin los pares con otra relación); **pendiente** (`RelationSuggestionRules.IsPending`: su
+  último cambio, la última fila de su historial o su indexado, es posterior a la marca), `NotSavedYet` y calculado al momento: las menciones
+  salientes vivas (`KntRelationsMaintainer.Mentions`), las entrantes guardadas y las parecidas vivas (5) o, sin generador aquí, las guardadas.
+  Con el trabajo apagado, solo las parecidas al momento (10, `KntSemanticSearcher.SimilarNotesAsync`); sin índice ni trabajo,
+  `Available = false` y las apps no muestran el grupo.
+- **Confirmar** (`ConfirmAsync`, Staff, `RelationConfirmDto`): una relación de una persona sobre el par (de la que cita a la citada; una
+  parecida, desde la nota vista), con tipo de las personas, orden y peso, y su línea de historial «(suggested by KNote · Mentions · Similar
+  0.87)» (`HistoryPartFields.SuggestedBy`). `IKntTraceNoteRepository.AddReplacingAsync` borra las sugerencias del par en las dos
+  direcciones, inserta y anota **en una transacción**.
+- **Descartar** (`DismissAsync`, Staff, `RelationPairDto`): una fila `@Dismissed` desde la nota vista, que sustituye las sugerencias del par
+  (`AddReplacingAsync` sin historial); idempotente. Los pares con relación de una persona, `@DerivedFrom` o `@Dismissed` no se sugieren
+  (`KntRelationTypes.PairedNoteIdsAsync`); relacionarlos a mano lo deshace (el trabajo no vuelve a sugerir un par relacionado).
+- `Server`: `RelationsController` (`api/relations/{noteId}/suggested`, `confirm`, `dismiss`). Web: `NoteSuggestedRelations` en la pestaña
+  «Trace notes» de `NoteForm` (con «Confirm ...» → `NoteConfirmSuggestionDialog`, y «Dismiss») y `NoteSuggestedRelationsDialog` desde el
+  botón «Suggested» de `NoteViewer` (sin acciones; visible si el índice puede buscar o el trabajo está encendido). ClientWin: la sección de
+  `NoteEditorForm` y `NoteEditorCtrl.GetSuggestedRelationsAsync`/`ConfirmSuggestionAsync`/`DismissSuggestionAsync`; confirmar reutiliza
+  `TraceNoteEditorCtrl` con `SaveAction` (guarda al momento por `ConfirmAsync`, con la otra nota fija) y añade la relación como guardada
+  a la lista del editor. Plegado: `AppUserState.Session.SuggestedRelationsCollapsed` (ClientWin) y `localStorage` (Web).
+- **El grafo** (3b.3, B15, `IKntRelationsService.GetGraphAsync`, `Service/Core/KntRelationGraph`, Guest): las relaciones de las personas
+  y `@DerivedFrom` (las lecturas de siempre), las sugerencias de la nota **como su grupo** (`KntSuggestedRelations.GetAsync`, al momento si
+  toca) y, con dos niveles, las relaciones de las vecinas con **solo sus sugerencias guardadas** (y solo con el trabajo encendido). Nunca
+  una nota del sistema (su tipo o su carpeta). Elige `Model/Core/RelationGraphRules.Select` (la regla pura): como mucho 40 notas, primero
+  personas, luego `@DerivedFrom`, luego sugerencias por su puesto en el grupo; 5 nuevas por vecina; «+N more» solo en las notas cuyas
+  relaciones se leyeron. `RelationGraphRules.ToMermaid` escribe el texto (escapa `#`, comillas, `<>`, `&` y la comilla invertida como
+  códigos de Mermaid). Sin repositorio nuevo (no hay paridad que probar).
+- **Dibujo** (las dos apps): `Client/wwwroot/lib/mermaid/kntRelationGraph.js` dibuja con `kntMermaid.render` (`securityLevel: strict`) y
+  engancha los nodos por su id (`…flowchart-n3-3`, Mermaid 11 no pone `data-id` en los nodos de un flowchart), sin el `click` de Mermaid.
+  Zoom en el mismo script (`kntRelationGraph.zoom(raíz, 1 | -1 | 0)`): ancho del `svg` en px a partir de su `viewBox` manteniendo el centro del
+  scroll; 0 lo ajusta con CSS (`width: 100%` y `max-width` de 2 veces su tamaño: sigue al ancho de la ventana; el `max-width` de Mermaid,
+  su propio tamaño, dejaba vacíos los lados de una ventana maximizada); Ctrl + rueda hace
+  lo mismo. Web: la ventana `Pages/Notes/NoteGraph` (`notes/graph/{id:guid}`, `KntWindows.OpenGraphAsync`, una por nota; la página llena la ventana con un contenedor flex de `height: 100%`
+  dentro de `RadzenBody` y solo el dibujo tiene scroll; `kntMermaid.js` lleva a una esquina el `div.mermaidTooltip` invisible que Mermaid
+  añade al `body` sin `top`/`left`: debajo de un layout de alto 100 % alargaba la ventana unos píxeles; botón «Graph
+  ...» de `NoteTraceNotes` y de `NoteViewer`, sin esperas antes de abrirla; el clic en un nodo llama a `OpenNote` por
+  `DotNetObjectReference` y abre el visor). ClientWin: `NoteGraphCtrl` (incluido, sin `[KntAuthorize]`) y `NoteGraphForm`, no modal, con
+  `KntDiagrams.GraphPage` (la política de las notas con diagramas), el mensaje `open:n3` de WebView2 y el zoom por
+  `ExecuteScriptAsync` (no lo para la CSP); cabecera sin `AutoSize` (botones de `FooterButtons`, colocados en su `Layout`, con icono delante del texto: `FitTexts` cuenta
+  la imagen); sin pie (se cierra con la ventana); `GraphPage` anula el
+  ancho máximo de 900 del `body` y el recuadro del `pre` de la hoja de las notas: el `pre` ocupa la ventana y es lo único con scroll; el botón, en la cabecera de
+  «Trace notes from» de `NoteEditorForm` (también en consulta).
+- Tests: `RepositoryParityTests/TraceNotesParityTests`, `ServiceTests/RelationsMaintenanceJobTests`, `ServiceTests/SuggestedRelationsTests`,
+  `ServiceTests/RelationGraphTests`, `RelationSuggestionRulesTests`, `RelationGraphRulesTests`, `NotesInProcessTests`,
+  `ClientWin.Tests/NoteEditorCtrlSuggestedRelationsTests`, `ClientWin.Tests/NoteGraphCtrlTests`.
+
 ## En el `Server`
 
 - **Alarmas de una nota** (pestaña «Alarms» de la Web): se guardan al momento, como las tareas. Lectura para cualquier usuario con sesión;
@@ -101,7 +164,8 @@ Detalle para trabajar en las notas y sus partes. Reglas generales en el `CLAUDE.
   `data:`.
 - **Notas trazadas**: `GET api/notes/{id}/tracenotes` da las dos direcciones (`NoteTraceNotesDto`), resueltas con `TraceNoteRows` de
   `KNote.Reports` (las mismas filas que `ClientWin`). En la Web **una relación se guarda al momento** (`Guid.Empty` = nueva; en `ClientWin`
-  con la nota). `Service` rechaza una nota trazada consigo misma y una relación repetida. Un tipo en uso no se borra (la clave ajena).
+  con la nota). `Service` rechaza una nota trazada consigo misma y una relación repetida. Un tipo en uso no se borra (la clave ajena). Sin las
+  sugerencias de KNote (ver «Relaciones de KNote»).
 - **Calendario y panel de tareas**: las fechas de las alarmas son la hora del servidor; el «hoy» del panel lo manda el navegador (`Today`);
   las descripciones de las tareas pasan por `UtilUpdateResourceInDescriptionForRead`.
 

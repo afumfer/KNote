@@ -288,7 +288,7 @@ public class KntNoteRepository: KntRepositoryEFBase, IKntNoteRepository
         }               
     }
 
-    public async Task<Result> DeleteAsync(Guid id, KLogWriteDto history = null)
+    public async Task<Result> DeleteAsync(Guid id, KLogWriteDto history = null, IReadOnlyCollection<Guid> alsoTraceNoteTypeIds = null)
     {
         try
         {
@@ -297,9 +297,16 @@ public class KntNoteRepository: KntRepositoryEFBase, IKntNoteRepository
             var ctx = GetOpenConnection();
             var notes = new GenericRepositoryEF<KntDbContext, Note>(ctx);
 
-            // The note and its row of the history (with its last version: the trash), in one transaction.
+            // The note, its relations of KNote (alsoTraceNoteTypeIds) and its row of the history (with its last version: the trash), in one transaction.
             await using (var transaction = await ctx.Database.BeginTransactionAsync())
             {
+                if (alsoTraceNoteTypeIds != null && alsoTraceNoteTypeIds.Count > 0)
+                {
+                    var typeIds = alsoTraceNoteTypeIds.Select(t => (Guid?)t).ToList();
+                    await ctx.TraceNotes.Where(t => (t.FromId == id || t.ToId == id) && typeIds.Contains(t.TraceNoteTypeId)).ExecuteDeleteAsync();
+                    KntTraceNoteRepository.DetachTraceNotes(ctx, t => (t.FromId == id || t.ToId == id) && typeIds.Contains(t.TraceNoteTypeId));
+                }
+
                 var resGenRep = await notes.DeleteAsync(id);
                 if (!resGenRep.IsValid)
                     result.AddListErrorMessage(resGenRep.ListErrorMessage);

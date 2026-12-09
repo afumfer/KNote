@@ -3,6 +3,7 @@ using KNote.ClientWin.Core;
 using KNote.ClientWin.Utils;
 using KntWebView;
 using KNote.Model;
+using KNote.Model.Core;
 using KNote.Model.Dto;
 using KNote.Reports;
 using KntScript;
@@ -38,17 +39,24 @@ public partial class NoteEditorForm : KntForm, IViewNoteEditorEmbeddable<NoteExt
     private ListViewColumnSorter _traceNoteFromSorter;
     private ListViewColumnSorter _traceNoteToSorter;
 
-    // KNote Atlas: the similar notes, under the relations of the Trace notes tab (CreateSimilarNotesSection), calculated
-    // each time the tab is shown; the last request wins (_similarNotesVersion).
-    private const int SimilarNotesPrimaryColumnIndex = 3;   // Fragment (columns: Similarity, Number, Topic, Fragment)
-    private SplitContainer splitContainerTraceSimilar;
-    private ListView listViewSimilarNotes;
-    private Label labelSimilarNotesStatus;
-    // A thin moving bar under the header while they are looked for (as the Web).
-    private ProgressBar progressSimilarNotes;
-    private Button buttonRelateSimilarNote;
-    private List<NoteSearchHitDto> _similarNotes = new();
-    private int _similarNotesVersion;
+    // KNote Atlas, stage 3b: the group «Suggested by KNote», under the relations of the Trace notes tab
+    // (CreateSuggestedRelationsSection), read each time the tab is shown; the last request wins (_suggestedVersion).
+    private const int SuggestedPrimaryColumnIndex = 3;   // Topic (columns: Kind, Direction, Number, Topic)
+    private SplitContainer splitContainerTraceSuggested;
+    private TableLayoutPanel panelSuggestedHeader;
+    private ListView listViewSuggested;
+    private Label labelSuggestedStatus;
+    // A thin moving bar under the header while they are read (as the Web).
+    private ProgressBar progressSuggested;
+    private Button buttonFoldSuggested;
+    private Button buttonConfirmSuggestion;
+    private Button buttonDismissSuggestion;
+    private ToolTip _suggestedToolTip;
+    private List<SuggestedRelationDto> _suggested = new();
+    private int _suggestedVersion;
+    private bool _suggestedLoading;
+    private int _suggestedUnfoldedDistance;
+    private Button buttonTraceGraph;
 
     // The history of the note (H.3), its own tab (CreateHistoryTab), read each time it is shown and after a save while it is;
     // 100 rows at a time (H20), the last request wins (_historyVersion).
@@ -65,7 +73,7 @@ public partial class NoteEditorForm : KntForm, IViewNoteEditorEmbeddable<NoteExt
     private readonly HashSet<Guid> _historyRestorable = new();
     // The state of each row read that has one (HistoryRowStates.ForNoteHistory, given by the Service): its column «State», its tone
     // and the legend under the list.
-    private readonly Dictionary<Guid, KNote.Model.Core.EnumHistoryRowState> _historyStates = new();
+    private readonly Dictionary<Guid, EnumHistoryRowState> _historyStates = new();
     private HistoryStatesLegend _historyLegend;
     private int _historyTotal;
     private int _historyVersion;
@@ -108,14 +116,15 @@ public partial class NoteEditorForm : KntForm, IViewNoteEditorEmbeddable<NoteExt
         _traceNoteFromSorter = ListViewSortHelper.Attach(listViewTraceNoteFrom);
         _traceNoteToSorter = ListViewSortHelper.Attach(listViewTraceNoteTo);
 
-        CreateSimilarNotesSection();
+        CreateSuggestedRelationsSection();
+        CreateGraphButton();
         CreateHistoryTab();
         tabNoteData.SelectedIndexChanged += async (s, e) =>
         {
             if (tabNoteData.SelectedTab == tabHistory)
                 await RefreshHistoryAsync();
             if (tabNoteData.SelectedTab == tabTraceNotes)
-                await RefreshSimilarNotesAsync();
+                await RefreshSuggestedRelationsAsync();
         };
 
         foreach (var scriptType in Store.ScriptTypes)
@@ -145,8 +154,7 @@ public partial class NoteEditorForm : KntForm, IViewNoteEditorEmbeddable<NoteExt
         panelResourcesLeftHeader.Resize += (s, e) => LayoutResourcesHeader();
         panelTasksHeader.Resize += (s, e) => AlignButtonsRight(panelTasksHeader, 4, 1,
             buttonTaskAdd, buttonTaskDelete, buttonTaskEdit);
-        panelTraceFromHeader.Resize += (s, e) => AlignButtonsRight(panelTraceFromHeader, 3, 3,
-            buttonTraceFromAdd, buttonTraceFromRemove, buttonTraceFromEdit);
+        panelTraceFromHeader.Resize += (s, e) => AlignTraceFromHeader();
         panelTraceToHeader.Resize += (s, e) => AlignButtonsRight(panelTraceToHeader, 3, 3,
             buttonTraceToAdd, buttonTraceToRemove, buttonTraceToEdit);
 
@@ -218,6 +226,32 @@ public partial class NoteEditorForm : KntForm, IViewNoteEditorEmbeddable<NoteExt
         imageListTabNoteData.SetKntIcons(KntIconProvider.DefaultSize, DeviceDpi,
             KntIcon.BasicData, KntIcon.Attributes, KntIcon.Resources, KntIcon.Activities,
             KntIcon.Alarm, KntIcon.Script, KntIcon.TraceNotes, KntIcon.History);
+    }
+
+    // KNote Atlas, stage 3b (B15): «Graph ...», at the right of the header of the relations from other notes, before their buttons
+    // (alone where the note is not edited: they are hidden then). Not reached by BlockControl (it is inside the split container): it
+    // doesn't edit the note.
+    private void CreateGraphButton()
+    {
+        buttonTraceGraph = new Button
+        {
+            Text = "Graph ...", AutoSize = true, AutoSizeMode = AutoSizeMode.GrowOnly, UseVisualStyleBackColor = true,
+            Font = buttonTraceFromAdd.Font, Top = buttonTraceFromAdd.Top, Height = buttonTraceFromAdd.Height
+        };
+        buttonTraceGraph.Click += async (s, e) => await _ctrl.ShowGraphAsync();
+        new ToolTip().SetToolTip(buttonTraceGraph, "The note and its relations, drawn");
+        panelTraceFromHeader.Controls.Add(buttonTraceGraph);
+    }
+
+    private void AlignTraceFromHeader()
+    {
+        if (buttonTraceGraph == null)
+            return;
+        buttonTraceGraph.Top = buttonTraceFromAdd.Top;
+        if (_ctrl?.EditMode == false)
+            AlignButtonsRight(panelTraceFromHeader, 3, 3, buttonTraceGraph);
+        else
+            AlignButtonsRight(panelTraceFromHeader, 3, 3, buttonTraceGraph, buttonTraceFromAdd, buttonTraceFromRemove, buttonTraceFromEdit);
     }
 
     private static void AlignButtonsRight(Control header, int rightMargin, int spacing, params Control[] buttonsLeftToRight)
@@ -294,11 +328,12 @@ public partial class NoteEditorForm : KntForm, IViewNoteEditorEmbeddable<NoteExt
         listViewTraceNoteFrom.Clear();
         listViewTraceNoteTo.Clear();
         _traceNotesVersion++;
-        _similarNotesVersion++;
-        _similarNotes = new();
-        listViewSimilarNotes.Items.Clear();
-        labelSimilarNotesStatus.Text = "";
-        progressSimilarNotes.Visible = false;
+        _suggestedVersion++;
+        _suggested = new();
+        _suggestedLoading = false;
+        listViewSuggested.Items.Clear();
+        labelSuggestedStatus.Text = "";
+        progressSuggested.Visible = false;
         _historyVersion++;
         _historyRows = new();
         _historyRestorable.Clear();
@@ -1273,6 +1308,7 @@ public partial class NoteEditorForm : KntForm, IViewNoteEditorEmbeddable<NoteExt
             buttonTraceToRemove.Visible = false;
             buttonTraceToEdit.Visible = false;
         }
+        AlignTraceFromHeader();
 
         panelDescription.Visible = true;
 
@@ -1560,36 +1596,48 @@ public partial class NoteEditorForm : KntForm, IViewNoteEditorEmbeddable<NoteExt
         listViewTraceNote_Resize(listViewTraceNoteFrom, EventArgs.Empty);
         listViewTraceNote_Resize(listViewTraceNoteTo, EventArgs.Empty);
 
-        // Another note, or its relations changed (a related note is not offered as similar any more).
+        // Another note, or its relations changed (a related note is not suggested any more).
         if (tabNoteData.SelectedTab == tabTraceNotes)
-            await RefreshSimilarNotesAsync();
+            await RefreshSuggestedRelationsAsync();
     }
 
-    #region Similar notes (KNote Atlas)
+    #region Suggested by KNote (KNote Atlas, stage 3b)
 
-    // Under the two lists of relations, with a splitter: hidden (Panel2Collapsed) where the repository can't search by
-    // meaning or the note is new. Built here and not in the Designer: it wraps the Designer's splitContainerTraceNotes.
-    private void CreateSimilarNotesSection()
+    // Under the two lists of relations, with a splitter: hidden (Panel2Collapsed) where KNote suggests nothing for the note (a new
+    // note, the job off and no semantic index, a note of the system). Built here and not in the Designer: it wraps the Designer's
+    // splitContainerTraceNotes. Folded, only its header is left (the splitter fixed at the bottom).
+    private void CreateSuggestedRelationsSection()
     {
-        listViewSimilarNotes = new ListView { Dock = DockStyle.Fill, MultiSelect = false, HideSelection = false, ShowItemToolTips = true };
-        ListViewStyle.ApplyStandard(listViewSimilarNotes);
-        listViewSimilarNotes.Columns.Add("Similarity", LogicalToDeviceUnits(70), HorizontalAlignment.Right);
-        listViewSimilarNotes.Columns.Add("Number", LogicalToDeviceUnits(60), HorizontalAlignment.Left);
-        listViewSimilarNotes.Columns.Add("Topic", LogicalToDeviceUnits(300), HorizontalAlignment.Left);
-        listViewSimilarNotes.Columns.Add("Fragment", LogicalToDeviceUnits(300), HorizontalAlignment.Left);
-        listViewSimilarNotes.Resize += (s, e) => ListViewColumnResizer.Resize(listViewSimilarNotes, SimilarNotesPrimaryColumnIndex);
-        listViewSimilarNotes.DoubleClick += async (s, e) => await OpenSimilarNoteAsync();
-        listViewSimilarNotes.KeyDown += async (s, e) =>
+        listViewSuggested = new ListView { Dock = DockStyle.Fill, MultiSelect = false, HideSelection = false, ShowItemToolTips = true };
+        ListViewStyle.ApplyStandard(listViewSuggested);
+        listViewSuggested.Columns.Add("Kind", LogicalToDeviceUnits(150), HorizontalAlignment.Left);
+        listViewSuggested.Columns.Add("Direction", LogicalToDeviceUnits(130), HorizontalAlignment.Left);
+        listViewSuggested.Columns.Add("Number", LogicalToDeviceUnits(60), HorizontalAlignment.Left);
+        listViewSuggested.Columns.Add("Topic", LogicalToDeviceUnits(300), HorizontalAlignment.Left);
+        listViewSuggested.Resize += (s, e) => ListViewColumnResizer.Resize(listViewSuggested, SuggestedPrimaryColumnIndex);
+        listViewSuggested.DoubleClick += async (s, e) => await OpenSuggestedNoteAsync();
+        listViewSuggested.KeyDown += async (s, e) =>
         {
             if (e.KeyCode == Keys.Enter)
-                await OpenSimilarNoteAsync();
+                await OpenSuggestedNoteAsync();
         };
 
-        // One line of three columns (not positions measured before the form is scaled): the caption, the status filling what is left
-        // (cut with «…» and its whole text as a tooltip if it doesn't fit) and «Relate». Anchored only left and right, each one is centered
-        // in the height of the line, so the two texts are on the same line at any scaling.
-        var labelSimilarNotes = new Label { AutoSize = true, Anchor = AnchorStyles.Left, Text = "Similar notes:", Margin = new Padding(LogicalToDeviceUnits(5), 0, 0, 0) };
-        labelSimilarNotesStatus = new Label
+        // One line (not positions measured before the form is scaled): the fold button, the caption, the status filling what is left
+        // (cut with «…» and its whole text as a tooltip if it doesn't fit), «Confirm ...» and «Dismiss». Anchored only left and right,
+        // each one is centered in the height of the line, so the texts are on the same line at any scaling.
+        buttonFoldSuggested = new Button
+        {
+            Anchor = AnchorStyles.Left, AutoSize = true, UseVisualStyleBackColor = true, FlatStyle = FlatStyle.Flat,
+            Margin = new Padding(LogicalToDeviceUnits(2), 0, 0, 0)
+        };
+        buttonFoldSuggested.FlatAppearance.BorderSize = 0;
+        buttonFoldSuggested.Click += (s, e) =>
+        {
+            _ctrl.SuggestedRelationsCollapsed = !_ctrl.SuggestedRelationsCollapsed;
+            ApplySuggestedFold();
+        };
+        var labelSuggested = new Label { AutoSize = true, Anchor = AnchorStyles.Left, Text = "Suggested by KNote:", Margin = Padding.Empty };
+        labelSuggestedStatus = new Label
         {
             // Not AutoSize (it would grow with its text and never cut it): as high as the line (its default height cut the text at 200 %)
             // and its text centered in it, as the caption, centered in the line too.
@@ -1598,127 +1646,195 @@ public partial class NoteEditorForm : KntForm, IViewNoteEditorEmbeddable<NoteExt
             ForeColor = SystemColors.GrayText,
             Margin = new Padding(LogicalToDeviceUnits(12), 0, LogicalToDeviceUnits(6), 0)
         };
-        buttonRelateSimilarNote = new Button { Text = "Relate", Anchor = AnchorStyles.Right, AutoSize = true, UseVisualStyleBackColor = true, Margin = Padding.Empty };
-        buttonRelateSimilarNote.Click += async (s, e) => await RelateSimilarNoteAsync();
-        var panelSimilarHeader = new TableLayoutPanel
+        buttonConfirmSuggestion = new Button { Text = "Confirm ...", Anchor = AnchorStyles.Right, AutoSize = true, UseVisualStyleBackColor = true, Margin = new Padding(0, 0, LogicalToDeviceUnits(4), 0) };
+        buttonConfirmSuggestion.Click += async (s, e) => await ConfirmSuggestionAsync();
+        buttonDismissSuggestion = new Button { Text = "Dismiss", Anchor = AnchorStyles.Right, AutoSize = true, UseVisualStyleBackColor = true, Margin = Padding.Empty };
+        buttonDismissSuggestion.Click += async (s, e) => await DismissSuggestionAsync();
+        panelSuggestedHeader = new TableLayoutPanel
         {
-            Dock = DockStyle.Top, Height = LogicalToDeviceUnits(34), ColumnCount = 3, RowCount = 1,
+            Dock = DockStyle.Top, Height = LogicalToDeviceUnits(34), ColumnCount = 5, RowCount = 1,
             Padding = new Padding(0, LogicalToDeviceUnits(4), LogicalToDeviceUnits(4), LogicalToDeviceUnits(4))
         };
-        panelSimilarHeader.ColumnStyles.Add(new ColumnStyle(SizeType.AutoSize));
-        panelSimilarHeader.ColumnStyles.Add(new ColumnStyle(SizeType.Percent, 100));
-        panelSimilarHeader.ColumnStyles.Add(new ColumnStyle(SizeType.AutoSize));
-        panelSimilarHeader.RowStyles.Add(new RowStyle(SizeType.Percent, 100));
-        panelSimilarHeader.Controls.Add(labelSimilarNotes, 0, 0);
-        panelSimilarHeader.Controls.Add(labelSimilarNotesStatus, 1, 0);
-        panelSimilarHeader.Controls.Add(buttonRelateSimilarNote, 2, 0);
-        new ToolTip().SetToolTip(buttonRelateSimilarNote, "Relate the selected note to this one");
+        panelSuggestedHeader.ColumnStyles.Add(new ColumnStyle(SizeType.AutoSize));
+        panelSuggestedHeader.ColumnStyles.Add(new ColumnStyle(SizeType.AutoSize));
+        panelSuggestedHeader.ColumnStyles.Add(new ColumnStyle(SizeType.Percent, 100));
+        panelSuggestedHeader.ColumnStyles.Add(new ColumnStyle(SizeType.AutoSize));
+        panelSuggestedHeader.ColumnStyles.Add(new ColumnStyle(SizeType.AutoSize));
+        panelSuggestedHeader.RowStyles.Add(new RowStyle(SizeType.Percent, 100));
+        panelSuggestedHeader.Controls.Add(buttonFoldSuggested, 0, 0);
+        panelSuggestedHeader.Controls.Add(labelSuggested, 1, 0);
+        panelSuggestedHeader.Controls.Add(labelSuggestedStatus, 2, 0);
+        panelSuggestedHeader.Controls.Add(buttonConfirmSuggestion, 3, 0);
+        panelSuggestedHeader.Controls.Add(buttonDismissSuggestion, 4, 0);
+        _suggestedToolTip = new ToolTip();
+        _suggestedToolTip.SetToolTip(buttonConfirmSuggestion, "Make the selected suggestion a relation of this note");
+        _suggestedToolTip.SetToolTip(buttonDismissSuggestion, "KNote won't suggest the selected note again for this one");
 
-        splitContainerTraceSimilar = new SplitContainer { Dock = DockStyle.Fill, Orientation = Orientation.Horizontal, Size = tabTraceNotes.ClientSize };
+        splitContainerTraceSuggested = new SplitContainer { Dock = DockStyle.Fill, Orientation = Orientation.Horizontal, Size = tabTraceNotes.ClientSize };
         tabTraceNotes.Controls.Remove(splitContainerTraceNotes);
-        splitContainerTraceSimilar.Panel1.Controls.Add(splitContainerTraceNotes);
-        progressSimilarNotes = new ProgressBar
+        splitContainerTraceSuggested.Panel1.Controls.Add(splitContainerTraceNotes);
+        progressSuggested = new ProgressBar
         {
             Dock = DockStyle.Top, Height = LogicalToDeviceUnits(4), Style = ProgressBarStyle.Marquee, MarqueeAnimationSpeed = 30, Visible = false
         };
         // Docked last to first: the header on top, the bar under it, the list filling the rest.
-        splitContainerTraceSimilar.Panel2.Controls.Add(listViewSimilarNotes);
-        splitContainerTraceSimilar.Panel2.Controls.Add(progressSimilarNotes);
-        splitContainerTraceSimilar.Panel2.Controls.Add(panelSimilarHeader);
-        tabTraceNotes.Controls.Add(splitContainerTraceSimilar);
-        splitContainerTraceSimilar.SplitterDistance = splitContainerTraceSimilar.Height * 62 / 100;
-        splitContainerTraceSimilar.Panel2Collapsed = true;
+        splitContainerTraceSuggested.Panel2.Controls.Add(listViewSuggested);
+        splitContainerTraceSuggested.Panel2.Controls.Add(progressSuggested);
+        splitContainerTraceSuggested.Panel2.Controls.Add(panelSuggestedHeader);
+        tabTraceNotes.Controls.Add(splitContainerTraceSuggested);
+        splitContainerTraceSuggested.SplitterDistance = splitContainerTraceSuggested.Height * 62 / 100;
+        splitContainerTraceSuggested.Panel2Collapsed = true;
+        // Laid out again (the tab resized, the section shown): folded, the splitter follows the bottom.
+        splitContainerTraceSuggested.SizeChanged += (s, e) => { if (_ctrl.SuggestedRelationsCollapsed) ApplySuggestedFold(); };
+        ApplySuggestedFold();
     }
 
-    private async Task RefreshSimilarNotesAsync()
+    // Folded: the list hidden and the splitter fixed so that only the header is left; unfolded: the height it had.
+    private void ApplySuggestedFold()
     {
-        var version = ++_similarNotesVersion;
-        _similarNotes = new();
-        listViewSimilarNotes.Items.Clear();
-        labelSimilarNotesStatus.Text = "Looking for similar notes…";
-        buttonRelateSimilarNote.Visible = _ctrl.EditMode && !_ctrl.ConsultMode;
+        var split = splitContainerTraceSuggested;
+        var folded = _ctrl.SuggestedRelationsCollapsed;
+        buttonFoldSuggested.Text = folded ? "▸" : "▾";
+        _suggestedToolTip.SetToolTip(buttonFoldSuggested, folded ? "Unfold" : "Fold");
+        listViewSuggested.Visible = !folded;
+        progressSuggested.Visible = !folded && _suggestedLoading;
+        if (split.Panel2Collapsed || split.Height <= 0)
+            return;
 
-        Result<SemanticSearchResultDto> result;
+        if (folded)
+        {
+            if (!split.IsSplitterFixed)
+                _suggestedUnfoldedDistance = split.SplitterDistance;
+            split.FixedPanel = FixedPanel.Panel2;
+            split.IsSplitterFixed = true;
+            SetSplitterDistance(split, split.Height - split.SplitterWidth - panelSuggestedHeader.Height);
+        }
+        else if (split.IsSplitterFixed)
+        {
+            split.FixedPanel = FixedPanel.None;
+            split.IsSplitterFixed = false;
+            SetSplitterDistance(split, _suggestedUnfoldedDistance > 0 ? _suggestedUnfoldedDistance : split.Height * 62 / 100);
+        }
+    }
+
+    private static void SetSplitterDistance(SplitContainer split, int distance)
+    {
+        var max = split.Height - split.SplitterWidth - split.Panel2MinSize;
+        split.SplitterDistance = Math.Max(split.Panel1MinSize, Math.Min(distance, Math.Max(split.Panel1MinSize, max)));
+    }
+
+    private async Task RefreshSuggestedRelationsAsync(string notice = null)
+    {
+        var version = ++_suggestedVersion;
+        buttonConfirmSuggestion.Visible = buttonDismissSuggestion.Visible = _ctrl.EditMode && !_ctrl.ConsultMode;
+        labelSuggestedStatus.Text = "Looking for suggestions…";
+        _suggestedLoading = true;
+        progressSuggested.Visible = !_ctrl.SuggestedRelationsCollapsed && !splitContainerTraceSuggested.Panel2Collapsed;
+
+        Result<NoteSuggestionsDto> result;
         try
         {
-            // First whether they can be shown (quick): the section is shown, with its moving bar, while they are looked for.
-            var available = await _ctrl.CanShowSimilarNotesAsync();
-            if (IsDisposed || version != _similarNotesVersion)
-                return; // another note, or asked again meanwhile
-            splitContainerTraceSimilar.Panel2Collapsed = !available;
-            if (!available)
-                return;
-            progressSimilarNotes.Visible = true;
-            result = await _ctrl.GetSimilarNotesAsync(availabilityChecked: true);
+            result = await _ctrl.GetSuggestedRelationsAsync();
         }
         catch (Exception ex)
         {
-            result = new Result<SemanticSearchResultDto>();
+            result = new Result<NoteSuggestionsDto>();
             result.AddErrorMessage(ex.Message);
         }
-        if (IsDisposed || version != _similarNotesVersion)
+        if (IsDisposed || version != _suggestedVersion)
             return; // another note, or asked again meanwhile (that one hides the bar)
 
-        progressSimilarNotes.Visible = false;
-        splitContainerTraceSimilar.Panel2Collapsed = result == null;
-        if (result == null)
+        _suggestedLoading = false;
+        progressSuggested.Visible = false;
+        _suggested = new();
+        listViewSuggested.Items.Clear();
+        var available = result != null && (!result.IsValid || result.Entity?.Available == true);
+        var wasCollapsed = splitContainerTraceSuggested.Panel2Collapsed;
+        splitContainerTraceSuggested.Panel2Collapsed = !available;
+        if (wasCollapsed && available)
+            ApplySuggestedFold();
+        if (!available)
             return;
         if (!result.IsValid)
         {
-            labelSimilarNotesStatus.Text = result.ErrorMessage;
+            labelSuggestedStatus.Text = result.ErrorMessage;
+            _suggestedToolTip.SetToolTip(labelSuggestedStatus, result.ErrorMessage);
             return;
         }
 
-        _similarNotes = result.Entity.Notes;
-        foreach (var note in _similarNotes)
+        var group = result.Entity;
+        _suggested = group.Relations;
+        foreach (var line in _suggested)
         {
-            var topic = SemanticSearchRules.IsPossibleDuplicate(note.Similarity) ? $"{note.Topic}   ⚠ Possible duplicate" : note.Topic;
-            var item = new ListViewItem(note.Similarity.ToString("0.00")) { Name = note.NoteId.ToString(), ToolTipText = note.Fragment };
-            item.SubItems.Add($"#{note.NoteNumber}");
-            item.SubItems.Add(topic);
-            item.SubItems.Add(note.Fragment);
-            listViewSimilarNotes.Items.Add(item);
+            var kind = RelationSuggestionRules.KindText(line);
+            if (line.Similarity is double similarity && SemanticSearchRules.IsPossibleDuplicate((float)similarity))
+                kind += "   ⚠ Possible duplicate";
+            var item = new ListViewItem(kind) { Name = line.NoteId.ToString(), ToolTipText = line.Fragment };
+            item.SubItems.Add(RelationSuggestionRules.DirectionText(line));
+            item.SubItems.Add($"#{line.NoteNumber}");
+            item.SubItems.Add(line.Topic);
+            listViewSuggested.Items.Add(item);
         }
-        // T5: the note is being brought up to date in the background; its similar notes, with the vectors there are.
-        labelSimilarNotesStatus.Text = !string.IsNullOrEmpty(result.Entity.IndexMaintainedBy)
-            ? SemanticIndexTexts.NoteMaintained(result.Entity.IndexMaintainedBy)
-            : result.Entity.IndexBeingUpdated
-            ? SemanticIndexTexts.NoteBeingUpdated
-            : _similarNotes.Count == 0
-            ? $"None {SemanticSearchRules.MinSimilarNotes:0.00} or more similar, not related to this note yet."
-            : "";
-        ListViewColumnResizer.Resize(listViewSimilarNotes, SimilarNotesPrimaryColumnIndex);
+
+        var status = new List<string>();
+        if (!string.IsNullOrEmpty(notice))
+            status.Add(notice);
+        if (group.NotSavedYet)
+            status.Add("Not saved yet: the note changed, calculated now; KNote will save them soon.");
+        if (!string.IsNullOrEmpty(group.SimilarNotice))
+            status.Add(group.SimilarNotice);
+        if (_suggested.Count == 0)
+            status.Add(group.JobOn
+                ? "No suggestions: no note this one cites, that cites it or that is similar to it, not related to it yet."
+                : $"No suggestions: no other note not related to this one is {SemanticSearchRules.MinSimilarNotes:0.00} or more similar.");
+        labelSuggestedStatus.Text = string.Join("  ·  ", status);
+        _suggestedToolTip.SetToolTip(labelSuggestedStatus, labelSuggestedStatus.Text);
+        ListViewColumnResizer.Resize(listViewSuggested, SuggestedPrimaryColumnIndex);
     }
 
-    private NoteSearchHitDto SelectedSimilarNote() =>
-        listViewSimilarNotes.SelectedItems.Count == 0
+    private SuggestedRelationDto SelectedSuggestion() =>
+        listViewSuggested.SelectedItems.Count == 0
             ? null
-            : _similarNotes.FirstOrDefault(n => n.NoteId.ToString() == listViewSimilarNotes.SelectedItems[0].Name);
+            : _suggested.FirstOrDefault(n => n.NoteId.ToString() == listViewSuggested.SelectedItems[0].Name);
 
     // Not gated on _ctrl.EditMode: it navigates, it doesn't edit this note (as the relations' double click).
-    private async Task OpenSimilarNoteAsync()
+    private async Task OpenSuggestedNoteAsync()
     {
-        var note = SelectedSimilarNote();
-        if (note != null)
-            await _ctrl.OpenNoteAsync(note.NoteId);
+        var line = SelectedSuggestion();
+        if (line != null)
+            await _ctrl.OpenNoteAsync(line.NoteId);
     }
 
-    private async Task RelateSimilarNoteAsync()
+    private async Task ConfirmSuggestionAsync()
     {
-        var note = SelectedSimilarNote();
-        if (note == null)
+        var line = SelectedSuggestion();
+        if (line == null)
         {
-            ShowInfo("Select the similar note to relate to this one.");
+            ShowInfo("Select the suggestion to confirm.");
             return;
         }
 
-        var added = await _ctrl.RelateSimilarNoteAsync(note);
-        if (added != null)
+        // Saved at once (the rest of the changes of the note, not): the relation is added as saved and the group read again.
+        var confirmed = await _ctrl.ConfirmSuggestionAsync(line);
+        if (confirmed == null)
+            return;
+        await ModelToControlsTraceNotes();
+        var list = confirmed.FromId == _ctrl.Model.NoteId ? listViewTraceNoteTo : listViewTraceNoteFrom;
+        ListViewSelectionHelper.SelectByKey(list, confirmed.TraceNoteId.ToString(),
+            list == listViewTraceNoteTo ? _traceNoteToSorter : _traceNoteFromSorter);
+    }
+
+    private async Task DismissSuggestionAsync()
+    {
+        var line = SelectedSuggestion();
+        if (line == null)
         {
-            MarkUnsaved();
-            await ModelToControlsTraceNotes();
-            ListViewSelectionHelper.SelectByKey(listViewTraceNoteTo, added.TraceNoteId.ToString(), _traceNoteToSorter);
+            ShowInfo("Select the suggestion to dismiss.");
+            return;
         }
+
+        if (await _ctrl.DismissSuggestionAsync(line))
+            await RefreshSuggestedRelationsAsync($"KNote won't suggest #{line.NoteNumber} again for this note.");
     }
 
     #endregion

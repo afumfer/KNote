@@ -227,16 +227,18 @@
                                         OnNew="outgoing => tabsSaving.RunAsync(() => OnNewTraceNote(outgoing))"
                                         OnEdit="t => tabsSaving.RunAsync(() => OnEditTraceNote(t))"
                                         OnDelete="t => tabsSaving.RunAsync(() => OnDeleteTraceNote(t))"
-                                        OnOpenNote="OnOpenTraceNote">
+                                        OnOpenNote="OnOpenTraceNote"
+                                        OnGraph="OnGraph">
                         </NoteTraceNotes>
-                        @* KNote Atlas: calculated when the tab is shown (this content is drawn only then), not when the
-                           note is opened. *@
+                        @* KNote Atlas, stage 3b (B10): read when the tab is shown (this content is drawn only then), not when
+                           the note is opened. *@
                         @if (!Note.IsNew())
                         {
                             <div class="rz-mt-4">
-                                <NoteSimilarNotes @ref="similarNotes" NoteId="Note.NoteId" Busy="tabsSaving.IsBusy"
-                                                  OnRelate="hit => tabsSaving.RunAsync(() => OnRelateSimilarNote(hit))"
-                                                  OnOpenNote="OnOpenSimilarNote" />
+                                <NoteSuggestedRelations @ref="suggestedRelations" NoteId="Note.NoteId" Busy="tabsSaving.IsBusy"
+                                                        OnConfirm="line => tabsSaving.RunAsync(() => OnConfirmSuggestion(line))"
+                                                        OnDismiss="line => tabsSaving.RunAsync(() => OnDismissSuggestion(line))"
+                                                        OnOpenNote="OnOpenSuggestedNote" />
                             </div>
                         }
                     }
@@ -284,7 +286,7 @@
     private List<UserDto>? users;
     private List<KMessageDto>? alarms;
     private NoteTraceNotesDto? traceNotes;
-    private NoteSimilarNotes? similarNotes;
+    private NoteSuggestedRelations? suggestedRelations;
     // Read the first time a trace note is added or edited.
     private List<TraceNoteTypeDto>? traceNoteTypes;
 
@@ -904,21 +906,32 @@
     private Task OnEditTraceNote(TraceNoteInfoDto traceNote) =>
         OpenTraceNoteEditor(traceNote, outgoing: traceNote.FromId == Note.NoteId);
 
-    private async Task OpenTraceNoteEditor(TraceNoteInfoDto traceNote, bool outgoing)
+    // The types of relation, read the first time they are needed; null if the window is closed meanwhile.
+    private async Task<List<TraceNoteTypeDto>?> TraceNoteTypesAsync()
     {
         if (traceNoteTypes == null)
         {
             var resTypes = await webApiService.TraceNoteTypes.GetAllAsync(disposal.Token);
             if (disposal.IsCancellationRequested)
-                return;
+                return null;
             traceNoteTypes = resTypes.IsValid ? resTypes.Entity.OrderBy(t => t.Name).ToList() : new();
         }
+        return traceNoteTypes;
+    }
+
+    private async Task OpenTraceNoteEditor(TraceNoteInfoDto traceNote, bool outgoing)
+    {
+        if (await TraceNoteTypesAsync() is not { } allTypes)
+            return;
+        // KNote Atlas, stage 3b (B1): the types of KNote (@DerivedFrom, the suggestions) are not for the relations of the people (but
+        // the one of the relation edited stays).
+        var types = allTypes.Where(t => !KntConst.IsKNoteTraceNoteType(t.Name) || t.TraceNoteTypeId == traceNote.TraceNoteTypeId).ToList();
 
         var result = await dialogService.OpenAsync<NoteTraceNoteEditor>(traceNote.TraceNoteId == Guid.Empty ? "New trace note" : "Edit trace note",
                new Dictionary<string, object?>()
                {
                    { "TraceNote", traceNote }, { "Outgoing", outgoing }, { "NoteId", Note.NoteId },
-                   { "NoteDisplay", $"#{Note.NoteNumber} · {Note.Topic}" }, { "TraceNoteTypes", traceNoteTypes },
+                   { "NoteDisplay", $"#{Note.NoteNumber} · {Note.Topic}" }, { "TraceNoteTypes", types },
                    { "Save", (Func<TraceNoteDto, Task<bool>>)SaveTraceNote }
                },
                KntDialogs.Framed(KntDialogs.Medium()));
@@ -927,26 +940,68 @@
             await ReloadTraceNotesAsync();
     }
 
-    // The relations and, as a note related is not offered as similar any more (or is again, if no longer related), the
-    // similar notes.
+    // The relations and, as a note related is not suggested any more (or is again, if no longer related), the suggestions.
     private async Task ReloadTraceNotesAsync()
     {
         await ShowPanel(5);
-        if (similarNotes != null)
-            await similarNotes.ReloadAsync();
+        if (suggestedRelations != null)
+            await suggestedRelations.ReloadAsync();
     }
 
-    // KNote Atlas: a new relation from this note to the similar one, already chosen in the editor of relations.
-    private Task OnRelateSimilarNote(NoteSearchHitDto note) =>
-        OpenTraceNoteEditor(new TraceNoteInfoDto
+    // KNote Atlas, stage 3b (B11): a suggestion made a relation of the person, with the type chosen, saved at once on the pair of notes.
+    private async Task OnConfirmSuggestion(SuggestedRelationDto line)
+    {
+        if (await TraceNoteTypesAsync() is not { } allTypes)
+            return;
+        var request = new RelationConfirmDto
         {
-            Weight = 1,
-            RelatedNoteId = note.NoteId,
-            RelatedNoteNumber = $"#{note.NoteNumber}",
-            RelatedNoteTopic = note.Topic
-        }, outgoing: true);
+            NoteId = Note.NoteId,
+            OtherNoteId = line.NoteId,
+            Outgoing = KNote.Model.Core.RelationSuggestionRules.ConfirmOutgoing(line),
+            Mentions = line.Cites || line.CitedBy,
+            Similarity = line.Similarity
+        };
+        var result = await dialogService.OpenAsync<NoteConfirmSuggestionDialog>("Confirm a suggestion",
+            new Dictionary<string, object?>()
+            {
+                { "Line", line }, { "NoteDisplay", $"#{Note.NoteNumber} · {Note.Topic}" },
+                { "TraceNoteTypes", allTypes.Where(t => !KntConst.IsKNoteTraceNoteType(t.Name)).ToList() },
+                { "Request", request },
+                { "Confirm", (Func<Task<bool>>)(async () => (await webApiService.Relations.ConfirmAsync(request)).IsValid) }
+            },
+            KntDialogs.Framed(KntDialogs.Small()));
 
-    private Task OnOpenSimilarNote(NoteSearchHitDto note) => kntWindows.OpenEditAsync(note.NoteId);
+        if (result != null)
+            await ReloadTraceNotesAsync();
+    }
+
+    // KNote Atlas, stage 3b (B12): the pair dismissed, without asking (it is undone relating the notes by hand).
+    private async Task OnDismissSuggestion(SuggestedRelationDto line)
+    {
+        var result = await webApiService.Relations.DismissAsync(new RelationPairDto { NoteId = Note.NoteId, OtherNoteId = line.NoteId });
+        if (!result.IsValid)
+            return;
+        notificationService.Notify(new NotificationMessage
+        {
+            Severity = NotificationSeverity.Success, Summary = "Suggestion dismissed.",
+            Detail = $"KNote won't suggest #{line.NoteNumber} again for this note.", Duration = 6000
+        });
+        if (suggestedRelations != null)
+            await suggestedRelations.ReloadAsync();
+    }
+
+    private Task OnOpenSuggestedNote(SuggestedRelationDto line) => kntWindows.OpenEditAsync(line.NoteId);
+
+    // KNote Atlas, stage 3b (B15): the graph of the note, as saved, in its window (opened in the same click: nothing awaited before).
+    private async Task OnGraph()
+    {
+        if (Note.IsNew())
+        {
+            notificationService.Notify(new NotificationMessage { Severity = NotificationSeverity.Info, Summary = "Graph of the note.", Detail = "Save the note first.", Duration = 6000 });
+            return;
+        }
+        await kntWindows.OpenGraphAsync(Note.NoteId);
+    }
 
     private async Task<bool> SaveTraceNote(TraceNoteDto traceNote)
     {

@@ -97,6 +97,17 @@ propio.**
   personas, por `PrepareMaintenanceAsync`/`SaveMaintenanceRunAsync` (solo con el trabajo encendido y el testigo aquí,
   `KntJobsState.CannotMaintainAsync`). **El modelo es el LLM recomendado del repositorio y solo ese** (sin reserva); si no ve imágenes,
   solo documentos.
+- **`RelationsMaintenanceJob`** («Suggested relations», KNote Atlas 3b; `Service/Jobs`, mesa `Ai`, `Maintenance`, con testigo, periódico,
+  apagado de serie, cada 15 min, 100 notas): cada ejecución pasa por `Relations.MaintainAsync` (Staff), que solo trabaja con el trabajo
+  encendido y el testigo aquí (`RelationsMaintenanceJob.CannotMaintainAsync`), dentro de `KntAuthorizationBypass`
+  (`Service/Core/KntRelationsMaintainer`). **Sin condición de modelo**: lee los vectores guardados (`KntSemanticIndexCache`); sin índice,
+  solo menciones. En `ClientWin`, Staff en el repositorio. **Empujón**: el mismo `IKntIndexRefresher.Nudge` del guardado, con **6 min**,
+  detrás del índice (B24). Notas de cada ejecución: la primera pasada recorre todas por su número (hasta su límite en cada una, `MoreWork`
+  hasta terminar); después, las cambiadas desde la marca (historial e índice, la más antigua primero) y 25 de la rotación. Estado en
+  `AI/AI_RELATIONS_STATE` (`KntRelationsState`, nunca anotado): la marca (5 min antes del inicio de una ejecución que las hizo todas, o el
+  último cambio hecho si se cortó, B25), el cursor de la rotación y el índice de las `@Similar` (otro índice: se borran todas y empieza de
+  nuevo). Cede entre notas. Una ejecución que no cambia nada es `NothingToDo` (sin fila en el registro); la línea de las demás:
+  «120 notes · Similar +34 −12 · Mentions +5 −1» (`RelationSuggestionRules.Line`).
 - «Background work on this computer» (`IKntJobHost.AutomaticWork`; apagado en `ClientWin`, encendido en el `Server` y KNote Local):
   apagado, no se hace el trabajo automático de la mesa `Ai` (periódicos y empujones), pero sí lo que pide una persona y lo que KNote lanza
   tras su trabajo; la mesa ligera no cambia.
@@ -113,13 +124,13 @@ manual, `Tests/Helpers/JobEngineTestKit`; dos motores sobre la misma BD para el 
 ## Host del `Server` (`Helpers/KntJobs`, `KntJobsService`)
 
 - Singleton y hosted service, dueño de un `KntJobEngine` con `ServerJobHost`; arranca y para con el `Server`. Registra `HistoryPurgeJob`
-  (también tras `KntRepositories.ReloadAsync`), `EmailAlarmsJob`, `IndexRefreshJob`, `IndexMaintenanceJob` y, desde `KntAtlasJobs`, los de
+  (también tras `KntRepositories.ReloadAsync`), `EmailAlarmsJob`, `IndexRefreshJob`, `IndexMaintenanceJob`, `RelationsMaintenanceJob` y, desde `KntAtlasJobs`, los de
   KNote Atlas y `ResourcesMaintenanceJob` (con los proveedores de chat de `AiProvidersCatalog` e `IAiChatClientProvider`).
 - `ServerJobHost`: los repositorios de `KntRepositories` (leídos en cada tic), un servicio por uso (sin usuario o el de quien lo pidió,
   origen `KNote`, con los modelos de embeddings y el lector de documentos; el motor lo libera y el host lo cierra), un id de instalación
   estable (el equipo y la carpeta de la app) y `AutomaticWork` = `Jobs:AutomaticWork` (por defecto `true`, leído cada vez).
 - `ServerIndexRefresher`: el `IKntIndexRefresher` que `KntAddServices` pone en el servicio de cada petición (encola `IndexRefreshJob` con el
-  usuario de la petición; `Nudge` empuja el mantenimiento). `KntAddServices` pone también `IKntService.JobHost`.
+  usuario de la petición; `Nudge` empuja el mantenimiento y las relaciones sugeridas). `KntAddServices` pone también `IKntService.JobHost`.
 - `KntAtlasJobs` es una **fachada** del motor (sus métodos de siempre; cada trabajo, uno de la mesa `Ai`); con el constructor de los tests
   tiene su propio motor. Cada trabajo crea **su propio** `IKntService` con el usuario que lo pidió. El índice y los recursos, uno por
   repositorio; los resúmenes, varios por usuario. Al terminar un resumen con nota, si el repositorio tiene índice, encola su puesta al día.
@@ -156,15 +167,15 @@ manual, `Tests/Helpers/JobEngineTestKit`; dos motores sobre la misma BD para el 
   en `Store.Events`) y parado al cerrar (`Store.StopJobs`, 10 s como mucho).
 - **`DesktopJobHost`**: los repositorios enlazados (leídos en cada tic), el servicio de su `ServiceRef` (nunca se cierra) y un id de
   instalación estable (equipo, usuario y carpeta de la app). Registra `HistoryPurgeJob` (al abrir cada repositorio y a las 03:00:
-  **`ServiceRef` no vacía la papelera al construirse**), `IndexRefreshJob`, `IndexMaintenanceJob` y `ResourcesMaintenanceJob` (apagados de
-  serie) y, como `KntDelegateJob`, los trabajos de KNote Atlas (mesa `Ai`) y las alarmas (mesa ligera).
+  **`ServiceRef` no vacía la papelera al construirse**), `IndexRefreshJob`, `IndexMaintenanceJob`, `RelationsMaintenanceJob` y `ResourcesMaintenanceJob`
+  (apagados de serie) y, como `KntDelegateJob`, los trabajos de KNote Atlas (mesa `Ai`) y las alarmas (mesa ligera).
 - **«Background work on this computer»** (`GeneralConfig.BackgroundWork`, **apagado por defecto**) es `DesktopJobHost.AutomaticWork`:
   encendido, la app hace el trabajo automático de la mesa `Ai`; la purga y las alarmas corren siempre. El mantenimiento exige además Staff
   en su repositorio (`DesktopJobHost.CannotRun`).
 - **`RunOwnAsync`**: la ejecución de cada ventana, con su propia cancelación (que el motor también cancela) y su aviso si se canceló en cola;
   `automatic` la encola como de KNote. Los trabajos de KNote Atlas son de la mesa `Ai`: uno lanzado mientras corre otro **espera en la cola**
   (`DesktopJobs.AiLaneBusy`), no se rechaza. `DesktopIndexRefresher` (`Store.IndexRefresher`) encola la puesta al día que pide la búsqueda
-  y `Nudge` empuja el mantenimiento con cada nota guardada; `SemanticIndexJob.Start(..., cause)` es un empujón si esta app tiene el testigo
+  y `Nudge` empuja el mantenimiento y las relaciones sugeridas con cada nota guardada; `SemanticIndexJob.Start(..., cause)` es un empujón si esta app tiene el testigo
   y nada si lo tiene otra instalación.
 - **Panel** (`BackgroundJobsCtrl`, `[KntAuthorize(Guest, Application)]`, no modal, `Views/BackgroundJobsForm` en código; también el
   indicador de la barra de estado, `IViewKNoteManagement.ShowJobsIndicator`): *Now* se relee del motor en cada `JobChanged`. El indicador

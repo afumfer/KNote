@@ -5,6 +5,14 @@
    in it and the relation's type, order and weight. Double click (or Enter) opens the other note. *@
 
 <div class="knt-traces">
+    @if (OnGraph.HasDelegate)
+    {
+        @* KNote Atlas, stage 3b (B15): the note and its relations, drawn. *@
+        <RadzenStack Orientation="Orientation.Horizontal" JustifyContent="JustifyContent.End" class="rz-pb-2">
+            <RadzenButton Text="Graph ..." Icon="@NoteGraph.Icon" Variant="Variant.Text" ButtonStyle="ButtonStyle.Base" Size="ButtonSize.Small"
+                          Click="() => OnGraph.InvokeAsync()" MouseEnter="@(args => tooltipService.Open(args, "The note and its relations, drawn"))" />
+        </RadzenStack>
+    }
     <RadzenRow Gap="1.25rem">
         <RadzenColumn Size="12" SizeLG="6">
             @Panel(outgoing: false)
@@ -23,6 +31,8 @@
     [Parameter] public EventCallback<TraceNoteInfoDto> OnDelete { get; set; }
     // Opens the other note of the relation.
     [Parameter] public EventCallback<TraceNoteInfoDto> OnOpenNote { get; set; }
+    // «Graph ...» (KNote Atlas, stage 3b): shown when set.
+    [Parameter] public EventCallback OnGraph { get; set; }
     // A change being saved (NoteForm): adding, editing and deleting wait for it.
     [Parameter] public bool Busy { get; set; }
 

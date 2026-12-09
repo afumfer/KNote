@@ -23,6 +23,7 @@ public interface IStore
     IServerWebApiService Server { get; }
     ILocalWebApiService Local { get; }
     ISemanticSearchWebApiService SemanticSearch { get; }
+    IRelationsWebApiService Relations { get; }
     IAtlasWebApiService Atlas { get; }
     ISummaryWebApiService Summaries { get; }
     IJobWebApiService Jobs { get; }

@@ -187,6 +187,9 @@ public class KntService : IKntService, IDisposable
     private IKntJobsService _jobs;
     public IKntJobsService Jobs => _jobs ??= new KntJobsService(this);
 
+    private IKntRelationsService _relations;
+    public IKntRelationsService Relations => _relations ??= new KntRelationsService(this);
+
     private IKntAtlasContextService _atlasContext;
     public IKntAtlasContextService AtlasContext
     {

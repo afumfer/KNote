@@ -61,6 +61,9 @@ public class SessionState
     // The AI assistant shows the usage of each answer (tokens, time) below it.
     public bool AiAssistantShowModelInfo { get; set; } = true;
 
+    // KNote Atlas, stage 3b (B10): the group «Suggested by KNote» of the Trace notes tab of the note editor was left folded.
+    public bool SuggestedRelationsCollapsed { get; set; }
+
     // The language of the last summary of each repository (KNote Atlas, stage 2, D14), by its RepositoryId: the one proposed
     // the next time. Empty: the language of the document.
     public List<RepositoryLanguageState> SummaryLanguages { get; set; } = new();

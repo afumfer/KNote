@@ -431,6 +431,77 @@ public class NotesInProcessTests
         }
     }
 
+    // KNote Atlas, stage 3b (B2): the suggestions of KNote are not in api/notes/{id}/tracenotes, and a note with them is deleted.
+    [TestMethod]
+    public async Task TraceNotes_DoNotGiveTheSuggestionsOfKNote_AndANoteWithThemIsDeleted()
+    {
+        var noteA = await CreateNoteAsync("__TEST SUGGESTED A__");
+        var noteB = await CreateNoteAsync("__TEST SUGGESTED B__");
+        using (var service = _factory.CreateServiceForRepository(0))
+        {
+            var types = (await service.Repository.TraceNoteTypes.GetAllAsync()).Entity;
+            var similar = types.FirstOrDefault(t => t.Name == KntConst.SimilarTraceNoteType)
+                ?? (await service.Repository.TraceNoteTypes.AddAsync(new TraceNoteTypeDto { TraceNoteTypeId = Guid.NewGuid(), Name = KntConst.SimilarTraceNoteType })).Entity;
+            foreach (var (from, to) in new[] { (noteA.NoteId, noteB.NoteId), (noteB.NoteId, noteA.NoteId) })
+                Assert.IsTrue((await service.Repository.TraceNotes.AddAsync(new TraceNoteDto
+                {
+                    TraceNoteId = Guid.NewGuid(), FromId = from, ToId = to, Order = 1, Weight = 0.8, TraceNoteTypeId = similar.TraceNoteTypeId
+                })).IsValid);
+        }
+        var httpRes = await _httpClient.PostAsJsonAsync("api/notes/tracenotes", new TraceNoteDto { FromId = noteA.NoteId, ToId = noteB.NoteId, Weight = 1 });
+        Assert.IsTrue(httpRes.IsSuccessStatusCode, await httpRes.Content.ReadAsStringAsync());
+
+        var fromA = await GetTraceNotesAsync(noteA.NoteId);
+
+        Assert.HasCount(1, fromA.TraceNotesTo, "the person's relation");
+        Assert.AreEqual("", fromA.TraceNotesTo[0].TraceNoteTypeName);
+        Assert.IsEmpty(fromA.TraceNotesFrom);
+        httpRes = await _httpClient.DeleteAsync($"api/notes/{noteA.NoteId}");
+        Assert.IsTrue(httpRes.IsSuccessStatusCode, await httpRes.Content.ReadAsStringAsync());
+        httpRes = await _httpClient.DeleteAsync($"api/notes/{noteB.NoteId}");
+        Assert.IsTrue(httpRes.IsSuccessStatusCode, await httpRes.Content.ReadAsStringAsync());
+    }
+
+    // KNote Atlas, stage 3b (B9-B12): api/relations, the group of a note, confirming and dismissing a suggestion on the pair.
+    [TestMethod]
+    public async Task Relations_GiveTheGroup_ConfirmAndDismissOnThePair()
+    {
+        var noteA = await CreateNoteAsync("__TEST RELATIONS A__");
+        var noteB = await CreateNoteAsync("__TEST RELATIONS B__");
+        var noteC = await CreateNoteAsync("__TEST RELATIONS C__");
+
+        var httpRes = await _httpClient.GetAsync($"api/relations/{noteA.NoteId}/suggested");
+        var group = await httpRes.Content.ReadFromJsonAsync<Result<NoteSuggestionsDto>>();
+        Assert.IsTrue(httpRes.IsSuccessStatusCode, group?.ErrorMessage);
+        Assert.IsFalse(group!.Entity!.Available, "without the job and without the semantic index");
+
+        httpRes = await _httpClient.PostAsJsonAsync("api/relations/dismiss", new RelationPairDto { NoteId = noteA.NoteId, OtherNoteId = noteB.NoteId });
+        Assert.IsTrue(httpRes.IsSuccessStatusCode, await httpRes.Content.ReadAsStringAsync());
+        httpRes = await _httpClient.PostAsJsonAsync("api/relations/confirm", new RelationConfirmDto { NoteId = noteA.NoteId, OtherNoteId = noteC.NoteId, Similarity = 0.8 });
+        var confirmed = await httpRes.Content.ReadFromJsonAsync<Result<TraceNoteDto>>();
+        Assert.IsTrue(httpRes.IsSuccessStatusCode, confirmed?.ErrorMessage);
+        Assert.AreEqual((noteA.NoteId, noteC.NoteId), (confirmed!.Entity!.FromId, confirmed.Entity.ToId));
+
+        var fromA = await GetTraceNotesAsync(noteA.NoteId);
+        Assert.AreEqual(noteC.NoteId, fromA.TraceNotesTo.Single().RelatedNoteId, "the confirmed one; not the dismissed one");
+        httpRes = await _httpClient.GetAsync($"api/relations/{noteA.NoteId}/graph?levels=2&suggested=true");
+        var graph = await httpRes.Content.ReadFromJsonAsync<Result<RelationGraphDto>>();
+        Assert.IsTrue(httpRes.IsSuccessStatusCode, graph?.ErrorMessage);
+        Assert.AreEqual(2, graph!.Entity!.Levels);
+        CollectionAssert.AreEqual(new[] { noteA.NoteId, noteC.NoteId }, graph.Entity.Nodes.Select(n => n.NoteId).ToList(), "the graph: the relation confirmed");
+        Assert.AreEqual(EnumRelationGraphEdgeKind.Person, graph.Entity.Edges.Single().Kind);
+        httpRes = await _httpClient.PostAsJsonAsync("api/relations/confirm", new RelationConfirmDto { NoteId = noteA.NoteId, OtherNoteId = noteB.NoteId });
+        var refused = await httpRes.Content.ReadFromJsonAsync<Result<TraceNoteDto>>();
+        Assert.AreEqual(System.Net.HttpStatusCode.BadRequest, httpRes.StatusCode);
+        StringAssert.Contains(refused!.ErrorMessage, "dismissed");
+
+        foreach (var note in new[] { noteA, noteB, noteC })
+        {
+            httpRes = await _httpClient.DeleteAsync($"api/notes/{note.NoteId}");
+            Assert.IsTrue(httpRes.IsSuccessStatusCode, await httpRes.Content.ReadAsStringAsync());
+        }
+    }
+
     private static async Task<NoteTraceNotesDto> GetTraceNotesAsync(Guid noteId)
     {
         var httpRes = await _httpClient.GetAsync($"api/notes/{noteId}/tracenotes");

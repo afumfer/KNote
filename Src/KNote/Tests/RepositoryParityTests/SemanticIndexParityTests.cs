@@ -396,4 +396,33 @@ public class SemanticIndexParityTests
         Assert.AreEqual(12, document.Page);
         Assert.AreEqual(documentId, document.SourceId);
     }
+
+    // KNote Atlas, stage 3b (B7): the notes indexed since a time, for the suggested relations.
+    [TestMethod]
+    [DataRow("Dapper", "EntityFramework")]
+    [DataRow("EntityFramework", "Dapper")]
+    public async Task NotesIndexedSince_AreTheNotesWithRowsOfThatModelSinceThen_WithTheirLast(string writerOrm, string readerOrm)
+    {
+        using var db = new RepositoryTestDatabase();
+        using var writer = db.CreateRepository(writerOrm);
+        using var reader = db.CreateRepository(readerOrm);
+
+        var oldId = await AddNoteAsync(writer, "Old note");
+        var newId = await AddNoteAsync(writer, "New note");
+        var otherModelId = await AddNoteAsync(writer, "Other model note");
+        var early = new DateTime(2026, 11, 1, 9, 0, 0);
+        var since = new DateTime(2026, 11, 2, 9, 0, 0);
+        var late = new DateTime(2026, 11, 2, 9, 30, 0, 250);
+        await ReplaceAsync(writer, oldId, ModelA, Chunk(NoteChunkSourceType.Data, 0, "old", early));
+        await ReplaceAsync(writer, newId, ModelA, Chunk(NoteChunkSourceType.Data, 0, "data", since), Chunk(NoteChunkSourceType.Text, 0, "text", late));
+        await ReplaceAsync(writer, otherModelId, ModelB, Chunk(NoteChunkSourceType.Data, 0, "B", late));
+
+        var res = await reader.SemanticIndex.GetNotesIndexedSinceAsync(ModelA, since);
+
+        Assert.IsTrue(res.IsValid, res.ErrorMessage);
+        var indexed = res.Entity.Single();
+        Assert.AreEqual(newId, indexed.NoteId);
+        Assert.AreEqual(late, indexed.IndexedDateTime);
+        Assert.IsEmpty((await reader.SemanticIndex.GetNotesIndexedSinceAsync(ModelA, late.AddSeconds(1))).Entity);
+    }
 }

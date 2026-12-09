@@ -1,12 +1,13 @@
 @inject DialogService dialogService
 @inject KntWindows kntWindows
 
-@* The similar notes of a note from its viewers (the preview of the notes lists, the note's window), when the user asks
-   for them: a short list, without «Relate» (that is the editor's). A note opens in its viewer window. *@
+@* The suggested relations of a note from its viewers (the preview of the notes lists, the note's window), when the user asks for them
+   (KNote Atlas, stage 3b, B10): the short list, without «Confirm ...» nor «Dismiss» (that is the editor's). A note opens in its viewer
+   window. *@
 
-<KntDialogFrame Icon="@NoteSimilarNotes.Icon" Title="Similar notes" Subtitle="@Subtitle" OnClose="() => dialogService.Close(null)">
+<KntDialogFrame Icon="@NoteSuggestedRelations.Icon" Title="Suggested by KNote" Subtitle="@Subtitle" OnClose="() => dialogService.Close(null)">
     <ChildContent>
-        <NoteSimilarNotes NoteId="NoteId" ShowHeader="false" OnOpenNote="OnOpenNote" />
+        <NoteSuggestedRelations NoteId="NoteId" ShowHeader="false" OnOpenNote="OnOpenNote" />
     </ChildContent>
     <Footer>
         <RadzenStack Orientation="Orientation.Horizontal" JustifyContent="JustifyContent.End" Gap="0.5rem">
@@ -21,5 +22,5 @@
     [Parameter] public string? Subtitle { get; set; }
 
     // In the same click (no wait before): the browser only opens a window right after a click or a key.
-    private Task OnOpenNote(NoteSearchHitDto note) => kntWindows.OpenViewAsync(note.NoteId);
+    private Task OnOpenNote(SuggestedRelationDto note) => kntWindows.OpenViewAsync(note.NoteId);
 }

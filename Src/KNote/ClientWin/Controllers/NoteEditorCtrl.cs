@@ -681,39 +681,113 @@ public class NoteEditorCtrl : CtrlNoteEditorEmbeddableBase<IViewNoteEditorEmbedd
     }
 
     /// <summary>
-    /// Whether the similar notes can be shown (an existing note, in a repository that can search by meaning): the Trace notes tab shows
-    /// their section, with its progress bar, before looking for them. availabilityChecked of GetSimilarNotesAsync: already asked.
-    /// </summary>
-    public async Task<bool> CanShowSimilarNotesAsync() =>
-        Service != null && !IsUnsavedNote && await Store.CanSearchByMeaningAsync(Service);
-
-    /// <summary>
     /// No note, or one not saved yet. As the rest of the editor, by NoteId == Guid.Empty: a new note (NewExtendedAsync) doesn't come with
-    /// IsNew() set, and asking for its similar notes or its history gave «The note is required».
+    /// IsNew() set, and asking for its suggestions or its history gave «The note is required».
     /// </summary>
     private bool IsUnsavedNote => Model == null || Model.NoteId == Guid.Empty || Model.IsNew();
 
     /// <summary>
-    /// KNote Atlas: the notes most similar to this one (IKntSemanticSearchService.GetSimilarNotesAsync), for the Trace
-    /// notes tab. The relations added in this editor and not saved yet leave their notes out too. Null when there is
-    /// nothing to show: a new note, or a repository that can't search by meaning.
+    /// KNote Atlas, stage 3b (B9, B10): the group «Suggested by KNote» of the Trace notes tab (IKntRelationsService.GetSuggestedAsync):
+    /// what the job keeps or, in a note pending and with the job off, what is calculated at the moment. The relations added in this editor
+    /// and not saved yet leave their notes out too. Null when there is nothing to ask: a new note.
     /// </summary>
-    public async Task<Result<SemanticSearchResultDto>> GetSimilarNotesAsync(bool availabilityChecked = false)
+    public async Task<Result<NoteSuggestionsDto>> GetSuggestedRelationsAsync()
     {
-        // Also with the availability checked: the note may have changed meanwhile (another one loaded, a new one).
-        if (Service == null || IsUnsavedNote || (!availabilityChecked && !await CanShowSimilarNotesAsync()))
+        if (Service == null || IsUnsavedNote)
             return null;
 
-        var result = await Service.SemanticSearch.GetSimilarNotesAsync(Model.NoteId);
-        if (result.IsValid)
+        var result = await Service.Relations.GetSuggestedAsync(Model.NoteId);
+        if (result.IsValid && result.Entity != null)
         {
             var related = Model.TraceNotesFrom.Concat(Model.TraceNotesTo)
                 .Where(t => !t.IsDeleted())
                 .Select(t => t.FromId == Model.NoteId ? t.ToId : t.FromId)
                 .ToHashSet();
-            result.Entity.Notes = result.Entity.Notes.Where(n => !related.Contains(n.NoteId)).ToList();
+            result.Entity.Relations = result.Entity.Relations.Where(r => !related.Contains(r.NoteId)).ToList();
         }
         return result;
+    }
+
+    /// <summary>The group «Suggested by KNote» was left folded: remembered in KNoteState.config when the app saves it.</summary>
+    public bool SuggestedRelationsCollapsed
+    {
+        get => Store.State.Session.SuggestedRelationsCollapsed;
+        set => Store.State.Session.SuggestedRelationsCollapsed = value;
+    }
+
+    /// <summary>
+    /// KNote Atlas, stage 3b (B11): a suggestion made a relation of the person, in the editor of relations with the other note fixed (its
+    /// type, order and weight chosen there) and saved at once, on the pair of notes (IKntRelationsService.ConfirmAsync): from the note that
+    /// cites to the cited one, a similar one from this note. It is added to the relations of the editor as saved (its changes not saved
+    /// yet are kept). Null if cancelled or refused.
+    /// </summary>
+    public async Task<TraceNoteDto> ConfirmSuggestionAsync(SuggestedRelationDto line)
+    {
+        if (Service == null || IsUnsavedNote || line == null)
+            return null;
+
+        var outgoing = RelationSuggestionRules.ConfirmOutgoing(line);
+        var noteId = Model.NoteId;
+        var traceEditor = new TraceNoteEditorCtrl(Store) { AutoDBSave = false, Caption = "Confirm a suggestion of KNote" };
+        await traceEditor.NewModel(Service);
+        traceEditor.OwnerIsFromSide = outgoing;
+        if (outgoing)
+            traceEditor.Model.FromId = noteId;
+        else
+            traceEditor.Model.ToId = noteId;
+        traceEditor.Model.Weight = 1;
+        traceEditor.Model.SetIsNew(true);
+        await traceEditor.LoadTraceNoteTypeOptionsAsync();
+        await traceEditor.SetRelatedNoteAsync(line.NoteId);
+
+        TraceNoteDto confirmed = null;
+        traceEditor.SaveAction = async traceNote =>
+        {
+            var result = await Service.Relations.ConfirmAsync(new RelationConfirmDto
+            {
+                NoteId = noteId,
+                OtherNoteId = line.NoteId,
+                Outgoing = outgoing,
+                TraceNoteTypeId = traceNote.TraceNoteTypeId,
+                Order = traceNote.Order,
+                Weight = traceNote.Weight,
+                Mentions = line.Cites || line.CitedBy,
+                Similarity = line.Similarity
+            });
+            confirmed = result.IsValid ? result.Entity : null;
+            return result;
+        };
+
+        var res = traceEditor.RunModal();
+        if (res.Entity != EControllerResult.Executed || confirmed == null || Model?.NoteId != noteId)
+            return null;
+        confirmed.SetIsNew(false);
+        confirmed.SetIsDirty(false);
+        (outgoing ? Model.TraceNotesTo : Model.TraceNotesFrom).Add(confirmed);
+        return confirmed;
+    }
+
+    /// <summary>
+    /// KNote Atlas, stage 3b (B12): the pair dismissed at once (IKntRelationsService.DismissAsync), without asking: it is undone relating
+    /// the notes by hand. False if refused (the reason, shown).
+    /// </summary>
+    public async Task<bool> DismissSuggestionAsync(SuggestedRelationDto line)
+    {
+        if (Service == null || IsUnsavedNote || line == null)
+            return false;
+        try
+        {
+            var result = await Service.Relations.DismissAsync(new RelationPairDto { NoteId = Model.NoteId, OtherNoteId = line.NoteId });
+            if (result.IsValid)
+                return true;
+            ShowResultError(result);
+            return false;
+        }
+        catch (Exception ex)
+        {
+            View.ShowInfo(ex.Message);
+            return false;
+        }
     }
 
     /// <summary>
@@ -725,6 +799,42 @@ public class NoteEditorCtrl : CtrlNoteEditorEmbeddableBase<IViewNoteEditorEmbedd
         if (Service == null || IsUnsavedNote)
             return null;
         return await Service.History.GetNoteHistoryAsync(Model.NoteId, skip);
+    }
+
+    /// <summary>
+    /// KNote Atlas, stage 3b (B15): the graph of the note, as saved, in a window of its own (NoteGraphCtrl), whose notes open in their
+    /// editor. A note not saved yet has none.
+    /// </summary>
+    public async Task<bool> ShowGraphAsync()
+    {
+        if (Service == null || IsUnsavedNote)
+        {
+            View.ShowInfo("Save the note first.");
+            return false;
+        }
+
+        // Not through this editor: the graph stays open after it is closed.
+        var store = Store;
+        var service = Service;
+        var graphCtrl = new NoteGraphCtrl(store, service, Model.NoteId, HistoryNoteTitle, async noteId =>
+        {
+            var noteEditorCtrl = new NoteEditorCtrl(store);
+            if (!await noteEditorCtrl.LoadModelById(service, noteId, false))
+            {
+                noteEditorCtrl.Finalize();
+                return false;
+            }
+            noteEditorCtrl.Run();
+            return true;
+        });
+        if (!await graphCtrl.LoadAsync())
+        {
+            View.ShowInfo(graphCtrl.Error);
+            graphCtrl.Finalize();
+            return false;
+        }
+        graphCtrl.Run();
+        return true;
     }
 
     /// <summary>«See this version» (H18): the note as it was after that change, in a window of its own (NoteVersionCtrl).</summary>
@@ -808,11 +918,6 @@ public class NoteEditorCtrl : CtrlNoteEditorEmbeddableBase<IViewNoteEditorEmbedd
     }
 
     private string HistoryNoteTitle => $"#{Model.NoteNumber} · {Model.Topic}";
-
-    // A relation from this note to a similar one, in the editor of relations with that note already chosen (saved with
-    // the note, as the others).
-    public Task<TraceNoteDto> RelateSimilarNoteAsync(NoteSearchHitDto note) =>
-        NewTraceNote(ownerIsFromSide: true, relatedNoteId: note.NoteId);
 
     public bool DeleteTraceNote(Guid traceNoteId, bool ownerIsFromSide)
     {

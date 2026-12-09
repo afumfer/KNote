@@ -19,8 +19,9 @@ internal static class FooterButtons
         {
             if (control is Button button && ReferenceEquals(button.Tag, FooterTag))
             {
-                // The text and, around it, as much room as the button's height.
-                var needed = TextRenderer.MeasureText(button.Text, button.Font).Width + button.Height;
+                // The text, its icon if it has one (before the text) and, around them, as much room as the button's height.
+                var needed = TextRenderer.MeasureText(button.Text, button.Font).Width + button.Height
+                    + (button.Image == null ? 0 : button.Image.Width + button.LogicalToDeviceUnits(4));
                 if (button.Width < needed)
                     button.Width = needed;
             }

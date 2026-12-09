@@ -8,6 +8,7 @@ namespace KNote.Client.AppStoreService;
 /// The windows of the app, without its menus (KntWindowLayout), each one brought to the front if it is already open:
 /// - where a note is viewed (notes/view/{id}), edited (notes/edit/{id}) or created (notes/new): one per note and use
 ///   (a new note gets a new window, which becomes the note's edit window once saved);
+/// - the graph of a note (notes/graph/{id}): one per note;
 /// - the AI assistant (aiassistant/window) and the chat room (chat/window): one for each.
 /// The windows of the app tell each other when a note is saved (NoteSaved), so that the lists show it changed, and
 /// when the session changes (SessionChanged, see AuthenticationProviderJWT and the layouts).
@@ -66,6 +67,10 @@ public class KntWindows : IAsyncDisposable
 
     public Task<bool> OpenEditAsync(Guid noteId) =>
         OpenAsync(EditPath(noteId), EditWindowName(noteId), 1200, 900);
+
+    /// <summary>The graph of a note (NoteGraph): one window per note.</summary>
+    public Task<bool> OpenGraphAsync(Guid noteId) =>
+        OpenAsync($"notes/graph/{noteId}", $"knt-note-graph-{noteId}", 1100, 850, "Graph");
 
     /// <summary>A new note, in the folder selected in the app (AppState.SelectedFolder, the tree panel's), if any.</summary>
     public Task<bool> OpenNewAsync()

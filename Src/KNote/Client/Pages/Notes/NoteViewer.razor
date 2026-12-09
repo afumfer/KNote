@@ -3,21 +3,26 @@
 @inject IStore store
 @inject DialogService dialogService
 @inject TooltipService tooltipService
+@inject KntWindows kntWindows
 
 @* A note to read: topic, description and, below, its number, tags and dates in one line. Used by the note's window (NoteView) and the preview
-   beside the notes lists (NotePreviewPane). With a semantic index, «Similar notes» shows the notes most similar to it
-   when pressed (KNote Atlas: not before, so changing of note is not slower). *@
+   beside the notes lists (NotePreviewPane). With a semantic index or the job «Suggested relations» on, «Suggested» shows the
+   relations KNote suggests when pressed (KNote Atlas: not before, so changing of note is not slower). *@
 
 <RadzenCard>
     <RadzenStack Gap="0.5rem">
         <RadzenStack Orientation="Orientation.Horizontal" AlignItems="AlignItems.Start" JustifyContent="JustifyContent.SpaceBetween" Gap="0.5rem"
                      class="rz-pb-2 rz-border-bottom">
             <RadzenText TextStyle="TextStyle.H5" TagName="TagName.H4" class="rz-m-0">@Note.Topic</RadzenText>
-            @if (canSearchByMeaning)
-            {
-                <RadzenButton Text="Similar notes" Icon="@NoteSimilarNotes.Icon" Variant="Variant.Text" Size="ButtonSize.Small" Click="OnSimilarNotes"
-                              MouseEnter="@(args => tooltipService.Open(args, "The notes that talk about the same"))" />
-            }
+            <RadzenStack Orientation="Orientation.Horizontal" Gap="0" class="rz-m-0">
+                <RadzenButton Text="Graph ..." Icon="@NoteGraph.Icon" Variant="Variant.Text" Size="ButtonSize.Small" Click="OnGraph"
+                              MouseEnter="@(args => tooltipService.Open(args, "The note and its relations, drawn"))" />
+                @if (canSuggest)
+                {
+                    <RadzenButton Text="Suggested" Icon="@NoteSuggestedRelations.Icon" Variant="Variant.Text" Size="ButtonSize.Small" Click="OnSuggested"
+                                  MouseEnter="@(args => tooltipService.Open(args, "The notes KNote finds related to this one: cited, citing it or similar"))" />
+                }
+            </RadzenStack>
         </RadzenStack>
         <div class="rz-p-2 rz-border-bottom">
             @* The preview gives the HTML read with the note; otherwise ViewMarkdown asks Server for it. *@
@@ -42,18 +47,28 @@
     // gets it.
     [Parameter] public string? DescriptionHtml { get; set; }
 
-    private bool canSearchByMeaning;
+    // KNote Atlas, stage 3b (B10): the group can be shown: with a semantic index, or with the job «Suggested relations» on.
+    private bool canSuggest;
     private readonly CancellationTokenSource disposal = new();
 
     protected override async Task OnInitializedAsync()
     {
         var status = await store.SemanticSearch.GetIndexStatusAsync(disposal.Token);
+        if (disposal.IsCancellationRequested)
+            return;
+        canSuggest = status.IsValid && SemanticIndexTexts.CanSearch(status.Entity);
+        if (canSuggest)
+            return;
+        var scheduled = await store.Jobs.GetScheduledAsync(disposal.Token, notifyErrors: false);
         if (!disposal.IsCancellationRequested)
-            canSearchByMeaning = status.IsValid && SemanticIndexTexts.CanSearch(status.Entity);
+            canSuggest = scheduled.IsValid && scheduled.Entity.Any(j => j.Kind == KNote.Model.Jobs.JobKinds.RelationsMaintenance && j.Settings?.Enabled == true);
     }
 
-    private Task OnSimilarNotes() =>
-        dialogService.OpenAsync<NoteSimilarNotesDialog>("Similar notes",
+    // The graph of the note in its window (in the same click).
+    private Task OnGraph() => kntWindows.OpenGraphAsync(Note.NoteId);
+
+    private Task OnSuggested() =>
+        dialogService.OpenAsync<NoteSuggestedRelationsDialog>("Suggested by KNote",
             new Dictionary<string, object?> { { "NoteId", Note.NoteId }, { "Subtitle", $"#{Note.NoteNumber} · {Note.Topic}" } },
             KntDialogs.Framed(KntDialogs.Medium()));
 

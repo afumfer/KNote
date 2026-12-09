@@ -64,12 +64,16 @@ public enum KntIcon
     SavePdf,
     ZoomIn,
     ZoomOut,
+    ZoomFit,
     Close,
 
     // Web view
     Back,
     Forward,
     Refresh,
+
+    // Graph of a note
+    Suggested,
 
     // Rich text editor
     Cut,

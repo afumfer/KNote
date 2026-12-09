@@ -1,5 +1,5 @@
-/* The similar notes of a note (KNote Atlas), as the trace notes' panels (NoteTraceNotes.razor.css). Only theme
-   variables, so it follows any theme. */
+/* The group «Suggested by KNote» of a note (KNote Atlas, stage 3b), as the trace notes' panels (NoteTraceNotes.razor.css). Only
+   theme variables, so it follows any theme. */
 
 .knt-similar-panel {
     padding: 1rem;
@@ -24,6 +24,11 @@
     border-radius: 999px;
     background-color: var(--rz-primary-lighter);
     color: color-mix(in srgb, var(--rz-primary) 65%, var(--rz-text-color));
+}
+
+.knt-similar-panel-heading {
+    flex: 1;
+    min-width: 0;
 }
 
 .knt-similar-panel-title {
@@ -87,6 +92,11 @@
 .knt-similar-title {
     font-weight: 500;
     color: var(--rz-text-title-color);
+}
+
+.knt-similar-kind {
+    font-size: 0.8125rem;
+    color: color-mix(in srgb, var(--rz-primary) 65%, var(--rz-text-color));
 }
 
 .knt-similar-number {

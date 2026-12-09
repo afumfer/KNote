@@ -564,9 +564,10 @@ public class KntNotesDeleteAsyncCommand : KntCommandServiceBase<Guid, Result<Not
 
         if (resGetEntity.IsValid)
         {
-            // The history keeps its last version (the trash), in the transaction of the delete.
+            // The history keeps its last version (the trash), in the transaction of the delete; also there, its relations of KNote
+            // (stage 3b, B2: the readings of always do not give the suggested ones, so they are not deleted one by one before).
             var history = await KntHistory.PrepareDeleteAsync(Service, resGetEntity.Entity);
-            var resDelEntity = await Repository.Notes.DeleteAsync(Param, history);
+            var resDelEntity = await Repository.Notes.DeleteAsync(Param, history, await KntRelationTypes.KNoteTypeIdsAsync(Service));
             if (resDelEntity.IsValid)
             {
                 result.Entity = resGetEntity.Entity;
@@ -1452,10 +1453,10 @@ public class KntNotesGetTraceNotesFromAsyncCommand : KntCommandServiceBase<Guid,
 
     }
 
-    // "From" list (incoming relations, ToId == Param) - Fase 0, decision 4.
+    // "From" list (incoming relations, ToId == Param) - Fase 0, decision 4. Without the suggestions of KNote (stage 3b, B2).
     public override async Task<Result<List<TraceNoteDto>>> Execute()
     {
-        return await Repository.TraceNotes.GetAllByToIdAsync(Param);
+        return await Repository.TraceNotes.GetAllByToIdAsync(Param, await KntRelationTypes.SuggestionTypeIdsAsync(Service));
     }
 }
 
@@ -1467,10 +1468,10 @@ public class KntNotesGetTraceNotesToAsyncCommand : KntCommandServiceBase<Guid, R
 
     }
 
-    // "To" list (outgoing relations, FromId == Param) - Fase 0, decision 4.
+    // "To" list (outgoing relations, FromId == Param) - Fase 0, decision 4. Without the suggestions of KNote (stage 3b, B2).
     public override async Task<Result<List<TraceNoteDto>>> Execute()
     {
-        return await Repository.TraceNotes.GetAllByFromIdAsync(Param);
+        return await Repository.TraceNotes.GetAllByFromIdAsync(Param, await KntRelationTypes.SuggestionTypeIdsAsync(Service));
     }
 }
 
@@ -1485,6 +1486,14 @@ public class KntNotesSaveTraceNoteAsyncCommand : KntCommandSaveServiceBase<Trace
 
     public override async Task<Result<TraceNoteDto>> Execute()
     {
+        // Stage 3b (B1): the types of the suggestions are KNote's: a person never saves a relation of them.
+        if (await KntRelationTypes.IsKNoteTypeAsync(Service, Param.TraceNoteTypeId, KntConst.IsSuggestionTraceNoteType))
+        {
+            var refused = new Result<TraceNoteDto>();
+            refused.AddErrorMessage("This type of relation is KNote's (its suggestions): choose another one.");
+            return refused;
+        }
+
         // The same two notes, in the same direction, can only be traced once per type. The database unique index
         // (FromId, ToId, TraceNoteTypeId) does not block the untyped relations (NULL type), so it is checked here,
         // for every caller (ClientWin's note editor, the web, KntScript) and both ORMs.

@@ -38,6 +38,31 @@ public static class NoteCitationLinker
         return numbers;
     }
 
+    /// <summary>Every citation #123 of a text (Markdown or plain), in order and repeated as often as it is written (KNote Atlas, stage
+    /// 3b: the suggested relations @Mentions, RelationSuggestionRules).</summary>
+    public static List<int> Citations(string text)
+    {
+        var numbers = new List<int>();
+        if (string.IsNullOrEmpty(text) || !text.Contains('#'))
+            return numbers;
+        foreach (Match match in Citation.Matches(text))
+            if (int.TryParse(match.Groups[1].Value, out var number))
+                numbers.Add(number);
+        return numbers;
+    }
+
+    /// <summary>Every citation #123 of an HTML, in order, only where Link would link it: in its text, not inside a tag, a link or code.</summary>
+    public static List<int> CitationsInHtml(string html)
+    {
+        var numbers = new List<int>();
+        Link(html, number =>
+        {
+            numbers.Add(number);
+            return "";
+        });
+        return numbers;
+    }
+
     /// <summary>A text (Markdown or plain) with each citation #123 replaced by what replace gives for its number and text (KNote
     /// Atlas, stage 2, 2.6: SummaryCitationRules).</summary>
     public static string ReplaceCitations(string text, Func<int, string, string> replace)

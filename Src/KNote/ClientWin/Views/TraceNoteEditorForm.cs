@@ -77,6 +77,8 @@ public partial class TraceNoteEditorForm : KntEditorForm, IViewEditor<TraceNoteD
             Text = _ctrl.Caption;
 
         textRelatedNote.Text = _ctrl.RelatedNoteDisplay;
+        // Confirming a suggestion of KNote: the pair is the one suggested.
+        buttonSelectRelatedNote.Enabled = !_ctrl.RelatedNoteFixed;
 
         comboTraceNoteType.DisplayMember = "Name";
         comboTraceNoteType.Items.Clear();

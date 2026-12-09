@@ -33,6 +33,23 @@ public class TraceNoteTypesManageCtrlTests
         return (ctrl, manageView, service);
     }
 
+    // KNote Atlas, stage 3b (B1): the types of KNote are not managed by the people; @IncludeCode is one of theirs.
+    [TestMethod]
+    public async Task LoadEntitiesAsync_LeavesOutTheTypesOfKNote()
+    {
+        var (ctrl, _, service) = CreateCtrl();
+        var types = new List<TraceNoteTypeDto>
+        {
+            new() { Name = "Blocks" }, new() { Name = KntConst.DerivedFromTraceNoteType }, new() { Name = KntConst.SimilarTraceNoteType },
+            new() { Name = KntConst.MentionsTraceNoteType }, new() { Name = KntConst.DismissedTraceNoteType }, new() { Name = "@IncludeCode" }
+        };
+        service.TraceNoteTypesFake.GetAllAsyncImpl = () => Task.FromResult(new Result<List<TraceNoteTypeDto>>(types));
+
+        await ctrl.LoadEntitiesAsync(service);
+
+        CollectionAssert.AreEqual(new[] { "Blocks", "@IncludeCode" }, ctrl.ListEntities.Select(t => t.Name).ToArray());
+    }
+
     [TestMethod]
     public async Task LoadEntitiesAsync_Success_PopulatesListEntities_CallsRefreshView()
     {

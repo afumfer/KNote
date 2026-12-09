@@ -664,7 +664,8 @@ public partial class KNoteAiTools
         if (!response.IsValid)
             return (null, $"Error reading the types of relation: {response.ErrorMessage}");
 
-        var types = response.Entity ?? new List<TraceNoteTypeDto>();
+        // KNote Atlas, stage 3b (B1): the types of KNote (@DerivedFrom, the suggestions) are never a relation of a person.
+        var types = (response.Entity ?? new List<TraceNoteTypeDto>()).Where(t => !KntConst.IsKNoteTraceNoteType(t.Name)).ToList();
         var wanted = GlossaryTable.Normalize(name);
         var found = types.FirstOrDefault(t => GlossaryTable.Normalize(t.Name) == wanted);
         return found != null

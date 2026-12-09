@@ -146,6 +146,9 @@ public class NotePartChangeDescriberTests
             Line(NotePartChangeDescriber.Relation(null, relation, "#12 Amstrad PCW", Names()), EnumHistoryFields.Relations));
         Assert.AreEqual("Related to #12 Amstrad PCW",
             Line(NotePartChangeDescriber.Relation(null, untyped, "#12 Amstrad PCW", Names()), EnumHistoryFields.Relations));
+        // Stage 3b (B11): a suggestion of KNote confirmed.
+        Assert.AreEqual("Related to #12 Amstrad PCW (Restoration) (suggested by KNote · Similar 0.87)",
+            Line(NotePartChangeDescriber.Relation(null, relation, "#12 Amstrad PCW", Names(), suggestedBy: "Similar 0.87"), EnumHistoryFields.Relations));
         Assert.AreEqual("Relation removed: #549 Old note (note deleted)",
             Line(NotePartChangeDescriber.Relation(relation, null, "#549 Old note", Names(), otherNoteDeleted: true), EnumHistoryFields.Relations));
     }

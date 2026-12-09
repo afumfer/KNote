@@ -38,7 +38,8 @@ public class TraceNoteTypesManageCtrl : CtrlManageListBase<IViewManageList<Trace
 
             if (response.IsValid)
             {
-                ListEntities = response.Entity;
+                // KNote Atlas, stage 3b (B1): the types of KNote are not managed by the people.
+                ListEntities = response.Entity.Where(t => !KntConst.IsKNoteTraceNoteType(t.Name)).ToList();
 
                 if (refreshView)
                     View.RefreshView();

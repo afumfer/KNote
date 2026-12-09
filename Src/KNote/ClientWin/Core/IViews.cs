@@ -162,6 +162,10 @@ public interface IViewNoteVersion : IViewBase
 {
 }
 
+public interface IViewNoteGraph : IViewBase
+{
+}
+
 public interface IViewNoteCompare : IViewBase
 {
 }

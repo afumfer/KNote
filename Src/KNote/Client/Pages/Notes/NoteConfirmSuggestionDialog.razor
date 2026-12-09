@@ -1,0 +1,70 @@
+@using KNote.Model.Core
+@inject DialogService dialogService
+
+@* «Confirm ...» of a suggestion of KNote (KNote Atlas, stage 3b, B11; NoteForm opens it framed): the relation of the person it becomes,
+   from the note that cites to the cited one (a similar one, from this note), with the type (or none), order and weight chosen, as the
+   relations added by hand (NoteTraceNoteEditor) and the desktop app. Confirm saves it at once and
+   keeps the dialog open if the server rejects it; the result is true when it is saved, null if cancelled. *@
+
+<KntDialogFrame Icon="add_link" Title="Confirm a suggestion" Subtitle="@($"KNote suggests it: {RelationSuggestionRules.KindText(Line)}.")">
+    <ChildContent>
+        <KntFormSection Icon="@KntSections.TraceNoteTypes.Icon" Title="Relation" Description="@Direction">
+            <KntField Label="Type" Help="A relation of yours: KNote no longer touches it. The types are kept in the admin panel (Trace note types).">
+                <RadzenDropDown TValue="Guid?" @bind-Value="@Request.TraceNoteTypeId" Data="@TraceNoteTypes" TextProperty="Name" ValueProperty="TraceNoteTypeId"
+                                AllowClear="true" Placeholder="No type" Style="width: 100%" />
+            </KntField>
+            <RadzenRow Gap="1rem">
+                <RadzenColumn Size="12" SizeSM="6">
+                    <KntField Label="Order" Component="Order">
+                        <RadzenNumeric Name="Order" TValue="int" @bind-Value="@Request.Order" Style="width: 100%" />
+                    </KntField>
+                </RadzenColumn>
+                <RadzenColumn Size="12" SizeSM="6">
+                    <KntField Label="Weight" Component="Weight">
+                        <RadzenNumeric Name="Weight" TValue="double" @bind-Value="@Request.Weight" Step="0.1" Style="width: 100%" />
+                    </KntField>
+                </RadzenColumn>
+            </RadzenRow>
+        </KntFormSection>
+    </ChildContent>
+    <Footer>
+        <RadzenButton Text="Cancel" Click="() => dialogService.Close(null)" ButtonStyle="ButtonStyle.Base" Variant="Variant.Text" />
+        <RadzenButton Text="Confirm" Icon="add_link" Click="OnConfirm" ButtonStyle="ButtonStyle.Primary" IsBusy="@saving" />
+    </Footer>
+</KntDialogFrame>
+
+@code {
+    [Parameter][EditorRequired] public SuggestedRelationDto Line { get; set; } = null!;
+    // The note being edited ("#123 · Topic").
+    [Parameter] public string NoteDisplay { get; set; } = "";
+    [Parameter] public List<TraceNoteTypeDto> TraceNoteTypes { get; set; } = new();
+    // The confirmation: its type, order and weight are edited here (the weight starts at 1).
+    [Parameter][EditorRequired] public RelationConfirmDto Request { get; set; } = null!;
+    // Confirms the request: false keeps the dialog open (the error has already been notified).
+    [Parameter][EditorRequired] public Func<Task<bool>> Confirm { get; set; } = null!;
+
+    private bool saving;
+
+    private string Direction
+    {
+        get
+        {
+            var other = $"#{Line.NoteNumber} · {Line.Topic}";
+            return RelationSuggestionRules.ConfirmOutgoing(Line) ? $"From this note ({NoteDisplay}) to {other}." : $"From {other} to this note ({NoteDisplay}).";
+        }
+    }
+
+    private async Task OnConfirm()
+    {
+        saving = true;
+        try
+        {
+            if (await Confirm())
+                dialogService.Close(true);
+        }
+        finally
+        {
+            saving = false;
+        }
+    }
+}

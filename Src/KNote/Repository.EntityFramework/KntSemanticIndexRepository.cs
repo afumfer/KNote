@@ -244,6 +244,28 @@ public class KntSemanticIndexRepository : KntRepositoryEFBase, IKntSemanticIndex
         }
     }
 
+    public async Task<Result<List<NoteIndexedDto>>> GetNotesIndexedSinceAsync(string model, DateTime since)
+    {
+        try
+        {
+            var ctx = GetOpenConnection();
+
+            var rows = await ctx.NoteChunks.AsNoTracking()
+                .Where(c => c.Model == model && c.IndexedDateTime >= since)
+                .GroupBy(c => c.NoteId)
+                .Select(g => new NoteIndexedDto { NoteId = g.Key, IndexedDateTime = g.Max(c => c.IndexedDateTime) })
+                .ToListAsync();
+
+            await CloseIsTempConnection(ctx);
+
+            return new Result<List<NoteIndexedDto>> { Entity = rows };
+        }
+        catch (Exception ex)
+        {
+            throw new KntRepositoryException($"KNote repository error. ({MethodBase.GetCurrentMethod().DeclaringType})", ex);
+        }
+    }
+
     public async Task<Result<SemanticIndexWatermarkDto>> GetIndexWatermarkAsync(string model)
     {
         try

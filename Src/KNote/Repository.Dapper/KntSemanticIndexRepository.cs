@@ -238,6 +238,30 @@ public class KntSemanticIndexRepository : KntRepositoryDapperBase, IKntSemanticI
         }
     }
 
+    public async Task<Result<List<NoteIndexedDto>>> GetNotesIndexedSinceAsync(string model, DateTime since)
+    {
+        try
+        {
+            var db = GetOpenConnection();
+
+            var sql = @"SELECT NoteId, MAX(IndexedDateTime) AS LastIndexed FROM NoteChunks
+                WHERE Model = @Model AND IndexedDateTime >= @Since GROUP BY NoteId";
+            var rows = await db.QueryAsync<NoteIndexedRow>(sql, new { Model = model, Since = since });
+            var result = new Result<List<NoteIndexedDto>>
+            {
+                Entity = rows.Select(r => new NoteIndexedDto { NoteId = r.NoteId, IndexedDateTime = ToDateTime(r.LastIndexed) ?? since }).ToList()
+            };
+
+            await CloseIsTempConnection(db);
+
+            return result;
+        }
+        catch (Exception ex)
+        {
+            throw new KntRepositoryException($"KNote repository error. ({MethodBase.GetCurrentMethod().DeclaringType})", ex);
+        }
+    }
+
     public async Task<Result<SemanticIndexWatermarkDto>> GetIndexWatermarkAsync(string model)
     {
         try
@@ -315,6 +339,13 @@ public class KntSemanticIndexRepository : KntRepositoryDapperBase, IKntSemanticI
         string text => DateTime.Parse(text, CultureInfo.InvariantCulture),
         _ => throw new NotSupportedException($"Unsupported DateTime value type: {value.GetType()}")
     };
+
+    // A note and its last row (the MAX of a date: text in Sqlite).
+    private class NoteIndexedRow
+    {
+        public Guid NoteId { get; set; }
+        public object LastIndexed { get; set; }
+    }
 
     // A row as it is read (the vector in bytes).
     private class NoteChunkRow

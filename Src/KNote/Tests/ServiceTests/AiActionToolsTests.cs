@@ -1024,6 +1024,28 @@ public class AiActionToolsTests
         Assert.AreEqual(type.TraceNoteTypeId, trace.TraceNoteTypeId);
     }
 
+    // KNote Atlas, stage 3b (B1): the types of KNote (@DerivedFrom, the suggestions) are never a relation the assistant proposes.
+    [TestMethod]
+    public async Task RelateNotes_NeverWithATypeOfKNote()
+    {
+        using var setup = await SetupAsync();
+        var ticket = await setup.Fixture.AddNoteAsync("Ticket", "Text");
+        var decision = await setup.Fixture.AddNoteAsync("Decision", "Text");
+        await setup.Service.TraceNoteTypes.SaveAsync(new TraceNoteTypeDto { Name = "Depende de" });
+        Assert.IsTrue((await setup.Service.Repository.TraceNoteTypes.AddAsync(new TraceNoteTypeDto
+        {
+            TraceNoteTypeId = Guid.NewGuid(), Name = KntConst.SimilarTraceNoteType
+        })).IsValid);
+
+        var answer = await setup.CallAsync(AiActionRules.RelateNotes, ("noteNumber", ticket.NoteNumber), ("relatedNoteNumber", decision.NoteNumber),
+            ("relationType", KntConst.SimilarTraceNoteType));
+
+        StringAssert.StartsWith(answer, "Error: there is no type of relation");
+        StringAssert.Contains(answer, "Depende de");
+        Assert.IsFalse(answer.Contains(KntConst.SimilarTraceNoteType + ","), answer);
+        Assert.IsEmpty(setup.Tools.TurnActions);
+    }
+
     [TestMethod]
     public async Task RelateNotes_NotWithItself_NorWithASystemNote_ButALockedOneCanBeTheDestination()
     {

@@ -1,0 +1,160 @@
+@page "/notes/graph/{NoteId:guid}"
+@layout KntWindowLayout
+@using KNote.Model.Core
+@implements IAsyncDisposable
+@inject IStore store
+@inject IJSRuntime js
+@inject KntWindows kntWindows
+@inject TooltipService tooltipService
+
+@attribute [Authorize(Roles = "Guest, Staff, ProjectManager, Admin")]
+
+@* The graph of a note (KNote Atlas, stage 3b, B15) in a window of its own (KntWindows.OpenGraphAsync), apart from the window it
+   was opened from: the note in the centre and its relations, drawn with Mermaid by lib/mermaid/kntRelationGraph.js (shared with
+   ClientWin): solid lines, the relations of the people; dashed, @DerivedFrom and the suggestions of KNote («Suggested», on when it
+   opens). «One more level» adds the relations of its neighbours. The zoom makes the drawing bigger or smaller than the window, or as
+   wide as it («Fit»); also Ctrl + mouse wheel on it. A note clicked opens in its viewer window. Opened from the Trace notes tab of
+   the editor and from the note's viewers. *@
+
+<PageTitle>@Title</PageTitle>
+
+@* The whole window and no more: the drawing takes the height left, and only it scrolls. *@
+<div class="knt-graph-window">
+    <ToolingHeader Title="@Title" Icon="@Icon">
+        <Buttons>
+            <RadzenButton Icon="close" Click="kntWindows.CloseAsync" ButtonStyle="ButtonStyle.Secondary"
+                          MouseEnter="@(args => tooltipService.Open(args, "Close", new TooltipOptions { Position = TooltipPosition.Left }))" />
+        </Buttons>
+    </ToolingHeader>
+
+    <RadzenStack Orientation="Orientation.Horizontal" AlignItems="AlignItems.Center" Gap="1rem" Wrap="FlexWrap.Wrap" class="rz-pb-2">
+        <RadzenStack Orientation="Orientation.Horizontal" AlignItems="AlignItems.Center" Gap="0.5rem">
+            <RadzenSwitch @bind-Value="suggested" Name="GraphSuggested" Change="(bool _) => LoadAsync()" />
+            <RadzenLabel Text="Suggested" Component="GraphSuggested" />
+        </RadzenStack>
+        <RadzenButton Text="@(levels == 1 ? "One more level" : "One level")" Icon="@(levels == 1 ? "add" : "remove")"
+                      Variant="Variant.Text" ButtonStyle="ButtonStyle.Base" Size="ButtonSize.Small" Click="ToggleLevelAsync" />
+        <RadzenStack Orientation="Orientation.Horizontal" AlignItems="AlignItems.Center" Gap="0">
+            <RadzenButton Icon="zoom_out" Variant="Variant.Text" ButtonStyle="ButtonStyle.Base" Size="ButtonSize.Small" Click="() => ZoomAsync(-1)"
+                          MouseEnter="@(args => tooltipService.Open(args, "Zoom out"))" />
+            <RadzenButton Icon="fit_screen" Variant="Variant.Text" ButtonStyle="ButtonStyle.Base" Size="ButtonSize.Small" Click="() => ZoomAsync(0)"
+                          MouseEnter="@(args => tooltipService.Open(args, "Fit: as wide as the window (at most twice its own size)"))" />
+            <RadzenButton Icon="zoom_in" Variant="Variant.Text" ButtonStyle="ButtonStyle.Base" Size="ButtonSize.Small" Click="() => ZoomAsync(1)"
+                          MouseEnter="@(args => tooltipService.Open(args, "Zoom in"))" />
+        </RadzenStack>
+        @if (loading)
+        {
+            <RadzenProgressBarCircular ShowValue="false" Mode="ProgressBarMode.Indeterminate" Size="ProgressBarCircularSize.ExtraSmall" />
+        }
+        <span class="knt-graph-hint">Click a note to open it. Solid: relations; dashed: Derived from and suggestions. Ctrl + wheel: zoom.</span>
+    </RadzenStack>
+    @if (error != null)
+    {
+        <RadzenAlert AlertStyle="AlertStyle.Danger" Variant="Variant.Flat" Shade="Shade.Lighter" AllowClose="false">@error</RadzenAlert>
+    }
+    @if (!string.IsNullOrEmpty(graph?.SuggestedNotice))
+    {
+        <div class="knt-graph-hint rz-pb-2">Without the suggestions: @graph.SuggestedNotice</div>
+    }
+    @* Filled by kntRelationGraph.render, never by Blazor. *@
+    <div class="knt-graph" @ref="graphElement"></div>
+</div>
+
+@code {
+    public const string Icon = "hub";
+    private const string MermaidLibraryUrl = "lib/mermaid/mermaid.min.js";
+
+    [Parameter] public Guid NoteId { get; set; }
+
+    private ElementReference graphElement;
+    private DotNetObjectReference<NoteGraph>? selfReference;
+    private readonly KntLatestRequest reading = new();
+    private RelationGraphDto? graph;
+    private string? source;
+    private bool draw;
+    private bool loading;
+    private string? error;
+    private bool suggested = true;
+    private int levels = 1;
+
+    // «Graph of #123 · Topic», from the note in the centre once read.
+    private string Title =>
+        graph?.Nodes.FirstOrDefault(n => n.NoteId == graph.NoteId) is { } centre ? $"Graph of #{centre.NoteNumber} · {centre.Topic}" : "Graph";
+
+    protected override Task OnInitializedAsync() => LoadAsync();
+
+    private Task ToggleLevelAsync()
+    {
+        levels = levels == 1 ? RelationGraphRules.MaxLevels : 1;
+        return LoadAsync();
+    }
+
+    private async Task LoadAsync()
+    {
+        loading = true;
+        error = null;
+        var request = new RelationGraphRequest { NoteId = NoteId, Levels = levels, Suggested = suggested };
+        var result = await reading.RunAsync(ct => store.Relations.GetGraphAsync(request, ct));
+        if (result.Canceled)
+            return;
+        loading = false;
+        if (!result.Value.IsValid)
+        {
+            error = result.Value.ErrorMessage;
+            return;
+        }
+        graph = result.Value.Entity;
+        source = RelationGraphRules.ToMermaid(graph);
+        draw = true;
+    }
+
+    protected override async Task OnAfterRenderAsync(bool firstRender)
+    {
+        if (!draw || source == null)
+            return;
+        draw = false;
+        selfReference ??= DotNetObjectReference.Create(this);
+        try
+        {
+            await js.InvokeAsync<bool>("kntRelationGraph.render", graphElement, source, MermaidLibraryUrl, selfReference);
+        }
+        catch (JSException)
+        {
+            // Its text is shown.
+        }
+        catch (JSDisconnectedException)
+        {
+        }
+    }
+
+    // The drawing bigger (1), smaller (-1) or as wide as the window (0).
+    private async Task ZoomAsync(int step)
+    {
+        try
+        {
+            await js.InvokeAsync<bool>("kntRelationGraph.zoom", graphElement, step);
+        }
+        catch (JSException)
+        {
+        }
+        catch (JSDisconnectedException)
+        {
+        }
+    }
+
+    // A note of the drawing clicked (its key: n0, n1...): in the same click, its viewer window (the browser only opens a window right
+    // after a click or a key).
+    [JSInvokable]
+    public Task OpenNote(string key)
+    {
+        var node = graph?.Nodes.FirstOrDefault(n => n.Key == key);
+        return node == null ? Task.CompletedTask : kntWindows.OpenViewAsync(node.NoteId);
+    }
+
+    public ValueTask DisposeAsync()
+    {
+        reading.Dispose();
+        selfReference?.Dispose();
+        return ValueTask.CompletedTask;
+    }
+}

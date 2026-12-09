@@ -32,6 +32,8 @@ public sealed class DesktopJobs
         Engine.Register(new IndexRefreshJob());
         // KNote Atlas, stage 3a (A1): the maintenance of the semantic index, off by default; with Staff in the repository (DesktopJobHost.CannotRun).
         Engine.Register(new IndexMaintenanceJob());
+        // KNote Atlas, stage 3b (B6): the suggested relations, off by default; with Staff in the repository (DesktopJobHost.CannotRun).
+        Engine.Register(new RelationsMaintenanceJob());
         // And the maintenance of the photos and the documents, off by default; with the app's chat providers (the repository's recommended LLM
         // among them) and Staff; when it did something, the index as after «Process pending resources» (on the UI thread, as a click).
         Engine.Register(new ResourcesMaintenanceJob(() => _store.Settings?.Ai?.Providers ?? [], provider => AiChatClientFactory.Create(provider),
@@ -223,13 +225,14 @@ public sealed class DesktopJobHost : IKntJobHost
     {
     }
 
-    // Stage 3a, A5: the maintenance of the index and of the photos and documents runs with the user of the app, Staff or higher in that
+    // Stage 3a, A5: the maintenance of the index and of the photos and documents runs (and the suggested relations, stage 3b) with the user of the app, Staff or higher in that
     // repository (the role of its command).
     public string CannotRun(Guid? repositoryId, IKntJob job)
     {
         var command = job switch
         {
             IndexMaintenanceJob => typeof(KntSemanticSearchMaintainIndexAsyncCommand),
+            RelationsMaintenanceJob => typeof(KntRelationsMaintainAsyncCommand),
             ResourcesMaintenanceJob => typeof(KntResourceContentPrepareMaintenanceAsyncCommand),
             _ => null
         };
@@ -262,11 +265,16 @@ public sealed class DesktopIndexRefresher : IKntIndexRefresher
         return true;
     }
 
-    // Stage 3a, A3: a note changed; the maintenance of the index runs 5 minutes after the last change (if this app keeps it).
+    // Stage 3a, A3: a note changed; the maintenance of the index runs 5 minutes after the last change, and the suggested relations 6
+    // (stage 3b, B24), if this app keeps them.
     public void Nudge(IKntService service)
     {
         var repositoryId = service?.RepositoryRef?.RepositoryId ?? Guid.Empty;
         if (repositoryId != Guid.Empty && _store.Jobs?.Engine != null)
+        {
             _store.Jobs.Engine.Nudge(repositoryId, JobKinds.IndexMaintenance, IndexMaintenanceJob.NudgeDelay);
+            // Stage 3b, B24: the suggested relations, after the index.
+            _store.Jobs.Engine.Nudge(repositoryId, JobKinds.RelationsMaintenance, RelationsMaintenanceJob.NudgeDelay);
+        }
     }
 }

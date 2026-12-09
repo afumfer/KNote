@@ -19,6 +19,8 @@ public static class JobKinds
     public const string IndexMaintenance = "IndexMaintenance";
     // The photos and the documents of the repository processed by themselves (KNote Atlas, stage 3a, A1): periodic, at night, with a lease.
     public const string ResourcesMaintenance = "ResourcesMaintenance";
+    // The suggested relations of the notes (KNote Atlas, stage 3b, B6): @Mentions and @Similar, periodic, nudged when a note changes, with a lease.
+    public const string RelationsMaintenance = "RelationsMaintenance";
     public const string Resources = "Resources";
     public const string DocumentProcess = "DocumentProcess";
     // Not a job of the engine: the Application info notices a user received (T51). Its runs go to the history as the jobs' do.

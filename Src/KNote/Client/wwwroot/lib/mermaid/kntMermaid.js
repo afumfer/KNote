@@ -42,6 +42,17 @@
         return (0.2126 * values[0] + 0.7152 * values[1] + 0.0722 * values[2]) * scale > 128;
     }
 
+    // Mermaid adds to the body, once, an invisible tooltip (div.mermaidTooltip: absolute, with padding and border, but without top and
+    // left, so it goes where the page ends): below a page as high as the window (the web app's graph window, KntWindowLayout), the
+    // window scrolled a few pixels. In a corner it takes no room (KNote doesn't use Mermaid's tooltips: securityLevel "strict").
+    function pinTooltip() {
+        var tooltip = document.querySelector("body > .mermaidTooltip");
+        if (tooltip) {
+            tooltip.style.top = "0";
+            tooltip.style.left = "0";
+        }
+    }
+
     // Draws nodes, all with the same theme (the one of the first). A diagram with errors keeps its text.
     function draw(nodes, libraryUrl) {
         var drawing = queue.then(function () { return drawNow(nodes, libraryUrl); });
@@ -72,6 +83,7 @@
                 else
                     node.textContent = node.getAttribute("data-knt-source");
             });
+            pinTooltip();
             return nodes.length;
         });
     }
