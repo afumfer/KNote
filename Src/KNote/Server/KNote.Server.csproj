@@ -3,8 +3,8 @@
     <TargetFramework>net10.0</TargetFramework>
     <UserSecretsId>3f799299-7107-44d7-bfd6-4a9a2e6bfd1e</UserSecretsId>
     <Version>0.0.10</Version>
-    <AssemblyVersion>0.0.10.55</AssemblyVersion>
-    <FileVersion>0.0.10.55</FileVersion>
+    <AssemblyVersion>0.0.10.56</AssemblyVersion>
+    <FileVersion>0.0.10.56</FileVersion>
     <!-- Like Client: no compressed copies on build. Otherwise the Server compresses Client's assets itself and, with the
          SDK 11.0.100, publishing fails in ApplyCompressionNegotiation ("Endpoints not found for compressed asset").
          Compressed only when publishing. -->
