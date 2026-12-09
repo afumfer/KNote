@@ -18,6 +18,8 @@ public class RelationsStateDto
     public DateTime? FirstPassStarted { get; set; }
     // The index (RepositoryAiModelsDto.GetIndexKey) of the @Similar kept; null: none kept.
     public string IndexKey { get; set; }
+    // The mark of the citations (NOTE_CITATION_MARK) of the @Mentions kept: when it changes, they are all done again (a first pass).
+    public string CitationMark { get; set; }
 }
 
 /// <summary>What a run of the suggested relations did (KNote Atlas, stage 3b): how many notes and what changed in their suggestions.</summary>

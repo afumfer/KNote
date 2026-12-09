@@ -179,6 +179,71 @@ public class RepositoryEditorCtrlTests
         Assert.AreEqual("Home", serviceRef.Name);
     }
 
+    [TestMethod]
+    public async Task Edit_NewCitationMark_IsSavedInTheRepository_AndTheViewersTakeIt()
+    {
+        var (ctrl, _, store) = CreateCtrl(EnumRepositoryEditorMode.Management);
+        var (service, serviceRef) = LinkFake(store, "Home");
+        service.SystemValuesFake.GetRepositoryInfoAsyncImpl = () => Task.FromResult(new Result<RepositoryInfoDto>(new RepositoryInfoDto { CitationMark = "#" }));
+        string? savedMark = null;
+        service.SystemValuesFake.SaveCitationMarkAsyncImpl = mark =>
+        {
+            savedMark = mark;
+            return Task.FromResult(new Result<RepositoryInfoDto>(new RepositoryInfoDto { CitationMark = mark.Trim().ToUpperInvariant() }));
+        };
+        await ctrl.LoadModelById(service, service.IdServiceRef, refreshView: false);
+        await ctrl.LoadCitationMarkAsync(service);
+        Assert.AreEqual("#", ctrl.CitationMark);
+        Assert.IsFalse(ctrl.CitationMarkChanged);
+
+        ctrl.CitationMark = "kn#";
+        var saved = await ctrl.SaveModel();
+
+        Assert.IsTrue(saved);
+        Assert.AreEqual("kn#", savedMark);
+        Assert.AreEqual("KN#", ctrl.CitationMark);
+        Assert.AreEqual("KN#", serviceRef.RepositoryRef.CitationMark);
+        Assert.IsFalse(ctrl.CitationMarkChanged);
+    }
+
+    [TestMethod]
+    public async Task Edit_CitationMarkRefused_IsNotApplied()
+    {
+        var (ctrl, view, store) = CreateCtrl(EnumRepositoryEditorMode.Management);
+        var (service, serviceRef) = LinkFake(store, "Home");
+        service.SystemValuesFake.GetRepositoryInfoAsyncImpl = () => Task.FromResult(new Result<RepositoryInfoDto>(new RepositoryInfoDto { CitationMark = "#" }));
+        service.SystemValuesFake.SaveCitationMarkAsyncImpl = mark =>
+        {
+            var refused = new Result<RepositoryInfoDto>();
+            refused.AddErrorMessage("The mark of the citations is \"#\" or 1 to 4 letters followed by \"#\", e.g. KN#.");
+            return Task.FromResult(refused);
+        };
+        await ctrl.LoadModelById(service, service.IdServiceRef, refreshView: false);
+        await ctrl.LoadCitationMarkAsync(service);
+
+        ctrl.CitationMark = "KNOTE#";
+        var saved = await ctrl.SaveModel();
+
+        Assert.IsFalse(saved);
+        StringAssert.Contains(view.LastShownInfo, "e.g. KN#");
+        Assert.AreEqual("#", serviceRef.RepositoryRef.CitationMark);
+    }
+
+    [TestMethod]
+    public async Task Edit_TheSameCitationMark_IsNotSavedAgain()
+    {
+        var (ctrl, _, store) = CreateCtrl(EnumRepositoryEditorMode.Management);
+        var (service, _) = LinkFake(store, "Home");
+        service.SystemValuesFake.GetRepositoryInfoAsyncImpl = () => Task.FromResult(new Result<RepositoryInfoDto>(new RepositoryInfoDto { CitationMark = "KN#" }));
+        await ctrl.LoadModelById(service, service.IdServiceRef, refreshView: false);
+        await ctrl.LoadCitationMarkAsync(service);
+
+        ctrl.CitationMark = " kn# ";
+
+        Assert.IsFalse(ctrl.CitationMarkChanged);
+        Assert.IsTrue(await ctrl.SaveModel(), "SaveCitationMarkAsync is not configured: it is not called");
+    }
+
     private (RepositoryEditorCtrl ctrl, FakeRepositoryEditorView view, Store store) CreateCtrl(EnumRepositoryEditorMode mode)
     {
         var factoryViews = new TestFactoryViews();

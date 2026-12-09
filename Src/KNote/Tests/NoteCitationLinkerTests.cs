@@ -62,4 +62,72 @@ public class NoteCitationLinkerTests
         Assert.IsFalse(NoteCitationLinker.TryGetDesktopNumber(null!, out _));
         StringAssert.Contains(NoteCitationLinker.LinkForDesktop("#7"), "href=\"knt-note:7\"");
     }
+
+    // The mark of the citations of a repository (NOTE_CITATION_MARK): "#" or a few letters and "#".
+
+    [TestMethod]
+    [DataRow("#", true)]
+    [DataRow("KN#", true)]
+    [DataRow("kn#", true)]
+    [DataRow(" KNOT# ", true)]
+    [DataRow("KNOTE#", false)]
+    [DataRow("KN", false)]
+    [DataRow("K1#", false)]
+    [DataRow("K N#", false)]
+    [DataRow("##", false)]
+    [DataRow("", false)]
+    [DataRow(null, false)]
+    public void IsValidMark_IsTheMarkOrLettersAndTheMark(string? mark, bool valid) =>
+        Assert.AreEqual(valid, NoteCitationLinker.IsValidMark(mark!));
+
+    [TestMethod]
+    [DataRow(" kn# ", "KN#")]
+    [DataRow("#", "#")]
+    [DataRow("KNOTE#", "#")]
+    [DataRow(null, "#")]
+    public void NormalizeMark_IsInCapitals_OrTheDefault(string? mark, string expected)
+    {
+        Assert.AreEqual(expected, NoteCitationLinker.NormalizeMark(mark!));
+        Assert.AreEqual(expected + "123", NoteCitationLinker.Example(mark!));
+    }
+
+    [TestMethod]
+    public void Link_WithAnotherMark_LinksOnlyItsCitations()
+    {
+        var html = NoteCitationLinker.Link("<p>KN#12, kn#13, #14, HU#15, AKN#16</p>", Url, "KN#");
+
+        Assert.AreEqual("<p><a class=\"knt-note-link\" href=\"notes/view/12\" data-note-number=\"12\">KN#12</a>, " +
+            "<a class=\"knt-note-link\" href=\"notes/view/13\" data-note-number=\"13\">kn#13</a>, #14, HU#15, AKN#16</p>", html);
+    }
+
+    [TestMethod]
+    public void Link_WithTheDefaultMark_LeavesTheCitationsWithLetters() =>
+        Assert.AreEqual($"<p>KN#12 {Linked(13)}</p>", Link("<p>KN#12 #13</p>"));
+
+    [TestMethod]
+    public void CitedNumbers_FollowTheMark()
+    {
+        const string text = "Redmine #4567 and KN#8, also kn#9 and KN#8 again.";
+
+        CollectionAssert.AreEquivalent(new[] { 4567 }, NoteCitationLinker.CitedNumbers(text).ToArray());
+        CollectionAssert.AreEquivalent(new[] { 8, 9 }, NoteCitationLinker.CitedNumbers(text, "KN#").ToArray());
+        CollectionAssert.AreEqual(new[] { 8, 9, 8 }, NoteCitationLinker.Citations(text, "kn#"));
+        CollectionAssert.AreEqual(new[] { 8 }, NoteCitationLinker.CitationsInHtml("<p>KN#8 #9 <code>KN#10</code></p>", "KN#"));
+    }
+
+    [TestMethod]
+    [DataRow("[Redmine issue: #4567](https://redmine.example.com/issues/4567)")]
+    [DataRow("![#12](https://example.com/a.png)")]
+    [DataRow("See <https://example.com/#12>.")]
+    [DataRow("[the plan (#12)](https://example.com/a_(b))")]
+    public void Citations_InsideMarkdownLinks_AreNotCitations(string text) =>
+        Assert.AreEqual(0, NoteCitationLinker.Citations(text).Count);
+
+    [TestMethod]
+    public void Citations_AroundAMarkdownLink_AreCitations() =>
+        CollectionAssert.AreEqual(new[] { 1, 2 }, NoteCitationLinker.Citations("#1 [ticket #3](https://x.org/3) #2"));
+
+    [TestMethod]
+    public void ReplaceCitations_FollowsTheMark() =>
+        Assert.AreEqual("#1 [5] KN#", NoteCitationLinker.ReplaceCitations("#1 KN#5 KN#", (n, _) => $"[{n}]", "KN#"));
 }

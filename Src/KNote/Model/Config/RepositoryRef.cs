@@ -44,6 +44,16 @@ public class RepositoryRef : SmartModelDtoBase
         }
     }
 
+    // The mark of the citations of its notes (NOTE_CITATION_MARK, in its database as the name): filled in when it is opened (ServiceRef)
+    // and when an Admin changes it in this app; the viewers of ClientWin link the citations with it.
+    private string _citationMark = NoteCitationLinker.DefaultMark;
+    [XmlIgnore]
+    public string CitationMark
+    {
+        get { return _citationMark; }
+        set { _citationMark = NoteCitationLinker.NormalizeMark(value); }
+    }
+
     // LEGACY(repository-alias): remove, with ShouldSerializeLegacyAlias, once every installation has opened
     // its repositories with a version that keeps the name in the database (KntSchemaUpdater revision 5).
     // The <Alias> of configuration files written before the name moved to the database. It is the name

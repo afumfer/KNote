@@ -234,6 +234,7 @@ public static class KntHistory
 
     /// <summary>The titles of the settings of the history (EntityTitle of their SystemValue rows).</summary>
     public const string RepositoryNameTitle = "Repository name";
+    public const string CitationMarkTitle = "Mark of note citations";
     public const string AiModelsTitle = "AI models";
     public const string NoisePolicyTitle = "Noise policy";
     public const string HistoryRetentionTitle = "History retention";

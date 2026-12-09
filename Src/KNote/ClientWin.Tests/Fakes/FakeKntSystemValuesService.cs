@@ -13,6 +13,7 @@ internal class FakeKntSystemValuesService : IKntSystemValuesService
 {
     public Func<Task<Result<RepositoryInfoDto>>>? GetRepositoryInfoAsyncImpl { get; set; }
     public Func<string, Task<Result<RepositoryInfoDto>>>? SaveRepositoryNameAsyncImpl { get; set; }
+    public Func<string, Task<Result<RepositoryInfoDto>>>? SaveCitationMarkAsyncImpl { get; set; }
     public Func<Task<Result<RepositoryAiModelsDto>>>? GetRepositoryAiModelsAsyncImpl { get; set; }
     public Func<RepositoryAiModelsDto, Task<Result<RepositoryAiModelsDto>>>? SaveRepositoryAiModelsAsyncImpl { get; set; }
 
@@ -27,6 +28,9 @@ internal class FakeKntSystemValuesService : IKntSystemValuesService
 
     public Task<Result<RepositoryInfoDto>> SaveRepositoryNameAsync(string name) =>
         (SaveRepositoryNameAsyncImpl ?? throw new NotSupportedException($"{nameof(SaveRepositoryNameAsync)} not configured for this test"))(name);
+
+    public Task<Result<RepositoryInfoDto>> SaveCitationMarkAsync(string mark) =>
+        (SaveCitationMarkAsyncImpl ?? throw new NotSupportedException($"{nameof(SaveCitationMarkAsync)} not configured for this test"))(mark);
 
     public Task<Result<RepositoryAiModelsDto>> GetRepositoryAiModelsAsync() =>
         (GetRepositoryAiModelsAsyncImpl ?? throw new NotSupportedException($"{nameof(GetRepositoryAiModelsAsync)} not configured for this test"))();

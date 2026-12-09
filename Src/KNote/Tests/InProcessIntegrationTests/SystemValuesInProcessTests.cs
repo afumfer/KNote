@@ -1,6 +1,7 @@
 using System.Net.Http;
 using System.Net.Http.Json;
 using KNote.Model;
+using KNote.Model.Dto;
 using KNote.Tests.Helpers;
 
 namespace KNote.Tests.InProcessIntegrationTests;
@@ -39,6 +40,36 @@ public class SystemValuesInProcessTests
         Assert.IsTrue(httpRes.IsSuccessStatusCode);
         // The RepositoryRef:Name KNoteWebApplicationFactory configures, given to its new database.
         Assert.AreEqual("KNoteInProcessTests", res?.Entity);
+    }
+
+    // The mark of the note citations (api/systemvalues/citationmark): read without signing in, as the name (Home shows notes);
+    // changed only by an Admin.
+    [TestMethod]
+    public async Task CitationMark_IsReadWithoutSigningIn_AndChangedByAnAdmin()
+    {
+        using var anonymous = _factory.CreateClient();
+
+        async Task<string?> ReadAsync() =>
+            (await (await anonymous.GetAsync("api/systemvalues/citationmark")).Content.ReadFromJsonAsync<Result<string>>())?.Entity;
+
+        Assert.AreEqual("#", await ReadAsync());
+        Assert.AreEqual(System.Net.HttpStatusCode.Unauthorized, (await anonymous.PutAsJsonAsync("api/systemvalues/citationmark", "KN#")).StatusCode);
+
+        var invalid = await _httpClient.PutAsJsonAsync("api/systemvalues/citationmark", "KNOTE#");
+        Assert.AreEqual(System.Net.HttpStatusCode.BadRequest, invalid.StatusCode);
+        StringAssert.Contains((await invalid.Content.ReadFromJsonAsync<Result<RepositoryInfoDto>>())?.ErrorMessage, "e.g. KN#");
+
+        try
+        {
+            var saved = await _httpClient.PutAsJsonAsync("api/systemvalues/citationmark", "kn#");
+            Assert.IsTrue(saved.IsSuccessStatusCode);
+            Assert.AreEqual("KN#", (await saved.Content.ReadFromJsonAsync<Result<RepositoryInfoDto>>())?.Entity?.CitationMark);
+            Assert.AreEqual("KN#", await ReadAsync());
+        }
+        finally
+        {
+            (await _httpClient.PutAsJsonAsync("api/systemvalues/citationmark", "#")).EnsureSuccessStatusCode();
+        }
     }
 
     [TestMethod]

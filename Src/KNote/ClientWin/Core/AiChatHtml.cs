@@ -111,7 +111,7 @@ public static class AiChatHtml
     // hostShortcuts: the keys the page passes on to the host (see ShortcutText).
     // previewOf: an image of a message as a data: url, or null (see UserMessage).
     public static string Page(IEnumerable<AiChatTurnDto> turns, string providerAlias, string markdownStyle, bool showModelInfo = true,
-        IEnumerable<string> hostShortcuts = null, Func<Guid, string> previewOf = null)
+        IEnumerable<string> hostShortcuts = null, Func<Guid, string> previewOf = null, string citationMark = NoteCitationLinker.DefaultMark)
     {
         var html = new StringBuilder();
         html.Append("<!DOCTYPE html><html><head><meta charset=\"utf-8\">");
@@ -120,7 +120,7 @@ public static class AiChatHtml
         html.Append(showModelInfo ? "<body>" : "<body class=\"hide-model-info\">");
         html.Append("<main id=\"chat\">");
         foreach (var turn in turns)
-            html.Append(turn.Automatic ? "" : UserMessage(turn.Prompt, turn.Attachments, previewOf)).Append(AssistantMessage(turn, providerAlias));
+            html.Append(turn.Automatic ? "" : UserMessage(turn.Prompt, turn.Attachments, previewOf)).Append(AssistantMessage(turn, providerAlias, citationMark));
         html.Append("</main><script>");
         html.Append("window.kntChatShortcuts = ").Append(JsonSerializer.Serialize(hostShortcuts ?? Array.Empty<string>())).Append(';');
         html.Append(Script).Append("</script></body></html>");
@@ -162,27 +162,28 @@ public static class AiChatHtml
 
     // The usage line is model info (hidden by the page's hide-model-info class); the notice of a cut answer
     // is shown always.
-    public static string AssistantMessage(AiChatTurnDto turn, string providerAlias)
-        => Assistant("", providerAlias, Reasoning(turn.ReasoningTitle(), turn.Reasoning) + MarkdownToHtml(turn.Answer) + Actions(turn), turn.UsageSummary(),
+    public static string AssistantMessage(AiChatTurnDto turn, string providerAlias, string citationMark = NoteCitationLinker.DefaultMark)
+        => Assistant("", providerAlias, Reasoning(turn.ReasoningTitle(), turn.Reasoning) + MarkdownToHtml(turn.Answer, citationMark) + Actions(turn, citationMark), turn.UsageSummary(),
             turn.Truncated ? AiChatTurnDto.TruncatedNotice : null);
 
     // An answer still arriving: what has arrived of its reasoning, the text received so far (or the typing indicator until
     // the first of it) and what the model is doing, if anything to say.
-    public static string PendingAnswer(string providerAlias, string answerSoFar, string activity = null, string reasoningSoFar = null)
+    public static string PendingAnswer(string providerAlias, string answerSoFar, string activity = null, string reasoningSoFar = null,
+        string citationMark = NoteCitationLinker.DefaultMark)
     {
         var content = Reasoning(AiChatTurnDto.ReasoningText, reasoningSoFar)
-            + (string.IsNullOrWhiteSpace(answerSoFar) ? TypingIndicator : MarkdownToHtml(answerSoFar));
+            + (string.IsNullOrWhiteSpace(answerSoFar) ? TypingIndicator : MarkdownToHtml(answerSoFar, citationMark));
         if (!string.IsNullOrEmpty(activity))
             content += $"<div class=\"activity\">{WebUtility.HtmlEncode(activity)}</div>";
         return Assistant("pending", providerAlias, content, "");
     }
 
     // What the assistant did, and the card of what it proposes. Its text comes from the model: Markdown without HTML.
-    private static string Actions(AiChatTurnDto turn)
+    private static string Actions(AiChatTurnDto turn, string citationMark)
     {
         var html = new StringBuilder();
         foreach (var action in turn.Actions.Where(a => a.Status != EnumAiActionStatus.Proposed))
-            html.Append($"<div class=\"action-line\">{MarkdownToHtml(AiActionRules.Line(action))}</div>");
+            html.Append($"<div class=\"action-line\">{MarkdownToHtml(AiActionRules.Line(action), citationMark)}</div>");
 
         var proposed = turn.Actions.Where(a => a.Status == EnumAiActionStatus.Proposed).ToList();
         if (proposed.Count == 0)
@@ -190,7 +191,7 @@ public static class AiChatHtml
 
         html.Append("<div class=\"actions-card\"><div class=\"card-title\">The assistant wants to do this:</div>");
         foreach (var action in proposed)
-            html.Append($"<div class=\"action\"><input type=\"checkbox\" checked data-action=\"{action.ActionId}\"><div>{MarkdownToHtml(AiActionRules.CardText(action))}</div></div>");
+            html.Append($"<div class=\"action\"><input type=\"checkbox\" checked data-action=\"{action.ActionId}\"><div>{MarkdownToHtml(AiActionRules.CardText(action), citationMark)}</div></div>");
         if (AiActionRules.CanDontAskAgain(proposed))
             html.Append($"<label class=\"action\"><input type=\"checkbox\" class=\"dont-ask\"><span>{AiActionRules.DontAskAgainText(proposed)}</span></label>");
         html.Append("<div class=\"card-buttons\"><button data-answer=\"reject\">Reject</button><button data-answer=\"accept\" class=\"primary\">Accept</button></div></div>");
@@ -227,17 +228,17 @@ public static class AiChatHtml
         $"<details class=\"reasoning\"><summary>{WebUtility.HtmlEncode(title)}</summary><div class=\"reasoning-text\">{WebUtility.HtmlEncode(reasoning)}</div></details>";
 
     // An answer cut by an error: whatever arrived of it, marked as not part of the conversation.
-    public static string FailedAnswer(string providerAlias, string answerSoFar)
-        => Assistant("failed", providerAlias, MarkdownToHtml(answerSoFar), "The request failed: this answer is not part of the conversation.");
+    public static string FailedAnswer(string providerAlias, string answerSoFar, string citationMark = NoteCitationLinker.DefaultMark)
+        => Assistant("failed", providerAlias, MarkdownToHtml(answerSoFar, citationMark), "The request failed: this answer is not part of the conversation.");
 
     // An answer stopped by the user (Stop): the same, with its reason.
-    public static string StoppedAnswer(string providerAlias, string answerSoFar)
-        => Assistant("failed", providerAlias, MarkdownToHtml(answerSoFar), StoppedText);
+    public static string StoppedAnswer(string providerAlias, string answerSoFar, string citationMark = NoteCitationLinker.DefaultMark)
+        => Assistant("failed", providerAlias, MarkdownToHtml(answerSoFar, citationMark), StoppedText);
 
     public const string StoppedText = "Stopped: this answer is not part of the conversation.";
 
-    public static string MarkdownToHtml(string markdown)
-        => string.IsNullOrEmpty(markdown) ? "" : NoteCitationLinker.LinkForDesktop(Markdown.ToHtml(markdown, Pipeline));
+    public static string MarkdownToHtml(string markdown, string citationMark = NoteCitationLinker.DefaultMark)
+        => string.IsNullOrEmpty(markdown) ? "" : NoteCitationLinker.LinkForDesktop(Markdown.ToHtml(markdown, Pipeline), citationMark);
 
     // A call to one of window.kntChat's functions with a text argument: serialized as JSON, which is a
     // JavaScript string literal with everything that could break out of it escaped.

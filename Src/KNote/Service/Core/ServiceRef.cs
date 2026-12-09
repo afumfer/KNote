@@ -110,6 +110,7 @@ public class ServiceRef
 
         RepositoryRef.RepositoryId = result.Entity.RepositoryId;
         RepositoryRef.Name = result.Entity.Name;
+        RepositoryRef.CitationMark = result.Entity.CitationMark;
     }
 
     #endregion 

@@ -77,6 +77,23 @@ public class NoteSelectionServiceTests
     }
 
     [TestMethod]
+    public async Task TheCitations_FollowTheMarkOfTheRepository()
+    {
+        using var fixture = await SemanticIndexFixture.CreateAsync("Dapper");
+        var ticket = await AddNoteAsync(fixture, "Ticket", "short text", fixture.HomeId, InPeriod, InPeriod);
+        var cited = await AddNoteAsync(fixture, "Decision", "short text", fixture.HomeId, InPeriod, InPeriod);
+        var (ticketNumber, citedNumber) = ((await fixture.Service.Notes.GetAsync(ticket)).Entity.NoteNumber,
+            (await fixture.Service.Notes.GetAsync(cited)).Entity.NoteNumber);
+        await AddNoteAsync(fixture, "Minutes", $"{Words(50)} Redmine #{ticketNumber}, as decided in KN#{citedNumber}.", fixture.HomeId, InPeriod);
+        Assert.IsTrue((await fixture.Service.SystemValues.SaveCitationMarkAsync("KN#")).IsValid);
+
+        var selection = await SelectAsync(fixture, new NoteSelectionRequestDto { From = From, To = To });
+
+        StringAssert.Contains(Note(selection, cited).Reason, "cited by 1 note of the selection");
+        Assert.IsFalse(Note(selection, ticket).Reason.Contains("cited by"), "#123 is of another program");
+    }
+
+    [TestMethod]
     [DataRow("Dapper")]
     [DataRow("EntityFramework")]
     public async Task ACorrection_IsKeptInNoteRelevance_AboveThePolicy_AndTakenAwayWhenItIsKNotesAgain(string orm)

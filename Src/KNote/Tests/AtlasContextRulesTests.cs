@@ -157,6 +157,25 @@ public class AtlasContextRulesTests
         });
 
     [TestMethod]
+    public void Rules_CiteTheNotesWithTheMarkOfTheRepository()
+    {
+        var parts = new AiPromptComposer.Parts { RepositoryName = "R", CitationMark = "kn#" };
+
+        foreach (var task in new[] { AiTaskCatalog.Assistant, AiTaskCatalog.SummarizePeriod })
+        {
+            StringAssert.Contains(task.FixedRules, "{cite}");
+            var withMark = AiPromptComposer.Rules(task, parts);
+            var byDefault = AiPromptComposer.Rules(task, new AiPromptComposer.Parts { RepositoryName = "R" });
+
+            Assert.IsFalse(withMark.Contains("{cite}") || byDefault.Contains("{cite}"));
+            StringAssert.Contains(withMark, "as KN#123");
+            StringAssert.Contains(withMark, "A #123 written in the notes is a reference to something of another program");
+            StringAssert.Contains(byDefault, "as #123");
+            Assert.IsFalse(byDefault.Contains("another program"), "with # there is nothing else to say");
+        }
+    }
+
+    [TestMethod]
     public void Compose_WithoutTheNotes_HasTheRulesAndKNotesInstructions()
     {
         var composed = Compose();

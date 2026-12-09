@@ -122,10 +122,11 @@ internal static class KntNoteSelection
             notes.Add((source, noise, ReadingText(service, source.ContentType, source.Description)));
         }
 
-        // The citations #n between the notes of the selection (one per citing note, not itself).
+        // The citations #n between the notes of the selection (one per citing note, not itself), with the repository's mark (KN#n).
+        var citationMark = await KntCitationMark.ReadAsync(service);
         var citedBy = new Dictionary<int, int>();
         foreach (var (source, _, text) in notes)
-            foreach (var number in NoteCitationLinker.CitedNumbers(text).Where(n => n != source.NoteNumber))
+            foreach (var number in NoteCitationLinker.CitedNumbers(text, citationMark).Where(n => n != source.NoteNumber))
                 citedBy[number] = citedBy.GetValueOrDefault(number) + 1;
 
         var folderNames = folders.ToDictionary(f => f.FolderId, f => f.Name);
@@ -215,7 +216,7 @@ internal static class KntNoteSelection
         var from = request.Selection.From.Date;
         var to = request.Selection.To.Date.AddDays(1);
         var paths = new Dictionary<Guid, string>();
-        var prepared = new PeriodSummaryPreparedDto { Selection = selection };
+        var prepared = new PeriodSummaryPreparedDto { Selection = selection, CitationMark = await KntCitationMark.ReadAsync(service) };
 
         // The attributes of «By concept» (the ones asked for that still exist and group) and their values, read at once.
         var attributeValues = new Dictionary<Guid, Dictionary<string, string>>();

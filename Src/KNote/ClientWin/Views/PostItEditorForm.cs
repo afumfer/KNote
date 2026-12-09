@@ -384,7 +384,7 @@ public partial class PostItEditorForm : KntForm, IViewPostItEditor<NoteDto>
                     kntEditView.TextUrl = "";
                     var htmlContent = _ctrl.Service.Notes.UtilMarkdownToHtml(kntEditView.MarkdownText.Replace(_ctrl.Service.RepositoryRef.ResourcesContainerRootUrl, KntConst.VirtualHostNameToFolderMapping));
                     await kntEditView.SetVirtualHostNameToFolderMapping(_ctrl.Service.RepositoryRef.ResourcesContainerRootPath);
-                    await kntEditView.ShowNavigationContent(NoteCitationLinker.LinkForDesktop(htmlContent) + _ctrl.Store.KNoteWebViewStyle);
+                    await kntEditView.ShowNavigationContent(NoteCitationLinker.LinkForDesktop(htmlContent, _ctrl.Service.RepositoryRef?.CitationMark) + _ctrl.Store.KNoteWebViewStyle);
                 }
             }
             kntEditView.BorderStyle = BorderStyle.None;

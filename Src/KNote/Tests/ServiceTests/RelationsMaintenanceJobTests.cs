@@ -318,6 +318,36 @@ public class RelationsMaintenanceJobTests
     }
 
     [TestMethod]
+    public async Task AnotherMarkOfCitations_MakesTheMentionsAgain_WithIt_AndNotTheLinksOfMarkdown()
+    {
+        var fixture = await NewFixtureAsync();
+        var ticket = await fixture.AddNoteAsync("First", "A note.");
+        var cited = await fixture.AddNoteAsync("Second", "A note.");
+        var (n1, n2) = (await NumberAsync(fixture, ticket.NoteId), await NumberAsync(fixture, cited.NoteId));
+        var source = await fixture.AddNoteAsync("Source",
+            $"Ticket #{n1} of Redmine, [Redmine issue: #{n2}](https://redmine.example.com/issues/{n2}) and the note KN#{n2}.");
+        await TurnOnAsync(fixture.Service);
+        var (engine, repositoryId) = Installation(fixture.Service);
+
+        var outcome = await RunAsync(engine, repositoryId);
+
+        StringAssert.Contains(outcome.Message, "Mentions +1 −0");
+        CollectionAssert.AreEqual(new[] { ticket.NoteId },
+            (await OutgoingAsync(fixture.Service, source.NoteId, KntConst.MentionsTraceNoteType)).Select(m => m.ToId).ToArray(),
+            "with #, the #123 of the text; not the one of the link nor KN#");
+        Assert.AreEqual(EnumJobRunResult.NothingToDo, (await RunAsync(engine, repositoryId)).Result);
+
+        Assert.IsTrue((await fixture.Service.SystemValues.SaveCitationMarkAsync("KN#")).IsValid);
+        var again = await RunAsync(engine, repositoryId);
+
+        Assert.AreEqual(EnumJobRunResult.Done, again.Result, again.Message);
+        StringAssert.Contains(again.Message, "Mentions +1 −1");
+        CollectionAssert.AreEqual(new[] { cited.NoteId },
+            (await OutgoingAsync(fixture.Service, source.NoteId, KntConst.MentionsTraceNoteType)).Select(m => m.ToId).ToArray());
+        Assert.AreEqual(EnumJobRunResult.NothingToDo, (await RunAsync(engine, repositoryId)).Result);
+    }
+
+    [TestMethod]
     public async Task InRunsOfItsLimit_TheFirstPassGoesOn_UntilEveryNoteIsDone()
     {
         var fixture = await NewFixtureAsync();

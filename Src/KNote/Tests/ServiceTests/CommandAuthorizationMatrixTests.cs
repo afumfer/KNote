@@ -162,7 +162,7 @@ public class CommandAuthorizationMatrixTests
             "KntKAttributesSaveAsyncCommand", "KntKAttributesDeleteAsyncCommand",
             "KntNoteTypeSaveAsyncCommand", "KntNoteTypeDeleteAsyncCommand",
             "KntSystemValueSaveAsyncCommand", "KntSystemValueDeleteAsyncCommand", "KntSystemValueSaveRepositoryNameAsyncCommand",
-            "KntSystemValueSaveRepositoryAiModelsAsyncCommand",
+            "KntSystemValueSaveRepositoryAiModelsAsyncCommand", "KntSystemValueSaveCitationMarkAsyncCommand",
             "KntSemanticSearchRunIndexAsyncCommand", "KntSemanticSearchDeleteModelIndexAsyncCommand",
             // KNote Atlas, stage 4: «Process pending resources» (as the semantic index).
             "KntResourceContentPrepareProcessingAsyncCommand", "KntResourceContentSaveProcessingRunAsyncCommand",

@@ -1,4 +1,5 @@
 using System;
+using System.Collections.Concurrent;
 using System.Collections.Generic;
 using System.Text;
 using System.Text.RegularExpressions;
@@ -10,14 +11,35 @@ namespace KNote.Model;
 /// whether the note exists: it runs each time an answer of the AI is drawn, and in the browser in the web. Only in text: not
 /// inside a tag, a link or code; not in #urgent, C#123, #0 or the numeric entities (&amp;#123;). What a click does is the
 /// app's: the web opens the note's viewer (url), ClientWin stops the navigation to DesktopUrl.
+/// <para>
+/// The mark of the citations is the repository's (NOTE_CITATION_MARK, RepositoryInfoDto.CitationMark): "#" by default, or a few letters
+/// and "#" (KN#123) where #123 already means something else in the notes, such as the tickets of another program. A citation with
+/// another mark is just text. Every method takes it; without one, "#".
+/// </para>
 /// </summary>
 public static class NoteCitationLinker
 {
     public const string LinkClass = "knt-note-link";
 
+    /// <summary>The mark of the citations of a repository that doesn't say another one.</summary>
+    public const string DefaultMark = "#";
+
+    /// <summary>At most this many letters before the "#" of a mark.</summary>
+    public const int MaxMarkLetters = 4;
+
     private const string DesktopScheme = "knt-note:";
 
-    private static readonly Regex Citation = new(@"(?<![\w&#/])#([1-9][0-9]{0,8})(?![\w-])", RegexOptions.Compiled);
+    private static readonly Regex ValidMark = new(@"^[A-Za-z]{0,4}#$", RegexOptions.Compiled);
+
+    // A citation: the mark (not after a letter, a digit, "&", "#" or "/") and a number not followed by a letter, a digit or "-". The
+    // letters of a mark, in capitals or not.
+    private static readonly ConcurrentDictionary<string, Regex> CitationPatterns = new(StringComparer.Ordinal);
+
+    // A link of Markdown, [text](url) or ![image](url), and an autolink <scheme:...>: a citation in them is not one (as in the
+    // viewers, which leave the links alone), e.g. «[Redmine issue: #4567](https://...)» written by the import from Redmine.
+    private static readonly Regex MarkdownLink = new(
+        @"!?\[(?:[^\[\]\r\n]|\[[^\[\]\r\n]*\])*\]\([^()\r\n]*(?:\([^()\r\n]*\)[^()\r\n]*)*\)|<[A-Za-z][A-Za-z0-9+.-]*:[^<>\s]*>",
+        RegexOptions.Compiled);
 
     // Their content is left as it is.
     private static readonly HashSet<string> SkippedElements = new(StringComparer.OrdinalIgnoreCase)
@@ -25,57 +47,59 @@ public static class NoteCitationLinker
         "a", "code", "pre", "kbd", "samp", "script", "style", "textarea", "button"
     };
 
+    /// <summary>Whether mark can be the mark of the citations: "#", or 1 to MaxMarkLetters letters and "#" (KN#). Spaces around are
+    /// ignored.</summary>
+    public static bool IsValidMark(string mark) => mark != null && ValidMark.IsMatch(mark.Trim());
+
+    /// <summary>The mark as it is kept: without spaces and in capitals; "#" if it is not a valid one (or there is none).</summary>
+    public static string NormalizeMark(string mark) => IsValidMark(mark) ? mark.Trim().ToUpperInvariant() : DefaultMark;
+
+    /// <summary>How a note is cited with the mark: KN#123.</summary>
+    public static string Example(string mark) => NormalizeMark(mark) + "123";
+
     /// <summary>The numbers of the notes a text (Markdown or plain) cites with #123, each once (KNote Atlas, stage 2: the citations
-    /// from other notes of the selection of a summary).</summary>
-    public static HashSet<int> CitedNumbers(string text)
-    {
-        var numbers = new HashSet<int>();
-        if (string.IsNullOrEmpty(text) || !text.Contains('#'))
-            return numbers;
-        foreach (Match match in Citation.Matches(text))
-            if (int.TryParse(match.Groups[1].Value, out var number))
-                numbers.Add(number);
-        return numbers;
-    }
+    /// from other notes of the selection of a summary). Not in its links.</summary>
+    public static HashSet<int> CitedNumbers(string text, string mark = DefaultMark) => new(Citations(text, mark));
 
     /// <summary>Every citation #123 of a text (Markdown or plain), in order and repeated as often as it is written (KNote Atlas, stage
-    /// 3b: the suggested relations @Mentions, RelationSuggestionRules).</summary>
-    public static List<int> Citations(string text)
+    /// 3b: the suggested relations @Mentions, RelationSuggestionRules). Not in its links.</summary>
+    public static List<int> Citations(string text, string mark = DefaultMark)
     {
         var numbers = new List<int>();
         if (string.IsNullOrEmpty(text) || !text.Contains('#'))
             return numbers;
-        foreach (Match match in Citation.Matches(text))
+        foreach (Match match in CitationOf(mark).Matches(MarkdownLink.Replace(text, " ")))
             if (int.TryParse(match.Groups[1].Value, out var number))
                 numbers.Add(number);
         return numbers;
     }
 
     /// <summary>Every citation #123 of an HTML, in order, only where Link would link it: in its text, not inside a tag, a link or code.</summary>
-    public static List<int> CitationsInHtml(string html)
+    public static List<int> CitationsInHtml(string html, string mark = DefaultMark)
     {
         var numbers = new List<int>();
         Link(html, number =>
         {
             numbers.Add(number);
             return "";
-        });
+        }, mark);
         return numbers;
     }
 
     /// <summary>A text (Markdown or plain) with each citation #123 replaced by what replace gives for its number and text (KNote
     /// Atlas, stage 2, 2.6: SummaryCitationRules).</summary>
-    public static string ReplaceCitations(string text, Func<int, string, string> replace)
+    public static string ReplaceCitations(string text, Func<int, string, string> replace, string mark = DefaultMark)
     {
         if (string.IsNullOrEmpty(text) || !text.Contains('#'))
             return text;
-        return Citation.Replace(text, match => replace(int.Parse(match.Groups[1].Value), match.Value));
+        return CitationOf(mark).Replace(text, match => replace(int.Parse(match.Groups[1].Value), match.Value));
     }
 
-    public static string Link(string html, Func<int, string> url)
+    public static string Link(string html, Func<int, string> url, string mark = DefaultMark)
     {
         if (string.IsNullOrEmpty(html) || !html.Contains('#'))
             return html;
+        var citation = CitationOf(mark);
 
         var result = new StringBuilder(html.Length + 64);
         var skipped = 0;
@@ -85,7 +109,7 @@ public static class NoteCitationLinker
             var tag = html.IndexOf('<', position);
             var textEnd = tag < 0 ? html.Length : tag;
             var text = html.Substring(position, textEnd - position);
-            result.Append(skipped > 0 ? text : LinkText(text, url));
+            result.Append(skipped > 0 ? text : LinkText(text, url, citation));
             if (tag < 0)
                 break;
 
@@ -100,7 +124,7 @@ public static class NoteCitationLinker
     /// <summary>The link of a citation in ClientWin's views, which stop the navigation to it (TryGetDesktopNumber).</summary>
     public static string DesktopUrl(int noteNumber) => DesktopScheme + noteNumber;
 
-    public static string LinkForDesktop(string html) => Link(html, DesktopUrl);
+    public static string LinkForDesktop(string html, string mark = DefaultMark) => Link(html, DesktopUrl, mark);
 
     public static bool TryGetDesktopNumber(string url, out int noteNumber)
     {
@@ -109,8 +133,12 @@ public static class NoteCitationLinker
             && int.TryParse(url.Substring(DesktopScheme.Length), out noteNumber);
     }
 
-    private static string LinkText(string text, Func<int, string> url) =>
-        Citation.Replace(text, match =>
+    private static Regex CitationOf(string mark) =>
+        CitationPatterns.GetOrAdd(NormalizeMark(mark), m => new Regex(
+            @"(?<![\w&#/])" + Regex.Escape(m) + @"([1-9][0-9]{0,8})(?![\w-])", RegexOptions.Compiled | RegexOptions.IgnoreCase));
+
+    private static string LinkText(string text, Func<int, string> url, Regex citation) =>
+        citation.Replace(text, match =>
         {
             var number = int.Parse(match.Groups[1].Value);
             return $"<a class=\"{LinkClass}\" href=\"{url(number)}\" data-note-number=\"{number}\">{match.Value}</a>";

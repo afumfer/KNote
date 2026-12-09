@@ -167,6 +167,20 @@ public class AtlasContextServiceTests
     }
 
     [TestMethod]
+    public async Task Compose_TellsTheMarkOfTheCitationsOfTheRepository()
+    {
+        using var db = new RepositoryTestDatabase();
+        var admin = await AdminAsync(db, "Dapper");
+        StringAssert.Contains((await admin.AtlasContext.ComposeAsync(new AiComposeRequestDto())).Entity.Text, "as #123");
+
+        Assert.IsTrue((await admin.SystemValues.SaveCitationMarkAsync("KN#")).IsValid);
+        var composed = (await admin.AtlasContext.ComposeAsync(new AiComposeRequestDto())).Entity;
+
+        StringAssert.Contains(composed.Text, "as KN#123");
+        StringAssert.Contains(composed.Text, "the notes of KNote are cited as KN#123. A #123 written in the notes is a reference to something of another program");
+    }
+
+    [TestMethod]
     [DataRow("Dapper")]
     [DataRow("EntityFramework")]
     public async Task FillFoldersAndTypes_AddsWhatIsMissing_WithoutTheSystemOnes_AndOnlyOnce(string orm)

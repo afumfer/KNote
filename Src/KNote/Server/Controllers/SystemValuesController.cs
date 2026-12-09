@@ -9,6 +9,7 @@ using Microsoft.Extensions.Logging;
 using System;
 using System.Threading.Tasks;
 using KNote.Model;
+using KNote.Model.Dto;
 
 namespace KNote.Server.Controllers;
 
@@ -53,6 +54,46 @@ public class SystemValuesController : ControllerBase
         {
             _logger.LogError(ex, "RepositoryName at {dateTime}.", DateTime.Now);
             var resApi = new Result<string>();
+            resApi.AddErrorMessage(ex.ToApiErrorMessage());
+            return BadRequest(resApi);
+        }
+    }
+
+    // The mark of the note citations (NOTE_CITATION_MARK: "#", or e.g. "KN#" when #123 cites tickets of another program).
+    // Public as the name: Home shows notes with citations.
+    [AllowAnonymous]
+    [HttpGet("[action]")]
+    public async Task<IActionResult> CitationMark()
+    {
+        try
+        {
+            var resService = await _service.SystemValues.GetRepositoryInfoAsync();
+
+            var resApi = new Result<string>(resService.Entity?.CitationMark);
+            resApi.AddListErrorMessage(resService.ListErrorMessage);
+            return resApi.IsValid ? Ok(resApi) : BadRequest(resApi);
+        }
+        catch (Exception ex)
+        {
+            _logger.LogError(ex, "CitationMark at {dateTime}.", DateTime.Now);
+            var resApi = new Result<string>();
+            resApi.AddErrorMessage(ex.ToApiErrorMessage());
+            return BadRequest(resApi);
+        }
+    }
+
+    [HttpPut("CitationMark")]
+    public async Task<IActionResult> SaveCitationMark([FromBody] string mark)
+    {
+        try
+        {
+            var resApi = await _service.SystemValues.SaveCitationMarkAsync(mark);
+            return resApi.IsValid ? Ok(resApi) : BadRequest(resApi);
+        }
+        catch (Exception ex)
+        {
+            _logger.LogError(ex, "SaveCitationMark at {dateTime}.", DateTime.Now);
+            var resApi = new Result<RepositoryInfoDto>();
             resApi.AddErrorMessage(ex.ToApiErrorMessage());
             return BadRequest(resApi);
         }

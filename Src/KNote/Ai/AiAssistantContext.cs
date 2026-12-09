@@ -47,7 +47,8 @@ public static class AiAssistantContext
         {
             RepositoryName = service?.RepositoryRef?.Name,
             UserName = service?.UserIdentityName,
-            InstructionsOverride = instructionsOverride
+            InstructionsOverride = instructionsOverride,
+            CitationMark = service?.RepositoryRef?.CitationMark ?? NoteCitationLinker.DefaultMark
         });
     }
 }

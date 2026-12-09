@@ -31,17 +31,18 @@ public static class RelationSuggestionRules
     private static readonly Regex InlineCode = new(@"`[^`\r\n]*`", RegexOptions.Compiled);
 
     /// <summary>
-    /// B3: the notes a note cites with #123 in what a person writes in it: its topic, its text (Markdown without its code; HTML only in its
-    /// text, not in its tags, links or code, as NoteCitationLinker links them) and the descriptions of its tasks. Each number once, in the
-    /// order of its first citation, with how many times it is cited.
+    /// B3: the notes a note cites with #123 (with the repository's mark: KN#123) in what a person writes in it: its topic, its text
+    /// (Markdown without its code and its links; HTML only in its text, not in its tags, links or code, as NoteCitationLinker links them)
+    /// and the descriptions of its tasks. Each number once, in the order of its first citation, with how many times it is cited.
     /// </summary>
-    public static List<Cited> CitedNumbers(string topic, string description, bool isHtml, IEnumerable<string> taskDescriptions)
+    public static List<Cited> CitedNumbers(string topic, string description, bool isHtml, IEnumerable<string> taskDescriptions,
+        string mark = NoteCitationLinker.DefaultMark)
     {
         var numbers = new List<int>();
-        numbers.AddRange(NoteCitationLinker.Citations(topic));
-        numbers.AddRange(isHtml ? NoteCitationLinker.CitationsInHtml(description) : NoteCitationLinker.Citations(WithoutCode(description)));
+        numbers.AddRange(NoteCitationLinker.Citations(topic, mark));
+        numbers.AddRange(isHtml ? NoteCitationLinker.CitationsInHtml(description, mark) : NoteCitationLinker.Citations(WithoutCode(description), mark));
         foreach (var task in taskDescriptions ?? Enumerable.Empty<string>())
-            numbers.AddRange(NoteCitationLinker.Citations(WithoutCode(task)));
+            numbers.AddRange(NoteCitationLinker.Citations(WithoutCode(task), mark));
 
         var cited = new List<Cited>();
         var index = new Dictionary<int, int>();
@@ -171,11 +172,14 @@ public static class RelationSuggestionRules
     /// <summary>
     /// B9: whether the suggestions kept of a note may be out of date (pending), so the group calculates them at the moment: the job has not
     /// gone through it yet (none of its state; in its first pass, a number after the cursor), it changed after the mark (lastChange: its last
-    /// row of the history or its last indexing; in the first pass, since it began) or the similar notes kept are of another index.
+    /// row of the history or its last indexing; in the first pass, since it began), the similar notes kept are of another index or the
+    /// mentions kept of another mark of the citations (citationMark, the repository's; a state from before the mark is of "#").
     /// </summary>
-    public static bool IsPending(RelationsStateDto state, int noteNumber, DateTime? lastChange, string indexKey)
+    public static bool IsPending(RelationsStateDto state, int noteNumber, DateTime? lastChange, string indexKey,
+        string citationMark = NoteCitationLinker.DefaultMark)
     {
-        if (state == null || state.IndexKey != indexKey)
+        if (state == null || state.IndexKey != indexKey
+            || NoteCitationLinker.NormalizeMark(state.CitationMark) != NoteCitationLinker.NormalizeMark(citationMark))
             return true;
         if (!state.FirstPassDone)
             return noteNumber > state.Cursor

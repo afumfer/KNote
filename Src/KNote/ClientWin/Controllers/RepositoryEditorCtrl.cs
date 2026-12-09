@@ -28,6 +28,17 @@ public class RepositoryEditorCtrl : CtrlEditorBase<IViewEditor<RepositoryRef>, R
 
     public bool RetentionChanged => Retention != null && _storedRetention != null && Retention.ToJson() != _storedRetention.ToJson();
 
+    /// <summary>
+    /// The mark of the note citations of the repository (NOTE_CITATION_MARK, see NoteCitationLinker), the «Citations» tab: as the
+    /// view edits it (null until it is read, only in Management mode) and as it is kept. Saved with «Accept»; a new one makes the
+    /// suggested relations job read the @Mentions again.
+    /// </summary>
+    public string CitationMark { get; set; }
+    private string _storedCitationMark;
+
+    public bool CitationMarkChanged => CitationMark != null && _storedCitationMark != null
+        && !string.Equals(CitationMark.Trim(), _storedCitationMark, StringComparison.OrdinalIgnoreCase);
+
     // Each mode is a different use case: linking a repository is open to anybody who signed in; creating
     // one takes an Admin somewhere (the application role); managing one takes an Admin in that repository.
     protected override KntAuthorizeAttribute RequiredAuthorization => EditorMode switch
@@ -120,6 +131,8 @@ public class RepositoryEditorCtrl : CtrlEditorBase<IViewEditor<RepositoryRef>, R
                     Retention = HistoryRetentionDto.FromJson(_storedRetention.ToJson());
                     HistorySince = retention.Entity.Since;
                 }
+
+                await LoadCitationMarkAsync(service);
             }
 
             if (refreshView)
@@ -130,6 +143,18 @@ public class RepositoryEditorCtrl : CtrlEditorBase<IViewEditor<RepositoryRef>, R
         {
             View.ShowInfo(ex.Message);
             return false;
+        }
+    }
+
+    // The mark of the note citations, read from the repository (another app may have changed it).
+    internal async Task LoadCitationMarkAsync(IKntService service)
+    {
+        Service = service;
+        var info = await service.SystemValues.GetRepositoryInfoAsync();
+        if (info.IsValid && info.Entity != null)
+        {
+            _storedCitationMark = info.Entity.CitationMark;
+            CitationMark = _storedCitationMark;
         }
     }
 
@@ -168,6 +193,20 @@ public class RepositoryEditorCtrl : CtrlEditorBase<IViewEditor<RepositoryRef>, R
             }
             _storedRetention = resRetention.Entity;
             Retention = HistoryRetentionDto.FromJson(_storedRetention.ToJson());
+        }
+
+        // The mark of the note citations: the command checks it.
+        if (EditorMode == EnumRepositoryEditorMode.Management && CitationMarkChanged)
+        {
+            var resMark = await Service.SystemValues.SaveCitationMarkAsync(CitationMark);
+            if (!resMark.IsValid)
+            {
+                View.ShowInfo(resMark.ErrorMessage);
+                return false;
+            }
+            _storedCitationMark = resMark.Entity.CitationMark;
+            CitationMark = _storedCitationMark;
+            Store.GetServiceRef(Service.IdServiceRef).RepositoryRef.CitationMark = _storedCitationMark;
         }
 
         if (!Model.IsDirty())

@@ -33,7 +33,7 @@ internal static class KntRelationsMaintainer
 
     // What every note of a run needs.
     private sealed record Context(Guid MentionsId, Guid SimilarId, ISet<Guid> EligibleIds, IReadOnlyDictionary<int, Guid> EligibleByNumber,
-        KntSemanticIndexCache.Snapshot Snapshot);
+        KntSemanticIndexCache.Snapshot Snapshot, string CitationMark);
 
     public static async Task<Result<RelationsProgressDto>> RunAsync(IKntService service, RelationsMaintainRequest request)
     {
@@ -86,6 +86,25 @@ internal static class KntRelationsMaintainer
             state = new RelationsStateDto { IndexKey = indexKey };
         }
 
+        // Another mark of the citations (NOTE_CITATION_MARK): the @Mentions kept were cited with the old one. Removed now and made again
+        // in a first pass (the @Similar kept stay). A state from before the mark is of "#".
+        var citationMark = await KntCitationMark.ReadAsync(service);
+        if (NoteCitationLinker.NormalizeMark(state.CitationMark) != citationMark)
+        {
+            if (state.CitationMark != null || citationMark != NoteCitationLinker.DefaultMark)
+            {
+                var resDeleted = await service.Repository.TraceNotes.DeleteAllOfTypeAsync(mentionsId);
+                if (!resDeleted.IsValid)
+                {
+                    result.AddListErrorMessage(resDeleted.ListErrorMessage);
+                    return result;
+                }
+                progress.MentionsRemoved += resDeleted.Entity;
+                state = new RelationsStateDto { IndexKey = state.IndexKey };
+            }
+            state.CitationMark = citationMark;
+        }
+
         try
         {
             // B6: the vectors kept, without the embeddings generator.
@@ -98,7 +117,7 @@ internal static class KntRelationsMaintainer
                         .GetAsync(service.Repository.SemanticIndex, indexKey, cancel);
             }
             progress.WithoutIndex = snapshot == null;
-            var context = new Context(mentionsId, similarId, eligibleIds, eligibleByNumber, snapshot);
+            var context = new Context(mentionsId, similarId, eligibleIds, eligibleByNumber, snapshot, citationMark);
 
             // B7: the notes of this run.
             var firstPass = !state.FirstPassDone;
@@ -203,11 +222,11 @@ internal static class KntRelationsMaintainer
     /// <summary>B3: the mentions of a note from what a person writes in it (its topic, its text and its tasks), to the eligible notes, without
     /// the pairs excluded (B13).</summary>
     internal static List<RelationSuggestionRules.Suggestion> Mentions(NoteDto note, IEnumerable<NoteTaskDto> tasks,
-        IReadOnlyDictionary<int, Guid> eligibleByNumber, ISet<Guid> excluded)
+        IReadOnlyDictionary<int, Guid> eligibleByNumber, ISet<Guid> excluded, string citationMark)
     {
         var isHtml = string.Equals(note.GetContentTypeExt().ForDescription, "html", StringComparison.OrdinalIgnoreCase);
         var cited = RelationSuggestionRules.CitedNumbers(note.Topic, note.Description, isHtml, (tasks ?? Enumerable.Empty<NoteTaskDto>())
-            .Select(t => t.Description));
+            .Select(t => t.Description), citationMark);
         return RelationSuggestionRules.Mentions(note.NoteId, cited, eligibleByNumber, excluded.Contains);
     }
 
@@ -260,7 +279,7 @@ internal static class KntRelationsMaintainer
             .Concat(incoming.Where(t => !Suggested(t)).Select(t => t.FromId))
             .ToHashSet();
 
-        var mentions = Mentions(note, tasks, context.EligibleByNumber, excluded);
+        var mentions = Mentions(note, tasks, context.EligibleByNumber, excluded, context.CitationMark);
         var (mentionsAdded, mentionsRemoved) = await ReplaceAsync(service, noteId, context.MentionsId,
             outgoing.Where(t => t.TraceNoteTypeId == context.MentionsId), mentions);
         progress.MentionsAdded += mentionsAdded;

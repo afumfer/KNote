@@ -67,6 +67,7 @@ public partial class KNoteAIAssistantForm : KntForm, IViewBase
             .Where(item => item.ShortcutKeys != Keys.None)
             .ToDictionary(item => AiChatHtml.ShortcutText(item.ShortcutKeys));
         _chatView = new AiChatWebRenderer(kntEditViewResult, _ctrl.Store.KNoteWebViewStyle, _menuShortcuts.Keys, _ctrl.PreviewOf);
+        _chatView.CitationMarkOf = () => _ctrl.ServiceRef?.RepositoryRef?.CitationMark;
         _chatView.ShortcutPressed += ChatView_ShortcutPressed;
         _chatView.ActionsAnswered += ChatView_ActionsAnswered;
         _ctrl.ActivityChanged += Ctrl_ActivityChanged;

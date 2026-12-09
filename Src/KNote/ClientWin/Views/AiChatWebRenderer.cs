@@ -1,5 +1,6 @@
 using System.Diagnostics;
 using KNote.ClientWin.Core;
+using KNote.Model;
 using KNote.Model.Dto;
 using KntWebView;
 using Microsoft.Web.WebView2.Core;
@@ -49,6 +50,12 @@ internal sealed class AiChatWebRenderer : IDisposable
         _editView.WebViewControl.NavigationCompleted += (s, e) => _pageLoaded?.TrySetResult();
     }
 
+    // The mark of the note citations of the assistant's repository (RepositoryRef.CitationMark), asked for at each paint:
+    // the repository can change.
+    public Func<string> CitationMarkOf { get; set; }
+
+    private string CitationMark => CitationMarkOf?.Invoke() ?? NoteCitationLinker.DefaultMark;
+
     // A host shortcut pressed while the chat had the focus: the keys go to the browser, not to the window.
     // Raised outside the WebView2 callback, so its handler may open a modal dialog.
     public event EventHandler<string> ShortcutPressed;
@@ -66,7 +73,7 @@ internal sealed class AiChatWebRenderer : IDisposable
         // Completed from the NavigationCompleted callback of WebView2: what follows must not run inside it.
         var pageLoaded = _pageLoaded = new TaskCompletionSource(TaskCreationOptions.RunContinuationsAsynchronously);
 
-        await _editView.ShowNavigationContent(AiChatHtml.Page(turns, providerAlias, _markdownStyle, _showModelInfo, _shortcuts, _previewOf));
+        await _editView.ShowNavigationContent(AiChatHtml.Page(turns, providerAlias, _markdownStyle, _showModelInfo, _shortcuts, _previewOf, CitationMark));
 
         // Out of a possible WebView2 callback before going on: the caller may show a message box (see the
         // WebView2 notes of ClientWin/CLAUDE.md).
@@ -99,7 +106,7 @@ internal sealed class AiChatWebRenderer : IDisposable
         _turnRunning = true;
 
         // Without a prompt, a turn the app sends by itself.
-        Run(AiChatHtml.ScriptCall("append", (prompt == null ? "" : AiChatHtml.UserMessage(prompt, attachments, _previewOf)) + AiChatHtml.PendingAnswer(providerAlias, null)));
+        Run(AiChatHtml.ScriptCall("append", (prompt == null ? "" : AiChatHtml.UserMessage(prompt, attachments, _previewOf)) + AiChatHtml.PendingAnswer(providerAlias, null, citationMark: CitationMark)));
 
         if (answerSoFar != null || reasoningSoFar != null)
             _repaintTimer.Start();
@@ -110,7 +117,7 @@ internal sealed class AiChatWebRenderer : IDisposable
 
     // The last answer again, once its card is answered.
     public void ReplaceLastTurn(AiChatTurnDto turn) =>
-        Run(AiChatHtml.ScriptCall("replaceLast", AiChatHtml.AssistantMessage(turn, _providerAlias)));
+        Run(AiChatHtml.ScriptCall("replaceLast", AiChatHtml.AssistantMessage(turn, _providerAlias, CitationMark)));
 
     // What the model is doing (null: nothing to say) under the answer arriving.
     public void ShowActivity(string activity)
@@ -121,14 +128,14 @@ internal sealed class AiChatWebRenderer : IDisposable
     }
 
     private void PaintPending(string answer, string reasoning) =>
-        Run(AiChatHtml.ScriptCall("replaceLast", AiChatHtml.PendingAnswer(_providerAlias, answer, _activity, reasoning)));
+        Run(AiChatHtml.ScriptCall("replaceLast", AiChatHtml.PendingAnswer(_providerAlias, answer, _activity, reasoning, CitationMark)));
 
     public void EndTurn(AiChatTurnDto turn)
     {
         _repaintTimer.Stop();
         _turnRunning = false;
         _answerSoFar = null;
-        Run(AiChatHtml.ScriptCall("replaceLast", AiChatHtml.AssistantMessage(turn, _providerAlias)));
+        Run(AiChatHtml.ScriptCall("replaceLast", AiChatHtml.AssistantMessage(turn, _providerAlias, CitationMark)));
     }
 
     // The turn stays on screen, marked as failed, until the next one reloads the page without it: the ctrl
@@ -140,8 +147,8 @@ internal sealed class AiChatWebRenderer : IDisposable
         _turnRunning = false;
         var answerSoFar = _answerSoFar?.Invoke();
         Run(AiChatHtml.ScriptCall("replaceLast", stopped
-            ? AiChatHtml.StoppedAnswer(_providerAlias, answerSoFar)
-            : AiChatHtml.FailedAnswer(_providerAlias, answerSoFar)));
+            ? AiChatHtml.StoppedAnswer(_providerAlias, answerSoFar, CitationMark)
+            : AiChatHtml.FailedAnswer(_providerAlias, answerSoFar, CitationMark)));
         _answerSoFar = null;
         _pageInSync = false;
     }

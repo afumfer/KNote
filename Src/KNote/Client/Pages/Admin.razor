@@ -47,6 +47,10 @@
                     <KNote.Client.Pages.Notes.HistoryRetentionSettings></KNote.Client.Pages.Notes.HistoryRetentionSettings>
                 </RadzenTabsItem>
 
+                <RadzenTabsItem Text="@TabText(KntSections.CitationMark)" Icon="@KntSections.CitationMark.Icon">
+                    <KNote.Client.Pages.Notes.CitationMarkSettings></KNote.Client.Pages.Notes.CitationMarkSettings>
+                </RadzenTabsItem>
+
                 @if (localAdmin)
                 {
                     <RadzenTabsItem Text="@TabText(KntSections.ThisComputer)" Icon="@KntSections.ThisComputer.Icon">

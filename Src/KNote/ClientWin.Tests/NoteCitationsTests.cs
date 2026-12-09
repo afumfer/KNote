@@ -48,6 +48,21 @@ public class NoteCitationsTests
     }
 
     [TestMethod]
+    public void AssistantAnswers_LinkTheCitationsWithTheMarkOfTheRepository()
+    {
+        var turn = new AiChatTurnDto { Prompt = "q", Answer = "See KN#12; Redmine #34." };
+
+        foreach (var html in new[] { AiChatHtml.MarkdownToHtml(turn.Answer, "KN#"), AiChatHtml.AssistantMessage(turn, "Provider", "KN#"),
+            AiChatHtml.PendingAnswer("Provider", turn.Answer, citationMark: "KN#"), AiChatHtml.StoppedAnswer("Provider", turn.Answer, "KN#"),
+            AiChatHtml.Page(new[] { turn }, "Provider", "", citationMark: "KN#") })
+        {
+            StringAssert.Contains(html, "href=\"knt-note:12\"");
+            Assert.IsFalse(html.Contains("knt-note:34"), html);
+        }
+        StringAssert.Contains(AiChatHtml.AssistantMessage(turn, "Provider"), "href=\"knt-note:34\"", "# by default");
+    }
+
+    [TestMethod]
     public void AssistantAnswers_HaveTheirCitationsAsLinks_AndThePageLetsThemThrough()
     {
         var html = AiChatHtml.MarkdownToHtml("See #123 and `#456`.");

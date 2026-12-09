@@ -46,6 +46,19 @@ Detalle para trabajar en las notas y sus partes. Reglas generales en el `CLAUDE.
   (no en etiquetas, enlaces ni código; no `#urgente`, `C#123`, `#0` ni `&#123;`). Abrir una nota por número pasa siempre por
   `IKntNoteService.GetCitedNoteAsync` (`api/notes/cited/{n}`), que no da las notas del sistema: los números son consecutivos y
   probarlos no debe llevar a las conversaciones de IA de otros.
+- **Marca de las citas** (`NOTE_CITATION_MARK`, ámbito `SYSTEM`, clave protegida): `#` por defecto, o de 1 a 4 letras y `#` (`KN#`)
+  donde `#123` ya es otra cosa en las notas (tickets de Redmine). La regla está en `NoteCitationLinker` (`IsValidMark`,
+  `NormalizeMark`, en mayúsculas; la cita no distingue mayúsculas); **todos sus métodos reciben la marca**. La cambia solo un Admin
+  (`SaveCitationMarkAsync`, `PUT api/systemvalues/citationmark`, anotado como ajuste en el historial); se lee sin sesión
+  (`GetRepositoryInfoAsync` → `RepositoryInfoDto.CitationMark`, `GET api/systemvalues/citationmark`, anónimo como el nombre: la Home
+  muestra notas). El `Service` la lee de la BD cada vez (`Service/Core/KntCitationMark`: menciones, selección, resúmenes, contexto de la
+  IA) y deja la copia en `RepositoryRef.CitationMark`, que leen los visores de `ClientWin` (la rellena `ServiceRef` al abrir); la Web la
+  guarda en `SystemValueWebApiService` (`GetCitationMarkAsync`, olvidada al cambiar la sesión). La IA recibe la marca en `{cite}` de
+  las reglas fijas (`AiPromptComposer`, con un aviso si no es `#`) y en las peticiones del resumen de un periodo
+  (`PeriodSummaryPreparedDto.CitationMark`). Cambiarla hace que el trabajo de relaciones borre las `@Mentions` y las rehaga
+  (`RelationsStateDto.CitationMark`; un estado sin marca es de `#`).
+- **Un número dentro de un enlace de Markdown no es una cita** (`[Redmine issue: #4567](url)`, `![..](..)`, `<https://...>`): `Citations`
+  y `CitedNumbers` los quitan antes de buscar, como los visores ya dejan los `<a>`.
 - Ruta de una carpeta (`Home\Proyectos\KNote`): `IKntFolderService.GetPathAsync`, la única, para las dos apps.
 
 ## Alarmas que vencen
@@ -197,7 +210,7 @@ Detalle para trabajar en las notas y sus partes. Reglas generales en el `CLAUDE.
   `KMessageId` y cuándo); lo demás se pide al arrancar (`GetNoticesAsync`, que olvida los que ya no son avisos). Las pestañas se enteran
   por el evento `storage` (`watchStorage`). Notificación del sistema si la app no está en pantalla y se permitió; si no, una de Radzen
   (`AlarmNotices.Arrived`). Abrir la nota del aviso, en el mismo clic (`KntWindows.OpenEditAsync`).
-- **Citas `#123`**: `ViewMarkdown` las enlaza (`NoteCitationLinker`, `LinkCitations`, apagado en el chat room); el clic lo oye
+- **Citas `#123`**: `ViewMarkdown` las enlaza (`NoteCitationLinker` con la marca del repositorio, `LinkCitations`, apagado en el chat room); el clic lo oye
   `js/kntWindows.js` (`listenNoteLinks`, fase de captura, antes que Blazor) para abrir la ventana en el mismo clic.
 - **Calendario de alarmas y panel de tareas** (Guest+, solo lectura):
   `Notes/NotesAlarmsCalendar` (`RadzenScheduler` con `ShowHeader="false"`; la vista con `SelectView`, porque `SelectedIndex` solo fija la

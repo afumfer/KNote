@@ -70,7 +70,8 @@ internal static class AiResourceTask
         {
             Task = task,
             RepositoryName = service.RepositoryRef?.Name,
-            UserName = service.UserIdentityName
+            UserName = service.UserIdentityName,
+            CitationMark = service.RepositoryRef?.CitationMark ?? NoteCitationLinker.DefaultMark
         }).Text;
     }
 }
