@@ -188,6 +188,48 @@ public static class ScheduledSummaryRules
             + summaryHtml + "</body></html>";
     }
 
+    // The texts of the section «Scheduled summaries» of KNote Atlas, the same in both apps (B20).
+    public const string Title = "Scheduled summaries";
+
+    public const string Help = "Period summaries that KNote makes by itself and emails: weekly (the previous week, Monday to Sunday) or "
+        + "monthly (the previous month), at a time of the installation that keeps the job «Scheduled summaries» (Background jobs). "
+        + "A new schedule starts at its next time; «Run now» makes its last period at once. A summary takes the model for minutes: schedule them at night.";
+
+    public const string WhoCanUse = "Only a ProjectManager or an Admin schedules summaries.";
+
+    public const string RunNowAsked = "Asked: it is made in a moment and its result appears here.";
+
+    public const string AllFolders = "All folders";
+
+    public const string LoadFailed = "The scheduled summaries could not be read.";
+
+    /// <summary>The model the summaries are made with: the repository's recommended LLM (B18), or why none is made.</summary>
+    public static string ModelText(string llmModel) => string.IsNullOrWhiteSpace(llmModel)
+        ? $"{JobTexts.NoRecommendedLlm}: no scheduled summary is made until it has one."
+        : $"Made with the repository's recommended LLM, {llmModel}.";
+
+    /// <summary>The column «Next time»: when it is made next, or Off.</summary>
+    public static string NextText(ScheduledSummaryDto schedule, DateTime now) =>
+        schedule.Enabled ? NextOccurrence(schedule, now).ToString("g") : "Off";
+
+    /// <summary>The column «Email»: why the last one was not sent, or to whom they are sent.</summary>
+    public static string EmailText(ScheduledSummaryDto schedule, ScheduledSummaryStateDto state) =>
+        !string.IsNullOrEmpty(state?.EmailError) ? $"Not sent: {state.EmailError}"
+        : schedule.EmailAddresses.Count == 0 ? "Not emailed" : AddressesText(schedule.EmailAddresses);
+
+    public static string DeleteQuestion(ScheduledSummaryDto schedule) =>
+        $"Delete the scheduled summary - {schedule.Name} -? The summaries it made are kept.";
+
+    /// <summary>The help of the box of the addresses.</summary>
+    public static string AddressesHelp => $"Separated by commas, semicolons or lines; {MaxAddresses} at most. Empty: the summary is only kept in its note.";
+
+    /// <summary>The subject shown in an empty box: the one of the period that would be made now.</summary>
+    public static string SubjectPlaceholder(ScheduledSummaryDto schedule, DateTime now)
+    {
+        var (from, to) = Period(schedule.Frequency, now);
+        return DefaultSubject(new ScheduledSummaryDto { Name = string.IsNullOrWhiteSpace(schedule.Name) ? "Name" : schedule.Name }, from, to);
+    }
+
     #endregion
 
     #region What is valid

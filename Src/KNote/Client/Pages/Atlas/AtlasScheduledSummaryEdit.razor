@@ -112,7 +112,7 @@
         </KntFormSection>
         <KntFormSection Icon="mail" Title="Email">
             <KntField Label="Email addresses" Component="ScheduleAddresses"
-                      Help="@($"Separated by commas, semicolons or lines; {ScheduledSummaryRules.MaxAddresses} at most. Empty: the summary is only kept in its note.")">
+                      Help="@ScheduledSummaryRules.AddressesHelp">
                 <RadzenTextArea Name="ScheduleAddresses" @bind-Value="@addresses" Rows="2" Style="width: 100%" />
             </KntField>
         </KntFormSection>
@@ -152,14 +152,7 @@
     // A schedule that already had «Talks about…» keeps showing it, even if the server cannot search by meaning now.
     private bool ShowMeaning => MeaningAvailable || !string.IsNullOrWhiteSpace(schedule.MeaningText);
 
-    private string DefaultSubject
-    {
-        get
-        {
-            var (from, to) = ScheduledSummaryRules.Period(schedule.Frequency, DateTime.Now);
-            return ScheduledSummaryRules.DefaultSubject(new ScheduledSummaryDto { Name = string.IsNullOrWhiteSpace(schedule.Name) ? "Name" : schedule.Name }, from, to);
-        }
-    }
+    private string DefaultSubject => ScheduledSummaryRules.SubjectPlaceholder(schedule, DateTime.Now);
 
     protected override void OnInitialized()
     {

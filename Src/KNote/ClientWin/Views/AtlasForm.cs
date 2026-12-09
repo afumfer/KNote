@@ -10,11 +10,13 @@ namespace KNote.ClientWin.Views;
 // left (a section the user can't use is grayed out and says who can). The AI personalization (chapters 19–21) is this
 // form's own tabs: the repository's profile, its glossary and the instructions of the tasks show the state of their notes,
 // which are written in the note editor; «What the AI receives» shows the result of the three. The other sections are the
-// embedded views of their controllers (AtlasCtrl.ModelsCtrl, SemanticIndexCtrl, ResourcesCtrl, NoisePolicyCtrl, PeriodSummaryCtrl).
+// embedded views of their controllers (AtlasCtrl.ModelsCtrl, SemanticIndexCtrl, ResourcesCtrl, NoisePolicyCtrl, PeriodSummaryCtrl, ScheduledSummariesCtrl).
 public partial class AtlasForm : KntForm, IViewBase
 {
     private readonly AtlasCtrl _ctrl;
     private readonly ToolTip _toolTipSections = new();
+    // Stage 3b, B20: the section «Scheduled summaries», created here (the Designer has the others).
+    private readonly Panel panelScheduledSummaries = new() { Dock = DockStyle.Fill, Visible = false };
     private bool _closingResolved;
 
     public AtlasForm()
@@ -36,6 +38,8 @@ public partial class AtlasForm : KntForm, IViewBase
         panelResources.Controls.Add(_ctrl.ResourcesCtrl.View.PanelView());
         panelNoisePolicy.Controls.Add(_ctrl.NoisePolicyCtrl.View.PanelView());
         panelPeriodSummary.Controls.Add(_ctrl.PeriodSummaryCtrl.View.PanelView());
+        panelScheduledSummaries.Controls.Add(_ctrl.ScheduledSummariesCtrl.View.PanelView());
+        panelSections.Controls.Add(panelScheduledSummaries);
 
         // The height of the text and a margin, at any scale.
         listSections.ItemHeight = listSections.Font.Height + LogicalToDeviceUnits(10);
@@ -165,6 +169,7 @@ public partial class AtlasForm : KntForm, IViewBase
         EnumAtlasSection.Resources => panelResources,
         EnumAtlasSection.NoisePolicy => panelNoisePolicy,
         EnumAtlasSection.PeriodSummary => panelPeriodSummary,
+        EnumAtlasSection.ScheduledSummaries => panelScheduledSummaries,
         _ => panelPersonalization
     };
 

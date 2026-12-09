@@ -69,6 +69,12 @@ public class AtlasCtrlTests
                 SelectionRequests.Add(request);
                 return Task.FromResult(new Result<NoteSelectionResultDto>(new NoteSelectionResultDto()));
             };
+            // The scheduled summaries, for a ProjectManager (stage 3b, B20).
+            service.SummariesFake.GetScheduledSummariesAsyncImpl = () =>
+            {
+                ScheduleReads++;
+                return Task.FromResult(new Result<ScheduledSummariesInfoDto>(new ScheduledSummariesInfoDto()));
+            };
             service.NoteTypesFake.GetAllAsyncImpl = () => Task.FromResult(new Result<List<NoteTypeDto>>(new List<NoteTypeDto>
             {
                 new() { NoteTypeId = MeetingId, Name = "Meeting" }
@@ -91,6 +97,7 @@ public class AtlasCtrlTests
         public int ResourceReads { get; private set; }
         public int NoiseReads { get; private set; }
         public int SelectionReads { get; private set; }
+        public int ScheduleReads { get; private set; }
         public List<NoteSelectionRequestDto> SelectionRequests { get; } = new();
         public List<AiComposeRequestDto> ComposeRequests { get; } = new();
     }
@@ -115,6 +122,7 @@ public class AtlasCtrlTests
         var noise = noiseView;
         factoryViews.Registry.Register<RepositoryNoisePolicyCtrl, IViewNoisePolicy>(_ => noise);
         factoryViews.Registry.Register<RepositoryPeriodSummaryCtrl, IViewPeriodSummary>(_ => new FakePeriodSummaryView());
+        factoryViews.Registry.Register<RepositoryScheduledSummariesCtrl, IViewScheduledSummaries>(_ => new FakeScheduledSummariesView());
         var store = new Store(factoryViews);
         var first = new Repository(store, role);
         var second = new Repository(store, role);
@@ -285,9 +293,10 @@ public class AtlasCtrlTests
         await ReadEverySectionAsync(ctrl);
 
         Assert.IsTrue(AtlasCtrl.Sections.All(ctrl.IsAvailable));
-        // The status of the index: the semantic index and, for «Talks about…», the period summary.
-        Assert.AreEqual((1, 2, 1), (first.ModelReads, first.IndexReads, first.ResourceReads));
-        Assert.AreEqual((1, 2, 1), (second.ModelReads, second.IndexReads, second.ResourceReads));
+        // The status of the index: the semantic index and, for «Talks about…», the period summary and the scheduled summaries.
+        Assert.AreEqual((1, 3, 1), (first.ModelReads, first.IndexReads, first.ResourceReads));
+        Assert.AreEqual((1, 3, 1), (second.ModelReads, second.IndexReads, second.ResourceReads));
+        Assert.AreEqual((1, 1), (first.ScheduleReads, second.ScheduleReads));
         Assert.AreSame(second.Ref.Service, ctrl.SemanticIndexCtrl.Service);
         Assert.AreSame(second.Ref.Service, ctrl.ResourcesCtrl.Service);
     }
@@ -416,6 +425,27 @@ public class AtlasCtrlTests
         Assert.AreEqual(available ? (1, 1) : (0, 0), (first.SelectionReads, second.SelectionReads));
         Assert.AreEqual("Staff", AtlasCtrl.RoleText(EnumAtlasSection.PeriodSummary));
         StringAssert.Contains(AtlasCtrl.WhoCanUse(EnumAtlasSection.PeriodSummary), "Staff");
+    }
+
+    [TestMethod]
+    [DataRow(EnumRoles.Staff, false)]
+    [DataRow(EnumRoles.ProjectManager, true)]
+    public async Task TheScheduledSummaries_AreForAProjectManager_AndReadItsRepository(EnumRoles role, bool available)
+    {
+        var (ctrl, _, first, second) = CreateCtrl(role);
+
+        await ctrl.LoadAsync();
+        await ctrl.SelectSectionAsync(EnumAtlasSection.ScheduledSummaries);
+        await ctrl.SelectRepositoryAsync(second.Ref);
+
+        Assert.AreEqual(available, ctrl.IsAvailable(EnumAtlasSection.ScheduledSummaries));
+        Assert.AreEqual(available ? EnumAtlasSection.ScheduledSummaries : EnumAtlasSection.Personalization, ctrl.Section,
+            "a section that can't be used is not shown");
+        Assert.AreEqual(available ? (1, 1) : (0, 0), (first.ScheduleReads, second.ScheduleReads));
+        if (available)
+            Assert.AreSame(second.Ref.Service, ctrl.ScheduledSummariesCtrl.Service);
+        Assert.AreEqual("ProjectManager", AtlasCtrl.RoleText(EnumAtlasSection.ScheduledSummaries));
+        StringAssert.Contains(AtlasCtrl.WhoCanUse(EnumAtlasSection.ScheduledSummaries), "ProjectManager");
     }
 
     [TestMethod]

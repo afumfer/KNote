@@ -39,6 +39,9 @@ public class IndexMaintenanceDesktopTests
         // Stage 3b (B6): the suggested relations, the same.
         var relations = store.Jobs.Engine.Kinds.Single(k => k.Kind == JobKinds.RelationsMaintenance);
         Assert.AreEqual(runs ? null : JobTexts.NeedsStaff, store.Jobs.Host.CannotRun(repositoryId, relations));
+        // And the scheduled summaries (B18).
+        var summaries = store.Jobs.Engine.Kinds.Single(k => k.Kind == JobKinds.ScheduledSummaries);
+        Assert.AreEqual(runs ? null : JobTexts.NeedsStaff, store.Jobs.Host.CannotRun(repositoryId, summaries));
         Assert.IsNull(store.Jobs.Host.CannotRun(repositoryId, store.Jobs.Engine.Kinds.Single(k => k.Kind == JobKinds.IndexRefresh)),
             "the other jobs do not need it");
         Assert.AreEqual(JobTexts.NeedsStaff, store.Jobs.Host.CannotRun(Guid.NewGuid(), maintenance), "a repository that is not linked");

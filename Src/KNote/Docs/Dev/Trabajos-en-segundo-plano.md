@@ -108,6 +108,11 @@ propio.**
   último cambio hecho si se cortó, B25), el cursor de la rotación y el índice de las `@Similar` (otro índice: se borran todas y empieza de
   nuevo). Cede entre notas. Una ejecución que no cambia nada es `NothingToDo` (sin fila en el registro); la línea de las demás:
   «120 notes · Similar +34 −12 · Mentions +5 −1» (`RelationSuggestionRules.Line`).
+- **`ScheduledSummariesJob`** («Scheduled summaries», KNote Atlas 3b; `Ai/Jobs`, lo del `Service` en `Service/Jobs/ScheduledSummaries`;
+  mesa `Ai`, `Maintenance`, con testigo, periódico, **encendido de serie** (sin programaciones no hace nada ni escribe), cada 15 min): una
+  programación vencida por ejecución (`MoreWork` si quedan), con el LLM recomendado del repositorio (su condición) y el correo de la
+  instalación (`IEmailSender`; sin cuenta o si falla, la nota queda y el error se dice). No cede a mitad. En `ClientWin`, Staff en el
+  repositorio. Detalle en `Atlas-documentos-y-resumenes.md`.
 - «Background work on this computer» (`IKntJobHost.AutomaticWork`; apagado en `ClientWin`, encendido en el `Server` y KNote Local):
   apagado, no se hace el trabajo automático de la mesa `Ai` (periódicos y empujones), pero sí lo que pide una persona y lo que KNote lanza
   tras su trabajo; la mesa ligera no cambia.
@@ -168,7 +173,7 @@ manual, `Tests/Helpers/JobEngineTestKit`; dos motores sobre la misma BD para el 
 - **`DesktopJobHost`**: los repositorios enlazados (leídos en cada tic), el servicio de su `ServiceRef` (nunca se cierra) y un id de
   instalación estable (equipo, usuario y carpeta de la app). Registra `HistoryPurgeJob` (al abrir cada repositorio y a las 03:00:
   **`ServiceRef` no vacía la papelera al construirse**), `IndexRefreshJob`, `IndexMaintenanceJob`, `RelationsMaintenanceJob` y `ResourcesMaintenanceJob`
-  (apagados de serie) y, como `KntDelegateJob`, los trabajos de KNote Atlas (mesa `Ai`) y las alarmas (mesa ligera).
+  (apagados de serie), `ScheduledSummariesJob` (encendido, con la cuenta de Options › Email) y, como `KntDelegateJob`, los trabajos de KNote Atlas (mesa `Ai`) y las alarmas (mesa ligera).
 - **«Background work on this computer»** (`GeneralConfig.BackgroundWork`, **apagado por defecto**) es `DesktopJobHost.AutomaticWork`:
   encendido, la app hace el trabajo automático de la mesa `Ai`; la purga y las alarmas corren siempre. El mantenimiento exige además Staff
   en su repositorio (`DesktopJobHost.CannotRun`).

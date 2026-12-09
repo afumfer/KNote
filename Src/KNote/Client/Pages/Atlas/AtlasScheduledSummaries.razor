@@ -13,7 +13,7 @@
 @inject NotificationService notificationService
 @inject KntWindows kntWindows
 
-<KntFormSection Icon="@KntSections.AtlasScheduledSummaries.Icon" Title="@KntSections.AtlasScheduledSummaries.Text" Description="@Help">
+<KntFormSection Icon="@KntSections.AtlasScheduledSummaries.Icon" Title="@KntSections.AtlasScheduledSummaries.Text" Description="@ScheduledSummaryRules.Help">
     @if (info != null)
     {
         @if (string.IsNullOrWhiteSpace(info.LlmModel))
@@ -39,7 +39,7 @@
                       Disabled="@(Selected == null || LastNote(Selected) == null)" />
         <RadzenButton Text="Refresh" Icon="refresh" Size="ButtonSize.Small" Variant="Variant.Text" Click="Load" />
     </RadzenStack>
-    <EntityList List="schedules" LoadFailed="loadFailed" Retry="Load" FailedText="The scheduled summaries could not be read.">
+    <EntityList List="schedules" LoadFailed="loadFailed" Retry="Load" FailedText="@ScheduledSummaryRules.LoadFailed">
         <AllItems>
             <RadzenDataGrid Data="@schedules" TItem="ScheduledSummaryDto" Density="@Density.Compact" AllowColumnResize="true"
                             class="knt-list" AllowAlternatingRows="false" SelectionMode="DataGridSelectionMode.Single" @bind-Value="selection"
@@ -50,10 +50,10 @@
                         <Template Context="schedule">@ScheduledSummaryRules.FrequencyText(schedule)</Template>
                     </RadzenDataGridColumn>
                     <RadzenDataGridColumn TItem="ScheduledSummaryDto" Title="Next time" Width="140px">
-                        <Template Context="schedule">@(schedule.Enabled ? ScheduledSummaryRules.NextOccurrence(schedule, DateTime.Now).ToString("g") : "Off")</Template>
+                        <Template Context="schedule">@ScheduledSummaryRules.NextText(schedule, DateTime.Now)</Template>
                     </RadzenDataGridColumn>
                     <RadzenDataGridColumn TItem="ScheduledSummaryDto" Title="Folder">
-                        <Template Context="schedule">@(schedule.FolderPath ?? "All folders")</Template>
+                        <Template Context="schedule">@(schedule.FolderPath ?? ScheduledSummaryRules.AllFolders)</Template>
                     </RadzenDataGridColumn>
                     <RadzenDataGridColumn TItem="ScheduledSummaryDto" Title="Last result">
                         <Template Context="schedule">
@@ -86,10 +86,6 @@
 
 @code {
     [Inject] private TooltipService tooltipService { get; set; } = null!;
-
-    private const string Help = "Period summaries that KNote makes by itself and emails: weekly (the previous week, Monday to Sunday) or "
-        + "monthly (the previous month), at a time of the installation that keeps the job «Scheduled summaries» (Background jobs). "
-        + "A new schedule starts at its next time; «Run now» makes its last period at once. A summary takes the model for minutes: schedule them at night.";
 
     private ScheduledSummariesInfoDto? info;
     private List<ScheduledSummaryDto>? schedules;
@@ -199,7 +195,7 @@
 
     private async Task OnDelete(ScheduledSummaryDto schedule)
     {
-        var confirmed = await dialogService.Confirm($"Delete the scheduled summary - {schedule.Name} -? The summaries it made are kept.",
+        var confirmed = await dialogService.Confirm(ScheduledSummaryRules.DeleteQuestion(schedule),
             "Delete scheduled summary", new ConfirmOptions { OkButtonText = "Delete", CancelButtonText = "Cancel" });
         if (confirmed == true)
             await Save(schedules!.Where(s => s.ScheduleId != schedule.ScheduleId).ToList());
@@ -231,7 +227,7 @@
         {
             Severity = result.Entity == null ? NotificationSeverity.Success : NotificationSeverity.Info,
             Summary = schedule.Name,
-            Detail = result.Entity ?? "Asked: it is made in a moment and its result appears here.",
+            Detail = result.Entity ?? ScheduledSummaryRules.RunNowAsked,
             Duration = result.Entity == null ? KntNotifications.SuccessDuration : KntNotifications.ErrorDuration
         });
         await Load();
