@@ -58,21 +58,15 @@ public class NoteGraphForm : KntForm, IViewNoteGraph
         _level = FooterButtons.Create("One more level");
         WithIcon(_level, KntIcon.Add);
         _level.Click += async (s, e) => await ReloadAsync(_ctrl.ToggleLevelAsync);
-        _zoomOut = FooterButtons.Create("Zoom out");
-        WithIcon(_zoomOut, KntIcon.ZoomOut);
-        _zoomOut.Click += async (s, e) => await ZoomAsync(-1);
-        _zoomIn = FooterButtons.Create("Zoom in");
-        WithIcon(_zoomIn, KntIcon.ZoomIn);
-        _zoomIn.Click += async (s, e) => await ZoomAsync(1);
-        _fit = FooterButtons.Create("Fit");
-        WithIcon(_fit, KntIcon.ZoomFit);
-        _fit.Click += async (s, e) => await ZoomAsync(0);
-        _toolTip.SetToolTip(_fit, "As wide as the window (at most twice its own size).");
+        // The zoom as in the web app: icons only (what they do, in their tooltips), «Fit» between «Zoom out» and «Zoom in».
+        _zoomOut = ZoomButton(KntIcon.ZoomOut, "Zoom out", -1);
+        _fit = ZoomButton(KntIcon.ZoomFit, "Fit: as wide as the window (at most twice its own size)", 0);
+        _zoomIn = ZoomButton(KntIcon.ZoomIn, "Zoom in", 1);
         _status = new Label
         {
             AutoSize = false, AutoEllipsis = true, TextAlign = ContentAlignment.MiddleLeft, ForeColor = SystemColors.GrayText, Text = Hint
         };
-        _header.Controls.AddRange([_suggested, _level, _zoomOut, _zoomIn, _fit, _status]);
+        _header.Controls.AddRange([_suggested, _level, _zoomOut, _fit, _zoomIn, _status]);
         _header.Layout += (s, e) => LayoutHeader();
 
         _graphView = new KntEditView { Dock = DockStyle.Fill, BorderStyle = BorderStyle.FixedSingle, ContentScriptsEnabled = true };
@@ -153,6 +147,16 @@ public class NoteGraphForm : KntForm, IViewNoteGraph
         }
     }
 
+    // A square button with only its icon, 29 × 29 at 96 dpi (as high as the others), scaled with the form; step for ZoomAsync.
+    private Button ZoomButton(KntIcon icon, string text, int step)
+    {
+        var button = new Button { Size = new Size(29, 29), UseVisualStyleBackColor = true, AccessibleName = text };
+        button.SetKntIcon(icon);
+        button.Click += async (s, e) => await ZoomAsync(step);
+        _toolTip.SetToolTip(button, text);
+        return button;
+    }
+
     private static void WithIcon(ButtonBase control, KntIcon icon)
     {
         control.SetKntIcon(icon);
@@ -173,10 +177,10 @@ public class NoteGraphForm : KntForm, IViewNoteGraph
     {
         var gap = LogicalToDeviceUnits(8);
         var x = LogicalToDeviceUnits(8);
-        foreach (Control control in new Control[] { _suggested, _level, _zoomOut, _zoomIn, _fit })
+        foreach (Control control in new Control[] { _suggested, _level, _zoomOut, _fit, _zoomIn })
         {
             control.Location = new Point(x, (_header.ClientSize.Height - control.Height) / 2);
-            x += control.Width + (control == _level || control == _fit ? 2 * gap : gap / 2);
+            x += control.Width + (control == _level || control == _zoomIn ? 2 * gap : gap / 4);
         }
         _status.Bounds = new Rectangle(x, 0, Math.Max(0, _header.ClientSize.Width - x - gap), _header.ClientSize.Height);
     }

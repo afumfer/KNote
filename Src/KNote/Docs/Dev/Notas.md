@@ -134,7 +134,7 @@ Detalle para trabajar en las notas y sus partes. Reglas generales en el `CLAUDE.
   `DotNetObjectReference` y abre el visor). ClientWin: `NoteGraphCtrl` (incluido, sin `[KntAuthorize]`) y `NoteGraphForm`, no modal, con
   `KntDiagrams.GraphPage` (la política de las notas con diagramas), el mensaje `open:n3` de WebView2 y el zoom por
   `ExecuteScriptAsync` (no lo para la CSP); cabecera sin `AutoSize` (botones de `FooterButtons`, colocados en su `Layout`, con icono delante del texto: `FitTexts` cuenta
-  la imagen); sin pie (se cierra con la ventana); `GraphPage` anula el
+  la imagen; el zoom, como en la Web, solo iconos con su tooltip: «Zoom out», «Fit», «Zoom in»); sin pie (se cierra con la ventana); `GraphPage` anula el
   ancho máximo de 900 del `body` y el recuadro del `pre` de la hoja de las notas: el `pre` ocupa la ventana y es lo único con scroll; el botón, en la cabecera de
   «Trace notes from» de `NoteEditorForm` (también en consulta).
 - Tests: `RepositoryParityTests/TraceNotesParityTests`, `ServiceTests/RelationsMaintenanceJobTests`, `ServiceTests/SuggestedRelationsTests`,
