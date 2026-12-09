@@ -64,6 +64,7 @@ public partial class RepositoryEditorForm : KntEditorForm, IViewEditor<Repositor
         NumericUpDown AddValue(string label, int max, int min, string help)
         {
             var row = layout.RowCount++;
+            layout.RowStyles.Add(new RowStyle(SizeType.AutoSize));
             layout.Controls.Add(new Label { Text = label, AutoSize = true, Anchor = AnchorStyles.Left, Margin = new Padding(3, 7, 12, 3) }, 0, row);
             var numeric = new NumericUpDown { Minimum = min, Maximum = max, Width = 90, Anchor = AnchorStyles.Left };
             var cell = new FlowLayoutPanel { AutoSize = true, FlowDirection = FlowDirection.LeftToRight, Margin = new Padding(0), WrapContents = false };
@@ -74,13 +75,18 @@ public partial class RepositoryEditorForm : KntEditorForm, IViewEditor<Repositor
             return numeric;
         }
 
+        // Each row as high as its content, and the room left in an empty last row: without it the table gave it to the last row, and
+        // its label (centered in the row) went far below its box.
         layout.RowCount = 1;
+        layout.RowStyles.Add(new RowStyle(SizeType.AutoSize));
         numericKeepAllMonths = AddValue("Months with all the versions:", HistoryRetentionDto.MaxMonths, 0, null);
         numericDailyUntilMonths = AddValue("Months with one version a day:", HistoryRetentionDto.MaxMonths, 0, "Then, one a month.");
         numericMaxCopiesPerNote = AddValue("Versions per note:", HistoryRetentionDto.MaxCopiesLimit, 1, "The oldest ones go first.");
         numericMaxContentSizeMB = AddValue("Largest note copied (MB):", HistoryRetentionDto.MaxContentSizeLimitMB, 0, "A bigger note is noted without its copy.");
         numericDeletedNotesDays = AddValue("Days in the deleted notes:", HistoryRetentionDto.MaxDeletedNotesDays, 0, "Then it can no longer be recovered.");
         numericJobLogDays = AddValue("Days of the background jobs log:", HistoryRetentionDto.MaxJobLogDays, 0, "0: the background jobs are not noted.");
+        layout.RowCount++;
+        layout.RowStyles.Add(new RowStyle(SizeType.Percent, 100));
 
         tabPageHistory = new TabPage("History") { Padding = tabPageAttributes.Padding, UseVisualStyleBackColor = true };
         tabPageHistory.Controls.Add(layout);
