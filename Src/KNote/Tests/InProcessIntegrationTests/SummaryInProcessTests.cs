@@ -116,6 +116,42 @@ public class SummaryInProcessTests
         Assert.IsGreaterThan(0, counted.Notes);
     }
 
+    // 3b.4 (B16, B20): the scheduled summaries of the session's repository, read and kept by who is responsible (they carry email
+    // addresses), validated; «Run now» marks one and says why it is not made at once (here, the repository has no recommended LLM).
+    [TestMethod]
+    public async Task TheScheduledSummaries_AreForWhoIsResponsible_AndRunNowSaysWhy()
+    {
+        var (staff, _) = await NewClientAsync(nameof(EnumRoles.Staff));
+        using var _ = staff;
+        var schedule = new ScheduledSummaryDto { Name = $"Week {Guid.NewGuid():N}"[..20], EmailAddresses = { "ana@example.com" } };
+
+        var refusedRead = await staff.GetAsync("api/summaries/schedules");
+        var refusedSave = await staff.PutAsJsonAsync("api/summaries/schedules", new ScheduledSummariesDto { Schedules = { schedule } });
+        var wrong = await _admin.PutAsJsonAsync("api/summaries/schedules",
+            new ScheduledSummariesDto { Schedules = { new ScheduledSummaryDto { Name = "Bad", EmailAddresses = { "not an address" } } } });
+        var saved = await _admin.PutAsJsonAsync("api/summaries/schedules", new ScheduledSummariesDto { Schedules = { schedule } });
+        var read = await _admin.GetFromJsonAsync<Result<ScheduledSummariesInfoDto>>("api/summaries/schedules", _json);
+        var id = read!.Entity.Schedules.Single().ScheduleId;
+        var run = await _admin.PostAsync($"api/summaries/schedules/{id}/run", null);
+        var refusedRun = await staff.PostAsync($"api/summaries/schedules/{id}/run", null);
+
+        Assert.AreEqual(HttpStatusCode.Forbidden, refusedRead.StatusCode);
+        Assert.AreEqual(HttpStatusCode.Forbidden, refusedSave.StatusCode);
+        Assert.AreEqual(HttpStatusCode.Forbidden, refusedRun.StatusCode);
+        Assert.AreEqual(HttpStatusCode.BadRequest, wrong.StatusCode);
+        StringAssert.Contains(JsonSerializer.Deserialize<Result<ScheduledSummariesDto>>(await wrong.Content.ReadAsStringAsync(), _json)!.ErrorMessage,
+            "not valid email address");
+        Assert.IsTrue(saved.IsSuccessStatusCode, await saved.Content.ReadAsStringAsync());
+        CollectionAssert.AreEqual(new[] { "ana@example.com" }, read.Entity.Schedules.Single().EmailAddresses);
+        var runBody = await run.Content.ReadAsStringAsync();
+        Assert.IsTrue(run.IsSuccessStatusCode, runBody);
+        StringAssert.StartsWith(JsonSerializer.Deserialize<Result<string>>(runBody, _json)!.Entity, JobTexts.NoRecommendedLlm);
+        var after = await _admin.GetFromJsonAsync<Result<ScheduledSummariesInfoDto>>("api/summaries/schedules", _json);
+        Assert.IsTrue(after!.Entity.States.Single().RunNowRequested);
+
+        Assert.IsTrue((await _admin.PutAsJsonAsync("api/summaries/schedules", new ScheduledSummariesDto())).IsSuccessStatusCode);
+    }
+
     // 2.3 (CU-15): the selection of a summary and the corrections of «Review selection», for a Staff; not for a Guest.
     [TestMethod]
     public async Task TheSelection_AndItsCorrections_AreForAStaff()

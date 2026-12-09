@@ -170,6 +170,10 @@ public static class KntConst
     // The suggested relations (KNote Atlas, stage 3b, B7, RelationsStateDto, JSON): where the job «Suggested relations» is (the changes
     // already seen, the rotation, the index its similar notes come from). Only the job writes it; never noted.
     public static string AiRelationsStateKey { get; private set; } = "AI_RELATIONS_STATE";
+    // The scheduled summaries (KNote Atlas, stage 3b, B16, ScheduledSummariesDto, JSON): only ProjectManager reads and saves them, noted
+    // with their values. Where each one is (ScheduledSummariesStateDto, JSON): only the job and «Run now» write it; never noted.
+    public static string AiScheduledSummariesKey { get; private set; } = "AI_SCHEDULED_SUMMARIES";
+    public static string AiScheduledSummariesStateKey { get; private set; } = "AI_SCHEDULED_SUMMARIES_STATE";
 
     // KNote Atlas, stage 2 (2.2, D2, D3): the noise policy (the note types and the folders left out of the summaries, by their
     // ids) and the two tags of a note that put it out or in. The tags start with '#': '@' is for KNote's note types. They are

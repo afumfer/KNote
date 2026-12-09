@@ -93,6 +93,8 @@ public class CommandAuthorizationMatrixTests
         Add(nameof(EnumRoles.Staff), "KntResourceContentPrepareMaintenanceAsyncCommand", "KntResourceContentSaveMaintenanceRunAsyncCommand");
         // KNote Atlas, stage 3b (B6): the suggested relations (only with the job on and its lease here).
         Add(nameof(EnumRoles.Staff), "KntRelationsMaintainAsyncCommand");
+        // KNote Atlas, stage 3b (B17): the job of the scheduled summaries takes one and keeps how it ended (only with the job on and its lease here).
+        Add(nameof(EnumRoles.Staff), "KntSummaryTakeScheduledSummaryAsyncCommand", "KntSummarySaveScheduledSummaryRunAsyncCommand");
         Add(nameof(EnumRoles.Staff), "KntRelationsConfirmAsyncCommand");
         Add(nameof(EnumRoles.Staff), "KntRelationsDismissAsyncCommand");
         Add(nameof(EnumRoles.Guest), "KntRelationsGetSuggestedAsyncCommand");
@@ -155,7 +157,10 @@ public class CommandAuthorizationMatrixTests
             "KntAtlasContextCreateProfileAsyncCommand", "KntAtlasContextFillProfileFoldersAndTypesAsyncCommand",
             "KntAtlasContextCreateGlossaryAsyncCommand", "KntAtlasContextCustomizeTaskAsyncCommand",
             // KNote Atlas, stage 2 (2.2, D3): keeping the noise policy (the person responsible).
-            "KntSummarySaveNoisePolicyAsyncCommand");
+            "KntSummarySaveNoisePolicyAsyncCommand",
+            // KNote Atlas, stage 3b (B16, B20): the scheduled summaries (the person in charge: they carry email addresses).
+            "KntSummaryGetScheduledSummariesAsyncCommand", "KntSummarySaveScheduledSummariesAsyncCommand",
+            "KntSummaryRunScheduledSummaryNowAsyncCommand");
 
         // Repository administration.
         Add(nameof(EnumRoles.Admin),

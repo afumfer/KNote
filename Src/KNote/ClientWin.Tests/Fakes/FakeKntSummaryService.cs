@@ -67,4 +67,25 @@ internal class FakeKntSummaryService : IKntSummaryService
 
     public Task<Result<NoteDto>> SavePeriodSummaryAsync(PeriodSummarySaveDto summary) =>
         (SavePeriodSummaryAsyncImpl ?? throw new NotSupportedException($"{nameof(SavePeriodSummaryAsync)} not configured for this test"))(summary);
+
+    public Func<Task<Result<ScheduledSummariesInfoDto>>>? GetScheduledSummariesAsyncImpl { get; set; }
+    public Func<ScheduledSummariesDto, Task<Result<ScheduledSummariesDto>>>? SaveScheduledSummariesAsyncImpl { get; set; }
+    public Func<Guid, Task<Result<string>>>? RunScheduledSummaryNowAsyncImpl { get; set; }
+    public Func<DateTime, Task<Result<ScheduledSummaryRunDto>>>? TakeScheduledSummaryAsyncImpl { get; set; }
+    public Func<ScheduledSummaryStateDto, DateTime, Task<Result<int>>>? SaveScheduledSummaryRunAsyncImpl { get; set; }
+
+    public Task<Result<ScheduledSummariesInfoDto>> GetScheduledSummariesAsync() =>
+        (GetScheduledSummariesAsyncImpl ?? throw new NotSupportedException($"{nameof(GetScheduledSummariesAsync)} not configured for this test"))();
+
+    public Task<Result<ScheduledSummariesDto>> SaveScheduledSummariesAsync(ScheduledSummariesDto schedules) =>
+        (SaveScheduledSummariesAsyncImpl ?? throw new NotSupportedException($"{nameof(SaveScheduledSummariesAsync)} not configured for this test"))(schedules);
+
+    public Task<Result<string>> RunScheduledSummaryNowAsync(Guid scheduleId) =>
+        (RunScheduledSummaryNowAsyncImpl ?? throw new NotSupportedException($"{nameof(RunScheduledSummaryNowAsync)} not configured for this test"))(scheduleId);
+
+    public Task<Result<ScheduledSummaryRunDto>> TakeScheduledSummaryAsync(DateTime now) =>
+        (TakeScheduledSummaryAsyncImpl ?? throw new NotSupportedException($"{nameof(TakeScheduledSummaryAsync)} not configured for this test"))(now);
+
+    public Task<Result<int>> SaveScheduledSummaryRunAsync(ScheduledSummaryStateDto state, DateTime now) =>
+        (SaveScheduledSummaryRunAsyncImpl ?? throw new NotSupportedException($"{nameof(SaveScheduledSummaryRunAsync)} not configured for this test"))(state, now);
 }

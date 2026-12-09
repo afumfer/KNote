@@ -5,6 +5,7 @@ using System.Threading.Tasks;
 using KNote.Ai;
 using KNote.Model;
 using KNote.Model.Dto;
+using KNote.Model.Jobs;
 using KNote.Server.Ai;
 using KNote.Server.Helpers;
 using KNote.Service.Core;
@@ -114,6 +115,30 @@ public class SummaryController : ControllerBase
     [HttpPost("noise-policy/count")]
     public Task<IActionResult> CountNoise([FromBody] NoisePolicyDto policy) =>
         RunAsync(nameof(CountNoise), () => _service.Summaries.CountNoiseAsync(policy ?? new NoisePolicyDto()));
+
+    // KNote Atlas, stage 3b (B16, B20): the scheduled summaries of the session's repository, ProjectManager and Admin, as their commands
+    // (they carry email addresses). «Run now» marks the schedule and nudges the job in the Server's engine (if another installation keeps
+    // it, that one makes it at its next run: the notice says so).
+    [HttpGet("schedules")]
+    [Authorize(Roles = "ProjectManager, Admin")]
+    public Task<IActionResult> GetScheduledSummaries() =>
+        RunAsync(nameof(GetScheduledSummaries), () => _service.Summaries.GetScheduledSummariesAsync());
+
+    [HttpPut("schedules")]
+    [Authorize(Roles = "ProjectManager, Admin")]
+    public Task<IActionResult> SaveScheduledSummaries([FromBody] ScheduledSummariesDto schedules) =>
+        RunAsync(nameof(SaveScheduledSummaries), () => _service.Summaries.SaveScheduledSummariesAsync(schedules ?? new ScheduledSummariesDto()));
+
+    [HttpPost("schedules/{scheduleId:guid}/run")]
+    [Authorize(Roles = "ProjectManager, Admin")]
+    public Task<IActionResult> RunScheduledSummaryNow(Guid scheduleId) =>
+        RunAsync(nameof(RunScheduledSummaryNow), async () =>
+        {
+            var marked = await _service.Summaries.RunScheduledSummaryNowAsync(scheduleId);
+            if (marked.IsValid && _service.RepositoryRef?.RepositoryId is Guid repositoryId)
+                _jobs.Engine.RunNow(repositoryId, JobKinds.ScheduledSummaries, _service.UserIdentityName);
+            return marked;
+        });
 
     // KNote Atlas 2.3 (CU-15): the selection of the notes of a summary, without the AI, and the changes of «Review selection», kept
     // in «Note relevance». Staff+, with the roles of the commands (EnforceAuthorization).

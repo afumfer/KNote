@@ -43,6 +43,18 @@ public class SummaryWebApiService : BaseService, ISummaryWebApiService
         SendAsync<NoiseCountDto>(ct => _httpClient.PostAsJsonAsync("api/summaries/noise-policy/count", policy, ct), "Count the noise",
             cancellationToken: cancellationToken);
 
+    public Task<Result<ScheduledSummariesInfoDto>> GetScheduledSummariesAsync(CancellationToken cancellationToken = default) =>
+        SendAsync<ScheduledSummariesInfoDto>(ct => _httpClient.GetAsync("api/summaries/schedules", ct), "Scheduled summaries",
+            cancellationToken: cancellationToken);
+
+    public Task<Result<ScheduledSummariesDto>> SaveScheduledSummariesAsync(ScheduledSummariesDto schedules, CancellationToken cancellationToken = default) =>
+        SendAsync<ScheduledSummariesDto>(ct => _httpClient.PutAsJsonAsync("api/summaries/schedules", schedules, ct), "Save the scheduled summaries",
+            emitNotifySucess: true, cancellationToken: cancellationToken);
+
+    public Task<Result<string>> RunScheduledSummaryNowAsync(Guid scheduleId, CancellationToken cancellationToken = default) =>
+        SendAsync<string>(ct => _httpClient.PostAsync($"api/summaries/schedules/{scheduleId}/run", null, ct), "Run the scheduled summary now",
+            cancellationToken: cancellationToken);
+
     public Task<Result<NoteSelectionResultDto>> PrepareSelectionAsync(NoteSelectionRequestDto request, CancellationToken cancellationToken = default) =>
         SendAsync<NoteSelectionResultDto>(ct => _httpClient.PostAsJsonAsync("api/summaries/selection", request, ct), "Prepare the selection",
             cancellationToken: cancellationToken);

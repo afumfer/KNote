@@ -237,6 +237,7 @@ public static class KntHistory
     public const string CitationMarkTitle = "Mark of note citations";
     public const string AiModelsTitle = "AI models";
     public const string NoisePolicyTitle = "Noise policy";
+    public const string ScheduledSummariesTitle = "Scheduled summaries";
     public const string HistoryRetentionTitle = "History retention";
     public const string JobsSettingsTitle = "Background jobs";
 

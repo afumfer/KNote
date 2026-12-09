@@ -18,6 +18,10 @@ public interface ISummaryWebApiService
     Task<Result<NoisePolicyDto>> GetNoisePolicyAsync(CancellationToken cancellationToken = default);
     Task<Result<NoisePolicyDto>> SaveNoisePolicyAsync(NoisePolicyDto policy, CancellationToken cancellationToken = default);
     Task<Result<NoiseCountDto>> CountNoiseAsync(NoisePolicyDto policy, CancellationToken cancellationToken = default);
+    // KNote Atlas 3b (B16, B20): the scheduled summaries (ProjectManager) and «Run now» (a notice when it is not made at once, or null).
+    Task<Result<ScheduledSummariesInfoDto>> GetScheduledSummariesAsync(CancellationToken cancellationToken = default);
+    Task<Result<ScheduledSummariesDto>> SaveScheduledSummariesAsync(ScheduledSummariesDto schedules, CancellationToken cancellationToken = default);
+    Task<Result<string>> RunScheduledSummaryNowAsync(Guid scheduleId, CancellationToken cancellationToken = default);
     // KNote Atlas 2.3: the selection of a summary and the corrections of «Review selection».
     Task<Result<NoteSelectionResultDto>> PrepareSelectionAsync(NoteSelectionRequestDto request, CancellationToken cancellationToken = default);
     Task<Result<List<RelevanceAiAnswerDto>>> ClassifyDoubtfulAsync(NoteClassificationRequestDto request, CancellationToken cancellationToken = default);

@@ -10,12 +10,14 @@ using KNote.Model.Core;
 using KNote.Model.Dto;
 using KNote.Model.Jobs;
 using KNote.Server.Ai;
+using KNote.Server.Local;
 using KNote.Service.Core;
 using KNote.Service.Interfaces;
 using KNote.Service.Jobs;
 using Microsoft.Extensions.DependencyInjection;
 using Microsoft.Extensions.Hosting;
 using Microsoft.Extensions.Logging;
+using Microsoft.Extensions.Options;
 
 namespace KNote.Server.Helpers;
 
@@ -77,7 +79,8 @@ public class KntAtlasJobs : BackgroundService
     private readonly ILogger<KntAtlasJobs> _logger;
 
     public KntAtlasJobs(KntRepositories repositories, IAiChatClientProvider chatClients, KntJobsService jobs, ILogger<KntAtlasJobs> logger,
-        IKntEmbeddingGenerators generators = null, IKntDocumentReader documentReader = null, AiProvidersCatalog providers = null)
+        IKntEmbeddingGenerators generators = null, IKntDocumentReader documentReader = null, AiProvidersCatalog providers = null,
+        IEmailSender emailSender = null, IOptions<EmailConfig> email = null, KntLocalData localData = null)
     {
         _logger = logger;
         _documentReader = documentReader;
@@ -92,6 +95,13 @@ public class KntAtlasJobs : BackgroundService
         // (the repository's recommended LLM among them); when it did something, the index as after «Process pending resources».
         _engine.Register(new ResourcesMaintenanceJob(() => providers?.ChatProviders ?? [], provider => chatClients.Create(provider, []),
             service => IndexAfter(service.RepositoryRef?.RepositoryId ?? Guid.Empty, service.RepositoryRef?.Name, null, AtlasJobProgress.AfterResources)));
+        // KNote Atlas, stage 3b (B17-B19): the scheduled summaries, on by default (without schedules it does nothing), with the recommended LLM
+        // among the Server's chat providers, emailed with the Server's account (the "Email" section; in KNote Local, This computer › Email).
+        _engine.Register(new ScheduledSummariesJob(() => providers?.ChatProviders ?? [], provider => chatClients.Create(provider, []),
+            () => email?.Value is { } config && !string.IsNullOrWhiteSpace(config.Host) && !string.IsNullOrWhiteSpace(config.FromAddress)
+                ? SmtpSettings.FromConfig(config) : null,
+            emailSender, localData != null ? "The email account of this computer is not configured (This computer › Email)"
+                : "The email account of this Server is not configured (the \"Email\" section: Host, FromAddress)"));
     }
 
     private readonly IKntDocumentReader _documentReader;

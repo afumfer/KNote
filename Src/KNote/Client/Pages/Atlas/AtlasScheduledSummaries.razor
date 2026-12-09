@@ -1,0 +1,239 @@
+@using KNote.Model.Core
+
+@* KNote Atlas, stage 3b (3b.4, B16-B20, CU-21): the tab «Scheduled summaries» (ProjectManager), the period summaries KNote makes by itself
+   (weekly or monthly, at a time) and emails to some addresses. The list (name, when, next time, last result with its note and the error of
+   the email), New, Edit, Delete and «Run now» in the header and in the right click; each change saves the whole list. «Run now» marks the
+   schedule with its last period and nudges the job: its result is read again when the jobs hub says the job changed (KntJobWatch) while
+   one is asked or running. The model is the repository's recommended LLM: the tab says which, or that there is none. *@
+
+@implements IDisposable
+@inject IStore store
+@inject DialogService dialogService
+@inject ContextMenuService contextMenuService
+@inject NotificationService notificationService
+@inject KntWindows kntWindows
+
+<KntFormSection Icon="@KntSections.AtlasScheduledSummaries.Icon" Title="@KntSections.AtlasScheduledSummaries.Text" Description="@Help">
+    @if (info != null)
+    {
+        @if (string.IsNullOrWhiteSpace(info.LlmModel))
+        {
+            <RadzenAlert AlertStyle="AlertStyle.Warning" Shade="Shade.Lighter" Variant="Variant.Flat" AllowClose="false" Size="AlertSize.Small">
+                @JobTexts.NoRecommendedLlm: no scheduled summary is made until it has one.
+            </RadzenAlert>
+        }
+        else
+        {
+            <RadzenText TextStyle="TextStyle.Body2" class="rz-mb-2">Made with the repository's recommended LLM, <b>@info.LlmModel</b>.</RadzenText>
+        }
+    }
+    <RadzenStack Orientation="Orientation.Horizontal" Gap="0.5rem" class="rz-mb-2" Wrap="FlexWrap.Wrap">
+        <RadzenButton Text="New…" Icon="add" Size="ButtonSize.Small" Click="OnNew" Disabled="@(info == null || saving.IsBusy)" />
+        <RadzenButton Text="Edit…" Icon="edit" Size="ButtonSize.Small" Variant="Variant.Text" Click="@(() => OnEdit(Selected!))"
+                      Disabled="@(Selected == null || saving.IsBusy)" />
+        <RadzenButton Text="Delete" Icon="delete" Size="ButtonSize.Small" Variant="Variant.Text" Click="@(() => OnDelete(Selected!))"
+                      Disabled="@(Selected == null || saving.IsBusy)" />
+        <RadzenButton Text="Run now" Icon="play_arrow" Size="ButtonSize.Small" Variant="Variant.Text" Click="@(() => OnRunNow(Selected!))"
+                      Disabled="@(Selected == null || running.IsBusy)" />
+        <RadzenButton Text="Open last summary" Icon="open_in_new" Size="ButtonSize.Small" Variant="Variant.Text" Click="@(() => OnOpenNote(Selected!))"
+                      Disabled="@(Selected == null || LastNote(Selected) == null)" />
+        <RadzenButton Text="Refresh" Icon="refresh" Size="ButtonSize.Small" Variant="Variant.Text" Click="Load" />
+    </RadzenStack>
+    <EntityList List="schedules" LoadFailed="loadFailed" Retry="Load" FailedText="The scheduled summaries could not be read.">
+        <AllItems>
+            <RadzenDataGrid Data="@schedules" TItem="ScheduledSummaryDto" Density="@Density.Compact" AllowColumnResize="true"
+                            class="knt-list" AllowAlternatingRows="false" SelectionMode="DataGridSelectionMode.Single" @bind-Value="selection"
+                            CellContextMenu="OnCellContextMenu" RowDoubleClick="@(args => OnEdit(args.Data!))">
+                <Columns>
+                    <RadzenDataGridColumn TItem="ScheduledSummaryDto" Property="Name" Title="Name" />
+                    <RadzenDataGridColumn TItem="ScheduledSummaryDto" Title="When">
+                        <Template Context="schedule">@ScheduledSummaryRules.FrequencyText(schedule)</Template>
+                    </RadzenDataGridColumn>
+                    <RadzenDataGridColumn TItem="ScheduledSummaryDto" Title="Next time" Width="140px">
+                        <Template Context="schedule">@(schedule.Enabled ? ScheduledSummaryRules.NextOccurrence(schedule, DateTime.Now).ToString("g") : "Off")</Template>
+                    </RadzenDataGridColumn>
+                    <RadzenDataGridColumn TItem="ScheduledSummaryDto" Title="Folder">
+                        <Template Context="schedule">@(schedule.FolderPath ?? "All folders")</Template>
+                    </RadzenDataGridColumn>
+                    <RadzenDataGridColumn TItem="ScheduledSummaryDto" Title="Last result">
+                        <Template Context="schedule">
+                            @{
+                                var state = StateOf(schedule);
+                            }
+                            <span>@ScheduledSummaryRules.ResultText(state, mark)</span>
+                        </Template>
+                    </RadzenDataGridColumn>
+                    <RadzenDataGridColumn TItem="ScheduledSummaryDto" Title="Email">
+                        <Template Context="schedule">
+                            @{
+                                var state = StateOf(schedule);
+                            }
+                            @if (!string.IsNullOrEmpty(state?.EmailError))
+                            {
+                                <span class="knt-load-error-text">Not sent: @state.EmailError</span>
+                            }
+                            else
+                            {
+                                <span>@AddressesText(schedule)</span>
+                            }
+                        </Template>
+                    </RadzenDataGridColumn>
+                </Columns>
+            </RadzenDataGrid>
+        </AllItems>
+    </EntityList>
+</KntFormSection>
+
+@code {
+    [Inject] private TooltipService tooltipService { get; set; } = null!;
+
+    private const string Help = "Period summaries that KNote makes by itself and emails: weekly (the previous week, Monday to Sunday) or "
+        + "monthly (the previous month), at a time of the installation that keeps the job «Scheduled summaries» (Background jobs). "
+        + "A new schedule starts at its next time; «Run now» makes its last period at once. A summary takes the model for minutes: schedule them at night.";
+
+    private ScheduledSummariesInfoDto? info;
+    private List<ScheduledSummaryDto>? schedules;
+    private bool loadFailed;
+    private string mark = NoteCitationLinker.DefaultMark;
+    private bool meaningAvailable;
+    private List<PeriodConceptRules.Choice> conceptChoices = [];
+    private IList<ScheduledSummaryDto> selection = new List<ScheduledSummaryDto>();
+    private ScheduledSummaryDto? Selected => selection.FirstOrDefault();
+    private readonly KntSingleFlight saving = new();
+    private readonly KntSingleFlight running = new();
+    private readonly KntLatestRequest listRequest = new();
+    private readonly CancellationTokenSource disposal = new();
+    private KntJobWatch? watch;
+
+    protected override async Task OnInitializedAsync()
+    {
+        mark = await store.SystemValues.GetCitationMarkAsync();
+        var status = await store.SemanticSearch.GetIndexStatusAsync(disposal.Token);
+        if (disposal.IsCancellationRequested)
+            return;
+        meaningAvailable = status.IsValid && SemanticIndexTexts.CanSearch(status.Entity);
+        var attributes = await store.KAttributes.GetAllAsync(disposal.Token);
+        if (disposal.IsCancellationRequested)
+            return;
+        if (attributes.IsValid)
+            conceptChoices = PeriodConceptRules.Choices(attributes.Entity);
+
+        // While one is asked or running, its result is read again when the job changes.
+        watch = new KntJobWatch(store.JobsHub, job => job.Kind == KNote.Model.Jobs.JobKinds.ScheduledSummaries, ReadAsync);
+        await Load();
+    }
+
+    public void Dispose()
+    {
+        watch?.Dispose();
+        listRequest.Dispose();
+        disposal.Cancel();
+        disposal.Dispose();
+    }
+
+    private async Task Load()
+    {
+        if (await ReadAsync(disposal.Token))
+            watch?.Start();
+    }
+
+    // The schedules and their state; true while one is asked or running (something to follow).
+    private async Task<bool> ReadAsync(CancellationToken cancellationToken)
+    {
+        var request = await listRequest.RunAsync(ct => store.Summaries.GetScheduledSummariesAsync(ct));
+        if (request.Canceled || cancellationToken.IsCancellationRequested)
+            return false;
+        var result = request.Value;
+        loadFailed = !result.IsValid;
+        if (result.IsValid)
+            Show(result.Entity);
+        await InvokeAsync(StateHasChanged);
+        return info?.States.Any(s => s.RunNowRequested || s.Result == EnumScheduledSummaryResult.Running) == true;
+    }
+
+    private void Show(ScheduledSummariesInfoDto read)
+    {
+        info = read;
+        schedules = read.Schedules.ToList();
+        selection = schedules.Where(s => selection.Any(x => x.ScheduleId == s.ScheduleId)).ToList();
+    }
+
+    private ScheduledSummaryStateDto? StateOf(ScheduledSummaryDto schedule) =>
+        info?.States.FirstOrDefault(s => s.ScheduleId == schedule.ScheduleId);
+
+    private static string AddressesText(ScheduledSummaryDto schedule) =>
+        schedule.EmailAddresses.Count == 0 ? "Not emailed" : ScheduledSummaryRules.AddressesText(schedule.EmailAddresses);
+
+    private void OnCellContextMenu(DataGridCellMouseEventArgs<ScheduledSummaryDto> args)
+    {
+        selection = [args.Data!];
+        KntActionsMenu.Open(contextMenuService, args, ActionsOf(args.Data!));
+    }
+
+    private List<KntAction> ActionsOf(ScheduledSummaryDto schedule)
+    {
+        var actions = new List<KntAction> { new("Edit", "edit", () => OnEdit(schedule)), new("Run now", "play_arrow", () => OnRunNow(schedule)) };
+        if (LastNote(schedule) != null)
+            actions.Add(new("Open last summary", "open_in_new", () => OnOpenNote(schedule)));
+        actions.Add(new("Delete", "delete", () => OnDelete(schedule), Danger: true));
+        return actions;
+    }
+
+    // The note of its last summary done.
+    private Guid? LastNote(ScheduledSummaryDto schedule) => StateOf(schedule) is { Result: EnumScheduledSummaryResult.Done, NoteId: Guid noteId } ? noteId : null;
+
+    // Opened right after the click (the browser only lets a window open then).
+    private Task OnOpenNote(ScheduledSummaryDto schedule) => LastNote(schedule) is Guid noteId ? kntWindows.OpenViewAsync(noteId) : Task.CompletedTask;
+
+    private async Task OnNew()
+    {
+        if (await EditAsync(new ScheduledSummaryDto(), "New scheduled summary") is ScheduledSummaryDto added)
+            await Save(schedules!.Append(added).ToList());
+    }
+
+    private async Task OnEdit(ScheduledSummaryDto schedule)
+    {
+        if (await EditAsync(schedule, "Edit scheduled summary") is ScheduledSummaryDto edited)
+            await Save(schedules!.Select(s => s.ScheduleId == schedule.ScheduleId ? edited : s).ToList());
+    }
+
+    private async Task OnDelete(ScheduledSummaryDto schedule)
+    {
+        var confirmed = await dialogService.Confirm($"Delete the scheduled summary - {schedule.Name} -? The summaries it made are kept.",
+            "Delete scheduled summary", new ConfirmOptions { OkButtonText = "Delete", CancelButtonText = "Cancel" });
+        if (confirmed == true)
+            await Save(schedules!.Where(s => s.ScheduleId != schedule.ScheduleId).ToList());
+    }
+
+    private Task<dynamic?> EditAsync(ScheduledSummaryDto schedule, string title) =>
+        dialogService.OpenAsync<AtlasScheduledSummaryEdit>(title, new Dictionary<string, object?>
+        {
+            { "Schedule", schedule },
+            { "Others", schedules!.Where(s => !ReferenceEquals(s, schedule)).ToList() },
+            { "MeaningAvailable", meaningAvailable },
+            { "ConceptChoices", conceptChoices }
+        }, KntDialogs.Framed(KntDialogs.Medium()));
+
+    private Task Save(List<ScheduledSummaryDto> list) => saving.RunAsync(async () =>
+    {
+        var result = await store.Summaries.SaveScheduledSummariesAsync(new ScheduledSummariesDto { Schedules = list });
+        if (result.IsValid)
+            await Load();
+        StateHasChanged();
+    });
+
+    private Task OnRunNow(ScheduledSummaryDto schedule) => running.RunAsync(async () =>
+    {
+        var result = await store.Summaries.RunScheduledSummaryNowAsync(schedule.ScheduleId);
+        if (!result.IsValid)
+            return;
+        notificationService.Notify(new NotificationMessage
+        {
+            Severity = result.Entity == null ? NotificationSeverity.Success : NotificationSeverity.Info,
+            Summary = schedule.Name,
+            Detail = result.Entity ?? "Asked: it is made in a moment and its result appears here.",
+            Duration = result.Entity == null ? KntNotifications.SuccessDuration : KntNotifications.ErrorDuration
+        });
+        await Load();
+    });
+}

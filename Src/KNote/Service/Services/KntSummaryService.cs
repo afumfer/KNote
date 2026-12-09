@@ -58,4 +58,19 @@ public class KntSummaryService : KntServiceBase, IKntSummaryService
 
     public async Task<Result<NoteDto>> SavePeriodSummaryAsync(PeriodSummarySaveDto summary) =>
         await ExecuteCommand(new KntSummarySavePeriodSummaryAsyncCommand(Service, summary));
+
+    public async Task<Result<ScheduledSummariesInfoDto>> GetScheduledSummariesAsync() =>
+        await ExecuteCommand(new KntSummaryGetScheduledSummariesAsyncCommand(Service));
+
+    public async Task<Result<ScheduledSummariesDto>> SaveScheduledSummariesAsync(ScheduledSummariesDto schedules) =>
+        await ExecuteCommand(new KntSummarySaveScheduledSummariesAsyncCommand(Service, schedules));
+
+    public async Task<Result<string>> RunScheduledSummaryNowAsync(Guid scheduleId) =>
+        await ExecuteCommand(new KntSummaryRunScheduledSummaryNowAsyncCommand(Service, scheduleId));
+
+    public async Task<Result<ScheduledSummaryRunDto>> TakeScheduledSummaryAsync(DateTime now) =>
+        await ExecuteCommand(new KntSummaryTakeScheduledSummaryAsyncCommand(Service, now));
+
+    public async Task<Result<int>> SaveScheduledSummaryRunAsync(ScheduledSummaryStateDto state, DateTime now) =>
+        await ExecuteCommand(new KntSummarySaveScheduledSummaryRunAsyncCommand(Service, state, now));
 }

@@ -21,6 +21,8 @@ public static class JobKinds
     public const string ResourcesMaintenance = "ResourcesMaintenance";
     // The suggested relations of the notes (KNote Atlas, stage 3b, B6): @Mentions and @Similar, periodic, nudged when a note changes, with a lease.
     public const string RelationsMaintenance = "RelationsMaintenance";
+    // The scheduled summaries (KNote Atlas, stage 3b, B17): periodic, every 15 minutes, with a lease; one due summary in each run.
+    public const string ScheduledSummaries = "ScheduledSummaries";
     public const string Resources = "Resources";
     public const string DocumentProcess = "DocumentProcess";
     // Not a job of the engine: the Application info notices a user received (T51). Its runs go to the history as the jobs' do.

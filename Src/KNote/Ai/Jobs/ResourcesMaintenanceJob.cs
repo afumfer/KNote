@@ -89,17 +89,9 @@ public sealed class ResourcesMaintenanceJob : IKntJob, IKntJobServiceCondition
         return outcome;
     }
 
-    // The repository's recommended LLM among the chat providers of this installation, without falling back on another one (A6, A7: the
-    // Admin chose that model for the repository): the provider, or why there is none.
-    private async Task<(AiProviderRef Provider, string Reason)> ModelAsync(IKntService service)
-    {
-        var resModels = await service.SystemValues.GetRepositoryAiModelsAsync().ConfigureAwait(false);
-        var model = resModels.IsValid ? resModels.Entity?.LlmModel : null;
-        if (string.IsNullOrWhiteSpace(model))
-            return (null, JobTexts.NoRecommendedLlm);
-        var provider = AiProviderSelection.ForRepository((_chatProviders() ?? []).Where(p => p.IsChat), model, null);
-        return provider == null ? (null, JobTexts.ModelNotHere(model)) : (provider, null);
-    }
+    // The repository's recommended LLM here, without falling back on another one (A6, A7): the provider, or why there is none.
+    private Task<(AiProviderRef Provider, string Reason)> ModelAsync(IKntService service) =>
+        AiJobModels.RecommendedLlmAsync(service, _chatProviders);
 
     private static async Task<bool> HasIndexAsync(IKntService service)
     {

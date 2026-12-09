@@ -278,6 +278,41 @@ public static class StructureChangeDescriber
         return details;
     }
 
+    /// <summary>
+    /// The scheduled summaries (stage 3b, B16), with their values (the addresses too: data decided by the person in charge): for each
+    /// schedule, «name · field» from its old value to its new one (added: from nothing; deleted: to nothing).
+    /// </summary>
+    public static StructureChangeDetailsDto ScheduledSummaries(ScheduledSummariesDto before, ScheduledSummariesDto after,
+        Func<Guid, string> folderPath, Func<Guid, string> attributeName)
+    {
+        var old = (before?.Schedules ?? new()).Where(s => s != null).ToList();
+        var now = (after?.Schedules ?? new()).Where(s => s != null).ToList();
+        var fields = new List<HistoryFieldChangeDto>();
+        foreach (var id in old.Select(s => s.ScheduleId).Concat(now.Select(s => s.ScheduleId)).Distinct())
+        {
+            var a = old.FirstOrDefault(s => s.ScheduleId == id);
+            var b = now.FirstOrDefault(s => s.ScheduleId == id);
+            var name = (b ?? a).Name;
+            string Folder(ScheduledSummaryDto s) => s?.FolderId is Guid folder ? folderPath?.Invoke(folder) ?? folder.ToString() : null;
+            string Attributes(ScheduledSummaryDto s) => s == null || !(s.ConceptAttributeIds?.Count > 0) ? null
+                : string.Join(", ", s.ConceptAttributeIds.Select(i => attributeName?.Invoke(i) ?? i.ToString()));
+            AddText(fields, $"{name} · Name", a?.Name, b?.Name);
+            AddText(fields, $"{name} · Enabled", a == null ? null : a.Enabled ? Yes : No, b == null ? null : b.Enabled ? Yes : No);
+            AddText(fields, $"{name} · When", a == null ? null : ScheduledSummaryRules.FrequencyText(a),
+                b == null ? null : ScheduledSummaryRules.FrequencyText(b));
+            AddText(fields, $"{name} · Folder", Folder(a), Folder(b));
+            AddText(fields, $"{name} · Keywords", a?.Keywords, b?.Keywords);
+            AddText(fields, $"{name} · Talks about", a?.MeaningText, b?.MeaningText);
+            AddText(fields, $"{name} · Concept attributes", Attributes(a), Attributes(b));
+            AddText(fields, $"{name} · Subject", a?.Subject, b?.Subject);
+            AddText(fields, $"{name} · Words", a?.Words.ToString(), b?.Words.ToString());
+            AddText(fields, $"{name} · Language", a?.Language, b?.Language);
+            AddText(fields, $"{name} · Email addresses", a == null ? null : ScheduledSummaryRules.AddressesText(a.EmailAddresses),
+                b == null ? null : ScheduledSummaryRules.AddressesText(b.EmailAddresses));
+        }
+        return Changed(fields);
+    }
+
     #endregion
 
     #region Merge

@@ -97,6 +97,7 @@ public static class JobTexts
         JobKinds.Resources => "Process pending resources",
         JobKinds.ResourcesMaintenance => "Photos and documents",
         JobKinds.RelationsMaintenance => "Suggested relations",
+        JobKinds.ScheduledSummaries => "Scheduled summaries",
         JobKinds.DocumentProcess => "Summary or translation",
         JobKinds.AlarmNotices => "Alarm notices",
         _ => kind

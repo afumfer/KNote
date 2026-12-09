@@ -205,8 +205,13 @@
         }
 }
 
-/* Dialogs drawn by Shared/KntDialogFrame (KntDialogs.Framed): its header and footer reach the dialog's edges. */
+/* Dialogs drawn by Shared/KntDialogFrame (KntDialogs.Framed): its header and footer reach the dialog's edges. The
+   content is a column, so the frame (.knt-dialog, flex-shrink) fits a dialog the user resized: without it the frame
+   kept its own height, its body scrolled past the dialog's bottom and the end of the content could not be reached. */
 .rz-dialog.knt-framed-dialog .rz-dialog-content {
+    display: flex;
+    flex-direction: column;
+    min-height: 0;
     padding: 0;
     overflow: hidden;
 }
