@@ -151,6 +151,7 @@
     // Signed in, out or in another repository: its name, its chat room and its alarms.
     private async void OnAuthenticationStateChanged(Task<AuthenticationState> state)
     {
+        store.SystemValues.ForgetCitationMark();
         await LoadRepositoryNameAsync();
         var authenticationState = await state;
         await UpdateChatRoomAsync(authenticationState);

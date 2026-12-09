@@ -295,7 +295,8 @@ public class KntAtlasContextComposeAsyncCommand : KntCommandServiceBase<AiCompos
             ProfileText = profile == null ? null : KntAtlasNotes.Text(Service, profile),
             ProfileNoteNumber = profile?.NoteNumber,
             GlossaryTerms = terms,
-            GlossaryNoteNumber = glossary?.NoteNumber
+            GlossaryNoteNumber = glossary?.NoteNumber,
+            CitationMark = await KntCitationMark.ReadAsync(Service)
         });
         return result;
     }

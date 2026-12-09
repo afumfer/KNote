@@ -585,7 +585,7 @@ public partial class NoteEditorForm : KntForm, IViewNoteEditorEmbeddable<NoteExt
                 var htmlContent = _ctrl.Service.Notes.UtilMarkdownToHtml(content.Replace(_ctrl.Service.RepositoryRef.ResourcesContainerRootUrl, KntConst.VirtualHostNameToFolderMapping));
 
                 await kntEditView.SetVirtualHostNameToFolderMapping(_ctrl.Service.RepositoryRef.ResourcesContainerRootPath);
-                await kntEditView.ShowNavigationContent(NoteCitationLinker.LinkForDesktop(htmlContent) + _ctrl.Store.KNoteWebViewStyle);
+                await kntEditView.ShowNavigationContent(NoteCitationLinker.LinkForDesktop(htmlContent, _ctrl.Service.RepositoryRef?.CitationMark) + _ctrl.Store.KNoteWebViewStyle);
             }
 
             ct.ForDescription = "navigation";
@@ -1396,7 +1396,7 @@ public partial class NoteEditorForm : KntForm, IViewNoteEditorEmbeddable<NoteExt
                 {
                     var htmlContent = _ctrl.Service.Notes.UtilMarkdownToHtml(kntEditView.MarkdownText.Replace(_ctrl.Service.RepositoryRef.ResourcesContainerRootUrl, KntConst.VirtualHostNameToFolderMapping));
                     await kntEditView.SetVirtualHostNameToFolderMapping(_ctrl.Service.RepositoryRef.ResourcesContainerRootPath);
-                    await kntEditView.ShowNavigationContent(NoteCitationLinker.LinkForDesktop(htmlContent) + _ctrl.Store.KNoteWebViewStyle);
+                    await kntEditView.ShowNavigationContent(NoteCitationLinker.LinkForDesktop(htmlContent, _ctrl.Service.RepositoryRef?.CitationMark) + _ctrl.Store.KNoteWebViewStyle);
                 }
             }
             else
@@ -2824,7 +2824,7 @@ public partial class NoteEditorForm : KntForm, IViewNoteEditorEmbeddable<NoteExt
         kntEditViewTask.SetMarkdownContent(_ctrl.Service?.Notes.UtilUpdateResourceInDescriptionForRead(description, true));
         var htmlContent = _ctrl.Service.Notes.UtilMarkdownToHtml(kntEditViewTask.MarkdownText.Replace(_ctrl.Service.RepositoryRef.ResourcesContainerRootUrl, KntConst.VirtualHostNameToFolderMapping));
         await kntEditViewTask.SetVirtualHostNameToFolderMapping(_ctrl.Service.RepositoryRef.ResourcesContainerRootPath);
-        await kntEditViewTask.ShowNavigationContent(NoteCitationLinker.LinkForDesktop(htmlContent) + _ctrl.Store.KNoteWebViewStyle);
+        await kntEditViewTask.ShowNavigationContent(NoteCitationLinker.LinkForDesktop(htmlContent, _ctrl.Service.RepositoryRef?.CitationMark) + _ctrl.Store.KNoteWebViewStyle);
     }
 
     private async Task AddTaskFromSelectedText()

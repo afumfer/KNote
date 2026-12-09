@@ -45,7 +45,7 @@ public static class PeriodSummaryDocument
             var clean = PeriodSummaryRules.CleanPart(text);
             if (clean.Length == 0)
                 return NothingWritten;
-            var check = SummaryCitationRules.Check(clean, read);
+            var check = SummaryCitationRules.Check(clean, read, prepared.CitationMark);
             notRecognized.AddRange(check.NotRecognized.Where(n => !notRecognized.Contains(n)));
             return check.Text;
         }
@@ -57,15 +57,15 @@ public static class PeriodSummaryDocument
         var text = new StringBuilder();
         text.Append(Header(summary, folderPath, date, notRecognized)).Append("\n\n");
         text.Append(ExecutiveHeading).Append("\n\n").Append(executive).Append("\n\n");
-        text.Append(IndexHeading).Append("\n\n").Append(Index(sections.Select(s => s.Section).ToList(),
+        text.Append(IndexHeading).Append("\n\n").Append(Index(sections.Select(s => s.Section).ToList(), prepared.CitationMark,
             PeriodConceptRules.Tables(notes, prepared.ConceptAttributes))).Append("\n\n");
         text.Append(HappenedHeading).Append("\n\n");
         foreach (var (section, sectionText) in sections)
             text.Append($"### {section.Title}\n\n{sectionText}\n\n");
         text.Append(PendingHeading).Append("\n\n").Append(pending).Append("\n\n");
         text.Append(StatisticsHeading).Append("\n\n").Append(StatisticsTable(Statistics(notes))).Append("\n\n");
-        text.Append(IncludedHeading).Append("\n\n").Append(Included(notes, prepared.Selection)).Append("\n\n");
-        text.Append(LeftOutHeading).Append("\n\n").Append(LeftOut(prepared.Selection));
+        text.Append(IncludedHeading).Append("\n\n").Append(Included(notes, prepared.Selection, prepared.CitationMark)).Append("\n\n");
+        text.Append(LeftOutHeading).Append("\n\n").Append(LeftOut(prepared.Selection, prepared.CitationMark));
         return text.ToString().TrimEnd();
     }
 
@@ -87,7 +87,7 @@ public static class PeriodSummaryDocument
         var notes = PeriodSummaryRules.Ordered(summary.Prepared?.Notes).ToList();
         var byNumber = notes.GroupBy(n => n.NoteNumber).ToDictionary(g => g.Key, g => g.First());
         var texts = new[] { summary.Executive }.Concat((summary.Sections ?? new List<PeriodSummarySectionDto>()).Select(s => s.Text)).Append(summary.Pending);
-        var cited = SummaryCitationRules.CitedInOrder(texts).Where(byNumber.ContainsKey).Select(n => byNumber[n]).ToList();
+        var cited = SummaryCitationRules.CitedInOrder(texts, summary.Prepared?.CitationMark ?? NoteCitationLinker.DefaultMark).Where(byNumber.ContainsKey).Select(n => byNumber[n]).ToList();
         return cited.Concat(notes.Where(n => !cited.Contains(n)))
             .Select((n, i) => new Source(n.NoteId, n.NoteNumber, i + 1, n.Score))
             .ToList();
@@ -131,7 +131,7 @@ public static class PeriodSummaryDocument
         if (!string.IsNullOrWhiteSpace(summary.Language))
             header.Append($" · {summary.Language.Trim()}");
         header.Append($"\n>\n> {(summary.Calls == 1 ? "1 call" : $"{summary.Calls:N0} calls")} to the model, {Duration(summary.Seconds)}");
-        if (SummaryCitationRules.NotRecognizedText(notRecognized) is string citations)
+        if (SummaryCitationRules.NotRecognizedText(notRecognized, summary.Prepared?.CitationMark ?? NoteCitationLinker.DefaultMark) is string citations)
             header.Append($" · {citations}");
         var notes = prepared.Notes ?? new List<PeriodNoteDto>();
         if (PeriodSummaryRules.HistoryText(prepared.Selection?.HistoryStart, notes.Count(n => n.ReadAsAtEnd),
@@ -140,26 +140,26 @@ public static class PeriodSummaryDocument
         return header.ToString();
     }
 
-    private static string Index(IReadOnlyList<PeriodSummarySectionDto> sections, IReadOnlyList<PeriodConceptRules.ConceptTable> concepts)
+    private static string Index(IReadOnlyList<PeriodSummarySectionDto> sections, string mark, IReadOnlyList<PeriodConceptRules.ConceptTable> concepts)
     {
         var text = new StringBuilder("**By folder**\n\n");
         foreach (var section in sections)
             text.Append($"- {section.Title}: {PeriodSummaryRules.Notes(section.NoteNumbers?.Count ?? 0)}\n");
         text.Append("\n**By concept**\n\n");
-        text.Append(concepts.Count == 0 ? PeriodConceptRules.NoneChosen : string.Join("\n\n", concepts.Select(ConceptTable)));
+        text.Append(concepts.Count == 0 ? PeriodConceptRules.NoneChosen : string.Join("\n\n", concepts.Select(c => ConceptTable(c, mark))));
         return text.ToString().TrimEnd();
     }
 
     // The table of an attribute chosen: a row per value, with its notes and their tasks with activity in the period.
-    private static string ConceptTable(PeriodConceptRules.ConceptTable table)
+    private static string ConceptTable(PeriodConceptRules.ConceptTable table, string mark)
     {
         var name = PeriodSummaryRules.Line(table.Attribute);
         if (table.Rows.Count == 0)
             return $"No note has a value of {name}.";
 
-        static string Cited(List<int> notes) => string.Join(", ", notes.Take(MaxCitationsPerConcept).Select(PeriodSummaryRules.Label)) +
+        string Cited(List<int> notes) => string.Join(", ", notes.Take(MaxCitationsPerConcept).Select(n => PeriodSummaryRules.Label(n, mark))) +
             (notes.Count > MaxCitationsPerConcept ? "…" : "");
-        static string Row(string value, PeriodConceptRules.Concept row) =>
+        string Row(string value, PeriodConceptRules.Concept row) =>
             $"| {value} | {row.NoteNumbers.Count:N0} | {row.Tasks:N0} | {row.TasksStarted:N0} / {row.TasksEnded:N0} / {row.TasksOpen:N0} | {Cited(row.NoteNumbers)} |\n";
 
         var text = new StringBuilder($"| {Cell(table.Attribute)} | Notes | Tasks | Started / ended / open | Notes cited |\n|---|---:|---:|---|---|\n");
@@ -184,17 +184,17 @@ public static class PeriodSummaryDocument
         return text.ToString().TrimEnd();
     }
 
-    private static string Included(IReadOnlyList<PeriodNoteDto> notes, NoteSelectionResultDto selection)
+    private static string Included(IReadOnlyList<PeriodNoteDto> notes, NoteSelectionResultDto selection, string mark)
     {
         var reasons = (selection?.Notes ?? new List<NoteSelectionDto>()).GroupBy(n => n.NoteId).ToDictionary(g => g.Key, g => g.First().Reason);
         var text = new StringBuilder("| Note | Topic | Folder | Modified | Why |\n|---|---|---|---|---|\n");
         foreach (var note in notes)
-            text.Append($"| {PeriodSummaryRules.Label(note.NoteNumber)} | {Cell(note.Topic)} | {Cell(note.FolderPath)} | " +
+            text.Append($"| {PeriodSummaryRules.Label(note.NoteNumber, mark)} | {Cell(note.Topic)} | {Cell(note.FolderPath)} | " +
                 $"{PeriodSummaryRules.Day(note.ModificationDateTime)} | {Cell(reasons.GetValueOrDefault(note.NoteId))} |\n");
         return text.ToString().TrimEnd();
     }
 
-    private static string LeftOut(NoteSelectionResultDto selection)
+    private static string LeftOut(NoteSelectionResultDto selection, string mark)
     {
         var notes = (selection?.Notes ?? new List<NoteSelectionDto>()).Where(n => n.Decision == EnumSelectionDecision.Out).OrderBy(n => n.NoteNumber).ToList();
         var text = new StringBuilder();
@@ -204,7 +204,7 @@ public static class PeriodSummaryDocument
         {
             text.Append("| Note | Topic | Why |\n|---|---|---|\n");
             foreach (var note in notes)
-                text.Append($"| {PeriodSummaryRules.Label(note.NoteNumber)} | {Cell(note.Topic)} | {Cell(note.Reason)} |\n");
+                text.Append($"| {PeriodSummaryRules.Label(note.NoteNumber, mark)} | {Cell(note.Topic)} | {Cell(note.Reason)} |\n");
         }
         if (selection?.KNoteNotes > 0)
             text.Append($"\n\nAnd {PeriodSummaryRules.Notes(selection.KNoteNotes)} of KNote's own, which are never summarized.");

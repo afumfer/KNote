@@ -136,6 +136,81 @@ public class RepositoryIdentityServiceTests
         Assert.IsTrue(delete.IsValid, delete.ErrorMessage);
     }
 
+    // The mark of the note citations (NOTE_CITATION_MARK): "#" until an Admin chooses another one.
+
+    [TestMethod]
+    [DataRow("Dapper")]
+    [DataRow("EntityFramework")]
+    public async Task SaveCitationMark_Admin_KeepsItInCapitals_AndCanGoBackToTheDefault(string orm)
+    {
+        using var db = new RepositoryTestDatabase();
+        var service = EnforcedService(db, orm, "admin");
+        await AddUserAsync(service, "admin", "Admin");
+        Assert.AreEqual("#", (await service.SystemValues.GetRepositoryInfoAsync()).Entity.CitationMark);
+
+        var res = await service.SystemValues.SaveCitationMarkAsync(" kn# ");
+
+        Assert.IsTrue(res.IsValid, res.ErrorMessage);
+        Assert.AreEqual("KN#", res.Entity.CitationMark);
+        Assert.AreEqual("KN#", (await new KntService(db.CreateRepository(orm)).SystemValues.GetRepositoryInfoAsync()).Entity.CitationMark,
+            "read from the database");
+        Assert.AreEqual("#", (await service.SystemValues.SaveCitationMarkAsync("#")).Entity.CitationMark);
+        Assert.AreEqual("#", (await service.SystemValues.GetRepositoryInfoAsync()).Entity.CitationMark);
+    }
+
+    [TestMethod]
+    [DataRow("nobody", null)]
+    [DataRow("pm", "ProjectManager")]
+    public async Task SaveCitationMark_NeedsAdmin(string userName, string? roleDefinition)
+    {
+        using var db = new RepositoryTestDatabase();
+        var service = EnforcedService(db, "Dapper", userName);
+        if (roleDefinition != null)
+            await AddUserAsync(service, userName, roleDefinition);
+
+        var res = await service.SystemValues.SaveCitationMarkAsync("KN#");
+
+        Assert.IsTrue(res.NotAuthorized);
+        Assert.AreEqual("#", (await service.SystemValues.GetRepositoryInfoAsync()).Entity.CitationMark);
+    }
+
+    [TestMethod]
+    [DataRow(null)]
+    [DataRow("")]
+    [DataRow("KN")]
+    [DataRow("KNOTE#")]
+    [DataRow("K1#")]
+    public async Task SaveCitationMark_RefusesWhatIsNotAMark(string? mark)
+    {
+        using var db = new RepositoryTestDatabase();
+        var service = new KntService(db.CreateRepository("Dapper"));
+
+        var res = await service.SystemValues.SaveCitationMarkAsync(mark!);
+
+        Assert.IsFalse(res.IsValid);
+        StringAssert.Contains(res.ErrorMessage, "e.g. KN#");
+        Assert.AreEqual("#", (await service.SystemValues.GetRepositoryInfoAsync()).Entity.CitationMark);
+    }
+
+    [TestMethod]
+    public async Task TheCitationMark_IsNotChangedByTheGenericCommands_AndServiceRefTakesIt()
+    {
+        using var db = new RepositoryTestDatabase();
+        var service = new KntService(db.CreateRepository("Dapper"));
+        Assert.IsTrue((await service.SystemValues.SaveCitationMarkAsync("KN#")).IsValid);
+        var stored = (await service.SystemValues.GetAsync(new KeyValuePair<string, string>("SYSTEM", KntConst.NoteCitationMarkKey))).Entity;
+
+        var update = await service.SystemValues.SaveAsync(new SystemValueDto
+        {
+            SystemValueId = stored.SystemValueId, Scope = "SYSTEM", Key = KntConst.NoteCitationMarkKey, Value = "XX#"
+        });
+        var delete = await service.SystemValues.DeleteAsync(stored.SystemValueId);
+
+        Assert.IsFalse(update.IsValid);
+        Assert.IsFalse(delete.IsValid);
+        Assert.AreEqual("KN#", new ServiceRef(NewRepositoryRef(db, "Any"), "jdoe").RepositoryRef.CitationMark);
+    }
+
     [TestMethod]
     public void ServiceRef_TakesTheIdentityFromTheDatabase()
     {

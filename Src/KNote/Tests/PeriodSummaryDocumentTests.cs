@@ -76,6 +76,26 @@ public class PeriodSummaryDocumentTests
     }
 
     [TestMethod]
+    public void WithAnotherMark_OnlyItsCitationsAreSources_AndTheOthersAreText()
+    {
+        var check = SummaryCitationRules.Check("KN#7 and kn#77; Redmine #4567 and #7.", new HashSet<int> { 7 }, "KN#");
+
+        CollectionAssert.AreEqual(new[] { 77 }, check.NotRecognized);
+        Assert.AreEqual("KN#7 and kn#⁠77; Redmine #4567 and #7.", check.Text);
+        Assert.AreEqual("1 citation not recognized: KN#⁠77", SummaryCitationRules.NotRecognizedText(check.NotRecognized, "KN#"));
+
+        var summary = Summary(Note(1, @"Home\A", 10), Note(2, @"Home\A", 11), Note(3, @"Home\B", 12));
+        summary.Prepared.CitationMark = "KN#";
+        summary.Executive = "The key is KN#3 and #2.";
+        summary.Sections[0].Text = "Then KN#2.";
+
+        var sources = PeriodSummaryDocument.Sources(summary);
+
+        Assert.AreEqual("3:1, 2:2, 1:3", string.Join(", ", sources.Select(s => $"{s.NoteNumber}:{s.Order}")));
+        StringAssert.Contains(PeriodSummaryDocument.Build(summary, "Home", new DateTime(2026, 11, 17)), "| KN#1 |");
+    }
+
+    [TestMethod]
     public void TheSources_AreInTheOrderTheyAreCited_ThenTheOthers_WithTheirScore()
     {
         var summary = Summary(Note(1, @"Home\A", 10, score: 0.5), Note(2, @"Home\A", 11, score: 2), Note(3, @"Home\B", 12));

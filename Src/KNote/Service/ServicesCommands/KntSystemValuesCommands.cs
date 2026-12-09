@@ -156,9 +156,66 @@ public class KntSystemValueGetRepositoryInfoAsyncCommand : KntCommandServiceBase
         else if (!resName.IsValid || string.IsNullOrEmpty(resName.Entity?.Value))
             result.AddErrorMessage($"The repository has no {KntConst.RepositoryNameKey}.");
         else
-            result.Entity = new RepositoryInfoDto { RepositoryId = repositoryId, Name = resName.Entity.Value };
+            result.Entity = new RepositoryInfoDto
+            {
+                RepositoryId = repositoryId, Name = resName.Entity.Value, CitationMark = await KntCitationMark.ReadAsync(Service)
+            };
 
         return result;
+    }
+}
+
+/// <summary>The mark of the citations of the notes (NOTE_CITATION_MARK, NoteCitationLinker): "#" (KNote's own, also without the row) or a few
+/// letters and "#" (KN#), where #123 already means something else in the notes. Noted in the history as a setting. The suggested
+/// relations job makes its @Mentions again with it (KntRelationsMaintainer).</summary>
+[KntAuthorize(EnumRoles.Admin)]
+public class KntSystemValueSaveCitationMarkAsyncCommand : KntCommandServiceBase<string, Result<RepositoryInfoDto>>
+{
+    public KntSystemValueSaveCitationMarkAsyncCommand(IKntService service, string mark) : base(service, mark?.Trim())
+    {
+
+    }
+
+    public override Result ValidateParam()
+    {
+        var result = new Result();
+        if (!NoteCitationLinker.IsValidMark(Param))
+            result.AddErrorMessage($"The mark of the citations is \"{NoteCitationLinker.DefaultMark}\" or 1 to {NoteCitationLinker.MaxMarkLetters} " +
+                "letters followed by \"#\", e.g. KN#.");
+        return result;
+    }
+
+    public override async Task<Result<RepositoryInfoDto>> Execute()
+    {
+        var mark = NoteCitationLinker.NormalizeMark(Param);
+        var resStored = await Repository.SystemValues.GetAsync(KntConst.SystemScope, KntConst.NoteCitationMarkKey);
+        var stored = resStored.IsValid ? resStored.Entity : null;
+        var before = NoteCitationLinker.NormalizeMark(stored?.Value);
+
+        if (before != mark)
+        {
+            var resSave = stored != null
+                ? await Repository.SystemValues.UpdateAsync(new SystemValueDto
+                {
+                    SystemValueId = stored.SystemValueId, Scope = KntConst.SystemScope, Key = KntConst.NoteCitationMarkKey, Value = mark
+                })
+                : await Repository.SystemValues.AddAsync(new SystemValueDto
+                {
+                    SystemValueId = Guid.NewGuid(), Scope = KntConst.SystemScope, Key = KntConst.NoteCitationMarkKey, Value = mark
+                });
+            if (!resSave.IsValid)
+            {
+                var result = new Result<RepositoryInfoDto>();
+                result.AddListErrorMessage(resSave.ListErrorMessage);
+                return result;
+            }
+
+            await KntHistory.NoteStructureAsync(Service, HistoryEntities.SystemValue,
+                HistoryRules.SettingId(KntConst.SystemScope, KntConst.NoteCitationMarkKey), KntHistory.CitationMarkTitle,
+                StructureChangeDescriber.Setting(before, mark, showValues: true));
+        }
+
+        return await new KntSystemValueGetRepositoryInfoAsyncCommand(Service).Execute();
     }
 }
 
@@ -316,6 +373,8 @@ internal static class KntSystemValueProtectedKeys
             && (string.Equals(value.Key, KntConst.DbVersionKey, StringComparison.OrdinalIgnoreCase)
                 || string.Equals(value.Key, KntConst.RepositoryIdKey, StringComparison.OrdinalIgnoreCase)
                 || string.Equals(value.Key, KntConst.RepositoryNameKey, StringComparison.OrdinalIgnoreCase)
+                // How the notes are cited: its own command (Admin), which keeps it valid.
+                || string.Equals(value.Key, KntConst.NoteCitationMarkKey, StringComparison.OrdinalIgnoreCase)
                 // The history: its retention has its own command (H.4) and the day it started is KntSchemaUpdater's.
                 || string.Equals(value.Key, KntConst.HistoryRetentionKey, StringComparison.OrdinalIgnoreCase)
                 || string.Equals(value.Key, KntConst.HistoryStartKey, StringComparison.OrdinalIgnoreCase)))

@@ -28,6 +28,7 @@ public static class AiPromptComposer
     public const string ProfileLayer = "Repository profile";
     public const string GlossaryLayer = "Glossary";
     private const string KNoteSource = "KNote";
+    private const string CitePlaceholder = "{cite}";
 
     public sealed class Parts
     {
@@ -45,6 +46,8 @@ public static class AiPromptComposer
         public int? ProfileNoteNumber { get; init; }
         public IReadOnlyList<GlossaryTermDto> GlossaryTerms { get; init; } = Array.Empty<GlossaryTermDto>();
         public int? GlossaryNoteNumber { get; init; }
+        // The mark of the citations of the repository (NoteCitationLinker): #, or KN# where #123 is something else in the notes.
+        public string CitationMark { get; init; } = NoteCitationLinker.DefaultMark;
     }
 
     public static AiComposedPromptDto Compose(Parts parts)
@@ -93,13 +96,26 @@ public static class AiPromptComposer
         return cut ? (text + $"\n\n(The profile was cut: it is longer than {MaxProfileWords} words.)", true) : (text, false);
     }
 
-    /// <summary>The fixed rules of a task with its placeholders filled in.</summary>
+    /// <summary>The fixed rules of a task with its placeholders filled in. A task that cites notes ({cite}) cites them with the
+    /// repository's mark; with a mark other than #, it is also told that a #123 of the notes is not a note of KNote.</summary>
     public static string Rules(AiTask task, Parts parts) =>
-        (task.FixedRules ?? "")
+        CitationRule(task.FixedRules ?? "", parts.CitationMark)
             .Replace("{repository}", string.IsNullOrWhiteSpace(parts.RepositoryName) ? "(no name)" : parts.RepositoryName)
             .Replace("{user}", string.IsNullOrWhiteSpace(parts.UserName) ? "(unknown)" : parts.UserName)
             .Replace("{role}", parts.Role?.ToString() ?? "(unknown)")
             .Replace("{date}", parts.Today.ToString("dddd, yyyy-MM-dd", CultureInfo.InvariantCulture));
+
+    private static string CitationRule(string rules, string mark)
+    {
+        if (!rules.Contains(CitePlaceholder))
+            return rules;
+        var normalized = NoteCitationLinker.NormalizeMark(mark);
+        var cite = NoteCitationLinker.Example(normalized);
+        rules = rules.Replace(CitePlaceholder, cite);
+        return normalized == NoteCitationLinker.DefaultMark ? rules
+            : rules.TrimEnd() + $"\n- In this repository the notes of KNote are cited as {cite}. A #123 written in the notes is a reference to " +
+              "something of another program (a ticket, an issue), never a note of KNote: do not cite it as a note nor look it up as one.";
+    }
 
     private static string Instructions(AiTask task, Parts parts, out string source)
     {

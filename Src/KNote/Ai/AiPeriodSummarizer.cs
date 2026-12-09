@@ -40,10 +40,10 @@ public static class AiPeriodSummarizer
         }
 
         var subject = Subject(period);
-        var pieces = PeriodSummaryRules.Pieces(prepared.Entity.Notes);
+        var pieces = PeriodSummaryRules.Pieces(prepared.Entity.Notes, prepared.Entity.CitationMark);
         var contextTokens = await AiSummaryContext.TokensAsync(provider, cancellationToken);
         var system = await SystemPromptAsync(service, subject, prepared.Entity.Notes, logger);
-        var plan = Plan(prepared.Entity.Notes, period.Words, contextTokens, system.Length);
+        var plan = Plan(prepared.Entity.Notes, period.Words, contextTokens, system.Length, prepared.Entity.CitationMark);
         if (plan.TooSmall != null)
         {
             result.AddErrorMessage(plan.TooSmall);
@@ -83,7 +83,7 @@ public static class AiPeriodSummarizer
         public int CharactersRead => SectionPlans.Sum(p => p.CharactersRead) + 2 * Math.Min(SummaryCharacters, SectionPlans.Sum(p => p.Batches) * SummaryEstimate.NotesCharacters);
     }
 
-    private static WritingPlan Plan(IReadOnlyList<PeriodNoteDto> notes, int words, int contextTokens, int systemCharacters)
+    private static WritingPlan Plan(IReadOnlyList<PeriodNoteDto> notes, int words, int contextTokens, int systemCharacters, string mark)
     {
         var sections = PeriodSummarySections.Plan(notes, words);
         var (executiveWords, pendingWords, _) = PeriodSummarySections.Words(words);
@@ -92,7 +92,7 @@ public static class AiPeriodSummarizer
         var tooSmall = AiSummaryEngine.ContextTooSmall(contextTokens, batch, final);
         var summary = AiSummaryEngine.Budgets(contextTokens, systemCharacters, SummaryBatches.OutputTokens(Math.Max(executiveWords, pendingWords))).Final;
         var plans = tooSmall != null ? new List<SummaryEstimate.Plan>() : sections
-            .Select(s => SummaryEstimate.For(PeriodSummaryRules.Pieces(s.Notes), batch,
+            .Select(s => SummaryEstimate.For(PeriodSummaryRules.Pieces(s.Notes, mark), batch,
                 AiSummaryEngine.Budgets(contextTokens, systemCharacters, SummaryBatches.OutputTokens(s.Words)).Final))
             .ToList();
         return new WritingPlan(sections, plans, executiveWords, pendingWords, batch, summary, tooSmall);
@@ -155,11 +155,12 @@ public static class AiPeriodSummarizer
                 return Failed(current, PeriodSummaryRules.NoNotes, progress);
 
             var notes = prepared.Entity.Notes;
+            var mark = prepared.Entity.CitationMark;
             var subject = current.FileName;
             var contextTokens = await AiSummaryContext.TokensAsync(provider, cancellationToken);
             var chatClient = createChatClient(AiSummaryContext.With(provider, contextTokens));
             var system = await SystemPromptAsync(service, subject, notes, logger);
-            var plan = Plan(notes, period.Words, contextTokens, system.Length);
+            var plan = Plan(notes, period.Words, contextTokens, system.Length, mark);
             if (plan.TooSmall != null)
                 return Failed(current, plan.TooSmall, progress);
 
@@ -175,12 +176,12 @@ public static class AiPeriodSummarizer
                 var before = done;
                 var after = plan.SectionPlans.Skip(i + 1).Sum(p => p.Calls) + 2;
                 var requests = new AiSummaryEngine.Requests(
-                    Batch: batch => PeriodSummaryRules.BatchRequest(subject, batch),
-                    Join: joined => PeriodSummaryRules.JoinRequest(subject, joined),
+                    Batch: batch => PeriodSummaryRules.BatchRequest(subject, batch, mark),
+                    Join: joined => PeriodSummaryRules.JoinRequest(subject, joined, mark),
                     Final: joined => PeriodSummaryRules.SectionRequest(subject, section.Title, selection.From, selection.To, section.Notes.Count, joined,
-                        section.Words, request.Language),
+                        section.Words, request.Language, mark),
                     FinalOutputTokens: SummaryBatches.OutputTokens(section.Words));
-                var outcome = await AiSummaryEngine.RunAsync(chatClient, provider, system, contextTokens, PeriodSummaryRules.Pieces(section.Notes), requests,
+                var outcome = await AiSummaryEngine.RunAsync(chatClient, provider, system, contextTokens, PeriodSummaryRules.Pieces(section.Notes, mark), requests,
                     step => Report(step.Phase, classifyCalls + before + step.CallsDone, classifyCalls + before + step.CallsTotal + after), cancellationToken);
                 done += outcome.Calls;
                 read += outcome.CharactersRead;
@@ -190,7 +191,7 @@ public static class AiPeriodSummarizer
 
             // The executive summary and what is open, from the notes of all the parts (joined if they don't fit together).
             var joinedNotes = await AiSummaryEngine.JoinAsync(chatClient, provider, system, partNotes, plan.BatchCharacters, plan.SummaryCharacters,
-                joined => PeriodSummaryRules.JoinRequest(subject, joined),
+                joined => PeriodSummaryRules.JoinRequest(subject, joined, mark),
                 (joins, planned) => Report(EnumDocumentProcessPhase.Joining, classifyCalls + done + joins, classifyCalls + done + planned + 2), cancellationToken);
             done += joinedNotes.Calls;
             read += joinedNotes.CharactersRead;
@@ -204,9 +205,9 @@ public static class AiPeriodSummarizer
                 return text;
             }
             var executive = await WriteAsync(PeriodSummaryRules.ExecutiveRequest(subject, selection.From, selection.To, notes.Count, joinedNotes.Notes,
-                plan.ExecutiveWords, request.Language), plan.ExecutiveWords, 2);
+                plan.ExecutiveWords, request.Language, mark), plan.ExecutiveWords, 2);
             var pending = await WriteAsync(PeriodSummaryRules.PendingRequest(subject, selection.From, selection.To, notes.Count, joinedNotes.Notes,
-                plan.PendingWords, request.Language), plan.PendingWords, 1);
+                plan.PendingWords, request.Language, mark), plan.PendingWords, 1);
 
             cancellationToken.ThrowIfCancellationRequested();
             var calls = classifyCalls + done;

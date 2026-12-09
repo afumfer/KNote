@@ -17,7 +17,7 @@ public static class SummaryCitationRules
     public sealed record Checked(string Text, List<int> NotRecognized);
 
     /// <summary>The text with the citations of notes not read without a link, and their numbers, each once, in the order they appear.</summary>
-    public static Checked Check(string text, ISet<int> read)
+    public static Checked Check(string text, ISet<int> read, string mark = NoteCitationLinker.DefaultMark)
     {
         var notRecognized = new List<int>();
         var result = NoteCitationLinker.ReplaceCitations(text ?? "", (number, citation) =>
@@ -26,13 +26,13 @@ public static class SummaryCitationRules
                 return citation;
             if (!notRecognized.Contains(number))
                 notRecognized.Add(number);
-            return $"#{Unlinked}{citation[1..]}";
-        });
+            return Unlink(citation, number);
+        }, mark);
         return new Checked(result, notRecognized);
     }
 
     /// <summary>The notes cited in these texts, each once, in the order they are first cited.</summary>
-    public static List<int> CitedInOrder(IEnumerable<string> texts)
+    public static List<int> CitedInOrder(IEnumerable<string> texts, string mark = NoteCitationLinker.DefaultMark)
     {
         var cited = new List<int>();
         foreach (var text in texts ?? Enumerable.Empty<string>())
@@ -41,12 +41,20 @@ public static class SummaryCitationRules
                 if (!cited.Contains(number))
                     cited.Add(number);
                 return citation;
-            });
+            }, mark);
         return cited;
     }
 
     /// <summary>The line of the data of the summary with the citations not recognized: «2 citations not recognized: #77, #912».</summary>
-    public static string NotRecognizedText(IReadOnlyCollection<int> numbers) =>
+    public static string NotRecognizedText(IReadOnlyCollection<int> numbers, string mark = NoteCitationLinker.DefaultMark) =>
         numbers == null || numbers.Count == 0 ? null
-            : $"{(numbers.Count == 1 ? "1 citation" : $"{numbers.Count} citations")} not recognized: {string.Join(", ", numbers.Select(n => $"#{Unlinked}{n}"))}";
+            : $"{(numbers.Count == 1 ? "1 citation" : $"{numbers.Count} citations")} not recognized: " +
+              string.Join(", ", numbers.Select(n => $"{NoteCitationLinker.NormalizeMark(mark)}{Unlinked}{n}"));
+
+    // The citation as it is written (#77, KN#77), with the word joiner between its mark and its number.
+    private static string Unlink(string citation, int number)
+    {
+        var digits = number.ToString(System.Globalization.CultureInfo.InvariantCulture).Length;
+        return citation[..^digits] + Unlinked + citation[^digits..];
+    }
 }

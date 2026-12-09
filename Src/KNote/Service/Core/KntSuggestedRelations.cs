@@ -77,8 +77,9 @@ internal static class KntSuggestedRelations
         var kept = resKept.Entity ?? new();
 
         var state = await KntRelationsState.ReadAsync(service);
+        var citationMark = await KntCitationMark.ReadAsync(service);
         var lastChange = await LastChangeAsync(service, noteId, indexKey);
-        if (!RelationSuggestionRules.IsPending(state, note.NoteNumber, lastChange, indexKey))
+        if (!RelationSuggestionRules.IsPending(state, note.NoteNumber, lastChange, indexKey, citationMark))
         {
             group.Relations = RelationSuggestionRules.Lines(noteId, kept);
             return result;
@@ -90,7 +91,7 @@ internal static class KntSuggestedRelations
 
         var resTasks = await service.Repository.Notes.GetNoteTasksAsync(noteId);
         var eligibleByNumber = eligible.GroupBy(n => n.NoteNumber).ToDictionary(g => g.Key, g => g.First().NoteId);
-        foreach (var mention in KntRelationsMaintainer.Mentions(note, resTasks.Entity, eligibleByNumber, paired))
+        foreach (var mention in KntRelationsMaintainer.Mentions(note, resTasks.Entity, eligibleByNumber, paired, citationMark))
         {
             var other = (await service.Repository.Notes.GetAsync(mention.ToId)).Entity;
             if (other != null)

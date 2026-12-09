@@ -137,6 +137,10 @@ public static class KntConst
     public static string RepositoryNameKey { get; private set; } = "DB_REPOSITORYNAME";
     public static string RepositoryIdKey { get; private set; } = "DB_REPOSITORYID";
 
+    // The mark of the citations of the notes (scope SYSTEM, protected; its own command, Admin): "#" (#123, without the row) or a few
+    // letters and "#" (KN#123) where #123 already means something else in the notes (NoteCitationLinker).
+    public static string NoteCitationMarkKey { get; private set; } = "NOTE_CITATION_MARK";
+
     // The history of the notes (scope SYSTEM, protected as the identity): its retention (HistoryRetentionDto, JSON) and the
     // date it started (H13, written by KntSchemaUpdater the first time: what happened before is not in it).
     public static string HistoryRetentionKey { get; private set; } = "HISTORY_RETENTION";

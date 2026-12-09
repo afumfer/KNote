@@ -64,6 +64,12 @@ public class KntSystemValuesService : KntServiceBase, IKntSystemValuesService
         return await ExecuteCommand(command);
     }
 
+    public async Task<Result<RepositoryInfoDto>> SaveCitationMarkAsync(string mark)
+    {
+        var command = new KntSystemValueSaveCitationMarkAsyncCommand(Service, mark);
+        return await ExecuteCommand(command);
+    }
+
     public async Task<Result<RepositoryAiModelsDto>> GetRepositoryAiModelsAsync()
     {
         var command = new KntSystemValueGetRepositoryAiModelsAsyncCommand(Service);

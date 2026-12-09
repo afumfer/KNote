@@ -55,9 +55,14 @@ else
     private readonly KntLatestRequest htmlRequest = new();
     private ElementReference markdownElement;
     private string? drawnHtml;
+    private string citationMark = NoteCitationLinker.DefaultMark;
 
     protected override async Task OnParametersSetAsync()
     {
+        // The mark of the citations of the repository (NOTE_CITATION_MARK): read once, kept by the store.
+        if (LinkCitations)
+            citationMark = await store.SystemValues.GetCitationMarkAsync();
+
         if (SafeHtml != null)
         {
             if (SafeHtml != renderedSafeHtml)
@@ -108,7 +113,7 @@ else
     }
 
     private string? WithCitations(string? html) =>
-        LinkCitations ? NoteCitationLinker.Link(html ?? "", KntWindows.NoteViewByNumberPath) : html;
+        LinkCitations ? NoteCitationLinker.Link(html ?? "", KntWindows.NoteViewByNumberPath, citationMark) : html;
 
     private static string RenderWithoutHtml(string markdown)
     {

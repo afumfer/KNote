@@ -180,6 +180,28 @@ public class RelationSuggestionRulesTests
     }
 
     [TestMethod]
+    public void IsPending_WithAnotherMarkOfCitations()
+    {
+        var mark = new DateTime(2026, 12, 8, 10, 0, 0);
+        var before = new RelationsStateDto { FirstPassDone = true, ChangesSeenUntil = mark, IndexKey = "model" };
+        var kn = new RelationsStateDto { FirstPassDone = true, ChangesSeenUntil = mark, IndexKey = "model", CitationMark = "KN#" };
+
+        Assert.IsFalse(RelationSuggestionRules.IsPending(before, 5, null, "model", "#"), "a state without a mark was made with #");
+        Assert.IsTrue(RelationSuggestionRules.IsPending(before, 5, null, "model", "KN#"), "the mentions are read again");
+        Assert.IsFalse(RelationSuggestionRules.IsPending(kn, 5, null, "model", "kn#"));
+        Assert.IsTrue(RelationSuggestionRules.IsPending(kn, 5, null, "model", "#"));
+    }
+
+    [TestMethod]
+    public void CitedNumbers_FollowTheMarkOfCitations()
+    {
+        var tasks = new[] { "Then KN#4.", "And #5." };
+
+        CollectionAssert.AreEqual(new[] { 2, 4 }, RelationSuggestionRules.CitedNumbers("About KN#2", "Redmine #9, [issue #8](https://x.org/8)", false, tasks, "KN#").Select(c => c.Number).ToList());
+        CollectionAssert.AreEqual(new[] { 9, 5 }, RelationSuggestionRules.CitedNumbers("About KN#2", "Redmine #9, [issue #8](https://x.org/8)", false, tasks).Select(c => c.Number).ToList());
+    }
+
+    [TestMethod]
     public void Lines_OneForEachPair_SimilarFirst_ThenTheOnesItCites_ThenTheOnesThatCiteIt()
     {
         var a = Guid.NewGuid();

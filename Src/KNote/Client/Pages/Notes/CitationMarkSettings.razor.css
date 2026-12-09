@@ -1,0 +1,12 @@
+/* The mark of the note citations (admin panel): its field, the buttons under it. */
+
+.knt-citation-mark ::deep .knt-citation-mark-fields {
+    max-width: 16rem;
+}
+
+.knt-citation-mark ::deep .knt-citation-mark-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+    margin-top: 0.5rem;
+}

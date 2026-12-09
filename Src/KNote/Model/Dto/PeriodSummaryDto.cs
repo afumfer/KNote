@@ -93,6 +93,8 @@ public class PeriodSummaryPreparedDto
     public List<PeriodNoteDto> Notes { get; set; } = new();
     // The columns of «By concept» (PeriodConceptRules.Columns): the names of the attributes asked for that exist and group.
     public List<string> ConceptAttributes { get; set; } = new();
+    // The mark of the citations of the repository (NoteCitationLinker): how the AI cites the notes and the document labels them.
+    public string CitationMark { get; set; } = NoteCitationLinker.DefaultMark;
 }
 
 /// <summary>A period summary to keep in a new note of «KNote Summary»: what the AI wrote, by parts and as it wrote it (2.6, D13), and

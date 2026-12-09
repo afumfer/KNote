@@ -107,7 +107,8 @@ public class FoldersController : ControllerBase
   (`Guest`, `Staff`, `ProjectManager`, `Admin`). Alinea el rol de un endpoint con el `[KntAuthorize]` del comando y con el
   `[Authorize]` de la página de `Client`.
 - `[AllowAnonymous]` solo en `Login`, `Register`, `ForgotPassword`, `ResetPassword` y lo que muestra la Home pública
-  (`NotesController.HomeNotes`, `FoldersController.HomeChildren`, `SystemValuesController.RepositoryName`) y `ServerController`/`/health`.
+  (`NotesController.HomeNotes`, `FoldersController.HomeChildren`, `SystemValuesController.RepositoryName` y `CitationMark`) y
+  `ServerController`/`/health`.
   **Lo que se ve ahí es público: no amplíes esa zona sin decidirlo.**
 - Tokens, cuentas, «Olvidé mi contraseña» y límites de intentos: `Docs/Dev/Autorizacion-y-cuentas.md`. `PasswordReset:PublicBaseUrl` se
   configura, **nunca sale de la petición** (su `Host` se puede falsear).

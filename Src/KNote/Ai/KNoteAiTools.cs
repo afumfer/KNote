@@ -42,7 +42,7 @@ public partial class KNoteAiTools
                 "against the note's body/content when includeContent is true. Returns, as one JSON " +
                 "object per line, each matching note's full metadata: NoteId (Guid, use it with other " +
                 "KNote tools that need to identify a specific note), NoteNumber (the short numeric id " +
-                "users refer to as \"#123\"), Topic, Tags, InternalTags, Priority, CreationDateTime, " +
+                "by which notes are cited, e.g. \"#123\"), Topic, Tags, InternalTags, Priority, CreationDateTime, " +
                 "ModificationDateTime and FolderId - not just topic and tags. Use it to find notes the " +
                 "user refers to before answering questions about their content, to check whether a note " +
                 "about something already exists, or to answer follow-up questions about a note's number, " +
@@ -92,7 +92,7 @@ public partial class KNoteAiTools
             "(exclusion), e.g. \"invoice !draft\" finds notes mentioning 'invoice' but not 'draft'. Wrap a " +
             "multi-word phrase in double quotes to search for it as a unit, e.g. \"\\\"project plan\\\"\". " +
             "To look up a single note by its number instead of doing a text search, pass \"#\" followed by " +
-            "the number, e.g. \"#123\".")]
+            "the number, e.g. \"#123\", also for a note cited with another mark (KN#123: \"#123\").")]
         string textSearch,
         [Description("Also search inside the note's body/content, not just its topic and tags. Defaults to false (topic and tags only).")]
         bool includeContent = false)

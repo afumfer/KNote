@@ -34,6 +34,7 @@ public partial class RepositoryEditorForm : KntEditorForm, IViewEditor<Repositor
         tabPageUsers.Controls.Add(_ctrl.UsersManageCtrl.View.PanelView());
 
         CreateHistoryTab();
+        CreateCitationsTab();
     }
 
     #endregion
@@ -117,6 +118,61 @@ public partial class RepositoryEditorForm : KntEditorForm, IViewEditor<Repositor
     }
 
     #endregion 
+
+    #region Citations tab
+
+    // The mark of the note citations (NOTE_CITATION_MARK): built here and not in the Designer, after History. Saved with «Accept».
+    private TabPage tabPageCitations;
+    private TextBox textCitationMark;
+
+    private void CreateCitationsTab()
+    {
+        var layout = new TableLayoutPanel { Dock = DockStyle.Fill, ColumnCount = 2, AutoSize = true, Padding = new Padding(10) };
+        layout.ColumnStyles.Add(new ColumnStyle(SizeType.AutoSize));
+        layout.ColumnStyles.Add(new ColumnStyle(SizeType.Percent, 100));
+
+        var about = new Label
+        {
+            AutoSize = true, ForeColor = SystemColors.GrayText, Margin = new Padding(3, 3, 3, 10), MaximumSize = new Size(LogicalToDeviceUnits(600), 0),
+            Text = "How the notes cite other notes of this repository: #123 by default. Where #123 already means something of another " +
+                "program (a ticket, an issue), choose 1 to 4 letters followed by #, e.g. KN#: then KN#123 cites note 123 and #123 stays as text. " +
+                "A new mark makes KNote read the mentions between the notes again; the AI is told the mark of the repository."
+        };
+        layout.Controls.Add(about, 0, 0);
+        layout.SetColumnSpan(about, 2);
+
+        layout.Controls.Add(new Label { Text = "Mark of note citations:", AutoSize = true, Anchor = AnchorStyles.Left, Margin = new Padding(3, 7, 12, 3) }, 0, 1);
+        textCitationMark = new TextBox { Width = LogicalToDeviceUnits(90), MaxLength = NoteCitationLinker.MaxMarkLetters + 1, Anchor = AnchorStyles.Left };
+        var cell = new FlowLayoutPanel { AutoSize = true, FlowDirection = FlowDirection.LeftToRight, Margin = new Padding(0), WrapContents = false };
+        cell.Controls.Add(textCitationMark);
+        cell.Controls.Add(new Label { Text = "# (default) or letters and #, e.g. KN#.", AutoSize = true, ForeColor = SystemColors.GrayText, Margin = new Padding(8, 7, 3, 3) });
+        layout.Controls.Add(cell, 1, 1);
+        // The two rows as tall as their content; the rest of the tab, an empty row below (with Dock = Fill the rows would share it
+        // and the label, centered in its row, would end up far from the box).
+        layout.RowCount = 3;
+        layout.RowStyles.Add(new RowStyle(SizeType.AutoSize));
+        layout.RowStyles.Add(new RowStyle(SizeType.AutoSize));
+        layout.RowStyles.Add(new RowStyle(SizeType.Percent, 100));
+
+        tabPageCitations = new TabPage("Citations") { Padding = tabPageAttributes.Padding, UseVisualStyleBackColor = true };
+        tabPageCitations.Controls.Add(layout);
+        tabControlMain.TabPages.Add(tabPageCitations);
+    }
+
+    private void CitationMarkToControls()
+    {
+        tabPageCitations.Enabled = _ctrl.AdministrationAvailable && _ctrl.CitationMark != null;
+        toolTipAdminTabs.SetToolTip(tabPageCitations, _ctrl.AdministrationAvailable ? "" : "Available once the repository is linked.");
+        textCitationMark.Text = _ctrl.CitationMark ?? NoteCitationLinker.DefaultMark;
+    }
+
+    private void ControlsToCitationMark()
+    {
+        if (_ctrl.CitationMark != null)
+            _ctrl.CitationMark = textCitationMark.Text?.Trim() ?? "";
+    }
+
+    #endregion
 
     #region Form events handler
 
@@ -310,6 +366,7 @@ public partial class RepositoryEditorForm : KntEditorForm, IViewEditor<Repositor
             radioSqLite.Checked = true;
 
         RetentionToControls();
+        CitationMarkToControls();
     }
 
     protected override void ControlsToModel()
@@ -321,6 +378,7 @@ public partial class RepositoryEditorForm : KntEditorForm, IViewEditor<Repositor
         _ctrl.Model.ResourcesContainerRootPath = textResourcesContainerRoot.Text;
         _ctrl.Model.ResourcesContainerRootUrl = textResourcesContainerUrl.Text;
         ControlsToRetention();
+        ControlsToCitationMark();
         if (radioSqLite.Checked)
         {
             _ctrl.Model.Provider = "Microsoft.Data.Sqlite";

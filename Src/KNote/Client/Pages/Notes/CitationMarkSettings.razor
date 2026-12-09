@@ -1,0 +1,90 @@
+@inject IStore store
+
+@attribute [Authorize(Roles = "Admin")]
+
+@* The mark of the note citations of the repository (NOTE_CITATION_MARK, see NoteCitationLinker), a tab of the admin panel: "#" by
+   default, or 1 to 4 letters and "#" (KN#) where #123 already means something of another program. A new mark makes the suggested
+   relations job read the @Mentions again; the AI is told the mark. *@
+
+<KntIndexHeader Section="KntSections.CitationMark" Subtitle="How the notes cite other notes" />
+
+<div class="rz-pt-2 knt-citation-mark">
+    <KntFormSection Icon="tag" Title="Mark of note citations" Description="@Description">
+        @if (loadFailed)
+        {
+            <div class="knt-load-error">
+                <span class="knt-load-error-text">The mark could not be loaded.</span>
+                <RadzenButton Text="Retry" Icon="refresh" ButtonStyle="ButtonStyle.Base" Click="LoadAsync" />
+            </div>
+        }
+        else if (stored == null)
+        {
+            <RadzenProgressBarCircular ShowValue="false" Mode="ProgressBarMode.Indeterminate" Size="ProgressBarCircularSize.Small" />
+        }
+        else
+        {
+            <div class="knt-citation-mark-fields">
+                <KntField Label="Mark" Component="CitationMark" Help="# (default) or letters and #, e.g. KN#.">
+                    <RadzenTextBox Name="CitationMark" @bind-Value="@edited" Immediate="true" MaxLength="@(NoteCitationLinker.MaxMarkLetters + 1)" />
+                </KntField>
+            </div>
+            @if (Error is string error)
+            {
+                <RadzenAlert AlertStyle="AlertStyle.Danger" Variant="Variant.Flat" Shade="Shade.Lighter" AllowClose="false">@error</RadzenAlert>
+            }
+            <div class="knt-citation-mark-actions">
+                <RadzenButton Text="Save" Icon="save" Size="ButtonSize.Small" Click="SaveAsync" IsBusy="@saving.IsBusy"
+                              Disabled="@(!Changed || Error != null)" />
+                <RadzenButton Text="Default value" Icon="settings_backup_restore" Size="ButtonSize.Small" ButtonStyle="ButtonStyle.Base"
+                              Variant="Variant.Text" Click="Default" />
+            </div>
+        }
+    </KntFormSection>
+</div>
+
+@code {
+    private string? stored;
+    private string edited = "";
+    private bool loadFailed;
+    private readonly KntSingleFlight saving = new();
+
+    private const string Description = "How the notes cite other notes of this repository: #123 by default. Where #123 already means " +
+        "something of another program (a ticket, an issue), choose 1 to 4 letters followed by #, e.g. KN#: then KN#123 cites note 123 and " +
+        "#123 stays as text. A new mark makes KNote read the mentions between the notes again; the AI is told the mark of the repository.";
+
+    private bool Changed => stored != null && !string.Equals(edited.Trim(), stored, StringComparison.OrdinalIgnoreCase);
+
+    private string? Error => NoteCitationLinker.IsValidMark(edited) ? null
+        : $"The mark is \"{NoteCitationLinker.DefaultMark}\" or 1 to {NoteCitationLinker.MaxMarkLetters} letters followed by \"#\", e.g. KN#.";
+
+    protected override Task OnInitializedAsync() => LoadAsync();
+
+    // From the server each time the tab is shown (another app may have changed it), not the store's copy.
+    private async Task LoadAsync()
+    {
+        loadFailed = false;
+        var result = await store.SystemValues.LoadCitationMarkAsync();
+        if (!result.IsValid)
+        {
+            loadFailed = true;
+            return;
+        }
+        stored = result.Entity;
+        edited = result.Entity;
+    }
+
+    private void Default() => edited = NoteCitationLinker.DefaultMark;
+
+    private Task SaveAsync() => saving.RunAsync(async () =>
+    {
+        if (!Changed || Error != null)
+            return;
+
+        var result = await store.SystemValues.SaveCitationMarkAsync(edited.Trim());
+        if (result.IsValid && result.Entity != null)
+        {
+            stored = result.Entity.CitationMark;
+            edited = stored;
+        }
+    });
+}
