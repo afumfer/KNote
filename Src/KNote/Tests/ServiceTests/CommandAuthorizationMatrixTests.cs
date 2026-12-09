@@ -96,6 +96,7 @@ public class CommandAuthorizationMatrixTests
         Add(nameof(EnumRoles.Staff), "KntRelationsConfirmAsyncCommand");
         Add(nameof(EnumRoles.Staff), "KntRelationsDismissAsyncCommand");
         Add(nameof(EnumRoles.Guest), "KntRelationsGetSuggestedAsyncCommand");
+        Add(nameof(EnumRoles.Guest), "KntRelationsGetGraphAsyncCommand");
 
         Add(nameof(EnumRoles.Staff),
             "KntFoldersUpdateOrderNotesAsyncCommand",

@@ -22,6 +22,9 @@ public class KntRelationsService : KntServiceBase, IKntRelationsService
     public async Task<Result<NoteSuggestionsDto>> GetSuggestedAsync(Guid noteId, CancellationToken cancellationToken = default) =>
         await ExecuteCommand(new KntRelationsGetSuggestedAsyncCommand(Service, noteId, cancellationToken));
 
+    public async Task<Result<RelationGraphDto>> GetGraphAsync(RelationGraphRequest request, CancellationToken cancellationToken = default) =>
+        await ExecuteCommand(new KntRelationsGetGraphAsyncCommand(Service, request, cancellationToken));
+
     public async Task<Result<TraceNoteDto>> ConfirmAsync(RelationConfirmDto request) =>
         await ExecuteCommand(new KntRelationsConfirmAsyncCommand(Service, request));
 

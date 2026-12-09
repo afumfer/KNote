@@ -227,7 +227,8 @@
                                         OnNew="outgoing => tabsSaving.RunAsync(() => OnNewTraceNote(outgoing))"
                                         OnEdit="t => tabsSaving.RunAsync(() => OnEditTraceNote(t))"
                                         OnDelete="t => tabsSaving.RunAsync(() => OnDeleteTraceNote(t))"
-                                        OnOpenNote="OnOpenTraceNote">
+                                        OnOpenNote="OnOpenTraceNote"
+                                        OnGraph="OnGraph">
                         </NoteTraceNotes>
                         @* KNote Atlas, stage 3b (B10): read when the tab is shown (this content is drawn only then), not when
                            the note is opened. *@
@@ -990,6 +991,17 @@
     }
 
     private Task OnOpenSuggestedNote(SuggestedRelationDto line) => kntWindows.OpenEditAsync(line.NoteId);
+
+    // KNote Atlas, stage 3b (B15): the graph of the note, as saved, in its window (opened in the same click: nothing awaited before).
+    private async Task OnGraph()
+    {
+        if (Note.IsNew())
+        {
+            notificationService.Notify(new NotificationMessage { Severity = NotificationSeverity.Info, Summary = "Graph of the note.", Detail = "Save the note first.", Duration = 6000 });
+            return;
+        }
+        await kntWindows.OpenGraphAsync(Note.NoteId);
+    }
 
     private async Task<bool> SaveTraceNote(TraceNoteDto traceNote)
     {

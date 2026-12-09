@@ -119,3 +119,65 @@ public class RelationPairDto
     public Guid NoteId { get; set; }
     public Guid OtherNoteId { get; set; }
 }
+
+/// <summary>The kind of a line of the graph (stage 3b, B15): a relation of a person (solid), @DerivedFrom or a suggestion (dashed).</summary>
+public enum EnumRelationGraphEdgeKind
+{
+    Person,
+    DerivedFrom,
+    Suggested
+}
+
+/// <summary>The arrow of a line of the graph: from FromKey to ToKey, both ways (two notes that cite each other) or none (similar).</summary>
+public enum EnumRelationGraphArrow
+{
+    Forward,
+    Both,
+    None
+}
+
+/// <summary>
+/// The graph of a note asked for (stage 3b, B15): its relations (Levels 1) or also the ones of its neighbours (Levels 2), with or without
+/// the suggestions of KNote.
+/// </summary>
+public class RelationGraphRequest
+{
+    public Guid NoteId { get; set; }
+    public int Levels { get; set; } = 1;
+    public bool Suggested { get; set; } = true;
+}
+
+/// <summary>A note of the graph: Key is its node in the drawing (n0 the note in the centre); More, its relations left out («+N more»).</summary>
+public class RelationGraphNodeDto
+{
+    public string Key { get; set; }
+    public Guid NoteId { get; set; }
+    public int NoteNumber { get; set; }
+    public string Topic { get; set; }
+    public int Level { get; set; }
+    public int More { get; set; }
+}
+
+/// <summary>A line of the graph, between two of its notes, with its label (the type of the relation, or what KNote found).</summary>
+public class RelationGraphEdgeDto
+{
+    public string FromKey { get; set; }
+    public string ToKey { get; set; }
+    public EnumRelationGraphEdgeKind Kind { get; set; }
+    public EnumRelationGraphArrow Arrow { get; set; }
+    public string Label { get; set; }
+}
+
+/// <summary>
+/// The graph of a note (stage 3b, B15; drawn by RelationGraphRules.ToMermaid): at most RelationGraphRules.MaxNotes notes, the note first.
+/// SuggestedNotice: why the suggestions of the note could not be read (the graph is drawn without them).
+/// </summary>
+public class RelationGraphDto
+{
+    public Guid NoteId { get; set; }
+    public int Levels { get; set; }
+    public bool Suggested { get; set; }
+    public string SuggestedNotice { get; set; }
+    public List<RelationGraphNodeDto> Nodes { get; set; } = new();
+    public List<RelationGraphEdgeDto> Edges { get; set; } = new();
+}

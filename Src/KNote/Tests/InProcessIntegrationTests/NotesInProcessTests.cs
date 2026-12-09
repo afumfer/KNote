@@ -484,6 +484,12 @@ public class NotesInProcessTests
 
         var fromA = await GetTraceNotesAsync(noteA.NoteId);
         Assert.AreEqual(noteC.NoteId, fromA.TraceNotesTo.Single().RelatedNoteId, "the confirmed one; not the dismissed one");
+        httpRes = await _httpClient.GetAsync($"api/relations/{noteA.NoteId}/graph?levels=2&suggested=true");
+        var graph = await httpRes.Content.ReadFromJsonAsync<Result<RelationGraphDto>>();
+        Assert.IsTrue(httpRes.IsSuccessStatusCode, graph?.ErrorMessage);
+        Assert.AreEqual(2, graph!.Entity!.Levels);
+        CollectionAssert.AreEqual(new[] { noteA.NoteId, noteC.NoteId }, graph.Entity.Nodes.Select(n => n.NoteId).ToList(), "the graph: the relation confirmed");
+        Assert.AreEqual(EnumRelationGraphEdgeKind.Person, graph.Entity.Edges.Single().Kind);
         httpRes = await _httpClient.PostAsJsonAsync("api/relations/confirm", new RelationConfirmDto { NoteId = noteA.NoteId, OtherNoteId = noteB.NoteId });
         var refused = await httpRes.Content.ReadFromJsonAsync<Result<TraceNoteDto>>();
         Assert.AreEqual(System.Net.HttpStatusCode.BadRequest, httpRes.StatusCode);

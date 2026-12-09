@@ -20,6 +20,11 @@ internal class FakeKntRelationsService : IKntRelationsService
     public Task<Result<NoteSuggestionsDto>> GetSuggestedAsync(Guid noteId, CancellationToken cancellationToken = default) =>
         (GetSuggestedAsyncImpl ?? throw new NotSupportedException($"{nameof(GetSuggestedAsync)} not configured for this test"))(noteId);
 
+    public Func<RelationGraphRequest, Task<Result<RelationGraphDto>>>? GetGraphAsyncImpl { get; set; }
+
+    public Task<Result<RelationGraphDto>> GetGraphAsync(RelationGraphRequest request, CancellationToken cancellationToken = default) =>
+        (GetGraphAsyncImpl ?? throw new NotSupportedException($"{nameof(GetGraphAsync)} not configured for this test"))(request);
+
     public Func<RelationConfirmDto, Task<Result<TraceNoteDto>>>? ConfirmAsyncImpl { get; set; }
 
     public Task<Result<TraceNoteDto>> ConfirmAsync(RelationConfirmDto request) =>

@@ -27,6 +27,12 @@ public interface IKntRelationsService
     Task<Result<NoteSuggestionsDto>> GetSuggestedAsync(Guid noteId, CancellationToken cancellationToken = default);
 
     /// <summary>
+    /// B15: the graph of a note (RelationGraphRules): its relations (Levels 1) or also the ones of its neighbours (Levels 2), with or
+    /// without the suggestions of KNote; at most RelationGraphRules.MaxNotes notes, never a note of the system. Guest.
+    /// </summary>
+    Task<Result<RelationGraphDto>> GetGraphAsync(RelationGraphRequest request, CancellationToken cancellationToken = default);
+
+    /// <summary>
     /// B11: a suggestion confirmed, on the pair of notes: a relation of the person (of the type chosen, or none) in place of the
     /// suggestions of the pair, noted in the two notes. Entity: the relation added. Staff.
     /// </summary>

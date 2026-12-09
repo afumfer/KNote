@@ -1,0 +1,33 @@
+/* The window: as high as the body of the layout (KntWindowLayout's RadzenBody, a row of a grid as high as the window), so the window
+   doesn't scroll; the drawing takes the height left by the header and the tools, with its own scroll when it is zoomed in. */
+.knt-graph-window {
+    height: 100%;
+    display: flex;
+    flex-direction: column;
+    min-height: 0;
+}
+
+.knt-graph {
+    flex: 1 1 auto;
+    min-height: 12rem;
+    overflow: auto;
+    border: var(--rz-border-normal);
+    border-radius: var(--rz-border-radius);
+    padding: 0.5rem;
+    color: var(--rz-text-color);
+    background-color: var(--rz-base-background-color);
+}
+
+.knt-graph ::deep pre.mermaid {
+    margin: 0;
+    background: transparent;
+}
+
+.knt-graph ::deep g.node:focus {
+    outline: 2px solid var(--rz-primary);
+}
+
+.knt-graph-hint {
+    font-size: 0.875rem;
+    color: var(--rz-text-secondary-color);
+}

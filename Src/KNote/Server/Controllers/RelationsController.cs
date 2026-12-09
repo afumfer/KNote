@@ -51,6 +51,29 @@ public class RelationsController : ControllerBase
         }
     }
 
+    // B15: the graph of the note: levels 1 or 2, with or without the suggestions of KNote.
+    [HttpGet("{noteId}/graph")]
+    public async Task<IActionResult> GetGraph(Guid noteId, [FromQuery] int levels = 1, [FromQuery] bool suggested = true)
+    {
+        try
+        {
+            var request = new RelationGraphRequest { NoteId = noteId, Levels = levels, Suggested = suggested };
+            var resApi = await _service.Relations.GetGraphAsync(request, HttpContext.RequestAborted);
+            return resApi.IsValid ? Ok(resApi) : BadRequest(resApi);
+        }
+        catch (OperationCanceledException) when (HttpContext.RequestAborted.IsCancellationRequested)
+        {
+            return new EmptyResult();
+        }
+        catch (Exception ex)
+        {
+            _logger.LogError(ex, "GetGraph {noteId} at {dateTime}.", noteId, DateTime.Now);
+            var resApi = new Result<RelationGraphDto>();
+            resApi.AddErrorMessage(ex.ToApiErrorMessage());
+            return BadRequest(resApi);
+        }
+    }
+
     // B11: a relation of the person in place of the suggestions of the pair.
     [HttpPost("confirm")]
     [Authorize(Roles = "Admin, Staff, ProjectManager")]

@@ -115,8 +115,31 @@ Detalle para trabajar en las notas y sus partes. Reglas generales en el `CLAUDE.
   `NoteEditorForm` y `NoteEditorCtrl.GetSuggestedRelationsAsync`/`ConfirmSuggestionAsync`/`DismissSuggestionAsync`; confirmar reutiliza
   `TraceNoteEditorCtrl` con `SaveAction` (guarda al momento por `ConfirmAsync`, con la otra nota fija) y añade la relación como guardada
   a la lista del editor. Plegado: `AppUserState.Session.SuggestedRelationsCollapsed` (ClientWin) y `localStorage` (Web).
+- **El grafo** (3b.3, B15, `IKntRelationsService.GetGraphAsync`, `Service/Core/KntRelationGraph`, Guest): las relaciones de las personas
+  y `@DerivedFrom` (las lecturas de siempre), las sugerencias de la nota **como su grupo** (`KntSuggestedRelations.GetAsync`, al momento si
+  toca) y, con dos niveles, las relaciones de las vecinas con **solo sus sugerencias guardadas** (y solo con el trabajo encendido). Nunca
+  una nota del sistema (su tipo o su carpeta). Elige `Model/Core/RelationGraphRules.Select` (la regla pura): como mucho 40 notas, primero
+  personas, luego `@DerivedFrom`, luego sugerencias por su puesto en el grupo; 5 nuevas por vecina; «+N more» solo en las notas cuyas
+  relaciones se leyeron. `RelationGraphRules.ToMermaid` escribe el texto (escapa `#`, comillas, `<>`, `&` y la comilla invertida como
+  códigos de Mermaid). Sin repositorio nuevo (no hay paridad que probar).
+- **Dibujo** (las dos apps): `Client/wwwroot/lib/mermaid/kntRelationGraph.js` dibuja con `kntMermaid.render` (`securityLevel: strict`) y
+  engancha los nodos por su id (`…flowchart-n3-3`, Mermaid 11 no pone `data-id` en los nodos de un flowchart), sin el `click` de Mermaid.
+  Zoom en el mismo script (`kntRelationGraph.zoom(raíz, 1 | -1 | 0)`): ancho del `svg` en px a partir de su `viewBox` manteniendo el centro del
+  scroll; 0 lo ajusta con CSS (`width: 100%` y `max-width` de 2 veces su tamaño: sigue al ancho de la ventana; el `max-width` de Mermaid,
+  su propio tamaño, dejaba vacíos los lados de una ventana maximizada); Ctrl + rueda hace
+  lo mismo. Web: la ventana `Pages/Notes/NoteGraph` (`notes/graph/{id:guid}`, `KntWindows.OpenGraphAsync`, una por nota; la página llena la ventana con un contenedor flex de `height: 100%`
+  dentro de `RadzenBody` y solo el dibujo tiene scroll; `kntMermaid.js` lleva a una esquina el `div.mermaidTooltip` invisible que Mermaid
+  añade al `body` sin `top`/`left`: debajo de un layout de alto 100 % alargaba la ventana unos píxeles; botón «Graph
+  ...» de `NoteTraceNotes` y de `NoteViewer`, sin esperas antes de abrirla; el clic en un nodo llama a `OpenNote` por
+  `DotNetObjectReference` y abre el visor). ClientWin: `NoteGraphCtrl` (incluido, sin `[KntAuthorize]`) y `NoteGraphForm`, no modal, con
+  `KntDiagrams.GraphPage` (la política de las notas con diagramas), el mensaje `open:n3` de WebView2 y el zoom por
+  `ExecuteScriptAsync` (no lo para la CSP); cabecera sin `AutoSize` (botones de `FooterButtons`, colocados en su `Layout`, con icono delante del texto: `FitTexts` cuenta
+  la imagen); sin pie (se cierra con la ventana); `GraphPage` anula el
+  ancho máximo de 900 del `body` y el recuadro del `pre` de la hoja de las notas: el `pre` ocupa la ventana y es lo único con scroll; el botón, en la cabecera de
+  «Trace notes from» de `NoteEditorForm` (también en consulta).
 - Tests: `RepositoryParityTests/TraceNotesParityTests`, `ServiceTests/RelationsMaintenanceJobTests`, `ServiceTests/SuggestedRelationsTests`,
-  `RelationSuggestionRulesTests`, `NotesInProcessTests`, `ClientWin.Tests/NoteEditorCtrlSuggestedRelationsTests`.
+  `ServiceTests/RelationGraphTests`, `RelationSuggestionRulesTests`, `RelationGraphRulesTests`, `NotesInProcessTests`,
+  `ClientWin.Tests/NoteEditorCtrlSuggestedRelationsTests`, `ClientWin.Tests/NoteGraphCtrlTests`.
 
 ## En el `Server`
 

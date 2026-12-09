@@ -56,6 +56,7 @@ public partial class NoteEditorForm : KntForm, IViewNoteEditorEmbeddable<NoteExt
     private int _suggestedVersion;
     private bool _suggestedLoading;
     private int _suggestedUnfoldedDistance;
+    private Button buttonTraceGraph;
 
     // The history of the note (H.3), its own tab (CreateHistoryTab), read each time it is shown and after a save while it is;
     // 100 rows at a time (H20), the last request wins (_historyVersion).
@@ -116,6 +117,7 @@ public partial class NoteEditorForm : KntForm, IViewNoteEditorEmbeddable<NoteExt
         _traceNoteToSorter = ListViewSortHelper.Attach(listViewTraceNoteTo);
 
         CreateSuggestedRelationsSection();
+        CreateGraphButton();
         CreateHistoryTab();
         tabNoteData.SelectedIndexChanged += async (s, e) =>
         {
@@ -152,8 +154,7 @@ public partial class NoteEditorForm : KntForm, IViewNoteEditorEmbeddable<NoteExt
         panelResourcesLeftHeader.Resize += (s, e) => LayoutResourcesHeader();
         panelTasksHeader.Resize += (s, e) => AlignButtonsRight(panelTasksHeader, 4, 1,
             buttonTaskAdd, buttonTaskDelete, buttonTaskEdit);
-        panelTraceFromHeader.Resize += (s, e) => AlignButtonsRight(panelTraceFromHeader, 3, 3,
-            buttonTraceFromAdd, buttonTraceFromRemove, buttonTraceFromEdit);
+        panelTraceFromHeader.Resize += (s, e) => AlignTraceFromHeader();
         panelTraceToHeader.Resize += (s, e) => AlignButtonsRight(panelTraceToHeader, 3, 3,
             buttonTraceToAdd, buttonTraceToRemove, buttonTraceToEdit);
 
@@ -225,6 +226,32 @@ public partial class NoteEditorForm : KntForm, IViewNoteEditorEmbeddable<NoteExt
         imageListTabNoteData.SetKntIcons(KntIconProvider.DefaultSize, DeviceDpi,
             KntIcon.BasicData, KntIcon.Attributes, KntIcon.Resources, KntIcon.Activities,
             KntIcon.Alarm, KntIcon.Script, KntIcon.TraceNotes, KntIcon.History);
+    }
+
+    // KNote Atlas, stage 3b (B15): «Graph ...», at the right of the header of the relations from other notes, before their buttons
+    // (alone where the note is not edited: they are hidden then). Not reached by BlockControl (it is inside the split container): it
+    // doesn't edit the note.
+    private void CreateGraphButton()
+    {
+        buttonTraceGraph = new Button
+        {
+            Text = "Graph ...", AutoSize = true, AutoSizeMode = AutoSizeMode.GrowOnly, UseVisualStyleBackColor = true,
+            Font = buttonTraceFromAdd.Font, Top = buttonTraceFromAdd.Top, Height = buttonTraceFromAdd.Height
+        };
+        buttonTraceGraph.Click += async (s, e) => await _ctrl.ShowGraphAsync();
+        new ToolTip().SetToolTip(buttonTraceGraph, "The note and its relations, drawn");
+        panelTraceFromHeader.Controls.Add(buttonTraceGraph);
+    }
+
+    private void AlignTraceFromHeader()
+    {
+        if (buttonTraceGraph == null)
+            return;
+        buttonTraceGraph.Top = buttonTraceFromAdd.Top;
+        if (_ctrl?.EditMode == false)
+            AlignButtonsRight(panelTraceFromHeader, 3, 3, buttonTraceGraph);
+        else
+            AlignButtonsRight(panelTraceFromHeader, 3, 3, buttonTraceGraph, buttonTraceFromAdd, buttonTraceFromRemove, buttonTraceFromEdit);
     }
 
     private static void AlignButtonsRight(Control header, int rightMargin, int spacing, params Control[] buttonsLeftToRight)
@@ -1281,6 +1308,7 @@ public partial class NoteEditorForm : KntForm, IViewNoteEditorEmbeddable<NoteExt
             buttonTraceToRemove.Visible = false;
             buttonTraceToEdit.Visible = false;
         }
+        AlignTraceFromHeader();
 
         panelDescription.Visible = true;
 

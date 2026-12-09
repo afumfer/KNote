@@ -801,6 +801,42 @@ public class NoteEditorCtrl : CtrlNoteEditorEmbeddableBase<IViewNoteEditorEmbedd
         return await Service.History.GetNoteHistoryAsync(Model.NoteId, skip);
     }
 
+    /// <summary>
+    /// KNote Atlas, stage 3b (B15): the graph of the note, as saved, in a window of its own (NoteGraphCtrl), whose notes open in their
+    /// editor. A note not saved yet has none.
+    /// </summary>
+    public async Task<bool> ShowGraphAsync()
+    {
+        if (Service == null || IsUnsavedNote)
+        {
+            View.ShowInfo("Save the note first.");
+            return false;
+        }
+
+        // Not through this editor: the graph stays open after it is closed.
+        var store = Store;
+        var service = Service;
+        var graphCtrl = new NoteGraphCtrl(store, service, Model.NoteId, HistoryNoteTitle, async noteId =>
+        {
+            var noteEditorCtrl = new NoteEditorCtrl(store);
+            if (!await noteEditorCtrl.LoadModelById(service, noteId, false))
+            {
+                noteEditorCtrl.Finalize();
+                return false;
+            }
+            noteEditorCtrl.Run();
+            return true;
+        });
+        if (!await graphCtrl.LoadAsync())
+        {
+            View.ShowInfo(graphCtrl.Error);
+            graphCtrl.Finalize();
+            return false;
+        }
+        graphCtrl.Run();
+        return true;
+    }
+
     /// <summary>«See this version» (H18): the note as it was after that change, in a window of its own (NoteVersionCtrl).</summary>
     public async Task ShowVersionAsync(KLogDto row, bool canRestore = false)
     {

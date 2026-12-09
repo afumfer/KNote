@@ -16,6 +16,10 @@ public class RelationsWebApiService : BaseService, IRelationsWebApiService
         SendAsync<NoteSuggestionsDto>(ct => _httpClient.GetAsync($"api/relations/{noteId}/suggested", ct), "Suggested relations",
             cancellationToken: cancellationToken, notifyErrors: false);
 
+    public Task<Result<RelationGraphDto>> GetGraphAsync(RelationGraphRequest request, CancellationToken cancellationToken = default) =>
+        SendAsync<RelationGraphDto>(ct => _httpClient.GetAsync($"api/relations/{request.NoteId}/graph?levels={request.Levels}&suggested={(request.Suggested ? "true" : "false")}", ct),
+            "Graph of the note", cancellationToken: cancellationToken, notifyErrors: false);
+
     public Task<Result<TraceNoteDto>> ConfirmAsync(RelationConfirmDto request) =>
         SendAsync<TraceNoteDto>(ct => _httpClient.PostAsJsonAsync("api/relations/confirm", request, ct), "Confirm a suggested relation");
 

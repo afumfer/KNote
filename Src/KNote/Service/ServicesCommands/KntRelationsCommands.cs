@@ -67,6 +67,28 @@ public class KntRelationsGetSuggestedAsyncCommand : KntCommandServiceBase<Guid, 
     public override Task<Result<NoteSuggestionsDto>> Execute() => KntSuggestedRelations.GetAsync(Service, Param, _cancellationToken);
 }
 
+/// <summary>B15: the graph of a note: its relations and, asked for, the ones of its neighbours (KntRelationGraph.GetAsync).</summary>
+[KntAuthorize(EnumRoles.Guest)]
+public class KntRelationsGetGraphAsyncCommand : KntCommandServiceBase<RelationGraphRequest, Result<RelationGraphDto>>
+{
+    private readonly CancellationToken _cancellationToken;
+
+    public KntRelationsGetGraphAsyncCommand(IKntService service, RelationGraphRequest request, CancellationToken cancellationToken) : base(service, request)
+    {
+        _cancellationToken = cancellationToken;
+    }
+
+    public override Result ValidateParam()
+    {
+        var result = new Result();
+        if (Param == null || Param.NoteId == Guid.Empty)
+            result.AddErrorMessage("The note is required.");
+        return result;
+    }
+
+    public override Task<Result<RelationGraphDto>> Execute() => KntRelationGraph.GetAsync(Service, Param, _cancellationToken);
+}
+
 /// <summary>B11: a suggestion confirmed as a relation of the person, on the pair of notes (KntSuggestedRelations.ConfirmAsync).</summary>
 [KntAuthorize(EnumRoles.Staff)]
 public class KntRelationsConfirmAsyncCommand : KntCommandServiceBase<RelationConfirmDto, Result<TraceNoteDto>>

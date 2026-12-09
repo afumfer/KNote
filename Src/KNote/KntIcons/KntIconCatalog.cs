@@ -98,12 +98,16 @@ internal static class KntIconCatalog
         [KntIcon.SavePdf] = new(0xF3AB, 0xF3AC, Neutral),             // document_pdf
         [KntIcon.ZoomIn] = new(0xEE8E, 0xF8C4, Neutral),              // zoom_in
         [KntIcon.ZoomOut] = new(0xEE8F, 0xF8C6, Neutral),             // zoom_out
+        [KntIcon.ZoomFit] = new(0xEE8B, 0xEE8C, Neutral),             // zoom_fit
         [KntIcon.Close] = new(0xF368, 0xF369, Neutral),               // dismiss
 
         // Web view
         [KntIcon.Back] = new(0xF184, 0xF15B, Neutral),                // arrow_left
         [KntIcon.Forward] = new(0xE0EB, 0xF181, Neutral),             // arrow_right
         [KntIcon.Refresh] = new(0xE0AA, 0xF13D, Neutral),             // arrow_clockwise
+
+        // Graph of a note
+        [KntIcon.Suggested] = new(0xEB32, 0xEB33, Neutral),           // sparkle
 
         // Rich text editor
         [KntIcon.Cut] = new(0xF038C, 0xF33A, Neutral),                // cut
