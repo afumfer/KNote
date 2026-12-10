@@ -710,6 +710,169 @@ public class KntSummarySavePeriodSummaryAsyncCommand : KntCommandServiceBase<Per
     }
 }
 
+// KNote Atlas, stage 5 (K26): an extraction of knowledge ready to be read (KntExtractionSources.PrepareAsync) with the concepts given;
+// nothing is written.
+[KntAuthorize(EnumRoles.Staff)]
+public class KntSummaryPrepareExtractionAsyncCommand : KntCommandServiceBase<ExtractionRequestDto, Result<ExtractionPreparedDto>>
+{
+    private readonly CancellationToken _cancellationToken;
+
+    public KntSummaryPrepareExtractionAsyncCommand(IKntService service, ExtractionRequestDto request, CancellationToken cancellationToken)
+        : base(service, request)
+    {
+        _cancellationToken = cancellationToken;
+    }
+
+    public override Result ValidateParam()
+    {
+        var result = new Result();
+        if (Param == null)
+            result.AddErrorMessage("The request of the extraction is required.");
+        else if (ExtractionPlanRules.RequestError(Param.Request) is string error)
+            result.AddErrorMessage(error);
+        else if (Param.Concepts == null || !Param.Concepts.Any(c => !string.IsNullOrWhiteSpace(c?.Name)))
+            result.AddErrorMessage("The concepts of the extraction are required.");
+        else if (Param.From != null && Param.To != null && Param.To.Value.Date < Param.From.Value.Date)
+            result.AddErrorMessage(KntNoteSelection.PeriodError);
+        return result;
+    }
+
+    public override async Task<Result<ExtractionPreparedDto>> Execute()
+    {
+        var result = new Result<ExtractionPreparedDto>();
+        result.Entity = await KntExtractionSources.PrepareAsync(Service, Param, _cancellationToken, result);
+        return result;
+    }
+}
+
+// An extraction of knowledge in a new note (K28, K30): of the type @KNoteExtraction (a note of KNote, not of the system: K2), in the
+// folder asked for (one of the system's, or one that no longer exists: «KNote Summary»), with its request in a hidden header, the parts as
+// the AI wrote them attached and locked, and a relation @DerivedFrom with each note read that still exists and is not KNote's own. No note
+// read is touched (nor its date). Noted in the history as the change of who asked for it.
+[KntAuthorize(EnumRoles.Staff)]
+public class KntSummarySaveExtractionAsyncCommand : KntCommandServiceBase<ExtractionSaveDto, Result<NoteDto>>
+{
+    private const string BypassReason = "KNote Atlas: the type and the folder of the extractions of knowledge (stage 5)";
+
+    public KntSummarySaveExtractionAsyncCommand(IKntService service, ExtractionSaveDto extraction) : base(service, extraction)
+    {
+
+    }
+
+    public override Result ValidateParam()
+    {
+        var result = new Result();
+        if (Param?.Request == null)
+            result.AddErrorMessage("The request of the extraction is required.");
+        else if (ExtractionPlanRules.RequestError(Param.Request.Request) is string error)
+            result.AddErrorMessage(error);
+        else if (string.IsNullOrWhiteSpace(Param.Body))
+            result.AddErrorMessage("The AI wrote nothing.");
+        else if (Param.Prepared?.Notes == null || Param.Prepared.Notes.Count == 0)
+            result.AddErrorMessage(ExtractionSourceRules.NoSources);
+        else if (string.IsNullOrWhiteSpace(Param.Model))
+            result.AddErrorMessage("The model that wrote the extraction is required.");
+        return result;
+    }
+
+    public override async Task<Result<NoteDto>> Execute()
+    {
+        var result = new Result<NoteDto>();
+
+        var extractionTypeId = await KntSystemNotes.EnsureNoteTypeAsync(Service, KntConst.ExtractionTag,
+            "Extractions of knowledge written by KNote Atlas", BypassReason, result);
+        var derivedFromId = await KntSystemNotes.EnsureTraceNoteTypeAsync(Service, KntConst.DerivedFromTraceNoteType,
+            "Where a summary of KNote Atlas comes from", BypassReason, result);
+        if (!result.IsValid)
+            return result;
+
+        // The notes read that still exist and are not KNote's own: the caller is not trusted.
+        var classifications = await Service.Repository.Notes.GetClassificationsAsync();
+        if (!classifications.IsValid)
+        {
+            result.AddListErrorMessage(classifications.ListErrorMessage);
+            return result;
+        }
+        var context = await KntNoisePolicy.LoadContextAsync(Service);
+        var sources = classifications.Entity
+            .Where(n => !context.KNoteFolderIds.Contains(n.FolderId) && !(n.NoteTypeId is Guid t && context.KNoteNoteTypeIds.Contains(t)))
+            .Select(n => n.NoteId).ToHashSet();
+
+        // Where it is kept: the folder asked for, if it still exists and is not one of the system's; else «KNote Summary».
+        FolderDto folder = null;
+        if (Param.Request.FolderId is Guid folderId && !context.KNoteFolderIds.Contains(folderId))
+        {
+            var asked = await Service.Folders.GetAsync(folderId);
+            folder = asked.IsValid ? asked.Entity : null;
+        }
+        if (folder == null)
+        {
+            var summaries = await KntSystemNotes.EnsureFolderAsync(Service, KntConst.SummaryFolderName, BypassReason, result);
+            if (!result.IsValid)
+                return result;
+            var summariesDto = await Service.Folders.GetAsync(summaries.FolderId);
+            if (!summariesDto.IsValid)
+            {
+                result.AddListErrorMessage(summariesDto.ListErrorMessage);
+                return result;
+            }
+            folder = summariesDto.Entity;
+        }
+
+        string searchFolderPath = null;
+        if (Param.Request.SearchFolderId is Guid searchFolderId)
+        {
+            var path = await Service.Folders.GetPathAsync(searchFolderId);
+            searchFolderPath = path.IsValid ? path.Entity : null;
+        }
+
+        var newNote = await Service.Notes.NewExtendedAsync(new NoteInfoDto { NoteTypeId = extractionTypeId });
+        if (!newNote.IsValid)
+        {
+            result.AddListErrorMessage(newNote.ListErrorMessage);
+            return result;
+        }
+
+        var now = DateTime.Now;
+        var topic = ExtractionDocument.Topic(Param.Request.Request);
+        var extraction = newNote.Entity;
+        extraction.Topic = topic;
+        extraction.Description = TextLineEndings.ToCrLf(ExtractionDocument.Build(Param, searchFolderPath, now));
+        extraction.Tags = "";
+        extraction.NoteTypeId = extractionTypeId;
+        extraction.FolderId = folder.FolderId;
+        extraction.FolderDto = folder;
+        extraction.Resources.Add(new ResourceDto
+        {
+            Name = $"{Guid.NewGuid()}_{PeriodSummaryRules.OriginalFileName(topic)}",
+            Description = $"The extraction as the AI wrote it ({Param.Model}, {now:yyyy-MM-dd}), before anybody changed it.",
+            DescriptionByUser = true,
+            FileType = "text/markdown",
+            ContentArrayBytes = Encoding.UTF8.GetBytes(TextLineEndings.ToCrLf(ExtractionDocument.Original(Param)))
+        });
+        // A relation with each note read, in the order they are cited and with their score.
+        foreach (var source in ExtractionDocument.Sources(Param).Where(s => sources.Contains(s.NoteId)))
+            extraction.TraceNotesTo.Add(new TraceNoteDto { ToId = source.NoteId, TraceNoteTypeId = derivedFromId, Order = source.Order, Weight = source.Weight });
+
+        var saved = await Service.Notes.SaveExtendedAsync(extraction);
+        if (!saved.IsValid)
+        {
+            result.AddListErrorMessage(saved.ListErrorMessage);
+            return result;
+        }
+
+        // The pace of the model: as a period summary (the same engine reads the notes).
+        var state = await KntSummaryState.ReadAsync(Service) ?? new SummaryStateDto();
+        if (SummaryEstimate.Pace(Param.CharactersRead, Param.Seconds) is double pace)
+            state.PeriodSecondsPer1000Characters[Param.Model] = pace;
+        state.LastRunDateTime = now;
+        await KntSummaryState.WriteAsync(Service, state);
+
+        result.Entity = saved.Entity.GetSimpleDto<NoteDto>();
+        return result;
+    }
+}
+
 // The texts of the commands of the summaries, common to both apps.
 public static class KntSummaryTexts
 {

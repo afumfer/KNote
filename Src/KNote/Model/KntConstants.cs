@@ -101,6 +101,9 @@ public static class KntConst
     public static string SummaryFolderName { get; private set; } = "KNote Summary";
     // The translations of a long document (CU-43, D21): as the summaries, notes of the people's own, with the translation attached.
     public static string TranslationTag { get; private set; } = "@KNoteTranslation";
+    // The extractions of knowledge (stage 5, K30, CU-33/CU-34): as the summaries, notes of KNote, not of the system (K2): they are
+    // searched, read and cited as any note, only left out of what is summarized and of the sources of another extraction.
+    public static string ExtractionTag { get; private set; } = "@KNoteExtraction";
     // «Note relevance» (stage 2, chapter 30, D10): the corrections of the selection of the summaries made by people and the
     // classification of the doubtful notes by the AI, in the folder «KNote Atlas». Written by KNote, never by hand.
     public static string RelevanceTag { get; private set; } = "@KNoteRelevance";

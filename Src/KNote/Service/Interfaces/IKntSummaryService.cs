@@ -70,6 +70,15 @@ public interface IKntSummaryService
     /// what KNote calculates), related to each note it comes from (@DerivedFrom), with the original of the AI attached. Staff.</summary>
     Task<Result<NoteDto>> SavePeriodSummaryAsync(PeriodSummarySaveDto summary);
 
+    /// <summary>An extraction of knowledge ready to be read (stage 5, K26): the notes of the concepts given, found by meaning and by words and
+    /// widened one level, each one decided as in the summaries, and what the AI reads of the ones read. Nothing is written. Staff.</summary>
+    Task<Result<ExtractionPreparedDto>> PrepareExtractionAsync(ExtractionRequestDto request, CancellationToken cancellationToken = default);
+
+    /// <summary>Keeps an extraction of knowledge in a new note @KNoteExtraction (K28, K30: the document of ExtractionDocument, with its request
+    /// in a hidden header), in the folder asked for or «KNote Summary», related to each note read (@DerivedFrom), with the original of the
+    /// AI attached. Staff.</summary>
+    Task<Result<NoteDto>> SaveExtractionAsync(ExtractionSaveDto extraction);
+
     /// <summary>The scheduled summaries (stage 3b, B16, B20) with where each one is and the model that makes them. ProjectManager.</summary>
     Task<Result<ScheduledSummariesInfoDto>> GetScheduledSummariesAsync();
 
