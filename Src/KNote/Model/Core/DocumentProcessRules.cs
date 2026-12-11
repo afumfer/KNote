@@ -99,6 +99,10 @@ public static class DocumentProcessRules
     public static DocumentProcessProgressDto ForPeriod(IEnumerable<DocumentProcessProgressDto> runs) =>
         Follow(runs, r => r.Kind == EnumDocumentProcessKind.PeriodSummary);
 
+    /// <summary>The run the section «Extract knowledge» follows (5.2): as ForDocument, among the extractions.</summary>
+    public static DocumentProcessProgressDto ForExtraction(IEnumerable<DocumentProcessProgressDto> runs) =>
+        Follow(runs, r => r.Kind == EnumDocumentProcessKind.Extraction);
+
     /// <summary>The runs queued or running.</summary>
     public static int Live(IEnumerable<DocumentProcessProgressDto> runs) => (runs ?? Enumerable.Empty<DocumentProcessProgressDto>()).Count(r => r is { IsFinished: false });
 

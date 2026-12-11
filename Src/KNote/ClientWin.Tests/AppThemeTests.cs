@@ -113,6 +113,44 @@ public class AppThemeTests
     }
 
     [TestMethod]
+    public void AdjustControls_FlatCombos_RepaintWhenResizedOnceEvenAdjustedTwice()
+    {
+        // Flat in the Designer or made flat here: WinForms paints its flat arrow, and a resize left the old one.
+        using var form = new Form();
+        var designerFlat = new CountingCombo { DropDownStyle = ComboBoxStyle.DropDownList, FlatStyle = FlatStyle.Flat };
+        var madeFlat = new CountingCombo { DropDownStyle = ComboBoxStyle.DropDownList };
+        form.Controls.AddRange(new Control[] { designerFlat, madeFlat });
+        // What a resize invalidates without the hook.
+        using var other = new Form();
+        var notAdjusted = new CountingCombo { DropDownStyle = ComboBoxStyle.DropDownList, FlatStyle = FlatStyle.Flat };
+        other.Controls.Add(notAdjusted);
+        foreach (var combo in new[] { designerFlat, madeFlat, notAdjusted })
+            _ = combo.Handle;   // Invalidate does nothing without a window, and the forms aren't shown
+
+        AppTheme.AdjustControls(form);
+        AppTheme.AdjustControls(form);   // again on the same controls
+        foreach (var combo in new[] { designerFlat, madeFlat, notAdjusted })
+        {
+            combo.Invalidations = 0;
+            combo.Width += 40;
+        }
+
+        Assert.AreEqual(notAdjusted.Invalidations + 1, designerFlat.Invalidations, $"not adjusted: {notAdjusted.Invalidations}");
+        Assert.AreEqual(notAdjusted.Invalidations + 1, madeFlat.Invalidations, $"not adjusted: {notAdjusted.Invalidations}");
+    }
+
+    private sealed class CountingCombo : ComboBox
+    {
+        public int Invalidations;
+
+        protected override void OnInvalidated(InvalidateEventArgs e)
+        {
+            Invalidations++;
+            base.OnInvalidated(e);
+        }
+    }
+
+    [TestMethod]
     public void AdjustControls_LeavesBorderlessControlsWithoutBorder()
     {
         using var form = new Form();

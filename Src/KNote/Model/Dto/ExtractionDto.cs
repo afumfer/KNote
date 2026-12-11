@@ -60,6 +60,21 @@ public class ExtractionRequestDto
         + (Concepts != null ? $", {Concepts.Count} concepts" : "") + (SourceNoteIds != null ? $", {SourceNoteIds.Count} sources chosen" : "");
 }
 
+/// <summary>
+/// The fields of the section «Extract knowledge» a user finds as they left them in a repository (5.2): its format, length, language,
+/// model and folders; never the request nor the period, that are of each extraction.
+/// </summary>
+public class ExtractionParametersDto
+{
+    public EnumExtractionFormat Format { get; set; } = EnumExtractionFormat.Synthesis;
+    public int Words { get; set; } = 1500;
+    public string Language { get; set; }
+    // The alias of the chat provider; empty: the repository's recommended model.
+    public string ProviderAlias { get; set; }
+    public Guid? SearchFolderId { get; set; }
+    public Guid? FolderId { get; set; }
+}
+
 /// <summary>A concept of a request (K25): its name, the phrases searched by meaning and the words searched as they are written.</summary>
 public class ExtractionConceptDto
 {

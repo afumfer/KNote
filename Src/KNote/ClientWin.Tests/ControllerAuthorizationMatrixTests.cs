@@ -52,6 +52,8 @@ public class ControllerAuthorizationMatrixTests
         ["RepositoryPeriodSummaryCtrl"] = Included,
         ["ReviewSelectionCtrl"] = Included,
         ["RepositoryScheduledSummariesCtrl"] = Included,
+        ["RepositoryExtractionCtrl"] = Included,
+        ["ReviewSourcesCtrl"] = Included,
         ["ScheduledSummaryEditorCtrl"] = Included,
         // A version of a note (the history, H.3), from the note editor: the command checks the role (Guest).
         ["NoteGraphCtrl"] = Included,

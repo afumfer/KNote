@@ -10,14 +10,17 @@ namespace KNote.ClientWin.Views;
 // left (a section the user can't use is grayed out and says who can). The AI personalization (chapters 19–21) is this
 // form's own tabs: the repository's profile, its glossary and the instructions of the tasks show the state of their notes,
 // which are written in the note editor; «What the AI receives» shows the result of the three. The other sections are the
-// embedded views of their controllers (AtlasCtrl.ModelsCtrl, SemanticIndexCtrl, ResourcesCtrl, NoisePolicyCtrl, PeriodSummaryCtrl, ScheduledSummariesCtrl).
+// embedded views of their controllers (AtlasCtrl.ModelsCtrl, SemanticIndexCtrl, ResourcesCtrl, NoisePolicyCtrl, PeriodSummaryCtrl, ScheduledSummariesCtrl, ExtractionCtrl).
 public partial class AtlasForm : KntForm, IViewBase
 {
     private readonly AtlasCtrl _ctrl;
     private readonly ToolTip _toolTipSections = new();
     // Stage 3b, B20: the section «Scheduled summaries», created here (the Designer has the others).
     private readonly Panel panelScheduledSummaries = new() { Dock = DockStyle.Fill, Visible = false };
+    // Stage 5, 5.2: the section «Extract knowledge», also created here.
+    private readonly Panel panelExtraction = new() { Dock = DockStyle.Fill, Visible = false };
     private bool _closingResolved;
+    private FormWindowState _windowState;
 
     public AtlasForm()
     {
@@ -40,6 +43,8 @@ public partial class AtlasForm : KntForm, IViewBase
         panelPeriodSummary.Controls.Add(_ctrl.PeriodSummaryCtrl.View.PanelView());
         panelScheduledSummaries.Controls.Add(_ctrl.ScheduledSummariesCtrl.View.PanelView());
         panelSections.Controls.Add(panelScheduledSummaries);
+        panelExtraction.Controls.Add(_ctrl.ExtractionCtrl.View.PanelView());
+        panelSections.Controls.Add(panelExtraction);
 
         // The height of the text and a margin, at any scale.
         listSections.ItemHeight = listSections.Font.Height + LogicalToDeviceUnits(10);
@@ -170,6 +175,7 @@ public partial class AtlasForm : KntForm, IViewBase
         EnumAtlasSection.NoisePolicy => panelNoisePolicy,
         EnumAtlasSection.PeriodSummary => panelPeriodSummary,
         EnumAtlasSection.ScheduledSummaries => panelScheduledSummaries,
+        EnumAtlasSection.Extraction => panelExtraction,
         _ => panelPersonalization
     };
 
@@ -227,6 +233,25 @@ public partial class AtlasForm : KntForm, IViewBase
             ? AtlasCtrl.WhoCanUse(section) : "";
         if (_toolTipSections.GetToolTip(listSections) != hint)
             _toolTipSections.SetToolTip(listSections, hint);
+    }
+
+    // At the end of a resize (the mouse released, maximized or restored) everything is painted again: the sections are
+    // many child windows, and a resize only repaints their new part, so the old pixels of what moved (the flat arrow of
+    // a combo, a scroll bar, a wrapped text) stayed as trails in another color, mostly in dark mode.
+    protected override void OnResizeEnd(EventArgs e)
+    {
+        base.OnResizeEnd(e);
+        Invalidate(true);
+    }
+
+    protected override void OnSizeChanged(EventArgs e)
+    {
+        base.OnSizeChanged(e);
+        if (WindowState != _windowState)
+        {
+            _windowState = WindowState;
+            Invalidate(true);
+        }
     }
 
     protected override void OnUserClosing(FormClosingEventArgs e)

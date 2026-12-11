@@ -41,3 +41,37 @@ internal class FakeReviewSelectionView : IViewReviewSelection
         return DialogResult.OK;
     }
 }
+
+/// <summary>IViewExtraction test double (RepositoryExtractionCtrl): keeps every message shown and counts the refreshes.</summary>
+internal class FakeExtractionView : IViewExtraction
+{
+    public List<string> ShownInfo { get; } = new();
+    public int RefreshViewCount { get; private set; }
+
+    public void ShowView() { }
+    public Result<EControllerResult> ShowModalView() => new(EControllerResult.Executed);
+    public void RefreshView() => RefreshViewCount++;
+    public void OnClosingView() { }
+
+    public DialogResult ShowInfo(string info, string caption = "KNote", MessageBoxButtons buttons = MessageBoxButtons.OK, MessageBoxIcon icon = MessageBoxIcon.Information)
+    {
+        ShownInfo.Add(info);
+        return DialogResult.OK;
+    }
+
+    public Control PanelView() => throw new NotSupportedException($"{nameof(PanelView)} not configured for this test");
+    public void ConfigureEmbededMode() { }
+    public void ConfigureWindowMode() { }
+}
+
+/// <summary>IViewReviewSources test double (ReviewSourcesCtrl).</summary>
+internal class FakeReviewSourcesView : IViewReviewSources
+{
+    public void ShowView() { }
+    public Result<EControllerResult> ShowModalView() => new(EControllerResult.Executed);
+    public void RefreshView() { }
+    public void OnClosingView() { }
+
+    public DialogResult ShowInfo(string info, string caption = "KNote", MessageBoxButtons buttons = MessageBoxButtons.OK, MessageBoxIcon icon = MessageBoxIcon.Information) =>
+        DialogResult.OK;
+}

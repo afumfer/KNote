@@ -123,6 +123,7 @@ public class AtlasCtrlTests
         factoryViews.Registry.Register<RepositoryNoisePolicyCtrl, IViewNoisePolicy>(_ => noise);
         factoryViews.Registry.Register<RepositoryPeriodSummaryCtrl, IViewPeriodSummary>(_ => new FakePeriodSummaryView());
         factoryViews.Registry.Register<RepositoryScheduledSummariesCtrl, IViewScheduledSummaries>(_ => new FakeScheduledSummariesView());
+        factoryViews.Registry.Register<RepositoryExtractionCtrl, IViewExtraction>(_ => new FakeExtractionView());
         var store = new Store(factoryViews);
         var first = new Repository(store, role);
         var second = new Repository(store, role);
@@ -130,6 +131,7 @@ public class AtlasCtrlTests
         var ctrl = new AtlasCtrl(store);
         // Not the real Store.SaveConfig, which writes the user's config files.
         ctrl.PeriodSummaryCtrl.SaveSettings = () => { };
+        ctrl.ExtractionCtrl.SaveSettings = () => { };
         ctrl.Run();
         return (ctrl, view, first, second);
     }

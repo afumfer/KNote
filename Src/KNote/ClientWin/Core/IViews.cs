@@ -156,6 +156,18 @@ public interface IViewScheduledSummaries : IViewEmbeddable
 {
 }
 
+// «Extract knowledge» of the KNote Atlas window (RepositoryExtractionCtrl, stage 5, 5.2): RefreshView shows the fields, the estimate and
+// the progress.
+public interface IViewExtraction : IViewEmbeddable
+{
+}
+
+// «Review sources…» (ReviewSourcesCtrl, 5.2): a modal window with the notes found by an extraction; it closes with Executed when the
+// choice is accepted.
+public interface IViewReviewSources : IViewBase
+{
+}
+
 // A scheduled summary, new or edited (ScheduledSummaryEditorCtrl, stage 3b, B20): a modal window that closes with Executed when it is
 // accepted (the controller says what is not valid).
 public interface IViewScheduledSummaryEditor : IViewBase

@@ -91,14 +91,29 @@ public static class AppTheme
                 // only its drop-down list goes dark. The Flat one paints itself with its own dark colors.
                 case ComboBox combo when combo.DropDownStyle == ComboBoxStyle.DropDownList && combo.FlatStyle == FlatStyle.Standard:
                     combo.FlatStyle = FlatStyle.Flat;
-                    // WinForms paints the flat border and arrow over the native combo, and a resize only repaints the
-                    // new part: dragging a splitter left the old arrow and border in the middle of a docked combo.
-                    combo.SizeChanged += (_, _) => combo.Invalidate();
+                    RepaintWhenResized(combo);
+                    break;
+                // Flat in the Designer: the same repaint (RepositoryPeriodSummaryForm's model combo kept two arrows).
+                case ComboBox combo when combo.DropDownStyle == ComboBoxStyle.DropDownList && combo.FlatStyle == FlatStyle.Flat:
+                    RepaintWhenResized(combo);
                     break;
             }
 
             AdjustControls(control);
         }
+    }
+
+    // WinForms paints the flat border and arrow over the native combo, and a resize only repaints the new part:
+    // dragging a splitter left the old arrow and border in the middle of a docked combo. Hooked once: AdjustControls
+    // can run again on the same controls, and the second time it finds the combo already flat.
+    private static readonly HashSet<ComboBox> RepaintedCombos = new();
+
+    private static void RepaintWhenResized(ComboBox combo)
+    {
+        if (!RepaintedCombos.Add(combo))
+            return;
+        combo.SizeChanged += (_, _) => combo.Invalidate();
+        combo.Disposed += (_, _) => RepaintedCombos.Remove(combo);
     }
 
     // A single-line text box can't center its text vertically: the text sits right under the top border.

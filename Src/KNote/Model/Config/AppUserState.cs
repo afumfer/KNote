@@ -77,6 +77,9 @@ public class SessionState
     // The fields of «Period summary» of each repository and user, as they were left (RepositoryPeriodSummaryCtrl).
     public List<RepositoryPeriodSummaryState> PeriodSummaries { get; set; } = new();
 
+    // The fields of «Extract knowledge» of each repository and user, as they were left (RepositoryExtractionCtrl, stage 5).
+    public List<RepositoryExtractionState> Extractions { get; set; } = new();
+
     // Set automatically when a connection attempt to the chat hub fails, so the app stops retrying (and
     // freezing) on every startup until the user fixes the chat room settings or signs in again from Options.
     public bool ChatHubAutoConnectDisabled { get; set; }
@@ -203,4 +206,15 @@ public class RepositoryPeriodSummaryState
     public string UserName { get; set; }
 
     public KNote.Model.Dto.PeriodSummaryParametersDto Parameters { get; set; } = new();
+}
+
+[Serializable]
+public class RepositoryExtractionState
+{
+    public Guid RepositoryId { get; set; }
+
+    // The user of the session (Store.AppUserName): the same Windows profile can sign in as other users.
+    public string UserName { get; set; }
+
+    public KNote.Model.Dto.ExtractionParametersDto Parameters { get; set; } = new();
 }

@@ -37,10 +37,9 @@ public class RepositoryScheduledSummariesForm : KntForm, IViewScheduledSummaries
     {
         _ctrl = ctrl;
 
-        AutoScaleDimensions = new SizeF(7F, 15F);
-        AutoScaleMode = AutoScaleMode.Font;
-
-        _panel = new TableLayoutPanel { Dock = DockStyle.Fill, ColumnCount = 1, RowCount = 4, Padding = new Padding(8) };
+        // Sizes and margins in pixels at 96 dpi, through Pad and LogicalToDeviceUnits: the form never loads, so nothing scales what is
+        // built here (at 200 %, the buttons of 29 pixels cut their text).
+        _panel = new TableLayoutPanel { Dock = DockStyle.Fill, ColumnCount = 1, RowCount = 4, Padding = Pad(8, 8, 8, 8) };
         _panel.ColumnStyles.Add(new ColumnStyle(SizeType.Percent, 100));
         _panel.RowStyles.Add(new RowStyle(SizeType.AutoSize));
         _panel.RowStyles.Add(new RowStyle(SizeType.AutoSize));
@@ -49,10 +48,10 @@ public class RepositoryScheduledSummariesForm : KntForm, IViewScheduledSummaries
 
         // Labels anchored to both sides of their column: they wrap at its width.
         var help = new Label { Text = ScheduledSummaryRules.Help, AutoSize = true, Anchor = AnchorStyles.Left | AnchorStyles.Right,
-            Margin = new Padding(3, 3, 3, 6) };
-        _status = new Label { AutoSize = true, Anchor = AnchorStyles.Left | AnchorStyles.Right, Margin = new Padding(3, 0, 3, 6) };
+            Margin = Pad(3, 3, 3, 10) };
+        _status = new Label { AutoSize = true, Anchor = AnchorStyles.Left | AnchorStyles.Right, Margin = Pad(3, 0, 3, 8) };
 
-        var buttons = new FlowLayoutPanel { AutoSize = true, WrapContents = true, Dock = DockStyle.Fill, Margin = new Padding(0, 0, 0, 4) };
+        var buttons = new FlowLayoutPanel { AutoSize = true, WrapContents = true, Dock = DockStyle.Fill, Margin = Pad(0, 0, 0, 8) };
         _new = AddButton(buttons, "New…", async () => await _ctrl.NewAsync());
         _edit = AddButton(buttons, "Edit…", async () => await _ctrl.EditAsync(Selected));
         _delete = AddButton(buttons, "Delete", async () => await _ctrl.DeleteAsync(Selected));
@@ -169,14 +168,19 @@ public class RepositoryScheduledSummariesForm : KntForm, IViewScheduledSummaries
         _menu.Items.Add("Delete", null, async (s, e) => await _ctrl.DeleteAsync(selected));
     }
 
-    private static Button AddButton(FlowLayoutPanel buttons, string text, Func<Task> click)
+    private Button AddButton(FlowLayoutPanel buttons, string text, Func<Task> click)
     {
         var button = FooterButtons.Create(text);
-        button.Margin = new Padding(3, 3, 3, 3);
+        button.Size = LogicalToDeviceUnits(button.Size);
+        button.Margin = Pad(3, 3, 3, 3);
         button.Click += async (s, e) => await click();
         buttons.Controls.Add(button);
         return button;
     }
+
+    // A margin in pixels at 96 dpi, in the ones of the screen.
+    private Padding Pad(int left, int top, int right, int bottom) =>
+        new(LogicalToDeviceUnits(left), LogicalToDeviceUnits(top), LogicalToDeviceUnits(right), LogicalToDeviceUnits(bottom));
 
     #endregion
 }

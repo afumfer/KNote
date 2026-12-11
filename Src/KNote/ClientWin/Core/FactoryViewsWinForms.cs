@@ -59,6 +59,8 @@ public class FactoryViewsWinForms : IFactoryViews
         Registry.Register<RepositoryPeriodSummaryCtrl, IViewPeriodSummary>(c => new RepositoryPeriodSummaryForm(c));
         Registry.Register<RepositoryScheduledSummariesCtrl, IViewScheduledSummaries>(c => new RepositoryScheduledSummariesForm(c));
         Registry.Register<ScheduledSummaryEditorCtrl, IViewScheduledSummaryEditor>(c => new ScheduledSummaryEditorForm(c));
+        Registry.Register<RepositoryExtractionCtrl, IViewExtraction>(c => new RepositoryExtractionForm(c));
+        Registry.Register<ReviewSourcesCtrl, IViewReviewSources>(c => new ReviewSourcesForm(c));
         Registry.Register<ReviewSelectionCtrl, IViewReviewSelection>(c => new ReviewSelectionForm(c));
         Registry.Register<NoteVersionCtrl, IViewNoteVersion>(c => new NoteVersionForm(c));
         Registry.Register<NoteGraphCtrl, IViewNoteGraph>(c => new NoteGraphForm(c));

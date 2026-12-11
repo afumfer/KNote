@@ -64,6 +64,9 @@
                                         case ScheduledTab:
                                             <AtlasScheduledSummaries />
                                             break;
+                                        case ExtractionTab:
+                                            <AtlasExtraction />
+                                            break;
                                         case EvaluationTab:
                                             <SearchEvaluation />
                                             break;
@@ -89,6 +92,7 @@
     private const string NoiseTab = "noise";
     private const string SummaryTab = "summary";
     private const string ScheduledTab = "scheduled";
+    private const string ExtractionTab = "extraction";
     private const string EvaluationTab = "evaluation";
     private const string StorageKey = "knt-atlas-tab";
 
@@ -103,6 +107,7 @@
         new(NoiseTab, KntSections.AtlasNoisePolicy, EnumRoles.Guest, ""),
         new(SummaryTab, KntSections.AtlasPeriodSummary, EnumRoles.Staff, "Only a Staff user or higher asks for summaries."),
         new(ScheduledTab, KntSections.AtlasScheduledSummaries, EnumRoles.ProjectManager, "Only a ProjectManager or an Admin schedules summaries."),
+        new(ExtractionTab, KntSections.AtlasExtraction, EnumRoles.Staff, "Only a Staff user or higher extracts knowledge."),
         new(EvaluationTab, KntSections.SearchEvaluation, EnumRoles.ProjectManager, "Only a ProjectManager or an Admin evaluates the search.")
     ];
 

@@ -171,6 +171,13 @@ nunca lo pisa la IA, y describir o leer un recurso nunca cambia la fecha de modi
   `ExtractionTextsTests`, `DocumentProcessRulesTests`, `ServiceTests/ExtractionServiceTests` (Dapper y EF), `AiKnowledgeExtractorTests` (un
   modelo falso), `InProcessIntegrationTests/SummaryInProcessTests`, y en `ClientWin.Tests`, `DocumentProcessingJobTests`. Smoke:
   `ExtractionSmokeTests` (`Pruebas-IA-y-medidas.md`).
+- **La sección «Extract knowledge» (5.2a)**, la misma en las dos apps (`Model/Core/ExtractionSectionRules`: textos, la petición, la revisión):
+  «Estimate» manda la petición **sin** conceptos ni notas elegidas (hace la llamada del plan y busca); «Review sources…» marca de entrada
+  `Included` y devuelve `Chosen` (null si todas quedan como decide KNote; si no, las marcadas en el orden de las fuentes), **solo para esa
+  extracción**, nunca como correcciones; «Extract» manda los conceptos de la estimación y la elección, si las hay (sin estimación también
+  vale: la IA vuelve a planear). **Cambiar cualquier campo descarta la estimación y la elección.** Se recuerdan formato, palabras, idioma,
+  modelo y las dos carpetas (`ExtractionParametersDto`), nunca la petición ni el periodo. La sección sigue la última extracción
+  (`DocumentProcessRules.ForExtraction`). Tests: `Tests/ExtractionSectionRulesTests`.
 
 ## En el `Server` (`SummaryController`, `api/summaries`; recursos en `api/resources`)
 
@@ -218,6 +225,11 @@ nunca lo pisa la IA, y describir o leer un recurso nunca cambia la fecha de modi
 - **Scheduled summaries** (`AtlasScheduledSummaries`, ProjectManager+; `AtlasScheduledSummaryEdit` en `KntDialogFrame`): cada cambio guarda
   la lista entera (`KntSingleFlight`); «Run now» avisa con lo que dice el comando; la lista se relee con `KntJobWatch` mientras una está
   pedida o en marcha. Textos de `ScheduledSummaryRules`.
+- **Extract knowledge** (`AtlasExtraction`, pestaña `extraction`, Staff+; `AtlasReviewSourcesDialog` en `KntDialogFrame`, que cierra con
+  `Accepted(Chosen)`): «Estimate» con su `CancellationTokenSource` (la cancela «Cancel» o el cambio de un campo; la petición se corta en el
+  `Server`, que para la llamada del plan); «Extract» con `KntSingleFlight`; el progreso con `KntJobWatch`. La petición se lee con `oninput`
+  (los botones siguen lo escrito). Campos recordados en `localStorage` (`KNoteExtraction:{RepositoryId}:{usuario}`), las carpetas solo si
+  siguen existiendo. Sin rutas nuevas: `EstimateDocumentAsync`/`SummarizeDocumentAsync` con `Kind = Extraction`.
 
 ## En ClientWin
 
@@ -225,7 +237,7 @@ nunca lo pisa la IA, y describir o leer un recurso nunca cambia la fecha de modi
   tiene varias ejecuciones**: una `DocumentProcessRun` por resumen, traducción o resumen de un periodo (servicio, repositorio, petición,
   `JobId` y progreso), la más nueva primero; la misma petición (`DocumentProcessRules.RunKey` con el modelo) da la que hay; 5 vivas como mucho
   por repositorio (`SummaryTexts.TooMany`), las terminadas se olvidan pasadas las 20. Cada una es un trabajo propio (`DesktopJobs.RunOwn`);
-  `Find`/`FindPeriod` dan la que sigue cada ventana; `Cancel` la quita de la cola o la para; `CancelAll` al cerrar la app.
+  `Find`/`FindPeriod`/`FindExtraction` dan la que sigue cada ventana; `Cancel` la quita de la cola o la para; `CancelAll` al cerrar la app.
   `DocumentProcessingProgressChanged` lleva su `Run` y cada ventana atiende solo la suya. `StatusBarText`: la que corre y «(+N queued)».
 - **El texto de un documento** (`Views/DocumentTextForm`, sin `Ctrl` propio: `NoteEditorCtrl.GetDocumentTextAsync`/`ReadDocumentAsync`;
   solo un documento guardado, `CanReadNow`): el texto entero (`DocumentTexts.Readable`), metido en la caja a trozos con progreso.
@@ -258,3 +270,11 @@ nunca lo pisa la IA, y describir o leer un recurso nunca cambia la fecha de modi
   comando y con «Background work on this computer» apagado, dice que esta app no lo hace (`NotDoneHere`). La lista se relee cuando el trabajo
   del repositorio cambia de estado (`JobChanged`), no con su progreso. El trabajo lo registra `DesktopJobs` con la cuenta de Options › Email.
   `RunEditor` y `OpenNote` (y `ChooseFolder` del diálogo) son `internal`. Tests: `RepositoryScheduledSummariesCtrlTests`.
+- **Extract knowledge** (`AtlasCtrl.ExtractionCtrl` = `RepositoryExtractionCtrl`, incluido, `Views/RepositoryExtractionForm` en código;
+  `IsAvailable` por `KntSummaryPrepareExtractionAsyncCommand`, Staff): «Estimate» llama a `AiDocumentProcessor.EstimateAsync` con un cliente
+  del modelo (`CreateChatClient`) y su propio `CancellationTokenSource`; un cambio de campo sube `_version` y deja atrás la estimación en
+  curso. «Review sources…» abre `ReviewSourcesCtrl` (incluido, modal, `Views/ReviewSourcesForm` en código: casillas, #, tema, carpeta,
+  concepto y motivo). «Extract» por `Store.DocumentProcessing.Start`; la sección sigue `FindExtraction` (`ExtractionRun`). Campos
+  recordados en `AppUserState.Session.Extractions` por repositorio y usuario, escritos con `SaveSettings` al estimar, extraer, cambiar de
+  repositorio o cerrar. `ChooseFolder` (recibe la carpeta actual), `RunReview`, `ChooseModel`, `CreateChatClient` y `SaveSettings` son
+  `internal`. Tests: `RepositoryExtractionCtrlTests`, `ConfigSerializationTests`.
