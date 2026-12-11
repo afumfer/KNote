@@ -232,6 +232,65 @@ public class SummaryInProcessTests
         CollectionAssert.Contains(summary.TraceNotesTo.Select(r => r.ToId).ToList(), note.NoteId, "related with the note it comes from (D17)");
     }
 
+    // Stage 5 (5.1b, K32): an extraction of knowledge in the queue of the Server, by a Staff and not by a guest: estimated (its concepts
+    // asked to the AI), made and kept in a new note @KNoteExtraction. Without a semantic index, by words.
+    [TestMethod]
+    public async Task AnExtraction_IsMadeInTheQueue_AndKeptInANewNote_ByAStaff()
+    {
+        var (staff, _) = await NewClientAsync(nameof(EnumRoles.Staff));
+        using var _ = staff;
+        var (guest, _) = await NewClientAsync(nameof(EnumRoles.Guest));
+        using var __ = guest;
+        using var service = _factory.CreateServiceForRepository(0);
+        var word = $"Zx{Guid.NewGuid():N}"[..14];
+        var note = (await service.Notes.NewAsync()).Entity;
+        note.Topic = $"About {word}";
+        note.Description = $"The {word} was a computer with a rubber keyboard.";
+        note.FolderId = (await service.Folders.GetHomeAsync()).Entity.FolderId;
+        var saved = await service.Notes.SaveAsync(note);
+        Assert.IsTrue(saved.IsValid, saved.ErrorMessage);
+        // Each client: the concepts first, then the notes of the batch and the final text.
+        _chatClients.Script = () => new[] { $"Concept: The computer\nSearch: a computer with a keyboard\nKeywords: {word}" }
+            .Concat(Enumerable.Repeat($"It had a rubber keyboard (#{saved.Entity.NoteNumber}).", 10))
+            .Select(text => new List<ChatResponseUpdate> { new(ChatRole.Assistant, text) }).ToList();
+        var request = new DocumentProcessRequestDto
+        {
+            Kind = EnumDocumentProcessKind.Extraction, Language = "English",
+            Extraction = new ExtractionRequestDto { Request = $"What was the {word}?", Words = 300 }
+        };
+
+        var forbidden = await guest.PostAsJsonAsync("api/summaries/documents", request);
+        var noRequest = await staff.PostAsJsonAsync("api/summaries/documents/estimate",
+            new DocumentProcessRequestDto { Kind = EnumDocumentProcessKind.Extraction });
+        var estimate = await staff.PostAsJsonAsync("api/summaries/documents/estimate", request);
+        var started = await staff.PostAsJsonAsync("api/summaries/documents", request);
+
+        Assert.AreEqual(HttpStatusCode.Forbidden, forbidden.StatusCode);
+        Assert.AreEqual(HttpStatusCode.BadRequest, noRequest.StatusCode);
+        StringAssert.Contains(await noRequest.Content.ReadAsStringAsync(), "The request of the extraction is required.");
+        var estimateBody = await estimate.Content.ReadAsStringAsync();
+        Assert.IsTrue(estimate.IsSuccessStatusCode, estimateBody);
+        var estimated = JsonSerializer.Deserialize<Result<DocumentProcessEstimateDto>>(estimateBody, _json)!.Entity;
+        Assert.AreEqual("The computer", estimated.Extraction.Concepts.Single().Name);
+        Assert.AreEqual(1, estimated.Notes);
+        Assert.AreEqual(saved.Entity.NoteId, estimated.Extraction.Sources.Single(s => s.Included).NoteId);
+        Assert.IsTrue(started.IsSuccessStatusCode, await started.Content.ReadAsStringAsync());
+        DocumentProcessProgressDto? progress = null;
+        for (var i = 0; i < 200 && progress?.IsFinished != true; i++)
+        {
+            await Task.Delay(50);
+            progress = await LastRunAsync(staff);
+        }
+        Assert.AreEqual(EnumDocumentProcessPhase.Completed, progress!.Phase, progress.Message);
+        Assert.AreEqual(EnumDocumentProcessKind.Extraction, progress.Kind);
+        Assert.AreEqual($"What was the {word}?", progress.FileName);
+
+        var extraction = (await service.Notes.GetExtendedAsync(progress.NoteId!.Value)).Entity;
+        Assert.AreEqual(KntConst.ExtractionTag, extraction.NoteTypeDto.Name);
+        StringAssert.Contains(extraction.Description, $"It had a rubber keyboard (#{saved.Entity.NoteNumber}).");
+        CollectionAssert.Contains(extraction.TraceNotesTo.Select(r => r.ToId).ToList(), saved.Entity.NoteId, "related with the note it comes from");
+    }
+
     // 2.4 (D9, C2): a batch of doubtful notes asked to the AI, by a Staff, and its answers used by the selection.
     [TestMethod]
     public async Task TheDoubtfulNotes_AreAskedToTheAi_ByAStaff()

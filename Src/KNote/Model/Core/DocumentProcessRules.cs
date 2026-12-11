@@ -45,6 +45,21 @@ public static class DocumentProcessRules
                 .Append(period.Words).Append('|')
                 .Append(string.Join(",", (period.ConceptAttributeIds ?? new()).Distinct().OrderBy(id => id)));
         }
+        else if (request.Kind == EnumDocumentProcessKind.Extraction)
+        {
+            var extraction = request.Extraction ?? new ExtractionRequestDto();
+            text.Append(Norm(extraction.Request)).Append('|')
+                .Append(extraction.Format).Append('|')
+                .Append(ExtractionDocument.ClampWords(extraction.Words)).Append('|')
+                .Append(extraction.SearchFolderId).Append('|')
+                .Append(extraction.From?.ToString("o", CultureInfo.InvariantCulture)).Append('|')
+                .Append(extraction.To?.ToString("o", CultureInfo.InvariantCulture)).Append('|')
+                .Append(extraction.FolderId).Append('|')
+                // The concepts and the notes of «Review sources…» (null: decided by the run) are part of what is asked.
+                .Append(extraction.Concepts == null ? "-" : string.Join(";", extraction.Concepts.Select(c =>
+                    $"{Norm(c.Name)}:{string.Join(",", (c.Phrases ?? new()).Select(Norm))}:{string.Join(",", (c.Keywords ?? new()).Select(Norm))}"))).Append('|')
+                .Append(extraction.SourceNoteIds == null ? "-" : string.Join(",", extraction.SourceNoteIds.Distinct().OrderBy(id => id)));
+        }
         else
         {
             text.Append(request.ResourceId).Append('|')
@@ -55,6 +70,18 @@ public static class DocumentProcessRules
         }
         var hash = SHA256.HashData(Encoding.UTF8.GetBytes(text.ToString()));
         return Convert.ToHexString(hash, 0, 12).ToLowerInvariant();
+    }
+
+    /// <summary>
+    /// Why an extraction of knowledge (stage 5) can't be asked for, or null: without its request, or with a request too short or too
+    /// long. Its words are kept between the limits.
+    /// </summary>
+    public static string ExtractionError(DocumentProcessRequestDto request)
+    {
+        if (request?.Extraction == null)
+            return "The request of the extraction is required.";
+        request.Extraction.Words = ExtractionDocument.ClampWords(request.Extraction.Words);
+        return ExtractionPlanRules.RequestError(request.Extraction.Request);
     }
 
     /// <summary>Whether a user can queue one more run, with these runs of theirs queued or running (T24).</summary>

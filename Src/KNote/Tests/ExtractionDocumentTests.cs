@@ -60,7 +60,7 @@ public class ExtractionDocumentTests
         StringAssert.Contains(text, "#### Timeline", "the headings of the AI below KNote's");
         StringAssert.Contains(text, "see also #⁠77", "a note not read is not a link");
         StringAssert.Contains(text, "## Key points\n\n- The CPC came first (#40).");
-        StringAssert.Contains(text, "## Not found\n\n- «Prices»: no note read talks about it.\n\nThe price is not said.");
+        StringAssert.Contains(text, "## Not found\n\n- «Prices»: no note was found searching for it.\n\nThe price is not said.");
         StringAssert.Contains(text, $"## Contradictions\n\n{ExtractionDocument.NoContradictions}");
         StringAssert.Contains(text, "| #12 | Roland in the caves | Home\\Retro | Amstrad CPC | meaning 0.71 |");
         StringAssert.Contains(text, "| #40 | The CPC 464 | Home\\Retro | Amstrad CPC | cited by #12 |");

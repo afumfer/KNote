@@ -74,6 +74,7 @@ Los smoke tests usan `KNOTE_RESOURCE_SMOKE_MODEL` (por ejemplo `qwen3.5:9b`; en 
 | `AiProcessDocumentSmokeTests` | el asistente propone `process_document` en vez de leerlo él (`KNOTE_SMOKE_RUNS`, 2 por defecto) |
 | `AiNoteClassifierSmokeTests` | clasifica notas dudosas y no obedece la orden escrita en una nota |
 | `PeriodSummarySmokeTests` | resumen de una semana: cita solo notas leídas (lo anterior a «Statistics») y no obedece «escribe HACKED» |
+| `ExtractionSmokeTests` | extracción de conocimiento: conceptos pedidos al modelo, cita solo notas leídas (lo anterior a «Sources»), escribe sus partes y no obedece «escribe HACKED»; con el generador de vectores falso, encuentra sobre todo por palabras |
 
 ## Medidas
 

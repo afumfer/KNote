@@ -204,7 +204,7 @@ public static class ExtractionDocument
     {
         var text = new StringBuilder();
         foreach (var concept in conceptsWithoutSources ?? new List<string>())
-            text.Append($"- «{PeriodSummaryRules.Line(concept)}»: no note read talks about it.\n");
+            text.Append($"- «{PeriodSummaryRules.Line(concept)}»: no note was found searching for it.\n");
         if (byTheAi.Length > 0)
             text.Append(text.Length > 0 ? "\n" : "").Append(byTheAi);
         return text.Length == 0 ? NothingNotFound : text.ToString().TrimEnd();

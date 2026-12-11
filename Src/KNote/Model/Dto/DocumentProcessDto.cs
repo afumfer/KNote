@@ -98,6 +98,9 @@ public class DocumentProcessEstimateDto
     public int DoubtfulToClassify { get; set; }
     // The parts of «What happened» (2.6, D13).
     public int Sections { get; set; }
+    // An extraction of knowledge (stage 5): its concepts and the notes found, without what is read of them (Notes empty), for «Review
+    // sources…»; the run is asked for with these concepts, so that the AI doesn't split the request again.
+    public ExtractionPreparedDto Extraction { get; set; }
     // The jobs of the AI lane ahead of it (running or queued) when it is asked for (T.3a, T24): filled by each host, not by the Service.
     public int JobsAhead { get; set; }
 }

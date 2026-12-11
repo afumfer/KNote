@@ -47,7 +47,7 @@ public static class KntAtlasOutcomes
             progress.ErrorsCount, Notes: progress.NoteIds);
     }
 
-    /// <summary>An extended summary, a translation or the summary of a period: the note it wrote.</summary>
+    /// <summary>An extended summary, a translation, the summary of a period or an extraction of knowledge: the note it wrote.</summary>
     public static KntJobOutcome Of(DocumentProcessProgressDto progress)
     {
         if (progress == null)
@@ -57,9 +57,11 @@ public static class KntAtlasOutcomes
         {
             EnumDocumentProcessKind.Translate => "Translation",
             EnumDocumentProcessKind.PeriodSummary => "Period summary",
+            EnumDocumentProcessKind.Extraction => "Extraction",
             _ => "Extended summary"
         };
-        var of = string.IsNullOrWhiteSpace(progress.FileName) ? what : $"{what} of {progress.FileName}";
+        var of = string.IsNullOrWhiteSpace(progress.FileName) ? what
+            : progress.Kind == EnumDocumentProcessKind.Extraction ? $"{what} «{progress.FileName}»" : $"{what} of {progress.FileName}";
         if (progress.Phase == EnumDocumentProcessPhase.Failed)
             return new KntJobOutcome(EnumJobRunResult.Failed, $"{of}: {Error(progress.Message)}", notes.Length, 1, Notes: notes);
         var canceled = progress.Phase == EnumDocumentProcessPhase.Canceled;

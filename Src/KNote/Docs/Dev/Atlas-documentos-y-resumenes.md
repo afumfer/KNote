@@ -133,6 +133,45 @@ nunca lo pisa la IA, y describir o leer un recurso nunca cambia la fecha de modi
   manual, el testigo entre dos motores), `InProcessIntegrationTests/SummaryInProcessTests`, `CommandAuthorizationMatrixTests` y en
   `ClientWin.Tests`, `RepositoryScheduledSummariesCtrlTests`.
 
+## La extracción de conocimiento (KNote Atlas 5, K24–K32)
+
+- Un tipo más del trabajo de los resúmenes (`EnumDocumentProcessKind.Extraction`, `DocumentProcessRequestDto.Extraction` con un
+  `ExtractionRequestDto`): la misma cola, progreso, cancelación y rutas (`documents/estimate`, `documents`), sin rutas propias. La clave de
+  la ejecución (`DocumentProcessRules.RunKey`) es la petición entera, con sus conceptos y las notas elegidas; `ExtractionError` la valida
+  (de 3 a 2.000 caracteres; de 300 a 5.000 palabras, 1.500 de serie).
+- **Conceptos** (`Ai/AiKnowledgeExtractor.PlanAsync`, tarea `PlanExtraction`, una llamada): de 1 a 6, cada uno con su nombre, de 1 a 3 frases
+  que se buscan por significado y hasta 5 palabras clave. La respuesta se lee con tolerancia (`Model/Core/ExtractionPlanRules`: líneas
+  «Concept:/Search:/Keywords:», con números, negrita o viñetas, o un JSON); sin nada legible, un concepto con la petición entera. Los
+  términos del glosario que nombra un concepto y sus variantes los añade KNote a sus palabras clave. **La estimación hace esta llamada y
+  devuelve los conceptos** (`DocumentProcessEstimateDto.Extraction`, sin el texto de las notas): una ejecución pedida con ellos no vuelve a
+  preguntar.
+- **Fuentes, sin IA** (`PrepareExtractionAsync`, Staff; `Service/Core/KntExtractionSources`, reglas en `Model/Core/ExtractionSourceRules`):
+  por concepto, por significado (desde 0,45, 30 notas, la mejor frase de cada nota) y por palabras (una búsqueda por palabra clave,
+  ordenadas por cuántas coinciden y por fecha). **La carpeta (con sus subcarpetas) y el periodo (fecha o historial, como la selección; solo
+  «desde», hasta hoy) limitan solo la búsqueda.** Desde las 15 primeras de cada concepto, un nivel más sin límite de carpeta ni periodo:
+  relaciones de las personas, sugeridas (`@Mentions`, `@Similar`) y citas del texto con la marca del repositorio. Puntuación: directa,
+  la similitud (o 0,5 por palabras, +0,1 por las dos, +0,05 por otro concepto, hasta 0,15); un nivel más, la de la nota de origen por 0,6
+  (relación o cita) o 0,5 (sugerida). Lo directo primero; la política de ruido y las relevancias deciden como en la selección; las notas
+  de KNote nunca se leen (se cuentan). Como mucho 60 (`MaxSources`); «Review sources…» (5.2) elige las suyas (`SourceNoteIds`). Se leen la
+  ruta, el texto limpio, **todas** las tareas, las descripciones de los recursos y hasta 2 fragmentos por nota (30 en total) de sus
+  documentos más parecidos a las frases. Sin índice semántico, solo por palabras, y se dice por qué (`MeaningNotUsed`).
+- **Lectura y redacción** (`Model/Core/ExtractionWritingRules`, tarea `ExtractKnowledge`): `AiSummaryEngine` lee las notas por lotes (piezas
+  `#123` por carpeta y fecha) y une los apuntes si no caben; **una sola llamada final** escribe el cuerpo en su formato
+  (`ExtractionDocument.FormatInstructions`) y, tras sus títulos fijos, «Key points», «Not found» y «Contradictions». `Split` los separa con
+  tolerancia (títulos de cualquier nivel, en negrita o con dos puntos; sin títulos, todo es el cuerpo; «None.» o «Nothing.», vacío). Los
+  conceptos cuya búsqueda no encontró notas los dice KNote («no note was found searching for it»), no la IA. El ritmo del modelo es el del
+  resumen de un periodo (`PeriodSecondsPer1000Characters`).
+- **La nota** (`SaveExtractionAsync`, Staff; `Model/Core/ExtractionDocument`): tipo `@KNoteExtraction` (nota de KNote, no del sistema: se
+  indexa y se cita, pero no es fuente de resúmenes, sugeridas ni otras extracciones), en la carpeta pedida o, si es del sistema o ya no
+  existe, en «KNote Summary». Tema, la petición en una línea. Texto: la cabecera oculta `<!-- knt-extraction {...} -->` (petición, formato,
+  ámbito, modelo, fecha, notas leídas con su huella y la huella del texto, para «Update» en la 5.2: `IsAsWritten`), los datos, el cuerpo, las
+  tres partes y la tabla de fuentes con el motivo de cada una. Original de la IA adjunto; `@DerivedFrom` hacia cada nota leída, las citadas
+  primero; las notas leídas no cambian. Cancelada o fallida, no se guarda nada.
+- Tests: `Tests/ExtractionPlanRulesTests`, `ExtractionSourceRulesTests`, `ExtractionDocumentTests`, `ExtractionWritingRulesTests`,
+  `ExtractionTextsTests`, `DocumentProcessRulesTests`, `ServiceTests/ExtractionServiceTests` (Dapper y EF), `AiKnowledgeExtractorTests` (un
+  modelo falso), `InProcessIntegrationTests/SummaryInProcessTests`, y en `ClientWin.Tests`, `DocumentProcessingJobTests`. Smoke:
+  `ExtractionSmokeTests` (`Pruebas-IA-y-medidas.md`).
+
 ## En el `Server` (`SummaryController`, `api/summaries`; recursos en `api/resources`)
 
 - Staff+ en el repositorio de la sesión, con `EnforceAuthorization`. El modelo es el proveedor de chat de `ProviderAlias` o, sin él, el LLM

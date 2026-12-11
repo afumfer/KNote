@@ -211,8 +211,8 @@ public class KntAtlasJobs : BackgroundService
     #region Long documents (stage 2)
 
     /// <summary>
-    /// Queues an extended summary, a translation or a period summary with this model for this user (T.3a, T24): several of a user, one
-    /// after another. Exactly the same request (DocumentProcessRules.RunKey, T27) gives the run there is, queued or running; a user with
+    /// Queues an extended summary, a translation, a period summary or an extraction of knowledge with this model for this user (T.3a,
+    /// T24): several of a user, one after another. Exactly the same request (DocumentProcessRules.RunKey, T27) gives the run there is, queued or running; a user with
     /// DocumentProcessRules.MaxPerUser queued or running in the repository can't queue another one (T28).
     /// </summary>
     public Result<DocumentProcessProgressDto> EnqueueDocument(Guid repositoryId, string repositoryName, string userName,
@@ -227,10 +227,14 @@ public class KntAtlasJobs : BackgroundService
                 RequestedBy = userName,
                 Kind = request.Kind,
                 ResourceId = request.ResourceId,
-                FileName = request.Kind == EnumDocumentProcessKind.PeriodSummary
-                    ? (string.IsNullOrWhiteSpace(request.Period?.Subject) && request.Period?.Selection != null
-                        ? PeriodSummaryRules.DefaultSubject(request.Period.Selection) : request.Period?.Subject)
-                    : null,
+                FileName = request.Kind switch
+                {
+                    EnumDocumentProcessKind.PeriodSummary => string.IsNullOrWhiteSpace(request.Period?.Subject) && request.Period?.Selection != null
+                        ? PeriodSummaryRules.DefaultSubject(request.Period.Selection) : request.Period?.Subject,
+                    // An extraction (stage 5): its request, cut.
+                    EnumDocumentProcessKind.Extraction => ExtractionDocument.Topic(request.Extraction?.Request),
+                    _ => null
+                },
                 Model = provider?.Model,
                 Phase = EnumDocumentProcessPhase.Queued
             }

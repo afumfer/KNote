@@ -60,6 +60,55 @@ public class DocumentProcessRulesTests
         Assert.AreNotEqual(DocumentProcessRules.RunKey(Period()), DocumentProcessRules.RunKey(later));
     }
 
+    private static DocumentProcessRequestDto Extraction(Action<ExtractionRequestDto>? change = null)
+    {
+        var request = new DocumentProcessRequestDto
+        {
+            Kind = EnumDocumentProcessKind.Extraction,
+            Extraction = new ExtractionRequestDto
+            {
+                Request = "The history of the CPC", Words = 800, From = new DateTime(2026, 1, 1),
+                Concepts = new() { new() { Name = "CPC", Phrases = { "the computer" }, Keywords = { "Amstrad" } } },
+                SourceNoteIds = new() { Guid.Parse("00000000-0000-0000-0000-000000000002"), Guid.Parse("00000000-0000-0000-0000-000000000001") }
+            }
+        };
+        change?.Invoke(request.Extraction);
+        return request;
+    }
+
+    [TestMethod]
+    public void AnExtraction_IsAllItsFields_ItsConcepts_AndItsSourcesInAnyOrder()
+    {
+        var key = DocumentProcessRules.RunKey(Extraction());
+        Assert.AreEqual(key, DocumentProcessRules.RunKey(Extraction(e => e.Request = " the history of the cpc ")), "without case or spaces");
+        Assert.AreEqual(key, DocumentProcessRules.RunKey(Extraction(e => e.SourceNoteIds.Reverse())), "the sources in any order");
+        foreach (var (change, what) in new (Action<ExtractionRequestDto>, string)[]
+        {
+            (e => e.Request = "Another", "another request"),
+            (e => e.Format = EnumExtractionFormat.Timeline, "another format"),
+            (e => e.Words = 1500, "other words"),
+            (e => e.SearchFolderId = Guid.NewGuid(), "another folder to search"),
+            (e => e.From = null, "another period"),
+            (e => e.To = new DateTime(2026, 6, 30), "another end"),
+            (e => e.FolderId = Guid.NewGuid(), "another folder to save it"),
+            (e => e.Concepts = null, "the concepts asked to the AI"),
+            (e => e.Concepts[0].Keywords.Add("Sinclair"), "another keyword"),
+            (e => e.SourceNoteIds = null, "the sources not chosen")
+        })
+            Assert.AreNotEqual(key, DocumentProcessRules.RunKey(Extraction(change)), what);
+    }
+
+    [TestMethod]
+    public void AnExtraction_NeedsItsRequest_AndItsWordsAreKeptBetweenTheLimits()
+    {
+        Assert.AreEqual("The request of the extraction is required.", DocumentProcessRules.ExtractionError(new DocumentProcessRequestDto { Kind = EnumDocumentProcessKind.Extraction }));
+        Assert.AreEqual("The request of the extraction is required.", DocumentProcessRules.ExtractionError(null!));
+        Assert.AreEqual(ExtractionPlanRules.RequestError("x"), DocumentProcessRules.ExtractionError(Extraction(e => e.Request = "x")));
+        var tooLong = Extraction(e => e.Words = 100_000);
+        Assert.IsNull(DocumentProcessRules.ExtractionError(tooLong));
+        Assert.AreEqual(ExtractionDocument.MaxWords, tooLong.Extraction.Words);
+    }
+
     [TestMethod]
     public void AUser_QueuesFiveAtMost()
     {

@@ -113,6 +113,8 @@ public class DocumentProcessingJob
             run = new DocumentProcessRun(this, service, repositoryName, request, key, new DocumentProcessProgressDto
             {
                 Kind = request.Kind, RepositoryName = repositoryName, ResourceId = request.ResourceId, Model = provider?.Model,
+                // An extraction (stage 5) is named by its request, cut, while it waits.
+                FileName = request.Kind == EnumDocumentProcessKind.Extraction ? ExtractionDocument.Topic(request.Extraction?.Request) : null,
                 Phase = _jobs.AiLaneBusy ? EnumDocumentProcessPhase.Queued : EnumDocumentProcessPhase.Preparing
             });
             _runs.Insert(0, run);
@@ -258,11 +260,14 @@ public class DocumentProcessingJob
         {
             EnumDocumentProcessKind.Translate => "Translation",
             EnumDocumentProcessKind.PeriodSummary => "Period summary",
+            EnumDocumentProcessKind.Extraction => "Extraction",
             _ => "Extended summary"
         };
+        // An extraction (stage 5): its request, cut, between quotes.
+        var of = progress.Kind == EnumDocumentProcessKind.Extraction ? $"{what} «{progress.FileName}»" : $"{what} of {progress.FileName ?? "a document"}";
         return progress.Phase is EnumDocumentProcessPhase.Reading or EnumDocumentProcessPhase.Joining or EnumDocumentProcessPhase.Writing
-            ? $"{what} of {progress.FileName}: {progress.CallsDone}/{progress.CallsTotal}"
-            : $"{what} of {progress.FileName ?? "a document"}: {progress.Phase.ToString().ToLowerInvariant()}";
+            ? $"{of}: {progress.CallsDone}/{progress.CallsTotal}"
+            : $"{of}: {(progress.Phase == EnumDocumentProcessPhase.FindingSources ? "finding the notes" : progress.Phase.ToString().ToLowerInvariant())}";
     }
 
     private sealed class Reporter : IProgress<DocumentProcessProgressDto>

@@ -4,6 +4,7 @@ using System.Threading;
 using System.Threading.Tasks;
 using KNote.Ai;
 using KNote.Model;
+using KNote.Model.Core;
 using KNote.Model.Dto;
 using KNote.Model.Jobs;
 using KNote.Server.Ai;
@@ -57,15 +58,17 @@ public class SummaryController : ControllerBase
                 return error.As<DocumentProcessEstimateDto>();
 
             _service.EnforceAuthorization = true;
-            var estimate = await AiDocumentProcessor.EstimateAsync(_service, provider, request, _logger, cancellationToken);
+            // An extraction without its concepts asks the AI for them (stage 5).
+            var estimate = await AiDocumentProcessor.EstimateAsync(_service, provider, request, _logger, cancellationToken,
+                p => _chatClients.Create(p, []));
             // What it would wait for in the queue of the Server (T.3a, T24).
             if (estimate.IsValid && estimate.Entity != null)
                 estimate.Entity.JobsAhead = _jobs.AiJobsAhead();
             return estimate;
         });
 
-    // Queues the summary or the translation of a document, or a period summary (2.5, Kind PeriodSummary), for the user: several, one after
-    // another (T.3a, T24); exactly the same request gives the run there is, and too many of the user, an error.
+    // Queues the summary or the translation of a document, a period summary (2.5, Kind PeriodSummary) or an extraction of knowledge
+    // (stage 5, Kind Extraction), for the user: several, one after another (T.3a, T24); exactly the same request gives the run there is, and too many of the user, an error.
     [HttpPost("documents")]
     [Authorize(Roles = StaffRoles)]
     public Task<IActionResult> SummarizeDocument([FromBody] DocumentProcessRequestDto request) =>
@@ -179,9 +182,10 @@ public class SummaryController : ControllerBase
     // The chat provider asked for or, without one, the repository's recommended LLM if this Server has it, else the default one.
     private async Task<(AiProviderRef Provider, Result Error)> ProviderAsync(DocumentProcessRequestDto request)
     {
-        // A period summary (2.5) has no document: its period.
+        // A period summary (2.5) has no document: its period. An extraction (stage 5), its request.
         var missingWhat = request == null ? "The document is required."
             : request.Kind == EnumDocumentProcessKind.PeriodSummary ? (request.Period?.Selection == null ? "The period of the summary is required." : null)
+            : request.Kind == EnumDocumentProcessKind.Extraction ? DocumentProcessRules.ExtractionError(request)
             : request.ResourceId == Guid.Empty ? "The document is required." : null;
         if (missingWhat != null)
         {

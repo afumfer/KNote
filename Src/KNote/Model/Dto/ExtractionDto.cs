@@ -103,7 +103,7 @@ public class ExtractionPreparedDto
     // The notes read, in the order of Sources: their data, folder, cleaned text, tasks and resources (and the fragments of their
     // documents about the concepts), as a period summary reads them.
     public List<PeriodNoteDto> Notes { get; set; } = new();
-    // The concepts no note talks about (K28: «Not found», written by KNote).
+    // The concepts whose search found no note (K28: «Not found», written by KNote).
     public List<string> ConceptsWithoutSources { get; set; } = new();
     // KNote's own notes found (never read) and the ones left out by the limit of sources.
     public int KNoteNotes { get; set; }

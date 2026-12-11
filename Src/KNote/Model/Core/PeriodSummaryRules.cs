@@ -61,7 +61,10 @@ public static class PeriodSummaryRules
 
     /// <summary>What the AI reads of a note: its data (with the values of the attributes of «By concept»), its text, its tasks with
     /// activity and the descriptions of its resources.</summary>
-    public static string PieceText(PeriodNoteDto note)
+    public static string PieceText(PeriodNoteDto note) => PieceText(note, "Tasks with activity in the period");
+
+    /// <summary>As PieceText, with the title of its tasks (an extraction reads all of them, stage 5).</summary>
+    public static string PieceText(PeriodNoteDto note, string tasksTitle)
     {
         var text = new StringBuilder();
         text.Append($"Topic: {Line(note.Topic)}\n");
@@ -84,7 +87,7 @@ public static class PeriodSummaryRules
         }
         if (note.Tasks?.Count > 0)
         {
-            text.Append("\nTasks with activity in the period:\n");
+            text.Append($"\n{tasksTitle}:\n");
             foreach (var task in note.Tasks)
                 text.Append($"- {Line(task)}\n");
         }
