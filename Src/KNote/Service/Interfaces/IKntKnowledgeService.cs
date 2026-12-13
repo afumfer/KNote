@@ -1,0 +1,33 @@
+using System;
+using System.Collections.Generic;
+using System.Threading;
+using System.Threading.Tasks;
+using KNote.Model;
+using KNote.Model.Dto;
+
+namespace KNote.Service.Interfaces;
+
+/// <summary>
+/// The knowledge base of KNote Atlas (stage 5): its cards, notes of KNote that say what the notes of the repository say about a subject.
+/// The AI writes them in KNote.Ai (AiKnowledgeWriter, a kind of the jobs of the summaries); here, what it reads and how they are kept.
+/// </summary>
+public interface IKntKnowledgeService
+{
+    /// <summary>The settings of the knowledge base (K36): its defaults if they were never saved. Guest.</summary>
+    Task<Result<KnowledgeSettingsDto>> GetSettingsAsync();
+
+    /// <summary>The settings saved, validated and noted with their values. ProjectManager.</summary>
+    Task<Result<KnowledgeSettingsDto>> SaveSettingsAsync(KnowledgeSettingsDto settings);
+
+    /// <summary>The cards of the repository, by name. Guest.</summary>
+    Task<Result<List<KnowledgeCardInfoDto>>> GetCardsAsync();
+
+    /// <summary>A new card, empty (K1): its name unique among the cards, its classes and the notes to start from. ProjectManager.</summary>
+    Task<Result<NoteDto>> CreateCardAsync(KnowledgeCardNewDto card);
+
+    /// <summary>A card ready to be written (K15, «Write now»): its sources found and read, without the AI. ProjectManager.</summary>
+    Task<Result<KnowledgeCardPreparedDto>> PrepareCardAsync(KnowledgeCardRequestDto request, CancellationToken cancellationToken = default);
+
+    /// <summary>A card written by the AI kept in its note, «People's notes» as it is (K4-K7). ProjectManager.</summary>
+    Task<Result<NoteDto>> SaveCardAsync(KnowledgeCardSaveDto card);
+}

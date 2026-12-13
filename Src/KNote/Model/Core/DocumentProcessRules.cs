@@ -62,6 +62,12 @@ public static class DocumentProcessRules
                 // «Update» of a note (5.2b): another run than a new extraction with the same request.
                 .Append(extraction.UpdateNoteId);
         }
+        else if (request.Kind == EnumDocumentProcessKind.KnowledgeCard)
+        {
+            // A card (stage 5): which one and whether it is rewritten; its language and words are the settings of the base.
+            var card = request.KnowledgeCard ?? new KnowledgeCardRequestDto();
+            text.Append(card.NoteId).Append('|').Append(card.Rewrite);
+        }
         else
         {
             text.Append(request.ResourceId).Append('|')
@@ -85,6 +91,10 @@ public static class DocumentProcessRules
         request.Extraction.Words = ExtractionDocument.ClampWords(request.Extraction.Words);
         return ExtractionPlanRules.RequestError(request.Extraction.Request);
     }
+
+    /// <summary>Why a card of the knowledge base (stage 5) can't be written, or null: without the card.</summary>
+    public static string KnowledgeCardError(DocumentProcessRequestDto request) =>
+        request?.KnowledgeCard == null || request.KnowledgeCard.NoteId == Guid.Empty ? "The card to write is required." : null;
 
     /// <summary>Whether a user can queue one more run, with these runs of theirs queued or running (T24).</summary>
     public static bool CanQueue(int liveRuns) => liveRuns < MaxPerUser;

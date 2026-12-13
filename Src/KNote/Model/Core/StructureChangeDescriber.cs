@@ -36,6 +36,10 @@ public static class HistoryStructureFields
     public const string MaxCopiesPerNote = "MaxCopiesPerNote";
     public const string DeletedNotesDays = "DeletedNotesDays";
     public const string JobLogDays = "JobLogDays";
+    // The settings of the knowledge base (stage 5, K36).
+    public const string KnowledgeLanguage = "KnowledgeLanguage";
+    public const string KnowledgeWords = "KnowledgeWords";
+    public const string KnowledgeSources = "KnowledgeSources";
 
     // Lists
     public const string Values = "Values";
@@ -205,6 +209,18 @@ public static class StructureChangeDescriber
         AddText(fields, HistoryStructureFields.EmbeddingDimensions, before.EmbeddingDimensions?.ToString(), after.EmbeddingDimensions?.ToString());
         AddPrivate(fields, HistoryStructureFields.QueryInstruction, before.QueryInstruction, after.QueryInstruction);
         AddText(fields, HistoryStructureFields.LlmModel, before.LlmModel, after.LlmModel);
+        return Changed(fields);
+    }
+
+    /// <summary>The settings of the knowledge base (stage 5, K36), with their values: they are not private.</summary>
+    public static StructureChangeDetailsDto KnowledgeSettings(KnowledgeSettingsDto before, KnowledgeSettingsDto after)
+    {
+        before ??= new KnowledgeSettingsDto();
+        after ??= new KnowledgeSettingsDto();
+        var fields = new List<HistoryFieldChangeDto>();
+        AddText(fields, HistoryStructureFields.KnowledgeLanguage, before.Language, after.Language);
+        AddText(fields, HistoryStructureFields.KnowledgeWords, before.Words.ToString(), after.Words.ToString());
+        AddText(fields, HistoryStructureFields.KnowledgeSources, before.MaxSources.ToString(), after.MaxSources.ToString());
         return Changed(fields);
     }
 
@@ -477,6 +493,9 @@ public static class StructureChangeDescriber
             HistoryStructureFields.MaxCopiesPerNote => Change("Versions per note"),
             HistoryStructureFields.DeletedNotesDays => Change("Days in the deleted notes"),
             HistoryStructureFields.JobLogDays => Change("Days of the background jobs log"),
+            HistoryStructureFields.KnowledgeLanguage => Change("Language of the cards"),
+            HistoryStructureFields.KnowledgeWords => Change("Words of a card"),
+            HistoryStructureFields.KnowledgeSources => Change("Most notes a card reads"),
             _ => Change(field.Field)
         };
     }

@@ -1,0 +1,130 @@
+using System;
+using System.Collections.Generic;
+using System.Linq;
+
+namespace KNote.Model.Dto;
+
+// The knowledge base of KNote Atlas (stage 5, K1-K8, K15, K36): its cards are notes @KNoteKnowledge in the folder «KNote Knowledge
+// Base», with their classes and their state as attributes and what KNote needs to write them again in a hidden header. A card is
+// written as one more kind of the jobs of the summaries (EnumDocumentProcessKind.KnowledgeCard, DocumentProcessRequestDto.KnowledgeCard).
+
+/// <summary>
+/// The settings of the knowledge base (K36, AI/AI_KNOWLEDGE_SETTINGS): the language of the cards (empty: the language of the notes), their
+/// words and the most notes a card reads. Only ProjectManager saves them. The classes come from the profile, not from here.
+/// </summary>
+public class KnowledgeSettingsDto
+{
+    public const int MinWords = 300;
+    public const int MaxWords = 1500;
+    public const int DefaultWords = 600;
+    public const int MinSources = 5;
+    public const int MaxSourcesLimit = 40;
+
+    public string Language { get; set; }
+    public int Words { get; set; } = DefaultWords;
+    public int MaxSources { get; set; } = MaxSourcesLimit;
+
+    public override string ToString() =>
+        $"language {(string.IsNullOrWhiteSpace(Language) ? "of the notes" : Language.Trim())}, {Words} words, at most {MaxSources} sources";
+}
+
+/// <summary>A new card (K1, K8): its name (unique among the cards), its classes and, if any, the notes to start from.</summary>
+public class KnowledgeCardNewDto
+{
+    public string Name { get; set; }
+    public List<string> Classes { get; set; } = new();
+    public List<Guid> StartNoteIds { get; set; } = new();
+
+    public override string ToString() =>
+        $"«{Name}» [{string.Join(", ", Classes ?? new())}], {StartNoteIds?.Count ?? 0} notes to start from";
+}
+
+/// <summary>
+/// The hidden header of a card (K4, «&lt;!-- knt-knowledge {...} --&gt;»): its name and the notes to start from (its search), the notes it
+/// read with their fingerprints (K16), the fingerprint of the part KNote wrote (K7: if it is not the one of the text, a person edited it),
+/// the model, the date and the language it was written with (no date: never written) and the contradictions reviewed (K18).
+/// </summary>
+public class KnowledgeCardHeaderDto
+{
+    public const int CurrentFormat = 1;
+
+    public int Format { get; set; } = CurrentFormat;
+    public string Name { get; set; }
+    public List<Guid> StartNoteIds { get; set; } = new();
+    public List<ExtractionHeaderSourceDto> Sources { get; set; } = new();
+    public string SystemHash { get; set; }
+    public string Model { get; set; }
+    public DateTime? Date { get; set; }
+    public string Language { get; set; }
+    public List<string> ReviewedContradictions { get; set; } = new();
+}
+
+/// <summary>
+/// A card of the knowledge base, as the lists and the catalog see it: its note, its name (the topic of the note), its classes and its
+/// state (its attributes), its header (null if it can't be read) and whether a person edited the part KNote wrote (K7).
+/// </summary>
+public class KnowledgeCardInfoDto
+{
+    public Guid NoteId { get; set; }
+    public int NoteNumber { get; set; }
+    public string Name { get; set; }
+    public List<string> Classes { get; set; } = new();
+    public string State { get; set; }
+    public KnowledgeCardHeaderDto Header { get; set; }
+    public bool EditedByHand { get; set; }
+
+    public bool IsArchived => string.Equals(State?.Trim(), KntConst.KnowledgeArchived, StringComparison.OrdinalIgnoreCase);
+    public bool IsWritten => Header?.Date != null;
+    public int Sources => Header?.Sources?.Count ?? 0;
+
+    public override string ToString() => $"#{NoteNumber} «{Name}» [{string.Join(", ", Classes ?? new())}] {State}";
+}
+
+/// <summary>
+/// Writing a card (K15, Kind KnowledgeCard): which one and whether a person asked for «Rewrite» (K7: also when a person edited the part
+/// KNote writes; the version before stays in its history).
+/// </summary>
+public class KnowledgeCardRequestDto
+{
+    public Guid NoteId { get; set; }
+    public bool Rewrite { get; set; }
+
+    public override string ToString() => $"card {NoteId}{(Rewrite ? ", rewrite" : "")}";
+}
+
+/// <summary>
+/// A card ready to be written (IKntKnowledgeService.PrepareCardAsync): the card, the settings, its classes as the profile writes them,
+/// «People's notes» as it is now (the AI reads it as data, K7) and its sources found and read (as an extraction: K26), without the AI.
+/// </summary>
+public class KnowledgeCardPreparedDto
+{
+    public KnowledgeCardInfoDto Card { get; set; }
+    public KnowledgeSettingsDto Settings { get; set; }
+    public string PeopleNotes { get; set; }
+    public ExtractionPreparedDto Sources { get; set; }
+
+    public override string ToString() => $"{Card}, {Sources?.Notes?.Count ?? 0} notes read";
+}
+
+/// <summary>
+/// A card written by the AI (K4, K5), to be saved: its parts as the AI wrote them (the facts with their citations; KNote turns them into
+/// the marks of their notes), what it was prepared with, the model, and the calls, what was read and the time (the pace of the model).
+/// </summary>
+public class KnowledgeCardSaveDto
+{
+    public KnowledgeCardRequestDto Request { get; set; }
+    public string Model { get; set; }
+    public string Language { get; set; }
+    public string CurrentState { get; set; }
+    public string Facts { get; set; }
+    public string Timeline { get; set; }
+    public string OpenQuestions { get; set; }
+    public string Contradictions { get; set; }
+    public KnowledgeCardPreparedDto Prepared { get; set; }
+    public int Calls { get; set; }
+    public int CharactersRead { get; set; }
+    public double Seconds { get; set; }
+
+    public override string ToString() =>
+        $"{Request}, {Model}, {Prepared?.Sources?.Notes?.Count ?? 0} notes read, {Calls} calls";
+}

@@ -241,7 +241,7 @@ public static class AiPeriodSummarizer
             progress?.Report(current.Copy());
             return new Result<DocumentProcessProgressDto>(current.Copy());
         }
-        catch (Exception ex) when (ex is not OperationCanceledException)
+        catch (Exception ex) when (!cancellationToken.IsCancellationRequested)
         {
             logger?.LogWarning(ex, "KNote Atlas: the period summary «{subject}» failed.", current.FileName);
             return Failed(current, ex.Message, progress);

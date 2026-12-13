@@ -104,6 +104,17 @@ public static class KntConst
     // The extractions of knowledge (stage 5, K30, CU-33/CU-34): as the summaries, notes of KNote, not of the system (K2): they are
     // searched, read and cited as any note, only left out of what is summarized and of the sources of another extraction.
     public static string ExtractionTag { get; private set; } = "@KNoteExtraction";
+    // The knowledge base (stage 5, K1-K3): its cards are notes of KNote (K2), as the summaries, in the folder «KNote Knowledge Base», with
+    // the attributes Classes (a TagsValue: its values come from the classes of the profile, only added by KNote) and State; its catalog
+    // is a note of the system (K3), written by KNote without the AI, out of the index, the assistant, the citations and the history.
+    public static string KnowledgeCardTag { get; private set; } = "@KNoteKnowledge";
+    public static string KnowledgeCatalogTag { get; private set; } = "@KNoteKnowledgeCatalog";
+    public static string KnowledgeFolderName { get; private set; } = "KNote Knowledge Base";
+    public static string KnowledgeCatalogTopic { get; private set; } = "Knowledge base catalog";
+    public static string KnowledgeClassesAttribute { get; private set; } = "Classes";
+    public static string KnowledgeStateAttribute { get; private set; } = "State";
+    public const string KnowledgeActive = "Active";
+    public const string KnowledgeArchived = "Archived";
     // «Note relevance» (stage 2, chapter 30, D10): the corrections of the selection of the summaries made by people and the
     // classification of the doubtful notes by the AI, in the folder «KNote Atlas». Written by KNote, never by hand.
     public static string RelevanceTag { get; private set; } = "@KNoteRelevance";
@@ -115,7 +126,8 @@ public static class KntConst
     // relevance of the notes for the summaries).
     public static IReadOnlyList<string> SystemNoteTypeNames { get; } = new[]
     {
-        ChatSessionsTag, ChatRoomTag, TestQueriesTag, SearchEvaluationTag, ProfileTag, GlossaryTag, TaskPromptTag, RelevanceTag
+        ChatSessionsTag, ChatRoomTag, TestQueriesTag, SearchEvaluationTag, ProfileTag, GlossaryTag, TaskPromptTag, RelevanceTag,
+        KnowledgeCatalogTag
     };
 
     // The folders of those notes.
@@ -127,7 +139,7 @@ public static class KntConst
     // and the evaluation reports. The system notes people write (profile, glossary, task instructions, test queries) are in it.
     public static IReadOnlyList<string> HistoryExcludedNoteTypeNames { get; } = new[]
     {
-        ChatSessionsTag, ChatRoomTag, RelevanceTag, SearchEvaluationTag
+        ChatSessionsTag, ChatRoomTag, RelevanceTag, SearchEvaluationTag, KnowledgeCatalogTag
     };
 
     // The most occurrences of alarms the alarms calendar of the web receives at once (AlarmsCalendarDto.Truncated).
@@ -177,6 +189,9 @@ public static class KntConst
     // with their values. Where each one is (ScheduledSummariesStateDto, JSON): only the job and «Run now» write it; never noted.
     public static string AiScheduledSummariesKey { get; private set; } = "AI_SCHEDULED_SUMMARIES";
     public static string AiScheduledSummariesStateKey { get; private set; } = "AI_SCHEDULED_SUMMARIES_STATE";
+    // The settings of the knowledge base (stage 5, K36, KnowledgeSettingsDto, JSON): the language of the cards, their words and their
+    // sources. Only ProjectManager saves them, noted with their values.
+    public static string AiKnowledgeSettingsKey { get; private set; } = "AI_KNOWLEDGE_SETTINGS";
 
     // KNote Atlas, stage 2 (2.2, D2, D3): the noise policy (the note types and the folders left out of the summaries, by their
     // ids) and the two tags of a note that put it out or in. The tags start with '#': '@' is for KNote's note types. They are

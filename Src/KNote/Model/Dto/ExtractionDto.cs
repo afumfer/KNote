@@ -31,7 +31,9 @@ public enum EnumExtractionReason
     // A relation suggested by KNote (@Mentions, @Similar), either direction (stage 3b).
     Suggested,
     // Cited in the text of a note found (#123, with the repository's mark).
-    Cited
+    Cited,
+    // One of the notes a card of the knowledge base starts from (stage 5, K4): chosen by a person, always read.
+    Start
 }
 
 /// <summary>

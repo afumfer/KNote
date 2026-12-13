@@ -91,6 +91,18 @@ Detalle para trabajar en las notas y sus partes. Reglas generales en el `CLAUDE.
 - Tests: `Tests/AlarmOccurrencesTests`, `TasksWindowTests`, `TaskPanelRulesTests`, `ServiceTests/AlarmsCalendarServiceTests` y
   `TasksPanelServiceTests`.
 
+## Filtro por atributos
+
+- `NotesFilterDto.AttributesFilter`: cada atributo con su valor. Un atributo **Tags Value** (las dos apps guardan «A, B», separador
+  `TagsValueRules.Separator`) se encuentra por el valor entero **o por uno de sus valores**: el primero, uno del medio o el último
+  (`TagsValueRules.LikePatterns`, `LIKE` en Dapper y `EF.Functions.Like` en EF; un valor con `%`, `_` o `[` solo por el valor entero).
+  Los demás tipos, solo por el valor entero. Antes de la 5.3a también los Tags Value se comparaban enteros: «Computers» no encontraba
+  «Computers, Manufacturers» (lo necesitan las clases de las fichas). Paridad: `RepositoryParityTests/NoteAttributeFilterParityTests`.
+- En las dos apps, si el atributo es una lista (Tabulated Value o Tags Value), el valor se elige de sus valores
+  (`NoteKAttributeFilterSelector.razor`; en `ClientWin`, el combo editable de `NoteAttributeFilterSelectorForm`, que carga
+  `NotesFilterParamCtrl.GetListValuesAsync`). Los valores marcados de un Tags Value en el editor de la Web se comparan enteros
+  (`TagsValueRules.Contains`; antes, por subcadena: «Computers» marcaba también «Home computers»).
+
 ## Relaciones de KNote (KNote Atlas 3b)
 
 - **Tipos de KNote** (`KntConst.KNoteTraceNoteTypeNames`): `@DerivedFrom` (resúmenes y traducciones) y las sugerencias `@Mentions`,

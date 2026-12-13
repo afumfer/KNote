@@ -228,6 +228,58 @@ nunca lo pisa la IA, y describir o leer un recurso nunca cambia la fecha de modi
   - El historial agrupa los cambios del mismo usuario y origen en 10 minutos (`HistoryRules.CanGroup`): una actualización justo después
     de extraer queda en la misma fila que la extracción, sin versión anterior propia, como cualquier cambio de esa sesión.
 
+## La base de conocimiento (KNote Atlas 5.3a, K1–K8, K15, K36; `IKntService.Knowledge`, `KntKnowledgeCommands.cs`)
+
+- **Una ficha es una nota de KNote** (`@KNoteKnowledge`, en `NoiseRules.KNoteNoteTypeNames`: no la lee ninguna tarea de la IA; no es del
+  sistema), en la carpeta «KNote Knowledge Base», con dos atributos: **`Classes` (Tags Value)** y `State` (Active, Archived; vacío cuenta
+  como Active). `Service/Core/KntKnowledgeNotes.EnsureAsync` crea el tipo, los atributos, la carpeta y `@DerivedFrom` la primera vez que
+  se crea o escribe una ficha (con `KntAuthorizationBypass` y origen KNote); **leer no crea nada**.
+- **Las clases** salen del apartado «Knowledge base classes» del perfil (`Model/Core/KnowledgeClasses.FromProfile`: una por línea o varias
+  separadas por comas; sin mayúsculas ni acentos para compararlas; la forma del perfil gana). **KNote solo añade** a la lista del atributo
+  (`AddClassesAsync`, anotado en el historial con origen KNote): al guardar el perfil (`KntNotesSaveAsyncCommand` →
+  `AfterProfileSavedAsync`, solo si la base ya existe; un fallo solo va al log) y antes de crear o escribir una ficha. Quitar o renombrar
+  una clase es cosa de una persona (en el perfil y en el editor de atributos); las fichas conservan la suya. Motivo de Tags Value y no texto
+  libre: el filtro de notas encuentra una ficha por **una** de sus clases (ver «Filtro por atributos» en `Notas.md`).
+- **Crear** (`CreateCardAsync`, ProjectManager, sin IA): nombre único entre las fichas (`KnowledgeRules.NameError`, sin mayúsculas, acentos
+  ni espacios repetidos), sus clases (`AsInProfile`), Active, y las notas de las que partir que existan y no sean de KNote. Texto inicial
+  `KnowledgeCard.New` y el catálogo escrito de nuevo.
+- **El texto** (`Model/Core/KnowledgeCard`): cabecera oculta `<!-- knt-knowledge {...} -->` (nombre, notas de inicio, fuentes con su huella
+  `ExtractionDocument.SourceHash`, `SystemHash`, modelo, fecha, idioma, contradicciones revisadas), un comentario de ayuda, la línea de datos
+  y, con títulos en inglés, «Current state», «Facts» (cada hecho con `<!-- knt-fact id,id -->`, los ids de sus notas), «Timeline»,
+  «Open questions», «Contradictions» (cada una con `<!-- knt-contradiction huella -->`, para «Mark as reviewed» de la 5.3b), «Related»
+  (lo calcula KNote: otras fichas con 3 fuentes o más en común, `RelatedOf`) y **«People's notes»**, de las personas: KNote lo copia tal
+  cual desde su título hasta el final, y la IA lo lee como datos (hasta 600 palabras).
+- **Editada a mano** (`IsAsWritten`): la huella de la parte de KNote (sin la cabecera, hasta «People's notes»; saltos de línea y espacios de
+  los extremos no cuentan) no coincide con `SystemHash`, o falta la cabecera. Entonces no se escribe otra vez salvo con `Rewrite`
+  (`KnowledgeCardRequestDto.Rewrite`; la versión anterior queda en el historial). Escribir en «People's notes» no la marca. Archivada,
+  nunca. Se comprueba al preparar **y otra vez al guardar**.
+- **Escribir («Write now»)**: un tipo más del trabajo de los resúmenes (`EnumDocumentProcessKind.KnowledgeCard`, misma cola, rutas y
+  progreso; `RunKey`: la ficha, `Rewrite` y el idioma). `PrepareCardAsync` (ProjectManager, sin IA) busca las fuentes como una extracción
+  con **un concepto**: el nombre, sus variantes del glosario como palabras clave, y las notas de inicio (`EnumExtractionReason.Start`,
+  puntuación 1,2, siempre incluidas); como mucho `MaxSources` de los ajustes (40). **Lo que lee una ficha está limitado**
+  (`Model/Core/KnowledgeReadingRules`, con `cardTerms` en `KntExtractionSources.PrepareAsync`): las notas que solo entran por palabras van
+  detrás de las demás; de cada nota, como mucho 12.000 caracteres (su comienzo y los párrafos que nombran el asunto o sus variantes, con
+  «[…]» donde se quitó algo); y 300.000 en total (las que no caben quedan fuera, como las que pasan de `MaxSources`). La huella de la fuente
+  se toma antes de recortar. Motivo, medido el 2026-12-13 en una copia de KNote05DB: «Sinclair QL» leía 40 notas, 25 de ellas artículos
+  de 20.000 a 112.000 caracteres, 1,43 millones de caracteres en 38 llamadas (una hora con qwen3.6:35b-a3b, que no cabía en la VRAM), y
+  entraban por «Sinclair QL» las historias de Motorola e Intel; con los límites, 316.000 caracteres en 9 llamadas. `Ai/AiKnowledgeWriter` lee por lotes con la tarea
+  `WriteKnowledgeCard` («Knowledge base card», personalizable) y una llamada final escribe las cinco partes
+  (`KnowledgeWritingRules.FinalRequest`, con las clases como contexto: «one of the Computers of the repository»); `Split` las separa con
+  tolerancia. `SaveCardAsync` (ProjectManager): un hecho sin cita o con una nota no leída se quita, y los que pasan de `MaxFacts` (40)
+  también (los dos se cuentan en los datos); las citas del final de los hechos, la cronología y las preguntas abiertas quedan entre
+  paréntesis antes del punto (`KnowledgeCard.CitationsInBrackets`; las que son parte de la frase, «según #12», no); de la cronología solo
+  quedan las líneas con fecha (`TimelineLines`: «1996-late» queda en 1996). Las tres cosas porque Haiku, en la medida del 2026-12-13, se
+  pasaba de los hechos pedidos, citaba de dos formas distintas según la ficha y metía valoraciones sin fecha en la cronología; las
+  instrucciones también lo piden, pero el guardado no depende del modelo. Las citas de notas no leídas pierden el enlace; sustituye las `@DerivedFrom` (las relaciones de las personas, el tema, las clases y los ficheros se
+  quedan), guarda con origen KNote, el ritmo del modelo y el catálogo.
+- **El catálogo** (`@KNoteKnowledgeCatalog`, nota del sistema y fuera del historial, en la carpeta de las fichas): `KnowledgeCatalog.Build`
+  sin IA cada vez que se crea o escribe una ficha. Una tabla por clase (las del perfil primero, en su orden), una ficha en cada una de sus
+  clases, «Without class» y «Archived» al final. Un fallo solo va al log.
+- **Ajustes** (`AI/AI_KNOWLEDGE_SETTINGS`; leer Guest, guardar ProjectManager, anotado en el historial): idioma (vacío, el de la app),
+  palabras del estado actual (300–1.500, 600) y notas que lee una ficha (5–40, 40).
+- Fuera de la 5.3a: las pantallas (5.4), el trabajo nocturno, lo que pone una ficha al día, «Update now», «Mark as reviewed» y archivar
+  (5.3b).
+
 ## En el `Server` (`SummaryController`, `api/summaries`; recursos en `api/resources`)
 
 - Staff+ en el repositorio de la sesión, con `EnforceAuthorization`. El modelo es el proveedor de chat de `ProviderAlias` o, sin él, el LLM
@@ -243,6 +295,9 @@ nunca lo pisa la IA, y describir o leer un recurso nunca cambia la fecha de modi
 - Resúmenes programados: `GET/PUT api/summaries/schedules` y `POST schedules/{id}/run` (el comando y `KntJobEngine.RunNow`), los tres
   `ProjectManager, Admin`. El trabajo lo registra `KntAtlasJobs` con la cuenta de la sección `Email` (con `Host` y `FromAddress`).
 - Extracciones guardadas: `GET api/summaries/extractions` (Staff+); su «Update» va por `documents` con `UpdateNoteId`.
+- Base de conocimiento (`KnowledgeController`, `api/knowledge`): `GET settings` y `GET cards`, cualquier usuario con sesión; `PUT settings`
+  y `POST cards` (crear), `ProjectManager, Admin`. Escribir una ficha va por `documents` con `Kind` `KnowledgeCard`: el comando es de
+  ProjectManager y, con `EnforceAuthorization`, un Staff recibe un error.
 
 ## En la Web
 

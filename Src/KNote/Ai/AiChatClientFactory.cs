@@ -43,7 +43,10 @@ public static class AiChatClientFactory
                 ApiKey = ResolveApiKey(providerRef, "ANTHROPIC_API_KEY")
             }.AsIChatClient(providerRef.Model, AnthropicMaxOutputTokens),
 
-            EnumAiProvider.Ollama => new OllamaApiClient(providerRef.Host, providerRef.Model),
+            // The timeout of the embeddings (10 minutes), not HttpClient's 100 s: a big model reading a long request (the batches of a
+            // summary, an extraction or a card) can take longer than that before its first word, and the call was cut.
+            EnumAiProvider.Ollama => new OllamaApiClient(
+                new HttpClient { BaseAddress = new Uri(providerRef.Host), Timeout = AiEmbeddingGeneratorFactory.OllamaTimeout }, providerRef.Model),
 
             _ => throw new ArgumentException($"Unknown AI provider: {providerRef.Provider}", nameof(providerRef))
         };

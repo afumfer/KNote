@@ -20,7 +20,7 @@ public static class NoiseRules
     /// translations, D4: they are not summarized again; the extractions of knowledge, stage 5, K2).
     /// </summary>
     public static IReadOnlyList<string> KNoteNoteTypeNames { get; } =
-        KntConst.SystemNoteTypeNames.Concat(new[] { KntConst.SummaryTag, KntConst.TranslationTag, KntConst.ExtractionTag }).ToList();
+        KntConst.SystemNoteTypeNames.Concat(new[] { KntConst.SummaryTag, KntConst.TranslationTag, KntConst.ExtractionTag, KntConst.KnowledgeCardTag }).ToList();
 
     /// <summary>Whether the tags of a note have this one, whole and without case.</summary>
     public static bool HasTag(string tags, string tag) =>

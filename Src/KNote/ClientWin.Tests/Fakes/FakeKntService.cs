@@ -24,6 +24,7 @@ internal class FakeKntService : IKntService
     public FakeKntSemanticSearchService SemanticSearchFake { get; } = new();
     public FakeKntResourceContentService ResourceContentFake { get; } = new();
     public FakeKntSummaryService SummariesFake { get; } = new();
+    public FakeKntKnowledgeService KnowledgeFake { get; } = new();
     public FakeKntAtlasContextService AtlasContextFake { get; } = new();
     public FakeKntSystemValuesService SystemValuesFake { get; } = new();
     public FakeKntHistoryService HistoryFake { get; } = new();
@@ -66,6 +67,7 @@ internal class FakeKntService : IKntService
     public IKntAtlasContextService AtlasContext => AtlasContextFake;
     public IKntResourceContentService ResourceContent => ResourceContentFake;
     public IKntSummaryService Summaries => SummariesFake;
+    public IKntKnowledgeService Knowledge => KnowledgeFake;
     public IKntHistoryService History => HistoryFake;
     public IKntJobsService Jobs => JobsFake;
     public IKntRelationsService Relations => RelationsFake;

@@ -68,11 +68,16 @@ public static class SummaryTexts
     public const string ExtractionTitle = "Extract knowledge";
     public const string ExtractionRunning = "An extraction is being written: it goes on if you leave this page or close the window.";
 
+    // A card of the knowledge base (stage 5, «Write now»).
+    public const string KnowledgeCardTitle = "Knowledge card";
+    public const string KnowledgeCardRunning = "A card is being written: it goes on if you leave this page or close the window.";
+
     public static string TitleOf(EnumDocumentProcessKind kind) => kind switch
     {
         EnumDocumentProcessKind.Translate => TranslateTitle,
         EnumDocumentProcessKind.PeriodSummary => PeriodTitle,
         EnumDocumentProcessKind.Extraction => ExtractionTitle,
+        EnumDocumentProcessKind.KnowledgeCard => KnowledgeCardTitle,
         _ => Title
     };
 
@@ -83,6 +88,7 @@ public static class SummaryTexts
         EnumDocumentProcessKind.Translate => TranslateRunning,
         EnumDocumentProcessKind.PeriodSummary => PeriodRunning,
         EnumDocumentProcessKind.Extraction => ExtractionRunning,
+        EnumDocumentProcessKind.KnowledgeCard => KnowledgeCardRunning,
         _ => Running
     };
 
@@ -213,18 +219,20 @@ public static class SummaryTexts
             EnumDocumentProcessPhase.Preparing => progress.Kind switch
             {
                 EnumDocumentProcessKind.PeriodSummary => "Preparing the notes",
-                EnumDocumentProcessKind.Extraction => "Preparing",
+                EnumDocumentProcessKind.Extraction or EnumDocumentProcessKind.KnowledgeCard => "Preparing",
                 _ => "Preparing the document"
             },
-            EnumDocumentProcessPhase.FindingSources => "Finding the notes about the request",
+            EnumDocumentProcessPhase.FindingSources => progress.Kind == EnumDocumentProcessKind.KnowledgeCard
+                ? "Finding the notes of the card" : "Finding the notes about the request",
             EnumDocumentProcessPhase.Classifying => $"Asking the AI about the doubtful notes: {progress.CallsDone} of {progress.CallsTotal}",
             EnumDocumentProcessPhase.Reading => progress.Kind is EnumDocumentProcessKind.PeriodSummary or EnumDocumentProcessKind.Extraction
+                or EnumDocumentProcessKind.KnowledgeCard
                 ? $"Reading the notes: {progress.CallsDone} of {progress.CallsTotal}"
                 : $"Reading the document: {progress.CallsDone} of {progress.CallsTotal}",
             EnumDocumentProcessPhase.Joining => $"Joining its notes: {progress.CallsDone} of {progress.CallsTotal}",
             EnumDocumentProcessPhase.Writing => progress.Kind == EnumDocumentProcessKind.PeriodSummary
                 ? $"Writing the summary: {progress.CallsDone} of {progress.CallsTotal}" : progress.Kind == EnumDocumentProcessKind.Extraction
-                ? "Writing the extraction" : "Writing the extended summary",
+                ? "Writing the extraction" : progress.Kind == EnumDocumentProcessKind.KnowledgeCard ? "Writing the card" : "Writing the extended summary",
             EnumDocumentProcessPhase.Saving => "Saving the note",
             EnumDocumentProcessPhase.Translating => progress.Page is int page
                 ? $"Translating: page {page} of {progress.PagesCount}"
@@ -259,6 +267,7 @@ public static class SummaryTexts
         EnumDocumentProcessKind.Translate => "translation",
         EnumDocumentProcessKind.PeriodSummary => "summary",
         EnumDocumentProcessKind.Extraction => "extraction",
+        EnumDocumentProcessKind.KnowledgeCard => "card",
         _ => "extended summary"
     };
 }

@@ -32,6 +32,8 @@ public static class ExtractionSourceRules
     public const double RelationFactor = 0.6;
     public const double CitedFactor = 0.6;
     public const double SuggestedFactor = 0.5;
+    // The notes a card starts from (K4): before any found by a search.
+    public const double StartScore = 1.2;
 
     public const string NoSources = "No note talks about what you asked for: change the request or where to search.";
 
@@ -113,14 +115,15 @@ public static class ExtractionSourceRules
     /// first MaxSources; with the choice of «Review sources…», the ones chosen (also one the selection leaves out: the person decides), the
     /// first MaxSources. Sets Included and gives how many were left out by the limit.
     /// </summary>
-    public static int Include(IReadOnlyList<ExtractionSourceDto> sources, IReadOnlyCollection<Guid> chosen)
+    public static int Include(IReadOnlyList<ExtractionSourceDto> sources, IReadOnlyCollection<Guid> chosen, int maxSources = MaxSources)
     {
         var read = 0;
         var overTheLimit = 0;
         foreach (var source in sources ?? new List<ExtractionSourceDto>())
         {
-            var wanted = chosen != null ? chosen.Contains(source.NoteId) : source.Decision != EnumSelectionDecision.Out;
-            source.Included = wanted && read < MaxSources;
+            // The notes a card starts from are read: a person chose them, as in «Review sources…».
+            var wanted = chosen != null ? chosen.Contains(source.NoteId) : source.Reason == EnumExtractionReason.Start || source.Decision != EnumSelectionDecision.Out;
+            source.Included = wanted && read < maxSources;
             if (source.Included)
                 read++;
             else if (wanted)
@@ -147,6 +150,7 @@ public static class ExtractionSourceRules
             EnumExtractionReason.Keywords => $"keywords «{source.Keyword?.Trim()}»",
             EnumExtractionReason.Relation => $"related to {From()}",
             EnumExtractionReason.Cited => $"cited by {From()}",
+            EnumExtractionReason.Start => "chosen to start the card",
             EnumExtractionReason.Suggested => source.RelationType == KntConst.MentionsTraceNoteType ? $"mentions or is mentioned by {From()}" : $"similar to {From()}",
             _ => ""
         };

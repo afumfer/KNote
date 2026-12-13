@@ -156,7 +156,7 @@ else
             foreach (var t in tagsList)
             {
                 var selected = false;
-                if (tags?.IndexOf(t.Value.ToString()) >= 0)
+                if (KNote.Model.Core.TagsValueRules.Contains(tags, t.Value.ToString()))
                     selected = true;
 
                 tagsSel.Add(new MultiSelectListDto(selected, t.Value.ToString(), t.Value.ToString()));
@@ -176,7 +176,7 @@ else
         foreach (var t in item.TagsValues)
         {
             var selected = false;
-            if (value.IndexOf(t.Value.ToString()) >= 0)
+            if (KNote.Model.Core.TagsValueRules.Contains(value, t.Value.ToString()))
                 selected = true;
 
             t.Selected = selected;

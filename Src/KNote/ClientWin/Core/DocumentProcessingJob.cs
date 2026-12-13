@@ -265,10 +265,12 @@ public class DocumentProcessingJob
             EnumDocumentProcessKind.Translate => "Translation",
             EnumDocumentProcessKind.PeriodSummary => "Period summary",
             EnumDocumentProcessKind.Extraction => "Extraction",
+            EnumDocumentProcessKind.KnowledgeCard => "Knowledge card",
             _ => "Extended summary"
         };
         // An extraction (stage 5): its request, cut, between quotes.
-        var of = progress.Kind == EnumDocumentProcessKind.Extraction ? $"{what} «{progress.FileName}»" : $"{what} of {progress.FileName ?? "a document"}";
+        var of = progress.Kind is EnumDocumentProcessKind.Extraction or EnumDocumentProcessKind.KnowledgeCard
+            ? (string.IsNullOrWhiteSpace(progress.FileName) ? what : $"{what} «{progress.FileName}»") : $"{what} of {progress.FileName ?? "a document"}";
         return progress.Phase is EnumDocumentProcessPhase.Reading or EnumDocumentProcessPhase.Joining or EnumDocumentProcessPhase.Writing
             ? $"{of}: {progress.CallsDone}/{progress.CallsTotal}"
             : $"{of}: {(progress.Phase == EnumDocumentProcessPhase.FindingSources ? "finding the notes" : progress.Phase.ToString().ToLowerInvariant())}";

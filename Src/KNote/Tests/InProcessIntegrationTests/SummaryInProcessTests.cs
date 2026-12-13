@@ -312,6 +312,67 @@ public class SummaryInProcessTests
         StringAssert.Contains((await service.Notes.GetAsync(extraction.NoteId)).Entity.Description, "## Changes since ");
     }
 
+    // Stage 5 (5.3a, K1, K15, K36): the knowledge base. A ProjectManager creates a card (api/knowledge) and writes it in the queue of the
+    // Server (Kind KnowledgeCard), not a Staff; anyone with a session reads the cards and the settings. Without a semantic index, by words.
+    [TestMethod]
+    public async Task ACard_IsCreatedAndWrittenInTheQueue_ByWhoIsResponsible()
+    {
+        var (manager, _) = await NewClientAsync(nameof(EnumRoles.ProjectManager));
+        using var _ = manager;
+        var (staff, _) = await NewClientAsync(nameof(EnumRoles.Staff));
+        using var __ = staff;
+        var (guest, _) = await NewClientAsync(nameof(EnumRoles.Guest));
+        using var ___ = guest;
+        using var service = _factory.CreateServiceForRepository(0);
+        var word = $"Qd{Guid.NewGuid():N}"[..14];
+        var note = (await service.Notes.NewAsync()).Entity;
+        note.Topic = $"About {word}";
+        note.Description = $"The {word} was the operating system of a computer.";
+        note.FolderId = (await service.Folders.GetHomeAsync()).Entity.FolderId;
+        var saved = await service.Notes.SaveAsync(note);
+        Assert.IsTrue(saved.IsValid, saved.ErrorMessage);
+        _chatClients.Script = () => new[] { $"- An operating system #{saved.Entity.NoteNumber}" }
+            .Concat(Enumerable.Repeat($"It was an operating system (#{saved.Entity.NoteNumber}).\n\n## Facts\n\n- An operating system #{saved.Entity.NoteNumber}", 10))
+            .Select(text => new List<ChatResponseUpdate> { new(ChatRole.Assistant, text) }).ToList();
+        var card = new KnowledgeCardNewDto { Name = word, Classes = { "Software" } };
+
+        var refusedCreate = await staff.PostAsJsonAsync("api/knowledge/cards", card);
+        var created = await manager.PostAsJsonAsync("api/knowledge/cards", card);
+        var refusedSettings = await staff.PutAsJsonAsync("api/knowledge/settings", new KnowledgeSettingsDto { Words = 300, MaxSources = 10 });
+        var settings = await guest.GetFromJsonAsync<Result<KnowledgeSettingsDto>>("api/knowledge/settings", _json);
+
+        Assert.AreEqual(HttpStatusCode.Forbidden, refusedCreate.StatusCode);
+        Assert.AreEqual(HttpStatusCode.Forbidden, refusedSettings.StatusCode);
+        Assert.AreEqual(KnowledgeSettingsDto.DefaultWords, settings!.Entity.Words);
+        var createdBody = await created.Content.ReadAsStringAsync();
+        Assert.IsTrue(created.IsSuccessStatusCode, createdBody);
+        var cardId = JsonSerializer.Deserialize<Result<NoteDto>>(createdBody, _json)!.Entity.NoteId;
+        var cards = await guest.GetFromJsonAsync<Result<List<KnowledgeCardInfoDto>>>("api/knowledge/cards", _json);
+        Assert.AreEqual("Software", cards!.Entity.Single(c => c.NoteId == cardId).Classes.Single());
+
+        var write = new DocumentProcessRequestDto
+        {
+            Kind = EnumDocumentProcessKind.KnowledgeCard, Language = "English", KnowledgeCard = new KnowledgeCardRequestDto { NoteId = cardId }
+        };
+        var refusedWrite = await staff.PostAsJsonAsync("api/summaries/documents/estimate", write);
+        var started = await manager.PostAsJsonAsync("api/summaries/documents", write);
+
+        Assert.IsFalse(refusedWrite.IsSuccessStatusCode, "the command is of a ProjectManager");
+        Assert.IsTrue(started.IsSuccessStatusCode, await started.Content.ReadAsStringAsync());
+        DocumentProcessProgressDto? progress = null;
+        for (var i = 0; i < 200 && progress?.IsFinished != true; i++)
+        {
+            await Task.Delay(50);
+            progress = await LastRunAsync(manager);
+        }
+        Assert.AreEqual(EnumDocumentProcessPhase.Completed, progress!.Phase, progress.Message);
+        Assert.AreEqual(EnumDocumentProcessKind.KnowledgeCard, progress.Kind);
+        Assert.AreEqual(cardId, progress.NoteId, "the card itself");
+        var written = (await service.Notes.GetAsync(cardId)).Entity.Description;
+        StringAssert.Contains(written, $"- An operating system (#{saved.Entity.NoteNumber}) <!-- knt-fact {saved.Entity.NoteId} -->");
+        StringAssert.Contains(written, KnowledgeCard.PeopleNotesHeading);
+    }
+
     // 2.4 (D9, C2): a batch of doubtful notes asked to the AI, by a Staff, and its answers used by the selection.
     [TestMethod]
     public async Task TheDoubtfulNotes_AreAskedToTheAi_ByAStaff()

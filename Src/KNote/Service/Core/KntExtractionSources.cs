@@ -23,8 +23,13 @@ internal static class KntExtractionSources
     // The «period» of the reading of notes by their ids only (GetSelectionSourcesAsync from == to: no note of a period).
     private static readonly DateTime NoPeriod = new(2000, 1, 1);
 
+    // maxSources: the most notes read (a card of the knowledge base reads fewer, K36); startNoteIds: the notes a card starts from (K4),
+    // found and read before any other, and widened from as the first ones of a concept.
+    // cardTerms: a card of the knowledge base (KnowledgeReadingRules): the notes found only by words last, of each note its beginning and the
+    // paragraphs that name these terms, and at most PerCard characters in all.
     public static async Task<ExtractionPreparedDto> PrepareAsync(IKntService service, ExtractionRequestDto request,
-        CancellationToken cancellationToken, ResultBase result)
+        CancellationToken cancellationToken, ResultBase result, int maxSources = ExtractionSourceRules.MaxSources, IReadOnlyList<Guid> startNoteIds = null,
+        IReadOnlyList<string> cardTerms = null)
     {
         var concepts = request.Concepts.Where(c => !string.IsNullOrWhiteSpace(c?.Name)).Take(ExtractionPlanRules.MaxConcepts).ToList();
         var prepared = new ExtractionPreparedDto { Concepts = concepts, CitationMark = await KntCitationMark.ReadAsync(service) };
@@ -64,6 +69,14 @@ internal static class KntExtractionSources
                 byWords.Where(k => !IsKNotes(k.Item1)));
             found.AddRange(ofConcept);
             widenFrom.AddRange(ExtractionSourceRules.WidenFrom(ofConcept));
+        }
+
+        // The notes a card starts from, of its first concept.
+        foreach (var startId in (startNoteIds ?? new List<Guid>()).Distinct().Where(id => notes.ContainsKey(id) && !IsKNotes(id) && scope.Contains(id)))
+        {
+            var start = new ExtractionSourceRules.Found(startId, concepts.FirstOrDefault()?.Name, EnumExtractionReason.Start, ExtractionSourceRules.StartScore);
+            found.Add(start);
+            widenFrom.Add(start);
         }
 
         // One level out from the first ones of each concept (each note read once, the best way it was found).
@@ -124,10 +137,12 @@ internal static class KntExtractionSources
                 RelationType = f.RelationType, Score = f.Score, Decision = decided.Decision, SelectionReason = decided.Reason
             });
         }
-        prepared.OverTheLimit = ExtractionSourceRules.Include(prepared.Sources, request.SourceNoteIds?.ToHashSet());
+        if (cardTerms != null)
+            prepared.Sources = KnowledgeReadingRules.Ordered(prepared.Sources);
+        prepared.OverTheLimit = ExtractionSourceRules.Include(prepared.Sources, request.SourceNoteIds?.ToHashSet(), maxSources);
         prepared.ConceptsWithoutSources = ExtractionSourceRules.WithoutSources(concepts, prepared.Sources);
 
-        if (!await ReadAsync(service, prepared, sources, texts, meaning, cancellationToken, result))
+        if (!await ReadAsync(service, prepared, sources, texts, meaning, cancellationToken, result, cardTerms))
             return null;
         return prepared;
     }
@@ -304,10 +319,11 @@ internal static class KntExtractionSources
     // What the AI reads of the notes included, in their order: as a period summary (all their tasks, not only the ones of a period), with
     // the fragments of their documents most similar to the phrases of the concepts. False: an error.
     private static async Task<bool> ReadAsync(IKntService service, ExtractionPreparedDto prepared, Dictionary<Guid, NoteSelectionSourceDto> sources,
-        Dictionary<Guid, string> texts, Meaning meaning, CancellationToken cancellationToken, ResultBase result)
+        Dictionary<Guid, string> texts, Meaning meaning, CancellationToken cancellationToken, ResultBase result, IReadOnlyList<string> cardTerms = null)
     {
         var paths = new Dictionary<Guid, string>();
         var resourceNames = new Dictionary<Guid, string>();
+        var read = 0;
         foreach (var included in prepared.Included)
         {
             cancellationToken.ThrowIfCancellationRequested();
@@ -343,6 +359,19 @@ internal static class KntExtractionSources
             note.SourceHash = ExtractionSourceRules.Hash(note);
             included.Hash = note.SourceHash;
             included.ModificationDateTime = source.ModificationDateTime;
+            if (cardTerms != null)
+            {
+                // A card: the passages of a long note, and no more notes once PerCard is read (as the ones over MaxSources).
+                note.Text = KnowledgeReadingRules.Passages(note.Text, cardTerms);
+                var size = KnowledgeReadingRules.Size(note);
+                if (prepared.Notes.Count > 0 && read + size > KnowledgeReadingRules.PerCard)
+                {
+                    included.Included = false;
+                    prepared.OverTheLimit++;
+                    continue;
+                }
+                read += size;
+            }
             prepared.Notes.Add(note);
         }
         return await FragmentsAsync(service, prepared, resourceNames, meaning, result);

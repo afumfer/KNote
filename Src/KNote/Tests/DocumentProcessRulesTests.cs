@@ -142,4 +142,23 @@ public class DocumentProcessRulesTests
         Assert.AreSame(period, DocumentProcessRules.ForPeriod(new[] { finished, period }));
         Assert.IsNull(DocumentProcessRules.ForPeriod(null!));
     }
+
+    [TestMethod]
+    public void ACard_ItsRunKeyIsTheCardAndWhetherItIsRewritten_AndItIsRequired()
+    {
+        var card = Guid.NewGuid();
+        DocumentProcessRequestDto Write(Guid noteId, bool rewrite = false, string language = "English") => new()
+        {
+            Kind = EnumDocumentProcessKind.KnowledgeCard, Language = language, KnowledgeCard = new KnowledgeCardRequestDto { NoteId = noteId, Rewrite = rewrite }
+        };
+
+        Assert.AreEqual(DocumentProcessRules.RunKey(Write(card)), DocumentProcessRules.RunKey(Write(card)));
+        Assert.AreNotEqual(DocumentProcessRules.RunKey(Write(card)), DocumentProcessRules.RunKey(Write(card, language: "Spanish")),
+            "the language of the app, if the settings have none");
+        Assert.AreNotEqual(DocumentProcessRules.RunKey(Write(card)), DocumentProcessRules.RunKey(Write(card, rewrite: true)));
+        Assert.AreNotEqual(DocumentProcessRules.RunKey(Write(card)), DocumentProcessRules.RunKey(Write(Guid.NewGuid())));
+        Assert.IsNull(DocumentProcessRules.KnowledgeCardError(Write(card)));
+        Assert.IsNotNull(DocumentProcessRules.KnowledgeCardError(Write(Guid.Empty)));
+        Assert.IsNotNull(DocumentProcessRules.KnowledgeCardError(new DocumentProcessRequestDto { Kind = EnumDocumentProcessKind.KnowledgeCard }));
+    }
 }

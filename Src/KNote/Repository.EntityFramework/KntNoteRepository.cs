@@ -2109,9 +2109,17 @@ public class KntNoteRepository: KntRepositoryEFBase, IKntNoteRepository
                 query = query.Where(n => n.NoteTypeId == null || !excludeNoteTypeIds.Contains(n.NoteTypeId.Value));
             }
 
+            // A TagsValue is found by one of its values too («Computers» in «Computers, Manufacturers»), as in the Dapper repository.
             foreach (var f in notesFilter.AttributesFilter)
             {
-                query = query.Where(n => n.KAttributes.Where(_ => _.KAttributeId == f.AtrId).Select(a => a.Value).Contains(f.Value));
+                var atrId = f.AtrId;
+                var value = f.Value;
+                var (first, middle, last) = TagsValueRules.LikePatterns(value);
+                query = first == null
+                    ? query.Where(n => n.KAttributes.Any(a => a.KAttributeId == atrId && a.Value == value))
+                    : query.Where(n => n.KAttributes.Any(a => a.KAttributeId == atrId && (a.Value == value
+                        || (a.KAttribute.KAttributeDataType == EnumKAttributeDataType.TagsValue
+                            && (EF.Functions.Like(a.Value, first) || EF.Functions.Like(a.Value, middle) || EF.Functions.Like(a.Value, last))))));
             }
 
             result.TotalCount = await query.CountAsync();

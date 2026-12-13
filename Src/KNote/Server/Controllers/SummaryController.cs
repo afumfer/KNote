@@ -193,6 +193,7 @@ public class SummaryController : ControllerBase
         var missingWhat = request == null ? "The document is required."
             : request.Kind == EnumDocumentProcessKind.PeriodSummary ? (request.Period?.Selection == null ? "The period of the summary is required." : null)
             : request.Kind == EnumDocumentProcessKind.Extraction ? DocumentProcessRules.ExtractionError(request)
+            : request.Kind == EnumDocumentProcessKind.KnowledgeCard ? DocumentProcessRules.KnowledgeCardError(request)
             : request.ResourceId == Guid.Empty ? "The document is required." : null;
         if (missingWhat != null)
         {

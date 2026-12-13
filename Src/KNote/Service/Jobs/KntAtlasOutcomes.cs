@@ -58,10 +58,11 @@ public static class KntAtlasOutcomes
             EnumDocumentProcessKind.Translate => "Translation",
             EnumDocumentProcessKind.PeriodSummary => "Period summary",
             EnumDocumentProcessKind.Extraction => "Extraction",
+            EnumDocumentProcessKind.KnowledgeCard => "Knowledge card",
             _ => "Extended summary"
         };
         var of = string.IsNullOrWhiteSpace(progress.FileName) ? what
-            : progress.Kind == EnumDocumentProcessKind.Extraction ? $"{what} «{progress.FileName}»" : $"{what} of {progress.FileName}";
+            : progress.Kind is EnumDocumentProcessKind.Extraction or EnumDocumentProcessKind.KnowledgeCard ? $"{what} «{progress.FileName}»" : $"{what} of {progress.FileName}";
         if (progress.Phase == EnumDocumentProcessPhase.Failed)
             return new KntJobOutcome(EnumJobRunResult.Failed, $"{of}: {Error(progress.Message)}", notes.Length, 1, Notes: notes);
         var canceled = progress.Phase == EnumDocumentProcessPhase.Canceled;

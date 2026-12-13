@@ -63,6 +63,12 @@ en `C:\Dev\KNote-Atlas\Guia-evaluaciones.md`.
     failed», `0xc0000409`). Es de Ollama o del driver, no de KNote: actualizar Ollama y el driver y, si se repite,
     `OLLAMA_FLASH_ATTENTION=0`. KNote repite una vez la llamada que falla así (`AiResourceTask.IsTransient`). Ante un 500, el registro
     de Ollama dice la causa antes que el código.
+  - **«HttpClient.Timeout of 100 seconds elapsing»** (2026-12-13, `KnowledgeCardMeasure`, qwen3.6:35b-a3b): el cliente de chat de Ollama
+    usaba el `HttpClient` por defecto, y un modelo grande con un lote largo tardaba más de 100 s en dar la primera palabra. Ahora usa
+    `AiEmbeddingGeneratorFactory.OllamaTimeout` (10 minutos), como los embeddings. Un corte por tiempo es una
+    `TaskCanceledException` sin que nadie cancele: los trabajos de la IA (`AiDocumentProcessor`, `AiPeriodSummarizer`,
+    `AiKnowledgeExtractor`, `AiKnowledgeWriter`) la terminan en «Failed» (`catch ... when (!cancellationToken.IsCancellationRequested)`);
+    antes salía del trabajo como excepción. No se repite: otra espera igual de larga no suele servir.
 
 ## Fotos, documentos y resúmenes (KNote Atlas)
 
@@ -93,6 +99,7 @@ Los smoke tests usan `KNOTE_RESOURCE_SMOKE_MODEL` (por ejemplo `qwen3.5:9b`; en 
 | `Stage4Measure` (`Photos`, `Pages`, `Index`) | `ClientWin.Tests` | `KNOTE_STAGE4_MEASURE_DB`, `_RESOURCES` (solo lectura), opcionales `_QUERIES`, `_SEED` | `stage4-*.html/.md/.json` |
 | `LongDocumentMeasure` (`.Summarize`, `.Translate`) | `Tests` | `KNOTE_LONGDOC_MEASURE_FILE`, opcionales `_CONTEXTS`, `_LENGTH`, `_LANGUAGE`, `_PAGES` | `longdoc-*.md` (junto al documento si falta la carpeta) |
 | `PeriodSummaryMeasure.Summarize` | `Tests` | `KNOTE_PERIOD_MEASURE_DB`, `_PERIODS` (`aaaa-mm-dd..aaaa-mm-dd\|...`) o `_FROM`/`_TO`, opcionales `_KEYWORDS`, `_WORDS`, `_LANGUAGE`, `_ATTRIBUTES`, `_SEED` | `period-*.md`, `stage2-*.md/.html` (**escribe en la copia**) |
+| `KnowledgeCardMeasure.WriteCards` | `Tests` | `KNOTE_KNOWLEDGE_MEASURE_DB`, `_CARDS` («Nombre» o «Nombre: Clase, Clase», separadas por `\|`), opcional `_LANGUAGE`; `KNOTE_RESOURCE_SMOKE_MODEL` (y el modelo de embeddings del repositorio en el mismo Ollama) | `knowledge-*.md` (**escribe en la copia**: las fichas, el catálogo y las clases; una ficha que ya existe se escribe otra vez con `Rewrite`) |
 | `PeriodSummaryMeasure.History` | `Tests` | las mismas, sin IA y sin escribir; falla si Dapper y EF no coinciden | `history-selection-*.md` |
 | `HistoryMeasure` | `Tests` | `KNOTE_HISTORY_MEASURE_DB`, opcionales `_NOTES` (250), `_SEED` (1) | `history-measure-*.md` |
 | `JobsStateMeasure` | `Tests` | `KNOTE_JOBS_MEASURE_DB` | `jobs-measure-*.md` |

@@ -169,7 +169,7 @@ public partial class NotesFilterParamForm : KntForm, IViewEmbeddable
 
     private void buttonAddAttribute_Click(object sender, EventArgs e)
     {
-        using var dlg = new NoteAttributeFilterSelectorForm(_ctrl.KAttributes);
+        using var dlg = new NoteAttributeFilterSelectorForm(_ctrl.KAttributes, listValues: _ctrl.GetListValuesAsync);
         if (dlg.ShowDialog(this) == DialogResult.OK && dlg.Result != null)
         {
             _attributesFilter.Add(dlg.Result);

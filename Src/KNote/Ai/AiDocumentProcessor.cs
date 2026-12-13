@@ -30,6 +30,7 @@ public static class AiDocumentProcessor
             EnumDocumentProcessKind.Translate => TranslateAsync(service, createChatClient, provider, request, progress, logger, cancellationToken),
             EnumDocumentProcessKind.PeriodSummary => AiPeriodSummarizer.SummarizeAsync(service, createChatClient, provider, request, progress, logger, cancellationToken),
             EnumDocumentProcessKind.Extraction => AiKnowledgeExtractor.ExtractAsync(service, createChatClient, provider, request, progress, logger, cancellationToken),
+            EnumDocumentProcessKind.KnowledgeCard => AiKnowledgeWriter.WriteAsync(service, createChatClient, provider, request, progress, logger, cancellationToken),
             _ => SummarizeAsync(service, createChatClient, provider, request, progress, logger, cancellationToken)
         };
 
@@ -43,6 +44,8 @@ public static class AiDocumentProcessor
     {
         if (request?.Kind == EnumDocumentProcessKind.Extraction)
             return await AiKnowledgeExtractor.EstimateAsync(service, createChatClient, provider, request, logger, cancellationToken);
+        if (request?.Kind == EnumDocumentProcessKind.KnowledgeCard)
+            return await AiKnowledgeWriter.EstimateAsync(service, provider, request, logger, cancellationToken);
         if (request.Kind == EnumDocumentProcessKind.Translate)
             return await EstimateTranslationAsync(service, provider, request, logger, cancellationToken);
         if (request.Kind == EnumDocumentProcessKind.PeriodSummary)
@@ -172,7 +175,7 @@ public static class AiDocumentProcessor
             progress?.Report(current.Copy());
             return new Result<DocumentProcessProgressDto>(current.Copy());
         }
-        catch (Exception ex) when (ex is not OperationCanceledException)
+        catch (Exception ex) when (!cancellationToken.IsCancellationRequested)
         {
             logger?.LogWarning(ex, "KNote Atlas: the summary of the resource {resourceId} failed.", request.ResourceId);
             return Failed(current, ex.Message, progress);
@@ -414,7 +417,7 @@ public static class AiDocumentProcessor
             progress?.Report(current.Copy());
             return new Result<DocumentProcessProgressDto>(current.Copy());
         }
-        catch (Exception ex) when (ex is not OperationCanceledException)
+        catch (Exception ex) when (!cancellationToken.IsCancellationRequested)
         {
             logger?.LogWarning(ex, "KNote Atlas: the translation of the resource {resourceId} failed.", request.ResourceId);
             await KeepWhatWasDoneAsync();

@@ -2267,6 +2267,8 @@ public class KntNoteRepository : KntRepositoryDapperBase, IKntNoteRepository
             strWhere += $"(Notes.NoteTypeId IS NULL OR Notes.NoteTypeId NOT IN @{excludeParam}) ";
         }
 
+        // A TagsValue is found by one of its values too («Computers» in «Computers, Manufacturers»): its first one, one in the middle or
+        // its last one (TagsValueRules.LikePatterns, the same in the EF repository).
         foreach (var f in notesFilter.AttributesFilter)
         {
             strWhere = AddAndToStringSQL(strWhere);
@@ -2274,10 +2276,27 @@ public class KntNoteRepository : KntRepositoryDapperBase, IKntNoteRepository
             var atrValueParam = $"wAtrValue{paramIndex++}";
             parameters.Add(atrIdParam, f.AtrId);
             parameters.Add(atrValueParam, f.Value);
+            var (first, middle, last) = TagsValueRules.LikePatterns(f.Value);
+            var tags = "";
+            if (first != null)
+            {
+                var typeParam = $"wAtrType{paramIndex++}";
+                var firstParam = $"wAtrFirst{paramIndex++}";
+                var middleParam = $"wAtrMiddle{paramIndex++}";
+                var lastParam = $"wAtrLast{paramIndex++}";
+                parameters.Add(typeParam, (int)EnumKAttributeDataType.TagsValue);
+                parameters.Add(firstParam, first);
+                parameters.Add(middleParam, middle);
+                parameters.Add(lastParam, last);
+                tags = $@" OR (EXISTS (SELECT 1 FROM KAttributes WHERE KAttributes.KAttributeId = NoteKAttributes.KAttributeId
+                                    AND KAttributes.KAttributeDataType = @{typeParam})
+                            AND (NoteKAttributes.Value LIKE @{firstParam} OR NoteKAttributes.Value LIKE @{middleParam}
+                                OR NoteKAttributes.Value LIKE @{lastParam}))";
+            }
             strWhere += $@" Notes.NoteId in (SELECT [NoteKAttributes].NoteId FROM NoteKAttributes
                                 WHERE [NoteKAttributes].NoteId = [Notes].NoteId
                                     AND NoteKAttributes.KAttributeId = @{atrIdParam}
-                                    AND NoteKAttributes.Value = @{atrValueParam} ) ";
+                                    AND (NoteKAttributes.Value = @{atrValueParam}{tags}) ) ";
         }
 
         if (!string.IsNullOrEmpty(strWhere))

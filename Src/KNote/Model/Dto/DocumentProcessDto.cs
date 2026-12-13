@@ -19,7 +19,9 @@ public enum EnumDocumentProcessKind
     // The summary of a period or of a subject (2.5): its request in DocumentProcessRequestDto.Period, without a document.
     PeriodSummary,
     // An extraction of knowledge (stage 5, K32): its request in DocumentProcessRequestDto.Extraction, without a document.
-    Extraction
+    Extraction,
+    // Writing a card of the knowledge base (stage 5, K15, «Write now»): which one in DocumentProcessRequestDto.KnowledgeCard.
+    KnowledgeCard
 }
 
 /// <summary>
@@ -40,11 +42,14 @@ public class DocumentProcessRequestDto
     public PeriodSummaryRequestDto Period { get; set; }
     // An extraction of knowledge (Kind Extraction, stage 5).
     public ExtractionRequestDto Extraction { get; set; }
+    // A card of the knowledge base (Kind KnowledgeCard, stage 5).
+    public KnowledgeCardRequestDto KnowledgeCard { get; set; }
 
     public override string ToString() => Kind switch
     {
         EnumDocumentProcessKind.PeriodSummary => $"{Kind} {Period}, {ProviderAlias}, {Language}",
         EnumDocumentProcessKind.Extraction => $"{Kind} {Extraction}, {ProviderAlias}, {Language}",
+        EnumDocumentProcessKind.KnowledgeCard => $"{Kind} {KnowledgeCard}, {ProviderAlias}",
         _ => $"{Kind} resource {ResourceId}, {ProviderAlias}, {Length}, {Language}, continue {ContinueNoteId}"
     };
 }
