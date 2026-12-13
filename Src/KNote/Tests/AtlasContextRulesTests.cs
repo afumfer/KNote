@@ -168,9 +168,9 @@ public class AtlasContextRulesTests
             var byDefault = AiPromptComposer.Rules(task, new AiPromptComposer.Parts { RepositoryName = "R" });
 
             Assert.IsFalse(withMark.Contains("{cite}") || byDefault.Contains("{cite}"));
-            StringAssert.Contains(withMark, "as KN#123");
+            StringAssert.Contains(withMark, "as KN#N");
             StringAssert.Contains(withMark, "A #123 written in the notes is a reference to something of another program");
-            StringAssert.Contains(byDefault, "as #123");
+            StringAssert.Contains(byDefault, "as #N");
             Assert.IsFalse(byDefault.Contains("another program"), "with # there is nothing else to say");
         }
     }

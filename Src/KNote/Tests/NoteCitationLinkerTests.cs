@@ -88,7 +88,22 @@ public class NoteCitationLinkerTests
     public void NormalizeMark_IsInCapitals_OrTheDefault(string? mark, string expected)
     {
         Assert.AreEqual(expected, NoteCitationLinker.NormalizeMark(mark!));
-        Assert.AreEqual(expected + "123", NoteCitationLinker.Example(mark!));
+        Assert.AreEqual(expected + "N", NoteCitationLinker.Example(mark!));
+    }
+
+    [TestMethod]
+    [DataRow("As said #46#781.", "#", "As said #46 #781.")]
+    [DataRow("(#12#13#14)", "#", "(#12 #13 #14)")]
+    [DataRow("KN#5kn#6 and #7#8", "KN#", "KN#5 kn#6 and #7#8")]
+    [DataRow("#46 #781, C#12#13 and #0#1", "#", "#46 #781, C#12#13 and #0#1")]
+    [DataRow(null, "#", "")]
+    public void SeparateGlued_SeparatesOnlyCitationsWrittenTogether(string? text, string mark, string expected)
+    {
+        var separated = NoteCitationLinker.SeparateGlued(text!, mark);
+
+        Assert.AreEqual(expected, separated);
+        if (text == "As said #46#781.")
+            CollectionAssert.AreEqual(new List<int> { 46, 781 }, NoteCitationLinker.Citations(separated));
     }
 
     [TestMethod]

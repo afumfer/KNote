@@ -182,7 +182,7 @@ public static class AiPeriodSummarizer
                         section.Words, request.Language, mark),
                     FinalOutputTokens: SummaryBatches.OutputTokens(section.Words));
                 var outcome = await AiSummaryEngine.RunAsync(chatClient, provider, system, contextTokens, PeriodSummaryRules.Pieces(section.Notes, mark), requests,
-                    step => Report(step.Phase, classifyCalls + before + step.CallsDone, classifyCalls + before + step.CallsTotal + after), cancellationToken);
+                    step => Report(step.Phase, classifyCalls + before + step.CallsDone, classifyCalls + before + step.CallsTotal + after), cancellationToken, logger);
                 done += outcome.Calls;
                 read += outcome.CharactersRead;
                 partNotes.AddRange(outcome.Notes);
@@ -192,14 +192,14 @@ public static class AiPeriodSummarizer
             // The executive summary and what is open, from the notes of all the parts (joined if they don't fit together).
             var joinedNotes = await AiSummaryEngine.JoinAsync(chatClient, provider, system, partNotes, plan.BatchCharacters, plan.SummaryCharacters,
                 joined => PeriodSummaryRules.JoinRequest(subject, joined, mark),
-                (joins, planned) => Report(EnumDocumentProcessPhase.Joining, classifyCalls + done + joins, classifyCalls + done + planned + 2), cancellationToken);
+                (joins, planned) => Report(EnumDocumentProcessPhase.Joining, classifyCalls + done + joins, classifyCalls + done + planned + 2), cancellationToken, logger);
             done += joinedNotes.Calls;
             read += joinedNotes.CharactersRead;
 
             async Task<string> WriteAsync(string partRequest, int words, int left)
             {
                 Report(EnumDocumentProcessPhase.Writing, classifyCalls + done, classifyCalls + done + left);
-                var text = await AiSummaryEngine.AskAsync(chatClient, provider, system, partRequest, SummaryBatches.OutputTokens(words), cancellationToken);
+                var text = await AiSummaryEngine.AskAsync(chatClient, provider, system, partRequest, SummaryBatches.OutputTokens(words), cancellationToken, logger);
                 done++;
                 read += partRequest.Length;
                 return text;

@@ -2,6 +2,7 @@ using KNote.Model;
 using KNote.Model.Core;
 using KNote.Model.Dto;
 using Microsoft.Extensions.AI;
+using Microsoft.Extensions.Logging;
 
 namespace KNote.Ai;
 
@@ -44,7 +45,8 @@ public static class AiSummaryEngine
             : null;
 
     public static async Task<Outcome> RunAsync(IChatClient chatClient, AiProviderRef provider, string systemPrompt, int contextTokens,
-        IReadOnlyList<SummaryPiece> pieces, Requests requests, Action<Step> progress, CancellationToken cancellationToken)
+        IReadOnlyList<SummaryPiece> pieces, Requests requests, Action<Step> progress, CancellationToken cancellationToken,
+        ILogger logger = null)
     {
         var (batchCharacters, finalCharacters) = Budgets(contextTokens, systemPrompt.Length, requests.FinalOutputTokens);
         var tooSmall = ContextTooSmall(contextTokens, batchCharacters, finalCharacters);
@@ -61,7 +63,7 @@ public static class AiSummaryEngine
         {
             progress?.Invoke(new Step(EnumDocumentProcessPhase.Reading, callsDone, callsTotal));
             await AskFittingAsync(batch, requests.Batch,
-                request => AskAsync(chatClient, provider, systemPrompt, request, SummaryBatches.NotesOutputTokens, cancellationToken),
+                request => AskAsync(chatClient, provider, systemPrompt, request, SummaryBatches.NotesOutputTokens, cancellationToken, logger),
                 (_, answer, length) =>
                 {
                     read += length;
@@ -84,13 +86,13 @@ public static class AiSummaryEngine
             {
                 callsTotal = Math.Max(callsTotal, before + planned + 1);
                 progress?.Invoke(new Step(EnumDocumentProcessPhase.Joining, before + done, callsTotal));
-            }, cancellationToken);
+            }, cancellationToken, logger);
         read += joined.CharactersRead;
         callsDone += joined.Calls;
 
         progress?.Invoke(new Step(EnumDocumentProcessPhase.Writing, callsDone, callsDone + 1));
         var finalRequest = requests.Final(joined.Notes);
-        var text = await AskAsync(chatClient, provider, systemPrompt, finalRequest, requests.FinalOutputTokens, cancellationToken);
+        var text = await AskAsync(chatClient, provider, systemPrompt, finalRequest, requests.FinalOutputTokens, cancellationToken, logger);
         read += finalRequest.Length;
         callsDone++;
         if (text.Length == 0)
@@ -104,7 +106,8 @@ public static class AiSummaryEngine
     /// progress: before each join, the joins done and the ones planned so far (done included).
     /// </summary>
     public static async Task<Joined> JoinAsync(IChatClient chatClient, AiProviderRef provider, string systemPrompt, IReadOnlyList<string> notes,
-        int batchCharacters, int finalCharacters, Func<IReadOnlyList<string>, string> join, Action<int, int> progress, CancellationToken cancellationToken)
+        int batchCharacters, int finalCharacters, Func<IReadOnlyList<string>, string> join, Action<int, int> progress, CancellationToken cancellationToken,
+        ILogger logger = null)
     {
         var current = notes.ToList();
         var read = 0;
@@ -126,7 +129,7 @@ public static class AiSummaryEngine
                 }
                 progress?.Invoke(calls, planned);
                 await AskFittingAsync(group, join,
-                    request => AskAsync(chatClient, provider, systemPrompt, request, SummaryBatches.NotesOutputTokens, cancellationToken),
+                    request => AskAsync(chatClient, provider, systemPrompt, request, SummaryBatches.NotesOutputTokens, cancellationToken, logger),
                     (part, answer, length) =>
                     {
                         read += length;
@@ -185,11 +188,11 @@ public static class AiSummaryEngine
 
     /// <summary>One call of the summary: a request with the system prompt, without tools; its answer, trimmed.</summary>
     public static async Task<string> AskAsync(IChatClient chatClient, AiProviderRef provider, string systemPrompt, string request,
-        int maxOutputTokens, CancellationToken cancellationToken)
+        int maxOutputTokens, CancellationToken cancellationToken, ILogger logger = null)
     {
         cancellationToken.ThrowIfCancellationRequested();
         List<ChatMessage> messages = [new(ChatRole.System, systemPrompt), new(ChatRole.User, request)];
-        var answer = await AiResourceTask.AnswerAsync(chatClient, provider, messages, cancellationToken, maxOutputTokens);
+        var answer = await AiResourceTask.AnswerAsync(chatClient, provider, messages, cancellationToken, maxOutputTokens, logger);
         return answer.Trim();
     }
 }

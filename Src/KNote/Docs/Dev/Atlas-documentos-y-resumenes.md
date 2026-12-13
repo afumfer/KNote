@@ -161,6 +161,26 @@ nunca lo pisa la IA, y describir o leer un recurso nunca cambia la fecha de modi
   tolerancia (títulos de cualquier nivel, en negrita o con dos puntos; sin títulos, todo es el cuerpo; «None.» o «Nothing.», vacío). Los
   conceptos cuya búsqueda no encontró notas los dice KNote («no note was found searching for it»), no la IA. El ritmo del modelo es el del
   resumen de un periodo (`PeriodSecondsPer1000Characters`).
+- **Calidad de la redacción** (tras comparar qwen3.5:9b, gpt-6-luna y claude-haiku-5-5 con la misma petición):
+  - el ejemplo de cita de todos los prompts es `#N` (`NoteCitationLinker.Example`), nunca un número: un modelo pequeño copiaba el `#123`
+    del ejemplo y la nota 123 existía;
+  - la llamada final pide la cita al final de la frase y prohíbe la nota como sujeto («#N says…», «According to #N…»), que Haiku usaba en
+    cada frase;
+  - contradicción es solo un mismo hecho con valores distintos (una fecha, una cifra, un nombre, un resultado), no un detalle que una
+    nota da y otra no;
+  - el plan pide palabras clave que distingan las notas del concepto (nombres, códigos, términos propios), nunca palabras generales
+    («venta», «distribución») que encuentran notas de cualquier cosa.
+  - (segunda ronda, con qwen3.6:35b) «Not found» sin citas, y el cuerpo solo con lo que dicen las notas: Luna escribía en el cuerpo una
+    sección sobre lo que no se sabe y los dos modelos de pago citaban notas en «Not found»;
+  - las citas pegadas (`#46#781`, la segunda no se enlazaba) se separan antes de partir la respuesta (`NoteCitationLinker.SeparateGlued`);
+  - una llamada que falla por el servidor (un error de Ollama, un 5xx, la conexión cortada) se repite una vez a los 10 s
+    (`AiResourceTask.AnswerAsync`, `IsTransient`, con aviso en el log), en todas las tareas: un Ollama que se cayó al cargar el modelo
+    tiró una extracción de 26 minutos. Lo que falla por la petición (contexto, modelo que no existe, 4xx) no se repite.
+
+  Lo demás depende del modelo: con Ollama ayuda subir su contexto (16K de serie; con 32K se hicieron menos de la mitad de llamadas), y
+  Sonnet escribe mejor que Haiku. Con 60 fuentes, muchas de ellas números de revista de 10.000 a 16.000 palabras que solo mencionan el
+  tema de pasada, los modelos locales se pierden: qwen3.6:35b atribuyó a notas nombres y datos que no estaban en ellas. Leer de las notas
+  largas solo los pasajes del tema es la propuesta para la 5.7.
 - **La nota** (`SaveExtractionAsync`, Staff; `Model/Core/ExtractionDocument`): tipo `@KNoteExtraction` (nota de KNote, no del sistema: se
   indexa y se cita, pero no es fuente de resúmenes, sugeridas ni otras extracciones), en la carpeta pedida o, si es del sistema o ya no
   existe, en «KNote Summary». Tema, la petición en una línea. Texto: la cabecera oculta `<!-- knt-extraction {...} -->` (petición, formato,
@@ -273,7 +293,8 @@ nunca lo pisa la IA, y describir o leer un recurso nunca cambia la fecha de modi
 - **Extract knowledge** (`AtlasCtrl.ExtractionCtrl` = `RepositoryExtractionCtrl`, incluido, `Views/RepositoryExtractionForm` en código;
   `IsAvailable` por `KntSummaryPrepareExtractionAsyncCommand`, Staff): «Estimate» llama a `AiDocumentProcessor.EstimateAsync` con un cliente
   del modelo (`CreateChatClient`) y su propio `CancellationTokenSource`; un cambio de campo sube `_version` y deja atrás la estimación en
-  curso. «Review sources…» abre `ReviewSourcesCtrl` (incluido, modal, `Views/ReviewSourcesForm` en código: casillas, #, tema, carpeta,
+  curso; mientras estima, la barra de progreso se mueve sin fin, y la estimación que descarta un campo deja dicho cuál
+  (`DiscardedText`: un aviso de «estimación perdida» no se pudo explicar sin él). «Review sources…» abre `ReviewSourcesCtrl` (incluido, modal, `Views/ReviewSourcesForm` en código: casillas, #, tema, carpeta,
   concepto y motivo). «Extract» por `Store.DocumentProcessing.Start`; la sección sigue `FindExtraction` (`ExtractionRun`). Campos
   recordados en `AppUserState.Session.Extractions` por repositorio y usuario, escritos con `SaveSettings` al estimar, extraer, cambiar de
   repositorio o cerrar. `ChooseFolder` (recibe la carpeta actual), `RunReview`, `ChooseModel`, `CreateChatClient` y `SaveSettings` son

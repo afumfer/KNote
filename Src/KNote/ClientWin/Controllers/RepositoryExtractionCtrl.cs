@@ -58,20 +58,20 @@ public class RepositoryExtractionCtrl : CtrlViewEmbeddableBase<IViewExtraction>
 
     public List<AiProviderRef> Providers { get; private set; } = new();
 
-    public string Request { get => _request; set => Change(ref _request, value ?? "", remember: false); }
+    public string Request { get => _request; set => Change(ref _request, value ?? "", "Request", remember: false); }
 
-    public EnumExtractionFormat Format { get => _format; set => Change(ref _format, value); }
+    public EnumExtractionFormat Format { get => _format; set => Change(ref _format, value, "Format"); }
 
-    public int Words { get => _words; set => Change(ref _words, value); }
+    public int Words { get => _words; set => Change(ref _words, value, "Words"); }
 
-    public DateTime? From { get => _from; set => Change(ref _from, value?.Date, remember: false); }
+    public DateTime? From { get => _from; set => Change(ref _from, value?.Date, "Period", remember: false); }
 
-    public DateTime? To { get => _to; set => Change(ref _to, value?.Date, remember: false); }
+    public DateTime? To { get => _to; set => Change(ref _to, value?.Date, "Period", remember: false); }
 
-    public string Language { get => _language; set => Change(ref _language, value ?? ""); }
+    public string Language { get => _language; set => Change(ref _language, value ?? "", "Language"); }
 
     // The model chosen; null: the repository's recommended one (resolved when it is used, as in the web).
-    public AiProviderRef Provider { get => _provider; set => Change(ref _provider, value); }
+    public AiProviderRef Provider { get => _provider; set => Change(ref _provider, value, "Model"); }
 
     // Where to search (null: the whole repository) and where to save (null: «KNote Summary»).
     public FolderInfoDto SearchFolder { get; private set; }
@@ -89,6 +89,9 @@ public class RepositoryExtractionCtrl : CtrlViewEmbeddableBase<IViewExtraction>
     public string EstimateError { get; private set; }
 
     public bool IsEstimating { get; private set; }
+
+    // Why the last estimate is gone, if a field discarded it (DiscardBy); null after a new one or another repository.
+    public string DiscardedText { get; private set; }
 
     // The notes chosen in «Review sources…» (null: the ones KNote finds).
     public List<Guid> ChosenSourceIds { get; private set; }
@@ -311,7 +314,7 @@ public class RepositoryExtractionCtrl : CtrlViewEmbeddableBase<IViewExtraction>
             return false;
         SearchFolder = folder;
         SearchFolderText = await PathOfAsync(Service, folder);
-        FieldChanged();
+        FieldChanged("Search in");
         return true;
     }
 
@@ -321,7 +324,7 @@ public class RepositoryExtractionCtrl : CtrlViewEmbeddableBase<IViewExtraction>
             return;
         SearchFolder = null;
         SearchFolderText = ExtractionSectionRules.AllFolders;
-        FieldChanged();
+        FieldChanged("Search in");
     }
 
     public async Task<bool> ChooseSaveFolderAsync()
@@ -331,7 +334,7 @@ public class RepositoryExtractionCtrl : CtrlViewEmbeddableBase<IViewExtraction>
             return false;
         SaveFolder = folder;
         SaveFolderText = await PathOfAsync(Service, folder);
-        FieldChanged();
+        FieldChanged("Save in");
         return true;
     }
 
@@ -341,7 +344,7 @@ public class RepositoryExtractionCtrl : CtrlViewEmbeddableBase<IViewExtraction>
             return;
         SaveFolder = null;
         SaveFolderText = ExtractionSectionRules.DefaultSaveFolder;
-        FieldChanged();
+        FieldChanged("Save in");
     }
 
     public override void Dispose()
@@ -361,8 +364,8 @@ public class RepositoryExtractionCtrl : CtrlViewEmbeddableBase<IViewExtraction>
 
     private Guid RepositoryId => Service?.RepositoryRef?.RepositoryId ?? Guid.Empty;
 
-    // A field changed: the estimate and the choice of the sources are of the fields as they were.
-    private void Change<T>(ref T field, T value, bool remember = true)
+    // A field changed: the estimate and the choice of the sources are of the fields as they were. label: the field's, to say why.
+    private void Change<T>(ref T field, T value, string label, bool remember = true)
     {
         if (EqualityComparer<T>.Default.Equals(field, value))
             return;
@@ -370,14 +373,23 @@ public class RepositoryExtractionCtrl : CtrlViewEmbeddableBase<IViewExtraction>
         if (remember)
             Remember();
         if (!_applying)
-            Discard();
+            DiscardBy(label);
     }
 
-    private void FieldChanged()
+    private void FieldChanged(string label)
     {
         Remember();
-        Discard();
+        DiscardBy(label);
         View.RefreshView();
+    }
+
+    // The estimate discarded by a change of a field: the section says which one (an estimate lost without a reason was a bug report).
+    private void DiscardBy(string label)
+    {
+        var hadEstimate = Estimate != null || IsEstimating || ChosenSourceIds != null;
+        Discard();
+        if (hadEstimate)
+            DiscardedText = ExtractionSectionRules.DiscardedText(label);
     }
 
     // The estimate (one going on is cancelled and left behind) and the choice of the sources.
@@ -393,6 +405,7 @@ public class RepositoryExtractionCtrl : CtrlViewEmbeddableBase<IViewExtraction>
         IsEstimating = false;
         Estimate = null;
         EstimateError = null;
+        DiscardedText = null;
         ChosenSourceIds = null;
     }
 

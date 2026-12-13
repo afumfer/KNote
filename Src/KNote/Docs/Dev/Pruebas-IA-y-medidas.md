@@ -57,6 +57,12 @@ en `C:\Dev\KNote-Atlas\Guia-evaluaciones.md`.
   - la llamada a herramientas depende de que el modelo las soporte: si solo falla ese test, prueba con otro modelo;
   - **un 500 aislado en `Completion_ReturnsNonEmptyResponse`**, con los demás en verde, suele ser la carga en frío del modelo: relánzalo
     antes de investigar.
+  - **un 500 de Ollama en una extracción** (2026-12-12, qwen3.6:35b-a3b, RTX 5080 Laptop): su registro
+    (`%LOCALAPPDATA%\Ollama\server*.log`) mostraba que, al sacar el modelo de embeddings para cargar el de 35B (20,9 GB: 12,3 en la GPU
+    y 8,4 en la CPU), `llama-server` caía en el arranque con un error de CUDA de la *flash attention* («shared object initialization
+    failed», `0xc0000409`). Es de Ollama o del driver, no de KNote: actualizar Ollama y el driver y, si se repite,
+    `OLLAMA_FLASH_ATTENTION=0`. KNote repite una vez la llamada que falla así (`AiResourceTask.IsTransient`). Ante un 500, el registro
+    de Ollama dice la causa antes que el código.
 
 ## Fotos, documentos y resúmenes (KNote Atlas)
 

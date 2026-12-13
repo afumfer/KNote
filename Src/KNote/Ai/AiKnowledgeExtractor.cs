@@ -152,9 +152,9 @@ public static class AiKnowledgeExtractor
                     prepared.Entity.ConceptsWithoutSources, notes.Count, joined, request.Language, mark),
                 FinalOutputTokens: SummaryBatches.OutputTokens(finalWords));
             var outcome = await AiSummaryEngine.RunAsync(chatClient, provider, system, contextTokens, ExtractionWritingRules.Pieces(notes, mark), requests,
-                step => Report(step.Phase, planCalls + step.CallsDone, planCalls + step.CallsTotal), cancellationToken);
+                step => Report(step.Phase, planCalls + step.CallsDone, planCalls + step.CallsTotal), cancellationToken, logger);
             read += outcome.CharactersRead;
-            var parts = ExtractionWritingRules.Split(outcome.Text);
+            var parts = ExtractionWritingRules.Split(NoteCitationLinker.SeparateGlued(outcome.Text, mark));
 
             cancellationToken.ThrowIfCancellationRequested();
             var calls = planCalls + outcome.Calls;
@@ -205,7 +205,7 @@ public static class AiKnowledgeExtractor
     {
         var system = await AiResourceTask.SystemPromptAsync(service, AiTaskCatalog.PlanExtraction, [request], logger);
         var ask = ExtractionPlanRules.Prompt(request, await GlossaryTermsAsync(service, [request], logger));
-        var answer = await AiSummaryEngine.AskAsync(chatClient, provider, system, ask, PlanOutputTokens, cancellationToken);
+        var answer = await AiSummaryEngine.AskAsync(chatClient, provider, system, ask, PlanOutputTokens, cancellationToken, logger);
         var concepts = ExtractionPlanRules.Parse(answer, request);
         var texts = concepts.SelectMany(c => new[] { c.Name }.Concat(c.Phrases ?? new()).Concat(c.Keywords ?? new())).ToList();
         concepts = ExtractionPlanRules.WithGlossary(concepts, await GlossaryTermsAsync(service, texts, logger));

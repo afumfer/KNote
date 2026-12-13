@@ -36,9 +36,53 @@ internal static class AiResourceTask
         return options;
     }
 
-    /// <summary>Through a stream, as the assistant: a whole answer in one request would have to come before HttpClient's timeout.</summary>
+    /// <summary>
+    /// Through a stream, as the assistant: a whole answer in one request would have to come before HttpClient's timeout. A call
+    /// that fails by the server (an error of Ollama, a 5xx, the connection cut) is asked once more after RetryDelay: an Ollama that
+    /// crashed loading the model answered 500 once and a run of 26 minutes was lost. The SDKs of OpenAI and Anthropic already retry.
+    /// </summary>
     public static async Task<string> AnswerAsync(IChatClient chatClient, AiProviderRef provider, List<ChatMessage> messages,
-        CancellationToken cancellationToken, int maxOutputTokens = OllamaMaxOutputTokens)
+        CancellationToken cancellationToken, int maxOutputTokens = OllamaMaxOutputTokens, ILogger logger = null)
+    {
+        try
+        {
+            return await AnswerOnceAsync(chatClient, provider, messages, cancellationToken, maxOutputTokens);
+        }
+        catch (Exception ex) when (!cancellationToken.IsCancellationRequested && IsTransient(ex))
+        {
+            logger?.LogWarning(ex, "The model «{model}» failed ({error}); asked again in {seconds} s.", provider.Model, ex.Message,
+                RetryDelay.TotalSeconds);
+            await Task.Delay(RetryDelay, cancellationToken);
+            return await AnswerOnceAsync(chatClient, provider, messages, cancellationToken, maxOutputTokens);
+        }
+    }
+
+    // The tests make it zero.
+    internal static TimeSpan RetryDelay { get; set; } = TimeSpan.FromSeconds(10);
+
+    /// <summary>Whether a failed call can work if asked again: the server failed or the connection was cut, not the request
+    /// (longer than the context, a model that doesn't exist or doesn't support it, a cancellation).</summary>
+    internal static bool IsTransient(Exception exception)
+    {
+        if (exception is OperationCanceledException || AiSummaryEngine.IsContextExceeded(exception))
+            return false;
+        for (var ex = exception; ex != null; ex = ex.InnerException)
+            switch (ex)
+            {
+                case OllamaSharp.Models.Exceptions.ModelDoesNotSupportToolsException:
+                    return false;
+                case OllamaSharp.Models.Exceptions.OllamaException or OllamaSharp.Models.Exceptions.ResponseError:
+                    return !ex.Message.Contains("not found", StringComparison.OrdinalIgnoreCase);
+                case HttpRequestException http:
+                    return http.StatusCode == null || (int)http.StatusCode >= 500;
+                case IOException:
+                    return true;
+            }
+        return false;
+    }
+
+    private static async Task<string> AnswerOnceAsync(IChatClient chatClient, AiProviderRef provider, List<ChatMessage> messages,
+        CancellationToken cancellationToken, int maxOutputTokens)
     {
         var answer = new StringBuilder();
         await foreach (var update in chatClient.GetStreamingResponseAsync(messages, Options(provider, maxOutputTokens), cancellationToken))

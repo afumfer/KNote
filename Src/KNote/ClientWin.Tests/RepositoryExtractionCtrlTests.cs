@@ -11,8 +11,8 @@ using Microsoft.Extensions.AI;
 namespace KNote.ClientWin.Tests;
 
 /// <summary>
-/// The section Â«Extract knowledgeÂ» (RepositoryExtractionCtrl, KNote Atlas 5.2): the request with its fields; Â«EstimateÂ» asks the model for
-/// the concepts and searches the notes; Â«Review sourcesâ€¦Â» gives the notes chosen (ReviewSourcesCtrl), and Â«ExtractÂ» queues it with the
+/// The section «Extract knowledge» (RepositoryExtractionCtrl, KNote Atlas 5.2): the request with its fields; «Estimate» asks the model for
+/// the concepts and searches the notes; «Review sources…» gives the notes chosen (ReviewSourcesCtrl), and «Extract» queues it with the
 /// concepts and the choice of the estimate; a change of a field discards them; the fields kept for the user and the repository (not the
 /// request nor the period), the ones that no longer exist left out.
 /// </summary>
@@ -150,7 +150,7 @@ public class RepositoryExtractionCtrlTests
         f.Ctrl.Request = "How are the backups made?";
         await f.Ctrl.EstimateAsync();
 
-        // Â«Review sourcesâ€¦Â»: the note cited left out, the one out taken.
+        // «Review sources…»: the note cited left out, the one out taken.
         f.Ctrl.RunReview = review =>
         {
             Assert.IsTrue(review.IsChecked(review.Sources.Single(s => s.NoteId == Read1.NoteId)));
@@ -218,8 +218,9 @@ public class RepositoryExtractionCtrlTests
         Assert.IsNull(f.Ctrl.ChosenSourceIds);
         Assert.IsFalse(f.Ctrl.CanReview);
         Assert.AreEqual("", f.Ctrl.EstimateText);
+        Assert.AreEqual(ExtractionSectionRules.DiscardedText("Format"), f.Ctrl.DiscardedText, "the section says why it is gone");
 
-        // Without an estimate, Â«ExtractÂ» lets the AI split the request.
+        // Without an estimate, «Extract» lets the AI split the request.
         var started = RunWithoutModel(f.Store);
         Assert.IsTrue(await f.Ctrl.ExtractAsync());
         await f.Store.DocumentProcessing.Completion;
@@ -250,7 +251,39 @@ public class RepositoryExtractionCtrlTests
         Assert.IsFalse(f.Ctrl.IsEstimating);
         Assert.IsNull(f.Ctrl.Estimate);
         Assert.IsNull(f.Ctrl.EstimateError);
+        Assert.IsNull(f.Ctrl.DiscardedText, "the user cancelled it: nothing to explain");
         Assert.IsTrue(f.Ctrl.CanExtract);
+    }
+
+    [TestMethod]
+    public async Task TheReasonOfADiscardedEstimate_IsTheFieldThatChanged_UntilTheNextEstimate()
+    {
+        var f = await CreateAsync();
+        f.Ctrl.Request = "How are the backups made?";
+        Assert.IsNull(f.Ctrl.DiscardedText, "without an estimate there is nothing to discard");
+
+        var release = new TaskCompletionSource();
+        var prepare = f.Service.SummariesFake.PrepareExtractionAsyncImpl;
+        f.Service.SummariesFake.PrepareExtractionAsyncImpl = async (request, cancellationToken) =>
+        {
+            await release.Task.WaitAsync(cancellationToken);
+            return await prepare!(request, cancellationToken);
+        };
+        var estimating = f.Ctrl.EstimateAsync();
+        f.Ctrl.Language = "Spanish";
+        await estimating;
+        Assert.AreEqual(ExtractionSectionRules.DiscardedText("Language"), f.Ctrl.DiscardedText, "while estimating, too");
+        Assert.IsNull(f.Ctrl.Estimate);
+
+        f.Service.SummariesFake.PrepareExtractionAsyncImpl = prepare;
+        await f.Ctrl.EstimateAsync();
+        Assert.IsNotNull(f.Ctrl.Estimate);
+        Assert.IsNull(f.Ctrl.DiscardedText);
+
+        f.Ctrl.ClearSaveFolder();   // already the default: nothing changes
+        Assert.IsNotNull(f.Ctrl.Estimate);
+        f.Ctrl.Provider = Other;
+        Assert.AreEqual(ExtractionSectionRules.DiscardedText("Model"), f.Ctrl.DiscardedText);
     }
 
     [TestMethod]

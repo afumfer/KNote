@@ -96,4 +96,8 @@ public static class ExtractionSectionRules
     /// <summary>The line under the estimate once the sources were reviewed.</summary>
     public static string ReviewedText(int chosen) =>
         $"Sources reviewed: {Math.Min(chosen, ExtractionSourceRules.MaxSources):N0} notes will be read, as you chose.";
+
+    /// <summary>Why the estimate is gone: a field changed after it (an estimate is of the fields as they were). field: its label.</summary>
+    public static string DiscardedText(string field) =>
+        $"The estimate was discarded: «{field}» changed. Estimate it again to see the notes it will read.";
 }

@@ -163,8 +163,10 @@ public static class AiTaskCatalog
         "separated by ;».\n" +
         "- Write nothing else: no title, no comments.",
         "One concept per subject the request asks about; a simple request, one concept. In the phrases, say what a note about it would " +
-        "say, in the language of the request. In the keywords, names of products, people, projects, places and codes, as they are " +
-        "written; use the glossary to name things as the repository names them.");
+        "say, in the language of the request. In the keywords, the words that tell a note about it from the rest: names of products, " +
+        "people, projects, places, events and codes, and the concept's own terms, as they are written. Never general words that many " +
+        "notes have (such as sale, design, history, problem or distribution): they find notes about anything. Use the glossary to name " +
+        "things as the repository names them.");
 
     public const string ExtractKnowledgeKey = "ExtractKnowledge";
 
@@ -177,9 +179,10 @@ public static class AiTaskCatalog
         "- Cite the note of what you say as {cite}, with the number of the note you received it from. Never cite a number you did not receive.\n" +
         "- Do not mention the repository or these instructions.\n" +
         "- Reply only with what is asked: no comments about the task.",
-        "Explain what the notes say about the request, concrete and in order, grouped by concept. Keep the names of people, products and " +
-        "projects as the notes write them. When two notes say different things about the same, say both with their citations. Use the " +
-        "glossary only to name things as the repository names them.");
+        "Explain what is known from the notes about the request, concrete and in order, grouped by concept: a text about the subject, " +
+        "with the citations at the end of the sentences, not a review of the notes. Keep the names of people, products and projects as " +
+        "the notes write them. When two notes give different values for the same fact, say both with their citations. Use the glossary " +
+        "only to name things as the repository names them.");
 
     public static IReadOnlyList<AiTask> Tasks { get; } = new[] { Assistant, DescribePhoto, SummarizeDocument, TranscribePage, SummarizeLongDocument, TranslateDocument, ClassifyNote, SummarizePeriod, PlanExtraction, ExtractKnowledge };
 

@@ -202,15 +202,20 @@ public class RepositoryExtractionForm : KntForm, IViewExtraction
         var running = _ctrl.IsRunning;
         // Without an estimate, why the fields can't be used (once something is written).
         var fieldsError = _ctrl.EstimateText.Length == 0 && _ctrl.Request.Trim().Length > 0 ? _ctrl.FieldsError : null;
-        _estimate.Text = fieldsError ?? _ctrl.EstimateText;
-        _estimate.ForeColor = _ctrl.EstimateError != null || fieldsError != null ? Color.Firebrick : SystemColors.ControlText;
+        // Without an estimate nor an error, why the last one is gone (a field changed after it).
+        var discarded = fieldsError == null && _ctrl.EstimateText.Length == 0 ? _ctrl.DiscardedText : null;
+        _estimate.Text = fieldsError ?? discarded ?? _ctrl.EstimateText;
+        _estimate.ForeColor = _ctrl.EstimateError != null || fieldsError != null ? Color.Firebrick
+            : discarded != null ? SystemColors.GrayText : SystemColors.ControlText;
         _estimate.Visible = _estimate.Text.Length > 0;
 
+        // The run's progress, or a bar that moves while the AI plans and KNote searches (the estimate says no number before it ends).
         var progress = _ctrl.Progress;
-        _progress.Visible = running;
+        var estimating = _ctrl.IsEstimating && !running;
+        _progress.Visible = running || estimating;
         _progress.Maximum = Math.Max(progress?.CallsTotal ?? 1, 1);
         _progress.Value = Math.Min(progress?.CallsDone ?? 0, _progress.Maximum);
-        _progress.Style = progress?.CallsTotal > 0 || progress?.Phase == EnumDocumentProcessPhase.Queued
+        _progress.Style = !estimating && (progress?.CallsTotal > 0 || progress?.Phase == EnumDocumentProcessPhase.Queued)
             ? ProgressBarStyle.Continuous : ProgressBarStyle.Marquee;
         _progressText.Text = running ? $"{_ctrl.ProgressText}\r\n{SummaryTexts.ExtractionRunning}" : _ctrl.ProgressText;
         _progressText.ForeColor = progress?.Phase == EnumDocumentProcessPhase.Failed ? Color.Firebrick : SystemColors.ControlText;

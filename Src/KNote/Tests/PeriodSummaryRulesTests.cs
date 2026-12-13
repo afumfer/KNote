@@ -164,7 +164,7 @@ public class PeriodSummaryRulesTests
         var pending = PeriodSummaryRules.PendingRequest("Week 46", from, to, 12, notes, 300, "English");
 
         StringAssert.Contains(batch, "[#7]\nTopic: Note 7");
-        StringAssert.Contains(batch, "as #123");
+        StringAssert.Contains(batch, "as #N");
         StringAssert.Contains(section, "the 3 notes of «Home\\Work» of the period 2026-11-10 – 2026-11-16");
         StringAssert.Contains(section, "about 600 words");
         StringAssert.Contains(section, "- A note #7");

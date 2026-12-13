@@ -139,7 +139,7 @@ public static class AiDocumentProcessor
                 Final: notes => LongDocumentRules.FinalRequest(document.FileName, document.PagesCount, document.Paged, notes, request.Length, request.Language),
                 FinalOutputTokens: SummaryBatches.OutputTokens((int)request.Length));
             var outcome = await AiSummaryEngine.RunAsync(chatClient, provider, system, contextTokens, pieces, requests,
-                step => Report(step.Phase, step.CallsDone, step.CallsTotal), cancellationToken);
+                step => Report(step.Phase, step.CallsDone, step.CallsTotal), cancellationToken, logger);
 
             cancellationToken.ThrowIfCancellationRequested();
             Report(EnumDocumentProcessPhase.Saving, outcome.Calls, outcome.Calls);

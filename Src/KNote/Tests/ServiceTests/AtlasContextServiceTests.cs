@@ -171,13 +171,13 @@ public class AtlasContextServiceTests
     {
         using var db = new RepositoryTestDatabase();
         var admin = await AdminAsync(db, "Dapper");
-        StringAssert.Contains((await admin.AtlasContext.ComposeAsync(new AiComposeRequestDto())).Entity.Text, "as #123");
+        StringAssert.Contains((await admin.AtlasContext.ComposeAsync(new AiComposeRequestDto())).Entity.Text, "as #N");
 
         Assert.IsTrue((await admin.SystemValues.SaveCitationMarkAsync("KN#")).IsValid);
         var composed = (await admin.AtlasContext.ComposeAsync(new AiComposeRequestDto())).Entity;
 
-        StringAssert.Contains(composed.Text, "as KN#123");
-        StringAssert.Contains(composed.Text, "the notes of KNote are cited as KN#123. A #123 written in the notes is a reference to something of another program");
+        StringAssert.Contains(composed.Text, "as KN#N");
+        StringAssert.Contains(composed.Text, "the notes of KNote are cited as KN#N. A #123 written in the notes is a reference to something of another program");
     }
 
     [TestMethod]
