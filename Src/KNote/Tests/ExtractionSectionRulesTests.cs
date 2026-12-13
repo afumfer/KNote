@@ -1,3 +1,4 @@
+using KNote.Model;
 using KNote.Model.Core;
 using KNote.Model.Dto;
 
@@ -85,5 +86,95 @@ public class ExtractionSectionRulesTests
         Assert.IsNull(DocumentProcessRules.ForExtraction(new[] { period }));
         Assert.IsNull(DocumentProcessRules.ForExtraction(null!));
         Assert.AreSame(period, DocumentProcessRules.ForPeriod(new[] { running, period }), "the period summary does not follow an extraction");
+    }
+
+    private static SavedExtractionDto Saved(bool asWritten = true, bool withHeader = true) => new()
+    {
+        NoteId = Guid.NewGuid(), NoteNumber = 864, Topic = "Sinclair QL", IsAsWritten = asWritten,
+        Header = !withHeader ? null : new ExtractionHeaderDto
+        {
+            Request = " The history of the Sinclair QL ", ExtractionFormat = EnumExtractionFormat.Timeline, Words = 99_999,
+            SearchFolderId = Guid.NewGuid(), From = new DateTime(2020, 1, 1, 10, 0, 0), FolderId = Guid.NewGuid(), Language = "Spanish ",
+            Model = "qwen", Date = new DateTime(2026, 12, 12), Concepts = new() { new() { Name = "Sinclair QL", Keywords = { "QDOS" } } },
+            Sources = { new() { NoteId = Guid.NewGuid(), NoteNumber = 196 }, new() { NoteId = Guid.NewGuid(), NoteNumber = 197 } }
+        }
+    };
+
+    [TestMethod]
+    public void TheUpdate_IsTheExtractionsOwnRequest_WithTheModelOfTheSection()
+    {
+        var saved = Saved();
+
+        var request = ExtractionSectionRules.UpdateRequest(saved, "Paid")!;
+
+        Assert.AreEqual(EnumDocumentProcessKind.Extraction, request.Kind);
+        Assert.AreEqual("Paid", request.ProviderAlias);
+        Assert.AreEqual("Spanish", request.Language);
+        var extraction = request.Extraction;
+        Assert.AreEqual(saved.NoteId, extraction.UpdateNoteId);
+        Assert.AreEqual("The history of the Sinclair QL", extraction.Request);
+        Assert.AreEqual(EnumExtractionFormat.Timeline, extraction.Format);
+        Assert.AreEqual(ExtractionDocument.MaxWords, extraction.Words);
+        Assert.AreEqual((saved.Header!.SearchFolderId, saved.Header.FolderId), (extraction.SearchFolderId, extraction.FolderId));
+        Assert.AreEqual(new DateTime(2020, 1, 1), extraction.From);
+        Assert.IsNull(extraction.To);
+        Assert.AreSame(saved.Header.Concepts, extraction.Concepts, "not planned again");
+        Assert.IsNull(extraction.SourceNoteIds, "the notes are searched again");
+
+        saved.Header.Concepts = null;
+        Assert.IsNull(ExtractionSectionRules.UpdateRequest(saved, null)!.Extraction.Concepts, "saved before 5.2b: planned again");
+        var estimate = new DocumentProcessEstimateDto { Extraction = new ExtractionPreparedDto { Concepts = new() { new() { Name = "Planned for the estimate" } } } };
+        Assert.AreSame(estimate.Extraction.Concepts, ExtractionSectionRules.UpdateRequest(saved, null, estimate)!.Extraction.Concepts,
+            "the concepts of its estimate: not asked again for the run");
+        Assert.IsNull(ExtractionSectionRules.UpdateRequest(Saved(withHeader: false), "Paid"), "without its header");
+        Assert.AreNotEqual(DocumentProcessRules.RunKey(ExtractionSectionRules.UpdateRequest(Saved(), "Paid")!),
+            DocumentProcessRules.RunKey(ExtractionSectionRules.UpdateRequest(Saved(), "Paid")!), "the update of another note is another run");
+    }
+
+    [TestMethod]
+    public void TheList_SaysWhatUpdateWillDo()
+    {
+        Assert.AreEqual("", ExtractionSectionRules.State(Saved()));
+        Assert.AreEqual(ExtractionSectionRules.Edited, ExtractionSectionRules.State(Saved(asWritten: false)));
+        Assert.AreEqual(ExtractionSectionRules.HeaderRemoved, ExtractionSectionRules.State(Saved(withHeader: false)));
+        Assert.IsFalse(Saved(withHeader: false).CanUpdate);
+        Assert.AreEqual("2", ExtractionSectionRules.SourcesText(Saved()));
+
+        Assert.AreEqual(new DateTime(2026, 12, 12), Saved().Date, "the date of the extraction, not of the note");
+    }
+
+    // The estimate of an update: the notes it read, as the search finds them again now.
+    private static DocumentProcessEstimateDto Found(SavedExtractionDto saved, int calls, double? seconds, params ExtractionSourceDto[] more)
+    {
+        var sources = saved.Header!.Sources.Select(s => new ExtractionSourceDto { NoteId = s.NoteId, NoteNumber = s.NoteNumber, Hash = s.Hash, Included = true }).ToList();
+        sources.AddRange(more);
+        return new DocumentProcessEstimateDto { Kind = EnumDocumentProcessKind.Extraction, Calls = calls, Seconds = seconds,
+            Extraction = new ExtractionPreparedDto { Concepts = new() { new() { Name = "Planned now" } }, Sources = sources } };
+    }
+
+    [TestMethod]
+    public void Update_AsksWithWhatChanged_WhatItTakes_AndWhatItDoesWithTheNote()
+    {
+        var saved = Saved();
+        var same = Found(saved, 24, 360);
+        Assert.IsTrue(ExtractionSectionRules.NothingChanged(saved, same));
+        Assert.AreEqual("No source changed since 2026-12-12.\n\nWriting it takes 24 calls to gpt-6-luna, about " + SummaryTexts.Duration(360) + ".\n\n" +
+            "Its text is replaced in #864; the current one stays in its History.\n\nWrite it again anyway?", ExtractionSectionRules.UpdateQuestion(saved, "gpt-6-luna", same));
+
+        var changed = Found(saved, 1, null, new ExtractionSourceDto { NoteId = Guid.NewGuid(), NoteNumber = 870, Included = true },
+            new ExtractionSourceDto { NoteId = Guid.NewGuid(), NoteNumber = 871, Included = false });
+        changed.Extraction.Sources[0].Hash = "edited";
+        changed.Extraction.Sources.RemoveAt(1);
+        Assert.IsFalse(ExtractionSectionRules.NothingChanged(saved, changed));
+        saved.IsAsWritten = false;
+        var question = ExtractionSectionRules.UpdateQuestion(saved, "qwen", changed);
+        StringAssert.StartsWith(question, "Since 2026-12-12: 1 new source, 1 changed, 1 no longer read.", "#871 was left out: not a source");
+        StringAssert.Contains(question, "Writing it takes 1 call to qwen.");
+        StringAssert.Contains(question, "#864 was edited after KNote wrote it: it is not changed, the update goes to a new note related to it.");
+        StringAssert.EndsWith(question, "Update it?");
+
+        saved.Header!.Concepts = null;
+        StringAssert.Contains(ExtractionSectionRules.UpdateQuestion(saved, "qwen", Found(saved, 2, null)), ExtractionDocument.ConceptsAskedAgain);
+        Assert.IsTrue(ExtractionSectionRules.NothingChanged(saved, Found(saved, 2, null)), "its concepts asked again, but the same notes found");
     }
 }

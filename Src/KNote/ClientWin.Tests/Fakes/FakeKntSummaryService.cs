@@ -77,6 +77,11 @@ internal class FakeKntSummaryService : IKntSummaryService
     public Task<Result<NoteDto>> SaveExtractionAsync(ExtractionSaveDto extraction) =>
         (SaveExtractionAsyncImpl ?? throw new NotSupportedException($"{nameof(SaveExtractionAsync)} not configured for this test"))(extraction);
 
+    public Func<Task<Result<List<SavedExtractionDto>>>>? GetSavedExtractionsAsyncImpl { get; set; }
+
+    public Task<Result<List<SavedExtractionDto>>> GetSavedExtractionsAsync() =>
+        (GetSavedExtractionsAsyncImpl ?? throw new NotSupportedException($"{nameof(GetSavedExtractionsAsync)} not configured for this test"))();
+
     public Func<Task<Result<ScheduledSummariesInfoDto>>>? GetScheduledSummariesAsyncImpl { get; set; }
     public Func<ScheduledSummariesDto, Task<Result<ScheduledSummariesDto>>>? SaveScheduledSummariesAsyncImpl { get; set; }
     public Func<Guid, Task<Result<string>>>? RunScheduledSummaryNowAsyncImpl { get; set; }

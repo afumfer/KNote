@@ -119,6 +119,13 @@ public class SummaryController : ControllerBase
     public Task<IActionResult> CountNoise([FromBody] NoisePolicyDto policy) =>
         RunAsync(nameof(CountNoise), () => _service.Summaries.CountNoiseAsync(policy ?? new NoisePolicyDto()));
 
+    // KNote Atlas, stage 5 (5.2b, K35): the saved extractions of the session's repository, for «Extract knowledge» (Staff, as its
+    // command). Their «Update» is a run of the queue (POST documents, Kind Extraction with UpdateNoteId).
+    [HttpGet("extractions")]
+    [Authorize(Roles = StaffRoles)]
+    public Task<IActionResult> GetSavedExtractions() =>
+        RunAsync(nameof(GetSavedExtractions), () => _service.Summaries.GetSavedExtractionsAsync());
+
     // KNote Atlas, stage 3b (B16, B20): the scheduled summaries of the session's repository, ProjectManager and Admin, as their commands
     // (they carry email addresses). «Run now» marks the schedule and nudges the job in the Server's engine (if another installation keeps
     // it, that one makes it at its next run: the notice says so).

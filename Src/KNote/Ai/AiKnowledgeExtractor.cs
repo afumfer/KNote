@@ -241,6 +241,7 @@ public static class AiKnowledgeExtractor
         FolderId = request.FolderId,
         Concepts = concepts,
         SourceNoteIds = request.SourceNoteIds,
+        UpdateNoteId = request.UpdateNoteId,
         BringIndexUpToDate = request.BringIndexUpToDate
     };
 

@@ -34,6 +34,9 @@ public static class KntMessageBox
     public static DialogResult Show(string? text, string? caption, MessageBoxButtons buttons, MessageBoxIcon icon)
         => ShowCore(null, text, caption, buttons, icon);
 
+    public static DialogResult Show(string? text, string? caption, MessageBoxButtons buttons, MessageBoxIcon icon, MessageBoxDefaultButton defaultButton)
+        => ShowCore(null, text, caption, buttons, icon, defaultButton);
+
     public static DialogResult Show(IWin32Window? owner, string? text)
         => ShowCore(owner, text, string.Empty, MessageBoxButtons.OK, MessageBoxIcon.None);
 
@@ -49,14 +52,15 @@ public static class KntMessageBox
     internal static MessageBoxOptions BuildOptions(bool anyTopMostWindowVisible)
         => anyTopMostWindowVisible ? TopMostOption : 0;
 
-    private static DialogResult ShowCore(IWin32Window? owner, string? text, string? caption, MessageBoxButtons buttons, MessageBoxIcon icon)
+    private static DialogResult ShowCore(IWin32Window? owner, string? text, string? caption, MessageBoxButtons buttons, MessageBoxIcon icon,
+        MessageBoxDefaultButton defaultButton = MessageBoxDefaultButton.Button1)
     {
         if (!TopMostWindows.AnyVisible())
-            return MessageBox.Show(owner, text, caption, buttons, icon, MessageBoxDefaultButton.Button1, BuildOptions(false));
+            return MessageBox.Show(owner, text, caption, buttons, icon, defaultButton, BuildOptions(false));
 
         // With an owner, clicking the (disabled) owner window while the box is open makes Windows
         // re-stack the box's owner chain, and the box drops below the TopMost PostIt again. Owner-less
         // + task modal keeps the box on top and all of the app's windows disabled instead.
-        return MessageBox.Show(new NoOwner(), text, caption, buttons, icon, MessageBoxDefaultButton.Button1, BuildOptions(true));
+        return MessageBox.Show(new NoOwner(), text, caption, buttons, icon, defaultButton, BuildOptions(true));
     }
 }

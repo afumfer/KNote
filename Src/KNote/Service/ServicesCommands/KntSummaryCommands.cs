@@ -798,9 +798,32 @@ public class KntSummarySaveExtractionAsyncCommand : KntCommandServiceBase<Extrac
             .Where(n => !context.KNoteFolderIds.Contains(n.FolderId) && !(n.NoteTypeId is Guid t && context.KNoteNoteTypeIds.Contains(t)))
             .Select(n => n.NoteId).ToHashSet();
 
-        // Where it is kept: the folder asked for, if it still exists and is not one of the system's; else «KNote Summary».
+        // «Update» (K31, 5.2b): the note brought up to date, with its header. Its text is replaced only if it is still the one KNote wrote,
+        // checked now, just before saving: what a person writes is never overwritten; else the update goes to a new note.
+        NoteExtendedDto updated = null;
+        ExtractionHeaderDto previous = null;
+        if (Param.Request.UpdateNoteId is Guid updateId)
+        {
+            var old = await Service.Notes.GetExtendedAsync(updateId);
+            updated = old.IsValid ? old.Entity : null;
+            previous = updated?.NoteTypeId == extractionTypeId ? ExtractionDocument.ReadHeader(updated.Description) : null;
+            if (previous == null)
+            {
+                result.AddErrorMessage(KntSummaryTexts.NotAnExtraction);
+                return result;
+            }
+        }
+        var inPlace = updated != null && ExtractionDocument.IsAsWritten(updated.Description);
+
+        // Where it is kept: the folder of the note updated; else the folder asked for, if it still exists and is not one of the system's;
+        // else «KNote Summary».
         FolderDto folder = null;
-        if (Param.Request.FolderId is Guid folderId && !context.KNoteFolderIds.Contains(folderId))
+        if (updated != null)
+        {
+            var current = await Service.Folders.GetAsync(updated.FolderId);
+            folder = current.IsValid ? current.Entity : null;
+        }
+        else if (Param.Request.FolderId is Guid folderId && !context.KNoteFolderIds.Contains(folderId))
         {
             var asked = await Service.Folders.GetAsync(folderId);
             folder = asked.IsValid ? asked.Entity : null;
@@ -826,33 +849,55 @@ public class KntSummarySaveExtractionAsyncCommand : KntCommandServiceBase<Extrac
             searchFolderPath = path.IsValid ? path.Entity : null;
         }
 
-        var newNote = await Service.Notes.NewExtendedAsync(new NoteInfoDto { NoteTypeId = extractionTypeId });
-        if (!newNote.IsValid)
+        NoteExtendedDto extraction;
+        if (inPlace)
+            extraction = updated;
+        else
         {
-            result.AddListErrorMessage(newNote.ListErrorMessage);
-            return result;
+            var newNote = await Service.Notes.NewExtendedAsync(new NoteInfoDto { NoteTypeId = extractionTypeId });
+            if (!newNote.IsValid)
+            {
+                result.AddListErrorMessage(newNote.ListErrorMessage);
+                return result;
+            }
+            extraction = newNote.Entity;
+            extraction.Tags = "";
+            extraction.NoteTypeId = extractionTypeId;
+            extraction.FolderId = folder.FolderId;
+            extraction.FolderDto = folder;
         }
 
         var now = DateTime.Now;
         var topic = ExtractionDocument.Topic(Param.Request.Request);
-        var extraction = newNote.Entity;
-        extraction.Topic = topic;
-        extraction.Description = TextLineEndings.ToCrLf(ExtractionDocument.Build(Param, searchFolderPath, now));
-        extraction.Tags = "";
-        extraction.NoteTypeId = extractionTypeId;
-        extraction.FolderId = folder.FolderId;
-        extraction.FolderDto = folder;
+        var update = previous == null ? null : new ExtractionDocument.UpdateOf(previous, inPlace ? null : updated.NoteNumber);
+        // The topic of a note updated is left as a person may have changed it: only what KNote wrote is replaced.
+        if (!inPlace)
+            extraction.Topic = topic;
+        extraction.Description = TextLineEndings.ToCrLf(ExtractionDocument.Build(Param, searchFolderPath, now, update));
+        if (inPlace)
+        {
+            // What KNote wrote is replaced: its text, the original of the AI and the relations with the notes read. What a person added or
+            // changed (the topic, tags, attributes, other relations and files) stays.
+            foreach (var original in extraction.Resources.Where(ExtractionDocument.IsOriginal))
+                original.SetIsDeleted(true);
+            foreach (var trace in extraction.TraceNotesTo.Where(t => t.TraceNoteTypeId == derivedFromId))
+                trace.SetIsDeleted(true);
+        }
         extraction.Resources.Add(new ResourceDto
         {
             Name = $"{Guid.NewGuid()}_{PeriodSummaryRules.OriginalFileName(topic)}",
-            Description = $"The extraction as the AI wrote it ({Param.Model}, {now:yyyy-MM-dd}), before anybody changed it.",
+            Description = ExtractionDocument.OriginalDescription(Param.Model, now),
             DescriptionByUser = true,
             FileType = "text/markdown",
             ContentArrayBytes = Encoding.UTF8.GetBytes(TextLineEndings.ToCrLf(ExtractionDocument.Original(Param)))
         });
         // A relation with each note read, in the order they are cited and with their score.
-        foreach (var source in ExtractionDocument.Sources(Param).Where(s => sources.Contains(s.NoteId)))
+        var read = ExtractionDocument.Sources(Param).Where(s => sources.Contains(s.NoteId)).ToList();
+        foreach (var source in read)
             extraction.TraceNotesTo.Add(new TraceNoteDto { ToId = source.NoteId, TraceNoteTypeId = derivedFromId, Order = source.Order, Weight = source.Weight });
+        // The update of a note a person changed comes from it too: the last one.
+        if (updated != null && !inPlace)
+            extraction.TraceNotesTo.Add(new TraceNoteDto { ToId = updated.NoteId, TraceNoteTypeId = derivedFromId, Order = read.Count + 1, Weight = 1 });
 
         var saved = await Service.Notes.SaveExtendedAsync(extraction);
         if (!saved.IsValid)
@@ -873,6 +918,55 @@ public class KntSummarySaveExtractionAsyncCommand : KntCommandServiceBase<Extrac
     }
 }
 
+// KNote Atlas, stage 5 (5.2b, K35): the saved extractions of the repository, the notes @KNoteExtraction with their hidden header, read
+// each time: nothing else keeps the list. The newest first.
+[KntAuthorize(EnumRoles.Staff)]
+public class KntSummaryGetSavedExtractionsAsyncCommand : KntCommandServiceBase<Result<List<SavedExtractionDto>>>
+{
+    public KntSummaryGetSavedExtractionsAsyncCommand(IKntService service) : base(service)
+    {
+
+    }
+
+    public override async Task<Result<List<SavedExtractionDto>>> Execute()
+    {
+        var result = new Result<List<SavedExtractionDto>>(new List<SavedExtractionDto>());
+
+        var types = await Service.NoteTypes.GetAllAsync();
+        if (!types.IsValid)
+        {
+            result.AddListErrorMessage(types.ListErrorMessage);
+            return result;
+        }
+        // Without the type, nothing was extracted yet (it is created by the first extraction).
+        var type = (types.Entity ?? new()).Where(t => t.Name == KntConst.ExtractionTag).OrderBy(t => t.NoteTypeId).FirstOrDefault();
+        if (type == null)
+            return result;
+
+        var notes = await Service.Notes.GetFilterAsync(new NotesFilterDto { NoteTypeId = type.NoteTypeId });
+        if (!notes.IsValid)
+        {
+            result.AddListErrorMessage(notes.ListErrorMessage);
+            return result;
+        }
+
+        result.Entity = (notes.Entity ?? new())
+            .Select(n =>
+            {
+                var header = ExtractionDocument.ReadHeader(n.Description);
+                return new SavedExtractionDto
+                {
+                    NoteId = n.NoteId, NoteNumber = n.NoteNumber, Topic = n.Topic, FolderId = n.FolderId,
+                    ModificationDateTime = n.ModificationDateTime, Header = header,
+                    IsAsWritten = header != null && ExtractionDocument.IsAsWritten(n.Description)
+                };
+            })
+            .OrderByDescending(e => e.Date).ThenByDescending(e => e.NoteNumber)
+            .ToList();
+        return result;
+    }
+}
+
 // The texts of the commands of the summaries, common to both apps.
 public static class KntSummaryTexts
 {
@@ -881,6 +975,7 @@ public static class KntSummaryTexts
     public const string DocumentChanged = "The document was replaced while it was being processed: nothing was saved.";
     public const string LanguageRequired = "The language of the translation is required.";
     public const string TranslationChanged = "The translation is not where it was left (its note or its document changed): start it again.";
+    public const string NotAnExtraction = "It is not an extraction of knowledge with its header: it can't be updated.";
 
     public static string ReadError(EnumDocumentReadOutcome outcome) => outcome switch
     {

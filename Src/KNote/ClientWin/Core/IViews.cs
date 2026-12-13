@@ -160,6 +160,8 @@ public interface IViewScheduledSummaries : IViewEmbeddable
 // the progress.
 public interface IViewExtraction : IViewEmbeddable
 {
+    // «Update» (5.2b): asks the question with OK and Cancel; true, OK. cancelByDefault: nothing changed, Cancel is the default button.
+    bool Confirm(string question, string caption, bool cancelByDefault);
 }
 
 // «Review sources…» (ReviewSourcesCtrl, 5.2): a modal window with the notes found by an extraction; it closes with Executed when the

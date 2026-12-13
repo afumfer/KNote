@@ -65,6 +65,9 @@ public class KntSummaryService : KntServiceBase, IKntSummaryService
     public async Task<Result<NoteDto>> SaveExtractionAsync(ExtractionSaveDto extraction) =>
         await ExecuteCommand(new KntSummarySaveExtractionAsyncCommand(Service, extraction));
 
+    public async Task<Result<List<SavedExtractionDto>>> GetSavedExtractionsAsync() =>
+        await ExecuteCommand(new KntSummaryGetSavedExtractionsAsyncCommand(Service));
+
     public async Task<Result<ScheduledSummariesInfoDto>> GetScheduledSummariesAsync() =>
         await ExecuteCommand(new KntSummaryGetScheduledSummariesAsyncCommand(Service));
 

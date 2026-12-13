@@ -1,5 +1,6 @@
 using KNote.ClientWin.Controllers;
 using KNote.ClientWin.Core;
+using KNote.ClientWin.Utils;
 using KNote.Model;
 using KNote.Model.Core;
 using KNote.Model.Dto;
@@ -9,7 +10,8 @@ namespace KNote.ClientWin.Views;
 // Section «Extract knowledge» of the KNote Atlas window (RepositoryExtractionCtrl, stage 5, 5.2), built here and not in the Designer: a
 // table with a label and its control per row (a grey help below some): the request, format, words, where to search (folder, period),
 // where to save it, language and model; below, the estimate, the progress and the buttons (Estimate, Review sources…, Extract, Cancel)
-// with «Open the note». Each control writes its value to the controller, which discards the estimate when it changes. Always used
+// with «Open the note»; then «Saved extractions» (5.2b): a list and its buttons (Open, Update, Refresh). Each control writes its value
+// to the controller, which discards the estimate when it changes. Always used
 // embedded (PanelView()) inside AtlasForm: the form never creates its window, so nothing here uses its BeginInvoke.
 public class RepositoryExtractionForm : KntForm, IViewExtraction
 {
@@ -43,6 +45,11 @@ public class RepositoryExtractionForm : KntForm, IViewExtraction
     private readonly Button _extract;
     private readonly Button _cancel;
     private readonly LinkLabel _openNote;
+    private readonly KntListView _saved;
+    private readonly Label _savedText;
+    private readonly FlowLayoutPanel _savedButtons;
+    private readonly Button _openSaved;
+    private readonly Button _updateSaved;
     private bool _filling;
     private bool _fitted;
     private int _row;
@@ -136,6 +143,35 @@ public class RepositoryExtractionForm : KntForm, IViewExtraction
         _buttons.Controls.Add(_openNote);
         AddRow(null, _buttons);
 
+        // «Saved extractions» (5.2b): the list of the repository's, with what can be done with the one selected.
+        AddHeader(ExtractionSectionRules.SavedTitle, ExtractionSectionRules.SavedHelp);
+        _savedButtons = new FlowLayoutPanel { AutoSize = true, AutoSizeMode = AutoSizeMode.GrowAndShrink, WrapContents = true, Margin = Pad(0, 0, 0, 4) };
+        _openSaved = AddButton(_savedButtons, ExtractionSectionRules.Open, async () => await _ctrl.OpenSavedAsync());
+        _updateSaved = AddButton(_savedButtons, ExtractionSectionRules.Update, async () => await _ctrl.UpdateSavedAsync());
+        AddButton(_savedButtons, ExtractionSectionRules.Refresh, async () => await _ctrl.LoadSavedAsync());
+        AddSpanRow(_savedButtons);
+        _saved = new KntListView { Dock = DockStyle.Fill, Height = Px(200), MultiSelect = false, HideSelection = false, FullRowSelect = true,
+            ShowItemToolTips = true, Margin = Pad(3, 4, 3, 4) };
+        ListViewStyle.ApplyStandard(_saved);
+        _saved.Columns.Add("Note", Px(60), HorizontalAlignment.Left);
+        _saved.Columns.Add("Topic", Px(300), HorizontalAlignment.Left);
+        _saved.Columns.Add("Date", Px(90), HorizontalAlignment.Left);
+        _saved.Columns.Add("Model", Px(150), HorizontalAlignment.Left);
+        _saved.Columns.Add("Sources", Px(70), HorizontalAlignment.Right);
+        _saved.Columns.Add("", Px(260), HorizontalAlignment.Left);
+        _saved.Resize += (s, e) => ListViewColumnResizer.FitToContent(_saved, 1);
+        _saved.SelectedIndexChanged += (s, e) =>
+        {
+            if (_filling)
+                return;
+            _ctrl.SelectedSaved = _saved.SelectedItems.Count > 0 ? _saved.SelectedItems[0].Tag as SavedExtractionDto : null;
+            RefreshState();
+        };
+        _saved.DoubleClick += async (s, e) => await _ctrl.OpenSavedAsync();
+        AddSpanRow(_saved);
+        _savedText = Help("");
+        AddSpanRow(_savedText);
+
         Controls.Add(_scroll);
 
         // The buttons as wide as their texts (their font is the one of the window that holds the section).
@@ -145,6 +181,7 @@ public class RepositoryExtractionForm : KntForm, IViewExtraction
                 return;
             _fitted = true;
             FooterButtons.FitTexts(_buttons);
+            FooterButtons.FitTexts(_savedButtons);
         };
     }
 
@@ -176,6 +213,7 @@ public class RepositoryExtractionForm : KntForm, IViewExtraction
             _allFolders.Enabled = _ctrl.SearchFolder != null;
             _saveFolder.Text = _ctrl.SaveFolderText;
             _defaultSaveFolder.Enabled = _ctrl.SaveFolder != null;
+            ShowSaved();
         }
         finally
         {
@@ -183,6 +221,11 @@ public class RepositoryExtractionForm : KntForm, IViewExtraction
         }
         RefreshState();
     }
+
+    // «Update» (5.2b): OK and Cancel; Cancel the default button if nothing changed.
+    public bool Confirm(string question, string caption, bool cancelByDefault) =>
+        KntMessageBox.Show(question, caption, MessageBoxButtons.OKCancel, MessageBoxIcon.Question,
+            cancelByDefault ? MessageBoxDefaultButton.Button2 : MessageBoxDefaultButton.Button1) == DialogResult.OK;
 
     #endregion
 
@@ -211,7 +254,8 @@ public class RepositoryExtractionForm : KntForm, IViewExtraction
 
         // The run's progress, or a bar that moves while the AI plans and KNote searches (the estimate says no number before it ends).
         var progress = _ctrl.Progress;
-        var estimating = _ctrl.IsEstimating && !running;
+        // While «Update» searches the notes again (before it asks), the bar too.
+        var estimating = (_ctrl.IsEstimating || _ctrl.IsCheckingUpdate) && !running;
         _progress.Visible = running || estimating;
         _progress.Maximum = Math.Max(progress?.CallsTotal ?? 1, 1);
         _progress.Value = Math.Min(progress?.CallsDone ?? 0, _progress.Maximum);
@@ -226,6 +270,41 @@ public class RepositoryExtractionForm : KntForm, IViewExtraction
         _extract.Enabled = _ctrl.CanExtract;
         _cancel.Visible = _ctrl.IsEstimating || running;
         _openNote.Visible = _ctrl.CanOpenNote;
+
+        _openSaved.Enabled = _ctrl.CanOpenSaved;
+        _updateSaved.Enabled = _ctrl.CanUpdateSaved;
+        _savedText.Text = _ctrl.SavedError ?? (_ctrl.IsCheckingUpdate ? ExtractionSectionRules.CheckingUpdate
+            : _ctrl.SavedExtractions == null ? "Reading the saved extractions…"
+            : _ctrl.SavedExtractions.Count == 0 ? ExtractionSectionRules.NoSaved
+            : _ctrl.SelectedSaved is { CanUpdate: false } ? ExtractionSectionRules.NoHeader : "");
+        _savedText.ForeColor = _ctrl.SavedError != null ? Color.Firebrick : SystemColors.GrayText;
+        _savedText.Visible = _savedText.Text.Length > 0;
+    }
+
+    // The list as the controller has it, only if it changed (a refresh of the section must not lose the scroll nor the selection).
+    private void ShowSaved()
+    {
+        var list = _ctrl.SavedExtractions ?? new List<SavedExtractionDto>();
+        if (!_saved.Items.Cast<ListViewItem>().Select(i => i.Tag).SequenceEqual(list))
+        {
+            _saved.BeginUpdate();
+            _saved.Items.Clear();
+            foreach (var saved in list)
+            {
+                var state = ExtractionSectionRules.State(saved);
+                var item = new ListViewItem($"#{saved.NoteNumber}") { Tag = saved, ToolTipText = saved.Header?.Request ?? state };
+                item.SubItems.Add(saved.Topic ?? "");
+                item.SubItems.Add(saved.Date.ToString("yyyy-MM-dd"));
+                item.SubItems.Add(saved.Header?.Model ?? "");
+                item.SubItems.Add(ExtractionSectionRules.SourcesText(saved));
+                item.SubItems.Add(state);
+                _saved.Items.Add(item);
+            }
+            _saved.EndUpdate();
+            ListViewColumnResizer.FitToContent(_saved, 1);
+        }
+        foreach (ListViewItem item in _saved.Items)
+            item.Selected = item.Tag == _ctrl.SelectedSaved;
     }
 
     private void ShowModels()
@@ -247,13 +326,15 @@ public class RepositoryExtractionForm : KntForm, IViewExtraction
         picker.Checked = date != null;
     }
 
-    private Button AddButton(string text, Func<Task> click)
+    private Button AddButton(string text, Func<Task> click) => AddButton(_buttons, text, click);
+
+    private Button AddButton(FlowLayoutPanel buttons, string text, Func<Task> click)
     {
         var button = FooterButtons.Create(text);
         button.Size = LogicalToDeviceUnits(button.Size);
         button.Margin = Pad(3, 3, 3, 3);
         button.Click += async (s, e) => await click();
-        _buttons.Controls.Add(button);
+        buttons.Controls.Add(button);
         return button;
     }
 
@@ -281,6 +362,14 @@ public class RepositoryExtractionForm : KntForm, IViewExtraction
         if (control.Margin == new Padding(3))
             control.Margin = Pad(3, 6, 3, 4);
         _table.Controls.Add(control, 1, _row);
+        _row++;
+    }
+
+    // A control as wide as the table, under the label column too.
+    private void AddSpanRow(Control control)
+    {
+        _table.Controls.Add(control, 0, _row);
+        _table.SetColumnSpan(control, 2);
         _row++;
     }
 

@@ -3,6 +3,7 @@ using System.Net.Http.Headers;
 using System.Net.Http.Json;
 using System.Text.Json;
 using KNote.Model;
+using KNote.Model.Core;
 using KNote.Model.Dto;
 using KNote.Server.Ai;
 using KNote.Tests.Helpers;
@@ -289,6 +290,26 @@ public class SummaryInProcessTests
         Assert.AreEqual(KntConst.ExtractionTag, extraction.NoteTypeDto.Name);
         StringAssert.Contains(extraction.Description, $"It had a rubber keyboard (#{saved.Entity.NoteNumber}).");
         CollectionAssert.Contains(extraction.TraceNotesTo.Select(r => r.ToId).ToList(), saved.Entity.NoteId, "related with the note it comes from");
+
+        // 5.2b (K31, K35): the saved extractions, for a Staff; «Update» is a run of the same queue, in the same note.
+        var refusedList = await guest.GetAsync("api/summaries/extractions");
+        var list = await staff.GetFromJsonAsync<Result<List<SavedExtractionDto>>>("api/summaries/extractions", _json);
+
+        Assert.AreEqual(HttpStatusCode.Forbidden, refusedList.StatusCode);
+        var listed = list!.Entity.Single(e => e.NoteId == extraction.NoteId);
+        Assert.IsTrue(listed.IsAsWritten && listed.CanUpdate);
+        Assert.AreEqual("The computer", listed.Header!.Concepts!.Single().Name);
+        var update = await staff.PostAsJsonAsync("api/summaries/documents", ExtractionSectionRules.UpdateRequest(listed, null));
+        Assert.IsTrue(update.IsSuccessStatusCode, await update.Content.ReadAsStringAsync());
+        var updateJob = JsonSerializer.Deserialize<Result<DocumentProcessProgressDto>>(await update.Content.ReadAsStringAsync(), _json)!.Entity.JobId;
+        for (var i = 0; i < 200 && (progress?.JobId != updateJob || progress?.IsFinished != true); i++)
+        {
+            await Task.Delay(50);
+            progress = await LastRunAsync(staff);
+        }
+        Assert.AreEqual(EnumDocumentProcessPhase.Completed, progress!.Phase, progress.Message);
+        Assert.AreEqual(extraction.NoteId, progress.NoteId, "the same note: nobody changed it");
+        StringAssert.Contains((await service.Notes.GetAsync(extraction.NoteId)).Entity.Description, "## Changes since ");
     }
 
     // 2.4 (D9, C2): a batch of doubtful notes asked to the AI, by a Staff, and its answers used by the selection.

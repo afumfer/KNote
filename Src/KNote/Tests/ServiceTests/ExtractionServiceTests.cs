@@ -1,6 +1,8 @@
 using KNote.Model;
 using KNote.Model.Core;
 using KNote.Model.Dto;
+using KNote.Service.Core;
+using KNote.Service.ServicesCommands;
 using KNote.Tests.Helpers;
 
 namespace KNote.Tests.ServiceTests;
@@ -276,5 +278,141 @@ public class ExtractionServiceTests
         var type = await fixture.Service.Repository.TraceNoteTypes.AddAsync(new TraceNoteTypeDto { TraceNoteTypeId = Guid.NewGuid(), Name = name });
         Assert.IsTrue(type.IsValid, type.ErrorMessage);
         return type.Entity.TraceNoteTypeId;
+    }
+
+    // 5.2b (K31, K35): «Saved extractions» and «Update».
+    [TestMethod]
+    [DataRow("Dapper")]
+    [DataRow("EntityFramework")]
+    public async Task TheUpdate_ReplacesTheTextNobodyChanged_ElseANewNote_AndTheListSaysIt(string orm)
+    {
+        using var fixture = await SemanticIndexFixture.CreateAsync(orm);
+        var root = Path.Combine(Path.GetTempPath(), $"knote-extraction-{Guid.NewGuid():N}");
+        Directory.CreateDirectory(root);
+        fixture.Service.Repository.RepositoryRef.ResourcesContainer = "KntResources";
+        fixture.Service.Repository.RepositoryRef.ResourcesContainerRootPath = root;
+        fixture.Service.Repository.RepositoryRef.ResourcesContainerRootUrl = "http://intranet/KNote";
+        try
+        {
+            await UpdateAndCheckAsync(fixture);
+        }
+        finally
+        {
+            try { Directory.Delete(root, recursive: true); } catch (IOException) { }
+        }
+    }
+
+    private static ExtractionSaveDto Saving(ExtractionRequestDto request, ExtractionPreparedDto prepared, string body) => new()
+    {
+        Request = request, Model = "fake-chat", Language = "English", Calls = 1, Seconds = 10, CharactersRead = 100, Body = body, Prepared = prepared
+    };
+
+    private static async Task UpdateAndCheckAsync(SemanticIndexFixture fixture)
+    {
+        Assert.AreEqual(0, (await fixture.Service.Summaries.GetSavedExtractionsAsync()).Entity.Count, "nothing extracted yet");
+        var notes = await AddNotesAsync(fixture);
+        var prepared = await PrepareAsync(fixture, Request());
+        var first = (await fixture.Service.Summaries.SaveExtractionAsync(Saving(Request(r => r.FolderId = notes.Retro), prepared,
+            $"The CPC came in 1984 (#{notes.Direct.NoteNumber})."))).Entity;
+
+        // A person relates it with another note and attaches a file: they stay. From the app: another row of the history than KNote's
+        // (the changes of the same user and origin in 10 minutes are one row).
+        var mine = await fixture.AddNoteAsync("My own note", "Written by a person.");
+        var edited = (await fixture.Service.Notes.GetExtendedAsync(first.NoteId)).Entity;
+        edited.TraceNotesTo.Add(new TraceNoteDto { ToId = mine.NoteId, Weight = 1 });
+        edited.Resources.Add(new ResourceDto { Name = "photo.txt", FileType = "text/plain", Description = "A photo of the CPC.", ContentArrayBytes = [1, 2] });
+        using (KntHistoryOrigin.Begin(EnumHistoryOrigin.Desktop))
+            Assert.IsTrue((await fixture.Service.Notes.SaveExtendedAsync(edited)).IsValid);
+
+        var list = (await fixture.Service.Summaries.GetSavedExtractionsAsync()).Entity;
+        var listed = list.Single();
+        Assert.AreEqual((first.NoteId, first.NoteNumber, true, true), (listed.NoteId, listed.NoteNumber, listed.IsAsWritten, listed.CanUpdate));
+        Assert.AreEqual(Request().Request, listed.Header!.Request);
+        CollectionAssert.AreEqual(Request().Concepts!.Select(c => c.Name).ToList(), listed.Header.Concepts!.Select(c => c.Name).ToList());
+
+        // Nobody changed its text: the same note, its previous text in its history, the changes since then.
+        var update = ExtractionSectionRules.UpdateRequest(listed, null)!.Extraction;
+        var cited = await fixture.AddNoteAsync("CPC 6128", "amstrad cpc computer history colour monitor disc drive 6128");
+        await fixture.RunAsync();
+        var again = await PrepareAsync(fixture, update);
+        var replaced = await fixture.Service.Summaries.SaveExtractionAsync(Saving(update, again, $"Then the 6128 (#{cited.NoteNumber})."));
+
+        Assert.IsTrue(replaced.IsValid, string.Join(" | ", replaced.ListErrorMessage));
+        Assert.AreEqual(first.NoteId, replaced.Entity.NoteId, "the same note");
+        var note = (await fixture.Service.Notes.GetExtendedAsync(first.NoteId)).Entity;
+        Assert.AreEqual(notes.Retro, note.FolderId, "where it was");
+        StringAssert.Contains(note.Description, "## Changes since ");
+        StringAssert.Contains(note.Description, $"- New sources: #{cited.NoteNumber} «CPC 6128»");
+        StringAssert.Contains(note.Description, "Then the 6128");
+        Assert.IsFalse(note.Description.Contains("The CPC came in 1984"));
+        Assert.IsTrue(ExtractionDocument.IsAsWritten(note.Description));
+        var history = (await fixture.Service.History.GetNoteHistoryAsync(first.NoteId)).Entity;
+        Assert.IsTrue(history.Restorable.Count > 0, "the previous text, in its history");
+        var original = note.Resources.Single(ExtractionDocument.IsOriginal);
+        StringAssert.Contains(original.Description, "fake-chat");
+        Assert.IsNotNull(note.Resources.SingleOrDefault(r => r.Name == "photo.txt"), "the file of the person stays");
+        var derivedFrom = note.TraceNotesTo.Where(t => t.ToId != mine.NoteId).Select(t => t.ToId).ToList();
+        CollectionAssert.AreEquivalent(Read(again), derivedFrom, "the relations with the notes read now");
+        Assert.IsTrue(note.TraceNotesTo.Any(t => t.ToId == mine.NoteId), "the relation of the person stays");
+
+        // A person renames it: the topic is not the text, the update leaves it. Nothing changed in the notes: «No source changed».
+        var renamed = (await fixture.Service.Notes.GetAsync(first.NoteId)).Entity;
+        renamed.Topic = "My own title";
+        using (KntHistoryOrigin.Begin(EnumHistoryOrigin.Desktop))
+            Assert.IsTrue((await fixture.Service.Notes.SaveAsync(renamed)).IsValid);
+        listed = (await fixture.Service.Summaries.GetSavedExtractionsAsync()).Entity.Single();
+        Assert.IsTrue(listed.IsAsWritten, "the topic is not the text");
+        var same = ExtractionSectionRules.UpdateRequest(listed, null)!.Extraction;
+        Assert.IsTrue((await fixture.Service.Summaries.SaveExtractionAsync(Saving(same, await PrepareAsync(fixture, same), "The same notes."))).IsValid);
+        note = (await fixture.Service.Notes.GetExtendedAsync(first.NoteId)).Entity;
+        Assert.AreEqual("My own title", note.Topic, "a person's topic stays");
+        StringAssert.Contains(note.Description, "No source changed");
+        Assert.IsFalse(note.Description.Contains(ExtractionDocument.ConceptsAskedAgain), "its concepts were kept");
+
+        // A note read changes: only it is said.
+        var direct = (await fixture.Service.Notes.GetAsync(notes.Direct.NoteId)).Entity;
+        direct.Description += " It had a tape.";
+        Assert.IsTrue((await fixture.Service.Notes.SaveAsync(direct)).IsValid);
+        await fixture.RunAsync();
+        Assert.IsTrue((await fixture.Service.Summaries.SaveExtractionAsync(Saving(same, await PrepareAsync(fixture, same), "One note changed."))).IsValid);
+        note = (await fixture.Service.Notes.GetExtendedAsync(first.NoteId)).Entity;
+        StringAssert.Contains(note.Description, $"- Changed since then: #{notes.Direct.NoteNumber} «CPC history».");
+        Assert.IsFalse(note.Description.Contains("- New sources") || note.Description.Contains("- No longer read"), note.Description);
+
+        // A person changes its text: it is not touched, a new note related to it.
+        note.Description += "\r\nMy own comment.";
+        Assert.IsTrue((await fixture.Service.Notes.SaveAsync(note.GetSimpleDto<NoteDto>())).IsValid);
+        listed = (await fixture.Service.Summaries.GetSavedExtractionsAsync()).Entity.Single();
+        Assert.AreEqual((false, ExtractionSectionRules.Edited), (listed.IsAsWritten, ExtractionSectionRules.State(listed)));
+
+        var updateAgain = ExtractionSectionRules.UpdateRequest(listed, null)!.Extraction;
+        var created = await fixture.Service.Summaries.SaveExtractionAsync(Saving(updateAgain, await PrepareAsync(fixture, updateAgain), "The third text."));
+
+        Assert.IsTrue(created.IsValid, string.Join(" | ", created.ListErrorMessage));
+        Assert.AreNotEqual(first.NoteId, created.Entity.NoteId, "a new note");
+        StringAssert.EndsWith((await fixture.Service.Notes.GetAsync(first.NoteId)).Entity.Description, "My own comment.", "not touched");
+        var newNote = (await fixture.Service.Notes.GetExtendedAsync(created.Entity.NoteId)).Entity;
+        Assert.AreEqual(notes.Retro, newNote.FolderId, "in the folder of the one it updates");
+        StringAssert.Contains(newNote.Description, $"> Update of #{first.NoteNumber}, that was changed after KNote wrote it");
+        StringAssert.Contains(newNote.Description, "No source changed");
+        var last = newNote.TraceNotesTo.OrderBy(t => t.Order).Last();
+        Assert.AreEqual(first.NoteId, last.ToId, "related to the one it updates");
+
+        list = (await fixture.Service.Summaries.GetSavedExtractionsAsync()).Entity;
+        Assert.AreEqual(2, list.Count);
+        Assert.AreEqual(created.Entity.NoteId, list[0].NoteId, "the newest first");
+
+        // Without its header, or another note: it can't be updated.
+        note = (await fixture.Service.Notes.GetExtendedAsync(first.NoteId)).Entity;
+        note.Description = ExtractionDocument.WithoutHeader(note.Description);
+        Assert.IsTrue((await fixture.Service.Notes.SaveAsync(note.GetSimpleDto<NoteDto>())).IsValid);
+        listed = (await fixture.Service.Summaries.GetSavedExtractionsAsync()).Entity.Single(e => e.NoteId == first.NoteId);
+        Assert.AreEqual((false, ExtractionSectionRules.HeaderRemoved), (listed.CanUpdate, ExtractionSectionRules.State(listed)));
+        foreach (var noteId in new[] { first.NoteId, notes.Garden.NoteId })
+        {
+            var refused = await fixture.Service.Summaries.SaveExtractionAsync(Saving(Request(r => r.UpdateNoteId = noteId), again, "Text."));
+            Assert.IsFalse(refused.IsValid);
+            Assert.AreEqual(KntSummaryTexts.NotAnExtraction, refused.ErrorMessage);
+        }
     }
 }

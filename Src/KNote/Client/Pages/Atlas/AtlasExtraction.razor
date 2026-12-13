@@ -6,7 +6,9 @@
    queues it in the Server (one more kind of the jobs of the summaries: the same queue, progress and cancellation; it goes on if the page
    is left; back, it shows the last extraction, DocumentProcessRules.ForExtraction) with the concepts and the choice of the estimate, if
    there is one; «Cancel» and «Open the note». A change of any field discards the estimate and the choice. Format, words, language, model
-   and folders are kept in the browser for the user and the repository; the request and the period, not. *@
+   and folders are kept in the browser for the user and the repository; the request and the period, not. «Saved extractions»
+   (5.2b, K31, K35): the notes of the extractions of the repository, read from the Server each time (and when a run ends): «Open» and
+   «Update», a run of the same queue with the model chosen above (ExtractionSectionRules.UpdateRequest). *@
 
 @implements IDisposable
 @inject IStore store
@@ -14,6 +16,7 @@
 @inject KntWindows kntWindows
 @inject IJSRuntime js
 @inject AuthenticationStateProvider authenticationStateProvider
+@inject ContextMenuService contextMenuService
 
 <KntFormSection Icon="@KntSections.AtlasExtraction.Icon" Title="@KntSections.AtlasExtraction.Text" Description="@ExtractionSectionRules.Help">
     <RadzenRow Gap="1rem">
@@ -141,12 +144,60 @@
                           IsBusy="@canceling.IsBusy" Click="OnCancel" />
         }
         <RadzenButton Text="@SummaryTexts.Estimate" Icon="calculate" ButtonStyle="ButtonStyle.Base" Variant="Variant.Text" Size="ButtonSize.Small"
-                      IsBusy="@estimating.IsBusy" BusyText="Estimating…" Disabled="@(Running || FieldsError != null)" Click="OnEstimate" />
+                      IsBusy="@estimating.IsBusy" BusyText="Estimating…" Disabled="@(Running || checkingUpdate.IsBusy || FieldsError != null)" Click="OnEstimate" />
         <RadzenButton Text="@ExtractionSectionRules.ReviewSources" Icon="checklist" ButtonStyle="ButtonStyle.Base" Variant="Variant.Text" Size="ButtonSize.Small"
                       Disabled="@(estimating.IsBusy || !(estimate?.Extraction?.Sources.Count > 0))" Click="OnReview" />
         <RadzenButton Text="@ExtractionSectionRules.Extract" Icon="auto_stories" ButtonStyle="ButtonStyle.Primary" Size="ButtonSize.Small"
-                      IsBusy="@starting.IsBusy" Disabled="@(Running || estimating.IsBusy || FieldsError != null)" Click="OnExtract" />
+                      IsBusy="@starting.IsBusy" Disabled="@(Running || estimating.IsBusy || checkingUpdate.IsBusy || FieldsError != null)" Click="OnExtract" />
     </RadzenStack>
+</KntFormSection>
+
+<KntFormSection Icon="history_edu" Title="@ExtractionSectionRules.SavedTitle" Description="@ExtractionSectionRules.SavedHelp">
+    <RadzenStack Orientation="Orientation.Horizontal" Gap="0.5rem" class="rz-mb-2" Wrap="FlexWrap.Wrap">
+        <RadzenButton Text="@ExtractionSectionRules.Open" Icon="open_in_new" Size="ButtonSize.Small" Variant="Variant.Text"
+                      Click="@(() => OnOpenSaved(SelectedSaved!))" Disabled="@(SelectedSaved == null)" />
+        <RadzenButton Text="@ExtractionSectionRules.Update" Icon="update" Size="ButtonSize.Small" Variant="Variant.Text"
+                      Click="@(() => OnUpdate(SelectedSaved!))" IsBusy="@(starting.IsBusy || checkingUpdate.IsBusy)"
+                      Disabled="@(SelectedSaved?.CanUpdate != true || Running || estimating.IsBusy)" />
+        <RadzenButton Text="@ExtractionSectionRules.Refresh" Icon="refresh" Size="ButtonSize.Small" Variant="Variant.Text" Click="LoadSavedAsync" />
+    </RadzenStack>
+    <EntityList List="saved" LoadFailed="savedLoadFailed" Retry="LoadSavedAsync" FailedText="The saved extractions could not be read.">
+        <NotRecordsFound>
+            <RadzenText TextStyle="TextStyle.Body2" class="rz-my-0">@ExtractionSectionRules.NoSaved</RadzenText>
+        </NotRecordsFound>
+        <AllItems>
+            <RadzenDataGrid Data="@saved" TItem="SavedExtractionDto" Density="@Density.Compact" AllowColumnResize="true" class="knt-list"
+                            AllowAlternatingRows="false" SelectionMode="DataGridSelectionMode.Single" @bind-Value="savedSelection"
+                            CellContextMenu="OnSavedContextMenu" RowDoubleClick="@(args => OnOpenSaved(args.Data!))">
+                <Columns>
+                    <RadzenDataGridColumn TItem="SavedExtractionDto" Title="Note" Width="80px">
+                        <Template Context="item">#@item.NoteNumber</Template>
+                    </RadzenDataGridColumn>
+                    <RadzenDataGridColumn TItem="SavedExtractionDto" Property="Topic" Title="Topic" />
+                    <RadzenDataGridColumn TItem="SavedExtractionDto" Title="Date" Width="110px">
+                        <Template Context="item">@item.Date.ToString("yyyy-MM-dd")</Template>
+                    </RadzenDataGridColumn>
+                    <RadzenDataGridColumn TItem="SavedExtractionDto" Title="Model">
+                        <Template Context="item">@item.Header?.Model</Template>
+                    </RadzenDataGridColumn>
+                    <RadzenDataGridColumn TItem="SavedExtractionDto" Title="Sources" Width="90px" TextAlign="TextAlign.Right">
+                        <Template Context="item">@ExtractionSectionRules.SourcesText(item)</Template>
+                    </RadzenDataGridColumn>
+                    <RadzenDataGridColumn TItem="SavedExtractionDto" Title="">
+                        <Template Context="item">@ExtractionSectionRules.State(item)</Template>
+                    </RadzenDataGridColumn>
+                </Columns>
+            </RadzenDataGrid>
+        </AllItems>
+    </EntityList>
+    @if (checkingUpdate.IsBusy)
+    {
+        <RadzenText TextStyle="TextStyle.Body2" class="rz-my-0 rz-mt-1">@ExtractionSectionRules.CheckingUpdate</RadzenText>
+    }
+    else if (SelectedSaved is { CanUpdate: false })
+    {
+        <RadzenText TextStyle="TextStyle.Body2" class="rz-my-0 rz-mt-1">@ExtractionSectionRules.NoHeader</RadzenText>
+    }
 </KntFormSection>
 
 @code {
@@ -177,12 +228,22 @@
     private readonly KntSingleFlight estimating = new();
     private readonly KntSingleFlight starting = new();
     private readonly KntSingleFlight canceling = new();
+    private readonly KntSingleFlight checkingUpdate = new();
     private readonly CancellationTokenSource disposal = new();
     private KntJobWatch? watch;
 
     private string? repositoryId;
     private string? userName;
     private bool parametersLoaded;
+
+    // «Saved extractions» (5.2b): read when the section opens, with «Refresh» and when a run of this section ends.
+    private List<SavedExtractionDto> saved = null!;
+    private bool savedLoadFailed;
+    private IList<SavedExtractionDto> savedSelection = new List<SavedExtractionDto>();
+    private Guid? listedAfterRun;
+    private bool runsRead;
+
+    private SavedExtractionDto? SelectedSaved => savedSelection.FirstOrDefault();
 
     private string ParametersKey => $"KNoteExtraction:{repositoryId}:{userName}";
 
@@ -210,6 +271,7 @@
             providerAlias = providers.Any(p => p.Alias == saved?.ProviderAlias) ? saved!.ProviderAlias : null;
         }
         parametersLoaded = true;
+        await LoadSavedAsync();
 
         // An extraction going on (or the last one): followed while it goes on (any change of the AI lane moves its place in the queue).
         watch = new KntJobWatch(store.JobsHub, job => job.Lane == KNote.Model.Jobs.EnumJobLane.Ai, ReadRunAsync);
@@ -274,6 +336,14 @@
             return false;
         if (runs.IsValid && DocumentProcessRules.ForExtraction(runs.Entity) is { } run)
             progress = run;
+        // A run that ended with its note: the list has it now (not the first time: the list was just read).
+        if (progress is { Phase: EnumDocumentProcessPhase.Completed } done && done.JobId != listedAfterRun)
+        {
+            listedAfterRun = done.JobId;
+            if (runsRead)
+                await LoadSavedAsync();
+        }
+        runsRead = true;
         await InvokeAsync(StateHasChanged);
         return Running;
     }
@@ -387,6 +457,67 @@
         progress = result.Entity;
         watch?.Start();
     });
+
+    private async Task LoadSavedAsync()
+    {
+        var result = await store.Summaries.GetSavedExtractionsAsync(disposal.Token);
+        if (disposal.IsCancellationRequested)
+            return;
+        savedLoadFailed = !result.IsValid;
+        if (result.IsValid)
+        {
+            saved = result.Entity.ToList();
+            savedSelection = saved.Where(s => savedSelection.Any(x => x.NoteId == s.NoteId)).ToList();
+        }
+        await InvokeAsync(StateHasChanged);
+    }
+
+    private void OnSavedContextMenu(DataGridCellMouseEventArgs<SavedExtractionDto> args)
+    {
+        savedSelection = [args.Data!];
+        var actions = new List<KntAction> { new(ExtractionSectionRules.Open, "open_in_new", () => OnOpenSaved(args.Data!)) };
+        if (args.Data!.CanUpdate)
+            actions.Add(new(ExtractionSectionRules.Update, "update", () => OnUpdate(args.Data!)));
+        KntActionsMenu.Open(contextMenuService, args, actions);
+    }
+
+    // Opened right after the click (the browser only lets a window open then).
+    private Task OnOpenSaved(SavedExtractionDto item) => item == null ? Task.CompletedTask : kntWindows.OpenEditAsync(item.NoteId);
+
+    // «Update» (K31): its notes searched again first (its estimate: without the AI if it kept its concepts; else one call for them, not
+    // made again by the run); then asked with what changed, what it takes and what it does with the note (nothing focused if nothing
+    // changed: Enter doesn't write it again); then a run of the queue, followed as an extraction.
+    private async Task OnUpdate(SavedExtractionDto item)
+    {
+        if (item?.CanUpdate != true || Running || estimating.IsBusy || starting.IsBusy || checkingUpdate.IsBusy)
+            return;
+        DocumentProcessEstimateDto? estimate = null;
+        await checkingUpdate.RunAsync(async () =>
+        {
+            var result = await store.Summaries.EstimateDocumentAsync(ExtractionSectionRules.UpdateRequest(item, providerAlias)!, disposal.Token);
+            if (result.IsValid)
+                estimate = result.Entity;
+        });
+        if (estimate == null || disposal.IsCancellationRequested)
+            return;
+        var question = ExtractionSectionRules.UpdateQuestion(item, estimate.Model, estimate);
+        RenderFragment message = @<div>@foreach (var line in question.Split("\n\n")) { <p class="rz-my-2">@line</p> }</div>;
+        var go = await dialogService.Confirm(message, ExtractionSectionRules.SavedTitle, new ConfirmOptions
+        {
+            OkButtonText = ExtractionSectionRules.Update, CancelButtonText = "Cancel",
+            AutoFocusFirstElement = !ExtractionSectionRules.NothingChanged(item, estimate)
+        });
+        if (go != true || disposal.IsCancellationRequested)
+            return;
+        await starting.RunAsync(async () =>
+        {
+            var result = await store.Summaries.SummarizeDocumentAsync(ExtractionSectionRules.UpdateRequest(item, providerAlias, estimate)!, disposal.Token);
+            if (disposal.IsCancellationRequested || !result.IsValid)
+                return;
+            progress = result.Entity;
+            watch?.Start();
+        });
+    }
 
     // The estimate going on, or else only this run: the others of the user go on.
     private Task OnCancel()

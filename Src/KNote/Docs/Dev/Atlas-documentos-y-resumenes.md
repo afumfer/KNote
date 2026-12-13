@@ -184,7 +184,7 @@ nunca lo pisa la IA, y describir o leer un recurso nunca cambia la fecha de modi
 - **La nota** (`SaveExtractionAsync`, Staff; `Model/Core/ExtractionDocument`): tipo `@KNoteExtraction` (nota de KNote, no del sistema: se
   indexa y se cita, pero no es fuente de resúmenes, sugeridas ni otras extracciones), en la carpeta pedida o, si es del sistema o ya no
   existe, en «KNote Summary». Tema, la petición en una línea. Texto: la cabecera oculta `<!-- knt-extraction {...} -->` (petición, formato,
-  ámbito, modelo, fecha, notas leídas con su huella y la huella del texto, para «Update» en la 5.2: `IsAsWritten`), los datos, el cuerpo, las
+  ámbito, idioma, modelo, fecha, conceptos, notas leídas con su huella y la huella del texto: `IsAsWritten`), los datos, el cuerpo, las
   tres partes y la tabla de fuentes con el motivo de cada una. Original de la IA adjunto; `@DerivedFrom` hacia cada nota leída, las citadas
   primero; las notas leídas no cambian. Cancelada o fallida, no se guarda nada.
 - Tests: `Tests/ExtractionPlanRulesTests`, `ExtractionSourceRulesTests`, `ExtractionDocumentTests`, `ExtractionWritingRulesTests`,
@@ -198,6 +198,35 @@ nunca lo pisa la IA, y describir o leer un recurso nunca cambia la fecha de modi
   vale: la IA vuelve a planear). **Cambiar cualquier campo descarta la estimación y la elección.** Se recuerdan formato, palabras, idioma,
   modelo y las dos carpetas (`ExtractionParametersDto`), nunca la petición ni el periodo. La sección sigue la última extracción
   (`DocumentProcessRules.ForExtraction`). Tests: `Tests/ExtractionSectionRulesTests`.
+- **«Saved extractions» y «Update» (5.2b, K31, K35)**:
+  - **La lista no se guarda en ningún sitio**: `GetSavedExtractionsAsync` (Staff) busca las notas `@KNoteExtraction` con el filtro de notas
+    y lee la cabecera de cada una (`SavedExtractionDto`: nota, cabecera, `IsAsWritten`), la más nueva primero. Sin cabecera (una persona
+    la borró) sigue en la lista, sin «Update» (`CanUpdate`; la lista dice «header removed» y, seleccionada, `NoHeader`).
+  - **«Update»** es una extracción más de la cola con `ExtractionRequestDto.UpdateNoteId`
+    (`ExtractionSectionRules.UpdateRequest`): la petición, el formato, las palabras, las carpetas, el periodo, el idioma y **los conceptos
+    de la cabecera** (sin plan; las guardadas antes de la 5.2b no los tienen y se vuelven a planear), con el modelo elegido en la sección;
+    las notas se buscan otra vez. `UpdateNoteId` entra en la clave de la ejecución, y `AiKnowledgeExtractor.With` lo pasa al guardado
+    (sin él, el test de la API vio que se guardaba como una extracción nueva).
+  - **Antes de preguntar se estima** (`EstimateDocumentAsync` en la Web, `AiDocumentProcessor.EstimateAsync` en `ClientWin`): las notas
+    se buscan otra vez sin la IA si la cabecera tiene conceptos (si no, la llamada del plan, cuyos conceptos pasan a la ejecución con
+    `UpdateRequest(saved, alias, estimate)`: no se paga dos veces). `UpdateQuestion(saved, model, estimate)` dice lo que cambió
+    (`ExtractionDocument.CompareSources`, solo las fuentes incluidas, la misma comparación que «Changes since»), las llamadas y el tiempo,
+    y qué hará con la nota. Con `NothingChanged`, «Cancel» es el botón por defecto: Enter no gasta llamadas (motivo: el propietario
+    preguntó si «Update» llamaba al modelo aunque nada hubiera cambiado; lo hace, la extracción entera, decenas de llamadas).
+  - **Al guardar** (`SaveExtractionAsync`), `IsAsWritten` se comprueba **en ese momento**, no en la lista: si nadie cambió el texto, se
+    reemplaza en **la misma nota** (su carpeta y su tema no cambian; el original adjunto, que se reconoce por su descripción
+    `ExtractionDocument.IsOriginal`, y las relaciones `@DerivedFrom` se sustituyen; lo que añadió una persona se queda) y la versión
+    anterior queda en el historial. Si una persona lo cambió, una **nota nueva** en la carpeta de la anterior, con «Update of #N…» en los
+    datos y `@DerivedFrom` hacia ella (la última). Una nota que no es una extracción con cabecera: `KntSummaryTexts.NotAnExtraction`.
+  - **«## Changes since yyyy-mm-dd»** (`ExtractionDocument.Changes`, sin IA) va tras los datos: las fuentes nuevas, las cambiadas y las
+    que ya no se leen; o «No source changed». **Cambiada es la nota misma**: su huella (`PeriodNoteDto.SourceHash`: tema, texto, tareas y
+    descripciones de sus recursos) se toma en `KntExtractionSources` **antes** de añadir los fragmentos de sus documentos, que dependen
+    de los conceptos y del límite de 30: con ellos, una nota que nadie tocó salía cambiada (el dueño lo vio en sus pruebas). Cabecera
+    versión 2; en la 1 la huella llevaba los fragmentos y se decide por la fecha de la nota. Sin conceptos en la cabecera, la IA los pide
+    otra vez y salen otras notas: «Changes since» lo dice (`ConceptsAskedAgain`) para que no parezca que cambiaron las notas. Con los
+    conceptos guardados, actualizar sin cambios da «No source changed» (`ExtractionServiceTests`).
+  - El historial agrupa los cambios del mismo usuario y origen en 10 minutos (`HistoryRules.CanGroup`): una actualización justo después
+    de extraer queda en la misma fila que la extracción, sin versión anterior propia, como cualquier cambio de esa sesión.
 
 ## En el `Server` (`SummaryController`, `api/summaries`; recursos en `api/resources`)
 
@@ -213,6 +242,7 @@ nunca lo pisa la IA, y describir o leer un recurso nunca cambia la fecha de modi
   necesita un modelo que vea imágenes).
 - Resúmenes programados: `GET/PUT api/summaries/schedules` y `POST schedules/{id}/run` (el comando y `KntJobEngine.RunNow`), los tres
   `ProjectManager, Admin`. El trabajo lo registra `KntAtlasJobs` con la cuenta de la sección `Email` (con `Host` y `FromAddress`).
+- Extracciones guardadas: `GET api/summaries/extractions` (Staff+); su «Update» va por `documents` con `UpdateNoteId`.
 
 ## En la Web
 
@@ -249,7 +279,11 @@ nunca lo pisa la IA, y describir o leer un recurso nunca cambia la fecha de modi
   `Accepted(Chosen)`): «Estimate» con su `CancellationTokenSource` (la cancela «Cancel» o el cambio de un campo; la petición se corta en el
   `Server`, que para la llamada del plan); «Extract» con `KntSingleFlight`; el progreso con `KntJobWatch`. La petición se lee con `oninput`
   (los botones siguen lo escrito). Campos recordados en `localStorage` (`KNoteExtraction:{RepositoryId}:{usuario}`), las carpetas solo si
-  siguen existiendo. Sin rutas nuevas: `EstimateDocumentAsync`/`SummarizeDocumentAsync` con `Kind = Extraction`.
+  siguen existiendo. Sin rutas nuevas: `EstimateDocumentAsync`/`SummarizeDocumentAsync` con `Kind = Extraction`. «Saved extractions»: la
+  lista (`GET api/summaries/extractions`, Staff+) se lee al abrir, con «Refresh» y cuando una ejecución de la sección acaba con su nota
+  (una vez por ejecución); «Open» (también doble clic) y «Update» (`EstimateDocumentAsync` con `checkingUpdate`, que deshabilita Estimate y Extract y
+  dice `CheckingUpdate`; después `dialogService.Confirm` con la pregunta en párrafos y `AutoFocusFirstElement = false` si nada cambió,
+  y `SummarizeDocumentAsync`), también en el clic derecho.
 
 ## En ClientWin
 
@@ -297,5 +331,9 @@ nunca lo pisa la IA, y describir o leer un recurso nunca cambia la fecha de modi
   (`DiscardedText`: un aviso de «estimación perdida» no se pudo explicar sin él). «Review sources…» abre `ReviewSourcesCtrl` (incluido, modal, `Views/ReviewSourcesForm` en código: casillas, #, tema, carpeta,
   concepto y motivo). «Extract» por `Store.DocumentProcessing.Start`; la sección sigue `FindExtraction` (`ExtractionRun`). Campos
   recordados en `AppUserState.Session.Extractions` por repositorio y usuario, escritos con `SaveSettings` al estimar, extraer, cambiar de
-  repositorio o cerrar. `ChooseFolder` (recibe la carpeta actual), `RunReview`, `ChooseModel`, `CreateChatClient` y `SaveSettings` son
-  `internal`. Tests: `RepositoryExtractionCtrlTests`, `ConfigSerializationTests`.
+  repositorio o cerrar. «Saved extractions»: `LoadSavedAsync` al cargar el repositorio, con «Refresh» y cuando la ejecución de la sección
+  acaba con su nota (`_listedAfterRun`, una vez por ejecución), conservando la seleccionada (`SelectedSaved`, que escribe la vista); la
+  lista (`KntListView`) se rehace solo si cambia. «Update» (`UpdateSavedAsync`) estima (`IsCheckingUpdate`, con la barra de espera),
+  pregunta con `Confirm` (`KntMessageBox` con `MessageBoxDefaultButton.Button2` si nada cambió) y arranca con
+  `Store.DocumentProcessing.Start`; «Open» abre la nota en su editor. `ChooseFolder` (recibe la carpeta actual), `RunReview`, `ChooseModel`,
+  `CreateChatClient`, `Confirm` y `SaveSettings` son `internal`. Tests: `RepositoryExtractionCtrlTests`, `ConfigSerializationTests`.

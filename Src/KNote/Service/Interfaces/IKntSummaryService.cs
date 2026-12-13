@@ -76,8 +76,13 @@ public interface IKntSummaryService
 
     /// <summary>Keeps an extraction of knowledge in a new note @KNoteExtraction (K28, K30: the document of ExtractionDocument, with its request
     /// in a hidden header), in the folder asked for or «KNote Summary», related to each note read (@DerivedFrom), with the original of the
-    /// AI attached. Staff.</summary>
+    /// AI attached. Staff. With Request.UpdateNoteId («Update», K31, 5.2b): the text of that note is replaced if nobody changed it (its
+    /// previous version in its history), else a new note related to it is created; both with «Changes since».</summary>
     Task<Result<NoteDto>> SaveExtractionAsync(ExtractionSaveDto extraction);
+
+    /// <summary>The saved extractions of the repository (K35, 5.2b): the notes @KNoteExtraction with their header (read each time), the
+    /// newest first. Staff.</summary>
+    Task<Result<List<SavedExtractionDto>>> GetSavedExtractionsAsync();
 
     /// <summary>The scheduled summaries (stage 3b, B16, B20) with where each one is and the model that makes them. ProjectManager.</summary>
     Task<Result<ScheduledSummariesInfoDto>> GetScheduledSummariesAsync();

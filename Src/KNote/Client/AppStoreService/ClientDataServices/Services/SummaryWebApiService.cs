@@ -32,6 +32,9 @@ public class SummaryWebApiService : BaseService, ISummaryWebApiService
         SendAsync<List<DocumentTranslationDto>>(ct => _httpClient.GetAsync($"api/summaries/documents/{resourceId}/translations", ct),
             "Translations of the document", cancellationToken: cancellationToken);
 
+    public Task<Result<List<SavedExtractionDto>>> GetSavedExtractionsAsync(CancellationToken cancellationToken = default) =>
+        SendAsync<List<SavedExtractionDto>>(ct => _httpClient.GetAsync("api/summaries/extractions", ct), "Saved extractions", cancellationToken: cancellationToken);
+
     public Task<Result<NoisePolicyDto>> GetNoisePolicyAsync(CancellationToken cancellationToken = default) =>
         SendAsync<NoisePolicyDto>(ct => _httpClient.GetAsync("api/summaries/noise-policy", ct), "Noise policy", cancellationToken: cancellationToken);
 

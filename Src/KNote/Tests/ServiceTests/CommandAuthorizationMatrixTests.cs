@@ -149,7 +149,8 @@ public class CommandAuthorizationMatrixTests
             "KntSummaryPreparePeriodAsyncCommand", "KntSummarySavePeriodSummaryAsyncCommand");
         // KNote Atlas, stage 5 (K32): an extraction of knowledge, as a summary (who asks for summaries).
         Add(nameof(EnumRoles.Staff),
-            "KntSummaryPrepareExtractionAsyncCommand", "KntSummarySaveExtractionAsyncCommand");
+            "KntSummaryPrepareExtractionAsyncCommand", "KntSummarySaveExtractionAsyncCommand",
+            "KntSummaryGetSavedExtractionsAsyncCommand");
 
         Add(nameof(EnumRoles.ProjectManager),
             "KntFoldersSaveAsyncCommand", "KntFoldersDeleteAsyncCommand",

@@ -100,4 +100,98 @@ public static class ExtractionSectionRules
     /// <summary>Why the estimate is gone: a field changed after it (an estimate is of the fields as they were). field: its label.</summary>
     public static string DiscardedText(string field) =>
         $"The estimate was discarded: «{field}» changed. Estimate it again to see the notes it will read.";
+
+    // «Saved extractions» (K31, K35, 5.2b).
+    public const string SavedTitle = "Saved extractions";
+    public const string SavedHelp =
+        "«Update» searches the notes again and writes the extraction with the model chosen above (the other fields are the extraction's " +
+        "own). If nobody changed its text, it is replaced and the previous one stays in its History; else a new note is created.";
+    public const string NoSaved = "No extraction was saved in this repository yet.";
+    public const string Edited = "edited";
+    public const string NoHeader = "Its header was removed: it can't be updated.";
+    public const string HeaderRemoved = "header removed";
+    public const string Open = "Open";
+    public const string Update = "Update";
+    public const string Refresh = "Refresh";
+
+    /// <summary>What the list says of a saved extraction: nothing, «edited» (a person changed its text) or that it can't be updated.
+    /// (its header removed: NoHeader says why, under the list).</summary>
+    public static string State(SavedExtractionDto saved) =>
+        saved == null ? "" : !saved.CanUpdate ? HeaderRemoved : saved.IsAsWritten ? "" : Edited;
+
+    /// <summary>The notes it read, as the list says them.</summary>
+    public static string SourcesText(SavedExtractionDto saved) => saved?.Header == null ? "" : $"{saved.Header.Sources?.Count ?? 0:N0}";
+
+    /// <summary>
+    /// The run of «Update» (K31): the extraction's own request, format, words, folders, period, language and concepts, with the model chosen
+    /// in the section. Without concepts in its header, the ones of its estimate (UpdateCheck asked the AI for them: not asked twice); without
+    /// either, the run asks for them. Null if it can't be updated.
+    /// </summary>
+    public static DocumentProcessRequestDto UpdateRequest(SavedExtractionDto saved, string providerAlias, DocumentProcessEstimateDto estimate = null)
+    {
+        if (saved?.CanUpdate != true)
+            return null;
+        var header = saved.Header;
+        return new DocumentProcessRequestDto
+        {
+            Kind = EnumDocumentProcessKind.Extraction,
+            ProviderAlias = providerAlias,
+            Language = header.Language?.Trim(),
+            Extraction = new ExtractionRequestDto
+            {
+                Request = header.Request.Trim(),
+                Format = header.ExtractionFormat,
+                Words = ExtractionDocument.ClampWords(header.Words),
+                SearchFolderId = header.SearchFolderId,
+                From = header.From?.Date,
+                To = header.To?.Date,
+                FolderId = header.FolderId,
+                Concepts = header.Concepts?.Count > 0 ? header.Concepts : estimate?.Extraction?.Concepts?.Count > 0 ? estimate.Extraction.Concepts : null,
+                UpdateNoteId = saved.NoteId
+            }
+        };
+    }
+
+    public const string CheckingUpdate = "Searching the notes again to see what changed…";
+
+    /// <summary>
+    /// Whether nothing changed in the notes an update would read (its estimate, UpdateRequest without the concepts of an estimate): then
+    /// writing it again is only worth it with another model, and the question says so (Cancel by default).
+    /// </summary>
+    public static bool NothingChanged(SavedExtractionDto saved, DocumentProcessEstimateDto estimate) =>
+        !ExtractionDocument.CompareSources(saved?.Header, estimate?.Extraction?.Sources).Any;
+
+    /// <summary>
+    /// What «Update» asks before it starts (K31), from its estimate (the notes searched again, without the AI if the extraction kept its
+    /// concepts): what changed in its notes, what writing it again takes, and what it will do with the note as it is now.
+    /// </summary>
+    public static string UpdateQuestion(SavedExtractionDto saved, string model, DocumentProcessEstimateDto estimate)
+    {
+        var changes = ExtractionDocument.CompareSources(saved.Header, estimate?.Extraction?.Sources);
+        var since = ExtractionDocument.Since(saved.Header);
+        var lines = new List<string>();
+        if (changes.Any)
+        {
+            var parts = new List<string>();
+            if (changes.Added.Count > 0)
+                parts.Add(changes.Added.Count == 1 ? "1 new source" : $"{changes.Added.Count} new sources");
+            if (changes.Changed.Count > 0)
+                parts.Add($"{changes.Changed.Count} changed");
+            if (changes.Gone.Count > 0)
+                parts.Add($"{changes.Gone.Count} no longer read");
+            lines.Add($"Since{since}: {string.Join(", ", parts)}.");
+        }
+        else
+            lines.Add($"No source changed since{since}.");
+        if (changes.ConceptsAskedAgain)
+            lines.Add(ExtractionDocument.ConceptsAskedAgain);
+        var calls = estimate?.Calls ?? 0;
+        var time = estimate?.Seconds is double seconds ? $", about {SummaryTexts.Duration(seconds)}" : "";
+        lines.Add($"Writing it takes {(calls == 1 ? "1 call" : $"{calls:N0} calls")} to {model}{time}.");
+        lines.Add(saved.IsAsWritten
+            ? $"Its text is replaced in #{saved.NoteNumber}; the current one stays in its History."
+            : $"#{saved.NoteNumber} was edited after KNote wrote it: it is not changed, the update goes to a new note related to it.");
+        lines.Add(changes.Any ? "Update it?" : "Write it again anyway?");
+        return string.Join("\n\n", lines);
+    }
 }

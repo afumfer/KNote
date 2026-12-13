@@ -47,6 +47,8 @@ internal class FakeExtractionView : IViewExtraction
 {
     public List<string> ShownInfo { get; } = new();
     public int RefreshViewCount { get; private set; }
+    public List<(string Question, bool CancelByDefault)> Asked { get; } = new();
+    public bool Answer { get; set; } = true;
 
     public void ShowView() { }
     public Result<EControllerResult> ShowModalView() => new(EControllerResult.Executed);
@@ -57,6 +59,12 @@ internal class FakeExtractionView : IViewExtraction
     {
         ShownInfo.Add(info);
         return DialogResult.OK;
+    }
+
+    public bool Confirm(string question, string caption, bool cancelByDefault)
+    {
+        Asked.Add((question, cancelByDefault));
+        return Answer;
     }
 
     public Control PanelView() => throw new NotSupportedException($"{nameof(PanelView)} not configured for this test");

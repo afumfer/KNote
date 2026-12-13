@@ -21,6 +21,8 @@ public static class ExtractionDocument
     public const string NotFoundHeading = "## Not found";
     public const string ContradictionsHeading = "## Contradictions";
     public const string SourcesHeading = "## Sources";
+    // «Update» (K31, 5.2b): what changed in the notes read, written by KNote after the data.
+    public const string ChangesHeading = "## Changes since";
     // The body of the original attached, as the AI wrote it.
     public const string BodyHeading = "## Body";
 
@@ -40,6 +42,12 @@ public static class ExtractionDocument
     /// <summary>A note the extraction comes from (K30): its order (of its first citation; the ones not cited after them, in the order
     /// they are read) and its weight (its score).</summary>
     public sealed record Source(Guid NoteId, int NoteNumber, int Order, double Weight);
+
+    /// <summary>
+    /// «Update» of an extraction (K31, 5.2b): the header of the note brought up to date (what it read then) and, if a person changed
+    /// its text, its number (the update goes to a new note, related to it).
+    /// </summary>
+    public sealed record UpdateOf(ExtractionHeaderDto Previous, int? EditedNoteNumber = null);
 
     public static int ClampWords(int words) => Math.Clamp(words <= 0 ? DefaultWords : words, MinWords, MaxWords);
 
@@ -80,9 +88,9 @@ public static class ExtractionDocument
     }
 
     /// <summary>The text of the note of the extraction, with its hidden header first.</summary>
-    public static string Build(ExtractionSaveDto extraction, string searchFolderPath, DateTime date)
+    public static string Build(ExtractionSaveDto extraction, string searchFolderPath, DateTime date, UpdateOf update = null)
     {
-        var text = Text(extraction, searchFolderPath, date);
+        var text = Text(extraction, searchFolderPath, date, update);
         var header = Header(extraction, date, TextHash(text));
         return $"<!-- {MarkerName} {JsonSerializer.Serialize(header, JsonOptions)} -->\n{text}";
     }
@@ -127,6 +135,82 @@ public static class ExtractionDocument
         return text.ToString().TrimEnd() + "\n";
     }
 
+    /// <summary>The description of the original attached to the note (K30), by which «Update» finds it to replace it.</summary>
+    public static string OriginalDescription(string model, DateTime date) =>
+        $"{OriginalDescriptionStart} ({model}, {date:yyyy-MM-dd}), before anybody changed it.";
+
+    /// <summary>Whether a resource of the note of an extraction is the original KNote attached (K30).</summary>
+    public static bool IsOriginal(ResourceDto resource) =>
+        resource?.Description?.StartsWith(OriginalDescriptionStart, StringComparison.Ordinal) == true;
+
+    private const string OriginalDescriptionStart = "The extraction as the AI wrote it";
+
+    /// <summary>
+    /// What changed in the notes read since the extraction brought up to date (K31, 5.2b), written by KNote: the notes read now and not
+    /// then, the ones read then and not now, and the ones read both times that changed: the fingerprint of the note itself (SourceHash;
+    /// never the fragments of its documents, that depend on the concepts) or, in a header of format 1, that has fragments in it, the date
+    /// of the note after the one of the extraction. Without the concepts in the header (saved before 5.2b), the AI was asked for them again
+    /// and it says so: other concepts find other notes, and that is not a change of the notes.
+    /// </summary>
+    public static string Changes(ExtractionHeaderDto previous, IReadOnlyList<PeriodNoteDto> read, string mark = NoteCitationLinker.DefaultMark)
+    {
+        var changes = Compare(previous, read);
+        var text = new StringBuilder(ChangesHeading).Append(Since(previous)).Append("\n\n");
+        if (changes.ConceptsAskedAgain)
+            text.Append(ConceptsAskedAgain).Append("\n\n");
+        if (!changes.Any)
+            return text.Append("No source changed: the same notes are read, as they were.").ToString();
+        string Noted(SourceState n) => $"{PeriodSummaryRules.Label(n.NoteNumber, mark)} «{PeriodSummaryRules.Line(n.Topic)}»";
+        if (changes.Added.Count > 0)
+            text.Append($"- New sources: {string.Join(", ", changes.Added.Select(Noted))}.\n");
+        if (changes.Changed.Count > 0)
+            text.Append($"- Changed since then: {string.Join(", ", changes.Changed.Select(Noted))}.\n");
+        if (changes.Gone.Count > 0)
+            text.Append($"- No longer read: {string.Join(", ", changes.Gone.Select(s => PeriodSummaryRules.Label(s.NoteNumber, mark)))}.\n");
+        return text.ToString().TrimEnd();
+    }
+
+    /// <summary>A note read, as Compare sees it: its fingerprint (of the note itself) and its date.</summary>
+    public sealed record SourceState(Guid NoteId, int NoteNumber, string Topic, string Hash, DateTime ModificationDateTime);
+
+    /// <summary>What changed in the notes read (Compare), each list by number; ConceptsAskedAgain: the header had no concepts.</summary>
+    public sealed record SourceChanges(List<SourceState> Added, List<SourceState> Changed, List<ExtractionHeaderSourceDto> Gone, bool ConceptsAskedAgain)
+    {
+        public bool Any => Added.Count + Changed.Count + Gone.Count > 0;
+    }
+
+    /// <summary>The notes read now (the run) against the header (Changes says it in the note).</summary>
+    public static SourceChanges Compare(ExtractionHeaderDto previous, IEnumerable<PeriodNoteDto> read) =>
+        Compare(previous, (read ?? Enumerable.Empty<PeriodNoteDto>()).Select(n => new SourceState(n.NoteId, n.NoteNumber, n.Topic, SourceHash(n), n.ModificationDateTime)));
+
+    /// <summary>The notes an estimate would read (its sources included) against the header: what «Update» says before it is asked for.</summary>
+    public static SourceChanges CompareSources(ExtractionHeaderDto previous, IEnumerable<ExtractionSourceDto> sources) =>
+        Compare(previous, (sources ?? Enumerable.Empty<ExtractionSourceDto>()).Where(s => s.Included)
+            .Select(s => new SourceState(s.NoteId, s.NoteNumber, s.Topic, s.Hash, s.ModificationDateTime)));
+
+    private static SourceChanges Compare(ExtractionHeaderDto previous, IEnumerable<SourceState> read)
+    {
+        var before = (previous?.Sources ?? new List<ExtractionHeaderSourceDto>()).GroupBy(s => s.NoteId).ToDictionary(g => g.Key, g => g.First());
+        var now = read.GroupBy(n => n.NoteId).Select(g => g.First()).OrderBy(n => n.NoteNumber).ToList();
+        var byDate = previous?.Format < 2;
+        var added = now.Where(n => !before.ContainsKey(n.NoteId)).ToList();
+        var changed = now.Where(n => before.TryGetValue(n.NoteId, out var old)
+            && (byDate ? n.ModificationDateTime > previous.Date : old.Hash != n.Hash)).ToList();
+        var nowIds = now.Select(n => n.NoteId).ToHashSet();
+        var gone = before.Values.Where(s => !nowIds.Contains(s.NoteId)).OrderBy(s => s.NoteNumber).ToList();
+        return new SourceChanges(added, changed, gone, !(previous?.Concepts?.Count > 0));
+    }
+
+    /// <summary>« 2026-12-12»: the date of the extraction brought up to date, or nothing.</summary>
+    public static string Since(ExtractionHeaderDto previous) =>
+        previous?.Date is DateTime date && date > DateTime.MinValue ? $" {date:yyyy-MM-dd}" : "";
+
+    public const string ConceptsAskedAgain =
+        "The concepts were asked to the AI again (this extraction didn't keep them): the notes found can be others for that reason.";
+
+    /// <summary>The fingerprint of a note read, as the header keeps it: the one of the note itself (PeriodNoteDto.SourceHash).</summary>
+    public static string SourceHash(PeriodNoteDto note) => note?.SourceHash ?? ExtractionSourceRules.Hash(note);
+
     /// <summary>The notes the extraction comes from, in their order (K30): the ones read, the cited ones first.</summary>
     public static List<Source> Sources(ExtractionSaveDto extraction)
     {
@@ -140,7 +224,7 @@ public static class ExtractionDocument
             .ToList();
     }
 
-    private static string Text(ExtractionSaveDto extraction, string searchFolderPath, DateTime date)
+    private static string Text(ExtractionSaveDto extraction, string searchFolderPath, DateTime date, UpdateOf update)
     {
         var prepared = extraction.Prepared ?? new ExtractionPreparedDto();
         var read = (prepared.Notes ?? new List<PeriodNoteDto>()).Select(n => n.NoteNumber).ToHashSet();
@@ -161,7 +245,9 @@ public static class ExtractionDocument
         var contradictions = Part(extraction.Contradictions);
 
         var text = new StringBuilder();
-        text.Append(Data(extraction, searchFolderPath, date, notRecognized)).Append("\n\n");
+        text.Append(Data(extraction, searchFolderPath, date, notRecognized, update)).Append("\n\n");
+        if (update?.Previous != null)
+            text.Append(Changes(update.Previous, prepared.Notes, prepared.CitationMark)).Append("\n\n");
         text.Append(body.Length == 0 ? NothingWritten : body).Append("\n\n");
         text.Append(KeyPointsHeading).Append("\n\n").Append(keyPoints.Length == 0 ? NothingWritten : keyPoints).Append("\n\n");
         text.Append(NotFoundHeading).Append("\n\n").Append(NotFound(prepared.ConceptsWithoutSources, notFound)).Append("\n\n");
@@ -170,7 +256,8 @@ public static class ExtractionDocument
         return text.ToString().TrimEnd();
     }
 
-    private static string Data(ExtractionSaveDto extraction, string searchFolderPath, DateTime date, IReadOnlyCollection<int> notRecognized)
+    private static string Data(ExtractionSaveDto extraction, string searchFolderPath, DateTime date, IReadOnlyCollection<int> notRecognized,
+        UpdateOf update)
     {
         var request = extraction.Request ?? new ExtractionRequestDto();
         var prepared = extraction.Prepared ?? new ExtractionPreparedDto();
@@ -197,6 +284,8 @@ public static class ExtractionDocument
         data.Append($"\n>\n> {(extraction.Calls == 1 ? "1 call" : $"{extraction.Calls:N0} calls")} to the model, {Duration(extraction.Seconds)}");
         if (SummaryCitationRules.NotRecognizedText(notRecognized, prepared.CitationMark) is string citations)
             data.Append($" · {citations}");
+        if (update?.EditedNoteNumber is int edited)
+            data.Append($"\n>\n> Update of {PeriodSummaryRules.Label(edited, prepared.CitationMark)}, that was changed after KNote wrote it: it was not touched.");
         return data.ToString();
     }
 
@@ -234,8 +323,9 @@ public static class ExtractionDocument
             Request = request.Request?.Trim(), ExtractionFormat = request.Format, Words = ClampWords(request.Words),
             SearchFolderId = request.SearchFolderId, From = request.From?.Date, To = request.To?.Date, FolderId = request.FolderId,
             Language = extraction.Language, Model = extraction.Model, Date = date,
+            Concepts = extraction.Prepared?.Concepts?.Count > 0 ? extraction.Prepared.Concepts : request.Concepts,
             Sources = (extraction.Prepared?.Notes ?? new List<PeriodNoteDto>())
-                .Select(n => new ExtractionHeaderSourceDto { NoteId = n.NoteId, NoteNumber = n.NoteNumber, Hash = ExtractionSourceRules.Hash(n) }).ToList(),
+                .Select(n => new ExtractionHeaderSourceDto { NoteId = n.NoteId, NoteNumber = n.NoteNumber, Hash = SourceHash(n) }).ToList(),
             TextHash = textHash
         };
     }

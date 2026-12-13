@@ -23,9 +23,9 @@ public class RepositoryExtractionCtrlTests
     private static readonly AiProviderRef Other = new() { Alias = "Local", Provider = EnumAiProvider.Ollama, Model = "qwen" };
 
     private static readonly ExtractionSourceDto Read1 = new() { NoteId = Guid.NewGuid(), NoteNumber = 12, Topic = "Backups", Concept = "Backups",
-        Reason = EnumExtractionReason.Keywords, Keyword = "backup", IsDirect = true, Included = true };
+        Reason = EnumExtractionReason.Keywords, Keyword = "backup", IsDirect = true, Included = true, Hash = "h12" };
     private static readonly ExtractionSourceDto Read2 = new() { NoteId = Guid.NewGuid(), NoteNumber = 15, Topic = "NAS", Concept = "Backups",
-        Reason = EnumExtractionReason.Cited, FromNoteNumber = 12, Included = true };
+        Reason = EnumExtractionReason.Cited, FromNoteNumber = 12, Included = true, Hash = "h15" };
     private static readonly ExtractionSourceDto Out = new() { NoteId = Guid.NewGuid(), NoteNumber = 20, Topic = "Old", Concept = "Backups",
         Reason = EnumExtractionReason.Keywords, Keyword = "backup", IsDirect = true, Decision = EnumSelectionDecision.Out, SelectionReason = "Trash" };
 
@@ -36,6 +36,8 @@ public class RepositoryExtractionCtrlTests
         public required Store Store { get; init; }
         public required FakeExtractionView View { get; init; }
         public List<ExtractionRequestDto> Prepared { get; } = new();
+        public List<SavedExtractionDto> Saved { get; set; } = new();
+        public int SavedReads { get; set; }
         public int ModelCalls { get; set; }
     }
 
@@ -61,6 +63,11 @@ public class RepositoryExtractionCtrlTests
 
         var ctrl = new RepositoryExtractionCtrl(store) { SaveSettings = () => { } };
         var fixture = new Fixture { Ctrl = ctrl, Service = service, Store = store, View = view };
+        service.SummariesFake.GetSavedExtractionsAsyncImpl = () =>
+        {
+            fixture.SavedReads++;
+            return Task.FromResult(new Result<List<SavedExtractionDto>>(fixture.Saved.ToList()));
+        };
         service.SummariesFake.PrepareExtractionAsyncImpl = (request, _) =>
         {
             fixture.Prepared.Add(request);
@@ -83,7 +90,7 @@ public class RepositoryExtractionCtrlTests
     {
         NoteId = source.NoteId, NoteNumber = source.NoteNumber, Topic = source.Topic, Concept = source.Concept, Reason = source.Reason,
         Keyword = source.Keyword, FromNoteNumber = source.FromNoteNumber, IsDirect = source.IsDirect, Decision = source.Decision,
-        SelectionReason = source.SelectionReason, Included = source.Included
+        SelectionReason = source.SelectionReason, Included = source.Included, Hash = source.Hash
     };
 
     // Starts a run that calls no model and gives the request it was started with.
@@ -374,5 +381,113 @@ public class RepositoryExtractionCtrlTests
         public object? GetService(Type serviceType, object? serviceKey = null) => null;
 
         public void Dispose() { }
+    }
+
+    // 5.2b (K31, K35): «Saved extractions», «Open» and «Update».
+    private static SavedExtractionDto Saved(bool asWritten = true, bool withHeader = true) => new()
+    {
+        NoteId = Guid.NewGuid(), NoteNumber = 864, Topic = "Sinclair QL", IsAsWritten = asWritten,
+        Header = !withHeader ? null : new ExtractionHeaderDto
+        {
+            Request = "The history of the Sinclair QL", ExtractionFormat = EnumExtractionFormat.Timeline, Words = 1500, Language = "Spanish",
+            Model = "qwen", Date = new DateTime(2026, 12, 12), Concepts = new() { new() { Name = "Sinclair QL" } },
+            Sources = { new() { NoteId = Read1.NoteId, NoteNumber = 12, Hash = "h12" } }
+        }
+    };
+
+    [TestMethod]
+    public async Task TheSavedExtractions_AreRead_AndUpdate_AsksFirst_ThenQueuesTheExtractionsOwnRequest()
+    {
+        var f = await CreateAsync();
+        Assert.AreEqual(1, f.SavedReads, "read when the repository is loaded");
+        Assert.AreEqual(0, f.Ctrl.SavedExtractions.Count);
+        var asWritten = Saved();
+        var noHeader = Saved(withHeader: false);
+        f.Saved = new() { asWritten, noHeader };
+        await f.Ctrl.LoadSavedAsync();
+
+        Assert.AreEqual(2, f.Ctrl.SavedExtractions.Count);
+        Assert.IsFalse(f.Ctrl.CanUpdateSaved, "nothing selected");
+        f.Ctrl.SelectedSaved = f.Ctrl.SavedExtractions[1];
+        Assert.IsTrue(f.Ctrl.CanOpenSaved);
+        Assert.IsFalse(f.Ctrl.CanUpdateSaved, "without its header");
+
+        f.Ctrl.SelectedSaved = f.Ctrl.SavedExtractions[0];
+        f.Ctrl.Request = "The fields of the section are not the update's";
+        f.Ctrl.Provider = Other;
+        string? asked = null;
+        bool? cancelByDefault = null;
+        f.Ctrl.Confirm = (question, cancel) => { asked = question; cancelByDefault = cancel; return false; };
+        var started = RunWithoutModel(f.Store);
+        Assert.IsFalse(await f.Ctrl.UpdateSavedAsync(), "not accepted");
+        Assert.AreEqual(1, f.Prepared.Count, "its notes searched again before asking");
+        StringAssert.Contains(asked, "Since 2026-12-12: 1 new source.", "#15 is new: #12 was read as it is");
+        StringAssert.Contains(asked, "calls to qwen", "the model of the section");
+        StringAssert.Contains(asked, "Its text is replaced in #864; the current one stays in its History.");
+        StringAssert.Contains(asked, "Update it?");
+        Assert.IsFalse(cancelByDefault, "something changed");
+        Assert.IsFalse(f.Ctrl.IsCheckingUpdate);
+        Assert.IsNull(started());
+
+        f.Ctrl.Confirm = (_, _) => true;
+        Assert.IsTrue(await f.Ctrl.UpdateSavedAsync());
+        await f.Store.DocumentProcessing.Completion;
+
+        var request = started()!;
+        Assert.AreEqual(Other.Alias, request.ProviderAlias, "the model of the section");
+        Assert.AreEqual("Spanish", request.Language);
+        Assert.AreEqual(asWritten.NoteId, request.Extraction.UpdateNoteId);
+        Assert.AreEqual("The history of the Sinclair QL", request.Extraction.Request);
+        Assert.AreEqual(EnumExtractionFormat.Timeline, request.Extraction.Format);
+        CollectionAssert.AreEqual(new[] { "Sinclair QL" }, request.Extraction.Concepts.Select(c => c.Name).ToList());
+        Assert.AreEqual(0, f.ModelCalls, "nothing planned: the concepts of the extraction");
+        Assert.AreEqual(3, f.SavedReads, "read again when the run ends");
+        Assert.AreEqual(asWritten.NoteId, f.Ctrl.SelectedSaved?.NoteId, "the selection kept");
+    }
+
+    [TestMethod]
+    public async Task UpdateOfAnEditedExtraction_SaysItGoesToANewNote_AndTheListError_IsShown()
+    {
+        var f = await CreateAsync();
+        f.Saved = new() { Saved(asWritten: false) };
+        await f.Ctrl.LoadSavedAsync();
+        f.Ctrl.SelectedSaved = f.Ctrl.SavedExtractions.Single();
+        string? asked = null;
+        f.Ctrl.Confirm = (question, _) => { asked = question; return false; };
+
+        await f.Ctrl.UpdateSavedAsync();
+
+        StringAssert.Contains(asked, "#864 was edited after KNote wrote it: it is not changed, the update goes to a new note related to it.");
+        StringAssert.Contains(asked, "calls to gpt-6-luna", "the repository's recommended model");
+
+        var denied = new Result<List<SavedExtractionDto>>();
+        denied.AddErrorMessage("Access denied");
+        f.Service.SummariesFake.GetSavedExtractionsAsyncImpl = () => Task.FromResult(denied);
+        await f.Ctrl.LoadSavedAsync();
+        Assert.AreEqual("Access denied", f.Ctrl.SavedError);
+        Assert.AreEqual(1, f.Ctrl.SavedExtractions.Count, "the last list read stays");
+    }
+
+    [TestMethod]
+    public async Task UpdateWithNothingChanged_SaysIt_AndCancelIsTheDefault_WithoutTheAi()
+    {
+        var f = await CreateAsync();
+        var saved = Saved();
+        saved.Header!.Sources.Add(new() { NoteId = Read2.NoteId, NoteNumber = 15, Hash = "h15" });
+        f.Saved = new() { saved };
+        await f.Ctrl.LoadSavedAsync();
+        f.Ctrl.SelectedSaved = f.Ctrl.SavedExtractions.Single();
+        string? asked = null;
+        bool? cancelByDefault = null;
+        f.Ctrl.Confirm = (question, cancel) => { asked = question; cancelByDefault = cancel; return false; };
+        var started = RunWithoutModel(f.Store);
+
+        Assert.IsFalse(await f.Ctrl.UpdateSavedAsync());
+
+        StringAssert.Contains(asked, "No source changed since 2026-12-12.");
+        StringAssert.Contains(asked, "Write it again anyway?");
+        Assert.IsTrue(cancelByDefault, "nothing changed: Cancel is the default");
+        Assert.AreEqual(0, f.ModelCalls, "the concepts of the extraction: the search without the AI");
+        Assert.IsNull(started());
     }
 }

@@ -147,4 +147,111 @@ public class ExtractionDocumentTests
         Assert.AreEqual(ExtractionDocument.MaxWords, ExtractionDocument.ClampWords(100000));
         Assert.AreEqual(ExtractionDocument.MinWords, ExtractionDocument.ClampWords(10));
     }
+
+    [TestMethod]
+    public void TheHeader_KeepsTheConcepts_ForTheUpdate()
+    {
+        var header = ExtractionDocument.ReadHeader(ExtractionDocument.Build(Extraction(), null, Date))!;
+
+        CollectionAssert.AreEqual(new[] { "Amstrad CPC", "Prices" }, header.Concepts!.Select(c => c.Name).ToList());
+        Assert.IsNull(ExtractionDocument.ReadHeader("<!-- knt-extraction {\"request\":\"Old\"} -->\nText")!.Concepts, "the ones saved before 5.2b");
+    }
+
+    [TestMethod]
+    public void TheChanges_TheNewSources_TheChanged_AndTheOnesNoLongerRead()
+    {
+        var extraction = Extraction();
+        var games = extraction.Prepared.Notes[0];
+        var cpc = extraction.Prepared.Notes[1];
+        var gone = Guid.NewGuid();
+        var previous = new ExtractionHeaderDto
+        {
+            Date = new DateTime(2026, 12, 1),
+            Concepts = new() { new() { Name = "Amstrad CPC" } },
+            Sources =
+            {
+                new() { NoteId = games.NoteId, NoteNumber = 12, Hash = ExtractionSourceRules.Hash(games) },
+                new() { NoteId = cpc.NoteId, NoteNumber = 40, Hash = "another" },
+                new() { NoteId = gone, NoteNumber = 9 }
+            }
+        };
+
+        var changes = ExtractionDocument.Changes(previous, extraction.Prepared.Notes);
+
+        Assert.AreEqual("## Changes since 2026-12-01\n\n- Changed since then: #40 «The CPC 464».\n- No longer read: #9.", changes);
+
+        previous.Sources.RemoveAll(s => s.NoteId == games.NoteId);
+        StringAssert.Contains(ExtractionDocument.Changes(previous, extraction.Prepared.Notes, "KN#"), "- New sources: KN#12 «Roland in the caves».");
+
+        var same = new ExtractionHeaderDto
+        {
+            Date = new DateTime(2026, 12, 1),
+            Concepts = new() { new() { Name = "Amstrad CPC" } },
+            Sources = extraction.Prepared.Notes.Select(n => new ExtractionHeaderSourceDto { NoteId = n.NoteId, NoteNumber = n.NoteNumber, Hash = ExtractionSourceRules.Hash(n) }).ToList()
+        };
+        Assert.AreEqual("## Changes since 2026-12-01\n\nNo source changed: the same notes are read, as they were.", ExtractionDocument.Changes(same, extraction.Prepared.Notes));
+    }
+
+    [TestMethod]
+    public void AnUpdate_SaysItsChanges_AfterTheData_AndTheNoteChangedByAPerson()
+    {
+        var extraction = Extraction();
+        var previous = ExtractionDocument.ReadHeader(ExtractionDocument.Build(extraction, null, new DateTime(2026, 12, 1)))!;
+
+        var replaced = ExtractionDocument.Build(extraction, null, Date, new ExtractionDocument.UpdateOf(previous));
+        var text = ExtractionDocument.WithoutHeader(replaced);
+        Assert.IsTrue(text.IndexOf("> Extraction of knowledge") < text.IndexOf("## Changes since 2026-12-01"), "after the data");
+        Assert.IsTrue(text.IndexOf("## Changes since 2026-12-01") < text.IndexOf("The story of the CPC."), "before the body");
+        StringAssert.Contains(text, "No source changed");
+        Assert.IsFalse(text.Contains("Update of"), "the same note");
+        Assert.IsTrue(ExtractionDocument.IsAsWritten(replaced));
+        Assert.AreEqual(Date, ExtractionDocument.ReadHeader(replaced)!.Date);
+
+        var newNote = ExtractionDocument.Build(extraction, null, Date, new ExtractionDocument.UpdateOf(previous, 864));
+        StringAssert.Contains(newNote, "> Update of #864, that was changed after KNote wrote it: it was not touched.");
+        Assert.IsFalse(ExtractionDocument.Build(extraction, null, Date).Contains(ExtractionDocument.ChangesHeading), "a new extraction has no changes");
+    }
+
+    [TestMethod]
+    public void TheOriginal_IsFoundByItsDescription()
+    {
+        Assert.IsTrue(ExtractionDocument.IsOriginal(new ResourceDto { Description = ExtractionDocument.OriginalDescription("qwen", Date) }));
+        Assert.IsFalse(ExtractionDocument.IsOriginal(new ResourceDto { Description = "A photo of the CPC." }));
+        Assert.IsFalse(ExtractionDocument.IsOriginal(new ResourceDto()));
+    }
+
+    [TestMethod]
+    public void AChangedNote_IsTheNoteItself_NotTheFragmentsOfItsDocuments_OrByItsDateInAnOldHeader()
+    {
+        var note = new PeriodNoteDto { NoteId = Guid.NewGuid(), NoteNumber = 753, Topic = "01 Introduccion", Text = "The book.",
+            ModificationDateTime = new DateTime(2026, 11, 13), Resources = { "book.pdf: the manual" } };
+        note.SourceHash = ExtractionSourceRules.Hash(note);
+        var header = ExtractionDocument.ReadHeader(ExtractionDocument.Build(new ExtractionSaveDto
+        {
+            Request = new() { Request = "The QL" }, Model = "m", Body = "Text.",
+            Prepared = new() { Concepts = { new() { Name = "QL" } }, Notes = { note } }
+        }, null, new DateTime(2026, 12, 12)))!;
+        Assert.AreEqual(ExtractionHeaderDto.CurrentFormat, header.Format);
+
+        // Other concepts, other fragments of its documents: the same note.
+        note.Resources.Add("Fragment of book.pdf, p. 12: the 68008");
+        StringAssert.Contains(ExtractionDocument.Changes(header, new[] { note }), "No source changed");
+
+        // The note changed: its fingerprint.
+        var changed = new PeriodNoteDto { NoteId = note.NoteId, NoteNumber = 753, Topic = "01 Introduccion", Text = "The book, read again.",
+            ModificationDateTime = new DateTime(2026, 12, 13), Resources = { "book.pdf: the manual" } };
+        changed.SourceHash = ExtractionSourceRules.Hash(changed);
+        StringAssert.Contains(ExtractionDocument.Changes(header, new[] { changed }), "- Changed since then: #753 «01 Introduccion».");
+
+        // A header of format 1 (its fingerprints had the fragments): by the date of the note.
+        header.Format = 1;
+        header.Sources[0].Hash = "with fragments";
+        StringAssert.Contains(ExtractionDocument.Changes(header, new[] { note }), "No source changed", "not modified since");
+        StringAssert.Contains(ExtractionDocument.Changes(header, new[] { changed }), "- Changed since then: #753");
+
+        // Without the concepts (saved before 5.2b): asked to the AI again, and it is said.
+        Assert.IsFalse(ExtractionDocument.Changes(header, new[] { note }).Contains(ExtractionDocument.ConceptsAskedAgain));
+        header.Concepts = null;
+        StringAssert.Contains(ExtractionDocument.Changes(header, new[] { note }), ExtractionDocument.ConceptsAskedAgain);
+    }
 }

@@ -67,6 +67,10 @@ public class PeriodNoteDto
     public List<string> Changes { get; set; } = new();
     public bool ReadAsAtEnd { get; set; }
     public bool VersionNotExact { get; set; }
+    // An extraction of knowledge (5.2b, K31): the fingerprint of the note itself (topic, text, tasks and descriptions of its resources),
+    // taken before the fragments of its documents about the concepts are added to Resources: the same note, the same fingerprint,
+    // whatever the concepts. Null: ExtractionSourceRules.Hash of what is read.
+    public string SourceHash { get; set; }
 }
 
 /// <summary>A value of an attribute of a note as the repository gives it (IKntNoteRepository.GetAttributeValuesAsync).</summary>

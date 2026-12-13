@@ -58,7 +58,9 @@ public static class DocumentProcessRules
                 // The concepts and the notes of «Review sources…» (null: decided by the run) are part of what is asked.
                 .Append(extraction.Concepts == null ? "-" : string.Join(";", extraction.Concepts.Select(c =>
                     $"{Norm(c.Name)}:{string.Join(",", (c.Phrases ?? new()).Select(Norm))}:{string.Join(",", (c.Keywords ?? new()).Select(Norm))}"))).Append('|')
-                .Append(extraction.SourceNoteIds == null ? "-" : string.Join(",", extraction.SourceNoteIds.Distinct().OrderBy(id => id)));
+                .Append(extraction.SourceNoteIds == null ? "-" : string.Join(",", extraction.SourceNoteIds.Distinct().OrderBy(id => id))).Append('|')
+                // «Update» of a note (5.2b): another run than a new extraction with the same request.
+                .Append(extraction.UpdateNoteId);
         }
         else
         {

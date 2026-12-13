@@ -17,7 +17,9 @@ namespace KNote.ClientWin.Controllers;
 /// (Store.DocumentProcessing, as a period summary: after the others, and it goes on if the window is closed) with the concepts and the
 /// choice of the estimate, if there is one; its progress, «Cancel» and «Open the note». A change of any field discards the estimate and
 /// the choice. Format, words, language, model and folders are kept for the user and the repository (AppUserState.Session.Extractions);
-/// the request and the period, not. Included in the KNote Atlas window (no [KntAuthorize]: the commands decide, Staff).
+/// the request and the period, not. «Saved extractions» (5.2b, K31, K35): the extractions of the repository, read when the section opens,
+/// with «Refresh» and when its run ends; «Open» and «Update» (asked first: what it will do with the note; then a run of the same queue,
+/// with the model chosen in the section). Included in the KNote Atlas window (no [KntAuthorize]: the commands decide, Staff).
 /// </summary>
 public class RepositoryExtractionCtrl : CtrlViewEmbeddableBase<IViewExtraction>
 {
@@ -36,6 +38,8 @@ public class RepositoryExtractionCtrl : CtrlViewEmbeddableBase<IViewExtraction>
     private DateTime? _from;
     private DateTime? _to;
     private string _language = "";
+    // The run after whose end the list was read again (one reading per run).
+    private DocumentProcessRun _listedAfterRun;
 
     #endregion
 
@@ -122,13 +126,29 @@ public class RepositoryExtractionCtrl : CtrlViewEmbeddableBase<IViewExtraction>
 
     public string ProgressText => Progress == null ? "" : SummaryTexts.Progress(Progress);
 
-    public bool CanEstimate => Service != null && !IsRunning && !IsEstimating && Providers.Count > 0 && FieldsError == null;
+    public bool CanEstimate => Service != null && !IsRunning && !IsEstimating && !IsCheckingUpdate && Providers.Count > 0 && FieldsError == null;
 
     public bool CanReview => !IsEstimating && Estimate?.Extraction?.Sources.Count > 0;
 
-    public bool CanExtract => Service != null && !IsRunning && !IsEstimating && Providers.Count > 0 && FieldsError == null;
+    public bool CanExtract => Service != null && !IsRunning && !IsEstimating && !IsCheckingUpdate && Providers.Count > 0 && FieldsError == null;
 
     public bool CanOpenNote => !IsRunning && SummaryTexts.HasNote(Progress);
+
+    // «Saved extractions»: the newest first; null until they are read.
+    public List<SavedExtractionDto> SavedExtractions { get; private set; }
+
+    // Why the list could not be read, or null.
+    public string SavedError { get; private set; }
+
+    // The one selected in the list (the view writes it).
+    public SavedExtractionDto SelectedSaved { get; set; }
+
+    public bool CanOpenSaved => Service != null && SelectedSaved != null;
+
+    public bool CanUpdateSaved => Service != null && !IsRunning && !IsEstimating && !IsCheckingUpdate && Providers.Count > 0 && SelectedSaved?.CanUpdate == true;
+
+    // While «Update» searches the notes again, before it asks.
+    public bool IsCheckingUpdate { get; private set; }
 
     // The model (the repository's recommended LLM) and its client (replaced by the tests).
     internal Func<IKntService, Task<(AiProviderRef Provider, ResourceDescriberDto Info)>> ChooseModel { get; set; }
@@ -144,6 +164,9 @@ public class RepositoryExtractionCtrl : CtrlViewEmbeddableBase<IViewExtraction>
     // Writes the fields kept (Store.State) to disk: at «Estimate», «Extract» and when the section is closed. Store.SaveConfig is the
     // app's: the tests replace it.
     internal Action SaveSettings { get; set; }
+
+    // Asks before «Update» (replaced by the tests): the question and whether Cancel is the default; true, go on.
+    internal Func<string, bool, bool> Confirm { get; set; }
 
     #endregion
 
@@ -170,8 +193,45 @@ public class RepositoryExtractionCtrl : CtrlViewEmbeddableBase<IViewExtraction>
             Discard();
             Providers = Store.Settings.Ai.Providers.Where(p => p.IsChat).ToList();
             await ApplyParametersAsync(service);
+            SavedExtractions = null;
+            SavedError = null;
+            SelectedSaved = null;
+            View.RefreshView();
+            await LoadSavedAsync();
+            return;
         }
         View.RefreshView();
+    }
+
+    /// <summary>The saved extractions of the repository (read from their notes each time), keeping the one selected.</summary>
+    public async Task LoadSavedAsync()
+    {
+        var service = Service;
+        if (service == null)
+            return;
+        try
+        {
+            var read = await OffUiThread.RunAsync(() => service.Summaries.GetSavedExtractionsAsync());
+            if (service != Service)
+                return;
+            if (read.IsValid)
+            {
+                SavedExtractions = read.Entity ?? new();
+                SavedError = null;
+                SelectedSaved = SavedExtractions.FirstOrDefault(s => s.NoteId == SelectedSaved?.NoteId);
+            }
+            else
+                SavedError = read.ErrorMessage;
+        }
+        catch (Exception ex)
+        {
+            if (service != Service)
+                return;
+            Store.Logger?.LogWarning(ex, "KNote Atlas: the saved extractions could not be read.");
+            SavedError = ex.Message;
+        }
+        if (ControllerState != EControllerState.Finalized)
+            View.RefreshView();
     }
 
     public DocumentProcessRequestDto ExtractionRequest(bool withEstimate = true) => new()
@@ -295,11 +355,82 @@ public class RepositoryExtractionCtrl : CtrlViewEmbeddableBase<IViewExtraction>
         return true;
     }
 
+    /// <summary>
+    /// «Update» of the saved extraction selected (K31): its notes searched again first (its estimate: without the AI if it kept its
+    /// concepts; else one call for them, not made again by the run), then asked with what changed, what it takes and what it does with the
+    /// note (Cancel by default if nothing changed), then queued as an extraction with its own request and the model of the section. False
+    /// if it was not queued.
+    /// </summary>
+    public async Task<bool> UpdateSavedAsync()
+    {
+        if (!CanUpdateSaved)
+            return false;
+        var saved = SelectedSaved;
+        var provider = await ProviderToUseAsync();
+        if (provider == null)
+        {
+            View.ShowInfo("There is no AI provider of chat configured (Tools › Manage AI providers).");
+            return false;
+        }
+        var service = Service;
+        DocumentProcessEstimateDto estimate;
+        IsCheckingUpdate = true;
+        View.RefreshView();
+        try
+        {
+            var checkedUpdate = await AiDocumentProcessor.EstimateAsync(service, provider, ExtractionSectionRules.UpdateRequest(saved, Provider?.Alias),
+                Store.Logger, CancellationToken.None, CreateChatClient ?? (p => AiChatClientFactory.Create(p)));
+            if (service != Service || ControllerState == EControllerState.Finalized)
+                return false;
+            if (!checkedUpdate.IsValid)
+            {
+                ShowResultError(checkedUpdate);
+                return false;
+            }
+            estimate = checkedUpdate.Entity;
+        }
+        catch (Exception ex)
+        {
+            Store.Logger?.LogWarning(ex, "KNote Atlas: the update of an extraction could not be checked.");
+            View.ShowInfo(ex.Message);
+            return false;
+        }
+        finally
+        {
+            IsCheckingUpdate = false;
+            if (ControllerState != EControllerState.Finalized)
+                View.RefreshView();
+        }
+        var question = ExtractionSectionRules.UpdateQuestion(saved, provider.Model, estimate);
+        var cancelByDefault = ExtractionSectionRules.NothingChanged(saved, estimate);
+        var confirm = Confirm ?? ((q, c) => View.Confirm(q, ExtractionSectionRules.SavedTitle, c));
+        if (!confirm(question, cancelByDefault) || !CanUpdateSaved)
+            return false;
+        var index = await Service.SemanticSearch.GetIndexStatusAsync();
+        var hasIndex = index.IsValid && index.Entity?.Status != EnumSemanticIndexStatus.None;
+        var repositoryName = Store.GetServiceRef(Service.IdServiceRef)?.Name;
+        var started = Store.DocumentProcessing.Start(Service, repositoryName, provider, ExtractionSectionRules.UpdateRequest(saved, Provider?.Alias, estimate), hasIndex);
+        if (!started.IsValid)
+        {
+            View.ShowInfo(started.ErrorMessage);
+            return false;
+        }
+        View.RefreshView();
+        return true;
+    }
+
+    /// <summary>The note of the saved extraction selected, in the note editor.</summary>
+    public Task OpenSavedAsync() => CanOpenSaved ? OpenAsync(SelectedSaved.NoteId) : Task.CompletedTask;
+
     /// <summary>The note with the extraction, in the note editor.</summary>
     public async Task OpenNoteAsync()
     {
-        if (Progress?.NoteId is not Guid noteId)
-            return;
+        if (Progress?.NoteId is Guid noteId)
+            await OpenAsync(noteId);
+    }
+
+    private async Task OpenAsync(Guid noteId)
+    {
         var editor = new NoteEditorCtrl(Store);
         if (await editor.LoadModelById(Service, noteId, false))
             editor.Run();
@@ -488,6 +619,12 @@ public class RepositoryExtractionCtrl : CtrlViewEmbeddableBase<IViewExtraction>
         if (Service == null || ControllerState == EControllerState.Finalized || change.Run != ExtractionRun)
             return;
         View.RefreshView();
+        // Its note is in the list now (once per run).
+        if (change.Run.Progress?.Phase == EnumDocumentProcessPhase.Completed && change.Run != _listedAfterRun)
+        {
+            _listedAfterRun = change.Run;
+            _ = LoadSavedAsync();
+        }
     }
 
     // Another run of KNote Atlas that starts or ends: «Extract» waits for it.

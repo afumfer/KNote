@@ -339,6 +339,10 @@ internal static class KntExtractionSources
                         .Select(r => PeriodSummaryRules.ResourceText(r.NameOut, r.Description)).ToList();
                 }
             }
+            // Before the fragments of its documents are added: the fingerprint of the note itself, for «Update» (5.2b).
+            note.SourceHash = ExtractionSourceRules.Hash(note);
+            included.Hash = note.SourceHash;
+            included.ModificationDateTime = source.ModificationDateTime;
             prepared.Notes.Add(note);
         }
         return await FragmentsAsync(service, prepared, resourceNames, meaning, result);

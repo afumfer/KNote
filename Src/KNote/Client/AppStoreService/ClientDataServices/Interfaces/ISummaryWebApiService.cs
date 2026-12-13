@@ -14,6 +14,8 @@ public interface ISummaryWebApiService
     Task<Result<bool>> CancelDocumentAsync(Guid jobId, CancellationToken cancellationToken = default);
     // The translations of a document, the last one first (2.1b2: «Continue» goes on with one not finished).
     Task<Result<List<DocumentTranslationDto>>> GetDocumentTranslationsAsync(Guid resourceId, CancellationToken cancellationToken = default);
+    // The saved extractions of the repository (5.2b, K35), the newest first: their «Update» is a run (SummarizeDocumentAsync).
+    Task<Result<List<SavedExtractionDto>>> GetSavedExtractionsAsync(CancellationToken cancellationToken = default);
     // The noise policy of the repository (2.2): read it, keep it (ProjectManager and Admin) and count what it leaves out.
     Task<Result<NoisePolicyDto>> GetNoisePolicyAsync(CancellationToken cancellationToken = default);
     Task<Result<NoisePolicyDto>> SaveNoisePolicyAsync(NoisePolicyDto policy, CancellationToken cancellationToken = default);

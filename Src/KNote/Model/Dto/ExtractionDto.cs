@@ -51,13 +51,17 @@ public class ExtractionRequestDto
     public Guid? FolderId { get; set; }
     public List<ExtractionConceptDto> Concepts { get; set; }
     public List<Guid> SourceNoteIds { get; set; }
+    // «Update» (K31, 5.2b): the note of the extraction brought up to date. Its text is replaced if nobody changed it; else a new note,
+    // related to it, is created. Null: a new extraction.
+    public Guid? UpdateNoteId { get; set; }
     // As the selection (T5): the update of the index is asked for in the background when it is searched.
     public bool BringIndexUpToDate { get; set; } = true;
 
     public override string ToString() =>
         $"«{Request}» {Format} {Words} words" + (SearchFolderId != null ? $", folder {SearchFolderId}" : "")
         + (From != null || To != null ? $", {From:yyyy-MM-dd}..{To:yyyy-MM-dd}" : "")
-        + (Concepts != null ? $", {Concepts.Count} concepts" : "") + (SourceNoteIds != null ? $", {SourceNoteIds.Count} sources chosen" : "");
+        + (Concepts != null ? $", {Concepts.Count} concepts" : "") + (SourceNoteIds != null ? $", {SourceNoteIds.Count} sources chosen" : "")
+        + (UpdateNoteId != null ? $", update of {UpdateNoteId}" : "");
 }
 
 /// <summary>
@@ -108,6 +112,10 @@ public class ExtractionSourceDto
     public EnumSelectionDecision Decision { get; set; }
     public string SelectionReason { get; set; }
     public bool Included { get; set; }
+    // Of a note read (5.2b): the fingerprint of the note itself (PeriodNoteDto.SourceHash) and its date, for «Update» to say what changed
+    // before it is asked for (the estimate doesn't carry what is read).
+    public string Hash { get; set; }
+    public DateTime ModificationDateTime { get; set; }
 }
 
 /// <summary>An extraction ready to be read: its concepts, the notes found and, of the ones that are read, what the AI reads.</summary>
@@ -161,7 +169,9 @@ public class ExtractionSaveDto
 /// </summary>
 public class ExtractionHeaderDto
 {
-    public const int CurrentFormat = 1;
+    // 2 (5.2b): the fingerprint of each source is the one of the note itself (PeriodNoteDto.SourceHash); in 1 it had the fragments of
+    // its documents, that change with the concepts, so «Update» decides by the date of the note whether it changed.
+    public const int CurrentFormat = 2;
 
     public int Format { get; set; } = CurrentFormat;
     public string Request { get; set; }
@@ -174,8 +184,31 @@ public class ExtractionHeaderDto
     public string Language { get; set; }
     public string Model { get; set; }
     public DateTime Date { get; set; }
+    // The concepts it searched for (5.2b): «Update» searches for them again, without asking the AI. Null in the ones saved before.
+    public List<ExtractionConceptDto> Concepts { get; set; }
     public List<ExtractionHeaderSourceDto> Sources { get; set; } = new();
     public string TextHash { get; set; }
+}
+
+/// <summary>
+/// A saved extraction of the repository (K35, 5.2b, «Saved extractions»): its note and its header, read each time (nothing else keeps
+/// the list). Header null: a person removed it, and it can't be updated. IsAsWritten: its text is still the one KNote wrote («Update»
+/// replaces it; else it creates a new note).
+/// </summary>
+public class SavedExtractionDto
+{
+    public Guid NoteId { get; set; }
+    public int NoteNumber { get; set; }
+    public string Topic { get; set; }
+    public Guid FolderId { get; set; }
+    public DateTime ModificationDateTime { get; set; }
+    public ExtractionHeaderDto Header { get; set; }
+    public bool IsAsWritten { get; set; }
+
+    public bool CanUpdate => Header != null && !string.IsNullOrWhiteSpace(Header.Request);
+    public DateTime Date => Header?.Date ?? ModificationDateTime;
+
+    public override string ToString() => $"#{NoteNumber} «{Topic}»{(Header == null ? ", without header" : IsAsWritten ? "" : ", edited")}";
 }
 
 /// <summary>A note read by an extraction, with the fingerprint of what was read of it (NoteRelevanceRules.ContentHash).</summary>
