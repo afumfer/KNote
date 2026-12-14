@@ -108,6 +108,7 @@ public static class KnowledgeCard
             ReviewedContradictions = previous?.ReviewedContradictions ?? new List<string>()
         };
         var people = string.IsNullOrWhiteSpace(peopleNotes) ? EmptyPeopleNotes() : peopleNotes.Replace("\r\n", "\n").TrimEnd() + "\n";
+        header.PeopleNotesHash = PeopleNotesHash(people);
         return Header(header) + system + people;
     }
 
@@ -155,6 +156,9 @@ public static class KnowledgeCard
         var withoutHeading = PeopleHeading.Replace(people, "", 1);
         return AtlasMarkdown.Clean(withoutHeading);
     }
+
+    /// <summary>The fingerprint of what people wrote in «People's notes» (K16): its comments, line ends and spaces not counted.</summary>
+    public static string PeopleNotesHash(string description) => NoteRelevanceRules.ContentHash("", PeopleNotesText(description));
 
     /// <summary>The fingerprint of the part KNote wrote (K7): line ends and spaces at its ends not counted.</summary>
     public static string Hash(string systemPart) => NoteRelevanceRules.ContentHash("", systemPart ?? "");

@@ -12,6 +12,9 @@ internal class FakeKntKnowledgeService : IKntKnowledgeService
     public Func<KnowledgeCardNewDto, Task<Result<NoteDto>>>? CreateCardAsyncImpl { get; set; }
     public Func<KnowledgeCardRequestDto, CancellationToken, Task<Result<KnowledgeCardPreparedDto>>>? PrepareCardAsyncImpl { get; set; }
     public Func<KnowledgeCardSaveDto, Task<Result<NoteDto>>>? SaveCardAsyncImpl { get; set; }
+    public Func<KnowledgeMaintenanceTakeDto, CancellationToken, Task<Result<KnowledgeCardDueDto>>>? NextCardToMaintainAsyncImpl { get; set; }
+    public Func<KnowledgeCardRequestDto, CancellationToken, Task<Result<KnowledgeCardPreparedDto>>>? PrepareCardToMaintainAsyncImpl { get; set; }
+    public Func<KnowledgeCardSaveDto, Task<Result<NoteDto>>>? SaveCardFromMaintenanceAsyncImpl { get; set; }
 
     public Task<Result<KnowledgeSettingsDto>> GetSettingsAsync() =>
         (GetSettingsAsyncImpl ?? throw new NotSupportedException($"{nameof(GetSettingsAsync)} not configured for this test"))();
@@ -30,4 +33,13 @@ internal class FakeKntKnowledgeService : IKntKnowledgeService
 
     public Task<Result<NoteDto>> SaveCardAsync(KnowledgeCardSaveDto card) =>
         (SaveCardAsyncImpl ?? throw new NotSupportedException($"{nameof(SaveCardAsync)} not configured for this test"))(card);
+
+    public Task<Result<KnowledgeCardDueDto>> NextCardToMaintainAsync(KnowledgeMaintenanceTakeDto take, CancellationToken cancellationToken = default) =>
+        (NextCardToMaintainAsyncImpl ?? throw new NotSupportedException($"{nameof(NextCardToMaintainAsync)} not configured for this test"))(take, cancellationToken);
+
+    public Task<Result<KnowledgeCardPreparedDto>> PrepareCardToMaintainAsync(KnowledgeCardRequestDto request, CancellationToken cancellationToken = default) =>
+        (PrepareCardToMaintainAsyncImpl ?? throw new NotSupportedException($"{nameof(PrepareCardToMaintainAsync)} not configured for this test"))(request, cancellationToken);
+
+    public Task<Result<NoteDto>> SaveCardFromMaintenanceAsync(KnowledgeCardSaveDto card) =>
+        (SaveCardFromMaintenanceAsyncImpl ?? throw new NotSupportedException($"{nameof(SaveCardFromMaintenanceAsync)} not configured for this test"))(card);
 }

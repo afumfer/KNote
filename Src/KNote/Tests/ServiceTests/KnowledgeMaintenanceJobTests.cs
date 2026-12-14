@@ -1,0 +1,325 @@
+using System.Runtime.CompilerServices;
+using KNote.Ai.Jobs;
+using KNote.Model;
+using KNote.Model.Core;
+using KNote.Model.Dto;
+using KNote.Model.Jobs;
+using KNote.Service.Core;
+using KNote.Service.Jobs;
+using KNote.Service.ServicesCommands;
+using KNote.Tests.Helpers;
+using Microsoft.Extensions.AI;
+
+namespace KNote.Tests.ServiceTests;
+
+/// <summary>
+/// The maintenance of the knowledge base (KNote Atlas, stage 5, 5.3b.1, K14, K16, K19): KnowledgeMaintenanceJob in the engine, with a
+/// repository, the fake embedding model and a fake chat model. Off by default, at night; on, it writes the cards never written and brings
+/// up to date the ones with a source changed (its text or a task; saving it without changes does not count), deleted, new notes of its
+/// subject or «People's notes» changed; with no source left it archives the card without the AI; a card edited by hand is never taken;
+/// at most MaxItems cards a run. Its commands only work with the job on and its lease here.
+/// </summary>
+[TestClass]
+public class KnowledgeMaintenanceJobTests
+{
+    private const string Cpc = "amstrad cpc computer history colour monitor";
+    private static readonly AiProviderRef Provider = new() { Alias = "Fake", Provider = EnumAiProvider.OpenAI, Model = "fake-llm", ApiKey = "k" };
+    private static readonly Guid RepositoryId = Guid.NewGuid();
+
+    private readonly List<KntJobEngine> engines = new();
+    private readonly HashSet<KntJobEngine> ticked = new();
+
+    [TestCleanup]
+    public async Task TestCleanup()
+    {
+        foreach (var engine in engines)
+            await engine.StopAsync();
+    }
+
+    [TestMethod]
+    public void TheJob_IsOfTheAiLane_Idle_WithLease_Periodic_InBothApps_AtNight_AndOffByDefault()
+    {
+        var job = new KnowledgeMaintenanceJob(() => [], _ => new FakeModel(_ => ""));
+
+        Assert.AreEqual((JobKinds.KnowledgeMaintenance, "Knowledge base"), (job.Kind, JobTexts.KindName(job.Kind)));
+        Assert.AreEqual(new KntJobTraits(EnumJobScope.Repository, EnumJobLane.Ai, EnumJobPriority.Idle, NeedsLease: true, Periodic: true,
+            RunsOn: EnumJobHosts.Both), job.Traits);
+        Assert.IsFalse(job.DefaultSettings.Enabled);
+        Assert.AreEqual((30, TimeSpan.FromHours(1), TimeSpan.FromHours(6), 3),
+            (job.DefaultSettings.Schedule.EveryMinutes, job.DefaultSettings.Schedule.WindowFrom, job.DefaultSettings.Schedule.WindowTo, job.DefaultSettings.MaxItems));
+    }
+
+    [TestMethod]
+    public async Task ItsCommands_OnlyWithTheJobOn_AndItsLeaseHere()
+    {
+        using var fixture = await SemanticIndexFixture.CreateAsync();
+        var service = fixture.Service;
+        service.JobHost = new TestJobHost("laptop");
+        var request = new KnowledgeCardRequestDto { NoteId = Guid.NewGuid() };
+        var save = new KnowledgeCardSaveDto { Request = request, Model = "m", CurrentState = "x", Prepared = new() { Sources = new() { Notes = { new() } } } };
+
+        Assert.AreEqual(JobTexts.TurnedOff, (await service.Knowledge.NextCardToMaintainAsync(new())).ErrorMessage);
+        Assert.AreEqual(JobTexts.TurnedOff, (await service.Knowledge.PrepareCardToMaintainAsync(request)).ErrorMessage);
+        Assert.AreEqual(JobTexts.TurnedOff, (await service.Knowledge.SaveCardFromMaintenanceAsync(save)).ErrorMessage);
+
+        await TurnOnAsync(fixture);
+        Assert.AreEqual(JobTexts.NotHeldHere, (await service.Knowledge.NextCardToMaintainAsync(new())).ErrorMessage);
+        Assert.AreEqual(JobTexts.NotHeldHere, (await service.Knowledge.PrepareCardToMaintainAsync(request)).ErrorMessage);
+        var rewrite = (await service.Knowledge.PrepareCardToMaintainAsync(new KnowledgeCardRequestDto { NoteId = Guid.NewGuid(), Rewrite = true })).ErrorMessage;
+        StringAssert.Contains(rewrite, KntKnowledgeTexts.MaintenanceNeverRewrites, rewrite);
+    }
+
+    [TestMethod]
+    [DataRow("Dapper")]
+    [DataRow("EntityFramework")]
+    public async Task ACardNeverWritten_IsWritten_ThenOnlyWhatChanged_BringsItUpToDate(string orm)
+    {
+        using var fixture = await SemanticIndexFixture.CreateAsync(orm);
+        var source = await fixture.AddNoteAsync("CPC history", $"The Amstrad CPC: {Cpc}. It came with a green monitor.");
+        await fixture.RunAsync();
+        var card = await CreateCardAsync(fixture, "Amstrad CPC");
+        var (engine, model) = await InstallationAsync(fixture);
+
+        var first = await RunAsync(engine);
+        Assert.AreEqual((EnumJobRunResult.Done, "1 card written"), (first.Result, first.Message), first.Message);
+        CollectionAssert.Contains(first.Notes!.ToList(), card.NoteId);
+        var info = await CardAsync(fixture, card.NoteId);
+        Assert.IsTrue(info.IsWritten);
+        Assert.IsNotNull(info.Header.PeopleNotesHash);
+        var calls = model.Calls;
+
+        // Nothing changed: no call to the model.
+        Assert.AreEqual(EnumJobRunResult.NothingToDo, (await RunAsync(engine)).Result);
+        // Saved again without changing anything: neither.
+        var note = (await fixture.Service.Notes.GetAsync(source.NoteId)).Entity;
+        Assert.IsTrue((await fixture.Service.Notes.SaveAsync(note)).IsValid);
+        Assert.AreEqual(EnumJobRunResult.NothingToDo, (await RunAsync(engine)).Result, "the fingerprint, not the date");
+        Assert.AreEqual(calls, model.Calls);
+
+        // Its text changed.
+        note = (await fixture.Service.Notes.GetAsync(source.NoteId)).Entity;
+        note.Description += " It cost 199 pounds.";
+        Assert.IsTrue((await fixture.Service.Notes.SaveAsync(note)).IsValid);
+        var changed = await RunAsync(engine);
+        Assert.AreEqual((EnumJobRunResult.Done, "1 card updated"), (changed.Result, changed.Message));
+        Assert.IsTrue(model.Calls > calls);
+        Assert.AreEqual(EnumJobRunResult.NothingToDo, (await RunAsync(engine)).Result, "up to date");
+
+        // A task of it, too.
+        Assert.IsTrue((await fixture.Service.Notes.SaveNoteTaskAsync(new NoteTaskDto
+        {
+            NoteTaskId = Guid.NewGuid(), NoteId = source.NoteId, UserId = fixture.UserId, Tags = "Manual", Description = "Find its manual"
+        }, true)).IsValid);
+        var byTask = await RunAsync(engine);
+        Assert.AreEqual((EnumJobRunResult.Done, "1 card updated"), (byTask.Result, byTask.Message));
+
+        // «People's notes» changed: written again, kept as it is.
+        var people = "## People's notes\r\n\r\nI had one in 1986.\r\n";
+        var written = (await fixture.Service.Notes.GetAsync(card.NoteId)).Entity;
+        written.Description = written.Description[..written.Description.IndexOf("## People's notes", StringComparison.Ordinal)] + people;
+        Assert.IsTrue((await fixture.Service.Notes.SaveAsync(written)).IsValid);
+        Assert.AreEqual(EnumJobRunResult.Done, (await RunAsync(engine)).Result);
+        StringAssert.EndsWith((await fixture.Service.Notes.GetAsync(card.NoteId)).Entity.Description, people);
+        Assert.AreEqual(EnumJobRunResult.NothingToDo, (await RunAsync(engine)).Result);
+        var rows = (await fixture.Service.Repository.History.GetEntityHistoryAsync(HistoryEntities.Note, card.NoteId)).Entity;
+        Assert.AreEqual(nameof(EnumHistoryOrigin.KNote), rows.OrderByDescending(r => r.LastDateTime).First().Origin);
+    }
+
+    [TestMethod]
+    [DataRow("Dapper")]
+    [DataRow("EntityFramework")]
+    public async Task ANewNoteOfItsSubject_BringsItUpToDate_AnotherSubjectDoesNot(string orm)
+    {
+        using var fixture = await SemanticIndexFixture.CreateAsync(orm);
+        await fixture.AddNoteAsync("CPC history", $"The Amstrad CPC: {Cpc}.");
+        await fixture.RunAsync();
+        var card = await CreateCardAsync(fixture, "Amstrad CPC");
+        var (engine, _) = await InstallationAsync(fixture);
+        Assert.AreEqual(EnumJobRunResult.Done, (await RunAsync(engine)).Result);
+
+        await fixture.AddNoteAsync("Garden", "Planted tomatoes and lettuce.");
+        await fixture.RunAsync();
+        Assert.AreEqual(EnumJobRunResult.NothingToDo, (await RunAsync(engine)).Result, "not of its subject");
+
+        var fresh = await fixture.AddNoteAsync("CPC 6128", $"The Amstrad CPC 6128: {Cpc} with a disc drive.");
+        await fixture.RunAsync();
+        var updated = await RunAsync(engine);
+        Assert.AreEqual((EnumJobRunResult.Done, "1 card updated"), (updated.Result, updated.Message));
+        CollectionAssert.Contains((await CardAsync(fixture, card.NoteId)).Header.Sources.Select(s => s.NoteId).ToList(), fresh.NoteId);
+    }
+
+    [TestMethod]
+    [DataRow("Dapper")]
+    [DataRow("EntityFramework")]
+    public async Task ASourceDeleted_BringsItUpToDate_AndWithNoSourceLeft_ItIsArchivedWithoutTheAI(string orm)
+    {
+        using var fixture = await SemanticIndexFixture.CreateAsync(orm);
+        var one = await fixture.AddNoteAsync("CPC history", $"The Amstrad CPC: {Cpc}.");
+        var two = await fixture.AddNoteAsync("CPC games", $"Games of the Amstrad CPC: {Cpc}.");
+        await fixture.RunAsync();
+        var card = await CreateCardAsync(fixture, "Amstrad CPC");
+        var (engine, model) = await InstallationAsync(fixture);
+        Assert.AreEqual(EnumJobRunResult.Done, (await RunAsync(engine)).Result);
+        Assert.AreEqual(2, (await CardAsync(fixture, card.NoteId)).Sources);
+
+        Assert.IsTrue((await fixture.Service.Notes.DeleteAsync(two.NoteId)).IsValid);
+        var byDeleted = await RunAsync(engine);
+        Assert.AreEqual((EnumJobRunResult.Done, "1 card updated"), (byDeleted.Result, byDeleted.Message));
+        Assert.AreEqual(1, (await CardAsync(fixture, card.NoteId)).Sources);
+
+        var calls = model.Calls;
+        Assert.IsTrue((await fixture.Service.Notes.DeleteAsync(one.NoteId)).IsValid);
+        var archived = await RunAsync(engine);
+        Assert.AreEqual((EnumJobRunResult.Done, "1 card archived"), (archived.Result, archived.Message));
+        Assert.AreEqual(calls, model.Calls, "without the AI");
+        Assert.IsTrue((await CardAsync(fixture, card.NoteId)).IsArchived);
+        Assert.AreEqual(EnumJobRunResult.NothingToDo, (await RunAsync(engine)).Result, "an archived card is not brought up to date");
+    }
+
+    [TestMethod]
+    public async Task ACardEditedByHand_IsNeverTaken()
+    {
+        using var fixture = await SemanticIndexFixture.CreateAsync();
+        var source = await fixture.AddNoteAsync("CPC history", $"The Amstrad CPC: {Cpc}.");
+        await fixture.RunAsync();
+        var card = await CreateCardAsync(fixture, "Amstrad CPC");
+        var (engine, model) = await InstallationAsync(fixture);
+        Assert.AreEqual(EnumJobRunResult.Done, (await RunAsync(engine)).Result);
+
+        var written = (await fixture.Service.Notes.GetAsync(card.NoteId)).Entity;
+        written.Description = written.Description.Replace("## Facts", "A person wrote this.\r\n\r\n## Facts");
+        Assert.IsTrue((await fixture.Service.Notes.SaveAsync(written)).IsValid);
+        var note = (await fixture.Service.Notes.GetAsync(source.NoteId)).Entity;
+        note.Description += " It cost 199 pounds.";
+        Assert.IsTrue((await fixture.Service.Notes.SaveAsync(note)).IsValid);
+        var calls = model.Calls;
+
+        Assert.AreEqual(EnumJobRunResult.NothingToDo, (await RunAsync(engine)).Result);
+        Assert.AreEqual(calls, model.Calls);
+        StringAssert.Contains((await fixture.Service.Notes.GetAsync(card.NoteId)).Entity.Description, "A person wrote this.");
+    }
+
+    [TestMethod]
+    public async Task AtMostMaxItemsCardsARun_TheRestInTheNext()
+    {
+        using var fixture = await SemanticIndexFixture.CreateAsync();
+        await fixture.AddNoteAsync("CPC history", $"The Amstrad CPC: {Cpc}.");
+        await fixture.RunAsync();
+        foreach (var name in new[] { "Amstrad CPC", "CPC monitor", "CPC history", "Amstrad computer" })
+            await CreateCardAsync(fixture, name);
+        var (engine, _) = await InstallationAsync(fixture);
+        var runs = Runs(engine);
+
+        await engine.TickAsync();
+        await JobTestWaits.Until(() => { lock (runs) return runs.Count == 2; }, "the two runs");
+
+        lock (runs)
+            CollectionAssert.AreEqual(new[] { (EnumJobRunResult.MoreWork, "3 cards written"), (EnumJobRunResult.Done, "1 card written") },
+                runs.ToArray(), "its limit: the rest, back to the queue at once: " + string.Join(" | ", runs));
+        Assert.IsTrue((await fixture.Service.Knowledge.GetCardsAsync()).Entity.All(c => c.IsWritten));
+    }
+
+    #region Helpers
+
+    private static async Task<NoteDto> CreateCardAsync(SemanticIndexFixture fixture, string name)
+    {
+        var created = await fixture.Service.Knowledge.CreateCardAsync(new KnowledgeCardNewDto { Name = name });
+        Assert.IsTrue(created.IsValid, created.ErrorMessage);
+        return created.Entity;
+    }
+
+    private static async Task<KnowledgeCardInfoDto> CardAsync(SemanticIndexFixture fixture, Guid noteId) =>
+        (await fixture.Service.Knowledge.GetCardsAsync()).Entity.Single(c => c.NoteId == noteId);
+
+    private static async Task TurnOnAsync(SemanticIndexFixture fixture, int maxItems = 3)
+    {
+        var res = await fixture.Service.Jobs.SaveSettingsAsync(new JobsSettingsDto
+        {
+            Jobs = { new JobSettingsDto
+            {
+                Kind = JobKinds.KnowledgeMaintenance, Enabled = true, Schedule = new JobScheduleDto { EveryMinutes = 30 }, MaxItems = maxItems
+            } }
+        });
+        Assert.IsTrue(res.IsValid, res.ErrorMessage);
+    }
+
+    // The job on, the recommended LLM the fake one, and an installation with its engine; the model answers each call with the parts of a card
+    // citing the first note read.
+    private async Task<(KntJobEngine Engine, FakeModel Model)> InstallationAsync(SemanticIndexFixture fixture)
+    {
+        await TurnOnAsync(fixture);
+        var models = (await fixture.Service.SystemValues.GetRepositoryAiModelsAsync()).Entity;
+        models.LlmModel = Provider.Model;
+        Assert.IsTrue((await fixture.Service.SystemValues.SaveRepositoryAiModelsAsync(models)).IsValid);
+        var host = new TestJobHost("laptop");
+        host.Add(RepositoryId, fixture.Service);
+        fixture.Service.JobHost = host;
+        var engine = new KntJobEngine(host);
+        var model = new FakeModel(Answer);
+        engine.Register(new KnowledgeMaintenanceJob(() => [Provider], _ => model));
+        engines.Add(engine);
+        return (engine, model);
+    }
+
+    private static string Answer(string request)
+    {
+        var cited = System.Text.RegularExpressions.Regex.Match(request, @"\[#(\d+)\]") is { Success: true } m ? m.Groups[1].Value : "1";
+        return request.StartsWith("Read these notes", StringComparison.Ordinal)
+            ? $"- A home computer #{cited}"
+            : $"A home computer (#{cited}).\n\n## Facts\n\n- A home computer (#{cited}).\n\n## Timeline\n\nNone.\n\n## Open questions\n\nNone.\n\n" +
+              "## Contradictions\n\nNone.";
+    }
+
+    // The result and message of each run, in order: MoreWork goes back to the queue (its entry is Ready again, with that result); the last one
+    // is Scheduled (once for each end: the engine may publish it again).
+    private static List<(EnumJobRunResult, string)> Runs(KntJobEngine engine)
+    {
+        var runs = new List<(EnumJobRunResult, string)>();
+        var ends = new HashSet<DateTime?>();
+        engine.Changed += snapshot =>
+        {
+            if (snapshot.Kind != JobKinds.KnowledgeMaintenance || snapshot.Result is not EnumJobRunResult result)
+                return;
+            lock (runs)
+                if (snapshot.State == EnumJobState.Ready || snapshot.State == EnumJobState.Scheduled && ends.Add(snapshot.Ended))
+                    runs.Add((result, snapshot.Message));
+        };
+        return runs;
+    }
+
+    // A run of the job: the first one, by the schedule (the engine takes its lease in its tick); the next ones, asked for.
+    private async Task<KntJobOutcome> RunAsync(KntJobEngine engine)
+    {
+        if (!ticked.Add(engine))
+            return await engine.CompletionAsync(engine.RunNow(RepositoryId, JobKinds.KnowledgeMaintenance)).Within();
+        var next = JobTestWaits.NextJobOf(engine, JobKinds.KnowledgeMaintenance);
+        await engine.TickAsync();
+        return await next.Within();
+    }
+
+    // A model that answers each call; how many it received.
+    private sealed class FakeModel(Func<string, string> answer) : IChatClient
+    {
+        private int _calls;
+
+        public int Calls => Volatile.Read(ref _calls);
+
+        public Task<ChatResponse> GetResponseAsync(IEnumerable<ChatMessage> messages, ChatOptions? options = null, CancellationToken cancellationToken = default) =>
+            throw new NotSupportedException("The cards stream.");
+
+        public async IAsyncEnumerable<ChatResponseUpdate> GetStreamingResponseAsync(IEnumerable<ChatMessage> messages, ChatOptions? options = null,
+            [EnumeratorCancellation] CancellationToken cancellationToken = default)
+        {
+            Interlocked.Increment(ref _calls);
+            var request = messages.Last(m => m.Role == ChatRole.User).Text;
+            await Task.Yield();
+            yield return new ChatResponseUpdate(ChatRole.Assistant, answer(request));
+        }
+
+        public object? GetService(Type serviceType, object? serviceKey = null) => null;
+
+        public void Dispose() { }
+    }
+
+    #endregion
+}

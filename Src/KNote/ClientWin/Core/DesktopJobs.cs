@@ -42,6 +42,9 @@ public sealed class DesktopJobs
         // providers (the repository's recommended LLM among them) and Staff, emailed with the account of Options › Email (read each time).
         Engine.Register(new ScheduledSummariesJob(() => _store.Settings?.Ai?.Providers ?? [], provider => AiChatClientFactory.Create(provider),
             EmailAccount, new SmtpEmailSender(), NoEmailAccount));
+        // KNote Atlas, stage 5 (K14): the maintenance of the knowledge base, off by default; with the app's chat providers (the repository's
+        // recommended LLM among them) and Staff.
+        Engine.Register(new KnowledgeMaintenanceJob(() => _store.Settings?.Ai?.Providers ?? [], provider => AiChatClientFactory.Create(provider)));
         // The runs of KNote Atlas: the Ai lane, asked for by a person.
         foreach (var kind in new[] { JobKinds.SemanticIndex, JobKinds.Resources, JobKinds.DocumentProcess })
             Engine.Register(new KntDelegateJob(kind,
@@ -246,6 +249,7 @@ public sealed class DesktopJobHost : IKntJobHost
             RelationsMaintenanceJob => typeof(KntRelationsMaintainAsyncCommand),
             ResourcesMaintenanceJob => typeof(KntResourceContentPrepareMaintenanceAsyncCommand),
             ScheduledSummariesJob => typeof(KntSummaryTakeScheduledSummaryAsyncCommand),
+            KnowledgeMaintenanceJob => typeof(KntKnowledgeNextCardToMaintainAsyncCommand),
             _ => null
         };
         if (command == null || repositoryId is not Guid id)

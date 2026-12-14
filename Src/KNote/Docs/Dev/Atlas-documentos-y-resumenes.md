@@ -277,8 +277,22 @@ nunca lo pisa la IA, y describir o leer un recurso nunca cambia la fecha de modi
   clases, «Without class» y «Archived» al final. Un fallo solo va al log.
 - **Ajustes** (`AI/AI_KNOWLEDGE_SETTINGS`; leer Guest, guardar ProjectManager, anotado en el historial): idioma (vacío, el de la app),
   palabras del estado actual (300–1.500, 600) y notas que lee una ficha (5–40, 40).
-- Fuera de la 5.3a: las pantallas (5.4), el trabajo nocturno, lo que pone una ficha al día, «Update now», «Mark as reviewed» y archivar
-  (5.3b).
+- **El trabajo «Knowledge base»** (5.3b.1, K14, K16, K19; `Ai/Jobs/KnowledgeMaintenanceJob`, lo del `Service` en
+  `Service/Jobs/KnowledgeMaintenance`, reglas en `Model/Core/KnowledgeMaintenanceRules`): mesa `Ai`, `Idle`, con testigo, apagado de serie,
+  cada 30 min de 01:00 a 06:00, 3 fichas por ejecución, en los dos hosts, con el LLM recomendado. Pasa por tres comandos Staff que solo
+  trabajan con el trabajo encendido y su testigo aquí (`KntKnowledgeCommandsCommon.CannotMaintainAsync`): `NextCardToMaintainAsync` y
+  `PrepareCardToMaintainAsync`/`SaveCardFromMaintenanceAsync`, que heredan de los de «Write now» con otro rol y sin «Rewrite» (el
+  mantenimiento nunca reescribe una ficha editada a mano). **Qué ficha toma** (`Ordered`: las nunca escritas primero, luego la escrita
+  hace más tiempo; nunca una editada a mano ni archivada ni una ya tomada en la ejecución, `Skip`) y **por qué** (`Due`): nunca escrita;
+  sin ninguna fuente (la archiva el propio comando, sin IA, con origen KNote, y rehace el catálogo); una fuente borrada; una fuente con
+  otra huella (solo se calcula la de las que tienen filas en el historial desde la escritura o una fecha de modificación posterior,
+  `Candidates`; `KntExtractionSources.HashAsync` la toma como al leerla: guardar sin cambiar nada no cuenta, una tarea sí); «People's
+  notes» con otra huella (`KnowledgeCardHeaderDto.PeopleNotesHash`, desde 5.3b; las fichas de 5.3a no la tienen y no cuentan); y, solo si
+  nada de eso y hay notas cambiadas desde la escritura que no leyó, la búsqueda de la ficha sin leer (`searchOnly`) y `NewNotes`: las
+  que encuentra, no son ruido, no leyó y cambiaron desde entonces. En 5.3b.1 la puesta al día es reescribirla entera (con «Write now»),
+  sin «Rewrite». Una ficha que falla se deja para la siguiente ejecución. La línea: «2 cards written · 1 updated · 1 archived».
+- Fuera de la 5.3b.1: las pantallas (5.4), la puesta al día por partes (K17), «Mark as reviewed» (K18) y archivar, mantener y reactivar a
+  mano con la propuesta de los 12 meses (K19): 5.3b.2.
 
 ## En el `Server` (`SummaryController`, `api/summaries`; recursos en `api/resources`)
 

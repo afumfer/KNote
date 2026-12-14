@@ -57,6 +57,8 @@ public class KnowledgeCardHeaderDto
     public DateTime? Date { get; set; }
     public string Language { get; set; }
     public List<string> ReviewedContradictions { get; set; } = new();
+    // The fingerprint of «People's notes» when it was written (K16: if it changes, the card is brought up to date); null in a card of 5.3a.
+    public string PeopleNotesHash { get; set; }
 }
 
 /// <summary>
@@ -127,4 +129,37 @@ public class KnowledgeCardSaveDto
 
     public override string ToString() =>
         $"{Request}, {Model}, {Prepared?.Sources?.Notes?.Count ?? 0} notes read, {Calls} calls";
+}
+
+/// <summary>Why the maintenance of the knowledge base (K14, K16, K19) takes a card: what changed since it was written.</summary>
+public enum EnumKnowledgeDueReason
+{
+    None,
+    NotWritten,
+    SourceDeleted,
+    SourceChanged,
+    PeopleNotesChanged,
+    NewNotes,
+    Archived
+}
+
+/// <summary>
+/// The next card of the maintenance (IKntKnowledgeService.NextCardToMaintainAsync): the card, why, and the notes that say so (the ones
+/// deleted, changed or new, by their numbers). Archived: KNote archived it already, without the AI (K19: no source left).
+/// </summary>
+public class KnowledgeCardDueDto
+{
+    public KnowledgeCardInfoDto Card { get; set; }
+    public EnumKnowledgeDueReason Reason { get; set; }
+    public List<int> Notes { get; set; } = new();
+
+    public override string ToString() => $"{Card}: {Reason}{(Notes?.Count > 0 ? $" ({string.Join(", ", Notes)})" : "")}";
+}
+
+/// <summary>What the maintenance asks for: the next card due, leaving out the ones already taken in this run.</summary>
+public class KnowledgeMaintenanceTakeDto
+{
+    public List<Guid> Skip { get; set; } = new();
+
+    public override string ToString() => $"{Skip?.Count ?? 0} cards skipped";
 }

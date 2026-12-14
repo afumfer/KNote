@@ -27,9 +27,10 @@ internal static class KntExtractionSources
     // found and read before any other, and widened from as the first ones of a concept.
     // cardTerms: a card of the knowledge base (KnowledgeReadingRules): the notes found only by words last, of each note its beginning and the
     // paragraphs that name these terms, and at most PerCard characters in all.
+    // searchOnly: only the search, the notes found decided and the ones to read marked, without reading them (the maintenance of the cards).
     public static async Task<ExtractionPreparedDto> PrepareAsync(IKntService service, ExtractionRequestDto request,
         CancellationToken cancellationToken, ResultBase result, int maxSources = ExtractionSourceRules.MaxSources, IReadOnlyList<Guid> startNoteIds = null,
-        IReadOnlyList<string> cardTerms = null)
+        IReadOnlyList<string> cardTerms = null, bool searchOnly = false)
     {
         var concepts = request.Concepts.Where(c => !string.IsNullOrWhiteSpace(c?.Name)).Take(ExtractionPlanRules.MaxConcepts).ToList();
         var prepared = new ExtractionPreparedDto { Concepts = concepts, CitationMark = await KntCitationMark.ReadAsync(service) };
@@ -141,6 +142,8 @@ internal static class KntExtractionSources
             prepared.Sources = KnowledgeReadingRules.Ordered(prepared.Sources);
         prepared.OverTheLimit = ExtractionSourceRules.Include(prepared.Sources, request.SourceNoteIds?.ToHashSet(), maxSources);
         prepared.ConceptsWithoutSources = ExtractionSourceRules.WithoutSources(concepts, prepared.Sources);
+        if (searchOnly)
+            return prepared;
 
         if (!await ReadAsync(service, prepared, sources, texts, meaning, cancellationToken, result, cardTerms))
             return null;
@@ -299,6 +302,44 @@ internal static class KntExtractionSources
         return widened;
     }
 
+    // The data and the text of these notes as they are now (the ones that exist); null: an error.
+    public static async Task<Dictionary<Guid, NoteSelectionSourceDto>> SourcesAsync(IKntService service, IEnumerable<Guid> noteIds, ResultBase result)
+    {
+        var sources = new Dictionary<Guid, NoteSelectionSourceDto>();
+        return await LoadAsync(service, noteIds, sources, result) ? sources : null;
+    }
+
+    // The fingerprint of a note as it is now, the one ReadAsync takes before the fragments of its documents (its topic, text, tasks and
+    // the descriptions of its resources): the maintenance of the cards compares it with the one it was read with (K16).
+    public static async Task<string> HashAsync(IKntService service, NoteSelectionSourceDto source)
+    {
+        var note = new PeriodNoteDto { NoteId = source.NoteId, Topic = source.Topic, Text = KntNoteSelection.ReadingText(service, source.ContentType, source.Description) };
+        await NotePartsAsync(service, source, note, new Dictionary<Guid, string>());
+        return ExtractionSourceRules.Hash(note);
+    }
+
+    // The tasks and the descriptions of the resources of a note, as the AI reads them (and the names of its resources, for its fragments).
+    private static async Task NotePartsAsync(IKntService service, NoteSelectionSourceDto source, PeriodNoteDto note, Dictionary<Guid, string> resourceNames)
+    {
+        if (source.Tasks > 0)
+        {
+            var tasks = await service.Repository.Notes.GetNoteTasksAsync(source.NoteId);
+            if (tasks.IsValid)
+                note.Tasks = tasks.Entity.Select(PeriodSummaryRules.TaskText).ToList();
+        }
+        if (source.Resources > 0)
+        {
+            var resources = await service.Notes.GetResourcesInfoAsync(source.NoteId);
+            if (resources.IsValid)
+            {
+                foreach (var resource in resources.Entity)
+                    resourceNames[resource.ResourceId] = resource.NameOut;
+                note.Resources = resources.Entity.Where(r => !string.IsNullOrWhiteSpace(r.Description))
+                    .Select(r => PeriodSummaryRules.ResourceText(r.NameOut, r.Description)).ToList();
+            }
+        }
+    }
+
     // The data and the text of these notes, the ones not read yet (500 by query, the repository's way). False: an error.
     private static async Task<bool> LoadAsync(IKntService service, IEnumerable<Guid> noteIds, Dictionary<Guid, NoteSelectionSourceDto> sources, ResultBase result)
     {
@@ -338,23 +379,7 @@ internal static class KntExtractionSources
                 NoteId = source.NoteId, NoteNumber = source.NoteNumber, Topic = source.Topic, Tags = source.Tags, FolderPath = path ?? included.FolderName,
                 ModificationDateTime = source.ModificationDateTime, Text = texts[source.NoteId], Score = included.Score
             };
-            if (source.Tasks > 0)
-            {
-                var tasks = await service.Repository.Notes.GetNoteTasksAsync(source.NoteId);
-                if (tasks.IsValid)
-                    note.Tasks = tasks.Entity.Select(PeriodSummaryRules.TaskText).ToList();
-            }
-            if (source.Resources > 0)
-            {
-                var resources = await service.Notes.GetResourcesInfoAsync(source.NoteId);
-                if (resources.IsValid)
-                {
-                    foreach (var resource in resources.Entity)
-                        resourceNames[resource.ResourceId] = resource.NameOut;
-                    note.Resources = resources.Entity.Where(r => !string.IsNullOrWhiteSpace(r.Description))
-                        .Select(r => PeriodSummaryRules.ResourceText(r.NameOut, r.Description)).ToList();
-                }
-            }
+            await NotePartsAsync(service, source, note, resourceNames);
             // Before the fragments of its documents are added: the fingerprint of the note itself, for «Update» (5.2b).
             note.SourceHash = ExtractionSourceRules.Hash(note);
             included.Hash = note.SourceHash;

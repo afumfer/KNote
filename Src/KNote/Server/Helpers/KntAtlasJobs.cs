@@ -102,6 +102,9 @@ public class KntAtlasJobs : BackgroundService
                 ? SmtpSettings.FromConfig(config) : null,
             emailSender, localData != null ? "The email account of this computer is not configured (This computer › Email)"
                 : "The email account of this Server is not configured (the \"Email\" section: Host, FromAddress)"));
+        // KNote Atlas, stage 5 (K14): the maintenance of the knowledge base, off by default, with the recommended LLM among the Server's chat
+        // providers.
+        _engine.Register(new KnowledgeMaintenanceJob(() => providers?.ChatProviders ?? [], provider => chatClients.Create(provider, [])));
     }
 
     private readonly IKntDocumentReader _documentReader;

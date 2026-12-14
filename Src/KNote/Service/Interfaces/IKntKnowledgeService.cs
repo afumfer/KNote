@@ -30,4 +30,16 @@ public interface IKntKnowledgeService
 
     /// <summary>A card written by the AI kept in its note, «People's notes» as it is (K4-K7). ProjectManager.</summary>
     Task<Result<NoteDto>> SaveCardAsync(KnowledgeCardSaveDto card);
+
+    /// <summary>
+    /// The next card the maintenance of the base works with (K14, K16, K19), or none: never written, or something of it changed since it
+    /// was written; one with no source left is archived here, without the AI. Staff, only with the job on and its lease here.
+    /// </summary>
+    Task<Result<KnowledgeCardDueDto>> NextCardToMaintainAsync(KnowledgeMaintenanceTakeDto take, CancellationToken cancellationToken = default);
+
+    /// <summary>PrepareCardAsync for the maintenance: Staff, only with the job on and its lease here, never «Rewrite».</summary>
+    Task<Result<KnowledgeCardPreparedDto>> PrepareCardToMaintainAsync(KnowledgeCardRequestDto request, CancellationToken cancellationToken = default);
+
+    /// <summary>SaveCardAsync for the maintenance: Staff, only with the job on and its lease here, never «Rewrite».</summary>
+    Task<Result<NoteDto>> SaveCardFromMaintenanceAsync(KnowledgeCardSaveDto card);
 }

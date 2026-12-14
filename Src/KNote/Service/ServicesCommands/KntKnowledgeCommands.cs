@@ -196,14 +196,7 @@ public class KntKnowledgePrepareCardAsyncCommand : KntCommandServiceBase<Knowled
 
         var settings = await KntKnowledgeNotes.ReadSettingsAsync(Service);
         card.Classes = KnowledgeClasses.AsInProfile(card.Classes, await KntKnowledgeNotes.ProfileClassesAsync(Service));
-        var terms = await Service.AtlasContext.FindGlossaryTermsAsync(new List<string> { card.Name });
-        var name = KnowledgeRules.Name(card.Name);
-        var concepts = ExtractionPlanRules.WithGlossary(
-            new List<ExtractionConceptDto> { new() { Name = name, Phrases = { name }, Keywords = { name } } },
-            terms.IsValid ? terms.Entity ?? new List<GlossaryTermDto>() : new List<GlossaryTermDto>());
-        var request = new ExtractionRequestDto { Request = name, Concepts = concepts };
-        var sources = await KntExtractionSources.PrepareAsync(Service, request, _cancellationToken, result, settings.MaxSources,
-            card.Header?.StartNoteIds, concepts.SelectMany(c => c.Keywords.Concat(c.Phrases)).Distinct().ToList());
+        var sources = await KntKnowledgeCommandsCommon.SearchAsync(Service, card, settings, _cancellationToken, result);
         if (!result.IsValid)
             return result;
 
@@ -325,6 +318,189 @@ public class KntKnowledgeSaveCardAsyncCommand : KntCommandServiceBase<KnowledgeC
     }
 }
 
+// KNote Atlas, stage 5 (K14, K16, K19): the maintenance of the knowledge base (KnowledgeMaintenanceJob), Staff, only with the job on and
+// its lease in this installation. The next card due: never written, or with a source deleted or changed (its fingerprint, not its date),
+// «People's notes» changed, or new notes of its subject (the search of the card, only when notes changed since it was written); one with
+// no source left is archived here, without the AI. Never one edited by hand or archived (K7, K19), nor one of Skip (taken in this run).
+[KntAuthorize(EnumRoles.Staff)]
+public class KntKnowledgeNextCardToMaintainAsyncCommand : KntCommandServiceBase<KnowledgeMaintenanceTakeDto, Result<KnowledgeCardDueDto>>
+{
+    private readonly CancellationToken _cancellationToken;
+
+    public KntKnowledgeNextCardToMaintainAsyncCommand(IKntService service, KnowledgeMaintenanceTakeDto take, CancellationToken cancellationToken)
+        : base(service, take ?? new KnowledgeMaintenanceTakeDto())
+    {
+        _cancellationToken = cancellationToken;
+    }
+
+    public override async Task<Result<KnowledgeCardDueDto>> Execute()
+    {
+        var result = new Result<KnowledgeCardDueDto>();
+        if (await KntKnowledgeCommandsCommon.CannotMaintainAsync(Service, result))
+            return result;
+        var cards = await KntKnowledgeNotes.GetCardsAsync(Service, result);
+        if (!result.IsValid)
+            return result;
+        var ordered = KnowledgeMaintenanceRules.Ordered(cards, Param.Skip);
+        if (ordered.Count == 0)
+            return result;
+
+        // The notes a card can read now: the ones that exist and are not KNote's own.
+        var classifications = await Repository.Notes.GetClassificationsAsync();
+        if (!classifications.IsValid)
+        {
+            result.AddListErrorMessage(classifications.ListErrorMessage);
+            return result;
+        }
+        var context = await KntNoisePolicy.LoadContextAsync(Service);
+        var existing = classifications.Entity
+            .Where(n => !context.KNoteFolderIds.Contains(n.FolderId) && !(n.NoteTypeId is Guid t && context.KNoteNoteTypeIds.Contains(t)))
+            .Select(n => n.NoteId).ToHashSet();
+        var settings = await KntKnowledgeNotes.ReadSettingsAsync(Service);
+
+        foreach (var card in ordered)
+        {
+            _cancellationToken.ThrowIfCancellationRequested();
+            var due = await DueAsync(card, existing, settings, result);
+            if (!result.IsValid)
+                return result;
+            if (due.Reason == EnumKnowledgeDueReason.None)
+                continue;
+            if (due.Reason == EnumKnowledgeDueReason.Archived && !await ArchiveAsync(card, due, result))
+                return result;
+            result.Entity = due;
+            return result;
+        }
+        return result;
+    }
+
+    private async Task<KnowledgeCardDueDto> DueAsync(KnowledgeCardInfoDto card, HashSet<Guid> existing, KnowledgeSettingsDto settings, ResultBase result)
+    {
+        if (!card.IsWritten)
+            return KnowledgeMaintenanceRules.Due(card, existing, null, null);
+
+        var date = card.Header.Date.Value;
+        var changed = await Repository.History.GetNotesChangedBetweenAsync(date, null);
+        if (!changed.IsValid)
+        {
+            result.AddListErrorMessage(changed.ListErrorMessage);
+            return null;
+        }
+        var changedSince = changed.Entity.Select(r => r.EntityId).Where(existing.Contains).ToHashSet();
+
+        // The fingerprints now of the sources with a change since it was written: only those are read.
+        var read = card.Header.Sources.Select(s => s.NoteId).ToHashSet();
+        var sources = await KntExtractionSources.SourcesAsync(Service, read.Where(existing.Contains), result);
+        if (sources == null)
+            return null;
+        var modified = sources.ToDictionary(s => s.Key, s => s.Value.ModificationDateTime);
+        var current = new Dictionary<Guid, string>();
+        foreach (var noteId in KnowledgeMaintenanceRules.Candidates(card, changedSince, modified))
+            if (sources.TryGetValue(noteId, out var source))
+                current[noteId] = await KntExtractionSources.HashAsync(Service, source);
+        var note = await Service.Notes.GetAsync(card.NoteId);
+        var peopleNotes = note.IsValid ? KnowledgeCard.PeopleNotesHash(note.Entity.Description) : null;
+
+        var due = KnowledgeMaintenanceRules.Due(card, existing, current, peopleNotes);
+        if (due.Reason != EnumKnowledgeDueReason.None || !changedSince.Any(id => !read.Contains(id)))
+            return due;
+
+        // K16 3: notes new or changed since it was written; the search of the card says whether they are of its subject.
+        var found = await KntKnowledgeCommandsCommon.SearchAsync(Service, card, settings, _cancellationToken, result, searchOnly: true);
+        if (found == null || !result.IsValid)
+            return null;
+        var news = KnowledgeMaintenanceRules.NewNotes(card, found.Sources, changedSince);
+        if (news.Count > 0)
+        {
+            due.Reason = EnumKnowledgeDueReason.NewNotes;
+            due.Notes = news;
+        }
+        return due;
+    }
+
+    // K19: with no source left, archived by KNote (noted in the history as KNote's), and the catalog written again.
+    private async Task<bool> ArchiveAsync(KnowledgeCardInfoDto card, KnowledgeCardDueDto due, ResultBase result)
+    {
+        var structure = await KntKnowledgeNotes.EnsureAsync(Service, result);
+        if (!result.IsValid)
+            return false;
+        var resNote = await Service.Notes.GetAsync(card.NoteId);
+        if (!resNote.IsValid)
+        {
+            result.AddListErrorMessage(resNote.ListErrorMessage);
+            return false;
+        }
+        var note = resNote.Entity;
+        foreach (var attribute in (note.KAttributesDto ?? new List<NoteKAttributeDto>()).Where(a => a.KAttributeId == structure.StateId))
+            attribute.Value = KntConst.KnowledgeArchived;
+        Result<NoteDto> saved;
+        using (KntHistoryOrigin.Begin(EnumHistoryOrigin.KNote))
+            saved = await Service.Notes.SaveAsync(note);
+        if (!saved.IsValid)
+        {
+            result.AddListErrorMessage(saved.ListErrorMessage);
+            return false;
+        }
+        due.Card.State = KntConst.KnowledgeArchived;
+        await KntKnowledgeNotes.WriteCatalogAsync(Service, structure, DateTime.Now);
+        return true;
+    }
+}
+
+// The same as PrepareCardAsync for the maintenance (K14): Staff, only with the job on and its lease here, and never «Rewrite» (a card a
+// person edited is not written by the maintenance, K7).
+[KntAuthorize(EnumRoles.Staff)]
+public class KntKnowledgePrepareCardToMaintainAsyncCommand : KntKnowledgePrepareCardAsyncCommand
+{
+    public KntKnowledgePrepareCardToMaintainAsyncCommand(IKntService service, KnowledgeCardRequestDto request, CancellationToken cancellationToken)
+        : base(service, request, cancellationToken)
+    {
+
+    }
+
+    public override Result ValidateParam()
+    {
+        var result = base.ValidateParam();
+        if (Param?.Rewrite == true)
+            result.AddErrorMessage(KntKnowledgeTexts.MaintenanceNeverRewrites);
+        return result;
+    }
+
+    public override async Task<Result<KnowledgeCardPreparedDto>> Execute()
+    {
+        var result = new Result<KnowledgeCardPreparedDto>();
+        if (await KntKnowledgeCommandsCommon.CannotMaintainAsync(Service, result))
+            return result;
+        return await base.Execute();
+    }
+}
+
+// The same as SaveCardAsync for the maintenance (K14): Staff, only with the job on and its lease here, and never «Rewrite».
+[KntAuthorize(EnumRoles.Staff)]
+public class KntKnowledgeSaveCardFromMaintenanceAsyncCommand : KntKnowledgeSaveCardAsyncCommand
+{
+    public KntKnowledgeSaveCardFromMaintenanceAsyncCommand(IKntService service, KnowledgeCardSaveDto card) : base(service, card)
+    {
+
+    }
+
+    public override Result ValidateParam()
+    {
+        var result = base.ValidateParam();
+        if (Param?.Request?.Rewrite == true)
+            result.AddErrorMessage(KntKnowledgeTexts.MaintenanceNeverRewrites);
+        return result;
+    }
+
+    public override async Task<Result<NoteDto>> Execute()
+    {
+        var result = new Result<NoteDto>();
+        if (await KntKnowledgeCommandsCommon.CannotMaintainAsync(Service, result))
+            return result;
+        return await base.Execute();
+    }
+}
+
 internal static class KntKnowledgeCommandsCommon
 {
     // The note of a card, only if it is one.
@@ -339,6 +515,30 @@ internal static class KntKnowledgeCommandsCommon
             return null;
         }
         return note.Entity;
+    }
+
+    // The search of a card (K4, K26): an extraction with one concept, its name, with the variants of the glossary as keywords, and the notes
+    // it starts from; at most the sources of the settings. searchOnly: the notes found, not read (the maintenance, K16).
+    public static async Task<ExtractionPreparedDto> SearchAsync(IKntService service, KnowledgeCardInfoDto card, KnowledgeSettingsDto settings,
+        CancellationToken cancellationToken, ResultBase result, bool searchOnly = false)
+    {
+        var terms = await service.AtlasContext.FindGlossaryTermsAsync(new List<string> { card.Name });
+        var name = KnowledgeRules.Name(card.Name);
+        var concepts = ExtractionPlanRules.WithGlossary(
+            new List<ExtractionConceptDto> { new() { Name = name, Phrases = { name }, Keywords = { name } } },
+            terms.IsValid ? terms.Entity ?? new List<GlossaryTermDto>() : new List<GlossaryTermDto>());
+        var request = new ExtractionRequestDto { Request = name, Concepts = concepts };
+        return await KntExtractionSources.PrepareAsync(service, request, cancellationToken, result, settings.MaxSources,
+            card.Header?.StartNoteIds, concepts.SelectMany(c => c.Keywords.Concat(c.Phrases)).Distinct().ToList(), searchOnly);
+    }
+
+    // Why the maintenance can't work with the cards here now (K14: the job off, or its lease elsewhere), or null.
+    public static async Task<bool> CannotMaintainAsync(IKntService service, ResultBase result)
+    {
+        if (await Jobs.KnowledgeMaintenance.CannotMaintainAsync(service) is not string reason)
+            return false;
+        result.AddErrorMessage(reason);
+        return true;
     }
 
     // Why a card can't be written now, or null.
@@ -359,4 +559,6 @@ public static class KntKnowledgeTexts
         "or write in «People's notes», which KNote never changes.";
 
     public static string Archived(string name) => $"«{name}» is archived: it is not written again.";
+
+    public const string MaintenanceNeverRewrites = "The maintenance of the knowledge base never rewrites a card: only a person asks for «Rewrite».";
 }

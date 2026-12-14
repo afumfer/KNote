@@ -33,4 +33,13 @@ public class KntKnowledgeService : KntServiceBase, IKntKnowledgeService
 
     public async Task<Result<NoteDto>> SaveCardAsync(KnowledgeCardSaveDto card) =>
         await ExecuteCommand(new KntKnowledgeSaveCardAsyncCommand(Service, card));
+
+    public async Task<Result<KnowledgeCardDueDto>> NextCardToMaintainAsync(KnowledgeMaintenanceTakeDto take, CancellationToken cancellationToken = default) =>
+        await ExecuteCommand(new KntKnowledgeNextCardToMaintainAsyncCommand(Service, take, cancellationToken));
+
+    public async Task<Result<KnowledgeCardPreparedDto>> PrepareCardToMaintainAsync(KnowledgeCardRequestDto request, CancellationToken cancellationToken = default) =>
+        await ExecuteCommand(new KntKnowledgePrepareCardToMaintainAsyncCommand(Service, request, cancellationToken));
+
+    public async Task<Result<NoteDto>> SaveCardFromMaintenanceAsync(KnowledgeCardSaveDto card) =>
+        await ExecuteCommand(new KntKnowledgeSaveCardFromMaintenanceAsyncCommand(Service, card));
 }

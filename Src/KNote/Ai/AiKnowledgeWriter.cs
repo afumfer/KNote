@@ -72,10 +72,13 @@ public static class AiKnowledgeWriter
         return result;
     }
 
-    /// <summary>Writes the card and keeps it. Entity: how it ended (Completed with the card, Canceled or Failed with why).</summary>
+    /// <summary>
+    /// Writes the card and keeps it. Entity: how it ended (Completed with the card, Canceled or Failed with why). maintenance: by the
+    /// maintenance of the base (its Staff commands, K14).
+    /// </summary>
     public static async Task<Result<DocumentProcessProgressDto>> WriteAsync(IKntService service, Func<AiProviderRef, IChatClient> createChatClient,
         AiProviderRef provider, DocumentProcessRequestDto request, IProgress<DocumentProcessProgressDto> progress = null, ILogger logger = null,
-        CancellationToken cancellationToken = default)
+        CancellationToken cancellationToken = default, bool maintenance = false)
     {
         var clock = Stopwatch.StartNew();
         var error = DocumentProcessRules.KnowledgeCardError(request);
@@ -102,7 +105,9 @@ public static class AiKnowledgeWriter
         try
         {
             Report(EnumDocumentProcessPhase.FindingSources, 0, 0);
-            var prepared = await service.Knowledge.PrepareCardAsync(request.KnowledgeCard, cancellationToken);
+            var prepared = maintenance
+                ? await service.Knowledge.PrepareCardToMaintainAsync(request.KnowledgeCard, cancellationToken)
+                : await service.Knowledge.PrepareCardAsync(request.KnowledgeCard, cancellationToken);
             if (!prepared.IsValid)
                 return Failed(current, prepared.ErrorMessage, progress);
             var card = prepared.Entity;
@@ -130,7 +135,7 @@ public static class AiKnowledgeWriter
 
             cancellationToken.ThrowIfCancellationRequested();
             Report(EnumDocumentProcessPhase.Saving, outcome.Calls, outcome.Calls);
-            var saved = await service.Knowledge.SaveCardAsync(new KnowledgeCardSaveDto
+            var toSave = new KnowledgeCardSaveDto
             {
                 Request = request.KnowledgeCard,
                 Model = provider.Model,
@@ -144,7 +149,8 @@ public static class AiKnowledgeWriter
                 Calls = outcome.Calls,
                 CharactersRead = outcome.CharactersRead,
                 Seconds = clock.Elapsed.TotalSeconds
-            });
+            };
+            var saved = maintenance ? await service.Knowledge.SaveCardFromMaintenanceAsync(toSave) : await service.Knowledge.SaveCardAsync(toSave);
             if (!saved.IsValid)
                 return Failed(current, saved.ErrorMessage, progress);
 

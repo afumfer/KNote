@@ -98,6 +98,7 @@ public static class JobTexts
         JobKinds.ResourcesMaintenance => "Photos and documents",
         JobKinds.RelationsMaintenance => "Suggested relations",
         JobKinds.ScheduledSummaries => "Scheduled summaries",
+        JobKinds.KnowledgeMaintenance => "Knowledge base",
         JobKinds.DocumentProcess => "Summary or translation",
         JobKinds.AlarmNotices => "Alarm notices",
         _ => kind
