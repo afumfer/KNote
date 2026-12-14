@@ -565,8 +565,9 @@ public class KntKnowledgeSaveCardFromMaintenanceAsyncCommand : KntKnowledgeSaveC
     }
 }
 
-// K18: a contradiction of a card marked as reviewed by who is responsible: its fingerprint goes to the header. It leaves «To review» while
-// its notes don't change (brought up to date by parts, it stays as it is); the card is not edited by hand (the header is not its text).
+// K18: a contradiction of a card marked as reviewed by who is responsible: its fingerprint goes to the header and «(reviewed)» after its text
+// (5.4b), with the comment, if any, in «People's notes» (KnowledgeCard.MarkReviewed). It leaves «To review» while its notes don't change
+// (brought up to date by parts, it stays as it is); the card is not edited by hand: KNote writes the mark and its fingerprint follows.
 [KntAuthorize(EnumRoles.ProjectManager)]
 public class KntKnowledgeMarkContradictionReviewedAsyncCommand : KntCommandServiceBase<KnowledgeContradictionDto, Result<KnowledgeCardInfoDto>>
 {
@@ -580,6 +581,8 @@ public class KntKnowledgeMarkContradictionReviewedAsyncCommand : KntCommandServi
         var result = new Result();
         if (Param == null || Param.NoteId == Guid.Empty || string.IsNullOrWhiteSpace(Param.Hash))
             result.AddErrorMessage("The contradiction to mark is required.");
+        else if ((Param.Comment?.Trim().Length ?? 0) > KnowledgeCard.MaxReviewCommentLength)
+            result.AddErrorMessage($"The comment is too long: at most {KnowledgeCard.MaxReviewCommentLength} characters.");
         return result;
     }
 
@@ -600,9 +603,17 @@ public class KntKnowledgeMarkContradictionReviewedAsyncCommand : KntCommandServi
             result.AddErrorMessage(KntKnowledgeTexts.NoSuchContradiction);
             return result;
         }
-        if (!header.ReviewedContradictions.Contains(Param.Hash))
-            header.ReviewedContradictions.Add(Param.Hash);
-        return await KntKnowledgeCommandsCommon.SaveHeaderAsync(Service, note, header, result);
+        var user = string.IsNullOrWhiteSpace(Param.Comment) ? null : await Service.GetCurrentUserAsync();
+        var who = string.IsNullOrWhiteSpace(user?.FullName) ? user?.UserName ?? Service.UserIdentityName : user.FullName;
+        note.Description = TextLineEndings.ToCrLf(KnowledgeCard.MarkReviewed(note.Description, Param.Hash, Param.Comment, who, DateTime.Now));
+        var saved = await Service.Notes.SaveAsync(note);
+        if (!saved.IsValid)
+        {
+            result.AddListErrorMessage(saved.ListErrorMessage);
+            return result;
+        }
+        result.Entity = KntKnowledgeNotes.Info(saved.Entity);
+        return result;
     }
 }
 
@@ -660,6 +671,38 @@ public class KntKnowledgeKeepCardAsyncCommand : KntCommandServiceBase<Guid, Resu
     }
 }
 
+// K7, 5.4b: «Keep as edited» for a card edited by hand: the fingerprint of the part KNote writes, as the person left it, goes to the header;
+// while it is the same, the card is not in «To review». Edited again, it is. The maintenance doesn't write it either way: only «Rewrite».
+[KntAuthorize(EnumRoles.ProjectManager)]
+public class KntKnowledgeKeepEditedCardAsyncCommand : KntCommandServiceBase<Guid, Result<KnowledgeCardInfoDto>>
+{
+    public KntKnowledgeKeepEditedCardAsyncCommand(IKntService service, Guid noteId) : base(service, noteId)
+    {
+
+    }
+
+    public override async Task<Result<KnowledgeCardInfoDto>> Execute()
+    {
+        var result = new Result<KnowledgeCardInfoDto>();
+        var note = await KntKnowledgeCommandsCommon.GetCardAsync(Service, Param, result);
+        if (note == null)
+            return result;
+        var header = KnowledgeCard.ReadHeader(note.Description);
+        if (header == null)
+        {
+            result.AddErrorMessage(KntKnowledgeTexts.WithoutHeader(note.Topic));
+            return result;
+        }
+        if (header.Date == null || KnowledgeCard.IsAsWritten(note.Description))
+        {
+            result.AddErrorMessage(KntKnowledgeTexts.NotEdited(note.Topic));
+            return result;
+        }
+        header.KeptEditHash = KnowledgeCard.EditHash(note.Description);
+        return await KntKnowledgeCommandsCommon.SaveHeaderAsync(Service, note, header, result);
+    }
+}
+
 // «To review» (K7, K18, K19): what asks for the attention of who is responsible, by card: the cards edited by hand that the maintenance no
 // longer writes, the contradictions not reviewed and the proposals to archive (active cards whose sources, writing and «Keep» are older
 // than KnowledgeUpdateRules.ArchiveAfterMonths). Archived cards, nothing.
@@ -685,7 +728,7 @@ public class KntKnowledgeGetCardsToReviewAsyncCommand : KntCommandServiceBase<Re
             KnowledgeReviewItemDto Item(EnumKnowledgeReviewKind kind) =>
                 new() { NoteId = card.NoteId, NoteNumber = card.NoteNumber, Name = card.Name, Kind = kind };
 
-            if (card.EditedByHand)
+            if (card.EditedByHand && !card.EditKept)
                 result.Entity.Add(Item(EnumKnowledgeReviewKind.EditedByHand));
 
             var note = await Service.Notes.GetAsync(card.NoteId);
@@ -855,4 +898,6 @@ public static class KntKnowledgeTexts
 
     public static string WithoutHeader(string name) =>
         $"«{name}» lost the hidden data KNote keeps at its beginning (a person edited it): «Rewrite» writes it again with them.";
+
+    public static string NotEdited(string name) => $"«{name}» is as KNote wrote it: there is no edition to keep.";
 }

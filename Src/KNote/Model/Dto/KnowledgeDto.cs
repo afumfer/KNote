@@ -63,6 +63,9 @@ public class KnowledgeCardHeaderDto
     public string PeopleNotesHash { get; set; }
     // When a person chose «Keep» for its proposal to archive it (K19): not proposed again for KnowledgeUpdateRules.ArchiveAfterMonths.
     public DateTime? KeptDate { get; set; }
+    // «Keep as edited» (K7, 5.4b): the fingerprint of the part KNote writes as the person left it. While it is the same, the card edited by
+    // hand is not in «To review»; edited again, it is. «Rewrite» drops it (the card is KNote's again).
+    public string KeptEditHash { get; set; }
 }
 
 /// <summary>
@@ -78,6 +81,8 @@ public class KnowledgeCardInfoDto
     public string State { get; set; }
     public KnowledgeCardHeaderDto Header { get; set; }
     public bool EditedByHand { get; set; }
+    // Edited by hand and kept as it is («Keep as edited», K7): not in «To review» while nobody edits it again.
+    public bool EditKept { get; set; }
 
     public bool IsArchived => string.Equals(State?.Trim(), KntConst.KnowledgeArchived, StringComparison.OrdinalIgnoreCase);
     public bool IsWritten => Header?.Date != null;
@@ -203,6 +208,8 @@ public class KnowledgeContradictionDto
 {
     public Guid NoteId { get; set; }
     public string Hash { get; set; }
+    // Optional (5.4b): why it was reviewed; a line in «People's notes» of the card that quotes the contradiction.
+    public string Comment { get; set; }
 
     public override string ToString() => $"card {NoteId}, contradiction {Hash}";
 }

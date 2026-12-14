@@ -1,5 +1,6 @@
 using KNote.ClientWin.Core;
 using KNote.Model;
+using KNote.Model.Dto;
 
 namespace KNote.ClientWin.Tests.Fakes;
 
@@ -115,6 +116,16 @@ internal class FakeKnowledgeView : IViewKnowledge
     {
         NewCardPrevious.Add(previous);
         return NewCards.Count > 0 ? NewCards.Dequeue()! : null!;
+    }
+
+    // «Mark as reviewed» (5.4b): the comment given (null: cancelled), and the items it was asked for.
+    public string? ReviewComment { get; set; } = "";
+    public List<KnowledgeReviewItemDto> ReviewCommentAsked { get; } = new();
+
+    public string AskReviewComment(KnowledgeReviewItemDto item)
+    {
+        ReviewCommentAsked.Add(item);
+        return ReviewComment!;
     }
 
     public Control PanelView() => throw new NotSupportedException($"{nameof(PanelView)} not configured for this test");

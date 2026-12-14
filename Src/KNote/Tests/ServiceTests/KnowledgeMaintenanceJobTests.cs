@@ -318,10 +318,17 @@ public class KnowledgeMaintenanceJobTests
         CollectionAssert.AreEqual(new[] { history.NoteNumber, games.NoteNumber }, item.Notes);
 
         Assert.IsFalse((await fixture.Service.Knowledge.MarkContradictionReviewedAsync(new KnowledgeContradictionDto { NoteId = card.NoteId, Hash = "abc" })).IsValid);
-        var marked = await fixture.Service.Knowledge.MarkContradictionReviewedAsync(new KnowledgeContradictionDto { NoteId = card.NoteId, Hash = item.Hash });
+        var marked = await fixture.Service.Knowledge.MarkContradictionReviewedAsync(new KnowledgeContradictionDto { NoteId = card.NoteId, Hash = item.Hash ,
+            Comment = "Two dates: announced and delivered." });
         Assert.IsTrue(marked.IsValid, marked.ErrorMessage);
-        Assert.IsFalse(marked.Entity.EditedByHand, "the header is not the text of the card");
+        Assert.IsFalse(marked.Entity.EditedByHand, "KNote wrote the mark");
         Assert.AreEqual(0, (await fixture.Service.Knowledge.GetCardsToReviewAsync()).Entity.Count);
+        var text = (await fixture.Service.Notes.GetAsync(card.NoteId)).Entity.Description;
+        StringAssert.Contains(text, KnowledgeCard.ReviewedText);
+        StringAssert.Contains(KnowledgeCard.PeopleNotes(text), ": Two dates: announced and delivered.");
+        var calls = round;
+        Assert.AreEqual(EnumJobRunResult.NothingToDo, (await RunAsync(engine)).Result, "the comment doesn't bring the card up to date");
+        Assert.AreEqual(calls, round, "the comment doesn't bring the card up to date");
 
         // Another note changed: brought up to date by parts, the contradiction stays as it was, reviewed.
         await ChangeAsync(fixture, monitor.NoteId, " It came with a green screen.");
@@ -329,6 +336,9 @@ public class KnowledgeMaintenanceJobTests
         var info = await CardAsync(fixture, card.NoteId);
         CollectionAssert.AreEqual(new[] { item.Hash }, info.Header.ReviewedContradictions);
         CollectionAssert.AreEqual(new[] { item.Hash }, KnowledgeCard.ContradictionMarks((await fixture.Service.Notes.GetAsync(card.NoteId)).Entity.Description));
+        text = (await fixture.Service.Notes.GetAsync(card.NoteId)).Entity.Description;
+        StringAssert.Contains(text, KnowledgeCard.ReviewedText, "still marked");
+        StringAssert.Contains(KnowledgeCard.PeopleNotes(text), ": Two dates: announced and delivered.", "«People's notes» as it was");
         Assert.AreEqual(0, (await fixture.Service.Knowledge.GetCardsToReviewAsync()).Entity.Count);
     }
 
@@ -364,6 +374,42 @@ public class KnowledgeMaintenanceJobTests
         Assert.IsTrue((await fixture.Service.Notes.SaveAsync(written)).IsValid);
         Assert.AreEqual(EnumKnowledgeReviewKind.EditedByHand, (await fixture.Service.Knowledge.GetCardsToReviewAsync()).Entity.Single().Kind);
         Assert.IsFalse((await fixture.Service.Knowledge.ArchiveCardAsync(source.NoteId)).IsValid, "not a card");
+    }
+
+    [TestMethod]
+    [DataRow("Dapper")]
+    [DataRow("EntityFramework")]
+    public async Task ACardEditedByHand_KeptAsEdited_LeavesToReview_UntilItIsEditedAgain_AndTheJobDoesntWriteIt(string orm)
+    {
+        using var fixture = await SemanticIndexFixture.CreateAsync(orm);
+        var source = await fixture.AddNoteAsync("CPC history", $"The Amstrad CPC: {Cpc}.");
+        await fixture.RunAsync();
+        var card = await CreateCardAsync(fixture, "Amstrad CPC");
+        var (engine, _) = await InstallationAsync(fixture);
+        Assert.AreEqual(EnumJobRunResult.Done, (await RunAsync(engine)).Result);
+        Assert.IsFalse((await fixture.Service.Knowledge.KeepEditedCardAsync(card.NoteId)).IsValid, "as KNote wrote it: nothing to keep");
+
+        var written = (await fixture.Service.Notes.GetAsync(card.NoteId)).Entity;
+        written.Description = written.Description.Replace("## Facts", "A person wrote this.\r\n\r\n## Facts");
+        Assert.IsTrue((await fixture.Service.Notes.SaveAsync(written)).IsValid);
+        Assert.AreEqual(EnumKnowledgeReviewKind.EditedByHand, (await fixture.Service.Knowledge.GetCardsToReviewAsync()).Entity.Single().Kind);
+
+        var kept = await fixture.Service.Knowledge.KeepEditedCardAsync(card.NoteId);
+        Assert.IsTrue(kept.IsValid, kept.ErrorMessage);
+        Assert.IsTrue(kept.Entity.EditedByHand, "still edited by hand");
+        Assert.IsTrue(kept.Entity.EditKept);
+        Assert.AreEqual(0, (await fixture.Service.Knowledge.GetCardsToReviewAsync()).Entity.Count);
+        StringAssert.Contains((await fixture.Service.Notes.GetAsync(card.NoteId)).Entity.Description, "A person wrote this.", "the text of the person stays");
+
+        await ChangeAsync(fixture, source.NoteId, " It cost 199 pounds.");
+        Assert.AreEqual(EnumJobRunResult.NothingToDo, (await RunAsync(engine)).Result, "edited by hand: the job doesn't write it");
+
+        written = (await fixture.Service.Notes.GetAsync(card.NoteId)).Entity;
+        written.Description = written.Description.Replace("A person wrote this.", "A person wrote this again.");
+        Assert.IsTrue((await fixture.Service.Notes.SaveAsync(written)).IsValid);
+        var again = (await fixture.Service.Knowledge.GetCardsToReviewAsync()).Entity.Single();
+        Assert.AreEqual(EnumKnowledgeReviewKind.EditedByHand, again.Kind, "edited again: to review again");
+        Assert.IsFalse((await CardAsync(fixture, card.NoteId)).EditKept);
     }
 
     #region Helpers

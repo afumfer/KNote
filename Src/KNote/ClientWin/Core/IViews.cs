@@ -171,6 +171,8 @@ public interface IViewKnowledge : IViewEmbeddable
 {
     bool Confirm(string question, string caption, bool cancelByDefault);
     KnowledgeNewCardInput AskNewCard(IReadOnlyList<string> profileClasses, KnowledgeNewCardInput previous);
+    // «Mark as reviewed» (5.4b): the contradiction and why it was reviewed; what was written (empty: nothing), or null if it was cancelled.
+    string AskReviewComment(KnowledgeReviewItemDto item);
 }
 
 // What «New card…» gives: as it was written (KnowledgeSectionRules.NewCard checks it).

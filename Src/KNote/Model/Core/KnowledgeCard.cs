@@ -31,6 +31,10 @@ public static class KnowledgeCard
         "<!-- What you know of the subject: KNote never changes it, and the AI reads it when it writes the card. -->";
     public const string NotWrittenYet = "Not written yet.";
     public const string None = "None.";
+    // A contradiction marked as reviewed (K18, 5.4b), after its text: written by KNote, not counted in its fingerprint, not read by the AI.
+    public const string ReviewedText = "*(reviewed)*";
+    public const int MaxReviewCommentLength = 500;
+    public const int MaxReviewedQuoteLength = 200;
 
     // Other cards are related with this many sources in common (K4).
     public const int MinCommonSources = 3;
@@ -40,6 +44,7 @@ public static class KnowledgeCard
     private static readonly Regex Marker = new(@"<!--\s*knt-knowledge\s+(\{.*?\})\s*-->[ \t]*(\r?\n)?", RegexOptions.Compiled | RegexOptions.Singleline);
     private static readonly Regex FactMark = new(@"<!--\s*knt-fact\s+([0-9a-fA-F,\-\s]*)-->", RegexOptions.Compiled);
     private static readonly Regex ContradictionMark = new(@"<!--\s*knt-contradiction\s+([0-9a-f]+)\s*-->", RegexOptions.Compiled);
+    private static readonly Regex ReviewedMark = new(@"[ \t]*\*?\(reviewed\)\*?", RegexOptions.Compiled | RegexOptions.IgnoreCase);
     private static readonly Regex PeopleHeading = new(@"^[ \t]*#{1,6}[ \t]+People'?s[ \t]+notes[ \t]*#*[ \t]*$", RegexOptions.Compiled | RegexOptions.IgnoreCase | RegexOptions.Multiline);
     private static readonly Regex Bullet = new(@"^\s*(?:[-*+•]|\d+[.)])\s+", RegexOptions.Compiled);
     private static readonly JsonSerializerOptions JsonOptions = new(JsonSerializerDefaults.Web);
@@ -114,6 +119,11 @@ public static class KnowledgeCard
             contradictions = string.Join("\n", kept.Concat(news));
         }
 
+        // The contradictions reviewed that are still in the card: kept in the header and marked «(reviewed)» in its text.
+        var present = ContradictionMarks(contradictions).ToHashSet();
+        var reviewed = (previous?.ReviewedContradictions ?? new List<string>()).Where(present.Contains).ToList();
+        contradictions = WithReviewedMarks(contradictions, reviewed.ToHashSet());
+
         var system = new StringBuilder();
         system.Append(HelpComment).Append("\n\n");
         system.Append(Data(name, classes, known.Count, sources.Sources?.Count ?? notes.Count, card, date, facts.LeftOut, facts.OverTheLimit,
@@ -126,7 +136,6 @@ public static class KnowledgeCard
         system.Append(RelatedHeading).Append("\n\n").Append(Or(RelatedText(related, mark), None)).Append("\n\n");
 
         var readSources = notes.Select(n => new ExtractionHeaderSourceDto { NoteId = n.NoteId, NoteNumber = n.NoteNumber, Hash = ExtractionDocument.SourceHash(n) });
-        var present = ContradictionMarks(contradictions).ToHashSet();
         var header = new KnowledgeCardHeaderDto
         {
             Name = name,
@@ -136,7 +145,7 @@ public static class KnowledgeCard
             Model = card.Model,
             Date = date,
             Language = card.Language,
-            ReviewedContradictions = (previous?.ReviewedContradictions ?? new List<string>()).Where(present.Contains).ToList(),
+            ReviewedContradictions = reviewed,
             KeptDate = previous?.KeptDate
         };
         var people = string.IsNullOrWhiteSpace(peopleNotes) ? EmptyPeopleNotes() : peopleNotes.Replace("\r\n", "\n").TrimEnd() + "\n";
@@ -203,6 +212,16 @@ public static class KnowledgeCard
         ReadHeader(description) is { SystemHash: string hash } && hash == Hash(SystemPart(description));
 
     /// <summary>
+    /// Whether a card edited by hand was kept as it is («Keep as edited», K7): the part KNote writes is the one whose fingerprint the
+    /// header kept. Edited again, no.
+    /// </summary>
+    public static bool IsEditKept(string description) =>
+        ReadHeader(description) is { KeptEditHash: string hash } && hash == Hash(SystemPart(description));
+
+    /// <summary>The fingerprint «Keep as edited» keeps: the one of the part KNote writes, as it is now.</summary>
+    public static string EditHash(string description) => Hash(SystemPart(description));
+
+    /// <summary>
     /// The facts the AI wrote, one per line, with the marks of the notes they cite (K5). A fact that cites no note, or a note that was not
     /// read, is left out: every fact has its source. Brought up to date by parts (K17): kept, the facts that stay, first and as they are;
     /// of the AI only the ones that cite a note read now (mustCite: the others say again what stays); and over MaxFacts, the last of the
@@ -241,7 +260,7 @@ public static class KnowledgeCard
 
     /// <summary>A line of the card without its marks (of a fact or a contradiction): what the AI reads of it.</summary>
     public static string WithoutMarks(string line) =>
-        ContradictionMark.Replace(FactMark.Replace(line ?? "", ""), "").TrimEnd();
+        ReviewedMark.Replace(ContradictionMark.Replace(FactMark.Replace(line ?? "", ""), ""), "").TrimEnd();
 
     /// <summary>The text of a card with this header in place of the one it has (or added, if it has none): the rest as it is.</summary>
     public static string WithHeader(string description, KnowledgeCardHeaderDto header) =>
@@ -317,7 +336,7 @@ public static class KnowledgeCard
         var lines = new List<string>();
         foreach (var raw in (contradictions ?? "").Replace("\r\n", "\n").Split('\n'))
         {
-            var line = ContradictionMark.Replace(raw, "").TrimEnd();
+            var line = ReviewedMark.Replace(ContradictionMark.Replace(raw, ""), "").TrimEnd();
             if (line.Trim().Length == 0 || IsNothing(Bullet.Replace(line, "")))
                 continue;
             var isItem = Bullet.IsMatch(line);
@@ -329,9 +348,64 @@ public static class KnowledgeCard
     /// <summary>The fingerprint of a contradiction (K18): its text, without its marks, list mark and spaces, without case.</summary>
     public static string ContradictionHash(string line)
     {
-        var text = Bullet.Replace(ContradictionMark.Replace(line ?? "", ""), "");
+        var text = Bullet.Replace(ReviewedMark.Replace(ContradictionMark.Replace(line ?? "", ""), ""), "");
         text = Regex.Replace(text, @"\s+", " ").Trim().ToLowerInvariant();
         return NoteRelevanceRules.ContentHash("", text);
+    }
+
+    // The contradictions with «(reviewed)» after the ones reviewed, before their mark; any other «(reviewed)» taken away.
+    private static string WithReviewedMarks(string contradictions, ISet<string> reviewed) =>
+        string.Join("\n", (contradictions ?? "").Split('\n').Select(line => WithReviewedMark(line, reviewed)));
+
+    private static string WithReviewedMark(string line, ISet<string> reviewed)
+    {
+        var mark = ContradictionMark.Match(line);
+        if (!mark.Success)
+            return line;
+        var text = ReviewedMark.Replace(line[..mark.Index], "").TrimEnd();
+        return reviewed.Contains(mark.Groups[1].Value) ? $"{text} {ReviewedText} {line[mark.Index..]}" : $"{text} {line[mark.Index..]}";
+    }
+
+    /// <summary>
+    /// The text of a card with one of its contradictions marked as reviewed (K18, 5.4b): its fingerprint in the header and «(reviewed)»
+    /// after its text; with a comment, a line in «People's notes» that quotes it («Reviewed contradiction «…» (who, date): comment»). Null
+    /// if the card has no header or no such contradiction. It is KNote's writing, done for who reviews: a card as KNote wrote it (or kept as
+    /// edited) stays so, and the comment is not a change of «People's notes» that brings the card up to date.
+    /// </summary>
+    public static string MarkReviewed(string description, string hash, string comment, string user, DateTime date)
+    {
+        var header = ReadHeader(description);
+        var quote = ContradictionLines(description).FirstOrDefault(c => c.Hash == hash).Text;
+        if (header == null || quote == null)
+            return null;
+        var asWritten = IsAsWritten(description);
+        var kept = IsEditKept(description);
+        var peopleAsTheyWere = header.PeopleNotesHash != null && header.PeopleNotesHash == PeopleNotesHash(description);
+        if (!header.ReviewedContradictions.Contains(hash))
+            header.ReviewedContradictions.Add(hash);
+        var reviewed = header.ReviewedContradictions.ToHashSet();
+
+        var text = string.Join("\n", WithoutHeader(description).Replace("\r\n", "\n").Split('\n')
+            .Select(line => ContradictionMark.Match(line) is { Success: true } m && m.Groups[1].Value == hash ? WithReviewedMark(line, reviewed) : line));
+        var said = Regex.Replace(comment ?? "", @"\s+", " ").Trim();
+        if (said.Length > 0)
+        {
+            if (!PeopleHeading.IsMatch(text))
+                text = text.TrimEnd() + "\n\n" + PeopleNotesHeading + "\n";
+            var quoted = quote.Length <= MaxReviewedQuoteLength ? quote : quote[..MaxReviewedQuoteLength].TrimEnd() + "…";
+            var who = string.IsNullOrWhiteSpace(user) ? "" : $"{user.Trim()}, ";
+            var lastLine = text.TrimEnd().Split('\n').Last();
+            text = text.TrimEnd() + (Bullet.IsMatch(lastLine) ? "\n" : "\n\n") + $"- Reviewed contradiction «{quoted}» ({who}{date:yyyy-MM-dd}): {said}\n";
+        }
+
+        var written = WithHeader(text, header);
+        if (asWritten)
+            header.SystemHash = Hash(SystemPart(written));
+        if (kept)
+            header.KeptEditHash = EditHash(written);
+        if (peopleAsTheyWere)
+            header.PeopleNotesHash = PeopleNotesHash(written);
+        return WithHeader(written, header);
     }
 
     private static string RelatedText(IReadOnlyList<Related> related, string mark) =>

@@ -71,6 +71,11 @@ public class KnowledgeController : ControllerBase
     public Task<IActionResult> KeepCard(Guid noteId) =>
         RunAsync(nameof(KeepCard), () => _service.Knowledge.KeepCardAsync(noteId));
 
+    [HttpPost("cards/{noteId:guid}/keep-edited")]
+    [Authorize(Roles = ManagerRoles)]
+    public Task<IActionResult> KeepEditedCard(Guid noteId) =>
+        RunAsync(nameof(KeepEditedCard), () => _service.Knowledge.KeepEditedCardAsync(noteId));
+
     [HttpPost("contradictions/reviewed")]
     [Authorize(Roles = ManagerRoles)]
     public Task<IActionResult> MarkContradictionReviewed([FromBody] KnowledgeContradictionDto contradiction) =>

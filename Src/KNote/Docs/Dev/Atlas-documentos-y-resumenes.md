@@ -321,13 +321,22 @@ nunca lo pisa la IA, y describir o leer un recurso nunca cambia la fecha de modi
   Como la puesta al día por partes deja tal cual las contradicciones de notas sin cambios, una revisada sigue revisada; si cambia una de
   sus notas, la IA la vuelve a escribir y, con otro texto, otra huella: vuelve a «To review». `Build` deja en la cabecera solo las huellas
   revisadas que siguen en la ficha.
+  - **En el texto de la ficha** (5.4b): una revisada lleva `*(reviewed)*` (`KnowledgeCard.ReviewedText`) antes de su marca. Lo escribe
+    KNote, no la IA: `Build` lo pone a las revisadas que siguen y lo quita de las demás; no cuenta en la huella de la contradicción
+    (`ContradictionHash`) y la IA no lo lee (`WithoutMarks`). Marcarla (`KnowledgeCard.MarkReviewed`) rehace `SystemHash` si la ficha
+    estaba como la escribió KNote, y `KeptEditHash` si estaba mantenida como editada: no la convierte en editada a mano.
+  - **El porqué** (opcional, `KnowledgeContradictionDto.Comment`, hasta 500 caracteres): una línea en «People's notes» que cita la
+    contradicción (hasta 200 caracteres): «- Reviewed contradiction «…» (quién, fecha): comentario». Es texto de la persona, así que la IA lo
+    lee la próxima vez que escribe la ficha; pero si «People's notes» estaba al día, `PeopleNotesHash` se rehace con la línea: el
+    comentario solo no pone la ficha al día (cada marca costaría una puesta al día de la IA, que podría redactar otra vez la contradicción
+    y devolverla a «To review»).
 - **Archivar, mantener y reactivar** (5.3b.2, K19; ProjectManager): `ArchiveCardAsync` y `ReactivateCardAsync` cambian el atributo
   `State` (con el origen de quien lo pide) y rehacen el catálogo; `KeepCardAsync` pone `KeptDate` en la cabecera.
   `KnowledgeUpdateRules.ProposeArchive` propone archivar una ficha activa y escrita si lo más reciente de la última modificación de sus
   fuentes, su escritura y su `KeptDate` tiene 12 meses o más (contar la escritura evita proponer una ficha recién escrita de notas viejas).
 - **«To review»** (5.3b.2; `GetCardsToReviewAsync`, Guest): por ficha activa, ordenadas por nombre: la marca de editada a mano (el
   mantenimiento ya no la escribe), cada contradicción sin revisar (con su texto, sus notas y la huella que pide «Mark as reviewed») y la
-  propuesta de archivo con su fecha. La pantalla llega con la 5.4b; las rutas del `Server` ya están (5.4a).
+  propuesta de archivo con su fecha. Una ficha editada a mano que alguien mantuvo así no sale (ver «Keep as edited»).
 - **La sección «Knowledge base»** (5.4a; las dos apps, pestaña `atlas?tab=knowledge` en la Web, `RepositoryKnowledgeCtrl` en `ClientWin`):
   la lee cualquiera (`GetBaseAsync`, Guest: las fichas, las clases del perfil, los ajustes y la nota del catálogo, sin crear nada) y sus
   acciones son de ProjectManager (los comandos deciden; la Web avisa antes con `KntAccess`). Lo común está en
@@ -345,6 +354,17 @@ nunca lo pisa la IA, y describir o leer un recurso nunca cambia la fecha de modi
     entre las fichas de la sección. No hay columna de clases: la fila por clase ya las dice (en `ClientWin`, en el tooltip).
   - Rutas nuevas de `api/knowledge`: `GET base`, `POST cards/{id}/archive|reactivate|keep` y `contradictions/reviewed`
     (`ProjectManager, Admin`) y `GET review`; `IKnowledgeWebApiService` en la Web.
+- **«To review» en la sección** (5.4b; K7, K18, K19): un bloque debajo de la lista, en las dos apps, con lo común en
+  `Model/Core/KnowledgeReviewRules` (el resumen, las columnas Card / What / Detail, qué acciones tiene cada clase, sus preguntas y `Same`,
+  que conserva la selección al volver a leer). Se lee con la lista; un fallo al leerlo solo se anota. Las acciones según la clase:
+  contradicción, «Mark as reviewed» (un diálogo con el porqué: `KnowledgeReviewedForm`, `AtlasKnowledgeReviewedDialog`) y abrir sus notas (por número: `GetCitedNoteAsync` en `ClientWin`, `notes/number/{n}` en la Web, que no
+  dan las notas del sistema); editada a mano, «Rewrite» (la de la lista, con Cancel por defecto) y «Keep as edited»; propuesta de archivo,
+  «Archive» y «Keep» (las dos preguntan). En todas, «Open card».
+  - **«Keep as edited»** (`KeepEditedCardAsync`, ProjectManager; `POST api/knowledge/cards/{id}/keep-edited`): guarda en la cabecera
+    `KeptEditHash`, la huella del texto como lo dejó la persona (`KnowledgeCard.EditHash`). Mientras el texto no cambie
+    (`IsEditKept`), la ficha no sale en «To review» y la lista la marca «Edited by hand (kept)»; sigue siendo editada a mano y el
+    mantenimiento no la escribe. Si alguien la vuelve a editar, la huella ya no coincide y vuelve. `Build` no copia la huella: con
+    «Rewrite» la ficha vuelve a ser de KNote. Una ficha sin escribir o como la escribió KNote da error (`KntKnowledgeTexts.NotEdited`).
 
 ## En el `Server` (`SummaryController`, `api/summaries`; recursos en `api/resources`)
 

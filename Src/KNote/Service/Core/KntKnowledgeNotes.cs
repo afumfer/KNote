@@ -149,7 +149,8 @@ internal static class KntKnowledgeNotes
             Classes = TagsValueRules.Split(Attribute(KntConst.KnowledgeClassesAttribute)),
             State = string.IsNullOrWhiteSpace(state) ? KntConst.KnowledgeActive : state.Trim(),
             Header = KnowledgeCard.ReadHeader(note.Description),
-            EditedByHand = !KnowledgeCard.IsAsWritten(note.Description)
+            EditedByHand = !KnowledgeCard.IsAsWritten(note.Description),
+            EditKept = KnowledgeCard.IsEditKept(note.Description)
         };
     }
 

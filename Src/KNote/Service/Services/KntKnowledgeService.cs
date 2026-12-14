@@ -59,6 +59,9 @@ public class KntKnowledgeService : KntServiceBase, IKntKnowledgeService
     public async Task<Result<KnowledgeCardInfoDto>> KeepCardAsync(Guid noteId) =>
         await ExecuteCommand(new KntKnowledgeKeepCardAsyncCommand(Service, noteId));
 
+    public async Task<Result<KnowledgeCardInfoDto>> KeepEditedCardAsync(Guid noteId) =>
+        await ExecuteCommand(new KntKnowledgeKeepEditedCardAsyncCommand(Service, noteId));
+
     public async Task<Result<List<KnowledgeReviewItemDto>>> GetCardsToReviewAsync() =>
         await ExecuteCommand(new KntKnowledgeGetCardsToReviewAsyncCommand(Service));
 }

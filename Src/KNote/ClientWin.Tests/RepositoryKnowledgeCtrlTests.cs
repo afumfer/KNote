@@ -29,6 +29,10 @@ public class RepositoryKnowledgeCtrlTests
         public List<KnowledgeCardRequestDto> Prepared { get; } = new();
         public List<KnowledgeCardNewDto> Created { get; } = new();
         public List<Guid> Archived { get; } = new();
+        public List<KnowledgeReviewItemDto> Review { get; } = new();
+        public List<KnowledgeContradictionDto> Reviewed { get; } = new();
+        public List<Guid> KeptEdited { get; } = new();
+        public List<Guid> Kept { get; } = new();
         public string? PrepareError { get; set; }
         public DocumentProcessRequestDto? Started { get; set; }
         public JobScheduledDto? JobRow { get; set; }
@@ -98,6 +102,23 @@ public class RepositoryKnowledgeCtrlTests
         service.KnowledgeFake.ArchiveCardAsyncImpl = id =>
         {
             f.Archived.Add(id);
+            return Task.FromResult(new Result<KnowledgeCardInfoDto>(f.Cards.Single(c => c.NoteId == id)));
+        };
+        service.KnowledgeFake.GetCardsToReviewAsyncImpl = () => Task.FromResult(new Result<List<KnowledgeReviewItemDto>>(f.Review.ToList()));
+        service.KnowledgeFake.MarkContradictionReviewedAsyncImpl = contradiction =>
+        {
+            f.Reviewed.Add(contradiction);
+            f.Review.RemoveAll(i => i.Hash == contradiction.Hash);
+            return Task.FromResult(new Result<KnowledgeCardInfoDto>(f.Cards.Single(c => c.NoteId == contradiction.NoteId)));
+        };
+        service.KnowledgeFake.KeepEditedCardAsyncImpl = id =>
+        {
+            f.KeptEdited.Add(id);
+            return Task.FromResult(new Result<KnowledgeCardInfoDto>(f.Cards.Single(c => c.NoteId == id)));
+        };
+        service.KnowledgeFake.KeepCardAsyncImpl = id =>
+        {
+            f.Kept.Add(id);
             return Task.FromResult(new Result<KnowledgeCardInfoDto>(f.Cards.Single(c => c.NoteId == id)));
         };
         store.DocumentProcessing.Runner = (_, _, request, _, _) =>
@@ -262,6 +283,90 @@ public class RepositoryKnowledgeCtrlTests
             await Task.Delay(20);
 
         Assert.AreEqual("Operating systems:Minerva", Rows(f));
+    }
+
+    private static KnowledgeReviewItemDto ReviewItem(KnowledgeCardInfoDto card, EnumKnowledgeReviewKind kind, string text = null, params int[] notes) => new()
+    {
+        NoteId = card.NoteId, NoteNumber = card.NoteNumber, Name = card.Name, Kind = kind, Text = text, Hash = text == null ? null : $"h{text.Length}",
+        Notes = notes.ToList(), Since = kind == EnumKnowledgeReviewKind.ArchiveProposal ? new DateTime(2025, 11, 2) : null
+    };
+
+    [TestMethod]
+    public async Task ToReview_ReadWithTheList_AContradictionMarkedAsReviewed_LeavesIt()
+    {
+        var card = Card("Minerva", 874, written: true);
+        var f = await CreateAsync(card);
+        f.Review.Add(ReviewItem(card, EnumKnowledgeReviewKind.Contradiction, "25 £ (#590) or 40 £ (#612).", 590, 612));
+        f.Review.Add(ReviewItem(card, EnumKnowledgeReviewKind.ArchiveProposal));
+        await f.Ctrl.RefreshAsync();
+        Assert.AreEqual("1 contradiction · 1 proposal to archive", f.Ctrl.ReviewSummary);
+
+        f.Ctrl.ReviewSelected = f.Ctrl.ReviewItems[0];
+        var hash = f.Ctrl.ReviewSelected.Hash;
+        Assert.IsTrue(f.Ctrl.CanMarkReviewed);
+        Assert.IsFalse(f.Ctrl.CanKeepEdited);
+        Assert.IsFalse(f.Ctrl.CanArchiveOrKeep);
+        CollectionAssert.AreEqual(new[] { 590, 612 }, f.Ctrl.ReviewNotes);
+        f.View.ReviewComment = null;
+        Assert.IsFalse(await f.Ctrl.MarkReviewedAsync(), "cancelled");
+        Assert.AreEqual(0, f.Reviewed.Count);
+
+        f.View.ReviewComment = "Two prices at two dates.";
+        var marked = await f.Ctrl.MarkReviewedAsync();
+
+        Assert.IsTrue(marked);
+        Assert.AreEqual(2, f.View.ReviewCommentAsked.Count);
+        Assert.AreEqual(hash, f.Reviewed.Single().Hash);
+        Assert.AreEqual("Two prices at two dates.", f.Reviewed.Single().Comment);
+        Assert.AreEqual(card.NoteId, f.Reviewed.Single().NoteId);
+        Assert.AreEqual(EnumKnowledgeReviewKind.ArchiveProposal, f.Ctrl.ReviewItems.Single().Kind, "read again");
+        Assert.IsNull(f.Ctrl.ReviewSelected, "the item is gone");
+    }
+
+    [TestMethod]
+    public async Task ACardEditedByHand_KeepAsEdited_Asked_OrRewrite_AsTheList()
+    {
+        var card = Card("QLNET", 875, written: true, edited: true);
+        var f = await CreateAsync(card);
+        f.Review.Add(ReviewItem(card, EnumKnowledgeReviewKind.EditedByHand));
+        await f.Ctrl.RefreshAsync();
+        f.Ctrl.ReviewSelected = f.Ctrl.ReviewItems.Single();
+        Assert.IsTrue(f.Ctrl.CanKeepEdited);
+        Assert.AreEqual(0, f.Ctrl.ReviewNotes.Count);
+
+        f.View.Answer = false;
+        Assert.IsFalse(await f.Ctrl.KeepEditedAsync());
+        f.View.Answer = true;
+        Assert.IsTrue(await f.Ctrl.KeepEditedAsync());
+        CollectionAssert.AreEqual(new[] { card.NoteId }, f.KeptEdited);
+        StringAssert.StartsWith(f.View.Asked[0].Question, "Keep «QLNET» as it was edited?");
+
+        f.Ctrl.ReviewSelected = f.Ctrl.ReviewItems.Single();
+        f.View.Answer = false;
+        await f.Ctrl.RewriteReviewedAsync();
+        Assert.AreEqual(card.NoteId, f.Ctrl.Selected?.NoteId, "its card selected in the list");
+        Assert.IsTrue(f.Prepared.Single().Rewrite);
+        Assert.AreEqual(KnowledgeSectionRules.Rewrite, f.View.Asked.Last().Caption);
+    }
+
+    [TestMethod]
+    public async Task AProposalToArchive_Archive_OrKeep_BothAsked()
+    {
+        var card = Card("Minerva", 874, written: true);
+        var f = await CreateAsync(card);
+        f.Review.Add(ReviewItem(card, EnumKnowledgeReviewKind.ArchiveProposal));
+        await f.Ctrl.RefreshAsync();
+        f.Ctrl.ReviewSelected = f.Ctrl.ReviewItems.Single();
+        Assert.IsTrue(f.Ctrl.CanArchiveOrKeep);
+
+        Assert.IsTrue(await f.Ctrl.KeepAsync());
+        f.Ctrl.ReviewSelected = f.Ctrl.ReviewItems.Single();
+        Assert.IsTrue(await f.Ctrl.ArchiveReviewedAsync());
+
+        CollectionAssert.AreEqual(new[] { card.NoteId }, f.Kept);
+        CollectionAssert.AreEqual(new[] { card.NoteId }, f.Archived);
+        StringAssert.StartsWith(f.View.Asked[0].Question, "Keep «Minerva» active?");
+        StringAssert.StartsWith(f.View.Asked[1].Question, "Archive «Minerva»?");
     }
 
     private static string Rows(Fixture f) => string.Join("|", f.Ctrl.Rows.Select(r => $"{r.Group}:{r.Card.Name}"));

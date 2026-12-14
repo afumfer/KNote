@@ -96,7 +96,7 @@ public static class KnowledgeSectionRules
             return "Archived";
         if (!card.IsWritten)
             return "Not written yet";
-        return card.EditedByHand ? "Edited by hand" : "";
+        return !card.EditedByHand ? "" : card.EditKept ? "Edited by hand (kept)" : "Edited by hand";
     }
 
     /// <summary>The text of the action that writes a card: «Write now» before its first writing, «Update now» after it.</summary>

@@ -168,7 +168,7 @@ public class CommandAuthorizationMatrixTests
             // KNote Atlas, stage 5 (5.3a, K1, K15, K36): the knowledge base, its cards and its settings (the person responsible).
             "KntKnowledgeSaveSettingsAsyncCommand", "KntKnowledgeCreateCardAsyncCommand", "KntKnowledgePrepareCardAsyncCommand",
             "KntKnowledgeSaveCardAsyncCommand", "KntKnowledgeMarkContradictionReviewedAsyncCommand", "KntKnowledgeArchiveCardAsyncCommand",
-            "KntKnowledgeReactivateCardAsyncCommand", "KntKnowledgeKeepCardAsyncCommand");
+            "KntKnowledgeReactivateCardAsyncCommand", "KntKnowledgeKeepCardAsyncCommand", "KntKnowledgeKeepEditedCardAsyncCommand");
 
         // KNote Atlas, stage 5 (5.3b.1, K14): the maintenance of the knowledge base, as the other jobs of KNote Atlas (only with the job on
         // and its lease here).

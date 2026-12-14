@@ -14,6 +14,7 @@ public interface IKnowledgeWebApiService
     Task<Result<KnowledgeCardInfoDto>> ArchiveCardAsync(Guid noteId);
     Task<Result<KnowledgeCardInfoDto>> ReactivateCardAsync(Guid noteId);
     Task<Result<KnowledgeCardInfoDto>> KeepCardAsync(Guid noteId);
+    Task<Result<KnowledgeCardInfoDto>> KeepEditedCardAsync(Guid noteId);
     Task<Result<KnowledgeCardInfoDto>> MarkContradictionReviewedAsync(KnowledgeContradictionDto contradiction);
     Task<Result<List<KnowledgeReviewItemDto>>> GetCardsToReviewAsync(CancellationToken cancellationToken = default);
 }

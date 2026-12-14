@@ -58,6 +58,9 @@ public interface IKntKnowledgeService
     /// <summary>«Keep» for the proposal to archive a card (K19): not proposed again for 12 months. ProjectManager.</summary>
     Task<Result<KnowledgeCardInfoDto>> KeepCardAsync(Guid noteId);
 
+    /// <summary>«Keep as edited» for a card edited by hand (K7): out of «To review» while nobody edits it again. ProjectManager.</summary>
+    Task<Result<KnowledgeCardInfoDto>> KeepEditedCardAsync(Guid noteId);
+
     /// <summary>«To review» (K7, K18, K19): cards edited by hand, contradictions not reviewed and proposals to archive.</summary>
     Task<Result<List<KnowledgeReviewItemDto>>> GetCardsToReviewAsync();
 }

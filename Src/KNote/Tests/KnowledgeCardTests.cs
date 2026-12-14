@@ -130,6 +130,70 @@ public class KnowledgeCardTests
     }
 
     [TestMethod]
+    public void Build_AReviewedContradiction_MarkedReviewed_WithTheSameFingerprint_AndNotReadByTheAI()
+    {
+        var still = KnowledgeCard.ContradictionHash("- #12 says 1984 and #13 says 1985 for its launch.");
+        var text = Build(Saved(), previous: new KnowledgeCardHeaderDto { Name = "Sinclair QL", ReviewedContradictions = { still } });
+
+        var line = text.Split('\n').Single(l => l.Contains("knt-contradiction"));
+        StringAssert.Contains(line, $"for its launch. {KnowledgeCard.ReviewedText} <!-- knt-contradiction {still} -->");
+        Assert.AreEqual(still, KnowledgeCard.ContradictionHash(line), "the mark doesn't change its fingerprint");
+        Assert.IsFalse(KnowledgeCard.WithoutMarks(line).Contains("reviewed"), "the AI doesn't read it");
+        Assert.IsFalse(KnowledgeCard.ContradictionLines(text).Single().Text.Contains("reviewed"));
+        Assert.IsFalse(Build(Saved()).Contains(KnowledgeCard.ReviewedText), "not reviewed, not marked");
+        Assert.IsTrue(KnowledgeCard.IsAsWritten(text));
+    }
+
+    [TestMethod]
+    public void MarkReviewed_TheMarkAndTheHeader_TheCardAsWritten_AndOnlyOnce()
+    {
+        var text = Build(Saved(), "## People's notes\n\n- A line\n");
+        var hash = KnowledgeCard.ContradictionMarks(text).Single();
+
+        var marked = KnowledgeCard.MarkReviewed(text, hash, "  ", "Ana", new DateTime(2026, 12, 14));
+
+        StringAssert.Contains(marked, $"{KnowledgeCard.ReviewedText} <!-- knt-contradiction {hash} -->");
+        CollectionAssert.AreEqual(new[] { hash }, KnowledgeCard.ReadHeader(marked).ReviewedContradictions);
+        Assert.IsTrue(KnowledgeCard.IsAsWritten(marked), "KNote wrote the mark: not edited by hand");
+        Assert.AreEqual(KnowledgeCard.PeopleNotes(text), KnowledgeCard.PeopleNotes(marked), "without a comment, «People's notes» as it was");
+        var again = KnowledgeCard.MarkReviewed(marked, hash, null!, "Ana", new DateTime(2026, 12, 14));
+        Assert.AreEqual(1, again.Split(KnowledgeCard.ReviewedText).Length - 1, "marked once");
+        Assert.IsNull(KnowledgeCard.MarkReviewed(text, "nosuch", null!, "Ana", DateTime.Now));
+        Assert.IsNull(KnowledgeCard.MarkReviewed(KnowledgeCard.WithoutHeader(text), hash, null!, "Ana", DateTime.Now));
+    }
+
+    [TestMethod]
+    public void MarkReviewed_WithAComment_ALineInPeopleNotes_NotAChangeOfThem()
+    {
+        var text = Build(Saved(), "## People's notes\n\n- A line\n");
+        var hash = KnowledgeCard.ContradictionMarks(text).Single();
+
+        var marked = KnowledgeCard.MarkReviewed(text, hash, "Two dates:\n announced  and delivered.", "Ana", new DateTime(2026, 12, 14));
+
+        var people = KnowledgeCard.PeopleNotes(marked);
+        StringAssert.Contains(people, "- A line\n- Reviewed contradiction «");
+        StringAssert.Contains(people, "for its launch.» (Ana, 2026-12-14): Two dates: announced and delivered.\n");
+        Assert.AreEqual(KnowledgeCard.ReadHeader(marked).PeopleNotesHash, KnowledgeCard.PeopleNotesHash(marked), "it doesn't bring the card up to date");
+        Assert.IsTrue(KnowledgeCard.IsAsWritten(marked));
+    }
+
+    [TestMethod]
+    public void MarkReviewed_ACardEditedByHand_StaysEdited_AKeptEditionStaysKept()
+    {
+        var edited = Build(Saved()).Replace("The QL was a computer", "The QL was a great computer");
+        var hash = KnowledgeCard.ContradictionMarks(edited).Single();
+        Assert.IsFalse(KnowledgeCard.IsAsWritten(KnowledgeCard.MarkReviewed(edited, hash, null!, "Ana", DateTime.Now)));
+
+        var header = KnowledgeCard.ReadHeader(edited);
+        header.KeptEditHash = KnowledgeCard.EditHash(edited);
+        var kept = KnowledgeCard.WithHeader(edited, header);
+        Assert.IsTrue(KnowledgeCard.IsEditKept(kept));
+        var marked = KnowledgeCard.MarkReviewed(kept, hash, null!, "Ana", DateTime.Now);
+        Assert.IsTrue(KnowledgeCard.IsEditKept(marked), "still kept as edited");
+        Assert.IsFalse(KnowledgeCard.IsAsWritten(marked));
+    }
+
+    [TestMethod]
     public void Related_TheCardsWithThreeSourcesOrMoreInCommon_TheMostFirst()
     {
         var a = Guid.NewGuid();

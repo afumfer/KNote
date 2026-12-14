@@ -31,6 +31,9 @@ public class KnowledgeWebApiService : BaseService, IKnowledgeWebApiService
     public Task<Result<KnowledgeCardInfoDto>> KeepCardAsync(Guid noteId) =>
         SendAsync<KnowledgeCardInfoDto>(ct => _httpClient.PostAsync($"api/knowledge/cards/{noteId}/keep", null, ct), "Keep the card");
 
+    public Task<Result<KnowledgeCardInfoDto>> KeepEditedCardAsync(Guid noteId) =>
+        SendAsync<KnowledgeCardInfoDto>(ct => _httpClient.PostAsync($"api/knowledge/cards/{noteId}/keep-edited", null, ct), "Keep the card as edited");
+
     public Task<Result<KnowledgeCardInfoDto>> MarkContradictionReviewedAsync(KnowledgeContradictionDto contradiction) =>
         SendAsync<KnowledgeCardInfoDto>(ct => _httpClient.PostAsJsonAsync("api/knowledge/contradictions/reviewed", contradiction, ct),
             "Mark the contradiction as reviewed");

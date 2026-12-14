@@ -413,6 +413,8 @@ public class SummaryInProcessTests
         var afterArchive = (await guest.GetFromJsonAsync<Result<KnowledgeBaseDto>>("api/knowledge/base", _json))!.Entity;
         var reactivated = await manager.PostAsync($"api/knowledge/cards/{cardId}/reactivate", null);
         var kept = await manager.PostAsync($"api/knowledge/cards/{cardId}/keep", null);
+        var refusedKeepEdited = await staff.PostAsync($"api/knowledge/cards/{cardId}/keep-edited", null);
+        var notEdited = await manager.PostAsync($"api/knowledge/cards/{cardId}/keep-edited", null);
         var refusedReviewed = await staff.PostAsJsonAsync("api/knowledge/contradictions/reviewed", new KnowledgeContradictionDto { NoteId = cardId, Hash = "x" });
         var review = await guest.GetFromJsonAsync<Result<List<KnowledgeReviewItemDto>>>("api/knowledge/review", _json);
 
@@ -421,6 +423,9 @@ public class SummaryInProcessTests
         Assert.IsTrue(afterArchive.Cards.Single(c => c.NoteId == cardId).IsArchived);
         Assert.IsTrue(reactivated.IsSuccessStatusCode, await reactivated.Content.ReadAsStringAsync());
         Assert.IsTrue(kept.IsSuccessStatusCode, await kept.Content.ReadAsStringAsync());
+        Assert.AreEqual(HttpStatusCode.Forbidden, refusedKeepEdited.StatusCode);
+        Assert.AreEqual(HttpStatusCode.BadRequest, notEdited.StatusCode, "not written yet: no edition to keep");
+        StringAssert.Contains(await notEdited.Content.ReadAsStringAsync(), "no edition to keep");
         Assert.AreEqual(HttpStatusCode.Forbidden, refusedReviewed.StatusCode);
         Assert.IsTrue(review!.IsValid, review.ErrorMessage);
         Assert.IsFalse((await service.Knowledge.GetCardsAsync()).Entity.Single(c => c.NoteId == cardId).IsArchived);

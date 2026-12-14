@@ -99,6 +99,26 @@ public class RepositoryKnowledgeCtrl : CtrlViewEmbeddableBase<IViewKnowledge>
 
     public bool CanOpenCatalog => Base?.CatalogNoteId != null;
 
+    // «To review» (5.4b): what asks for the attention of who is responsible, read with the list; the item selected (the view writes it).
+    public List<KnowledgeReviewItemDto> ReviewItems { get; private set; } = new();
+
+    public KnowledgeReviewItemDto ReviewSelected { get; set; }
+
+    public string ReviewSummary => Base == null ? "" : KnowledgeReviewRules.Summary(ReviewItems);
+
+    public bool CanMarkReviewed => Service != null && KnowledgeReviewRules.CanMarkReviewed(ReviewSelected);
+
+    public bool CanKeepEdited => Service != null && KnowledgeReviewRules.CanRewriteOrKeepEdited(ReviewSelected);
+
+    public bool CanRewriteReviewed => CanKeepEdited && !IsRunning && !IsChecking && Providers.Count > 0;
+
+    public bool CanArchiveOrKeep => Service != null && KnowledgeReviewRules.CanArchiveOrKeep(ReviewSelected);
+
+    public bool CanOpenReviewCard => ReviewSelected != null;
+
+    // The notes the contradiction selected cites, to open them.
+    public List<int> ReviewNotes => KnowledgeReviewRules.Notes(ReviewSelected);
+
     // The model (the repository's recommended LLM) and its client (replaced by the tests).
     internal Func<IKntService, Task<(AiProviderRef Provider, ResourceDescriberDto Info)>> ChooseModel { get; set; }
 
@@ -137,6 +157,8 @@ public class RepositoryKnowledgeCtrl : CtrlViewEmbeddableBase<IViewKnowledge>
             Selected = null;
             Notice = null;
             LoadError = null;
+            ReviewItems = new();
+            ReviewSelected = null;
             JobLine = "";
             View.RefreshView();
         }
@@ -173,6 +195,7 @@ public class RepositoryKnowledgeCtrl : CtrlViewEmbeddableBase<IViewKnowledge>
             Store.Logger?.LogWarning(ex, "KNote Atlas: the knowledge base could not be read.");
             LoadError = ex.Message;
         }
+        await ReadReviewAsync(service);
         await ReadJobLineAsync();
         if (ControllerState != EControllerState.Finalized)
             View.RefreshView();
@@ -311,6 +334,70 @@ public class RepositoryKnowledgeCtrl : CtrlViewEmbeddableBase<IViewKnowledge>
         return true;
     }
 
+    /// <summary>«Mark as reviewed» of the contradiction selected in «To review» (K18): it leaves the list while its notes don't change. Asked
+    /// first, with why it was reviewed (optional: a line in «People's notes» of the card).</summary>
+    public async Task<bool> MarkReviewedAsync()
+    {
+        if (!CanMarkReviewed)
+            return false;
+        var item = ReviewSelected;
+        var comment = View.AskReviewComment(item);
+        if (comment == null)
+            return false;
+        var service = Service;
+        return await AfterReviewAsync(await OffUiThread.RunAsync(() =>
+            service.Knowledge.MarkContradictionReviewedAsync(new KnowledgeContradictionDto { NoteId = item.NoteId, Hash = item.Hash, Comment = comment })));
+    }
+
+    /// <summary>«Keep as edited» of the card edited by hand selected in «To review» (K7), asked first.</summary>
+    public async Task<bool> KeepEditedAsync()
+    {
+        if (!CanKeepEdited)
+            return false;
+        var item = ReviewSelected;
+        if (!View.Confirm(KnowledgeReviewRules.KeepEditedQuestion(item), KnowledgeReviewRules.KeepEdited, cancelByDefault: false))
+            return false;
+        var service = Service;
+        return await AfterReviewAsync(await OffUiThread.RunAsync(() => service.Knowledge.KeepEditedCardAsync(item.NoteId)));
+    }
+
+    /// <summary>«Keep» of the card proposed to archive selected in «To review» (K19), asked first.</summary>
+    public async Task<bool> KeepAsync()
+    {
+        if (!CanArchiveOrKeep)
+            return false;
+        var item = ReviewSelected;
+        if (!View.Confirm(KnowledgeReviewRules.KeepQuestion(item), KnowledgeReviewRules.Keep, cancelByDefault: false))
+            return false;
+        var service = Service;
+        return await AfterReviewAsync(await OffUiThread.RunAsync(() => service.Knowledge.KeepCardAsync(item.NoteId)));
+    }
+
+    /// <summary>«Archive» of the card proposed to archive selected in «To review»: as «Archive» of the list, with its card selected.</summary>
+    public Task<bool> ArchiveReviewedAsync() =>
+        CanArchiveOrKeep && SelectReviewCard() ? ArchiveOrReactivateAsync() : Task.FromResult(false);
+
+    /// <summary>«Rewrite» of the card edited by hand selected in «To review»: as «Rewrite» of the list, with its card selected.</summary>
+    public Task<bool> RewriteReviewedAsync() =>
+        CanRewriteReviewed && SelectReviewCard() ? WriteAsync(rewrite: true) : Task.FromResult(false);
+
+    public Task OpenReviewCardAsync() => ReviewSelected == null ? Task.CompletedTask : OpenAsync(ReviewSelected.NoteId);
+
+    /// <summary>A note the contradiction selected cites (never a note of KNote: GetCitedNoteAsync).</summary>
+    public async Task OpenReviewNoteAsync(int noteNumber)
+    {
+        if (Service == null)
+            return;
+        var service = Service;
+        var note = await OffUiThread.RunAsync(() => service.Notes.GetCitedNoteAsync(noteNumber));
+        if (!note.IsValid)
+            View.ShowInfo(note.ErrorMessage);
+        else if (note.Entity == null)
+            View.ShowInfo($"Note #{noteNumber} not found.");
+        else
+            await OpenAsync(note.Entity.NoteId);
+    }
+
     /// <summary>The settings saved (K36, ProjectManager): the ones kept, as the Service leaves them.</summary>
     public async Task<bool> SaveSettingsAsync()
     {
@@ -357,6 +444,50 @@ public class RepositoryKnowledgeCtrl : CtrlViewEmbeddableBase<IViewKnowledge>
     #endregion
 
     #region Private methods
+
+    // The card of the item selected in «To review», selected in the list (false if it is no longer there).
+    private bool SelectReviewCard()
+    {
+        var card = Base?.Cards.FirstOrDefault(c => c.NoteId == ReviewSelected?.NoteId);
+        if (card == null)
+            return false;
+        Selected = card;
+        return true;
+    }
+
+    // After an action of «To review»: its error said, or the list and «To review» read again.
+    private async Task<bool> AfterReviewAsync(Result<KnowledgeCardInfoDto> done)
+    {
+        if (!done.IsValid)
+        {
+            ShowResultError(done);
+            return false;
+        }
+        Notice = null;
+        await RefreshAsync();
+        return true;
+    }
+
+    // «To review», read with the list; a failure only leaves it empty (the cards are still shown).
+    private async Task ReadReviewAsync(IKntService service)
+    {
+        if (service == null || service != Service)
+            return;
+        try
+        {
+            var review = await OffUiThread.RunAsync(() => service.Knowledge.GetCardsToReviewAsync());
+            if (service != Service)
+                return;
+            ReviewItems = review.IsValid ? review.Entity ?? new() : new();
+            ReviewSelected = KnowledgeReviewRules.Same(ReviewItems, ReviewSelected);
+        }
+        catch (Exception ex)
+        {
+            Store.Logger?.LogWarning(ex, "KNote Atlas: the cards to review could not be read.");
+            ReviewItems = new();
+            ReviewSelected = null;
+        }
+    }
 
     private static KnowledgeSettingsDto Copy(KnowledgeSettingsDto settings) => settings == null ? new KnowledgeSettingsDto()
         : new KnowledgeSettingsDto { Language = settings.Language, Words = settings.Words, MaxSources = settings.MaxSources };
