@@ -289,10 +289,46 @@ nunca lo pisa la IA, y describir o leer un recurso nunca cambia la fecha de modi
   `Candidates`; `KntExtractionSources.HashAsync` la toma como al leerla: guardar sin cambiar nada no cuenta, una tarea sí); «People's
   notes» con otra huella (`KnowledgeCardHeaderDto.PeopleNotesHash`, desde 5.3b; las fichas de 5.3a no la tienen y no cuentan); y, solo si
   nada de eso y hay notas cambiadas desde la escritura que no leyó, la búsqueda de la ficha sin leer (`searchOnly`) y `NewNotes`: las
-  que encuentra, no son ruido, no leyó y cambiaron desde entonces. En 5.3b.1 la puesta al día es reescribirla entera (con «Write now»),
-  sin «Rewrite». Una ficha que falla se deja para la siguiente ejecución. La línea: «2 cards written · 1 updated · 1 archived».
-- Fuera de la 5.3b.1: las pantallas (5.4), la puesta al día por partes (K17), «Mark as reviewed» (K18) y archivar, mantener y reactivar a
-  mano con la propuesta de los 12 meses (K19): 5.3b.2.
+  que encuentra, no son ruido, no leyó y cambiaron desde entonces. Una ficha que falla se deja para la siguiente ejecución. La línea:
+  «2 cards written · 1 updated · 1 archived».
+- **La puesta al día por partes** (5.3b.2, K17; `Service/Core/KntKnowledgeUpdate`, reglas en `Model/Core/KnowledgeUpdateRules`): una ficha
+  escrita se pone al día por partes, con el trabajo o con «Write now» sin «Rewrite». `PrepareCardAsync` devuelve entonces
+  `KnowledgeCardPreparedDto.Update` (`KnowledgeCardUpdateDto`) y en `Sources` solo las notas cambiadas (por su huella) y las nuevas del
+  asunto (la búsqueda solo si cambiaron notas que no leyó, como `Next`). **Se escribe entera** (sin `Update`) si nunca se escribió, con
+  «Rewrite», con más de la mitad de sus fuentes cambiadas o borradas (`WriteWhole`), si una nota que leer no cabe en lo que lee una ficha
+  o si la ficha tal como está no cabe en la llamada final (`AiKnowledgeWriter` vuelve a prepararla con `KnowledgeCardRequestDto.Whole`,
+  que, a diferencia de «Rewrite», no escribe una ficha editada a mano). **Si no cambió nada, no se escribe**: «Write now» devuelve el
+  aviso `KntKnowledgeTexts.UpToDate` sin llamar a la IA; solo «Rewrite» la vuelve a escribir (con otro modelo o con reglas nuevas, por
+  ejemplo). El mantenimiento ni siquiera la toma (`Next`). **Hechos**: los de notas sin cambios se quedan **tal cual** (la línea con su marca, sin la IA); los de una nota
+  cambiada van a la IA para revisarlos; los de notas borradas salen, y uno con una borrada y otras solo pierde la cita y la marca de la
+  borrada (`WithoutNotes`). **Contradicciones**: igual por sus citas (una con una nota borrada sale entera: falta un lado). La IA recibe
+  la ficha tal como está, sin marcas (`KnowledgeWritingRules.UpdateRequest`: estado actual, hechos que se quedan y a revisar, cronología,
+  preguntas abiertas, contradicciones que se quedan y a revisar, «People's notes») y las notas de las notas leídas (los lotes de siempre,
+  `AiSummaryEngine` con `FinalExtraCharacters`: la ficha ocupa sitio en la llamada final); sin notas que leer (solo cambió «People's
+  notes») es una sola llamada. Devuelve las cinco partes, pero de «Facts» y «Contradictions» `KnowledgeCard.Build` solo toma las que citan
+  una nota leída ahora (las demás repiten lo que se queda) y las pone detrás de las que se quedan; pasado el máximo de 40, ceden su sitio
+  las últimas de las que se quedan. La cabecera: las fuentes sin cambios como estaban y las leídas con su huella nueva. La línea de datos
+  dice «N notes · brought up to date: M notes read». Medido con Haiku sobre una copia (2026-12-14, «Sinclair QL», 36 fuentes, una frase añadida al final de una nota de 26.000 caracteres): 2 llamadas y 58 s en lugar de 5 y 112 s; 31 de sus 37 hechos quedaron exactos y la frase entró en los hechos y la cronología. Una ficha puesta al día
+  puede pasar del máximo de fuentes (sus notas nuevas se añaden); «Rewrite» la vuelve a leer con el límite.
+- **Leer la parte que cambió** (5.3b.2): de cada nota cambiada, su texto cuando se escribió la ficha sale del historial
+  (`KntExtractionSources.TextAtAsync`, la copia de `HistoryRules.VersionAt`), y `KnowledgeReadingRules.Passages` lee, además de su
+  comienzo y los párrafos que nombran el asunto, **los párrafos nuevos o cambiados** (comparados sin mayúsculas, acentos ni espacios),
+  aunque no nombren el asunto. Salió de la medida de 5.3b.1: una frase añadida al final de una nota de 26.000 caracteres no se leía. Sin
+  una versión exacta en el historial (una sesión de edición que empezó antes de escribir la ficha y siguió después) la nota se lee como
+  siempre.
+- **Contradicciones revisadas** (5.3b.2, K18; `MarkContradictionReviewedAsync`, ProjectManager): la huella va a
+  `ReviewedContradictions` de la cabecera, que no es parte del texto de KNote (`SystemHash`): marcarla no cuenta como editar la ficha.
+  Como la puesta al día por partes deja tal cual las contradicciones de notas sin cambios, una revisada sigue revisada; si cambia una de
+  sus notas, la IA la vuelve a escribir y, con otro texto, otra huella: vuelve a «To review». `Build` deja en la cabecera solo las huellas
+  revisadas que siguen en la ficha.
+- **Archivar, mantener y reactivar** (5.3b.2, K19; ProjectManager): `ArchiveCardAsync` y `ReactivateCardAsync` cambian el atributo
+  `State` (con el origen de quien lo pide) y rehacen el catálogo; `KeepCardAsync` pone `KeptDate` en la cabecera.
+  `KnowledgeUpdateRules.ProposeArchive` propone archivar una ficha activa y escrita si lo más reciente de la última modificación de sus
+  fuentes, su escritura y su `KeptDate` tiene 12 meses o más (contar la escritura evita proponer una ficha recién escrita de notas viejas).
+- **«To review»** (5.3b.2; `GetCardsToReviewAsync`, Guest): por ficha activa, ordenadas por nombre: la marca de editada a mano (el
+  mantenimiento ya no la escribe), cada contradicción sin revisar (con su texto, sus notas y la huella que pide «Mark as reviewed») y la
+  propuesta de archivo con su fecha. Solo el servicio: la pantalla llega con la sección «Knowledge base» (5.4), igual que las rutas del
+  `Server`.
 
 ## En el `Server` (`SummaryController`, `api/summaries`; recursos en `api/resources`)
 

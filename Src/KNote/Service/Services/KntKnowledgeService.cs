@@ -1,3 +1,4 @@
+using System;
 using System.Collections.Generic;
 using System.Threading;
 using System.Threading.Tasks;
@@ -42,4 +43,19 @@ public class KntKnowledgeService : KntServiceBase, IKntKnowledgeService
 
     public async Task<Result<NoteDto>> SaveCardFromMaintenanceAsync(KnowledgeCardSaveDto card) =>
         await ExecuteCommand(new KntKnowledgeSaveCardFromMaintenanceAsyncCommand(Service, card));
+
+    public async Task<Result<KnowledgeCardInfoDto>> MarkContradictionReviewedAsync(KnowledgeContradictionDto contradiction) =>
+        await ExecuteCommand(new KntKnowledgeMarkContradictionReviewedAsyncCommand(Service, contradiction));
+
+    public async Task<Result<KnowledgeCardInfoDto>> ArchiveCardAsync(Guid noteId) =>
+        await ExecuteCommand(new KntKnowledgeArchiveCardAsyncCommand(Service, noteId));
+
+    public async Task<Result<KnowledgeCardInfoDto>> ReactivateCardAsync(Guid noteId) =>
+        await ExecuteCommand(new KntKnowledgeReactivateCardAsyncCommand(Service, noteId));
+
+    public async Task<Result<KnowledgeCardInfoDto>> KeepCardAsync(Guid noteId) =>
+        await ExecuteCommand(new KntKnowledgeKeepCardAsyncCommand(Service, noteId));
+
+    public async Task<Result<List<KnowledgeReviewItemDto>>> GetCardsToReviewAsync() =>
+        await ExecuteCommand(new KntKnowledgeGetCardsToReviewAsyncCommand(Service));
 }

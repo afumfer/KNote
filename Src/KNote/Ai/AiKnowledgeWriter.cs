@@ -41,14 +41,19 @@ public static class AiKnowledgeWriter
         var pieces = ExtractionWritingRules.Pieces(notes, card.Sources?.CitationMark);
         var contextTokens = await AiSummaryContext.TokensAsync(provider, cancellationToken);
         var system = await SystemPromptAsync(service, card, logger);
-        var (batch, final) = AiSummaryEngine.Budgets(contextTokens, system.Length, SummaryBatches.OutputTokens(KnowledgeWritingRules.FinalWords(card.Settings.Words)));
+        var language = string.IsNullOrWhiteSpace(card.Settings.Language) ? request.Language : card.Settings.Language;
+        var (batch, final) = AiSummaryEngine.Budgets(contextTokens, system.Length, FinalOutputTokens(card));
         var tooSmall = AiSummaryEngine.ContextTooSmall(contextTokens, batch, final);
         if (tooSmall != null)
         {
             result.AddErrorMessage(tooSmall);
             return result;
         }
-        var plan = notes.Count > 0 ? SummaryEstimate.For(pieces, batch, final) : null;
+        // Brought up to date by parts (K17): the final call carries the card as it is; with no note to read, it is the only call.
+        if (card.Update != null)
+            final = AiSummaryEngine.Budgets(contextTokens, system.Length + UpdateCharacters(card, language), FinalOutputTokens(card)).Final;
+        var plan = notes.Count > 0 ? SummaryEstimate.For(pieces, batch, Math.Max(final, SummaryBatches.MinInputCharacters))
+            : card.Update != null ? new SummaryEstimate.Plan(0, 0, 1, UpdateCharacters(card, language)) : null;
         var state = await service.Summaries.GetStateAsync();
         double? pace = state.IsValid && state.Entity?.PeriodSecondsPer1000Characters?.TryGetValue(provider.Model ?? "", out var known) == true ? known : null;
 
@@ -105,39 +110,74 @@ public static class AiKnowledgeWriter
         try
         {
             Report(EnumDocumentProcessPhase.FindingSources, 0, 0);
-            var prepared = maintenance
-                ? await service.Knowledge.PrepareCardToMaintainAsync(request.KnowledgeCard, cancellationToken)
-                : await service.Knowledge.PrepareCardAsync(request.KnowledgeCard, cancellationToken);
+            var cardRequest = request.KnowledgeCard;
+            Task<Result<KnowledgeCardPreparedDto>> Prepare(KnowledgeCardRequestDto toPrepare) => maintenance
+                ? service.Knowledge.PrepareCardToMaintainAsync(toPrepare, cancellationToken)
+                : service.Knowledge.PrepareCardAsync(toPrepare, cancellationToken);
+            var prepared = await Prepare(cardRequest);
             if (!prepared.IsValid)
                 return Failed(current, prepared.ErrorMessage, progress);
             var card = prepared.Entity;
             current.FileName = card.Card.Name;
             current.NoteId = card.Card.NoteId;
+            var language = string.IsNullOrWhiteSpace(card.Settings.Language) ? request.Language : card.Settings.Language;
+            var contextTokens = await AiSummaryContext.TokensAsync(provider, cancellationToken);
+            var system = await SystemPromptAsync(service, card, logger);
+
+            // K17: brought up to date by parts only if the card as it is fits in the final call; if not, written whole.
+            if (card.Update != null && UpdateCharacters(card, language) is var fixedCharacters
+                && AiSummaryEngine.ContextTooSmall(contextTokens, SummaryBatches.MinInputCharacters,
+                    AiSummaryEngine.Budgets(contextTokens, system.Length + fixedCharacters, FinalOutputTokens(card)).Final) != null)
+            {
+                logger?.LogInformation("KNote Atlas: the card «{card}» doesn't fit by parts in the context of {model}: it is written whole.", card.Card.Name, provider.Model);
+                cardRequest = new KnowledgeCardRequestDto { NoteId = cardRequest.NoteId, Rewrite = cardRequest.Rewrite, Whole = true };
+                prepared = await Prepare(cardRequest);
+                if (!prepared.IsValid)
+                    return Failed(current, prepared.ErrorMessage, progress);
+                card = prepared.Entity;
+                system = await SystemPromptAsync(service, card, logger);
+            }
             var notes = card.Sources?.Notes ?? new List<PeriodNoteDto>();
-            if (notes.Count == 0)
+            if (notes.Count == 0 && card.Update == null)
                 return Failed(current, KntKnowledgeTexts.NoSources, progress);
 
-            var contextTokens = await AiSummaryContext.TokensAsync(provider, cancellationToken);
             var chatClient = createChatClient(AiSummaryContext.With(provider, contextTokens));
             var mark = card.Sources.CitationMark;
-            var language = string.IsNullOrWhiteSpace(card.Settings.Language) ? request.Language : card.Settings.Language;
-            var system = await SystemPromptAsync(service, card, logger);
             var name = card.Card.Name;
             var classes = card.Card.Classes;
-            var requests = new AiSummaryEngine.Requests(
-                Batch: batch => KnowledgeWritingRules.BatchRequest(name, classes, batch, mark),
-                Join: joined => KnowledgeWritingRules.JoinRequest(name, classes, joined, mark),
-                Final: joined => KnowledgeWritingRules.FinalRequest(name, classes, card.Settings.Words, notes.Count, joined, card.PeopleNotes, language, mark),
-                FinalOutputTokens: SummaryBatches.OutputTokens(KnowledgeWritingRules.FinalWords(card.Settings.Words)));
-            var outcome = await AiSummaryEngine.RunAsync(chatClient, provider, system, contextTokens, ExtractionWritingRules.Pieces(notes, mark), requests,
-                step => Report(step.Phase, step.CallsDone, step.CallsTotal), cancellationToken, logger);
+            var update = card.Update;
+            string Final(IReadOnlyList<string> joined) => update == null
+                ? KnowledgeWritingRules.FinalRequest(name, classes, card.Settings.Words, notes.Count, joined, card.PeopleNotes, language, mark)
+                : KnowledgeWritingRules.UpdateRequest(name, classes, card.Settings.Words, update, notes.Count, joined, card.PeopleNotes, language, mark);
+            AiSummaryEngine.Outcome outcome;
+            if (notes.Count == 0)
+            {
+                // Only «People's notes» changed: one call with the card as it is.
+                Report(EnumDocumentProcessPhase.Writing, 0, 1);
+                var finalRequest = Final(new List<string>());
+                var answer = await AiSummaryEngine.AskAsync(chatClient, provider, system, finalRequest, FinalOutputTokens(card), cancellationToken, logger);
+                if (answer.Length == 0)
+                    throw new InvalidOperationException($"The model {provider.Model} gave no summary.");
+                outcome = new AiSummaryEngine.Outcome(answer, finalRequest.Length, 1, new List<string>());
+            }
+            else
+            {
+                var requests = new AiSummaryEngine.Requests(
+                    Batch: batch => KnowledgeWritingRules.BatchRequest(name, classes, batch, mark),
+                    Join: joined => KnowledgeWritingRules.JoinRequest(name, classes, joined, mark),
+                    Final: Final,
+                    FinalOutputTokens: FinalOutputTokens(card),
+                    FinalExtraCharacters: update == null ? 0 : UpdateCharacters(card, language));
+                outcome = await AiSummaryEngine.RunAsync(chatClient, provider, system, contextTokens, ExtractionWritingRules.Pieces(notes, mark), requests,
+                    step => Report(step.Phase, step.CallsDone, step.CallsTotal), cancellationToken, logger);
+            }
             var parts = KnowledgeWritingRules.Split(NoteCitationLinker.SeparateGlued(outcome.Text, mark));
 
             cancellationToken.ThrowIfCancellationRequested();
             Report(EnumDocumentProcessPhase.Saving, outcome.Calls, outcome.Calls);
             var toSave = new KnowledgeCardSaveDto
             {
-                Request = request.KnowledgeCard,
+                Request = cardRequest,
                 Model = provider.Model,
                 Language = language,
                 CurrentState = parts.CurrentState,
@@ -173,6 +213,14 @@ public static class AiKnowledgeWriter
             return Failed(current, ex.Message, progress);
         }
     }
+
+    private static int FinalOutputTokens(KnowledgeCardPreparedDto card) =>
+        SummaryBatches.OutputTokens(KnowledgeWritingRules.FinalWords(card.Settings.Words));
+
+    // The characters of the final call of a card brought up to date by parts, without the notes: the card as it is (K17).
+    private static int UpdateCharacters(KnowledgeCardPreparedDto card, string language) =>
+        KnowledgeWritingRules.UpdateRequest(card.Card.Name, card.Card.Classes, card.Settings.Words, card.Update, card.Sources?.Notes?.Count ?? 0,
+            new List<string>(), card.PeopleNotes, language, card.Sources?.CitationMark ?? NoteCitationLinker.DefaultMark).Length;
 
     // What the AI receives for the task, with the glossary terms of the card and of its notes.
     private static Task<string> SystemPromptAsync(IKntService service, KnowledgeCardPreparedDto card, ILogger logger)

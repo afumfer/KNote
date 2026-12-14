@@ -196,6 +196,18 @@ public class KntKnowledgePrepareCardAsyncCommand : KntCommandServiceBase<Knowled
 
         var settings = await KntKnowledgeNotes.ReadSettingsAsync(Service);
         card.Classes = KnowledgeClasses.AsInProfile(card.Classes, await KntKnowledgeNotes.ProfileClassesAsync(Service));
+
+        // K17: a written card is brought up to date by parts, unless «Rewrite» or Whole (or KntKnowledgeUpdate says it is written whole).
+        if (!Param.Rewrite && !Param.Whole)
+        {
+            var byParts = await KntKnowledgeUpdate.PrepareAsync(Service, note, card, settings, _cancellationToken, result);
+            if (!result.IsValid || byParts != null)
+            {
+                result.Entity = byParts;
+                return result;
+            }
+        }
+
         var sources = await KntKnowledgeCommandsCommon.SearchAsync(Service, card, settings, _cancellationToken, result);
         if (!result.IsValid)
             return result;
@@ -230,7 +242,8 @@ public class KntKnowledgeSaveCardAsyncCommand : KntCommandServiceBase<KnowledgeC
             result.AddErrorMessage("The card to write is required.");
         else if (string.IsNullOrWhiteSpace(Param.CurrentState) && string.IsNullOrWhiteSpace(Param.Facts))
             result.AddErrorMessage("The AI wrote nothing.");
-        else if (Param.Prepared?.Sources?.Notes == null || Param.Prepared.Sources.Notes.Count == 0)
+        else if (Param.Prepared?.Sources?.Notes == null
+            || (Param.Prepared.Sources.Notes.Count == 0 && !(Param.Prepared.Update?.Unchanged?.Count > 0)))
             result.AddErrorMessage(KntKnowledgeTexts.NoSources);
         else if (string.IsNullOrWhiteSpace(Param.Model))
             result.AddErrorMessage("The model that wrote the card is required.");
@@ -259,41 +272,48 @@ public class KntKnowledgeSaveCardAsyncCommand : KntCommandServiceBase<KnowledgeC
         }
 
         // The notes read that still exist and are not KNote's own: the caller is not trusted.
-        var classifications = await Repository.Notes.GetClassificationsAsync();
-        if (!classifications.IsValid)
+        var usable = await KntKnowledgeCommandsCommon.UsableNotesAsync(Service, result);
+        if (usable == null)
+            return result;
+        var prepared = Param.Prepared;
+        var update = prepared.Update;
+        if (update != null && card.Header?.Date != update.Since)
         {
-            result.AddListErrorMessage(classifications.ListErrorMessage);
+            result.AddErrorMessage(KntKnowledgeTexts.WrittenMeanwhile(card.Name));
             return result;
         }
-        var context = await KntNoisePolicy.LoadContextAsync(Service);
-        var usable = classifications.Entity
-            .Where(n => !context.KNoteFolderIds.Contains(n.FolderId) && !(n.NoteTypeId is Guid t && context.KNoteNoteTypeIds.Contains(t)))
-            .Select(n => n.NoteId).ToHashSet();
-        var prepared = Param.Prepared;
         prepared.Sources.Notes = prepared.Sources.Notes.Where(n => usable.Contains(n.NoteId)).ToList();
-        if (prepared.Sources.Notes.Count == 0)
+        if (update != null)
+            update.Unchanged = (update.Unchanged ?? new List<ExtractionHeaderSourceDto>()).Where(s => usable.Contains(s.NoteId)).ToList();
+        if (prepared.Sources.Notes.Count == 0 && !(update?.Unchanged.Count > 0))
         {
             result.AddErrorMessage(KntKnowledgeTexts.NoSources);
             return result;
         }
         prepared.Card = card;
 
+        // Its sources: the ones read and, brought up to date by parts, the ones unchanged.
+        var sourceIds = (update?.Unchanged.Select(s => s.NoteId) ?? Enumerable.Empty<Guid>()).Concat(prepared.Sources.Notes.Select(n => n.NoteId)).Distinct().ToList();
         var cards = await KntKnowledgeNotes.GetCardsAsync(Service, result);
         if (!result.IsValid)
             return result;
-        var related = KnowledgeCard.RelatedOf(note.NoteId, prepared.Sources.Notes.Select(n => n.NoteId), cards);
+        var related = KnowledgeCard.RelatedOf(note.NoteId, sourceIds, cards);
         var classes = KnowledgeClasses.AsInProfile(card.Classes, await KntKnowledgeNotes.ProfileClassesAsync(Service));
 
         var now = DateTime.Now;
-        note.Description = TextLineEndings.ToCrLf(KnowledgeCard.Build(Param, now, KnowledgeCard.PeopleNotes(note.Description), related, classes, card.Header));
+        note.Description = TextLineEndings.ToCrLf(KnowledgeCard.Build(Param, now, KnowledgeCard.PeopleNotes(note.Description), related, classes, card.Header,
+            note.Description));
+        var weights = note.TraceNotesTo.Where(t => t.TraceNoteTypeId == structure.DerivedFromId && !t.IsDeleted())
+            .GroupBy(t => t.ToId).ToDictionary(g => g.Key, g => g.First().Weight);
         foreach (var trace in note.TraceNotesTo.Where(t => t.TraceNoteTypeId == structure.DerivedFromId))
             trace.SetIsDeleted(true);
-        var scores = (prepared.Sources.Sources ?? new List<ExtractionSourceDto>()).GroupBy(s => s.NoteId).ToDictionary(g => g.Key, g => g.First().Score);
+        foreach (var source in prepared.Sources.Sources ?? new List<ExtractionSourceDto>())
+            weights[source.NoteId] = source.Score;
         var order = 0;
-        foreach (var read in prepared.Sources.Notes)
+        foreach (var sourceId in sourceIds)
             note.TraceNotesTo.Add(new TraceNoteDto
             {
-                ToId = read.NoteId, TraceNoteTypeId = structure.DerivedFromId, Order = ++order, Weight = scores.GetValueOrDefault(read.NoteId, 1)
+                ToId = sourceId, TraceNoteTypeId = structure.DerivedFromId, Order = ++order, Weight = weights.GetValueOrDefault(sourceId, 1)
             });
 
         Result<NoteExtendedDto> saved;
@@ -501,8 +521,201 @@ public class KntKnowledgeSaveCardFromMaintenanceAsyncCommand : KntKnowledgeSaveC
     }
 }
 
+// K18: a contradiction of a card marked as reviewed by who is responsible: its fingerprint goes to the header. It leaves «To review» while
+// its notes don't change (brought up to date by parts, it stays as it is); the card is not edited by hand (the header is not its text).
+[KntAuthorize(EnumRoles.ProjectManager)]
+public class KntKnowledgeMarkContradictionReviewedAsyncCommand : KntCommandServiceBase<KnowledgeContradictionDto, Result<KnowledgeCardInfoDto>>
+{
+    public KntKnowledgeMarkContradictionReviewedAsyncCommand(IKntService service, KnowledgeContradictionDto contradiction) : base(service, contradiction)
+    {
+
+    }
+
+    public override Result ValidateParam()
+    {
+        var result = new Result();
+        if (Param == null || Param.NoteId == Guid.Empty || string.IsNullOrWhiteSpace(Param.Hash))
+            result.AddErrorMessage("The contradiction to mark is required.");
+        return result;
+    }
+
+    public override async Task<Result<KnowledgeCardInfoDto>> Execute()
+    {
+        var result = new Result<KnowledgeCardInfoDto>();
+        var note = await KntKnowledgeCommandsCommon.GetCardAsync(Service, Param.NoteId, result);
+        if (note == null)
+            return result;
+        var header = KnowledgeCard.ReadHeader(note.Description);
+        if (header == null)
+        {
+            result.AddErrorMessage(KntKnowledgeTexts.WithoutHeader(note.Topic));
+            return result;
+        }
+        if (!KnowledgeCard.ContradictionMarks(note.Description).Contains(Param.Hash))
+        {
+            result.AddErrorMessage(KntKnowledgeTexts.NoSuchContradiction);
+            return result;
+        }
+        if (!header.ReviewedContradictions.Contains(Param.Hash))
+            header.ReviewedContradictions.Add(Param.Hash);
+        return await KntKnowledgeCommandsCommon.SaveHeaderAsync(Service, note, header, result);
+    }
+}
+
+// K19: a card archived by who is responsible (the proposal of «To review», or whenever): it is not brought up to date, it is searched and
+// cited the same and the catalog puts it apart.
+[KntAuthorize(EnumRoles.ProjectManager)]
+public class KntKnowledgeArchiveCardAsyncCommand : KntCommandServiceBase<Guid, Result<KnowledgeCardInfoDto>>
+{
+    public KntKnowledgeArchiveCardAsyncCommand(IKntService service, Guid noteId) : base(service, noteId)
+    {
+
+    }
+
+    public override async Task<Result<KnowledgeCardInfoDto>> Execute() =>
+        await KntKnowledgeCommandsCommon.SetStateAsync(Service, Param, KntConst.KnowledgeArchived, new Result<KnowledgeCardInfoDto>());
+}
+
+// K19: an archived card active again; the maintenance brings it up to date (or archives it again if it has no source left).
+[KntAuthorize(EnumRoles.ProjectManager)]
+public class KntKnowledgeReactivateCardAsyncCommand : KntCommandServiceBase<Guid, Result<KnowledgeCardInfoDto>>
+{
+    public KntKnowledgeReactivateCardAsyncCommand(IKntService service, Guid noteId) : base(service, noteId)
+    {
+
+    }
+
+    public override async Task<Result<KnowledgeCardInfoDto>> Execute() =>
+        await KntKnowledgeCommandsCommon.SetStateAsync(Service, Param, KntConst.KnowledgeActive, new Result<KnowledgeCardInfoDto>());
+}
+
+// K19: «Keep» for the proposal to archive a still card (a still subject is still valid): its date goes to the header and it is not
+// proposed again for KnowledgeUpdateRules.ArchiveAfterMonths.
+[KntAuthorize(EnumRoles.ProjectManager)]
+public class KntKnowledgeKeepCardAsyncCommand : KntCommandServiceBase<Guid, Result<KnowledgeCardInfoDto>>
+{
+    public KntKnowledgeKeepCardAsyncCommand(IKntService service, Guid noteId) : base(service, noteId)
+    {
+
+    }
+
+    public override async Task<Result<KnowledgeCardInfoDto>> Execute()
+    {
+        var result = new Result<KnowledgeCardInfoDto>();
+        var note = await KntKnowledgeCommandsCommon.GetCardAsync(Service, Param, result);
+        if (note == null)
+            return result;
+        var header = KnowledgeCard.ReadHeader(note.Description);
+        if (header == null)
+        {
+            result.AddErrorMessage(KntKnowledgeTexts.WithoutHeader(note.Topic));
+            return result;
+        }
+        header.KeptDate = DateTime.Now;
+        return await KntKnowledgeCommandsCommon.SaveHeaderAsync(Service, note, header, result);
+    }
+}
+
+// «To review» (K7, K18, K19): what asks for the attention of who is responsible, by card: the cards edited by hand that the maintenance no
+// longer writes, the contradictions not reviewed and the proposals to archive (active cards whose sources, writing and «Keep» are older
+// than KnowledgeUpdateRules.ArchiveAfterMonths). Archived cards, nothing.
+[KntAuthorize(EnumRoles.Guest)]
+public class KntKnowledgeGetCardsToReviewAsyncCommand : KntCommandServiceBase<Result<List<KnowledgeReviewItemDto>>>
+{
+    public KntKnowledgeGetCardsToReviewAsyncCommand(IKntService service) : base(service)
+    {
+
+    }
+
+    public override async Task<Result<List<KnowledgeReviewItemDto>>> Execute()
+    {
+        var result = new Result<List<KnowledgeReviewItemDto>> { Entity = new List<KnowledgeReviewItemDto>() };
+        var cards = await KntKnowledgeNotes.GetCardsAsync(Service, result);
+        if (!result.IsValid)
+            return result;
+        var mark = await KntCitationMark.ReadAsync(Service);
+        var now = DateTime.Now;
+        foreach (var card in cards.Where(c => !c.IsArchived)
+            .OrderBy(c => GlossaryTable.Normalize(c.Name), StringComparer.Ordinal).ThenBy(c => c.NoteNumber))
+        {
+            KnowledgeReviewItemDto Item(EnumKnowledgeReviewKind kind) =>
+                new() { NoteId = card.NoteId, NoteNumber = card.NoteNumber, Name = card.Name, Kind = kind };
+
+            if (card.EditedByHand)
+                result.Entity.Add(Item(EnumKnowledgeReviewKind.EditedByHand));
+
+            var note = await Service.Notes.GetAsync(card.NoteId);
+            if (!note.IsValid)
+            {
+                result.AddListErrorMessage(note.ListErrorMessage);
+                return result;
+            }
+            var reviewed = (card.Header?.ReviewedContradictions ?? new List<string>()).ToHashSet();
+            foreach (var (hash, text) in KnowledgeCard.ContradictionLines(note.Entity.Description).Where(c => !reviewed.Contains(c.Hash)))
+            {
+                var item = Item(EnumKnowledgeReviewKind.Contradiction);
+                item.Text = text;
+                item.Hash = hash;
+                item.Notes = NoteCitationLinker.Citations(text, mark).Distinct().ToList();
+                result.Entity.Add(item);
+            }
+
+            if (!card.IsWritten)
+                continue;
+            var sources = await KntExtractionSources.SourcesAsync(Service, card.Header.Sources.Select(s => s.NoteId), result);
+            if (sources == null)
+                return result;
+            DateTime? lastChange = sources.Count == 0 ? null : sources.Values.Max(s => s.ModificationDateTime);
+            if (KnowledgeUpdateRules.ProposeArchive(lastChange, card.Header.Date, card.Header.KeptDate, now) is DateTime since)
+            {
+                var item = Item(EnumKnowledgeReviewKind.ArchiveProposal);
+                item.Since = since;
+                result.Entity.Add(item);
+            }
+        }
+        return result;
+    }
+}
+
 internal static class KntKnowledgeCommandsCommon
 {
+    // The state of a card (K19, Active or Archived), noted in the history with the origin of who changes it, and the catalog written again.
+    public static async Task<Result<KnowledgeCardInfoDto>> SetStateAsync(IKntService service, Guid noteId, string state, Result<KnowledgeCardInfoDto> result)
+    {
+        var structure = await KntKnowledgeNotes.EnsureAsync(service, result);
+        if (!result.IsValid)
+            return result;
+        var note = await GetCardAsync(service, noteId, result);
+        if (note == null)
+            return result;
+        foreach (var attribute in (note.KAttributesDto ?? new List<NoteKAttributeDto>()).Where(a => a.KAttributeId == structure.StateId))
+            attribute.Value = state;
+        var saved = await service.Notes.SaveAsync(note);
+        if (!saved.IsValid)
+        {
+            result.AddListErrorMessage(saved.ListErrorMessage);
+            return result;
+        }
+        await KntKnowledgeNotes.WriteCatalogAsync(service, structure, DateTime.Now);
+        result.Entity = KntKnowledgeNotes.Info(saved.Entity);
+        return result;
+    }
+
+    // A card with this header and the rest of its text as it is (K18, K19).
+    public static async Task<Result<KnowledgeCardInfoDto>> SaveHeaderAsync(IKntService service, NoteDto note, KnowledgeCardHeaderDto header,
+        Result<KnowledgeCardInfoDto> result)
+    {
+        note.Description = TextLineEndings.ToCrLf(KnowledgeCard.WithHeader(note.Description, header));
+        var saved = await service.Notes.SaveAsync(note);
+        if (!saved.IsValid)
+        {
+            result.AddListErrorMessage(saved.ListErrorMessage);
+            return result;
+        }
+        result.Entity = KntKnowledgeNotes.Info(saved.Entity);
+        return result;
+    }
+
     // The note of a card, only if it is one.
     public static async Task<NoteDto> GetCardAsync(IKntService service, Guid noteId, ResultBase result)
     {
@@ -522,14 +735,39 @@ internal static class KntKnowledgeCommandsCommon
     public static async Task<ExtractionPreparedDto> SearchAsync(IKntService service, KnowledgeCardInfoDto card, KnowledgeSettingsDto settings,
         CancellationToken cancellationToken, ResultBase result, bool searchOnly = false)
     {
+        var concepts = await ConceptsAsync(service, card);
+        var request = new ExtractionRequestDto { Request = KnowledgeRules.Name(card.Name), Concepts = concepts };
+        return await KntExtractionSources.PrepareAsync(service, request, cancellationToken, result, settings.MaxSources,
+            card.Header?.StartNoteIds, Terms(concepts), searchOnly);
+    }
+
+    // The concept of a card: its name, with the variants of the glossary as keywords.
+    public static async Task<List<ExtractionConceptDto>> ConceptsAsync(IKntService service, KnowledgeCardInfoDto card)
+    {
         var terms = await service.AtlasContext.FindGlossaryTermsAsync(new List<string> { card.Name });
         var name = KnowledgeRules.Name(card.Name);
-        var concepts = ExtractionPlanRules.WithGlossary(
+        return ExtractionPlanRules.WithGlossary(
             new List<ExtractionConceptDto> { new() { Name = name, Phrases = { name }, Keywords = { name } } },
             terms.IsValid ? terms.Entity ?? new List<GlossaryTermDto>() : new List<GlossaryTermDto>());
-        var request = new ExtractionRequestDto { Request = name, Concepts = concepts };
-        return await KntExtractionSources.PrepareAsync(service, request, cancellationToken, result, settings.MaxSources,
-            card.Header?.StartNoteIds, concepts.SelectMany(c => c.Keywords.Concat(c.Phrases)).Distinct().ToList(), searchOnly);
+    }
+
+    // The words that name the subject of a card, for the passages of its long notes (KnowledgeReadingRules).
+    public static List<string> Terms(IEnumerable<ExtractionConceptDto> concepts) =>
+        concepts.SelectMany(c => c.Keywords.Concat(c.Phrases)).Distinct().ToList();
+
+    // The notes a card can read now: the ones that exist and are not KNote's own. Null: an error.
+    public static async Task<HashSet<Guid>> UsableNotesAsync(IKntService service, ResultBase result)
+    {
+        var classifications = await service.Repository.Notes.GetClassificationsAsync();
+        if (!classifications.IsValid)
+        {
+            result.AddListErrorMessage(classifications.ListErrorMessage);
+            return null;
+        }
+        var context = await KntNoisePolicy.LoadContextAsync(service);
+        return classifications.Entity
+            .Where(n => !context.KNoteFolderIds.Contains(n.FolderId) && !(n.NoteTypeId is Guid t && context.KNoteNoteTypeIds.Contains(t)))
+            .Select(n => n.NoteId).ToHashSet();
     }
 
     // Why the maintenance can't work with the cards here now (K14: the job off, or its lease elsewhere), or null.
@@ -561,4 +799,14 @@ public static class KntKnowledgeTexts
     public static string Archived(string name) => $"«{name}» is archived: it is not written again.";
 
     public const string MaintenanceNeverRewrites = "The maintenance of the knowledge base never rewrites a card: only a person asks for «Rewrite».";
+
+    public static string UpToDate(string name, DateTime since) =>
+        $"Nothing changed since {since:yyyy-MM-dd HH:mm}: «{name}» is up to date. «Rewrite» writes it again from all its notes.";
+
+    public const string NoSuchContradiction = "The card no longer has that contradiction: it was written again meanwhile.";
+
+    public static string WrittenMeanwhile(string name) => $"«{name}» was written again meanwhile: bring it up to date again.";
+
+    public static string WithoutHeader(string name) =>
+        $"«{name}» lost the hidden data KNote keeps at its beginning (a person edited it): «Rewrite» writes it again with them.";
 }

@@ -33,7 +33,9 @@ public enum EnumExtractionReason
     // Cited in the text of a note found (#123, with the repository's mark).
     Cited,
     // One of the notes a card of the knowledge base starts from (stage 5, K4): chosen by a person, always read.
-    Start
+    Start,
+    // A source of a card of the knowledge base changed since it was written, read again to bring it up to date by parts (stage 5, K17).
+    Changed
 }
 
 /// <summary>

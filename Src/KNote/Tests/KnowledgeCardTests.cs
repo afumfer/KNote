@@ -80,7 +80,8 @@ public class KnowledgeCardTests
     [TestMethod]
     public void Build_TheHeader_WhatWasRead_AndAsWritten()
     {
-        var previous = new KnowledgeCardHeaderDto { Name = "Sinclair QL", StartNoteIds = { Second }, ReviewedContradictions = { "abc" } };
+        var still = KnowledgeCard.ContradictionHash("- #12 says 1984 and #13 says 1985 for its launch.");
+        var previous = new KnowledgeCardHeaderDto { Name = "Sinclair QL", StartNoteIds = { Second }, ReviewedContradictions = { "abc", still } };
         var text = Build(Saved(), previous: previous);
 
         var header = KnowledgeCard.ReadHeader(text);
@@ -88,7 +89,7 @@ public class KnowledgeCardTests
         Assert.AreEqual("fake-llm", header.Model);
         CollectionAssert.AreEqual(new[] { First, Second }, header.Sources.Select(s => s.NoteId).ToList());
         CollectionAssert.AreEqual(new[] { Second }, header.StartNoteIds, "the notes to start from stay");
-        CollectionAssert.AreEqual(new[] { "abc" }, header.ReviewedContradictions);
+        CollectionAssert.AreEqual(new[] { still }, header.ReviewedContradictions, "the reviewed ones still in the card stay; the others go");
         Assert.IsTrue(KnowledgeCard.IsAsWritten(text));
     }
 

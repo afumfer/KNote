@@ -59,6 +59,8 @@ public class KnowledgeCardHeaderDto
     public List<string> ReviewedContradictions { get; set; } = new();
     // The fingerprint of «People's notes» when it was written (K16: if it changes, the card is brought up to date); null in a card of 5.3a.
     public string PeopleNotesHash { get; set; }
+    // When a person chose «Keep» for its proposal to archive it (K19): not proposed again for KnowledgeUpdateRules.ArchiveAfterMonths.
+    public DateTime? KeptDate { get; set; }
 }
 
 /// <summary>
@@ -90,8 +92,36 @@ public class KnowledgeCardRequestDto
 {
     public Guid NoteId { get; set; }
     public bool Rewrite { get; set; }
+    // Written whole from all its sources, not brought up to date by parts (K17): what an update that doesn't fit in the context of the
+    // model does. Unlike Rewrite, a card a person edited is still not written.
+    public bool Whole { get; set; }
 
-    public override string ToString() => $"card {NoteId}{(Rewrite ? ", rewrite" : "")}";
+    public override string ToString() => $"card {NoteId}{(Rewrite ? ", rewrite" : "")}{(Whole ? ", whole" : "")}";
+}
+
+/// <summary>
+/// A card brought up to date by parts (K17): its notes changed (read again), new and deleted since it was written, the ones unchanged
+/// (as its header has them: their facts stay as they are), and what the AI receives of the card as it is: its current state, its facts
+/// that stay and the ones to review (of the notes changed), its timeline, its open questions and its contradictions that stay and to
+/// review. Without the marks: KNote takes the ones that stay from the card when it saves it.
+/// </summary>
+public class KnowledgeCardUpdateDto
+{
+    public DateTime Since { get; set; }
+    public List<Guid> Changed { get; set; } = new();
+    public List<Guid> New { get; set; } = new();
+    public List<Guid> Deleted { get; set; } = new();
+    public List<ExtractionHeaderSourceDto> Unchanged { get; set; } = new();
+    public string CurrentState { get; set; }
+    public string KeptFacts { get; set; }
+    public string FactsToReview { get; set; }
+    public string Timeline { get; set; }
+    public string OpenQuestions { get; set; }
+    public string KeptContradictions { get; set; }
+    public string ContradictionsToReview { get; set; }
+
+    public override string ToString() =>
+        $"update since {Since:yyyy-MM-dd HH:mm}: {Changed?.Count ?? 0} changed, {New?.Count ?? 0} new, {Deleted?.Count ?? 0} deleted, {Unchanged?.Count ?? 0} unchanged";
 }
 
 /// <summary>
@@ -104,8 +134,10 @@ public class KnowledgeCardPreparedDto
     public KnowledgeSettingsDto Settings { get; set; }
     public string PeopleNotes { get; set; }
     public ExtractionPreparedDto Sources { get; set; }
+    // Brought up to date by parts (K17): Sources has only the notes changed and new; null, written whole.
+    public KnowledgeCardUpdateDto Update { get; set; }
 
-    public override string ToString() => $"{Card}, {Sources?.Notes?.Count ?? 0} notes read";
+    public override string ToString() => $"{Card}, {Sources?.Notes?.Count ?? 0} notes read{(Update != null ? $", {Update}" : "")}";
 }
 
 /// <summary>
@@ -162,4 +194,40 @@ public class KnowledgeMaintenanceTakeDto
     public List<Guid> Skip { get; set; } = new();
 
     public override string ToString() => $"{Skip?.Count ?? 0} cards skipped";
+}
+
+/// <summary>A contradiction of a card (K18): its card and the fingerprint of its mark.</summary>
+public class KnowledgeContradictionDto
+{
+    public Guid NoteId { get; set; }
+    public string Hash { get; set; }
+
+    public override string ToString() => $"card {NoteId}, contradiction {Hash}";
+}
+
+/// <summary>What asks for the attention of who is responsible for the knowledge base (K18, K19, «To review»).</summary>
+public enum EnumKnowledgeReviewKind
+{
+    Contradiction,
+    ArchiveProposal,
+    EditedByHand
+}
+
+/// <summary>
+/// One thing to review of a card (IKntKnowledgeService.GetCardsToReviewAsync): a contradiction not reviewed (its text, with the citations
+/// of its notes, and the fingerprint «Mark as reviewed» takes), a proposal to archive it (its sources unchanged since Since, K19) or a
+/// card edited by hand that the maintenance no longer writes (K7).
+/// </summary>
+public class KnowledgeReviewItemDto
+{
+    public Guid NoteId { get; set; }
+    public int NoteNumber { get; set; }
+    public string Name { get; set; }
+    public EnumKnowledgeReviewKind Kind { get; set; }
+    public string Text { get; set; }
+    public string Hash { get; set; }
+    public List<int> Notes { get; set; } = new();
+    public DateTime? Since { get; set; }
+
+    public override string ToString() => $"#{NoteNumber} «{Name}»: {Kind}{(string.IsNullOrWhiteSpace(Text) ? "" : $" {Text}")}";
 }

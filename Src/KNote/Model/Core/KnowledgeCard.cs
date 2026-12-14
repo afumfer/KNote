@@ -70,42 +70,74 @@ public static class KnowledgeCard
     /// The text of a card written by the AI (K4, K5): its parts with the citations of the notes not read without a link, the facts with the
     /// marks of their notes (a fact citing no note read is left out), the contradictions with their marks, «Related» and «People's notes» as
     /// it is now (peopleNotes: from its heading; null, the one of a new card). The header keeps what was read and the fingerprint of the part
-    /// KNote wrote.
+    /// KNote wrote. Brought up to date by parts (K17, Prepared.Update): the facts and contradictions that stay are taken as they are from
+    /// the card before (previousDescription), and of the AI only the ones of the notes read now; its sources, the unchanged ones and the
+    /// ones read now.
     /// </summary>
     public static string Build(KnowledgeCardSaveDto card, DateTime date, string peopleNotes, IReadOnlyList<Related> related,
-        IReadOnlyList<string> classes, KnowledgeCardHeaderDto previous)
+        IReadOnlyList<string> classes, KnowledgeCardHeaderDto previous, string previousDescription = null)
     {
         var prepared = card.Prepared ?? new KnowledgeCardPreparedDto();
         var sources = prepared.Sources ?? new ExtractionPreparedDto();
         var mark = sources.CitationMark;
         var notes = sources.Notes ?? new List<PeriodNoteDto>();
+        var update = prepared.Update;
         var read = notes.GroupBy(n => n.NoteNumber).ToDictionary(g => g.Key, g => g.First().NoteId);
-        var readNumbers = read.Keys.ToHashSet();
+        var known = new Dictionary<int, Guid>(read);
+        foreach (var unchanged in update?.Unchanged ?? new List<ExtractionHeaderSourceDto>())
+            known.TryAdd(unchanged.NoteNumber, unchanged.NoteId);
+        var knownNumbers = known.Keys.ToHashSet();
         var name = prepared.Card?.Name ?? previous?.Name;
+        string Checked(string text) => SummaryCitationRules.Check(text ?? "", knownNumbers, mark).Text.Trim();
 
-        var facts = FactsWithMarks(card.Facts, read, mark);
-        string Checked(string text) => SummaryCitationRules.Check(text ?? "", readNumbers, mark).Text.Trim();
+        Facts facts;
+        string contradictions;
+        if (update == null)
+        {
+            facts = FactsWithMarks(card.Facts, read, mark);
+            contradictions = ContradictionsWithMarks(Checked(card.Contradictions));
+        }
+        else
+        {
+            var numbers = (previous?.Sources ?? new List<ExtractionHeaderSourceDto>()).GroupBy(s => s.NoteId).ToDictionary(g => g.Key, g => g.First().NoteNumber);
+            var changed = (update.Changed ?? new List<Guid>()).ToHashSet();
+            var deleted = (update.Deleted ?? new List<Guid>()).ToHashSet();
+            var readNow = read.Keys.ToHashSet();
+            facts = FactsWithMarks(card.Facts, known, mark, readNow, KnowledgeUpdateRules.Facts(previousDescription, changed, deleted, numbers, mark).Kept);
+            var kept = KnowledgeUpdateRules.Contradictions(previousDescription,
+                changed.Where(numbers.ContainsKey).Select(id => numbers[id]).ToHashSet(),
+                deleted.Where(numbers.ContainsKey).Select(id => numbers[id]).ToHashSet(), mark).Kept;
+            var keptMarks = ContradictionMarks(string.Join("\n", kept)).ToHashSet();
+            var news = ContradictionsWithMarks(Checked(card.Contradictions)).Split('\n')
+                .Where(l => Bullet.IsMatch(l) && NoteCitationLinker.Citations(WithoutMarks(l), mark).Any(readNow.Contains))
+                .Where(l => !keptMarks.Contains(ContradictionHash(l)));
+            contradictions = string.Join("\n", kept.Concat(news));
+        }
 
         var system = new StringBuilder();
         system.Append(HelpComment).Append("\n\n");
-        system.Append(Data(name, classes, notes.Count, sources.Sources?.Count ?? notes.Count, card, date, facts.LeftOut, facts.OverTheLimit)).Append("\n\n");
+        system.Append(Data(name, classes, known.Count, sources.Sources?.Count ?? notes.Count, card, date, facts.LeftOut, facts.OverTheLimit,
+            update == null ? null : notes.Count)).Append("\n\n");
         system.Append(CurrentStateHeading).Append("\n\n").Append(Or(Checked(card.CurrentState), NotWrittenYet)).Append("\n\n");
         system.Append(FactsHeading).Append("\n\n").Append(Or(facts.Text, None)).Append("\n\n");
         system.Append(TimelineHeading).Append("\n\n").Append(Or(Checked(TimelineLines(card.Timeline, mark)), None)).Append("\n\n");
         system.Append(OpenQuestionsHeading).Append("\n\n").Append(Or(Checked(ListCitationsInBrackets(card.OpenQuestions, mark)), None)).Append("\n\n");
-        system.Append(ContradictionsHeading).Append("\n\n").Append(Or(ContradictionsWithMarks(Checked(card.Contradictions)), None)).Append("\n\n");
+        system.Append(ContradictionsHeading).Append("\n\n").Append(Or(contradictions, None)).Append("\n\n");
         system.Append(RelatedHeading).Append("\n\n").Append(Or(RelatedText(related, mark), None)).Append("\n\n");
 
+        var readSources = notes.Select(n => new ExtractionHeaderSourceDto { NoteId = n.NoteId, NoteNumber = n.NoteNumber, Hash = ExtractionDocument.SourceHash(n) });
+        var present = ContradictionMarks(contradictions).ToHashSet();
         var header = new KnowledgeCardHeaderDto
         {
             Name = name,
             StartNoteIds = previous?.StartNoteIds ?? new List<Guid>(),
-            Sources = notes.Select(n => new ExtractionHeaderSourceDto { NoteId = n.NoteId, NoteNumber = n.NoteNumber, Hash = ExtractionDocument.SourceHash(n) }).ToList(),
+            Sources = (update?.Unchanged ?? new List<ExtractionHeaderSourceDto>()).Concat(readSources).GroupBy(s => s.NoteId).Select(g => g.Last()).ToList(),
             SystemHash = Hash(system.ToString()),
             Model = card.Model,
             Date = date,
             Language = card.Language,
-            ReviewedContradictions = previous?.ReviewedContradictions ?? new List<string>()
+            ReviewedContradictions = (previous?.ReviewedContradictions ?? new List<string>()).Where(present.Contains).ToList(),
+            KeptDate = previous?.KeptDate
         };
         var people = string.IsNullOrWhiteSpace(peopleNotes) ? EmptyPeopleNotes() : peopleNotes.Replace("\r\n", "\n").TrimEnd() + "\n";
         header.PeopleNotesHash = PeopleNotesHash(people);
@@ -172,13 +204,15 @@ public static class KnowledgeCard
 
     /// <summary>
     /// The facts the AI wrote, one per line, with the marks of the notes they cite (K5). A fact that cites no note, or a note that was not
-    /// read, is left out: every fact has its source.
+    /// read, is left out: every fact has its source. Brought up to date by parts (K17): kept, the facts that stay, first and as they are;
+    /// of the AI only the ones that cite a note read now (mustCite: the others say again what stays); and over MaxFacts, the last of the
+    /// ones that stay leave room for the new ones.
     /// </summary>
-    public static Facts FactsWithMarks(string facts, IReadOnlyDictionary<int, Guid> read, string mark = NoteCitationLinker.DefaultMark)
+    public static Facts FactsWithMarks(string facts, IReadOnlyDictionary<int, Guid> read, string mark = NoteCitationLinker.DefaultMark,
+        IReadOnlySet<int> mustCite = null, IReadOnlyList<string> kept = null)
     {
-        var kept = new List<string>();
+        var news = new List<string>();
         var leftOut = 0;
-        var overTheLimit = 0;
         foreach (var raw in (facts ?? "").Replace("\r\n", "\n").Split('\n'))
         {
             var line = FactMark.Replace(raw, "").Trim();
@@ -194,15 +228,30 @@ public static class KnowledgeCard
                 leftOut++;
                 continue;
             }
-            if (kept.Count >= KnowledgeWritingRules.MaxFacts)
-            {
-                overTheLimit++;
+            if (mustCite != null && !cited.Any(mustCite.Contains))
                 continue;
-            }
-            kept.Add($"- {line} <!-- knt-fact {string.Join(",", cited.Select(n => read[n]))} -->");
+            news.Add($"- {line} <!-- knt-fact {string.Join(",", cited.Select(n => read[n]))} -->");
         }
-        return new Facts(string.Join("\n", kept), kept.Count, leftOut, overTheLimit);
+        var stay = kept ?? new List<string>();
+        var max = KnowledgeWritingRules.MaxFacts;
+        var written = news.Take(max).ToList();
+        var all = stay.Take(Math.Max(0, max - written.Count)).Concat(written).ToList();
+        return new Facts(string.Join("\n", all), all.Count, leftOut, stay.Count + news.Count - all.Count);
     }
+
+    /// <summary>A line of the card without its marks (of a fact or a contradiction): what the AI reads of it.</summary>
+    public static string WithoutMarks(string line) =>
+        ContradictionMark.Replace(FactMark.Replace(line ?? "", ""), "").TrimEnd();
+
+    /// <summary>The text of a card with this header in place of the one it has (or added, if it has none): the rest as it is.</summary>
+    public static string WithHeader(string description, KnowledgeCardHeaderDto header) =>
+        Header(header) + WithoutHeader(description).Replace("\r\n", "\n");
+
+    /// <summary>The contradictions of a card with their marks (K18): their fingerprint and their text without the mark.</summary>
+    public static List<(string Hash, string Text)> ContradictionLines(string description) =>
+        KnowledgeUpdateRules.Part(description, ContradictionsHeading).Split('\n')
+            .Select(l => ContradictionMark.Match(l) is { Success: true } m ? (m.Groups[1].Value, Bullet.Replace(WithoutMarks(l), "").Trim()) : default)
+            .Where(c => c.Item1 != null).ToList();
 
     /// <summary>The notes of the facts of a card (K5): the ids of their marks, each once.</summary>
     public static List<Guid> FactNotes(string description)
@@ -243,12 +292,15 @@ public static class KnowledgeCard
     private static string EmptyPeopleNotes() => $"{PeopleNotesHeading}\n\n{PeopleNotesHelp}\n";
 
     private static string Data(string name, IReadOnlyList<string> classes, int read, int found, KnowledgeCardSaveDto card, DateTime date, int leftOut,
-        int overTheLimit)
+        int overTheLimit, int? readNow = null)
     {
         var text = new StringBuilder($"> Knowledge card of KNote Atlas: «{PeriodSummaryRules.Line(name)}»");
         if (classes?.Count > 0)
             text.Append($" · {string.Join(", ", classes)}");
-        text.Append($"\n>\n> {PeriodSummaryRules.Notes(read)} read of {Math.Max(found, read):N0} found · {card.Model} · {date:yyyy-MM-dd}");
+        if (readNow is int again)
+            text.Append($"\n>\n> {PeriodSummaryRules.Notes(read)} · brought up to date: {(again == 0 ? "no note read again" : $"{PeriodSummaryRules.Notes(again)} read")} · {card.Model} · {date:yyyy-MM-dd}");
+        else
+            text.Append($"\n>\n> {PeriodSummaryRules.Notes(read)} read of {Math.Max(found, read):N0} found · {card.Model} · {date:yyyy-MM-dd}");
         if (!string.IsNullOrWhiteSpace(card.Language))
             text.Append($" · {card.Language.Trim()}");
         text.Append($" · {(card.Calls == 1 ? "1 call" : $"{card.Calls:N0} calls")} to the model");

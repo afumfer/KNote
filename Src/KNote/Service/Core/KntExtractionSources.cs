@@ -302,6 +302,37 @@ internal static class KntExtractionSources
         return widened;
     }
 
+    // A card brought up to date by parts (K17): these notes read as a card reads them (KnowledgeReadingRules), without searching nor
+    // the fragments of their documents, with the paragraphs changed since before (their text then, by note) read even if they don't name
+    // the subject. The sources marked as read, with their fingerprints; the ones over PerCard, not. Null: an error.
+    public static async Task<ExtractionPreparedDto> ReadNotesAsync(IKntService service, List<ExtractionSourceDto> toRead, IReadOnlyList<string> cardTerms,
+        IReadOnlyDictionary<Guid, string> before, CancellationToken cancellationToken, ResultBase result)
+    {
+        var prepared = new ExtractionPreparedDto { CitationMark = await KntCitationMark.ReadAsync(service), Sources = toRead };
+        var sources = new Dictionary<Guid, NoteSelectionSourceDto>();
+        if (!await LoadAsync(service, toRead.Select(s => s.NoteId), sources, result))
+            return null;
+        prepared.Sources = toRead.Where(s => sources.ContainsKey(s.NoteId)).ToList();
+        foreach (var source in prepared.Sources)
+            source.Included = true;
+        var texts = prepared.Sources.ToDictionary(s => s.NoteId, s => KntNoteSelection.ReadingText(service, sources[s.NoteId].ContentType, sources[s.NoteId].Description));
+        if (!await ReadAsync(service, prepared, sources, texts, new Meaning(), cancellationToken, result, cardTerms ?? new List<string>(), before))
+            return null;
+        return prepared;
+    }
+
+    // The text of a note as it was at a date, as the AI reads it (HistoryRules.VersionAt, the copy kept by the history), or null if the
+    // history can't say it exactly (then the note is read as it is now). rows: the ones of the note since that date.
+    public static async Task<string> TextAtAsync(IKntService service, IEnumerable<KLogDto> rows, DateTime date)
+    {
+        var source = HistoryRules.VersionAt(rows, date);
+        if (source.CopyRow == null || !source.Exact)
+            return null;
+        var content = await service.Repository.History.GetPreviousContentAsync(source.CopyRow.KLogId);
+        var version = content.IsValid ? NoteVersionDto.FromJson(content.Entity) : null;
+        return version == null ? null : KntNoteSelection.ReadingText(service, version.ContentType, version.Description);
+    }
+
     // The data and the text of these notes as they are now (the ones that exist); null: an error.
     public static async Task<Dictionary<Guid, NoteSelectionSourceDto>> SourcesAsync(IKntService service, IEnumerable<Guid> noteIds, ResultBase result)
     {
@@ -360,7 +391,8 @@ internal static class KntExtractionSources
     // What the AI reads of the notes included, in their order: as a period summary (all their tasks, not only the ones of a period), with
     // the fragments of their documents most similar to the phrases of the concepts. False: an error.
     private static async Task<bool> ReadAsync(IKntService service, ExtractionPreparedDto prepared, Dictionary<Guid, NoteSelectionSourceDto> sources,
-        Dictionary<Guid, string> texts, Meaning meaning, CancellationToken cancellationToken, ResultBase result, IReadOnlyList<string> cardTerms = null)
+        Dictionary<Guid, string> texts, Meaning meaning, CancellationToken cancellationToken, ResultBase result, IReadOnlyList<string> cardTerms = null,
+        IReadOnlyDictionary<Guid, string> before = null)
     {
         var paths = new Dictionary<Guid, string>();
         var resourceNames = new Dictionary<Guid, string>();
@@ -387,7 +419,7 @@ internal static class KntExtractionSources
             if (cardTerms != null)
             {
                 // A card: the passages of a long note, and no more notes once PerCard is read (as the ones over MaxSources).
-                note.Text = KnowledgeReadingRules.Passages(note.Text, cardTerms);
+                note.Text = KnowledgeReadingRules.Passages(note.Text, cardTerms, KnowledgeReadingRules.PerNote, before?.GetValueOrDefault(note.NoteId));
                 var size = KnowledgeReadingRules.Size(note);
                 if (prepared.Notes.Count > 0 && read + size > KnowledgeReadingRules.PerCard)
                 {

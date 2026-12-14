@@ -219,7 +219,179 @@ public class KnowledgeMaintenanceJobTests
         Assert.IsTrue((await fixture.Service.Knowledge.GetCardsAsync()).Entity.All(c => c.IsWritten));
     }
 
+    [TestMethod]
+    [DataRow("Dapper")]
+    [DataRow("EntityFramework")]
+    public async Task ByParts_TheFactsOfTheNotesUnchangedStayExact_OnlyTheChangedOneIsRead(string orm)
+    {
+        using var fixture = await SemanticIndexFixture.CreateAsync(orm);
+        var history = await fixture.AddNoteAsync("CPC history", $"The Amstrad CPC: {Cpc}.");
+        var games = await fixture.AddNoteAsync("CPC games", $"Games of the Amstrad CPC: {Cpc}.");
+        var monitor = await fixture.AddNoteAsync("CPC monitor", $"The monitor of the Amstrad CPC: {Cpc}.");
+        await fixture.RunAsync();
+        var card = await CreateCardAsync(fixture, "Amstrad CPC");
+        var round = 0;
+        var (engine, model) = await InstallationAsync(fixture, request => AnswerAll(request, Interlocked.Increment(ref round)));
+        Assert.AreEqual(EnumJobRunResult.Done, (await RunAsync(engine)).Result);
+        var before = FactLines((await fixture.Service.Notes.GetAsync(card.NoteId)).Entity.Description);
+        Assert.AreEqual(3, before.Count, string.Join(" | ", before));
+
+        await ChangeAsync(fixture, monitor.NoteId, " It came with a green screen.");
+        var calls = model.Calls;
+        var updated = await RunAsync(engine);
+        Assert.AreEqual((EnumJobRunResult.Done, "1 card updated"), (updated.Result, updated.Message));
+        Assert.AreEqual(2, model.Calls - calls, "the batch of the note changed and the final call, not the three notes again");
+
+        var description = (await fixture.Service.Notes.GetAsync(card.NoteId)).Entity.Description;
+        var after = FactLines(description);
+        foreach (var unchanged in new[] { history, games })
+            CollectionAssert.AreEqual(before.Where(f => f.Contains($"#{unchanged.NoteNumber})")).ToList(),
+                after.Where(f => f.Contains($"#{unchanged.NoteNumber})")).ToList(), "the facts of a note unchanged, exactly as they were");
+        Assert.AreEqual(1, after.Count(f => f.Contains($"#{monitor.NoteNumber})") && !before.Contains(f)), "the one of the note changed, written again");
+        Assert.AreEqual(3, after.Count, "the AI said again the ones that stay: not written twice");
+        StringAssert.Contains(description, "3 notes · brought up to date: 1 note read");
+        Assert.AreEqual(3, (await CardAsync(fixture, card.NoteId)).Sources);
+        Assert.AreEqual(EnumJobRunResult.NothingToDo, (await RunAsync(engine)).Result);
+
+        // Nothing changed: «Write now» writes nothing (no call to the model); only «Rewrite» writes it again.
+        calls = model.Calls;
+        var upToDate = await fixture.Service.Knowledge.PrepareCardAsync(new KnowledgeCardRequestDto { NoteId = card.NoteId });
+        Assert.IsFalse(upToDate.IsValid);
+        StringAssert.Contains(upToDate.ErrorMessage, "is up to date");
+        var rewrite = await fixture.Service.Knowledge.PrepareCardAsync(new KnowledgeCardRequestDto { NoteId = card.NoteId, Rewrite = true });
+        Assert.IsTrue(rewrite.IsValid, rewrite.ErrorMessage);
+        Assert.IsNull(rewrite.Entity.Update, "«Rewrite»: from all its notes");
+        Assert.AreEqual(3, rewrite.Entity.Sources.Notes.Count);
+        Assert.AreEqual(calls, model.Calls);
+    }
+
+    [TestMethod]
+    public async Task ByParts_OfALongNoteChanged_ItsChangedPartIsRead_AndWithMoreThanHalfChanged_ItIsWrittenWhole()
+    {
+        using var fixture = await SemanticIndexFixture.CreateAsync();
+        var filler = string.Join("\r\n\r\n", Enumerable.Range(1, 50).Select(i => $"Paragraph {i} about other things, {new string('x', 400)}."));
+        var article = await fixture.AddNoteAsync("CPC article", $"The Amstrad CPC: {Cpc}.\r\n\r\n{filler}");
+        var games = await fixture.AddNoteAsync("CPC games", $"Games of the Amstrad CPC: {Cpc}.");
+        var monitor = await fixture.AddNoteAsync("CPC monitor", $"The monitor of the Amstrad CPC: {Cpc}.");
+        await fixture.RunAsync();
+        var card = await CreateCardAsync(fixture, "Amstrad CPC");
+        var (engine, _) = await InstallationAsync(fixture);
+        Assert.AreEqual(EnumJobRunResult.Done, (await RunAsync(engine)).Result);
+
+        await ChangeAsync(fixture, article.NoteId, "\r\n\r\nThe shops kept selling the stock during 1986.");
+        var prepared = await fixture.Service.Knowledge.PrepareCardAsync(new KnowledgeCardRequestDto { NoteId = card.NoteId });
+        Assert.IsTrue(prepared.IsValid, prepared.ErrorMessage);
+        Assert.IsNotNull(prepared.Entity.Update, "by parts");
+        CollectionAssert.AreEqual(new[] { article.NoteId }, prepared.Entity.Update.Changed);
+        Assert.AreEqual(2, prepared.Entity.Update.Unchanged.Count);
+        var read = prepared.Entity.Sources.Notes.Single();
+        Assert.IsTrue(read.Text.Length <= KnowledgeReadingRules.PerNote + 100, "still its passages");
+        StringAssert.Contains(read.Text, "The shops kept selling the stock during 1986.", "what changed, though it doesn't name the subject");
+
+        Assert.IsNull((await fixture.Service.Knowledge.PrepareCardAsync(new KnowledgeCardRequestDto { NoteId = card.NoteId, Rewrite = true })).Entity.Update,
+            "«Rewrite»: whole");
+        await ChangeAsync(fixture, games.NoteId, " It had 3D games.");
+        Assert.IsNull((await fixture.Service.Knowledge.PrepareCardAsync(new KnowledgeCardRequestDto { NoteId = card.NoteId })).Entity.Update,
+            "two of three changed: whole");
+        _ = monitor;
+    }
+
+    [TestMethod]
+    [DataRow("Dapper")]
+    [DataRow("EntityFramework")]
+    public async Task AContradictionMarkedAsReviewed_LeavesToReview_AndStaysReviewedWhenItsNotesDontChange(string orm)
+    {
+        using var fixture = await SemanticIndexFixture.CreateAsync(orm);
+        var history = await fixture.AddNoteAsync("CPC history", $"The Amstrad CPC: {Cpc}. Launched in 1984.");
+        var games = await fixture.AddNoteAsync("CPC games", $"Games of the Amstrad CPC: {Cpc}. Launched in 1985.");
+        var monitor = await fixture.AddNoteAsync("CPC monitor", $"The monitor of the Amstrad CPC: {Cpc}.");
+        await fixture.RunAsync();
+        var card = await CreateCardAsync(fixture, "Amstrad CPC");
+        var round = 0;
+        var contradiction = $"- #{history.NoteNumber} says 1984 and #{games.NoteNumber} says 1985 for its launch.";
+        var (engine, _) = await InstallationAsync(fixture, request => AnswerAll(request, Interlocked.Increment(ref round), contradiction));
+        Assert.AreEqual(EnumJobRunResult.Done, (await RunAsync(engine)).Result);
+
+        var toReview = (await fixture.Service.Knowledge.GetCardsToReviewAsync()).Entity;
+        var item = toReview.Single();
+        Assert.AreEqual(EnumKnowledgeReviewKind.Contradiction, item.Kind);
+        CollectionAssert.AreEqual(new[] { history.NoteNumber, games.NoteNumber }, item.Notes);
+
+        Assert.IsFalse((await fixture.Service.Knowledge.MarkContradictionReviewedAsync(new KnowledgeContradictionDto { NoteId = card.NoteId, Hash = "abc" })).IsValid);
+        var marked = await fixture.Service.Knowledge.MarkContradictionReviewedAsync(new KnowledgeContradictionDto { NoteId = card.NoteId, Hash = item.Hash });
+        Assert.IsTrue(marked.IsValid, marked.ErrorMessage);
+        Assert.IsFalse(marked.Entity.EditedByHand, "the header is not the text of the card");
+        Assert.AreEqual(0, (await fixture.Service.Knowledge.GetCardsToReviewAsync()).Entity.Count);
+
+        // Another note changed: brought up to date by parts, the contradiction stays as it was, reviewed.
+        await ChangeAsync(fixture, monitor.NoteId, " It came with a green screen.");
+        Assert.AreEqual(EnumJobRunResult.Done, (await RunAsync(engine)).Result);
+        var info = await CardAsync(fixture, card.NoteId);
+        CollectionAssert.AreEqual(new[] { item.Hash }, info.Header.ReviewedContradictions);
+        CollectionAssert.AreEqual(new[] { item.Hash }, KnowledgeCard.ContradictionMarks((await fixture.Service.Notes.GetAsync(card.NoteId)).Entity.Description));
+        Assert.AreEqual(0, (await fixture.Service.Knowledge.GetCardsToReviewAsync()).Entity.Count);
+    }
+
+    [TestMethod]
+    public async Task ArchiveKeepAndReactivate_ByWhoIsResponsible_AndACardEditedByHandIsToReview()
+    {
+        using var fixture = await SemanticIndexFixture.CreateAsync();
+        var source = await fixture.AddNoteAsync("CPC history", $"The Amstrad CPC: {Cpc}.");
+        await fixture.RunAsync();
+        var card = await CreateCardAsync(fixture, "Amstrad CPC");
+        var (engine, _) = await InstallationAsync(fixture);
+        Assert.AreEqual(EnumJobRunResult.Done, (await RunAsync(engine)).Result);
+        Assert.AreEqual(0, (await fixture.Service.Knowledge.GetCardsToReviewAsync()).Entity.Count, "written now: not proposed to archive");
+
+        var kept = await fixture.Service.Knowledge.KeepCardAsync(card.NoteId);
+        Assert.IsTrue(kept.IsValid, kept.ErrorMessage);
+        Assert.IsNotNull(kept.Entity.Header.KeptDate);
+        Assert.IsFalse(kept.Entity.EditedByHand);
+
+        var archived = await fixture.Service.Knowledge.ArchiveCardAsync(card.NoteId);
+        Assert.IsTrue(archived.IsValid, archived.ErrorMessage);
+        Assert.IsTrue(archived.Entity.IsArchived);
+        await ChangeAsync(fixture, source.NoteId, " It cost 199 pounds.");
+        Assert.AreEqual(EnumJobRunResult.NothingToDo, (await RunAsync(engine)).Result, "archived: not brought up to date");
+
+        var active = await fixture.Service.Knowledge.ReactivateCardAsync(card.NoteId);
+        Assert.IsTrue(active.IsValid, active.ErrorMessage);
+        Assert.IsFalse(active.Entity.IsArchived);
+        Assert.AreEqual(EnumJobRunResult.Done, (await RunAsync(engine)).Result, "active again: brought up to date");
+
+        var written = (await fixture.Service.Notes.GetAsync(card.NoteId)).Entity;
+        written.Description = written.Description.Replace("## Facts", "A person wrote this.\r\n\r\n## Facts");
+        Assert.IsTrue((await fixture.Service.Notes.SaveAsync(written)).IsValid);
+        Assert.AreEqual(EnumKnowledgeReviewKind.EditedByHand, (await fixture.Service.Knowledge.GetCardsToReviewAsync()).Entity.Single().Kind);
+        Assert.IsFalse((await fixture.Service.Knowledge.ArchiveCardAsync(source.NoteId)).IsValid, "not a card");
+    }
+
     #region Helpers
+
+    // A note changed by another origin than the one that created it: its own row in the history (a session of the same person and origin
+    // within ten minutes is one row, and the note would be read as it is now).
+    private static async Task ChangeAsync(SemanticIndexFixture fixture, Guid noteId, string added)
+    {
+        var note = (await fixture.Service.Notes.GetAsync(noteId)).Entity;
+        note.Description += added;
+        using (KntHistoryOrigin.Begin(EnumHistoryOrigin.Script))
+            Assert.IsTrue((await fixture.Service.Notes.SaveAsync(note)).IsValid);
+    }
+
+    private static List<string> FactLines(string description) =>
+        KnowledgeUpdateRules.Part(description, KnowledgeCard.FactsHeading).Split('\n').Where(l => l.StartsWith("- ", StringComparison.Ordinal)).ToList();
+
+    // An answer that cites every note it receives: a batch, a line of each one; the final call, a fact of each note it cites (marked with the
+    // round, so a fact written again is not the one before) and, if any, a contradiction.
+    private static string AnswerAll(string request, int round, string contradiction = null!)
+    {
+        if (request.StartsWith("Read these notes", StringComparison.Ordinal))
+            return string.Join("\n", System.Text.RegularExpressions.Regex.Matches(request, @"\[#(\d+)\]")
+                .Select(m => $"- Something of the CPC (#{m.Groups[1].Value})").Distinct());
+        var cited = System.Text.RegularExpressions.Regex.Matches(request, @"#(\d+)").Select(m => m.Groups[1].Value).Distinct().ToList();
+        return $"A home computer.\n\n## Facts\n\n{string.Join("\n", cited.Select(n => $"- Fact {round} of the CPC (#{n})."))}\n\n" +
+               $"## Timeline\n\nNone.\n\n## Open questions\n\nNone.\n\n## Contradictions\n\n{contradiction ?? "None."}";
+    }
 
     private static async Task<NoteDto> CreateCardAsync(SemanticIndexFixture fixture, string name)
     {
@@ -245,7 +417,7 @@ public class KnowledgeMaintenanceJobTests
 
     // The job on, the recommended LLM the fake one, and an installation with its engine; the model answers each call with the parts of a card
     // citing the first note read.
-    private async Task<(KntJobEngine Engine, FakeModel Model)> InstallationAsync(SemanticIndexFixture fixture)
+    private async Task<(KntJobEngine Engine, FakeModel Model)> InstallationAsync(SemanticIndexFixture fixture, Func<string, string>? answer = null)
     {
         await TurnOnAsync(fixture);
         var models = (await fixture.Service.SystemValues.GetRepositoryAiModelsAsync()).Entity;
@@ -255,7 +427,7 @@ public class KnowledgeMaintenanceJobTests
         host.Add(RepositoryId, fixture.Service);
         fixture.Service.JobHost = host;
         var engine = new KntJobEngine(host);
-        var model = new FakeModel(Answer);
+        var model = new FakeModel(answer ?? Answer);
         engine.Register(new KnowledgeMaintenanceJob(() => [Provider], _ => model));
         engines.Add(engine);
         return (engine, model);

@@ -167,7 +167,8 @@ public class CommandAuthorizationMatrixTests
             "KntSummaryRunScheduledSummaryNowAsyncCommand",
             // KNote Atlas, stage 5 (5.3a, K1, K15, K36): the knowledge base, its cards and its settings (the person responsible).
             "KntKnowledgeSaveSettingsAsyncCommand", "KntKnowledgeCreateCardAsyncCommand", "KntKnowledgePrepareCardAsyncCommand",
-            "KntKnowledgeSaveCardAsyncCommand");
+            "KntKnowledgeSaveCardAsyncCommand", "KntKnowledgeMarkContradictionReviewedAsyncCommand", "KntKnowledgeArchiveCardAsyncCommand",
+            "KntKnowledgeReactivateCardAsyncCommand", "KntKnowledgeKeepCardAsyncCommand");
 
         // KNote Atlas, stage 5 (5.3b.1, K14): the maintenance of the knowledge base, as the other jobs of KNote Atlas (only with the job on
         // and its lease here).
@@ -176,7 +177,8 @@ public class CommandAuthorizationMatrixTests
             "KntKnowledgeSaveCardFromMaintenanceAsyncCommand");
 
         // KNote Atlas, stage 5 (5.3a): reading the knowledge base, as any note.
-        Add(nameof(EnumRoles.Guest), "KntKnowledgeGetSettingsAsyncCommand", "KntKnowledgeGetCardsAsyncCommand");
+        Add(nameof(EnumRoles.Guest), "KntKnowledgeGetSettingsAsyncCommand", "KntKnowledgeGetCardsAsyncCommand",
+            "KntKnowledgeGetCardsToReviewAsyncCommand");
 
         // Repository administration.
         Add(nameof(EnumRoles.Admin),

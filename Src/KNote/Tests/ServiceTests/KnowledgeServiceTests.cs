@@ -162,8 +162,11 @@ public class KnowledgeServiceTests
         Assert.AreEqual(nameof(EnumHistoryOrigin.KNote), rows.OrderByDescending(r => r.LastDateTime).First().Origin);
         Assert.IsTrue(written.Description.Contains("\r\n") && !written.Description.Replace("\r\n", "").Contains('\n'), "CR LF");
 
-        // Written again: the same note, «People's notes» as it is.
-        var again = await AiDocumentProcessor.ProcessAsync(fixture.Service, _ => Model(() => direct.NoteNumber), Provider, Write(note.NoteId));
+        // Nothing changed: «Write now» writes nothing; «Rewrite» writes it again, the same note, «People's notes» as it is.
+        var upToDate = await AiDocumentProcessor.ProcessAsync(fixture.Service, _ => Model(() => direct.NoteNumber), Provider, Write(note.NoteId));
+        Assert.AreEqual(EnumDocumentProcessPhase.Failed, upToDate.Entity.Phase);
+        StringAssert.Contains(upToDate.Entity.Message, "is up to date");
+        var again = await AiDocumentProcessor.ProcessAsync(fixture.Service, _ => Model(() => direct.NoteNumber), Provider, Write(note.NoteId, rewrite: true));
         Assert.AreEqual(EnumDocumentProcessPhase.Completed, again.Entity.Phase, again.Entity.Message);
         StringAssert.EndsWith((await fixture.Service.Notes.GetAsync(note.NoteId)).Entity.Description, people);
     }

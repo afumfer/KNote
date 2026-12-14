@@ -151,6 +151,7 @@ public static class ExtractionSourceRules
             EnumExtractionReason.Relation => $"related to {From()}",
             EnumExtractionReason.Cited => $"cited by {From()}",
             EnumExtractionReason.Start => "chosen to start the card",
+            EnumExtractionReason.Changed => "a source of the card, changed since it was written",
             EnumExtractionReason.Suggested => source.RelationType == KntConst.MentionsTraceNoteType ? $"mentions or is mentioned by {From()}" : $"similar to {From()}",
             _ => ""
         };

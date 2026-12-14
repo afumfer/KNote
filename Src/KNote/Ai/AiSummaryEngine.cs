@@ -21,7 +21,8 @@ public static class AiSummaryEngine
         Func<IReadOnlyList<SummaryPiece>, string> Batch,
         Func<IReadOnlyList<string>, string> Join,
         Func<IReadOnlyList<string>, string> Final,
-        int FinalOutputTokens);
+        int FinalOutputTokens,
+        int FinalExtraCharacters = 0);
 
     /// <summary>How it goes: the phase and the calls done of the ones planned (the joins are known as they come).</summary>
     public sealed record Step(EnumDocumentProcessPhase Phase, int CallsDone, int CallsTotal);
@@ -49,6 +50,8 @@ public static class AiSummaryEngine
         ILogger logger = null)
     {
         var (batchCharacters, finalCharacters) = Budgets(contextTokens, systemPrompt.Length, requests.FinalOutputTokens);
+        // The final call can carry more than the notes (a card brought up to date by parts, K17, carries the card as it is).
+        finalCharacters = Budgets(contextTokens, systemPrompt.Length + requests.FinalExtraCharacters, requests.FinalOutputTokens).Final;
         var tooSmall = ContextTooSmall(contextTokens, batchCharacters, finalCharacters);
         if (tooSmall != null)
             throw new InvalidOperationException(tooSmall);

@@ -36,10 +36,11 @@ public static class KnowledgeReadingRules
     }
 
     /// <summary>
-    /// What is read of a text: all of it if it fits in max; if not, its beginning and the paragraphs that name one of the terms (without case
-    /// or accents), in their order, with «[…]» where something was left out, until max. Without any of them, only its beginning.
+    /// What is read of a text: all of it if it fits in max; if not, its beginning, the paragraphs new or changed since before (a card
+    /// brought up to date, K17: what changed is read even if it doesn't name the subject) and the paragraphs that name one of the terms
+    /// (without case or accents), in their order, with «[…]» where something was left out, until max. Without any of them, only its beginning.
     /// </summary>
-    public static string Passages(string text, IEnumerable<string> terms, int max = PerNote)
+    public static string Passages(string text, IEnumerable<string> terms, int max = PerNote, string before = null)
     {
         text ??= "";
         if (text.Length <= max)
@@ -62,9 +63,13 @@ public static class KnowledgeReadingRules
             return piece.Length == paragraph.Length;
         }
 
-        // Its beginning, then the paragraphs that name the subject.
+        // Its beginning, then the paragraphs changed since before, then the ones that name the subject.
         for (var i = 0; i < paragraphs.Count && used < Math.Min(BeginningCharacters, max); i++)
             if (!Add(i, paragraphs[i]))
+                break;
+        var changed = Changed(paragraphs, before);
+        for (var i = 0; i < paragraphs.Count && used < max; i++)
+            if (!kept.ContainsKey(i) && changed.Contains(i) && !Add(i, paragraphs[i]))
                 break;
         for (var i = 0; i < paragraphs.Count && used < max; i++)
         {
@@ -90,6 +95,20 @@ public static class KnowledgeReadingRules
             result.Append("\n\n").Append(Gap);
         return result.ToString();
     }
+
+    /// <summary>
+    /// The paragraphs (their indexes) that are not in the text before, compared without case, accents or spaces: the ones added or
+    /// changed. None without a text before.
+    /// </summary>
+    public static HashSet<int> Changed(IReadOnlyList<string> paragraphs, string before)
+    {
+        if (before == null)
+            return new HashSet<int>();
+        var known = before.Replace("\r\n", "\n").Split("\n\n").Select(Key).Where(k => k.Length > 0).ToHashSet();
+        return Enumerable.Range(0, paragraphs?.Count ?? 0).Where(i => Key(paragraphs[i]) is { Length: > 0 } key && !known.Contains(key)).ToHashSet();
+    }
+
+    private static string Key(string paragraph) => string.Join(" ", GlossaryTable.Normalize(paragraph ?? "").Split((char[])null, StringSplitOptions.RemoveEmptyEntries));
 
     /// <summary>The characters a note read takes: its text, tasks and resources.</summary>
     public static int Size(PeriodNoteDto note) =>

@@ -42,4 +42,19 @@ public interface IKntKnowledgeService
 
     /// <summary>SaveCardAsync for the maintenance: Staff, only with the job on and its lease here, never «Rewrite».</summary>
     Task<Result<NoteDto>> SaveCardFromMaintenanceAsync(KnowledgeCardSaveDto card);
+
+    /// <summary>A contradiction of a card marked as reviewed (K18): it leaves «To review» while its notes don't change. ProjectManager.</summary>
+    Task<Result<KnowledgeCardInfoDto>> MarkContradictionReviewedAsync(KnowledgeContradictionDto contradiction);
+
+    /// <summary>A card archived (K19): not brought up to date, searched and cited the same. ProjectManager.</summary>
+    Task<Result<KnowledgeCardInfoDto>> ArchiveCardAsync(Guid noteId);
+
+    /// <summary>An archived card active again (K19). ProjectManager.</summary>
+    Task<Result<KnowledgeCardInfoDto>> ReactivateCardAsync(Guid noteId);
+
+    /// <summary>«Keep» for the proposal to archive a card (K19): not proposed again for 12 months. ProjectManager.</summary>
+    Task<Result<KnowledgeCardInfoDto>> KeepCardAsync(Guid noteId);
+
+    /// <summary>«To review» (K7, K18, K19): cards edited by hand, contradictions not reviewed and proposals to archive.</summary>
+    Task<Result<List<KnowledgeReviewItemDto>>> GetCardsToReviewAsync();
 }

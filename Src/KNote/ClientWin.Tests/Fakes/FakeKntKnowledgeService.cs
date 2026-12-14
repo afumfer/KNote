@@ -15,6 +15,11 @@ internal class FakeKntKnowledgeService : IKntKnowledgeService
     public Func<KnowledgeMaintenanceTakeDto, CancellationToken, Task<Result<KnowledgeCardDueDto>>>? NextCardToMaintainAsyncImpl { get; set; }
     public Func<KnowledgeCardRequestDto, CancellationToken, Task<Result<KnowledgeCardPreparedDto>>>? PrepareCardToMaintainAsyncImpl { get; set; }
     public Func<KnowledgeCardSaveDto, Task<Result<NoteDto>>>? SaveCardFromMaintenanceAsyncImpl { get; set; }
+    public Func<KnowledgeContradictionDto, Task<Result<KnowledgeCardInfoDto>>>? MarkContradictionReviewedAsyncImpl { get; set; }
+    public Func<Guid, Task<Result<KnowledgeCardInfoDto>>>? ArchiveCardAsyncImpl { get; set; }
+    public Func<Guid, Task<Result<KnowledgeCardInfoDto>>>? ReactivateCardAsyncImpl { get; set; }
+    public Func<Guid, Task<Result<KnowledgeCardInfoDto>>>? KeepCardAsyncImpl { get; set; }
+    public Func<Task<Result<List<KnowledgeReviewItemDto>>>>? GetCardsToReviewAsyncImpl { get; set; }
 
     public Task<Result<KnowledgeSettingsDto>> GetSettingsAsync() =>
         (GetSettingsAsyncImpl ?? throw new NotSupportedException($"{nameof(GetSettingsAsync)} not configured for this test"))();
@@ -42,4 +47,19 @@ internal class FakeKntKnowledgeService : IKntKnowledgeService
 
     public Task<Result<NoteDto>> SaveCardFromMaintenanceAsync(KnowledgeCardSaveDto card) =>
         (SaveCardFromMaintenanceAsyncImpl ?? throw new NotSupportedException($"{nameof(SaveCardFromMaintenanceAsync)} not configured for this test"))(card);
+
+    public Task<Result<KnowledgeCardInfoDto>> MarkContradictionReviewedAsync(KnowledgeContradictionDto contradiction) =>
+        (MarkContradictionReviewedAsyncImpl ?? throw new NotSupportedException($"{nameof(MarkContradictionReviewedAsync)} not configured for this test"))(contradiction);
+
+    public Task<Result<KnowledgeCardInfoDto>> ArchiveCardAsync(Guid noteId) =>
+        (ArchiveCardAsyncImpl ?? throw new NotSupportedException($"{nameof(ArchiveCardAsync)} not configured for this test"))(noteId);
+
+    public Task<Result<KnowledgeCardInfoDto>> ReactivateCardAsync(Guid noteId) =>
+        (ReactivateCardAsyncImpl ?? throw new NotSupportedException($"{nameof(ReactivateCardAsync)} not configured for this test"))(noteId);
+
+    public Task<Result<KnowledgeCardInfoDto>> KeepCardAsync(Guid noteId) =>
+        (KeepCardAsyncImpl ?? throw new NotSupportedException($"{nameof(KeepCardAsync)} not configured for this test"))(noteId);
+
+    public Task<Result<List<KnowledgeReviewItemDto>>> GetCardsToReviewAsync() =>
+        (GetCardsToReviewAsyncImpl ?? throw new NotSupportedException($"{nameof(GetCardsToReviewAsync)} not configured for this test"))();
 }
