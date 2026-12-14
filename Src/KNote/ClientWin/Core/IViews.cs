@@ -164,6 +164,18 @@ public interface IViewExtraction : IViewEmbeddable
     bool Confirm(string question, string caption, bool cancelByDefault);
 }
 
+// «Knowledge base» of the KNote Atlas window (RepositoryKnowledgeCtrl, stage 5, 5.4a): RefreshView shows the job line, the cards, the
+// run of a card and the settings. Confirm asks with OK and Cancel (cancelByDefault: Cancel is the default button); AskNewCard is «New card…»,
+// a modal window with the fields as they were (previous) that gives what was written, or null if it was cancelled.
+public interface IViewKnowledge : IViewEmbeddable
+{
+    bool Confirm(string question, string caption, bool cancelByDefault);
+    KnowledgeNewCardInput AskNewCard(IReadOnlyList<string> profileClasses, KnowledgeNewCardInput previous);
+}
+
+// What «New card…» gives: as it was written (KnowledgeSectionRules.NewCard checks it).
+public record KnowledgeNewCardInput(string Name, List<string> CheckedClasses, string OtherClasses, string StartNotes);
+
 // «Review sources…» (ReviewSourcesCtrl, 5.2): a modal window with the notes found by an extraction; it closes with Executed when the
 // choice is accepted.
 public interface IViewReviewSources : IViewBase

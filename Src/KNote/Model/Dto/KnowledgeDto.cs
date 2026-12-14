@@ -34,9 +34,11 @@ public class KnowledgeCardNewDto
     public string Name { get; set; }
     public List<string> Classes { get; set; } = new();
     public List<Guid> StartNoteIds { get; set; } = new();
+    // The notes to start from by their numbers, as a person writes them in the apps (5.4): turned into ids by the command.
+    public List<int> StartNoteNumbers { get; set; } = new();
 
     public override string ToString() =>
-        $"«{Name}» [{string.Join(", ", Classes ?? new())}], {StartNoteIds?.Count ?? 0} notes to start from";
+        $"«{Name}» [{string.Join(", ", Classes ?? new())}], {(StartNoteIds?.Count ?? 0) + (StartNoteNumbers?.Count ?? 0)} notes to start from";
 }
 
 /// <summary>
@@ -230,4 +232,19 @@ public class KnowledgeReviewItemDto
     public DateTime? Since { get; set; }
 
     public override string ToString() => $"#{NoteNumber} «{Name}»: {Kind}{(string.IsNullOrWhiteSpace(Text) ? "" : $" {Text}")}";
+}
+
+/// <summary>
+/// The section «Knowledge base» of KNote Atlas (5.4): the cards, the classes of the profile (in its order), the settings and the note of
+/// the catalog (none before the first card). The state of the job «Knowledge base» is read apart, from the jobs of the app.
+/// </summary>
+public class KnowledgeBaseDto
+{
+    public List<KnowledgeCardInfoDto> Cards { get; set; } = new();
+    public List<string> ProfileClasses { get; set; } = new();
+    public KnowledgeSettingsDto Settings { get; set; }
+    public Guid? CatalogNoteId { get; set; }
+    public int? CatalogNoteNumber { get; set; }
+
+    public override string ToString() => $"{Cards?.Count ?? 0} cards, {ProfileClasses?.Count ?? 0} classes in the profile, catalog #{CatalogNoteNumber}";
 }

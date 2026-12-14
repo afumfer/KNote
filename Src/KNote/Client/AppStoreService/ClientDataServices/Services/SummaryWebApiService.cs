@@ -12,9 +12,10 @@ public class SummaryWebApiService : BaseService, ISummaryWebApiService
 
     }
 
-    public Task<Result<DocumentProcessEstimateDto>> EstimateDocumentAsync(DocumentProcessRequestDto request, CancellationToken cancellationToken = default) =>
+    public Task<Result<DocumentProcessEstimateDto>> EstimateDocumentAsync(DocumentProcessRequestDto request, CancellationToken cancellationToken = default,
+        bool notifyErrors = true) =>
         SendAsync<DocumentProcessEstimateDto>(ct => _httpClient.PostAsJsonAsync("api/summaries/documents/estimate", request, ct),
-            "Estimate the summary", cancellationToken: cancellationToken);
+            "Estimate the summary", cancellationToken: cancellationToken, notifyErrors: notifyErrors);
 
     public Task<Result<DocumentProcessProgressDto>> SummarizeDocumentAsync(DocumentProcessRequestDto request, CancellationToken cancellationToken = default) =>
         SendAsync<DocumentProcessProgressDto>(ct => _httpClient.PostAsJsonAsync("api/summaries/documents", request, ct),

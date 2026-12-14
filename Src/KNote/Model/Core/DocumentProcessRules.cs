@@ -115,6 +115,10 @@ public static class DocumentProcessRules
     public static DocumentProcessProgressDto ForExtraction(IEnumerable<DocumentProcessProgressDto> runs) =>
         Follow(runs, r => r.Kind == EnumDocumentProcessKind.Extraction);
 
+    /// <summary>The run of a kind a section follows (the cards of the knowledge base, 5.4): as ForDocument, among the runs of that kind.</summary>
+    public static DocumentProcessProgressDto ForKind(IEnumerable<DocumentProcessProgressDto> runs, EnumDocumentProcessKind kind) =>
+        Follow(runs, r => r.Kind == kind);
+
     /// <summary>The runs queued or running.</summary>
     public static int Live(IEnumerable<DocumentProcessProgressDto> runs) => (runs ?? Enumerable.Empty<DocumentProcessProgressDto>()).Count(r => r is { IsFinished: false });
 

@@ -46,8 +46,8 @@ public static class KnowledgeCatalog
         return text.ToString().TrimEnd() + "\n";
     }
 
-    // The classes the active cards have: the ones of the profile in its order, then the others by name; as the profile writes them.
-    private static List<string> Classes(IReadOnlyList<KnowledgeCardInfoDto> cards, IEnumerable<string> profileClasses)
+    /// <summary>The classes the active cards have: the ones of the profile in its order, then the others by name; as the profile writes them.</summary>
+    public static List<string> Classes(IReadOnlyList<KnowledgeCardInfoDto> cards, IEnumerable<string> profileClasses)
     {
         var profile = (profileClasses ?? Enumerable.Empty<string>()).ToList();
         var used = KnowledgeClasses.AsInProfile(cards.SelectMany(c => c.Classes ?? new List<string>()), profile);

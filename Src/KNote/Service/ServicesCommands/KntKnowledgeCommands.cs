@@ -79,6 +79,38 @@ public class KntKnowledgeGetCardsAsyncCommand : KntCommandServiceBase<Result<Lis
     }
 }
 
+// The section «Knowledge base» (5.4): the cards by name, the classes of the profile, the settings and the note of the catalog (none
+// before the first card: nothing is created by reading).
+[KntAuthorize(EnumRoles.Guest)]
+public class KntKnowledgeGetBaseAsyncCommand : KntCommandServiceBase<Result<KnowledgeBaseDto>>
+{
+    public KntKnowledgeGetBaseAsyncCommand(IKntService service) : base(service)
+    {
+
+    }
+
+    public override async Task<Result<KnowledgeBaseDto>> Execute()
+    {
+        var result = new Result<KnowledgeBaseDto>();
+        var cards = (await KntKnowledgeNotes.GetCardsAsync(Service, result))
+            .OrderBy(c => GlossaryTable.Normalize(c.Name), StringComparer.Ordinal).ThenBy(c => c.NoteNumber).ToList();
+        if (!result.IsValid)
+            return result;
+        var catalog = (await KntAtlasNotes.FindAsync(Service, KntConst.KnowledgeCatalogTag, result)).OrderBy(n => n.NoteNumber).FirstOrDefault();
+        if (!result.IsValid)
+            return result;
+        result.Entity = new KnowledgeBaseDto
+        {
+            Cards = cards,
+            ProfileClasses = await KntKnowledgeNotes.ProfileClassesAsync(Service),
+            Settings = await KntKnowledgeNotes.ReadSettingsAsync(Service),
+            CatalogNoteId = catalog?.NoteId,
+            CatalogNoteNumber = catalog?.NoteNumber
+        };
+        return result;
+    }
+}
+
 // A new card (K1, K8), empty: its name unique among the cards, its classes as the profile writes them (the ones not in the list of the
 // attribute added to it), Active, in the folder of the cards; the catalog written again. Writing it is «Write now» (K15).
 [KntAuthorize(EnumRoles.ProjectManager)]
@@ -115,16 +147,28 @@ public class KntKnowledgeCreateCardAsyncCommand : KntCommandServiceBase<Knowledg
             return result;
         }
 
-        // The notes to start from that exist and are not KNote's own.
+        // The notes to start from that exist and are not KNote's own; the ones given by their numbers (a person, 5.4) must be so.
         var start = new List<Guid>();
-        if (Param.StartNoteIds?.Count > 0)
+        if (Param.StartNoteIds?.Count > 0 || Param.StartNoteNumbers?.Count > 0)
         {
             var classifications = await Repository.Notes.GetClassificationsAsync();
             var context = await KntNoisePolicy.LoadContextAsync(Service);
             var usable = (classifications.Entity ?? new())
                 .Where(n => !context.KNoteFolderIds.Contains(n.FolderId) && !(n.NoteTypeId is Guid t && context.KNoteNoteTypeIds.Contains(t)))
-                .Select(n => n.NoteId).ToHashSet();
-            start = Param.StartNoteIds.Distinct().Where(usable.Contains).ToList();
+                .ToList();
+            var ids = usable.Select(n => n.NoteId).ToHashSet();
+            start = (Param.StartNoteIds ?? new()).Distinct().Where(ids.Contains).ToList();
+            foreach (var number in (Param.StartNoteNumbers ?? new()).Distinct())
+            {
+                var found = usable.FirstOrDefault(n => n.NoteNumber == number);
+                if (found == null)
+                {
+                    result.AddErrorMessage(KntKnowledgeTexts.NoStartNote(number));
+                    return result;
+                }
+                if (!start.Contains(found.NoteId))
+                    start.Add(found.NoteId);
+            }
         }
 
         var created = await Service.Notes.NewAsync(new NoteInfoDto { NoteTypeId = structure.CardTypeId });
@@ -802,6 +846,8 @@ public static class KntKnowledgeTexts
 
     public static string UpToDate(string name, DateTime since) =>
         $"Nothing changed since {since:yyyy-MM-dd HH:mm}: «{name}» is up to date. «Rewrite» writes it again from all its notes.";
+
+    public static string NoStartNote(int number) => $"There is no note #{number} to start from (or it is a note of KNote).";
 
     public const string NoSuchContradiction = "The card no longer has that contradiction: it was written again meanwhile.";
 

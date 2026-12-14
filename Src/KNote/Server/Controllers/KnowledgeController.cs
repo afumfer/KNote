@@ -51,6 +51,35 @@ public class KnowledgeController : ControllerBase
     public Task<IActionResult> CreateCard([FromBody] KnowledgeCardNewDto card) =>
         RunAsync(nameof(CreateCard), () => _service.Knowledge.CreateCardAsync(card ?? new KnowledgeCardNewDto()));
 
+    // The section «Knowledge base» (5.4): the cards, the classes of the profile, the settings and the catalog.
+    [HttpGet("base")]
+    public Task<IActionResult> GetBase() =>
+        RunAsync(nameof(GetBase), () => _service.Knowledge.GetBaseAsync());
+
+    [HttpPost("cards/{noteId:guid}/archive")]
+    [Authorize(Roles = ManagerRoles)]
+    public Task<IActionResult> ArchiveCard(Guid noteId) =>
+        RunAsync(nameof(ArchiveCard), () => _service.Knowledge.ArchiveCardAsync(noteId));
+
+    [HttpPost("cards/{noteId:guid}/reactivate")]
+    [Authorize(Roles = ManagerRoles)]
+    public Task<IActionResult> ReactivateCard(Guid noteId) =>
+        RunAsync(nameof(ReactivateCard), () => _service.Knowledge.ReactivateCardAsync(noteId));
+
+    [HttpPost("cards/{noteId:guid}/keep")]
+    [Authorize(Roles = ManagerRoles)]
+    public Task<IActionResult> KeepCard(Guid noteId) =>
+        RunAsync(nameof(KeepCard), () => _service.Knowledge.KeepCardAsync(noteId));
+
+    [HttpPost("contradictions/reviewed")]
+    [Authorize(Roles = ManagerRoles)]
+    public Task<IActionResult> MarkContradictionReviewed([FromBody] KnowledgeContradictionDto contradiction) =>
+        RunAsync(nameof(MarkContradictionReviewed), () => _service.Knowledge.MarkContradictionReviewedAsync(contradiction ?? new KnowledgeContradictionDto()));
+
+    [HttpGet("review")]
+    public Task<IActionResult> GetCardsToReview() =>
+        RunAsync(nameof(GetCardsToReview), () => _service.Knowledge.GetCardsToReviewAsync());
+
     private async Task<IActionResult> RunAsync<T>(string action, Func<Task<Result<T>>> run)
     {
         try

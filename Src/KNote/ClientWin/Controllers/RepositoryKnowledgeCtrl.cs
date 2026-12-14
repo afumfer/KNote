@@ -1,0 +1,466 @@
+using KNote.Ai;
+using KNote.ClientWin.Core;
+using KNote.Model;
+using KNote.Model.Core;
+using KNote.Model.Dto;
+using KNote.Model.Jobs;
+using KNote.Service.Core;
+using Microsoft.Extensions.AI;
+using Microsoft.Extensions.Logging;
+
+namespace KNote.ClientWin.Controllers;
+
+/// <summary>
+/// Section «Knowledge base» of the KNote Atlas window (AtlasCtrl; KNote Atlas, stage 5, 5.4a, K3, K15, K19, K36): the line of the job
+/// «Knowledge base» (K14), the cards grouped as the catalog (KnowledgeSectionRules.Rows) with their sources, date, model and marks, «Open»
+/// and «Open the catalog». The actions are of a ProjectManager (the commands decide and the user is told when they are refused): «New
+/// card…», «Write now»/«Update now» and «Rewrite» (its notes searched first, without the AI: if nothing changed it says so and nothing is
+/// queued; then asked with what it takes; then a run of Store.DocumentProcessing, followed as the extractions), «Archive»/«Reactivate»
+/// and the settings. The list is read when the section opens, with «Refresh» and when a run of a card ends; the job line, when the job
+/// changes. Included in the KNote Atlas window (no [KntAuthorize]: anyone reads it).
+/// </summary>
+public class RepositoryKnowledgeCtrl : CtrlViewEmbeddableBase<IViewKnowledge>
+{
+    #region Private fields
+
+    // The run after whose end the list was read again (one reading per run).
+    private DocumentProcessRun _listedAfterRun;
+    private int _version;
+
+    #endregion
+
+    #region Constructor
+
+    public RepositoryKnowledgeCtrl(Store store) : base(store)
+    {
+        ControllerName = "Knowledge base";
+        Store.Events.Subscribe<DocumentProcessingProgressChanged>(OnProgressChanged);
+        Store.Events.Subscribe<JobChanged>(OnJobChanged);
+        Store.Events.Subscribe<EntitySaved<NoteExtendedDto>>(OnNoteSaved);
+        Store.Events.Subscribe<EntitySaved<NoteDto>>(OnNoteSaved);
+        Store.Events.Subscribe<EntityDeleted<NoteExtendedDto>>(OnNoteDeleted);
+        Store.Events.Subscribe<EntityDeleted<NoteDto>>(OnNoteDeleted);
+    }
+
+    #endregion
+
+    #region Properties
+
+    public IKntService Service { get; private set; }
+
+    public List<AiProviderRef> Providers { get; private set; } = new();
+
+    // The model chosen; null: the repository's recommended one (resolved when it is used, as in the web).
+    public AiProviderRef Provider { get; set; }
+
+    // The knowledge base as it was read (null until then) and its rows; why it could not be read, or null.
+    public KnowledgeBaseDto Base { get; private set; }
+
+    public List<KnowledgeSectionRow> Rows { get; private set; } = new();
+
+    public string LoadError { get; private set; }
+
+    public string Summary => Base == null ? "" : KnowledgeSectionRules.Summary(Base.Cards);
+
+    public string JobLine { get; private set; } = "";
+
+    // The settings being edited (a copy of the ones read).
+    public KnowledgeSettingsDto Settings { get; private set; }
+
+    // The card selected in the list (the view writes it).
+    public KnowledgeCardInfoDto Selected { get; set; }
+
+    // What the last action said (created, «is up to date», why it can't be written…), or null.
+    public string Notice { get; private set; }
+
+    // While «Write now», «Update now» or «Rewrite» searches the notes, before it asks.
+    public bool IsChecking { get; private set; }
+
+    // The run of the Store this section follows: the card of this repository queued or running or, without any, the last one.
+    public DocumentProcessRun CardRun => Service == null ? null : Store.DocumentProcessing.FindCard(Service);
+
+    public DocumentProcessProgressDto Progress => CardRun?.Progress;
+
+    public bool IsRunning => CardRun?.IsRunning == true;
+
+    public string ProgressText => Progress == null ? "" : SummaryTexts.Progress(Progress);
+
+    public bool CanOpenNote => !IsRunning && SummaryTexts.HasNote(Progress);
+
+    public string WriteLabel => KnowledgeSectionRules.WriteLabel(Selected);
+
+    public bool CanNewCard => Service != null && Base != null;
+
+    public bool CanWrite => Service != null && Selected != null && !IsRunning && !IsChecking && Providers.Count > 0;
+
+    public bool CanRewrite => CanWrite && Selected.IsWritten && !Selected.IsArchived;
+
+    public bool CanArchiveOrReactivate => Service != null && Selected != null;
+
+    public bool CanOpenCatalog => Base?.CatalogNoteId != null;
+
+    // The model (the repository's recommended LLM) and its client (replaced by the tests).
+    internal Func<IKntService, Task<(AiProviderRef Provider, ResourceDescriberDto Info)>> ChooseModel { get; set; }
+
+    internal Func<AiProviderRef, IChatClient> CreateChatClient { get; set; }
+
+    // The row of the job «Knowledge base» of the repository (replaced by the tests: the engine of the app is not there).
+    internal Func<IKntService, Task<JobScheduledDto>> ReadJobRow { get; set; }
+
+    // Opens a note in the note editor (replaced by the tests).
+    internal Func<Guid, Task> OpenNote { get; set; }
+
+    #endregion
+
+    #region Controller implementation
+
+    protected override IViewKnowledge CreateView()
+    {
+        return Store.FactoryViews.Registry.Resolve<RepositoryKnowledgeCtrl, IViewKnowledge>(this);
+    }
+
+    #endregion
+
+    #region Public methods
+
+    /// <summary>The knowledge base of the repository of the window (read again each time the section is shown).</summary>
+    public async Task LoadAsync(IKntService service)
+    {
+        if (service != Service)
+        {
+            Service = service;
+            Providers = Store.Settings.Ai.Providers.Where(p => p.IsChat).ToList();
+            Provider = null;
+            Base = null;
+            Rows = new();
+            Settings = null;
+            Selected = null;
+            Notice = null;
+            LoadError = null;
+            JobLine = "";
+            View.RefreshView();
+        }
+        await RefreshAsync();
+    }
+
+    /// <summary>The cards, the classes, the catalog and the job line read again, keeping the card selected.</summary>
+    public async Task RefreshAsync()
+    {
+        var service = Service;
+        if (service == null)
+            return;
+        var version = ++_version;
+        try
+        {
+            var read = await OffUiThread.RunAsync(() => service.Knowledge.GetBaseAsync());
+            if (service != Service || version != _version)
+                return;
+            if (read.IsValid)
+            {
+                Base = read.Entity;
+                Rows = KnowledgeSectionRules.Rows(Base.Cards, Base.ProfileClasses);
+                Settings ??= Copy(Base.Settings);
+                Selected = Base.Cards.FirstOrDefault(c => c.NoteId == Selected?.NoteId);
+                LoadError = null;
+            }
+            else
+                LoadError = read.ErrorMessage;
+        }
+        catch (Exception ex)
+        {
+            if (service != Service)
+                return;
+            Store.Logger?.LogWarning(ex, "KNote Atlas: the knowledge base could not be read.");
+            LoadError = ex.Message;
+        }
+        await ReadJobLineAsync();
+        if (ControllerState != EControllerState.Finalized)
+            View.RefreshView();
+    }
+
+    /// <summary>«New card…»: asked until it is right or cancelled; the card created is selected.</summary>
+    public async Task<bool> NewCardAsync()
+    {
+        if (!CanNewCard)
+            return false;
+        KnowledgeNewCardInput input = null;
+        while (true)
+        {
+            input = View.AskNewCard(Base.ProfileClasses, input);
+            if (input == null)
+                return false;
+            var card = KnowledgeSectionRules.NewCard(input.Name, input.CheckedClasses, input.OtherClasses, input.StartNotes, Base.Cards, out var error);
+            if (card == null)
+            {
+                View.ShowInfo(error);
+                continue;
+            }
+            var created = await OffUiThread.RunAsync(() => Service.Knowledge.CreateCardAsync(card));
+            if (created.NotAuthorized)
+            {
+                ShowResultError(created);
+                return false;
+            }
+            if (!created.IsValid)
+            {
+                View.ShowInfo(created.ErrorMessage);
+                continue;
+            }
+            await RefreshAsync();
+            Selected = Base?.Cards.FirstOrDefault(c => c.NoteId == created.Entity.NoteId);
+            Notice = $"«{created.Entity.Topic}» created: «{KnowledgeSectionRules.WriteNow}» writes it.";
+            View.RefreshView();
+            return true;
+        }
+    }
+
+    /// <summary>
+    /// «Write now», «Update now» (rewrite false) or «Rewrite» of the card selected (K15, K17): its notes searched first, without the AI
+    /// (an error, as «is up to date», is said in the section and nothing is queued); then asked with what it takes; then queued in the
+    /// Store. False if it was not queued.
+    /// </summary>
+    public async Task<bool> WriteAsync(bool rewrite)
+    {
+        if (!(rewrite ? CanRewrite : CanWrite))
+            return false;
+        var card = Selected;
+        Notice = KnowledgeSectionRules.WriteError(card, rewrite);
+        if (Notice != null)
+        {
+            View.RefreshView();
+            return false;
+        }
+        var provider = await ProviderToUseAsync();
+        if (provider == null)
+        {
+            View.ShowInfo("There is no AI provider of chat configured (Tools › Manage AI providers).");
+            return false;
+        }
+        var service = Service;
+        var request = KnowledgeSectionRules.WriteRequest(card, rewrite, Provider?.Alias);
+        DocumentProcessEstimateDto estimate;
+        IsChecking = true;
+        View.RefreshView();
+        try
+        {
+            var checkedCard = await AiDocumentProcessor.EstimateAsync(service, provider, request, Store.Logger, CancellationToken.None,
+                CreateChatClient ?? (p => AiChatClientFactory.Create(p)));
+            if (service != Service || ControllerState == EControllerState.Finalized)
+                return false;
+            if (checkedCard.NotAuthorized)
+            {
+                ShowResultError(checkedCard);
+                return false;
+            }
+            if (!checkedCard.IsValid)
+            {
+                Notice = checkedCard.ErrorMessage;
+                return false;
+            }
+            estimate = checkedCard.Entity;
+            if (estimate != null)
+                estimate.JobsAhead = Store.Jobs?.AiJobsAhead() ?? 0;
+        }
+        catch (Exception ex)
+        {
+            Store.Logger?.LogWarning(ex, "KNote Atlas: a card could not be prepared.");
+            View.ShowInfo(ex.Message);
+            return false;
+        }
+        finally
+        {
+            IsChecking = false;
+            if (ControllerState != EControllerState.Finalized)
+                View.RefreshView();
+        }
+        var question = KnowledgeSectionRules.WriteQuestion(card, rewrite, estimate, provider.Provider);
+        if (!View.Confirm(question, KnowledgeSectionRules.WriteTitle(card, rewrite), cancelByDefault: rewrite) || !CanWrite)
+            return false;
+        var index = await Service.SemanticSearch.GetIndexStatusAsync();
+        var hasIndex = index.IsValid && index.Entity?.Status != EnumSemanticIndexStatus.None;
+        var repositoryName = Store.GetServiceRef(Service.IdServiceRef)?.Name;
+        var started = Store.DocumentProcessing.Start(Service, repositoryName, provider, request, hasIndex);
+        if (!started.IsValid)
+        {
+            View.ShowInfo(started.ErrorMessage);
+            return false;
+        }
+        Notice = null;
+        View.RefreshView();
+        return true;
+    }
+
+    /// <summary>«Archive» (asked first) or «Reactivate» of the card selected (K19).</summary>
+    public async Task<bool> ArchiveOrReactivateAsync()
+    {
+        if (!CanArchiveOrReactivate)
+            return false;
+        var card = Selected;
+        if (!card.IsArchived && !View.Confirm(KnowledgeSectionRules.ArchiveQuestion(card), KnowledgeSectionRules.ArchiveText, cancelByDefault: false))
+            return false;
+        var service = Service;
+        var changed = await OffUiThread.RunAsync(() => card.IsArchived ? service.Knowledge.ReactivateCardAsync(card.NoteId)
+            : service.Knowledge.ArchiveCardAsync(card.NoteId));
+        if (!changed.IsValid)
+        {
+            ShowResultError(changed);
+            return false;
+        }
+        Notice = null;
+        await RefreshAsync();
+        return true;
+    }
+
+    /// <summary>The settings saved (K36, ProjectManager): the ones kept, as the Service leaves them.</summary>
+    public async Task<bool> SaveSettingsAsync()
+    {
+        if (Service == null || Settings == null)
+            return false;
+        var service = Service;
+        var settings = Copy(Settings);
+        var saved = await OffUiThread.RunAsync(() => service.Knowledge.SaveSettingsAsync(settings));
+        if (!saved.IsValid)
+        {
+            ShowResultError(saved);
+            return false;
+        }
+        Settings = Copy(saved.Entity);
+        Notice = "Settings saved.";
+        View.RefreshView();
+        return true;
+    }
+
+    /// <summary>Stops the run of a card of this section (the others of the queue go on).</summary>
+    public void Cancel()
+    {
+        if (CardRun is { IsRunning: true } run)
+            Store.DocumentProcessing.Cancel(run);
+    }
+
+    public Task OpenSelectedAsync() => Selected == null ? Task.CompletedTask : OpenAsync(Selected.NoteId);
+
+    public Task OpenCatalogAsync() => Base?.CatalogNoteId is Guid id ? OpenAsync(id) : Task.CompletedTask;
+
+    public Task OpenRunNoteAsync() => CanOpenNote && Progress?.NoteId is Guid id ? OpenAsync(id) : Task.CompletedTask;
+
+    public override void Dispose()
+    {
+        Store.Events.Unsubscribe<DocumentProcessingProgressChanged>(OnProgressChanged);
+        Store.Events.Unsubscribe<JobChanged>(OnJobChanged);
+        Store.Events.Unsubscribe<EntitySaved<NoteExtendedDto>>(OnNoteSaved);
+        Store.Events.Unsubscribe<EntitySaved<NoteDto>>(OnNoteSaved);
+        Store.Events.Unsubscribe<EntityDeleted<NoteExtendedDto>>(OnNoteDeleted);
+        Store.Events.Unsubscribe<EntityDeleted<NoteDto>>(OnNoteDeleted);
+        base.Dispose();
+    }
+
+    #endregion
+
+    #region Private methods
+
+    private static KnowledgeSettingsDto Copy(KnowledgeSettingsDto settings) => settings == null ? new KnowledgeSettingsDto()
+        : new KnowledgeSettingsDto { Language = settings.Language, Words = settings.Words, MaxSources = settings.MaxSources };
+
+    private async Task OpenAsync(Guid noteId)
+    {
+        if (OpenNote != null)
+        {
+            await OpenNote(noteId);
+            return;
+        }
+        var editor = new NoteEditorCtrl(Store);
+        if (await editor.LoadModelById(Service, noteId, false))
+            editor.Run();
+        else
+            editor.Dispose();
+    }
+
+    // The model of the card: the one chosen or the repository's recommended one (else the first chat provider).
+    private async Task<AiProviderRef> ProviderToUseAsync()
+    {
+        if (Provider != null)
+            return Provider;
+        if (Providers.Count == 0)
+            return null;
+        var (provider, _) = await (ChooseModel ?? Store.GetPhotoDescriberAsync)(Service);
+        return provider ?? Providers.FirstOrDefault();
+    }
+
+    private async Task ReadJobLineAsync()
+    {
+        var service = Service;
+        try
+        {
+            var row = await (ReadJobRow ?? JobRowAsync)(service);
+            if (service == Service)
+                JobLine = KnowledgeSectionRules.JobLine(row);
+        }
+        catch (Exception ex)
+        {
+            Store.Logger?.LogWarning(ex, "KNote Atlas: the state of the job «Knowledge base» could not be read.");
+        }
+    }
+
+    // As the tab Scheduled of «Background jobs» (BackgroundJobsCtrl): the settings and states of the repository and the engine of the app.
+    private async Task<JobScheduledDto> JobRowAsync(IKntService service)
+    {
+        var engine = Store.Jobs?.Engine;
+        if (service == null || engine == null)
+            return null;
+        var settings = await OffUiThread.RunAsync(() => service.Jobs.GetSettingsAsync());
+        var states = await OffUiThread.RunAsync(() => service.Jobs.GetStatesAsync());
+        if (!settings.IsValid || !states.IsValid)
+            return null;
+        var repositoryId = service.RepositoryRef?.RepositoryId ?? Guid.Empty;
+        return KnowledgeSectionRules.JobRow(JobScheduledRules.Rows(repositoryId, engine.PeriodicKinds(), settings.Entity, states.Entity,
+            engine.Snapshot(), engine.Holder, DateTime.UtcNow));
+    }
+
+    // The progress of the card of this section; when it ends, the list is read again (once per run).
+    private void OnProgressChanged(DocumentProcessingProgressChanged change)
+    {
+        if (Service == null || ControllerState == EControllerState.Finalized || change.Run != CardRun)
+            return;
+        View.RefreshView();
+        if (change.Run.Progress?.IsFinished == true && change.Run != _listedAfterRun)
+        {
+            _listedAfterRun = change.Run;
+            _ = RefreshAsync();
+        }
+    }
+
+    // The job «Knowledge base» of this repository changed: its line (and the cards it wrote) read again.
+    private async void OnJobChanged(JobChanged message)
+    {
+        var job = message.Job;
+        if (job?.Kind != JobKinds.KnowledgeMaintenance || Service == null || ControllerState == EControllerState.Finalized
+            || job.RepositoryId != Service.RepositoryRef?.RepositoryId)
+            return;
+        if (job.State is EnumJobState.Running)
+        {
+            await ReadJobLineAsync();
+            View.RefreshView();
+        }
+        else
+            await RefreshAsync();
+    }
+
+    // A card saved or deleted in an editor (its classes, its name, archived or edited by hand): the list read again. The events don't
+    // say the repository: the note is looked for among the cards of this section.
+    private void OnNoteSaved(EntitySaved<NoteExtendedDto> e) => OnNoteChanged(e.Entity?.NoteId);
+
+    private void OnNoteSaved(EntitySaved<NoteDto> e) => OnNoteChanged(e.Entity?.NoteId);
+
+    private void OnNoteDeleted(EntityDeleted<NoteExtendedDto> e) => OnNoteChanged(e.Entity?.NoteId);
+
+    private void OnNoteDeleted(EntityDeleted<NoteDto> e) => OnNoteChanged(e.Entity?.NoteId);
+
+    private void OnNoteChanged(Guid? noteId)
+    {
+        if (noteId == null || Service == null || ControllerState == EControllerState.Finalized || Base?.Cards.Any(c => c.NoteId == noteId) != true)
+            return;
+        _ = RefreshAsync();
+    }
+
+    #endregion
+}

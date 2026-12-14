@@ -373,6 +373,59 @@ public class SummaryInProcessTests
         StringAssert.Contains(written, KnowledgeCard.PeopleNotesHeading);
     }
 
+    // 5.4a: the section «Knowledge base». Anyone with a session reads it (the cards, the classes, the catalog) and «To review»; a
+    // ProjectManager creates a card with notes to start from by their numbers, archives, reactivates and keeps it, not a Staff.
+    [TestMethod]
+    public async Task TheKnowledgeBase_ItsSectionAndItsActions_ByWhoIsResponsible()
+    {
+        var (manager, _) = await NewClientAsync(nameof(EnumRoles.ProjectManager));
+        using var _ = manager;
+        var (staff, _) = await NewClientAsync(nameof(EnumRoles.Staff));
+        using var __ = staff;
+        var (guest, _) = await NewClientAsync(nameof(EnumRoles.Guest));
+        using var ___ = guest;
+        using var service = _factory.CreateServiceForRepository(0);
+        var word = $"Kb{Guid.NewGuid():N}"[..14];
+        var note = (await service.Notes.NewAsync()).Entity;
+        note.Topic = $"About {word}";
+        note.Description = $"The {word} was a network.";
+        note.FolderId = (await service.Folders.GetHomeAsync()).Entity.FolderId;
+        var saved = await service.Notes.SaveAsync(note);
+        Assert.IsTrue(saved.IsValid, saved.ErrorMessage);
+
+        var wrongStart = await manager.PostAsJsonAsync("api/knowledge/cards", new KnowledgeCardNewDto { Name = word, StartNoteNumbers = { 999999 } });
+        var created = await manager.PostAsJsonAsync("api/knowledge/cards",
+            new KnowledgeCardNewDto { Name = word, Classes = { "Networks" }, StartNoteNumbers = { saved.Entity.NoteNumber } });
+
+        Assert.AreEqual(HttpStatusCode.BadRequest, wrongStart.StatusCode);
+        StringAssert.Contains(await wrongStart.Content.ReadAsStringAsync(), "#999999");
+        var createdBody = await created.Content.ReadAsStringAsync();
+        Assert.IsTrue(created.IsSuccessStatusCode, createdBody);
+        var cardId = JsonSerializer.Deserialize<Result<NoteDto>>(createdBody, _json)!.Entity.NoteId;
+        var knowledgeBase = (await guest.GetFromJsonAsync<Result<KnowledgeBaseDto>>("api/knowledge/base", _json))!.Entity;
+        var card = knowledgeBase.Cards.Single(c => c.NoteId == cardId);
+        CollectionAssert.AreEqual(new[] { saved.Entity.NoteId }, card.Header!.StartNoteIds);
+        Assert.IsNotNull(knowledgeBase.CatalogNoteNumber, "the catalog, written with the first card");
+        Assert.IsNotNull(knowledgeBase.Settings);
+
+        var refusedArchive = await staff.PostAsync($"api/knowledge/cards/{cardId}/archive", null);
+        var archived = await manager.PostAsync($"api/knowledge/cards/{cardId}/archive", null);
+        var afterArchive = (await guest.GetFromJsonAsync<Result<KnowledgeBaseDto>>("api/knowledge/base", _json))!.Entity;
+        var reactivated = await manager.PostAsync($"api/knowledge/cards/{cardId}/reactivate", null);
+        var kept = await manager.PostAsync($"api/knowledge/cards/{cardId}/keep", null);
+        var refusedReviewed = await staff.PostAsJsonAsync("api/knowledge/contradictions/reviewed", new KnowledgeContradictionDto { NoteId = cardId, Hash = "x" });
+        var review = await guest.GetFromJsonAsync<Result<List<KnowledgeReviewItemDto>>>("api/knowledge/review", _json);
+
+        Assert.AreEqual(HttpStatusCode.Forbidden, refusedArchive.StatusCode);
+        Assert.IsTrue(archived.IsSuccessStatusCode, await archived.Content.ReadAsStringAsync());
+        Assert.IsTrue(afterArchive.Cards.Single(c => c.NoteId == cardId).IsArchived);
+        Assert.IsTrue(reactivated.IsSuccessStatusCode, await reactivated.Content.ReadAsStringAsync());
+        Assert.IsTrue(kept.IsSuccessStatusCode, await kept.Content.ReadAsStringAsync());
+        Assert.AreEqual(HttpStatusCode.Forbidden, refusedReviewed.StatusCode);
+        Assert.IsTrue(review!.IsValid, review.ErrorMessage);
+        Assert.IsFalse((await service.Knowledge.GetCardsAsync()).Entity.Single(c => c.NoteId == cardId).IsArchived);
+    }
+
     // 2.4 (D9, C2): a batch of doubtful notes asked to the AI, by a Staff, and its answers used by the selection.
     [TestMethod]
     public async Task TheDoubtfulNotes_AreAskedToTheAi_ByAStaff()

@@ -1,0 +1,268 @@
+using KNote.ClientWin.Controllers;
+using KNote.ClientWin.Core;
+using KNote.ClientWin.Tests.Fakes;
+using KNote.ClientWin.Tests.Helpers;
+using KNote.Model;
+using KNote.Model.Core;
+using KNote.Model.Dto;
+using KNote.Model.Jobs;
+
+namespace KNote.ClientWin.Tests;
+
+/// <summary>
+/// The section «Knowledge base» (RepositoryKnowledgeCtrl, KNote Atlas 5.4a): the cards as the catalog with the job line and the settings;
+/// «Write now», «Update now» and «Rewrite» search the notes first (nothing queued if nothing changed), ask with what it takes and queue the
+/// card; a card edited by hand is only rewritten; «New card…» asked again until it is right; «Archive» asked first.
+/// </summary>
+[TestClass]
+public class RepositoryKnowledgeCtrlTests
+{
+    private static readonly AiProviderRef Recommended = new() { Alias = "Paid", Provider = EnumAiProvider.OpenAI, Model = "gpt-6-luna", ApiKey = "k" };
+
+    private sealed class Fixture
+    {
+        public required RepositoryKnowledgeCtrl Ctrl { get; init; }
+        public required FakeKntService Service { get; init; }
+        public required Store Store { get; init; }
+        public required FakeKnowledgeView View { get; init; }
+        public List<KnowledgeCardInfoDto> Cards { get; } = new();
+        public List<KnowledgeCardRequestDto> Prepared { get; } = new();
+        public List<KnowledgeCardNewDto> Created { get; } = new();
+        public List<Guid> Archived { get; } = new();
+        public string? PrepareError { get; set; }
+        public DocumentProcessRequestDto? Started { get; set; }
+        public JobScheduledDto? JobRow { get; set; }
+    }
+
+    private static KnowledgeCardInfoDto Card(string name, int number, bool written = false, bool edited = false, bool archived = false) => new()
+    {
+        NoteId = Guid.NewGuid(),
+        NoteNumber = number,
+        Name = name,
+        Classes = { "Computers" },
+        State = archived ? KntConst.KnowledgeArchived : KntConst.KnowledgeActive,
+        EditedByHand = edited,
+        Header = new KnowledgeCardHeaderDto { Name = name, Date = written ? new DateTime(2026, 12, 14, 16, 45, 0) : null, Model = written ? "m" : null }
+    };
+
+    private static async Task<Fixture> CreateAsync(params KnowledgeCardInfoDto[] cards)
+    {
+        var view = new FakeKnowledgeView();
+        var factoryViews = new TestFactoryViews();
+        factoryViews.Registry.Register<RepositoryKnowledgeCtrl, IViewKnowledge>(_ => view);
+        var store = new Store(factoryViews);
+        store.Settings.Ai.Providers.Add(Recommended);
+        var service = new FakeKntService { RepositoryRef = new RepositoryRef { Name = "Notes", RepositoryId = Guid.NewGuid() } };
+        store.AddServiceRef(TestServiceRefFactory.CreateWithFakeService(service));
+        store.Security.SetRepositoryRole(service, EnumRoles.ProjectManager);
+        service.SemanticSearchFake.GetIndexStatusAsyncImpl = () => Task.FromResult(new Result<SemanticIndexStatusDto>(new SemanticIndexStatusDto()));
+        service.SummariesFake.GetStateAsyncImpl = () => Task.FromResult(new Result<SummaryStateDto>(new SummaryStateDto()));
+        service.AtlasContextFake.FindGlossaryTermsAsyncImpl = _ => Task.FromResult(new Result<List<GlossaryTermDto>>(new List<GlossaryTermDto>()));
+        service.AtlasContextFake.ComposeAsyncImpl = _ => Task.FromResult(new Result<AiComposedPromptDto>(new AiComposedPromptDto { Text = "" }));
+
+        var ctrl = new RepositoryKnowledgeCtrl(store);
+        var f = new Fixture { Ctrl = ctrl, Service = service, Store = store, View = view };
+        f.Cards.AddRange(cards);
+        service.KnowledgeFake.GetBaseAsyncImpl = () => Task.FromResult(new Result<KnowledgeBaseDto>(new KnowledgeBaseDto
+        {
+            Cards = f.Cards.ToList(), ProfileClasses = { "Computers" }, Settings = new KnowledgeSettingsDto { Language = "Spanish" },
+            CatalogNoteId = Guid.NewGuid(), CatalogNoteNumber = 900
+        }));
+        service.KnowledgeFake.PrepareCardAsyncImpl = (request, _) =>
+        {
+            f.Prepared.Add(request);
+            var result = new Result<KnowledgeCardPreparedDto>();
+            if (f.PrepareError != null)
+            {
+                result.AddErrorMessage(f.PrepareError);
+                return Task.FromResult(result);
+            }
+            result.Entity = new KnowledgeCardPreparedDto
+            {
+                Card = f.Cards.Single(c => c.NoteId == request.NoteId),
+                Settings = new KnowledgeSettingsDto(),
+                Sources = new ExtractionPreparedDto
+                {
+                    Notes = { new PeriodNoteDto { NoteId = Guid.NewGuid(), NoteNumber = 12, Topic = "QL", Text = "The Sinclair QL was a computer." } }
+                }
+            };
+            return Task.FromResult(result);
+        };
+        service.KnowledgeFake.CreateCardAsyncImpl = card =>
+        {
+            f.Created.Add(card);
+            var created = Card(card.Name, 50);
+            f.Cards.Add(created);
+            return Task.FromResult(new Result<NoteDto>(new NoteDto { NoteId = created.NoteId, NoteNumber = 50, Topic = card.Name }));
+        };
+        service.KnowledgeFake.ArchiveCardAsyncImpl = id =>
+        {
+            f.Archived.Add(id);
+            return Task.FromResult(new Result<KnowledgeCardInfoDto>(f.Cards.Single(c => c.NoteId == id)));
+        };
+        store.DocumentProcessing.Runner = (_, _, request, _, _) =>
+        {
+            f.Started = request;
+            return Task.FromResult(new Result<DocumentProcessProgressDto>(new DocumentProcessProgressDto
+            {
+                Kind = EnumDocumentProcessKind.KnowledgeCard, Phase = EnumDocumentProcessPhase.Completed, NoteId = request.KnowledgeCard.NoteId
+            }));
+        };
+        ctrl.ChooseModel = _ => Task.FromResult((Recommended, new ResourceDescriberDto { Model = Recommended.Model, Provider = Recommended.Provider }));
+        ctrl.ReadJobRow = _ => Task.FromResult(f.JobRow!);
+        await ctrl.LoadAsync(service);
+        return f;
+    }
+
+    [TestMethod]
+    public async Task Load_TheCardsAsTheCatalog_TheJobLine_AndTheSettings()
+    {
+        var f = await CreateAsync(Card("Sinclair QL", 1, written: true), Card("Old", 2, archived: true));
+
+        CollectionAssert.AreEqual(new[] { "Computers:Sinclair QL", "Archived:Old" }, f.Ctrl.Rows.Select(r => $"{r.Group}:{r.Card.Name}").ToArray());
+        Assert.AreEqual("2 cards · 1 archived", f.Ctrl.Summary);
+        StringAssert.Contains(f.Ctrl.JobLine, "is off");
+        Assert.AreEqual("Spanish", f.Ctrl.Settings!.Language);
+        Assert.IsTrue(f.Ctrl.CanOpenCatalog);
+        Assert.IsNull(f.Ctrl.LoadError);
+    }
+
+    [TestMethod]
+    public async Task WriteNow_SearchesFirst_AsksWithWhatItTakes_ThenQueuesTheCard()
+    {
+        var card = Card("Sinclair QL", 1);
+        var f = await CreateAsync(card);
+        f.Ctrl.Selected = f.Ctrl.Rows.Single().Card;
+        Assert.AreEqual(KnowledgeSectionRules.WriteNow, f.Ctrl.WriteLabel);
+
+        var queued = await f.Ctrl.WriteAsync(rewrite: false);
+
+        Assert.IsTrue(queued);
+        Assert.AreEqual(card.NoteId, f.Prepared.Single().NoteId, "searched first, without the AI");
+        var asked = f.View.Asked.Single();
+        StringAssert.StartsWith(asked.Question, "Write now: «Sinclair QL»?");
+        StringAssert.Contains(asked.Question, "1 note to read");
+        Assert.IsFalse(asked.CancelByDefault);
+        for (var i = 0; i < 100 && f.Started == null; i++)
+            await Task.Delay(10);
+        Assert.AreEqual(EnumDocumentProcessKind.KnowledgeCard, f.Started!.Kind);
+        Assert.AreEqual(card.NoteId, f.Started.KnowledgeCard.NoteId);
+        Assert.IsFalse(f.Started.KnowledgeCard.Rewrite);
+    }
+
+    [TestMethod]
+    public async Task UpdateNow_NothingChanged_SaysIt_AndQueuesNothing()
+    {
+        var f = await CreateAsync(Card("Sinclair QL", 1, written: true));
+        f.Ctrl.Selected = f.Ctrl.Rows.Single().Card;
+        f.PrepareError = "Nothing changed since 2026-12-14 16:45: «Sinclair QL» is up to date. «Rewrite» writes it again from all its notes.";
+        Assert.AreEqual(KnowledgeSectionRules.UpdateNow, f.Ctrl.WriteLabel);
+
+        var queued = await f.Ctrl.WriteAsync(rewrite: false);
+
+        Assert.IsFalse(queued);
+        StringAssert.Contains(f.Ctrl.Notice, "is up to date");
+        Assert.AreEqual(0, f.View.Asked.Count);
+        Assert.IsNull(f.Started);
+    }
+
+    [TestMethod]
+    public async Task ACardEditedByHand_OnlyRewrite_AskedWithCancelByDefault()
+    {
+        var f = await CreateAsync(Card("Sinclair QL", 1, written: true, edited: true));
+        f.Ctrl.Selected = f.Ctrl.Rows.Single().Card;
+
+        var updated = await f.Ctrl.WriteAsync(rewrite: false);
+        var notice = f.Ctrl.Notice;
+        f.View.Answer = false;
+        var rewritten = await f.Ctrl.WriteAsync(rewrite: true);
+
+        Assert.IsFalse(updated);
+        StringAssert.Contains(notice, "edited by hand");
+        Assert.IsTrue(f.Prepared.Single().Rewrite, "only «Rewrite» searched");
+        Assert.IsFalse(rewritten, "Cancel");
+        var asked = f.View.Asked.Single();
+        Assert.AreEqual(KnowledgeSectionRules.Rewrite, asked.Caption);
+        StringAssert.Contains(asked.Question, "The changes made by hand");
+        Assert.IsTrue(asked.CancelByDefault);
+        Assert.IsNull(f.Started);
+    }
+
+    [TestMethod]
+    public async Task NewCard_AskedAgainUntilItIsRight_ThenCreatedAndSelected()
+    {
+        var f = await CreateAsync(Card("Sinclair QL", 1));
+        var wrong = new KnowledgeNewCardInput("sinclair ql", new List<string> { "Computers" }, "", "");
+        var right = new KnowledgeNewCardInput("Minerva", new List<string> { "Computers" }, "Operating systems", "#12, #34");
+        f.View.NewCards.Enqueue(wrong);
+        f.View.NewCards.Enqueue(right);
+
+        var created = await f.Ctrl.NewCardAsync();
+
+        Assert.IsTrue(created);
+        StringAssert.Contains(f.View.ShownInfo.Single(), "There is a card «Sinclair QL» already");
+        Assert.AreSame(wrong, f.View.NewCardPrevious[1], "asked again with what was written");
+        var card = f.Created.Single();
+        Assert.AreEqual("Minerva", card.Name);
+        CollectionAssert.AreEqual(new[] { "Computers", "Operating systems" }, card.Classes);
+        CollectionAssert.AreEqual(new[] { 12, 34 }, card.StartNoteNumbers);
+        Assert.AreEqual("Minerva", f.Ctrl.Selected?.Name);
+        StringAssert.Contains(f.Ctrl.Notice, "«Minerva» created");
+    }
+
+    [TestMethod]
+    public async Task Archive_AskedFirst()
+    {
+        var card = Card("Sinclair QL", 1, written: true);
+        var f = await CreateAsync(card);
+        f.Ctrl.Selected = f.Ctrl.Rows.Single().Card;
+        f.View.Answer = false;
+
+        var refused = await f.Ctrl.ArchiveOrReactivateAsync();
+        f.View.Answer = true;
+        var archived = await f.Ctrl.ArchiveOrReactivateAsync();
+
+        Assert.IsFalse(refused);
+        Assert.IsTrue(archived);
+        Assert.AreEqual(2, f.View.Asked.Count);
+        StringAssert.StartsWith(f.View.Asked[0].Question, "Archive «Sinclair QL»?");
+        CollectionAssert.AreEqual(new[] { card.NoteId }, f.Archived);
+    }
+
+    [TestMethod]
+    public async Task TheJobOn_ItsLastRun()
+    {
+        var f = await CreateAsync();
+        f.JobRow = new JobScheduledDto
+        {
+            Kind = JobKinds.KnowledgeMaintenance, RunsHere = true, Settings = new JobSettingsDto { Kind = JobKinds.KnowledgeMaintenance, Enabled = true },
+            LastRun = new JobRunDto { Started = DateTime.UtcNow, Result = EnumJobRunResult.Done, Message = "1 card updated" }
+        };
+
+        await f.Ctrl.RefreshAsync();
+
+        StringAssert.Contains(f.Ctrl.JobLine, "is on · last run: ");
+        StringAssert.Contains(f.Ctrl.JobLine, "Done: 1 card updated");
+        Assert.AreEqual(KnowledgeSectionRules.NoCards, f.Ctrl.Summary);
+    }
+
+    [TestMethod]
+    public async Task ACardSavedInAnEditor_TheListReadAgain_AnotherNoteDoesNothing()
+    {
+        var card = Card("Minerva", 1, written: true);
+        var f = await CreateAsync(card);
+        card.Classes = new List<string> { "Operating systems" };
+
+        f.Store.Events.Publish(new EntitySaved<NoteExtendedDto>(new NoteExtendedDto { NoteId = Guid.NewGuid() }));
+        await Task.Delay(200);
+        Assert.AreEqual("Computers:Minerva", Rows(f), "another note: the list is not read again");
+
+        f.Store.Events.Publish(new EntitySaved<NoteExtendedDto>(new NoteExtendedDto { NoteId = card.NoteId }));
+        for (var i = 0; i < 100 && Rows(f) != "Operating systems:Minerva"; i++)
+            await Task.Delay(20);
+
+        Assert.AreEqual("Operating systems:Minerva", Rows(f));
+    }
+
+    private static string Rows(Fixture f) => string.Join("|", f.Ctrl.Rows.Select(r => $"{r.Group}:{r.Card.Name}"));
+}

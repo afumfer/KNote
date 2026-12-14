@@ -124,6 +124,7 @@ public class AtlasCtrlTests
         factoryViews.Registry.Register<RepositoryPeriodSummaryCtrl, IViewPeriodSummary>(_ => new FakePeriodSummaryView());
         factoryViews.Registry.Register<RepositoryScheduledSummariesCtrl, IViewScheduledSummaries>(_ => new FakeScheduledSummariesView());
         factoryViews.Registry.Register<RepositoryExtractionCtrl, IViewExtraction>(_ => new FakeExtractionView());
+        factoryViews.Registry.Register<RepositoryKnowledgeCtrl, IViewKnowledge>(_ => new FakeKnowledgeView());
         var store = new Store(factoryViews);
         var first = new Repository(store, role);
         var second = new Repository(store, role);

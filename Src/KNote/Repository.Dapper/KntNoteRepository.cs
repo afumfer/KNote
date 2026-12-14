@@ -2231,7 +2231,7 @@ public class KntNoteRepository : KntRepositoryDapperBase, IKntNoteRepository
             if (notesFilter.SearchInNoteTasks)
                 descriptionParts.Add(NoteTasksCondition(descriptionParam, collate));
             if (notesFilter.SearchInResources)
-                descriptionParts.Add(ResourcesCondition(descriptionParam, collate, notesFilter.ResourcesExcludedNoteTypeIds, parameters, ref paramIndex));
+                descriptionParts.Add(ResourcesCondition(descriptionParam, collate, notesFilter.ResourcesExcludedNoteTypeIds, parameters));
             strWhere += "(" + string.Join(" OR ", descriptionParts) + ") ";
         }
 
@@ -2334,7 +2334,7 @@ public class KntNoteRepository : KntRepositoryDapperBase, IKntNoteRepository
             parts.Add(NoteTasksCondition(tokenParam, collate));
 
         if (searchInResources)
-            parts.Add(ResourcesCondition(tokenParam, collate, resourcesExcluded, parameters, ref paramIndex));
+            parts.Add(ResourcesCondition(tokenParam, collate, resourcesExcluded, parameters));
 
         return "(" + string.Join(" OR ", parts) + ")";
     }
@@ -2359,7 +2359,7 @@ public class KntNoteRepository : KntRepositoryDapperBase, IKntNoteRepository
             parts.Add($"NOT {NoteTasksCondition(tokenParam, collate)}");
 
         if (searchInResources)
-            parts.Add($"NOT {ResourcesCondition(tokenParam, collate, resourcesExcluded, parameters, ref paramIndex)}");
+            parts.Add($"NOT {ResourcesCondition(tokenParam, collate, resourcesExcluded, parameters)}");
 
         return "(" + string.Join(" AND ", parts) + ")";
     }
@@ -2370,13 +2370,15 @@ public class KntNoteRepository : KntRepositoryDapperBase, IKntNoteRepository
                             AND ([NoteTasks].Tags{collate} LIKE @{tokenParam} OR [NoteTasks].Description{collate} LIKE @{tokenParam}))";
 
     // KNote Atlas, stage 4 (D18): a resource of the note whose description or text read (also the transcriptions) matches; never
-    // the resources of the notes of the excluded types (the system ones: the attachments of the conversations).
-    private static string ResourcesCondition(string tokenParam, string collate, List<Guid> resourcesExcluded, DynamicParameters parameters, ref int paramIndex)
+    // the resources of the notes of the excluded types (the system ones: the attachments of the conversations). The list goes in one
+    // parameter for all the words: numbered (resExcluded1, resExcluded3…), Dapper expanded resExcluded1 to resExcluded11, resExcluded12…, which
+    // collided with the parameter resExcluded11 from six words on (a SQL error).
+    private static string ResourcesCondition(string tokenParam, string collate, List<Guid> resourcesExcluded, DynamicParameters parameters)
     {
         var excluded = "";
         if (resourcesExcluded?.Count > 0)
         {
-            var excludedParam = $"resExcluded{paramIndex++}";
+            const string excludedParam = "resExcluded";
             parameters.Add(excludedParam, resourcesExcluded);
             excluded = $" AND ([Notes].NoteTypeId IS NULL OR [Notes].NoteTypeId NOT IN @{excludedParam})";
         }

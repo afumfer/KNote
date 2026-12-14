@@ -83,3 +83,41 @@ internal class FakeReviewSourcesView : IViewReviewSources
     public DialogResult ShowInfo(string info, string caption = "KNote", MessageBoxButtons buttons = MessageBoxButtons.OK, MessageBoxIcon icon = MessageBoxIcon.Information) =>
         DialogResult.OK;
 }
+
+/// <summary>IViewKnowledge test double (RepositoryKnowledgeCtrl): keeps what it was asked and gives the answers of «New card…» in order.</summary>
+internal class FakeKnowledgeView : IViewKnowledge
+{
+    public List<string> ShownInfo { get; } = new();
+    public int RefreshViewCount { get; private set; }
+    public List<(string Question, string Caption, bool CancelByDefault)> Asked { get; } = new();
+    public bool Answer { get; set; } = true;
+    public Queue<KnowledgeNewCardInput?> NewCards { get; } = new();
+    public List<KnowledgeNewCardInput?> NewCardPrevious { get; } = new();
+
+    public void ShowView() { }
+    public Result<EControllerResult> ShowModalView() => new(EControllerResult.Executed);
+    public void RefreshView() => RefreshViewCount++;
+    public void OnClosingView() { }
+
+    public DialogResult ShowInfo(string info, string caption = "KNote", MessageBoxButtons buttons = MessageBoxButtons.OK, MessageBoxIcon icon = MessageBoxIcon.Information)
+    {
+        ShownInfo.Add(info);
+        return DialogResult.OK;
+    }
+
+    public bool Confirm(string question, string caption, bool cancelByDefault)
+    {
+        Asked.Add((question, caption, cancelByDefault));
+        return Answer;
+    }
+
+    public KnowledgeNewCardInput AskNewCard(IReadOnlyList<string> profileClasses, KnowledgeNewCardInput previous)
+    {
+        NewCardPrevious.Add(previous);
+        return NewCards.Count > 0 ? NewCards.Dequeue()! : null!;
+    }
+
+    public Control PanelView() => throw new NotSupportedException($"{nameof(PanelView)} not configured for this test");
+    public void ConfigureEmbededMode() { }
+    public void ConfigureWindowMode() { }
+}

@@ -6,7 +6,8 @@ namespace KNote.Client.AppStoreService.ClientDataServices;
 /// <summary>The summaries of KNote Atlas (stage 2, api/summaries): for now, of a long document of a note (CU-43), and its translations.</summary>
 public interface ISummaryWebApiService
 {
-    Task<Result<DocumentProcessEstimateDto>> EstimateDocumentAsync(DocumentProcessRequestDto request, CancellationToken cancellationToken = default);
+    Task<Result<DocumentProcessEstimateDto>> EstimateDocumentAsync(DocumentProcessRequestDto request, CancellationToken cancellationToken = default,
+        bool notifyErrors = true);
     Task<Result<DocumentProcessProgressDto>> SummarizeDocumentAsync(DocumentProcessRequestDto request, CancellationToken cancellationToken = default);
     // The user's runs in the repository of the session (T.3a, T29): running, queued and the last finished ones, the newest first. Without
     // notifying errors: it is read at each change of the jobs hub.

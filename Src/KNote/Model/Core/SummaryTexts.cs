@@ -132,6 +132,8 @@ public static class SummaryTexts
             return PeriodEstimateLines(estimate, providerName);
         if (estimate.Kind == EnumDocumentProcessKind.Extraction)
             return ExtractionEstimateLines(estimate, providerName);
+        if (estimate.Kind == EnumDocumentProcessKind.KnowledgeCard)
+            return CardEstimateLines(estimate, providerName);
         var lines = new List<string>
         {
             estimate.Paged
@@ -146,6 +148,23 @@ public static class SummaryTexts
             lines.Add(MissingPages(estimate.MissingPages));
         if (estimate.IsPaid)
             lines.Add($"The whole document is sent to {providerName ?? "the provider"}, which charges for it.");
+        if (estimate.JobsAhead > 0)
+            lines.Add(JobsAhead(estimate.JobsAhead));
+        return lines;
+    }
+
+    // A card of the knowledge base (5.4): the notes it reads (none: only the card as it is, one call), the calls, the time and, of a paid
+    // model, that the notes are sent.
+    private static List<string> CardEstimateLines(DocumentProcessEstimateDto estimate, string providerName)
+    {
+        var lines = new List<string>
+        {
+            estimate.Notes == 0 ? $"No note to read: {Calls(estimate.Calls)} to the model."
+                : $"{(estimate.Notes == 1 ? "1 note" : $"{estimate.Notes:N0} notes")} to read, {estimate.Characters:N0} characters: {Calls(estimate.Calls)} to the model.",
+            estimate.Seconds is double seconds ? $"About {Duration(seconds)} with {estimate.Model}." : $"{estimate.Model}: no time yet."
+        };
+        if (estimate.IsPaid)
+            lines.Add($"The notes are sent to {providerName ?? "the provider"}, which charges for it.");
         if (estimate.JobsAhead > 0)
             lines.Add(JobsAhead(estimate.JobsAhead));
         return lines;

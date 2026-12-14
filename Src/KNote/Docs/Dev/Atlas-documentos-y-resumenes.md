@@ -327,8 +327,24 @@ nunca lo pisa la IA, y describir o leer un recurso nunca cambia la fecha de modi
   fuentes, su escritura y su `KeptDate` tiene 12 meses o más (contar la escritura evita proponer una ficha recién escrita de notas viejas).
 - **«To review»** (5.3b.2; `GetCardsToReviewAsync`, Guest): por ficha activa, ordenadas por nombre: la marca de editada a mano (el
   mantenimiento ya no la escribe), cada contradicción sin revisar (con su texto, sus notas y la huella que pide «Mark as reviewed») y la
-  propuesta de archivo con su fecha. Solo el servicio: la pantalla llega con la sección «Knowledge base» (5.4), igual que las rutas del
-  `Server`.
+  propuesta de archivo con su fecha. La pantalla llega con la 5.4b; las rutas del `Server` ya están (5.4a).
+- **La sección «Knowledge base»** (5.4a; las dos apps, pestaña `atlas?tab=knowledge` en la Web, `RepositoryKnowledgeCtrl` en `ClientWin`):
+  la lee cualquiera (`GetBaseAsync`, Guest: las fichas, las clases del perfil, los ajustes y la nota del catálogo, sin crear nada) y sus
+  acciones son de ProjectManager (los comandos deciden; la Web avisa antes con `KntAccess`). Lo común está en
+  `Model/Core/KnowledgeSectionRules`: las filas como el catálogo (`Rows`, una por clase de cada ficha, con `KnowledgeCatalog.Classes`), los
+  textos, la línea del trabajo (de la fila de Scheduled del trabajo, `JobRow`/`JobLine`), las notas de inicio por número (`StartNotes`,
+  que el comando de crear convierte en ids y rechaza si no existen o son de KNote) y la petición de la cola (`WriteRequest`).
+  - **«Write now»/«Update now» y «Rewrite» estiman primero** (`documents/estimate`, `AiKnowledgeWriter.EstimateAsync`: prepara la ficha,
+    sin la IA). Así, una ficha sin cambios da el aviso «is up to date» en la sección y no se encola (antes de esto, la ejecución acababa
+    como fallida). Luego se pregunta con lo que costará (`WriteQuestion`, `SummaryTexts.CardEstimateLines`; «Rewrite» con Cancel por
+    defecto) y se encola como una extracción (`ForCards`/`FindCard` la siguen). Una ficha archivada o editada a mano sin «Rewrite» se
+    para antes de estimar (`WriteError`).
+  - La lista se vuelve a leer al terminar una ejecución de una ficha, cuando cambia el trabajo «Knowledge base» (`JobChanged` en
+    `ClientWin`, `KntJobWatch` en la Web) y cuando una de sus fichas se guarda o se borra en un editor (`EntitySaved`/`EntityDeleted` de
+    `NoteExtendedDto` y `NoteDto` en `ClientWin`; `KntWindows.NoteSaved` en la Web). Los avisos no dicen el repositorio: la nota se busca
+    entre las fichas de la sección. No hay columna de clases: la fila por clase ya las dice (en `ClientWin`, en el tooltip).
+  - Rutas nuevas de `api/knowledge`: `GET base`, `POST cards/{id}/archive|reactivate|keep` y `contradictions/reviewed`
+    (`ProjectManager, Admin`) y `GET review`; `IKnowledgeWebApiService` en la Web.
 
 ## En el `Server` (`SummaryController`, `api/summaries`; recursos en `api/resources`)
 

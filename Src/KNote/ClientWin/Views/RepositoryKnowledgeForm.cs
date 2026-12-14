@@ -1,0 +1,341 @@
+using KNote.ClientWin.Controllers;
+using KNote.ClientWin.Core;
+using KNote.ClientWin.Utils;
+using KNote.Model;
+using KNote.Model.Core;
+using KNote.Model.Dto;
+
+namespace KNote.ClientWin.Views;
+
+// Section «Knowledge base» of the KNote Atlas window (RepositoryKnowledgeCtrl, stage 5, 5.4a), built here and not in the Designer, as
+// «Extract knowledge»: the line of the job, the summary of the cards, the buttons of the card selected (New card…, Open, Write now or
+// Update now, Rewrite, Archive or Reactivate, Open the catalog, Refresh), the list (a row per class of a card, as the catalog), the model,
+// what the last action said, the progress of the run of a card (Cancel, Open the note) and the settings with Save. Always used embedded
+// (PanelView()) inside AtlasForm: the form never creates its window, so nothing here uses its BeginInvoke. Sizes and margins in pixels at
+// 96 dpi, through Px (the form never loads, so nothing scales what is built here).
+public class RepositoryKnowledgeForm : KntForm, IViewKnowledge
+{
+    #region Private fields
+
+    private sealed record ModelItem(string Text, AiProviderRef Provider)
+    {
+        public override string ToString() => Text;
+    }
+
+    private readonly RepositoryKnowledgeCtrl _ctrl;
+    private readonly Panel _scroll;
+    private readonly TableLayoutPanel _table;
+    private readonly Label _jobLine;
+    private readonly Label _summary;
+    private readonly FlowLayoutPanel _cardButtons;
+    private readonly Button _newCard;
+    private readonly Button _open;
+    private readonly Button _write;
+    private readonly Button _rewrite;
+    private readonly Button _archive;
+    private readonly Button _openCatalog;
+    private readonly KntListView _cards;
+    private readonly ComboBox _model;
+    private readonly Label _notice;
+    private readonly ProgressBar _progress;
+    private readonly Label _progressText;
+    private readonly FlowLayoutPanel _runButtons;
+    private readonly Button _cancel;
+    private readonly LinkLabel _openNote;
+    private readonly ComboBox _language;
+    private readonly NumericUpDown _words;
+    private readonly NumericUpDown _sources;
+    private readonly FlowLayoutPanel _settingsButtons;
+    private bool _filling;
+    private bool _fitted;
+    private int _row;
+
+    #endregion
+
+    #region Constructor
+
+    public RepositoryKnowledgeForm(RepositoryKnowledgeCtrl ctrl)
+    {
+        _ctrl = ctrl;
+
+        _table = new TableLayoutPanel { Dock = DockStyle.Top, AutoSize = true, AutoSizeMode = AutoSizeMode.GrowAndShrink, ColumnCount = 2 };
+        _table.ColumnStyles.Add(new ColumnStyle(SizeType.AutoSize));
+        _table.ColumnStyles.Add(new ColumnStyle(SizeType.Percent, 100));
+        _scroll = new Panel { Dock = DockStyle.Fill, AutoScroll = true, Padding = Pad(12, 8, 16, 16) };
+        _scroll.Controls.Add(_table);
+
+        AddHeader("Knowledge base", KnowledgeSectionRules.Help);
+        _jobLine = Line("");
+        AddSpanRow(_jobLine);
+        _summary = Line("");
+        AddSpanRow(_summary);
+
+        _cardButtons = Buttons();
+        _newCard = AddButton(_cardButtons, KnowledgeSectionRules.NewCardText, async () => await _ctrl.NewCardAsync());
+        _open = AddButton(_cardButtons, KnowledgeSectionRules.Open, async () => await _ctrl.OpenSelectedAsync());
+        _write = AddButton(_cardButtons, KnowledgeSectionRules.UpdateNow, async () => await _ctrl.WriteAsync(rewrite: false));
+        _rewrite = AddButton(_cardButtons, KnowledgeSectionRules.Rewrite, async () => await _ctrl.WriteAsync(rewrite: true));
+        _archive = AddButton(_cardButtons, KnowledgeSectionRules.ReactivateText, async () => await _ctrl.ArchiveOrReactivateAsync());
+        _openCatalog = AddButton(_cardButtons, KnowledgeSectionRules.OpenCatalog, async () => await _ctrl.OpenCatalogAsync());
+        AddButton(_cardButtons, KnowledgeSectionRules.Refresh, async () => await _ctrl.RefreshAsync());
+        AddSpanRow(_cardButtons);
+
+        _cards = new KntListView { Dock = DockStyle.Fill, Height = Px(240), MultiSelect = false, HideSelection = false, FullRowSelect = true,
+            ShowItemToolTips = true, Margin = Pad(3, 4, 3, 4) };
+        ListViewStyle.ApplyStandard(_cards);
+        _cards.Columns.Add("Class", Px(130), HorizontalAlignment.Left);
+        _cards.Columns.Add("Card", Px(240), HorizontalAlignment.Left);
+        _cards.Columns.Add("Sources", Px(70), HorizontalAlignment.Right);
+        _cards.Columns.Add("Written", Px(120), HorizontalAlignment.Left);
+        _cards.Columns.Add("Model", Px(140), HorizontalAlignment.Left);
+        _cards.Columns.Add("", Px(120), HorizontalAlignment.Left);
+        _cards.Resize += (s, e) => ListViewColumnResizer.FitToContent(_cards, 1);
+        _cards.SelectedIndexChanged += (s, e) =>
+        {
+            if (_filling)
+                return;
+            _ctrl.Selected = _cards.SelectedItems.Count > 0 ? (_cards.SelectedItems[0].Tag as KnowledgeSectionRow)?.Card : null;
+            RefreshState();
+        };
+        _cards.DoubleClick += async (s, e) => await _ctrl.OpenSelectedAsync();
+        AddSpanRow(_cards);
+
+        _model = new ComboBox { DropDownStyle = ComboBoxStyle.DropDownList, Width = Px(360) };
+        _model.SelectedIndexChanged += (s, e) => { if (!_filling) _ctrl.Provider = (_model.SelectedItem as ModelItem)?.Provider; };
+        AddRow("Model", _model);
+        AddHelpRow("The one «Write now», «Update now» and «Rewrite» use.");
+
+        _notice = Line("");
+        _notice.Margin = Pad(3, 10, 3, 4);
+        AddSpanRow(_notice);
+        _progress = new ProgressBar { Dock = DockStyle.Fill, Height = Px(8), Margin = Pad(3, 8, 3, 4) };
+        AddSpanRow(_progress);
+        _progressText = Line("");
+        AddSpanRow(_progressText);
+        _runButtons = Buttons();
+        _cancel = AddButton(_runButtons, SummaryTexts.Cancel, () => { _ctrl.Cancel(); return Task.CompletedTask; });
+        _openNote = new LinkLabel { Text = SummaryTexts.OpenNote, AutoSize = true, Margin = Pad(12, 10, 3, 3) };
+        _openNote.LinkClicked += async (s, e) => await _ctrl.OpenRunNoteAsync();
+        _runButtons.Controls.Add(_openNote);
+        AddSpanRow(_runButtons);
+
+        AddHeader("Settings", KnowledgeSectionRules.SettingsHelp);
+        _language = new ComboBox { DropDownStyle = ComboBoxStyle.DropDown, Width = Px(180) };
+        _language.Items.AddRange(SummaryTexts.Languages.ToArray<object>());
+        _language.TextChanged += (s, e) => { if (!_filling && _ctrl.Settings != null) _ctrl.Settings.Language = _language.Text; };
+        AddRow("Language", _language);
+        _words = new NumericUpDown { Minimum = KnowledgeSettingsDto.MinWords, Maximum = KnowledgeSettingsDto.MaxWords, Increment = 50, Width = Px(90) };
+        _words.ValueChanged += (s, e) => { if (!_filling && _ctrl.Settings != null) _ctrl.Settings.Words = (int)_words.Value; };
+        AddRow("Words", _words);
+        AddHelpRow($"From {KnowledgeSettingsDto.MinWords} to {KnowledgeSettingsDto.MaxWords:N0}.");
+        _sources = new NumericUpDown { Minimum = KnowledgeSettingsDto.MinSources, Maximum = KnowledgeSettingsDto.MaxSourcesLimit, Width = Px(90) };
+        _sources.ValueChanged += (s, e) => { if (!_filling && _ctrl.Settings != null) _ctrl.Settings.MaxSources = (int)_sources.Value; };
+        AddRow("Sources", _sources);
+        AddHelpRow($"The most notes a card reads, from {KnowledgeSettingsDto.MinSources} to {KnowledgeSettingsDto.MaxSourcesLimit}.");
+        _settingsButtons = Buttons();
+        AddButton(_settingsButtons, "Save", async () => await _ctrl.SaveSettingsAsync());
+        AddRow(null, _settingsButtons);
+
+        Controls.Add(_scroll);
+
+        // The buttons as wide as their texts (their font is the one of the window that holds the section).
+        _scroll.VisibleChanged += (s, e) =>
+        {
+            if (_fitted || !_scroll.Visible)
+                return;
+            _fitted = true;
+            FooterButtons.FitTexts(_cardButtons);
+            FooterButtons.FitTexts(_runButtons);
+            FooterButtons.FitTexts(_settingsButtons);
+        };
+    }
+
+    #endregion
+
+    #region IViewKnowledge implementation
+
+    public Control PanelView()
+    {
+        return _scroll;
+    }
+
+    public override void RefreshView()
+    {
+        _filling = true;
+        try
+        {
+            ShowCards();
+            ShowModels();
+            var settings = _ctrl.Settings;
+            if (settings != null)
+            {
+                if (_language.Text != (settings.Language ?? ""))
+                    _language.Text = settings.Language ?? "";
+                _words.Value = Math.Clamp(settings.Words, KnowledgeSettingsDto.MinWords, KnowledgeSettingsDto.MaxWords);
+                _sources.Value = Math.Clamp(settings.MaxSources, KnowledgeSettingsDto.MinSources, KnowledgeSettingsDto.MaxSourcesLimit);
+            }
+        }
+        finally
+        {
+            _filling = false;
+        }
+        RefreshState();
+    }
+
+    public bool Confirm(string question, string caption, bool cancelByDefault) =>
+        KntMessageBox.Show(question, caption, MessageBoxButtons.OKCancel, MessageBoxIcon.Question,
+            cancelByDefault ? MessageBoxDefaultButton.Button2 : MessageBoxDefaultButton.Button1) == DialogResult.OK;
+
+    public KnowledgeNewCardInput AskNewCard(IReadOnlyList<string> profileClasses, KnowledgeNewCardInput previous)
+    {
+        using var form = new KnowledgeNewCardForm(profileClasses, previous);
+        return form.ShowDialog(_scroll.FindForm()) == DialogResult.OK ? form.Input : null;
+    }
+
+    #endregion
+
+    #region Private methods
+
+    private void RefreshState()
+    {
+        var running = _ctrl.IsRunning;
+        _jobLine.Text = _ctrl.JobLine;
+        _jobLine.Visible = _jobLine.Text.Length > 0;
+        _summary.Text = _ctrl.LoadError ?? (_ctrl.Base == null ? "Reading the knowledge base…" : _ctrl.Summary);
+        _summary.ForeColor = _ctrl.LoadError != null ? Color.Firebrick : SystemColors.ControlText;
+
+        _newCard.Enabled = _ctrl.CanNewCard;
+        _open.Enabled = _ctrl.Selected != null;
+        _write.Text = _ctrl.WriteLabel;
+        _write.Enabled = _ctrl.CanWrite;
+        _rewrite.Enabled = _ctrl.CanRewrite;
+        _archive.Text = _ctrl.Selected?.IsArchived == true ? KnowledgeSectionRules.ReactivateText : KnowledgeSectionRules.ArchiveText;
+        _archive.Enabled = _ctrl.CanArchiveOrReactivate;
+        _openCatalog.Enabled = _ctrl.CanOpenCatalog;
+        _model.Enabled = !running;
+
+        _notice.Text = _ctrl.IsChecking ? KnowledgeSectionRules.Checking : _ctrl.Notice ?? "";
+        _notice.Visible = _notice.Text.Length > 0;
+
+        var progress = _ctrl.Progress;
+        var checking = _ctrl.IsChecking && !running;
+        _progress.Visible = running || checking;
+        _progress.Maximum = Math.Max(progress?.CallsTotal ?? 1, 1);
+        _progress.Value = Math.Min(progress?.CallsDone ?? 0, _progress.Maximum);
+        _progress.Style = !checking && (progress?.CallsTotal > 0 || progress?.Phase == EnumDocumentProcessPhase.Queued)
+            ? ProgressBarStyle.Continuous : ProgressBarStyle.Marquee;
+        _progressText.Text = _ctrl.ProgressText;
+        _progressText.ForeColor = progress?.Phase == EnumDocumentProcessPhase.Failed ? Color.Firebrick : SystemColors.ControlText;
+        _progressText.Visible = _progressText.Text.Length > 0;
+        _cancel.Visible = running;
+        _openNote.Visible = _ctrl.CanOpenNote;
+        _runButtons.Visible = _cancel.Visible || _openNote.Visible;
+    }
+
+    // The list as the controller has it, only if it changed (a refresh must not lose the scroll nor the selection).
+    private void ShowCards()
+    {
+        var rows = _ctrl.Rows ?? new List<KnowledgeSectionRow>();
+        if (!_cards.Items.Cast<ListViewItem>().Select(i => i.Tag).SequenceEqual(rows))
+        {
+            _cards.BeginUpdate();
+            _cards.Items.Clear();
+            foreach (var row in rows)
+            {
+                var card = row.Card;
+                var item = new ListViewItem(row.Group) { Tag = row, ToolTipText = $"{card.Name}: {KnowledgeSectionRules.Classes(card)}" };
+                item.SubItems.Add($"#{card.NoteNumber} {card.Name}");
+                item.SubItems.Add(card.Sources.ToString());
+                item.SubItems.Add(KnowledgeSectionRules.Written(card));
+                item.SubItems.Add(KnowledgeSectionRules.Model(card));
+                item.SubItems.Add(KnowledgeSectionRules.Mark(card));
+                _cards.Items.Add(item);
+            }
+            _cards.EndUpdate();
+            ListViewColumnResizer.FitToContent(_cards, 1);
+        }
+        // The first row of the card selected (a card is in a row per class).
+        var selected = _cards.Items.Cast<ListViewItem>().FirstOrDefault(i => (i.Tag as KnowledgeSectionRow)?.Card.NoteId == _ctrl.Selected?.NoteId);
+        foreach (ListViewItem item in _cards.Items)
+            item.Selected = item == selected;
+    }
+
+    private void ShowModels()
+    {
+        var items = new List<ModelItem> { new(ExtractionSectionRules.RecommendedModel, null) };
+        items.AddRange(_ctrl.Providers.Select(p => new ModelItem($"{p.Alias} ({p.Model})", p)));
+        if (!_model.Items.Cast<ModelItem>().Select(i => i.Provider).SequenceEqual(items.Select(i => i.Provider)))
+        {
+            _model.Items.Clear();
+            _model.Items.AddRange(items.ToArray<object>());
+        }
+        _model.SelectedItem = _model.Items.Cast<ModelItem>().FirstOrDefault(i => i.Provider == _ctrl.Provider) ?? _model.Items[0];
+    }
+
+    private FlowLayoutPanel Buttons() =>
+        new() { AutoSize = true, AutoSizeMode = AutoSizeMode.GrowAndShrink, WrapContents = true, Margin = Pad(0, 6, 0, 4) };
+
+    private Button AddButton(FlowLayoutPanel buttons, string text, Func<Task> click)
+    {
+        var button = FooterButtons.Create(text);
+        button.Size = LogicalToDeviceUnits(button.Size);
+        button.Margin = Pad(3, 3, 3, 3);
+        button.Click += async (s, e) => await click();
+        buttons.Controls.Add(button);
+        return button;
+    }
+
+    private void AddHeader(string title, string description = null)
+    {
+        var header = new Label { Text = title, AutoSize = true, Font = new Font(Font, FontStyle.Bold), Margin = Pad(3, _row == 0 ? 3 : 20, 3, 6) };
+        _table.Controls.Add(header, 0, _row);
+        _table.SetColumnSpan(header, 2);
+        _row++;
+        if (description != null)
+        {
+            var help = Help(description);
+            help.Margin = Pad(3, 0, 3, 10);
+            _table.Controls.Add(help, 0, _row);
+            _table.SetColumnSpan(help, 2);
+            _row++;
+        }
+    }
+
+    private void AddRow(string label, Control control)
+    {
+        if (label != null)
+            _table.Controls.Add(new Label { Text = label, AutoSize = true, Anchor = AnchorStyles.Top | AnchorStyles.Left, Margin = Pad(3, 10, 20, 4) }, 0, _row);
+        if (control.Margin == new Padding(3))
+            control.Margin = Pad(3, 6, 3, 4);
+        _table.Controls.Add(control, 1, _row);
+        _row++;
+    }
+
+    private void AddSpanRow(Control control)
+    {
+        _table.Controls.Add(control, 0, _row);
+        _table.SetColumnSpan(control, 2);
+        _row++;
+    }
+
+    private void AddHelpRow(string text)
+    {
+        var help = Help(text);
+        help.Margin = Pad(3, 2, 3, 10);
+        _table.Controls.Add(help, 1, _row);
+        _row++;
+    }
+
+    private Label Line(string text) =>
+        new() { Text = text, AutoSize = true, Anchor = AnchorStyles.Left | AnchorStyles.Right, Margin = Pad(3, 4, 3, 4) };
+
+    private Label Help(string text) =>
+        new() { Text = text, AutoSize = true, ForeColor = SystemColors.GrayText, Anchor = AnchorStyles.Left | AnchorStyles.Right, Margin = Pad(3, 7, 3, 3) };
+
+    // Pixels at 96 dpi to the ones of the screen.
+    private int Px(int pixels) => LogicalToDeviceUnits(pixels);
+
+    private Padding Pad(int left, int top, int right, int bottom) => new(Px(left), Px(top), Px(right), Px(bottom));
+
+    #endregion
+}

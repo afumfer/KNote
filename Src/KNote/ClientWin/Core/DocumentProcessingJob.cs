@@ -92,6 +92,10 @@ public class DocumentProcessingJob
     public DocumentProcessRun FindExtraction(IKntService service) =>
         Follow(r => r.IsOf(service) && r.Request.Kind == EnumDocumentProcessKind.Extraction);
 
+    /// <summary>The run the section «Knowledge base» of the repository follows (5.4a): a card written, as Find.</summary>
+    public DocumentProcessRun FindCard(IKntService service) =>
+        Follow(r => r.IsOf(service) && r.Request.Kind == EnumDocumentProcessKind.KnowledgeCard);
+
     /// <summary>
     /// Queues the summary or the translation of a document, or a period summary, of the repository of the service with this model: the run
     /// there is if exactly the same one is queued or running; an error with DocumentProcessRules.MaxPerUser queued or running (T24).

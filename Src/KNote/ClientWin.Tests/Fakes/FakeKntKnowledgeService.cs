@@ -20,6 +20,7 @@ internal class FakeKntKnowledgeService : IKntKnowledgeService
     public Func<Guid, Task<Result<KnowledgeCardInfoDto>>>? ReactivateCardAsyncImpl { get; set; }
     public Func<Guid, Task<Result<KnowledgeCardInfoDto>>>? KeepCardAsyncImpl { get; set; }
     public Func<Task<Result<List<KnowledgeReviewItemDto>>>>? GetCardsToReviewAsyncImpl { get; set; }
+    public Func<Task<Result<KnowledgeBaseDto>>>? GetBaseAsyncImpl { get; set; }
 
     public Task<Result<KnowledgeSettingsDto>> GetSettingsAsync() =>
         (GetSettingsAsyncImpl ?? throw new NotSupportedException($"{nameof(GetSettingsAsync)} not configured for this test"))();
@@ -62,4 +63,7 @@ internal class FakeKntKnowledgeService : IKntKnowledgeService
 
     public Task<Result<List<KnowledgeReviewItemDto>>> GetCardsToReviewAsync() =>
         (GetCardsToReviewAsyncImpl ?? throw new NotSupportedException($"{nameof(GetCardsToReviewAsync)} not configured for this test"))();
+
+    public Task<Result<KnowledgeBaseDto>> GetBaseAsync() =>
+        (GetBaseAsyncImpl ?? throw new NotSupportedException($"{nameof(GetBaseAsync)} not configured for this test"))();
 }

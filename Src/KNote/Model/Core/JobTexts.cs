@@ -99,7 +99,7 @@ public static class JobTexts
         JobKinds.RelationsMaintenance => "Suggested relations",
         JobKinds.ScheduledSummaries => "Scheduled summaries",
         JobKinds.KnowledgeMaintenance => "Knowledge base",
-        JobKinds.DocumentProcess => "Summary or translation",
+        JobKinds.DocumentProcess => "Summaries, extractions and cards",
         JobKinds.AlarmNotices => "Alarm notices",
         _ => kind
     };

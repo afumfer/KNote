@@ -19,6 +19,9 @@ public interface IKntKnowledgeService
     /// <summary>The settings saved, validated and noted with their values. ProjectManager.</summary>
     Task<Result<KnowledgeSettingsDto>> SaveSettingsAsync(KnowledgeSettingsDto settings);
 
+    /// <summary>The section «Knowledge base» (5.4): the cards by name, the classes of the profile, the settings and the catalog. Guest.</summary>
+    Task<Result<KnowledgeBaseDto>> GetBaseAsync();
+
     /// <summary>The cards of the repository, by name. Guest.</summary>
     Task<Result<List<KnowledgeCardInfoDto>>> GetCardsAsync();
 

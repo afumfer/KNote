@@ -1,0 +1,41 @@
+using System.Net.Http.Json;
+using KNote.Client.AppStoreService.ClientDataServices.Base;
+using KNote.Model;
+using KNote.Model.Dto;
+
+namespace KNote.Client.AppStoreService.ClientDataServices;
+
+public class KnowledgeWebApiService : BaseService, IKnowledgeWebApiService
+{
+    public KnowledgeWebApiService(AppState appState, HttpClient httpClient) : base(appState, httpClient)
+    {
+
+    }
+
+    public Task<Result<KnowledgeBaseDto>> GetBaseAsync(CancellationToken cancellationToken = default) =>
+        SendAsync<KnowledgeBaseDto>(ct => _httpClient.GetAsync("api/knowledge/base", ct), "Get the knowledge base", cancellationToken: cancellationToken);
+
+    // The settings, archive and reactivate with the generic notice of success; creating a card, without (the dialog closes on its card).
+    public Task<Result<KnowledgeSettingsDto>> SaveSettingsAsync(KnowledgeSettingsDto settings) =>
+        SendAsync<KnowledgeSettingsDto>(ct => _httpClient.PutAsJsonAsync("api/knowledge/settings", settings, ct), "Save the settings of the knowledge base", emitNotifySucess: true);
+
+    public Task<Result<NoteDto>> CreateCardAsync(KnowledgeCardNewDto card) =>
+        SendAsync<NoteDto>(ct => _httpClient.PostAsJsonAsync("api/knowledge/cards", card, ct), "Create the card");
+
+    public Task<Result<KnowledgeCardInfoDto>> ArchiveCardAsync(Guid noteId) =>
+        SendAsync<KnowledgeCardInfoDto>(ct => _httpClient.PostAsync($"api/knowledge/cards/{noteId}/archive", null, ct), "Archive the card", emitNotifySucess: true);
+
+    public Task<Result<KnowledgeCardInfoDto>> ReactivateCardAsync(Guid noteId) =>
+        SendAsync<KnowledgeCardInfoDto>(ct => _httpClient.PostAsync($"api/knowledge/cards/{noteId}/reactivate", null, ct), "Reactivate the card", emitNotifySucess: true);
+
+    public Task<Result<KnowledgeCardInfoDto>> KeepCardAsync(Guid noteId) =>
+        SendAsync<KnowledgeCardInfoDto>(ct => _httpClient.PostAsync($"api/knowledge/cards/{noteId}/keep", null, ct), "Keep the card");
+
+    public Task<Result<KnowledgeCardInfoDto>> MarkContradictionReviewedAsync(KnowledgeContradictionDto contradiction) =>
+        SendAsync<KnowledgeCardInfoDto>(ct => _httpClient.PostAsJsonAsync("api/knowledge/contradictions/reviewed", contradiction, ct),
+            "Mark the contradiction as reviewed");
+
+    public Task<Result<List<KnowledgeReviewItemDto>>> GetCardsToReviewAsync(CancellationToken cancellationToken = default) =>
+        SendAsync<List<KnowledgeReviewItemDto>>(ct => _httpClient.GetAsync("api/knowledge/review", ct), "Get what is to review in the knowledge base",
+            cancellationToken: cancellationToken);
+}

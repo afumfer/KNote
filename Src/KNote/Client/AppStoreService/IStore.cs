@@ -27,6 +27,7 @@ public interface IStore
     IAtlasWebApiService Atlas { get; }
     ISummaryWebApiService Summaries { get; }
     IJobWebApiService Jobs { get; }
+    IKnowledgeWebApiService Knowledge { get; }
 
     ChatRoomHub ChatRoom { get; }
 

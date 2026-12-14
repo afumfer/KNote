@@ -102,6 +102,12 @@ Detalle para trabajar en las notas y sus partes. Reglas generales en el `CLAUDE.
   (`NoteKAttributeFilterSelector.razor`; en `ClientWin`, el combo editable de `NoteAttributeFilterSelectorForm`, que carga
   `NotesFilterParamCtrl.GetListValuesAsync`). Los valores marcados de un Tags Value en el editor de la Web se comparan enteros
   (`TagsValueRules.Contains`; antes, por subcadena: «Computers» marcaba también «Home computers»).
+- **Los valores para elegir no son datos de la nota**: `NoteKAttributeDto.IsDirty` solo mira su propio valor, no `TabulatedValues`
+  (un campo con DTO que el estado de cambios recorría como hijos). La Web los lee al mostrar los atributos y llegan del JSON como
+  cambiados: la nota parecía cambiada y salir preguntaba por cambios que nadie hizo (pasó con el atributo State de las fichas). En la Web,
+  `NoteKAttributes` vuelve a leer esos valores cuando la nota se lee otra vez tras guardar (no viajan en el JSON: sin esto, los valores
+  marcados de un Tags Value dejaban de verse). En `ClientWin`, guardar vuelve a dibujar la lista de atributos: un atributo guardado por
+  primera vez (una nota que creó KNote no tiene filas de atributos) cambia de id, y volver a editarlo no lo encontraba.
 
 ## Relaciones de KNote (KNote Atlas 3b)
 

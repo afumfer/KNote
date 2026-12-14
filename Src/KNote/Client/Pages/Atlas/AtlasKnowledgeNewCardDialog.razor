@@ -1,0 +1,81 @@
+@using KNote.Model.Core
+@* KNote Atlas, stage 5 (5.4a, K1, K8): «New card…» of the section «Knowledge base». Its name (unique among the cards), its classes (the
+   ones of the profile, checked, and others written by hand) and, if any, the notes to start from by their numbers. «Create» asks the
+   Server (the card is created empty: writing it is «Write now»); its errors are shown here and the dialog stays open. *@
+@implements IDisposable
+@inject DialogService dialogService
+@inject IStore store
+
+<KntDialogFrame Icon="note_add" Title="New card" Subtitle="A card of the knowledge base: KNote writes it from the notes that talk about it." OnClose="OnCancel">
+    <ChildContent>
+        <RadzenStack Gap="0.75rem">
+            <KntField Label="Name" Component="KnowledgeCardName" Help="The subject of the card: a computer, a person, a company…">
+                <RadzenTextBox Name="KnowledgeCardName" @bind-Value="@name" MaxLength="@KnowledgeRules.MaxNameLength" Style="width: 100%" />
+            </KntField>
+            @if (ProfileClasses.Count > 0)
+            {
+                <KntField Label="Classes" Component="KnowledgeCardClasses" Help="The classes of the profile of the repository.">
+                    <RadzenCheckBoxList Name="KnowledgeCardClasses" TValue="string" @bind-Value="@checkedClasses" Data="@ProfileClasses"
+                                        Orientation="Orientation.Horizontal" Style="flex-wrap: wrap" />
+                </KntField>
+            }
+            <KntField Label="Other classes" Component="KnowledgeCardOtherClasses" Help="Separated by commas.">
+                <RadzenTextBox Name="KnowledgeCardOtherClasses" @bind-Value="@otherClasses" Style="width: 100%" />
+            </KntField>
+            <KntField Label="Notes to start from" Component="KnowledgeCardStart" Help="Optional: the notes it starts from, by their numbers (#12, #34).">
+                <RadzenTextBox Name="KnowledgeCardStart" @bind-Value="@startNotes" Style="width: 100%" />
+            </KntField>
+            @if (error != null)
+            {
+                <RadzenText TextStyle="TextStyle.Body2" class="rz-color-danger rz-my-0">@error</RadzenText>
+            }
+        </RadzenStack>
+    </ChildContent>
+    <Footer>
+        <RadzenStack Orientation="Orientation.Horizontal" AlignItems="AlignItems.Center" JustifyContent="JustifyContent.End" Gap="0.5rem">
+            <RadzenButton Text="Cancel" ButtonStyle="ButtonStyle.Base" Variant="Variant.Text" Click="OnCancel" />
+            <RadzenButton Text="Create" Icon="check" ButtonStyle="ButtonStyle.Primary" IsBusy="@creating.IsBusy" Click="OnCreate" />
+        </RadzenStack>
+    </Footer>
+</KntDialogFrame>
+
+@code {
+    [Parameter, EditorRequired] public List<string> ProfileClasses { get; set; } = null!;
+    [Parameter, EditorRequired] public List<KnowledgeCardInfoDto> Cards { get; set; } = null!;
+
+    private string name = "";
+    private IEnumerable<string> checkedClasses = [];
+    private string otherClasses = "";
+    private string startNotes = "";
+    private string? error;
+    private bool closed;
+    private readonly KntSingleFlight creating = new();
+
+    private Task OnCreate() => creating.RunAsync(async () =>
+    {
+        var card = KnowledgeSectionRules.NewCard(name, checkedClasses, otherClasses, startNotes, Cards, out error);
+        if (card == null)
+            return;
+        var result = await store.Knowledge.CreateCardAsync(card);
+        if (result.IsValid)
+            CloseDialog(result.Entity);
+        else
+            error = result.ErrorMessage;
+    });
+
+    private void OnCancel()
+    {
+        if (!creating.IsBusy)
+            CloseDialog(null);
+    }
+
+    private void CloseDialog(object? result)
+    {
+        if (closed)
+            return;
+        closed = true;
+        dialogService.Close(result);
+    }
+
+    public void Dispose() => closed = true;
+}

@@ -17,7 +17,8 @@ public enum EnumAtlasSection
     NoisePolicy,
     PeriodSummary,
     ScheduledSummaries,
-    Extraction
+    Extraction,
+    Knowledge
 }
 
 /// <summary>
@@ -25,7 +26,7 @@ public enum EnumAtlasSection
 /// each part, each one for its role: the repository's AI models (RepositoryAiModelsCtrl), the semantic index
 /// (RepositorySemanticIndexCtrl) and «Process pending resources» (RepositoryResourcesCtrl), for an Admin; the noise policy
 /// (RepositoryNoisePolicyCtrl, stage 2), seen by everyone and kept by a ProjectManager; the period summary (RepositoryPeriodSummaryCtrl,
-/// 2.3b, D19), for a Staff; the scheduled summaries (RepositoryScheduledSummariesCtrl, stage 3b, B20), for a ProjectManager; the extraction of knowledge (RepositoryExtractionCtrl, stage 5, 5.2), for a Staff; and the AI personalization (chapters
+/// 2.3b, D19), for a Staff; the scheduled summaries (RepositoryScheduledSummariesCtrl, stage 3b, B20), for a ProjectManager; the extraction of knowledge (RepositoryExtractionCtrl, stage 5, 5.2), for a Staff; the knowledge base (RepositoryKnowledgeCtrl, 5.4a), seen by everyone and managed by a ProjectManager; and the AI personalization (chapters
 /// 19–21), for everyone: the repository's profile, its glossary, the instructions of each task
 /// (notes written in the note editor of always, which only ProjectManager and Admin save: a rule of the Service) and what
 /// the AI receives. A section the user can't use is disabled, with who can (WhoCanUse). It starts in the active repository
@@ -51,6 +52,7 @@ public class AtlasCtrl : CtrlViewBase<IViewBase>
         EnumAtlasSection.PeriodSummary => "Period summary",
         EnumAtlasSection.ScheduledSummaries => ScheduledSummaryRules.Title,
         EnumAtlasSection.Extraction => SummaryTexts.ExtractionTitle,
+        EnumAtlasSection.Knowledge => "Knowledge base",
         _ => ResourceProcessingTexts.Title
     };
 
@@ -121,6 +123,9 @@ public class AtlasCtrl : CtrlViewBase<IViewBase>
 
     private RepositoryExtractionCtrl _extractionCtrl;
     public RepositoryExtractionCtrl ExtractionCtrl => _extractionCtrl ??= new RepositoryExtractionCtrl(Store);
+
+    private RepositoryKnowledgeCtrl _knowledgeCtrl;
+    public RepositoryKnowledgeCtrl KnowledgeCtrl => _knowledgeCtrl ??= new RepositoryKnowledgeCtrl(Store);
 
     // AI models or a noise policy not saved (they are asked about before changing the repository or closing).
     public bool HasPendingChanges => _modelsCtrl?.HasPendingChanges() == true || _noisePolicyCtrl?.HasPendingChanges() == true;
@@ -222,6 +227,7 @@ public class AtlasCtrl : CtrlViewBase<IViewBase>
                     EnumAtlasSection.PeriodSummary => PeriodSummaryCtrl.LoadAsync(service),
                     EnumAtlasSection.ScheduledSummaries => ScheduledSummariesCtrl.LoadAsync(service),
                     EnumAtlasSection.Extraction => ExtractionCtrl.LoadAsync(service),
+                    EnumAtlasSection.Knowledge => KnowledgeCtrl.LoadAsync(service),
                     _ => ReadPersonalizationAsync(service)
                 });
         }

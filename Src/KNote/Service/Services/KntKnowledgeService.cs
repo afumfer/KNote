@@ -23,6 +23,9 @@ public class KntKnowledgeService : KntServiceBase, IKntKnowledgeService
     public async Task<Result<KnowledgeSettingsDto>> SaveSettingsAsync(KnowledgeSettingsDto settings) =>
         await ExecuteCommand(new KntKnowledgeSaveSettingsAsyncCommand(Service, settings));
 
+    public async Task<Result<KnowledgeBaseDto>> GetBaseAsync() =>
+        await ExecuteCommand(new KntKnowledgeGetBaseAsyncCommand(Service));
+
     public async Task<Result<List<KnowledgeCardInfoDto>>> GetCardsAsync() =>
         await ExecuteCommand(new KntKnowledgeGetCardsAsyncCommand(Service));
 

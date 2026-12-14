@@ -19,6 +19,8 @@ public partial class AtlasForm : KntForm, IViewBase
     private readonly Panel panelScheduledSummaries = new() { Dock = DockStyle.Fill, Visible = false };
     // Stage 5, 5.2: the section «Extract knowledge», also created here.
     private readonly Panel panelExtraction = new() { Dock = DockStyle.Fill, Visible = false };
+    // 5.4a: the section «Knowledge base», also created here.
+    private readonly Panel panelKnowledge = new() { Dock = DockStyle.Fill, Visible = false };
     private bool _closingResolved;
     private FormWindowState _windowState;
 
@@ -45,6 +47,8 @@ public partial class AtlasForm : KntForm, IViewBase
         panelSections.Controls.Add(panelScheduledSummaries);
         panelExtraction.Controls.Add(_ctrl.ExtractionCtrl.View.PanelView());
         panelSections.Controls.Add(panelExtraction);
+        panelKnowledge.Controls.Add(_ctrl.KnowledgeCtrl.View.PanelView());
+        panelSections.Controls.Add(panelKnowledge);
 
         // The height of the text and a margin, at any scale.
         listSections.ItemHeight = listSections.Font.Height + LogicalToDeviceUnits(10);
@@ -176,6 +180,7 @@ public partial class AtlasForm : KntForm, IViewBase
         EnumAtlasSection.PeriodSummary => panelPeriodSummary,
         EnumAtlasSection.ScheduledSummaries => panelScheduledSummaries,
         EnumAtlasSection.Extraction => panelExtraction,
+        EnumAtlasSection.Knowledge => panelKnowledge,
         _ => panelPersonalization
     };
 
