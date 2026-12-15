@@ -1,10 +1,12 @@
 using KNote.ClientWin.Core;
 using KNote.Model.Core;
+using KNote.Model.Dto;
 
 namespace KNote.ClientWin.Views;
 
 // «New card…» of the section «Knowledge base» (RepositoryKnowledgeForm.AskNewCard, stage 5, 5.4a, K1, K8), built here: the name, the
-// classes of the profile (checked) and others written by hand, and the notes to start from by their numbers. It only gives what was
+// classes of the profile (checked) and others written by hand, and the notes to start from by their numbers. Also «Accept…» of a candidate
+// (AskAcceptCandidate, 5.5b): with its name, and a line with the notes it starts from instead of their box. It only gives what was
 // written (Input); RepositoryKnowledgeCtrl checks it and asks again with it if it is not right. Sizes at 96 dpi, scaled with the form
 // (AutoScaleMode.Font, as JobSettingsForm).
 internal class KnowledgeNewCardForm : KntForm
@@ -14,7 +16,7 @@ internal class KnowledgeNewCardForm : KntForm
     private readonly TextBox _otherClasses;
     private readonly TextBox _startNotes;
 
-    public KnowledgeNewCardForm(IReadOnlyList<string> profileClasses, KnowledgeNewCardInput previous)
+    public KnowledgeNewCardForm(IReadOnlyList<string> profileClasses, KnowledgeNewCardInput previous, KnowledgeCandidateDto candidate = null)
     {
         SuspendLayout();
         AutoScaleDimensions = new SizeF(7F, 15F);
@@ -25,12 +27,12 @@ internal class KnowledgeNewCardForm : KntForm
         ShowInTaskbar = false;
         MinimizeBox = false;
         MaximizeBox = false;
-        Text = KnowledgeSectionRules.NewCardText.TrimEnd('…');
+        Text = candidate != null ? KnowledgeCandidateSectionRules.AcceptTitle : KnowledgeSectionRules.NewCardText.TrimEnd('…');
 
         var table = new TableLayoutPanel { Dock = DockStyle.Fill, ColumnCount = 1, Padding = new Padding(12, 10, 12, 4), AutoScroll = true };
         table.ColumnStyles.Add(new ColumnStyle(SizeType.Percent, 100));
 
-        _name = new TextBox { Dock = DockStyle.Top, MaxLength = KnowledgeRules.MaxNameLength, Text = previous?.Name ?? "" };
+        _name = new TextBox { Dock = DockStyle.Top, MaxLength = KnowledgeRules.MaxNameLength, Text = previous?.Name ?? candidate?.Name ?? "" };
         Add(table, "Name", _name, "The subject of the card: a computer, a person, a company…");
         _classes = new CheckedListBox { Dock = DockStyle.Top, Height = 110, CheckOnClick = true, IntegralHeight = false };
         foreach (var name in profileClasses)
@@ -40,7 +42,11 @@ internal class KnowledgeNewCardForm : KntForm
         _otherClasses = new TextBox { Dock = DockStyle.Top, Text = previous?.OtherClasses ?? "" };
         Add(table, "Other classes", _otherClasses, "Separated by commas.");
         _startNotes = new TextBox { Dock = DockStyle.Top, Text = previous?.StartNotes ?? "" };
-        Add(table, "Notes to start from", _startNotes, "Optional: the notes it starts from, by their numbers (#12, #34).");
+        if (candidate == null)
+            Add(table, "Notes to start from", _startNotes, "Optional: the notes it starts from, by their numbers (#12, #34).");
+        else
+            table.Controls.Add(new Label { Text = KnowledgeCandidateSectionRules.StartNotesText(candidate), AutoSize = true, MaximumSize = new Size(480, 0),
+                Margin = new Padding(3, 8, 3, 6) });
 
         var buttons = new FlowLayoutPanel { Dock = DockStyle.Bottom, FlowDirection = FlowDirection.RightToLeft, AutoSize = true, Padding = new Padding(6) };
         var cancel = FooterButtons.Create("Cancel");

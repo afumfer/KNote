@@ -8,7 +8,8 @@
    there is one; «Cancel» and «Open the note». A change of any field discards the estimate and the choice. Format, words, language, model
    and folders are kept in the browser for the user and the repository; the request and the period, not. «Saved extractions»
    (5.2b, K31, K35): the notes of the extractions of the repository, read from the Server each time (and when a run ends): «Open» and
-   «Update», a run of the same queue with the model chosen above (ExtractionSectionRules.UpdateRequest). *@
+   «Update», a run of the same queue with the model chosen above (ExtractionSectionRules.UpdateRequest). «Propose as knowledge card…»
+   (5.5b, K13, AtlasKnowledgeProposeDialog): a candidate of the knowledge base that a ProjectManager decides. *@
 
 @implements IDisposable
 @inject IStore store
@@ -159,6 +160,8 @@
         <RadzenButton Text="@ExtractionSectionRules.Update" Icon="update" Size="ButtonSize.Small" Variant="Variant.Text"
                       Click="@(() => OnUpdate(SelectedSaved!))" IsBusy="@(starting.IsBusy || checkingUpdate.IsBusy)"
                       Disabled="@(SelectedSaved?.CanUpdate != true || Running || estimating.IsBusy)" />
+        <RadzenButton Text="@KnowledgeCandidateSectionRules.Propose" Icon="lightbulb" Size="ButtonSize.Small" Variant="Variant.Text"
+                      Click="@(() => OnPropose(SelectedSaved))" Disabled="@(!KnowledgeCandidateSectionRules.CanPropose(SelectedSaved))" />
         <RadzenButton Text="@ExtractionSectionRules.Refresh" Icon="refresh" Size="ButtonSize.Small" Variant="Variant.Text" Click="LoadSavedAsync" />
     </RadzenStack>
     <EntityList List="saved" LoadFailed="savedLoadFailed" Retry="LoadSavedAsync" FailedText="The saved extractions could not be read.">
@@ -193,6 +196,10 @@
     @if (checkingUpdate.IsBusy)
     {
         <RadzenText TextStyle="TextStyle.Body2" class="rz-my-0 rz-mt-1">@ExtractionSectionRules.CheckingUpdate</RadzenText>
+    }
+    else if (proposed != null)
+    {
+        <RadzenText TextStyle="TextStyle.Body2" class="rz-my-0 rz-mt-1">@proposed</RadzenText>
     }
     else if (SelectedSaved is { CanUpdate: false })
     {
@@ -240,6 +247,8 @@
     private List<SavedExtractionDto> saved = null!;
     private bool savedLoadFailed;
     private IList<SavedExtractionDto> savedSelection = new List<SavedExtractionDto>();
+    // What «Propose as knowledge card…» did, or null.
+    private string? proposed;
     private Guid? listedAfterRun;
     private bool runsRead;
 
@@ -478,11 +487,24 @@
         var actions = new List<KntAction> { new(ExtractionSectionRules.Open, "open_in_new", () => OnOpenSaved(args.Data!)) };
         if (args.Data!.CanUpdate)
             actions.Add(new(ExtractionSectionRules.Update, "update", () => OnUpdate(args.Data!)));
+        if (KnowledgeCandidateSectionRules.CanPropose(args.Data))
+            actions.Add(new(KnowledgeCandidateSectionRules.Propose, "lightbulb", () => OnPropose(args.Data)));
         KntActionsMenu.Open(contextMenuService, args, actions);
     }
 
     // Opened right after the click (the browser only lets a window open then).
     private Task OnOpenSaved(SavedExtractionDto item) => item == null ? Task.CompletedTask : kntWindows.OpenEditAsync(item.NoteId);
+
+    private async Task OnPropose(SavedExtractionDto? item)
+    {
+        if (item == null || !KnowledgeCandidateSectionRules.CanPropose(item))
+            return;
+        proposed = null;
+        var done = await dialogService.OpenAsync<AtlasKnowledgeProposeDialog>(KnowledgeCandidateSectionRules.ProposeTitle,
+            new Dictionary<string, object?> { [nameof(AtlasKnowledgeProposeDialog.Extraction)] = item }, KntDialogs.Framed(KntDialogs.Medium()));
+        if (done is KnowledgeCandidateDto candidate)
+            proposed = KnowledgeCandidateSectionRules.Proposed(candidate);
+    }
 
     // «Update» (K31): its notes searched again first (its estimate: without the AI if it kept its concepts; else one call for them, not
     // made again by the run); then asked with what changed, what it takes and what it does with the note (nothing focused if nothing

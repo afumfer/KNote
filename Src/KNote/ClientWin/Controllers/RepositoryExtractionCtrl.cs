@@ -19,7 +19,8 @@ namespace KNote.ClientWin.Controllers;
 /// the choice. Format, words, language, model and folders are kept for the user and the repository (AppUserState.Session.Extractions);
 /// the request and the period, not. «Saved extractions» (5.2b, K31, K35): the extractions of the repository, read when the section opens,
 /// with «Refresh» and when its run ends; «Open» and «Update» (asked first: what it will do with the note; then a run of the same queue,
-/// with the model chosen in the section). Included in the KNote Atlas window (no [KntAuthorize]: the commands decide, Staff).
+/// with the model chosen in the section); «Propose as knowledge card…» (5.5b, K13): a candidate of «Knowledge base», with the name asked.
+/// Included in the KNote Atlas window (no [KntAuthorize]: the commands decide, Staff).
 /// </summary>
 public class RepositoryExtractionCtrl : CtrlViewEmbeddableBase<IViewExtraction>
 {
@@ -144,6 +145,8 @@ public class RepositoryExtractionCtrl : CtrlViewEmbeddableBase<IViewExtraction>
     public SavedExtractionDto SelectedSaved { get; set; }
 
     public bool CanOpenSaved => Service != null && SelectedSaved != null;
+
+    public bool CanProposeSaved => Service != null && KnowledgeCandidateSectionRules.CanPropose(SelectedSaved);
 
     public bool CanUpdateSaved => Service != null && !IsRunning && !IsEstimating && !IsCheckingUpdate && Providers.Count > 0 && SelectedSaved?.CanUpdate == true;
 
@@ -417,6 +420,42 @@ public class RepositoryExtractionCtrl : CtrlViewEmbeddableBase<IViewExtraction>
         }
         View.RefreshView();
         return true;
+    }
+
+    /// <summary>«Propose as knowledge card…» of the saved extraction selected (K13): the name asked until it is right or cancelled. A
+    /// ProjectManager decides it in «Knowledge base».</summary>
+    public async Task<bool> ProposeSavedAsync()
+    {
+        if (!CanProposeSaved)
+            return false;
+        var saved = SelectedSaved;
+        var service = Service;
+        string name = null;
+        while (true)
+        {
+            name = View.AskCardName(saved, name);
+            if (name == null)
+                return false;
+            var error = KnowledgeRules.NameError(name, null);
+            if (error != null)
+            {
+                View.ShowInfo(error);
+                continue;
+            }
+            var proposal = new KnowledgeCardProposalDto { ExtractionNoteId = saved.NoteId, Name = name };
+            var proposed = await OffUiThread.RunAsync(() => service.Knowledge.ProposeCardAsync(proposal));
+            if (proposed.NotAuthorized)
+            {
+                ShowResultError(proposed);
+                return false;
+            }
+            if (proposed.IsValid)
+            {
+                View.ShowInfo(KnowledgeCandidateSectionRules.Proposed(proposed.Entity));
+                return true;
+            }
+            View.ShowInfo(proposed.ErrorMessage);
+        }
     }
 
     /// <summary>The note of the saved extraction selected, in the note editor.</summary>

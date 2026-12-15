@@ -490,4 +490,43 @@ public class RepositoryExtractionCtrlTests
         Assert.AreEqual(0, f.ModelCalls, "the concepts of the extraction: the search without the AI");
         Assert.IsNull(started());
     }
+
+    // 5.5b (K13): «Propose as knowledge card…».
+    [TestMethod]
+    public async Task ASavedExtraction_IsProposedAsACard_WithTheNameAskedUntilItIsRight()
+    {
+        var f = await CreateAsync();
+        var saved = Saved();
+        f.Saved = new() { saved, Saved(withHeader: false) };
+        await f.Ctrl.LoadSavedAsync();
+        var proposals = new List<KnowledgeCardProposalDto>();
+        f.Service.KnowledgeFake.ProposeCardAsyncImpl = proposal =>
+        {
+            proposals.Add(proposal);
+            var result = new Result<KnowledgeCandidateDto>();
+            if (proposal.Name == "Taken")
+                result.AddErrorMessage("«Taken» is proposed already.");
+            else
+                result.Entity = new KnowledgeCandidateDto { Name = proposal.Name };
+            return Task.FromResult(result);
+        };
+        Assert.IsFalse(f.Ctrl.CanProposeSaved, "nothing selected");
+        f.Ctrl.SelectedSaved = f.Ctrl.SavedExtractions[1];
+        Assert.IsFalse(f.Ctrl.CanProposeSaved, "without its header");
+        f.Ctrl.SelectedSaved = f.Ctrl.SavedExtractions[0];
+
+        Assert.IsFalse(await f.Ctrl.ProposeSavedAsync(), "cancelled");
+        Assert.AreEqual(0, proposals.Count);
+
+        f.View.CardNamePrevious.Clear();
+        foreach (var name in new[] { " ", "Taken", "Sinclair QL" })
+            f.View.CardNames.Enqueue(name);
+        Assert.IsTrue(await f.Ctrl.ProposeSavedAsync());
+
+        CollectionAssert.AreEqual(new[] { null, " ", "Taken" }, f.View.CardNamePrevious, "asked again with what was written");
+        CollectionAssert.AreEqual(new[] { "Taken", "Sinclair QL" }, proposals.Select(p => p.Name).ToArray());
+        Assert.IsTrue(proposals.All(p => p.ExtractionNoteId == saved.NoteId));
+        Assert.AreEqual(3, f.View.ShownInfo.Count);
+        StringAssert.Contains(f.View.ShownInfo.Last(), "«Sinclair QL» proposed");
+    }
 }

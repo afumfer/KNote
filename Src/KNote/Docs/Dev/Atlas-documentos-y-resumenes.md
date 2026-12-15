@@ -365,7 +365,7 @@ nunca lo pisa la IA, y describir o leer un recurso nunca cambia la fecha de modi
     (`IsEditKept`), la ficha no sale en «To review» y la lista la marca «Edited by hand (kept)»; sigue siendo editada a mano y el
     mantenimiento no la escribe. Si alguien la vuelve a editar, la huella ya no coincide y vuelve. `Build` no copia la huella: con
     «Rewrite» la ficha vuelve a ser de KNote. Una ficha sin escribir o como la escribió KNote da error (`KntKnowledgeTexts.NotEdited`).
-- **Las candidatas** (5.5a, K9–K13; sin pantalla todavía: 5.5b): asuntos que podrían tener ficha. **No son notas**: la lista vive en
+- **Las candidatas** (5.5a, K9–K13; su pantalla, 5.5b, abajo): asuntos que podrían tener ficha. **No son notas**: la lista vive en
   `AI/AI_KNOWLEDGE_CANDIDATES` (`KnowledgeCandidatesDto`) y lo descartado en `AI/AI_KNOWLEDGE_DISMISSED` (1.000 como mucho, los más antiguos
   fuera); las dos protegidas, nunca anotadas. Todo lo que escribe en ellas es `Service/Core/KntKnowledgeCandidates`, con actualización
   condicional (`TryReplaceAsync`) y reintento: las escriben a la vez el trabajo y las personas.
@@ -388,6 +388,18 @@ nunca lo pisa la IA, y describir o leer un recurso nunca cambia la fecha de modi
     una candidata desde una extracción guardada, con sus fuentes; las detecciones la conservan, y se puede proponer algo ya descartado.
   - El trabajo la hace al empezar, **una vez al día** (`DetectCandidatesAsync`, Staff, solo con el trabajo encendido y su testigo aquí). Si
     falla, solo se anota en el log y las fichas siguen; si una persona espera, se deja sin escribir nada y se repite en la siguiente ejecución.
+- **Las candidatas en la sección** (5.5b; K12, K13): un bloque «Candidates» entre la lista de fichas y «To review», en las dos apps, con lo
+  común en `Model/Core/KnowledgeCandidateSectionRules` (el resumen, «From», los ejemplos, la pregunta de descartar y `AcceptRequest`). Se
+  leen con la lista; un fallo al leerlas solo se anota y deja las que había. Detectar no tiene botón ni ruta: «Run now» en «Background
+  jobs» basta, y al acabar el trabajo se vuelve a leer (`JobChanged` en `ClientWin`; en la Web, `JobsHub.JobReceived`, porque `KntJobWatch`
+  solo sigue las fichas que escribe una persona).
+  - **«Accept…»** es el diálogo de «New card…» con la candidata (`KnowledgeNewCardForm`, `AtlasKnowledgeNewCardDialog`): el nombre escrito,
+    y las notas de las que parte en una línea en lugar de su casilla. Si otra persona ya la decidió, se dice y se vuelve a leer.
+    **«Dismiss»** pregunta con Cancel por defecto: en la pantalla no se deshace.
+  - **«Propose as knowledge card…»** está en «Saved extractions» (`KnowledgeProposeForm`, `AtlasKnowledgeProposeDialog`) y solo pide el nombre:
+    propone el primer concepto de la extracción, porque su tema suele ser la petición entera. Sin la cabecera no se puede.
+  - Rutas: `GET api/knowledge/candidates` (cualquiera con sesión), `POST candidates/accept` y `candidates/dismiss` (`ProjectManager, Admin`;
+    la clave en el cuerpo, como texto JSON) y `POST candidates/propose` (`Staff, ProjectManager, Admin`).
 
 ## En el `Server` (`SummaryController`, `api/summaries`; recursos en `api/resources`)
 

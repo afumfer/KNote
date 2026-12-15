@@ -17,7 +17,8 @@ namespace KNote.ClientWin.Controllers;
 /// card…», «Write now»/«Update now» and «Rewrite» (its notes searched first, without the AI: if nothing changed it says so and nothing is
 /// queued; then asked with what it takes; then a run of Store.DocumentProcessing, followed as the extractions), «Archive»/«Reactivate»
 /// and the settings. The list is read when the section opens, with «Refresh» and when a run of a card ends; the job line, when the job
-/// changes. Included in the KNote Atlas window (no [KntAuthorize]: anyone reads it).
+/// changes. «Candidates» (5.5b, K9, K12): the subjects that could have a card, read with the list; «Accept…» (the window of «New card…»
+/// with its name) and «Dismiss» (asked first, Cancel by default). Included in the KNote Atlas window (no [KntAuthorize]: anyone reads it).
 /// </summary>
 public class RepositoryKnowledgeCtrl : CtrlViewEmbeddableBase<IViewKnowledge>
 {
@@ -119,6 +120,22 @@ public class RepositoryKnowledgeCtrl : CtrlViewEmbeddableBase<IViewKnowledge>
     // The notes the contradiction selected cites, to open them.
     public List<int> ReviewNotes => KnowledgeReviewRules.Notes(ReviewSelected);
 
+    // «Candidates» (5.5b): the ones waiting (null until they are read), and the one selected (the view writes it).
+    public KnowledgeCandidatesDto Candidates { get; private set; }
+
+    public KnowledgeCandidateDto CandidateSelected { get; set; }
+
+    public string CandidatesSummary => Base == null ? "" : KnowledgeCandidateSectionRules.Summary(Candidates);
+
+    public bool CanAcceptCandidate => CanNewCard && CandidateSelected != null;
+
+    public bool CanDismissCandidate => Service != null && CandidateSelected != null;
+
+    public bool CanOpenExtraction => CandidateSelected?.ExtractionNoteId != null;
+
+    // Some of the notes of the candidate selected, to open them.
+    public List<AtlasNoteRefDto> CandidateNotes => KnowledgeCandidateSectionRules.Samples(CandidateSelected);
+
     // The model (the repository's recommended LLM) and its client (replaced by the tests).
     internal Func<IKntService, Task<(AiProviderRef Provider, ResourceDescriberDto Info)>> ChooseModel { get; set; }
 
@@ -159,6 +176,8 @@ public class RepositoryKnowledgeCtrl : CtrlViewEmbeddableBase<IViewKnowledge>
             LoadError = null;
             ReviewItems = new();
             ReviewSelected = null;
+            Candidates = null;
+            CandidateSelected = null;
             JobLine = "";
             View.RefreshView();
         }
@@ -196,46 +215,46 @@ public class RepositoryKnowledgeCtrl : CtrlViewEmbeddableBase<IViewKnowledge>
             LoadError = ex.Message;
         }
         await ReadReviewAsync(service);
+        await ReadCandidatesAsync(service);
         await ReadJobLineAsync();
         if (ControllerState != EControllerState.Finalized)
             View.RefreshView();
     }
 
     /// <summary>«New card…»: asked until it is right or cancelled; the card created is selected.</summary>
-    public async Task<bool> NewCardAsync()
+    public Task<bool> NewCardAsync() => CanNewCard ? AskCardAsync(null) : Task.FromResult(false);
+
+    /// <summary>«Accept…» of the candidate selected (K12): its card, empty and with the notes it starts from, asked as «New card…».</summary>
+    public Task<bool> AcceptCandidateAsync() => CanAcceptCandidate ? AskCardAsync(CandidateSelected) : Task.FromResult(false);
+
+    /// <summary>«Dismiss» of the candidate selected (K12), asked first: it is not proposed again.</summary>
+    public async Task<bool> DismissCandidateAsync()
     {
-        if (!CanNewCard)
+        if (!CanDismissCandidate)
             return false;
-        KnowledgeNewCardInput input = null;
-        while (true)
+        var candidate = CandidateSelected;
+        if (!View.Confirm(KnowledgeCandidateSectionRules.DismissQuestion(candidate), KnowledgeCandidateSectionRules.Dismiss, cancelByDefault: true))
+            return false;
+        var service = Service;
+        var left = await OffUiThread.RunAsync(() => service.Knowledge.DismissCandidateAsync(candidate.Key));
+        if (service != Service)
+            return false;
+        if (!left.IsValid)
         {
-            input = View.AskNewCard(Base.ProfileClasses, input);
-            if (input == null)
-                return false;
-            var card = KnowledgeSectionRules.NewCard(input.Name, input.CheckedClasses, input.OtherClasses, input.StartNotes, Base.Cards, out var error);
-            if (card == null)
-            {
-                View.ShowInfo(error);
-                continue;
-            }
-            var created = await OffUiThread.RunAsync(() => Service.Knowledge.CreateCardAsync(card));
-            if (created.NotAuthorized)
-            {
-                ShowResultError(created);
-                return false;
-            }
-            if (!created.IsValid)
-            {
-                View.ShowInfo(created.ErrorMessage);
-                continue;
-            }
-            await RefreshAsync();
-            Selected = Base?.Cards.FirstOrDefault(c => c.NoteId == created.Entity.NoteId);
-            Notice = $"«{created.Entity.Topic}» created: «{KnowledgeSectionRules.WriteNow}» writes it.";
-            View.RefreshView();
-            return true;
+            ShowResultError(left);
+            // Somebody else may have decided it.
+            if (!left.NotAuthorized)
+                await RefreshAsync();
+            return false;
         }
+        ShowCandidates(left.Entity);
+        Notice = null;
+        View.RefreshView();
+        return true;
     }
+
+    /// <summary>The extraction the candidate selected was proposed from, in the note editor.</summary>
+    public Task OpenExtractionAsync() => CandidateSelected?.ExtractionNoteId is Guid id ? OpenAsync(id) : Task.CompletedTask;
 
     /// <summary>
     /// «Write now», «Update now» (rewrite false) or «Rewrite» of the card selected (K15, K17): its notes searched first, without the AI
@@ -383,8 +402,8 @@ public class RepositoryKnowledgeCtrl : CtrlViewEmbeddableBase<IViewKnowledge>
 
     public Task OpenReviewCardAsync() => ReviewSelected == null ? Task.CompletedTask : OpenAsync(ReviewSelected.NoteId);
 
-    /// <summary>A note the contradiction selected cites (never a note of KNote: GetCitedNoteAsync).</summary>
-    public async Task OpenReviewNoteAsync(int noteNumber)
+    /// <summary>A note the contradiction selected cites, or one of the candidate selected (never a note of KNote: GetCitedNoteAsync).</summary>
+    public async Task OpenNoteByNumberAsync(int noteNumber)
     {
         if (Service == null)
             return;
@@ -444,6 +463,83 @@ public class RepositoryKnowledgeCtrl : CtrlViewEmbeddableBase<IViewKnowledge>
     #endregion
 
     #region Private methods
+
+    // The window of a new card (candidate null) or of one accepted, asked again with what was written until it is right or cancelled; the
+    // card created is selected.
+    private async Task<bool> AskCardAsync(KnowledgeCandidateDto candidate)
+    {
+        KnowledgeNewCardInput input = null;
+        while (true)
+        {
+            input = candidate == null ? View.AskNewCard(Base.ProfileClasses, input) : View.AskAcceptCandidate(Base.ProfileClasses, candidate, input);
+            if (input == null)
+                return false;
+            var service = Service;
+            var create = CreateOrAccept(service, candidate, input, out var error);
+            if (create == null)
+            {
+                View.ShowInfo(error);
+                continue;
+            }
+            var created = await OffUiThread.RunAsync(create);
+            if (created.NotAuthorized)
+            {
+                ShowResultError(created);
+                return false;
+            }
+            if (!created.IsValid)
+            {
+                View.ShowInfo(created.ErrorMessage);
+                if (candidate == null)
+                    continue;
+                // Somebody else may have decided the candidate: asked again only if it is still there.
+                await RefreshAsync();
+                if (service != Service || Base == null || KnowledgeCandidateSectionRules.Same(Candidates?.Candidates, candidate) == null)
+                    return false;
+                continue;
+            }
+            await RefreshAsync();
+            Selected = Base?.Cards.FirstOrDefault(c => c.NoteId == created.Entity.NoteId);
+            Notice = $"«{created.Entity.Topic}» created: «{KnowledgeSectionRules.WriteNow}» writes it.";
+            View.RefreshView();
+            return true;
+        }
+    }
+
+    // The command of what was written, or null and why it is not right.
+    private Func<Task<Result<NoteDto>>> CreateOrAccept(IKntService service, KnowledgeCandidateDto candidate, KnowledgeNewCardInput input, out string error)
+    {
+        if (candidate == null)
+        {
+            var card = KnowledgeSectionRules.NewCard(input.Name, input.CheckedClasses, input.OtherClasses, input.StartNotes, Base.Cards, out error);
+            return card == null ? null : () => service.Knowledge.CreateCardAsync(card);
+        }
+        var accept = KnowledgeCandidateSectionRules.AcceptRequest(candidate, input.Name, input.CheckedClasses, input.OtherClasses, Base.Cards, out error);
+        return accept == null ? null : () => service.Knowledge.AcceptCandidateAsync(accept);
+    }
+
+    // «Candidates», read with the list; a failure leaves the ones that were there (the cards are still shown).
+    private async Task ReadCandidatesAsync(IKntService service)
+    {
+        if (service == null || service != Service)
+            return;
+        try
+        {
+            var read = await OffUiThread.RunAsync(() => service.Knowledge.GetCandidatesAsync());
+            if (service == Service && read.IsValid)
+                ShowCandidates(read.Entity);
+        }
+        catch (Exception ex)
+        {
+            Store.Logger?.LogWarning(ex, "KNote Atlas: the candidates of the knowledge base could not be read.");
+        }
+    }
+
+    private void ShowCandidates(KnowledgeCandidatesDto read)
+    {
+        Candidates = read;
+        CandidateSelected = KnowledgeCandidateSectionRules.Same(read?.Candidates, CandidateSelected);
+    }
 
     // The card of the item selected in «To review», selected in the list (false if it is no longer there).
     private bool SelectReviewCard()

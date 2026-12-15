@@ -10,8 +10,8 @@ namespace KNote.ClientWin.Views;
 // Section «Knowledge base» of the KNote Atlas window (RepositoryKnowledgeCtrl, stage 5, 5.4a), built here and not in the Designer, as
 // «Extract knowledge»: the line of the job, the summary of the cards, the buttons of the card selected (New card…, Open, Write now or
 // Update now, Rewrite, Archive or Reactivate, Open the catalog, Refresh), the list (a row per class of a card, as the catalog), the model,
-// what the last action said, the progress of the run of a card (Cancel, Open the note), «To review» (5.4b: the
-// buttons of the kind of the item selected) and the settings with Save. Always used embedded
+// what the last action said, the progress of the run of a card (Cancel, Open the note), «Candidates» (5.5b: Accept…, Dismiss, Open note,
+// Open extraction), «To review» (5.4b: the buttons of the kind of the item selected) and the settings with Save. Always used embedded
 // (PanelView()) inside AtlasForm: the form never creates its window, so nothing here uses its BeginInvoke. Sizes and margins in pixels at
 // 96 dpi, through Px (the form never loads, so nothing scales what is built here).
 public class RepositoryKnowledgeForm : KntForm, IViewKnowledge
@@ -43,6 +43,13 @@ public class RepositoryKnowledgeForm : KntForm, IViewKnowledge
     private readonly FlowLayoutPanel _runButtons;
     private readonly Button _cancel;
     private readonly LinkLabel _openNote;
+    private readonly Label _candidatesSummary;
+    private readonly FlowLayoutPanel _candidateButtons;
+    private readonly Button _accept;
+    private readonly Button _dismiss;
+    private readonly Button _openSample;
+    private readonly Button _openExtraction;
+    private readonly KntListView _candidates;
     private readonly Label _reviewSummary;
     private readonly FlowLayoutPanel _reviewButtons;
     private readonly Button _markReviewed;
@@ -130,13 +137,44 @@ public class RepositoryKnowledgeForm : KntForm, IViewKnowledge
         _runButtons.Controls.Add(_openNote);
         AddSpanRow(_runButtons);
 
+        // «Candidates» (5.5b): the subjects that could have a card, and what can be done with the one selected.
+        AddHeader(KnowledgeCandidateSectionRules.Title, KnowledgeCandidateSectionRules.Help);
+        _candidatesSummary = Line("");
+        AddSpanRow(_candidatesSummary);
+        _candidateButtons = Buttons();
+        _accept = AddButton(_candidateButtons, KnowledgeCandidateSectionRules.Accept, async () => await _ctrl.AcceptCandidateAsync());
+        _dismiss = AddButton(_candidateButtons, KnowledgeCandidateSectionRules.Dismiss, async () => await _ctrl.DismissCandidateAsync());
+        _openSample = AddButton(_candidateButtons, KnowledgeCandidateSectionRules.OpenNote, () => OpenNoteAsync(_openSample,
+            _ctrl.CandidateNotes.Select(n => (n.NoteNumber, KnowledgeCandidateSectionRules.Sample(n))).ToList()));
+        _openExtraction = AddButton(_candidateButtons, KnowledgeCandidateSectionRules.OpenExtraction, async () => await _ctrl.OpenExtractionAsync());
+        AddSpanRow(_candidateButtons);
+        _candidates = new KntListView { Dock = DockStyle.Fill, Height = Px(200), MultiSelect = false, HideSelection = false, FullRowSelect = true,
+            ShowItemToolTips = true, Margin = Pad(3, 4, 3, 4) };
+        ListViewStyle.ApplyStandard(_candidates);
+        _candidates.Columns.Add("Name", Px(180), HorizontalAlignment.Left);
+        _candidates.Columns.Add("From", Px(130), HorizontalAlignment.Left);
+        _candidates.Columns.Add("Notes", Px(60), HorizontalAlignment.Right);
+        _candidates.Columns.Add("Folders", Px(70), HorizontalAlignment.Right);
+        _candidates.Columns.Add("Examples", Px(300), HorizontalAlignment.Left);
+        _candidates.Resize += (s, e) => ListViewColumnResizer.FitToContent(_candidates, 4);
+        _candidates.SelectedIndexChanged += (s, e) =>
+        {
+            if (_filling)
+                return;
+            _ctrl.CandidateSelected = _candidates.SelectedItems.Count > 0 ? _candidates.SelectedItems[0].Tag as KnowledgeCandidateDto : null;
+            RefreshState();
+        };
+        _candidates.DoubleClick += async (s, e) => await _ctrl.AcceptCandidateAsync();
+        AddSpanRow(_candidates);
+
         // «To review» (5.4b): the buttons of the kind of the item selected, and «Open card» for all.
         AddHeader(KnowledgeReviewRules.Title, KnowledgeReviewRules.Help);
         _reviewSummary = Line("");
         AddSpanRow(_reviewSummary);
         _reviewButtons = Buttons();
         _markReviewed = AddButton(_reviewButtons, KnowledgeReviewRules.MarkReviewed, async () => await _ctrl.MarkReviewedAsync());
-        _openCited = AddButton(_reviewButtons, KnowledgeReviewRules.OpenNote, OpenCitedAsync);
+        _openCited = AddButton(_reviewButtons, KnowledgeReviewRules.OpenNote, () => OpenNoteAsync(_openCited,
+            _ctrl.ReviewNotes.Select(n => (n, $"#{n}")).ToList()));
         _rewriteReviewed = AddButton(_reviewButtons, KnowledgeReviewRules.Rewrite, async () => await _ctrl.RewriteReviewedAsync());
         _keepEdited = AddButton(_reviewButtons, KnowledgeReviewRules.KeepEdited, async () => await _ctrl.KeepEditedAsync());
         _archiveReviewed = AddButton(_reviewButtons, KnowledgeReviewRules.Archive, async () => await _ctrl.ArchiveReviewedAsync());
@@ -187,6 +225,7 @@ public class RepositoryKnowledgeForm : KntForm, IViewKnowledge
             _fitted = true;
             FooterButtons.FitTexts(_cardButtons);
             FooterButtons.FitTexts(_runButtons);
+            FooterButtons.FitTexts(_candidateButtons);
             FooterButtons.FitTexts(_reviewButtons);
             FooterButtons.FitTexts(_settingsButtons);
         };
@@ -207,6 +246,7 @@ public class RepositoryKnowledgeForm : KntForm, IViewKnowledge
         try
         {
             ShowCards();
+            ShowCandidates();
             ShowReview();
             ShowModels();
             var settings = _ctrl.Settings;
@@ -239,6 +279,12 @@ public class RepositoryKnowledgeForm : KntForm, IViewKnowledge
     {
         using var form = new KnowledgeReviewedForm(item);
         return form.ShowDialog(_scroll.FindForm()) == DialogResult.OK ? form.Comment : null;
+    }
+
+    public KnowledgeNewCardInput AskAcceptCandidate(IReadOnlyList<string> profileClasses, KnowledgeCandidateDto candidate, KnowledgeNewCardInput previous)
+    {
+        using var form = new KnowledgeNewCardForm(profileClasses, previous, candidate);
+        return form.ShowDialog(_scroll.FindForm()) == DialogResult.OK ? form.Input : null;
     }
 
     #endregion
@@ -280,6 +326,13 @@ public class RepositoryKnowledgeForm : KntForm, IViewKnowledge
         _openNote.Visible = _ctrl.CanOpenNote;
         _runButtons.Visible = _cancel.Visible || _openNote.Visible;
 
+        _candidatesSummary.Text = _ctrl.CandidatesSummary;
+        _candidateButtons.Visible = _candidates.Visible = _ctrl.Candidates?.Candidates.Count > 0;
+        _accept.Enabled = _ctrl.CanAcceptCandidate;
+        _dismiss.Enabled = _ctrl.CanDismissCandidate;
+        _openSample.Enabled = _ctrl.CandidateNotes.Count > 0;
+        _openExtraction.Visible = _ctrl.CanOpenExtraction;
+
         _reviewSummary.Text = _ctrl.Base == null ? "" : _ctrl.ReviewSummary;
         _markReviewed.Visible = _ctrl.CanMarkReviewed;
         _openCited.Visible = _ctrl.ReviewNotes.Count > 0;
@@ -318,6 +371,34 @@ public class RepositoryKnowledgeForm : KntForm, IViewKnowledge
             item.Selected = item == selected;
     }
 
+    // «Candidates» as the controller has it, only if it changed (a refresh must not lose the scroll nor the selection).
+    private void ShowCandidates()
+    {
+        var candidates = _ctrl.Candidates?.Candidates ?? new List<KnowledgeCandidateDto>();
+        if (!_candidates.Items.Cast<ListViewItem>().Select(i => i.Tag).SequenceEqual(candidates))
+        {
+            _candidates.BeginUpdate();
+            _candidates.Items.Clear();
+            foreach (var candidate in candidates)
+            {
+                var row = new ListViewItem(candidate.Name)
+                {
+                    Tag = candidate,
+                    ToolTipText = string.Join("\r\n", KnowledgeCandidateSectionRules.Samples(candidate).Select(KnowledgeCandidateSectionRules.Sample))
+                };
+                row.SubItems.Add(KnowledgeCandidateSectionRules.From(candidate));
+                row.SubItems.Add(candidate.Notes.ToString());
+                row.SubItems.Add(candidate.Folders.ToString());
+                row.SubItems.Add(KnowledgeCandidateSectionRules.Examples(candidate));
+                _candidates.Items.Add(row);
+            }
+            _candidates.EndUpdate();
+            ListViewColumnResizer.FitToContent(_candidates, 4);
+        }
+        foreach (ListViewItem row in _candidates.Items)
+            row.Selected = row.Tag == _ctrl.CandidateSelected;
+    }
+
     // «To review» as the controller has it, only if it changed (a refresh must not lose the scroll nor the selection).
     private void ShowReview()
     {
@@ -341,24 +422,22 @@ public class RepositoryKnowledgeForm : KntForm, IViewKnowledge
             row.Selected = row.Tag == _ctrl.ReviewSelected;
     }
 
-    // «Open note» of a contradiction: its note, or a menu with the notes it cites.
-    private async Task OpenCitedAsync()
+    // «Open note» of a contradiction or of a candidate: its note, or a menu with them.
+    private async Task OpenNoteAsync(Button button, List<(int Number, string Text)> notes)
     {
-        var notes = _ctrl.ReviewNotes;
         if (notes.Count == 1)
         {
-            await _ctrl.OpenReviewNoteAsync(notes[0]);
+            await _ctrl.OpenNoteByNumberAsync(notes[0].Number);
             return;
         }
         var menu = new KntContextMenuStrip();
-        foreach (var number in notes)
-            menu.Items.Add($"#{number}", null, async (s, e) => await _ctrl.OpenReviewNoteAsync(number));
-        menu.Closed += (s, e) => BeginInvokeDispose(menu);
-        menu.Show(_openCited, new Point(0, _openCited.Height));
+        // «&» of a topic as it is, not as the key of the menu.
+        foreach (var (number, text) in notes)
+            menu.Items.Add(text.Replace("&", "&&"), null, async (s, e) => await _ctrl.OpenNoteByNumberAsync(number));
+        // The menu freed once its click ran (the click comes after Closed).
+        menu.Closed += (s, e) => button.BeginInvoke(menu.Dispose);
+        menu.Show(button, new Point(0, button.Height));
     }
-
-    // The menu freed once its click ran (the click comes after Closed).
-    private void BeginInvokeDispose(ContextMenuStrip menu) => _openCited.BeginInvoke(menu.Dispose);
 
     private void ShowModels()
     {

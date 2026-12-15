@@ -68,6 +68,16 @@ internal class FakeExtractionView : IViewExtraction
         return Answer;
     }
 
+    // «Propose as knowledge card…» (5.5b): the names given (then null: cancelled), and the previous name of each time it was asked.
+    public Queue<string?> CardNames { get; } = new();
+    public List<string?> CardNamePrevious { get; } = new();
+
+    public string AskCardName(SavedExtractionDto extraction, string previousName)
+    {
+        CardNamePrevious.Add(previousName);
+        return CardNames.Count > 0 ? CardNames.Dequeue()! : null!;
+    }
+
     public Control PanelView() => throw new NotSupportedException($"{nameof(PanelView)} not configured for this test");
     public void ConfigureEmbededMode() { }
     public void ConfigureWindowMode() { }
@@ -116,6 +126,15 @@ internal class FakeKnowledgeView : IViewKnowledge
     {
         NewCardPrevious.Add(previous);
         return NewCards.Count > 0 ? NewCards.Dequeue()! : null!;
+    }
+
+    // «Accept…» (5.5b): it gives the inputs of NewCards too; the candidates it was asked for.
+    public List<KnowledgeCandidateDto> AcceptAsked { get; } = new();
+
+    public KnowledgeNewCardInput AskAcceptCandidate(IReadOnlyList<string> profileClasses, KnowledgeCandidateDto candidate, KnowledgeNewCardInput previous)
+    {
+        AcceptAsked.Add(candidate);
+        return AskNewCard(profileClasses, previous);
     }
 
     // «Mark as reviewed» (5.4b): the comment given (null: cancelled), and the items it was asked for.

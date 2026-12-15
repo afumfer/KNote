@@ -431,6 +431,74 @@ public class SummaryInProcessTests
         Assert.IsFalse((await service.Knowledge.GetCardsAsync()).Entity.Single(c => c.NoteId == cardId).IsArchived);
     }
 
+    // 5.5b (K12, K13): the candidates. A Staff proposes a saved extraction; anyone reads them; only a ProjectManager accepts or dismisses.
+    [TestMethod]
+    public async Task TheCandidates_ProposedByAStaff_DecidedByAProjectManager()
+    {
+        var (manager, _) = await NewClientAsync(nameof(EnumRoles.ProjectManager));
+        using var _ = manager;
+        var (staff, _) = await NewClientAsync(nameof(EnumRoles.Staff));
+        using var __ = staff;
+        var (guest, _) = await NewClientAsync(nameof(EnumRoles.Guest));
+        using var ___ = guest;
+        using var service = _factory.CreateServiceForRepository(0);
+        var word = $"Cand{Guid.NewGuid():N}"[..14];
+        var home = (await service.Folders.GetHomeAsync()).Entity.FolderId;
+        var source = (await service.Notes.NewAsync()).Entity;
+        (source.Topic, source.Description, source.FolderId) = ($"About {word}", "x", home);
+        source = (await service.Notes.SaveAsync(source)).Entity;
+        var type = (await service.Repository.NoteTypes.GetAllAsync()).Entity.FirstOrDefault(t => t.Name == KntConst.ExtractionTag)
+            ?? (await service.Repository.NoteTypes.AddAsync(new NoteTypeDto { NoteTypeId = Guid.NewGuid(), Name = KntConst.ExtractionTag })).Entity;
+        var header = new ExtractionHeaderDto { Request = word, Sources = { new() { NoteId = source.NoteId, NoteNumber = source.NoteNumber, Hash = "h" } } };
+        var extraction = (await service.Notes.NewAsync()).Entity;
+        (extraction.Topic, extraction.FolderId, extraction.NoteTypeId) = (word, home, type.NoteTypeId);
+        extraction.Description = $"<!-- knt-extraction {JsonSerializer.Serialize(header, new JsonSerializerOptions(JsonSerializerDefaults.Web))} -->\nText";
+        extraction = (await service.Notes.SaveAsync(extraction)).Entity;
+
+        var refusedProposal = await guest.PostAsJsonAsync("api/knowledge/candidates/propose",
+            new KnowledgeCardProposalDto { ExtractionNoteId = extraction.NoteId, Name = word });
+        var first = await ProposeAsync($"{word} one");
+        var second = await ProposeAsync($"{word} two");
+        var twice = await staff.PostAsJsonAsync("api/knowledge/candidates/propose",
+            new KnowledgeCardProposalDto { ExtractionNoteId = extraction.NoteId, Name = first.Name });
+        var read = await ReadAsync();
+
+        Assert.AreEqual(HttpStatusCode.Forbidden, refusedProposal.StatusCode);
+        Assert.AreEqual(HttpStatusCode.BadRequest, twice.StatusCode);
+        StringAssert.Contains(await twice.Content.ReadAsStringAsync(), "is proposed already");
+        Assert.AreEqual(source.NoteNumber, read.Candidates.Single(c => c.Key == first.Key).Samples.Single().NoteNumber);
+
+        var accept = new KnowledgeCandidateAcceptDto { Key = first.Key, Name = first.Name, Classes = { "Networks" } };
+        var refusedAccept = await staff.PostAsJsonAsync("api/knowledge/candidates/accept", accept);
+        var accepted = await manager.PostAsJsonAsync("api/knowledge/candidates/accept", accept);
+        var refusedDismiss = await staff.PostAsJsonAsync("api/knowledge/candidates/dismiss", second.Key);
+        var dismissed = await manager.PostAsJsonAsync("api/knowledge/candidates/dismiss", second.Key);
+        var gone = await manager.PostAsJsonAsync("api/knowledge/candidates/dismiss", second.Key);
+
+        Assert.AreEqual(HttpStatusCode.Forbidden, refusedAccept.StatusCode);
+        var acceptedBody = await accepted.Content.ReadAsStringAsync();
+        Assert.IsTrue(accepted.IsSuccessStatusCode, acceptedBody);
+        var cardId = JsonSerializer.Deserialize<Result<NoteDto>>(acceptedBody, _json)!.Entity.NoteId;
+        var card = (await service.Knowledge.GetCardsAsync()).Entity.Single(c => c.NoteId == cardId);
+        CollectionAssert.AreEqual(new[] { source.NoteId }, card.Header!.StartNoteIds);
+        Assert.AreEqual(HttpStatusCode.Forbidden, refusedDismiss.StatusCode);
+        Assert.IsTrue(dismissed.IsSuccessStatusCode, await dismissed.Content.ReadAsStringAsync());
+        Assert.AreEqual(HttpStatusCode.BadRequest, gone.StatusCode);
+        Assert.IsFalse((await ReadAsync()).Candidates.Any(c => c.Key == first.Key || c.Key == second.Key));
+
+        async Task<KnowledgeCandidateDto> ProposeAsync(string name)
+        {
+            var response = await staff.PostAsJsonAsync("api/knowledge/candidates/propose",
+                new KnowledgeCardProposalDto { ExtractionNoteId = extraction.NoteId, Name = name });
+            var body = await response.Content.ReadAsStringAsync();
+            Assert.IsTrue(response.IsSuccessStatusCode, body);
+            return JsonSerializer.Deserialize<Result<KnowledgeCandidateDto>>(body, _json)!.Entity;
+        }
+
+        async Task<KnowledgeCandidatesDto> ReadAsync() =>
+            (await guest.GetFromJsonAsync<Result<KnowledgeCandidatesDto>>("api/knowledge/candidates", _json))!.Entity;
+    }
+
     // 2.4 (D9, C2): a batch of doubtful notes asked to the AI, by a Staff, and its answers used by the selection.
     [TestMethod]
     public async Task TheDoubtfulNotes_AreAskedToTheAi_ByAStaff()

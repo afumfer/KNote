@@ -1,0 +1,65 @@
+@using KNote.Model.Core
+@* KNote Atlas, stage 5 (5.5b, K13): «Propose as knowledge card» of a saved extraction. Only the name of the card (its first concept,
+   written to change it). «Propose» asks the Server; its errors are shown here and the dialog stays open. *@
+@implements IDisposable
+@inject DialogService dialogService
+@inject IStore store
+
+<KntDialogFrame Icon="lightbulb" Title="@KnowledgeCandidateSectionRules.ProposeTitle" Subtitle="@($"#{Extraction.NoteNumber} {Extraction.Topic}")" OnClose="OnCancel">
+    <ChildContent>
+        <RadzenStack Gap="0.75rem">
+            <KntField Label="Name" Component="KnowledgeProposalName" Help="@KnowledgeCandidateSectionRules.ProposeHelp">
+                <RadzenTextBox Name="KnowledgeProposalName" @bind-Value="@name" MaxLength="@KnowledgeRules.MaxNameLength" Style="width: 100%" />
+            </KntField>
+            @if (error != null)
+            {
+                <RadzenText TextStyle="TextStyle.Body2" class="rz-color-danger rz-my-0">@error</RadzenText>
+            }
+        </RadzenStack>
+    </ChildContent>
+    <Footer>
+        <RadzenStack Orientation="Orientation.Horizontal" AlignItems="AlignItems.Center" JustifyContent="JustifyContent.End" Gap="0.5rem">
+            <RadzenButton Text="Cancel" ButtonStyle="ButtonStyle.Base" Variant="Variant.Text" Click="OnCancel" />
+            <RadzenButton Text="Propose" Icon="check" ButtonStyle="ButtonStyle.Primary" IsBusy="@proposing.IsBusy" Click="OnPropose" />
+        </RadzenStack>
+    </Footer>
+</KntDialogFrame>
+
+@code {
+    [Parameter, EditorRequired] public SavedExtractionDto Extraction { get; set; } = null!;
+
+    private string name = "";
+    private string? error;
+    private bool closed;
+    private readonly KntSingleFlight proposing = new();
+
+    protected override void OnInitialized() => name = KnowledgeCandidateSectionRules.ProposedName(Extraction);
+
+    private Task OnPropose() => proposing.RunAsync(async () =>
+    {
+        error = KnowledgeRules.NameError(name, null);
+        if (error != null)
+            return;
+        var result = await store.Knowledge.ProposeCardAsync(new KnowledgeCardProposalDto { ExtractionNoteId = Extraction.NoteId, Name = name });
+        if (result.IsValid)
+            CloseDialog(result.Entity);
+        else
+            error = result.ErrorMessage;
+    });
+
+    private void OnCancel()
+    {
+        if (!proposing.IsBusy)
+            CloseDialog(null);
+    }
+
+    private void CloseDialog(object? result)
+    {
+        if (closed)
+            return;
+        closed = true;
+        dialogService.Close(result);
+    }
+
+    public void Dispose() => closed = true;
+}

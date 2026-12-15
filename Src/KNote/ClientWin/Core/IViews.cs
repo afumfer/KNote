@@ -162,6 +162,9 @@ public interface IViewExtraction : IViewEmbeddable
 {
     // «Update» (5.2b): asks the question with OK and Cancel; true, OK. cancelByDefault: nothing changed, Cancel is the default button.
     bool Confirm(string question, string caption, bool cancelByDefault);
+    // «Propose as knowledge card…» (5.5b): the name of the card (previousName, or the one proposed for the extraction), or null if it was
+    // cancelled.
+    string AskCardName(SavedExtractionDto extraction, string previousName);
 }
 
 // «Knowledge base» of the KNote Atlas window (RepositoryKnowledgeCtrl, stage 5, 5.4a): RefreshView shows the job line, the cards, the
@@ -173,6 +176,8 @@ public interface IViewKnowledge : IViewEmbeddable
     KnowledgeNewCardInput AskNewCard(IReadOnlyList<string> profileClasses, KnowledgeNewCardInput previous);
     // «Mark as reviewed» (5.4b): the contradiction and why it was reviewed; what was written (empty: nothing), or null if it was cancelled.
     string AskReviewComment(KnowledgeReviewItemDto item);
+    // «Accept…» of a candidate (5.5b): as AskNewCard, with its name and without the notes to start from (the ones of the candidate).
+    KnowledgeNewCardInput AskAcceptCandidate(IReadOnlyList<string> profileClasses, KnowledgeCandidateDto candidate, KnowledgeNewCardInput previous);
 }
 
 // What «New card…» gives: as it was written (KnowledgeSectionRules.NewCard checks it).

@@ -6,6 +6,7 @@ using KNote.Model;
 using KNote.Model.Core;
 using KNote.Model.Dto;
 using KNote.Model.Jobs;
+using KNote.Service.Core;
 
 namespace KNote.ClientWin.Tests;
 
@@ -33,6 +34,9 @@ public class RepositoryKnowledgeCtrlTests
         public List<KnowledgeContradictionDto> Reviewed { get; } = new();
         public List<Guid> KeptEdited { get; } = new();
         public List<Guid> Kept { get; } = new();
+        public KnowledgeCandidatesDto Candidates { get; } = new() { DetectedDate = new DateTime(2026, 12, 15, 9, 30, 0), NotesRead = 683 };
+        public List<KnowledgeCandidateAcceptDto> Accepted { get; } = new();
+        public List<string> Dismissed { get; } = new();
         public string? PrepareError { get; set; }
         public DocumentProcessRequestDto? Started { get; set; }
         public JobScheduledDto? JobRow { get; set; }
@@ -120,6 +124,31 @@ public class RepositoryKnowledgeCtrlTests
         {
             f.Kept.Add(id);
             return Task.FromResult(new Result<KnowledgeCardInfoDto>(f.Cards.Single(c => c.NoteId == id)));
+        };
+        Result<KnowledgeCandidatesDto> CandidatesLeft() => new(new KnowledgeCandidatesDto
+        {
+            DetectedDate = f.Candidates.DetectedDate, NotesRead = f.Candidates.NotesRead, Candidates = f.Candidates.Candidates.ToList()
+        });
+        Result<T> NotThere<T>()
+        {
+            var result = new Result<T>();
+            result.AddErrorMessage(KntKnowledgeCandidateTexts.NotThere);
+            return result;
+        }
+        service.KnowledgeFake.GetCandidatesAsyncImpl = () => Task.FromResult(CandidatesLeft());
+        service.KnowledgeFake.AcceptCandidateAsyncImpl = accept =>
+        {
+            f.Accepted.Add(accept);
+            if (f.Candidates.Candidates.RemoveAll(c => c.Key == accept.Key) == 0)
+                return Task.FromResult(NotThere<NoteDto>());
+            var created = Card(accept.Name, 51);
+            f.Cards.Add(created);
+            return Task.FromResult(new Result<NoteDto>(new NoteDto { NoteId = created.NoteId, NoteNumber = 51, Topic = accept.Name }));
+        };
+        service.KnowledgeFake.DismissCandidateAsyncImpl = key =>
+        {
+            f.Dismissed.Add(key);
+            return Task.FromResult(f.Candidates.Candidates.RemoveAll(c => c.Key == key) == 0 ? NotThere<KnowledgeCandidatesDto>() : CandidatesLeft());
         };
         store.DocumentProcessing.Runner = (_, _, request, _, _) =>
         {
@@ -367,6 +396,106 @@ public class RepositoryKnowledgeCtrlTests
         CollectionAssert.AreEqual(new[] { card.NoteId }, f.Archived);
         StringAssert.StartsWith(f.View.Asked[0].Question, "Keep «Minerva» active?");
         StringAssert.StartsWith(f.View.Asked[1].Question, "Archive «Minerva»?");
+    }
+
+    private static KnowledgeCandidateDto Candidate(string name) => new()
+    {
+        Key = name.ToLowerInvariant(), Name = name, Source = EnumKnowledgeCandidateSource.Name, Notes = 9, Folders = 3, NoteIds = { Guid.NewGuid() },
+        Samples = { new AtlasNoteRefDto { NoteId = Guid.NewGuid(), NoteNumber = 12, Topic = name } }
+    };
+
+    [TestMethod]
+    public async Task ACandidateAccepted_AskedUntilItIsRight_ItsCardIsSelected_AndItLeavesTheList()
+    {
+        var f = await CreateAsync(Card("Intel", 5));
+        f.Candidates.Candidates.AddRange([Candidate("Motorola"), Candidate("Minerva")]);
+        await f.Ctrl.RefreshAsync();
+        Assert.AreEqual("2 candidates · last search 2026-12-15 09:30, 683 notes read", f.Ctrl.CandidatesSummary);
+        Assert.IsFalse(f.Ctrl.CanAcceptCandidate, "nothing selected");
+        Assert.IsFalse(await f.Ctrl.AcceptCandidateAsync());
+        f.Ctrl.CandidateSelected = f.Ctrl.Candidates.Candidates[0];
+        CollectionAssert.AreEqual(new[] { 12 }, f.Ctrl.CandidateNotes.Select(n => n.NoteNumber).ToArray());
+
+        Assert.IsFalse(await f.Ctrl.AcceptCandidateAsync(), "cancelled");
+        Assert.AreEqual(0, f.Accepted.Count);
+
+        var wrong = new KnowledgeNewCardInput("intel", new(), "", "");
+        f.View.NewCards.Enqueue(wrong);
+        f.View.NewCards.Enqueue(new KnowledgeNewCardInput("Motorola Inc", new() { "Computers" }, "Company", ""));
+        Assert.IsTrue(await f.Ctrl.AcceptCandidateAsync());
+
+        StringAssert.Contains(f.View.ShownInfo.Single(), "Intel");
+        Assert.AreSame(wrong, f.View.NewCardPrevious.Last(), "asked again with what was written");
+        var accepted = f.Accepted.Single();
+        Assert.AreEqual(("motorola", "Motorola Inc", "Computers,Company"), (accepted.Key, accepted.Name, string.Join(",", accepted.Classes)));
+        Assert.AreEqual(0, f.Created.Count, "not as a new card: the candidate gives its notes");
+        Assert.AreEqual("Motorola Inc", f.Ctrl.Selected?.Name);
+        StringAssert.Contains(f.Ctrl.Notice, KnowledgeSectionRules.WriteNow);
+        Assert.AreEqual("Minerva", f.Ctrl.Candidates.Candidates.Single().Name);
+        Assert.IsNull(f.Ctrl.CandidateSelected);
+    }
+
+    [TestMethod]
+    public async Task ACandidateDecidedBySomebodyElse_IsSaid_AndTheListIsReadAgain()
+    {
+        var f = await CreateAsync();
+        f.Candidates.Candidates.Add(Candidate("Motorola"));
+        await f.Ctrl.RefreshAsync();
+        f.Ctrl.CandidateSelected = f.Ctrl.Candidates.Candidates.Single();
+        f.Candidates.Candidates.Clear();
+        f.View.NewCards.Enqueue(new KnowledgeNewCardInput("Motorola", new(), "", ""));
+
+        Assert.IsFalse(await f.Ctrl.AcceptCandidateAsync());
+
+        Assert.AreEqual(KntKnowledgeCandidateTexts.NotThere, f.View.ShownInfo.Single());
+        Assert.AreEqual(1, f.View.AcceptAsked.Count, "not asked again");
+        Assert.AreEqual(0, f.Ctrl.Candidates.Candidates.Count);
+    }
+
+    [TestMethod]
+    public async Task ACandidateDismissed_AskedWithCancelByDefault()
+    {
+        var f = await CreateAsync();
+        f.Candidates.Candidates.AddRange([Candidate("Motorola"), Candidate("Minerva")]);
+        await f.Ctrl.RefreshAsync();
+        f.Ctrl.CandidateSelected = f.Ctrl.Candidates.Candidates[0];
+
+        f.View.Answer = false;
+        Assert.IsFalse(await f.Ctrl.DismissCandidateAsync());
+        Assert.AreEqual(0, f.Dismissed.Count);
+        Assert.IsTrue(f.View.Asked.Single().CancelByDefault);
+        StringAssert.StartsWith(f.View.Asked.Single().Question, "Dismiss «Motorola»?");
+
+        f.View.Answer = true;
+        Assert.IsTrue(await f.Ctrl.DismissCandidateAsync());
+        CollectionAssert.AreEqual(new[] { "motorola" }, f.Dismissed);
+        Assert.AreEqual("Minerva", f.Ctrl.Candidates.Candidates.Single().Name);
+        Assert.IsNull(f.Ctrl.CandidateSelected);
+    }
+
+    [TestMethod]
+    public async Task ACandidateOfAnExtraction_OpensIt_AndTheOnesThatCantBeRead_LeaveTheCards()
+    {
+        var f = await CreateAsync(Card("Intel", 5));
+        var proposed = Candidate("Networks");
+        proposed.Source = EnumKnowledgeCandidateSource.Extraction;
+        proposed.ExtractionNoteId = Guid.NewGuid();
+        f.Candidates.Candidates.AddRange([proposed, Candidate("Motorola")]);
+        await f.Ctrl.RefreshAsync();
+        var opened = new List<Guid>();
+        f.Ctrl.OpenNote = id => { opened.Add(id); return Task.CompletedTask; };
+
+        f.Ctrl.CandidateSelected = f.Ctrl.Candidates.Candidates[1];
+        Assert.IsFalse(f.Ctrl.CanOpenExtraction);
+        f.Ctrl.CandidateSelected = f.Ctrl.Candidates.Candidates[0];
+        Assert.IsTrue(f.Ctrl.CanOpenExtraction);
+        await f.Ctrl.OpenExtractionAsync();
+        CollectionAssert.AreEqual(new[] { proposed.ExtractionNoteId.Value }, opened);
+
+        f.Service.KnowledgeFake.GetCandidatesAsyncImpl = () => throw new InvalidOperationException("broken");
+        await f.Ctrl.RefreshAsync();
+        Assert.IsNull(f.Ctrl.LoadError);
+        Assert.AreEqual(1, f.Ctrl.Base.Cards.Count);
     }
 
     private static string Rows(Fixture f) => string.Join("|", f.Ctrl.Rows.Select(r => $"{r.Group}:{r.Card.Name}"));

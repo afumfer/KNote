@@ -41,4 +41,17 @@ public class KnowledgeWebApiService : BaseService, IKnowledgeWebApiService
     public Task<Result<List<KnowledgeReviewItemDto>>> GetCardsToReviewAsync(CancellationToken cancellationToken = default) =>
         SendAsync<List<KnowledgeReviewItemDto>>(ct => _httpClient.GetAsync("api/knowledge/review", ct), "Get what is to review in the knowledge base",
             cancellationToken: cancellationToken);
+
+    public Task<Result<KnowledgeCandidatesDto>> GetCandidatesAsync(CancellationToken cancellationToken = default) =>
+        SendAsync<KnowledgeCandidatesDto>(ct => _httpClient.GetAsync("api/knowledge/candidates", ct), "Get the candidates of the knowledge base",
+            cancellationToken: cancellationToken);
+
+    public Task<Result<NoteDto>> AcceptCandidateAsync(KnowledgeCandidateAcceptDto candidate) =>
+        SendAsync<NoteDto>(ct => _httpClient.PostAsJsonAsync("api/knowledge/candidates/accept", candidate, ct), "Accept the candidate");
+
+    public Task<Result<KnowledgeCandidatesDto>> DismissCandidateAsync(string key) =>
+        SendAsync<KnowledgeCandidatesDto>(ct => _httpClient.PostAsJsonAsync("api/knowledge/candidates/dismiss", key, ct), "Dismiss the candidate");
+
+    public Task<Result<KnowledgeCandidateDto>> ProposeCardAsync(KnowledgeCardProposalDto proposal) =>
+        SendAsync<KnowledgeCandidateDto>(ct => _httpClient.PostAsJsonAsync("api/knowledge/candidates/propose", proposal, ct), "Propose the card");
 }

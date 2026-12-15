@@ -21,6 +21,7 @@ namespace KNote.Server.Controllers;
 public class KnowledgeController : ControllerBase
 {
     private const string ManagerRoles = "ProjectManager, Admin";
+    private const string StaffRoles = "Staff, ProjectManager, Admin";
 
     private readonly IKntService _service;
     private readonly ILogger<KnowledgeController> _logger;
@@ -84,6 +85,27 @@ public class KnowledgeController : ControllerBase
     [HttpGet("review")]
     public Task<IActionResult> GetCardsToReview() =>
         RunAsync(nameof(GetCardsToReview), () => _service.Knowledge.GetCardsToReviewAsync());
+
+    // The candidates (5.5b, K9, K12, K13). Finding them has no route: only the job «Knowledge base» does it.
+    [HttpGet("candidates")]
+    public Task<IActionResult> GetCandidates() =>
+        RunAsync(nameof(GetCandidates), () => _service.Knowledge.GetCandidatesAsync());
+
+    [HttpPost("candidates/accept")]
+    [Authorize(Roles = ManagerRoles)]
+    public Task<IActionResult> AcceptCandidate([FromBody] KnowledgeCandidateAcceptDto candidate) =>
+        RunAsync(nameof(AcceptCandidate), () => _service.Knowledge.AcceptCandidateAsync(candidate ?? new KnowledgeCandidateAcceptDto()));
+
+    // Its key in the body (a JSON string): it can have any character.
+    [HttpPost("candidates/dismiss")]
+    [Authorize(Roles = ManagerRoles)]
+    public Task<IActionResult> DismissCandidate([FromBody] string key) =>
+        RunAsync(nameof(DismissCandidate), () => _service.Knowledge.DismissCandidateAsync(key));
+
+    [HttpPost("candidates/propose")]
+    [Authorize(Roles = StaffRoles)]
+    public Task<IActionResult> ProposeCard([FromBody] KnowledgeCardProposalDto proposal) =>
+        RunAsync(nameof(ProposeCard), () => _service.Knowledge.ProposeCardAsync(proposal ?? new KnowledgeCardProposalDto()));
 
     private async Task<IActionResult> RunAsync<T>(string action, Func<Task<Result<T>>> run)
     {
