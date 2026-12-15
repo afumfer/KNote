@@ -231,6 +231,29 @@ public class KntTraceNoteRepository : KntRepositoryDapperBase, IKntTraceNoteRepo
         }
     }
 
+    public async Task<Result<List<NotePairDto>>> GetLinkedPairsAsync(Guid? similarTypeId, double minWeight, IReadOnlyCollection<Guid> kNoteTypeIds)
+    {
+        try
+        {
+            var db = GetOpenConnection();
+
+            var kNotes = (kNoteTypeIds ?? Array.Empty<Guid>()).Distinct().ToList();
+            var ofPeople = kNotes.Count == 0 ? "1 = 1" : "TraceNoteTypeId IS NULL OR TraceNoteTypeId NOT IN @KNotes";
+            var similar = similarTypeId == null ? "" : " OR (TraceNoteTypeId = @SimilarId AND Weight >= @MinWeight)";
+            var rows = await db.QueryAsync<NotePairDto>($@"SELECT FromId, ToId, CASE WHEN TraceNoteTypeId = @SimilarId THEN Weight ELSE 1.0 END AS Weight
+                FROM TraceNotes WHERE ({ofPeople}){similar};",
+                new { KNotes = kNotes, SimilarId = similarTypeId, MinWeight = minWeight });
+
+            await CloseIsTempConnection(db);
+
+            return new Result<List<NotePairDto>>(rows.ToList());
+        }
+        catch (Exception ex)
+        {
+            throw new KntRepositoryException($"KNote repository error. ({MethodBase.GetCurrentMethod().DeclaringType})", ex);
+        }
+    }
+
     public async Task<Result<List<SuggestedRelationRowDto>>> GetSuggestedAsync(Guid noteId, IReadOnlyCollection<Guid> suggestedTypeIds)
     {
         try

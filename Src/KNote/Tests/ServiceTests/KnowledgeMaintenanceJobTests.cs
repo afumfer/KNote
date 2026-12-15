@@ -70,6 +70,44 @@ public class KnowledgeMaintenanceJobTests
     }
 
     [TestMethod]
+    public async Task TheCandidates_AreDetectedFirst_OnceADay_AndOnlyWithTheJobOn()
+    {
+        using var fixture = await SemanticIndexFixture.CreateAsync();
+        Assert.AreEqual(JobTexts.TurnedOff, (await fixture.Service.Knowledge.DetectCandidatesAsync()).ErrorMessage);
+        await KnowledgeCandidatesServiceTests.AddSubjectAsync(fixture, "Motorola", 9);
+        await fixture.RunAsync();
+        var (engine, model) = await InstallationAsync(fixture);
+
+        var first = await RunAsync(engine);
+
+        Assert.AreEqual((EnumJobRunResult.Done, "1 new candidate", 0), (first.Result, first.Message, model.Calls), "without the AI");
+        var detected = (await fixture.Service.Knowledge.GetCandidatesAsync()).Entity;
+        Assert.AreEqual("Motorola", detected.Candidates.Single().Name);
+        await KnowledgeCandidatesServiceTests.AddSubjectAsync(fixture, "Intel", 9);
+        Assert.AreEqual(EnumJobRunResult.NothingToDo, (await RunAsync(engine)).Result);
+        Assert.AreEqual(detected.DetectedDate, (await fixture.Service.Knowledge.GetCandidatesAsync()).Entity.DetectedDate, "once a day");
+    }
+
+    [TestMethod]
+    public async Task ADetectionCanceled_WritesNothing()
+    {
+        using var fixture = await SemanticIndexFixture.CreateAsync();
+        await KnowledgeCandidatesServiceTests.AddSubjectAsync(fixture, "Motorola", 9);
+        var (engine, _) = await InstallationAsync(fixture);
+        await RunAsync(engine); // takes the lease
+        var stored = await fixture.Service.Repository.SystemValues.GetAsync(KntConst.AiScope, KntConst.AiKnowledgeCandidatesKey);
+        Assert.IsTrue((await fixture.Service.Repository.SystemValues.DeleteAsync(stored.Entity.SystemValueId)).IsValid);
+        using var canceled = new CancellationTokenSource();
+        canceled.Cancel();
+
+        var detection = await fixture.Service.Knowledge.DetectCandidatesAsync(canceled.Token);
+
+        Assert.IsTrue(detection.IsValid, detection.ErrorMessage);
+        Assert.AreEqual((false, true), (detection.Entity.Ran, detection.Entity.Canceled));
+        Assert.IsNull((await fixture.Service.Knowledge.GetCandidatesAsync()).Entity.DetectedDate);
+    }
+
+    [TestMethod]
     [DataRow("Dapper")]
     [DataRow("EntityFramework")]
     public async Task ACardNeverWritten_IsWritten_ThenOnlyWhatChanged_BringsItUpToDate(string orm)

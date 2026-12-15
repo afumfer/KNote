@@ -192,6 +192,10 @@ public static class KntConst
     // The settings of the knowledge base (stage 5, K36, KnowledgeSettingsDto, JSON): the language of the cards, their words and their
     // sources. Only ProjectManager saves them, noted with their values.
     public static string AiKnowledgeSettingsKey { get; private set; } = "AI_KNOWLEDGE_SETTINGS";
+    // The candidates of the knowledge base (stage 5, K9, KnowledgeCandidatesDto, JSON): the subjects that could have a card, found by the job
+    // «Knowledge base» once a day, and the ones a person proposed. What was dismissed (KnowledgeDismissedDto, JSON). Never noted.
+    public static string AiKnowledgeCandidatesKey { get; private set; } = "AI_KNOWLEDGE_CANDIDATES";
+    public static string AiKnowledgeDismissedKey { get; private set; } = "AI_KNOWLEDGE_DISMISSED";
 
     // KNote Atlas, stage 2 (2.2, D2, D3): the noise policy (the note types and the folders left out of the summaries, by their
     // ids) and the two tags of a note that put it out or in. The tags start with '#': '@' is for KNote's note types. They are

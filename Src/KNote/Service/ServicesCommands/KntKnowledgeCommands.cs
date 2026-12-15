@@ -7,6 +7,7 @@ using KNote.Model;
 using KNote.Model.Core;
 using KNote.Model.Dto;
 using KNote.Service.Core;
+using Microsoft.Extensions.Logging;
 
 namespace KNote.Service.ServicesCommands;
 
@@ -198,6 +199,9 @@ public class KntKnowledgeCreateCardAsyncCommand : KntCommandServiceBase<Knowledg
         }
 
         await KntKnowledgeNotes.WriteCatalogAsync(Service, structure, DateTime.Now);
+        // A candidate of that name (K9) has its card now.
+        if (!await KntKnowledgeCandidates.RemoveAsync(Service, KnowledgeCandidateRules.Key(Param.Name)))
+            Service.Logger?.LogWarning("KNote Atlas: the candidate «{card}» could not be taken out of the list.", Param.Name);
         result.Entity = saved.Entity;
         return result;
     }
@@ -759,6 +763,207 @@ public class KntKnowledgeGetCardsToReviewAsyncCommand : KntCommandServiceBase<Re
                 item.Since = since;
                 result.Entity.Add(item);
             }
+        }
+        return result;
+    }
+}
+
+// The candidates (K9): the ones of the last detection and the ones people proposed (none before the first one).
+[KntAuthorize(EnumRoles.Guest)]
+public class KntKnowledgeGetCandidatesAsyncCommand : KntCommandServiceBase<Result<KnowledgeCandidatesDto>>
+{
+    public KntKnowledgeGetCandidatesAsyncCommand(IKntService service) : base(service)
+    {
+
+    }
+
+    public override async Task<Result<KnowledgeCandidatesDto>> Execute() =>
+        new Result<KnowledgeCandidatesDto>(await KntKnowledgeCandidates.ReadAsync(Service));
+}
+
+// A candidate accepted (K12): its card created, as «New card…» does, with the name and the classes of the person and its first notes to
+// start from; creating it takes the candidate out of the list.
+[KntAuthorize(EnumRoles.ProjectManager)]
+public class KntKnowledgeAcceptCandidateAsyncCommand : KntCommandServiceBase<KnowledgeCandidateAcceptDto, Result<NoteDto>>
+{
+    public KntKnowledgeAcceptCandidateAsyncCommand(IKntService service, KnowledgeCandidateAcceptDto candidate) : base(service, candidate)
+    {
+
+    }
+
+    public override Result ValidateParam()
+    {
+        var result = new Result();
+        if (string.IsNullOrWhiteSpace(Param?.Key))
+            result.AddErrorMessage(KntKnowledgeCandidateTexts.Required);
+        else if (KnowledgeRules.NameError(Param.Name, null) is string error)
+            result.AddErrorMessage(error);
+        return result;
+    }
+
+    public override async Task<Result<NoteDto>> Execute()
+    {
+        var result = new Result<NoteDto>();
+        var candidate = (await KntKnowledgeCandidates.ReadAsync(Service)).Candidates.FirstOrDefault(c => c.Key == Param.Key);
+        if (candidate == null)
+        {
+            result.AddErrorMessage(KntKnowledgeCandidateTexts.NotThere);
+            return result;
+        }
+        var created = await Service.Knowledge.CreateCardAsync(new KnowledgeCardNewDto
+        {
+            Name = Param.Name, Classes = Param.Classes ?? new(),
+            StartNoteIds = (candidate.NoteIds ?? new()).Take(KnowledgeCandidateRules.MaxStartNotes).ToList()
+        });
+        if (!created.IsValid)
+            return created;
+        // With another name, the candidate is decided too: kept as dismissed, or the next detection would find it again.
+        var decided = KnowledgeCandidateRules.Key(Param.Name) == candidate.Key
+            || await KntKnowledgeCandidates.AddDismissedAsync(Service, candidate, DateTime.Now);
+        if (!await KntKnowledgeCandidates.RemoveAsync(Service, candidate.Key) || !decided)
+            Service.Logger?.LogWarning("KNote Atlas: the candidate «{candidate}» was accepted but could not be taken out of the list.", candidate.Name);
+        return created;
+    }
+}
+
+// A candidate dismissed (K12): kept as dismissed first, so that a detection at the same time doesn't bring it back, and out of the list.
+[KntAuthorize(EnumRoles.ProjectManager)]
+public class KntKnowledgeDismissCandidateAsyncCommand : KntCommandServiceBase<string, Result<KnowledgeCandidatesDto>>
+{
+    public KntKnowledgeDismissCandidateAsyncCommand(IKntService service, string key) : base(service, key)
+    {
+
+    }
+
+    public override Result ValidateParam()
+    {
+        var result = new Result();
+        if (string.IsNullOrWhiteSpace(Param))
+            result.AddErrorMessage(KntKnowledgeCandidateTexts.Required);
+        return result;
+    }
+
+    public override async Task<Result<KnowledgeCandidatesDto>> Execute()
+    {
+        var result = new Result<KnowledgeCandidatesDto>();
+        var candidate = (await KntKnowledgeCandidates.ReadAsync(Service)).Candidates.FirstOrDefault(c => c.Key == Param);
+        if (candidate == null)
+            result.AddErrorMessage(KntKnowledgeCandidateTexts.NotThere);
+        else if (!await KntKnowledgeCandidates.AddDismissedAsync(Service, candidate, DateTime.Now)
+            || !await KntKnowledgeCandidates.RemoveAsync(Service, candidate.Key))
+            result.AddErrorMessage(KntKnowledgeCandidateTexts.Busy);
+        else
+            result.Entity = await KntKnowledgeCandidates.ReadAsync(Service);
+        return result;
+    }
+}
+
+// «Propose as knowledge card» (K13): a candidate from a saved extraction, with the notes it read; a ProjectManager decides it. A person can
+// propose what was dismissed before.
+[KntAuthorize(EnumRoles.Staff)]
+public class KntKnowledgeProposeCardAsyncCommand : KntCommandServiceBase<KnowledgeCardProposalDto, Result<KnowledgeCandidateDto>>
+{
+    public KntKnowledgeProposeCardAsyncCommand(IKntService service, KnowledgeCardProposalDto proposal) : base(service, proposal)
+    {
+
+    }
+
+    public override Result ValidateParam()
+    {
+        var result = new Result();
+        if (Param == null || Param.ExtractionNoteId == Guid.Empty)
+            result.AddErrorMessage(KntKnowledgeCandidateTexts.NotAnExtraction);
+        else if (KnowledgeRules.NameError(Param.Name, null) is string error)
+            result.AddErrorMessage(error);
+        return result;
+    }
+
+    public override async Task<Result<KnowledgeCandidateDto>> Execute()
+    {
+        var result = new Result<KnowledgeCandidateDto>();
+        var types = await Service.NoteTypes.GetAllAsync();
+        var extractionTypes = (types.Entity ?? new()).Where(t => t.Name == KntConst.ExtractionTag).Select(t => t.NoteTypeId).ToHashSet();
+        var resNote = await Service.Notes.GetAsync(Param.ExtractionNoteId);
+        var note = resNote.IsValid ? resNote.Entity : null;
+        var header = note?.NoteTypeId is Guid typeId && extractionTypes.Contains(typeId) ? ExtractionDocument.ReadHeader(note.Description) : null;
+        if (header == null)
+        {
+            result.AddErrorMessage(KntKnowledgeCandidateTexts.NotAnExtraction);
+            return result;
+        }
+        var cards = await KntKnowledgeNotes.GetCardsAsync(Service, result);
+        if (!result.IsValid)
+            return result;
+        if (KnowledgeRules.NameError(Param.Name, cards) is string error)
+        {
+            result.AddErrorMessage(error);
+            return result;
+        }
+        var key = KnowledgeCandidateRules.Key(Param.Name);
+        if ((await KntKnowledgeCandidates.ReadAsync(Service)).Candidates.Any(c => c.Key == key && c.Source == EnumKnowledgeCandidateSource.Extraction))
+        {
+            result.AddErrorMessage(KntKnowledgeCandidateTexts.Proposed(KnowledgeRules.Name(Param.Name)));
+            return result;
+        }
+
+        var classifications = await Repository.Notes.GetClassificationsAsync();
+        var usable = await KntKnowledgeCommandsCommon.UsableNotesAsync(Service, result);
+        if (usable == null)
+            return result;
+        var folders = (classifications.Entity ?? new()).ToDictionary(n => n.NoteId, n => n.FolderId);
+        var ids = (header.Sources ?? new()).Select(s => s.NoteId).Where(usable.Contains).Distinct().ToList();
+        var texts = await Repository.Notes.GetNoteTextsAsync(ids.Take(KnowledgeCandidateRules.MaxSamples).ToList());
+        var numbers = header.Sources?.GroupBy(s => s.NoteId).ToDictionary(g => g.Key, g => g.First().NoteNumber) ?? new();
+        var candidate = new KnowledgeCandidateDto
+        {
+            Key = key, Name = KnowledgeRules.Name(Param.Name), Source = EnumKnowledgeCandidateSource.Extraction,
+            Notes = ids.Count, Folders = ids.Select(id => folders.GetValueOrDefault(id)).Distinct().Count(),
+            NoteIds = ids.Take(KnowledgeCandidateRules.MaxNoteIds).ToList(),
+            Samples = (texts.Entity ?? new()).OrderBy(t => ids.IndexOf(t.NoteId))
+                .Select(t => new AtlasNoteRefDto { NoteId = t.NoteId, NoteNumber = numbers.GetValueOrDefault(t.NoteId), Topic = t.Topic }).ToList(),
+            ExtractionNoteId = note.NoteId, ExtractionNoteNumber = note.NoteNumber,
+            ProposedBy = Service.UserIdentityName, ProposedDate = DateTime.Now
+        };
+        if (await KntKnowledgeCandidates.AddProposalAsync(Service, candidate))
+            result.Entity = candidate;
+        else
+            result.AddErrorMessage(KntKnowledgeCandidateTexts.Busy);
+        return result;
+    }
+}
+
+// The detection of the candidates (K10, K11), for the maintenance: Staff, only with the job on and its lease here, once a day at most.
+// Without the AI. Canceled, nothing is written: the next run starts it again.
+[KntAuthorize(EnumRoles.Staff)]
+public class KntKnowledgeDetectCandidatesAsyncCommand : KntCommandServiceBase<Result<KnowledgeDetectionDto>>
+{
+    private readonly CancellationToken _cancellationToken;
+
+    public KntKnowledgeDetectCandidatesAsyncCommand(IKntService service, CancellationToken cancellationToken) : base(service)
+    {
+        _cancellationToken = cancellationToken;
+    }
+
+    public override async Task<Result<KnowledgeDetectionDto>> Execute()
+    {
+        var result = new Result<KnowledgeDetectionDto>();
+        if (await KntKnowledgeCommandsCommon.CannotMaintainAsync(Service, result))
+            return result;
+        var last = await KntKnowledgeCandidates.ReadAsync(Service);
+        if (last.DetectedDate?.Date == DateTime.Today)
+        {
+            result.Entity = new KnowledgeDetectionDto { Ran = false, Candidates = last.Candidates.Count };
+            return result;
+        }
+        try
+        {
+            var detection = await KntKnowledgeCandidates.DetectAsync(Service, result, _cancellationToken);
+            if (detection != null)
+                result.Entity = await KntKnowledgeCandidates.KeepAsync(Service, detection, DateTime.Now, result);
+        }
+        catch (OperationCanceledException) when (_cancellationToken.IsCancellationRequested)
+        {
+            result.Entity = new KnowledgeDetectionDto { Canceled = true, Candidates = last.Candidates.Count };
         }
         return result;
     }

@@ -25,6 +25,12 @@ public interface IKntTraceNoteRepository : IDisposable
     Task<Result<int>> DeleteAllOfTypeAsync(Guid traceNoteTypeId);
 
     /// <summary>
+    /// KNote Atlas, stage 5 (K10): the pairs of notes linked, for the groups of similar notes: the relations of this type (@Similar; null, none)
+    /// with this weight or more, and the ones of the people (without a type, or of one that is not of KNote: kNoteTypeIds), that weigh 1.
+    /// </summary>
+    Task<Result<List<NotePairDto>>> GetLinkedPairsAsync(Guid? similarTypeId, double minWeight, IReadOnlyCollection<Guid> kNoteTypeIds);
+
+    /// <summary>
     /// KNote Atlas, stage 3b (B2, B13): the suggested relations of a note (of the types given: @Mentions, @Similar), in both directions,
     /// with the other note resolved (its number and topic) and the name of their type, without the pairs that have a relation of another
     /// type or without a type (of a person, @DerivedFrom, dismissed).

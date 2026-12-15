@@ -64,4 +64,19 @@ public class KntKnowledgeService : KntServiceBase, IKntKnowledgeService
 
     public async Task<Result<List<KnowledgeReviewItemDto>>> GetCardsToReviewAsync() =>
         await ExecuteCommand(new KntKnowledgeGetCardsToReviewAsyncCommand(Service));
+
+    public async Task<Result<KnowledgeCandidatesDto>> GetCandidatesAsync() =>
+        await ExecuteCommand(new KntKnowledgeGetCandidatesAsyncCommand(Service));
+
+    public async Task<Result<NoteDto>> AcceptCandidateAsync(KnowledgeCandidateAcceptDto candidate) =>
+        await ExecuteCommand(new KntKnowledgeAcceptCandidateAsyncCommand(Service, candidate));
+
+    public async Task<Result<KnowledgeCandidatesDto>> DismissCandidateAsync(string key) =>
+        await ExecuteCommand(new KntKnowledgeDismissCandidateAsyncCommand(Service, key));
+
+    public async Task<Result<KnowledgeCandidateDto>> ProposeCardAsync(KnowledgeCardProposalDto proposal) =>
+        await ExecuteCommand(new KntKnowledgeProposeCardAsyncCommand(Service, proposal));
+
+    public async Task<Result<KnowledgeDetectionDto>> DetectCandidatesAsync(CancellationToken cancellationToken = default) =>
+        await ExecuteCommand(new KntKnowledgeDetectCandidatesAsyncCommand(Service, cancellationToken));
 }

@@ -105,6 +105,9 @@ public static class GlossaryTable
             .ToList();
     }
 
+    /// <summary>Whether the form appears as a whole word in a text (both already normalized).</summary>
+    public static bool HasWord(string normalizedText, string normalizedForm) => FirstWholeWord(normalizedText ?? "", normalizedForm ?? "") >= 0;
+
     // Lower case and without accents (á → a, ñ → n).
     public static string Normalize(string value)
     {

@@ -1677,6 +1677,24 @@ public class KntNoteRepository : KntRepositoryDapperBase, IKntNoteRepository
         }
     }
 
+    public async Task<Result<List<NoteTextDto>>> GetNoteTextsAsync(IReadOnlyCollection<Guid> noteIds)
+    {
+        try
+        {
+            var texts = new List<NoteTextDto>();
+            var db = GetOpenConnection();
+            // 500 ids per query (SQL Server allows 2100 parameters).
+            foreach (var ids in (noteIds ?? Array.Empty<Guid>()).Distinct().Chunk(500))
+                texts.AddRange(await db.QueryAsync<NoteTextDto>("SELECT NoteId, Topic, Description, ContentType FROM Notes WHERE NoteId IN @ids;", new { ids }));
+            await CloseIsTempConnection(db);
+            return new Result<List<NoteTextDto>>(texts);
+        }
+        catch (Exception ex)
+        {
+            throw new KntRepositoryException($"KNote repository error. ({MethodBase.GetCurrentMethod().DeclaringType})", ex);
+        }
+    }
+
     public async Task<Result<List<NoteSelectionSourceDto>>> GetSelectionSourcesAsync(DateTime from, DateTime to, IReadOnlyCollection<Guid> alsoNoteIds = null)
     {
         try

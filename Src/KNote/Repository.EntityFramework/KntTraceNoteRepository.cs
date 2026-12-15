@@ -259,6 +259,29 @@ public class KntTraceNoteRepository : KntRepositoryEFBase, IKntTraceNoteReposito
         }
     }
 
+    public async Task<Result<List<NotePairDto>>> GetLinkedPairsAsync(Guid? similarTypeId, double minWeight, IReadOnlyCollection<Guid> kNoteTypeIds)
+    {
+        try
+        {
+            var ctx = GetOpenConnection();
+
+            var kNotes = (kNoteTypeIds ?? Array.Empty<Guid>()).Distinct().ToList();
+            var rows = await ctx.TraceNotes.AsNoTracking()
+                .Where(t => t.TraceNoteTypeId == null || !kNotes.Contains(t.TraceNoteTypeId.Value)
+                    || (similarTypeId != null && t.TraceNoteTypeId == similarTypeId && t.Weight >= minWeight))
+                .Select(t => new NotePairDto { FromId = t.FromId, ToId = t.ToId, Weight = similarTypeId != null && t.TraceNoteTypeId == similarTypeId ? t.Weight : 1.0 })
+                .ToListAsync();
+
+            await CloseIsTempConnection(ctx);
+
+            return new Result<List<NotePairDto>>(rows);
+        }
+        catch (Exception ex)
+        {
+            throw new KntRepositoryException($"KNote repository error. ({MethodBase.GetCurrentMethod().DeclaringType})", ex);
+        }
+    }
+
     // The relations deleted with ExecuteDelete no longer tracked (a context kept between calls would still have them).
     public async Task<Result<List<SuggestedRelationRowDto>>> GetSuggestedAsync(Guid noteId, IReadOnlyCollection<Guid> suggestedTypeIds)
     {

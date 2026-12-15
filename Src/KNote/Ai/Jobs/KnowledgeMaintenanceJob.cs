@@ -17,9 +17,9 @@ namespace KNote.Ai.Jobs;
 /// source left, archived there without the AI) written again whole by AiKnowledgeWriter through the Staff commands of the maintenance,
 /// which check again that the job is on and its lease is here. It does not yield halfway: canceled, the card is not touched and it is
 /// taken again in the next run; asked to yield, it stops after the card it is writing. A card that fails is left for the next run. A
-/// card edited by hand is never taken (K7). The model is the repository's recommended LLM and only that one (IKntJobServiceCondition:
-/// without it, or where it is not configured, the job does not take its lease). What each host gives: its chat providers and how to
-/// build a client of one.
+/// card edited by hand is never taken (K7). Before the cards, once a day, the candidates are detected, without the AI (K11). The model is
+/// the repository's recommended LLM and only that one (IKntJobServiceCondition: without it, or where it is not configured, the job does
+/// not take its lease). What each host gives: its chat providers and how to build a client of one.
 /// </summary>
 public sealed class KnowledgeMaintenanceJob : IKntJob, IKntJobServiceCondition
 {
@@ -59,6 +59,30 @@ public sealed class KnowledgeMaintenanceJob : IKntJob, IKntJobServiceCondition
         var notes = new List<Guid>();
         var errors = new List<string>();
         var more = false;
+
+        // K11: first, once a day, the candidates (without the AI). A failure never stops the cards.
+        var candidates = 0;
+        using (var stop = CancellationTokenSource.CreateLinkedTokenSource(context.Cancel, context.Yield))
+        {
+            try
+            {
+                var detected = await service.Knowledge.DetectCandidatesAsync(stop.Token).ConfigureAwait(false);
+                if (!detected.IsValid)
+                    service.Logger?.LogWarning("KNote Atlas: the candidates of the knowledge base could not be detected: {error}", detected.ErrorMessage);
+                else if (detected.Entity.Canceled)
+                    more = true; // a person waits: started again in the next run
+                else if (detected.Entity.Ran)
+                {
+                    candidates = detected.Entity.New;
+                    service.Logger?.LogInformation("KNote Atlas: the candidates of the knowledge base detected: {detection}.", detected.Entity);
+                }
+            }
+            catch (KntServiceException ex)
+            {
+                service.Logger?.LogWarning(ex, "KNote Atlas: the candidates of the knowledge base could not be detected.");
+            }
+        }
+
         while (true)
         {
             if (context.Cancel.IsCancellationRequested)
@@ -119,8 +143,10 @@ public sealed class KnowledgeMaintenanceJob : IKntJob, IKntJobServiceCondition
 
         var items = written + updated + archived;
         if (items + failed == 0)
-            return KntJobOutcome.NothingToDo();
-        var message = string.Join(" · ", new[] { KnowledgeMaintenanceRules.Outcome(written, updated, archived, failed) }.Concat(errors));
+            return more ? KntJobOutcome.MoreWork(0, KnowledgeCandidateRules.Outcome(candidates))
+                : candidates > 0 ? KntJobOutcome.Done(0, KnowledgeCandidateRules.Outcome(candidates))
+                : KntJobOutcome.NothingToDo();
+        var message = string.Join(" · ", new[] { KnowledgeMaintenanceRules.Outcome(written, updated, archived, failed, candidates) }.Concat(errors));
         if (failed > 0 && items == 0)
             return new KntJobOutcome(EnumJobRunResult.Failed, message, 0, failed, Notes: notes);
         return new KntJobOutcome(more ? EnumJobRunResult.MoreWork : EnumJobRunResult.Done, message, items, failed, Notes: notes);

@@ -365,6 +365,29 @@ nunca lo pisa la IA, y describir o leer un recurso nunca cambia la fecha de modi
     (`IsEditKept`), la ficha no sale en «To review» y la lista la marca «Edited by hand (kept)»; sigue siendo editada a mano y el
     mantenimiento no la escribe. Si alguien la vuelve a editar, la huella ya no coincide y vuelve. `Build` no copia la huella: con
     «Rewrite» la ficha vuelve a ser de KNote. Una ficha sin escribir o como la escribió KNote da error (`KntKnowledgeTexts.NotEdited`).
+- **Las candidatas** (5.5a, K9–K13; sin pantalla todavía: 5.5b): asuntos que podrían tener ficha. **No son notas**: la lista vive en
+  `AI/AI_KNOWLEDGE_CANDIDATES` (`KnowledgeCandidatesDto`) y lo descartado en `AI/AI_KNOWLEDGE_DISMISSED` (1.000 como mucho, los más antiguos
+  fuera); las dos protegidas, nunca anotadas. Todo lo que escribe en ellas es `Service/Core/KntKnowledgeCandidates`, con actualización
+  condicional (`TryReplaceAsync`) y reintento: las escriben a la vez el trabajo y las personas.
+  - **La detección** (`DetectAsync`, sin IA; reglas en `Model/Core/KnowledgeCandidateRules`) lee por páginas de 200 (`GetNoteTextsAsync`) las
+    notas de las personas que deja pasar la política de ruido, sin guardar sus textos. Busca: **términos del glosario** en 8 notas y 2
+    carpetas o más; **nombres repetidos** (`KnowledgeNameCounter`: de 1 a 3 palabras con mayúscula que no empiezan frase ni línea, sin
+    palabras vacías, código ni direcciones) en 8 notas y 3 carpetas de segundo nivel o más, **y en el tema de 2 notas o más**; y **grupos de
+    notas parecidas** (`GetLinkedPairsAsync`: las `@Similar` guardadas desde 0,75 y las relaciones de las personas, que pesan 1) de 5 notas y
+    2 carpetas o más. Sin el tipo `@Similar` (el trabajo «Suggested relations» nunca corrió) no hay grupos.
+  - **Tres reglas salieron de la medida** (copia de KNote05, 683 notas leídas en unos 3 s): sin la del tema, la lista se llenaba de «MHz»,
+    «MB», «RAM» o «Estados Unidos»; los nombres son como mucho 15 de las 30 candidatas, porque desplazaban al glosario y a los grupos; y un
+    grupo de más de 40 notas (las que lee una ficha) se parte pidiendo más parecido de 0,05 en 0,05, porque A~B~C encadena notas de asuntos
+    distintos (salía uno de 82). No se ha medido en un repositorio grande. Medida: `Tests/ServiceTests/KnowledgeCandidateMeasure` (solo lee).
+  - **Fuera** (`KnowledgeCandidateRules.Candidates`): lo que tiene ficha (su nombre, el de una variante del glosario, o la mitad de sus notas
+    son fuentes de una), lo descartado (por nombre; un grupo, también por la mitad de sus notas) y lo ya propuesto. `KeepAsync` lee las
+    fichas y los descartes al escribir, no al empezar: lo que una persona descarta durante la detección no vuelve.
+  - **Aceptar** (`AcceptCandidateAsync`, ProjectManager) crea la ficha con `CreateCardAsync` y sus 20 primeras notas como notas de partida;
+    con otro nombre, la candidata queda también como descartada, o volvería al día siguiente. Crear una ficha quita la candidata de su
+    nombre. **Descartar** (`DismissCandidateAsync`, ProjectManager) escribe primero el descarte. **Proponer** (`ProposeCardAsync`, Staff) añade
+    una candidata desde una extracción guardada, con sus fuentes; las detecciones la conservan, y se puede proponer algo ya descartado.
+  - El trabajo la hace al empezar, **una vez al día** (`DetectCandidatesAsync`, Staff, solo con el trabajo encendido y su testigo aquí). Si
+    falla, solo se anota en el log y las fichas siguen; si una persona espera, se deja sin escribir nada y se repite en la siguiente ejecución.
 
 ## En el `Server` (`SummaryController`, `api/summaries`; recursos en `api/resources`)
 

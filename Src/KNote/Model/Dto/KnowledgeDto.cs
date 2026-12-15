@@ -255,3 +255,115 @@ public class KnowledgeBaseDto
 
     public override string ToString() => $"{Cards?.Count ?? 0} cards, {ProfileClasses?.Count ?? 0} classes in the profile, catalog #{CatalogNoteNumber}";
 }
+
+/// <summary>Where a candidate of the knowledge base comes from (K10, K13): the glossary, a name repeated in the notes, a group of similar
+/// notes or an extraction a person proposed.</summary>
+public enum EnumKnowledgeCandidateSource
+{
+    Glossary,
+    Name,
+    Similar,
+    Extraction
+}
+
+/// <summary>
+/// A subject that could have a card (K9-K13). It is not a note: accepting it creates the card. Key: its name without case or accents, what
+/// identifies it. NoteIds: its notes, the best ones first (the card starts from the first ones); Samples: some of them, to decide.
+/// </summary>
+public class KnowledgeCandidateDto
+{
+    public string Key { get; set; }
+    public string Name { get; set; }
+    public EnumKnowledgeCandidateSource Source { get; set; }
+    public int Notes { get; set; }
+    public int Folders { get; set; }
+    public List<Guid> NoteIds { get; set; } = new();
+    public List<AtlasNoteRefDto> Samples { get; set; } = new();
+    // Proposed by a person (K13): the note of the extraction, who and when.
+    public Guid? ExtractionNoteId { get; set; }
+    public int? ExtractionNoteNumber { get; set; }
+    public string ProposedBy { get; set; }
+    public DateTime? ProposedDate { get; set; }
+
+    public override string ToString() => $"«{Name}» ({Source}, {Notes} notes, {Folders} folders)";
+}
+
+/// <summary>
+/// The candidates of a repository (K9, AI/AI_KNOWLEDGE_CANDIDATES): the ones of the last detection (its date, null if there was none, its
+/// time and how many notes it read) and the ones people proposed, that a detection keeps.
+/// </summary>
+public class KnowledgeCandidatesDto
+{
+    public DateTime? DetectedDate { get; set; }
+    public double Seconds { get; set; }
+    public int NotesRead { get; set; }
+    public List<KnowledgeCandidateDto> Candidates { get; set; } = new();
+
+    public override string ToString() => $"{Candidates?.Count ?? 0} candidates, detected {DetectedDate:yyyy-MM-dd HH:mm}";
+}
+
+/// <summary>A candidate dismissed (K12): its key and name; of a group of similar notes, also its notes (its name can change).</summary>
+public class KnowledgeDismissedItemDto
+{
+    public string Key { get; set; }
+    public string Name { get; set; }
+    public EnumKnowledgeCandidateSource Source { get; set; }
+    public List<Guid> NoteIds { get; set; }
+    public DateTime Date { get; set; }
+}
+
+/// <summary>What was dismissed in a repository (K9, AI/AI_KNOWLEDGE_DISMISSED), the last ones first.</summary>
+public class KnowledgeDismissedDto
+{
+    public List<KnowledgeDismissedItemDto> Items { get; set; } = new();
+}
+
+/// <summary>Accepting a candidate (K12): which one, and the name and the classes of its card.</summary>
+public class KnowledgeCandidateAcceptDto
+{
+    public string Key { get; set; }
+    public string Name { get; set; }
+    public List<string> Classes { get; set; } = new();
+
+    public override string ToString() => $"candidate «{Key}» as «{Name}» [{string.Join(", ", Classes ?? new())}]";
+}
+
+/// <summary>«Propose as knowledge card» (K13): the note of a saved extraction and the name proposed.</summary>
+public class KnowledgeCardProposalDto
+{
+    public Guid ExtractionNoteId { get; set; }
+    public string Name { get; set; }
+
+    public override string ToString() => $"extraction {ExtractionNoteId} as «{Name}»";
+}
+
+/// <summary>What a detection did (K11): whether it ran (at most once a day), the candidates there are and how many are new.</summary>
+public class KnowledgeDetectionDto
+{
+    public bool Ran { get; set; }
+    // Stopped halfway: nothing was written, the next run starts it again.
+    public bool Canceled { get; set; }
+    public int Candidates { get; set; }
+    public int New { get; set; }
+    public int NotesRead { get; set; }
+    public double Seconds { get; set; }
+
+    public override string ToString() => Ran ? $"{Candidates} candidates ({New} new), {NotesRead} notes read in {Seconds:0.0} s" : Canceled ? "canceled" : "already done today";
+}
+
+/// <summary>The text of a note for the detection of candidates (K11), read by pages.</summary>
+public class NoteTextDto
+{
+    public Guid NoteId { get; set; }
+    public string Topic { get; set; }
+    public string Description { get; set; }
+    public string ContentType { get; set; }
+}
+
+/// <summary>Two notes linked, for the groups of similar notes (K10): how similar they are (1, related by a person).</summary>
+public class NotePairDto
+{
+    public Guid FromId { get; set; }
+    public Guid ToId { get; set; }
+    public double Weight { get; set; }
+}

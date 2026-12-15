@@ -63,4 +63,22 @@ public interface IKntKnowledgeService
 
     /// <summary>«To review» (K7, K18, K19): cards edited by hand, contradictions not reviewed and proposals to archive.</summary>
     Task<Result<List<KnowledgeReviewItemDto>>> GetCardsToReviewAsync();
+
+    /// <summary>The candidates (K9): the subjects the last detection found and the ones people proposed. Guest.</summary>
+    Task<Result<KnowledgeCandidatesDto>> GetCandidatesAsync();
+
+    /// <summary>A candidate accepted (K12): its card, empty, with its notes to start from. ProjectManager.</summary>
+    Task<Result<NoteDto>> AcceptCandidateAsync(KnowledgeCandidateAcceptDto candidate);
+
+    /// <summary>A candidate dismissed (K12), by its key: not found again. The ones left. ProjectManager.</summary>
+    Task<Result<KnowledgeCandidatesDto>> DismissCandidateAsync(string key);
+
+    /// <summary>«Propose as knowledge card» (K13): a candidate from a saved extraction. Staff.</summary>
+    Task<Result<KnowledgeCandidateDto>> ProposeCardAsync(KnowledgeCardProposalDto proposal);
+
+    /// <summary>
+    /// The detection of candidates (K10, K11), without the AI: Staff, only with the job on and its lease here, once a day at most.
+    /// Canceled, it says so and nothing is written.
+    /// </summary>
+    Task<Result<KnowledgeDetectionDto>> DetectCandidatesAsync(CancellationToken cancellationToken = default);
 }

@@ -22,6 +22,11 @@ internal class FakeKntKnowledgeService : IKntKnowledgeService
     public Func<Guid, Task<Result<KnowledgeCardInfoDto>>>? KeepEditedCardAsyncImpl { get; set; }
     public Func<Task<Result<List<KnowledgeReviewItemDto>>>>? GetCardsToReviewAsyncImpl { get; set; }
     public Func<Task<Result<KnowledgeBaseDto>>>? GetBaseAsyncImpl { get; set; }
+    public Func<Task<Result<KnowledgeCandidatesDto>>>? GetCandidatesAsyncImpl { get; set; }
+    public Func<KnowledgeCandidateAcceptDto, Task<Result<NoteDto>>>? AcceptCandidateAsyncImpl { get; set; }
+    public Func<string, Task<Result<KnowledgeCandidatesDto>>>? DismissCandidateAsyncImpl { get; set; }
+    public Func<KnowledgeCardProposalDto, Task<Result<KnowledgeCandidateDto>>>? ProposeCardAsyncImpl { get; set; }
+    public Func<CancellationToken, Task<Result<KnowledgeDetectionDto>>>? DetectCandidatesAsyncImpl { get; set; }
 
     public Task<Result<KnowledgeSettingsDto>> GetSettingsAsync() =>
         (GetSettingsAsyncImpl ?? throw new NotSupportedException($"{nameof(GetSettingsAsync)} not configured for this test"))();
@@ -70,4 +75,19 @@ internal class FakeKntKnowledgeService : IKntKnowledgeService
 
     public Task<Result<KnowledgeBaseDto>> GetBaseAsync() =>
         (GetBaseAsyncImpl ?? throw new NotSupportedException($"{nameof(GetBaseAsync)} not configured for this test"))();
+
+    public Task<Result<KnowledgeCandidatesDto>> GetCandidatesAsync() =>
+        (GetCandidatesAsyncImpl ?? throw new NotSupportedException($"{nameof(GetCandidatesAsync)} not configured for this test"))();
+
+    public Task<Result<NoteDto>> AcceptCandidateAsync(KnowledgeCandidateAcceptDto candidate) =>
+        (AcceptCandidateAsyncImpl ?? throw new NotSupportedException($"{nameof(AcceptCandidateAsync)} not configured for this test"))(candidate);
+
+    public Task<Result<KnowledgeCandidatesDto>> DismissCandidateAsync(string key) =>
+        (DismissCandidateAsyncImpl ?? throw new NotSupportedException($"{nameof(DismissCandidateAsync)} not configured for this test"))(key);
+
+    public Task<Result<KnowledgeCandidateDto>> ProposeCardAsync(KnowledgeCardProposalDto proposal) =>
+        (ProposeCardAsyncImpl ?? throw new NotSupportedException($"{nameof(ProposeCardAsync)} not configured for this test"))(proposal);
+
+    public Task<Result<KnowledgeDetectionDto>> DetectCandidatesAsync(CancellationToken cancellationToken = default) =>
+        (DetectCandidatesAsyncImpl ?? throw new NotSupportedException($"{nameof(DetectCandidatesAsync)} not configured for this test"))(cancellationToken);
 }

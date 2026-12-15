@@ -117,7 +117,8 @@ propio.**
   mesa `Ai`, `Idle`, con testigo, periódico, apagado de serie, cada 30 min entre las 01:00 y las 06:00, 3 fichas por ejecución): cada
   ficha es una unidad (`NextCardToMaintainAsync`, y `AiKnowledgeWriter.WriteAsync` con `maintenance: true`: los comandos Staff que solo
   trabajan con el trabajo encendido y su testigo aquí); no cede a mitad de una ficha (cancelada, no se toca), sí entre dos (`MoreWork`). Con
-  el LLM recomendado (su condición). La línea: «2 cards written · 1 updated · 1 archived». Detalle en `Atlas-documentos-y-resumenes.md`.
+  el LLM recomendado (su condición). Antes de las fichas, una vez al día, detecta las candidatas, sin IA (5.5a). La línea: «2 cards written ·
+  1 updated · 1 archived · 4 new candidates». Detalle en `Atlas-documentos-y-resumenes.md`.
 - «Background work on this computer» (`IKntJobHost.AutomaticWork`; apagado en `ClientWin`, encendido en el `Server` y KNote Local):
   apagado, no se hace el trabajo automático de la mesa `Ai` (periódicos y empujones), pero sí lo que pide una persona y lo que KNote lanza
   tras su trabajo; la mesa ligera no cambia.

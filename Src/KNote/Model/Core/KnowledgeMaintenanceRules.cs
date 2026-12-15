@@ -90,7 +90,7 @@ public static class KnowledgeMaintenanceRules
     }
 
     /// <summary>The line of a run in the panel of the jobs: «2 cards written · 1 updated · 1 archived · 1 failed».</summary>
-    public static string Outcome(int written, int updated, int archived, int failed)
+    public static string Outcome(int written, int updated, int archived, int failed, int newCandidates = 0)
     {
         var parts = new List<string>();
         if (written > 0)
@@ -101,6 +101,8 @@ public static class KnowledgeMaintenanceRules
             parts.Add(parts.Count == 0 ? (archived == 1 ? "1 card archived" : $"{archived:N0} cards archived") : $"{archived:N0} archived");
         if (failed > 0)
             parts.Add(parts.Count == 0 ? (failed == 1 ? "1 card failed" : $"{failed:N0} cards failed") : $"{failed:N0} failed");
+        if (KnowledgeCandidateRules.Outcome(newCandidates) is string candidates)
+            parts.Add(candidates);
         return string.Join(" · ", parts);
     }
 
