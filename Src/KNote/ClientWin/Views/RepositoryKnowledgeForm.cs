@@ -10,7 +10,7 @@ namespace KNote.ClientWin.Views;
 // Section «Knowledge base» of the KNote Atlas window (RepositoryKnowledgeCtrl, stage 5, 5.4a), built here and not in the Designer, as
 // «Extract knowledge»: the line of the job, the summary of the cards, the buttons of the card selected (New card…, Open, Write now or
 // Update now, Rewrite, Archive or Reactivate, Open the catalog, Refresh), the list (a row per class of a card, as the catalog), the model,
-// what the last action said, the progress of the run of a card (Cancel, Open the note), «Candidates» (5.5b: Accept…, Dismiss, Open note,
+// what the last action said, the progress of the run of a card (Cancel, Open the note), «Candidates» (5.5b: Accept…, Add to a card…, Dismiss, Open note,
 // Open extraction), «To review» (5.4b: the buttons of the kind of the item selected) and the settings with Save. Always used embedded
 // (PanelView()) inside AtlasForm: the form never creates its window, so nothing here uses its BeginInvoke. Sizes and margins in pixels at
 // 96 dpi, through Px (the form never loads, so nothing scales what is built here).
@@ -46,6 +46,7 @@ public class RepositoryKnowledgeForm : KntForm, IViewKnowledge
     private readonly Label _candidatesSummary;
     private readonly FlowLayoutPanel _candidateButtons;
     private readonly Button _accept;
+    private readonly Button _addToCard;
     private readonly Button _dismiss;
     private readonly Button _openSample;
     private readonly Button _openExtraction;
@@ -143,6 +144,7 @@ public class RepositoryKnowledgeForm : KntForm, IViewKnowledge
         AddSpanRow(_candidatesSummary);
         _candidateButtons = Buttons();
         _accept = AddButton(_candidateButtons, KnowledgeCandidateSectionRules.Accept, async () => await _ctrl.AcceptCandidateAsync());
+        _addToCard = AddButton(_candidateButtons, KnowledgeAddRules.Add, async () => await _ctrl.AddCandidateToCardAsync());
         _dismiss = AddButton(_candidateButtons, KnowledgeCandidateSectionRules.Dismiss, async () => await _ctrl.DismissCandidateAsync());
         _openSample = AddButton(_candidateButtons, KnowledgeCandidateSectionRules.OpenNote, () => OpenNoteAsync(_openSample,
             _ctrl.CandidateNotes.Select(n => (n.NoteNumber, KnowledgeCandidateSectionRules.Sample(n))).ToList()));
@@ -269,9 +271,9 @@ public class RepositoryKnowledgeForm : KntForm, IViewKnowledge
         KntMessageBox.Show(question, caption, MessageBoxButtons.OKCancel, MessageBoxIcon.Question,
             cancelByDefault ? MessageBoxDefaultButton.Button2 : MessageBoxDefaultButton.Button1) == DialogResult.OK;
 
-    public KnowledgeNewCardInput AskNewCard(IReadOnlyList<string> profileClasses, KnowledgeNewCardInput previous)
+    public KnowledgeNewCardInput AskNewCard(IReadOnlyList<string> profileClasses, IReadOnlyList<KnowledgeCardInfoDto> cards, KnowledgeNewCardInput previous)
     {
-        using var form = new KnowledgeNewCardForm(profileClasses, previous);
+        using var form = new KnowledgeNewCardForm(profileClasses, cards, previous);
         return form.ShowDialog(_scroll.FindForm()) == DialogResult.OK ? form.Input : null;
     }
 
@@ -281,10 +283,18 @@ public class RepositoryKnowledgeForm : KntForm, IViewKnowledge
         return form.ShowDialog(_scroll.FindForm()) == DialogResult.OK ? form.Comment : null;
     }
 
-    public KnowledgeNewCardInput AskAcceptCandidate(IReadOnlyList<string> profileClasses, KnowledgeCandidateDto candidate, KnowledgeNewCardInput previous)
+    public KnowledgeNewCardInput AskAcceptCandidate(IReadOnlyList<string> profileClasses, IReadOnlyList<KnowledgeCardInfoDto> cards,
+        KnowledgeCandidateDto candidate, KnowledgeNewCardInput previous)
     {
-        using var form = new KnowledgeNewCardForm(profileClasses, previous, candidate);
+        using var form = new KnowledgeNewCardForm(profileClasses, cards, previous, candidate);
         return form.ShowDialog(_scroll.FindForm()) == DialogResult.OK ? form.Input : null;
+    }
+
+    // «Add to a card…» (5.5c).
+    public Guid? AskCardToAdd(KnowledgeAddToCardInput input)
+    {
+        using var form = new KnowledgeAddToCardForm(input);
+        return form.ShowDialog(_scroll.FindForm()) == DialogResult.OK ? form.CardNoteId : null;
     }
 
     #endregion
@@ -329,6 +339,7 @@ public class RepositoryKnowledgeForm : KntForm, IViewKnowledge
         _candidatesSummary.Text = _ctrl.CandidatesSummary;
         _candidateButtons.Visible = _candidates.Visible = _ctrl.Candidates?.Candidates.Count > 0;
         _accept.Enabled = _ctrl.CanAcceptCandidate;
+        _addToCard.Enabled = _ctrl.CanAddCandidateToCard;
         _dismiss.Enabled = _ctrl.CanDismissCandidate;
         _openSample.Enabled = _ctrl.CandidateNotes.Count > 0;
         _openExtraction.Visible = _ctrl.CanOpenExtraction;

@@ -3,6 +3,7 @@ using KNote.Model;
 using KNote.Model.Core;
 using KNote.Model.Dto;
 using KNote.Service.Core;
+using KNote.Service.ServicesCommands;
 using KNote.Tests.Helpers;
 
 namespace KNote.Tests.ServiceTests;
@@ -174,6 +175,102 @@ public class KnowledgeCandidatesServiceTests
         Assert.IsFalse((await fixture.Service.Knowledge.ProposeCardAsync(new KnowledgeCardProposalDto { ExtractionNoteId = extraction.NoteId, Name = " " })).IsValid);
     }
 
+    // «Add to a card…» (5.5c).
+    [TestMethod]
+    [DataRow("Dapper")]
+    [DataRow("EntityFramework")]
+    public async Task ACandidateAddedToACard_ItsNotesWaitToBeRead_AndItLeavesTheListForGood(string orm)
+    {
+        using var fixture = await SemanticIndexFixture.CreateAsync(orm);
+        var knowledge = fixture.Service.Knowledge;
+        var notes = (await AddSubjectAsync(fixture, "Motorola", 9)).Select(n => n.NoteId).ToList();
+        await DetectAsync(fixture);
+        var card = (await knowledge.CreateCardAsync(new KnowledgeCardNewDto { Name = "Processors", StartNoteIds = notes.Take(2).ToList() })).Entity;
+        var text = KnowledgeCard.WithoutHeader((await fixture.Service.Notes.GetAsync(card.NoteId)).Entity.Description);
+
+        var added = await knowledge.AddNotesToCardAsync(new KnowledgeAddNotesDto { CardNoteId = card.NoteId, CandidateKey = "motorola" });
+
+        Assert.IsTrue(added.IsValid, added.ErrorMessage);
+        Assert.AreEqual((7, 2, 0), (added.Entity.Added, added.Entity.AlreadyThere, added.Entity.LeftOut));
+        var info = (await knowledge.GetCardsAsync()).Entity.Single();
+        CollectionAssert.AreEqual(notes.Take(2).ToList(), info.Header.StartNoteIds, "the ones it started from, as they were");
+        CollectionAssert.AreEquivalent(notes.Skip(2).ToList(), info.Header.AddedNoteIds);
+        CollectionAssert.AreEquivalent(notes.Skip(2).ToList(), info.Header.PendingNoteIds);
+        Assert.IsFalse(info.EditedByHand, "adding notes is not editing it by hand");
+        Assert.AreEqual(text, KnowledgeCard.WithoutHeader((await fixture.Service.Notes.GetAsync(card.NoteId)).Entity.Description));
+        Assert.IsEmpty((await knowledge.GetCandidatesAsync()).Entity.Candidates);
+        Assert.AreEqual(0, (await DetectAsync(fixture)).Candidates, "there is no card of its name: it doesn't come back");
+        Assert.AreEqual(KntKnowledgeCandidateTexts.NotThere,
+            (await knowledge.AddNotesToCardAsync(new KnowledgeAddNotesDto { CardNoteId = card.NoteId, CandidateKey = "motorola" })).ErrorMessage);
+    }
+
+    [TestMethod]
+    public async Task ACandidateWhoseNotesTheCardHas_IsDecidedToo_AndAnExtractionWithNothingNewIsAnError()
+    {
+        using var fixture = await SemanticIndexFixture.CreateAsync();
+        var knowledge = fixture.Service.Knowledge;
+        var notes = await AddSubjectAsync(fixture, "Motorola", 9);
+        await DetectAsync(fixture);
+        var card = (await knowledge.CreateCardAsync(new KnowledgeCardNewDto { Name = "Processors", StartNoteIds = notes.Select(n => n.NoteId).ToList() })).Entity;
+        var extraction = await AddExtractionAsync(fixture, notes.Take(3).Select(n => (n.NoteId, n.NoteNumber)));
+
+        var fromExtraction = await knowledge.AddNotesToCardAsync(new KnowledgeAddNotesDto { CardNoteId = card.NoteId, ExtractionNoteId = extraction.NoteId });
+        var fromCandidate = await knowledge.AddNotesToCardAsync(new KnowledgeAddNotesDto { CardNoteId = card.NoteId, CandidateKey = "motorola" });
+
+        Assert.AreEqual(KntKnowledgeTexts.NothingToAdd("Processors"), fromExtraction.ErrorMessage);
+        Assert.IsTrue(fromCandidate.IsValid, fromCandidate.ErrorMessage);
+        Assert.AreEqual((0, 9), (fromCandidate.Entity.Added, fromCandidate.Entity.AlreadyThere));
+        Assert.IsEmpty((await knowledge.GetCandidatesAsync()).Entity.Candidates);
+        Assert.IsEmpty((await knowledge.GetCardsAsync()).Entity.Single().Header.PendingNoteIds);
+    }
+
+    [TestMethod]
+    public async Task AnExtractionAddedToACard_WithoutItsDeletedNotes_AtMostTwentyEachTime()
+    {
+        using var fixture = await SemanticIndexFixture.CreateAsync();
+        var knowledge = fixture.Service.Knowledge;
+        var notes = new List<NoteDto>();
+        for (var i = 0; i < 22; i++)
+            notes.Add(await fixture.AddNoteAsync($"Network {i}", "x"));
+        var extraction = await AddExtractionAsync(fixture, notes.Select(n => (n.NoteId, n.NoteNumber)).Prepend((Guid.NewGuid(), 999)));
+        var card = (await knowledge.CreateCardAsync(new KnowledgeCardNewDto { Name = "Networks" })).Entity;
+        var add = new KnowledgeAddNotesDto { CardNoteId = card.NoteId, ExtractionNoteId = extraction.NoteId };
+
+        var first = await knowledge.AddNotesToCardAsync(add);
+        var second = await knowledge.AddNotesToCardAsync(add);
+
+        Assert.IsTrue(first.IsValid, first.ErrorMessage);
+        Assert.AreEqual((20, 0, 2), (first.Entity.Added, first.Entity.AlreadyThere, first.Entity.LeftOut));
+        Assert.AreEqual((2, 20, 0), (second.Entity.Added, second.Entity.AlreadyThere, second.Entity.LeftOut));
+        CollectionAssert.AreEqual(notes.Select(n => n.NoteId).ToList(), second.Entity.Card.Header.PendingNoteIds);
+        Assert.AreEqual(extraction.Description, (await fixture.Service.Notes.GetAsync(extraction.NoteId)).Entity.Description, "the extraction doesn't change");
+    }
+
+    [TestMethod]
+    public async Task OnlyToAnActiveCard_FromACandidateOrAnExtraction_ThatStaysIfItCouldNot()
+    {
+        using var fixture = await SemanticIndexFixture.CreateAsync();
+        var knowledge = fixture.Service.Knowledge;
+        var notes = await AddSubjectAsync(fixture, "Motorola", 9);
+        await DetectAsync(fixture);
+        var card = (await knowledge.CreateCardAsync(new KnowledgeCardNewDto { Name = "Processors" })).Entity;
+        Assert.IsTrue((await knowledge.ArchiveCardAsync(card.NoteId)).IsValid);
+
+        async Task<string> ErrorAsync(Guid cardId, string? key = null, Guid? extractionId = null)
+        {
+            var res = await knowledge.AddNotesToCardAsync(new KnowledgeAddNotesDto { CardNoteId = cardId, CandidateKey = key, ExtractionNoteId = extractionId });
+            Assert.IsFalse(res.IsValid);
+            return res.ErrorMessage;
+        }
+
+        Assert.AreEqual(KntKnowledgeTexts.Archived("Processors"), await ErrorAsync(card.NoteId, "motorola"));
+        Assert.AreEqual(KntKnowledgeTexts.NotACard, await ErrorAsync(notes[0].NoteId, "motorola"));
+        StringAssert.Contains(await ErrorAsync(card.NoteId), KntKnowledgeTexts.AddFromWhere);
+        StringAssert.Contains(await ErrorAsync(card.NoteId, "motorola", notes[0].NoteId), KntKnowledgeTexts.AddFromWhere);
+        Assert.AreEqual(KntKnowledgeCandidateTexts.NotAnExtraction, await ErrorAsync(card.NoteId, null, notes[0].NoteId));
+        Assert.HasCount(1, (await knowledge.GetCandidatesAsync()).Entity.Candidates);
+    }
+
     // A detection as the job does it, without its conditions (the job on, its lease here, once a day).
     private static async Task<KnowledgeDetectionDto> DetectAsync(SemanticIndexFixture fixture)
     {
@@ -211,7 +308,7 @@ public class KnowledgeCandidatesServiceTests
         Assert.IsTrue(res.IsValid, res.ErrorMessage);
     }
 
-    private static async Task<NoteDto> AddExtractionAsync(SemanticIndexFixture fixture, IEnumerable<(Guid Id, int Number)> sources)
+    internal static async Task<NoteDto> AddExtractionAsync(SemanticIndexFixture fixture, IEnumerable<(Guid Id, int Number)> sources)
     {
         var type = await fixture.Service.Repository.NoteTypes.AddAsync(new NoteTypeDto { NoteTypeId = Guid.NewGuid(), Name = KntConst.ExtractionTag });
         Assert.IsTrue(type.IsValid, type.ErrorMessage);

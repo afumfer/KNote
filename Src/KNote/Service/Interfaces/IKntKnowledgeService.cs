@@ -70,6 +70,10 @@ public interface IKntKnowledgeService
     /// <summary>A candidate accepted (K12): its card, empty, with its notes to start from. ProjectManager.</summary>
     Task<Result<NoteDto>> AcceptCandidateAsync(KnowledgeCandidateAcceptDto candidate);
 
+    /// <summary>«Add to a card…» (5.5c): the notes of a candidate or of a saved extraction added to a card, that reads them the next time it
+    /// is written; the candidate leaves the list. ProjectManager.</summary>
+    Task<Result<KnowledgeAddedNotesDto>> AddNotesToCardAsync(KnowledgeAddNotesDto notes);
+
     /// <summary>A candidate dismissed (K12), by its key: not found again. The ones left. ProjectManager.</summary>
     Task<Result<KnowledgeCandidatesDto>> DismissCandidateAsync(string key);
 

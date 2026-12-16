@@ -14,7 +14,7 @@ public static class KnowledgeCandidateSectionRules
     public const string Title = "Candidates";
     public const string Help = "Subjects that could have a card, found in the notes without the AI: terms of the glossary, names repeated in " +
         "many notes and groups of similar notes; and the ones people propose from an extraction. A ProjectManager accepts them (the card is " +
-        "created) or dismisses them (they are not found again).";
+        "created), adds their notes to a card that exists, or dismisses them (they are not found again).";
     public const string Accept = "Accept…";
     public const string AcceptTitle = "Accept candidate";
     public const string Dismiss = "Dismiss";

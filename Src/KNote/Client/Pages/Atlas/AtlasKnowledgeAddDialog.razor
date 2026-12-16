@@ -1,0 +1,90 @@
+@using KNote.Model.Core
+@* KNote Atlas, stage 5 (5.5c): «Add to a card…» of a candidate (CandidateKey) or of a saved extraction (ExtractionNoteId): the card, among
+   the active ones (the one it looks like, chosen already), and what it will do before accepting it. «Add» asks the Server, that adds its
+   notes to the card without writing it; its errors are shown here and the dialog stays open. *@
+@implements IDisposable
+@inject DialogService dialogService
+@inject IStore store
+
+<KntDialogFrame Icon="playlist_add" Title="@KnowledgeAddRules.AddTitle" Subtitle="@From" OnClose="OnCancel">
+    <ChildContent>
+        <RadzenStack Gap="0.75rem">
+            @if (options.Count == 0)
+            {
+                <RadzenText TextStyle="TextStyle.Body2" class="rz-my-0">@KnowledgeAddRules.NoCards</RadzenText>
+            }
+            else
+            {
+                <KntField Label="@KnowledgeAddRules.CardLabel" Component="KnowledgeAddCard" Help="@KnowledgeAddRules.AddHelp">
+                    <RadzenDropDown Name="KnowledgeAddCard" TValue="Guid?" @bind-Value="@cardId" Data="@options" TextProperty="Text" ValueProperty="Value"
+                                    AllowFiltering="true" FilterCaseSensitivity="FilterCaseSensitivity.CaseInsensitive" Placeholder="Choose a card" Style="width: 100%" />
+                </KntField>
+                <RadzenText TextStyle="TextStyle.Body2" class="rz-my-0">@KnowledgeAddRules.Preview(Card, NoteIds)</RadzenText>
+            }
+            @if (error != null)
+            {
+                <RadzenText TextStyle="TextStyle.Body2" class="rz-color-danger rz-my-0">@error</RadzenText>
+            }
+        </RadzenStack>
+    </ChildContent>
+    <Footer>
+        <RadzenStack Orientation="Orientation.Horizontal" AlignItems="AlignItems.Center" JustifyContent="JustifyContent.End" Gap="0.5rem">
+            <RadzenButton Text="Cancel" ButtonStyle="ButtonStyle.Base" Variant="Variant.Text" Click="OnCancel" />
+            <RadzenButton Text="@KnowledgeAddRules.AddAction" Icon="check" ButtonStyle="ButtonStyle.Primary" IsBusy="@adding.IsBusy" Disabled="@(Card == null)" Click="OnAdd" />
+        </RadzenStack>
+    </Footer>
+</KntDialogFrame>
+
+@code {
+    private sealed record Option(string Text, Guid? Value);
+
+    // What is added, in words (the subtitle), its name (to choose the card it looks like) and its notes.
+    [Parameter, EditorRequired] public string From { get; set; } = null!;
+    [Parameter, EditorRequired] public string Name { get; set; } = null!;
+    [Parameter, EditorRequired] public List<Guid> NoteIds { get; set; } = null!;
+    [Parameter, EditorRequired] public List<KnowledgeCardInfoDto> Cards { get; set; } = null!;
+    [Parameter] public string? CandidateKey { get; set; }
+    [Parameter] public Guid? ExtractionNoteId { get; set; }
+
+    private List<Option> options = [];
+    private Guid? cardId;
+    private string? error;
+    private bool closed;
+    private readonly KntSingleFlight adding = new();
+
+    private KnowledgeCardInfoDto? Card => Cards.FirstOrDefault(c => c.NoteId == cardId);
+
+    protected override void OnInitialized()
+    {
+        options = KnowledgeAddRules.Cards(Cards).Select(c => new Option(KnowledgeAddRules.Card(c), c.NoteId)).ToList();
+        cardId = KnowledgeAddRules.ProposedCard(Name, NoteIds, Cards)?.NoteId;
+    }
+
+    private Task OnAdd() => adding.RunAsync(async () =>
+    {
+        if (cardId is not Guid id)
+            return;
+        error = null;
+        var result = await store.Knowledge.AddNotesToCardAsync(new KnowledgeAddNotesDto { CardNoteId = id, CandidateKey = CandidateKey, ExtractionNoteId = ExtractionNoteId });
+        if (result.IsValid)
+            CloseDialog(result.Entity);
+        else
+            error = result.ErrorMessage;
+    });
+
+    private void OnCancel()
+    {
+        if (!adding.IsBusy)
+            CloseDialog(null);
+    }
+
+    private void CloseDialog(object? result)
+    {
+        if (closed)
+            return;
+        closed = true;
+        dialogService.Close(result);
+    }
+
+    public void Dispose() => closed = true;
+}

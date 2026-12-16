@@ -303,6 +303,73 @@ public class KnowledgeMaintenanceJobTests
         Assert.AreEqual(calls, model.Calls);
     }
 
+    // «Add to a card…» (5.5c): notes its search doesn't find.
+    [TestMethod]
+    [DataRow("Dapper")]
+    [DataRow("EntityFramework")]
+    public async Task NotesAddedToTheCard_AreReadByTheNextRun_OnlyThem_AndTheOnesAddedMeanwhileByTheNextOne(string orm)
+    {
+        using var fixture = await SemanticIndexFixture.CreateAsync(orm);
+        var history = await fixture.AddNoteAsync("CPC history", $"The Amstrad CPC: {Cpc}.");
+        var games = await fixture.AddNoteAsync("CPC games", $"Games of the Amstrad CPC: {Cpc}.");
+        var tape = await fixture.AddNoteAsync("Tape recorder", "It loads slowly.");
+        var late = await fixture.AddNoteAsync("Joystick", "Two buttons.");
+        var extraction = await KnowledgeCandidatesServiceTests.AddExtractionAsync(fixture, [(history.NoteId, history.NoteNumber), (tape.NoteId, tape.NoteNumber)]);
+        await fixture.RunAsync();
+        var card = await CreateCardAsync(fixture, "Amstrad CPC");
+        var round = 0;
+        var addLate = false;
+        var (engine, model) = await InstallationAsync(fixture, request =>
+        {
+            if (addLate)
+            {
+                // Another person adds a note while the card is being written.
+                addLate = false;
+                var note = fixture.Service.Notes.GetAsync(card.NoteId).GetAwaiter().GetResult().Entity;
+                var header = KnowledgeCard.ReadHeader(note.Description);
+                KnowledgeAddRules.AddTo(header, [late.NoteId]);
+                note.Description = KnowledgeCard.WithHeader(note.Description, header);
+                Assert.IsTrue(fixture.Service.Notes.SaveAsync(note).GetAwaiter().GetResult().IsValid);
+            }
+            var answer = AnswerAll(request, Interlocked.Increment(ref round));
+            // Of the note added, more facts than a card has: the ones it had stay all the same.
+            return request.StartsWith("This is the card", StringComparison.Ordinal)
+                ? answer.Replace("## Facts\n", "## Facts\n" + string.Join("\n", Enumerable.Range(1, 70).Select(i => $"- New {i} (#{tape.NoteNumber}).")) + "\n")
+                : answer;
+        });
+        Assert.AreEqual(EnumJobRunResult.Done, (await RunAsync(engine)).Result);
+        Assert.AreEqual(2, (await CardAsync(fixture, card.NoteId)).Sources);
+        var before = FactLines((await fixture.Service.Notes.GetAsync(card.NoteId)).Entity.Description);
+
+        var added = await fixture.Service.Knowledge.AddNotesToCardAsync(new KnowledgeAddNotesDto { CardNoteId = card.NoteId, ExtractionNoteId = extraction.NoteId });
+        Assert.IsTrue(added.IsValid, added.ErrorMessage);
+        Assert.AreEqual((1, 1), (added.Entity.Added, added.Entity.AlreadyThere));
+        var calls = model.Calls;
+        addLate = true;
+        var updated = await RunAsync(engine);
+
+        Assert.AreEqual((EnumJobRunResult.Done, "1 card updated"), (updated.Result, updated.Message));
+        Assert.AreEqual(2, model.Calls - calls, "the batch of the note added and the final call");
+        var info = await CardAsync(fixture, card.NoteId);
+        CollectionAssert.AreEquivalent(new[] { history.NoteId, games.NoteId, tape.NoteId }, info.Header.Sources.Select(s => s.NoteId).ToList());
+        CollectionAssert.AreEqual(new[] { tape.NoteId, late.NoteId }, info.Header.AddedNoteIds);
+        CollectionAssert.AreEqual(new[] { late.NoteId }, info.Header.PendingNoteIds, "added while it was written: for the next time");
+        Assert.IsFalse(info.EditedByHand);
+        var after = FactLines((await fixture.Service.Notes.GetAsync(card.NoteId)).Entity.Description);
+        CollectionAssert.IsSubsetOf(before, after, "the facts it had, as they were");
+        Assert.IsTrue(after.Any(f => f.Contains($"#{tape.NoteNumber})")));
+        Assert.HasCount(KnowledgeAddRules.MaxCardFacts, after);
+
+        Assert.AreEqual(EnumJobRunResult.Done, (await RunAsync(engine)).Result);
+        Assert.AreEqual(4, (await CardAsync(fixture, card.NoteId)).Sources);
+        Assert.AreEqual(EnumJobRunResult.NothingToDo, (await RunAsync(engine)).Result);
+
+        // «Rewrite»: the ones added, too.
+        var rewrite = await fixture.Service.Knowledge.PrepareCardAsync(new KnowledgeCardRequestDto { NoteId = card.NoteId, Rewrite = true });
+        Assert.IsTrue(rewrite.IsValid, rewrite.ErrorMessage);
+        Assert.AreEqual(4, rewrite.Entity.Sources.Notes.Count);
+    }
+
     [TestMethod]
     public async Task ByParts_OfALongNoteChanged_ItsChangedPartIsRead_AndWithMoreThanHalfChanged_ItIsWrittenWhole()
     {

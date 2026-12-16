@@ -19,6 +19,8 @@ public static class KnowledgeWritingRules
     // The words of «Facts», «Timeline», «Open questions» and «Contradictions» around the current state, in the final call.
     public const int OtherPartsWords = 900;
     public const int MaxFacts = 40;
+    // The words of each fact over MaxFacts, in a card that can have more (KnowledgeAddRules.MaxFacts).
+    private const int FactWords = 20;
     public const int MaxPeopleNotesWords = 600;
 
     private static readonly Regex Heading = new(
@@ -31,8 +33,8 @@ public static class KnowledgeWritingRules
     /// <summary>The parts of the final answer, as the model wrote them (each one empty if it wrote none, or only that there was nothing).</summary>
     public sealed record Parts(string CurrentState, string Facts, string Timeline, string OpenQuestions, string Contradictions);
 
-    /// <summary>The words the final call writes: the current state and the other parts.</summary>
-    public static int FinalWords(int words) => Words(words) + OtherPartsWords;
+    /// <summary>The words the final call writes: the current state and the other parts, more with more facts than the usual ones.</summary>
+    public static int FinalWords(int words, int maxFacts = MaxFacts) => Words(words) + OtherPartsWords + Math.Max(0, maxFacts - MaxFacts) * FactWords;
 
     /// <summary>The words of the current state, between the limits of the settings.</summary>
     public static int Words(int words) =>
@@ -72,7 +74,7 @@ public static class KnowledgeWritingRules
     /// the card (data, true: the AI takes it into account and never contradicts it without saying so).
     /// </summary>
     public static string FinalRequest(string name, IReadOnlyList<string> classes, int words, int notesCount, IReadOnlyList<string> notes,
-        string peopleNotes, string language, string mark = NoteCitationLinker.DefaultMark)
+        string peopleNotes, string language, string mark = NoteCitationLinker.DefaultMark, int maxFacts = MaxFacts)
     {
         var cite = NoteCitationLinker.Example(mark);
         var text = new StringBuilder();
@@ -81,7 +83,7 @@ public static class KnowledgeWritingRules
         text.Append("its line:\n\n");
         text.Append($"1. «{KnowledgeCard.CurrentStateHeading}»: what the subject is and how it is today, in prose, about {Words(words):N0} words and no ");
         text.Append("more; headings, if any, of level 3 (###).\n");
-        text.Append($"2. «{KnowledgeCard.FactsHeading}»: the most important facts first, at most {MaxFacts}, one per line as «- the fact ({cite}).», ");
+        text.Append($"2. «{KnowledgeCard.FactsHeading}»: the most important facts first, at most {maxFacts}, one per line as «- the fact ({cite}).», ");
         text.Append("each one with the notes it comes from and its date when the notes give it. A fact without a note is not written.\n");
         text.Append($"3. «{KnowledgeCard.TimelineHeading}»: what happened in order of date, one line per event as «- yyyy-mm-dd: what happened ");
         text.Append($"({cite})» (or yyyy-mm, or yyyy, as precise as the notes give it): only events with their date, never opinions, ");
@@ -113,7 +115,7 @@ public static class KnowledgeWritingRules
     /// others as they are.
     /// </summary>
     public static string UpdateRequest(string name, IReadOnlyList<string> classes, int words, KnowledgeCardUpdateDto update, int notesCount,
-        IReadOnlyList<string> notes, string peopleNotes, string language, string mark = NoteCitationLinker.DefaultMark)
+        IReadOnlyList<string> notes, string peopleNotes, string language, string mark = NoteCitationLinker.DefaultMark, int maxFacts = MaxFacts)
     {
         var cite = NoteCitationLinker.Example(mark);
         var kept = Lines(update?.KeptFacts);
@@ -126,7 +128,7 @@ public static class KnowledgeWritingRules
         text.Append($"1. «{KnowledgeCard.CurrentStateHeading}»: the current state below, brought up to date: keep what is still true and change only ");
         text.Append($"what the notes now say otherwise; in prose, about {Words(words):N0} words and no more; headings, if any, of level 3 (###).\n");
         text.Append($"2. «{KnowledgeCard.FactsHeading}»: only the facts of the notes below: the facts to review as they are now (changed, or left out if ");
-        text.Append($"the notes no longer say them) and the new ones, the most important first, at most {Math.Max(10, MaxFacts - kept)}, one per line ");
+        text.Append($"the notes no longer say them) and the new ones, the most important first, at most {Math.Max(10, maxFacts - kept)}, one per line ");
         text.Append($"as «- the fact ({cite}).». Never the facts that stay: KNote keeps them as they are.\n");
         text.Append($"3. «{KnowledgeCard.TimelineHeading}»: the whole timeline, the one below with what the notes add or change, in order of date, one ");
         text.Append($"line per event as «- yyyy-mm-dd: what happened ({cite})» (or yyyy-mm, or yyyy): only events with their date, never opinions.\n");

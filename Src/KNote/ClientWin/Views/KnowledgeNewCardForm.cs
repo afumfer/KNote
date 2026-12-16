@@ -6,8 +6,8 @@ namespace KNote.ClientWin.Views;
 
 // «New card…» of the section «Knowledge base» (RepositoryKnowledgeForm.AskNewCard, stage 5, 5.4a, K1, K8), built here: the name, the
 // classes of the profile (checked) and others written by hand, and the notes to start from by their numbers. Also «Accept…» of a candidate
-// (AskAcceptCandidate, 5.5b): with its name, and a line with the notes it starts from instead of their box. It only gives what was
-// written (Input); RepositoryKnowledgeCtrl checks it and asks again with it if it is not right. Sizes at 96 dpi, scaled with the form
+// (AskAcceptCandidate, 5.5b): with its name, and a line with the notes it starts from instead of their box. The
+// cards it looks like are said while the name is written (5.5c). It only gives what was written (Input); RepositoryKnowledgeCtrl checks it and asks again with it if it is not right. Sizes at 96 dpi, scaled with the form
 // (AutoScaleMode.Font, as JobSettingsForm).
 internal class KnowledgeNewCardForm : KntForm
 {
@@ -16,13 +16,14 @@ internal class KnowledgeNewCardForm : KntForm
     private readonly TextBox _otherClasses;
     private readonly TextBox _startNotes;
 
-    public KnowledgeNewCardForm(IReadOnlyList<string> profileClasses, KnowledgeNewCardInput previous, KnowledgeCandidateDto candidate = null)
+    public KnowledgeNewCardForm(IReadOnlyList<string> profileClasses, IReadOnlyList<KnowledgeCardInfoDto> cards, KnowledgeNewCardInput previous,
+        KnowledgeCandidateDto candidate = null)
     {
         SuspendLayout();
         AutoScaleDimensions = new SizeF(7F, 15F);
         AutoScaleMode = AutoScaleMode.Font;
         StartPosition = FormStartPosition.CenterParent;
-        ClientSize = new Size(520, profileClasses.Count > 0 ? 430 : 300);
+        ClientSize = new Size(520, profileClasses.Count > 0 ? 470 : 340);
         MinimumSize = new Size(420, 280);
         ShowInTaskbar = false;
         MinimizeBox = false;
@@ -34,6 +35,7 @@ internal class KnowledgeNewCardForm : KntForm
 
         _name = new TextBox { Dock = DockStyle.Top, MaxLength = KnowledgeRules.MaxNameLength, Text = previous?.Name ?? candidate?.Name ?? "" };
         Add(table, "Name", _name, "The subject of the card: a computer, a person, a company…");
+        table.Controls.Add(KnowledgeSimilarCardLabel.Create(_name, candidate?.NoteIds, cards));
         _classes = new CheckedListBox { Dock = DockStyle.Top, Height = 110, CheckOnClick = true, IntegralHeight = false };
         foreach (var name in profileClasses)
             _classes.Items.Add(name, previous?.CheckedClasses?.Any(c => KnowledgeClasses.Same(c, name)) == true);

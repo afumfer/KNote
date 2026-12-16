@@ -1,4 +1,5 @@
 @using KNote.Model.Core
+@using KNote.Client.Auth
 
 @* KNote Atlas, stage 5 (5.2, CU-33): the tab «Extract knowledge». The request, its format, words, where to search (a folder and its
    subfolders, a period), where to save it, the language and the model. «Estimate» asks the Server for the concepts and the notes it
@@ -9,7 +10,8 @@
    and folders are kept in the browser for the user and the repository; the request and the period, not. «Saved extractions»
    (5.2b, K31, K35): the notes of the extractions of the repository, read from the Server each time (and when a run ends): «Open» and
    «Update», a run of the same queue with the model chosen above (ExtractionSectionRules.UpdateRequest). «Propose as knowledge card…»
-   (5.5b, K13, AtlasKnowledgeProposeDialog): a candidate of the knowledge base that a ProjectManager decides. *@
+   (5.5b, K13, AtlasKnowledgeProposeDialog): a candidate of the knowledge base that a ProjectManager decides. «Add to a card…» (5.5c,
+   AtlasKnowledgeAddDialog; a ProjectManager): its notes added to a card that exists. *@
 
 @implements IDisposable
 @inject IStore store
@@ -18,6 +20,7 @@
 @inject IJSRuntime js
 @inject AuthenticationStateProvider authenticationStateProvider
 @inject ContextMenuService contextMenuService
+@inject KntAccess access
 
 <KntFormSection Icon="@KntSections.AtlasExtraction.Icon" Title="@KntSections.AtlasExtraction.Text" Description="@ExtractionSectionRules.Help">
     <RadzenRow Gap="1rem">
@@ -162,6 +165,8 @@
                       Disabled="@(SelectedSaved?.CanUpdate != true || Running || estimating.IsBusy)" />
         <RadzenButton Text="@KnowledgeCandidateSectionRules.Propose" Icon="lightbulb" Size="ButtonSize.Small" Variant="Variant.Text"
                       Click="@(() => OnPropose(SelectedSaved))" Disabled="@(!KnowledgeCandidateSectionRules.CanPropose(SelectedSaved))" />
+        <RadzenButton Text="@KnowledgeAddRules.Add" Icon="playlist_add" Size="ButtonSize.Small" Variant="Variant.Text" IsBusy="@readingCards.IsBusy"
+                      Click="@(() => OnAddToCard(SelectedSaved))" Disabled="@(!KnowledgeCandidateSectionRules.CanPropose(SelectedSaved))" />
         <RadzenButton Text="@ExtractionSectionRules.Refresh" Icon="refresh" Size="ButtonSize.Small" Variant="Variant.Text" Click="LoadSavedAsync" />
     </RadzenStack>
     <EntityList List="saved" LoadFailed="savedLoadFailed" Retry="LoadSavedAsync" FailedText="The saved extractions could not be read.">
@@ -236,18 +241,20 @@
     private readonly KntSingleFlight starting = new();
     private readonly KntSingleFlight canceling = new();
     private readonly KntSingleFlight checkingUpdate = new();
+    private readonly KntSingleFlight readingCards = new();
     private readonly CancellationTokenSource disposal = new();
     private KntJobWatch? watch;
 
     private string? repositoryId;
     private string? userName;
+    private System.Security.Claims.ClaimsPrincipal user = new();
     private bool parametersLoaded;
 
     // «Saved extractions» (5.2b): read when the section opens, with «Refresh» and when a run of this section ends.
     private List<SavedExtractionDto> saved = null!;
     private bool savedLoadFailed;
     private IList<SavedExtractionDto> savedSelection = new List<SavedExtractionDto>();
-    // What «Propose as knowledge card…» did, or null.
+    // What «Propose as knowledge card…» or «Add to a card…» did, or null.
     private string? proposed;
     private Guid? listedAfterRun;
     private bool runsRead;
@@ -265,7 +272,7 @@
 
     protected override async Task OnInitializedAsync()
     {
-        var user = (await authenticationStateProvider.GetAuthenticationStateAsync()).User;
+        user = (await authenticationStateProvider.GetAuthenticationStateAsync()).User;
         repositoryId = user.FindFirst(KntConst.RepositoryClaimType)?.Value;
         userName = user.Identity?.Name;
         var saved = await LoadParametersAsync();
@@ -489,6 +496,8 @@
             actions.Add(new(ExtractionSectionRules.Update, "update", () => OnUpdate(args.Data!)));
         if (KnowledgeCandidateSectionRules.CanPropose(args.Data))
             actions.Add(new(KnowledgeCandidateSectionRules.Propose, "lightbulb", () => OnPropose(args.Data)));
+        if (KnowledgeCandidateSectionRules.CanPropose(args.Data))
+            actions.Add(new(KnowledgeAddRules.Add, "playlist_add", () => OnAddToCard(args.Data)));
         KntActionsMenu.Open(contextMenuService, args, actions);
     }
 
@@ -504,6 +513,38 @@
             new Dictionary<string, object?> { [nameof(AtlasKnowledgeProposeDialog.Extraction)] = item }, KntDialogs.Framed(KntDialogs.Medium()));
         if (done is KnowledgeCandidateDto candidate)
             proposed = KnowledgeCandidateSectionRules.Proposed(candidate);
+    }
+
+    // «Add to a card…» (5.5c): the cards read now (this section doesn't show them), then the dialog. The extraction doesn't change.
+    private async Task OnAddToCard(SavedExtractionDto? item)
+    {
+        if (item == null || !KnowledgeCandidateSectionRules.CanPropose(item) || readingCards.IsBusy
+            || !access.Check(user, EnumRoles.ProjectManager, KnowledgeSectionRules.ManageAction))
+            return;
+        proposed = null;
+        List<KnowledgeCardInfoDto>? cards = null;
+        await readingCards.RunAsync(async () =>
+        {
+            var result = await store.Knowledge.GetBaseAsync(disposal.Token);
+            if (result.IsValid)
+                cards = result.Entity.Cards;
+        });
+        if (cards == null || disposal.IsCancellationRequested)
+            return;
+        // The button is no longer busy while the dialog is open.
+        StateHasChanged();
+        var done = await dialogService.OpenAsync<AtlasKnowledgeAddDialog>(KnowledgeAddRules.AddTitle,
+            new Dictionary<string, object?>
+            {
+                [nameof(AtlasKnowledgeAddDialog.From)] = KnowledgeAddRules.From(item),
+                [nameof(AtlasKnowledgeAddDialog.Name)] = KnowledgeCandidateSectionRules.ProposedName(item),
+                [nameof(AtlasKnowledgeAddDialog.NoteIds)] = KnowledgeAddRules.NoteIds(item),
+                [nameof(AtlasKnowledgeAddDialog.Cards)] = cards,
+                [nameof(AtlasKnowledgeAddDialog.ExtractionNoteId)] = item.NoteId
+            },
+            KntDialogs.Framed(KntDialogs.Medium()));
+        if (done is KnowledgeAddedNotesDto added)
+            proposed = KnowledgeAddRules.Added(added);
     }
 
     // «Update» (K31): its notes searched again first (its estimate: without the AI if it kept its concepts; else one call for them, not

@@ -239,6 +239,36 @@ public class KnowledgeCardTests
     }
 
     [TestMethod]
+    [DataRow(false, 11, 29)]
+    [DataRow(true, 29, 11)]
+    public void FactsWithMarks_OverTheLimit_TheNewOnesTakeTheirPlace_OrWithNotesAddedTheOnesThatStayAreKept(bool keepAll, int stay, int news)
+    {
+        var read = new Dictionary<int, Guid> { [13] = Second };
+        var kept = Enumerable.Range(1, 29).Select(i => $"- Old {i} (#12). <!-- knt-fact {First} -->").ToList();
+        var answer = string.Join("\n", Enumerable.Range(1, 29).Select(i => $"- New {i} (#13)."));
+
+        var facts = KnowledgeCard.FactsWithMarks(answer, read, kept: kept, keepAll: keepAll);
+
+        var lines = facts.Text.Split('\n');
+        CollectionAssert.AreEqual(kept.Take(stay).ToList(), lines.Where(l => l.StartsWith("- Old")).ToList());
+        Assert.AreEqual((news, 40, 18), (lines.Count(l => l.StartsWith("- New")), facts.Kept, facts.OverTheLimit));
+    }
+
+    [TestMethod]
+    [DataRow(60, 0)]
+    [DataRow(65, 5)]
+    public void Build_WithNotesAdded_UpToSixtyFacts_AndItsDataSaysTheLimit(int written, int leftOut)
+    {
+        var many = string.Join("\n", Enumerable.Range(1, written).Select(i => $"- Fact {i} #12"));
+
+        var text = Build(Saved(many), previous: new KnowledgeCardHeaderDto { AddedNoteIds = { Second } });
+
+        Assert.AreEqual(60, KnowledgeUpdateRules.Part(text, KnowledgeCard.FactsHeading).Split('\n').Length);
+        Assert.AreEqual(leftOut > 0, text.Contains($"{leftOut} facts left out: over the limit of 60"));
+        StringAssert.Contains(Build(Saved(many)), $"{written - 40} facts left out: over the limit of 40");
+    }
+
+    [TestMethod]
     [DataRow("It was launched. #12", "It was launched (#12).")]
     [DataRow("It was launched. #12, #13", "It was launched (#12, #13).")]
     [DataRow("It was launched #12,#13", "It was launched (#12, #13)")]

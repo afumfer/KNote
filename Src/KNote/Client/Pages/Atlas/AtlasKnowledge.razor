@@ -12,7 +12,8 @@
    kind: a contradiction marked as reviewed (and its notes opened), a card edited by hand rewritten or kept as edited, a card proposed to
    archive archived or kept.
    «Candidates» (5.5b; K9, K12): the subjects that could have a card, with where they come from and some of their notes: «Accept…» (the
-   dialog of «New card…» with its name) and «Dismiss» (asked first). The lists are read again when the job «Knowledge base» ends. *@
+   dialog of «New card…» with its name), «Add to a card…» (5.5c, AtlasKnowledgeAddDialog) and «Dismiss»
+   (asked first). The lists are read again when the job «Knowledge base» ends. *@
 
 @implements IDisposable
 @inject IStore store
@@ -126,6 +127,8 @@
         <RadzenStack Orientation="Orientation.Horizontal" Gap="0.5rem" class="rz-mb-2" Wrap="FlexWrap.Wrap">
             <RadzenButton Text="@KnowledgeCandidateSectionRules.Accept" Icon="check" Size="ButtonSize.Small" Variant="Variant.Text"
                           Click="@(() => OnAccept(CandidateSelected))" Disabled="@(CandidateSelected == null || knowledgeBase == null)" />
+            <RadzenButton Text="@KnowledgeAddRules.Add" Icon="playlist_add" Size="ButtonSize.Small" Variant="Variant.Text"
+                          Click="@(() => OnAddToCard(CandidateSelected))" Disabled="@(CandidateSelected == null || knowledgeBase == null)" />
             <RadzenButton Text="@KnowledgeCandidateSectionRules.Dismiss" Icon="block" Size="ButtonSize.Small" Variant="Variant.Text"
                           Click="@(() => OnDismiss(CandidateSelected))" IsBusy="@changing.IsBusy" Disabled="@(CandidateSelected == null)" />
             @if (CandidateSelected?.ExtractionNoteId is Guid extractionId)
@@ -431,6 +434,33 @@
         return false;
     }
 
+    // «Add to a card…» (5.5c): its notes added to a card that exists, that is selected then; the candidate leaves the list.
+    private async Task OnAddToCard(KnowledgeCandidateDto? candidate)
+    {
+        if (candidate == null || knowledgeBase == null || !CanAct())
+            return;
+        var done = await dialogService.OpenAsync<AtlasKnowledgeAddDialog>(KnowledgeAddRules.AddTitle,
+            new Dictionary<string, object?>
+            {
+                [nameof(AtlasKnowledgeAddDialog.From)] = KnowledgeAddRules.From(candidate),
+                [nameof(AtlasKnowledgeAddDialog.Name)] = candidate.Name,
+                [nameof(AtlasKnowledgeAddDialog.NoteIds)] = candidate.NoteIds,
+                [nameof(AtlasKnowledgeAddDialog.Cards)] = knowledgeBase.Cards,
+                [nameof(AtlasKnowledgeAddDialog.CandidateKey)] = candidate.Key
+            },
+            KntDialogs.Framed(KntDialogs.Medium()));
+        if (disposal.IsCancellationRequested)
+            return;
+        if (done is not KnowledgeAddedNotesDto added)
+        {
+            await ReadCandidatesAsync();
+            return;
+        }
+        await LoadAsync();
+        selection = rows.Where(r => r.Card.NoteId == added.Card.NoteId).Take(1).ToList();
+        notice = KnowledgeAddRules.Added(added);
+    }
+
     private async Task OnDismiss(KnowledgeCandidateDto? candidate)
     {
         if (candidate == null || !CanAct())
@@ -461,6 +491,7 @@
         var actions = new List<KntAction>
         {
             new(KnowledgeCandidateSectionRules.Accept, "check", () => OnAccept(candidate)),
+            new(KnowledgeAddRules.Add, "playlist_add", () => OnAddToCard(candidate)),
             new(KnowledgeCandidateSectionRules.Dismiss, "block", () => OnDismiss(candidate))
         };
         if (candidate.ExtractionNoteId is Guid extractionId)

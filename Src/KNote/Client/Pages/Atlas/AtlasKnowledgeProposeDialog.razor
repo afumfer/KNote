@@ -1,6 +1,7 @@
 @using KNote.Model.Core
 @* KNote Atlas, stage 5 (5.5b, K13): «Propose as knowledge card» of a saved extraction. Only the name of the card (its first concept,
-   written to change it). «Propose» asks the Server; its errors are shown here and the dialog stays open. *@
+   written to change it). «Propose» asks the Server; its errors are shown here and the dialog stays open. The cards it looks like are
+   said while the name is written (KnowledgeAddRules.SimilarText, 5.5c). *@
 @implements IDisposable
 @inject DialogService dialogService
 @inject IStore store
@@ -9,8 +10,12 @@
     <ChildContent>
         <RadzenStack Gap="0.75rem">
             <KntField Label="Name" Component="KnowledgeProposalName" Help="@KnowledgeCandidateSectionRules.ProposeHelp">
-                <RadzenTextBox Name="KnowledgeProposalName" @bind-Value="@name" MaxLength="@KnowledgeRules.MaxNameLength" Style="width: 100%" />
+                <RadzenTextBox Name="KnowledgeProposalName" @bind-Value="@name" Immediate="true" MaxLength="@KnowledgeRules.MaxNameLength" Style="width: 100%" />
             </KntField>
+            @if (KnowledgeAddRules.SimilarText(name, KnowledgeAddRules.NoteIds(Extraction), cards) is { } similar)
+            {
+                <RadzenText TextStyle="TextStyle.Body2" class="rz-my-0">@similar</RadzenText>
+            }
             @if (error != null)
             {
                 <RadzenText TextStyle="TextStyle.Body2" class="rz-color-danger rz-my-0">@error</RadzenText>
@@ -29,11 +34,19 @@
     [Parameter, EditorRequired] public SavedExtractionDto Extraction { get; set; } = null!;
 
     private string name = "";
+    private List<KnowledgeCardInfoDto> cards = [];
+    private readonly CancellationTokenSource disposal = new();
     private string? error;
     private bool closed;
     private readonly KntSingleFlight proposing = new();
 
-    protected override void OnInitialized() => name = KnowledgeCandidateSectionRules.ProposedName(Extraction);
+    protected override async Task OnInitializedAsync()
+    {
+        name = KnowledgeCandidateSectionRules.ProposedName(Extraction);
+        var result = await store.Knowledge.GetBaseAsync(disposal.Token);
+        if (result.IsValid)
+            cards = result.Entity.Cards;
+    }
 
     private Task OnPropose() => proposing.RunAsync(async () =>
     {
@@ -61,5 +74,10 @@
         dialogService.Close(result);
     }
 
-    public void Dispose() => closed = true;
+    public void Dispose()
+    {
+        closed = true;
+        disposal.Cancel();
+        disposal.Dispose();
+    }
 }

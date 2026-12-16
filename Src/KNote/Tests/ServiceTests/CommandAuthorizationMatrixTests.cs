@@ -169,7 +169,8 @@ public class CommandAuthorizationMatrixTests
             "KntKnowledgeSaveSettingsAsyncCommand", "KntKnowledgeCreateCardAsyncCommand", "KntKnowledgePrepareCardAsyncCommand",
             "KntKnowledgeSaveCardAsyncCommand", "KntKnowledgeMarkContradictionReviewedAsyncCommand", "KntKnowledgeArchiveCardAsyncCommand",
             "KntKnowledgeReactivateCardAsyncCommand", "KntKnowledgeKeepCardAsyncCommand", "KntKnowledgeKeepEditedCardAsyncCommand",
-            "KntKnowledgeAcceptCandidateAsyncCommand", "KntKnowledgeDismissCandidateAsyncCommand");
+            "KntKnowledgeAcceptCandidateAsyncCommand", "KntKnowledgeDismissCandidateAsyncCommand",
+            "KntKnowledgeAddNotesToCardAsyncCommand");
 
         // KNote Atlas, stage 5 (5.3b.1, K14): the maintenance of the knowledge base, as the other jobs of KNote Atlas (only with the job on
         // and its lease here).

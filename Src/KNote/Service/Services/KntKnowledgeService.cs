@@ -71,6 +71,9 @@ public class KntKnowledgeService : KntServiceBase, IKntKnowledgeService
     public async Task<Result<NoteDto>> AcceptCandidateAsync(KnowledgeCandidateAcceptDto candidate) =>
         await ExecuteCommand(new KntKnowledgeAcceptCandidateAsyncCommand(Service, candidate));
 
+    public async Task<Result<KnowledgeAddedNotesDto>> AddNotesToCardAsync(KnowledgeAddNotesDto notes) =>
+        await ExecuteCommand(new KntKnowledgeAddNotesToCardAsyncCommand(Service, notes));
+
     public async Task<Result<KnowledgeCandidatesDto>> DismissCandidateAsync(string key) =>
         await ExecuteCommand(new KntKnowledgeDismissCandidateAsyncCommand(Service, key));
 

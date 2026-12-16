@@ -484,6 +484,21 @@ public class SummaryInProcessTests
         Assert.AreEqual(HttpStatusCode.Forbidden, refusedDismiss.StatusCode);
         Assert.IsTrue(dismissed.IsSuccessStatusCode, await dismissed.Content.ReadAsStringAsync());
         Assert.AreEqual(HttpStatusCode.BadRequest, gone.StatusCode);
+
+        // «Add to a card…» (5.5c): of a ProjectManager too.
+        var third = await ProposeAsync($"{word} three");
+        var add = new KnowledgeAddNotesDto { CardNoteId = cardId, CandidateKey = third.Key };
+        var refusedAdd = await staff.PostAsJsonAsync("api/knowledge/cards/add-notes", add);
+        var added = await manager.PostAsJsonAsync("api/knowledge/cards/add-notes", add);
+        var nothingNew = await manager.PostAsJsonAsync("api/knowledge/cards/add-notes",
+            new KnowledgeAddNotesDto { CardNoteId = cardId, ExtractionNoteId = extraction.NoteId });
+        Assert.AreEqual(HttpStatusCode.Forbidden, refusedAdd.StatusCode);
+        var addedBody = await added.Content.ReadAsStringAsync();
+        Assert.IsTrue(added.IsSuccessStatusCode, addedBody);
+        var addedNotes = JsonSerializer.Deserialize<Result<KnowledgeAddedNotesDto>>(addedBody, _json)!.Entity;
+        Assert.AreEqual((cardId, 0, 1), (addedNotes.Card.NoteId, addedNotes.Added, addedNotes.AlreadyThere));
+        Assert.AreEqual(HttpStatusCode.BadRequest, nothingNew.StatusCode);
+        Assert.IsFalse((await ReadAsync()).Candidates.Any(c => c.Key == third.Key));
         Assert.IsFalse((await ReadAsync()).Candidates.Any(c => c.Key == first.Key || c.Key == second.Key));
 
         async Task<KnowledgeCandidateDto> ProposeAsync(string name)

@@ -19,7 +19,8 @@ namespace KNote.ClientWin.Controllers;
 /// the choice. Format, words, language, model and folders are kept for the user and the repository (AppUserState.Session.Extractions);
 /// the request and the period, not. «Saved extractions» (5.2b, K31, K35): the extractions of the repository, read when the section opens,
 /// with «Refresh» and when its run ends; «Open» and «Update» (asked first: what it will do with the note; then a run of the same queue,
-/// with the model chosen in the section); «Propose as knowledge card…» (5.5b, K13): a candidate of «Knowledge base», with the name asked.
+/// with the model chosen in the section); «Propose as knowledge card…» (5.5b, K13): a candidate of «Knowledge base», with the name asked;
+/// «Add to a card…» (5.5c): its notes added to a card that exists (a ProjectManager: the command decides).
 /// Included in the KNote Atlas window (no [KntAuthorize]: the commands decide, Staff).
 /// </summary>
 public class RepositoryExtractionCtrl : CtrlViewEmbeddableBase<IViewExtraction>
@@ -147,6 +148,8 @@ public class RepositoryExtractionCtrl : CtrlViewEmbeddableBase<IViewExtraction>
     public bool CanOpenSaved => Service != null && SelectedSaved != null;
 
     public bool CanProposeSaved => Service != null && KnowledgeCandidateSectionRules.CanPropose(SelectedSaved);
+
+    public bool CanAddSavedToCard => CanProposeSaved;
 
     public bool CanUpdateSaved => Service != null && !IsRunning && !IsEstimating && !IsCheckingUpdate && Providers.Count > 0 && SelectedSaved?.CanUpdate == true;
 
@@ -430,10 +433,11 @@ public class RepositoryExtractionCtrl : CtrlViewEmbeddableBase<IViewExtraction>
             return false;
         var saved = SelectedSaved;
         var service = Service;
+        var cards = await ReadCardsAsync(service);
         string name = null;
         while (true)
         {
-            name = View.AskCardName(saved, name);
+            name = View.AskCardName(saved, cards.Entity ?? new(), name);
             if (name == null)
                 return false;
             var error = KnowledgeRules.NameError(name, null);
@@ -457,6 +461,43 @@ public class RepositoryExtractionCtrl : CtrlViewEmbeddableBase<IViewExtraction>
             View.ShowInfo(proposed.ErrorMessage);
         }
     }
+
+    /// <summary>«Add to a card…» of the saved extraction selected (5.5c): the notes it read added to the card chosen; nothing is written now
+    /// and the extraction doesn't change.</summary>
+    public async Task<bool> AddSavedToCardAsync()
+    {
+        if (!CanAddSavedToCard)
+            return false;
+        var saved = SelectedSaved;
+        var service = Service;
+        var cards = await ReadCardsAsync(service);
+        if (!cards.IsValid)
+        {
+            ShowResultError(cards);
+            return false;
+        }
+        if (KnowledgeAddRules.Cards(cards.Entity).Count == 0)
+        {
+            View.ShowInfo(KnowledgeAddRules.NoCards);
+            return false;
+        }
+        var input = new KnowledgeAddToCardInput(KnowledgeAddRules.From(saved), KnowledgeCandidateSectionRules.ProposedName(saved),
+            KnowledgeAddRules.NoteIds(saved), cards.Entity);
+        if (View.AskCardToAdd(input) is not Guid cardId)
+            return false;
+        var added = await OffUiThread.RunAsync(() => service.Knowledge.AddNotesToCardAsync(new KnowledgeAddNotesDto { CardNoteId = cardId, ExtractionNoteId = saved.NoteId }));
+        if (!added.IsValid)
+        {
+            ShowResultError(added);
+            return false;
+        }
+        View.ShowInfo(KnowledgeAddRules.Added(added.Entity));
+        return true;
+    }
+
+    // The cards of the knowledge base, that this section doesn't show: to choose one, or to warn of the one a name looks like.
+    private static Task<Result<List<KnowledgeCardInfoDto>>> ReadCardsAsync(IKntService service) =>
+        OffUiThread.RunAsync(() => service.Knowledge.GetCardsAsync());
 
     /// <summary>The note of the saved extraction selected, in the note editor.</summary>
     public Task OpenSavedAsync() => CanOpenSaved ? OpenAsync(SelectedSaved.NoteId) : Task.CompletedTask;

@@ -4,20 +4,20 @@ using KNote.Model.Dto;
 namespace KNote.ClientWin.Views;
 
 // «Propose as knowledge card…» of a saved extraction (RepositoryExtractionForm.AskCardName, stage 5, 5.5b, K13), built here: the extraction
-// and the name of the card. It only gives what was written (CardName); RepositoryExtractionCtrl checks it and asks again with it if it is
+// and the name of the card, with the cards it looks like while it is written (5.5c). It only gives what was written (CardName); RepositoryExtractionCtrl checks it and asks again with it if it is
 // not right. Sizes at 96 dpi, scaled with the form (AutoScaleMode.Font, as KnowledgeNewCardForm).
 internal class KnowledgeProposeForm : KntForm
 {
     private readonly TextBox _name;
 
-    public KnowledgeProposeForm(SavedExtractionDto extraction, string previousName)
+    public KnowledgeProposeForm(SavedExtractionDto extraction, IReadOnlyList<KnowledgeCardInfoDto> cards, string previousName)
     {
         SuspendLayout();
         AutoScaleDimensions = new SizeF(7F, 15F);
         AutoScaleMode = AutoScaleMode.Font;
         StartPosition = FormStartPosition.CenterParent;
-        ClientSize = new Size(520, 240);
-        MinimumSize = new Size(440, 260);
+        ClientSize = new Size(520, 280);
+        MinimumSize = new Size(440, 300);
         ShowInTaskbar = false;
         MinimizeBox = false;
         MaximizeBox = false;
@@ -31,6 +31,7 @@ internal class KnowledgeProposeForm : KntForm
         _name = new TextBox { Dock = DockStyle.Top, MaxLength = KnowledgeRules.MaxNameLength, Margin = new Padding(3, 2, 3, 2),
             Text = previousName ?? KnowledgeCandidateSectionRules.ProposedName(extraction) };
         table.Controls.Add(_name);
+        table.Controls.Add(KnowledgeSimilarCardLabel.Create(_name, KnowledgeAddRules.NoteIds(extraction), cards));
         table.Controls.Add(new Label { Text = KnowledgeCandidateSectionRules.ProposeHelp, AutoSize = true, MaximumSize = new Size(480, 0),
             ForeColor = SystemColors.GrayText, Margin = new Padding(3, 0, 3, 6) });
 

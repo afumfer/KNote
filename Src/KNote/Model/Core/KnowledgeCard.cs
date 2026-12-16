@@ -93,13 +93,14 @@ public static class KnowledgeCard
             known.TryAdd(unchanged.NoteNumber, unchanged.NoteId);
         var knownNumbers = known.Keys.ToHashSet();
         var name = prepared.Card?.Name ?? previous?.Name;
+        var maxFacts = KnowledgeAddRules.MaxFacts(previous);
         string Checked(string text) => SummaryCitationRules.Check(text ?? "", knownNumbers, mark).Text.Trim();
 
         Facts facts;
         string contradictions;
         if (update == null)
         {
-            facts = FactsWithMarks(card.Facts, read, mark);
+            facts = FactsWithMarks(card.Facts, read, mark, max: maxFacts);
             contradictions = ContradictionsWithMarks(Checked(card.Contradictions));
         }
         else
@@ -108,7 +109,8 @@ public static class KnowledgeCard
             var changed = (update.Changed ?? new List<Guid>()).ToHashSet();
             var deleted = (update.Deleted ?? new List<Guid>()).ToHashSet();
             var readNow = read.Keys.ToHashSet();
-            facts = FactsWithMarks(card.Facts, known, mark, readNow, KnowledgeUpdateRules.Facts(previousDescription, changed, deleted, numbers, mark).Kept);
+            facts = FactsWithMarks(card.Facts, known, mark, readNow, KnowledgeUpdateRules.Facts(previousDescription, changed, deleted, numbers, mark).Kept,
+                maxFacts, keepAll: update.Added?.Count > 0);
             var kept = KnowledgeUpdateRules.Contradictions(previousDescription,
                 changed.Where(numbers.ContainsKey).Select(id => numbers[id]).ToHashSet(),
                 deleted.Where(numbers.ContainsKey).Select(id => numbers[id]).ToHashSet(), mark).Kept;
@@ -126,7 +128,7 @@ public static class KnowledgeCard
 
         var system = new StringBuilder();
         system.Append(HelpComment).Append("\n\n");
-        system.Append(Data(name, classes, known.Count, sources.Sources?.Count ?? notes.Count, card, date, facts.LeftOut, facts.OverTheLimit,
+        system.Append(Data(name, classes, known.Count, sources.Sources?.Count ?? notes.Count, card, date, facts.LeftOut, facts.OverTheLimit, maxFacts,
             update == null ? null : notes.Count)).Append("\n\n");
         system.Append(CurrentStateHeading).Append("\n\n").Append(Or(Checked(card.CurrentState), NotWrittenYet)).Append("\n\n");
         system.Append(FactsHeading).Append("\n\n").Append(Or(facts.Text, None)).Append("\n\n");
@@ -140,6 +142,8 @@ public static class KnowledgeCard
         {
             Name = name,
             StartNoteIds = previous?.StartNoteIds ?? new List<Guid>(),
+            AddedNoteIds = previous?.AddedNoteIds ?? new List<Guid>(),
+            PendingNoteIds = previous?.PendingNoteIds ?? new List<Guid>(),
             Sources = (update?.Unchanged ?? new List<ExtractionHeaderSourceDto>()).Concat(readSources).GroupBy(s => s.NoteId).Select(g => g.Last()).ToList(),
             SystemHash = Hash(system.ToString()),
             Model = card.Model,
@@ -224,11 +228,12 @@ public static class KnowledgeCard
     /// <summary>
     /// The facts the AI wrote, one per line, with the marks of the notes they cite (K5). A fact that cites no note, or a note that was not
     /// read, is left out: every fact has its source. Brought up to date by parts (K17): kept, the facts that stay, first and as they are;
-    /// of the AI only the ones that cite a note read now (mustCite: the others say again what stays); and over MaxFacts, the last of the
-    /// ones that stay leave room for the new ones.
+    /// of the AI only the ones that cite a note read now (mustCite: the others say again what stays); and over max, the last of the ones
+    /// that stay leave room for the new ones, or, with notes a person added (keepAll), they all stay and the last of the new ones are left out.
     /// </summary>
     public static Facts FactsWithMarks(string facts, IReadOnlyDictionary<int, Guid> read, string mark = NoteCitationLinker.DefaultMark,
-        IReadOnlySet<int> mustCite = null, IReadOnlyList<string> kept = null)
+        IReadOnlySet<int> mustCite = null, IReadOnlyList<string> kept = null,
+        int max = KnowledgeWritingRules.MaxFacts, bool keepAll = false)
     {
         var news = new List<string>();
         var leftOut = 0;
@@ -252,8 +257,7 @@ public static class KnowledgeCard
             news.Add($"- {line} <!-- knt-fact {string.Join(",", cited.Select(n => read[n]))} -->");
         }
         var stay = kept ?? new List<string>();
-        var max = KnowledgeWritingRules.MaxFacts;
-        var written = news.Take(max).ToList();
+        var written = news.Take(keepAll ? Math.Max(0, max - stay.Count) : max).ToList();
         var all = stay.Take(Math.Max(0, max - written.Count)).Concat(written).ToList();
         return new Facts(string.Join("\n", all), all.Count, leftOut, stay.Count + news.Count - all.Count);
     }
@@ -311,7 +315,7 @@ public static class KnowledgeCard
     private static string EmptyPeopleNotes() => $"{PeopleNotesHeading}\n\n{PeopleNotesHelp}\n";
 
     private static string Data(string name, IReadOnlyList<string> classes, int read, int found, KnowledgeCardSaveDto card, DateTime date, int leftOut,
-        int overTheLimit, int? readNow = null)
+        int overTheLimit, int maxFacts, int? readNow = null)
     {
         var text = new StringBuilder($"> Knowledge card of KNote Atlas: «{PeriodSummaryRules.Line(name)}»");
         if (classes?.Count > 0)
@@ -326,7 +330,7 @@ public static class KnowledgeCard
         if (leftOut > 0)
             text.Append($" · {(leftOut == 1 ? "1 fact" : $"{leftOut:N0} facts")} left out: without a note read");
         if (overTheLimit > 0)
-            text.Append($" · {(overTheLimit == 1 ? "1 fact" : $"{overTheLimit:N0} facts")} left out: over the limit of {KnowledgeWritingRules.MaxFacts}");
+            text.Append($" · {(overTheLimit == 1 ? "1 fact" : $"{overTheLimit:N0} facts")} left out: over the limit of {maxFacts}");
         return text.ToString();
     }
 

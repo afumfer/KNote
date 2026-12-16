@@ -66,6 +66,9 @@ public class KnowledgeCardHeaderDto
     // «Keep as edited» (K7, 5.4b): the fingerprint of the part KNote writes as the person left it. While it is the same, the card edited by
     // hand is not in «To review»; edited again, it is. «Rewrite» drops it (the card is KNote's again).
     public string KeptEditHash { get; set; }
+    // The notes people added later («Add to a card…», 5.5c), and the ones of them not read yet: the next writing reads them.
+    public List<Guid> AddedNoteIds { get; set; } = new();
+    public List<Guid> PendingNoteIds { get; set; } = new();
 }
 
 /// <summary>
@@ -117,6 +120,8 @@ public class KnowledgeCardUpdateDto
     public DateTime Since { get; set; }
     public List<Guid> Changed { get; set; } = new();
     public List<Guid> New { get; set; } = new();
+    // Of New, the ones a person added to the card (5.5c): with them, the facts that stay are never left out for the new ones.
+    public List<Guid> Added { get; set; } = new();
     public List<Guid> Deleted { get; set; } = new();
     public List<ExtractionHeaderSourceDto> Unchanged { get; set; } = new();
     public string CurrentState { get; set; }
@@ -179,6 +184,7 @@ public enum EnumKnowledgeDueReason
     SourceChanged,
     PeopleNotesChanged,
     NewNotes,
+    NotesAdded,
     Archived
 }
 
@@ -326,6 +332,27 @@ public class KnowledgeCandidateAcceptDto
     public List<string> Classes { get; set; } = new();
 
     public override string ToString() => $"candidate «{Key}» as «{Name}» [{string.Join(", ", Classes ?? new())}]";
+}
+
+/// <summary>«Add to a card…» (5.5c): the card, and where the notes come from: a candidate (its key) or a saved extraction (its note).</summary>
+public class KnowledgeAddNotesDto
+{
+    public Guid CardNoteId { get; set; }
+    public string CandidateKey { get; set; }
+    public Guid? ExtractionNoteId { get; set; }
+
+    public override string ToString() => $"to the card {CardNoteId}, from {(ExtractionNoteId is Guid id ? $"the extraction {id}" : $"the candidate «{CandidateKey}»")}";
+}
+
+/// <summary>What «Add to a card…» did: the card, the notes added, the ones it had already and the ones left out by the limits.</summary>
+public class KnowledgeAddedNotesDto
+{
+    public KnowledgeCardInfoDto Card { get; set; }
+    public int Added { get; set; }
+    public int AlreadyThere { get; set; }
+    public int LeftOut { get; set; }
+
+    public override string ToString() => $"{Card}: {Added} notes added, {AlreadyThere} already there, {LeftOut} left out";
 }
 
 /// <summary>«Propose as knowledge card» (K13): the note of a saved extraction and the name proposed.</summary>

@@ -87,7 +87,8 @@ public static class KnowledgeSectionRules
     /// <summary>The model a card was last written with (empty if never written).</summary>
     public static string Model(KnowledgeCardInfoDto card) => card?.IsWritten == true ? card.Header.Model ?? "" : "";
 
-    /// <summary>The mark of a card in the list: archived, not written yet or edited by hand (empty for the others).</summary>
+    /// <summary>The mark of a card in the list: archived, not written yet or edited by hand, and the notes added that it has
+    /// not read yet (empty for the others).</summary>
     public static string Mark(KnowledgeCardInfoDto card)
     {
         if (card == null)
@@ -96,7 +97,12 @@ public static class KnowledgeSectionRules
             return "Archived";
         if (!card.IsWritten)
             return "Not written yet";
-        return !card.EditedByHand ? "" : card.EditKept ? "Edited by hand (kept)" : "Edited by hand";
+        var pending = KnowledgeAddRules.Pending(card.Header).Count;
+        return string.Join(" · ", new[]
+        {
+            !card.EditedByHand ? null : card.EditKept ? "Edited by hand (kept)" : "Edited by hand",
+            pending == 0 ? null : pending == 1 ? "1 note to read" : $"{pending} notes to read"
+        }.Where(m => m != null));
     }
 
     /// <summary>The text of the action that writes a card: «Write now» before its first writing, «Update now» after it.</summary>

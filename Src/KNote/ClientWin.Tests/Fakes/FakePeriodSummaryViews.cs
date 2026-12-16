@@ -72,10 +72,20 @@ internal class FakeExtractionView : IViewExtraction
     public Queue<string?> CardNames { get; } = new();
     public List<string?> CardNamePrevious { get; } = new();
 
-    public string AskCardName(SavedExtractionDto extraction, string previousName)
+    public string AskCardName(SavedExtractionDto extraction, IReadOnlyList<KnowledgeCardInfoDto> cards, string previousName)
     {
         CardNamePrevious.Add(previousName);
         return CardNames.Count > 0 ? CardNames.Dequeue()! : null!;
+    }
+
+    // «Add to a card…» (5.5c): the card given (null: cancelled), and what it was asked with.
+    public Guid? CardToAdd { get; set; }
+    public List<KnowledgeAddToCardInput> CardToAddAsked { get; } = new();
+
+    public Guid? AskCardToAdd(KnowledgeAddToCardInput input)
+    {
+        CardToAddAsked.Add(input);
+        return CardToAdd;
     }
 
     public Control PanelView() => throw new NotSupportedException($"{nameof(PanelView)} not configured for this test");
@@ -122,7 +132,7 @@ internal class FakeKnowledgeView : IViewKnowledge
         return Answer;
     }
 
-    public KnowledgeNewCardInput AskNewCard(IReadOnlyList<string> profileClasses, KnowledgeNewCardInput previous)
+    public KnowledgeNewCardInput AskNewCard(IReadOnlyList<string> profileClasses, IReadOnlyList<KnowledgeCardInfoDto> cards, KnowledgeNewCardInput previous)
     {
         NewCardPrevious.Add(previous);
         return NewCards.Count > 0 ? NewCards.Dequeue()! : null!;
@@ -131,10 +141,21 @@ internal class FakeKnowledgeView : IViewKnowledge
     // «Accept…» (5.5b): it gives the inputs of NewCards too; the candidates it was asked for.
     public List<KnowledgeCandidateDto> AcceptAsked { get; } = new();
 
-    public KnowledgeNewCardInput AskAcceptCandidate(IReadOnlyList<string> profileClasses, KnowledgeCandidateDto candidate, KnowledgeNewCardInput previous)
+    public KnowledgeNewCardInput AskAcceptCandidate(IReadOnlyList<string> profileClasses, IReadOnlyList<KnowledgeCardInfoDto> cards,
+        KnowledgeCandidateDto candidate, KnowledgeNewCardInput previous)
     {
         AcceptAsked.Add(candidate);
-        return AskNewCard(profileClasses, previous);
+        return AskNewCard(profileClasses, cards, previous);
+    }
+
+    // «Add to a card…» (5.5c): the card given (null: cancelled), and what it was asked with.
+    public Guid? CardToAdd { get; set; }
+    public List<KnowledgeAddToCardInput> CardToAddAsked { get; } = new();
+
+    public Guid? AskCardToAdd(KnowledgeAddToCardInput input)
+    {
+        CardToAddAsked.Add(input);
+        return CardToAdd;
     }
 
     // «Mark as reviewed» (5.4b): the comment given (null: cancelled), and the items it was asked for.

@@ -147,8 +147,8 @@ public static class AiKnowledgeWriter
             var classes = card.Card.Classes;
             var update = card.Update;
             string Final(IReadOnlyList<string> joined) => update == null
-                ? KnowledgeWritingRules.FinalRequest(name, classes, card.Settings.Words, notes.Count, joined, card.PeopleNotes, language, mark)
-                : KnowledgeWritingRules.UpdateRequest(name, classes, card.Settings.Words, update, notes.Count, joined, card.PeopleNotes, language, mark);
+                ? KnowledgeWritingRules.FinalRequest(name, classes, card.Settings.Words, notes.Count, joined, card.PeopleNotes, language, mark, MaxFacts(card))
+                : KnowledgeWritingRules.UpdateRequest(name, classes, card.Settings.Words, update, notes.Count, joined, card.PeopleNotes, language, mark, MaxFacts(card));
             AiSummaryEngine.Outcome outcome;
             if (notes.Count == 0)
             {
@@ -215,12 +215,14 @@ public static class AiKnowledgeWriter
     }
 
     private static int FinalOutputTokens(KnowledgeCardPreparedDto card) =>
-        SummaryBatches.OutputTokens(KnowledgeWritingRules.FinalWords(card.Settings.Words));
+        SummaryBatches.OutputTokens(KnowledgeWritingRules.FinalWords(card.Settings.Words, MaxFacts(card)));
+
+    private static int MaxFacts(KnowledgeCardPreparedDto card) => KnowledgeAddRules.MaxFacts(card.Card.Header);
 
     // The characters of the final call of a card brought up to date by parts, without the notes: the card as it is (K17).
     private static int UpdateCharacters(KnowledgeCardPreparedDto card, string language) =>
         KnowledgeWritingRules.UpdateRequest(card.Card.Name, card.Card.Classes, card.Settings.Words, card.Update, card.Sources?.Notes?.Count ?? 0,
-            new List<string>(), card.PeopleNotes, language, card.Sources?.CitationMark ?? NoteCitationLinker.DefaultMark).Length;
+            new List<string>(), card.PeopleNotes, language, card.Sources?.CitationMark ?? NoteCitationLinker.DefaultMark, MaxFacts(card)).Length;
 
     // What the AI receives for the task, with the glossary terms of the card and of its notes.
     private static Task<string> SystemPromptAsync(IKntService service, KnowledgeCardPreparedDto card, ILogger logger)

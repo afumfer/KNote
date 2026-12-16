@@ -338,6 +338,10 @@ public class KntKnowledgeSaveCardAsyncCommand : KntCommandServiceBase<KnowledgeC
             result.AddErrorMessage(KntKnowledgeTexts.NoSources);
             return result;
         }
+        // The notes added (5.5c) it was prepared with are read now; the ones added meanwhile wait for the next writing.
+        var taken = (prepared.Card?.Header?.PendingNoteIds ?? new List<Guid>()).ToHashSet();
+        if (card.Header != null)
+            card.Header.PendingNoteIds = (card.Header.PendingNoteIds ?? new List<Guid>()).Where(id => !taken.Contains(id)).ToList();
         prepared.Card = card;
 
         // Its sources: the ones read and, brought up to date by parts, the ones unchanged.
@@ -817,12 +821,92 @@ public class KntKnowledgeAcceptCandidateAsyncCommand : KntCommandServiceBase<Kno
         });
         if (!created.IsValid)
             return created;
-        // With another name, the candidate is decided too: kept as dismissed, or the next detection would find it again.
-        var decided = KnowledgeCandidateRules.Key(Param.Name) == candidate.Key
-            || await KntKnowledgeCandidates.AddDismissedAsync(Service, candidate, DateTime.Now);
-        if (!await KntKnowledgeCandidates.RemoveAsync(Service, candidate.Key) || !decided)
-            Service.Logger?.LogWarning("KNote Atlas: the candidate «{candidate}» was accepted but could not be taken out of the list.", candidate.Name);
+        await KntKnowledgeCommandsCommon.DecideAsync(Service, candidate, dismiss: KnowledgeCandidateRules.Key(Param.Name) != candidate.Key);
         return created;
+    }
+}
+
+// «Add to a card…» (5.5c): the notes of a candidate or of a saved extraction added to a card that exists, in its header: the next writing
+// reads them (KntKnowledgeUpdate) and, from then on, they are read as the ones it started from. Only the new ones for the card
+// (KnowledgeAddRules.For), that exist and are not KNote's own. The text of the card is not changed (it is not edited by hand). The candidate
+// is decided, also if the card had all its notes; the extraction is not changed.
+[KntAuthorize(EnumRoles.ProjectManager)]
+public class KntKnowledgeAddNotesToCardAsyncCommand : KntCommandServiceBase<KnowledgeAddNotesDto, Result<KnowledgeAddedNotesDto>>
+{
+    public KntKnowledgeAddNotesToCardAsyncCommand(IKntService service, KnowledgeAddNotesDto notes) : base(service, notes)
+    {
+
+    }
+
+    public override Result ValidateParam()
+    {
+        var result = new Result();
+        if (Param == null || Param.CardNoteId == Guid.Empty)
+            result.AddErrorMessage(KntKnowledgeTexts.NotACard);
+        else if (string.IsNullOrWhiteSpace(Param.CandidateKey) == (Param.ExtractionNoteId == null))
+            result.AddErrorMessage(KntKnowledgeTexts.AddFromWhere);
+        return result;
+    }
+
+    public override async Task<Result<KnowledgeAddedNotesDto>> Execute()
+    {
+        var result = new Result<KnowledgeAddedNotesDto>();
+        KnowledgeCandidateDto candidate = null;
+        List<Guid> noteIds;
+        if (Param.ExtractionNoteId is Guid extractionId)
+        {
+            var (_, extraction) = await KntKnowledgeCommandsCommon.GetExtractionAsync(Service, extractionId);
+            if (extraction == null)
+            {
+                result.AddErrorMessage(KntKnowledgeCandidateTexts.NotAnExtraction);
+                return result;
+            }
+            noteIds = (extraction.Sources ?? new()).Select(s => s.NoteId).ToList();
+        }
+        else
+        {
+            candidate = (await KntKnowledgeCandidates.ReadAsync(Service)).Candidates.FirstOrDefault(c => c.Key == Param.CandidateKey);
+            if (candidate == null)
+            {
+                result.AddErrorMessage(KntKnowledgeCandidateTexts.NotThere);
+                return result;
+            }
+            noteIds = candidate.NoteIds ?? new();
+        }
+
+        var note = await KntKnowledgeCommandsCommon.GetCardAsync(Service, Param.CardNoteId, result);
+        if (note == null)
+            return result;
+        var card = KntKnowledgeNotes.Info(note);
+        if (card.Header == null || card.IsArchived)
+        {
+            result.AddErrorMessage(card.Header == null ? KntKnowledgeTexts.WithoutHeader(card.Name) : KntKnowledgeTexts.Archived(card.Name));
+            return result;
+        }
+        var usable = await KntKnowledgeCommandsCommon.UsableNotesAsync(Service, result);
+        if (usable == null)
+            return result;
+        var plan = KnowledgeAddRules.For(card, noteIds.Where(usable.Contains));
+        if (plan.ToAdd.Count == 0 && (candidate == null || plan.LeftOut > 0))
+        {
+            result.AddErrorMessage(plan.LeftOut > 0 ? KntKnowledgeTexts.CardFull(card.Name) : KntKnowledgeTexts.NothingToAdd(card.Name));
+            return result;
+        }
+        if (plan.ToAdd.Count > 0)
+        {
+            KnowledgeAddRules.AddTo(card.Header, plan.ToAdd);
+            var saved = await KntKnowledgeCommandsCommon.SaveHeaderAsync(Service, note, card.Header, new Result<KnowledgeCardInfoDto>());
+            if (!saved.IsValid)
+            {
+                result.AddListErrorMessage(saved.ListErrorMessage);
+                return result;
+            }
+            card = saved.Entity;
+        }
+        if (candidate != null)
+            await KntKnowledgeCommandsCommon.DecideAsync(Service, candidate, dismiss: true);
+        result.Entity = new KnowledgeAddedNotesDto { Card = card, Added = plan.ToAdd.Count, AlreadyThere = plan.AlreadyThere, LeftOut = plan.LeftOut };
+        return result;
     }
 }
 
@@ -881,11 +965,7 @@ public class KntKnowledgeProposeCardAsyncCommand : KntCommandServiceBase<Knowled
     public override async Task<Result<KnowledgeCandidateDto>> Execute()
     {
         var result = new Result<KnowledgeCandidateDto>();
-        var types = await Service.NoteTypes.GetAllAsync();
-        var extractionTypes = (types.Entity ?? new()).Where(t => t.Name == KntConst.ExtractionTag).Select(t => t.NoteTypeId).ToHashSet();
-        var resNote = await Service.Notes.GetAsync(Param.ExtractionNoteId);
-        var note = resNote.IsValid ? resNote.Entity : null;
-        var header = note?.NoteTypeId is Guid typeId && extractionTypes.Contains(typeId) ? ExtractionDocument.ReadHeader(note.Description) : null;
+        var (note, header) = await KntKnowledgeCommandsCommon.GetExtractionAsync(Service, Param.ExtractionNoteId);
         if (header == null)
         {
             result.AddErrorMessage(KntKnowledgeCandidateTexts.NotAnExtraction);
@@ -1022,15 +1102,34 @@ internal static class KntKnowledgeCommandsCommon
         return note.Entity;
     }
 
+    // The note of a saved extraction and its header; without header (null), it is not one or it lost it.
+    public static async Task<(NoteDto Note, ExtractionHeaderDto Header)> GetExtractionAsync(IKntService service, Guid noteId)
+    {
+        var types = await service.NoteTypes.GetAllAsync();
+        var extractionTypes = (types.Entity ?? new()).Where(t => t.Name == KntConst.ExtractionTag).Select(t => t.NoteTypeId).ToHashSet();
+        var resNote = await service.Notes.GetAsync(noteId);
+        var note = resNote.IsValid ? resNote.Entity : null;
+        return (note, note?.NoteTypeId is Guid typeId && extractionTypes.Contains(typeId) ? ExtractionDocument.ReadHeader(note.Description) : null);
+    }
+
+    // A candidate decided without a card of its name: kept as dismissed, or the next detection would find it again, and out of the list.
+    public static async Task DecideAsync(IKntService service, KnowledgeCandidateDto candidate, bool dismiss)
+    {
+        var decided = !dismiss || await KntKnowledgeCandidates.AddDismissedAsync(service, candidate, DateTime.Now);
+        if (!await KntKnowledgeCandidates.RemoveAsync(service, candidate.Key) || !decided)
+            service.Logger?.LogWarning("KNote Atlas: the candidate «{candidate}» was accepted but could not be taken out of the list.", candidate.Name);
+    }
+
     // The search of a card (K4, K26): an extraction with one concept, its name, with the variants of the glossary as keywords, and the notes
-    // it starts from; at most the sources of the settings. searchOnly: the notes found, not read (the maintenance, K16).
+    // it starts from and the ones added later (5.5c); at most the sources of the settings, the ones added not counted. searchOnly: the
+    // notes found, not read (the maintenance, K16).
     public static async Task<ExtractionPreparedDto> SearchAsync(IKntService service, KnowledgeCardInfoDto card, KnowledgeSettingsDto settings,
         CancellationToken cancellationToken, ResultBase result, bool searchOnly = false)
     {
         var concepts = await ConceptsAsync(service, card);
         var request = new ExtractionRequestDto { Request = KnowledgeRules.Name(card.Name), Concepts = concepts };
-        return await KntExtractionSources.PrepareAsync(service, request, cancellationToken, result, settings.MaxSources,
-            card.Header?.StartNoteIds, Terms(concepts), searchOnly);
+        return await KntExtractionSources.PrepareAsync(service, request, cancellationToken, result,
+            KnowledgeAddRules.MaxSources(settings.MaxSources, card.Header), KnowledgeAddRules.Chosen(card.Header), Terms(concepts), searchOnly);
     }
 
     // The concept of a card: its name, with the variants of the glossary as keywords.
@@ -1103,6 +1202,13 @@ public static class KntKnowledgeTexts
 
     public static string WithoutHeader(string name) =>
         $"«{name}» lost the hidden data KNote keeps at its beginning (a person edited it): «Rewrite» writes it again with them.";
+
+    public const string AddFromWhere = "Choose a candidate or a saved extraction to add its notes.";
+
+    public static string NothingToAdd(string name) => $"«{name}» has all those notes already.";
+
+    public static string CardFull(string name) =>
+        $"«{name}» has {KnowledgeAddRules.MaxCardNotes} notes chosen by people already, the most a card reads: no more can be added.";
 
     public static string NotEdited(string name) => $"«{name}» is as KNote wrote it: there is no edition to keep.";
 }

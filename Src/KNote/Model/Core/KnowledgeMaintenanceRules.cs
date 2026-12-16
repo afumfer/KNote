@@ -37,8 +37,9 @@ public static class KnowledgeMaintenanceRules
 
     /// <summary>
     /// Why a card is due without searching (K16 1, 2 and 4; K19): never written; no source left (to archive); a source deleted; a source
-    /// whose fingerprint is not the one it was read with (current: the fingerprints of its candidates now); «People's notes» changed (a
-    /// card of 5.3a, without its fingerprint, not). None: only the search can say whether there are new notes.
+    /// whose fingerprint is not the one it was read with (current: the fingerprints of its candidates now); notes a person added not read
+    /// yet (5.5c); «People's notes» changed (a card of 5.3a, without its fingerprint, not). None: only the search can say whether there are
+    /// new notes.
     /// </summary>
     public static KnowledgeCardDueDto Due(KnowledgeCardInfoDto card, IReadOnlySet<Guid> existing, IReadOnlyDictionary<Guid, string> current,
         string peopleNotesHash)
@@ -70,6 +71,11 @@ public static class KnowledgeMaintenanceRules
         {
             due.Reason = EnumKnowledgeDueReason.SourceChanged;
             due.Notes = changed.Select(s => s.NoteNumber).ToList();
+            return due;
+        }
+        if (KnowledgeAddRules.Pending(card.Header).Any(id => existing?.Contains(id) == true))
+        {
+            due.Reason = EnumKnowledgeDueReason.NotesAdded;
             return due;
         }
         if (card.Header.PeopleNotesHash != null && peopleNotesHash != null && card.Header.PeopleNotesHash != peopleNotesHash)
@@ -117,6 +123,7 @@ public static class KnowledgeMaintenanceRules
             EnumKnowledgeDueReason.SourceChanged => $"sources changed: {notes}",
             EnumKnowledgeDueReason.PeopleNotesChanged => "«People's notes» changed",
             EnumKnowledgeDueReason.NewNotes => $"new notes of the subject: {notes}",
+            EnumKnowledgeDueReason.NotesAdded => $"notes added by a person: {KnowledgeAddRules.Pending(due.Card?.Header).Count}",
             EnumKnowledgeDueReason.Archived => "no source left: archived",
             _ => "nothing changed"
         };

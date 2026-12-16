@@ -286,8 +286,8 @@ nunca lo pisa la IA, y describir o leer un recurso nunca cambia la fecha de modi
   hace más tiempo; nunca una editada a mano ni archivada ni una ya tomada en la ejecución, `Skip`) y **por qué** (`Due`): nunca escrita;
   sin ninguna fuente (la archiva el propio comando, sin IA, con origen KNote, y rehace el catálogo); una fuente borrada; una fuente con
   otra huella (solo se calcula la de las que tienen filas en el historial desde la escritura o una fecha de modificación posterior,
-  `Candidates`; `KntExtractionSources.HashAsync` la toma como al leerla: guardar sin cambiar nada no cuenta, una tarea sí); «People's
-  notes» con otra huella (`KnowledgeCardHeaderDto.PeopleNotesHash`, desde 5.3b; las fichas de 5.3a no la tienen y no cuentan); y, solo si
+  `Candidates`; `KntExtractionSources.HashAsync` la toma como al leerla: guardar sin cambiar nada no cuenta, una tarea sí); notas que
+  añadió una persona y no ha leído (`NotesAdded`, 5.5c); «People's notes» con otra huella (`KnowledgeCardHeaderDto.PeopleNotesHash`, desde 5.3b; las fichas de 5.3a no la tienen y no cuentan); y, solo si
   nada de eso y hay notas cambiadas desde la escritura que no leyó, la búsqueda de la ficha sin leer (`searchOnly`) y `NewNotes`: las
   que encuentra, no son ruido, no leyó y cambiaron desde entonces. Una ficha que falla se deja para la siguiente ejecución. La línea:
   «2 cards written · 1 updated · 1 archived».
@@ -307,7 +307,7 @@ nunca lo pisa la IA, y describir o leer un recurso nunca cambia la fecha de modi
   `AiSummaryEngine` con `FinalExtraCharacters`: la ficha ocupa sitio en la llamada final); sin notas que leer (solo cambió «People's
   notes») es una sola llamada. Devuelve las cinco partes, pero de «Facts» y «Contradictions» `KnowledgeCard.Build` solo toma las que citan
   una nota leída ahora (las demás repiten lo que se queda) y las pone detrás de las que se quedan; pasado el máximo de 40, ceden su sitio
-  las últimas de las que se quedan. La cabecera: las fuentes sin cambios como estaban y las leídas con su huella nueva. La línea de datos
+  las últimas de las que se quedan (al leer notas añadidas, no: 5.5c). La cabecera: las fuentes sin cambios como estaban y las leídas con su huella nueva. La línea de datos
   dice «N notes · brought up to date: M notes read». Medido con Haiku sobre una copia (2026-12-14, «Sinclair QL», 36 fuentes, una frase añadida al final de una nota de 26.000 caracteres): 2 llamadas y 58 s en lugar de 5 y 112 s; 31 de sus 37 hechos quedaron exactos y la frase entró en los hechos y la cronología. Una ficha puesta al día
   puede pasar del máximo de fuentes (sus notas nuevas se añaden); «Rewrite» la vuelve a leer con el límite.
 - **Leer la parte que cambió** (5.3b.2): de cada nota cambiada, su texto cuando se escribió la ficha sale del historial
@@ -400,6 +400,29 @@ nunca lo pisa la IA, y describir o leer un recurso nunca cambia la fecha de modi
     propone el primer concepto de la extracción, porque su tema suele ser la petición entera. Sin la cabecera no se puede.
   - Rutas: `GET api/knowledge/candidates` (cualquiera con sesión), `POST candidates/accept` y `candidates/dismiss` (`ProjectManager, Admin`;
     la clave en el cuerpo, como texto JSON) y `POST candidates/propose` (`Staff, ProjectManager, Admin`).
+- **«Add to a card…»** (5.5c; `AddNotesToCardAsync`, ProjectManager; reglas y textos en `Model/Core/KnowledgeAddRules`): las notas de una
+  candidata o las que leyó una extracción guardada, añadidas a una ficha activa que ya existe. El texto de la extracción no se copia: una
+  ficha solo sale de notas de personas.
+  - Van en la cabecera oculta, que no cuenta en `SystemHash`: añadirlas **no es editar la ficha a mano**. `AddedNoteIds` son todas las
+    añadidas, para siempre; `PendingNoteIds`, las que aún no ha leído. `StartNoteIds` no cambia. Lo elegido por personas es `Chosen` (las
+    dos primeras), y la búsqueda de la ficha siempre parte de ellas.
+  - **Límites** (`For`): solo las que la ficha no tiene, en su orden, 20 cada vez (`MaxPerAdd`) y 60 elegidas en total (`MaxCardNotes`). Las
+    añadidas no gastan el máximo de los ajustes (`MaxSources`: el de los ajustes más ellas, 60 como mucho).
+  - **No se escribe nada en ese momento.** «Update now» las lee por partes (`KntKnowledgeUpdate`: como las nuevas del asunto) y el trabajo
+    toma la ficha por `NotesAdded`. Al guardar salen de `PendingNoteIds` las que tenía la ficha **al prepararla**, aunque alguna quedara
+    fuera por los límites (o la tocaría siempre); las añadidas mientras se escribía esperan a la siguiente. Una ficha editada a mano las
+    admite, pero solo «Rewrite» las lee, y el diálogo lo dice.
+  - **Hechos** (`KnowledgeAddRules.MaxFacts`): una ficha con notas añadidas tiene hasta 60 (`MaxCardFacts`), no 40, también al escribirla
+    entera; el máximo se pide al modelo, se le deja sitio en la respuesta (`FinalWords`) y sale en los datos. Y al leer notas añadidas
+    (`KnowledgeCardUpdateDto.Added`) **los hechos que se quedan no ceden su sitio a los nuevos**: si no caben, sobran los últimos de los
+    nuevos. Medido con qwen3.5:9b en una copia («Sinclair QL», 29 hechos, 20 notas añadidas): con 40 y la regla de siempre, el modelo
+    devolvió 29 nuevos y solo quedaron 11 de los que tenía; ahora, de 39 quedan los 39 y entran 21 de los 56 nuevos. En una ficha que ya tiene 60
+    los nuevos no entran hasta «Rewrite» (medido: 0 de 9 con otras 20 notas).
+  - La candidata queda decidida (descartada, para que no vuelva), también si la ficha ya tenía todas sus notas; la extracción no cambia.
+  - Pantallas: `KnowledgeAddToCardForm` y `AtlasKnowledgeAddDialog`, desde «Candidates» y «Saved extractions», con la ficha más parecida ya
+    elegida (`ProposedCard`) y lo que va a pasar (`Preview`). Ruta: `POST api/knowledge/cards/add-notes` (`ProjectManager, Admin`).
+  - **Aviso de ficha parecida** (`SimilarText`) mientras se escribe el nombre en «New card…», «Accept…» y «Propose as knowledge card…»: el
+    mismo nombre, uno dentro del otro como palabras enteras, o una ficha que ya lee la mitad de las notas. Solo avisa.
 
 ## En el `Server` (`SummaryController`, `api/summaries`; recursos en `api/resources`)
 

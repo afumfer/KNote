@@ -96,6 +96,12 @@ public class KnowledgeController : ControllerBase
     public Task<IActionResult> AcceptCandidate([FromBody] KnowledgeCandidateAcceptDto candidate) =>
         RunAsync(nameof(AcceptCandidate), () => _service.Knowledge.AcceptCandidateAsync(candidate ?? new KnowledgeCandidateAcceptDto()));
 
+    // «Add to a card…» (5.5c), from a candidate or from a saved extraction.
+    [HttpPost("cards/add-notes")]
+    [Authorize(Roles = ManagerRoles)]
+    public Task<IActionResult> AddNotesToCard([FromBody] KnowledgeAddNotesDto notes) =>
+        RunAsync(nameof(AddNotesToCard), () => _service.Knowledge.AddNotesToCardAsync(notes ?? new KnowledgeAddNotesDto()));
+
     // Its key in the body (a JSON string): it can have any character.
     [HttpPost("candidates/dismiss")]
     [Authorize(Roles = ManagerRoles)]

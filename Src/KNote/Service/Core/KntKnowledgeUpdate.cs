@@ -12,9 +12,9 @@ namespace KNote.Service.Core;
 
 /// <summary>
 /// A card of the knowledge base brought up to date by parts (KNote Atlas, stage 5, K17), without the AI: what changed since it was
-/// written (its sources changed by their fingerprints, deleted, the new notes of its subject and «People's notes»), only the notes changed
-/// and new read (of a long one changed, also the paragraphs changed since then, from the history) and what the AI receives of the card
-/// (KnowledgeUpdateRules). Written whole instead (null) when it was never written, when more than half of its sources changed, or when a note
+/// written (its sources changed by their fingerprints, deleted, the notes a person added, the new ones of its subject and «People's
+/// notes»), only the notes changed and new read (of a long one changed, also the paragraphs changed since then, from the history) and what
+/// the AI receives of the card (KnowledgeUpdateRules). Written whole instead (null) when it was never written, when more than half of its sources changed, or when a note
 /// changed or new doesn't fit in what a card reads. With nothing changed, an error: the card is up to date (only «Rewrite» writes it again).
 /// </summary>
 internal static class KntKnowledgeUpdate
@@ -52,6 +52,12 @@ internal static class KntKnowledgeUpdate
         if (KnowledgeUpdateRules.WriteWhole(sources.Count, changed.Count + deleted.Count))
             return null;
 
+        // The notes a person added («Add to a card…», 5.5c) not read yet.
+        var addedIds = KnowledgeAddRules.Pending(header).Where(existing.Contains).ToList();
+        var addedSources = addedIds.Count == 0 ? new() : await KntExtractionSources.SourcesAsync(service, addedIds, result);
+        if (addedSources == null)
+            return null;
+
         // The new notes of its subject: the ones its search finds, new or changed since it was written.
         var read = sources.Select(s => s.NoteId).ToHashSet();
         var concepts = await KntKnowledgeCommandsCommon.ConceptsAsync(service, card);
@@ -61,11 +67,12 @@ internal static class KntKnowledgeUpdate
             var found = await KntKnowledgeCommandsCommon.SearchAsync(service, card, settings, cancellationToken, result, searchOnly: true);
             if (found == null || !result.IsValid)
                 return null;
-            news = found.Sources.Where(s => s.Decision != EnumSelectionDecision.Out && !read.Contains(s.NoteId) && changedSince.Contains(s.NoteId))
+            news = found.Sources.Where(s => s.Decision != EnumSelectionDecision.Out && !read.Contains(s.NoteId) && changedSince.Contains(s.NoteId)
+                    && !addedSources.ContainsKey(s.NoteId))
                 .GroupBy(s => s.NoteId).Select(g => g.First()).Take(settings.MaxSources).ToList();
         }
         var peopleNotesChanged = header.PeopleNotesHash != null && header.PeopleNotesHash != KnowledgeCard.PeopleNotesHash(note.Description);
-        if (changed.Count == 0 && deleted.Count == 0 && news.Count == 0 && !peopleNotesChanged)
+        if (changed.Count == 0 && deleted.Count == 0 && news.Count == 0 && addedSources.Count == 0 && !peopleNotesChanged)
         {
             // Nothing to bring up to date: nothing is written (only «Rewrite» writes it again, from all its notes).
             result.AddErrorMessage(KntKnowledgeTexts.UpToDate(card.Name, since));
@@ -81,7 +88,11 @@ internal static class KntKnowledgeUpdate
         {
             NoteId = s.NoteId, NoteNumber = s.NoteNumber, Topic = current[s.NoteId].Topic, Concept = concepts.FirstOrDefault()?.Name,
             Reason = EnumExtractionReason.Changed, IsDirect = true, Score = 1, Decision = EnumSelectionDecision.In
-        }).Concat(news).ToList();
+        }).Concat(addedIds.Where(addedSources.ContainsKey).Select(id => new ExtractionSourceDto
+        {
+            NoteId = id, NoteNumber = addedSources[id].NoteNumber, Topic = addedSources[id].Topic, Concept = concepts.FirstOrDefault()?.Name,
+            Reason = EnumExtractionReason.Start, IsDirect = true, Score = 1, Decision = EnumSelectionDecision.In
+        })).Concat(news).ToList();
         var prepared = await KntExtractionSources.ReadNotesAsync(service, toRead, KntKnowledgeCommandsCommon.Terms(concepts), before, cancellationToken, result);
         if (prepared == null)
             return null;
@@ -101,7 +112,8 @@ internal static class KntKnowledgeUpdate
         {
             Since = since,
             Changed = changedIds.ToList(),
-            New = news.Select(s => s.NoteId).ToList(),
+            New = addedSources.Keys.Concat(news.Select(s => s.NoteId)).ToList(),
+            Added = addedSources.Keys.ToList(),
             Deleted = deletedIds.ToList(),
             Unchanged = sources.Where(s => existing.Contains(s.NoteId) && !changedIds.Contains(s.NoteId)).ToList(),
             CurrentState = KnowledgeUpdateRules.Part(note.Description, KnowledgeCard.CurrentStateHeading),

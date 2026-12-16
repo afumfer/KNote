@@ -2,6 +2,7 @@
 @* KNote Atlas, stage 5 (5.4a, K1, K8): «New card…» of the section «Knowledge base». Its name (unique among the cards), its classes (the
    ones of the profile, checked, and others written by hand) and, if any, the notes to start from by their numbers. «Create» asks the
    Server (the card is created empty: writing it is «Write now»); its errors are shown here and the dialog stays open.
+   The cards it looks like are said while the name is written (KnowledgeAddRules.SimilarText, 5.5c).
    With a Candidate, «Accept…» (5.5b, K12): its name written, to change it, and the notes it starts from are the candidate's. *@
 @implements IDisposable
 @inject DialogService dialogService
@@ -11,8 +12,12 @@
     <ChildContent>
         <RadzenStack Gap="0.75rem">
             <KntField Label="Name" Component="KnowledgeCardName" Help="The subject of the card: a computer, a person, a company…">
-                <RadzenTextBox Name="KnowledgeCardName" @bind-Value="@name" MaxLength="@KnowledgeRules.MaxNameLength" Style="width: 100%" />
+                <RadzenTextBox Name="KnowledgeCardName" @bind-Value="@name" Immediate="true" MaxLength="@KnowledgeRules.MaxNameLength" Style="width: 100%" />
             </KntField>
+            @if (KnowledgeAddRules.SimilarText(name, Candidate?.NoteIds, Cards) is { } similar)
+            {
+                <RadzenText TextStyle="TextStyle.Body2" class="rz-my-0">@similar</RadzenText>
+            }
             @if (ProfileClasses.Count > 0)
             {
                 <KntField Label="Classes" Component="KnowledgeCardClasses" Help="The classes of the profile of the repository.">

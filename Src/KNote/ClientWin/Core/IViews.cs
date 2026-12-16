@@ -163,25 +163,34 @@ public interface IViewExtraction : IViewEmbeddable
     // «Update» (5.2b): asks the question with OK and Cancel; true, OK. cancelByDefault: nothing changed, Cancel is the default button.
     bool Confirm(string question, string caption, bool cancelByDefault);
     // «Propose as knowledge card…» (5.5b): the name of the card (previousName, or the one proposed for the extraction), or null if it was
-    // cancelled.
-    string AskCardName(SavedExtractionDto extraction, string previousName);
+    // cancelled. cards: the ones there are, to warn of the one it looks like (5.5c).
+    string AskCardName(SavedExtractionDto extraction, IReadOnlyList<KnowledgeCardInfoDto> cards, string previousName);
+    // «Add to a card…» (5.5c): the card chosen, or null if it was cancelled.
+    Guid? AskCardToAdd(KnowledgeAddToCardInput input);
 }
 
 // «Knowledge base» of the KNote Atlas window (RepositoryKnowledgeCtrl, stage 5, 5.4a): RefreshView shows the job line, the cards, the
 // run of a card and the settings. Confirm asks with OK and Cancel (cancelByDefault: Cancel is the default button); AskNewCard is «New card…»,
-// a modal window with the fields as they were (previous) that gives what was written, or null if it was cancelled.
+// a modal window with the fields as they were (previous) that gives what was written, or null if it was cancelled (cards: the ones there
+// are, to warn of the one it looks like, 5.5c).
 public interface IViewKnowledge : IViewEmbeddable
 {
     bool Confirm(string question, string caption, bool cancelByDefault);
-    KnowledgeNewCardInput AskNewCard(IReadOnlyList<string> profileClasses, KnowledgeNewCardInput previous);
+    KnowledgeNewCardInput AskNewCard(IReadOnlyList<string> profileClasses, IReadOnlyList<KnowledgeCardInfoDto> cards, KnowledgeNewCardInput previous);
     // «Mark as reviewed» (5.4b): the contradiction and why it was reviewed; what was written (empty: nothing), or null if it was cancelled.
     string AskReviewComment(KnowledgeReviewItemDto item);
     // «Accept…» of a candidate (5.5b): as AskNewCard, with its name and without the notes to start from (the ones of the candidate).
-    KnowledgeNewCardInput AskAcceptCandidate(IReadOnlyList<string> profileClasses, KnowledgeCandidateDto candidate, KnowledgeNewCardInput previous);
+    KnowledgeNewCardInput AskAcceptCandidate(IReadOnlyList<string> profileClasses, IReadOnlyList<KnowledgeCardInfoDto> cards,
+        KnowledgeCandidateDto candidate, KnowledgeNewCardInput previous);
+    // «Add to a card…» of a candidate (5.5c): the card chosen, or null if it was cancelled.
+    Guid? AskCardToAdd(KnowledgeAddToCardInput input);
 }
 
 // What «New card…» gives: as it was written (KnowledgeSectionRules.NewCard checks it).
 public record KnowledgeNewCardInput(string Name, List<string> CheckedClasses, string OtherClasses, string StartNotes);
+
+// «Add to a card…» (5.5c): what is added, in words, its name (to propose the card it looks like), its notes and the cards there are.
+public record KnowledgeAddToCardInput(string From, string Name, List<Guid> NoteIds, List<KnowledgeCardInfoDto> Cards);
 
 // «Review sources…» (ReviewSourcesCtrl, 5.2): a modal window with the notes found by an extraction; it closes with Executed when the
 // choice is accepted.

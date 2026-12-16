@@ -500,6 +500,7 @@ public class RepositoryExtractionCtrlTests
         f.Saved = new() { saved, Saved(withHeader: false) };
         await f.Ctrl.LoadSavedAsync();
         var proposals = new List<KnowledgeCardProposalDto>();
+        f.Service.KnowledgeFake.GetCardsAsyncImpl = () => Task.FromResult(new Result<List<KnowledgeCardInfoDto>>(new()));
         f.Service.KnowledgeFake.ProposeCardAsyncImpl = proposal =>
         {
             proposals.Add(proposal);
@@ -528,5 +529,47 @@ public class RepositoryExtractionCtrlTests
         Assert.IsTrue(proposals.All(p => p.ExtractionNoteId == saved.NoteId));
         Assert.AreEqual(3, f.View.ShownInfo.Count);
         StringAssert.Contains(f.View.ShownInfo.Last(), "«Sinclair QL» proposed");
+    }
+
+    // 5.5c: «Add to a card…».
+    [TestMethod]
+    public async Task ASavedExtraction_IsAddedToTheCardChosen()
+    {
+        var f = await CreateAsync();
+        var saved = Saved();
+        f.Saved = new() { saved, Saved(withHeader: false) };
+        await f.Ctrl.LoadSavedAsync();
+        var cards = new List<KnowledgeCardInfoDto>();
+        var card = new KnowledgeCardInfoDto { NoteId = Guid.NewGuid(), NoteNumber = 871, Name = "Sinclair QL", State = KntConst.KnowledgeActive, Header = new() };
+        f.Service.KnowledgeFake.GetCardsAsyncImpl = () => Task.FromResult(new Result<List<KnowledgeCardInfoDto>>(cards));
+        var asked = new List<KnowledgeAddNotesDto>();
+        var error = "«Sinclair QL» has all those notes already.";
+        f.Service.KnowledgeFake.AddNotesToCardAsyncImpl = add =>
+        {
+            asked.Add(add);
+            var result = new Result<KnowledgeAddedNotesDto>();
+            if (asked.Count > 1)
+                result.AddErrorMessage(error);
+            else
+                result.Entity = new KnowledgeAddedNotesDto { Card = card, Added = 2 };
+            return Task.FromResult(result);
+        };
+        f.Ctrl.SelectedSaved = f.Ctrl.SavedExtractions[1];
+        Assert.IsFalse(f.Ctrl.CanAddSavedToCard, "without its header");
+        f.Ctrl.SelectedSaved = f.Ctrl.SavedExtractions[0];
+
+        Assert.IsFalse(await f.Ctrl.AddSavedToCardAsync());
+        Assert.AreEqual(KnowledgeAddRules.NoCards, f.View.ShownInfo.Single());
+        cards.Add(card);
+        Assert.IsFalse(await f.Ctrl.AddSavedToCardAsync(), "cancelled");
+        Assert.AreEqual(0, asked.Count);
+
+        f.View.CardToAdd = card.NoteId;
+        Assert.IsTrue(await f.Ctrl.AddSavedToCardAsync());
+        Assert.AreEqual((card.NoteId, (Guid?)saved.NoteId, (string?)null), (asked[0].CardNoteId, asked[0].ExtractionNoteId, asked[0].CandidateKey));
+        CollectionAssert.AreEqual(KnowledgeAddRules.NoteIds(saved), f.View.CardToAddAsked.Last().NoteIds);
+        StringAssert.StartsWith(f.View.ShownInfo.Last(), "«Sinclair QL»: 2 notes added.");
+        Assert.IsFalse(await f.Ctrl.AddSavedToCardAsync());
+        Assert.AreEqual(error, f.View.ShownInfo.Last());
     }
 }

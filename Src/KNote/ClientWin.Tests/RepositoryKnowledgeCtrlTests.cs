@@ -452,6 +452,69 @@ public class RepositoryKnowledgeCtrlTests
         Assert.AreEqual(0, f.Ctrl.Candidates.Candidates.Count);
     }
 
+    // 5.5c: «Add to a card…».
+    [TestMethod]
+    public async Task ACandidateAddedToACard_TheCardChosenIsSelected_AndItLeavesTheList()
+    {
+        var card = Card("Motorola", 5, written: true);
+        var f = await CreateAsync(card, Card("Intel", 6));
+        f.Candidates.Candidates.AddRange([Candidate("Motorola 68008"), Candidate("Minerva")]);
+        await f.Ctrl.RefreshAsync();
+        Assert.IsFalse(await f.Ctrl.AddCandidateToCardAsync(), "nothing selected");
+        var candidate = f.Ctrl.Candidates.Candidates[0];
+        f.Ctrl.CandidateSelected = candidate;
+        var asked = new List<KnowledgeAddNotesDto>();
+        f.Service.KnowledgeFake.AddNotesToCardAsyncImpl = add =>
+        {
+            asked.Add(add);
+            f.Candidates.Candidates.RemoveAll(c => c.Key == add.CandidateKey);
+            return Task.FromResult(new Result<KnowledgeAddedNotesDto>(new KnowledgeAddedNotesDto { Card = card, Added = 1 }));
+        };
+
+        Assert.IsFalse(await f.Ctrl.AddCandidateToCardAsync(), "cancelled");
+        Assert.AreEqual(0, asked.Count);
+
+        f.View.CardToAdd = card.NoteId;
+        Assert.IsTrue(await f.Ctrl.AddCandidateToCardAsync());
+
+        Assert.AreEqual((card.NoteId, candidate.Key, (Guid?)null), (asked.Single().CardNoteId, asked.Single().CandidateKey, asked.Single().ExtractionNoteId));
+        var input = f.View.CardToAddAsked.Last();
+        CollectionAssert.AreEqual(candidate.NoteIds, input.NoteIds);
+        Assert.AreEqual("Motorola", KnowledgeAddRules.ProposedCard(input.Name, input.NoteIds, input.Cards)?.Name);
+        Assert.AreEqual("Motorola", f.Ctrl.Selected?.Name);
+        StringAssert.StartsWith(f.Ctrl.Notice, "«Motorola»: 1 note added.");
+        Assert.AreEqual("Minerva", f.Ctrl.Candidates.Candidates.Single().Name);
+    }
+
+    [TestMethod]
+    public async Task AddToACard_WithoutActiveCards_IsSaid_AndAnErrorReadsTheListAgain()
+    {
+        var archived = Card("Motorola", 5, written: true, archived: true);
+        var f = await CreateAsync(archived);
+        f.Candidates.Candidates.Add(Candidate("Motorola 68008"));
+        await f.Ctrl.RefreshAsync();
+        f.Ctrl.CandidateSelected = f.Ctrl.Candidates.Candidates.Single();
+
+        Assert.IsFalse(await f.Ctrl.AddCandidateToCardAsync());
+        Assert.AreEqual(KnowledgeAddRules.NoCards, f.View.ShownInfo.Single());
+        Assert.AreEqual(0, f.View.CardToAddAsked.Count);
+
+        var intel = Card("Intel", 6);
+        f.Cards.Add(intel);
+        await f.Ctrl.RefreshAsync();
+        f.View.CardToAdd = intel.NoteId;
+        f.Candidates.Candidates.Clear();
+        f.Service.KnowledgeFake.AddNotesToCardAsyncImpl = _ =>
+        {
+            var result = new Result<KnowledgeAddedNotesDto>();
+            result.AddErrorMessage(KntKnowledgeCandidateTexts.NotThere);
+            return Task.FromResult(result);
+        };
+        Assert.IsFalse(await f.Ctrl.AddCandidateToCardAsync());
+        Assert.AreEqual(KntKnowledgeCandidateTexts.NotThere, f.View.ShownInfo.Last());
+        Assert.AreEqual(0, f.Ctrl.Candidates.Candidates.Count);
+    }
+
     [TestMethod]
     public async Task ACandidateDismissed_AskedWithCancelByDefault()
     {

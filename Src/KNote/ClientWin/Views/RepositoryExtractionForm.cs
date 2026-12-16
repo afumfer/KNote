@@ -51,6 +51,7 @@ public class RepositoryExtractionForm : KntForm, IViewExtraction
     private readonly Button _openSaved;
     private readonly Button _updateSaved;
     private readonly Button _proposeSaved;
+    private readonly Button _addSavedToCard;
     private bool _filling;
     private bool _fitted;
     private int _row;
@@ -150,6 +151,7 @@ public class RepositoryExtractionForm : KntForm, IViewExtraction
         _openSaved = AddButton(_savedButtons, ExtractionSectionRules.Open, async () => await _ctrl.OpenSavedAsync());
         _updateSaved = AddButton(_savedButtons, ExtractionSectionRules.Update, async () => await _ctrl.UpdateSavedAsync());
         _proposeSaved = AddButton(_savedButtons, KnowledgeCandidateSectionRules.Propose, async () => await _ctrl.ProposeSavedAsync());
+        _addSavedToCard = AddButton(_savedButtons, KnowledgeAddRules.Add, async () => await _ctrl.AddSavedToCardAsync());
         AddButton(_savedButtons, ExtractionSectionRules.Refresh, async () => await _ctrl.LoadSavedAsync());
         AddSpanRow(_savedButtons);
         _saved = new KntListView { Dock = DockStyle.Fill, Height = Px(200), MultiSelect = false, HideSelection = false, FullRowSelect = true,
@@ -229,10 +231,17 @@ public class RepositoryExtractionForm : KntForm, IViewExtraction
         KntMessageBox.Show(question, caption, MessageBoxButtons.OKCancel, MessageBoxIcon.Question,
             cancelByDefault ? MessageBoxDefaultButton.Button2 : MessageBoxDefaultButton.Button1) == DialogResult.OK;
 
-    public string AskCardName(SavedExtractionDto extraction, string previousName)
+    public string AskCardName(SavedExtractionDto extraction, IReadOnlyList<KnowledgeCardInfoDto> cards, string previousName)
     {
-        using var form = new KnowledgeProposeForm(extraction, previousName);
+        using var form = new KnowledgeProposeForm(extraction, cards, previousName);
         return form.ShowDialog(_scroll.FindForm()) == DialogResult.OK ? form.CardName : null;
+    }
+
+    // «Add to a card…» (5.5c).
+    public Guid? AskCardToAdd(KnowledgeAddToCardInput input)
+    {
+        using var form = new KnowledgeAddToCardForm(input);
+        return form.ShowDialog(_scroll.FindForm()) == DialogResult.OK ? form.CardNoteId : null;
     }
 
     #endregion
@@ -282,6 +291,7 @@ public class RepositoryExtractionForm : KntForm, IViewExtraction
         _openSaved.Enabled = _ctrl.CanOpenSaved;
         _updateSaved.Enabled = _ctrl.CanUpdateSaved;
         _proposeSaved.Enabled = _ctrl.CanProposeSaved;
+        _addSavedToCard.Enabled = _ctrl.CanAddSavedToCard;
         _savedText.Text = _ctrl.SavedError ?? (_ctrl.IsCheckingUpdate ? ExtractionSectionRules.CheckingUpdate
             : _ctrl.SavedExtractions == null ? "Reading the saved extractions…"
             : _ctrl.SavedExtractions.Count == 0 ? ExtractionSectionRules.NoSaved

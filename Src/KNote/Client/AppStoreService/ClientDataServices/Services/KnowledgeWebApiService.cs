@@ -49,6 +49,9 @@ public class KnowledgeWebApiService : BaseService, IKnowledgeWebApiService
     public Task<Result<NoteDto>> AcceptCandidateAsync(KnowledgeCandidateAcceptDto candidate) =>
         SendAsync<NoteDto>(ct => _httpClient.PostAsJsonAsync("api/knowledge/candidates/accept", candidate, ct), "Accept the candidate");
 
+    public Task<Result<KnowledgeAddedNotesDto>> AddNotesToCardAsync(KnowledgeAddNotesDto notes) =>
+        SendAsync<KnowledgeAddedNotesDto>(ct => _httpClient.PostAsJsonAsync("api/knowledge/cards/add-notes", notes, ct), "Add to the card");
+
     public Task<Result<KnowledgeCandidatesDto>> DismissCandidateAsync(string key) =>
         SendAsync<KnowledgeCandidatesDto>(ct => _httpClient.PostAsJsonAsync("api/knowledge/candidates/dismiss", key, ct), "Dismiss the candidate");
 

@@ -152,6 +152,35 @@ public class KnowledgeUpdateRulesTests
     }
 
     [TestMethod]
+    [DataRow(true, 4)]
+    [DataRow(false, 0)]
+    public void Build_ByParts_WithNotesAdded_NoFactThatStaysIsLeftOutForTheNewOnes(bool added, int stay)
+    {
+        var before = Card();
+        var header = KnowledgeCard.ReadHeader(before)!;
+        var n15 = Guid.NewGuid();
+        header.AddedNoteIds.Add(n15);
+
+        var updated = KnowledgeCard.Build(new KnowledgeCardSaveDto
+        {
+            Request = new KnowledgeCardRequestDto { NoteId = Guid.NewGuid() },
+            Model = "fake-llm",
+            Facts = string.Join("\n", Enumerable.Range(1, 60).Select(i => $"- New {i} (#15).")),
+            Prepared = new KnowledgeCardPreparedDto
+            {
+                Card = new KnowledgeCardInfoDto { Name = "Sinclair QL" },
+                Sources = new ExtractionPreparedDto { Notes = new List<PeriodNoteDto> { Note(n15, 15, "More.") } },
+                Update = new KnowledgeCardUpdateDto { Since = Written, New = { n15 }, Added = added ? [n15] : [], Unchanged = header.Sources }
+            }
+        }, Written.AddDays(1), null!, new List<KnowledgeCard.Related>(), new List<string>(), header, before);
+
+        var facts = Facts(updated).Split('\n');
+        CollectionAssert.AreEqual(Facts(before).Split('\n').Take(stay).ToArray(), facts.Where(f => !f.StartsWith("- New")).ToArray());
+        Assert.AreEqual(60, facts.Length);
+        StringAssert.Contains(updated, "4 facts left out: over the limit of 60");
+    }
+
+    [TestMethod]
     public void UpdateRequest_TheCardAsItIs_AndOnlyTheFactsOfTheNotesBelow()
     {
         var request = KnowledgeWritingRules.UpdateRequest("Sinclair QL", new[] { "Computers" }, 600, new KnowledgeCardUpdateDto

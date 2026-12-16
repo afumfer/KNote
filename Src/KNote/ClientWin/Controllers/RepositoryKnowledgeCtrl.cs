@@ -18,7 +18,8 @@ namespace KNote.ClientWin.Controllers;
 /// queued; then asked with what it takes; then a run of Store.DocumentProcessing, followed as the extractions), «Archive»/«Reactivate»
 /// and the settings. The list is read when the section opens, with «Refresh» and when a run of a card ends; the job line, when the job
 /// changes. «Candidates» (5.5b, K9, K12): the subjects that could have a card, read with the list; «Accept…» (the window of «New card…»
-/// with its name) and «Dismiss» (asked first, Cancel by default). Included in the KNote Atlas window (no [KntAuthorize]: anyone reads it).
+/// with its name), «Add to a card…» (5.5c: its notes added to a card that exists) and «Dismiss»
+/// (asked first, Cancel by default). Included in the KNote Atlas window (no [KntAuthorize]: anyone reads it).
 /// </summary>
 public class RepositoryKnowledgeCtrl : CtrlViewEmbeddableBase<IViewKnowledge>
 {
@@ -129,6 +130,8 @@ public class RepositoryKnowledgeCtrl : CtrlViewEmbeddableBase<IViewKnowledge>
 
     public bool CanAcceptCandidate => CanNewCard && CandidateSelected != null;
 
+    public bool CanAddCandidateToCard => CanAcceptCandidate;
+
     public bool CanDismissCandidate => Service != null && CandidateSelected != null;
 
     public bool CanOpenExtraction => CandidateSelected?.ExtractionNoteId != null;
@@ -226,6 +229,39 @@ public class RepositoryKnowledgeCtrl : CtrlViewEmbeddableBase<IViewKnowledge>
 
     /// <summary>«Accept…» of the candidate selected (K12): its card, empty and with the notes it starts from, asked as «New card…».</summary>
     public Task<bool> AcceptCandidateAsync() => CanAcceptCandidate ? AskCardAsync(CandidateSelected) : Task.FromResult(false);
+
+    /// <summary>«Add to a card…» of the candidate selected (5.5c): its notes added to the card chosen, that is selected then; nothing is
+    /// written now. The candidate leaves the list.</summary>
+    public async Task<bool> AddCandidateToCardAsync()
+    {
+        if (!CanAddCandidateToCard)
+            return false;
+        if (KnowledgeAddRules.Cards(Base.Cards).Count == 0)
+        {
+            View.ShowInfo(KnowledgeAddRules.NoCards);
+            return false;
+        }
+        var candidate = CandidateSelected;
+        var service = Service;
+        if (View.AskCardToAdd(new KnowledgeAddToCardInput(KnowledgeAddRules.From(candidate), candidate.Name, candidate.NoteIds, Base.Cards)) is not Guid cardId)
+            return false;
+        var added = await OffUiThread.RunAsync(() => service.Knowledge.AddNotesToCardAsync(new KnowledgeAddNotesDto { CardNoteId = cardId, CandidateKey = candidate.Key }));
+        if (service != Service)
+            return false;
+        if (!added.IsValid)
+        {
+            ShowResultError(added);
+            // Somebody else may have decided it, or archived the card.
+            if (!added.NotAuthorized)
+                await RefreshAsync();
+            return false;
+        }
+        await RefreshAsync();
+        Selected = Base?.Cards.FirstOrDefault(c => c.NoteId == cardId) ?? Selected;
+        Notice = KnowledgeAddRules.Added(added.Entity);
+        View.RefreshView();
+        return true;
+    }
 
     /// <summary>«Dismiss» of the candidate selected (K12), asked first: it is not proposed again.</summary>
     public async Task<bool> DismissCandidateAsync()
@@ -471,7 +507,8 @@ public class RepositoryKnowledgeCtrl : CtrlViewEmbeddableBase<IViewKnowledge>
         KnowledgeNewCardInput input = null;
         while (true)
         {
-            input = candidate == null ? View.AskNewCard(Base.ProfileClasses, input) : View.AskAcceptCandidate(Base.ProfileClasses, candidate, input);
+            input = candidate == null ? View.AskNewCard(Base.ProfileClasses, Base.Cards, input)
+                : View.AskAcceptCandidate(Base.ProfileClasses, Base.Cards, candidate, input);
             if (input == null)
                 return false;
             var service = Service;
