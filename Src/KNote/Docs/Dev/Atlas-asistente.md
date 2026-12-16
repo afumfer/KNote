@@ -37,6 +37,8 @@ Especificación: `C:\Dev\KNote-Atlas\03-Etapa-1.md`. Lo común de la IA de las d
   apartados vacíos (`AtlasMarkdown.Clean`). **Los términos (`GlossaryTable.Find`) se ordenan por su primera aparición: uno nuevo solo se
   añade al final**, para no romper la caché del proveedor. `ComposeAsync` es Staff; `KNote.Ai/AiAssistantContext` lo usa en las dos apps
   y, si falla, monta solo las reglas y las instrucciones de serie.
+- **Términos propuestos para el glosario** (etapa 5, 5.6): los propone la IA al escribir una ficha, o una persona, y esperan fuera del
+  glosario. Ver «El glosario que crece» en `Atlas-documentos-y-resumenes.md`.
 - **Notas protegidas** (perfil, glosario, instrucciones, consultas de prueba, relevancia): solo PM y Admin, también con la autorización
   apagada (ver `Service/CLAUDE.md`).
 

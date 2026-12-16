@@ -52,6 +52,9 @@ public class KnowledgeWritingRulesTests
         Assert.AreEqual(KnowledgeSettingsDto.MinWords, KnowledgeWritingRules.Words(10));
         Assert.AreEqual(KnowledgeSettingsDto.MaxWords, KnowledgeWritingRules.Words(99999));
         Assert.AreEqual(600 + KnowledgeWritingRules.OtherPartsWords, KnowledgeWritingRules.FinalWords(600));
+        Assert.AreEqual(5_000, KnowledgeWritingRules.FinalOutputTokens(600, 40, 16_384));
+        Assert.AreEqual(5_461, KnowledgeWritingRules.FinalOutputTokens(600, 60, 16_384), "a third of the context");
+        Assert.AreEqual(3_200, KnowledgeWritingRules.FinalOutputTokens(600, 40, 8_192), "a small context: the fewest ones");
     }
 
     [TestMethod]

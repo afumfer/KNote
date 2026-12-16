@@ -160,6 +160,8 @@ public class CommandAuthorizationMatrixTests
             // KNote Atlas: creating the notes of the context of the AI (who saves them, too).
             "KntAtlasContextCreateProfileAsyncCommand", "KntAtlasContextFillProfileFoldersAndTypesAsyncCommand",
             "KntAtlasContextCreateGlossaryAsyncCommand", "KntAtlasContextCustomizeTaskAsyncCommand",
+            // ... and deciding the terms proposed for the glossary (stage 5, K23).
+            "KntAtlasContextAcceptGlossaryProposalAsyncCommand", "KntAtlasContextDismissGlossaryProposalAsyncCommand",
             // KNote Atlas, stage 2 (2.2, D3): keeping the noise policy (the person responsible).
             "KntSummarySaveNoisePolicyAsyncCommand",
             // KNote Atlas, stage 3b (B16, B20): the scheduled summaries (the person in charge: they carry email addresses).
@@ -183,7 +185,8 @@ public class CommandAuthorizationMatrixTests
 
         // KNote Atlas, stage 5 (5.3a): reading the knowledge base, as any note.
         Add(nameof(EnumRoles.Guest), "KntKnowledgeGetSettingsAsyncCommand", "KntKnowledgeGetCardsAsyncCommand",
-            "KntKnowledgeGetCardsToReviewAsyncCommand", "KntKnowledgeGetBaseAsyncCommand", "KntKnowledgeGetCandidatesAsyncCommand");
+            "KntKnowledgeGetCardsToReviewAsyncCommand", "KntKnowledgeGetBaseAsyncCommand", "KntKnowledgeGetCandidatesAsyncCommand",
+            "KntAtlasContextGetGlossaryProposalsAsyncCommand");
 
         // Repository administration.
         Add(nameof(EnumRoles.Admin),

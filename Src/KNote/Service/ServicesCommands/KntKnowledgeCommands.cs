@@ -251,6 +251,8 @@ public class KntKnowledgePrepareCardAsyncCommand : KntCommandServiceBase<Knowled
             var byParts = await KntKnowledgeUpdate.PrepareAsync(Service, note, card, settings, _cancellationToken, result);
             if (!result.IsValid || byParts != null)
             {
+                if (result.IsValid)
+                    byParts.KnownTerms = await KntGlossaryProposals.KnownTermsAsync(Service, byParts.Sources.Notes);
                 result.Entity = byParts;
                 return result;
             }
@@ -265,7 +267,8 @@ public class KntKnowledgePrepareCardAsyncCommand : KntCommandServiceBase<Knowled
             Card = card,
             Settings = settings,
             PeopleNotes = KnowledgeCard.PeopleNotesText(note.Description),
-            Sources = sources
+            Sources = sources,
+            KnownTerms = await KntGlossaryProposals.KnownTermsAsync(Service, sources.Notes)
         };
         return result;
     }
@@ -385,6 +388,7 @@ public class KntKnowledgeSaveCardAsyncCommand : KntCommandServiceBase<KnowledgeC
         await KntSummaryState.WriteAsync(Service, state);
 
         await KntKnowledgeNotes.WriteCatalogAsync(Service, structure, now);
+        await KntGlossaryProposals.AddFromCardAsync(Service, saved.Entity, card.Name, Param, now);
         result.Entity = saved.Entity.GetSimpleDto<NoteDto>();
         return result;
     }
@@ -829,7 +833,8 @@ public class KntKnowledgeAcceptCandidateAsyncCommand : KntCommandServiceBase<Kno
 // «Add to a card…» (5.5c): the notes of a candidate or of a saved extraction added to a card that exists, in its header: the next writing
 // reads them (KntKnowledgeUpdate) and, from then on, they are read as the ones it started from. Only the new ones for the card
 // (KnowledgeAddRules.For), that exist and are not KNote's own. The text of the card is not changed (it is not edited by hand). The candidate
-// is decided, also if the card had all its notes; the extraction is not changed.
+// is decided, also if the card had all its notes; the extraction is not changed. With ProposeVariant (5.6), the name of the candidate is
+// proposed for the glossary as another way of writing the name of the card.
 [KntAuthorize(EnumRoles.ProjectManager)]
 public class KntKnowledgeAddNotesToCardAsyncCommand : KntCommandServiceBase<KnowledgeAddNotesDto, Result<KnowledgeAddedNotesDto>>
 {
@@ -905,7 +910,12 @@ public class KntKnowledgeAddNotesToCardAsyncCommand : KntCommandServiceBase<Know
         }
         if (candidate != null)
             await KntKnowledgeCommandsCommon.DecideAsync(Service, candidate, dismiss: true);
-        result.Entity = new KnowledgeAddedNotesDto { Card = card, Added = plan.ToAdd.Count, AlreadyThere = plan.AlreadyThere, LeftOut = plan.LeftOut };
+        result.Entity = new KnowledgeAddedNotesDto
+        {
+            Card = card, Added = plan.ToAdd.Count, AlreadyThere = plan.AlreadyThere, LeftOut = plan.LeftOut,
+            VariantProposed = Param.ProposeVariant && candidate != null
+                && await KntGlossaryProposals.AddVariantAsync(Service, candidate.Name, card, DateTime.Now)
+        };
         return result;
     }
 }

@@ -33,6 +33,15 @@ public class KntAtlasContextService : KntServiceBase, IKntAtlasContextService
     public async Task<Result<NoteDto>> CreateGlossaryAsync() =>
         await ExecuteCommand(new KntAtlasContextCreateGlossaryAsyncCommand(Service));
 
+    public async Task<Result<List<GlossaryProposalDto>>> GetGlossaryProposalsAsync() =>
+        await ExecuteCommand(new KntAtlasContextGetGlossaryProposalsAsyncCommand(Service));
+
+    public async Task<Result<List<GlossaryProposalDto>>> AcceptGlossaryProposalAsync(GlossaryProposalAcceptDto proposal) =>
+        await ExecuteCommand(new KntAtlasContextAcceptGlossaryProposalAsyncCommand(Service, proposal));
+
+    public async Task<Result<List<GlossaryProposalDto>>> DismissGlossaryProposalAsync(string key) =>
+        await ExecuteCommand(new KntAtlasContextDismissGlossaryProposalAsyncCommand(Service, key));
+
     public async Task<Result<List<AtlasTaskPromptStatusDto>>> GetTaskPromptsAsync() =>
         await ExecuteCommand(new KntAtlasContextGetTaskPromptsAsyncCommand(Service));
 

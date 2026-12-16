@@ -54,6 +54,21 @@ public class AtlasController : ControllerBase
     public Task<IActionResult> CreateGlossary() =>
         RunAsync(nameof(CreateGlossary), () => _service.AtlasContext.CreateGlossaryAsync());
 
+    // The terms proposed for the glossary (stage 5, K21-K23). The key in the body (a JSON string): it can have any character.
+    [HttpGet("glossary/proposals")]
+    public Task<IActionResult> GetGlossaryProposals() =>
+        RunAsync(nameof(GetGlossaryProposals), () => _service.AtlasContext.GetGlossaryProposalsAsync());
+
+    [HttpPost("glossary/proposals/accept")]
+    [Authorize(Roles = "ProjectManager, Admin")]
+    public Task<IActionResult> AcceptGlossaryProposal([FromBody] GlossaryProposalAcceptDto proposal) =>
+        RunAsync(nameof(AcceptGlossaryProposal), () => _service.AtlasContext.AcceptGlossaryProposalAsync(proposal ?? new GlossaryProposalAcceptDto()));
+
+    [HttpPost("glossary/proposals/dismiss")]
+    [Authorize(Roles = "ProjectManager, Admin")]
+    public Task<IActionResult> DismissGlossaryProposal([FromBody] string key) =>
+        RunAsync(nameof(DismissGlossaryProposal), () => _service.AtlasContext.DismissGlossaryProposalAsync(key));
+
     [HttpGet("tasks")]
     public Task<IActionResult> GetTaskPrompts() =>
         RunAsync(nameof(GetTaskPrompts), () => _service.AtlasContext.GetTaskPromptsAsync());

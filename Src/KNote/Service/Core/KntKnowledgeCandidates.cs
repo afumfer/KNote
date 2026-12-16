@@ -2,7 +2,6 @@ using System;
 using System.Collections.Generic;
 using System.Diagnostics;
 using System.Linq;
-using System.Text.Json;
 using System.Threading;
 using System.Threading.Tasks;
 using KNote.Model;
@@ -19,20 +18,17 @@ namespace KNote.Service.Core;
 /// </summary>
 public static class KntKnowledgeCandidates
 {
-    public const int MaxAttempts = 5;
     // The notes read in each query of a detection.
     public const int PageSize = 200;
-
-    private static readonly JsonSerializerOptions JsonOptions = new(JsonSerializerDefaults.Web);
 
     /// <summary>What a detection found, before leaving out what has a card or was dismissed (it can change while the notes are read).</summary>
     public sealed record Detection(List<KnowledgeCandidateRules.Note> Notes, List<KnowledgeCandidateRules.Found> Found, double Seconds);
 
     public static async Task<KnowledgeCandidatesDto> ReadAsync(IKntService service) =>
-        Candidates(await ReadValueAsync(service, KntConst.AiKnowledgeCandidatesKey));
+        Candidates(await KntAiValues.ReadAsync(service, KntConst.AiKnowledgeCandidatesKey));
 
     public static async Task<KnowledgeDismissedDto> ReadDismissedAsync(IKntService service) =>
-        Dismissed(await ReadValueAsync(service, KntConst.AiKnowledgeDismissedKey));
+        Dismissed(await KntAiValues.ReadAsync(service, KntConst.AiKnowledgeDismissedKey));
 
     /// <summary>
     /// Reads the people's notes the noise policy leaves in, by pages, and finds the subjects with enough notes (K10, K11). Nothing is
@@ -52,7 +48,7 @@ public static class KntKnowledgeCandidates
         var inside = classifications.Entity
             .Where(n => !NoiseRules.IsOut(NoiseRules.Classify(n, policy, context.KNoteNoteTypeIds, context.KNoteFolderIds)))
             .OrderBy(n => n.NoteNumber).ToList();
-        var glossary = await GlossaryAsync(service).ConfigureAwait(false);
+        var glossary = await KntGlossaryProposals.TermsAsync(service).ConfigureAwait(false);
 
         var parents = folders.Entity.ToDictionary(f => f.FolderId, f => f.ParentId);
         var branches = parents.Keys.ToDictionary(id => id, id => KnowledgeCandidateRules.Branch(id, parents));
@@ -101,7 +97,7 @@ public static class KntKnowledgeCandidates
     public static async Task<KnowledgeDetectionDto> KeepAsync(IKntService service, Detection detection, DateTime date, ResultBase result)
     {
         KnowledgeDetectionDto done = null;
-        var written = await UpdateAsync(service, KntConst.AiKnowledgeCandidatesKey, Candidates, async stored =>
+        var written = await KntAiValues.UpdateAsync(service, KntConst.AiKnowledgeCandidatesKey, Candidates, async stored =>
         {
             var cards = await KntKnowledgeNotes.GetCardsAsync(service, result).ConfigureAwait(false);
             if (!result.IsValid)
@@ -130,7 +126,7 @@ public static class KntKnowledgeCandidates
 
     /// <summary>A candidate a person proposed added, in place of the one of its name if there is one. Whether it was written.</summary>
     public static Task<bool> AddProposalAsync(IKntService service, KnowledgeCandidateDto candidate) =>
-        UpdateAsync(service, KntConst.AiKnowledgeCandidatesKey, Candidates, stored =>
+        KntAiValues.UpdateAsync(service, KntConst.AiKnowledgeCandidatesKey, Candidates, stored =>
         {
             stored.Candidates.RemoveAll(c => c.Key == candidate.Key);
             stored.Candidates.Insert(0, candidate);
@@ -141,7 +137,7 @@ public static class KntKnowledgeCandidates
     public static async Task<bool> RemoveAsync(IKntService service, params string[] keys)
     {
         var none = false;
-        return await UpdateAsync(service, KntConst.AiKnowledgeCandidatesKey, Candidates, stored =>
+        return await KntAiValues.UpdateAsync(service, KntConst.AiKnowledgeCandidatesKey, Candidates, stored =>
         {
             none = stored.Candidates.RemoveAll(c => keys.Contains(c.Key)) == 0;
             return Task.FromResult(!none);
@@ -150,7 +146,7 @@ public static class KntKnowledgeCandidates
 
     /// <summary>A candidate kept as dismissed (K12). Whether it was written.</summary>
     public static Task<bool> AddDismissedAsync(IKntService service, KnowledgeCandidateDto candidate, DateTime date) =>
-        UpdateAsync(service, KntConst.AiKnowledgeDismissedKey, Dismissed, stored =>
+        KntAiValues.UpdateAsync(service, KntConst.AiKnowledgeDismissedKey, Dismissed, stored =>
         {
             stored.Items = KnowledgeCandidateRules.Dismiss(stored, candidate, date).Items;
             return Task.FromResult(true);
@@ -174,13 +170,6 @@ public static class KntKnowledgeCandidates
             .Select(p => (indexes[p.FromId], indexes[p.ToId], p.Weight)), notes);
     }
 
-    // The terms of the glossary; none without one.
-    private static async Task<List<GlossaryTermDto>> GlossaryAsync(IKntService service)
-    {
-        var note = await KntAtlasNotes.FindFirstAsync(service, KntConst.GlossaryTag, new Result()).ConfigureAwait(false);
-        return note == null ? new List<GlossaryTermDto>() : GlossaryTable.Parse(KntAtlasNotes.Text(service, note)).Terms;
-    }
-
     private static bool Valid<T>(Result<List<T>> read, ResultBase result)
     {
         if (read.IsValid && read.Entity != null)
@@ -191,55 +180,18 @@ public static class KntKnowledgeCandidates
         return false;
     }
 
-    // Read, change, write if nobody wrote meanwhile; if somebody did, again. change returns false to write nothing. Whether it was written.
-    private static async Task<bool> UpdateAsync<T>(IKntService service, string key, Func<string, T> read, Func<T, Task<bool>> change)
-    {
-        for (var attempt = 0; attempt < MaxAttempts; attempt++)
-        {
-            var stored = await ReadValueAsync(service, key).ConfigureAwait(false);
-            var value = read(stored);
-            if (!await change(value).ConfigureAwait(false))
-                return false;
-            var res = await service.Repository.SystemValues.TryReplaceAsync(KntConst.AiScope, key, stored, JsonSerializer.Serialize(value, JsonOptions))
-                .ConfigureAwait(false);
-            if (res.IsValid && res.Entity)
-                return true;
-        }
-        return false;
-    }
-
-    private static async Task<string> ReadValueAsync(IKntService service, string key)
-    {
-        var res = await service.Repository.SystemValues.GetAsync(KntConst.AiScope, key).ConfigureAwait(false);
-        return res.IsValid ? res.Entity?.Value : null;
-    }
-
     private static KnowledgeCandidatesDto Candidates(string json)
     {
-        var candidates = Deserialize<KnowledgeCandidatesDto>(json);
+        var candidates = KntAiValues.Deserialize<KnowledgeCandidatesDto>(json);
         candidates.Candidates = (candidates.Candidates ?? new()).Where(c => !string.IsNullOrEmpty(c?.Key)).ToList();
         return candidates;
     }
 
     private static KnowledgeDismissedDto Dismissed(string json)
     {
-        var dismissed = Deserialize<KnowledgeDismissedDto>(json);
+        var dismissed = KntAiValues.Deserialize<KnowledgeDismissedDto>(json);
         dismissed.Items = (dismissed.Items ?? new()).Where(d => !string.IsNullOrEmpty(d?.Key)).ToList();
         return dismissed;
-    }
-
-    private static T Deserialize<T>(string json) where T : class, new()
-    {
-        if (string.IsNullOrWhiteSpace(json))
-            return new T();
-        try
-        {
-            return JsonSerializer.Deserialize<T>(json, JsonOptions) ?? new T();
-        }
-        catch (JsonException)
-        {
-            return new T();
-        }
     }
 }
 

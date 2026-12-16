@@ -148,6 +148,8 @@ public class KnowledgeCardPreparedDto
     public ExtractionPreparedDto Sources { get; set; }
     // Brought up to date by parts (K17): Sources has only the notes changed and new; null, written whole.
     public KnowledgeCardUpdateDto Update { get; set; }
+    // The terms its notes write that are not proposed for the glossary (K21): in it, waiting or dismissed.
+    public List<string> KnownTerms { get; set; } = new();
 
     public override string ToString() => $"{Card}, {Sources?.Notes?.Count ?? 0} notes read{(Update != null ? $", {Update}" : "")}";
 }
@@ -166,6 +168,8 @@ public class KnowledgeCardSaveDto
     public string Timeline { get; set; }
     public string OpenQuestions { get; set; }
     public string Contradictions { get; set; }
+    // The terms proposed for the glossary, as the AI wrote them (K21): they are not part of the card.
+    public string GlossaryTerms { get; set; }
     public KnowledgeCardPreparedDto Prepared { get; set; }
     public int Calls { get; set; }
     public int CharactersRead { get; set; }
@@ -340,6 +344,8 @@ public class KnowledgeAddNotesDto
     public Guid CardNoteId { get; set; }
     public string CandidateKey { get; set; }
     public Guid? ExtractionNoteId { get; set; }
+    // Of a candidate: its name proposed for the glossary as another way of writing the name of the card (5.6).
+    public bool ProposeVariant { get; set; }
 
     public override string ToString() => $"to the card {CardNoteId}, from {(ExtractionNoteId is Guid id ? $"the extraction {id}" : $"the candidate «{CandidateKey}»")}";
 }
@@ -351,6 +357,8 @@ public class KnowledgeAddedNotesDto
     public int Added { get; set; }
     public int AlreadyThere { get; set; }
     public int LeftOut { get; set; }
+    // The name of the candidate waits in «Proposed terms».
+    public bool VariantProposed { get; set; }
 
     public override string ToString() => $"{Card}: {Added} notes added, {AlreadyThere} already there, {LeftOut} left out";
 }

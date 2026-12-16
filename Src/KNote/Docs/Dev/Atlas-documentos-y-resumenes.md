@@ -270,7 +270,11 @@ nunca lo pisa la IA, y describir o leer un recurso nunca cambia la fecha de modi
   paréntesis antes del punto (`KnowledgeCard.CitationsInBrackets`; las que son parte de la frase, «según #12», no); de la cronología solo
   quedan las líneas con fecha (`TimelineLines`: «1996-late» queda en 1996). Las tres cosas porque Haiku, en la medida del 2026-12-13, se
   pasaba de los hechos pedidos, citaba de dos formas distintas según la ficha y metía valoraciones sin fecha en la cronología; las
-  instrucciones también lo piden, pero el guardado no depende del modelo. Las citas de notas no leídas pierden el enlace; sustituye las `@DerivedFrom` (las relaciones de las personas, el tema, las clases y los ficheros se
+  instrucciones también lo piden, pero el guardado no depende del modelo. **El sitio de la respuesta**
+  (`KnowledgeWritingRules.FinalOutputTokens`): 1.800 palabras además del estado actual (con 900, medido el 2026-12-16, una ficha de 40 hechos y
+  cronología larga se cortaba y perdía sin avisar lo que venía detrás), como mucho un tercio del contexto; la cronología se pide de 25
+  eventos como mucho. Y **los hechos se piden los últimos**, aunque en la ficha van los segundos: qwen3.5:9b escribió 77 donde se le pedían 40 y
+  también se cortaba; así, lo que se corta son hechos que ya sobraban. Una ficha escrita sin hechos se anota en el log. Las citas de notas no leídas pierden el enlace; sustituye las `@DerivedFrom` (las relaciones de las personas, el tema, las clases y los ficheros se
   quedan), guarda con origen KNote, el ritmo del modelo y el catálogo.
 - **El catálogo** (`@KNoteKnowledgeCatalog`, nota del sistema y fuera del historial, en la carpeta de las fichas): `KnowledgeCatalog.Build`
   sin IA cada vez que se crea o escribe una ficha. Una tabla por clase (las del perfil primero, en su orden), una ficha en cada una de sus
@@ -423,6 +427,25 @@ nunca lo pisa la IA, y describir o leer un recurso nunca cambia la fecha de modi
     elegida (`ProposedCard`) y lo que va a pasar (`Preview`). Ruta: `POST api/knowledge/cards/add-notes` (`ProjectManager, Admin`).
   - **Aviso de ficha parecida** (`SimilarText`) mientras se escribe el nombre en «New card…», «Accept…» y «Propose as knowledge card…»: el
     mismo nombre, uno dentro del otro como palabras enteras, o una ficha que ya lee la mitad de las notas. Solo avisa.
+- **El glosario que crece** (5.6, K21–K23; reglas en `Model/Core/GlossaryProposalRules`, `Service/Core/KntGlossaryProposals`, comandos en
+  `KntAtlasContextCommands`): **nada entra en el glosario sin que lo acepte una persona**.
+  - **De dónde salen**: la llamada final de una ficha pide, además de sus partes, `## Glossary terms` («término | significado |
+    otras formas | (#12)»; se piden 8 y se guardan 5 nuevos: un modelo pequeño repite algunos que ya se le dijeron). No es parte de la ficha (`KnowledgeCardSaveDto.GlossaryTerms`) ni cuesta otra llamada; no se pide si no hay notas
+    que leer. `KnowledgeCardPreparedDto.KnownTerms` le dice los que no repetir: los del glosario, los que esperan y los descartados que salen
+    en sus notas. Las extracciones no proponen.
+  - **El filtro no depende del modelo** (`Read`): un término se queda si tiene significado, si **lo escribe, como palabra entera, una de las
+    notas leídas que cita** y si no está en el glosario (ni como variante) ni descartado; una variante, si la escribe alguna nota leída.
+  - **Dónde esperan**: `AI/AI_GLOSSARY_PROPOSALS` (`GlossaryProposalsDto`: los que esperan, 50 como mucho, y los descartados), protegida y
+    nunca anotada. Se escribe con `KntAiValues.UpdateAsync` (condicional, común con las candidatas). El mismo término de otra ficha solo
+    junta sus notas. Lo que ya está en el glosario desaparece de la lista al leerla. Un fallo al proponer solo va al log: la ficha ya está
+    guardada.
+  - **Otro nombre de una ficha**: `KnowledgeAddNotesDto.ProposeVariant`, al añadir una candidata a una ficha, propone su nombre como variante
+    (`VariantOf`) del de la ficha. Una persona puede proponer lo que se descartó.
+  - **Aceptar** (ProjectManager, con cambios o sin ellos) guarda la nota del glosario como cambio de quien acepta: `GlossaryTable.Append` añade
+    una fila tras la última de la primera tabla, y `AddVariant` una variante en la celda de su término (si no está, crea su fila y
+    `NeedsMeaning` pide el significado). **Nunca cambia un término ni un significado que ya están.** Un glosario en HTML no se toca: se
+    dice. Aceptado con otro término, el propuesto queda descartado.
+  - Rutas: `GET api/atlas/glossary/proposals` (cualquiera con sesión) y `POST …/accept` y `…/dismiss` (`ProjectManager, Admin`).
 
 ## En el `Server` (`SummaryController`, `api/summaries`; recursos en `api/resources`)
 

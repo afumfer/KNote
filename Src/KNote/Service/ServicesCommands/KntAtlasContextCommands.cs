@@ -3,8 +3,10 @@ using System.Collections.Generic;
 using System.Linq;
 using System.Threading.Tasks;
 using KNote.Model;
+using KNote.Model.Core;
 using KNote.Model.Dto;
 using KNote.Service.Core;
+using Microsoft.Extensions.Logging;
 
 namespace KNote.Service.ServicesCommands;
 
@@ -184,6 +186,106 @@ public class KntAtlasContextCreateGlossaryAsyncCommand : KntCommandServiceBase<R
         var result = new Result<NoteDto>();
         result.Entity = await KntAtlasNotes.EnsureSingleAsync(Service, KntConst.GlossaryTag,
             "KNote Atlas: the glossary of the repository (one note).", KntConst.GlossaryTopic, GlossaryTable.Template, result);
+        return result;
+    }
+}
+
+// The terms proposed for the glossary that wait (stage 5, K22), as the glossary: for any user.
+[KntAuthorize(EnumRoles.Guest)]
+public class KntAtlasContextGetGlossaryProposalsAsyncCommand : KntCommandServiceBase<Result<List<GlossaryProposalDto>>>
+{
+    public KntAtlasContextGetGlossaryProposalsAsyncCommand(IKntService service) : base(service)
+    {
+
+    }
+
+    public override async Task<Result<List<GlossaryProposalDto>>> Execute() =>
+        new Result<List<GlossaryProposalDto>>(await KntGlossaryProposals.WaitingAsync(Service));
+}
+
+// A proposal accepted (K23), as proposed or as the person changed it: a row after the last one of the glossary (created, if there is none)
+// or, of a variant whose term is there, the variant in its row. Saved as the change of who accepts it. The ones left.
+[KntAuthorize(EnumRoles.ProjectManager)]
+public class KntAtlasContextAcceptGlossaryProposalAsyncCommand : KntCommandServiceBase<GlossaryProposalAcceptDto, Result<List<GlossaryProposalDto>>>
+{
+    public KntAtlasContextAcceptGlossaryProposalAsyncCommand(IKntService service, GlossaryProposalAcceptDto proposal) : base(service, proposal)
+    {
+
+    }
+
+    public override Result ValidateParam()
+    {
+        var result = new Result();
+        if (string.IsNullOrWhiteSpace(Param?.Key))
+            result.AddErrorMessage(KntGlossaryTexts.Required);
+        else if (Param.Term != null && GlossaryProposalRules.TermError(Param.Term) is string error)
+            result.AddErrorMessage(error);
+        return result;
+    }
+
+    public override async Task<Result<List<GlossaryProposalDto>>> Execute()
+    {
+        var result = new Result<List<GlossaryProposalDto>>();
+        var proposal = (await KntGlossaryProposals.WaitingAsync(Service)).FirstOrDefault(p => p.Key == Param.Key);
+        if (proposal == null)
+        {
+            result.AddErrorMessage(KntGlossaryTexts.NotThere);
+            return result;
+        }
+        var term = GlossaryProposalRules.Clean(Param.Term ?? proposal.Term);
+        var meaning = GlossaryProposalRules.Meaning(Param.Meaning ?? proposal.Meaning);
+        var others = GlossaryProposalRules.Variants(string.Join(",", Param.AlsoWrittenAs ?? proposal.AlsoWrittenAs));
+
+        await KntGlossaryProposals.WriteAsync(Service, glossary =>
+        {
+            if (GlossaryTable.Has(glossary, term))
+                return (null, KntGlossaryTexts.AlreadyThere(term));
+            if (proposal.VariantOf != null && GlossaryTable.AddVariant(glossary, proposal.VariantOf, term) is string withVariant)
+                return (withVariant, null);
+            var row = new GlossaryTermDto
+            {
+                Term = proposal.VariantOf ?? term, Meaning = meaning,
+                AlsoWrittenAs = proposal.VariantOf == null ? others : others.Prepend(term).ToList()
+            };
+            return meaning.Length == 0 ? (null, KntGlossaryTexts.MeaningRequired(row.Term)) : (GlossaryTable.Append(glossary, row), null);
+        }, result);
+        if (!result.IsValid)
+            return result;
+
+        // Accepted with another term: the one proposed is not proposed again.
+        if (!await KntGlossaryProposals.RemoveAsync(Service, proposal.Key, dismiss: GlossaryProposalRules.Key(term) != proposal.Key))
+            Service.Logger?.LogWarning("KNote Atlas: the term «{term}» is in the glossary but could not be taken out of the proposed ones.", term);
+        result.Entity = await KntGlossaryProposals.WaitingAsync(Service);
+        return result;
+    }
+}
+
+// A proposal dismissed (K23), by its key: the AI doesn't propose it again. The ones left.
+[KntAuthorize(EnumRoles.ProjectManager)]
+public class KntAtlasContextDismissGlossaryProposalAsyncCommand : KntCommandServiceBase<string, Result<List<GlossaryProposalDto>>>
+{
+    public KntAtlasContextDismissGlossaryProposalAsyncCommand(IKntService service, string key) : base(service, key)
+    {
+
+    }
+
+    public override Result ValidateParam()
+    {
+        var result = new Result();
+        if (string.IsNullOrWhiteSpace(Param))
+            result.AddErrorMessage(KntGlossaryTexts.Required);
+        return result;
+    }
+
+    public override async Task<Result<List<GlossaryProposalDto>>> Execute()
+    {
+        var result = new Result<List<GlossaryProposalDto>>();
+        if ((await KntGlossaryProposals.WaitingAsync(Service)).All(p => p.Key != Param))
+            result.AddErrorMessage(KntGlossaryTexts.NotThere);
+        else if (!await KntGlossaryProposals.RemoveAsync(Service, Param, dismiss: true))
+            result.AddErrorMessage(KntGlossaryTexts.Busy);
+        else
+            result.Entity = await KntGlossaryProposals.WaitingAsync(Service);
         return result;
     }
 }

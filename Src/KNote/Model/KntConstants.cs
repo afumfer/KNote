@@ -196,6 +196,9 @@ public static class KntConst
     // «Knowledge base» once a day, and the ones a person proposed. What was dismissed (KnowledgeDismissedDto, JSON). Never noted.
     public static string AiKnowledgeCandidatesKey { get; private set; } = "AI_KNOWLEDGE_CANDIDATES";
     public static string AiKnowledgeDismissedKey { get; private set; } = "AI_KNOWLEDGE_DISMISSED";
+    // The terms proposed for the glossary (stage 5, K22, GlossaryProposalsDto, JSON), by the AI when it writes a card or by a person, and
+    // the ones dismissed. Never noted: what is noted is the change of the glossary when a person accepts one.
+    public static string AiGlossaryProposalsKey { get; private set; } = "AI_GLOSSARY_PROPOSALS";
 
     // KNote Atlas, stage 2 (2.2, D2, D3): the noise policy (the note types and the folders left out of the summaries, by their
     // ids) and the two tags of a note that put it out or in. The tags start with '#': '@' is for KNote's note types. They are

@@ -60,14 +60,15 @@ public class KnowledgeServiceTests
         KnowledgeCard = new KnowledgeCardRequestDto { NoteId = noteId, Rewrite = rewrite }
     };
 
-    // The model: notes of each batch; the final text with its five parts, citing the note given.
+    // The model: notes of each batch; the final text with its parts and a term for the glossary, citing the note given.
     private static FakeModel Model(Func<int> cited, List<string>? requests = null) => new(request =>
     {
         requests?.Add(request);
         return request.StartsWith("Read these notes", StringComparison.Ordinal)
             ? $"- A computer with a green monitor #{cited()}"
             : $"The Amstrad CPC was a home computer (#{cited()}).\n\n## Facts\n\n- It came with a green monitor #{cited()}\n- A fact without a note\n\n" +
-              "## Timeline\n\nNone.\n\n## Open questions\n\n- What it cost.\n\n## Contradictions\n\nNone.";
+              "## Timeline\n\nNone.\n\n## Open questions\n\n- What it cost.\n\n## Contradictions\n\nNone.\n\n" +
+              $"## Glossary terms\n\n- CPC | The home computer of Amstrad | | (#{cited()})";
     });
 
     private static async Task<KnowledgeCardInfoDto> CardAsync(SemanticIndexFixture fixture, Guid noteId) =>
@@ -138,6 +139,7 @@ public class KnowledgeServiceTests
         var result = await AiDocumentProcessor.ProcessAsync(fixture.Service, _ => Model(() => direct.NoteNumber, requests), Provider, Write(note.NoteId));
 
         Assert.IsTrue(estimate.IsValid, estimate.ErrorMessage);
+        Assert.AreEqual("CPC", (await fixture.Service.AtlasContext.GetGlossaryProposalsAsync()).Entity.Single().Term, "proposed for the glossary");
         Assert.IsTrue(estimate.Entity.Notes >= 1);
         Assert.IsTrue(result.IsValid, result.ErrorMessage);
         Assert.AreEqual(EnumDocumentProcessPhase.Completed, result.Entity.Phase);

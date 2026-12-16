@@ -35,6 +35,9 @@ internal class FakeKntAtlasContextService : IKntAtlasContextService
     public Task<Result<NoteDto>> CreateProfileAsync() =>
         (CreateProfileAsyncImpl ?? throw new NotSupportedException($"{nameof(CreateProfileAsync)} not configured for this test"))();
 
+    public Task<Result<List<GlossaryProposalDto>>> GetGlossaryProposalsAsync() => throw new NotSupportedException();
+    public Task<Result<List<GlossaryProposalDto>>> AcceptGlossaryProposalAsync(GlossaryProposalAcceptDto proposal) => throw new NotSupportedException();
+    public Task<Result<List<GlossaryProposalDto>>> DismissGlossaryProposalAsync(string key) => throw new NotSupportedException();
     public Task<Result<NoteDto>> FillProfileFoldersAndTypesAsync() => throw new NotSupportedException();
     public Task<Result<NoteDto>> CreateGlossaryAsync() => throw new NotSupportedException();
     public Task<Result<NoteDto>> CustomizeTaskAsync(string taskKey) => throw new NotSupportedException();
