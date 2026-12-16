@@ -3,6 +3,7 @@ using KNote.ClientWin.Core;
 using KNote.ClientWin.Tests.Fakes;
 using KNote.ClientWin.Tests.Helpers;
 using KNote.Model;
+using KNote.Model.Core;
 using KNote.Model.Dto;
 using KNote.Service.Core;
 
@@ -30,6 +31,17 @@ public class AtlasCtrlTests
                 return Task.FromResult(new Result<AtlasProfileInfoDto>(Profile));
             };
             Atlas.GetGlossaryInfoAsyncImpl = () => Task.FromResult(new Result<AtlasGlossaryInfoDto>(Glossary));
+            Atlas.GetGlossaryProposalsAsyncImpl = () => Task.FromResult(new Result<List<GlossaryProposalDto>>(Proposals.ToList()));
+            Atlas.AcceptGlossaryProposalAsyncImpl = request =>
+            {
+                Accepted.Add(request);
+                return DecideAsync(request.Key);
+            };
+            Atlas.DismissGlossaryProposalAsyncImpl = key =>
+            {
+                Dismissed.Add(key);
+                return DecideAsync(key);
+            };
             Atlas.GetTaskPromptsAsyncImpl = () => Task.FromResult(new Result<List<AtlasTaskPromptStatusDto>>(Tasks));
             Atlas.ComposeAsyncImpl = request =>
             {
@@ -85,6 +97,26 @@ public class AtlasCtrlTests
             store.Security.SetRepositoryRole(service, role);
         }
 
+        // The proposal out of the list, or the error to say.
+        private Task<Result<List<GlossaryProposalDto>>> DecideAsync(string key)
+        {
+            var result = new Result<List<GlossaryProposalDto>>();
+            if (DecideErrors.Count > 0)
+                result.AddErrorMessage(DecideErrors.Dequeue());
+            else
+            {
+                Proposals.RemoveAll(p => p.Key == key);
+                result.Entity = Proposals.ToList();
+            }
+            return Task.FromResult(result);
+        }
+
+        // «Proposed terms» (5.6b).
+        public List<GlossaryProposalDto> Proposals { get; } = new();
+        public List<GlossaryProposalAcceptDto> Accepted { get; } = new();
+        public List<string> Dismissed { get; } = new();
+        public Queue<string> DecideErrors { get; } = new();
+
         public ServiceRef Ref { get; }
         public FakeKntAtlasContextService Atlas { get; }
         public AtlasProfileInfoDto Profile { get; } = new();
@@ -104,15 +136,33 @@ public class AtlasCtrlTests
 
     private static readonly Guid MeetingId = Guid.NewGuid();
 
+    // The window: the terms written in «Edit…», in order (then null: cancelled), and what each one was asked with.
+    private sealed class FakeAtlasView : FakeBaseView, IViewAtlas
+    {
+        public Queue<GlossaryTermInput> Terms { get; } = new();
+        public List<(GlossaryProposalDto Proposal, GlossaryTermInput Previous)> TermsAsked { get; } = new();
+
+        public GlossaryTermInput AskGlossaryTerm(GlossaryProposalDto proposal, GlossaryTermInput previous)
+        {
+            TermsAsked.Add((proposal, previous));
+            return Terms.Count > 0 ? Terms.Dequeue() : null!;
+        }
+    }
+
+    private static GlossaryProposalDto Proposal(string term, string? variantOf = null, bool needsMeaning = false) => new()
+    {
+        Key = GlossaryProposalRules.Key(term), Term = term, Meaning = variantOf == null ? $"What {term} is" : null, VariantOf = variantOf, NeedsMeaning = needsMeaning
+    };
+
     // The views of the AI models and of the noise policy of the last window created.
     private FakeEditorView<RepositoryAiModelsDto> modelsView = null!;
     private FakeNoisePolicyView noiseView = null!;
 
-    private (AtlasCtrl Ctrl, FakeBaseView View, Repository First, Repository Second) CreateCtrl(EnumRoles role = EnumRoles.Admin)
+    private (AtlasCtrl Ctrl, FakeAtlasView View, Repository First, Repository Second) CreateCtrl(EnumRoles role = EnumRoles.Admin)
     {
         var factoryViews = new TestFactoryViews();
-        var view = new FakeBaseView();
-        factoryViews.Registry.Register<AtlasCtrl, IViewBase>(_ => view);
+        var view = new FakeAtlasView();
+        factoryViews.Registry.Register<AtlasCtrl, IViewAtlas>(_ => view);
         modelsView = new FakeEditorView<RepositoryAiModelsDto>();
         var models = modelsView;
         factoryViews.Registry.Register<RepositoryAiModelsCtrl, IViewEditorEmbeddable<RepositoryAiModelsDto>>(_ => models);
@@ -459,5 +509,106 @@ public class AtlasCtrlTests
         StringAssert.Contains(text, AiTaskCatalog.Assistant.FixedRules);
         StringAssert.Contains(text, AiTaskCatalog.Assistant.DefaultInstructions);
         Assert.AreEqual("", AtlasCtrl.KNoteInstructions("Unknown"));
+    }
+
+    // «Proposed terms» of the glossary (5.6b).
+    [TestMethod]
+    public async Task AcceptProposal_AsProposed_TheNextOneIsSelected_AndEverythingIsReadAgain()
+    {
+        var (ctrl, _, first, _) = CreateCtrl(EnumRoles.ProjectManager);
+        first.Proposals.AddRange([Proposal("QLAN"), Proposal("QLUB"), Proposal("SERNET")]);
+        await ctrl.LoadAsync();
+        Assert.IsFalse(ctrl.CanDecideProposal || await ctrl.AcceptProposalAsync(), "nothing selected");
+        ctrl.ProposalSelected = ctrl.Proposals[1];
+        var reads = first.Reads;
+
+        Assert.IsTrue(await ctrl.AcceptProposalAsync());
+
+        Assert.AreEqual(("qlub", null, null), (first.Accepted.Single().Key, first.Accepted.Single().Term, first.Accepted.Single().Meaning));
+        CollectionAssert.AreEqual(new[] { "QLAN", "SERNET" }, ctrl.Proposals.Select(p => p.Term).ToList());
+        Assert.AreEqual("SERNET", ctrl.ProposalSelected?.Term);
+        Assert.AreEqual("«QLUB» is in the glossary now.", ctrl.ProposalNotice);
+        Assert.AreEqual(reads + 1, first.Reads);
+
+        Assert.IsTrue(await ctrl.DismissProposalAsync());
+        Assert.AreEqual("sernet", first.Dismissed.Single());
+        Assert.AreEqual("QLAN", ctrl.ProposalSelected?.Term);
+        StringAssert.StartsWith(ctrl.ProposalNotice, "«SERNET» dismissed");
+    }
+
+    [TestMethod]
+    public async Task EditProposal_AskedAgainUntilItIsRight_WithWhatWasWritten()
+    {
+        var (ctrl, view, first, _) = CreateCtrl(EnumRoles.ProjectManager);
+        first.Proposals.Add(Proposal("QL-SD"));
+        await ctrl.LoadAsync();
+        ctrl.ProposalSelected = ctrl.Proposals[0];
+        Assert.IsFalse(await ctrl.EditProposalAsync(), "cancelled");
+        Assert.AreEqual(new GlossaryTermInput("QL-SD", "What QL-SD is", ""), view.TermsAsked.Single().Previous);
+
+        var empty = new GlossaryTermInput("QL-SD", " ", "QLSD");
+        var right = new GlossaryTermInput("QL-SD", "SD card interface of the QL", "QLSD, QL SD");
+        view.Terms.Enqueue(empty);
+        view.Terms.Enqueue(right);
+        view.Terms.Enqueue(right);
+        first.DecideErrors.Enqueue("Try again.");
+
+        Assert.IsTrue(await ctrl.EditProposalAsync());
+
+        Assert.AreEqual(empty, view.TermsAsked[2].Previous);
+        Assert.AreEqual(right, view.TermsAsked[3].Previous);
+        var accepted = first.Accepted.Last();
+        Assert.AreEqual(("ql-sd", "QL-SD", "SD card interface of the QL", "QLSD|QL SD"),
+            (accepted.Key, accepted.Term, accepted.Meaning, string.Join("|", accepted.AlsoWrittenAs)));
+        Assert.AreEqual(0, ctrl.Proposals.Count);
+        Assert.IsNull(ctrl.ProposalSelected);
+    }
+
+    [TestMethod]
+    public async Task EditProposal_DecidedBySomebodyElse_IsSaid_AndNotAskedAgain()
+    {
+        var (ctrl, view, first, _) = CreateCtrl(EnumRoles.ProjectManager);
+        first.Proposals.AddRange([Proposal("QLAN"), Proposal("QLUB")]);
+        await ctrl.LoadAsync();
+        ctrl.ProposalSelected = ctrl.Proposals[0];
+        view.Terms.Enqueue(new GlossaryTermInput("QLAN", "The network", ""));
+        first.Proposals.RemoveAt(0);
+        first.DecideErrors.Enqueue(KntGlossaryTexts.NotThere);
+
+        Assert.IsFalse(await ctrl.EditProposalAsync());
+
+        Assert.AreEqual(KntGlossaryTexts.NotThere, view.LastShownInfo);
+        Assert.AreEqual(1, view.TermsAsked.Count);
+        Assert.AreEqual("QLUB", ctrl.Proposals.Single().Term);
+    }
+
+    [TestMethod]
+    public async Task AcceptProposal_OfANameWhoseTermIsNotInTheGlossary_AsksForItsMeaning()
+    {
+        var (ctrl, view, first, _) = CreateCtrl(EnumRoles.ProjectManager);
+        first.Proposals.AddRange([Proposal("Motorola 68008", "Motorola", needsMeaning: true), Proposal("QL", "Sinclair QL")]);
+        await ctrl.LoadAsync();
+        ctrl.ProposalSelected = ctrl.Proposals[0];
+        view.Terms.Enqueue(new GlossaryTermInput("Motorola 68008", "Maker of processors", ""));
+
+        Assert.IsTrue(await ctrl.AcceptProposalAsync());
+        Assert.AreEqual("Maker of processors", first.Accepted.Single().Meaning);
+        Assert.AreEqual("«Motorola 68008» is in the glossary now, as another way of writing «Motorola».", ctrl.ProposalNotice);
+
+        Assert.IsTrue(await ctrl.AcceptProposalAsync());
+        Assert.AreEqual(1, view.TermsAsked.Count, "its term is there: nothing to ask");
+    }
+
+    [TestMethod]
+    public async Task Proposals_AStaffSeesThem_WithoutDeciding()
+    {
+        var (ctrl, _, first, _) = CreateCtrl(EnumRoles.Staff);
+        first.Proposals.Add(Proposal("QLAN"));
+        await ctrl.LoadAsync();
+        ctrl.ProposalSelected = ctrl.Proposals.Single();
+
+        Assert.IsFalse(ctrl.CanDecideProposal);
+        Assert.IsFalse(await ctrl.AcceptProposalAsync() || await ctrl.EditProposalAsync() || await ctrl.DismissProposalAsync());
+        Assert.AreEqual(0, first.Accepted.Count + first.Dismissed.Count);
     }
 }

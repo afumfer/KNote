@@ -291,10 +291,10 @@ public class RepositoryKnowledgeForm : KntForm, IViewKnowledge
     }
 
     // «Add to a card…» (5.5c).
-    public Guid? AskCardToAdd(KnowledgeAddToCardInput input)
+    public KnowledgeAddToCardChoice AskCardToAdd(KnowledgeAddToCardInput input)
     {
         using var form = new KnowledgeAddToCardForm(input);
-        return form.ShowDialog(_scroll.FindForm()) == DialogResult.OK ? form.CardNoteId : null;
+        return form.ShowDialog(_scroll.FindForm()) == DialogResult.OK ? form.Choice : null;
     }
 
     #endregion

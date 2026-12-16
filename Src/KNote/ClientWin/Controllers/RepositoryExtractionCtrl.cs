@@ -483,9 +483,9 @@ public class RepositoryExtractionCtrl : CtrlViewEmbeddableBase<IViewExtraction>
         }
         var input = new KnowledgeAddToCardInput(KnowledgeAddRules.From(saved), KnowledgeCandidateSectionRules.ProposedName(saved),
             KnowledgeAddRules.NoteIds(saved), cards.Entity);
-        if (View.AskCardToAdd(input) is not Guid cardId)
+        if (View.AskCardToAdd(input) is not { } choice)
             return false;
-        var added = await OffUiThread.RunAsync(() => service.Knowledge.AddNotesToCardAsync(new KnowledgeAddNotesDto { CardNoteId = cardId, ExtractionNoteId = saved.NoteId }));
+        var added = await OffUiThread.RunAsync(() => service.Knowledge.AddNotesToCardAsync(new KnowledgeAddNotesDto { CardNoteId = choice.CardNoteId, ExtractionNoteId = saved.NoteId }));
         if (!added.IsValid)
         {
             ShowResultError(added);

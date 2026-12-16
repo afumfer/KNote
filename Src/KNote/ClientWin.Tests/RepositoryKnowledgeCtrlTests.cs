@@ -483,7 +483,33 @@ public class RepositoryKnowledgeCtrlTests
         Assert.AreEqual("Motorola", KnowledgeAddRules.ProposedCard(input.Name, input.NoteIds, input.Cards)?.Name);
         Assert.AreEqual("Motorola", f.Ctrl.Selected?.Name);
         StringAssert.StartsWith(f.Ctrl.Notice, "«Motorola»: 1 note added.");
+        Assert.IsTrue(input.OffersVariant);
+        Assert.IsFalse(asked.Single().ProposeVariant, "only if it is checked");
         Assert.AreEqual("Minerva", f.Ctrl.Candidates.Candidates.Single().Name);
+    }
+
+    // 5.6b: the box of the name.
+    [TestMethod]
+    public async Task ACandidateAddedToACard_WithItsNameProposedForTheGlossary_ItIsSaid()
+    {
+        var card = Card("Motorola", 5, written: true);
+        var f = await CreateAsync(card);
+        f.Candidates.Candidates.Add(Candidate("Motorola 68008"));
+        await f.Ctrl.RefreshAsync();
+        f.Ctrl.CandidateSelected = f.Ctrl.Candidates.Candidates.Single();
+        var asked = new List<KnowledgeAddNotesDto>();
+        f.Service.KnowledgeFake.AddNotesToCardAsyncImpl = add =>
+        {
+            asked.Add(add);
+            return Task.FromResult(new Result<KnowledgeAddedNotesDto>(new KnowledgeAddedNotesDto { Card = card, Added = 1, VariantProposed = true }));
+        };
+        f.View.CardToAdd = card.NoteId;
+        f.View.ProposeVariant = true;
+
+        Assert.IsTrue(await f.Ctrl.AddCandidateToCardAsync());
+
+        Assert.IsTrue(asked.Single().ProposeVariant);
+        StringAssert.EndsWith(f.Ctrl.Notice, "«Motorola 68008» waits in «Proposed terms» of the glossary.");
     }
 
     [TestMethod]

@@ -171,7 +171,7 @@ public static class KntGlossaryTexts
 
     public static string AlreadyThere(string term) => $"«{term}» is already in the glossary: nothing was added.";
 
-    public static string MeaningRequired(string term) => $"«{term}» needs a meaning to be added to the glossary.";
+    public static string MeaningRequired(string term) => GlossaryProposalSectionRules.MeaningRequired(term);
 
     public static string Html(int noteNumber) =>
         $"The glossary, the note #{noteNumber}, is written in HTML: KNote only adds terms to one in Markdown. Add the term in the note editor.";

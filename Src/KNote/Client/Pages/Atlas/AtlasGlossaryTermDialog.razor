@@ -1,0 +1,82 @@
+@using KNote.Model.Core
+@* KNote Atlas, stage 5 (5.6b, K23): «Edit…» of a proposed term: the term, its meaning and its other ways; of another name of a card, the
+   name and, if its term is not in the glossary, the meaning of the term. «Accept» asks the Server; its errors are shown here and the dialog
+   stays open. It gives what was accepted (GlossaryProposalAcceptDto). *@
+@implements IDisposable
+@inject DialogService dialogService
+@inject IStore store
+
+<KntDialogFrame Icon="edit" Title="@GlossaryProposalSectionRules.EditTitle" Subtitle="@(IsVariant ? GlossaryProposalSectionRules.What(Proposal) : GlossaryProposalSectionRules.From(Proposal))" OnClose="OnCancel">
+    <ChildContent>
+        <RadzenStack Gap="0.75rem">
+            <KntField Label="@(IsVariant ? GlossaryProposalSectionRules.VariantLabel : GlossaryProposalSectionRules.TermLabel)" Component="GlossaryTermName">
+                <RadzenTextBox Name="GlossaryTermName" @bind-Value="@term" MaxLength="@GlossaryProposalRules.MaxTermLength" Style="width: 100%" />
+            </KntField>
+            @if (GlossaryProposalSectionRules.AsksMeaning(Proposal))
+            {
+                <KntField Label="@GlossaryProposalSectionRules.MeaningLabelOf(Proposal)" Component="GlossaryTermMeaning">
+                    <RadzenTextArea Name="GlossaryTermMeaning" @bind-Value="@meaning" MaxLength="@GlossaryProposalRules.MaxMeaningLength" Rows="3" Style="width: 100%" />
+                </KntField>
+            }
+            @if (GlossaryProposalSectionRules.AsksOthers(Proposal))
+            {
+                <KntField Label="@GlossaryProposalSectionRules.OthersLabel" Component="GlossaryTermOthers" Help="@GlossaryProposalSectionRules.OthersHelp">
+                    <RadzenTextBox Name="GlossaryTermOthers" @bind-Value="@others" Style="width: 100%" />
+                </KntField>
+            }
+            @if (error != null)
+            {
+                <RadzenText TextStyle="TextStyle.Body2" class="rz-color-danger rz-my-0">@error</RadzenText>
+            }
+        </RadzenStack>
+    </ChildContent>
+    <Footer>
+        <RadzenStack Orientation="Orientation.Horizontal" AlignItems="AlignItems.Center" JustifyContent="JustifyContent.End" Gap="0.5rem">
+            <RadzenButton Text="Cancel" ButtonStyle="ButtonStyle.Base" Variant="Variant.Text" Click="OnCancel" />
+            <RadzenButton Text="@GlossaryProposalSectionRules.Accept" Icon="check" ButtonStyle="ButtonStyle.Primary" IsBusy="@accepting.IsBusy" Click="OnAccept" />
+        </RadzenStack>
+    </Footer>
+</KntDialogFrame>
+
+@code {
+    [Parameter, EditorRequired] public GlossaryProposalDto Proposal { get; set; } = null!;
+
+    private string term = "";
+    private string meaning = "";
+    private string others = "";
+    private string? error;
+    private bool closed;
+    private readonly KntSingleFlight accepting = new();
+
+    private bool IsVariant => Proposal.VariantOf != null;
+
+    protected override void OnInitialized() => (term, meaning, others) = GlossaryProposalSectionRules.Input(Proposal);
+
+    private Task OnAccept() => accepting.RunAsync(async () =>
+    {
+        var request = GlossaryProposalSectionRules.Request(Proposal, new GlossaryTermInput(term, meaning, others), out error);
+        if (request == null)
+            return;
+        var result = await store.Atlas.AcceptGlossaryProposalAsync(request);
+        if (result.IsValid)
+            CloseDialog(request);
+        else
+            error = result.ErrorMessage;
+    });
+
+    private void OnCancel()
+    {
+        if (!accepting.IsBusy)
+            CloseDialog(null);
+    }
+
+    private void CloseDialog(object? result)
+    {
+        if (closed)
+            return;
+        closed = true;
+        dialogService.Close(result);
+    }
+
+    public void Dispose() => closed = true;
+}

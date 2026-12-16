@@ -243,9 +243,11 @@ public class RepositoryKnowledgeCtrl : CtrlViewEmbeddableBase<IViewKnowledge>
         }
         var candidate = CandidateSelected;
         var service = Service;
-        if (View.AskCardToAdd(new KnowledgeAddToCardInput(KnowledgeAddRules.From(candidate), candidate.Name, candidate.NoteIds, Base.Cards)) is not Guid cardId)
+        var input = new KnowledgeAddToCardInput(KnowledgeAddRules.From(candidate), candidate.Name, candidate.NoteIds, Base.Cards, OffersVariant: true);
+        if (View.AskCardToAdd(input) is not { } choice)
             return false;
-        var added = await OffUiThread.RunAsync(() => service.Knowledge.AddNotesToCardAsync(new KnowledgeAddNotesDto { CardNoteId = cardId, CandidateKey = candidate.Key }));
+        var notes = new KnowledgeAddNotesDto { CardNoteId = choice.CardNoteId, CandidateKey = candidate.Key, ProposeVariant = choice.ProposeVariant };
+        var added = await OffUiThread.RunAsync(() => service.Knowledge.AddNotesToCardAsync(notes));
         if (service != Service)
             return false;
         if (!added.IsValid)
@@ -257,8 +259,8 @@ public class RepositoryKnowledgeCtrl : CtrlViewEmbeddableBase<IViewKnowledge>
             return false;
         }
         await RefreshAsync();
-        Selected = Base?.Cards.FirstOrDefault(c => c.NoteId == cardId) ?? Selected;
-        Notice = KnowledgeAddRules.Added(added.Entity);
+        Selected = Base?.Cards.FirstOrDefault(c => c.NoteId == choice.CardNoteId) ?? Selected;
+        Notice = KnowledgeAddRules.Added(added.Entity, choice.ProposeVariant ? candidate.Name : null);
         View.RefreshView();
         return true;
     }

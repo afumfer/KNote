@@ -543,8 +543,8 @@
                 [nameof(AtlasKnowledgeAddDialog.ExtractionNoteId)] = item.NoteId
             },
             KntDialogs.Framed(KntDialogs.Medium()));
-        if (done is KnowledgeAddedNotesDto added)
-            proposed = KnowledgeAddRules.Added(added);
+        if (done is AtlasKnowledgeAddDialog.Done added)
+            proposed = KnowledgeAddRules.Added(added.Added);
     }
 
     // «Update» (K31): its notes searched again first (its estimate: without the AI if it kept its concepts; else one call for them, not

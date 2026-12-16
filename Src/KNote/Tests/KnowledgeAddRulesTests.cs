@@ -110,6 +110,24 @@ public class KnowledgeAddRulesTests
         StringAssert.Contains(KnowledgeAddRules.Preview(card, ids), "The card was edited by hand: only «Rewrite» reads them.");
     }
 
+    // 5.6b: the box of a candidate added to a card.
+    [TestMethod]
+    public void VariantText_OnlyWithAnotherNameThatCanBeATerm()
+    {
+        var card = Card(871, "Sinclair QL");
+
+        Assert.AreEqual("Propose «QL» for the glossary, as another way of writing «Sinclair QL»", KnowledgeAddRules.VariantText("QL", card));
+        Assert.IsNull(KnowledgeAddRules.VariantText("QL", null!));
+        Assert.IsNull(KnowledgeAddRules.VariantText("sinclair ql", card), "the same name");
+        Assert.IsNull(KnowledgeAddRules.VariantText("QL, QLNET", card), "with a comma");
+
+        var added = new KnowledgeAddedNotesDto { Card = card, AlreadyThere = 1, VariantProposed = true };
+        StringAssert.EndsWith(KnowledgeAddRules.Added(added, "QL"), " «QL» waits in «Proposed terms» of the glossary.");
+        added.VariantProposed = false;
+        StringAssert.Contains(KnowledgeAddRules.Added(added, "QL"), "«QL» was not proposed");
+        Assert.IsFalse(KnowledgeAddRules.Added(added).Contains("proposed"));
+    }
+
     [TestMethod]
     public void Similar_ByTheName_AsWholeWords_OrByHalfOfItsNotes()
     {

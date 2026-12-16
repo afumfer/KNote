@@ -80,12 +80,13 @@ internal class FakeExtractionView : IViewExtraction
 
     // «Add to a card…» (5.5c): the card given (null: cancelled), and what it was asked with.
     public Guid? CardToAdd { get; set; }
+    public bool ProposeVariant { get; set; }
     public List<KnowledgeAddToCardInput> CardToAddAsked { get; } = new();
 
-    public Guid? AskCardToAdd(KnowledgeAddToCardInput input)
+    public KnowledgeAddToCardChoice AskCardToAdd(KnowledgeAddToCardInput input)
     {
         CardToAddAsked.Add(input);
-        return CardToAdd;
+        return CardToAdd is Guid id ? new KnowledgeAddToCardChoice(id, ProposeVariant) : null!;
     }
 
     public Control PanelView() => throw new NotSupportedException($"{nameof(PanelView)} not configured for this test");
@@ -150,12 +151,13 @@ internal class FakeKnowledgeView : IViewKnowledge
 
     // «Add to a card…» (5.5c): the card given (null: cancelled), and what it was asked with.
     public Guid? CardToAdd { get; set; }
+    public bool ProposeVariant { get; set; }
     public List<KnowledgeAddToCardInput> CardToAddAsked { get; } = new();
 
-    public Guid? AskCardToAdd(KnowledgeAddToCardInput input)
+    public KnowledgeAddToCardChoice AskCardToAdd(KnowledgeAddToCardInput input)
     {
         CardToAddAsked.Add(input);
-        return CardToAdd;
+        return CardToAdd is Guid id ? new KnowledgeAddToCardChoice(id, ProposeVariant) : null!;
     }
 
     // «Mark as reviewed» (5.4b): the comment given (null: cancelled), and the items it was asked for.

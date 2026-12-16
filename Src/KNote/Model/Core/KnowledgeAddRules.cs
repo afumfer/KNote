@@ -97,11 +97,26 @@ public static class KnowledgeAddRules
         return plan.ToAdd.Count == 0 ? text : $"{text} {Reads(card)}";
     }
 
-    /// <summary>What was added, once it is done.</summary>
-    public static string Added(KnowledgeAddedNotesDto added)
+    /// <summary>The box of a candidate added to a card (5.6b): its name proposed for the glossary as another way of writing the name of the
+    /// card. Null without a card, with the same name or if one of them can't be a term: there is no box.</summary>
+    public static string VariantText(string name, KnowledgeCardInfoDto card)
+    {
+        if (card == null || GlossaryProposalRules.TermError(name) != null || GlossaryProposalRules.TermError(card.Name) != null
+            || GlossaryProposalRules.Key(name) == GlossaryProposalRules.Key(card.Name))
+            return null;
+        return $"Propose «{GlossaryProposalRules.Clean(name)}» for the glossary, as another way of writing «{GlossaryProposalRules.Clean(card.Name)}»";
+    }
+
+    /// <summary>What was added, once it is done; variant: the name that was asked to be proposed for the glossary, if it was.</summary>
+    public static string Added(KnowledgeAddedNotesDto added, string variant = null)
     {
         var text = $"«{added?.Card?.Name}»: {Counts(added?.Added ?? 0, added?.AlreadyThere ?? 0, added?.LeftOut ?? 0, "added")}";
-        return added?.Added > 0 ? $"{text} {Reads(added.Card)}" : text;
+        if (added?.Added > 0)
+            text += $" {Reads(added.Card)}";
+        if (variant != null)
+            text += added?.VariantProposed == true ? $" «{variant}» waits in «{GlossaryProposalSectionRules.Title}» of the glossary."
+                : $" «{variant}» was not proposed: it is in the glossary already, or the proposed terms were being changed.";
+        return text;
     }
 
     private static string Counts(int added, int there, int leftOut, string verb)

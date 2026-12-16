@@ -446,6 +446,13 @@ nunca lo pisa la IA, y describir o leer un recurso nunca cambia la fecha de modi
     `NeedsMeaning` pide el significado). **Nunca cambia un término ni un significado que ya están.** Un glosario en HTML no se toca: se
     dice. Aceptado con otro término, el propuesto queda descartado.
   - Rutas: `GET api/atlas/glossary/proposals` (cualquiera con sesión) y `POST …/accept` y `…/dismiss` (`ProjectManager, Admin`).
+  - **Pantallas** (5.6b; textos y comprobaciones comunes en `Model/Core/GlossaryProposalSectionRules`): en `ClientWin`, la pestaña «Proposed
+    terms (N)» de `AtlasForm` (`GlossaryProposalsPanel`, y `GlossaryTermForm` para «Edit…»), con la lógica en `AtlasCtrl`; en la Web,
+    `AtlasGlossaryProposals` bajo el glosario y `AtlasGlossaryTermDialog`. Ni «Accept» ni «Dismiss» preguntan: lo hecho se dice bajo la lista
+    y queda seleccionado el término que ocupa su sitio (`Next`), para recorrerla seguida. «Accept» de un nombre sin su término en el glosario
+    (`NeedsMeaning`) abre «Edit…». Tras cada decisión se vuelve a leer todo: cambian el glosario y lo que recibe la IA.
+  - **La casilla** de «Add to a card…» (`KnowledgeAddRules.VariantText`): solo con una candidata, si su nombre no es el de la ficha y los dos
+    pueden ser un término; apagada de serie.
 
 ## En el `Server` (`SummaryController`, `api/summaries`; recursos en `api/resources`)
 

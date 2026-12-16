@@ -1,6 +1,7 @@
 using KNote.ClientWin.Controllers;
 using KNote.ClientWin.Core;
 using KNote.Model;
+using KNote.Model.Core;
 using KNote.Model.Dto;
 using KNote.Service.Core;
 
@@ -11,7 +12,7 @@ namespace KNote.ClientWin.Views;
 // form's own tabs: the repository's profile, its glossary and the instructions of the tasks show the state of their notes,
 // which are written in the note editor; «What the AI receives» shows the result of the three. The other sections are the
 // embedded views of their controllers (AtlasCtrl.ModelsCtrl, SemanticIndexCtrl, ResourcesCtrl, NoisePolicyCtrl, PeriodSummaryCtrl, ScheduledSummariesCtrl, ExtractionCtrl).
-public partial class AtlasForm : KntForm, IViewBase
+public partial class AtlasForm : KntForm, IViewAtlas
 {
     private readonly AtlasCtrl _ctrl;
     private readonly ToolTip _toolTipSections = new();
@@ -21,6 +22,8 @@ public partial class AtlasForm : KntForm, IViewBase
     private readonly Panel panelExtraction = new() { Dock = DockStyle.Fill, Visible = false };
     // 5.4a: the section «Knowledge base», also created here.
     private readonly Panel panelKnowledge = new() { Dock = DockStyle.Fill, Visible = false };
+    // 5.6b: the tab «Proposed terms» (its page is in the Designer).
+    private readonly GlossaryProposalsPanel _proposals;
     private bool _closingResolved;
     private FormWindowState _windowState;
 
@@ -37,6 +40,9 @@ public partial class AtlasForm : KntForm, IViewBase
         comboTasks.DataSource = AiTaskCatalog.Tasks.ToList();
         comboTasks.Enabled = AiTaskCatalog.Tasks.Count > 1;
         comboTasks.SelectedIndexChanged += comboTasks_SelectedIndexChanged;
+
+        _proposals = new GlossaryProposalsPanel(_ctrl) { Dock = DockStyle.Fill };
+        tabProposals.Controls.Add(_proposals);
 
         panelModels.Controls.Add(_ctrl.ModelsCtrl.View.PanelView());
         panelSemanticIndex.Controls.Add(_ctrl.SemanticIndexCtrl.View.PanelView());
@@ -69,6 +75,8 @@ public partial class AtlasForm : KntForm, IViewBase
         ShowSections();
         ShowProfile();
         ShowGlossary();
+        tabProposals.Text = GlossaryProposalSectionRules.TitleWith(_ctrl.Proposals);
+        _proposals.ShowProposals();
         ShowTasks();
         ShowComposed();
     }
@@ -130,6 +138,12 @@ public partial class AtlasForm : KntForm, IViewBase
         buttonCreateGlossary.Visible = info != null && note == null;
         buttonCreateGlossary.Enabled = _ctrl.CanCreateGlossary;
         buttonOpenGlossary.Visible = note != null;
+    }
+
+    public GlossaryTermInput AskGlossaryTerm(GlossaryProposalDto proposal, GlossaryTermInput previous)
+    {
+        using var form = new GlossaryTermForm(proposal, previous);
+        return form.ShowDialog(this) == DialogResult.OK ? form.Input : null;
     }
 
     private void ShowTasks()

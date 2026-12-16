@@ -1,4 +1,5 @@
 ﻿using KNote.Model;
+using KNote.Model.Core;
 using KNote.Model.Dto;
 using KNote.Reports;
 
@@ -156,6 +157,13 @@ public interface IViewScheduledSummaries : IViewEmbeddable
 {
 }
 
+// The KNote Atlas window (AtlasCtrl): RefreshView shows the section chosen and the AI personalization.
+public interface IViewAtlas : IViewBase
+{
+    // «Edit…» of a proposed term (5.6b): what was written (it starts from previous), or null if it was cancelled.
+    GlossaryTermInput AskGlossaryTerm(GlossaryProposalDto proposal, GlossaryTermInput previous);
+}
+
 // «Extract knowledge» of the KNote Atlas window (RepositoryExtractionCtrl, stage 5, 5.2): RefreshView shows the fields, the estimate and
 // the progress.
 public interface IViewExtraction : IViewEmbeddable
@@ -166,7 +174,7 @@ public interface IViewExtraction : IViewEmbeddable
     // cancelled. cards: the ones there are, to warn of the one it looks like (5.5c).
     string AskCardName(SavedExtractionDto extraction, IReadOnlyList<KnowledgeCardInfoDto> cards, string previousName);
     // «Add to a card…» (5.5c): the card chosen, or null if it was cancelled.
-    Guid? AskCardToAdd(KnowledgeAddToCardInput input);
+    KnowledgeAddToCardChoice AskCardToAdd(KnowledgeAddToCardInput input);
 }
 
 // «Knowledge base» of the KNote Atlas window (RepositoryKnowledgeCtrl, stage 5, 5.4a): RefreshView shows the job line, the cards, the
@@ -183,14 +191,18 @@ public interface IViewKnowledge : IViewEmbeddable
     KnowledgeNewCardInput AskAcceptCandidate(IReadOnlyList<string> profileClasses, IReadOnlyList<KnowledgeCardInfoDto> cards,
         KnowledgeCandidateDto candidate, KnowledgeNewCardInput previous);
     // «Add to a card…» of a candidate (5.5c): the card chosen, or null if it was cancelled.
-    Guid? AskCardToAdd(KnowledgeAddToCardInput input);
+    KnowledgeAddToCardChoice AskCardToAdd(KnowledgeAddToCardInput input);
 }
 
 // What «New card…» gives: as it was written (KnowledgeSectionRules.NewCard checks it).
 public record KnowledgeNewCardInput(string Name, List<string> CheckedClasses, string OtherClasses, string StartNotes);
 
 // «Add to a card…» (5.5c): what is added, in words, its name (to propose the card it looks like), its notes and the cards there are.
-public record KnowledgeAddToCardInput(string From, string Name, List<Guid> NoteIds, List<KnowledgeCardInfoDto> Cards);
+// OffersVariant (a candidate, 5.6b): its name can be proposed for the glossary.
+public record KnowledgeAddToCardInput(string From, string Name, List<Guid> NoteIds, List<KnowledgeCardInfoDto> Cards, bool OffersVariant = false);
+
+// What «Add to a card…» gives: the card, and whether the name is proposed for the glossary as another way of writing the name of the card.
+public record KnowledgeAddToCardChoice(Guid CardNoteId, bool ProposeVariant = false);
 
 // «Review sources…» (ReviewSourcesCtrl, 5.2): a modal window with the notes found by an extraction; it closes with Executed when the
 // choice is accepted.

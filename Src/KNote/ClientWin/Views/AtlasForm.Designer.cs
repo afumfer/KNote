@@ -47,6 +47,7 @@ namespace KNote.ClientWin.Views
             buttonOpenProfile = new Button();
             buttonFillProfile = new Button();
             tabGlossary = new TabPage();
+            tabProposals = new TabPage();
             labelGlossaryHelp = new Label();
             labelGlossary = new Label();
             buttonCreateGlossary = new Button();
@@ -191,6 +192,7 @@ namespace KNote.ClientWin.Views
             tabContext.Anchor = AnchorStyles.Top | AnchorStyles.Bottom | AnchorStyles.Left | AnchorStyles.Right;
             tabContext.Controls.Add(tabProfile);
             tabContext.Controls.Add(tabGlossary);
+            tabContext.Controls.Add(tabProposals);
             tabContext.Controls.Add(tabTasks);
             tabContext.Controls.Add(tabPrompt);
             tabContext.Location = new Point(0, 56);
@@ -322,6 +324,15 @@ namespace KNote.ClientWin.Views
             buttonOpenGlossary.UseVisualStyleBackColor = true;
             buttonOpenGlossary.Visible = false;
             buttonOpenGlossary.Click += buttonOpenGlossary_Click;
+            //
+            // tabProposals
+            //
+            tabProposals.Location = new Point(4, 24);
+            tabProposals.Name = "tabProposals";
+            tabProposals.Size = new Size(688, 388);
+            tabProposals.TabIndex = 4;
+            tabProposals.Text = "Proposed terms";
+            tabProposals.UseVisualStyleBackColor = true;
             //
             // tabTasks
             //
@@ -555,6 +566,7 @@ namespace KNote.ClientWin.Views
         private Button buttonOpenProfile;
         private Button buttonFillProfile;
         private TabPage tabGlossary;
+        private TabPage tabProposals;
         private Label labelGlossaryHelp;
         private Label labelGlossary;
         private Button buttonCreateGlossary;

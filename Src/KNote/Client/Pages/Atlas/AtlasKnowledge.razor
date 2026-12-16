@@ -451,14 +451,14 @@
             KntDialogs.Framed(KntDialogs.Medium()));
         if (disposal.IsCancellationRequested)
             return;
-        if (done is not KnowledgeAddedNotesDto added)
+        if (done is not AtlasKnowledgeAddDialog.Done added)
         {
             await ReadCandidatesAsync();
             return;
         }
         await LoadAsync();
-        selection = rows.Where(r => r.Card.NoteId == added.Card.NoteId).Take(1).ToList();
-        notice = KnowledgeAddRules.Added(added);
+        selection = rows.Where(r => r.Card.NoteId == added.Added.Card.NoteId).Take(1).ToList();
+        notice = KnowledgeAddRules.Added(added.Added, added.Variant);
     }
 
     private async Task OnDismiss(KnowledgeCandidateDto? candidate)
