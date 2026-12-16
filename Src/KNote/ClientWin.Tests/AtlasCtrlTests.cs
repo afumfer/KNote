@@ -5,6 +5,7 @@ using KNote.ClientWin.Tests.Helpers;
 using KNote.Model;
 using KNote.Model.Core;
 using KNote.Model.Dto;
+using KNote.Model.Jobs;
 using KNote.Service.Core;
 
 namespace KNote.ClientWin.Tests;
@@ -312,6 +313,22 @@ public class AtlasCtrlTests
         await ctrl.LoadAsync();
 
         Assert.AreEqual(0, first.Reads);
+    }
+
+    [TestMethod]
+    public void TheKnowledgeBase_OnceTheWindowIsClosed_ListensToNothing()
+    {
+        var (ctrl, _, _, _) = CreateCtrl();
+        var events = ctrl.Store.Events;
+        int Listening() => events.SubscriberCount<EntitySaved<NoteDto>>() + events.SubscriberCount<EntityDeleted<NoteDto>>()
+            + events.SubscriberCount<JobChanged>() + events.SubscriberCount<DocumentProcessingProgressChanged>();
+        var before = Listening();
+        Assert.IsNotNull(ctrl.KnowledgeCtrl);
+        Assert.IsTrue(Listening() > before, "open, it listens");
+
+        ctrl.Finalize();
+
+        Assert.IsTrue(Listening() <= before, $"{Listening()} and not {before} at most");
     }
 
     [TestMethod]

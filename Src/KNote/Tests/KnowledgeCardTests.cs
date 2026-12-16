@@ -106,6 +106,19 @@ public class KnowledgeCardTests
     }
 
     [TestMethod]
+    public void Build_TheHeadingOfThePeopleNotesWrittenByTheAI_IsNotTheOneOfThePeople()
+    {
+        var card = Saved();
+        card.CurrentState += "\n\n## People's notes\n\nThe AI says it was sold until 1986.";
+        card.OpenQuestions = "- Who designed it?\n\n```\n## People's notes\n```";
+
+        var text = Build(card, "## People's notes\n\nMine.\n");
+
+        Assert.AreEqual("Mine.", KnowledgeCard.PeopleNotesText(text));
+        Assert.IsTrue(KnowledgeCard.IsAsWritten(text), "not a card edited by hand");
+    }
+
+    [TestMethod]
     public void EditedByHand_WhenThePartOfKNoteChanges_OrTheHeaderIsMissing()
     {
         var text = Build(Saved());

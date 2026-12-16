@@ -428,6 +428,7 @@ public class AtlasCtrl : CtrlViewBase<IViewAtlas>
         _periodSummaryCtrl?.Dispose();
         _scheduledSummariesCtrl?.Dispose();
         _extractionCtrl?.Dispose();
+        _knowledgeCtrl?.Dispose();
         return base.OnFinalized();
     }
 

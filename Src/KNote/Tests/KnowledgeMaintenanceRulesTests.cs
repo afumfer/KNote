@@ -40,6 +40,9 @@ public class KnowledgeMaintenanceRulesTests
         var ordered = KnowledgeMaintenanceRules.Ordered(new[] { recent, edited, old, archived, never, skipped, noHeader }, new[] { skipped.NoteId });
 
         CollectionAssert.AreEqual(new[] { 3, 1, 2 }, ordered.Select(c => c.NoteNumber).ToList());
+
+        var failed = KnowledgeMaintenanceRules.Ordered(new[] { recent, old, never }, last: new[] { never.NoteId, old.NoteId });
+        CollectionAssert.AreEqual(new[] { 2, 3, 1 }, failed.Select(c => c.NoteNumber).ToList(), "the ones that failed before, after the others");
     }
 
     [TestMethod]

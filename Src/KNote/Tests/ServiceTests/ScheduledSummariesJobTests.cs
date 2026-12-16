@@ -414,10 +414,11 @@ public class ScheduledSummariesJobTests
         return saved.Entity.Schedules.Single(s => s.Name == schedule.Name);
     }
 
-    // A note of the period the schedules summarize a week ahead.
+    // A note of the period the schedules summarize a week ahead: the one of their last time, not the one of now (tested on a Sunday, now is a
+    // Monday, already in the next week, and the note was out of the period).
     private async Task AddNoteInPeriodAsync(string topic, string description)
     {
-        var (from, _) = ScheduledSummaryRules.Period(EnumScheduleFrequency.Weekly, now);
+        var (from, _) = ScheduledSummaryRules.Period(EnumScheduleFrequency.Weekly, ScheduledSummaryRules.OccurrenceAtOrBefore(Schedule("Any"), now));
         var note = await service.Repository.Notes.AddAsync(new NoteDto
         {
             NoteId = Guid.NewGuid(), Topic = topic, Description = description, FolderId = fixture.HomeId,

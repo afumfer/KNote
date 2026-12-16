@@ -25,7 +25,7 @@ internal static class KntKnowledgeUpdate
         var header = card.Header;
         if (header?.Date == null || header.Sources == null || header.Sources.Count == 0)
             return null;
-        var since = header.Date.Value;
+        var since = header.ReadSince.Value;
         var existing = await KntKnowledgeCommandsCommon.UsableNotesAsync(service, result);
         if (existing == null)
             return null;
@@ -75,7 +75,7 @@ internal static class KntKnowledgeUpdate
         if (changed.Count == 0 && deleted.Count == 0 && news.Count == 0 && addedSources.Count == 0 && !peopleNotesChanged)
         {
             // Nothing to bring up to date: nothing is written (only «Rewrite» writes it again, from all its notes).
-            result.AddErrorMessage(KntKnowledgeTexts.UpToDate(card.Name, since));
+            result.AddErrorMessage(KntKnowledgeTexts.UpToDate(card.Name, header.Date.Value));
             return null;
         }
 
@@ -110,7 +110,7 @@ internal static class KntKnowledgeUpdate
             deleted.Select(s => s.NoteNumber).ToHashSet(), mark);
         var update = new KnowledgeCardUpdateDto
         {
-            Since = since,
+            Since = header.Date.Value,
             Changed = changedIds.ToList(),
             New = addedSources.Keys.Concat(news.Select(s => s.NoteId)).ToList(),
             Added = addedSources.Keys.ToList(),

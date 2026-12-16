@@ -29,7 +29,7 @@ public static class KnowledgeWritingRules
     public const int MaxPeopleNotesWords = 600;
 
     private static readonly Regex Heading = new(
-        @"^\s*(?:#{1,6}\s*|\*\*\s*)?(?<name>current\s+state|facts|timeline|open\s+questions|contradictions|glossary\s+terms)\s*:?\s*(?:\*\*)?\s*:?\s*$",
+        @"^\s*(?:#{1,6}\s*|\*\*\s*)?(?<name>current\s+state|facts|timeline|open\s+questions|contradictions|glossary\s+terms|people['’]?s\s+notes)\s*:?\s*(?:\*\*)?\s*:?\s*$",
         RegexOptions.Compiled | RegexOptions.IgnoreCase);
     private static readonly Regex Think = new(@"<think>.*?</think>", RegexOptions.Compiled | RegexOptions.Singleline | RegexOptions.IgnoreCase);
     private static readonly Regex Nothing = new(@"^[\s\-*•]*(?:none(?:\s+found)?|nothing(?:\s+(?:else|known|found))?|n/?a|no\s+contradictions?(?:\s+found)?|no\s+open\s+questions?|no\s+(?:new\s+)?terms?)[\s.!]*$",
@@ -199,7 +199,8 @@ public static class KnowledgeWritingRules
 
     private static int Lines(string text) => string.IsNullOrWhiteSpace(text) ? 0 : text.Trim().Split('\n').Length;
 
-    /// <summary>The parts of the final answer: what comes before the first heading of a part is the current state; a part repeated, added.</summary>
+    /// <summary>The parts of the final answer: what comes before the first heading of a part is the current state; a part repeated, added.
+    /// «People's notes», that a model can write again (it received them), left out: KNote keeps them as they are.</summary>
     public static Parts Split(string answer)
     {
         var parts = new Dictionary<string, StringBuilder>(StringComparer.Ordinal)
@@ -207,6 +208,7 @@ public static class KnowledgeWritingRules
             ["current state"] = new(), ["facts"] = new(), ["timeline"] = new(), ["open questions"] = new(), ["contradictions"] = new(),
             ["glossary terms"] = new()
         };
+        var leftOut = new StringBuilder();
         var current = parts["current state"];
         var inCode = false;
         foreach (var line in Think.Replace(answer ?? "", "").Replace("\r\n", "\n").Split('\n'))
@@ -215,7 +217,7 @@ public static class KnowledgeWritingRules
                 inCode = !inCode;
             else if (!inCode && Heading.Match(line) is { Success: true } heading)
             {
-                current = parts[Regex.Replace(heading.Groups["name"].Value.ToLowerInvariant(), @"\s+", " ")];
+                current = parts.GetValueOrDefault(Regex.Replace(heading.Groups["name"].Value.ToLowerInvariant(), @"\s+", " "), leftOut);
                 continue;
             }
             current.Append(line).Append('\n');

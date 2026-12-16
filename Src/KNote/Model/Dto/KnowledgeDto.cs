@@ -1,6 +1,7 @@
 using System;
 using System.Collections.Generic;
 using System.Linq;
+using System.Text.Json.Serialization;
 
 namespace KNote.Model.Dto;
 
@@ -69,6 +70,13 @@ public class KnowledgeCardHeaderDto
     // The notes people added later («Add to a card…», 5.5c), and the ones of them not read yet: the next writing reads them.
     public List<Guid> AddedNoteIds { get; set; } = new();
     public List<Guid> PendingNoteIds { get; set; } = new();
+    // When its notes were read, before writing it (minutes, with a local model): what changed meanwhile was not read. Null in a card
+    // written before 5.7.
+    public DateTime? ReadDate { get; set; }
+
+    /// <summary>Since when a change of its notes is new for the card; null, never written.</summary>
+    [JsonIgnore]
+    public DateTime? ReadSince => Date == null ? null : ReadDate ?? Date;
 }
 
 /// <summary>
@@ -150,6 +158,8 @@ public class KnowledgeCardPreparedDto
     public KnowledgeCardUpdateDto Update { get; set; }
     // The terms its notes write that are not proposed for the glossary (K21): in it, waiting or dismissed.
     public List<string> KnownTerms { get; set; } = new();
+    // When its notes began to be read (KnowledgeCardHeaderDto.ReadDate).
+    public DateTime? ReadDate { get; set; }
 
     public override string ToString() => $"{Card}, {Sources?.Notes?.Count ?? 0} notes read{(Update != null ? $", {Update}" : "")}";
 }
@@ -205,10 +215,12 @@ public class KnowledgeCardDueDto
     public override string ToString() => $"{Card}: {Reason}{(Notes?.Count > 0 ? $" ({string.Join(", ", Notes)})" : "")}";
 }
 
-/// <summary>What the maintenance asks for: the next card due, leaving out the ones already taken in this run.</summary>
+/// <summary>What the maintenance asks for: the next card due, leaving out the ones already taken in this run, and with the ones that failed in
+/// the runs before at the end (the ones that always fail don't keep the others waiting).</summary>
 public class KnowledgeMaintenanceTakeDto
 {
     public List<Guid> Skip { get; set; } = new();
+    public List<Guid> Last { get; set; } = new();
 
     public override string ToString() => $"{Skip?.Count ?? 0} cards skipped";
 }

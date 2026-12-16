@@ -14,13 +14,16 @@ namespace KNote.Model.Core;
 /// </summary>
 public static class KnowledgeMaintenanceRules
 {
-    /// <summary>The cards in the order the maintenance looks at them: the ones never written first (by number), then the oldest written.</summary>
-    public static List<KnowledgeCardInfoDto> Ordered(IEnumerable<KnowledgeCardInfoDto> cards, IEnumerable<Guid> skip = null)
+    /// <summary>The cards in the order the maintenance looks at them: the ones never written first (by number), then the oldest written; the ones
+    /// of last (they failed before), after all the others.</summary>
+    public static List<KnowledgeCardInfoDto> Ordered(IEnumerable<KnowledgeCardInfoDto> cards, IEnumerable<Guid> skip = null, IEnumerable<Guid> last = null)
     {
         var skipped = (skip ?? Enumerable.Empty<Guid>()).ToHashSet();
+        var failed = (last ?? Enumerable.Empty<Guid>()).ToHashSet();
         return (cards ?? Enumerable.Empty<KnowledgeCardInfoDto>())
             .Where(c => c != null && !c.IsArchived && !c.EditedByHand && c.Header != null && !skipped.Contains(c.NoteId))
-            .OrderBy(c => c.IsWritten)
+            .OrderBy(c => failed.Contains(c.NoteId))
+            .ThenBy(c => c.IsWritten)
             .ThenBy(c => c.Header.Date ?? DateTime.MinValue)
             .ThenBy(c => c.NoteNumber)
             .ToList();
@@ -29,7 +32,7 @@ public static class KnowledgeMaintenanceRules
     /// <summary>The notes of a written card that could have changed since: the ones of its sources with a change since it was written.</summary>
     public static List<Guid> Candidates(KnowledgeCardInfoDto card, IReadOnlySet<Guid> changedSince, IReadOnlyDictionary<Guid, DateTime> modified)
     {
-        var date = card?.Header?.Date ?? DateTime.MinValue;
+        var date = card?.Header?.ReadSince ?? DateTime.MinValue;
         return (card?.Header?.Sources ?? new List<ExtractionHeaderSourceDto>())
             .Where(s => changedSince?.Contains(s.NoteId) == true || (modified != null && modified.TryGetValue(s.NoteId, out var at) && at > date))
             .Select(s => s.NoteId).Distinct().ToList();

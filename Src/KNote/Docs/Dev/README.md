@@ -12,6 +12,7 @@ Están organizados por funcionalidad, no por proyecto: una funcionalidad cruza `
 | `Atlas-busqueda.md` | índice semántico, búsqueda por significado, notas parecidas, evaluación |
 | `Atlas-asistente.md` | `KNote.Ai`, sesiones, contexto, herramientas y acciones del asistente, adjuntos, Internet |
 | `Atlas-documentos-y-resumenes.md` | fotos y documentos, resumen y traducción, ruido, selección, resumen de un periodo |
+| `Atlas-conocimiento.md` | extracción de conocimiento, fichas de la base de conocimiento, candidatas, términos propuestos para el glosario |
 | `Chat-room.md` | el chat room (servicio, hub, las dos apps) |
 | `KNote-Local.md` | KNote Local en el `Server` y en la Web |
 | `Web-UI.md` | detalle de la UI de `Client` con Radzen |

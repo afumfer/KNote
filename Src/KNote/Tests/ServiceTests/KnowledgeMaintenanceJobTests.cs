@@ -370,6 +370,77 @@ public class KnowledgeMaintenanceJobTests
         Assert.AreEqual(4, rewrite.Entity.Sources.Notes.Count);
     }
 
+    // A local model takes minutes to write a card: what changes meanwhile was not read, and the next run has to see it.
+    [TestMethod]
+    [DataRow("Dapper", "source")]
+    [DataRow("Dapper", "new note")]
+    [DataRow("Dapper", "people's notes")]
+    [DataRow("EntityFramework", "source")]
+    [DataRow("EntityFramework", "new note")]
+    [DataRow("EntityFramework", "people's notes")]
+    public async Task WhatChangesWhileTheCardIsWritten_IsReadByTheNextRun(string orm, string what)
+    {
+        using var fixture = await SemanticIndexFixture.CreateAsync(orm);
+        var source = await fixture.AddNoteAsync("CPC history", $"The Amstrad CPC: {Cpc}.");
+        await fixture.RunAsync();
+        var card = await CreateCardAsync(fixture, "Amstrad CPC");
+        var round = 0;
+        var change = true;
+        var (engine, _) = await InstallationAsync(fixture, request =>
+        {
+            if (change)
+            {
+                change = false;
+                ChangeMeanwhileAsync().GetAwaiter().GetResult();
+            }
+            return AnswerAll(request, Interlocked.Increment(ref round));
+        });
+
+        async Task ChangeMeanwhileAsync()
+        {
+            if (what == "source")
+                await ChangeAsync(fixture, source.NoteId, " It cost 199 pounds.");
+            else if (what == "new note")
+                await fixture.AddNoteAsync("Amstrad CPC 6128", $"The Amstrad CPC 6128: {Cpc} with a disc drive.");
+            else
+                await ChangeAsync(fixture, card.NoteId, "\r\nI had one in 1986.\r\n");
+        }
+
+        Assert.AreEqual(EnumJobRunResult.Done, (await RunAsync(engine)).Result);
+        await fixture.RunAsync();
+        if (what == "people's notes")
+            StringAssert.Contains((await fixture.Service.Notes.GetAsync(card.NoteId)).Entity.Description, "I had one in 1986.", "what a person wrote is kept");
+
+        var next = await RunAsync(engine);
+        Assert.AreEqual((EnumJobRunResult.Done, "1 card updated"), (next.Result, next.Message), what);
+        Assert.AreEqual(EnumJobRunResult.NothingToDo, (await RunAsync(engine)).Result, "and then it is up to date");
+        StringAssert.Contains((await fixture.Service.Notes.GetAsync(card.NoteId)).Entity.Description, KnowledgeCard.PeopleNotesHeading);
+        Assert.AreEqual(what == "new note" ? 2 : 1, (await CardAsync(fixture, card.NoteId)).Sources);
+    }
+
+    [TestMethod]
+    public async Task CardsThatAlwaysFail_DontKeepTheOthersWaiting()
+    {
+        using var fixture = await SemanticIndexFixture.CreateAsync();
+        await fixture.AddNoteAsync("CPC history", $"The Amstrad CPC: {Cpc}.");
+        await fixture.RunAsync();
+        // As many as a run takes, without any note about them: they fail each time, and they go before (created first).
+        foreach (var name in new[] { "Zxqwv", "Kjhgf", "Pqzmt" })
+            await CreateCardAsync(fixture, name);
+        var card = await CreateCardAsync(fixture, "Amstrad CPC");
+        var (engine, _) = await InstallationAsync(fixture);
+
+        var first = await RunAsync(engine);
+        Assert.AreEqual((EnumJobRunResult.Failed, 3), (first.Result, first.Failures), first.Message);
+
+        // Its work left goes back to the queue at once: what is waited for is the end of the last run.
+        var runs = Runs(engine);
+        await RunAsync(engine);
+        lock (runs)
+            StringAssert.StartsWith(runs[0].Item2, "1 card written", "the ones that failed go last: " + string.Join(" | ", runs));
+        Assert.IsTrue((await CardAsync(fixture, card.NoteId)).IsWritten);
+    }
+
     [TestMethod]
     public async Task ByParts_OfALongNoteChanged_ItsChangedPartIsRead_AndWithMoreThanHalfChanged_ItIsWrittenWhole()
     {

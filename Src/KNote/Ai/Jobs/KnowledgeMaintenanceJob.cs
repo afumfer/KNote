@@ -1,3 +1,4 @@
+using System.Collections.Concurrent;
 using KNote.Model;
 using KNote.Model.Core;
 using KNote.Model.Dto;
@@ -16,15 +17,17 @@ namespace KNote.Ai.Jobs;
 /// (NextCardToMaintainAsync: never written, or a source deleted or changed, «People's notes» changed, new notes of its subject; with no
 /// source left, archived there without the AI) written again whole by AiKnowledgeWriter through the Staff commands of the maintenance,
 /// which check again that the job is on and its lease is here. It does not yield halfway: canceled, the card is not touched and it is
-/// taken again in the next run; asked to yield, it stops after the card it is writing. A card that fails is left for the next run. A
-/// card edited by hand is never taken (K7). Before the cards, once a day, the candidates are detected, without the AI (K11). The model is
-/// the repository's recommended LLM and only that one (IKntJobServiceCondition: without it, or where it is not configured, the job does
-/// not take its lease). What each host gives: its chat providers and how to build a client of one.
+/// taken again in the next run; asked to yield, it stops after the card it is writing. A card that fails is left for the next run,
+/// after the others. A card edited by hand is never taken (K7). Before the cards, once a day, the candidates are detected,
+/// without the AI (K11). The model is the repository's recommended LLM and only that one (IKntJobServiceCondition: without it, or where it
+/// is not configured, the job does not take its lease). What each host gives: its chat providers and how to build a client of one.
 /// </summary>
 public sealed class KnowledgeMaintenanceJob : IKntJob, IKntJobServiceCondition
 {
     private readonly Func<IEnumerable<AiProviderRef>> _chatProviders;
     private readonly Func<AiProviderRef, IChatClient> _chatClients;
+    // The cards that failed the last time they were taken here (until the host stops): taken after the others.
+    private readonly ConcurrentDictionary<Guid, bool> _failedCards = new();
 
     public KnowledgeMaintenanceJob(Func<IEnumerable<AiProviderRef>> chatProviders, Func<AiProviderRef, IChatClient> chatClients)
     {
@@ -54,7 +57,7 @@ public sealed class KnowledgeMaintenanceJob : IKntJob, IKntJobServiceCondition
             return KntJobOutcome.NothingToDo(noModel);
 
         var maxItems = Math.Max(1, context.Settings?.MaxItems ?? KnowledgeMaintenance.DefaultMaxItems);
-        var take = new KnowledgeMaintenanceTakeDto();
+        var take = new KnowledgeMaintenanceTakeDto { Last = _failedCards.Keys.ToList() };
         int written = 0, updated = 0, archived = 0, failed = 0;
         var notes = new List<Guid>();
         var errors = new List<string>();
@@ -130,6 +133,7 @@ public sealed class KnowledgeMaintenanceJob : IKntJob, IKntJobServiceCondition
                 return KntJobOutcome.Canceled();
             if (phase == EnumDocumentProcessPhase.Completed)
             {
+                _failedCards.TryRemove(due.Card.NoteId, out _);
                 if (due.Reason == EnumKnowledgeDueReason.NotWritten)
                     written++;
                 else
@@ -137,6 +141,7 @@ public sealed class KnowledgeMaintenanceJob : IKntJob, IKntJobServiceCondition
                 continue;
             }
             failed++;
+            _failedCards[due.Card.NoteId] = true;
             errors.Add($"«{name}»: {result.Entity?.Message ?? result.ErrorMessage}");
             service.Logger?.LogWarning("KNote Atlas: the knowledge base could not write «{card}»: {error}", name, result.Entity?.Message ?? result.ErrorMessage);
         }

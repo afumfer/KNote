@@ -232,6 +232,7 @@ public class KntKnowledgePrepareCardAsyncCommand : KntCommandServiceBase<Knowled
     public override async Task<Result<KnowledgeCardPreparedDto>> Execute()
     {
         var result = new Result<KnowledgeCardPreparedDto>();
+        var readDate = DateTime.Now;
         var note = await KntKnowledgeCommandsCommon.GetCardAsync(Service, Param.NoteId, result);
         if (note == null)
             return result;
@@ -252,7 +253,10 @@ public class KntKnowledgePrepareCardAsyncCommand : KntCommandServiceBase<Knowled
             if (!result.IsValid || byParts != null)
             {
                 if (result.IsValid)
+                {
+                    byParts.ReadDate = readDate;
                     byParts.KnownTerms = await KntGlossaryProposals.KnownTermsAsync(Service, byParts.Sources.Notes);
+                }
                 result.Entity = byParts;
                 return result;
             }
@@ -268,6 +272,7 @@ public class KntKnowledgePrepareCardAsyncCommand : KntCommandServiceBase<Knowled
             Settings = settings,
             PeopleNotes = KnowledgeCard.PeopleNotesText(note.Description),
             Sources = sources,
+            ReadDate = readDate,
             KnownTerms = await KntGlossaryProposals.KnownTermsAsync(Service, sources.Notes)
         };
         return result;
@@ -308,6 +313,15 @@ public class KntKnowledgeSaveCardAsyncCommand : KntCommandServiceBase<KnowledgeC
         if (!result.IsValid)
             return result;
 
+        // What takes time, before reading the card: what a person saved in it up to now stays.
+        var usable = await KntKnowledgeCommandsCommon.UsableNotesAsync(Service, result);
+        if (usable == null)
+            return result;
+        var cards = await KntKnowledgeNotes.GetCardsAsync(Service, result);
+        if (!result.IsValid)
+            return result;
+        var profileClasses = await KntKnowledgeNotes.ProfileClassesAsync(Service);
+
         var resNote = await Service.Notes.GetExtendedAsync(Param.Request.NoteId);
         var note = resNote.IsValid ? resNote.Entity : null;
         if (note == null || note.NoteTypeId != structure.CardTypeId)
@@ -323,9 +337,6 @@ public class KntKnowledgeSaveCardAsyncCommand : KntCommandServiceBase<KnowledgeC
         }
 
         // The notes read that still exist and are not KNote's own: the caller is not trusted.
-        var usable = await KntKnowledgeCommandsCommon.UsableNotesAsync(Service, result);
-        if (usable == null)
-            return result;
         var prepared = Param.Prepared;
         var update = prepared.Update;
         if (update != null && card.Header?.Date != update.Since)
@@ -349,11 +360,8 @@ public class KntKnowledgeSaveCardAsyncCommand : KntCommandServiceBase<KnowledgeC
 
         // Its sources: the ones read and, brought up to date by parts, the ones unchanged.
         var sourceIds = (update?.Unchanged.Select(s => s.NoteId) ?? Enumerable.Empty<Guid>()).Concat(prepared.Sources.Notes.Select(n => n.NoteId)).Distinct().ToList();
-        var cards = await KntKnowledgeNotes.GetCardsAsync(Service, result);
-        if (!result.IsValid)
-            return result;
         var related = KnowledgeCard.RelatedOf(note.NoteId, sourceIds, cards);
-        var classes = KnowledgeClasses.AsInProfile(card.Classes, await KntKnowledgeNotes.ProfileClassesAsync(Service));
+        var classes = KnowledgeClasses.AsInProfile(card.Classes, profileClasses);
 
         var now = DateTime.Now;
         note.Description = TextLineEndings.ToCrLf(KnowledgeCard.Build(Param, now, KnowledgeCard.PeopleNotes(note.Description), related, classes, card.Header,
@@ -417,7 +425,7 @@ public class KntKnowledgeNextCardToMaintainAsyncCommand : KntCommandServiceBase<
         var cards = await KntKnowledgeNotes.GetCardsAsync(Service, result);
         if (!result.IsValid)
             return result;
-        var ordered = KnowledgeMaintenanceRules.Ordered(cards, Param.Skip);
+        var ordered = KnowledgeMaintenanceRules.Ordered(cards, Param.Skip, Param.Last);
         if (ordered.Count == 0)
             return result;
 
@@ -455,7 +463,7 @@ public class KntKnowledgeNextCardToMaintainAsyncCommand : KntCommandServiceBase<
         if (!card.IsWritten)
             return KnowledgeMaintenanceRules.Due(card, existing, null, null);
 
-        var date = card.Header.Date.Value;
+        var date = card.Header.ReadSince.Value;
         var changed = await Repository.History.GetNotesChangedBetweenAsync(date, null);
         if (!changed.IsValid)
         {

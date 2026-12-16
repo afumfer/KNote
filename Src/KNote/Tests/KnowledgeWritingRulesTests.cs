@@ -58,6 +58,19 @@ public class KnowledgeWritingRulesTests
     }
 
     [TestMethod]
+    [DataRow("## People's notes")]
+    [DataRow("**People’s notes:**")]
+    public void Split_ThePeopleNotesTheModelWritesAgain_AreLeftOut(string heading)
+    {
+        var parts = KnowledgeWritingRules.Split(
+            $"The QL was a computer #12.\n\n## Contradictions\n- #12 and #13 differ\n\n{heading}\n\nIts price was £399.\n\n## Facts\n- Launched in 1984 #12");
+
+        Assert.AreEqual("- #12 and #13 differ", parts.Contradictions);
+        Assert.AreEqual("- Launched in 1984 #12", parts.Facts);
+        Assert.IsFalse(parts.ToString().Contains("£399"), "KNote keeps them as they are");
+    }
+
+    [TestMethod]
     public void Split_ThePartsByTheirHeadings_ReadWithTolerance()
     {
         var parts = KnowledgeWritingRules.Split(

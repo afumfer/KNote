@@ -94,7 +94,8 @@ public static class KnowledgeCard
         var knownNumbers = known.Keys.ToHashSet();
         var name = prepared.Card?.Name ?? previous?.Name;
         var maxFacts = KnowledgeAddRules.MaxFacts(previous);
-        string Checked(string text) => SummaryCitationRules.Check(text ?? "", knownNumbers, mark).Text.Trim();
+        // Never a heading «People's notes» written by the AI: the one of the people is the first one of the text.
+        string Checked(string text) => SummaryCitationRules.Check(PeopleHeading.Replace(text ?? "", ""), knownNumbers, mark).Text.Trim();
 
         Facts facts;
         string contradictions;
@@ -148,12 +149,14 @@ public static class KnowledgeCard
             SystemHash = Hash(system.ToString()),
             Model = card.Model,
             Date = date,
+            ReadDate = prepared.ReadDate,
             Language = card.Language,
             ReviewedContradictions = reviewed,
             KeptDate = previous?.KeptDate
         };
         var people = string.IsNullOrWhiteSpace(peopleNotes) ? EmptyPeopleNotes() : peopleNotes.Replace("\r\n", "\n").TrimEnd() + "\n";
-        header.PeopleNotesHash = PeopleNotesHash(people);
+        // The fingerprint of what the AI read of them: what a person wrote while the card was being written brings it up to date later.
+        header.PeopleNotesHash = prepared.PeopleNotes == null ? PeopleNotesHash(people) : NoteRelevanceRules.ContentHash("", prepared.PeopleNotes);
         return Header(header) + system + people;
     }
 
