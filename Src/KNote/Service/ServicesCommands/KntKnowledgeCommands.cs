@@ -80,6 +80,42 @@ public class KntKnowledgeGetCardsAsyncCommand : KntCommandServiceBase<Result<Lis
     }
 }
 
+// The sources of a card changed or deleted since it was written (stage 6, L4): by their date of modification, without comparing what they
+// say (the maintenance does it). A card not written yet has none.
+[KntAuthorize(EnumRoles.Guest)]
+public class KntKnowledgeGetCardSourcesAsyncCommand : KntCommandServiceBase<Guid, Result<KnowledgeCardSourcesDto>>
+{
+    public KntKnowledgeGetCardSourcesAsyncCommand(IKntService service, Guid noteId) : base(service, noteId)
+    {
+
+    }
+
+    public override async Task<Result<KnowledgeCardSourcesDto>> Execute()
+    {
+        var result = new Result<KnowledgeCardSourcesDto>();
+        var note = await KntKnowledgeCommandsCommon.GetCardAsync(Service, Param, result);
+        if (note == null)
+            return result;
+
+        var card = KnowledgeCard.Info(note);
+        result.Entity = new KnowledgeCardSourcesDto();
+        if (!card.IsWritten || card.Sources == 0)
+            return result;
+        var sources = await KntExtractionSources.SourcesAsync(Service, card.Header.Sources.Select(s => s.NoteId).Distinct(), result);
+        if (sources == null)
+            return result;
+        var changed = KnowledgeMaintenanceRules.Candidates(card, null, sources.ToDictionary(s => s.Key, s => s.Value.ModificationDateTime)).ToHashSet();
+        foreach (var source in card.Header.Sources)
+        {
+            if (!sources.TryGetValue(source.NoteId, out var now))
+                result.Entity.Deleted.Add(source.NoteNumber);
+            else if (changed.Contains(source.NoteId))
+                result.Entity.Changed.Add(now.NoteNumber);
+        }
+        return result;
+    }
+}
+
 // The section «Knowledge base» (5.4): the cards by name, the classes of the profile, the settings and the note of the catalog (none
 // before the first card: nothing is created by reading).
 [KntAuthorize(EnumRoles.Guest)]
@@ -236,7 +272,7 @@ public class KntKnowledgePrepareCardAsyncCommand : KntCommandServiceBase<Knowled
         var note = await KntKnowledgeCommandsCommon.GetCardAsync(Service, Param.NoteId, result);
         if (note == null)
             return result;
-        var card = KntKnowledgeNotes.Info(note);
+        var card = KnowledgeCard.Info(note);
         if (KntKnowledgeCommandsCommon.CannotWrite(card, Param.Rewrite) is string error)
         {
             result.AddErrorMessage(error);
@@ -329,7 +365,7 @@ public class KntKnowledgeSaveCardAsyncCommand : KntCommandServiceBase<KnowledgeC
             result.AddErrorMessage(KntKnowledgeTexts.NotACard);
             return result;
         }
-        var card = KntKnowledgeNotes.Info(note);
+        var card = KnowledgeCard.Info(note);
         if (KntKnowledgeCommandsCommon.CannotWrite(card, Param.Request.Rewrite) is string error)
         {
             result.AddErrorMessage(error);
@@ -632,7 +668,7 @@ public class KntKnowledgeMarkContradictionReviewedAsyncCommand : KntCommandServi
             result.AddListErrorMessage(saved.ListErrorMessage);
             return result;
         }
-        result.Entity = KntKnowledgeNotes.Info(saved.Entity);
+        result.Entity = KnowledgeCard.Info(saved.Entity);
         return result;
     }
 }
@@ -890,7 +926,7 @@ public class KntKnowledgeAddNotesToCardAsyncCommand : KntCommandServiceBase<Know
         var note = await KntKnowledgeCommandsCommon.GetCardAsync(Service, Param.CardNoteId, result);
         if (note == null)
             return result;
-        var card = KntKnowledgeNotes.Info(note);
+        var card = KnowledgeCard.Info(note);
         if (card.Header == null || card.IsArchived)
         {
             result.AddErrorMessage(card.Header == null ? KntKnowledgeTexts.WithoutHeader(card.Name) : KntKnowledgeTexts.Archived(card.Name));
@@ -1087,7 +1123,7 @@ internal static class KntKnowledgeCommandsCommon
             return result;
         }
         await KntKnowledgeNotes.WriteCatalogAsync(service, structure, DateTime.Now);
-        result.Entity = KntKnowledgeNotes.Info(saved.Entity);
+        result.Entity = KnowledgeCard.Info(saved.Entity);
         return result;
     }
 
@@ -1102,7 +1138,7 @@ internal static class KntKnowledgeCommandsCommon
             result.AddListErrorMessage(saved.ListErrorMessage);
             return result;
         }
-        result.Entity = KntKnowledgeNotes.Info(saved.Entity);
+        result.Entity = KnowledgeCard.Info(saved.Entity);
         return result;
     }
 

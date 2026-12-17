@@ -56,6 +56,22 @@ Especificación: `C:\Dev\KNote-Atlas\03-Etapa-1.md`. Lo común de la IA de las d
   leído al vuelo **sin guardarlo**, por páginas, cortado a 40.000 caracteres, `fromPage`/`toPage`) y `view_document_pages` (páginas de un PDF
   como imágenes del turno, solo con un modelo que ve imágenes).
 
+### La base de conocimiento primero (6.1, L1–L5; `Ai/KNoteAiKnowledge.cs`, `Model/Core/AssistantKnowledgeRules`)
+
+- `find_notes_about` y `search_notes` ponen **delante, en su bloque, hasta 3 fichas** de las que encontró la propia búsqueda, aunque
+  quedaran detrás de las 20 notas que se muestran (`WithCardsFirstAsync`). Solo las escritas y activas; una archivada va entre las notas,
+  marcada; una vacía no sale. En una búsqueda por palabras va delante solo la ficha que las lleva en el nombre (`Names`): una que las
+  menciona es una nota más.
+- **Lo que escribe KNote lleva `Kind`** («Knowledge card», «Extraction», «Summary», «Translation»), también en `filter_notes`.
+  `NoteMinimalDto` no dice el tipo: se pide una lista por cada tipo de KNote que exista (`GetKNoteKindsAsync`).
+- `get_note_details` da las fichas y las extracciones **sin la cabecera ni las marcas ocultas** (`TextToRead`; eran la mitad de una ficha) y,
+  delante de una ficha, una línea (`CardNotice`): cuándo se escribió, de cuántas notas, las cambiadas y borradas desde entonces
+  (`Knowledge.GetCardSourcesAsync`, por la fecha de las notas, así que una etiqueta cuenta). Qué notas leer y cómo citar va **detrás del texto**
+  (`CardGuidance`): delante de algo tan largo, qwen3.5:9b lo olvidaba.
+- De cualquier nota, el JSON lleva las letras con acento tal cual (`RowOptions`): escapadas gastaban seis caracteres cada una.
+- **Las indicaciones van en el resultado de las herramientas, no en las reglas fijas**: los modelos pequeños las siguen mejor ahí y sin
+  fichas no cuestan nada. Si algo de las fichas falla, queda un aviso en el registro y la búsqueda responde como sin ellas.
+
 ## Acciones (`Ai/KNoteAiActionTools.cs`, `Model/Core/AiActionRules`, `Service/Core/KntAiActionExecutor`)
 
 - `create_note` se hace al momento; las demás (`append_to_note`, `replace_note_text`, `move_note`, `set_tags`, `add_task`, `add_alarm`,
@@ -72,7 +88,8 @@ Especificación: `C:\Dev\KNote-Atlas\03-Etapa-1.md`. Lo común de la IA de las d
   `set_tags`).
 - **Una acción repetida no se hace** (`AiActionRules.IsRepeated`).
 - `replace_note_text` es lo único que pierde texto: el texto nuevo va solo en la tarjeta (`CardText`) con un sello del texto
-  (`TextStamp`): si la nota cambió mientras esperaba, no se sustituye.
+  (`TextStamp`): si la nota cambió mientras esperaba, no se sustituye. **En una ficha o una extracción se rechaza** (`ReplaceError`, en la
+  herramienta y en el ejecutor): perdería su cabecera y sus marcas. `append_to_note` sí se permite.
 - Las alarmas son del usuario que las ejecuta y su tipo lo fija la herramienta: **nunca un script**. Tras una tarea o una alarma el
   ejecutor guarda la nota (su estado se calcula al guardar).
 - `MinRoleOf`: `create_folder` pide ProjectManager, pero se ofrece desde Staff para que el modelo explique por qué no.
@@ -112,8 +129,8 @@ Especificación: `C:\Dev\KNote-Atlas\03-Etapa-1.md`. Lo común de la IA de las d
 ## Tests
 
 `Tests/AiActionRulesTests`, `AiAttachmentRulesTests`, `AiImageReducerTests`, `AiDocumentToolRulesTests`, `AiWebSearchTests`,
-`AtlasContextRulesTests`; servicio en `Tests/ServiceTests/Ai*Tests` y `AtlasContextServiceTests` (herramientas llamadas por nombre, como el
-modelo); API en `InProcessIntegrationTests/AiActionsInProcessTests`, `AtlasInProcessTests`, `WebSearchInProcessTests`. En `ClientWin.Tests`, los
+`AtlasContextRulesTests`, `AssistantKnowledgeRulesTests`; servicio en `Tests/ServiceTests/Ai*Tests`, `AssistantKnowledgeToolsTests` y
+`AtlasContextServiceTests` (herramientas llamadas por nombre, como el modelo); API en `InProcessIntegrationTests/AiActionsInProcessTests`, `AtlasInProcessTests`, `WebSearchInProcessTests`. En `ClientWin.Tests`, los
 de la vista y el `Ctrl`. Con modelos reales: `Pruebas-IA-y-medidas.md`.
 
 ## En el `Server` (`AiAssistantController`, `AtlasController`)

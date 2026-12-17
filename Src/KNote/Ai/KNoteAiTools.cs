@@ -112,15 +112,28 @@ public partial class KNoteAiTools
         if (response.Entity == null || response.Entity.Count == 0)
             return "No notes found matching the given search.";
 
+        // The cards the search names come before the notes (stage 6, L1).
+        var found = await WithCardsFirstAsync(response.Entity, n => AssistantKnowledgeRules.Names(textSearch, n.Topic));
+        var sb = new StringBuilder();
+        if (found.Cards.Count > 0)
+        {
+            sb.AppendLine(AssistantKnowledgeRules.CardsTitle);
+            foreach (var (note, _) in found.Cards)
+                sb.AppendLine(NoteRow(note, found.Kind(note)));
+            if (found.Others.Count > 0)
+                sb.AppendLine(AssistantKnowledgeRules.NotesTitle);
+        }
+        else if (found.Others.Count == 0)
+            return "No notes found matching the given search.";
+
         // One JSON object per line (NoteMinimalDto's full set of fields) rather than a hand-picked
         // subset, so the model has NoteNumber/dates/priority/folder available for follow-up
         // questions without another round trip.
-        var sb = new StringBuilder();
-        foreach (var note in response.Entity.Take(MaxResults))
-            sb.AppendLine(JsonSerializer.Serialize(note));
+        foreach (var note in found.Others.Take(MaxResults))
+            sb.AppendLine(NoteRow(note, found.Kind(note)));
 
-        if (response.Entity.Count > MaxResults)
-            sb.AppendLine($"... and {response.Entity.Count - MaxResults} more, not shown.");
+        if (found.Others.Count > MaxResults)
+            sb.AppendLine($"... and {found.Others.Count - MaxResults} more, not shown.");
 
         return sb.ToString();
     }
@@ -166,6 +179,9 @@ public partial class KNoteAiTools
             return "Note not found.";
 
         var note = response.Entity;
+        // Stage 6 (L4): what KNote writes, without its hidden parts; before the text of a card, how far it can be trusted; after it, what to do with it.
+        var (cardNotice, cardGuidance) = await GetCardNoticesAsync(note);
+        note.Description = AssistantKnowledgeRules.TextToRead(note.NoteTypeDto?.Name, note.Description);
         var fullLength = note.Description?.Length ?? 0;
         if (fullLength > MaxNoteTextLength)
             note.Description = note.Description.Substring(0, MaxNoteTextLength);
@@ -179,13 +195,18 @@ public partial class KNoteAiTools
         var details = new StringBuilder();
         if (notice != null)
             details.Append(notice).Append('\n');
-        details.Append(JsonSerializer.Serialize(note));
+        if (cardNotice != null)
+            details.Append(cardNotice).Append('\n');
+        // The letters with accents as they are: escaped, each one takes six characters of the context.
+        details.Append(JsonSerializer.Serialize(note, RowOptions));
         if (notice != null)
             details.Append('\n').Append(notice);
 
         var terms = await FindGlossaryTermsAsync(note);
         if (terms.Count > 0)
             details.Append("\nTerms of the glossary in this note:\n").Append(GlossaryLines(terms));
+        if (cardGuidance != null)
+            details.Append('\n').Append(cardGuidance);
 
         return details.ToString();
     }

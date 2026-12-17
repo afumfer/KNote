@@ -146,6 +146,8 @@ public static class KntAiActionExecutor
         if (error != null)
             return error;
 
+        if (AssistantKnowledgeRules.ReplaceError(note.NoteTypeDto?.Name) is string replaceError)
+            return replaceError;
         if (string.IsNullOrWhiteSpace(action.Content))
             return "The new text of the note is required.";
         if (action.TextStamp != AiActionRules.TextStamp(note.Description))

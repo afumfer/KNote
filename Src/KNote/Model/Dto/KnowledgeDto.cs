@@ -145,6 +145,18 @@ public class KnowledgeCardUpdateDto
 }
 
 /// <summary>
+/// The sources of a card now (stage 6, L4): the numbers of the ones changed since it was written (by their date, not by their fingerprint:
+/// a label put on them counts) and of the ones deleted.
+/// </summary>
+public class KnowledgeCardSourcesDto
+{
+    public List<int> Changed { get; set; } = new();
+    public List<int> Deleted { get; set; } = new();
+
+    public override string ToString() => $"{Changed.Count} changed, {Deleted.Count} deleted";
+}
+
+/// <summary>
 /// A card ready to be written (IKntKnowledgeService.PrepareCardAsync): the card, the settings, its classes as the profile writes them,
 /// «People's notes» as it is now (the AI reads it as data, K7) and its sources found and read (as an extraction: K26), without the AI.
 /// </summary>

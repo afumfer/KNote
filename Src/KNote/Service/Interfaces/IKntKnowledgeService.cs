@@ -25,6 +25,9 @@ public interface IKntKnowledgeService
     /// <summary>The cards of the repository, by name. Guest.</summary>
     Task<Result<List<KnowledgeCardInfoDto>>> GetCardsAsync();
 
+    /// <summary>The sources of a card changed or deleted since it was written (stage 6, L4), for who reads it: the assistant. Guest.</summary>
+    Task<Result<KnowledgeCardSourcesDto>> GetCardSourcesAsync(Guid noteId);
+
     /// <summary>A new card, empty (K1): its name unique among the cards, its classes and the notes to start from. ProjectManager.</summary>
     Task<Result<NoteDto>> CreateCardAsync(KnowledgeCardNewDto card);
 

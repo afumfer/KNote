@@ -4,6 +4,7 @@ using System.Text.Encodings.Web;
 using System.Text.Json;
 using System.Text.Json.Serialization;
 using KNote.Model;
+using KNote.Model.Core;
 using KNote.Model.Dto;
 using KNote.Service.Core;
 using Microsoft.Extensions.AI;
@@ -190,12 +191,35 @@ public partial class KNoteAiTools
         if (hits.Count == 0)
             return "No notes found about that.";
 
+        // The cards found come before the notes (stage 6, L1), also the ones behind the notes shown.
+        var found = await WithCardsFirstAsync(hits);
+        if (found.Cards.Count == 0 && found.Others.Count == 0)
+            return "No notes found about that.";
+
         var sb = new StringBuilder();
-        foreach (var hit in hits.Take(MaxResults))
+        if (found.Cards.Count > 0)
+        {
+            sb.AppendLine(AssistantKnowledgeRules.CardsTitle);
+            foreach (var (hit, card) in found.Cards)
+                sb.AppendLine(Row(new
+                {
+                    hit.NoteNumber,
+                    hit.Topic,
+                    Kind = found.Kind(hit),
+                    Written = Day(card.Header.Date),
+                    FromNotes = card.Sources,
+                    Similarity = Math.Round(hit.Similarity, 2),
+                    hit.Fragment
+                }));
+            if (found.Others.Count > 0)
+                sb.AppendLine(AssistantKnowledgeRules.NotesTitle);
+        }
+        foreach (var hit in found.Others.Take(MaxResults))
             sb.AppendLine(Row(new
             {
                 hit.NoteNumber,
                 hit.Topic,
+                Kind = found.Kind(hit),
                 Folder = folders.Path(hit.FolderId),
                 Tags = EmptyToNull(hit.Tags),
                 Created = Day(hit.CreationDateTime),
@@ -203,8 +227,8 @@ public partial class KNoteAiTools
                 Similarity = Math.Round(hit.Similarity, 2),
                 hit.Fragment
             }));
-        if (hits.Count > MaxResults)
-            sb.AppendLine($"... and {hits.Count - MaxResults} more, less similar, not shown.");
+        if (found.Others.Count > MaxResults)
+            sb.AppendLine($"... and {found.Others.Count - MaxResults} more, less similar, not shown.");
         return sb.ToString();
     }
 
@@ -251,6 +275,7 @@ public partial class KNoteAiTools
         if (notes.Count == 0)
             return "No notes meet those criteria.";
 
+        var (kinds, _) = await GetKNoteKindsAsync(notes.Count);
         var total = Math.Max(response.TotalCount, notes.Count);
         var sb = new StringBuilder();
         sb.AppendLine(total > notes.Count
@@ -261,6 +286,7 @@ public partial class KNoteAiTools
             {
                 note.NoteNumber,
                 note.Topic,
+                Kind = kinds.GetValueOrDefault(note.NoteId),
                 Folder = folders.Path(note.FolderId),
                 Tags = EmptyToNull(note.Tags),
                 Created = Day(note.CreationDateTime),

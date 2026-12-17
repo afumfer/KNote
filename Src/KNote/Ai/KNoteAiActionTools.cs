@@ -1,6 +1,7 @@
 using System.ComponentModel;
 using System.Globalization;
 using KNote.Model;
+using KNote.Model.Core;
 using KNote.Model.Dto;
 using KNote.Service.Core;
 using Microsoft.Extensions.AI;
@@ -282,6 +283,9 @@ public partial class KNoteAiTools
         var (note, error) = await FindChangeableNoteAsync(noteNumber);
         if (error != null)
             return error;
+
+        if (AssistantKnowledgeRules.ReplaceError(note.NoteTypeDto?.Name) is string replaceError)
+            return $"Error: {replaceError}";
 
         var stamp = AiActionRules.TextStamp(note.Description);
         var text = KntAiActionExecutor.NoteText(_service, note, content);

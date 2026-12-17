@@ -185,7 +185,7 @@ public class CommandAuthorizationMatrixTests
 
         // KNote Atlas, stage 5 (5.3a): reading the knowledge base, as any note.
         Add(nameof(EnumRoles.Guest), "KntKnowledgeGetSettingsAsyncCommand", "KntKnowledgeGetCardsAsyncCommand",
-            "KntKnowledgeGetCardsToReviewAsyncCommand", "KntKnowledgeGetBaseAsyncCommand", "KntKnowledgeGetCandidatesAsyncCommand",
+            "KntKnowledgeGetCardsToReviewAsyncCommand", "KntKnowledgeGetBaseAsyncCommand", "KntKnowledgeGetCandidatesAsyncCommand", "KntKnowledgeGetCardSourcesAsyncCommand",
             "KntAtlasContextGetGlossaryProposalsAsyncCommand");
 
         // Repository administration.
