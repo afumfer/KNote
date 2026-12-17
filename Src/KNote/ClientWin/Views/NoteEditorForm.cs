@@ -1347,6 +1347,9 @@ public partial class NoteEditorForm : KntForm, IViewNoteEditorEmbeddable<NoteExt
         var ct = _ctrl.Model.GetContentTypeExt();
         buttonLockFormat.Checked = ct.DescriptionBlocked;
         ApplyDescriptionLockUI(ct.DescriptionBlocked);
+        // An attribute saved for the first time (a note KNote created, a card, has no rows of its type's attributes) gets another
+        // id when it is saved: the list is drawn again with the saved ones, or editing the attribute again didn't find it.
+        ModelToControlsAttributes();
 
         this.Update();
         this.Refresh();

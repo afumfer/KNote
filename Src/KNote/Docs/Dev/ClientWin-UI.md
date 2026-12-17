@@ -33,6 +33,10 @@ secciones «En ClientWin».
 - **`Views/FooterButtons`**: 75 × 29, como los del Designer, escalados con el formulario, y más anchos solo si el texto no cabe (`FitTexts`
   en `OnLoad`, que mide el texto inicial: crea los botones con el texto más largo). **Sin `AutoSize`**: se medía a la escala de Windows y el
   formulario lo volvía a escalar (a 200 %, 96 de alto en lugar de 62).
+- **Una sección embebida construida en código no se escala sola**: su formulario nunca carga y `AtlasForm` ya se escaló antes de
+  recibirla. Sus tamaños y márgenes pasan por `LogicalToDeviceUnits` (`RepositoryExtractionForm.Px`/`Pad`), también los de
+  `FooterButtons`. No vale envolverla en `SuspendLayout`/`ResumeLayout`: el autoescalado no ensancha los controles de un
+  `TableLayoutPanel`, y los combos acababan con 43 píxeles. Sin escalar, a 200 % los botones de 29 píxeles cortaban su texto.
 
 ## Iconos
 
@@ -55,7 +59,16 @@ secciones «En ClientWin».
   - el borde `Fixed3D`, que en oscuro sale como un marco blanco grueso;
   - `TabPage.UseVisualStyleBackColor = true`, que también sale como marco blanco;
   - el combo `DropDownList` con `FlatStyle.Standard`, que pasa a `Flat` y se invalida en `SizeChanged`. Si no, un combo anclado dejaba la
-    flecha vieja a media caja.
+    flecha vieja a media caja. El que ya es `Flat` en el Designer se invalida igual (el modelo de «Period summary» se quedaba con dos
+    flechas); el enganche se pone una sola vez aunque la llamada se repita.
+- **`AtlasForm` vuelve a pintarlo todo (`Invalidate(true)`) al acabar un cambio de tamaño** (`OnResizeEnd`, y al maximizar o restaurar):
+  sus secciones son muchas ventanas hijas, un cambio de tamaño solo repinta la parte nueva de cada una y, en oscuro, lo que se movía
+  (flechas, barras de scroll, texto que vuelve a partirse) quedaba como huellas de otro color al soltar el ratón. Pasaba **solo en un
+  monitor de escala distinta a la del sistema** (externo a 100 % con el principal a 200 %): con `SystemAware`, Windows reduce la imagen de
+  la ventana y durante el arrastre reduce también los fotogramas a medio pintar. Mientras se arrastra puede quedar algún resto; quitarlo del
+  todo pide `PerMonitorV2` (ver arriba). Cambiar `Size` por código no
+  lo reproduce; el bucle de redimensionado de Windows (`WM_SYSCOMMAND SC_SIZE` y flechas, en un programa de pruebas) reprodujo la flecha
+  doble.
 
   Los controles añadidos después del `Load` (los paneles de `PanelView()` en `KNoteManagementForm.LinkComponents`) necesitan otra llamada.
   Un TextBox de una línea que pasa a `FixedSingle` se encoge 1 px arriba y abajo, y lo siguen los botones de `AlignToTextBox`.

@@ -42,6 +42,34 @@ public class ResourcesSearchServiceTests
         CollectionAssert.Contains(byTopic.Entity.Select(n => n.NoteId).ToList(), session);
     }
 
+    // A search of many words in the resources (a keyword of a card, «Write now» of 5.4a): with six words or more the list of the excluded
+    // types was named resExcluded1, resExcluded3… resExcluded11, and Dapper, expanding resExcluded1 to resExcluded11, resExcluded12…,
+    // collided with the parameter resExcluded11: a SQL error in both engines.
+    [TestMethod]
+    [DataRow("Dapper")]
+    [DataRow("EntityFramework")]
+    public async Task ASearchOfManyWords_InTheResources_Works(string orm)
+    {
+        using var db = new RepositoryTestDatabase();
+        using var service = new KntService(db.CreateRepository(orm), activateMessageBroker: false);
+        var folder = (await service.Repository.Folders.AddAsync(new FolderDto { FolderId = Guid.NewGuid(), FolderNumber = 0, Name = "Search" })).Entity;
+        // Two system types at least: with only one, the nested expansion was still valid SQL.
+        foreach (var name in KntConst.SystemNoteTypeNames.Take(2))
+            await service.Repository.NoteTypes.AddAsync(new NoteTypeDto { NoteTypeId = Guid.NewGuid(), Name = name });
+        const string words = "the expansion cards Gold Card and Super Gold Card of the QL";
+
+        var note = await AddNoteAsync(service, folder.FolderId, "A manual", null);
+        await AddResourceAsync(service, note, $"About {words}.");
+
+        var searched = await service.Notes.GetSearchMinimalAsync(new NotesSearchDto
+        {
+            TextSearch = words, SearchInDescription = true, SearchInNoteTasks = true, SearchInResources = true
+        });
+
+        Assert.IsTrue(searched.IsValid, searched.ErrorMessage);
+        CollectionAssert.AreEqual(new[] { note }, searched.Entity.Select(n => n.NoteId).ToList());
+    }
+
     private static async Task<Guid> AddNoteAsync(KntService service, Guid folderId, string topic, Guid? noteTypeId)
     {
         var added = await service.Repository.Notes.AddAsync(new NoteDto

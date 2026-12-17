@@ -126,6 +126,37 @@ public class AtlasInProcessTests
     }
 
     [TestMethod]
+    public async Task TheProposedTerms_AreListedForAnyUser_AndDecidedByAProjectManager()
+    {
+        using (var service = _factory.CreateServiceForRepository(0))
+        {
+            var stored = new GlossaryProposalsDto
+            {
+                Proposals =
+                {
+                    new GlossaryProposalDto { Key = "amsdos", Term = "AMSDOS", Meaning = "A disk system" },
+                    new GlossaryProposalDto { Key = "cp/m \"plus\"", Term = "CP/M \"Plus\"", Meaning = "Another one" }
+                }
+            };
+            Assert.IsTrue((await service.Repository.SystemValues.TryReplaceAsync(KntConst.AiScope, KntConst.AiGlossaryProposalsKey, null,
+                JsonSerializer.Serialize(stored, _json))).Entity);
+        }
+        using var guest = await NewClientAsync(nameof(EnumRoles.Guest));
+        using var staff = await NewClientAsync(nameof(EnumRoles.Staff));
+        using var manager = await NewClientAsync(nameof(EnumRoles.ProjectManager));
+        var accept = new GlossaryProposalAcceptDto { Key = "amsdos" };
+
+        Assert.AreEqual(2, (await ReadAsync<List<GlossaryProposalDto>>(await guest.GetAsync("api/atlas/glossary/proposals"))).Count);
+        Assert.AreEqual(HttpStatusCode.Forbidden, (await staff.PostAsJsonAsync("api/atlas/glossary/proposals/accept", accept)).StatusCode);
+        Assert.AreEqual(HttpStatusCode.Forbidden, (await staff.PostAsJsonAsync("api/atlas/glossary/proposals/dismiss", "amsdos")).StatusCode);
+
+        var left = await ReadAsync<List<GlossaryProposalDto>>(await manager.PostAsJsonAsync("api/atlas/glossary/proposals/accept", accept));
+        Assert.AreEqual("CP/M \"Plus\"", left.Single().Term);
+        Assert.IsEmpty(await ReadAsync<List<GlossaryProposalDto>>(await manager.PostAsJsonAsync("api/atlas/glossary/proposals/dismiss", left.Single().Key)));
+        Assert.AreEqual(HttpStatusCode.BadRequest, (await manager.PostAsJsonAsync("api/atlas/glossary/proposals/accept", accept)).StatusCode);
+    }
+
+    [TestMethod]
     public async Task TaskInstructions_AreCustomizedByAProjectManager_AndListedForAnyUser()
     {
         using var manager = await NewClientAsync(nameof(EnumRoles.ProjectManager));

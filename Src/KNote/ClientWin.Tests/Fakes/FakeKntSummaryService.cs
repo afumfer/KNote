@@ -68,6 +68,20 @@ internal class FakeKntSummaryService : IKntSummaryService
     public Task<Result<NoteDto>> SavePeriodSummaryAsync(PeriodSummarySaveDto summary) =>
         (SavePeriodSummaryAsyncImpl ?? throw new NotSupportedException($"{nameof(SavePeriodSummaryAsync)} not configured for this test"))(summary);
 
+    public Func<ExtractionRequestDto, CancellationToken, Task<Result<ExtractionPreparedDto>>>? PrepareExtractionAsyncImpl { get; set; }
+    public Func<ExtractionSaveDto, Task<Result<NoteDto>>>? SaveExtractionAsyncImpl { get; set; }
+
+    public Task<Result<ExtractionPreparedDto>> PrepareExtractionAsync(ExtractionRequestDto request, CancellationToken cancellationToken = default) =>
+        (PrepareExtractionAsyncImpl ?? throw new NotSupportedException($"{nameof(PrepareExtractionAsync)} not configured for this test"))(request, cancellationToken);
+
+    public Task<Result<NoteDto>> SaveExtractionAsync(ExtractionSaveDto extraction) =>
+        (SaveExtractionAsyncImpl ?? throw new NotSupportedException($"{nameof(SaveExtractionAsync)} not configured for this test"))(extraction);
+
+    public Func<Task<Result<List<SavedExtractionDto>>>>? GetSavedExtractionsAsyncImpl { get; set; }
+
+    public Task<Result<List<SavedExtractionDto>>> GetSavedExtractionsAsync() =>
+        (GetSavedExtractionsAsyncImpl ?? throw new NotSupportedException($"{nameof(GetSavedExtractionsAsync)} not configured for this test"))();
+
     public Func<Task<Result<ScheduledSummariesInfoDto>>>? GetScheduledSummariesAsyncImpl { get; set; }
     public Func<ScheduledSummariesDto, Task<Result<ScheduledSummariesDto>>>? SaveScheduledSummariesAsyncImpl { get; set; }
     public Func<Guid, Task<Result<string>>>? RunScheduledSummaryNowAsyncImpl { get; set; }

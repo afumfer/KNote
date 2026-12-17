@@ -17,7 +17,11 @@ public enum EnumDocumentProcessKind
     Summarize,
     Translate,
     // The summary of a period or of a subject (2.5): its request in DocumentProcessRequestDto.Period, without a document.
-    PeriodSummary
+    PeriodSummary,
+    // An extraction of knowledge (stage 5, K32): its request in DocumentProcessRequestDto.Extraction, without a document.
+    Extraction,
+    // Writing a card of the knowledge base (stage 5, K15, «Write now»): which one in DocumentProcessRequestDto.KnowledgeCard.
+    KnowledgeCard
 }
 
 /// <summary>
@@ -36,10 +40,18 @@ public class DocumentProcessRequestDto
     public Guid? ContinueNoteId { get; set; }
     // A period summary (Kind PeriodSummary, 2.5).
     public PeriodSummaryRequestDto Period { get; set; }
+    // An extraction of knowledge (Kind Extraction, stage 5).
+    public ExtractionRequestDto Extraction { get; set; }
+    // A card of the knowledge base (Kind KnowledgeCard, stage 5).
+    public KnowledgeCardRequestDto KnowledgeCard { get; set; }
 
-    public override string ToString() => Kind == EnumDocumentProcessKind.PeriodSummary
-        ? $"{Kind} {Period}, {ProviderAlias}, {Language}"
-        : $"{Kind} resource {ResourceId}, {ProviderAlias}, {Length}, {Language}, continue {ContinueNoteId}";
+    public override string ToString() => Kind switch
+    {
+        EnumDocumentProcessKind.PeriodSummary => $"{Kind} {Period}, {ProviderAlias}, {Language}",
+        EnumDocumentProcessKind.Extraction => $"{Kind} {Extraction}, {ProviderAlias}, {Language}",
+        EnumDocumentProcessKind.KnowledgeCard => $"{Kind} {KnowledgeCard}, {ProviderAlias}",
+        _ => $"{Kind} resource {ResourceId}, {ProviderAlias}, {Length}, {Language}, continue {ContinueNoteId}"
+    };
 }
 
 /// <summary>
@@ -91,6 +103,9 @@ public class DocumentProcessEstimateDto
     public int DoubtfulToClassify { get; set; }
     // The parts of «What happened» (2.6, D13).
     public int Sections { get; set; }
+    // An extraction of knowledge (stage 5): its concepts and the notes found, without what is read of them (Notes empty), for «Review
+    // sources…»; the run is asked for with these concepts, so that the AI doesn't split the request again.
+    public ExtractionPreparedDto Extraction { get; set; }
     // The jobs of the AI lane ahead of it (running or queued) when it is asked for (T.3a, T24): filled by each host, not by the Service.
     public int JobsAhead { get; set; }
 }
@@ -109,7 +124,9 @@ public enum EnumDocumentProcessPhase
     // A translation (2.1b): its parts, one after another.
     Translating,
     // A period summary (2.5): the doubtful notes asked to the AI before reading.
-    Classifying
+    Classifying,
+    // An extraction of knowledge (stage 5, K32): the concepts of the request and the notes that talk about them.
+    FindingSources
 }
 
 /// <summary>How a summary or a translation of a document goes (the job of each app, D18; several queued since T.3a, T24).</summary>

@@ -47,8 +47,11 @@ public class RepositoryChangesServiceTests
     public async Task TheChangesOfToday_TheNewestFirst_InPages(string orm)
     {
         await OpenAsync(orm);
+        // Apart in time: saved in the same millisecond, they have no order.
         var first = await StoredNoteAsync("First", "armando");
+        await Task.Delay(20);
         var second = await StoredNoteAsync("Second", "marta");
+        await Task.Delay(20);
         var third = await StoredNoteAsync("Third", "armando");
 
         var all = (await service.History.GetRepositoryChangesAsync(new RepositoryChangesQueryDto())).Entity;

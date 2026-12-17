@@ -1,0 +1,62 @@
+@using KNote.Model.Core
+@* KNote Atlas, stage 5 (5.4b, K18): «Mark as reviewed» of «To review». The contradiction and, optionally, why it was reviewed (a line in
+   «People's notes» of the card that quotes it). «Mark as reviewed» asks the Server; its errors are shown here and the dialog stays open. *@
+@implements IDisposable
+@inject DialogService dialogService
+@inject IStore store
+
+<KntDialogFrame Icon="done" Title="@KnowledgeReviewRules.MarkReviewed" Subtitle="@KnowledgeReviewRules.Card(Item)" OnClose="OnCancel">
+    <ChildContent>
+        <RadzenStack Gap="0.75rem">
+            <RadzenText TextStyle="TextStyle.Body1" class="rz-my-0">@Item.Text</RadzenText>
+            <RadzenText TextStyle="TextStyle.Body2" class="rz-my-0" Style="color: var(--rz-text-secondary-color)">@KnowledgeReviewRules.MarkReviewedHelp</RadzenText>
+            <KntField Label="@KnowledgeReviewRules.CommentLabel" Component="KnowledgeReviewComment" Help="@KnowledgeReviewRules.CommentHelp">
+                <RadzenTextArea Name="KnowledgeReviewComment" @bind-Value="@comment" MaxLength="@KnowledgeCard.MaxReviewCommentLength" Rows="3" Style="width: 100%" />
+            </KntField>
+            @if (error != null)
+            {
+                <RadzenText TextStyle="TextStyle.Body2" class="rz-color-danger rz-my-0">@error</RadzenText>
+            }
+        </RadzenStack>
+    </ChildContent>
+    <Footer>
+        <RadzenStack Orientation="Orientation.Horizontal" AlignItems="AlignItems.Center" JustifyContent="JustifyContent.End" Gap="0.5rem">
+            <RadzenButton Text="Cancel" ButtonStyle="ButtonStyle.Base" Variant="Variant.Text" Click="OnCancel" />
+            <RadzenButton Text="@KnowledgeReviewRules.MarkReviewed" Icon="check" ButtonStyle="ButtonStyle.Primary" IsBusy="@marking.IsBusy" Click="OnMark" />
+        </RadzenStack>
+    </Footer>
+</KntDialogFrame>
+
+@code {
+    [Parameter, EditorRequired] public KnowledgeReviewItemDto Item { get; set; } = null!;
+
+    private string comment = "";
+    private string? error;
+    private bool closed;
+    private readonly KntSingleFlight marking = new();
+
+    private Task OnMark() => marking.RunAsync(async () =>
+    {
+        var result = await store.Knowledge.MarkContradictionReviewedAsync(new KnowledgeContradictionDto { NoteId = Item.NoteId, Hash = Item.Hash, Comment = comment });
+        if (result.IsValid)
+            CloseDialog(result.Entity);
+        else
+            error = result.ErrorMessage;
+    });
+
+    private void OnCancel()
+    {
+        if (!marking.IsBusy)
+            CloseDialog(null);
+    }
+
+    private void CloseDialog(object? result)
+    {
+        if (closed)
+            return;
+        closed = true;
+        dialogService.Close(result);
+    }
+
+    public void Dispose() => closed = true;
+}

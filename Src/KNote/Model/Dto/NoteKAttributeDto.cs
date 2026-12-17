@@ -32,6 +32,11 @@ public class NoteKAttributeDto : NoteKAttributeInfoDto
     public List<KAttributeTabulatedValueDto> TabulatedValues = new List<KAttributeTabulatedValueDto>();
     public List<MultiSelectListDto> TagsValues = new List<MultiSelectListDto>();
 
+    // The values to choose from (TabulatedValues) are not data of the note: reading them (the Web reads them when it shows the
+    // attributes, and they arrive changed from the JSON) made the note look changed, and leaving asked to lose changes that
+    // were never made. Only the attribute's own value counts.
+    public override bool IsDirty(bool incluideChildsChek = true) => base.IsDirty(false);
+
     #region Validations
 
     public override IEnumerable<ValidationResult> Validate(ValidationContext validationContext)

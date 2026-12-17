@@ -1,0 +1,189 @@
+@using KNote.Model.Core
+@using KNote.Client.Auth
+@implements IDisposable
+
+@inject IStore store
+@inject DialogService dialogService
+@inject KntWindows kntWindows
+@inject KntAccess access
+@inject AuthenticationStateProvider authenticationStateProvider
+@inject ContextMenuService contextMenuService
+
+@* KNote Atlas › Glossary › «Proposed terms» (stage 5, 5.6b, K23): the terms that wait for a person, seen by everyone. A ProjectManager (the
+   others are told «Access denied» when they choose an action): «Accept» (as proposed), «Edit…» (AtlasGlossaryTermDialog, also when a meaning
+   is missing) and «Dismiss». What was accepted is in the glossary: Changed tells the page. *@
+
+<RadzenCard>
+    <KntFormSection Icon="playlist_add_check" Title="@GlossaryProposalSectionRules.TitleWith(proposals)" Description="@GlossaryProposalSectionRules.Help">
+        @if (proposals == null)
+        {
+            @if (loadFailed)
+            {
+                <AtlasLoadError Text="The proposed terms could not be read." Retry="RefreshAsync" />
+            }
+            else
+            {
+                <RadzenProgressBarCircular ShowValue="false" Mode="ProgressBarMode.Indeterminate" Size="ProgressBarCircularSize.Small" />
+            }
+        }
+        else if (proposals.Count == 0)
+        {
+            <RadzenText TextStyle="TextStyle.Body2" class="rz-my-0">@GlossaryProposalSectionRules.None</RadzenText>
+        }
+        else
+        {
+            <RadzenStack Orientation="Orientation.Horizontal" Gap="0.5rem" class="rz-mb-2" Wrap="FlexWrap.Wrap">
+                <RadzenButton Text="@GlossaryProposalSectionRules.Accept" Icon="check" Size="ButtonSize.Small" Variant="Variant.Text"
+                              Click="@(() => OnAccept(Selected))" IsBusy="@deciding.IsBusy" Disabled="@(Selected == null)" />
+                <RadzenButton Text="@GlossaryProposalSectionRules.Edit" Icon="edit" Size="ButtonSize.Small" Variant="Variant.Text"
+                              Click="@(() => OnEdit(Selected))" Disabled="@(Selected == null || deciding.IsBusy)" />
+                <RadzenButton Text="@GlossaryProposalSectionRules.Dismiss" Icon="block" Size="ButtonSize.Small" Variant="Variant.Text"
+                              Click="@(() => OnDismiss(Selected))" IsBusy="@deciding.IsBusy" Disabled="@(Selected == null)" />
+                @foreach (var note in GlossaryProposalSectionRules.Samples(Selected))
+                {
+                    <RadzenButton Text="@($"{GlossaryProposalSectionRules.OpenNote} #{note.NoteNumber}")" title="@note.Topic" Icon="open_in_new" Size="ButtonSize.Small"
+                                  Variant="Variant.Text" Click="@(() => kntWindows.OpenViewAsync(note.NoteId))" />
+                }
+            </RadzenStack>
+            <RadzenDataGrid Data="@proposals" TItem="GlossaryProposalDto" Density="@Density.Compact" AllowColumnResize="true" class="knt-list"
+                            AllowAlternatingRows="false" SelectionMode="DataGridSelectionMode.Single" @bind-Value="selection" Style="max-height: 24rem"
+                            CellContextMenu="OnContextMenu" RowDoubleClick="@(args => OnEdit(args.Data))">
+                <Columns>
+                    <RadzenDataGridColumn TItem="GlossaryProposalDto" Property="Term" Title="@GlossaryProposalSectionRules.TermLabel" Width="180px" />
+                    <RadzenDataGridColumn TItem="GlossaryProposalDto" Title="@GlossaryProposalSectionRules.MeaningLabel" MinWidth="250px">
+                        <Template Context="item"><span title="@GlossaryProposalSectionRules.What(item)">@GlossaryProposalSectionRules.What(item)</span></Template>
+                    </RadzenDataGridColumn>
+                    <RadzenDataGridColumn TItem="GlossaryProposalDto" Title="@GlossaryProposalSectionRules.OthersLabel" Width="140px">
+                        <Template Context="item">@GlossaryProposalSectionRules.Others(item)</Template>
+                    </RadzenDataGridColumn>
+                    <RadzenDataGridColumn TItem="GlossaryProposalDto" Title="From" Width="220px">
+                        <Template Context="item"><span title="@GlossaryProposalSectionRules.From(item)">@GlossaryProposalSectionRules.From(item)</span></Template>
+                    </RadzenDataGridColumn>
+                </Columns>
+            </RadzenDataGrid>
+        }
+        @if (notice != null)
+        {
+            <RadzenText TextStyle="TextStyle.Body2" class="rz-mt-2 rz-mb-0">@notice</RadzenText>
+        }
+    </KntFormSection>
+</RadzenCard>
+
+@code {
+    // A term was accepted: the glossary is another one.
+    [Parameter] public EventCallback Changed { get; set; }
+
+    private readonly KntLatestRequest reading = new();
+    private readonly KntSingleFlight deciding = new();
+    private readonly CancellationTokenSource disposal = new();
+    private List<GlossaryProposalDto>? proposals;
+    private IList<GlossaryProposalDto> selection = new List<GlossaryProposalDto>();
+    private bool loadFailed;
+    private string? notice;
+    private System.Security.Claims.ClaimsPrincipal user = new();
+
+    private GlossaryProposalDto? Selected => selection.FirstOrDefault();
+
+    protected override async Task OnInitializedAsync()
+    {
+        user = (await authenticationStateProvider.GetAuthenticationStateAsync()).User;
+        await RefreshAsync();
+    }
+
+    public async Task RefreshAsync()
+    {
+        var read = await reading.RunAsync(ct => store.Atlas.GetGlossaryProposalsAsync(ct));
+        if (read.Canceled)
+            return;
+        loadFailed = !read.Value.IsValid;
+        Show(loadFailed ? null : read.Value.Entity);
+        StateHasChanged();
+    }
+
+    // The one selected stays or, once it is decided, the one that took its place.
+    private void Show(List<GlossaryProposalDto>? read)
+    {
+        var selected = Selected;
+        var index = selected == null ? -1 : proposals?.FindIndex(p => p.Key == selected.Key) ?? -1;
+        var next = read == null ? null : GlossaryProposalSectionRules.Next(read, selected, index);
+        proposals = read;
+        selection = next == null ? [] : [next];
+    }
+
+    private bool CanAct() => access.Check(user, EnumRoles.ProjectManager, GlossaryProposalSectionRules.DecideAction);
+
+    private async Task OnAccept(GlossaryProposalDto? proposal)
+    {
+        if (proposal == null || !CanAct())
+            return;
+        // The name of a card whose term is not in the glossary: its meaning is asked.
+        if (proposal.NeedsMeaning)
+        {
+            await EditAsync(proposal);
+            return;
+        }
+        var request = new GlossaryProposalAcceptDto { Key = proposal.Key };
+        await DecideAsync(() => store.Atlas.AcceptGlossaryProposalAsync(request), GlossaryProposalSectionRules.Accepted(proposal, request), accepted: true);
+    }
+
+    private Task OnEdit(GlossaryProposalDto? proposal) => proposal == null || deciding.IsBusy || !CanAct() ? Task.CompletedTask : EditAsync(proposal);
+
+    private async Task EditAsync(GlossaryProposalDto proposal)
+    {
+        var done = await dialogService.OpenAsync<AtlasGlossaryTermDialog>(GlossaryProposalSectionRules.EditTitle,
+            new Dictionary<string, object?> { [nameof(AtlasGlossaryTermDialog.Proposal)] = proposal }, KntDialogs.Framed(KntDialogs.Medium()));
+        if (disposal.IsCancellationRequested)
+            return;
+        if (done is not GlossaryProposalAcceptDto request)
+        {
+            // Cancelled, maybe because somebody else had decided it.
+            await RefreshAsync();
+            return;
+        }
+        notice = GlossaryProposalSectionRules.Accepted(proposal, request);
+        await RefreshAsync();
+        await Changed.InvokeAsync();
+    }
+
+    private Task OnDismiss(GlossaryProposalDto? proposal) => proposal == null || !CanAct() ? Task.CompletedTask
+        : DecideAsync(() => store.Atlas.DismissGlossaryProposalAsync(proposal.Key), GlossaryProposalSectionRules.Dismissed(proposal), accepted: false);
+
+    private Task DecideAsync(Func<Task<Result<List<GlossaryProposalDto>>>> decide, string done, bool accepted) => deciding.RunAsync(async () =>
+    {
+        notice = null;
+        var left = await decide();
+        if (disposal.IsCancellationRequested)
+            return;
+        if (!left.IsValid)
+        {
+            await RefreshAsync();
+            return;
+        }
+        notice = done;
+        Show(left.Entity);
+        if (accepted)
+            await Changed.InvokeAsync();
+    });
+
+    private void OnContextMenu(DataGridCellMouseEventArgs<GlossaryProposalDto> args)
+    {
+        selection = [args.Data!];
+        var proposal = args.Data!;
+        var actions = new List<KntAction>
+        {
+            new(GlossaryProposalSectionRules.Accept, "check", () => OnAccept(proposal)),
+            new(GlossaryProposalSectionRules.Edit, "edit", () => OnEdit(proposal)),
+            new(GlossaryProposalSectionRules.Dismiss, "block", () => OnDismiss(proposal))
+        };
+        foreach (var note in GlossaryProposalSectionRules.Samples(proposal))
+            actions.Add(new($"{GlossaryProposalSectionRules.OpenNote} {GlossaryProposalSectionRules.Sample(note)}", "open_in_new", () => kntWindows.OpenViewAsync(note.NoteId)));
+        KntActionsMenu.Open(contextMenuService, args, actions);
+    }
+
+    public void Dispose()
+    {
+        disposal.Cancel();
+        disposal.Dispose();
+        reading.Dispose();
+    }
+}

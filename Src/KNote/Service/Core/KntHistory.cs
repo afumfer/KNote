@@ -240,6 +240,7 @@ public static class KntHistory
     public const string ScheduledSummariesTitle = "Scheduled summaries";
     public const string HistoryRetentionTitle = "History retention";
     public const string JobsSettingsTitle = "Background jobs";
+    public const string KnowledgeSettingsTitle = "Knowledge base";
 
     /// <summary>
     /// The row of a change of an entity of the structure (HistoryEntities), or null if nothing changed: a new one, or into the

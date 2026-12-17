@@ -77,8 +77,11 @@ public class NotesFilterParamCtrl : CtrlViewEmbeddableBase<IViewEmbeddable>
         NoteTypes = response.IsValid ? response.Entity : new List<NoteTypeDto>();
     }
 
+    private IKntService _attributesService;
+
     public async Task LoadKAttributes(IKntService service)
     {
+        _attributesService = service;
         if (service == null)
         {
             KAttributes = new List<KAttributeInfoDto>();
@@ -87,6 +90,15 @@ public class NotesFilterParamCtrl : CtrlViewEmbeddableBase<IViewEmbeddable>
 
         var response = await service.KAttributes.GetAllAsync();
         KAttributes = response.IsValid ? response.Entity : new List<KAttributeInfoDto>();
+    }
+
+    // The values of a list attribute (Tabulated Value or Tags Value), offered when filtering by it.
+    public async Task<List<string>> GetListValuesAsync(KAttributeInfoDto attribute)
+    {
+        if (_attributesService == null || attribute == null)
+            return new List<string>();
+        var response = await _attributesService.KAttributes.GetKAttributeTabulatedValuesAsync(attribute.KAttributeId);
+        return response.IsValid ? response.Entity.OrderBy(v => v.Order).Select(v => v.Value).ToList() : new List<string>();
     }
 
     #endregion

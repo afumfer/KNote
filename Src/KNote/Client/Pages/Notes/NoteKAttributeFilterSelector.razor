@@ -13,7 +13,7 @@
         <ChildContent>
             <RadzenStack Gap="1rem">
                 <KntField Label="Attribute" Component="AtrId" Required="true">
-                    <RadzenDropDown Name="AtrId" TValue="Guid" @bind-Value="@Attribute.AtrId"
+                    <RadzenDropDown Name="AtrId" TValue="Guid" @bind-Value="@Attribute.AtrId" Change="@(_ => OnAttributeChange())"
                                     Data="@listAtr" TextProperty="Name" ValueProperty="KAttributeId" AllowFiltering="true" FilterCaseSensitivity="FilterCaseSensitivity.CaseInsensitive" Placeholder="Choose an attribute">
                         <Template Context="atr">
                             <RadzenStack Orientation="Orientation.Horizontal" AlignItems="AlignItems.Center" Gap="0.5rem">
@@ -25,7 +25,15 @@
                     <ValidationMessage For="@(() => Attribute.AtrId)" />
                 </KntField>
                 <KntField Label="Value" Component="Value" Required="true">
-                    <RadzenTextBox Name="Value" @bind-Value="@Attribute.Value" />
+                    @if (listValues.Count > 0)
+                    {
+                        <RadzenDropDown Name="Value" TValue="string" @bind-Value="@Attribute.Value" Data="@listValues"
+                                        AllowFiltering="true" FilterCaseSensitivity="FilterCaseSensitivity.CaseInsensitive" Placeholder="Choose a value" />
+                    }
+                    else
+                    {
+                        <RadzenTextBox Name="Value" @bind-Value="@Attribute.Value" />
+                    }
                     <ValidationMessage For="@(() => Attribute.Value)" />
                 </KntField>
             </RadzenStack>
@@ -44,6 +52,11 @@
 
     private List<KAttributeInfoDto> listAtr;
 
+    // The values of a list attribute (Tabulated Value or Tags Value): the value is chosen from them. A note with a Tags Value
+    // «A, B» is found by «A» or «B» (the repositories' filter). Empty for any other type: the value is typed.
+    private List<string> listValues = new();
+    private int valuesVersion;
+
     protected override async Task OnInitializedAsync()
     {
         var result = await store.KAttributes.GetAllAsync();
@@ -53,7 +66,27 @@
         if(Attribute == null)
             Attribute = new AtrFilterDto();
 
+        await LoadValuesAsync();
         await base.OnInitializedAsync();
+    }
+
+    private async Task OnAttributeChange()
+    {
+        await LoadValuesAsync();
+        if (listValues.Count > 0 && !listValues.Contains(Attribute.Value))
+            Attribute.Value = null;
+    }
+
+    private async Task LoadValuesAsync()
+    {
+        var version = ++valuesVersion;
+        var attribute = listAtr?.FirstOrDefault(a => a.KAttributeId == Attribute.AtrId);
+        var values = new List<string>();
+        if (attribute != null
+            && attribute.KAttributeDataType is EnumKAttributeDataType.TabulatedValue or EnumKAttributeDataType.TagsValue)
+            values = (await NoteKAttributes.GetTabulatedValues(store, attribute.KAttributeId)).OrderBy(v => v.Order).Select(v => v.Value).ToList();
+        if (version == valuesVersion)
+            listValues = values;
     }
 
     private void OnConfirm(EditContext formContext)

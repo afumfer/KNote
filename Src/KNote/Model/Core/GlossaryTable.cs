@@ -105,6 +105,108 @@ public static class GlossaryTable
             .ToList();
     }
 
+    /// <summary>
+    /// The text of the glossary with a row for a new term after the last one of its table (stage 5, K23; without a table, one at the end): the
+    /// rest as it is. Null if the term is in the table already, as a term or as a variant; its variants that are there are left out.
+    /// </summary>
+    public static string Append(string markdown, GlossaryTermDto term)
+    {
+        var text = markdown ?? "";
+        var known = RowForms(text).SelectMany(r => r.Forms).ToHashSet();
+        if (!known.Add(Normalize(term.Term)))
+            return null;
+        var variants = (term.AlsoWrittenAs ?? new List<string>()).Where(v => Normalize(v).Length > 0 && known.Add(Normalize(v)));
+        var row = $"| {Cell(term.Term)} | {Cell(term.Meaning)} | {Cell(string.Join(", ", variants))} |".Replace("|  |", "| |");
+
+        var newLine = text.Length == 0 || text.Contains("\r\n") ? "\r\n" : "\n";
+        var lines = text.Split('\n').ToList();
+        var (start, end) = TableLines(lines);
+        if (start < 0)
+            return (text.Trim().Length == 0 ? "" : text.TrimEnd() + newLine + newLine) +
+                $"| Term | Meaning | Also written as |{newLine}|---|---|---|{newLine}{row}{newLine}";
+        // Only the header: without its separator, Markdown doesn't show a table.
+        if (start == end)
+            row = "|---|---|---|" + newLine + row;
+        var ending = newLine == "\r\n" ? "\r" : "";
+        if (end == lines.Count - 1)
+            lines[end] = lines[end].TrimEnd('\r') + ending;
+        lines.InsertRange(end + 1, (row + (end == lines.Count - 1 ? "" : newLine)).TrimEnd('\n').Split('\n'));
+        return string.Join("\n", lines);
+    }
+
+    /// <summary>
+    /// The text of the glossary with another way of writing a term, in the cell «Also written as» of its row (found by the term or by a
+    /// variant): its term, its meaning and the other rows as they are. Null if there is no row of that term.
+    /// </summary>
+    public static string AddVariant(string markdown, string term, string variant)
+    {
+        var text = markdown ?? "";
+        var rows = RowForms(text);
+        var at = rows.FindIndex(r => r.Forms.Contains(Normalize(term)));
+        if (at < 0)
+            return null;
+        if (rows[at].Forms.Contains(Normalize(variant)))
+            return text;
+
+        var lines = text.Split('\n');
+        var line = lines[rows[at].Line];
+        var ending = line.EndsWith('\r') ? "\r" : "";
+        line = line.TrimEnd();
+        var pipes = new List<int>();
+        for (var i = 0; i < line.Length; i++)
+            if (line[i] == '|' && (i == 0 || line[i - 1] != '\\'))
+                pipes.Add(i);
+        if (pipes.Count < 4 && !(pipes.Count == 3 && pipes[2] < line.Length - 1))
+            // A row of two cells: the third one added.
+            line = (pipes.Count == 3 ? line : line + " |") + $" {Cell(variant)} |";
+        else
+        {
+            var from = pipes[2] + 1;
+            var to = pipes.Count > 3 ? pipes[3] : line.Length;
+            var cell = line[from..to].Trim().TrimEnd(',');
+            line = line[..from] + $" {(cell.Length == 0 ? "" : cell + ", ")}{Cell(variant)} " + (pipes.Count > 3 ? line[to..] : "|");
+        }
+        lines[rows[at].Line] = line + ending;
+        return string.Join("\n", lines);
+    }
+
+    /// <summary>Whether a term, or a variant, is in the table of the glossary.</summary>
+    public static bool Has(string markdown, string term) => RowForms(markdown ?? "").Any(r => r.Forms.Contains(Normalize(term)));
+
+    // The rows of the table (MarkdownTable.Rows) with the line of the text each one is in and its term and variants, normalized.
+    private static List<(int Line, HashSet<string> Forms)> RowForms(string text)
+    {
+        var lines = text.Split('\n').ToList();
+        var (start, end) = TableLines(lines);
+        var rows = new List<(int, HashSet<string>)>();
+        for (var i = start + 1; start >= 0 && i <= end; i++)
+        {
+            var cells = MarkdownTable.Cells(lines[i].Trim());
+            var forms = new[] { cells.ElementAtOrDefault(0) }.Concat((cells.ElementAtOrDefault(2) ?? "").Split(','))
+                .Select(Normalize).Where(f => f.Length > 0).ToHashSet();
+            if (forms.Count > 0 && !MarkdownTable.IsSeparator(cells))
+                rows.Add((i, forms));
+        }
+        return rows;
+    }
+
+    // The first and the last line of the first table of the text; -1, none.
+    private static (int Start, int End) TableLines(List<string> lines)
+    {
+        var start = lines.FindIndex(l => l.TrimStart().StartsWith('|'));
+        var end = start;
+        while (end >= 0 && end + 1 < lines.Count && lines[end + 1].TrimStart().StartsWith('|'))
+            end++;
+        return (start, end);
+    }
+
+    // A text in a cell: in one line, with its pipes escaped.
+    private static string Cell(string text) =>
+        string.Join(" ", (text ?? "").Split((char[])null, StringSplitOptions.RemoveEmptyEntries)).TrimEnd('\\').Replace("|", "\\|");
+
+    /// <summary>Whether the form appears as a whole word in a text (both already normalized).</summary>
+    public static bool HasWord(string normalizedText, string normalizedForm) => FirstWholeWord(normalizedText ?? "", normalizedForm ?? "") >= 0;
+
     // Lower case and without accents (á → a, ñ → n).
     public static string Normalize(string value)
     {
@@ -164,7 +266,7 @@ public static class MarkdownTable
                 headerSeen = true;
                 continue;
             }
-            if (cells.Count > 0 && cells.All(c => c.Length > 0 && c.All(ch => ch is '-' or ':' or ' ')))
+            if (IsSeparator(cells))
                 continue; // the separator row
 
             row++;
@@ -173,6 +275,9 @@ public static class MarkdownTable
             yield return (row, cells);
         }
     }
+
+    /// <summary>The row of dashes between the header and the others.</summary>
+    public static bool IsSeparator(List<string> cells) => cells.Count > 0 && cells.All(c => c.Length > 0 && c.All(ch => ch is '-' or ':' or ' '));
 
     public static List<string> Cells(string line)
     {

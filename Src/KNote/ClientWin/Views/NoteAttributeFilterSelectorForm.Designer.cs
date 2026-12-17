@@ -30,7 +30,7 @@ namespace KNote.ClientWin.Views
         private void InitializeComponent()
         {
             this.panelForm = new System.Windows.Forms.Panel();
-            this.textValue = new System.Windows.Forms.TextBox();
+            this.comboValue = new System.Windows.Forms.ComboBox();
             this.labelValue = new System.Windows.Forms.Label();
             this.comboAttribute = new System.Windows.Forms.ComboBox();
             this.labelAttribute = new System.Windows.Forms.Label();
@@ -44,7 +44,7 @@ namespace KNote.ClientWin.Views
             this.panelForm.Anchor = ((System.Windows.Forms.AnchorStyles)((((System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Bottom)
             | System.Windows.Forms.AnchorStyles.Left)
             | System.Windows.Forms.AnchorStyles.Right)));
-            this.panelForm.Controls.Add(this.textValue);
+            this.panelForm.Controls.Add(this.comboValue);
             this.panelForm.Controls.Add(this.labelValue);
             this.panelForm.Controls.Add(this.comboAttribute);
             this.panelForm.Controls.Add(this.labelAttribute);
@@ -53,12 +53,12 @@ namespace KNote.ClientWin.Views
             this.panelForm.Size = new System.Drawing.Size(340, 121);
             this.panelForm.TabIndex = 0;
             //
-            // textValue
+            // comboValue
             //
-            this.textValue.Location = new System.Drawing.Point(9, 81);
-            this.textValue.Name = "textValue";
-            this.textValue.Size = new System.Drawing.Size(323, 23);
-            this.textValue.TabIndex = 3;
+            this.comboValue.Location = new System.Drawing.Point(9, 81);
+            this.comboValue.Name = "comboValue";
+            this.comboValue.Size = new System.Drawing.Size(323, 23);
+            this.comboValue.TabIndex = 3;
             //
             // labelValue
             //
@@ -134,7 +134,7 @@ namespace KNote.ClientWin.Views
         #endregion
 
         private System.Windows.Forms.Panel panelForm;
-        private System.Windows.Forms.TextBox textValue;
+        private System.Windows.Forms.ComboBox comboValue;
         private System.Windows.Forms.Label labelValue;
         private System.Windows.Forms.ComboBox comboAttribute;
         private System.Windows.Forms.Label labelAttribute;

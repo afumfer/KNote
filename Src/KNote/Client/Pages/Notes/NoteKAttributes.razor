@@ -77,8 +77,17 @@ else
 
     public void Dispose() => disposal.Cancel();
 
-    protected override async Task OnInitializedAsync()
+    // The attributes whose values to choose from were read: the note read again after a save brings others (the values to
+    // choose from don't travel in the JSON), so they are read again for them; without this, after a save the tags chosen
+    // didn't show as chosen and a list of values was empty.
+    private List<NoteKAttributeDto>? loadedAttributes;
+
+    protected override async Task OnParametersSetAsync()
     {
+        if (ReferenceEquals(Attributes, loadedAttributes))
+            return;
+        loadedAttributes = Attributes;
+
         foreach (var KAttribute in Attributes)
         {
             switch (KAttribute.KAttributeDataType)
@@ -122,7 +131,7 @@ else
             }
         }
 
-        await base.OnInitializedAsync();
+        await base.OnParametersSetAsync();
     }
 
     // Static so NoteForm can load the values of a new note type's attributes even when this component
@@ -156,7 +165,7 @@ else
             foreach (var t in tagsList)
             {
                 var selected = false;
-                if (tags?.IndexOf(t.Value.ToString()) >= 0)
+                if (KNote.Model.Core.TagsValueRules.Contains(tags, t.Value.ToString()))
                     selected = true;
 
                 tagsSel.Add(new MultiSelectListDto(selected, t.Value.ToString(), t.Value.ToString()));
@@ -176,7 +185,7 @@ else
         foreach (var t in item.TagsValues)
         {
             var selected = false;
-            if (value.IndexOf(t.Value.ToString()) >= 0)
+            if (KNote.Model.Core.TagsValueRules.Contains(value, t.Value.ToString()))
                 selected = true;
 
             t.Selected = selected;

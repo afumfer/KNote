@@ -1,6 +1,7 @@
 using KNote.ClientWin.Core;
 using KNote.ClientWin.Tests.Fakes;
 using KNote.Model;
+using KNote.Model.Core;
 using KNote.Model.Dto;
 using KNote.Model.Jobs;
 
@@ -45,6 +46,42 @@ public class DocumentProcessingJobTests
         Assert.AreEqual(42, store.DocumentProcessing.Progress.NoteNumber);
         Assert.AreEqual("Notes", store.DocumentProcessing.Progress.RepositoryName);
         Assert.IsGreaterThanOrEqualTo(2, published);
+    }
+
+    // KNote Atlas, stage 5 (5.1b): an extraction of knowledge, one more run of the queue, named by its request while it waits and while it
+    // goes on; two extractions of different requests are two runs.
+    [TestMethod]
+    public async Task AnExtraction_IsNamedByItsRequest()
+    {
+        var store = new Store(new TestFactoryViews());
+        var service = new FakeKntService();
+        var release = new TaskCompletionSource<Result<DocumentProcessProgressDto>>(TaskCreationOptions.RunContinuationsAsynchronously);
+        var reported = new TaskCompletionSource(TaskCreationOptions.RunContinuationsAsynchronously);
+        var running = new TaskCompletionSource(TaskCreationOptions.RunContinuationsAsynchronously);
+        store.DocumentProcessing.Runner = async (_, _, request, progress, _) =>
+        {
+            await running.Task;
+            progress.Report(new DocumentProcessProgressDto { Kind = EnumDocumentProcessKind.Extraction, FileName = ExtractionDocument.Topic(request.Extraction.Request),
+                Phase = EnumDocumentProcessPhase.FindingSources });
+            reported.TrySetResult();
+            return await release.Task;
+        };
+        DocumentProcessRequestDto Extraction(string text) =>
+            new() { Kind = EnumDocumentProcessKind.Extraction, Extraction = new ExtractionRequestDto { Request = text } };
+        var model = new AiProviderRef { Model = "qwen3.5:9b" };
+
+        var first = store.DocumentProcessing.Start(service, "Notes", model, Extraction("The history of\nthe CPC"), false).Entity;
+        var second = store.DocumentProcessing.Start(service, "Notes", model, Extraction("The prices of the CPC"), false).Entity;
+
+        Assert.AreNotSame(first, second);
+        Assert.AreEqual("The history of the CPC", first.Progress.FileName, "named by its request in one line while it waits");
+        running.SetResult();
+        await reported.Task.WaitAsync(TimeSpan.FromSeconds(5));
+        StringAssert.StartsWith(store.DocumentProcessing.StatusBarText, "Extraction «The history of the CPC»: finding the notes");
+
+        release.SetResult(new Result<DocumentProcessProgressDto>(new DocumentProcessProgressDto { Kind = EnumDocumentProcessKind.Extraction, Phase = EnumDocumentProcessPhase.Completed }));
+        await store.DocumentProcessing.Completion;
+        Assert.IsNull(store.DocumentProcessing.StatusBarText);
     }
 
     // T.2b and T.3a (T24): with another run of KNote Atlas going on (here the resources), a summary is not refused: it waits in the queue of

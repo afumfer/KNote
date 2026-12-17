@@ -42,6 +42,58 @@ public class AtlasGlossaryInfoDto
     public List<string> Notices { get; set; } = new();
 }
 
+/// <summary>
+/// A term proposed for the glossary (stage 5, K21-K23), by the AI when it wrote a card, with the notes that write it, or another name of a
+/// card (VariantOf) that a person proposed. Key: the term without case or accents, what identifies it.
+/// </summary>
+public class GlossaryProposalDto
+{
+    public string Key { get; set; }
+    public string Term { get; set; }
+    public string Meaning { get; set; }
+    public List<string> AlsoWrittenAs { get; set; } = new();
+    // Term is another way of writing this one.
+    public string VariantOf { get; set; }
+    // Of a variant whose term is not in the glossary yet: accepting it creates the row, with the meaning the person writes. Calculated.
+    public bool NeedsMeaning { get; set; }
+    public List<AtlasNoteRefDto> Notes { get; set; } = new();
+    public AtlasNoteRefDto Card { get; set; }
+    // Who proposed it; null, the AI.
+    public string ProposedBy { get; set; }
+    public DateTime Date { get; set; }
+
+    public override string ToString() => VariantOf == null ? $"«{Term}»: {Meaning}" : $"«{Term}», another way of writing «{VariantOf}»";
+}
+
+/// <summary>A proposal dismissed: the AI doesn't propose it again.</summary>
+public class GlossaryDismissedTermDto
+{
+    public string Key { get; set; }
+    public string Term { get; set; }
+    public DateTime Date { get; set; }
+}
+
+/// <summary>The terms proposed for the glossary of a repository and the ones dismissed, the last ones first (K22, AI/AI_GLOSSARY_PROPOSALS).</summary>
+public class GlossaryProposalsDto
+{
+    public List<GlossaryProposalDto> Proposals { get; set; } = new();
+    public List<GlossaryDismissedTermDto> Dismissed { get; set; } = new();
+}
+
+/// <summary>
+/// Accepting a proposal for the glossary (K23): which one and, if the person changed them, its term, meaning and other ways (null, as
+/// proposed). Of a variant, Term is the variant, and Meaning the one of its term when it is not in the glossary.
+/// </summary>
+public class GlossaryProposalAcceptDto
+{
+    public string Key { get; set; }
+    public string Term { get; set; }
+    public string Meaning { get; set; }
+    public List<string> AlsoWrittenAs { get; set; }
+
+    public override string ToString() => $"proposal «{Key}»{(Term == null ? "" : $" as «{Term}»")}";
+}
+
 public enum EnumAtlasTaskPromptState
 {
     // Only KNote's default instructions.

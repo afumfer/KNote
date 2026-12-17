@@ -65,6 +65,10 @@ public class KntWindows : IAsyncDisposable
     public Task<bool> OpenViewAsync(Guid noteId) =>
         OpenAsync($"notes/view/{noteId}", $"knt-note-view-{noteId}", 900, 800);
 
+    /// <summary>The window of the note cited as #number, chosen in a list (the same window a click on its link opens).</summary>
+    public Task<bool> OpenViewByNumberAsync(int noteNumber) =>
+        OpenAsync(NoteViewByNumberPath(noteNumber), $"knt-note-view-n{noteNumber}", 900, 800);
+
     public Task<bool> OpenEditAsync(Guid noteId) =>
         OpenAsync(EditPath(noteId), EditWindowName(noteId), 1200, 900);
 

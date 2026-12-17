@@ -137,7 +137,8 @@ public class FoldersController : ControllerBase
 - El chat es SSE: lo que falla antes de empezar es un 400 con `Result`; lo que falla después, un evento `error`. El servidor no guarda la
   conversación.
 - `Helpers/KntAtlasJobs` es la fachada de los trabajos de KNote Atlas sobre el motor. Detalle en `Docs/Dev/Atlas-asistente.md`,
-  `Atlas-busqueda.md`, `Atlas-documentos-y-resumenes.md` y `Trabajos-en-segundo-plano.md` (secciones «En el `Server`»).
+  `Atlas-busqueda.md`, `Atlas-documentos-y-resumenes.md`, `Atlas-conocimiento.md` y `Trabajos-en-segundo-plano.md` (secciones «En el
+  `Server`»).
 
 ## Hubs
 

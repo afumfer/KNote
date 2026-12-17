@@ -27,6 +27,15 @@ public class AtlasWebApiService : BaseService, IAtlasWebApiService
     public Task<Result<NoteDto>> CreateGlossaryAsync() =>
         SendAsync<NoteDto>(ct => _httpClient.PostAsync("api/atlas/glossary", null, ct), "Create the glossary", true);
 
+    public Task<Result<List<GlossaryProposalDto>>> GetGlossaryProposalsAsync(CancellationToken cancellationToken = default) =>
+        SendAsync<List<GlossaryProposalDto>>(ct => _httpClient.GetAsync("api/atlas/glossary/proposals", ct), "Proposed terms", cancellationToken: cancellationToken);
+
+    public Task<Result<List<GlossaryProposalDto>>> AcceptGlossaryProposalAsync(GlossaryProposalAcceptDto proposal) =>
+        SendAsync<List<GlossaryProposalDto>>(ct => _httpClient.PostAsJsonAsync("api/atlas/glossary/proposals/accept", proposal, ct), "Accept the term");
+
+    public Task<Result<List<GlossaryProposalDto>>> DismissGlossaryProposalAsync(string key) =>
+        SendAsync<List<GlossaryProposalDto>>(ct => _httpClient.PostAsJsonAsync("api/atlas/glossary/proposals/dismiss", key, ct), "Dismiss the term");
+
     public Task<Result<List<AtlasTaskPromptStatusDto>>> GetTaskPromptsAsync(CancellationToken cancellationToken = default) =>
         SendAsync<List<AtlasTaskPromptStatusDto>>(ct => _httpClient.GetAsync("api/atlas/tasks", ct), "Task instructions", cancellationToken: cancellationToken);
 

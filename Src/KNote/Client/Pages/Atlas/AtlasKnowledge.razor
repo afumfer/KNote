@@ -1,0 +1,687 @@
+@using KNote.Model.Core
+@using KNote.Model.Jobs
+@using KNote.Client.Auth
+
+@* KNote Atlas, stage 5 (5.4a, K3, K15, K19, K36): the tab «Knowledge base». The line of the job «Knowledge base» (K14), the cards grouped
+   as the catalog (KnowledgeSectionRules.Rows: a card in each of its classes, archived last) with their sources, date, model and marks,
+   «Open» and «Open the catalog». A ProjectManager (CanManage; the others are told «Access denied» when they choose an action): «New card…»
+   (AtlasKnowledgeNewCardDialog), «Write now»/«Update now» and «Rewrite» (its notes searched first, without the AI: if nothing changed it
+   says so and nothing is queued; then asked with what it takes; then a run of the queue of the summaries, followed as the extractions),
+   «Archive»/«Reactivate» and the settings. The list is read again when a run of a card ends.
+   «To review» (5.4b; K7, K18, K19): what asks for the attention of who is responsible (KnowledgeReviewRules), with the actions of each
+   kind: a contradiction marked as reviewed (and its notes opened), a card edited by hand rewritten or kept as edited, a card proposed to
+   archive archived or kept.
+   «Candidates» (5.5b; K9, K12): the subjects that could have a card, with where they come from and some of their notes: «Accept…» (the
+   dialog of «New card…» with its name), «Add to a card…» (5.5c, AtlasKnowledgeAddDialog) and «Dismiss»
+   (asked first). The lists are read again when the job «Knowledge base» ends. *@
+
+@implements IDisposable
+@inject IStore store
+@inject DialogService dialogService
+@inject KntWindows kntWindows
+@inject KntAccess access
+@inject AuthenticationStateProvider authenticationStateProvider
+@inject ContextMenuService contextMenuService
+
+<KntFormSection Icon="@KntSections.AtlasKnowledge.Icon" Title="@KntSections.AtlasKnowledge.Text" Description="@KnowledgeSectionRules.Help">
+    <RadzenText TextStyle="TextStyle.Body2" class="rz-my-0">@jobLine</RadzenText>
+    <RadzenText TextStyle="TextStyle.Body2" class="rz-my-0 rz-mb-2">@(knowledgeBase == null ? "" : KnowledgeSectionRules.Summary(knowledgeBase.Cards))</RadzenText>
+    <RadzenStack Orientation="Orientation.Horizontal" Gap="0.5rem" class="rz-mb-2" Wrap="FlexWrap.Wrap">
+        <RadzenButton Text="@KnowledgeSectionRules.NewCardText" Icon="note_add" Size="ButtonSize.Small" Variant="Variant.Text" Click="OnNewCard"
+                      Disabled="@(knowledgeBase == null)" />
+        <RadzenButton Text="@KnowledgeSectionRules.Open" Icon="open_in_new" Size="ButtonSize.Small" Variant="Variant.Text"
+                      Click="@(() => OnOpen(Selected))" Disabled="@(Selected == null)" />
+        <RadzenButton Text="@KnowledgeSectionRules.WriteLabel(Selected)" Icon="edit_note" Size="ButtonSize.Small" Variant="Variant.Text"
+                      Click="@(() => OnWrite(Selected, false))" IsBusy="@(checking.IsBusy || starting.IsBusy)" Disabled="@(Selected == null || Running)" />
+        <RadzenButton Text="@KnowledgeSectionRules.Rewrite" Icon="restart_alt" Size="ButtonSize.Small" Variant="Variant.Text"
+                      Click="@(() => OnWrite(Selected, true))" Disabled="@(Selected?.IsWritten != true || Selected.IsArchived || Running || checking.IsBusy)" />
+        @if (Selected?.IsArchived == true)
+        {
+            <RadzenButton Text="@KnowledgeSectionRules.ReactivateText" Icon="unarchive" Size="ButtonSize.Small" Variant="Variant.Text"
+                          Click="@(() => OnReactivate(Selected))" IsBusy="@changing.IsBusy" />
+        }
+        else
+        {
+            <RadzenButton Text="@KnowledgeSectionRules.ArchiveText" Icon="archive" Size="ButtonSize.Small" Variant="Variant.Text"
+                          Click="@(() => OnArchive(Selected))" IsBusy="@changing.IsBusy" Disabled="@(Selected == null)" />
+        }
+        <RadzenButton Text="@KnowledgeSectionRules.OpenCatalog" Icon="menu_book" Size="ButtonSize.Small" Variant="Variant.Text"
+                      Click="OnOpenCatalog" Disabled="@(knowledgeBase?.CatalogNoteId == null)" />
+        <RadzenButton Text="@KnowledgeSectionRules.Refresh" Icon="refresh" Size="ButtonSize.Small" Variant="Variant.Text" Click="LoadAsync" />
+    </RadzenStack>
+    <EntityList List="rows" LoadFailed="loadFailed" Retry="LoadAsync" FailedText="The knowledge base could not be read.">
+        <NotRecordsFound>
+            <RadzenText TextStyle="TextStyle.Body2" class="rz-my-0">@KnowledgeSectionRules.NoCards</RadzenText>
+        </NotRecordsFound>
+        <AllItems>
+            <RadzenDataGrid Data="@rows" TItem="KnowledgeSectionRow" Density="@Density.Compact" AllowColumnResize="true" class="knt-list"
+                            AllowAlternatingRows="false" SelectionMode="DataGridSelectionMode.Single" @bind-Value="selection"
+                            CellContextMenu="OnContextMenu" RowDoubleClick="@(args => OnOpen(args.Data?.Card))">
+                <Columns>
+                    <RadzenDataGridColumn TItem="KnowledgeSectionRow" Property="Group" Title="Class" Width="150px" />
+                    <RadzenDataGridColumn TItem="KnowledgeSectionRow" Title="Card" MinWidth="180px">
+                        <Template Context="row">#@row.Card.NoteNumber @row.Card.Name</Template>
+                    </RadzenDataGridColumn>
+                    <RadzenDataGridColumn TItem="KnowledgeSectionRow" Title="Sources" Width="90px" TextAlign="TextAlign.Right">
+                        <Template Context="row">@row.Card.Sources</Template>
+                    </RadzenDataGridColumn>
+                    <RadzenDataGridColumn TItem="KnowledgeSectionRow" Title="Written" Width="140px">
+                        <Template Context="row">@KnowledgeSectionRules.Written(row.Card)</Template>
+                    </RadzenDataGridColumn>
+                    <RadzenDataGridColumn TItem="KnowledgeSectionRow" Title="Model" Width="150px">
+                        <Template Context="row">@KnowledgeSectionRules.Model(row.Card)</Template>
+                    </RadzenDataGridColumn>
+                    <RadzenDataGridColumn TItem="KnowledgeSectionRow" Title="" Width="130px">
+                        <Template Context="row">@KnowledgeSectionRules.Mark(row.Card)</Template>
+                    </RadzenDataGridColumn>
+                </Columns>
+            </RadzenDataGrid>
+        </AllItems>
+    </EntityList>
+    <RadzenRow Gap="1rem" class="rz-mt-2">
+        <RadzenColumn Size="12" SizeSM="6">
+            <KntField Label="Model" Component="KnowledgeModel" Help="The one «Write now», «Update now» and «Rewrite» use.">
+                <RadzenDropDown Name="KnowledgeModel" TValue="string" @bind-Value="@providerAlias" Data="@models" Disabled="@Running"
+                                TextProperty="Text" ValueProperty="Value" Style="width: 100%" />
+            </KntField>
+        </RadzenColumn>
+    </RadzenRow>
+    @if (checking.IsBusy)
+    {
+        <RadzenText TextStyle="TextStyle.Body2" class="rz-my-0">@KnowledgeSectionRules.Checking</RadzenText>
+    }
+    else if (notice != null)
+    {
+        <RadzenText TextStyle="TextStyle.Body2" class="rz-my-0">@notice</RadzenText>
+    }
+    @if (progress != null)
+    {
+        <RadzenStack Gap="0.25rem" class="rz-mt-2">
+            @if (Running)
+            {
+                <RadzenProgressBar Value="@(SummaryTexts.Share(progress) * 100)" ShowValue="false" Mode="@(progress.CallsTotal > 0 || progress.Phase == EnumDocumentProcessPhase.Queued ? ProgressBarMode.Determinate : ProgressBarMode.Indeterminate)" />
+            }
+            <RadzenText TextStyle="TextStyle.Body2" class="@(progress.Phase == EnumDocumentProcessPhase.Failed ? "rz-color-danger rz-my-0" : "rz-my-0")">
+                @SummaryTexts.Progress(progress)
+            </RadzenText>
+        </RadzenStack>
+        <RadzenStack Orientation="Orientation.Horizontal" JustifyContent="JustifyContent.End" Gap="0.5rem" class="rz-mt-2">
+            @if (Running)
+            {
+                <RadzenButton Text="@SummaryTexts.Cancel" Icon="stop" ButtonStyle="ButtonStyle.Base" Variant="Variant.Text" Size="ButtonSize.Small"
+                              IsBusy="@canceling.IsBusy" Click="OnCancel" />
+            }
+            else if (SummaryTexts.HasNote(progress) && progress.NoteId is Guid noteId)
+            {
+                <RadzenButton Text="@SummaryTexts.OpenNote" Icon="open_in_new" ButtonStyle="ButtonStyle.Base" Variant="Variant.Text" Size="ButtonSize.Small"
+                              Click="() => kntWindows.OpenEditAsync(noteId)" />
+            }
+        </RadzenStack>
+    }
+</KntFormSection>
+
+<KntFormSection Icon="lightbulb" Title="@KnowledgeCandidateSectionRules.Title" Description="@KnowledgeCandidateSectionRules.Help">
+    <RadzenText TextStyle="TextStyle.Body2" class="rz-my-0 rz-mb-2">@KnowledgeCandidateSectionRules.Summary(candidates)</RadzenText>
+    @if (candidates?.Candidates.Count > 0)
+    {
+        <RadzenStack Orientation="Orientation.Horizontal" Gap="0.5rem" class="rz-mb-2" Wrap="FlexWrap.Wrap">
+            <RadzenButton Text="@KnowledgeCandidateSectionRules.Accept" Icon="check" Size="ButtonSize.Small" Variant="Variant.Text"
+                          Click="@(() => OnAccept(CandidateSelected))" Disabled="@(CandidateSelected == null || knowledgeBase == null)" />
+            <RadzenButton Text="@KnowledgeAddRules.Add" Icon="playlist_add" Size="ButtonSize.Small" Variant="Variant.Text"
+                          Click="@(() => OnAddToCard(CandidateSelected))" Disabled="@(CandidateSelected == null || knowledgeBase == null)" />
+            <RadzenButton Text="@KnowledgeCandidateSectionRules.Dismiss" Icon="block" Size="ButtonSize.Small" Variant="Variant.Text"
+                          Click="@(() => OnDismiss(CandidateSelected))" IsBusy="@changing.IsBusy" Disabled="@(CandidateSelected == null)" />
+            @if (CandidateSelected?.ExtractionNoteId is Guid extractionId)
+            {
+                <RadzenButton Text="@KnowledgeCandidateSectionRules.OpenExtraction" Icon="open_in_new" Size="ButtonSize.Small" Variant="Variant.Text"
+                              Click="@(() => kntWindows.OpenViewAsync(extractionId))" />
+            }
+            @foreach (var note in KnowledgeCandidateSectionRules.Samples(CandidateSelected))
+            {
+                <RadzenButton Text="@($"{KnowledgeCandidateSectionRules.OpenNote} #{note.NoteNumber}")" title="@note.Topic" Icon="open_in_new" Size="ButtonSize.Small"
+                              Variant="Variant.Text" Click="@(() => kntWindows.OpenViewAsync(note.NoteId))" />
+            }
+        </RadzenStack>
+        <RadzenDataGrid Data="@candidates.Candidates" TItem="KnowledgeCandidateDto" Density="@Density.Compact" AllowColumnResize="true" class="knt-list"
+                        AllowAlternatingRows="false" SelectionMode="DataGridSelectionMode.Single" @bind-Value="candidateSelection" Style="max-height: 24rem"
+                        CellContextMenu="OnCandidateContextMenu" RowDoubleClick="@(args => OnAccept(args.Data))">
+            <Columns>
+                <RadzenDataGridColumn TItem="KnowledgeCandidateDto" Property="Name" Title="Name" Width="200px" />
+                <RadzenDataGridColumn TItem="KnowledgeCandidateDto" Title="From" Width="150px">
+                    <Template Context="item">@KnowledgeCandidateSectionRules.From(item)</Template>
+                </RadzenDataGridColumn>
+                <RadzenDataGridColumn TItem="KnowledgeCandidateDto" Property="Notes" Title="Notes" Width="80px" TextAlign="TextAlign.Right" />
+                <RadzenDataGridColumn TItem="KnowledgeCandidateDto" Property="Folders" Title="Folders" Width="80px" TextAlign="TextAlign.Right" />
+                <RadzenDataGridColumn TItem="KnowledgeCandidateDto" Title="Examples" MinWidth="250px">
+                    <Template Context="item"><span title="@KnowledgeCandidateSectionRules.Examples(item)">@KnowledgeCandidateSectionRules.Examples(item)</span></Template>
+                </RadzenDataGridColumn>
+            </Columns>
+        </RadzenDataGrid>
+    }
+</KntFormSection>
+
+<KntFormSection Icon="rule" Title="@KnowledgeReviewRules.Title" Description="@KnowledgeReviewRules.Help">
+    <RadzenText TextStyle="TextStyle.Body2" class="rz-my-0 rz-mb-2">@(reviewItems == null ? "" : KnowledgeReviewRules.Summary(reviewItems))</RadzenText>
+    @if (reviewItems?.Count > 0)
+    {
+        <RadzenStack Orientation="Orientation.Horizontal" Gap="0.5rem" class="rz-mb-2" Wrap="FlexWrap.Wrap">
+            @if (KnowledgeReviewRules.CanMarkReviewed(ReviewSelected))
+            {
+                <RadzenButton Text="@KnowledgeReviewRules.MarkReviewed" Icon="done" Size="ButtonSize.Small" Variant="Variant.Text"
+                              Click="@(() => OnMarkReviewed(ReviewSelected))" IsBusy="@changing.IsBusy" />
+                @foreach (var number in KnowledgeReviewRules.Notes(ReviewSelected))
+                {
+                    <RadzenButton Text="@($"{KnowledgeReviewRules.OpenNote} #{number}")" Icon="open_in_new" Size="ButtonSize.Small" Variant="Variant.Text"
+                                  Click="@(() => kntWindows.OpenViewByNumberAsync(number))" />
+                }
+            }
+            @if (KnowledgeReviewRules.CanRewriteOrKeepEdited(ReviewSelected))
+            {
+                <RadzenButton Text="@KnowledgeReviewRules.Rewrite" Icon="restart_alt" Size="ButtonSize.Small" Variant="Variant.Text"
+                              Click="@(() => OnWrite(ReviewCard(ReviewSelected), true))" Disabled="@(Running || checking.IsBusy)" />
+                <RadzenButton Text="@KnowledgeReviewRules.KeepEdited" Icon="edit_off" Size="ButtonSize.Small" Variant="Variant.Text"
+                              Click="@(() => OnKeepEdited(ReviewSelected))" IsBusy="@changing.IsBusy" />
+            }
+            @if (KnowledgeReviewRules.CanArchiveOrKeep(ReviewSelected))
+            {
+                <RadzenButton Text="@KnowledgeReviewRules.Archive" Icon="archive" Size="ButtonSize.Small" Variant="Variant.Text"
+                              Click="@(() => OnArchive(ReviewCard(ReviewSelected)))" IsBusy="@changing.IsBusy" />
+                <RadzenButton Text="@KnowledgeReviewRules.Keep" Icon="bookmark_added" Size="ButtonSize.Small" Variant="Variant.Text"
+                              Click="@(() => OnKeep(ReviewSelected))" IsBusy="@changing.IsBusy" />
+            }
+            <RadzenButton Text="@KnowledgeReviewRules.OpenCard" Icon="open_in_new" Size="ButtonSize.Small" Variant="Variant.Text"
+                          Click="@(() => OnOpenReviewCard(ReviewSelected))" Disabled="@(ReviewSelected == null)" />
+        </RadzenStack>
+        <RadzenDataGrid Data="@reviewItems" TItem="KnowledgeReviewItemDto" Density="@Density.Compact" AllowColumnResize="true" class="knt-list"
+                        AllowAlternatingRows="false" SelectionMode="DataGridSelectionMode.Single" @bind-Value="reviewSelection"
+                        CellContextMenu="OnReviewContextMenu" RowDoubleClick="@(args => OnOpenReviewCard(args.Data))">
+            <Columns>
+                <RadzenDataGridColumn TItem="KnowledgeReviewItemDto" Title="Card" Width="200px">
+                    <Template Context="item">@KnowledgeReviewRules.Card(item)</Template>
+                </RadzenDataGridColumn>
+                <RadzenDataGridColumn TItem="KnowledgeReviewItemDto" Title="What" Width="150px">
+                    <Template Context="item">@KnowledgeReviewRules.What(item)</Template>
+                </RadzenDataGridColumn>
+                <RadzenDataGridColumn TItem="KnowledgeReviewItemDto" Title="Detail" MinWidth="250px">
+                    <Template Context="item"><span style="white-space: normal">@KnowledgeReviewRules.Detail(item)</span></Template>
+                </RadzenDataGridColumn>
+            </Columns>
+        </RadzenDataGrid>
+    }
+</KntFormSection>
+
+<KntFormSection Icon="tune" Title="Settings" Description="@KnowledgeSectionRules.SettingsHelp">
+    @if (settings != null)
+    {
+        <RadzenRow Gap="1rem">
+            <RadzenColumn Size="12" SizeSM="4">
+                <KntField Label="Language" Component="KnowledgeLanguage">
+                    <RadzenAutoComplete Name="KnowledgeLanguage" @bind-Value="@settings.Language" Data="@SummaryTexts.Languages"
+                                        FilterCaseSensitivity="FilterCaseSensitivity.CaseInsensitive" MinLength="0" OpenOnFocus="true" Style="width: 100%" />
+                </KntField>
+            </RadzenColumn>
+            <RadzenColumn Size="12" SizeSM="4">
+                <KntField Label="Words" Component="KnowledgeWords" Help="@($"From {KnowledgeSettingsDto.MinWords} to {KnowledgeSettingsDto.MaxWords:N0}.")">
+                    <RadzenNumeric Name="KnowledgeWords" TValue="int" @bind-Value="@settings.Words" Min="@KnowledgeSettingsDto.MinWords"
+                                   Max="@KnowledgeSettingsDto.MaxWords" Step="50" Style="width: 100%" />
+                </KntField>
+            </RadzenColumn>
+            <RadzenColumn Size="12" SizeSM="4">
+                <KntField Label="Sources" Component="KnowledgeSources" Help="@($"The most notes a card reads, from {KnowledgeSettingsDto.MinSources} to {KnowledgeSettingsDto.MaxSourcesLimit}.")">
+                    <RadzenNumeric Name="KnowledgeSources" TValue="int" @bind-Value="@settings.MaxSources" Min="@KnowledgeSettingsDto.MinSources"
+                                   Max="@KnowledgeSettingsDto.MaxSourcesLimit" Style="width: 100%" />
+                </KntField>
+            </RadzenColumn>
+        </RadzenRow>
+        <RadzenStack Orientation="Orientation.Horizontal" JustifyContent="JustifyContent.End" class="rz-mt-2">
+            <RadzenButton Text="Save" Icon="save" ButtonStyle="ButtonStyle.Primary" Size="ButtonSize.Small" IsBusy="@saving.IsBusy" Click="OnSaveSettings" />
+        </RadzenStack>
+    }
+</KntFormSection>
+
+@code {
+    [Parameter] public bool CanManage { get; set; }
+
+    private sealed record Option<T>(string Text, T Value);
+
+    private KnowledgeBaseDto? knowledgeBase;
+    private KnowledgeSettingsDto? settings;
+    private List<KnowledgeSectionRow> rows = null!;
+    private bool loadFailed;
+    private IList<KnowledgeSectionRow> selection = new List<KnowledgeSectionRow>();
+    private List<KnowledgeReviewItemDto>? reviewItems;
+    private IList<KnowledgeReviewItemDto> reviewSelection = new List<KnowledgeReviewItemDto>();
+    private KnowledgeCandidatesDto? candidates;
+    private IList<KnowledgeCandidateDto> candidateSelection = new List<KnowledgeCandidateDto>();
+    private string jobLine = "";
+    private string? notice;
+    private string? providerAlias;
+    private List<Option<string?>> models = [new(ExtractionSectionRules.RecommendedModel, null)];
+    private List<AiProviderInfoDto> providers = [];
+    private DocumentProcessProgressDto? progress;
+    private Guid? listedAfterRun;
+    private bool runsRead;
+    private System.Security.Claims.ClaimsPrincipal user = new();
+
+    private readonly KntSingleFlight checking = new();
+    private readonly KntSingleFlight starting = new();
+    private readonly KntSingleFlight canceling = new();
+    private readonly KntSingleFlight changing = new();
+    private readonly KntSingleFlight saving = new();
+    private readonly CancellationTokenSource disposal = new();
+    private KntJobWatch? watch;
+
+    private KnowledgeCardInfoDto? Selected => selection.FirstOrDefault()?.Card;
+
+    private KnowledgeReviewItemDto? ReviewSelected => reviewSelection.FirstOrDefault();
+
+    private KnowledgeCandidateDto? CandidateSelected => candidateSelection.FirstOrDefault();
+
+    private bool Running => progress is { IsFinished: false };
+
+    private string? ProviderName => providers.FirstOrDefault(p => p.Alias == providerAlias)?.Provider ?? providers.FirstOrDefault(p => p.IsDefault)?.Provider;
+
+    protected override async Task OnInitializedAsync()
+    {
+        kntWindows.NoteSaved += OnNoteSaved;
+        store.JobsHub.JobReceived += OnJobReceived;
+        user = (await authenticationStateProvider.GetAuthenticationStateAsync()).User;
+        var listed = await store.AiAssistant.GetProvidersAsync(disposal.Token);
+        if (disposal.IsCancellationRequested)
+            return;
+        if (listed.IsValid)
+        {
+            providers = listed.Entity;
+            models = [new(ExtractionSectionRules.RecommendedModel, null), .. providers.Select(p => new Option<string?>($"{p.Alias} ({p.Model})", p.Alias))];
+        }
+        await LoadAsync();
+
+        // A card being written (or the last one): followed while it goes on; the line of the job, at each change of the jobs.
+        watch = new KntJobWatch(store.JobsHub, job => job.Lane == EnumJobLane.Ai || job.Kind == JobKinds.KnowledgeMaintenance, ReadRunAsync);
+        if (await ReadRunAsync(disposal.Token))
+            watch.Start();
+    }
+
+    private async Task LoadAsync()
+    {
+        var result = await store.Knowledge.GetBaseAsync(disposal.Token);
+        if (disposal.IsCancellationRequested)
+            return;
+        loadFailed = !result.IsValid;
+        if (result.IsValid)
+        {
+            knowledgeBase = result.Entity;
+            settings ??= result.Entity.Settings;
+            rows = KnowledgeSectionRules.Rows(knowledgeBase.Cards, knowledgeBase.ProfileClasses);
+            var chosen = Selected?.NoteId;
+            selection = rows.Where(r => r.Card.NoteId == chosen).Take(1).ToList();
+        }
+        await ReadReviewAsync();
+        await ReadCandidatesAsync();
+        await ReadJobAsync();
+        await InvokeAsync(StateHasChanged);
+    }
+
+    // «To review»: read with the list, the item selected kept if it is still there.
+    private async Task ReadReviewAsync()
+    {
+        var result = await store.Knowledge.GetCardsToReviewAsync(disposal.Token);
+        if (disposal.IsCancellationRequested || !result.IsValid)
+            return;
+        var chosen = ReviewSelected;
+        reviewItems = result.Entity.ToList();
+        reviewSelection = KnowledgeReviewRules.Same(reviewItems, chosen) is { } same ? [same] : new List<KnowledgeReviewItemDto>();
+    }
+
+    // «Candidates»: read with the list, the one selected kept if it is still there.
+    private async Task ReadCandidatesAsync()
+    {
+        var result = await store.Knowledge.GetCandidatesAsync(disposal.Token);
+        if (!disposal.IsCancellationRequested && result.IsValid)
+            ShowCandidates(result.Entity);
+    }
+
+    private void ShowCandidates(KnowledgeCandidatesDto read)
+    {
+        var chosen = CandidateSelected;
+        candidates = read;
+        candidateSelection = KnowledgeCandidateSectionRules.Same(read.Candidates, chosen) is { } same ? [same] : new List<KnowledgeCandidateDto>();
+    }
+
+    private async Task ReadJobAsync()
+    {
+        var scheduled = await store.Jobs.GetScheduledAsync(disposal.Token, notifyErrors: false);
+        if (!disposal.IsCancellationRequested && scheduled.IsValid)
+            jobLine = KnowledgeSectionRules.JobLine(KnowledgeSectionRules.JobRow(scheduled.Entity));
+    }
+
+    // The card followed, from the user's runs; true while it goes on. A run that ended: the list is read again (not the first time).
+    private async Task<bool> ReadRunAsync(CancellationToken cancellationToken)
+    {
+        var runs = await store.Summaries.GetDocumentRunsAsync(cancellationToken);
+        if (cancellationToken.IsCancellationRequested)
+            return false;
+        if (runs.IsValid && KnowledgeSectionRules.ForCards(runs.Entity) is { } run)
+            progress = run;
+        if (progress is { IsFinished: true } done && done.JobId != listedAfterRun)
+        {
+            listedAfterRun = done.JobId;
+            if (runsRead)
+                await LoadAsync();
+        }
+        else
+            await ReadJobAsync();
+        runsRead = true;
+        await InvokeAsync(StateHasChanged);
+        return Running;
+    }
+
+    private bool CanAct() => access.Check(user, EnumRoles.ProjectManager, KnowledgeSectionRules.ManageAction);
+
+    private void OnContextMenu(DataGridCellMouseEventArgs<KnowledgeSectionRow> args)
+    {
+        selection = [args.Data!];
+        var card = args.Data!.Card;
+        var actions = new List<KntAction>
+        {
+            new(KnowledgeSectionRules.Open, "open_in_new", () => OnOpen(card)),
+            new(KnowledgeSectionRules.WriteLabel(card), "edit_note", () => OnWrite(card, false))
+        };
+        if (card.IsWritten && !card.IsArchived)
+            actions.Add(new(KnowledgeSectionRules.Rewrite, "restart_alt", () => OnWrite(card, true)));
+        actions.Add(card.IsArchived ? new(KnowledgeSectionRules.ReactivateText, "unarchive", () => OnReactivate(card))
+            : new(KnowledgeSectionRules.ArchiveText, "archive", () => OnArchive(card)));
+        KntActionsMenu.Open(contextMenuService, args, actions);
+    }
+
+    // Opened right after the click (the browser only lets a window open then).
+    private Task OnOpen(KnowledgeCardInfoDto? card) => card == null ? Task.CompletedTask : kntWindows.OpenEditAsync(card.NoteId);
+
+    private Task OnOpenCatalog() => knowledgeBase?.CatalogNoteId is Guid id ? kntWindows.OpenViewAsync(id) : Task.CompletedTask;
+
+    private async Task OnNewCard()
+    {
+        if (knowledgeBase != null && CanAct())
+            await AskCardAsync(knowledgeBase, KnowledgeSectionRules.NewCardText, null);
+    }
+
+    // «Accept…» of a candidate (K12): the dialog of «New card…» with its name. The lists are read again also if it was closed without
+    // accepting: somebody else may have decided it.
+    private async Task OnAccept(KnowledgeCandidateDto? candidate)
+    {
+        if (candidate != null && knowledgeBase != null && CanAct() && !await AskCardAsync(knowledgeBase, KnowledgeCandidateSectionRules.AcceptTitle, candidate))
+            await ReadCandidatesAsync();
+    }
+
+    // The dialog of a new card (candidate null) or of one accepted; the card created is selected. Whether it was created.
+    private async Task<bool> AskCardAsync(KnowledgeBaseDto current, string title, KnowledgeCandidateDto? candidate)
+    {
+        var created = await dialogService.OpenAsync<AtlasKnowledgeNewCardDialog>(title,
+            new Dictionary<string, object?>
+            {
+                [nameof(AtlasKnowledgeNewCardDialog.ProfileClasses)] = current.ProfileClasses,
+                [nameof(AtlasKnowledgeNewCardDialog.Cards)] = current.Cards,
+                [nameof(AtlasKnowledgeNewCardDialog.Candidate)] = candidate
+            },
+            KntDialogs.Framed(KntDialogs.Medium()));
+        if (created is NoteDto note && !disposal.IsCancellationRequested)
+        {
+            await LoadAsync();
+            selection = rows.Where(r => r.Card.NoteId == note.NoteId).Take(1).ToList();
+            notice = $"«{note.Topic}» created: «{KnowledgeSectionRules.WriteNow}» writes it.";
+            return true;
+        }
+        return false;
+    }
+
+    // «Add to a card…» (5.5c): its notes added to a card that exists, that is selected then; the candidate leaves the list.
+    private async Task OnAddToCard(KnowledgeCandidateDto? candidate)
+    {
+        if (candidate == null || knowledgeBase == null || !CanAct())
+            return;
+        var done = await dialogService.OpenAsync<AtlasKnowledgeAddDialog>(KnowledgeAddRules.AddTitle,
+            new Dictionary<string, object?>
+            {
+                [nameof(AtlasKnowledgeAddDialog.From)] = KnowledgeAddRules.From(candidate),
+                [nameof(AtlasKnowledgeAddDialog.Name)] = candidate.Name,
+                [nameof(AtlasKnowledgeAddDialog.NoteIds)] = candidate.NoteIds,
+                [nameof(AtlasKnowledgeAddDialog.Cards)] = knowledgeBase.Cards,
+                [nameof(AtlasKnowledgeAddDialog.CandidateKey)] = candidate.Key
+            },
+            KntDialogs.Framed(KntDialogs.Medium()));
+        if (disposal.IsCancellationRequested)
+            return;
+        if (done is not AtlasKnowledgeAddDialog.Done added)
+        {
+            await ReadCandidatesAsync();
+            return;
+        }
+        await LoadAsync();
+        selection = rows.Where(r => r.Card.NoteId == added.Added.Card.NoteId).Take(1).ToList();
+        notice = KnowledgeAddRules.Added(added.Added, added.Variant);
+    }
+
+    private async Task OnDismiss(KnowledgeCandidateDto? candidate)
+    {
+        if (candidate == null || !CanAct())
+            return;
+        RenderFragment message = @<div>@foreach (var line in KnowledgeCandidateSectionRules.DismissQuestion(candidate).Split("\n\n")) { <p class="rz-my-2">@line</p> }</div>;
+        var go = await dialogService.Confirm(message, KnowledgeCandidateSectionRules.Dismiss, new ConfirmOptions
+        {
+            OkButtonText = KnowledgeCandidateSectionRules.Dismiss, CancelButtonText = "Cancel", AutoFocusFirstElement = false
+        });
+        if (go != true || disposal.IsCancellationRequested)
+            return;
+        await changing.RunAsync(async () =>
+        {
+            var result = await store.Knowledge.DismissCandidateAsync(candidate.Key);
+            if (disposal.IsCancellationRequested)
+                return;
+            if (result.IsValid)
+                ShowCandidates(result.Entity);
+            else
+                await ReadCandidatesAsync();
+        });
+    }
+
+    private void OnCandidateContextMenu(DataGridCellMouseEventArgs<KnowledgeCandidateDto> args)
+    {
+        candidateSelection = [args.Data!];
+        var candidate = args.Data!;
+        var actions = new List<KntAction>
+        {
+            new(KnowledgeCandidateSectionRules.Accept, "check", () => OnAccept(candidate)),
+            new(KnowledgeAddRules.Add, "playlist_add", () => OnAddToCard(candidate)),
+            new(KnowledgeCandidateSectionRules.Dismiss, "block", () => OnDismiss(candidate))
+        };
+        if (candidate.ExtractionNoteId is Guid extractionId)
+            actions.Add(new(KnowledgeCandidateSectionRules.OpenExtraction, "open_in_new", () => kntWindows.OpenViewAsync(extractionId)));
+        foreach (var note in KnowledgeCandidateSectionRules.Samples(candidate))
+            actions.Add(new($"{KnowledgeCandidateSectionRules.OpenNote} {KnowledgeCandidateSectionRules.Sample(note)}", "open_in_new", () => kntWindows.OpenViewAsync(note.NoteId)));
+        KntActionsMenu.Open(contextMenuService, args, actions);
+    }
+
+    // «Write now», «Update now» and «Rewrite» (K15, K17): its notes searched first, without the AI (an error, as «up to date», is said
+    // here and nothing is queued); then asked with what it takes; then a run of the queue.
+    private async Task OnWrite(KnowledgeCardInfoDto? card, bool rewrite)
+    {
+        if (card == null || Running || checking.IsBusy || starting.IsBusy || !CanAct())
+            return;
+        notice = KnowledgeSectionRules.WriteError(card, rewrite);
+        if (notice != null)
+            return;
+        var request = KnowledgeSectionRules.WriteRequest(card, rewrite, providerAlias);
+        DocumentProcessEstimateDto? estimate = null;
+        await checking.RunAsync(async () =>
+        {
+            var result = await store.Summaries.EstimateDocumentAsync(request, disposal.Token, notifyErrors: false);
+            if (disposal.IsCancellationRequested)
+                return;
+            if (result.IsValid)
+                estimate = result.Entity;
+            else
+                notice = result.ErrorMessage;
+        });
+        if (estimate == null || disposal.IsCancellationRequested)
+            return;
+        var question = KnowledgeSectionRules.WriteQuestion(card, rewrite, estimate, ProviderName);
+        RenderFragment message = @<div>@foreach (var line in question.Split("\n")) { <p class="rz-my-1">@line</p> }</div>;
+        var go = await dialogService.Confirm(message, KnowledgeSectionRules.WriteTitle(card, rewrite), new ConfirmOptions
+        {
+            OkButtonText = KnowledgeSectionRules.WriteTitle(card, rewrite), CancelButtonText = "Cancel", AutoFocusFirstElement = !rewrite
+        });
+        if (go != true || disposal.IsCancellationRequested)
+            return;
+        await starting.RunAsync(async () =>
+        {
+            var result = await store.Summaries.SummarizeDocumentAsync(request, disposal.Token);
+            if (disposal.IsCancellationRequested || !result.IsValid)
+                return;
+            progress = result.Entity;
+            watch?.Start();
+        });
+    }
+
+    private async Task OnArchive(KnowledgeCardInfoDto? card)
+    {
+        if (card == null || card.IsArchived || !CanAct())
+            return;
+        RenderFragment message = @<div>@foreach (var line in KnowledgeSectionRules.ArchiveQuestion(card).Split("\n\n")) { <p class="rz-my-2">@line</p> }</div>;
+        var go = await dialogService.Confirm(message, KnowledgeSectionRules.ArchiveText, new ConfirmOptions
+        {
+            OkButtonText = KnowledgeSectionRules.ArchiveText, CancelButtonText = "Cancel"
+        });
+        if (go != true || disposal.IsCancellationRequested)
+            return;
+        await changing.RunAsync(async () =>
+        {
+            var result = await store.Knowledge.ArchiveCardAsync(card.NoteId);
+            if (result.IsValid)
+                await LoadAsync();
+        });
+    }
+
+    private Task OnReactivate(KnowledgeCardInfoDto? card)
+    {
+        if (card == null || !card.IsArchived || !CanAct())
+            return Task.CompletedTask;
+        return changing.RunAsync(async () =>
+        {
+            var result = await store.Knowledge.ReactivateCardAsync(card.NoteId);
+            if (result.IsValid)
+                await LoadAsync();
+        });
+    }
+
+
+    // «To review» (5.4b; K7, K18, K19): the card of an item, as the list has it (for «Rewrite» and «Archive»).
+    private KnowledgeCardInfoDto? ReviewCard(KnowledgeReviewItemDto? item) =>
+        item == null ? null : knowledgeBase?.Cards.FirstOrDefault(c => c.NoteId == item.NoteId);
+
+    private Task OnOpenReviewCard(KnowledgeReviewItemDto? item) => item == null ? Task.CompletedTask : kntWindows.OpenEditAsync(item.NoteId);
+
+    // Asked in its dialog, with why it was reviewed (optional); the dialog marks it.
+    private async Task OnMarkReviewed(KnowledgeReviewItemDto? item)
+    {
+        if (item == null || !KnowledgeReviewRules.CanMarkReviewed(item) || !CanAct())
+            return;
+        var marked = await dialogService.OpenAsync<AtlasKnowledgeReviewedDialog>(KnowledgeReviewRules.MarkReviewed,
+            new Dictionary<string, object?> { [nameof(AtlasKnowledgeReviewedDialog.Item)] = item }, KntDialogs.Framed(KntDialogs.Medium()));
+        if (marked is KnowledgeCardInfoDto && !disposal.IsCancellationRequested)
+            await LoadAsync();
+    }
+
+    private Task OnKeepEdited(KnowledgeReviewItemDto? item) =>
+        KeepAsync(item, KnowledgeReviewRules.CanRewriteOrKeepEdited(item), KnowledgeReviewRules.KeepEdited,
+            KnowledgeReviewRules.KeepEditedQuestion, id => store.Knowledge.KeepEditedCardAsync(id));
+
+    private Task OnKeep(KnowledgeReviewItemDto? item) =>
+        KeepAsync(item, KnowledgeReviewRules.CanArchiveOrKeep(item), KnowledgeReviewRules.Keep,
+            KnowledgeReviewRules.KeepQuestion, id => store.Knowledge.KeepCardAsync(id));
+
+    // «Keep as edited» and «Keep»: asked first, then done and the lists read again.
+    private async Task KeepAsync(KnowledgeReviewItemDto? item, bool can, string action, Func<KnowledgeReviewItemDto, string> question,
+        Func<Guid, Task<Result<KnowledgeCardInfoDto>>> keep)
+    {
+        if (item == null || !can || !CanAct())
+            return;
+        RenderFragment message = @<div>@foreach (var line in question(item).Split("\n\n")) { <p class="rz-my-2">@line</p> }</div>;
+        var go = await dialogService.Confirm(message, action, new ConfirmOptions { OkButtonText = action, CancelButtonText = "Cancel" });
+        if (go != true || disposal.IsCancellationRequested)
+            return;
+        await changing.RunAsync(async () =>
+        {
+            var result = await keep(item.NoteId);
+            if (result.IsValid)
+                await LoadAsync();
+        });
+    }
+
+    private void OnReviewContextMenu(DataGridCellMouseEventArgs<KnowledgeReviewItemDto> args)
+    {
+        reviewSelection = [args.Data!];
+        var item = args.Data!;
+        var actions = new List<KntAction>();
+        if (KnowledgeReviewRules.CanMarkReviewed(item))
+        {
+            actions.Add(new(KnowledgeReviewRules.MarkReviewed, "done", () => OnMarkReviewed(item)));
+            foreach (var number in KnowledgeReviewRules.Notes(item))
+                actions.Add(new($"{KnowledgeReviewRules.OpenNote} #{number}", "open_in_new", () => kntWindows.OpenViewByNumberAsync(number)));
+        }
+        if (KnowledgeReviewRules.CanRewriteOrKeepEdited(item))
+        {
+            actions.Add(new(KnowledgeReviewRules.Rewrite, "restart_alt", () => OnWrite(ReviewCard(item), true)));
+            actions.Add(new(KnowledgeReviewRules.KeepEdited, "edit_off", () => OnKeepEdited(item)));
+        }
+        if (KnowledgeReviewRules.CanArchiveOrKeep(item))
+        {
+            actions.Add(new(KnowledgeReviewRules.Archive, "archive", () => OnArchive(ReviewCard(item))));
+            actions.Add(new(KnowledgeReviewRules.Keep, "bookmark_added", () => OnKeep(item)));
+        }
+        actions.Add(new(KnowledgeReviewRules.OpenCard, "open_in_new", () => OnOpenReviewCard(item)));
+        KntActionsMenu.Open(contextMenuService, args, actions);
+    }
+
+    private Task OnSaveSettings()
+    {
+        if (settings == null || !CanAct())
+            return Task.CompletedTask;
+        return saving.RunAsync(async () =>
+        {
+            var result = await store.Knowledge.SaveSettingsAsync(settings);
+            if (result.IsValid)
+                settings = result.Entity;
+        });
+    }
+
+    // Only this run: the others of the user go on.
+    private Task OnCancel() => canceling.RunAsync(async () =>
+    {
+        if (progress is { } run)
+            await store.Summaries.CancelDocumentAsync(run.JobId, disposal.Token);
+    });
+
+    // A card saved in a window of the app (its classes, its name, archived or edited by hand): the list read again.
+    private void OnNoteSaved(Guid noteId)
+    {
+        if (knowledgeBase?.Cards.Any(c => c.NoteId == noteId) == true && !disposal.IsCancellationRequested)
+            _ = InvokeAsync(LoadAsync);
+    }
+
+    // A run of the job «Knowledge base» ended: its cards and the candidates it found, read again (nothing follows it: KntJobWatch only
+    // follows the cards a person writes).
+    private void OnJobReceived(JobSnapshotDto job)
+    {
+        if (job.Kind == JobKinds.KnowledgeMaintenance && job.Result != null && job.State != EnumJobState.Running && !disposal.IsCancellationRequested)
+            _ = InvokeAsync(LoadAsync);
+    }
+
+    public void Dispose()
+    {
+        kntWindows.NoteSaved -= OnNoteSaved;
+        store.JobsHub.JobReceived -= OnJobReceived;
+        watch?.Dispose();
+        disposal.Cancel();
+        disposal.Dispose();
+    }
+}

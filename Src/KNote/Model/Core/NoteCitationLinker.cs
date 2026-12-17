@@ -54,8 +54,27 @@ public static class NoteCitationLinker
     /// <summary>The mark as it is kept: without spaces and in capitals; "#" if it is not a valid one (or there is none).</summary>
     public static string NormalizeMark(string mark) => IsValidMark(mark) ? mark.Trim().ToUpperInvariant() : DefaultMark;
 
-    /// <summary>How a note is cited with the mark: KN#123.</summary>
-    public static string Example(string mark) => NormalizeMark(mark) + "123";
+    /// <summary>How a note is cited with the mark, as the prompts say it: KN#N. Never a number: a small model copied the #123 of the
+    /// example as a citation, and the note 123 existed (stage 5, the quality of the extractions).</summary>
+    public static string Example(string mark) => NormalizeMark(mark) + "N";
+
+    /// <summary>Citations written together (#46#781), separated by a space: the second one, after a digit, is not a citation. A small
+    /// model wrote them so in an extraction (stage 5).</summary>
+    public static string SeparateGlued(string text, string mark = DefaultMark)
+    {
+        if (string.IsNullOrEmpty(text))
+            return text ?? "";
+        // Each pass separates the first of each run (#12#13#14 → #12 #13#14): the next one is a citation only once separated.
+        var m = Regex.Escape(NormalizeMark(mark));
+        string previous;
+        do
+        {
+            previous = text;
+            text = Regex.Replace(text, $@"(?<=(?<![\w&#/]){m}[1-9][0-9]{{0,8}})(?={m}[1-9])", " ", RegexOptions.IgnoreCase);
+        }
+        while (text != previous);
+        return text;
+    }
 
     /// <summary>The numbers of the notes a text (Markdown or plain) cites with #123, each once (KNote Atlas, stage 2: the citations
     /// from other notes of the selection of a summary). Not in its links.</summary>

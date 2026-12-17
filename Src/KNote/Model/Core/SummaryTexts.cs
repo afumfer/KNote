@@ -28,7 +28,7 @@ public static class SummaryTexts
 
     // Several queued, one after another (T.3a, T24): the most of a user (DocumentProcessRules.MaxPerUser).
     public static readonly string TooMany =
-        $"You already have {DocumentProcessRules.MaxPerUser} extended summaries, translations or period summaries queued or running: " +
+        $"You already have {DocumentProcessRules.MaxPerUser} extended summaries, translations, period summaries or extractions queued or running: " +
         "wait until one ends.";
 
     /// <summary>What a new run would wait for (the estimate, T24): nothing if the AI queue is empty.</summary>
@@ -64,10 +64,20 @@ public static class SummaryTexts
     public const string ConceptAttributesHelp = "The index «By concept» groups the notes by the values of these attributes, and the AI reads them.";
     public static string WordsHelp => $"From {PeriodSummaryRules.MinWords} to {PeriodSummaryRules.MaxWords:N0}.";
 
+    // The extraction of knowledge (stage 5): the section «Extract knowledge» of KNote Atlas (5.2).
+    public const string ExtractionTitle = "Extract knowledge";
+    public const string ExtractionRunning = "An extraction is being written: it goes on if you leave this page or close the window.";
+
+    // A card of the knowledge base (stage 5, «Write now»).
+    public const string KnowledgeCardTitle = "Knowledge card";
+    public const string KnowledgeCardRunning = "A card is being written: it goes on if you leave this page or close the window.";
+
     public static string TitleOf(EnumDocumentProcessKind kind) => kind switch
     {
         EnumDocumentProcessKind.Translate => TranslateTitle,
         EnumDocumentProcessKind.PeriodSummary => PeriodTitle,
+        EnumDocumentProcessKind.Extraction => ExtractionTitle,
+        EnumDocumentProcessKind.KnowledgeCard => KnowledgeCardTitle,
         _ => Title
     };
 
@@ -77,6 +87,8 @@ public static class SummaryTexts
     {
         EnumDocumentProcessKind.Translate => TranslateRunning,
         EnumDocumentProcessKind.PeriodSummary => PeriodRunning,
+        EnumDocumentProcessKind.Extraction => ExtractionRunning,
+        EnumDocumentProcessKind.KnowledgeCard => KnowledgeCardRunning,
         _ => Running
     };
 
@@ -118,6 +130,10 @@ public static class SummaryTexts
     {
         if (estimate.Kind == EnumDocumentProcessKind.PeriodSummary)
             return PeriodEstimateLines(estimate, providerName);
+        if (estimate.Kind == EnumDocumentProcessKind.Extraction)
+            return ExtractionEstimateLines(estimate, providerName);
+        if (estimate.Kind == EnumDocumentProcessKind.KnowledgeCard)
+            return CardEstimateLines(estimate, providerName);
         var lines = new List<string>
         {
             estimate.Paged
@@ -132,6 +148,23 @@ public static class SummaryTexts
             lines.Add(MissingPages(estimate.MissingPages));
         if (estimate.IsPaid)
             lines.Add($"The whole document is sent to {providerName ?? "the provider"}, which charges for it.");
+        if (estimate.JobsAhead > 0)
+            lines.Add(JobsAhead(estimate.JobsAhead));
+        return lines;
+    }
+
+    // A card of the knowledge base (5.4): the notes it reads (none: only the card as it is, one call), the calls, the time and, of a paid
+    // model, that the notes are sent.
+    private static List<string> CardEstimateLines(DocumentProcessEstimateDto estimate, string providerName)
+    {
+        var lines = new List<string>
+        {
+            estimate.Notes == 0 ? $"No note to read: {Calls(estimate.Calls)} to the model."
+                : $"{(estimate.Notes == 1 ? "1 note" : $"{estimate.Notes:N0} notes")} to read, {estimate.Characters:N0} characters: {Calls(estimate.Calls)} to the model.",
+            estimate.Seconds is double seconds ? $"About {Duration(seconds)} with {estimate.Model}." : $"{estimate.Model}: no time yet."
+        };
+        if (estimate.IsPaid)
+            lines.Add($"The notes are sent to {providerName ?? "the provider"}, which charges for it.");
         if (estimate.JobsAhead > 0)
             lines.Add(JobsAhead(estimate.JobsAhead));
         return lines;
@@ -156,6 +189,41 @@ public static class SummaryTexts
         return lines;
     }
 
+    // An extraction (stage 5): its concepts, the notes it reads of the ones found, why not by meaning, the calls, the time and, of a
+    // paid model, that the notes are sent.
+    private static List<string> ExtractionEstimateLines(DocumentProcessEstimateDto estimate, string providerName)
+    {
+        var prepared = estimate.Extraction ?? new ExtractionPreparedDto();
+        var lines = new List<string>();
+        var concepts = prepared.Concepts ?? new List<ExtractionConceptDto>();
+        if (concepts.Count > 0)
+            lines.Add($"Concepts: {string.Join(", ", concepts.Select(c => $"«{c.Name}»"))}.");
+        if (!string.IsNullOrWhiteSpace(prepared.MeaningNotUsed))
+            lines.Add($"Searched only by words: {prepared.MeaningNotUsed.Trim()}");
+        else if (prepared.IndexBeingUpdated)
+            lines.Add("The search index is being updated: the newest changes may not be found yet.");
+        if (estimate.Notes == 0)
+        {
+            lines.Add(ExtractionSourceRules.NoSources);
+            return lines;
+        }
+
+        var found = prepared.Sources?.Count ?? 0;
+        var read = $"{(estimate.Notes == 1 ? "1 note" : $"{estimate.Notes:N0} notes")} to read of {found:N0} found";
+        if (prepared.OverTheLimit > 0)
+            read += $" ({prepared.OverTheLimit:N0} left out by the limit of {ExtractionSourceRules.MaxSources})";
+        lines.Add($"{read}, {estimate.Characters:N0} characters: {Calls(estimate.Calls)} to the model.");
+        if (prepared.ConceptsWithoutSources?.Count > 0)
+            lines.Add($"Searching for {string.Join(", ", prepared.ConceptsWithoutSources.Select(c => $"«{c}»"))} found no note.");
+        lines.Add(estimate.Seconds is double seconds ? $"About {Duration(seconds)} with {estimate.Model}."
+            : $"{estimate.Model}: no time yet, its first period summary or extraction will say its pace.");
+        if (estimate.IsPaid)
+            lines.Add($"The notes are sent to {providerName ?? "the provider"}, which charges for it.");
+        if (estimate.JobsAhead > 0)
+            lines.Add(JobsAhead(estimate.JobsAhead));
+        return lines;
+    }
+
     public static string MissingPages(IReadOnlyCollection<int> pages) =>
         $"Scanned pages without text are left out ({pages.Count}: {LongDocumentRules.Ranges(pages)}). Transcribe them first to include them too.";
 
@@ -167,14 +235,23 @@ public static class SummaryTexts
         var what = progress.Phase switch
         {
             EnumDocumentProcessPhase.Queued => progress.QueuePosition > 0 ? $"Waiting in the queue ({progress.QueuePosition})" : "Waiting in the queue",
-            EnumDocumentProcessPhase.Preparing => progress.Kind == EnumDocumentProcessKind.PeriodSummary ? "Preparing the notes" : "Preparing the document",
+            EnumDocumentProcessPhase.Preparing => progress.Kind switch
+            {
+                EnumDocumentProcessKind.PeriodSummary => "Preparing the notes",
+                EnumDocumentProcessKind.Extraction or EnumDocumentProcessKind.KnowledgeCard => "Preparing",
+                _ => "Preparing the document"
+            },
+            EnumDocumentProcessPhase.FindingSources => progress.Kind == EnumDocumentProcessKind.KnowledgeCard
+                ? "Finding the notes of the card" : "Finding the notes about the request",
             EnumDocumentProcessPhase.Classifying => $"Asking the AI about the doubtful notes: {progress.CallsDone} of {progress.CallsTotal}",
-            EnumDocumentProcessPhase.Reading => progress.Kind == EnumDocumentProcessKind.PeriodSummary
+            EnumDocumentProcessPhase.Reading => progress.Kind is EnumDocumentProcessKind.PeriodSummary or EnumDocumentProcessKind.Extraction
+                or EnumDocumentProcessKind.KnowledgeCard
                 ? $"Reading the notes: {progress.CallsDone} of {progress.CallsTotal}"
                 : $"Reading the document: {progress.CallsDone} of {progress.CallsTotal}",
             EnumDocumentProcessPhase.Joining => $"Joining its notes: {progress.CallsDone} of {progress.CallsTotal}",
             EnumDocumentProcessPhase.Writing => progress.Kind == EnumDocumentProcessKind.PeriodSummary
-                ? $"Writing the summary: {progress.CallsDone} of {progress.CallsTotal}" : "Writing the extended summary",
+                ? $"Writing the summary: {progress.CallsDone} of {progress.CallsTotal}" : progress.Kind == EnumDocumentProcessKind.Extraction
+                ? "Writing the extraction" : progress.Kind == EnumDocumentProcessKind.KnowledgeCard ? "Writing the card" : "Writing the extended summary",
             EnumDocumentProcessPhase.Saving => "Saving the note",
             EnumDocumentProcessPhase.Translating => progress.Page is int page
                 ? $"Translating: page {page} of {progress.PagesCount}"
@@ -208,6 +285,8 @@ public static class SummaryTexts
     {
         EnumDocumentProcessKind.Translate => "translation",
         EnumDocumentProcessKind.PeriodSummary => "summary",
+        EnumDocumentProcessKind.Extraction => "extraction",
+        EnumDocumentProcessKind.KnowledgeCard => "card",
         _ => "extended summary"
     };
 }

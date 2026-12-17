@@ -89,6 +89,10 @@ Server → Client, Model, Service, KNote.Ai, KNote.Reports
 - **Notas del sistema** (`KntConst.SystemNoteTypeNames`, `IsSystemNoteType`, `SystemFolderNames`: sesiones de IA, chat room,
   notas de KNote Atlas): fuera del índice semántico, de las herramientas del asistente, de la búsqueda de recursos, del panel de
   tareas, de las citas `#123`, del historial y de las relaciones sugeridas. Un uso nuevo de las notas las excluye igual.
+- **Notas de KNote** (extracciones y fichas de la base de conocimiento, `NoiseRules.KNoteNoteTypeNames`): no son del sistema (se indexan y
+  se citan), pero **ninguna tarea de la IA las lee como fuente**. Una ficha editada a mano solo se vuelve a escribir con «Rewrite», su
+  sección «People's notes» no se cambia nunca, y nada entra en el glosario sin que lo acepte una persona. Ver
+  `Docs/Dev/Atlas-conocimiento.md`.
 - **Lo que escribe una persona nunca lo pisa la IA**, y describir o leer un recurso nunca cambia la fecha de modificación de la nota.
 - **Texto de la IA con CR LF**: todo lo que KNote guarda escrito por la IA pasa por `Model/Core/TextLineEndings.ToCrLf` en el
   punto de guardado del `Service`. No `ReplaceLineEndings`, que también cambiaría el `\f` que separa las páginas de un documento.
@@ -137,6 +141,7 @@ No se carga sola: **léela antes de tocar** lo que dice cada línea. Ver `Docs/D
 | `Docs/Dev/Atlas-busqueda.md` | índice semántico, búsqueda por significado, notas parecidas, evaluación |
 | `Docs/Dev/Atlas-asistente.md` | `KNote.Ai`, sesiones, contexto, herramientas y acciones del asistente, adjuntos, Internet |
 | `Docs/Dev/Atlas-documentos-y-resumenes.md` | fotos y documentos, resumen y traducción de documentos, ruido, selección, resumen de un periodo |
+| `Docs/Dev/Atlas-conocimiento.md` | extracción de conocimiento, fichas de la base de conocimiento, candidatas, términos propuestos para el glosario |
 | `Docs/Dev/Chat-room.md` | el chat room (servicio, hub, las dos apps) |
 | `Docs/Dev/KNote-Local.md` | KNote Local en el `Server` y en la Web |
 | `Docs/Dev/Web-UI.md` | detalle de la UI de `Client` con Radzen |

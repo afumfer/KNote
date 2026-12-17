@@ -110,10 +110,11 @@ internal static class KntAtlasNotes
     public static string Text(IKntService service, NoteDto note)
     {
         var description = note?.Description ?? "";
-        return string.Equals(note?.GetContentTypeExt().ForDescription, "html", StringComparison.OrdinalIgnoreCase)
-            ? service.Notes.UtilHtmlToMarkdown(description)
-            : description;
+        return IsHtml(note) ? service.Notes.UtilHtmlToMarkdown(description) : description;
     }
+
+    public static bool IsHtml(NoteDto note) =>
+        string.Equals(note?.GetContentTypeExt().ForDescription, "html", StringComparison.OrdinalIgnoreCase);
 
     public static AtlasNoteRefDto Ref(NoteInfoDto note) => note == null ? null : new AtlasNoteRefDto
     {

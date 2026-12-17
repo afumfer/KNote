@@ -49,7 +49,7 @@ public class FactoryViewsWinForms : IFactoryViews
         Registry.Register<NotesFilterParamCtrl, IViewEmbeddable>(c => new NotesFilterParamForm(c));
         Registry.Register<OptionsEditorCtrl, IViewEditor<OptionsModel>>(c => new OptionsEditorForm(c));
         Registry.Register<KNoteAIAssistantCtrl, IViewBase>(c => new KNoteAIAssistantForm(c));
-        Registry.Register<AtlasCtrl, IViewBase>(c => new AtlasForm(c));
+        Registry.Register<AtlasCtrl, IViewAtlas>(c => new AtlasForm(c));
         Registry.Register<LongDocumentSummaryCtrl, IViewLongDocumentSummary>(c => new LongDocumentSummaryForm(c));
         Registry.Register<AiProviderEditorCtrl, IViewEditor<AiProviderRef>>(c => new AiProviderEditorForm(c));
         Registry.Register<RepositoryAiModelsCtrl, IViewEditorEmbeddable<RepositoryAiModelsDto>>(c => new RepositoryAiModelsForm(c));
@@ -59,6 +59,9 @@ public class FactoryViewsWinForms : IFactoryViews
         Registry.Register<RepositoryPeriodSummaryCtrl, IViewPeriodSummary>(c => new RepositoryPeriodSummaryForm(c));
         Registry.Register<RepositoryScheduledSummariesCtrl, IViewScheduledSummaries>(c => new RepositoryScheduledSummariesForm(c));
         Registry.Register<ScheduledSummaryEditorCtrl, IViewScheduledSummaryEditor>(c => new ScheduledSummaryEditorForm(c));
+        Registry.Register<RepositoryExtractionCtrl, IViewExtraction>(c => new RepositoryExtractionForm(c));
+        Registry.Register<RepositoryKnowledgeCtrl, IViewKnowledge>(c => new RepositoryKnowledgeForm(c));
+        Registry.Register<ReviewSourcesCtrl, IViewReviewSources>(c => new ReviewSourcesForm(c));
         Registry.Register<ReviewSelectionCtrl, IViewReviewSelection>(c => new ReviewSelectionForm(c));
         Registry.Register<NoteVersionCtrl, IViewNoteVersion>(c => new NoteVersionForm(c));
         Registry.Register<NoteGraphCtrl, IViewNoteGraph>(c => new NoteGraphForm(c));

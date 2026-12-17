@@ -1,0 +1,96 @@
+@using KNote.Model.Core
+
+@* KNote Atlas, stage 5 (5.2, K27): «Review sources…». The notes the estimate of an extraction found, each with a box (checked, it is read;
+   at first as KNote would read them, or as they were chosen before), its number, topic, folder, concept and why it was found (and, if it
+   is not read, why not); KNote's own notes are only counted. Double click opens the note in its window. «Accept» closes with the choice
+   (Accepted; Chosen null: every box as KNote decides); it is only for this extraction: nothing is saved. *@
+
+@implements IDisposable
+@inject DialogService dialogService
+@inject KntWindows kntWindows
+
+<KntDialogFrame Icon="checklist" Title="@ExtractionSectionRules.ReviewTitle" Subtitle="@ExtractionDocument.Topic(Prepared.Concepts.Count > 0 ? string.Join(", ", Prepared.Concepts.Select(c => c.Name)) : "")" OnClose="OnCancel">
+    <ChildContent>
+        @if (Prepared.Sources.Count == 0)
+        {
+            <div class="knt-empty-state-text">No note.</div>
+        }
+        else
+        {
+            <RadzenDataGrid TItem="ExtractionSourceDto" Data="@Prepared.Sources" Density="Density.Compact" AllowColumnResize="true" AllowSorting="true"
+                            AllowAlternatingRows="false" class="knt-list" Style="max-height: 55vh" RowDoubleClick="OnRowDoubleClick">
+                <Columns>
+                    <RadzenDataGridColumn TItem="ExtractionSourceDto" Title="Read" Width="64px" Sortable="false" TextAlign="TextAlign.Center">
+                        <Template Context="source">
+                            <RadzenCheckBox TValue="bool" Value="@IsChecked(source)" ValueChanged="@(value => SetChecked(source, value))" />
+                        </Template>
+                    </RadzenDataGridColumn>
+                    <RadzenDataGridColumn TItem="ExtractionSourceDto" Property="@nameof(ExtractionSourceDto.NoteNumber)" Title="#" Width="70px" />
+                    <RadzenDataGridColumn TItem="ExtractionSourceDto" Property="@nameof(ExtractionSourceDto.Topic)" Title="Topic" MinWidth="180px" />
+                    <RadzenDataGridColumn TItem="ExtractionSourceDto" Property="@nameof(ExtractionSourceDto.FolderName)" Title="Folder" Width="130px" />
+                    <RadzenDataGridColumn TItem="ExtractionSourceDto" Property="@nameof(ExtractionSourceDto.Concept)" Title="Concept" Width="140px" />
+                    <RadzenDataGridColumn TItem="ExtractionSourceDto" Title="Why" MinWidth="240px" Sortable="false">
+                        <Template Context="source">
+                            <span style="white-space: normal;@(source.Included ? "" : " color: var(--rz-text-secondary-color)")">
+                                @ExtractionSectionRules.ReviewReason(source, Prepared.CitationMark)
+                            </span>
+                        </Template>
+                    </RadzenDataGridColumn>
+                </Columns>
+            </RadzenDataGrid>
+        }
+    </ChildContent>
+    <Footer>
+        <RadzenStack Orientation="Orientation.Horizontal" AlignItems="AlignItems.Center" JustifyContent="JustifyContent.End" Gap="0.5rem">
+            <RadzenText TextStyle="TextStyle.Body2" class="rz-my-0" style="flex: 1">@CountText</RadzenText>
+            <RadzenButton Text="Cancel" ButtonStyle="ButtonStyle.Base" Variant="Variant.Text" Click="OnCancel" />
+            <RadzenButton Text="Accept" Icon="check" ButtonStyle="ButtonStyle.Primary" Click="OnAccept" />
+        </RadzenStack>
+    </Footer>
+</KntDialogFrame>
+
+@code {
+    /// <summary>What «Accept» gives: the notes chosen (null: the ones KNote finds).</summary>
+    public sealed record Accepted(List<Guid>? Chosen);
+
+    [Parameter][EditorRequired] public ExtractionPreparedDto Prepared { get; set; } = null!;
+
+    // A choice made before: its boxes. Null: as KNote decides.
+    [Parameter] public List<Guid>? Chosen { get; set; }
+
+    private readonly Dictionary<Guid, bool> checkedSources = new();
+    private bool closed;
+
+    protected override void OnInitialized()
+    {
+        if (Chosen != null)
+            foreach (var source in Prepared.Sources)
+                checkedSources[source.NoteId] = Chosen.Contains(source.NoteId);
+    }
+
+    private string CountText => ExtractionSectionRules.ReviewCountText(Prepared.Sources.Count(IsChecked), Prepared.Sources.Count, Prepared.KNoteNotes);
+
+    private bool IsChecked(ExtractionSourceDto source) => checkedSources.TryGetValue(source.NoteId, out var value) ? value : source.Included;
+
+    private void SetChecked(ExtractionSourceDto source, bool value) => checkedSources[source.NoteId] = value;
+
+    private async Task OnRowDoubleClick(DataGridRowMouseEventArgs<ExtractionSourceDto> args)
+    {
+        if (args.Data != null)
+            await kntWindows.OpenViewAsync(args.Data.NoteId);
+    }
+
+    private void OnAccept() => CloseDialog(new Accepted(ExtractionSectionRules.Chosen(Prepared.Sources, IsChecked)));
+
+    private void OnCancel() => CloseDialog(null);
+
+    private void CloseDialog(object? result)
+    {
+        if (closed)
+            return;
+        closed = true;
+        dialogService.Close(result);
+    }
+
+    public void Dispose() => closed = true;
+}

@@ -88,6 +88,14 @@ public class DocumentProcessingJob
     public DocumentProcessRun FindPeriod(IKntService service) =>
         Follow(r => r.IsOf(service) && r.Request.Kind == EnumDocumentProcessKind.PeriodSummary);
 
+    /// <summary>The run the section «Extract knowledge» of the repository follows (5.2), as Find.</summary>
+    public DocumentProcessRun FindExtraction(IKntService service) =>
+        Follow(r => r.IsOf(service) && r.Request.Kind == EnumDocumentProcessKind.Extraction);
+
+    /// <summary>The run the section «Knowledge base» of the repository follows (5.4a): a card written, as Find.</summary>
+    public DocumentProcessRun FindCard(IKntService service) =>
+        Follow(r => r.IsOf(service) && r.Request.Kind == EnumDocumentProcessKind.KnowledgeCard);
+
     /// <summary>
     /// Queues the summary or the translation of a document, or a period summary, of the repository of the service with this model: the run
     /// there is if exactly the same one is queued or running; an error with DocumentProcessRules.MaxPerUser queued or running (T24).
@@ -113,6 +121,8 @@ public class DocumentProcessingJob
             run = new DocumentProcessRun(this, service, repositoryName, request, key, new DocumentProcessProgressDto
             {
                 Kind = request.Kind, RepositoryName = repositoryName, ResourceId = request.ResourceId, Model = provider?.Model,
+                // An extraction (stage 5) is named by its request, cut, while it waits.
+                FileName = request.Kind == EnumDocumentProcessKind.Extraction ? ExtractionDocument.Topic(request.Extraction?.Request) : null,
                 Phase = _jobs.AiLaneBusy ? EnumDocumentProcessPhase.Queued : EnumDocumentProcessPhase.Preparing
             });
             _runs.Insert(0, run);
@@ -258,11 +268,16 @@ public class DocumentProcessingJob
         {
             EnumDocumentProcessKind.Translate => "Translation",
             EnumDocumentProcessKind.PeriodSummary => "Period summary",
+            EnumDocumentProcessKind.Extraction => "Extraction",
+            EnumDocumentProcessKind.KnowledgeCard => "Knowledge card",
             _ => "Extended summary"
         };
+        // An extraction (stage 5): its request, cut, between quotes.
+        var of = progress.Kind is EnumDocumentProcessKind.Extraction or EnumDocumentProcessKind.KnowledgeCard
+            ? (string.IsNullOrWhiteSpace(progress.FileName) ? what : $"{what} «{progress.FileName}»") : $"{what} of {progress.FileName ?? "a document"}";
         return progress.Phase is EnumDocumentProcessPhase.Reading or EnumDocumentProcessPhase.Joining or EnumDocumentProcessPhase.Writing
-            ? $"{what} of {progress.FileName}: {progress.CallsDone}/{progress.CallsTotal}"
-            : $"{what} of {progress.FileName ?? "a document"}: {progress.Phase.ToString().ToLowerInvariant()}";
+            ? $"{of}: {progress.CallsDone}/{progress.CallsTotal}"
+            : $"{of}: {(progress.Phase == EnumDocumentProcessPhase.FindingSources ? "finding the notes" : progress.Phase.ToString().ToLowerInvariant())}";
     }
 
     private sealed class Reporter : IProgress<DocumentProcessProgressDto>

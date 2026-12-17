@@ -1677,6 +1677,24 @@ public class KntNoteRepository : KntRepositoryDapperBase, IKntNoteRepository
         }
     }
 
+    public async Task<Result<List<NoteTextDto>>> GetNoteTextsAsync(IReadOnlyCollection<Guid> noteIds)
+    {
+        try
+        {
+            var texts = new List<NoteTextDto>();
+            var db = GetOpenConnection();
+            // 500 ids per query (SQL Server allows 2100 parameters).
+            foreach (var ids in (noteIds ?? Array.Empty<Guid>()).Distinct().Chunk(500))
+                texts.AddRange(await db.QueryAsync<NoteTextDto>("SELECT NoteId, Topic, Description, ContentType FROM Notes WHERE NoteId IN @ids;", new { ids }));
+            await CloseIsTempConnection(db);
+            return new Result<List<NoteTextDto>>(texts);
+        }
+        catch (Exception ex)
+        {
+            throw new KntRepositoryException($"KNote repository error. ({MethodBase.GetCurrentMethod().DeclaringType})", ex);
+        }
+    }
+
     public async Task<Result<List<NoteSelectionSourceDto>>> GetSelectionSourcesAsync(DateTime from, DateTime to, IReadOnlyCollection<Guid> alsoNoteIds = null)
     {
         try
@@ -2231,7 +2249,7 @@ public class KntNoteRepository : KntRepositoryDapperBase, IKntNoteRepository
             if (notesFilter.SearchInNoteTasks)
                 descriptionParts.Add(NoteTasksCondition(descriptionParam, collate));
             if (notesFilter.SearchInResources)
-                descriptionParts.Add(ResourcesCondition(descriptionParam, collate, notesFilter.ResourcesExcludedNoteTypeIds, parameters, ref paramIndex));
+                descriptionParts.Add(ResourcesCondition(descriptionParam, collate, notesFilter.ResourcesExcludedNoteTypeIds, parameters));
             strWhere += "(" + string.Join(" OR ", descriptionParts) + ") ";
         }
 
@@ -2267,6 +2285,8 @@ public class KntNoteRepository : KntRepositoryDapperBase, IKntNoteRepository
             strWhere += $"(Notes.NoteTypeId IS NULL OR Notes.NoteTypeId NOT IN @{excludeParam}) ";
         }
 
+        // A TagsValue is found by one of its values too («Computers» in «Computers, Manufacturers»): its first one, one in the middle or
+        // its last one (TagsValueRules.LikePatterns, the same in the EF repository).
         foreach (var f in notesFilter.AttributesFilter)
         {
             strWhere = AddAndToStringSQL(strWhere);
@@ -2274,10 +2294,27 @@ public class KntNoteRepository : KntRepositoryDapperBase, IKntNoteRepository
             var atrValueParam = $"wAtrValue{paramIndex++}";
             parameters.Add(atrIdParam, f.AtrId);
             parameters.Add(atrValueParam, f.Value);
+            var (first, middle, last) = TagsValueRules.LikePatterns(f.Value);
+            var tags = "";
+            if (first != null)
+            {
+                var typeParam = $"wAtrType{paramIndex++}";
+                var firstParam = $"wAtrFirst{paramIndex++}";
+                var middleParam = $"wAtrMiddle{paramIndex++}";
+                var lastParam = $"wAtrLast{paramIndex++}";
+                parameters.Add(typeParam, (int)EnumKAttributeDataType.TagsValue);
+                parameters.Add(firstParam, first);
+                parameters.Add(middleParam, middle);
+                parameters.Add(lastParam, last);
+                tags = $@" OR (EXISTS (SELECT 1 FROM KAttributes WHERE KAttributes.KAttributeId = NoteKAttributes.KAttributeId
+                                    AND KAttributes.KAttributeDataType = @{typeParam})
+                            AND (NoteKAttributes.Value LIKE @{firstParam} OR NoteKAttributes.Value LIKE @{middleParam}
+                                OR NoteKAttributes.Value LIKE @{lastParam}))";
+            }
             strWhere += $@" Notes.NoteId in (SELECT [NoteKAttributes].NoteId FROM NoteKAttributes
                                 WHERE [NoteKAttributes].NoteId = [Notes].NoteId
                                     AND NoteKAttributes.KAttributeId = @{atrIdParam}
-                                    AND NoteKAttributes.Value = @{atrValueParam} ) ";
+                                    AND (NoteKAttributes.Value = @{atrValueParam}{tags}) ) ";
         }
 
         if (!string.IsNullOrEmpty(strWhere))
@@ -2315,7 +2352,7 @@ public class KntNoteRepository : KntRepositoryDapperBase, IKntNoteRepository
             parts.Add(NoteTasksCondition(tokenParam, collate));
 
         if (searchInResources)
-            parts.Add(ResourcesCondition(tokenParam, collate, resourcesExcluded, parameters, ref paramIndex));
+            parts.Add(ResourcesCondition(tokenParam, collate, resourcesExcluded, parameters));
 
         return "(" + string.Join(" OR ", parts) + ")";
     }
@@ -2340,7 +2377,7 @@ public class KntNoteRepository : KntRepositoryDapperBase, IKntNoteRepository
             parts.Add($"NOT {NoteTasksCondition(tokenParam, collate)}");
 
         if (searchInResources)
-            parts.Add($"NOT {ResourcesCondition(tokenParam, collate, resourcesExcluded, parameters, ref paramIndex)}");
+            parts.Add($"NOT {ResourcesCondition(tokenParam, collate, resourcesExcluded, parameters)}");
 
         return "(" + string.Join(" AND ", parts) + ")";
     }
@@ -2351,13 +2388,15 @@ public class KntNoteRepository : KntRepositoryDapperBase, IKntNoteRepository
                             AND ([NoteTasks].Tags{collate} LIKE @{tokenParam} OR [NoteTasks].Description{collate} LIKE @{tokenParam}))";
 
     // KNote Atlas, stage 4 (D18): a resource of the note whose description or text read (also the transcriptions) matches; never
-    // the resources of the notes of the excluded types (the system ones: the attachments of the conversations).
-    private static string ResourcesCondition(string tokenParam, string collate, List<Guid> resourcesExcluded, DynamicParameters parameters, ref int paramIndex)
+    // the resources of the notes of the excluded types (the system ones: the attachments of the conversations). The list goes in one
+    // parameter for all the words: numbered (resExcluded1, resExcluded3…), Dapper expanded resExcluded1 to resExcluded11, resExcluded12…, which
+    // collided with the parameter resExcluded11 from six words on (a SQL error).
+    private static string ResourcesCondition(string tokenParam, string collate, List<Guid> resourcesExcluded, DynamicParameters parameters)
     {
         var excluded = "";
         if (resourcesExcluded?.Count > 0)
         {
-            var excludedParam = $"resExcluded{paramIndex++}";
+            const string excludedParam = "resExcluded";
             parameters.Add(excludedParam, resourcesExcluded);
             excluded = $" AND ([Notes].NoteTypeId IS NULL OR [Notes].NoteTypeId NOT IN @{excludedParam})";
         }

@@ -93,6 +93,8 @@ public interface IKntService : IDisposable
     IKntAtlasContextService AtlasContext { get; }
     IKntResourceContentService ResourceContent { get; }
     IKntSummaryService Summaries { get; }
+    // KNote Atlas, stage 5: the knowledge base.
+    IKntKnowledgeService Knowledge { get; }
     IKntHistoryService History { get; }
     IKntJobsService Jobs { get; }
     // KNote Atlas, stage 3b: the relations KNote suggests.

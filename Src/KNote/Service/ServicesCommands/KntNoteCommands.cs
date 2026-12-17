@@ -317,6 +317,15 @@ public class KntNotesSaveAsyncCommand : KntCommandSaveServiceBase<NoteDto, Resul
 
     public override async Task<Result<NoteDto>> Execute()
     {
+        var res = await SaveAsync();
+        // KNote Atlas, stage 5 (K1): the classes of a profile saved go to the list of the attribute of the cards (only if they exist).
+        if (res.IsValid)
+            await KntKnowledgeNotes.AfterProfileSavedAsync(Service, Param.NoteTypeId);
+        return res;
+    }
+
+    private async Task<Result<NoteDto>> SaveAsync()
+    {
         Result<NoteDto> res;
 
         var stored = Param.NoteId == Guid.Empty ? null : (await Repository.Notes.GetAsync(Param.NoteId)).Entity;

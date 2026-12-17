@@ -208,6 +208,28 @@ public class ConfigSerializationTests
     }
 
     [TestMethod]
+    public void XmlSerializer_RoundTrip_PreservesTheFieldsOfTheExtraction()
+    {
+        var state = new AppUserState();
+        var searchIn = Guid.NewGuid();
+        state.Session.Extractions.Add(new RepositoryExtractionState
+        {
+            RepositoryId = Guid.NewGuid(), UserName = "ana",
+            Parameters = new KNote.Model.Dto.ExtractionParametersDto
+            {
+                Format = KNote.Model.Dto.EnumExtractionFormat.StudyGuide, Words = 800, Language = "Spanish", ProviderAlias = "Local",
+                SearchFolderId = searchIn, FolderId = null
+            }
+        });
+
+        var kept = RoundTrip(state).Session.Extractions.Single();
+
+        Assert.AreEqual(("ana", KNote.Model.Dto.EnumExtractionFormat.StudyGuide, 800, "Spanish", "Local"),
+            (kept.UserName, kept.Parameters.Format, kept.Parameters.Words, kept.Parameters.Language, kept.Parameters.ProviderAlias));
+        Assert.AreEqual((searchIn, (Guid?)null), (kept.Parameters.SearchFolderId!.Value, kept.Parameters.FolderId));
+    }
+
+    [TestMethod]
     public void XmlSerializer_StateWithoutAiAssistantWindow_KeepsTheDesignerLayout()
     {
         // A state file saved before the AI assistant remembered its window.

@@ -154,7 +154,7 @@ internal static class KntNoteSelection
     }
 
     // The folder and its subfolders.
-    private static HashSet<Guid> Subtree(List<FolderInfoDto> folders, Guid folderId)
+    internal static HashSet<Guid> Subtree(List<FolderInfoDto> folders, Guid folderId)
     {
         var children = folders.Where(f => f.ParentId != null).ToLookup(f => f.ParentId.Value, f => f.FolderId);
         var result = new HashSet<Guid> { folderId };
@@ -367,7 +367,7 @@ internal static class KntNoteSelection
     }
 
     // The text of a note as it is read: Markdown (an HTML note converted), cleaned (NoteReadingCleaner).
-    private static string ReadingText(IKntService service, string contentType, string description)
+    internal static string ReadingText(IKntService service, string contentType, string description)
     {
         var html = contentType != null
             && string.Equals(new NoteInfoDto { ContentType = contentType }.GetContentTypeExt().ForDescription, "html", StringComparison.OrdinalIgnoreCase);

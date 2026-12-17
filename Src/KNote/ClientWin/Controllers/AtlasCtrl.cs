@@ -16,7 +16,9 @@ public enum EnumAtlasSection
     Resources,
     NoisePolicy,
     PeriodSummary,
-    ScheduledSummaries
+    ScheduledSummaries,
+    Extraction,
+    Knowledge
 }
 
 /// <summary>
@@ -24,14 +26,14 @@ public enum EnumAtlasSection
 /// each part, each one for its role: the repository's AI models (RepositoryAiModelsCtrl), the semantic index
 /// (RepositorySemanticIndexCtrl) and «Process pending resources» (RepositoryResourcesCtrl), for an Admin; the noise policy
 /// (RepositoryNoisePolicyCtrl, stage 2), seen by everyone and kept by a ProjectManager; the period summary (RepositoryPeriodSummaryCtrl,
-/// 2.3b, D19), for a Staff; the scheduled summaries (RepositoryScheduledSummariesCtrl, stage 3b, B20), for a ProjectManager; and the AI personalization (chapters
-/// 19–21), for everyone: the repository's profile, its glossary, the instructions of each task
+/// 2.3b, D19), for a Staff; the scheduled summaries (RepositoryScheduledSummariesCtrl, stage 3b, B20), for a ProjectManager; the extraction of knowledge (RepositoryExtractionCtrl, stage 5, 5.2), for a Staff; the knowledge base (RepositoryKnowledgeCtrl, 5.4a), seen by everyone and managed by a ProjectManager; and the AI personalization (chapters
+/// 19–21), for everyone: the repository's profile, its glossary (with the terms proposed for it, 5.6b, that a ProjectManager decides), the instructions of each task
 /// (notes written in the note editor of always, which only ProjectManager and Admin save: a rule of the Service) and what
 /// the AI receives. A section the user can't use is disabled, with who can (WhoCanUse). It starts in the active repository
 /// and the user can choose another one (the assistant has its own); the AI models and the noise policy not saved are asked about first.
 /// </summary>
 [KntAuthorize(EnumRoles.Guest)]
-public class AtlasCtrl : CtrlViewBase<IViewBase>
+public class AtlasCtrl : CtrlViewBase<IViewAtlas>
 {
     public AtlasCtrl(Store store) : base(store)
     {
@@ -49,6 +51,8 @@ public class AtlasCtrl : CtrlViewBase<IViewBase>
         EnumAtlasSection.NoisePolicy => "Noise policy",
         EnumAtlasSection.PeriodSummary => "Period summary",
         EnumAtlasSection.ScheduledSummaries => ScheduledSummaryRules.Title,
+        EnumAtlasSection.Extraction => SummaryTexts.ExtractionTitle,
+        EnumAtlasSection.Knowledge => "Knowledge base",
         _ => ResourceProcessingTexts.Title
     };
 
@@ -60,13 +64,14 @@ public class AtlasCtrl : CtrlViewBase<IViewBase>
         EnumAtlasSection.Resources => "Only an Admin processes the pending resources of the repository.",
         EnumAtlasSection.PeriodSummary => "Only a Staff user or higher asks for summaries.",
         EnumAtlasSection.ScheduledSummaries => ScheduledSummaryRules.WhoCanUse,
+        EnumAtlasSection.Extraction => "Only a Staff user or higher extracts knowledge.",
         _ => ""
     };
 
     // The role a section needs, said next to it when it is grayed out.
     public static string RoleText(EnumAtlasSection section) => section switch
     {
-        EnumAtlasSection.PeriodSummary => "Staff",
+        EnumAtlasSection.PeriodSummary or EnumAtlasSection.Extraction => "Staff",
         EnumAtlasSection.ScheduledSummaries => "ProjectManager",
         _ => "Admin"
     };
@@ -82,6 +87,7 @@ public class AtlasCtrl : CtrlViewBase<IViewBase>
         EnumAtlasSection.Resources => IsAllowed(typeof(KntResourceContentPrepareProcessingAsyncCommand)),
         EnumAtlasSection.PeriodSummary => IsAllowed(typeof(KntSummaryPrepareSelectionAsyncCommand)),
         EnumAtlasSection.ScheduledSummaries => IsAllowed(typeof(KntSummaryGetScheduledSummariesAsyncCommand)),
+        EnumAtlasSection.Extraction => IsAllowed(typeof(KntSummaryPrepareExtractionAsyncCommand)),
         _ => true
     };
 
@@ -115,6 +121,12 @@ public class AtlasCtrl : CtrlViewBase<IViewBase>
     private RepositoryScheduledSummariesCtrl _scheduledSummariesCtrl;
     public RepositoryScheduledSummariesCtrl ScheduledSummariesCtrl => _scheduledSummariesCtrl ??= new RepositoryScheduledSummariesCtrl(Store);
 
+    private RepositoryExtractionCtrl _extractionCtrl;
+    public RepositoryExtractionCtrl ExtractionCtrl => _extractionCtrl ??= new RepositoryExtractionCtrl(Store);
+
+    private RepositoryKnowledgeCtrl _knowledgeCtrl;
+    public RepositoryKnowledgeCtrl KnowledgeCtrl => _knowledgeCtrl ??= new RepositoryKnowledgeCtrl(Store);
+
     // AI models or a noise policy not saved (they are asked about before changing the repository or closing).
     public bool HasPendingChanges => _modelsCtrl?.HasPendingChanges() == true || _noisePolicyCtrl?.HasPendingChanges() == true;
 
@@ -136,6 +148,13 @@ public class AtlasCtrl : CtrlViewBase<IViewBase>
 
     public AtlasGlossaryInfoDto Glossary { get; private set; }
 
+    // The terms proposed for the glossary (5.6b), the one selected and what the last decision did.
+    public List<GlossaryProposalDto> Proposals { get; private set; } = new();
+
+    public GlossaryProposalDto ProposalSelected { get; set; }
+
+    public string ProposalNotice { get; private set; } = "";
+
     public List<AtlasTaskPromptStatusDto> Tasks { get; private set; } = new();
 
     // What the AI receives for TaskKey, with the glossary terms of TestText. Null if the user cannot see it (Staff).
@@ -151,11 +170,13 @@ public class AtlasCtrl : CtrlViewBase<IViewBase>
 
     public bool CanCreateGlossary => IsAllowed(typeof(KntAtlasContextCreateGlossaryAsyncCommand));
 
+    public bool CanDecideProposal => ProposalSelected != null && !_deciding && IsAllowed(typeof(KntAtlasContextAcceptGlossaryProposalAsyncCommand));
+
     public bool CanCustomizeTask => IsAllowed(typeof(KntAtlasContextCustomizeTaskAsyncCommand));
 
     public bool CanCompose => IsAllowed(typeof(KntAtlasContextComposeAsyncCommand));
 
-    protected override IViewBase CreateView() => Store.FactoryViews.Registry.Resolve<AtlasCtrl, IViewBase>(this);
+    protected override IViewAtlas CreateView() => Store.FactoryViews.Registry.Resolve<AtlasCtrl, IViewAtlas>(this);
 
     // The note editor can outlive the window, and it asks for a new read when a note is saved.
     private bool IsClosed => !PreconditionsMet || ControllerState == EControllerState.Finalized;
@@ -214,6 +235,8 @@ public class AtlasCtrl : CtrlViewBase<IViewBase>
                         ? NoisePolicyCtrl.LoadAsync(service) : Task.CompletedTask,
                     EnumAtlasSection.PeriodSummary => PeriodSummaryCtrl.LoadAsync(service),
                     EnumAtlasSection.ScheduledSummaries => ScheduledSummariesCtrl.LoadAsync(service),
+                    EnumAtlasSection.Extraction => ExtractionCtrl.LoadAsync(service),
+                    EnumAtlasSection.Knowledge => KnowledgeCtrl.LoadAsync(service),
                     _ => ReadPersonalizationAsync(service)
                 });
         }
@@ -230,6 +253,7 @@ public class AtlasCtrl : CtrlViewBase<IViewBase>
     {
         var profile = await OffUiThread.RunAsync(() => service.AtlasContext.GetProfileInfoAsync());
         var glossary = await OffUiThread.RunAsync(() => service.AtlasContext.GetGlossaryInfoAsync());
+        var proposals = await OffUiThread.RunAsync(() => service.AtlasContext.GetGlossaryProposalsAsync());
         var tasks = await OffUiThread.RunAsync(() => service.AtlasContext.GetTaskPromptsAsync());
         var composed = CanCompose ? await ComposeResultAsync(service) : null;
 
@@ -239,10 +263,11 @@ public class AtlasCtrl : CtrlViewBase<IViewBase>
 
         Profile = profile.IsValid ? profile.Entity : null;
         Glossary = glossary.IsValid ? glossary.Entity : null;
+        ShowProposals(proposals.IsValid ? proposals.Entity : new());
         Tasks = tasks.IsValid ? tasks.Entity : new();
         Composed = composed?.IsValid == true ? composed.Entity : null;
 
-        var failed = new ResultBase[] { profile, glossary, tasks, composed }.FirstOrDefault(r => r?.IsValid == false);
+        var failed = new ResultBase[] { profile, glossary, proposals, tasks, composed }.FirstOrDefault(r => r?.IsValid == false);
         if (failed != null)
             ShowResultError(failed);
     }
@@ -254,6 +279,7 @@ public class AtlasCtrl : CtrlViewBase<IViewBase>
         if (!await ResolvePendingChangesAsync())
             return false;
         ServiceRef = repository;
+        ProposalNotice = "";
         await LoadAsync();
         return true;
     }
@@ -263,6 +289,88 @@ public class AtlasCtrl : CtrlViewBase<IViewBase>
     public async Task FillProfileAsync() => await ShowNoteAsync(await Service.AtlasContext.FillProfileFoldersAndTypesAsync());
 
     public async Task CreateGlossaryAsync() => await ShowNoteAsync(await Service.AtlasContext.CreateGlossaryAsync());
+
+    private bool _deciding;
+
+    /// <summary>«Accept» of the proposed term selected (5.6b, K23), as proposed: a row of the glossary, saved as a change of the user. Another
+    /// name of a card whose term is not in the glossary needs its meaning: it is asked as «Edit…».</summary>
+    public Task<bool> AcceptProposalAsync()
+    {
+        if (!CanDecideProposal)
+            return Task.FromResult(false);
+        if (ProposalSelected.NeedsMeaning)
+            return EditProposalAsync();
+        var proposal = ProposalSelected;
+        var request = new GlossaryProposalAcceptDto { Key = proposal.Key };
+        return DecideAsync(service => service.AtlasContext.AcceptGlossaryProposalAsync(request), GlossaryProposalSectionRules.Accepted(proposal, request));
+    }
+
+    /// <summary>«Edit…»: the term as the person leaves it, accepted; asked until it is right, cancelled or no longer in the list.</summary>
+    public async Task<bool> EditProposalAsync()
+    {
+        if (!CanDecideProposal)
+            return false;
+        var proposal = ProposalSelected;
+        var input = GlossaryProposalSectionRules.Input(proposal);
+        while (true)
+        {
+            input = View.AskGlossaryTerm(proposal, input);
+            if (input == null)
+                return false;
+            var request = GlossaryProposalSectionRules.Request(proposal, input, out var error);
+            if (request == null)
+            {
+                View.ShowInfo(error);
+                continue;
+            }
+            if (await DecideAsync(service => service.AtlasContext.AcceptGlossaryProposalAsync(request), GlossaryProposalSectionRules.Accepted(proposal, request)))
+                return true;
+            if (!CanDecideProposal || Proposals.All(p => p.Key != proposal.Key))
+                return false;
+        }
+    }
+
+    /// <summary>«Dismiss»: the AI doesn't propose it again. Not asked: the term can still be written in the glossary.</summary>
+    public async Task<bool> DismissProposalAsync()
+    {
+        if (!CanDecideProposal)
+            return false;
+        var proposal = ProposalSelected;
+        return await DecideAsync(service => service.AtlasContext.DismissGlossaryProposalAsync(proposal.Key), GlossaryProposalSectionRules.Dismissed(proposal));
+    }
+
+    // A decision, and everything read again: the glossary and what the AI receives change with it, and somebody else may have decided it.
+    private async Task<bool> DecideAsync(Func<IKntService, Task<Result<List<GlossaryProposalDto>>>> decide, string notice)
+    {
+        var service = Service;
+        _deciding = true;
+        View.RefreshView();
+        try
+        {
+            var left = await OffUiThread.RunAsync(() => decide(service));
+            if (IsClosed || service != Service)
+                return false;
+            ProposalNotice = left.IsValid ? notice : "";
+            if (!left.IsValid)
+                ShowResultError(left);
+            await ReadPersonalizationAsync(service);
+            return left.IsValid;
+        }
+        finally
+        {
+            _deciding = false;
+            if (!IsClosed)
+                View.RefreshView();
+        }
+    }
+
+    // The one selected stays or, once it is decided, the one that took its place: the list is gone through without choosing each one.
+    private void ShowProposals(List<GlossaryProposalDto> proposals)
+    {
+        var index = ProposalSelected == null ? -1 : Proposals.FindIndex(p => p.Key == ProposalSelected.Key);
+        ProposalSelected = GlossaryProposalSectionRules.Next(proposals, ProposalSelected, index);
+        Proposals = proposals;
+    }
 
     /// <summary>«Customize»: the note of instructions of the task, created (Mode Add) if it has none, in the note editor.</summary>
     public async Task CustomizeTaskAsync(string taskKey) => await ShowNoteAsync(await Service.AtlasContext.CustomizeTaskAsync(taskKey));
@@ -319,6 +427,8 @@ public class AtlasCtrl : CtrlViewBase<IViewBase>
         _noisePolicyCtrl?.Dispose();
         _periodSummaryCtrl?.Dispose();
         _scheduledSummariesCtrl?.Dispose();
+        _extractionCtrl?.Dispose();
+        _knowledgeCtrl?.Dispose();
         return base.OnFinalized();
     }
 

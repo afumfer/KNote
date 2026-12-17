@@ -1,0 +1,607 @@
+@using KNote.Model.Core
+@using KNote.Client.Auth
+
+@* KNote Atlas, stage 5 (5.2, CU-33): the tab «Extract knowledge». The request, its format, words, where to search (a folder and its
+   subfolders, a period), where to save it, the language and the model. «Estimate» asks the Server for the concepts and the notes it
+   would read (it can be cancelled); «Review sources…» (AtlasReviewSourcesDialog) lets choose them, only for this extraction. «Extract»
+   queues it in the Server (one more kind of the jobs of the summaries: the same queue, progress and cancellation; it goes on if the page
+   is left; back, it shows the last extraction, DocumentProcessRules.ForExtraction) with the concepts and the choice of the estimate, if
+   there is one; «Cancel» and «Open the note». A change of any field discards the estimate and the choice. Format, words, language, model
+   and folders are kept in the browser for the user and the repository; the request and the period, not. «Saved extractions»
+   (5.2b, K31, K35): the notes of the extractions of the repository, read from the Server each time (and when a run ends): «Open» and
+   «Update», a run of the same queue with the model chosen above (ExtractionSectionRules.UpdateRequest). «Propose as knowledge card…»
+   (5.5b, K13, AtlasKnowledgeProposeDialog): a candidate of the knowledge base that a ProjectManager decides. «Add to a card…» (5.5c,
+   AtlasKnowledgeAddDialog; a ProjectManager): its notes added to a card that exists. *@
+
+@implements IDisposable
+@inject IStore store
+@inject DialogService dialogService
+@inject KntWindows kntWindows
+@inject IJSRuntime js
+@inject AuthenticationStateProvider authenticationStateProvider
+@inject ContextMenuService contextMenuService
+@inject KntAccess access
+
+<KntFormSection Icon="@KntSections.AtlasExtraction.Icon" Title="@KntSections.AtlasExtraction.Text" Description="@ExtractionSectionRules.Help">
+    <RadzenRow Gap="1rem">
+        <RadzenColumn Size="12">
+            <KntField Label="Request" Component="ExtractionRequest" Help="@ExtractionSectionRules.RequestHelp">
+                <RadzenTextArea Name="ExtractionRequest" Value="@request" @oninput="OnRequestInput" Rows="3" MaxLength="@ExtractionPlanRules.MaxRequestLength"
+                                Style="width: 100%" Disabled="@Running" />
+            </KntField>
+        </RadzenColumn>
+    </RadzenRow>
+    <RadzenRow Gap="1rem">
+        <RadzenColumn Size="12" SizeSM="4">
+            <KntField Label="Format" Component="ExtractionFormat">
+                <RadzenDropDown Name="ExtractionFormat" TValue="EnumExtractionFormat" @bind-Value="@format" @bind-Value:after="OnKeptFieldChanged"
+                                Data="@formats" TextProperty="Text" ValueProperty="Value" Disabled="@Running" />
+            </KntField>
+        </RadzenColumn>
+        <RadzenColumn Size="12" SizeSM="4">
+            <KntField Label="Words" Component="ExtractionWords" Help="@WordsHelp">
+                <RadzenNumeric Name="ExtractionWords" TValue="int" @bind-Value="@words" @bind-Value:after="OnKeptFieldChanged" Min="@ExtractionDocument.MinWords"
+                               Max="@ExtractionDocument.MaxWords" Step="100" Disabled="@Running" />
+            </KntField>
+        </RadzenColumn>
+    </RadzenRow>
+</KntFormSection>
+
+<KntFormSection Icon="travel_explore" Title="Where to search">
+    <RadzenRow Gap="1rem">
+        <RadzenColumn Size="12" SizeSM="8">
+            <KntField Label="Search in" Component="ExtractionSearchFolder" Help="@ExtractionSectionRules.SearchInHelp">
+                <KntFolderPicker FolderName="@(searchFolder?.Name ?? ExtractionSectionRules.AllFolders)" FolderSelected="OnSearchFolderSelected"
+                                 FolderReset="OnSearchFolderReset" ResetTitle="@ExtractionSectionRules.AllFolders" />
+            </KntField>
+        </RadzenColumn>
+    </RadzenRow>
+    <RadzenRow Gap="1rem">
+        <RadzenColumn Size="12" SizeSM="4">
+            <KntField Label="From" Component="ExtractionFrom" Help="@ExtractionSectionRules.PeriodHelp">
+                <RadzenDatePicker Name="ExtractionFrom" TValue="DateTime?" @bind-Value="@from" @bind-Value:after="OnFieldChanged" DateFormat="d" AllowClear="true"
+                                  Disabled="@Running" />
+            </KntField>
+        </RadzenColumn>
+        <RadzenColumn Size="12" SizeSM="4">
+            <KntField Label="To" Component="ExtractionTo">
+                <RadzenDatePicker Name="ExtractionTo" TValue="DateTime?" @bind-Value="@to" @bind-Value:after="OnFieldChanged" DateFormat="d" AllowClear="true"
+                                  Disabled="@Running" />
+            </KntField>
+        </RadzenColumn>
+    </RadzenRow>
+</KntFormSection>
+
+<KntFormSection Icon="auto_stories" Title="The extraction" Description="The AI writes it in a new note, citing the notes it read. The notes don't change.">
+    <RadzenRow Gap="1rem">
+        <RadzenColumn Size="12" SizeSM="8">
+            <KntField Label="Save in" Component="ExtractionSaveFolder" Help="@ExtractionSectionRules.SaveInHelp">
+                <KntFolderPicker FolderName="@(saveFolder?.Name ?? ExtractionSectionRules.DefaultSaveFolder)" FolderSelected="OnSaveFolderSelected"
+                                 FolderReset="OnSaveFolderReset" ResetTitle="@ExtractionSectionRules.DefaultSaveFolder" />
+            </KntField>
+        </RadzenColumn>
+    </RadzenRow>
+    <RadzenRow Gap="1rem">
+        <RadzenColumn Size="12" SizeSM="4">
+            <KntField Label="Language" Component="ExtractionLanguage" Help="@ExtractionSectionRules.LanguageHelp">
+                <RadzenAutoComplete Name="ExtractionLanguage" @bind-Value="@language" @bind-Value:after="OnKeptFieldChanged" Data="@SummaryTexts.Languages" Disabled="@Running"
+                                    FilterCaseSensitivity="FilterCaseSensitivity.CaseInsensitive" MinLength="0" OpenOnFocus="true" />
+            </KntField>
+        </RadzenColumn>
+        <RadzenColumn Size="12" SizeSM="8">
+            <KntField Label="Model" Component="ExtractionModel">
+                <RadzenDropDown Name="ExtractionModel" TValue="string" @bind-Value="@providerAlias" @bind-Value:after="OnKeptFieldChanged" Data="@models" Disabled="@Running"
+                                TextProperty="Text" ValueProperty="Value" />
+            </KntField>
+        </RadzenColumn>
+    </RadzenRow>
+    @if (FieldsError is { } error && request.Trim().Length > 0)
+    {
+        <RadzenText TextStyle="TextStyle.Body2" class="rz-color-danger rz-my-0">@error</RadzenText>
+    }
+    @if (estimateError != null)
+    {
+        <RadzenAlert AlertStyle="AlertStyle.Danger" Variant="Variant.Flat" Shade="Shade.Lighter" AllowClose="false">@estimateError</RadzenAlert>
+    }
+    else if (estimating.IsBusy)
+    {
+        <RadzenText TextStyle="TextStyle.Body2" class="rz-my-0">Estimating: the AI splits the request in concepts and KNote searches the notes…</RadzenText>
+    }
+    else if (estimate != null)
+    {
+        <RadzenStack Gap="0.25rem">
+            @foreach (var line in SummaryTexts.EstimateLines(estimate, ProviderName))
+            {
+                <RadzenText TextStyle="TextStyle.Body2" class="rz-my-0">@line</RadzenText>
+            }
+            @if (chosenSourceIds != null)
+            {
+                <RadzenText TextStyle="TextStyle.Body2" class="rz-my-0">@ExtractionSectionRules.ReviewedText(chosenSourceIds.Count)</RadzenText>
+            }
+        </RadzenStack>
+    }
+    @if (progress != null)
+    {
+        <RadzenStack Gap="0.25rem" class="rz-mt-2">
+            @if (Running)
+            {
+                <RadzenProgressBar Value="@(SummaryTexts.Share(progress) * 100)" ShowValue="false" Mode="@(progress.CallsTotal > 0 || progress.Phase == EnumDocumentProcessPhase.Queued ? ProgressBarMode.Determinate : ProgressBarMode.Indeterminate)" />
+            }
+            <RadzenText TextStyle="TextStyle.Body2" class="@(progress.Phase == EnumDocumentProcessPhase.Failed ? "rz-color-danger rz-my-0" : "rz-my-0")">
+                @SummaryTexts.Progress(progress)
+            </RadzenText>
+            @if (Running)
+            {
+                <RadzenText TextStyle="TextStyle.Caption" class="rz-my-0">@SummaryTexts.ExtractionRunning</RadzenText>
+            }
+        </RadzenStack>
+    }
+    <RadzenStack Orientation="Orientation.Horizontal" JustifyContent="JustifyContent.End" Gap="0.5rem" class="rz-mt-2" Wrap="FlexWrap.Wrap">
+        @if (!Running && SummaryTexts.HasNote(progress) && progress?.NoteId is Guid noteId)
+        {
+            <RadzenButton Text="@SummaryTexts.OpenNote" Icon="open_in_new" ButtonStyle="ButtonStyle.Base" Variant="Variant.Text" Size="ButtonSize.Small"
+                          Click="() => kntWindows.OpenEditAsync(noteId)" />
+        }
+        @if (Running || estimating.IsBusy)
+        {
+            <RadzenButton Text="@SummaryTexts.Cancel" Icon="stop" ButtonStyle="ButtonStyle.Base" Variant="Variant.Text" Size="ButtonSize.Small"
+                          IsBusy="@canceling.IsBusy" Click="OnCancel" />
+        }
+        <RadzenButton Text="@SummaryTexts.Estimate" Icon="calculate" ButtonStyle="ButtonStyle.Base" Variant="Variant.Text" Size="ButtonSize.Small"
+                      IsBusy="@estimating.IsBusy" BusyText="Estimating…" Disabled="@(Running || checkingUpdate.IsBusy || FieldsError != null)" Click="OnEstimate" />
+        <RadzenButton Text="@ExtractionSectionRules.ReviewSources" Icon="checklist" ButtonStyle="ButtonStyle.Base" Variant="Variant.Text" Size="ButtonSize.Small"
+                      Disabled="@(estimating.IsBusy || !(estimate?.Extraction?.Sources.Count > 0))" Click="OnReview" />
+        <RadzenButton Text="@ExtractionSectionRules.Extract" Icon="auto_stories" ButtonStyle="ButtonStyle.Primary" Size="ButtonSize.Small"
+                      IsBusy="@starting.IsBusy" Disabled="@(Running || estimating.IsBusy || checkingUpdate.IsBusy || FieldsError != null)" Click="OnExtract" />
+    </RadzenStack>
+</KntFormSection>
+
+<KntFormSection Icon="history_edu" Title="@ExtractionSectionRules.SavedTitle" Description="@ExtractionSectionRules.SavedHelp">
+    <RadzenStack Orientation="Orientation.Horizontal" Gap="0.5rem" class="rz-mb-2" Wrap="FlexWrap.Wrap">
+        <RadzenButton Text="@ExtractionSectionRules.Open" Icon="open_in_new" Size="ButtonSize.Small" Variant="Variant.Text"
+                      Click="@(() => OnOpenSaved(SelectedSaved!))" Disabled="@(SelectedSaved == null)" />
+        <RadzenButton Text="@ExtractionSectionRules.Update" Icon="update" Size="ButtonSize.Small" Variant="Variant.Text"
+                      Click="@(() => OnUpdate(SelectedSaved!))" IsBusy="@(starting.IsBusy || checkingUpdate.IsBusy)"
+                      Disabled="@(SelectedSaved?.CanUpdate != true || Running || estimating.IsBusy)" />
+        <RadzenButton Text="@KnowledgeCandidateSectionRules.Propose" Icon="lightbulb" Size="ButtonSize.Small" Variant="Variant.Text"
+                      Click="@(() => OnPropose(SelectedSaved))" Disabled="@(!KnowledgeCandidateSectionRules.CanPropose(SelectedSaved))" />
+        <RadzenButton Text="@KnowledgeAddRules.Add" Icon="playlist_add" Size="ButtonSize.Small" Variant="Variant.Text" IsBusy="@readingCards.IsBusy"
+                      Click="@(() => OnAddToCard(SelectedSaved))" Disabled="@(!KnowledgeCandidateSectionRules.CanPropose(SelectedSaved))" />
+        <RadzenButton Text="@ExtractionSectionRules.Refresh" Icon="refresh" Size="ButtonSize.Small" Variant="Variant.Text" Click="LoadSavedAsync" />
+    </RadzenStack>
+    <EntityList List="saved" LoadFailed="savedLoadFailed" Retry="LoadSavedAsync" FailedText="The saved extractions could not be read.">
+        <NotRecordsFound>
+            <RadzenText TextStyle="TextStyle.Body2" class="rz-my-0">@ExtractionSectionRules.NoSaved</RadzenText>
+        </NotRecordsFound>
+        <AllItems>
+            <RadzenDataGrid Data="@saved" TItem="SavedExtractionDto" Density="@Density.Compact" AllowColumnResize="true" class="knt-list"
+                            AllowAlternatingRows="false" SelectionMode="DataGridSelectionMode.Single" @bind-Value="savedSelection"
+                            CellContextMenu="OnSavedContextMenu" RowDoubleClick="@(args => OnOpenSaved(args.Data!))">
+                <Columns>
+                    <RadzenDataGridColumn TItem="SavedExtractionDto" Title="Note" Width="80px">
+                        <Template Context="item">#@item.NoteNumber</Template>
+                    </RadzenDataGridColumn>
+                    <RadzenDataGridColumn TItem="SavedExtractionDto" Property="Topic" Title="Topic" />
+                    <RadzenDataGridColumn TItem="SavedExtractionDto" Title="Date" Width="110px">
+                        <Template Context="item">@item.Date.ToString("yyyy-MM-dd")</Template>
+                    </RadzenDataGridColumn>
+                    <RadzenDataGridColumn TItem="SavedExtractionDto" Title="Model">
+                        <Template Context="item">@item.Header?.Model</Template>
+                    </RadzenDataGridColumn>
+                    <RadzenDataGridColumn TItem="SavedExtractionDto" Title="Sources" Width="90px" TextAlign="TextAlign.Right">
+                        <Template Context="item">@ExtractionSectionRules.SourcesText(item)</Template>
+                    </RadzenDataGridColumn>
+                    <RadzenDataGridColumn TItem="SavedExtractionDto" Title="">
+                        <Template Context="item">@ExtractionSectionRules.State(item)</Template>
+                    </RadzenDataGridColumn>
+                </Columns>
+            </RadzenDataGrid>
+        </AllItems>
+    </EntityList>
+    @if (checkingUpdate.IsBusy)
+    {
+        <RadzenText TextStyle="TextStyle.Body2" class="rz-my-0 rz-mt-1">@ExtractionSectionRules.CheckingUpdate</RadzenText>
+    }
+    else if (proposed != null)
+    {
+        <RadzenText TextStyle="TextStyle.Body2" class="rz-my-0 rz-mt-1">@proposed</RadzenText>
+    }
+    else if (SelectedSaved is { CanUpdate: false })
+    {
+        <RadzenText TextStyle="TextStyle.Body2" class="rz-my-0 rz-mt-1">@ExtractionSectionRules.NoHeader</RadzenText>
+    }
+</KntFormSection>
+
+@code {
+    private sealed record Option<T>(string Text, T Value);
+
+    private static readonly List<Option<EnumExtractionFormat>> formats =
+        ExtractionSectionRules.Formats.Select(f => new Option<EnumExtractionFormat>(ExtractionDocument.FormatName(f), f)).ToList();
+
+    private static string WordsHelp => $"From {ExtractionDocument.MinWords} to {ExtractionDocument.MaxWords:N0}.";
+
+    private string request = "";
+    private EnumExtractionFormat format = EnumExtractionFormat.Synthesis;
+    private int words = ExtractionDocument.DefaultWords;
+    private FolderDto? searchFolder;
+    private DateTime? from;
+    private DateTime? to;
+    private FolderDto? saveFolder;
+    private string language = "";
+    private string? providerAlias;
+    private List<Option<string?>> models = [new(ExtractionSectionRules.RecommendedModel, null)];
+    private List<AiProviderInfoDto> providers = [];
+
+    private DocumentProcessEstimateDto? estimate;
+    private string? estimateError;
+    private List<Guid>? chosenSourceIds;
+    private CancellationTokenSource? estimateCancellation;
+    private DocumentProcessProgressDto? progress;
+    private readonly KntSingleFlight estimating = new();
+    private readonly KntSingleFlight starting = new();
+    private readonly KntSingleFlight canceling = new();
+    private readonly KntSingleFlight checkingUpdate = new();
+    private readonly KntSingleFlight readingCards = new();
+    private readonly CancellationTokenSource disposal = new();
+    private KntJobWatch? watch;
+
+    private string? repositoryId;
+    private string? userName;
+    private System.Security.Claims.ClaimsPrincipal user = new();
+    private bool parametersLoaded;
+
+    // «Saved extractions» (5.2b): read when the section opens, with «Refresh» and when a run of this section ends.
+    private List<SavedExtractionDto> saved = null!;
+    private bool savedLoadFailed;
+    private IList<SavedExtractionDto> savedSelection = new List<SavedExtractionDto>();
+    // What «Propose as knowledge card…» or «Add to a card…» did, or null.
+    private string? proposed;
+    private Guid? listedAfterRun;
+    private bool runsRead;
+
+    private SavedExtractionDto? SelectedSaved => savedSelection.FirstOrDefault();
+
+    private string ParametersKey => $"KNoteExtraction:{repositoryId}:{userName}";
+
+    // The run of the Server is an extraction (the user may have other summaries going on).
+    private bool Running => progress is { IsFinished: false } && progress.Kind == EnumDocumentProcessKind.Extraction;
+
+    private string? FieldsError => ExtractionSectionRules.Error(request, from, to);
+
+    private string? ProviderName => providers.FirstOrDefault(p => p.Alias == providerAlias)?.Provider ?? providers.FirstOrDefault(p => p.IsDefault)?.Provider;
+
+    protected override async Task OnInitializedAsync()
+    {
+        user = (await authenticationStateProvider.GetAuthenticationStateAsync()).User;
+        repositoryId = user.FindFirst(KntConst.RepositoryClaimType)?.Value;
+        userName = user.Identity?.Name;
+        var saved = await LoadParametersAsync();
+
+        var listed = await store.AiAssistant.GetProvidersAsync(disposal.Token);
+        if (disposal.IsCancellationRequested)
+            return;
+        if (listed.IsValid)
+        {
+            providers = listed.Entity;
+            models = [new(ExtractionSectionRules.RecommendedModel, null), .. providers.Select(p => new Option<string?>($"{p.Alias} ({p.Model})", p.Alias))];
+            providerAlias = providers.Any(p => p.Alias == saved?.ProviderAlias) ? saved!.ProviderAlias : null;
+        }
+        parametersLoaded = true;
+        await LoadSavedAsync();
+
+        // An extraction going on (or the last one): followed while it goes on (any change of the AI lane moves its place in the queue).
+        watch = new KntJobWatch(store.JobsHub, job => job.Lane == KNote.Model.Jobs.EnumJobLane.Ai, ReadRunAsync);
+        if (await ReadRunAsync(disposal.Token))
+            watch.Start();
+    }
+
+    // The fields kept as the user left them (the folders, if they still exist); the model, when the list is read.
+    private async Task<ExtractionParametersDto?> LoadParametersAsync()
+    {
+        ExtractionParametersDto? saved;
+        try
+        {
+            var json = await js.LocalStorageGetItem(ParametersKey);
+            saved = string.IsNullOrWhiteSpace(json) ? null : System.Text.Json.JsonSerializer.Deserialize<ExtractionParametersDto>(json);
+        }
+        catch (Exception ex) when (ex is JSException or System.Text.Json.JsonException)
+        {
+            saved = null;
+        }
+        if (saved == null)
+            return null;
+        format = saved.Format;
+        words = ExtractionDocument.ClampWords(saved.Words);
+        language = saved.Language ?? "";
+        searchFolder = await FolderAsync(saved.SearchFolderId);
+        saveFolder = await FolderAsync(saved.FolderId);
+        return saved;
+    }
+
+    private async Task<FolderDto?> FolderAsync(Guid? folderId)
+    {
+        if (folderId is not Guid id)
+            return null;
+        var read = await store.Folders.GetAsync(id, disposal.Token);
+        return read.IsValid ? read.Entity : null;
+    }
+
+    private async Task SaveParametersAsync()
+    {
+        if (!parametersLoaded || repositoryId == null)
+            return;
+        var parameters = new ExtractionParametersDto
+        {
+            Format = format, Words = words, Language = language, ProviderAlias = providerAlias,
+            SearchFolderId = searchFolder?.FolderId, FolderId = saveFolder?.FolderId
+        };
+        try
+        {
+            await js.LocalStorageSetItem(ParametersKey, System.Text.Json.JsonSerializer.Serialize(parameters));
+        }
+        catch (JSException)
+        {
+        }
+    }
+
+    // The extraction followed, from the user's runs (T.3a, T24); true while it goes on.
+    private async Task<bool> ReadRunAsync(CancellationToken cancellationToken)
+    {
+        var runs = await store.Summaries.GetDocumentRunsAsync(cancellationToken);
+        if (cancellationToken.IsCancellationRequested)
+            return false;
+        if (runs.IsValid && DocumentProcessRules.ForExtraction(runs.Entity) is { } run)
+            progress = run;
+        // A run that ended with its note: the list has it now (not the first time: the list was just read).
+        if (progress is { Phase: EnumDocumentProcessPhase.Completed } done && done.JobId != listedAfterRun)
+        {
+            listedAfterRun = done.JobId;
+            if (runsRead)
+                await LoadSavedAsync();
+        }
+        runsRead = true;
+        await InvokeAsync(StateHasChanged);
+        return Running;
+    }
+
+    private DocumentProcessRequestDto ExtractionRequest(bool withEstimate) => new()
+    {
+        Kind = EnumDocumentProcessKind.Extraction,
+        ProviderAlias = providerAlias,
+        Language = language?.Trim(),
+        Extraction = ExtractionSectionRules.Request(request, format, words, searchFolder?.FolderId, from, to, saveFolder?.FolderId,
+            withEstimate ? estimate?.Extraction?.Concepts : null, withEstimate ? chosenSourceIds : null)
+    };
+
+    // A field changed: the estimate and the choice of the sources were of the fields as they were.
+    private void Discard()
+    {
+        estimateCancellation?.Cancel();
+        estimate = null;
+        estimateError = null;
+        chosenSourceIds = null;
+    }
+
+    private void OnRequestInput(ChangeEventArgs e)
+    {
+        var value = e.Value?.ToString() ?? "";
+        if (value == request)
+            return;
+        request = value;
+        Discard();
+    }
+
+    private void OnFieldChanged() => Discard();
+
+    private async Task OnKeptFieldChanged()
+    {
+        Discard();
+        await SaveParametersAsync();
+    }
+
+    private Task OnSearchFolderSelected(FolderDto value)
+    {
+        searchFolder = value;
+        return OnKeptFieldChanged();
+    }
+
+    private Task OnSearchFolderReset()
+    {
+        searchFolder = null;
+        return OnKeptFieldChanged();
+    }
+
+    private Task OnSaveFolderSelected(FolderDto value)
+    {
+        saveFolder = value;
+        return OnKeptFieldChanged();
+    }
+
+    private Task OnSaveFolderReset()
+    {
+        saveFolder = null;
+        return OnKeptFieldChanged();
+    }
+
+    // The concepts and the notes it would read; «Cancel» or a change of a field leaves it behind.
+    private Task OnEstimate() => estimating.RunAsync(async () =>
+    {
+        Discard();
+        using var cancellation = CancellationTokenSource.CreateLinkedTokenSource(disposal.Token);
+        estimateCancellation = cancellation;
+        try
+        {
+            var result = await store.Summaries.EstimateDocumentAsync(ExtractionRequest(withEstimate: false), cancellation.Token);
+            if (cancellation.IsCancellationRequested)
+                return;
+            if (result.IsValid)
+                estimate = result.Entity;
+            else
+                estimateError = result.ErrorMessage;
+        }
+        catch (OperationCanceledException) when (cancellation.IsCancellationRequested)
+        {
+        }
+        finally
+        {
+            if (estimateCancellation == cancellation)
+                estimateCancellation = null;
+        }
+    });
+
+    private async Task OnReview()
+    {
+        if (estimate?.Extraction is not { } prepared)
+            return;
+        var result = await dialogService.OpenAsync<AtlasReviewSourcesDialog>(ExtractionSectionRules.ReviewTitle,
+            new Dictionary<string, object?>
+            {
+                [nameof(AtlasReviewSourcesDialog.Prepared)] = prepared,
+                [nameof(AtlasReviewSourcesDialog.Chosen)] = chosenSourceIds
+            },
+            KntDialogs.Framed(KntDialogs.Large()));
+        if (result is AtlasReviewSourcesDialog.Accepted accepted && !disposal.IsCancellationRequested)
+            chosenSourceIds = accepted.Chosen;
+    }
+
+    private Task OnExtract() => starting.RunAsync(async () =>
+    {
+        var result = await store.Summaries.SummarizeDocumentAsync(ExtractionRequest(withEstimate: true), disposal.Token);
+        if (disposal.IsCancellationRequested || !result.IsValid)
+            return;
+        // Queued (behind other jobs) or started: followed until it ends.
+        progress = result.Entity;
+        watch?.Start();
+    });
+
+    private async Task LoadSavedAsync()
+    {
+        var result = await store.Summaries.GetSavedExtractionsAsync(disposal.Token);
+        if (disposal.IsCancellationRequested)
+            return;
+        savedLoadFailed = !result.IsValid;
+        if (result.IsValid)
+        {
+            saved = result.Entity.ToList();
+            savedSelection = saved.Where(s => savedSelection.Any(x => x.NoteId == s.NoteId)).ToList();
+        }
+        await InvokeAsync(StateHasChanged);
+    }
+
+    private void OnSavedContextMenu(DataGridCellMouseEventArgs<SavedExtractionDto> args)
+    {
+        savedSelection = [args.Data!];
+        var actions = new List<KntAction> { new(ExtractionSectionRules.Open, "open_in_new", () => OnOpenSaved(args.Data!)) };
+        if (args.Data!.CanUpdate)
+            actions.Add(new(ExtractionSectionRules.Update, "update", () => OnUpdate(args.Data!)));
+        if (KnowledgeCandidateSectionRules.CanPropose(args.Data))
+            actions.Add(new(KnowledgeCandidateSectionRules.Propose, "lightbulb", () => OnPropose(args.Data)));
+        if (KnowledgeCandidateSectionRules.CanPropose(args.Data))
+            actions.Add(new(KnowledgeAddRules.Add, "playlist_add", () => OnAddToCard(args.Data)));
+        KntActionsMenu.Open(contextMenuService, args, actions);
+    }
+
+    // Opened right after the click (the browser only lets a window open then).
+    private Task OnOpenSaved(SavedExtractionDto item) => item == null ? Task.CompletedTask : kntWindows.OpenEditAsync(item.NoteId);
+
+    private async Task OnPropose(SavedExtractionDto? item)
+    {
+        if (item == null || !KnowledgeCandidateSectionRules.CanPropose(item))
+            return;
+        proposed = null;
+        var done = await dialogService.OpenAsync<AtlasKnowledgeProposeDialog>(KnowledgeCandidateSectionRules.ProposeTitle,
+            new Dictionary<string, object?> { [nameof(AtlasKnowledgeProposeDialog.Extraction)] = item }, KntDialogs.Framed(KntDialogs.Medium()));
+        if (done is KnowledgeCandidateDto candidate)
+            proposed = KnowledgeCandidateSectionRules.Proposed(candidate);
+    }
+
+    // «Add to a card…» (5.5c): the cards read now (this section doesn't show them), then the dialog. The extraction doesn't change.
+    private async Task OnAddToCard(SavedExtractionDto? item)
+    {
+        if (item == null || !KnowledgeCandidateSectionRules.CanPropose(item) || readingCards.IsBusy
+            || !access.Check(user, EnumRoles.ProjectManager, KnowledgeSectionRules.ManageAction))
+            return;
+        proposed = null;
+        List<KnowledgeCardInfoDto>? cards = null;
+        await readingCards.RunAsync(async () =>
+        {
+            var result = await store.Knowledge.GetBaseAsync(disposal.Token);
+            if (result.IsValid)
+                cards = result.Entity.Cards;
+        });
+        if (cards == null || disposal.IsCancellationRequested)
+            return;
+        // The button is no longer busy while the dialog is open.
+        StateHasChanged();
+        var done = await dialogService.OpenAsync<AtlasKnowledgeAddDialog>(KnowledgeAddRules.AddTitle,
+            new Dictionary<string, object?>
+            {
+                [nameof(AtlasKnowledgeAddDialog.From)] = KnowledgeAddRules.From(item),
+                [nameof(AtlasKnowledgeAddDialog.Name)] = KnowledgeCandidateSectionRules.ProposedName(item),
+                [nameof(AtlasKnowledgeAddDialog.NoteIds)] = KnowledgeAddRules.NoteIds(item),
+                [nameof(AtlasKnowledgeAddDialog.Cards)] = cards,
+                [nameof(AtlasKnowledgeAddDialog.ExtractionNoteId)] = item.NoteId
+            },
+            KntDialogs.Framed(KntDialogs.Medium()));
+        if (done is AtlasKnowledgeAddDialog.Done added)
+            proposed = KnowledgeAddRules.Added(added.Added);
+    }
+
+    // «Update» (K31): its notes searched again first (its estimate: without the AI if it kept its concepts; else one call for them, not
+    // made again by the run); then asked with what changed, what it takes and what it does with the note (nothing focused if nothing
+    // changed: Enter doesn't write it again); then a run of the queue, followed as an extraction.
+    private async Task OnUpdate(SavedExtractionDto item)
+    {
+        if (item?.CanUpdate != true || Running || estimating.IsBusy || starting.IsBusy || checkingUpdate.IsBusy)
+            return;
+        DocumentProcessEstimateDto? estimate = null;
+        await checkingUpdate.RunAsync(async () =>
+        {
+            var result = await store.Summaries.EstimateDocumentAsync(ExtractionSectionRules.UpdateRequest(item, providerAlias)!, disposal.Token);
+            if (result.IsValid)
+                estimate = result.Entity;
+        });
+        if (estimate == null || disposal.IsCancellationRequested)
+            return;
+        var question = ExtractionSectionRules.UpdateQuestion(item, estimate.Model, estimate);
+        RenderFragment message = @<div>@foreach (var line in question.Split("\n\n")) { <p class="rz-my-2">@line</p> }</div>;
+        var go = await dialogService.Confirm(message, ExtractionSectionRules.SavedTitle, new ConfirmOptions
+        {
+            OkButtonText = ExtractionSectionRules.Update, CancelButtonText = "Cancel",
+            AutoFocusFirstElement = !ExtractionSectionRules.NothingChanged(item, estimate)
+        });
+        if (go != true || disposal.IsCancellationRequested)
+            return;
+        await starting.RunAsync(async () =>
+        {
+            var result = await store.Summaries.SummarizeDocumentAsync(ExtractionSectionRules.UpdateRequest(item, providerAlias, estimate)!, disposal.Token);
+            if (disposal.IsCancellationRequested || !result.IsValid)
+                return;
+            progress = result.Entity;
+            watch?.Start();
+        });
+    }
+
+    // The estimate going on, or else only this run: the others of the user go on.
+    private Task OnCancel()
+    {
+        if (estimating.IsBusy)
+        {
+            Discard();
+            return Task.CompletedTask;
+        }
+        return canceling.RunAsync(async () =>
+        {
+            if (progress is { } run)
+                await store.Summaries.CancelDocumentAsync(run.JobId, disposal.Token);
+        });
+    }
+
+    public void Dispose()
+    {
+        watch?.Dispose();
+        estimateCancellation?.Cancel();
+        disposal.Cancel();
+        disposal.Dispose();
+    }
+}

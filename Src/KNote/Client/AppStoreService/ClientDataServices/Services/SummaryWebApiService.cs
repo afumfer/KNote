@@ -12,9 +12,10 @@ public class SummaryWebApiService : BaseService, ISummaryWebApiService
 
     }
 
-    public Task<Result<DocumentProcessEstimateDto>> EstimateDocumentAsync(DocumentProcessRequestDto request, CancellationToken cancellationToken = default) =>
+    public Task<Result<DocumentProcessEstimateDto>> EstimateDocumentAsync(DocumentProcessRequestDto request, CancellationToken cancellationToken = default,
+        bool notifyErrors = true) =>
         SendAsync<DocumentProcessEstimateDto>(ct => _httpClient.PostAsJsonAsync("api/summaries/documents/estimate", request, ct),
-            "Estimate the summary", cancellationToken: cancellationToken);
+            "Estimate the summary", cancellationToken: cancellationToken, notifyErrors: notifyErrors);
 
     public Task<Result<DocumentProcessProgressDto>> SummarizeDocumentAsync(DocumentProcessRequestDto request, CancellationToken cancellationToken = default) =>
         SendAsync<DocumentProcessProgressDto>(ct => _httpClient.PostAsJsonAsync("api/summaries/documents", request, ct),
@@ -31,6 +32,9 @@ public class SummaryWebApiService : BaseService, ISummaryWebApiService
     public Task<Result<List<DocumentTranslationDto>>> GetDocumentTranslationsAsync(Guid resourceId, CancellationToken cancellationToken = default) =>
         SendAsync<List<DocumentTranslationDto>>(ct => _httpClient.GetAsync($"api/summaries/documents/{resourceId}/translations", ct),
             "Translations of the document", cancellationToken: cancellationToken);
+
+    public Task<Result<List<SavedExtractionDto>>> GetSavedExtractionsAsync(CancellationToken cancellationToken = default) =>
+        SendAsync<List<SavedExtractionDto>>(ct => _httpClient.GetAsync("api/summaries/extractions", ct), "Saved extractions", cancellationToken: cancellationToken);
 
     public Task<Result<NoisePolicyDto>> GetNoisePolicyAsync(CancellationToken cancellationToken = default) =>
         SendAsync<NoisePolicyDto>(ct => _httpClient.GetAsync("api/summaries/noise-policy", ct), "Noise policy", cancellationToken: cancellationToken);

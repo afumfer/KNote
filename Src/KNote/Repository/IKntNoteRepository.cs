@@ -79,6 +79,8 @@ public interface IKntNoteRepository : IDisposable
     Task<Result<int>> CountNotesInFolderAsync(Guid folderId);
     // KNote Atlas 2.2: every note with what the noise policy needs (its folder, its type and its tags), without its texts.
     Task<Result<List<NoteClassificationDto>>> GetClassificationsAsync();
+    // KNote Atlas, stage 5 (K11): the topic and the text of these notes (the ones that exist), and nothing else. The caller reads them by pages.
+    Task<Result<List<NoteTextDto>>> GetNoteTextsAsync(IReadOnlyCollection<Guid> noteIds);
     // KNote Atlas 2.3 (D6): the notes modified in [from, to) or with a task that started (StartDate or, without it, its creation) or
     // ended (EndDate) in it, with their texts and how many tasks (and with activity in it), resources and relations (both ways).
     // KNote Atlas 3a.3 (A10): also these notes (the ones the history says were changed in the period), with the same counts.

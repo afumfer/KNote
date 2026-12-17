@@ -215,6 +215,9 @@ public class KntService : IKntService, IDisposable
     private IKntSummaryService _summaries;
     public IKntSummaryService Summaries => _summaries ??= new KntSummaryService(this);
 
+    private IKntKnowledgeService _knowledge;
+    public IKntKnowledgeService Knowledge => _knowledge ??= new KntKnowledgeService(this);
+
     public RepositoryRef RepositoryRef
     {
         get { return _repository.RepositoryRef; }

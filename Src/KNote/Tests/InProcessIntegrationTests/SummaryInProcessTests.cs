@@ -3,6 +3,7 @@ using System.Net.Http.Headers;
 using System.Net.Http.Json;
 using System.Text.Json;
 using KNote.Model;
+using KNote.Model.Core;
 using KNote.Model.Dto;
 using KNote.Server.Ai;
 using KNote.Tests.Helpers;
@@ -230,6 +231,287 @@ public class SummaryInProcessTests
         StringAssert.Contains(summary.Description, "## Executive summary\r\n\r\nThe week in short.");
         StringAssert.Contains(summary.Description, "## What happened\r\n\r\n### Home\r\n\r\nThe week in short.");
         CollectionAssert.Contains(summary.TraceNotesTo.Select(r => r.ToId).ToList(), note.NoteId, "related with the note it comes from (D17)");
+    }
+
+    // Stage 5 (5.1b, K32): an extraction of knowledge in the queue of the Server, by a Staff and not by a guest: estimated (its concepts
+    // asked to the AI), made and kept in a new note @KNoteExtraction. Without a semantic index, by words.
+    [TestMethod]
+    public async Task AnExtraction_IsMadeInTheQueue_AndKeptInANewNote_ByAStaff()
+    {
+        var (staff, _) = await NewClientAsync(nameof(EnumRoles.Staff));
+        using var _ = staff;
+        var (guest, _) = await NewClientAsync(nameof(EnumRoles.Guest));
+        using var __ = guest;
+        using var service = _factory.CreateServiceForRepository(0);
+        var word = $"Zx{Guid.NewGuid():N}"[..14];
+        var note = (await service.Notes.NewAsync()).Entity;
+        note.Topic = $"About {word}";
+        note.Description = $"The {word} was a computer with a rubber keyboard.";
+        note.FolderId = (await service.Folders.GetHomeAsync()).Entity.FolderId;
+        var saved = await service.Notes.SaveAsync(note);
+        Assert.IsTrue(saved.IsValid, saved.ErrorMessage);
+        // Each client: the concepts first, then the notes of the batch and the final text.
+        _chatClients.Script = () => new[] { $"Concept: The computer\nSearch: a computer with a keyboard\nKeywords: {word}" }
+            .Concat(Enumerable.Repeat($"It had a rubber keyboard (#{saved.Entity.NoteNumber}).", 10))
+            .Select(text => new List<ChatResponseUpdate> { new(ChatRole.Assistant, text) }).ToList();
+        var request = new DocumentProcessRequestDto
+        {
+            Kind = EnumDocumentProcessKind.Extraction, Language = "English",
+            Extraction = new ExtractionRequestDto { Request = $"What was the {word}?", Words = 300 }
+        };
+
+        var forbidden = await guest.PostAsJsonAsync("api/summaries/documents", request);
+        var noRequest = await staff.PostAsJsonAsync("api/summaries/documents/estimate",
+            new DocumentProcessRequestDto { Kind = EnumDocumentProcessKind.Extraction });
+        var estimate = await staff.PostAsJsonAsync("api/summaries/documents/estimate", request);
+        var started = await staff.PostAsJsonAsync("api/summaries/documents", request);
+
+        Assert.AreEqual(HttpStatusCode.Forbidden, forbidden.StatusCode);
+        Assert.AreEqual(HttpStatusCode.BadRequest, noRequest.StatusCode);
+        StringAssert.Contains(await noRequest.Content.ReadAsStringAsync(), "The request of the extraction is required.");
+        var estimateBody = await estimate.Content.ReadAsStringAsync();
+        Assert.IsTrue(estimate.IsSuccessStatusCode, estimateBody);
+        var estimated = JsonSerializer.Deserialize<Result<DocumentProcessEstimateDto>>(estimateBody, _json)!.Entity;
+        Assert.AreEqual("The computer", estimated.Extraction.Concepts.Single().Name);
+        Assert.AreEqual(1, estimated.Notes);
+        Assert.AreEqual(saved.Entity.NoteId, estimated.Extraction.Sources.Single(s => s.Included).NoteId);
+        Assert.IsTrue(started.IsSuccessStatusCode, await started.Content.ReadAsStringAsync());
+        DocumentProcessProgressDto? progress = null;
+        for (var i = 0; i < 200 && progress?.IsFinished != true; i++)
+        {
+            await Task.Delay(50);
+            progress = await LastRunAsync(staff);
+        }
+        Assert.AreEqual(EnumDocumentProcessPhase.Completed, progress!.Phase, progress.Message);
+        Assert.AreEqual(EnumDocumentProcessKind.Extraction, progress.Kind);
+        Assert.AreEqual($"What was the {word}?", progress.FileName);
+
+        var extraction = (await service.Notes.GetExtendedAsync(progress.NoteId!.Value)).Entity;
+        Assert.AreEqual(KntConst.ExtractionTag, extraction.NoteTypeDto.Name);
+        StringAssert.Contains(extraction.Description, $"It had a rubber keyboard (#{saved.Entity.NoteNumber}).");
+        CollectionAssert.Contains(extraction.TraceNotesTo.Select(r => r.ToId).ToList(), saved.Entity.NoteId, "related with the note it comes from");
+
+        // 5.2b (K31, K35): the saved extractions, for a Staff; «Update» is a run of the same queue, in the same note.
+        var refusedList = await guest.GetAsync("api/summaries/extractions");
+        var list = await staff.GetFromJsonAsync<Result<List<SavedExtractionDto>>>("api/summaries/extractions", _json);
+
+        Assert.AreEqual(HttpStatusCode.Forbidden, refusedList.StatusCode);
+        var listed = list!.Entity.Single(e => e.NoteId == extraction.NoteId);
+        Assert.IsTrue(listed.IsAsWritten && listed.CanUpdate);
+        Assert.AreEqual("The computer", listed.Header!.Concepts!.Single().Name);
+        var update = await staff.PostAsJsonAsync("api/summaries/documents", ExtractionSectionRules.UpdateRequest(listed, null));
+        Assert.IsTrue(update.IsSuccessStatusCode, await update.Content.ReadAsStringAsync());
+        var updateJob = JsonSerializer.Deserialize<Result<DocumentProcessProgressDto>>(await update.Content.ReadAsStringAsync(), _json)!.Entity.JobId;
+        for (var i = 0; i < 200 && (progress?.JobId != updateJob || progress?.IsFinished != true); i++)
+        {
+            await Task.Delay(50);
+            progress = await LastRunAsync(staff);
+        }
+        Assert.AreEqual(EnumDocumentProcessPhase.Completed, progress!.Phase, progress.Message);
+        Assert.AreEqual(extraction.NoteId, progress.NoteId, "the same note: nobody changed it");
+        StringAssert.Contains((await service.Notes.GetAsync(extraction.NoteId)).Entity.Description, "## Changes since ");
+    }
+
+    // Stage 5 (5.3a, K1, K15, K36): the knowledge base. A ProjectManager creates a card (api/knowledge) and writes it in the queue of the
+    // Server (Kind KnowledgeCard), not a Staff; anyone with a session reads the cards and the settings. Without a semantic index, by words.
+    [TestMethod]
+    public async Task ACard_IsCreatedAndWrittenInTheQueue_ByWhoIsResponsible()
+    {
+        var (manager, _) = await NewClientAsync(nameof(EnumRoles.ProjectManager));
+        using var _ = manager;
+        var (staff, _) = await NewClientAsync(nameof(EnumRoles.Staff));
+        using var __ = staff;
+        var (guest, _) = await NewClientAsync(nameof(EnumRoles.Guest));
+        using var ___ = guest;
+        using var service = _factory.CreateServiceForRepository(0);
+        var word = $"Qd{Guid.NewGuid():N}"[..14];
+        var note = (await service.Notes.NewAsync()).Entity;
+        note.Topic = $"About {word}";
+        note.Description = $"The {word} was the operating system of a computer.";
+        note.FolderId = (await service.Folders.GetHomeAsync()).Entity.FolderId;
+        var saved = await service.Notes.SaveAsync(note);
+        Assert.IsTrue(saved.IsValid, saved.ErrorMessage);
+        _chatClients.Script = () => new[] { $"- An operating system #{saved.Entity.NoteNumber}" }
+            .Concat(Enumerable.Repeat($"It was an operating system (#{saved.Entity.NoteNumber}).\n\n## Facts\n\n- An operating system #{saved.Entity.NoteNumber}", 10))
+            .Select(text => new List<ChatResponseUpdate> { new(ChatRole.Assistant, text) }).ToList();
+        var card = new KnowledgeCardNewDto { Name = word, Classes = { "Software" } };
+
+        var refusedCreate = await staff.PostAsJsonAsync("api/knowledge/cards", card);
+        var created = await manager.PostAsJsonAsync("api/knowledge/cards", card);
+        var refusedSettings = await staff.PutAsJsonAsync("api/knowledge/settings", new KnowledgeSettingsDto { Words = 300, MaxSources = 10 });
+        var settings = await guest.GetFromJsonAsync<Result<KnowledgeSettingsDto>>("api/knowledge/settings", _json);
+
+        Assert.AreEqual(HttpStatusCode.Forbidden, refusedCreate.StatusCode);
+        Assert.AreEqual(HttpStatusCode.Forbidden, refusedSettings.StatusCode);
+        Assert.AreEqual(KnowledgeSettingsDto.DefaultWords, settings!.Entity.Words);
+        var createdBody = await created.Content.ReadAsStringAsync();
+        Assert.IsTrue(created.IsSuccessStatusCode, createdBody);
+        var cardId = JsonSerializer.Deserialize<Result<NoteDto>>(createdBody, _json)!.Entity.NoteId;
+        var cards = await guest.GetFromJsonAsync<Result<List<KnowledgeCardInfoDto>>>("api/knowledge/cards", _json);
+        Assert.AreEqual("Software", cards!.Entity.Single(c => c.NoteId == cardId).Classes.Single());
+
+        var write = new DocumentProcessRequestDto
+        {
+            Kind = EnumDocumentProcessKind.KnowledgeCard, Language = "English", KnowledgeCard = new KnowledgeCardRequestDto { NoteId = cardId }
+        };
+        var refusedWrite = await staff.PostAsJsonAsync("api/summaries/documents/estimate", write);
+        var started = await manager.PostAsJsonAsync("api/summaries/documents", write);
+
+        Assert.IsFalse(refusedWrite.IsSuccessStatusCode, "the command is of a ProjectManager");
+        Assert.IsTrue(started.IsSuccessStatusCode, await started.Content.ReadAsStringAsync());
+        DocumentProcessProgressDto? progress = null;
+        for (var i = 0; i < 200 && progress?.IsFinished != true; i++)
+        {
+            await Task.Delay(50);
+            progress = await LastRunAsync(manager);
+        }
+        Assert.AreEqual(EnumDocumentProcessPhase.Completed, progress!.Phase, progress.Message);
+        Assert.AreEqual(EnumDocumentProcessKind.KnowledgeCard, progress.Kind);
+        Assert.AreEqual(cardId, progress.NoteId, "the card itself");
+        var written = (await service.Notes.GetAsync(cardId)).Entity.Description;
+        StringAssert.Contains(written, $"- An operating system (#{saved.Entity.NoteNumber}) <!-- knt-fact {saved.Entity.NoteId} -->");
+        StringAssert.Contains(written, KnowledgeCard.PeopleNotesHeading);
+    }
+
+    // 5.4a: the section «Knowledge base». Anyone with a session reads it (the cards, the classes, the catalog) and «To review»; a
+    // ProjectManager creates a card with notes to start from by their numbers, archives, reactivates and keeps it, not a Staff.
+    [TestMethod]
+    public async Task TheKnowledgeBase_ItsSectionAndItsActions_ByWhoIsResponsible()
+    {
+        var (manager, _) = await NewClientAsync(nameof(EnumRoles.ProjectManager));
+        using var _ = manager;
+        var (staff, _) = await NewClientAsync(nameof(EnumRoles.Staff));
+        using var __ = staff;
+        var (guest, _) = await NewClientAsync(nameof(EnumRoles.Guest));
+        using var ___ = guest;
+        using var service = _factory.CreateServiceForRepository(0);
+        var word = $"Kb{Guid.NewGuid():N}"[..14];
+        var note = (await service.Notes.NewAsync()).Entity;
+        note.Topic = $"About {word}";
+        note.Description = $"The {word} was a network.";
+        note.FolderId = (await service.Folders.GetHomeAsync()).Entity.FolderId;
+        var saved = await service.Notes.SaveAsync(note);
+        Assert.IsTrue(saved.IsValid, saved.ErrorMessage);
+
+        var wrongStart = await manager.PostAsJsonAsync("api/knowledge/cards", new KnowledgeCardNewDto { Name = word, StartNoteNumbers = { 999999 } });
+        var created = await manager.PostAsJsonAsync("api/knowledge/cards",
+            new KnowledgeCardNewDto { Name = word, Classes = { "Networks" }, StartNoteNumbers = { saved.Entity.NoteNumber } });
+
+        Assert.AreEqual(HttpStatusCode.BadRequest, wrongStart.StatusCode);
+        StringAssert.Contains(await wrongStart.Content.ReadAsStringAsync(), "#999999");
+        var createdBody = await created.Content.ReadAsStringAsync();
+        Assert.IsTrue(created.IsSuccessStatusCode, createdBody);
+        var cardId = JsonSerializer.Deserialize<Result<NoteDto>>(createdBody, _json)!.Entity.NoteId;
+        var knowledgeBase = (await guest.GetFromJsonAsync<Result<KnowledgeBaseDto>>("api/knowledge/base", _json))!.Entity;
+        var card = knowledgeBase.Cards.Single(c => c.NoteId == cardId);
+        CollectionAssert.AreEqual(new[] { saved.Entity.NoteId }, card.Header!.StartNoteIds);
+        Assert.IsNotNull(knowledgeBase.CatalogNoteNumber, "the catalog, written with the first card");
+        Assert.IsNotNull(knowledgeBase.Settings);
+
+        var refusedArchive = await staff.PostAsync($"api/knowledge/cards/{cardId}/archive", null);
+        var archived = await manager.PostAsync($"api/knowledge/cards/{cardId}/archive", null);
+        var afterArchive = (await guest.GetFromJsonAsync<Result<KnowledgeBaseDto>>("api/knowledge/base", _json))!.Entity;
+        var reactivated = await manager.PostAsync($"api/knowledge/cards/{cardId}/reactivate", null);
+        var kept = await manager.PostAsync($"api/knowledge/cards/{cardId}/keep", null);
+        var refusedKeepEdited = await staff.PostAsync($"api/knowledge/cards/{cardId}/keep-edited", null);
+        var notEdited = await manager.PostAsync($"api/knowledge/cards/{cardId}/keep-edited", null);
+        var refusedReviewed = await staff.PostAsJsonAsync("api/knowledge/contradictions/reviewed", new KnowledgeContradictionDto { NoteId = cardId, Hash = "x" });
+        var review = await guest.GetFromJsonAsync<Result<List<KnowledgeReviewItemDto>>>("api/knowledge/review", _json);
+
+        Assert.AreEqual(HttpStatusCode.Forbidden, refusedArchive.StatusCode);
+        Assert.IsTrue(archived.IsSuccessStatusCode, await archived.Content.ReadAsStringAsync());
+        Assert.IsTrue(afterArchive.Cards.Single(c => c.NoteId == cardId).IsArchived);
+        Assert.IsTrue(reactivated.IsSuccessStatusCode, await reactivated.Content.ReadAsStringAsync());
+        Assert.IsTrue(kept.IsSuccessStatusCode, await kept.Content.ReadAsStringAsync());
+        Assert.AreEqual(HttpStatusCode.Forbidden, refusedKeepEdited.StatusCode);
+        Assert.AreEqual(HttpStatusCode.BadRequest, notEdited.StatusCode, "not written yet: no edition to keep");
+        StringAssert.Contains(await notEdited.Content.ReadAsStringAsync(), "no edition to keep");
+        Assert.AreEqual(HttpStatusCode.Forbidden, refusedReviewed.StatusCode);
+        Assert.IsTrue(review!.IsValid, review.ErrorMessage);
+        Assert.IsFalse((await service.Knowledge.GetCardsAsync()).Entity.Single(c => c.NoteId == cardId).IsArchived);
+    }
+
+    // 5.5b (K12, K13): the candidates. A Staff proposes a saved extraction; anyone reads them; only a ProjectManager accepts or dismisses.
+    [TestMethod]
+    public async Task TheCandidates_ProposedByAStaff_DecidedByAProjectManager()
+    {
+        var (manager, _) = await NewClientAsync(nameof(EnumRoles.ProjectManager));
+        using var _ = manager;
+        var (staff, _) = await NewClientAsync(nameof(EnumRoles.Staff));
+        using var __ = staff;
+        var (guest, _) = await NewClientAsync(nameof(EnumRoles.Guest));
+        using var ___ = guest;
+        using var service = _factory.CreateServiceForRepository(0);
+        var word = $"Cand{Guid.NewGuid():N}"[..14];
+        var home = (await service.Folders.GetHomeAsync()).Entity.FolderId;
+        var source = (await service.Notes.NewAsync()).Entity;
+        (source.Topic, source.Description, source.FolderId) = ($"About {word}", "x", home);
+        source = (await service.Notes.SaveAsync(source)).Entity;
+        var type = (await service.Repository.NoteTypes.GetAllAsync()).Entity.FirstOrDefault(t => t.Name == KntConst.ExtractionTag)
+            ?? (await service.Repository.NoteTypes.AddAsync(new NoteTypeDto { NoteTypeId = Guid.NewGuid(), Name = KntConst.ExtractionTag })).Entity;
+        var header = new ExtractionHeaderDto { Request = word, Sources = { new() { NoteId = source.NoteId, NoteNumber = source.NoteNumber, Hash = "h" } } };
+        var extraction = (await service.Notes.NewAsync()).Entity;
+        (extraction.Topic, extraction.FolderId, extraction.NoteTypeId) = (word, home, type.NoteTypeId);
+        extraction.Description = $"<!-- knt-extraction {JsonSerializer.Serialize(header, new JsonSerializerOptions(JsonSerializerDefaults.Web))} -->\nText";
+        extraction = (await service.Notes.SaveAsync(extraction)).Entity;
+
+        var refusedProposal = await guest.PostAsJsonAsync("api/knowledge/candidates/propose",
+            new KnowledgeCardProposalDto { ExtractionNoteId = extraction.NoteId, Name = word });
+        var first = await ProposeAsync($"{word} one");
+        var second = await ProposeAsync($"{word} two");
+        var twice = await staff.PostAsJsonAsync("api/knowledge/candidates/propose",
+            new KnowledgeCardProposalDto { ExtractionNoteId = extraction.NoteId, Name = first.Name });
+        var read = await ReadAsync();
+
+        Assert.AreEqual(HttpStatusCode.Forbidden, refusedProposal.StatusCode);
+        Assert.AreEqual(HttpStatusCode.BadRequest, twice.StatusCode);
+        StringAssert.Contains(await twice.Content.ReadAsStringAsync(), "is proposed already");
+        Assert.AreEqual(source.NoteNumber, read.Candidates.Single(c => c.Key == first.Key).Samples.Single().NoteNumber);
+
+        var accept = new KnowledgeCandidateAcceptDto { Key = first.Key, Name = first.Name, Classes = { "Networks" } };
+        var refusedAccept = await staff.PostAsJsonAsync("api/knowledge/candidates/accept", accept);
+        var accepted = await manager.PostAsJsonAsync("api/knowledge/candidates/accept", accept);
+        var refusedDismiss = await staff.PostAsJsonAsync("api/knowledge/candidates/dismiss", second.Key);
+        var dismissed = await manager.PostAsJsonAsync("api/knowledge/candidates/dismiss", second.Key);
+        var gone = await manager.PostAsJsonAsync("api/knowledge/candidates/dismiss", second.Key);
+
+        Assert.AreEqual(HttpStatusCode.Forbidden, refusedAccept.StatusCode);
+        var acceptedBody = await accepted.Content.ReadAsStringAsync();
+        Assert.IsTrue(accepted.IsSuccessStatusCode, acceptedBody);
+        var cardId = JsonSerializer.Deserialize<Result<NoteDto>>(acceptedBody, _json)!.Entity.NoteId;
+        var card = (await service.Knowledge.GetCardsAsync()).Entity.Single(c => c.NoteId == cardId);
+        CollectionAssert.AreEqual(new[] { source.NoteId }, card.Header!.StartNoteIds);
+        Assert.AreEqual(HttpStatusCode.Forbidden, refusedDismiss.StatusCode);
+        Assert.IsTrue(dismissed.IsSuccessStatusCode, await dismissed.Content.ReadAsStringAsync());
+        Assert.AreEqual(HttpStatusCode.BadRequest, gone.StatusCode);
+
+        // «Add to a card…» (5.5c): of a ProjectManager too.
+        var third = await ProposeAsync($"{word} three");
+        var add = new KnowledgeAddNotesDto { CardNoteId = cardId, CandidateKey = third.Key };
+        var refusedAdd = await staff.PostAsJsonAsync("api/knowledge/cards/add-notes", add);
+        var added = await manager.PostAsJsonAsync("api/knowledge/cards/add-notes", add);
+        var nothingNew = await manager.PostAsJsonAsync("api/knowledge/cards/add-notes",
+            new KnowledgeAddNotesDto { CardNoteId = cardId, ExtractionNoteId = extraction.NoteId });
+        Assert.AreEqual(HttpStatusCode.Forbidden, refusedAdd.StatusCode);
+        var addedBody = await added.Content.ReadAsStringAsync();
+        Assert.IsTrue(added.IsSuccessStatusCode, addedBody);
+        var addedNotes = JsonSerializer.Deserialize<Result<KnowledgeAddedNotesDto>>(addedBody, _json)!.Entity;
+        Assert.AreEqual((cardId, 0, 1), (addedNotes.Card.NoteId, addedNotes.Added, addedNotes.AlreadyThere));
+        Assert.AreEqual(HttpStatusCode.BadRequest, nothingNew.StatusCode);
+        Assert.IsFalse((await ReadAsync()).Candidates.Any(c => c.Key == third.Key));
+        Assert.IsFalse((await ReadAsync()).Candidates.Any(c => c.Key == first.Key || c.Key == second.Key));
+
+        async Task<KnowledgeCandidateDto> ProposeAsync(string name)
+        {
+            var response = await staff.PostAsJsonAsync("api/knowledge/candidates/propose",
+                new KnowledgeCardProposalDto { ExtractionNoteId = extraction.NoteId, Name = name });
+            var body = await response.Content.ReadAsStringAsync();
+            Assert.IsTrue(response.IsSuccessStatusCode, body);
+            return JsonSerializer.Deserialize<Result<KnowledgeCandidateDto>>(body, _json)!.Entity;
+        }
+
+        async Task<KnowledgeCandidatesDto> ReadAsync() =>
+            (await guest.GetFromJsonAsync<Result<KnowledgeCandidatesDto>>("api/knowledge/candidates", _json))!.Entity;
     }
 
     // 2.4 (D9, C2): a batch of doubtful notes asked to the AI, by a Staff, and its answers used by the selection.

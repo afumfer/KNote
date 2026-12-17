@@ -147,6 +147,10 @@ public class CommandAuthorizationMatrixTests
             "KntSummaryPrepareSelectionAsyncCommand", "KntSummarySaveRelevanceCorrectionsAsyncCommand",
             "KntSummaryGetNotesToClassifyAsyncCommand", "KntSummarySaveRelevanceAiAnswersAsyncCommand",
             "KntSummaryPreparePeriodAsyncCommand", "KntSummarySavePeriodSummaryAsyncCommand");
+        // KNote Atlas, stage 5 (K32): an extraction of knowledge, as a summary (who asks for summaries).
+        Add(nameof(EnumRoles.Staff),
+            "KntSummaryPrepareExtractionAsyncCommand", "KntSummarySaveExtractionAsyncCommand",
+            "KntSummaryGetSavedExtractionsAsyncCommand");
 
         Add(nameof(EnumRoles.ProjectManager),
             "KntFoldersSaveAsyncCommand", "KntFoldersDeleteAsyncCommand",
@@ -156,11 +160,33 @@ public class CommandAuthorizationMatrixTests
             // KNote Atlas: creating the notes of the context of the AI (who saves them, too).
             "KntAtlasContextCreateProfileAsyncCommand", "KntAtlasContextFillProfileFoldersAndTypesAsyncCommand",
             "KntAtlasContextCreateGlossaryAsyncCommand", "KntAtlasContextCustomizeTaskAsyncCommand",
+            // ... and deciding the terms proposed for the glossary (stage 5, K23).
+            "KntAtlasContextAcceptGlossaryProposalAsyncCommand", "KntAtlasContextDismissGlossaryProposalAsyncCommand",
             // KNote Atlas, stage 2 (2.2, D3): keeping the noise policy (the person responsible).
             "KntSummarySaveNoisePolicyAsyncCommand",
             // KNote Atlas, stage 3b (B16, B20): the scheduled summaries (the person in charge: they carry email addresses).
             "KntSummaryGetScheduledSummariesAsyncCommand", "KntSummarySaveScheduledSummariesAsyncCommand",
-            "KntSummaryRunScheduledSummaryNowAsyncCommand");
+            "KntSummaryRunScheduledSummaryNowAsyncCommand",
+            // KNote Atlas, stage 5 (5.3a, K1, K15, K36): the knowledge base, its cards and its settings (the person responsible).
+            "KntKnowledgeSaveSettingsAsyncCommand", "KntKnowledgeCreateCardAsyncCommand", "KntKnowledgePrepareCardAsyncCommand",
+            "KntKnowledgeSaveCardAsyncCommand", "KntKnowledgeMarkContradictionReviewedAsyncCommand", "KntKnowledgeArchiveCardAsyncCommand",
+            "KntKnowledgeReactivateCardAsyncCommand", "KntKnowledgeKeepCardAsyncCommand", "KntKnowledgeKeepEditedCardAsyncCommand",
+            "KntKnowledgeAcceptCandidateAsyncCommand", "KntKnowledgeDismissCandidateAsyncCommand",
+            "KntKnowledgeAddNotesToCardAsyncCommand");
+
+        // KNote Atlas, stage 5 (5.3b.1, K14): the maintenance of the knowledge base, as the other jobs of KNote Atlas (only with the job on
+        // and its lease here).
+        Add(nameof(EnumRoles.Staff),
+            "KntKnowledgeNextCardToMaintainAsyncCommand", "KntKnowledgePrepareCardToMaintainAsyncCommand",
+            "KntKnowledgeSaveCardFromMaintenanceAsyncCommand", "KntKnowledgeDetectCandidatesAsyncCommand");
+
+        // KNote Atlas, stage 5 (5.5a, K13): proposing a card, as making an extraction.
+        Add(nameof(EnumRoles.Staff), "KntKnowledgeProposeCardAsyncCommand");
+
+        // KNote Atlas, stage 5 (5.3a): reading the knowledge base, as any note.
+        Add(nameof(EnumRoles.Guest), "KntKnowledgeGetSettingsAsyncCommand", "KntKnowledgeGetCardsAsyncCommand",
+            "KntKnowledgeGetCardsToReviewAsyncCommand", "KntKnowledgeGetBaseAsyncCommand", "KntKnowledgeGetCandidatesAsyncCommand",
+            "KntAtlasContextGetGlossaryProposalsAsyncCommand");
 
         // Repository administration.
         Add(nameof(EnumRoles.Admin),

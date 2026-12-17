@@ -37,6 +37,8 @@ public static class KntSections
     public static readonly KntSection AtlasNoisePolicy = new("Noise policy", "atlas?tab=noise", "filter_alt_off");
     public static readonly KntSection AtlasPeriodSummary = new("Period summary", "atlas?tab=summary", "date_range");
     public static readonly KntSection AtlasScheduledSummaries = new("Scheduled summaries", "atlas?tab=scheduled", "event_repeat");
+    public static readonly KntSection AtlasExtraction = new("Extract knowledge", "atlas?tab=extraction", "auto_stories");
+    public static readonly KntSection AtlasKnowledge = new("Knowledge base", "atlas?tab=knowledge", "local_library");
     // The laboratory of the search by meaning (ProjectManager), only in the Web.
     public static readonly KntSection SearchEvaluation = new("Search evaluation", "atlas?tab=evaluation", "query_stats");
     // The retention of the history of the notes (H25), a tab of the admin panel.

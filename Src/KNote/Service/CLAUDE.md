@@ -53,6 +53,10 @@ funcionalidad está en `Docs/Dev/` (tabla en el `CLAUDE.md` raíz).
 - **Notas del sistema** (`KntSystemNotes`, `internal`): las crean y las encuentran sus funciones, con la creación serializada por
   base de datos (`FindOrCreateAsync`); con varias carpetas del mismo nombre se usa la más antigua. Todo por los servicios de cada
   dominio, nunca por el repositorio.
+- **Base de conocimiento**: una ficha se prepara (sin IA), la escribe `Ai/` en minutos y se guarda; al guardar se comprueba otra vez todo lo
+  que una persona pudo cambiar. Lo que se compara con las notas usa `ReadSince`, no `Date`. Las listas que escriben a la vez un trabajo y
+  las personas (candidatas, términos propuestos), siempre con `KntAiValues.UpdateAsync` (condicional, con reintento). Ver
+  `Docs/Dev/Atlas-conocimiento.md`.
 - **Alarmas que vencen**: se consumen con una actualización condicional (`ConsumeDueMessagesAsync`): cada alarma la recibe un
   solo consumidor aunque consulten a la vez la Web, el `Server` y `ClientWin`. Ver `Docs/Dev/Notas.md`.
 - **Texto de la IA**: `TextLineEndings.ToCrLf` antes de guardarlo (regla del `CLAUDE.md` raíz).

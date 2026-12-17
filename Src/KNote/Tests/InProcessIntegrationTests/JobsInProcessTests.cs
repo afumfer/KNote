@@ -147,7 +147,7 @@ public class JobsInProcessTests
         {
             KLogId = Guid.NewGuid(), EntityName = HistoryEntities.Job, EntityId = JobLogRules.JobId(JobKinds.DocumentProcess),
             ActionType = nameof(EnumHistoryAction.Ran), Origin = nameof(EnumHistoryOrigin.KNote), RegistryDateTime = DateTime.Now.AddMinutes(-5),
-            LastDateTime = DateTime.Now.AddMinutes(-5), RegistryMessage = "1 run", EntityTitle = "Summary or translation",
+            LastDateTime = DateTime.Now.AddMinutes(-5), RegistryMessage = "1 run", EntityTitle = "Summaries, extractions and cards",
             ChangeDetails = new JobRunDetailsDto { Runs = 1, Notes = { new JobNoteDto { NoteId = note.NoteId, NoteNumber = note.NoteNumber, Topic = note.Topic } } }.ToJson()
         };
         Assert.IsTrue((await service.Repository.History.WriteAsync(new KLogWriteDto { Row = recent })).IsValid);

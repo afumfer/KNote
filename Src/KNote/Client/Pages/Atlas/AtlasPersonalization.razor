@@ -3,7 +3,7 @@
 @inject KntWindows kntWindows
 
 @* KNote Atlas, the tab «AI personalization» (chapters 19–21): the context the AI receives in the session's repository. Each
-   section reads its own part: the profile and the glossary side by side, the instructions of the tasks and what the AI
+   section reads its own part: the profile and the glossary side by side, the terms proposed for the glossary (5.6b), the instructions of the tasks and what the AI
    receives (the result of the three, Staff). The notes are written in the note editor of always, in its own window: when
    one is saved there, the tab is read again. *@
 
@@ -23,6 +23,7 @@
             <AtlasGlossarySection @ref="glossary" Changed="RefreshPromptAsync" />
         </RadzenColumn>
     </RadzenRow>
+    <AtlasGlossaryProposals @ref="proposals" Changed="OnTermAcceptedAsync" />
     <AtlasTaskPromptsSection @ref="tasks" Changed="RefreshPromptAsync" />
     <AuthorizeView Roles="Staff, ProjectManager, Admin">
         <Authorized>
@@ -34,6 +35,7 @@
 @code {
     private AtlasProfileSection? profile;
     private AtlasGlossarySection? glossary;
+    private AtlasGlossaryProposals? proposals;
     private AtlasTaskPromptsSection? tasks;
     private AtlasPromptSection? prompt;
 
@@ -41,9 +43,12 @@
 
     private Task RefreshPromptAsync() => prompt?.RefreshAsync() ?? Task.CompletedTask;
 
+    private Task OnTermAcceptedAsync() => Task.WhenAll(glossary?.RefreshAsync() ?? Task.CompletedTask, RefreshPromptAsync());
+
     private void OnNoteSaved(Guid noteId) => _ = InvokeAsync(() => Task.WhenAll(
         profile?.RefreshAsync() ?? Task.CompletedTask,
         glossary?.RefreshAsync() ?? Task.CompletedTask,
+        proposals?.RefreshAsync() ?? Task.CompletedTask,
         tasks?.RefreshAsync() ?? Task.CompletedTask,
         RefreshPromptAsync()));
 

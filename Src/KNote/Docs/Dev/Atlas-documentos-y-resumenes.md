@@ -186,7 +186,7 @@ nunca lo pisa la IA, y describir o leer un recurso nunca cambia la fecha de modi
   tiene varias ejecuciones**: una `DocumentProcessRun` por resumen, traducción o resumen de un periodo (servicio, repositorio, petición,
   `JobId` y progreso), la más nueva primero; la misma petición (`DocumentProcessRules.RunKey` con el modelo) da la que hay; 5 vivas como mucho
   por repositorio (`SummaryTexts.TooMany`), las terminadas se olvidan pasadas las 20. Cada una es un trabajo propio (`DesktopJobs.RunOwn`);
-  `Find`/`FindPeriod` dan la que sigue cada ventana; `Cancel` la quita de la cola o la para; `CancelAll` al cerrar la app.
+  `Find`/`FindPeriod`/`FindExtraction` dan la que sigue cada ventana; `Cancel` la quita de la cola o la para; `CancelAll` al cerrar la app.
   `DocumentProcessingProgressChanged` lleva su `Run` y cada ventana atiende solo la suya. `StatusBarText`: la que corre y «(+N queued)».
 - **El texto de un documento** (`Views/DocumentTextForm`, sin `Ctrl` propio: `NoteEditorCtrl.GetDocumentTextAsync`/`ReadDocumentAsync`;
   solo un documento guardado, `CanReadNow`): el texto entero (`DocumentTexts.Readable`), metido en la caja a trozos con progreso.

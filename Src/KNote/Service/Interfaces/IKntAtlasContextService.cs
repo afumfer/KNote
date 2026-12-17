@@ -34,6 +34,15 @@ public interface IKntAtlasContextService
     /// <summary>The glossary: the one there is or a new one with its empty table. ProjectManager.</summary>
     Task<Result<NoteDto>> CreateGlossaryAsync();
 
+    /// <summary>The terms proposed for the glossary (stage 5, K21-K23), by the AI when it writes a card or by a person. Any user.</summary>
+    Task<Result<List<GlossaryProposalDto>>> GetGlossaryProposalsAsync();
+
+    /// <summary>A proposal accepted, as proposed or changed: added to the glossary. The ones left. ProjectManager.</summary>
+    Task<Result<List<GlossaryProposalDto>>> AcceptGlossaryProposalAsync(GlossaryProposalAcceptDto proposal);
+
+    /// <summary>A proposal dismissed, by its key: the AI doesn't propose it again. The ones left. ProjectManager.</summary>
+    Task<Result<List<GlossaryProposalDto>>> DismissGlossaryProposalAsync(string key);
+
     /// <summary>The window «Task instructions»: each task with its state and its note. Any user.</summary>
     Task<Result<List<AtlasTaskPromptStatusDto>>> GetTaskPromptsAsync();
 

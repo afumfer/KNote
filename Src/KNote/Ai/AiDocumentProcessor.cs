@@ -12,7 +12,7 @@ namespace KNote.Ai;
 
 /// <summary>
 /// Summarizes or translates a long document of a note (KNote Atlas, stage 2, CU-43, D21), the same in the Server and in ClientWin.
-/// A period summary (2.5) is one more kind: AiPeriodSummarizer. The summary: the document in pieces (its pages, or parts cut by paragraphs), read by AiSummaryEngine with the task
+/// A period summary (2.5) is one more kind: AiPeriodSummarizer. An extraction of knowledge (stage 5), another: AiKnowledgeExtractor. The summary: the document in pieces (its pages, or parts cut by paragraphs), read by AiSummaryEngine with the task
 /// SummarizeLongDocument, and kept in a new note (IKntSummaryService.SaveDocumentSummaryAsync); canceled or failed, nothing is kept.
 /// The translation (2.1b): part by part (DocumentTranslationRules) with the task TranslateDocument and the glossary terms of each part,
 /// kept as it goes in the document of a new note (IKntSummaryService.SaveDocumentTranslationAsync); canceled or failed, what was
@@ -29,13 +29,23 @@ public static class AiDocumentProcessor
         {
             EnumDocumentProcessKind.Translate => TranslateAsync(service, createChatClient, provider, request, progress, logger, cancellationToken),
             EnumDocumentProcessKind.PeriodSummary => AiPeriodSummarizer.SummarizeAsync(service, createChatClient, provider, request, progress, logger, cancellationToken),
+            EnumDocumentProcessKind.Extraction => AiKnowledgeExtractor.ExtractAsync(service, createChatClient, provider, request, progress, logger, cancellationToken),
+            EnumDocumentProcessKind.KnowledgeCard => AiKnowledgeWriter.WriteAsync(service, createChatClient, provider, request, progress, logger, cancellationToken),
             _ => SummarizeAsync(service, createChatClient, provider, request, progress, logger, cancellationToken)
         };
 
-    /// <summary>What the summary or the translation of the document would take: pages, calls and, with the pace of the model, its time (D18).</summary>
+    /// <summary>
+    /// What the summary or the translation of the document would take: pages, calls and, with the pace of the model, its time (D18).
+    /// An extraction of knowledge without its concepts asks the AI for them (createChatClient; without it, an error).
+    /// </summary>
     public static async Task<Result<DocumentProcessEstimateDto>> EstimateAsync(IKntService service, AiProviderRef provider,
-        DocumentProcessRequestDto request, ILogger logger = null, CancellationToken cancellationToken = default)
+        DocumentProcessRequestDto request, ILogger logger = null, CancellationToken cancellationToken = default,
+        Func<AiProviderRef, IChatClient> createChatClient = null)
     {
+        if (request?.Kind == EnumDocumentProcessKind.Extraction)
+            return await AiKnowledgeExtractor.EstimateAsync(service, createChatClient, provider, request, logger, cancellationToken);
+        if (request?.Kind == EnumDocumentProcessKind.KnowledgeCard)
+            return await AiKnowledgeWriter.EstimateAsync(service, provider, request, logger, cancellationToken);
         if (request.Kind == EnumDocumentProcessKind.Translate)
             return await EstimateTranslationAsync(service, provider, request, logger, cancellationToken);
         if (request.Kind == EnumDocumentProcessKind.PeriodSummary)
@@ -132,7 +142,7 @@ public static class AiDocumentProcessor
                 Final: notes => LongDocumentRules.FinalRequest(document.FileName, document.PagesCount, document.Paged, notes, request.Length, request.Language),
                 FinalOutputTokens: SummaryBatches.OutputTokens((int)request.Length));
             var outcome = await AiSummaryEngine.RunAsync(chatClient, provider, system, contextTokens, pieces, requests,
-                step => Report(step.Phase, step.CallsDone, step.CallsTotal), cancellationToken);
+                step => Report(step.Phase, step.CallsDone, step.CallsTotal), cancellationToken, logger);
 
             cancellationToken.ThrowIfCancellationRequested();
             Report(EnumDocumentProcessPhase.Saving, outcome.Calls, outcome.Calls);
@@ -165,7 +175,7 @@ public static class AiDocumentProcessor
             progress?.Report(current.Copy());
             return new Result<DocumentProcessProgressDto>(current.Copy());
         }
-        catch (Exception ex) when (ex is not OperationCanceledException)
+        catch (Exception ex) when (!cancellationToken.IsCancellationRequested)
         {
             logger?.LogWarning(ex, "KNote Atlas: the summary of the resource {resourceId} failed.", request.ResourceId);
             return Failed(current, ex.Message, progress);
@@ -407,7 +417,7 @@ public static class AiDocumentProcessor
             progress?.Report(current.Copy());
             return new Result<DocumentProcessProgressDto>(current.Copy());
         }
-        catch (Exception ex) when (ex is not OperationCanceledException)
+        catch (Exception ex) when (!cancellationToken.IsCancellationRequested)
         {
             logger?.LogWarning(ex, "KNote Atlas: the translation of the resource {resourceId} failed.", request.ResourceId);
             await KeepWhatWasDoneAsync();
