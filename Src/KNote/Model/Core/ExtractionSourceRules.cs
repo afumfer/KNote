@@ -2,6 +2,7 @@ using System;
 using System.Collections.Generic;
 using System.Globalization;
 using System.Linq;
+using System.Text.RegularExpressions;
 using KNote.Model.Dto;
 
 namespace KNote.Model.Core;
@@ -87,6 +88,38 @@ public static class ExtractionSourceRules
 
     /// <summary>The notes of a concept the search widens from: its first MaxWidenedFrom.</summary>
     public static List<Found> WidenFrom(IReadOnlyList<Found> ofConcept) => (ofConcept ?? new List<Found>()).Take(MaxWidenedFrom).ToList();
+
+    /// <summary>
+    /// What the search of always is asked for a keyword (stage 6.2): its words together, between quotes when it has several (a phrase,
+    /// not each word anywhere in the note), without the quotes or a leading «!» of the search's own marks. Null: nothing to search.
+    /// </summary>
+    public static string KeywordSearch(string keyword)
+    {
+        var words = KeywordWords(keyword);
+        if (words.Count == 0)
+            return null;
+        var text = string.Join(" ", words);
+        return words.Count > 1 ? $"\"{text}\"" : text;
+    }
+
+    /// <summary>
+    /// Whether a keyword is in the text as whole words (its words in a row, whatever space between them; each one also with the «s» or
+    /// «es» of a plural), without minding capitals or accents: «dirigible» is in «dos dirigibles», not in «E/S redirigible»; «Apolo» is not
+    /// in «apology», nor «luna» in «Lunar». The search of always finds it anywhere in a word: a note found by words is kept only if this is
+    /// so in one of the parts searched (stage 6.2).
+    /// </summary>
+    public static bool HasTheWords(string text, string keyword)
+    {
+        var words = KeywordWords(keyword).Select(GlossaryTable.Normalize).Where(w => w.Length > 0).ToList();
+        if (words.Count == 0 || string.IsNullOrEmpty(text))
+            return false;
+        var pattern = @"(?<![\p{L}\p{N}])" + string.Join(@"\s+", words.Select(w => Regex.Escape(w) + "(?:e?s)?")) + @"(?![\p{L}\p{N}])";
+        return Regex.IsMatch(GlossaryTable.Normalize(text), pattern, RegexOptions.CultureInvariant);
+    }
+
+    private static List<string> KeywordWords(string keyword) =>
+        (keyword ?? "").Replace("\"", " ").Split((char[])null, StringSplitOptions.RemoveEmptyEntries)
+            .Select(w => w.TrimStart('!')).Where(w => w.Length > 0).ToList();
 
     /// <summary>
     /// Every way each note was found, as one per note: its best way (found by a search before one level out; then the highest score), with

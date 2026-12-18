@@ -27,6 +27,34 @@ public class ExtractionSourceRulesTests
         Assert.AreEqual(0.3, ExtractionSourceRules.WidenedScore(0.6, EnumExtractionReason.Suggested), 0.001);
     }
 
+    // 6.2: the search of always finds a keyword anywhere in a word; the extraction keeps a note only if it has the whole words (or plurals).
+    [TestMethod]
+    [DataRow("Diseñó un dirigible con armadura", "dirigible", true)]
+    [DataRow("Dos DIRIGIBLES", "dirigible", true)]
+    [DataRow("Los zepelines alemanes", "zepelín", true)]
+    [DataRow("Entrada y salida redirigible", "dirigible", false)]
+    [DataRow("Sinclair issued an apology to buyers", "Apolo", false)]
+    [DataRow("El <b>Programa Apolo</b> de la NASA", "apolo", true)]
+    [DataRow("Las misiones Apolo.", "apolo", true)]
+    [DataRow("La revolución francesa", "Revolucion Francesa", true)]
+    [DataRow("La Revolución\r\n  francesa", "revolución francesa", true)]
+    [DataRow("Una revolución en la escena QL francesa", "revolución francesa", false)]
+    [DataRow("Within games like Lunar", "luna", false)]
+    [DataRow("El tema Luna de Windows XP", "luna", true)]
+    [DataRow("", "luna", false)]
+    [DataRow("La luna", " \"!\" ", false)]
+    public void AKeyword_IsInTheText_AsWholeWords(string text, string keyword, bool expected) =>
+        Assert.AreEqual(expected, ExtractionSourceRules.HasTheWords(text, keyword));
+
+    [TestMethod]
+    [DataRow("Apolo", "Apolo")]
+    [DataRow("  revolución   francesa ", "\"revolución francesa\"")]
+    [DataRow("\"misión lunar\"", "\"misión lunar\"")]
+    [DataRow("!Apolo", "Apolo")]
+    [DataRow(" \" ", null)]
+    public void AKeyword_OfSeveralWords_IsSearchedAsAPhrase(string keyword, string? expected) =>
+        Assert.AreEqual(expected, ExtractionSourceRules.KeywordSearch(keyword));
+
     [TestMethod]
     public void AConcept_JoinsItsSearches_AtMost30OfEach()
     {

@@ -32,7 +32,11 @@ propuestos**, los que las fichas encuentran para el glosario: las dos cosas espe
   preguntar.
 - **Fuentes, sin IA** (`PrepareExtractionAsync`, Staff; `Service/Core/KntExtractionSources`, reglas en `Model/Core/ExtractionSourceRules`):
   por concepto, por significado (desde 0,45, 30 notas, la mejor frase de cada nota) y por palabras (una búsqueda por palabra clave,
-  ordenadas por cuántas coinciden y por fecha). **La carpeta (con sus subcarpetas) y el periodo (fecha o historial, como la selección; solo
+  ordenadas por cuántas coinciden y por fecha). **Por palabras** (6.2): la búsqueda de siempre (`KeywordSearch`: varias palabras, entre
+  comillas, como frase), y de lo que encuentra se queda solo la nota que tiene la palabra clave **entera** (`HasTheWords`: también con la
+  «s» o «es» del plural, sin mayúsculas ni acentos) en su título, etiquetas, texto, tareas o recursos: «Apolo» no es *apology* ni
+  «dirigible», «redirigible». Se comprueban de la más reciente a la más antigua, por páginas de 50, hasta 30 de cada palabra: una palabra
+  que tienen muchas notas no lee el repositorio entero. **La carpeta (con sus subcarpetas) y el periodo (fecha o historial, como la selección; solo
   «desde», hasta hoy) limitan solo la búsqueda.** Desde las 15 primeras de cada concepto, un nivel más sin límite de carpeta ni periodo:
   relaciones de las personas, sugeridas (`@Mentions`, `@Similar`) y citas del texto con la marca del repositorio. Puntuación: directa,
   la similitud (o 0,5 por palabras, +0,1 por las dos, +0,05 por otro concepto, hasta 0,15); un nivel más, la de la nota de origen por 0,6
@@ -309,9 +313,9 @@ propuestos**, los que las fichas encuentran para el glosario: las dos cosas espe
     las fichas y los descartes al escribir, no al empezar: lo que una persona descarta durante la detección no vuelve.
   - **Aceptar** (`AcceptCandidateAsync`, ProjectManager) crea la ficha con `CreateCardAsync` y sus 20 primeras notas como notas de partida;
     con otro nombre, la candidata queda también como descartada, o volvería al día siguiente. Crear una ficha quita la candidata de su
-    nombre. **Descartar** (`DismissCandidateAsync`, ProjectManager) escribe primero el descarte. **Proponer** (`ProposeCardAsync`, Staff)
-    añade una candidata desde una extracción guardada, con sus fuentes; las detecciones la conservan, y se puede proponer algo ya
-    descartado.
+    nombre. **Descartar** (`DismissCandidateAsync`, ProjectManager) escribe primero el descarte. **Proponer** (`ProposeCardAsync`, Staff; desde
+    la 6.2, también el asistente, con `NoteIds`) añade una candidata desde una extracción guardada, con sus fuentes;
+    las detecciones la conservan, y se puede proponer algo ya descartado.
   - El trabajo la hace al empezar, **una vez al día** (`DetectCandidatesAsync`, Staff, solo con el trabajo encendido y su testigo aquí). Si
     falla, solo se anota en el log y las fichas siguen; si una persona espera, se deja sin escribir nada y se repite en la siguiente
     ejecución.

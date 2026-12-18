@@ -49,6 +49,8 @@ public static class KnowledgeCandidateSectionRules
         EnumKnowledgeCandidateSource.Similar => "Similar notes",
         EnumKnowledgeCandidateSource.Extraction => $"Extraction #{candidate.ExtractionNoteNumber}" +
             (string.IsNullOrWhiteSpace(candidate.ProposedBy) ? "" : $" ({candidate.ProposedBy})"),
+        EnumKnowledgeCandidateSource.Assistant => "From the assistant" +
+            (string.IsNullOrWhiteSpace(candidate.ProposedBy) ? "" : $" ({candidate.ProposedBy})"),
         _ => ""
     };
 

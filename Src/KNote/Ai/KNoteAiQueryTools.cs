@@ -52,7 +52,7 @@ public partial class KNoteAiTools
         if (_attachments.Count == 0)
             hidden.Add(AiActionRules.AttachFile);
         if (!_host.CanProcessDocuments)
-            hidden.Add(AiActionRules.ProcessDocument);
+            hidden.AddRange([AiActionRules.ProcessDocument, AiActionRules.ExtractKnowledge]);
         if (!ModelSeesImages)
         {
             hidden.Add(ViewNoteImagesName);

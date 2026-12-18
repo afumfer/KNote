@@ -22,6 +22,8 @@ internal static class KntExtractionSources
 {
     // The «period» of the reading of notes by their ids only (GetSelectionSourcesAsync from == to: no note of a period).
     private static readonly DateTime NoPeriod = new(2000, 1, 1);
+    // The notes found by a keyword whose words are checked at a time (KeywordsAsync).
+    private const int KeywordCheckPage = 50;
 
     // maxSources: the most notes read (a card of the knowledge base reads fewer, K36); startNoteIds: the notes a card starts from (K4),
     // found and read before any other, and widened from as the first ones of a concept.
@@ -55,6 +57,9 @@ internal static class KntExtractionSources
 
         // The searches of each concept.
         var meaning = await MeaningAsync(service, request, concepts, scope, prepared, cancellationToken);
+        // The data and the text of the notes, read once: by the search by words and by what comes after.
+        var sources = new Dictionary<Guid, NoteSelectionSourceDto>();
+        var partsTexts = new Dictionary<Guid, string>();
         var found = new List<ExtractionSourceRules.Found>();
         var widenFrom = new List<ExtractionSourceRules.Found>();
         var kNoteFound = new HashSet<Guid>();
@@ -62,7 +67,7 @@ internal static class KntExtractionSources
         {
             cancellationToken.ThrowIfCancellationRequested();
             var byMeaning = meaning.GetValueOrDefault(concept.Name) ?? new List<(Guid, float)>();
-            var byWords = await KeywordsAsync(service, concept, scope, result);
+            var byWords = await KeywordsAsync(service, concept, scope, sources, partsTexts, IsKNotes, result);
             if (byWords == null)
                 return null;
             kNoteFound.UnionWith(byMeaning.Select(m => m.Item1).Concat(byWords.Select(k => k.Item1)).Where(IsKNotes));
@@ -81,7 +86,6 @@ internal static class KntExtractionSources
         }
 
         // One level out from the first ones of each concept (each note read once, the best way it was found).
-        var sources = new Dictionary<Guid, NoteSelectionSourceDto>();
         if (!await LoadAsync(service, widenFrom.Select(f => f.NoteId), sources, result))
             return null;
         var kNoteTypeIds = await KntRelationTypes.KNoteTypeIdsAsync(service);
@@ -239,29 +243,90 @@ internal static class KntExtractionSources
         return meaning;
     }
 
-    // The notes of a concept by words: each keyword searched as always (in the topic, the text, the tasks and the resources); the ones
-    // that have more keywords first, then the most recently modified. Null: an error.
-    private static async Task<List<(Guid, string)>> KeywordsAsync(IKntService service, ExtractionConceptDto concept, HashSet<Guid> scope, ResultBase result)
+    // The notes of a concept by words: each keyword searched as always (in the topic, the text, the tasks and the resources; one of several
+    // words as a phrase), and kept only where it is as whole words (6.2: «Apolo» is not «apology»); the ones that have more keywords first, then
+    // the most recently modified. Null: an error.
+    private static async Task<List<(Guid, string)>> KeywordsAsync(IKntService service, ExtractionConceptDto concept, HashSet<Guid> scope,
+        Dictionary<Guid, NoteSelectionSourceDto> sources, Dictionary<Guid, string> partsTexts, Func<Guid, bool> isKNotes, ResultBase result)
     {
         var matches = new Dictionary<Guid, (string Keyword, int Count, DateTime Modified)>();
         foreach (var keyword in (concept.Keywords ?? new List<string>()).Where(k => !string.IsNullOrWhiteSpace(k)))
         {
+            var search = ExtractionSourceRules.KeywordSearch(keyword);
+            if (search == null)
+                continue;
             var found = await service.Notes.GetSearchMinimalAsync(new NotesSearchDto
             {
-                TextSearch = keyword.Trim(), SearchInDescription = true, SearchInNoteTasks = true, SearchInResources = true
+                TextSearch = search, SearchInDescription = true, SearchInNoteTasks = true, SearchInResources = true
             });
             if (!found.IsValid)
             {
                 result.AddListErrorMessage(found.ListErrorMessage);
                 return null;
             }
-            foreach (var note in found.Entity.Where(n => scope.Contains(n.NoteId)))
-                matches[note.NoteId] = matches.TryGetValue(note.NoteId, out var match)
-                    ? (match.Keyword, match.Count + 1, match.Modified)
-                    : (keyword.Trim(), 1, note.ModificationDateTime);
+            // Checked from the most recently modified, by pages, until MaxPerSearch of this keyword are kept (KNote's own notes not
+            // counted): a word that many notes have doesn't read the whole repository.
+            var inScope = found.Entity.Where(n => scope.Contains(n.NoteId))
+                .OrderByDescending(n => n.ModificationDateTime).ThenBy(n => n.NoteId).ToList();
+            var kept = 0;
+            foreach (var page in inScope.Chunk(KeywordCheckPage))
+            {
+                if (kept >= ExtractionSourceRules.MaxPerSearch)
+                    break;
+                if (!await LoadAsync(service, page.Select(n => n.NoteId), sources, result))
+                    return null;
+                foreach (var note in page)
+                {
+                    if (!await HasTheWordsAsync(service, note.NoteId, keyword, sources, partsTexts))
+                        continue;
+                    matches[note.NoteId] = matches.TryGetValue(note.NoteId, out var match)
+                        ? (match.Keyword, match.Count + 1, match.Modified)
+                        : (keyword.Trim(), 1, note.ModificationDateTime);
+                    if (!isKNotes(note.NoteId))
+                        kept++;
+                }
+            }
         }
         return matches.OrderByDescending(m => m.Value.Count).ThenByDescending(m => m.Value.Modified).ThenBy(m => m.Key)
             .Select(m => (m.Key, m.Value.Keyword)).ToList();
+    }
+
+    // Whether the keyword is as whole words in one of the parts of the note the search looks in: its topic, tags and text; else its tasks and
+    // its resources (their descriptions and the text read of their documents), read once by note and only when needed.
+    private static async Task<bool> HasTheWordsAsync(IKntService service, Guid noteId, string keyword, Dictionary<Guid, NoteSelectionSourceDto> sources,
+        Dictionary<Guid, string> partsTexts)
+    {
+        if (!sources.TryGetValue(noteId, out var source))
+            return false;
+        if (ExtractionSourceRules.HasTheWords(source.Topic, keyword) || ExtractionSourceRules.HasTheWords(source.Tags, keyword)
+            || ExtractionSourceRules.HasTheWords(source.Description, keyword))
+            return true;
+        if (!partsTexts.TryGetValue(noteId, out var parts))
+            partsTexts[noteId] = parts = await PartsTextAsync(service, source);
+        return ExtractionSourceRules.HasTheWords(parts, keyword);
+    }
+
+    // The tasks and the resources of a note as the search looks in them, in one text (a part per line).
+    private static async Task<string> PartsTextAsync(IKntService service, NoteSelectionSourceDto source)
+    {
+        var parts = new List<string>();
+        if (source.Tasks > 0)
+        {
+            var tasks = await service.Repository.Notes.GetNoteTasksAsync(source.NoteId);
+            if (tasks.IsValid)
+                parts.AddRange(tasks.Entity.SelectMany(t => new[] { t.Tags, t.Description }));
+        }
+        if (source.Resources > 0)
+        {
+            var resources = await service.Notes.GetResourcesInfoAsync(source.NoteId);
+            if (resources.IsValid)
+                parts.AddRange(resources.Entity.Select(r => r.Description));
+            var texts = await service.Repository.Notes.GetResourceTextsAsync(source.NoteId);
+            if (texts.IsValid)
+                parts.AddRange(texts.Entity.Select(t => t.Text));
+        }
+        // A mark between the parts: the words of a phrase are never taken from two of them.
+        return string.Join("\n|\n", parts.Where(p => !string.IsNullOrEmpty(p)));
     }
 
     // One level out from a note found: the relations of the people (not KNote's), the suggested ones and the notes cited in its text.

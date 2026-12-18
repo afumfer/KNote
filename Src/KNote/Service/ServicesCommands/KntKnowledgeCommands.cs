@@ -996,8 +996,8 @@ public class KntKnowledgeDismissCandidateAsyncCommand : KntCommandServiceBase<st
     }
 }
 
-// «Propose as knowledge card» (K13): a candidate from a saved extraction, with the notes it read; a ProjectManager decides it. A person can
-// propose what was dismissed before.
+// «Propose as knowledge card» (K13): a candidate from a saved extraction, with the notes it read, or from the notes of a conversation with
+// the assistant (L9, the first MaxStartNotes); a ProjectManager decides it. A person can propose what was dismissed before.
 [KntAuthorize(EnumRoles.Staff)]
 public class KntKnowledgeProposeCardAsyncCommand : KntCommandServiceBase<KnowledgeCardProposalDto, Result<KnowledgeCandidateDto>>
 {
@@ -1009,7 +1009,7 @@ public class KntKnowledgeProposeCardAsyncCommand : KntCommandServiceBase<Knowled
     public override Result ValidateParam()
     {
         var result = new Result();
-        if (Param == null || Param.ExtractionNoteId == Guid.Empty)
+        if (Param == null || (Param.ExtractionNoteId == Guid.Empty) == (Param.NoteIds == null))
             result.AddErrorMessage(KntKnowledgeCandidateTexts.NotAnExtraction);
         else if (KnowledgeRules.NameError(Param.Name, null) is string error)
             result.AddErrorMessage(error);
@@ -1019,11 +1019,17 @@ public class KntKnowledgeProposeCardAsyncCommand : KntCommandServiceBase<Knowled
     public override async Task<Result<KnowledgeCandidateDto>> Execute()
     {
         var result = new Result<KnowledgeCandidateDto>();
-        var (note, header) = await KntKnowledgeCommandsCommon.GetExtractionAsync(Service, Param.ExtractionNoteId);
-        if (header == null)
+        NoteDto extraction = null;
+        IEnumerable<Guid> sources = Param.NoteIds;
+        if (sources == null)
         {
-            result.AddErrorMessage(KntKnowledgeCandidateTexts.NotAnExtraction);
-            return result;
+            (extraction, var header) = await KntKnowledgeCommandsCommon.GetExtractionAsync(Service, Param.ExtractionNoteId);
+            if (header == null)
+            {
+                result.AddErrorMessage(KntKnowledgeCandidateTexts.NotAnExtraction);
+                return result;
+            }
+            sources = (header.Sources ?? new()).Select(s => s.NoteId);
         }
         var cards = await KntKnowledgeNotes.GetCardsAsync(Service, result);
         if (!result.IsValid)
@@ -1034,7 +1040,7 @@ public class KntKnowledgeProposeCardAsyncCommand : KntCommandServiceBase<Knowled
             return result;
         }
         var key = KnowledgeCandidateRules.Key(Param.Name);
-        if ((await KntKnowledgeCandidates.ReadAsync(Service)).Candidates.Any(c => c.Key == key && c.Source == EnumKnowledgeCandidateSource.Extraction))
+        if ((await KntKnowledgeCandidates.ReadAsync(Service)).Candidates.Any(c => c.Key == key && KnowledgeCandidateRules.IsProposed(c)))
         {
             result.AddErrorMessage(KntKnowledgeCandidateTexts.Proposed(KnowledgeRules.Name(Param.Name)));
             return result;
@@ -1044,18 +1050,27 @@ public class KntKnowledgeProposeCardAsyncCommand : KntCommandServiceBase<Knowled
         var usable = await KntKnowledgeCommandsCommon.UsableNotesAsync(Service, result);
         if (usable == null)
             return result;
-        var folders = (classifications.Entity ?? new()).ToDictionary(n => n.NoteId, n => n.FolderId);
-        var ids = (header.Sources ?? new()).Select(s => s.NoteId).Where(usable.Contains).Distinct().ToList();
+        var notes = (classifications.Entity ?? new()).ToDictionary(n => n.NoteId);
+        var ids = sources.Where(usable.Contains).Distinct().ToList();
+        if (extraction == null)
+        {
+            ids = ids.Take(KnowledgeCandidateRules.MaxStartNotes).ToList();
+            if (ids.Count == 0)
+            {
+                result.AddErrorMessage(KntKnowledgeCandidateTexts.NoUsableNotes);
+                return result;
+            }
+        }
         var texts = await Repository.Notes.GetNoteTextsAsync(ids.Take(KnowledgeCandidateRules.MaxSamples).ToList());
-        var numbers = header.Sources?.GroupBy(s => s.NoteId).ToDictionary(g => g.Key, g => g.First().NoteNumber) ?? new();
         var candidate = new KnowledgeCandidateDto
         {
-            Key = key, Name = KnowledgeRules.Name(Param.Name), Source = EnumKnowledgeCandidateSource.Extraction,
-            Notes = ids.Count, Folders = ids.Select(id => folders.GetValueOrDefault(id)).Distinct().Count(),
+            Key = key, Name = KnowledgeRules.Name(Param.Name),
+            Source = extraction != null ? EnumKnowledgeCandidateSource.Extraction : EnumKnowledgeCandidateSource.Assistant,
+            Notes = ids.Count, Folders = ids.Select(id => notes.GetValueOrDefault(id)?.FolderId).Distinct().Count(),
             NoteIds = ids.Take(KnowledgeCandidateRules.MaxNoteIds).ToList(),
             Samples = (texts.Entity ?? new()).OrderBy(t => ids.IndexOf(t.NoteId))
-                .Select(t => new AtlasNoteRefDto { NoteId = t.NoteId, NoteNumber = numbers.GetValueOrDefault(t.NoteId), Topic = t.Topic }).ToList(),
-            ExtractionNoteId = note.NoteId, ExtractionNoteNumber = note.NoteNumber,
+                .Select(t => new AtlasNoteRefDto { NoteId = t.NoteId, NoteNumber = notes.GetValueOrDefault(t.NoteId)?.NoteNumber ?? 0, Topic = t.Topic }).ToList(),
+            ExtractionNoteId = extraction?.NoteId, ExtractionNoteNumber = extraction?.NoteNumber,
             ProposedBy = Service.UserIdentityName, ProposedDate = DateTime.Now
         };
         if (await KntKnowledgeCandidates.AddProposalAsync(Service, candidate))

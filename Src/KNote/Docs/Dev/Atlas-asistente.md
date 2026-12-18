@@ -75,7 +75,7 @@ Especificación: `C:\Dev\KNote-Atlas\03-Etapa-1.md`. Lo común de la IA de las d
 ## Acciones (`Ai/KNoteAiActionTools.cs`, `Model/Core/AiActionRules`, `Service/Core/KntAiActionExecutor`)
 
 - `create_note` se hace al momento; las demás (`append_to_note`, `replace_note_text`, `move_note`, `set_tags`, `add_task`, `add_alarm`,
-  `add_email_alarm`, `set_attribute`, `relate_notes`, `create_folder`, `process_document`) **solo se proponen**: la herramienta añade un
+  `add_email_alarm`, `set_attribute`, `relate_notes`, `create_folder`, `process_document`, `extract_knowledge`, `propose_card`) **solo se proponen**: la herramienta añade un
   `AiActionDto` a `TurnActions` y le dice al modelo que está pendiente. La app muestra la tarjeta y lo aceptado lo ejecuta
   `KNoteAiTools.ExecuteActionsAsync`, **no el modelo**, con los comandos de siempre y los roles del usuario. **El ejecutor vuelve a mirar
   la nota: no se fía de lo que llega.**
@@ -101,6 +101,21 @@ Especificación: `C:\Dev\KNote-Atlas\03-Etapa-1.md`. Lo común de la IA de las d
   `CanDontAskAgain`, `ApprovedKinds`): tarda y puede costar. La tarjeta lleva la estimación con el modelo del host
   (`GetDocumentModelAsync`); no pasa por el ejecutor: aceptada, `IKNoteAiToolsHost.StartDocumentProcessAsync` la lanza en segundo plano
   y al modelo se le dice que solo empezó. Solo se ofrece si el host puede (`CanProcessDocuments`).
+- **`extract_knowledge`** (6.2, L6–L8; `Ai/KNoteAiKnowledgeActionTools.cs`, `Model/Core/AiKnowledgeActionRules`): una extracción de
+  conocimiento, con el mismo host, modelo, tarjeta y arranque que `process_document` (`AiActionRules.StartsRun`, `StartRunAsync`). Para la
+  tarjeta hace la llamada de los conceptos (`AiKnowledgeExtractor.EstimateAsync` con `IKNoteAiToolsHost.CreateChatClient`), que van en
+  `AiActionDto.Extraction` y no se piden otra vez. Los errores y lo repetido se miran **antes** de esa llamada; sin notas no se propone nada.
+  La tarjeta lista las 10 primeras notas que lee (`AiKnowledgeActionRules.NotesLine`): las que solo nombran el asunto se ven antes de aceptar.
+- **`propose_card`** (6.2, L9): una candidata de la base de conocimiento (`Knowledge.ProposeCardAsync` con `NoteIds`, 20 como mucho), origen
+  `EnumKnowledgeCandidateSource.Assistant`. Solo a petición del usuario; las notas que escribe KNote no cuentan. Su descripción dice que se
+  llame enseguida y que una ficha de un asunto más amplio no es la misma: sin eso, `qwen3.5:9b` se quedaba dando opciones.
+
+## Respuestas vacías (`Ai/AiEmptyAnswer`)
+
+Los modelos pequeños a veces piensan lo siguiente que harán y acaban ahí, sin texto ni llamada. `AiChatTurnStreamer` lee al modelo a través de
+`AiEmptyAnswer.StreamAsync`: si el turno acaba vacío le pide **una vez** que siga, con las llamadas ya hechas y sus resultados (nada se lee dos
+veces); si vuelve a quedar vacío, la respuesta lo dice (`NoAnswer`). Nunca después de una acción (se haría o se propondría dos veces) ni si la
+respuesta se cortó. Los tokens de las dos llamadas se suman y lo añadido no queda en la conversación.
 
 ## Imágenes y archivos (`AddAttachmentAsync`/`GetAttachmentAsync`, `Model/Core/AiAttachmentRules`)
 
@@ -129,7 +144,8 @@ Especificación: `C:\Dev\KNote-Atlas\03-Etapa-1.md`. Lo común de la IA de las d
 ## Tests
 
 `Tests/AiActionRulesTests`, `AiAttachmentRulesTests`, `AiImageReducerTests`, `AiDocumentToolRulesTests`, `AiWebSearchTests`,
-`AtlasContextRulesTests`, `AssistantKnowledgeRulesTests`; servicio en `Tests/ServiceTests/Ai*Tests`, `AssistantKnowledgeToolsTests` y
+`AtlasContextRulesTests`, `AssistantKnowledgeRulesTests`, `AiKnowledgeActionRulesTests`;
+servicio en `Tests/ServiceTests/Ai*Tests`, `AssistantKnowledgeToolsTests` y
 `AtlasContextServiceTests` (herramientas llamadas por nombre, como el modelo); API en `InProcessIntegrationTests/AiActionsInProcessTests`, `AtlasInProcessTests`, `WebSearchInProcessTests`. En `ClientWin.Tests`, los
 de la vista y el `Ctrl`. Con modelos reales: `Pruebas-IA-y-medidas.md`.
 
@@ -142,7 +158,7 @@ de la vista y el `Ctrl`. Con modelos reales: `Pruebas-IA-y-medidas.md`.
 - Adjuntos: `POST sessions/attachments` (antes de enviar; `POST chat` lleva `SessionNoteId` y `Attachments`) y
   `GET sessions/{noteId}/attachments/{resourceId}/preview` (comprueba al dueño). `GET providers/{alias}/capabilities` dice si ve imágenes.
   `webSearchApiKey` igual que `apiKey`; `AiProviderInfoDto.SupportsWebSearch` dice si busca, sin la clave.
-- `process_document` desde el asistente: `ServerAiToolsHost` (con `KntAtlasJobs`, `AiProvidersCatalog`, `KntRepositories` y el usuario de la
+- `process_document` y `extract_knowledge` desde el asistente: `ServerAiToolsHost` (con `KntAtlasJobs`, `AiProvidersCatalog`, `KntRepositories` y el usuario de la
   petición) encola el trabajo en el repositorio de la sesión con el modelo sin alias (el LLM recomendado o el predeterminado).
 - `AtlasController` (`api/atlas`): leer, cualquier usuario; crear las notas, ProjectManager y Admin; `compose`, Staff+. Las notas se guardan
   con la API de notas de siempre: **la regla de guardado está en el `Service`**, así que un Staff recibe un 400 con su motivo aunque

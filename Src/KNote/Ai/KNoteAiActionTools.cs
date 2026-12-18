@@ -59,10 +59,10 @@ public partial class KNoteAiTools
 
     private async Task ExecuteActionAsync(IKntService service, AiActionDto action)
     {
-        // It doesn't change the note of the document: the application starts it in the background (2.1b2b).
-        if (action.Kind == AiActionRules.ProcessDocument)
+        // It changes no note: the application starts it in the background (2.1b2b, 6.2).
+        if (AiActionRules.StartsRun(action.Kind))
         {
-            await StartDocumentProcessAsync(service, action);
+            await StartRunAsync(service, action);
             return;
         }
 
@@ -175,6 +175,9 @@ public partial class KNoteAiTools
         });
 
         yield return GetProcessDocumentTool();
+
+        foreach (var tool in GetKnowledgeActionTools())
+            yield return tool;
     }
 
     private async Task<bool> CanActAsync()

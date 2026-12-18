@@ -39,6 +39,7 @@ public static class KntAiActionExecutor
                 AiActionRules.SetAttribute => await SetAttributeAsync(service, action),
                 AiActionRules.RelateNotes => await RelateNotesAsync(service, action),
                 AiActionRules.CreateFolder => await CreateFolderAsync(service, action),
+                AiActionRules.ProposeCard => await ProposeCardAsync(service, action),
                 _ => $"Unknown action: {action.Kind}."
             };
             action.Status = error == null ? EnumAiActionStatus.Done : EnumAiActionStatus.Failed;
@@ -49,6 +50,13 @@ public static class KntAiActionExecutor
             action.Status = EnumAiActionStatus.Failed;
             action.Result = ex.Message;
         }
+    }
+
+    // A candidate for the knowledge base (stage 6, L9): the command looks at the name and at the notes again.
+    private static async Task<string> ProposeCardAsync(IKntService service, AiActionDto action)
+    {
+        var proposed = await service.Knowledge.ProposeCardAsync(new KnowledgeCardProposalDto { Name = action.Topic, NoteIds = action.NoteIds ?? new() });
+        return proposed.IsValid ? null : proposed.ErrorMessage;
     }
 
     /// <summary>The note an action can change, or the reason why not.</summary>

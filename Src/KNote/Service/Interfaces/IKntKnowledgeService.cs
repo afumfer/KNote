@@ -80,7 +80,7 @@ public interface IKntKnowledgeService
     /// <summary>A candidate dismissed (K12), by its key: not found again. The ones left. ProjectManager.</summary>
     Task<Result<KnowledgeCandidatesDto>> DismissCandidateAsync(string key);
 
-    /// <summary>«Propose as knowledge card» (K13): a candidate from a saved extraction. Staff.</summary>
+    /// <summary>«Propose as knowledge card» (K13): a candidate from a saved extraction or from the notes of a conversation with the assistant (L9). Staff.</summary>
     Task<Result<KnowledgeCandidateDto>> ProposeCardAsync(KnowledgeCardProposalDto proposal);
 
     /// <summary>

@@ -103,7 +103,7 @@ public static class KntKnowledgeCandidates
             if (!result.IsValid)
                 return false;
             var dismissed = await ReadDismissedAsync(service).ConfigureAwait(false);
-            var proposed = stored.Candidates.Where(c => c.Source == EnumKnowledgeCandidateSource.Extraction).ToList();
+            var proposed = stored.Candidates.Where(KnowledgeCandidateRules.IsProposed).ToList();
             var before = stored.Candidates.Select(c => c.Key).ToHashSet();
             var candidates = KnowledgeCandidateRules.Candidates(detection.Found, detection.Notes, cards, dismissed.Items, proposed);
             stored.DetectedDate = date;
@@ -201,6 +201,7 @@ public static class KntKnowledgeCandidateTexts
     public const string Required = "The candidate is required.";
     public const string NotThere = "That candidate is no longer in the list: somebody accepted or dismissed it, or it has a card now.";
     public const string Busy = "The candidates are being changed by somebody else: try again.";
+    public const string NoUsableNotes = "None of those notes can be used for a card: they were deleted, or KNote wrote them.";
     public const string NotAnExtraction = "Only a saved extraction of knowledge can be proposed as a card.";
 
     public static string Proposed(string name) => $"«{name}» is proposed already.";
