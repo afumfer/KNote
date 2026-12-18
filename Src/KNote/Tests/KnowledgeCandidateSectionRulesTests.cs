@@ -40,6 +40,10 @@ public class KnowledgeCandidateSectionRulesTests
         proposed.ProposedBy = "ana";
         Assert.AreEqual("Extraction #864 (ana)", KnowledgeCandidateSectionRules.From(proposed));
         Assert.AreEqual("Glossary", KnowledgeCandidateSectionRules.From(Candidate(EnumKnowledgeCandidateSource.Glossary)));
+        var fromAssistant = Candidate(EnumKnowledgeCandidateSource.Assistant);
+        Assert.AreEqual("From the assistant", KnowledgeCandidateSectionRules.From(fromAssistant));
+        fromAssistant.ProposedBy = "ana";
+        Assert.AreEqual("From the assistant (ana)", KnowledgeCandidateSectionRules.From(fromAssistant));
         Assert.AreEqual("Repeated name", KnowledgeCandidateSectionRules.From(Candidate()));
         Assert.AreEqual("Similar notes", KnowledgeCandidateSectionRules.From(Candidate(EnumKnowledgeCandidateSource.Similar)));
         Assert.AreEqual("#12 Motorola 68000 · #15 QL", KnowledgeCandidateSectionRules.Examples(Candidate()));

@@ -98,7 +98,7 @@ public static class AiChatTurnStreamer
             options.AdditionalProperties = new AdditionalPropertiesDictionary { [AiToolImagesChatClient.PropertyName] = toolImages };
         }
 
-        await foreach (var update in chatClient.GetStreamingResponseAsync(messages, options, cancellationToken))
+        await foreach (var update in AiEmptyAnswer.StreamAsync(chatClient, messages, options, cancellationToken))
         {
             // The last one given: the intermediate steps of a tool call carry their own.
             finishReason = update.FinishReason ?? finishReason;

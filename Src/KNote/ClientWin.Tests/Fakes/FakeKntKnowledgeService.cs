@@ -9,6 +9,7 @@ internal class FakeKntKnowledgeService : IKntKnowledgeService
     public Func<Task<Result<KnowledgeSettingsDto>>>? GetSettingsAsyncImpl { get; set; }
     public Func<KnowledgeSettingsDto, Task<Result<KnowledgeSettingsDto>>>? SaveSettingsAsyncImpl { get; set; }
     public Func<Task<Result<List<KnowledgeCardInfoDto>>>>? GetCardsAsyncImpl { get; set; }
+    public Func<Guid, Task<Result<KnowledgeCardSourcesDto>>>? GetCardSourcesAsyncImpl { get; set; }
     public Func<KnowledgeCardNewDto, Task<Result<NoteDto>>>? CreateCardAsyncImpl { get; set; }
     public Func<KnowledgeCardRequestDto, CancellationToken, Task<Result<KnowledgeCardPreparedDto>>>? PrepareCardAsyncImpl { get; set; }
     public Func<KnowledgeCardSaveDto, Task<Result<NoteDto>>>? SaveCardAsyncImpl { get; set; }
@@ -37,6 +38,9 @@ internal class FakeKntKnowledgeService : IKntKnowledgeService
 
     public Task<Result<List<KnowledgeCardInfoDto>>> GetCardsAsync() =>
         (GetCardsAsyncImpl ?? throw new NotSupportedException($"{nameof(GetCardsAsync)} not configured for this test"))();
+
+    public Task<Result<KnowledgeCardSourcesDto>> GetCardSourcesAsync(Guid noteId) =>
+        (GetCardSourcesAsyncImpl ?? throw new NotSupportedException($"{nameof(GetCardSourcesAsync)} not configured for this test"))(noteId);
 
     public Task<Result<NoteDto>> CreateCardAsync(KnowledgeCardNewDto card) =>
         (CreateCardAsyncImpl ?? throw new NotSupportedException($"{nameof(CreateCardAsync)} not configured for this test"))(card);

@@ -283,6 +283,9 @@ Con `tooltipService.Open(...)` en `MouseEnter`.
   - `allow-modals`, sin el cual el navegador ignora `print()`.
 - Se carga desde una URL `blob:`, **no con `srcdoc`**: en `srcdoc` los `#id` del índice apuntan a la app.
 - Cerrar el diálogo cancela la petición.
+- Un enlace `notes/number/N` del informe (`HygieneReport`) abre la nota en su pestaña: `kntReports.js` lo completa, porque en una URL `blob:` no hay
+  base, y lo deja **sin `noopener`**: la pestaña nueva copia así la sesión de la ventana (`sessionStorage`); sin ella empezaría con la última
+  iniciada, quizá de otro repositorio.
 - `kntReports.downloadFile` guarda el CSV.
 
 ## Home (`Pages/Index`)

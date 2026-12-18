@@ -290,6 +290,12 @@ table.knt-grid .knt-topic {
     break-after: avoid;
 }
 
+.knt-grid a {
+    color: var(--accent);
+    font-weight: 600;
+    text-decoration: none;
+}
+
 .knt-notice {
     margin: 0 0 4pt 0;
     padding: 5pt 7pt;

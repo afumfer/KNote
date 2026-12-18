@@ -18,7 +18,12 @@ export function showReport(iframe, html, title) {
             doc.title = title;
         // Links to other pages (e.g. a "navigation" note's web page) open in a new tab, not inside the report.
         for (const link of doc.querySelectorAll('a[href]')) {
-            if (!link.getAttribute('href').startsWith('#')) {
+            // A note of the app (Reports/HygieneReport): its page, in its own tab (the same one if it is open). It keeps the
+            // opener, or the tab would start with the session signed in last, maybe of another repository.
+            if (/^notes\/number\/\d+$/.test(link.getAttribute('href'))) {
+                link.target = `knt-note-view-n${link.getAttribute('href').split('/').pop()}`;
+                link.href = new URL(link.getAttribute('href'), document.baseURI).href;
+            } else if (!link.getAttribute('href').startsWith('#')) {
                 link.target = '_blank';
                 link.rel = 'noopener noreferrer';
             }

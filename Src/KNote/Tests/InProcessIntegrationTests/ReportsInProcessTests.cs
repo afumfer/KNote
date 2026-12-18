@@ -132,6 +132,23 @@ public class ReportsInProcessTests
     }
 
     [TestMethod]
+    public async Task Hygiene_ListsWhatCouldBeTidiedUp_WithLinksToTheNotes()
+    {
+        var folder = await (await _httpClient.PostAsJsonAsync("api/folders",
+            new FolderDto { FolderId = Guid.Empty, Name = "__TEST HYGIENE__", ParentId = _folder.FolderId })).Content.ReadFromJsonAsync<Result<FolderDto>>();
+        Assert.IsTrue(folder!.IsValid, folder.ErrorMessage);
+
+        var httpRes = await _httpClient.GetAsync("api/reports/hygiene?culture=en-US");
+        var res = await httpRes.Content.ReadFromJsonAsync<Result<ReportDto>>();
+
+        Assert.IsTrue(httpRes.IsSuccessStatusCode, res?.ErrorMessage);
+        Assert.AreEqual("Repository hygiene", res!.Entity!.Title);
+        StringAssert.Contains(res.Entity.Html, "__TEST HYGIENE__");
+        StringAssert.Contains(res.Entity.Html, "Possible duplicates");
+        StringAssert.Contains(res.Entity.Html, "Lost files");
+    }
+
+    [TestMethod]
     public async Task AGuest_IsForbidden()
     {
         // Registered after the suite's Admin, so the service makes this user a Guest.
@@ -147,6 +164,8 @@ public class ReportsInProcessTests
         guestClient.DefaultRequestHeaders.Authorization = new AuthenticationHeaderValue("bearer", token!.token);
 
         var list = await guestClient.PostAsJsonAsync("api/reports/noteslist", FolderRequest("Topic", true, true));
+        var hygiene = await guestClient.GetAsync("api/reports/hygiene");
+        Assert.AreEqual(HttpStatusCode.Forbidden, hygiene.StatusCode);
         var detail = await guestClient.GetAsync($"api/reports/notes/{_notes[0].NoteId}");
 
         Assert.AreEqual(HttpStatusCode.Forbidden, list.StatusCode);

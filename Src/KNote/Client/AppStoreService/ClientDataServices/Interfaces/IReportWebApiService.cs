@@ -15,4 +15,6 @@ public interface IReportWebApiService
     Task<Result<ReportFileDto>> GetNotesListCsvAsync(NotesListReportRequestDto request, CancellationToken cancellationToken = default);
 
     Task<Result<ReportDto>> GetNoteDetailAsync(Guid noteId, CancellationToken cancellationToken = default);
+
+    Task<Result<ReportDto>> GetHygieneAsync(CancellationToken cancellationToken = default);
 }

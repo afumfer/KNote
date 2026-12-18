@@ -39,6 +39,7 @@ public static class KntAiActionExecutor
                 AiActionRules.SetAttribute => await SetAttributeAsync(service, action),
                 AiActionRules.RelateNotes => await RelateNotesAsync(service, action),
                 AiActionRules.CreateFolder => await CreateFolderAsync(service, action),
+                AiActionRules.ProposeCard => await ProposeCardAsync(service, action),
                 _ => $"Unknown action: {action.Kind}."
             };
             action.Status = error == null ? EnumAiActionStatus.Done : EnumAiActionStatus.Failed;
@@ -49,6 +50,13 @@ public static class KntAiActionExecutor
             action.Status = EnumAiActionStatus.Failed;
             action.Result = ex.Message;
         }
+    }
+
+    // A candidate for the knowledge base (stage 6, L9): the command looks at the name and at the notes again.
+    private static async Task<string> ProposeCardAsync(IKntService service, AiActionDto action)
+    {
+        var proposed = await service.Knowledge.ProposeCardAsync(new KnowledgeCardProposalDto { Name = action.Topic, NoteIds = action.NoteIds ?? new() });
+        return proposed.IsValid ? null : proposed.ErrorMessage;
     }
 
     /// <summary>The note an action can change, or the reason why not.</summary>
@@ -138,14 +146,16 @@ public static class KntAiActionExecutor
         return saved.IsValid ? null : saved.ErrorMessage;
     }
 
-    // Only the text the card was shown for, because what is replaced cannot be recovered: what somebody wrote in the note
-    // while the card was waiting stays. Emptying a note is not replacing it.
+    // Only the text the card was shown for: what somebody wrote in the note while the card was waiting stays. What is replaced is kept
+    // in the history of the note. Emptying a note is not replacing it.
     private static async Task<string> ReplaceNoteTextAsync(IKntService service, AiActionDto action)
     {
         var (note, error) = await GetChangeableNoteAsync(service, action.NoteId ?? Guid.Empty);
         if (error != null)
             return error;
 
+        if (AssistantKnowledgeRules.ReplaceError(note.NoteTypeDto?.Name) is string replaceError)
+            return replaceError;
         if (string.IsNullOrWhiteSpace(action.Content))
             return "The new text of the note is required.";
         if (action.TextStamp != AiActionRules.TextStamp(note.Description))

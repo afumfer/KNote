@@ -5,6 +5,7 @@ using System.Threading.Tasks;
 using System.Data;
 using System.IO;
 using KNote.Model;
+using KNote.Model.Core;
 using KNote.Model.Dto;
 using KNote.Service.Interfaces;
 using KNote.Service.Core;
@@ -105,6 +106,9 @@ public class KntNoteService : KntServiceBase, IKntNoteService
         var command = new KntNotesGetSearchAsyncCommand(Service, notesSearch);
         return await ExecuteCommand(command);
     }
+
+    public async Task<Result<HygieneReportDto>> GetHygieneReportAsync(int maxItems = HygieneRules.MaxItems) =>
+        await ExecuteCommand(new KntNotesGetHygieneReportAsyncCommand(Service, maxItems));
 
     public async Task<Result<List<NoteMinimalDto>>> GetSearchMinimalAsync(NotesSearchDto notesSearch)
     {

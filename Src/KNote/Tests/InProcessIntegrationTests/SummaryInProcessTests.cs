@@ -578,6 +578,60 @@ public class SummaryInProcessTests
         Assert.AreEqual(documentId, progress.ResourceId);
     }
 
+    // Stage 6 (6.2, L6-L8): extract_knowledge of the assistant, with its concepts and its estimate in the card; accepted, the same run of
+    // «Extract knowledge», that doesn't ask for the concepts again.
+    [TestMethod]
+    public async Task TheAssistant_StartsAnExtraction_WhenItsCardIsAccepted()
+    {
+        using var service = _factory.CreateServiceForRepository(0);
+        var word = $"Zy{Guid.NewGuid():N}"[..14];
+        var note = (await service.Notes.NewAsync()).Entity;
+        note.Topic = $"About {word}";
+        note.Description = $"The {word} was a computer with a rubber keyboard.";
+        note.FolderId = (await service.Folders.GetHomeAsync()).Entity.FolderId;
+        var saved = await service.Notes.SaveAsync(note);
+        Assert.IsTrue(saved.IsValid, saved.ErrorMessage);
+        // One script per client: the conversation, the one of the concepts and the one of the run.
+        var clients = 0;
+        _chatClients.Script = () => Interlocked.Increment(ref clients) switch
+        {
+            1 => [[new(ChatRole.Assistant, [new FunctionCallContent("c1", AiActionRules.ExtractKnowledge, new Dictionary<string, object?>
+                    { ["request"] = $"Guide about the {word}", ["format"] = "study guide", ["words"] = 300, ["language"] = "English" })])],
+                  [new(ChatRole.Assistant, "It waits in the card.")]],
+            2 => [[new(ChatRole.Assistant, $"Concept: The computer\nSearch: a computer with a keyboard\nKeywords: {word}")]],
+            _ => Enumerable.Range(0, 10).Select(_ => new List<ChatResponseUpdate> { new(ChatRole.Assistant, $"It had a rubber keyboard (#{saved.Entity.NoteNumber}).") }).ToList()
+        };
+        var (staff, _) = await NewClientAsync(nameof(EnumRoles.Staff));
+        using var _ = staff;
+
+        var chat = await staff.PostAsJsonAsync("api/aiassistant/chat", new AiChatRequestDto { Prompt = "Write me a guide" });
+        var chatBody = await chat.Content.ReadAsStringAsync();
+        Assert.IsTrue(chat.IsSuccessStatusCode, chatBody);
+        var turn = chatBody.Split('\n').Where(l => l.StartsWith("data:")).Select(l => JsonSerializer.Deserialize<AiChatStreamEventDto>(l[5..], _json)!)
+            .Single(e => e.Type == AiChatStreamEventTypes.Completed).Turn;
+        var action = turn.Actions.Single();
+        Assert.AreEqual(EnumAiActionStatus.Proposed, action.Status, action.Result);
+        StringAssert.Contains(AiActionRules.CardText(action), "Concepts: «The computer».");
+        StringAssert.Contains(AiActionRules.CardText(action), "1 note to read of 1 found");
+
+        var answer = await staff.PostAsJsonAsync("api/aiassistant/actions", turn.Actions);
+        var body = await answer.Content.ReadAsStringAsync();
+        Assert.IsTrue(answer.IsSuccessStatusCode, body);
+        var ran = JsonSerializer.Deserialize<Result<List<AiActionDto>>>(body, _json)!.Entity.Single();
+        Assert.AreEqual(EnumAiActionStatus.Done, ran.Status, ran.Result);
+        DocumentProcessProgressDto? progress = null;
+        for (var i = 0; i < 200 && progress?.IsFinished != true; i++)
+        {
+            await Task.Delay(50);
+            progress = await LastRunAsync(staff);
+        }
+        Assert.AreEqual(EnumDocumentProcessPhase.Completed, progress!.Phase, progress.Message);
+        Assert.AreEqual(3, clients, "the concepts are not asked for again");
+        var extraction = (await service.Notes.GetExtendedAsync(progress.NoteId!.Value)).Entity;
+        Assert.AreEqual(KntConst.ExtractionTag, extraction.NoteTypeDto.Name);
+        Assert.AreEqual(EnumExtractionFormat.StudyGuide, ExtractionDocument.ReadHeader(extraction.Description).ExtractionFormat);
+    }
+
     // 2.1b: the translation, a run of the same queue, and the translations of the document («Continue»).
     [TestMethod]
     public async Task ADocument_IsTranslatedInANewNote_AndItsTranslationsAreListed()

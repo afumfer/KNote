@@ -138,7 +138,7 @@ public partial class ReportPreviewForm : KntForm, IViewBase
         e.Response = webView.CoreWebView2.Environment.CreateWebResourceResponse(content, 200, "OK", "Content-Type: text/html; charset=utf-8");
     }
 
-    // The report is a static page: a click on a link of a note description opens it in the default browser
+    // The report is a static page: a click on a link opens it out of it (OpenLink): a note, in its editor; a web page, in the default browser,
     // instead of navigating the preview away from the report.
     private void CoreWebView2_NavigationStarting(object sender, CoreWebView2NavigationStartingEventArgs e)
     {
@@ -339,9 +339,12 @@ public partial class ReportPreviewForm : KntForm, IViewBase
         Size = new Size(Math.Min(wanted.Width, area.Width), Math.Min(wanted.Height, (int)(area.Height * 0.92)));
     }
 
-    // Links come from user written content: only web and mail links are handed to the shell.
+    // A note of the report (HygieneReport) opens in its editor. The other links come from user written content: only web and mail links
+    // are handed to the shell.
     private void OpenLink(string uri)
     {
+        if (_ctrl.Service != null && NoteCitations.TryOpen(uri, this, _ctrl.Store, _ctrl.Service, message => ShowInfo(message)))
+            return;
         if (Uri.TryCreate(uri, UriKind.Absolute, out var parsed)
             && (parsed.Scheme == Uri.UriSchemeHttps || parsed.Scheme == Uri.UriSchemeHttp || parsed.Scheme == Uri.UriSchemeMailto))
             OpenExternal(parsed.AbsoluteUri);

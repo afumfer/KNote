@@ -256,6 +256,18 @@ public class KntNotesGetMinimalSearchAsyncCommand : KntCommandServiceBase<NotesS
     }
 }
 
+// KNote Atlas, stage 6 (L10-L12): what could be tidied up in the repository (KntHygiene); nothing is written.
+[KntAuthorize(EnumRoles.Staff)]
+public class KntNotesGetHygieneReportAsyncCommand : KntCommandServiceBase<int, Result<HygieneReportDto>>
+{
+    public KntNotesGetHygieneReportAsyncCommand(IKntService service, int maxItems) : base(service, maxItems)
+    {
+
+    }
+
+    public override Task<Result<HygieneReportDto>> Execute() => KntHygiene.GetAsync(Service, DateTime.Now, Param);
+}
+
 // KNote Atlas, stage 4 (D18): searching in the resources of the notes leaves out the ones of the system notes (the attachments of
 // the conversations of the assistant, the images of the chat room), so that the option finds nothing inside them (§ 7).
 internal static class KntResourcesSearch

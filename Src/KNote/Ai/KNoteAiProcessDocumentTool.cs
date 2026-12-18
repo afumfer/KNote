@@ -105,28 +105,22 @@ public partial class KNoteAiTools
         });
     }
 
-    // Accepted in the card: the host starts it with the model of now (the one of the card may have changed meanwhile).
-    private async Task StartDocumentProcessAsync(IKntService service, AiActionDto action)
+    // Accepted in the card (process_document, extract_knowledge): the host starts it with the model of now (the one of the card may have
+    // changed meanwhile).
+    private async Task StartRunAsync(IKntService service, AiActionDto action)
     {
         try
         {
             var provider = await _host.GetDocumentModelAsync(service);
-            if (provider == null || action.ResourceId is not Guid resourceId || action.ProcessKind is not EnumDocumentProcessKind kind)
+            var (request, error) = provider == null ? (null, NoModel(action.Kind)) : Run(action, provider);
+            if (error != null)
             {
                 action.Status = EnumAiActionStatus.Failed;
-                action.Result = provider == null ? AiDocumentProcessRules.NoModel["Error: ".Length..] : "The document is not known.";
+                action.Result = error;
                 return;
             }
 
-            var run = await _host.StartDocumentProcessAsync(service, provider, new DocumentProcessRequestDto
-            {
-                ResourceId = resourceId,
-                Kind = kind,
-                ProviderAlias = provider.Alias,
-                Language = action.Language,
-                Length = action.Length ?? EnumSummaryLength.Medium,
-                ContinueNoteId = action.ContinueNoteId
-            });
+            var run = await _host.StartDocumentProcessAsync(service, provider, request);
             // Done: started, or queued behind other jobs (T.3a, T24: Result says where it waits).
             action.Status = run.IsValid ? EnumAiActionStatus.Done : EnumAiActionStatus.Failed;
             action.Result = run.IsValid ? SummaryTexts.QueuedAs(run.Entity) : run.ErrorMessage;
@@ -136,5 +130,29 @@ public partial class KNoteAiTools
             action.Status = EnumAiActionStatus.Failed;
             action.Result = ex.Message;
         }
+    }
+
+    private static string NoModel(string kind) =>
+        (kind == AiActionRules.ExtractKnowledge ? AiKnowledgeActionRules.NoModel : AiDocumentProcessRules.NoModel)["Error: ".Length..];
+
+    // The run of an action, or why it can't be started: what comes in it is not trusted.
+    private static (DocumentProcessRequestDto Request, string Error) Run(AiActionDto action, AiProviderRef provider)
+    {
+        if (action.Kind == AiActionRules.ExtractKnowledge)
+        {
+            var extraction = ExtractionRun(action, provider);
+            return (extraction, DocumentProcessRules.ExtractionError(extraction));
+        }
+        if (action.ResourceId is not Guid resourceId || action.ProcessKind is not EnumDocumentProcessKind kind)
+            return (null, "The document is not known.");
+        return (new DocumentProcessRequestDto
+        {
+            ResourceId = resourceId,
+            Kind = kind,
+            ProviderAlias = provider.Alias,
+            Language = action.Language,
+            Length = action.Length ?? EnumSummaryLength.Medium,
+            ContinueNoteId = action.ContinueNoteId
+        }, null);
     }
 }

@@ -154,6 +154,58 @@ public class ExtractionServiceTests
         Assert.IsFalse(Read(prepared).Contains(notes.Direct.NoteId));
     }
 
+    // 6.2: by words, a note is found only where the keyword begins a word (in its text, its tasks or the text of its documents), and a
+    // keyword of several words is a phrase.
+    [TestMethod]
+    [DataRow("Dapper")]
+    [DataRow("EntityFramework")]
+    public async Task ByWords_TheKeywordBeginsAWord_AndSeveralWordsAreAPhrase(string orm)
+    {
+        using var fixture = await SemanticIndexFixture.CreateAsync(orm);
+        var apollo = await fixture.AddNoteAsync("Old programmer", "He worked on the inventory of the Apollo programme at the factory for many years.");
+        var apology = await fixture.AddNoteAsync("Late computers", "Sinclair issued an apology to the buyers who had been waiting for their computers.");
+        var inATask = await fixture.AddNoteAsync("Weekend", "A note about the shopping list for the weekend with several things to buy.");
+        Assert.IsTrue((await fixture.Service.Notes.SaveNoteTaskAsync(new NoteTaskDto
+        {
+            NoteTaskId = Guid.NewGuid(), NoteId = inATask.NoteId, UserId = fixture.UserId, Description = "Read the Apollo guidance computer book"
+        }, true)).IsValid);
+        var inADocument = await AddDocumentAsync(fixture, "Scanned book", "The missions of Apollo used a guidance computer of their own.");
+        var apologyInADocument = await AddDocumentAsync(fixture, "Scanned letter", "We apologize for the delay of the delivery of the machines.");
+        var revolution = await fixture.AddNoteAsync("Europe", "The French Revolution changed the history of Europe in the eighteenth century.");
+        var split = await fixture.AddNoteAsync("Clubs", "A revolution in the French QL scene came with the new clubs and their magazines.");
+
+        var prepared = await PrepareAsync(fixture, new ExtractionRequestDto
+        {
+            Request = "A report about the Apollo programme and the French Revolution",
+            Concepts = new()
+            {
+                new() { Name = "Apollo programme", Keywords = { "Apollo" } },
+                new() { Name = "French Revolution", Keywords = { "French Revolution" } }
+            }
+        });
+
+        var found = prepared.Sources.Select(s => s.NoteId).ToList();
+        CollectionAssert.IsSubsetOf(new[] { apollo.NoteId, inATask.NoteId, inADocument.NoteId, revolution.NoteId }, found);
+        CollectionAssert.DoesNotContain(found, apology.NoteId);
+        CollectionAssert.DoesNotContain(found, apologyInADocument.NoteId);
+        CollectionAssert.DoesNotContain(found, split.NoteId, "«French» and «revolution» apart are not the phrase");
+        Assert.AreEqual("French Revolution", Source(prepared, revolution).Keyword);
+    }
+
+    private static async Task<NoteDto> AddDocumentAsync(SemanticIndexFixture fixture, string topic, string text)
+    {
+        var note = await fixture.AddNoteAsync(topic, "A scanned document kept in the archive of the house for later.");
+        var resource = await fixture.Service.Repository.Notes.AddResourceAsync(new ResourceDto
+        {
+            ResourceId = Guid.NewGuid(), NoteId = note.NoteId, Name = $"{Guid.NewGuid()}_scan.pdf", Description = "scan.pdf", ContentInDB = true,
+            ContentArrayBytes = [1], FileType = "application/pdf", Container = "KntResources"
+        });
+        Assert.IsTrue(resource.IsValid, resource.ErrorMessage);
+        Assert.IsTrue((await fixture.Service.Repository.Notes.SaveResourceTextAsync(resource.Entity.ResourceId, text,
+            DocumentTextRules.StateOf(DocumentTextRules.Pages(text)), resource.Entity.Name)).Entity);
+        return note;
+    }
+
     [TestMethod]
     public async Task TheCitations_FollowTheMarkOfTheRepository()
     {

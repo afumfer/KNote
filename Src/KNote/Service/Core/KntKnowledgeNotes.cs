@@ -131,27 +131,9 @@ internal static class KntKnowledgeNotes
                 result.AddListErrorMessage(note.ListErrorMessage);
                 return cards;
             }
-            cards.Add(Info(note.Entity));
+            cards.Add(KnowledgeCard.Info(note.Entity));
         }
         return cards;
-    }
-
-    /// <summary>A card as it is read: its name, classes and state (attributes; no state is Active), its header and whether a person edited it.</summary>
-    public static KnowledgeCardInfoDto Info(NoteDto note)
-    {
-        string Attribute(string name) => note.KAttributesDto?.FirstOrDefault(a => a.Name == name)?.Value;
-        var state = Attribute(KntConst.KnowledgeStateAttribute);
-        return new KnowledgeCardInfoDto
-        {
-            NoteId = note.NoteId,
-            NoteNumber = note.NoteNumber,
-            Name = note.Topic,
-            Classes = TagsValueRules.Split(Attribute(KntConst.KnowledgeClassesAttribute)),
-            State = string.IsNullOrWhiteSpace(state) ? KntConst.KnowledgeActive : state.Trim(),
-            Header = KnowledgeCard.ReadHeader(note.Description),
-            EditedByHand = !KnowledgeCard.IsAsWritten(note.Description),
-            EditKept = KnowledgeCard.IsEditKept(note.Description)
-        };
     }
 
     /// <summary>

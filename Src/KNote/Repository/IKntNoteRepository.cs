@@ -81,6 +81,9 @@ public interface IKntNoteRepository : IDisposable
     Task<Result<List<NoteClassificationDto>>> GetClassificationsAsync();
     // KNote Atlas, stage 5 (K11): the topic and the text of these notes (the ones that exist), and nothing else. The caller reads them by pages.
     Task<Result<List<NoteTextDto>>> GetNoteTextsAsync(IReadOnlyCollection<Guid> noteIds);
+    // KNote Atlas, stage 6 (L11): the notes not modified since then whose stored text is shorter than this, without resources, tasks or
+    // alarms that are on.
+    Task<Result<List<Guid>>> GetForgottenNoteIdsAsync(DateTime before, int maxStoredCharacters);
     // KNote Atlas 2.3 (D6): the notes modified in [from, to) or with a task that started (StartDate or, without it, its creation) or
     // ended (EndDate) in it, with their texts and how many tasks (and with activity in it), resources and relations (both ways).
     // KNote Atlas 3a.3 (A10): also these notes (the ones the history says were changed in the period), with the same counts.

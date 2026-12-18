@@ -44,8 +44,8 @@ Especificación: `C:\Dev\KNote-Atlas\03-Etapa-1.md`. Lo común de la IA de las d
 
 ## Herramientas de consulta (`Ai/KNoteAiQueryTools.cs`)
 
-- `find_notes_about`, `filter_notes`, `get_folder_tree`, `get_note_items`, `get_tasks`, `lookup_glossary`, además de `search_notes` y
-  `get_note_details`. **La lista se calcula en cada turno** (`GetToolsAsync`: `find_notes_about` solo con índice utilizable,
+- `find_notes_about`, `filter_notes`, `get_folder_tree`, `get_note_items`, `get_tasks`, `lookup_glossary`, `check_repository_hygiene`, además
+  de `search_notes` y `get_note_details`. **La lista se calcula en cada turno** (`GetToolsAsync`: `find_notes_about` solo con índice utilizable,
   `lookup_glossary` solo con términos).
 - El modelo escribe nombres: `AiFolders` y los `Find*` los traducen (sin mayúsculas ni acentos) y, si faltan o hay varios, devuelven las
   opciones.
@@ -56,10 +56,46 @@ Especificación: `C:\Dev\KNote-Atlas\03-Etapa-1.md`. Lo común de la IA de las d
   leído al vuelo **sin guardarlo**, por páginas, cortado a 40.000 caracteres, `fromPage`/`toPage`) y `view_document_pages` (páginas de un PDF
   como imágenes del turno, solo con un modelo que ve imágenes).
 
+### La base de conocimiento primero (6.1, L1–L5; `Ai/KNoteAiKnowledge.cs`, `Model/Core/AssistantKnowledgeRules`)
+
+- `find_notes_about` y `search_notes` ponen **delante, en su bloque, hasta 3 fichas** de las que encontró la propia búsqueda, aunque
+  quedaran detrás de las 20 notas que se muestran (`WithCardsFirstAsync`). Solo las escritas y activas; una archivada va entre las notas,
+  marcada; una vacía no sale. En una búsqueda por palabras va delante solo la ficha que las lleva en el nombre (`Names`): una que las
+  menciona es una nota más.
+- **Lo que escribe KNote lleva `Kind`** («Knowledge card», «Extraction», «Summary», «Translation»), también en `filter_notes`.
+  `NoteMinimalDto` no dice el tipo: se pide una lista por cada tipo de KNote que exista (`GetKNoteKindsAsync`).
+- `get_note_details` da las fichas y las extracciones **sin la cabecera ni las marcas ocultas** (`TextToRead`; eran la mitad de una ficha) y,
+  delante de una ficha, una línea (`CardNotice`): cuándo se escribió, de cuántas notas, las cambiadas y borradas desde entonces
+  (`Knowledge.GetCardSourcesAsync`, por la fecha de las notas, así que una etiqueta cuenta). Qué notas leer y cómo citar va **detrás del texto**
+  (`CardGuidance`): delante de algo tan largo, qwen3.5:9b lo olvidaba.
+- De cualquier nota, el JSON lleva las letras con acento tal cual (`RowOptions`): escapadas gastaban seis caracteres cada una.
+- **Las indicaciones van en el resultado de las herramientas, no en las reglas fijas**: los modelos pequeños las siguen mejor ahí y sin
+  fichas no cuestan nada. Si algo de las fichas falla, queda un aviso en el registro y la búsqueda responde como sin ellas.
+
+### La higiene del repositorio (6.3, L10–L12; `Notes.GetHygieneReportAsync`, `Service/Core/KntHygiene`, `Model/Core/HygieneRules`)
+
+- `check_repository_hygiene` (Staff) calcula la lista cada vez, **sin IA y sin guardar nada**: posibles duplicados, notas cortas olvidadas,
+  carpetas casi vacías y archivos perdidos, 20 de cada clase y cuántas hay. El modelo solo la presenta.
+- **Duplicados**: las `@Similar` que guarda «Suggested relations», desde `PossibleDuplicateSimilarity`, con 200 caracteres o más las dos (dos
+  portadas de revista se parecen mucho). `GetLinkedPairsAsync` da también las relaciones de las personas con peso 1: se restan con una
+  segunda lectura (`HygieneRules.Duplicates`). Descartar o relacionar la pareja la quita, así que no hace falta una lista de descartadas.
+  Sin el trabajo, o sin su primera pasada, el resultado dice que pueden faltar.
+- **Notas cortas**: `GetForgottenNoteIdsAsync` (los dos ORM) deja en la base de datos las de texto guardado largo: leerlas todas eran 18
+  millones de caracteres en un repositorio de 800 notas. Después se mide el texto como se lee, sin HTML.
+- **Carpetas**: nunca las del sistema ni lo que hay dentro, las de KNote ni la de inicio; la única nota de una carpeta no se da si es del
+  sistema.
+- **Archivos perdidos**: los recursos que no están en la base de datos (`ContentInDB`) y cuyo fichero no está en la carpeta de recursos de **este**
+  proceso (la Web y `ClientWin` pueden tener otra). De cualquier nota menos las del sistema. Se lista cada carpeta una vez, sin `File.Exists`: uno a
+  uno es lento en red, y sin permisos responde que no existe. Si la carpeta no se puede leer, `FilesChecked` es `false` y no se da
+  ninguno; si faltan todos, se avisa de que la carpeta configurada puede no ser la correcta.
+- **Informe «Repository hygiene»** (`Reports/HygieneReport`, Staff; «Tools» de `ClientWin` y «Utils» de la Web, `GET api/reports/hygiene`): lo
+  mismo sin IA y con las listas completas (`GetHygieneReportAsync(int.MaxValue)`), en la previsualización de informes de cada aplicación. El número de
+  una nota es un enlace: `knt-note:N` en `ClientWin` (`ReportPreviewForm.OpenLink`, `NoteCitations`) y `notes/number/N` en la Web.
+
 ## Acciones (`Ai/KNoteAiActionTools.cs`, `Model/Core/AiActionRules`, `Service/Core/KntAiActionExecutor`)
 
 - `create_note` se hace al momento; las demás (`append_to_note`, `replace_note_text`, `move_note`, `set_tags`, `add_task`, `add_alarm`,
-  `add_email_alarm`, `set_attribute`, `relate_notes`, `create_folder`, `process_document`) **solo se proponen**: la herramienta añade un
+  `add_email_alarm`, `set_attribute`, `relate_notes`, `create_folder`, `process_document`, `extract_knowledge`, `propose_card`) **solo se proponen**: la herramienta añade un
   `AiActionDto` a `TurnActions` y le dice al modelo que está pendiente. La app muestra la tarjeta y lo aceptado lo ejecuta
   `KNoteAiTools.ExecuteActionsAsync`, **no el modelo**, con los comandos de siempre y los roles del usuario. **El ejecutor vuelve a mirar
   la nota: no se fía de lo que llega.**
@@ -71,8 +107,9 @@ Especificación: `C:\Dev\KNote-Atlas\03-Etapa-1.md`. Lo común de la IA de las d
   espera» va **en el resultado de la herramienta, no en las reglas fijas**. El historial lleva los argumentos (p. ej. las etiquetas de
   `set_tags`).
 - **Una acción repetida no se hace** (`AiActionRules.IsRepeated`).
-- `replace_note_text` es lo único que pierde texto: el texto nuevo va solo en la tarjeta (`CardText`) con un sello del texto
-  (`TextStamp`): si la nota cambió mientras esperaba, no se sustituye.
+- `replace_note_text` es lo único que quita texto (el anterior queda en el historial, y la tarjeta lo dice): el texto nuevo va solo en la tarjeta (`CardText`) con un sello del texto
+  (`TextStamp`): si la nota cambió mientras esperaba, no se sustituye. **En una ficha o una extracción se rechaza** (`ReplaceError`, en la
+  herramienta y en el ejecutor): perdería su cabecera y sus marcas. `append_to_note` sí se permite.
 - Las alarmas son del usuario que las ejecuta y su tipo lo fija la herramienta: **nunca un script**. Tras una tarea o una alarma el
   ejecutor guarda la nota (su estado se calcula al guardar).
 - `MinRoleOf`: `create_folder` pide ProjectManager, pero se ofrece desde Staff para que el modelo explique por qué no.
@@ -84,6 +121,21 @@ Especificación: `C:\Dev\KNote-Atlas\03-Etapa-1.md`. Lo común de la IA de las d
   `CanDontAskAgain`, `ApprovedKinds`): tarda y puede costar. La tarjeta lleva la estimación con el modelo del host
   (`GetDocumentModelAsync`); no pasa por el ejecutor: aceptada, `IKNoteAiToolsHost.StartDocumentProcessAsync` la lanza en segundo plano
   y al modelo se le dice que solo empezó. Solo se ofrece si el host puede (`CanProcessDocuments`).
+- **`extract_knowledge`** (6.2, L6–L8; `Ai/KNoteAiKnowledgeActionTools.cs`, `Model/Core/AiKnowledgeActionRules`): una extracción de
+  conocimiento, con el mismo host, modelo, tarjeta y arranque que `process_document` (`AiActionRules.StartsRun`, `StartRunAsync`). Para la
+  tarjeta hace la llamada de los conceptos (`AiKnowledgeExtractor.EstimateAsync` con `IKNoteAiToolsHost.CreateChatClient`), que van en
+  `AiActionDto.Extraction` y no se piden otra vez. Los errores y lo repetido se miran **antes** de esa llamada; sin notas no se propone nada.
+  La tarjeta lista las 10 primeras notas que lee (`AiKnowledgeActionRules.NotesLine`): las que solo nombran el asunto se ven antes de aceptar.
+- **`propose_card`** (6.2, L9): una candidata de la base de conocimiento (`Knowledge.ProposeCardAsync` con `NoteIds`, 20 como mucho), origen
+  `EnumKnowledgeCandidateSource.Assistant`. Solo a petición del usuario; las notas que escribe KNote no cuentan. Su descripción dice que se
+  llame enseguida y que una ficha de un asunto más amplio no es la misma: sin eso, `qwen3.5:9b` se quedaba dando opciones.
+
+## Respuestas vacías (`Ai/AiEmptyAnswer`)
+
+Los modelos pequeños a veces piensan lo siguiente que harán y acaban ahí, sin texto ni llamada. `AiChatTurnStreamer` lee al modelo a través de
+`AiEmptyAnswer.StreamAsync`: si el turno acaba vacío le pide **una vez** que siga, con las llamadas ya hechas y sus resultados (nada se lee dos
+veces); si vuelve a quedar vacío, la respuesta lo dice (`NoAnswer`). Nunca después de una acción (se haría o se propondría dos veces) ni si la
+respuesta se cortó. Los tokens de las dos llamadas se suman y lo añadido no queda en la conversación.
 
 ## Imágenes y archivos (`AddAttachmentAsync`/`GetAttachmentAsync`, `Model/Core/AiAttachmentRules`)
 
@@ -112,8 +164,9 @@ Especificación: `C:\Dev\KNote-Atlas\03-Etapa-1.md`. Lo común de la IA de las d
 ## Tests
 
 `Tests/AiActionRulesTests`, `AiAttachmentRulesTests`, `AiImageReducerTests`, `AiDocumentToolRulesTests`, `AiWebSearchTests`,
-`AtlasContextRulesTests`; servicio en `Tests/ServiceTests/Ai*Tests` y `AtlasContextServiceTests` (herramientas llamadas por nombre, como el
-modelo); API en `InProcessIntegrationTests/AiActionsInProcessTests`, `AtlasInProcessTests`, `WebSearchInProcessTests`. En `ClientWin.Tests`, los
+`AtlasContextRulesTests`, `AssistantKnowledgeRulesTests`, `AiKnowledgeActionRulesTests`;
+servicio en `Tests/ServiceTests/Ai*Tests`, `AssistantKnowledgeToolsTests` y
+`AtlasContextServiceTests` (herramientas llamadas por nombre, como el modelo); API en `InProcessIntegrationTests/AiActionsInProcessTests`, `AtlasInProcessTests`, `WebSearchInProcessTests`. En `ClientWin.Tests`, los
 de la vista y el `Ctrl`. Con modelos reales: `Pruebas-IA-y-medidas.md`.
 
 ## En el `Server` (`AiAssistantController`, `AtlasController`)
@@ -125,7 +178,7 @@ de la vista y el `Ctrl`. Con modelos reales: `Pruebas-IA-y-medidas.md`.
 - Adjuntos: `POST sessions/attachments` (antes de enviar; `POST chat` lleva `SessionNoteId` y `Attachments`) y
   `GET sessions/{noteId}/attachments/{resourceId}/preview` (comprueba al dueño). `GET providers/{alias}/capabilities` dice si ve imágenes.
   `webSearchApiKey` igual que `apiKey`; `AiProviderInfoDto.SupportsWebSearch` dice si busca, sin la clave.
-- `process_document` desde el asistente: `ServerAiToolsHost` (con `KntAtlasJobs`, `AiProvidersCatalog`, `KntRepositories` y el usuario de la
+- `process_document` y `extract_knowledge` desde el asistente: `ServerAiToolsHost` (con `KntAtlasJobs`, `AiProvidersCatalog`, `KntRepositories` y el usuario de la
   petición) encola el trabajo en el repositorio de la sesión con el modelo sin alias (el LLM recomendado o el predeterminado).
 - `AtlasController` (`api/atlas`): leer, cualquier usuario; crear las notas, ProjectManager y Admin; `compose`, Staff+. Las notas se guardan
   con la API de notas de siempre: **la regla de guardado está en el `Service`**, así que un Staff recibe un 400 con su motivo aunque

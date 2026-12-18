@@ -145,6 +145,18 @@ public class KnowledgeCardUpdateDto
 }
 
 /// <summary>
+/// The sources of a card now (stage 6, L4): the numbers of the ones changed since it was written (by their date, not by their fingerprint:
+/// a label put on them counts) and of the ones deleted.
+/// </summary>
+public class KnowledgeCardSourcesDto
+{
+    public List<int> Changed { get; set; } = new();
+    public List<int> Deleted { get; set; } = new();
+
+    public override string ToString() => $"{Changed.Count} changed, {Deleted.Count} deleted";
+}
+
+/// <summary>
 /// A card ready to be written (IKntKnowledgeService.PrepareCardAsync): the card, the settings, its classes as the profile writes them,
 /// «People's notes» as it is now (the AI reads it as data, K7) and its sources found and read (as an extraction: K26), without the AI.
 /// </summary>
@@ -279,13 +291,15 @@ public class KnowledgeBaseDto
 }
 
 /// <summary>Where a candidate of the knowledge base comes from (K10, K13): the glossary, a name repeated in the notes, a group of similar
-/// notes or an extraction a person proposed.</summary>
+/// notes, or what a person proposed: from an extraction or from the AI assistant.</summary>
 public enum EnumKnowledgeCandidateSource
 {
     Glossary,
     Name,
     Similar,
-    Extraction
+    Extraction,
+    // Proposed from a conversation with the AI assistant (stage 6, L9).
+    Assistant
 }
 
 /// <summary>
@@ -379,9 +393,11 @@ public class KnowledgeAddedNotesDto
 public class KnowledgeCardProposalDto
 {
     public Guid ExtractionNoteId { get; set; }
+    // Instead of an extraction: the notes of a conversation with the assistant (stage 6, L9), the best ones first.
+    public List<Guid> NoteIds { get; set; }
     public string Name { get; set; }
 
-    public override string ToString() => $"extraction {ExtractionNoteId} as «{Name}»";
+    public override string ToString() => (NoteIds != null ? $"{NoteIds.Count} notes" : $"extraction {ExtractionNoteId}") + $" as «{Name}»";
 }
 
 /// <summary>What a detection did (K11): whether it ran (at most once a day), the candidates there are and how many are new.</summary>

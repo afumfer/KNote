@@ -47,7 +47,7 @@ public class AiAssistantController : ControllerBase
     }
 
     // The host of the tools of a request: process_document (KNote Atlas 2.1b2b) queues its run for the user, in the session's repository.
-    private ServerAiToolsHost ToolsHost() => new(_service, _jobs, _providers, _repositories, User);
+    private ServerAiToolsHost ToolsHost() => new(_service, _jobs, _providers, _repositories, User, _chatClients);
 
     [HttpGet("providers")]
     public IActionResult GetProviders()

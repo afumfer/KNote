@@ -32,6 +32,10 @@ public static class KnowledgeCandidateRules
     // The names repeated, the most doubtful ones, at most half: they don't push out the glossary and the groups.
     public const int MaxNames = 15;
     public const int MaxStartNotes = 20;
+
+    /// <summary>Whether a person proposed it (K13, L9): a detection keeps it.</summary>
+    public static bool IsProposed(KnowledgeCandidateDto candidate) =>
+        candidate?.Source is EnumKnowledgeCandidateSource.Extraction or EnumKnowledgeCandidateSource.Assistant;
     public const int MaxSamples = 5;
     public const int MaxDismissed = 1000;
     // The notes kept of a candidate: enough to recognize a group dismissed.

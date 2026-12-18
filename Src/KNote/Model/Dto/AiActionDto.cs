@@ -70,4 +70,10 @@ public class AiActionDto
     public string Language { get; set; }
     public EnumSummaryLength? Length { get; set; }
     public Guid? ContinueNoteId { get; set; }
+
+    // extract_knowledge (stage 6, 6.2): what it asks for, with the concepts of its estimate (the AI is not asked for them twice), and Language.
+    public ExtractionRequestDto Extraction { get; set; }
+
+    // propose_card (stage 6, 6.2): the notes the card would start from; its name is Topic.
+    public List<Guid> NoteIds { get; set; }
 }

@@ -1521,6 +1521,41 @@ public class KNoteManagementCtrl : CtrlViewBase<IViewKNoteManagement>
             await ForceRefreshListNotes();
     }
 
+    /// <summary>
+    /// «Repository hygiene» (KNote Atlas, stage 6): what could be tidied up in the repository selected in the tree, in the report preview;
+    /// the number of a note opens it.
+    /// </summary>
+    public async Task RepositoryHygiene()
+    {
+        var serviceRef = SelectedServiceRef ?? Store.GetActiveOrDefaultServiceRef();
+        if (serviceRef == null)
+        {
+            View.ShowInfo("There is no repository selected.");
+            return;
+        }
+
+        try
+        {
+            var result = await ReportPreviewCtrl.ShowAsync(Store, serviceRef.Service, async () =>
+            {
+                using (new WaitCursor())
+                {
+                    // Off the UI thread: it goes through the whole repository.
+                    var report = await Task.Run(() =>
+                        HygieneReport.CreateAsync(serviceRef.Service, serviceRef.RepositoryRef?.Name, NoteCitationLinker.DesktopUrl, DateTime.Now));
+                    return report.IsValid ? report.Entity : throw new InvalidOperationException(report.ErrorMessage);
+                }
+            });
+            if (!result.IsValid)
+                View.ShowInfo($"The repository could not be checked: {result.ErrorMessage}");
+        }
+        catch (Exception ex)
+        {
+            Store.Logger?.LogError(ex, "RepositoryHygiene: {message}", ex.Message);
+            View.ShowInfo($"The repository could not be checked: {ex.Message}");
+        }
+    }
+
     public async Task MoveSelectedNotes()
     {                
         var selectedNotes = NotesSelectorCtrl.GetSelectedListNotesMinimal().ToList();

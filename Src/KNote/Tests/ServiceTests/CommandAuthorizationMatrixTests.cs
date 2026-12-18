@@ -97,6 +97,8 @@ public class CommandAuthorizationMatrixTests
         Add(nameof(EnumRoles.Staff), "KntSummaryTakeScheduledSummaryAsyncCommand", "KntSummarySaveScheduledSummaryRunAsyncCommand");
         Add(nameof(EnumRoles.Staff), "KntRelationsConfirmAsyncCommand");
         Add(nameof(EnumRoles.Staff), "KntRelationsDismissAsyncCommand");
+        // KNote Atlas, stage 6 (L10): what could be tidied up, for the assistant.
+        Add(nameof(EnumRoles.Staff), "KntNotesGetHygieneReportAsyncCommand");
         Add(nameof(EnumRoles.Guest), "KntRelationsGetSuggestedAsyncCommand");
         Add(nameof(EnumRoles.Guest), "KntRelationsGetGraphAsyncCommand");
 
@@ -185,7 +187,7 @@ public class CommandAuthorizationMatrixTests
 
         // KNote Atlas, stage 5 (5.3a): reading the knowledge base, as any note.
         Add(nameof(EnumRoles.Guest), "KntKnowledgeGetSettingsAsyncCommand", "KntKnowledgeGetCardsAsyncCommand",
-            "KntKnowledgeGetCardsToReviewAsyncCommand", "KntKnowledgeGetBaseAsyncCommand", "KntKnowledgeGetCandidatesAsyncCommand",
+            "KntKnowledgeGetCardsToReviewAsyncCommand", "KntKnowledgeGetBaseAsyncCommand", "KntKnowledgeGetCandidatesAsyncCommand", "KntKnowledgeGetCardSourcesAsyncCommand",
             "KntAtlasContextGetGlossaryProposalsAsyncCommand");
 
         // Repository administration.

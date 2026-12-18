@@ -6,13 +6,14 @@ using KNote.Model;
 using KNote.Model.Dto;
 using KNote.Server.Helpers;
 using KNote.Service.Core;
+using Microsoft.Extensions.AI;
 
 namespace KNote.Server.Ai;
 
 // Server's side of KNoteAiTools.create_task: the note goes to the repository's home folder, and the notes created
 // are queued for AiAssistantController, which tells the Web client about them (AiChatStreamEventTypes.NoteCreated)
-// in the answer's stream. One per chat request. With the jobs (KNote Atlas 2.1b2b), process_document queues the extended
-// summary or the translation of a document in KntAtlasJobs, for the user of the request, as «Extended summary» of the Web.
+// in the answer's stream. One per chat request. With the jobs (KNote Atlas 2.1b2b, 6.2), process_document and extract_knowledge
+// queue their run in KntAtlasJobs, for the user of the request, as «Extended summary» and «Extract knowledge» of the Web.
 public class ServerAiToolsHost : IKNoteAiToolsHost
 {
     private readonly IKntService _service;
@@ -20,15 +21,17 @@ public class ServerAiToolsHost : IKNoteAiToolsHost
     private readonly AiProvidersCatalog _providers;
     private readonly KntRepositories _repositories;
     private readonly ClaimsPrincipal _user;
+    private readonly IAiChatClientProvider _chatClients;
 
     public ServerAiToolsHost(IKntService service, KntAtlasJobs jobs = null, AiProvidersCatalog providers = null,
-        KntRepositories repositories = null, ClaimsPrincipal user = null)
+        KntRepositories repositories = null, ClaimsPrincipal user = null, IAiChatClientProvider chatClients = null)
     {
         _service = service;
         _jobs = jobs;
         _providers = providers;
         _repositories = repositories;
         _user = user;
+        _chatClients = chatClients;
     }
 
     public ConcurrentQueue<NoteExtendedDto> CreatedNotes { get; } = new();
@@ -60,6 +63,9 @@ public class ServerAiToolsHost : IKNoteAiToolsHost
         return AiProviderSelection.ForRepository(_providers.ChatProviders, models.Entity?.LlmModel, _providers.Default);
     }
 
+    // The client of the concepts of an extraction (extract_knowledge, 6.2): as the ones of the requests.
+    public IChatClient CreateChatClient(AiProviderRef provider) => _chatClients?.Create(provider, []) ?? AiChatClientFactory.Create(provider);
+
     public int AiJobsAhead() => _jobs?.AiJobsAhead() ?? 0;
 
     // In the queue of the Server, as «Generate» of the windows (T.3a, T24): queued behind other jobs, or refused with too many of the user.
@@ -68,7 +74,7 @@ public class ServerAiToolsHost : IKNoteAiToolsHost
         if (!CanProcessDocuments)
         {
             var refused = new Result<DocumentProcessProgressDto>();
-            refused.AddErrorMessage("This Server can't summarize or translate documents from the assistant.");
+            refused.AddErrorMessage("This Server can't run this from the assistant.");
             return Task.FromResult(refused);
         }
 

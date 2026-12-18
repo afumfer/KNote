@@ -1,6 +1,7 @@
 using System.ComponentModel;
 using System.Globalization;
 using KNote.Model;
+using KNote.Model.Core;
 using KNote.Model.Dto;
 using KNote.Service.Core;
 using Microsoft.Extensions.AI;
@@ -58,10 +59,10 @@ public partial class KNoteAiTools
 
     private async Task ExecuteActionAsync(IKntService service, AiActionDto action)
     {
-        // It doesn't change the note of the document: the application starts it in the background (2.1b2b).
-        if (action.Kind == AiActionRules.ProcessDocument)
+        // It changes no note: the application starts it in the background (2.1b2b, 6.2).
+        if (AiActionRules.StartsRun(action.Kind))
         {
-            await StartDocumentProcessAsync(service, action);
+            await StartRunAsync(service, action);
             return;
         }
 
@@ -97,7 +98,7 @@ public partial class KNoteAiTools
         yield return AIFunctionFactory.Create(ReplaceNoteTextAsync, new AIFunctionFactoryOptions
         {
             Name = AiActionRules.ReplaceNoteText,
-            Description = "Replaces the whole text of an existing note with a new one: what it has now is lost. Only when the user " +
+            Description = "Replaces the whole text of an existing note with a new one: nothing of what it has now stays. Only when the user " +
                 "asks to replace or rewrite the text of a note. It is proposed to the user, who has to confirm it: until then it " +
                 "is not done."
         });
@@ -174,6 +175,9 @@ public partial class KNoteAiTools
         });
 
         yield return GetProcessDocumentTool();
+
+        foreach (var tool in GetKnowledgeActionTools())
+            yield return tool;
     }
 
     private async Task<bool> CanActAsync()
@@ -282,6 +286,9 @@ public partial class KNoteAiTools
         var (note, error) = await FindChangeableNoteAsync(noteNumber);
         if (error != null)
             return error;
+
+        if (AssistantKnowledgeRules.ReplaceError(note.NoteTypeDto?.Name) is string replaceError)
+            return $"Error: {replaceError}";
 
         var stamp = AiActionRules.TextStamp(note.Description);
         var text = KntAiActionExecutor.NoteText(_service, note, content);

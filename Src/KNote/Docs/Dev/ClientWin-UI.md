@@ -112,7 +112,7 @@ secciones «En ClientWin».
   ni librerías de PDF.
 - **Comunes con la Web** (proyecto `Reports/`): `ReportDocument`, `ReportHtml` y sus CSS (`EmbeddedResource` con `LogicalName`),
   `NotesListReport`, `NoteDetailReport`/`NoteDetailReportData`, `NotesBook`, `NotesListCsv`, `NotesListSnapshot`, `NotesListContext`,
-  `ReportFileName`, `TraceNoteRows`. En `ClientWin/Core/Reports` solo quedan `ClientWinReportResources` (recursos por el host virtual) y
+  `HygieneReport`, `ReportFileName`, `TraceNoteRows`. En `ClientWin/Core/Reports` solo quedan `ClientWinReportResources` (recursos por el host virtual) y
   `PdfNamedDestinations`.
 - **La lista «tal como se ve»**: el orden, las columnas visibles y el filtro en memoria solo existen en la vista, así que
   `NotesSelectorForm` los entrega como `NotesListSnapshot` (`INotesListSnapshotProvider`). El origen es `NotesListContext`
@@ -123,7 +123,7 @@ secciones «En ClientWin».
   - **`DefaultBackgroundColor` blanco**: el motor de impresión pinta con ese color los márgenes del PDF. El gris de la previsualización lo
     pone el CSS (`@media screen`).
   - **HTML servido desde memoria** (`WebResourceRequested` sobre `https://knote.report/`), no `NavigateToString`, que tiene un límite de
-    2 MB. Sin scripts de página; los enlaces solo se abren fuera si son http, https o mailto.
+    2 MB. Sin scripts de página; los enlaces solo se abren fuera si son http, https o mailto; los de una nota (`knt-note:N`), en su editor.
   - **Números de página de un índice**: Chromium no soporta `target-counter()`. Un informe con `ResolvePageReferences` se pagina en dos
     pasadas:
     1. Se imprime a un PDF en memoria (`PrintToPdfStreamAsync`).

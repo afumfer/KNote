@@ -1695,6 +1695,27 @@ public class KntNoteRepository : KntRepositoryDapperBase, IKntNoteRepository
         }
     }
 
+    public async Task<Result<List<Guid>>> GetForgottenNoteIdsAsync(DateTime before, int maxStoredCharacters)
+    {
+        try
+        {
+            var db = GetOpenConnection();
+            var length = db.GetType().Name == "SqliteConnection" ? "LENGTH" : "LEN";
+            var rows = await db.QueryAsync<Guid>($@"SELECT n.NoteId FROM Notes n
+                WHERE n.ModificationDateTime < @before AND (n.Description IS NULL OR {length}(n.Description) < @maxStoredCharacters)
+                    AND NOT EXISTS (SELECT 1 FROM Resources r WHERE r.NoteId = n.NoteId)
+                    AND NOT EXISTS (SELECT 1 FROM NoteTasks t WHERE t.NoteId = n.NoteId)
+                    AND NOT EXISTS (SELECT 1 FROM KMessages m WHERE m.NoteId = n.NoteId AND m.AlarmActivated = 1);",
+                new { before, maxStoredCharacters });
+            await CloseIsTempConnection(db);
+            return new Result<List<Guid>>(rows.ToList());
+        }
+        catch (Exception ex)
+        {
+            throw new KntRepositoryException($"KNote repository error. ({MethodBase.GetCurrentMethod().DeclaringType})", ex);
+        }
+    }
+
     public async Task<Result<List<NoteSelectionSourceDto>>> GetSelectionSourcesAsync(DateTime from, DateTime to, IReadOnlyCollection<Guid> alsoNoteIds = null)
     {
         try

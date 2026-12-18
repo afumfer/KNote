@@ -1,5 +1,5 @@
-@* Menu item «Utils» of the notes pages (tree, search, filter): the minor tools on the notes, as ClientWin's Edit menu (H24). For
-   now «Recover deleted notes ...» (Staff, checked when chosen, KntAccess, as Print/Export); the other options of ClientWin's Edit
+@* Menu item «Utils» of the notes pages (tree, search, filter): the minor tools on the notes, as ClientWin's Edit menu (H24).
+   «Recover deleted notes ...» and «Repository hygiene ...» are for Staff (checked when chosen, KntAccess, as Print/Export); the other options of ClientWin's Edit
    menu on the selected notes will come here. Changed: something changed the notes (a note recovered), the page reads its list
    again. *@
 
@@ -7,10 +7,12 @@
 
 @inject DialogService dialogService
 @inject KntAccess access
+@inject IStore store
 
 <RadzenMenuItem Text="Utils" Icon="handyman" class="knt-menu-separator">
     <RadzenMenuItem Text="Recover deleted notes ..." Icon="restore_from_trash" Click="RecoverDeletedNotesAsync" />
     <RadzenMenuItem Text="Repository changes ..." Icon="manage_history" Click="RepositoryChangesAsync" />
+    <RadzenMenuItem Text="Repository hygiene ..." Icon="cleaning_services" Click="RepositoryHygieneAsync" />
 </RadzenMenuItem>
 
 @code {
@@ -35,5 +37,14 @@
             KntDialogs.Framed(KntDialogs.Large()));
         if (recovered is true)
             await Changed.InvokeAsync();
+    }
+
+    // What could be tidied up (KNote Atlas, stage 6), as ClientWin's Tools › «Repository hygiene ...».
+    private async Task RepositoryHygieneAsync()
+    {
+        if (!await access.CheckAsync(AuthenticationState, EnumRoles.Staff, "The repository hygiene"))
+            return;
+        await KntReportPreview.OpenAsync(dialogService, "Repository hygiene", "What could be tidied up",
+            cancellationToken => store.Reports.GetHygieneAsync(cancellationToken), "Checking the repository ...");
     }
 }

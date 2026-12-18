@@ -160,6 +160,24 @@ public static class KnowledgeCard
         return Header(header) + system + people;
     }
 
+    /// <summary>A card as it is read: its name, classes and state (attributes; no state is Active), its header and whether a person edited it.</summary>
+    public static KnowledgeCardInfoDto Info(NoteDto note)
+    {
+        string Attribute(string name) => note.KAttributesDto?.FirstOrDefault(a => a.Name == name)?.Value;
+        var state = Attribute(KntConst.KnowledgeStateAttribute);
+        return new KnowledgeCardInfoDto
+        {
+            NoteId = note.NoteId,
+            NoteNumber = note.NoteNumber,
+            Name = note.Topic,
+            Classes = TagsValueRules.Split(Attribute(KntConst.KnowledgeClassesAttribute)),
+            State = string.IsNullOrWhiteSpace(state) ? KntConst.KnowledgeActive : state.Trim(),
+            Header = ReadHeader(note.Description),
+            EditedByHand = !IsAsWritten(note.Description),
+            EditKept = IsEditKept(note.Description)
+        };
+    }
+
     /// <summary>The header of a card; null if it has none or it can't be read.</summary>
     public static KnowledgeCardHeaderDto ReadHeader(string description)
     {

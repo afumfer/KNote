@@ -38,6 +38,9 @@ public static class AiActionRules
     // KNote Atlas, stage 2 (2.1b2b, D22): the extended summary or the translation of a document of a note, a run of the app in the
     // background (the host starts it). Always with its card: it takes long and, with a paid model, it costs.
     public const string ProcessDocument = "process_document";
+    // Stage 6 (6.2, L6-L9): an extraction of knowledge, as process_document (always with its card), and a candidate for the knowledge base.
+    public const string ExtractKnowledge = "extract_knowledge";
+    public const string ProposeCard = "propose_card";
 
     // create_task is not one of them: it is the assistant's old tool, recorded when it is done. It runs on its own.
     public const string CreateTask = "create_task";
@@ -49,7 +52,7 @@ public static class AiActionRules
     public static IReadOnlyList<string> Kinds { get; } = new[]
     {
         CreateNote, AppendToNote, ReplaceNoteText, MoveNote, AttachFile, SetTags, AddTask, AddAlarm, AddEmailAlarm, SetAttribute, RelateNotes, CreateFolder,
-        ProcessDocument
+        ProcessDocument, ExtractKnowledge, ProposeCard
     };
 
     public const EnumRoles MinRole = EnumRoles.Staff;
@@ -64,7 +67,7 @@ public static class AiActionRules
     public static EnumAiActionLevel LevelOf(string kind) => kind switch
     {
         CreateNote => EnumAiActionLevel.Create,
-        CreateFolder or AddEmailAlarm or ReplaceNoteText or ProcessDocument => EnumAiActionLevel.Structure,
+        CreateFolder or AddEmailAlarm or ReplaceNoteText or ProcessDocument or ExtractKnowledge => EnumAiActionLevel.Structure,
         _ => EnumAiActionLevel.Change
     };
 
@@ -81,10 +84,13 @@ public static class AiActionRules
         !CanBeApproved(kind) || NeedsConfirmation(kind) && !approved && !(onNewNote && LevelOf(kind) == EnumAiActionLevel.Change);
 
     /// <summary>
-    /// Whether «Don't ask again» can approve a kind for the conversation. Not the processing of a document (D22): each one takes long
-    /// and, with a paid model, it costs.
+    /// Whether «Don't ask again» can approve a kind for the conversation. Not what starts a run (D22, L6): each one takes long and, with
+    /// a paid model, it costs.
     /// </summary>
-    public static bool CanBeApproved(string kind) => kind != ProcessDocument;
+    public static bool CanBeApproved(string kind) => !StartsRun(kind);
+
+    /// <summary>Whether what is accepted only starts a run of the application in the background: its card has the estimate.</summary>
+    public static bool StartsRun(string kind) => kind is ProcessDocument or ExtractKnowledge;
 
     /// <summary>Whether the card has the box «Don't ask again»: only if something in it can be approved.</summary>
     public static bool CanDontAskAgain(IEnumerable<AiActionDto> actions) => actions.Any(a => CanBeApproved(a.Kind));
@@ -130,6 +136,8 @@ public static class AiActionRules
         RelateNotes => "note relations",
         CreateFolder => "new folders",
         ProcessDocument => "summaries and translations of documents",
+        ExtractKnowledge => "extractions of knowledge",
+        ProposeCard => "knowledge cards proposed",
         _ => "this kind of change"
     };
 
@@ -139,15 +147,15 @@ public static class AiActionRules
     /// </summary>
     public static string CardText(AiActionDto action)
     {
-        // The estimate of a summary or a translation (its pages, its calls, its time and whether a paid model is sent the document).
-        if (action.Kind == ProcessDocument)
+        // The estimate of a run (what it reads, its calls, its time and whether it is sent to a paid model).
+        if (StartsRun(action.Kind))
             return string.IsNullOrWhiteSpace(action.Content) ? action.Text : $"{action.Text}.\n\n{action.Content}";
         if (action.Kind != ReplaceNoteText)
             return action.Text;
 
         var content = action.Content ?? "";
         var shown = content.Length > MaxCardNewText ? $"{content[..MaxCardNewText]}… ({content.Length - MaxCardNewText} more characters)" : content;
-        return $"{action.Text}. **What it has now is lost, and this cannot be undone.** The new text:\n\n{shown}";
+        return $"{action.Text}. **What it has now is replaced**: you can bring it back from the tab «History» of the note, while that version is kept. The new text:\n\n{shown}";
     }
 
     /// <summary>
@@ -163,7 +171,7 @@ public static class AiActionRules
     public static string Line(AiActionDto action) => action.Status switch
     {
         // Result: where it waits, if it was queued behind other jobs (T.3a, T24).
-        EnumAiActionStatus.Done when action.Kind == ProcessDocument => string.IsNullOrEmpty(action.Result)
+        EnumAiActionStatus.Done when StartsRun(action.Kind) => string.IsNullOrEmpty(action.Result)
             ? $"▶ Started: {action.Text}" : $"▶ Started ({action.Result}): {action.Text}",
         EnumAiActionStatus.Done => $"✔ {action.Text}",
         EnumAiActionStatus.Failed => $"✖ {action.Text}: {action.Result}",
@@ -175,15 +183,19 @@ public static class AiActionRules
     /// <summary>What the tool call of an action answers in the history of the conversation: how it ended.</summary>
     public static string Outcome(AiActionDto action) => action.Status switch
     {
-        EnumAiActionStatus.Done when action.Kind == ProcessDocument => string.IsNullOrEmpty(action.Result)
-            ? $"{Core.AiDocumentProcessRules.Started} {action.Text}"
-            : $"{Core.AiDocumentProcessRules.Started} {action.Text} It is {action.Result}: it starts when the jobs ahead of it end.",
+        EnumAiActionStatus.Done when StartsRun(action.Kind) => string.IsNullOrEmpty(action.Result)
+            ? $"{Started(action.Kind)} {action.Text}"
+            : $"{Started(action.Kind)} {action.Text} It is {action.Result}: it starts when the jobs ahead of it end.",
+        EnumAiActionStatus.Done when action.Kind == ProposeCard => $"Done: {action.Text}. {Core.AiKnowledgeActionRules.CardProposed}",
         EnumAiActionStatus.Done => $"Done: {action.Text}",
         EnumAiActionStatus.Failed => $"Failed: {action.Text} ({action.Result})",
         EnumAiActionStatus.Rejected => $"Rejected by the user, not done: {action.Text}",
         EnumAiActionStatus.NotConfirmed => $"Not confirmed by the user, not done: {action.Text}",
         _ => $"Waiting for the user, not done: {action.Text}"
     };
+
+    private static string Started(string kind) =>
+        kind == ExtractKnowledge ? Core.AiKnowledgeActionRules.ExtractionStarted : Core.AiDocumentProcessRules.Started;
 
     /// <summary>A new message without answering a card rejects what it proposed. True if there was something.</summary>
     public static bool RejectPending(IEnumerable<AiChatTurnDto> turns)

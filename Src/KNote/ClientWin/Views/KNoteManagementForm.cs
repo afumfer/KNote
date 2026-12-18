@@ -80,6 +80,10 @@ public partial class KNoteManagementForm : KntForm, IViewKNoteManagement
         menuBackgroundJobs = new ToolStripMenuItem { Name = "menuBackgroundJobs", Text = JobTexts.PanelMenu };
         menuBackgroundJobs.Click += (s, e) => _ctrl.ShowBackgroundJobs();
         menuTools.DropDownItems.Insert(menuTools.DropDownItems.IndexOf(menuAtlas) + 1, menuBackgroundJobs);
+        // «Repository hygiene» (KNote Atlas, stage 6), next to it.
+        var menuRepositoryHygiene = new ToolStripMenuItem { Name = "menuRepositoryHygiene", Text = "Repository hygiene ..." };
+        menuRepositoryHygiene.Click += async (s, e) => await _ctrl.RepositoryHygiene();
+        menuTools.DropDownItems.Insert(menuTools.DropDownItems.IndexOf(menuBackgroundJobs) + 1, menuRepositoryHygiene);
         _statusLabelJobs = new ToolStripStatusLabel
         {
             BorderSides = ToolStripStatusLabelBorderSides.Left,

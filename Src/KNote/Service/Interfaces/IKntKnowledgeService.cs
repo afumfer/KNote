@@ -25,6 +25,9 @@ public interface IKntKnowledgeService
     /// <summary>The cards of the repository, by name. Guest.</summary>
     Task<Result<List<KnowledgeCardInfoDto>>> GetCardsAsync();
 
+    /// <summary>The sources of a card changed or deleted since it was written (stage 6, L4), for who reads it: the assistant. Guest.</summary>
+    Task<Result<KnowledgeCardSourcesDto>> GetCardSourcesAsync(Guid noteId);
+
     /// <summary>A new card, empty (K1): its name unique among the cards, its classes and the notes to start from. ProjectManager.</summary>
     Task<Result<NoteDto>> CreateCardAsync(KnowledgeCardNewDto card);
 
@@ -77,7 +80,7 @@ public interface IKntKnowledgeService
     /// <summary>A candidate dismissed (K12), by its key: not found again. The ones left. ProjectManager.</summary>
     Task<Result<KnowledgeCandidatesDto>> DismissCandidateAsync(string key);
 
-    /// <summary>«Propose as knowledge card» (K13): a candidate from a saved extraction. Staff.</summary>
+    /// <summary>«Propose as knowledge card» (K13): a candidate from a saved extraction or from the notes of a conversation with the assistant (L9). Staff.</summary>
     Task<Result<KnowledgeCandidateDto>> ProposeCardAsync(KnowledgeCardProposalDto proposal);
 
     /// <summary>
