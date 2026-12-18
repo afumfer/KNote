@@ -95,6 +95,13 @@ public class WebReports
         return Report(NoteDetailReport.Build(data, DateTime.Now), 1);
     }
 
+    // What could be tidied up in the repository. The links, from the base of the app (js/kntReports.js opens them).
+    public async Task<Result<ReportDto>> HygieneAsync()
+    {
+        var report = await HygieneReport.CreateAsync(_service, await GetRepositoryNameAsync(), number => $"notes/number/{number}", DateTime.Now);
+        return report.IsValid ? Report(report.Entity, 0) : Failed<ReportDto>(report);
+    }
+
     // The whole list, in the order requested: what the web's notes list loads page by page.
     public async Task<Result<List<NoteMinimalDto>>> LoadNotesAsync(NotesListReportRequestDto request)
     {

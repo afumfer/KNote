@@ -369,6 +369,12 @@ public class AiActionToolsTests
         Assert.AreEqual("QL", replaced.Topic);
         Assert.AreEqual("ql", replaced.Tags);
         CollectionAssert.Contains(setup.Host.Changed, note.NoteId);
+
+        // As the card says: the text replaced comes back from the history.
+        var history = (await setup.Service.History.GetNoteHistoryAsync(note.NoteId)).Entity;
+        var restored = await setup.Service.History.RestoreNoteVersionAsync(note.NoteId, history.Rows[1].KLogId);
+        Assert.IsTrue(restored.IsValid, restored.ErrorMessage);
+        Assert.AreEqual("First text.", (await setup.ReadAsync(note.NoteId)).Description);
     }
 
     [TestMethod]

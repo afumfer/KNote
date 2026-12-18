@@ -30,6 +30,10 @@ public class ReportWebApiService : BaseService, IReportWebApiService
         SendAsync<ReportDto>(ct => _httpClient.GetAsync($"api/reports/notes/{noteId}?culture={Uri.EscapeDataString(CultureInfo.CurrentCulture.Name)}", ct),
             "Print note details", cancellationToken: cancellationToken);
 
+    public Task<Result<ReportDto>> GetHygieneAsync(CancellationToken cancellationToken = default) =>
+        SendAsync<ReportDto>(ct => _httpClient.GetAsync($"api/reports/hygiene?culture={Uri.EscapeDataString(CultureInfo.CurrentCulture.Name)}", ct),
+            "Repository hygiene", cancellationToken: cancellationToken);
+
     // The browser's culture (Blazor WebAssembly starts with it).
     private static NotesListReportRequestDto WithCulture(NotesListReportRequestDto request)
     {

@@ -104,6 +104,22 @@ public class ReportsController : ControllerBase
         }
     }
 
+    [HttpGet("hygiene")]
+    public async Task<IActionResult> Hygiene([FromQuery] string culture)
+    {
+        try
+        {
+            UseCulture(culture);
+            var resApi = await new WebReports(_service, _logger).HygieneAsync();
+            return resApi.IsValid ? Ok(resApi) : BadRequest(resApi);
+        }
+        catch (Exception ex)
+        {
+            _logger.LogError(ex, "Hygiene at {dateTime}.", DateTime.Now);
+            return BadRequest(Error<ReportDto>(ex));
+        }
+    }
+
     // The report is written in the user's culture (dates, numbers, CSV separator), for this request only: an
     // async method's culture changes don't reach its caller. An unknown culture keeps the server's.
     private static void UseCulture(string culture)

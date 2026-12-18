@@ -233,7 +233,7 @@ public class AiActionRulesTests
         var card = AiActionRules.CardText(replace);
 
         StringAssert.StartsWith(card, "Replace the whole text of #1");
-        StringAssert.Contains(card, "cannot be undone");
+        StringAssert.Contains(card, "«History»");
         StringAssert.EndsWith(card, "The new text.");
         Assert.AreEqual("Tags of #1", AiActionRules.CardText(Action(EnumAiActionStatus.Proposed)));
         Assert.AreEqual("✖ Rejected: Replace the whole text of #1", AiActionRules.Line(new AiActionDto { Status = EnumAiActionStatus.Rejected, Text = replace.Text }));

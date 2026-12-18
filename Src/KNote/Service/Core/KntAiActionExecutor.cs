@@ -146,8 +146,8 @@ public static class KntAiActionExecutor
         return saved.IsValid ? null : saved.ErrorMessage;
     }
 
-    // Only the text the card was shown for, because what is replaced cannot be recovered: what somebody wrote in the note
-    // while the card was waiting stays. Emptying a note is not replacing it.
+    // Only the text the card was shown for: what somebody wrote in the note while the card was waiting stays. What is replaced is kept
+    // in the history of the note. Emptying a note is not replacing it.
     private static async Task<string> ReplaceNoteTextAsync(IKntService service, AiActionDto action)
     {
         var (note, error) = await GetChangeableNoteAsync(service, action.NoteId ?? Guid.Empty);

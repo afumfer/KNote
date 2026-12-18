@@ -2,6 +2,7 @@
 using System.Collections.Generic;
 using System.IO;
 using System.Threading.Tasks;
+using KNote.Model.Core;
 using KNote.Model.Dto;
 using KNote.Model;
 using KNote.Service.Core;
@@ -74,6 +75,10 @@ public interface IKntNoteService
     Task<Result<List<AlarmNoticeDto>>> GetAlarmNoticesAsync(List<Guid> messageIds);
     // The alarms calendar of the web: the alarms that fire in the filter's range and their occurrences (AlarmOccurrences).
     Task<Result<AlarmsCalendarDto>> GetAlarmsCalendarAsync(AlarmsCalendarFilterDto filter);
+
+    // KNote Atlas, stage 6 (L10-L12): what could be tidied up, calculated each time without the AI: possible duplicates, short forgotten
+    // notes, folders with nothing or one note and lost files; of each, maxItems at most. Staff.
+    Task<Result<HygieneReportDto>> GetHygieneReportAsync(int maxItems = HygieneRules.MaxItems);
 
     #region Utils 
     Task<Result<bool>> UtilPatchFolderAsync(Guid noteId, Guid folderId);

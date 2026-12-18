@@ -182,7 +182,7 @@ public class AiActionsTests
         var html = AiChatHtml.AssistantMessage(new AiChatTurnDto { Answer = "A", Actions = { action } }, "Provider");
 
         StringAssert.Contains(html, "The new text.");
-        StringAssert.Contains(html, "cannot be undone");
+        StringAssert.Contains(html, "bring it back from the tab");
         StringAssert.Contains(html, "Don't ask again for replacing the text of notes");
     }
 

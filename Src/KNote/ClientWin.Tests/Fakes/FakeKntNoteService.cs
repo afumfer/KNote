@@ -20,6 +20,7 @@ internal class FakeKntNoteService : IKntNoteService
     public Func<NotesSearchDto, Task<Result<List<NoteMinimalDto>>>>? GetSearchMinimalAsyncImpl { get; set; }
     public Func<NotesFilterDto, Task<Result<List<NoteMinimalDto>>>>? GetFilterMinimalAsyncImpl { get; set; }
     public Func<Task<Result<List<NoteMinimalDto>>>>? GetAllMinimalAsyncImpl { get; set; }
+    public Func<int, Task<Result<HygieneReportDto>>>? GetHygieneReportAsyncImpl { get; set; }
     public Func<string, string>? UtilMarkdownToHtmlImpl { get; set; }
     public Func<string, string>? UtilSanitizeHtmlImpl { get; set; }
     public Func<ResourceDto, string>? UtilGetResourceFilePathImpl { get; set; }
@@ -69,6 +70,8 @@ internal class FakeKntNoteService : IKntNoteService
     public Task<Result<List<NoteMinimalDto>>> GetFilterMinimalAsync(NotesFilterDto notesFilter) =>
         (GetFilterMinimalAsyncImpl ?? throw new NotSupportedException($"{nameof(GetFilterMinimalAsync)} not configured for this test"))(notesFilter);
     public Task<Result<List<NoteInfoDto>>> GetSearchAsync(NotesSearchDto notesSearch) => throw new NotSupportedException();
+    public Task<Result<HygieneReportDto>> GetHygieneReportAsync(int maxItems = KNote.Model.Core.HygieneRules.MaxItems) =>
+        (GetHygieneReportAsyncImpl ?? throw new NotSupportedException($"{nameof(GetHygieneReportAsync)} not configured for this test"))(maxItems);
     public Task<Result<List<NoteMinimalDto>>> GetSearchMinimalAsync(NotesSearchDto notesSearch) =>
         (GetSearchMinimalAsyncImpl ?? throw new NotSupportedException($"{nameof(GetSearchMinimalAsync)} not configured for this test"))(notesSearch);
     public Task<Result<NoteDto>> NewAsync(NoteInfoDto entity = null) => throw new NotSupportedException();

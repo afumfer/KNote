@@ -139,7 +139,7 @@ No se carga sola: **léela antes de tocar** lo que dice cada línea. Ver `Docs/D
 | `Docs/Dev/Historial.md` | `KLogs`, historial de notas y estructura, versiones, restaurar, borradas, «Repository changes» |
 | `Docs/Dev/Trabajos-en-segundo-plano.md` | el motor de trabajos, sus hosts, el panel «Background jobs», el mantenimiento |
 | `Docs/Dev/Atlas-busqueda.md` | índice semántico, búsqueda por significado, notas parecidas, evaluación |
-| `Docs/Dev/Atlas-asistente.md` | `KNote.Ai`, sesiones, contexto, herramientas y acciones del asistente, adjuntos, Internet |
+| `Docs/Dev/Atlas-asistente.md` | `KNote.Ai`, sesiones, contexto, herramientas y acciones del asistente, higiene del repositorio, adjuntos, Internet |
 | `Docs/Dev/Atlas-documentos-y-resumenes.md` | fotos y documentos, resumen y traducción de documentos, ruido, selección, resumen de un periodo |
 | `Docs/Dev/Atlas-conocimiento.md` | extracción de conocimiento, fichas de la base de conocimiento, candidatas, términos propuestos para el glosario |
 | `Docs/Dev/Chat-room.md` | el chat room (servicio, hub, las dos apps) |

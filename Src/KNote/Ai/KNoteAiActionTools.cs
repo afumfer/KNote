@@ -98,7 +98,7 @@ public partial class KNoteAiTools
         yield return AIFunctionFactory.Create(ReplaceNoteTextAsync, new AIFunctionFactoryOptions
         {
             Name = AiActionRules.ReplaceNoteText,
-            Description = "Replaces the whole text of an existing note with a new one: what it has now is lost. Only when the user " +
+            Description = "Replaces the whole text of an existing note with a new one: nothing of what it has now stays. Only when the user " +
                 "asks to replace or rewrite the text of a note. It is proposed to the user, who has to confirm it: until then it " +
                 "is not done."
         });

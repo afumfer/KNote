@@ -1352,6 +1352,26 @@ public class KntNoteRepository: KntRepositoryEFBase, IKntNoteRepository
         }
     }
 
+    public async Task<Result<List<Guid>>> GetForgottenNoteIdsAsync(DateTime before, int maxStoredCharacters)
+    {
+        try
+        {
+            var ctx = GetOpenConnection();
+            var ids = await ctx.Notes.AsNoTracking()
+                .Where(n => n.ModificationDateTime < before && (n.Description == null || n.Description.Length < maxStoredCharacters)
+                    && !ctx.Resources.Any(r => r.NoteId == n.NoteId)
+                    && !ctx.NoteTasks.Any(t => t.NoteId == n.NoteId)
+                    && !ctx.KMessages.Any(m => m.NoteId == n.NoteId && m.AlarmActivated == true))
+                .Select(n => n.NoteId).ToListAsync();
+            await CloseIsTempConnection(ctx);
+            return new Result<List<Guid>>(ids);
+        }
+        catch (Exception ex)
+        {
+            throw new KntRepositoryException($"KNote repository error. ({MethodBase.GetCurrentMethod().DeclaringType})", ex);
+        }
+    }
+
     public async Task<Result<List<NoteSelectionSourceDto>>> GetSelectionSourcesAsync(DateTime from, DateTime to, IReadOnlyCollection<Guid> alsoNoteIds = null)
     {
         try

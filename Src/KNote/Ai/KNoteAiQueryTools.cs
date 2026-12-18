@@ -113,11 +113,66 @@ public partial class KNoteAiTools
                 "has not. Says how many there are of each status and returns, one JSON object per line, at most 20 of each one."
         });
 
+        yield return AIFunctionFactory.Create(CheckRepositoryHygieneAsync, new AIFunctionFactoryOptions
+        {
+            Name = "check_repository_hygiene",
+            Description = "Says what could be tidied up in the whole repository: possible duplicate notes, short forgotten notes, " +
+                "folders that are empty or have only one note, and attached files that are lost (the note lists them, but the file is not " +
+                "there). Use it when the user asks what to tidy up, clean, review or merge, or for duplicates, empty folders or missing " +
+                "files. It changes nothing."
+        });
+
         yield return AIFunctionFactory.Create(LookupGlossaryAsync, new AIFunctionFactoryOptions
         {
             Name = LookupGlossaryName,
             Description = "Looks up terms, acronyms or proper names in the glossary of the repository and returns what they mean."
         });
+    }
+
+    [Description("Says what could be tidied up in the repository.")]
+    private async Task<string> CheckRepositoryHygieneAsync()
+    {
+        var response = await _service.Notes.GetHygieneReportAsync();
+        if (!response.IsValid)
+            return $"Error checking the repository: {response.ErrorMessage}";
+
+        var report = response.Entity;
+        object Note(HygieneNoteDto note) => note == null ? null
+            : new { note.NoteNumber, note.Topic, Folder = note.FolderPath, Modified = Day(note.ModificationDateTime) };
+        var sb = new StringBuilder();
+        if (report.DuplicatesCount > 0)
+        {
+            sb.AppendLine(HygieneRules.DuplicatesTitle(report.DuplicatesCount, report.Duplicates.Count));
+            foreach (var pair in report.Duplicates)
+                sb.AppendLine(Row(new { Similarity = Math.Round(pair.Similarity, 2), Note = Note(pair.Note), OtherNote = Note(pair.OtherNote) }));
+        }
+        if (report.ForgottenNotesCount > 0)
+        {
+            sb.AppendLine(HygieneRules.ForgottenTitle(report.ForgottenNotesCount, report.ForgottenNotes.Count));
+            foreach (var note in report.ForgottenNotes)
+                sb.AppendLine(Row(new { note.NoteNumber, note.Topic, Folder = note.FolderPath, Modified = Day(note.ModificationDateTime), note.Characters }));
+        }
+        if (report.FoldersCount > 0)
+        {
+            sb.AppendLine(HygieneRules.FoldersTitle(report.FoldersCount, report.Folders.Count));
+            foreach (var folder in report.Folders)
+                sb.AppendLine(Row(new { Folder = folder.Path, folder.Notes, folder.Note?.NoteNumber, folder.Note?.Topic }));
+        }
+        if (report.MissingFilesCount > 0)
+        {
+            sb.AppendLine(HygieneRules.MissingFilesTitle(report.MissingFilesCount, report.MissingFiles.Count));
+            foreach (var file in report.MissingFiles)
+                sb.AppendLine(Row(new { File = file.Name, file.Note?.NoteNumber, file.Note?.Topic }));
+        }
+        if (sb.Length == 0)
+            sb.AppendLine(HygieneRules.NothingToTidy);
+        if (HygieneRules.SuggestionsWarning(report.SuggestionsOn, report.SuggestionsComplete) is string warning)
+            sb.AppendLine($"{warning} Tell the user.");
+        if (HygieneRules.FilesWarning(report.FilesChecked, report.MissingFilesCount, report.FilesCount) is string filesWarning)
+            sb.AppendLine($"{filesWarning} Tell the user.");
+        if (report.DuplicatesCount + report.ForgottenNotesCount + report.FoldersCount + report.MissingFilesCount > 0)
+            sb.AppendLine(HygieneRules.Guidance);
+        return sb.ToString();
     }
 
     private async Task<bool> CanSearchByMeaningAsync()

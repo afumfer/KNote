@@ -97,6 +97,8 @@ public class CommandAuthorizationMatrixTests
         Add(nameof(EnumRoles.Staff), "KntSummaryTakeScheduledSummaryAsyncCommand", "KntSummarySaveScheduledSummaryRunAsyncCommand");
         Add(nameof(EnumRoles.Staff), "KntRelationsConfirmAsyncCommand");
         Add(nameof(EnumRoles.Staff), "KntRelationsDismissAsyncCommand");
+        // KNote Atlas, stage 6 (L10): what could be tidied up, for the assistant.
+        Add(nameof(EnumRoles.Staff), "KntNotesGetHygieneReportAsyncCommand");
         Add(nameof(EnumRoles.Guest), "KntRelationsGetSuggestedAsyncCommand");
         Add(nameof(EnumRoles.Guest), "KntRelationsGetGraphAsyncCommand");
 

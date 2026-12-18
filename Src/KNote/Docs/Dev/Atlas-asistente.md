@@ -44,8 +44,8 @@ Especificación: `C:\Dev\KNote-Atlas\03-Etapa-1.md`. Lo común de la IA de las d
 
 ## Herramientas de consulta (`Ai/KNoteAiQueryTools.cs`)
 
-- `find_notes_about`, `filter_notes`, `get_folder_tree`, `get_note_items`, `get_tasks`, `lookup_glossary`, además de `search_notes` y
-  `get_note_details`. **La lista se calcula en cada turno** (`GetToolsAsync`: `find_notes_about` solo con índice utilizable,
+- `find_notes_about`, `filter_notes`, `get_folder_tree`, `get_note_items`, `get_tasks`, `lookup_glossary`, `check_repository_hygiene`, además
+  de `search_notes` y `get_note_details`. **La lista se calcula en cada turno** (`GetToolsAsync`: `find_notes_about` solo con índice utilizable,
   `lookup_glossary` solo con términos).
 - El modelo escribe nombres: `AiFolders` y los `Find*` los traducen (sin mayúsculas ni acentos) y, si faltan o hay varios, devuelven las
   opciones.
@@ -72,6 +72,26 @@ Especificación: `C:\Dev\KNote-Atlas\03-Etapa-1.md`. Lo común de la IA de las d
 - **Las indicaciones van en el resultado de las herramientas, no en las reglas fijas**: los modelos pequeños las siguen mejor ahí y sin
   fichas no cuestan nada. Si algo de las fichas falla, queda un aviso en el registro y la búsqueda responde como sin ellas.
 
+### La higiene del repositorio (6.3, L10–L12; `Notes.GetHygieneReportAsync`, `Service/Core/KntHygiene`, `Model/Core/HygieneRules`)
+
+- `check_repository_hygiene` (Staff) calcula la lista cada vez, **sin IA y sin guardar nada**: posibles duplicados, notas cortas olvidadas,
+  carpetas casi vacías y archivos perdidos, 20 de cada clase y cuántas hay. El modelo solo la presenta.
+- **Duplicados**: las `@Similar` que guarda «Suggested relations», desde `PossibleDuplicateSimilarity`, con 200 caracteres o más las dos (dos
+  portadas de revista se parecen mucho). `GetLinkedPairsAsync` da también las relaciones de las personas con peso 1: se restan con una
+  segunda lectura (`HygieneRules.Duplicates`). Descartar o relacionar la pareja la quita, así que no hace falta una lista de descartadas.
+  Sin el trabajo, o sin su primera pasada, el resultado dice que pueden faltar.
+- **Notas cortas**: `GetForgottenNoteIdsAsync` (los dos ORM) deja en la base de datos las de texto guardado largo: leerlas todas eran 18
+  millones de caracteres en un repositorio de 800 notas. Después se mide el texto como se lee, sin HTML.
+- **Carpetas**: nunca las del sistema ni lo que hay dentro, las de KNote ni la de inicio; la única nota de una carpeta no se da si es del
+  sistema.
+- **Archivos perdidos**: los recursos que no están en la base de datos (`ContentInDB`) y cuyo fichero no está en la carpeta de recursos de **este**
+  proceso (la Web y `ClientWin` pueden tener otra). De cualquier nota menos las del sistema. Se lista cada carpeta una vez, sin `File.Exists`: uno a
+  uno es lento en red, y sin permisos responde que no existe. Si la carpeta no se puede leer, `FilesChecked` es `false` y no se da
+  ninguno; si faltan todos, se avisa de que la carpeta configurada puede no ser la correcta.
+- **Informe «Repository hygiene»** (`Reports/HygieneReport`, Staff; «Tools» de `ClientWin` y «Utils» de la Web, `GET api/reports/hygiene`): lo
+  mismo sin IA y con las listas completas (`GetHygieneReportAsync(int.MaxValue)`), en la previsualización de informes de cada aplicación. El número de
+  una nota es un enlace: `knt-note:N` en `ClientWin` (`ReportPreviewForm.OpenLink`, `NoteCitations`) y `notes/number/N` en la Web.
+
 ## Acciones (`Ai/KNoteAiActionTools.cs`, `Model/Core/AiActionRules`, `Service/Core/KntAiActionExecutor`)
 
 - `create_note` se hace al momento; las demás (`append_to_note`, `replace_note_text`, `move_note`, `set_tags`, `add_task`, `add_alarm`,
@@ -87,7 +107,7 @@ Especificación: `C:\Dev\KNote-Atlas\03-Etapa-1.md`. Lo común de la IA de las d
   espera» va **en el resultado de la herramienta, no en las reglas fijas**. El historial lleva los argumentos (p. ej. las etiquetas de
   `set_tags`).
 - **Una acción repetida no se hace** (`AiActionRules.IsRepeated`).
-- `replace_note_text` es lo único que pierde texto: el texto nuevo va solo en la tarjeta (`CardText`) con un sello del texto
+- `replace_note_text` es lo único que quita texto (el anterior queda en el historial, y la tarjeta lo dice): el texto nuevo va solo en la tarjeta (`CardText`) con un sello del texto
   (`TextStamp`): si la nota cambió mientras esperaba, no se sustituye. **En una ficha o una extracción se rechaza** (`ReplaceError`, en la
   herramienta y en el ejecutor): perdería su cabecera y sus marcas. `append_to_note` sí se permite.
 - Las alarmas son del usuario que las ejecuta y su tipo lo fija la herramienta: **nunca un script**. Tras una tarea o una alarma el

@@ -155,7 +155,7 @@ public static class AiActionRules
 
         var content = action.Content ?? "";
         var shown = content.Length > MaxCardNewText ? $"{content[..MaxCardNewText]}… ({content.Length - MaxCardNewText} more characters)" : content;
-        return $"{action.Text}. **What it has now is lost, and this cannot be undone.** The new text:\n\n{shown}";
+        return $"{action.Text}. **What it has now is replaced**: you can bring it back from the tab «History» of the note, while that version is kept. The new text:\n\n{shown}";
     }
 
     /// <summary>
