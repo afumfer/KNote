@@ -17,7 +17,7 @@ Están organizados por funcionalidad, no por proyecto: una funcionalidad cruza `
 | `KNote-Local.md` | KNote Local en el `Server` y en la Web |
 | `Web-UI.md` | detalle de la UI de `Client` con Radzen |
 | `ClientWin-UI.md` | detalle de la UI de `ClientWin` (DPI, modo oscuro, WebView2, informes) |
-| `Pruebas-IA-y-medidas.md` | smoke tests con modelos reales y medidas contra copias de repositorios |
+| `Pruebas-IA-y-medidas.md` | smoke tests con modelos reales, modelos locales grandes en Ollama y medidas contra copias de repositorios |
 
 Convenciones: en español, como los `CLAUDE.md` (el código y sus nombres, en inglés); CR LF. Solo reglas, «dónde» y motivos que evitan
 repetir lo descartado: la historia de cada entrega está en git y en las especificaciones de `C:\Dev\KNote-Atlas`.

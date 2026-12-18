@@ -559,6 +559,36 @@ The section **Knowledge base** of **KNote Atlas** (in both apps) shows the **car
   - **Open card** (or double click) opens the card. In the web app the actions are also in the right click menu.
 - **Settings**: the **Language** of the cards (empty: the one of the notes), the **Words** of their current state (300 to 1,500) and the most notes a card reads (**Sources**, 5 to 40). **Save** keeps them.
 
+### Large local models with Ollama
+
+Writing a card, extracting knowledge or summarizing a long document makes the model read a lot of text. A model that doesn't fit whole in the graphics card's memory (for example, a 35B one with 16 GB) can spend more time reading than writing, because Ollama gives it the text in small pieces. A **variant** of the model that reads larger pieces makes it faster: in a laptop with a 16 GB RTX 5080 and 32 GB of RAM, the same card went from 5 min 28 s to 4 min 5 s. The variant is not another model: it uses the same files, without taking their disk space again, and it writes with the same quality. If the model fits whole in the graphics card, it isn't usually needed.
+
+**Creating the variant.** With the model already downloaded (`ollama pull qwen4:35b-a3b`), save these lines in a text file called `Modelfile`, without an extension:
+
+```
+FROM qwen4:35b-a3b
+PARAMETER num_batch 2048
+PARAMETER num_ctx 32768
+```
+
+And run in its folder:
+
+```powershell
+ollama create qwen4-knote -f Modelfile
+```
+
+| Line | What it is |
+|---|---|
+| `FROM` | The model it starts from. |
+| `num_batch` | How many tokens it reads at a time. A larger value reads faster, but needs more memory. It isn't in Ollama's documentation of this file: if a new version stops accepting it, reading will be slow again. |
+| `num_ctx` | The context, in tokens, for the programs that don't ask for another one. KNote asks for the one in **Context size**. |
+
+**Using it in KNote.** Add an AI provider (**Kind** **Chat**, **Provider** **Ollama**) with `qwen4-knote` in **Model** and `32768` in **Context size**; empty, these tasks use 16,384 tokens at most and make more calls. To make it the default model of a repository's tasks, choose it as **Recommended LLM** in **KNote Atlas → Repository models**: each computer or server that does those tasks needs the variant in its Ollama and its provider in KNote.
+
+**Keeping it.** `ollama show qwen4-knote --parameters` shows its values. To change them, edit the file and run `ollama create` again with the same name; run it again too after updating the original model, because the variant stays with the previous one. `ollama rm qwen4-knote` deletes the variant and keeps the original.
+
+**If the model doesn't start.** A model like this also needs a lot of the computer's memory. If it sometimes fails to load (in Windows, with `CUDA error` in `%LOCALAPPDATA%\Ollama\server.log`), close the programs you don't use, enlarge the Windows page file (for example, to 32 GB) or lower `num_batch` to `1024`.
+
 ### Chat room
 
 The chat room lets the users of a KNote web server talk in **threads**: each thread is a conversation about one topic, and every user with the Staff role or a higher one in that server can read it, join it and write in it. The web app and the desktop app share the same chat room, the one of the web server: a message written in one appears at once in the other.
@@ -781,7 +811,7 @@ The AI models offered by the web app are configured in the server, in the `ai` s
 | `host` | The address of the Ollama server (Ollama only). |
 | `webSearchApiKey` | Optional, Ollama chat models only: the API key of an ollama.com account, so that the assistant can search the Internet. A secret, like `apiKey`. |
 | `kind` | `Chat` (the default) for the models of the assistant, or `Embeddings` for the models of the search by meaning (Ollama and OpenAI only; see *Search by meaning (KNote Atlas)*). |
-| `contextWindow` | Optional, Ollama chat models only: the context size in tokens (empty: the model's own). |
+| `contextWindow` | Optional, Ollama chat models only: the context size in tokens (empty: the model's own; see *Large local models with Ollama*). |
 
 The first valid provider is the default one (of the `Chat` kind: the `Embeddings` ones are not offered to the assistant). A provider whose configuration is not valid is left out (the server log says why). An embedding model is added the same way:
 

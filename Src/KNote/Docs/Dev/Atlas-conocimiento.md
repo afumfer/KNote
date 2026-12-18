@@ -66,7 +66,8 @@ propuestos**, los que las fichas encuentran para el glosario: las dos cosas espe
     (`AiResourceTask.AnswerAsync`, `IsTransient`, con aviso en el log), en todas las tareas: un Ollama que se cayó al cargar el modelo
     tiró una extracción de 26 minutos. Lo que falla por la petición (contexto, modelo que no existe, 4xx) no se repite.
 
-  Lo demás depende del modelo: con Ollama ayuda subir su contexto (16K de serie; con 32K se hicieron menos de la mitad de llamadas), y
+  Lo demás depende del modelo: con Ollama ayuda subir su contexto (16K de serie; con 32K se hicieron menos de la mitad de llamadas) y, si
+  no cabe en la GPU, su lote de lectura («Modelos locales grandes en Ollama» de `Pruebas-IA-y-medidas.md`), y
   Sonnet escribe mejor que Haiku. Con 60 fuentes, muchas de ellas números de revista de 10.000 a 16.000 palabras que solo mencionan el
   tema de pasada, los modelos locales se pierden: qwen3.6:35b atribuyó a notas nombres y datos que no estaban en ellas. Leer de las notas
   largas solo los pasajes del tema, como hacen ya las fichas (`KnowledgeReadingRules`), está pendiente.
