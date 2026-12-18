@@ -559,6 +559,36 @@ La sección **Knowledge base** (base de conocimiento) de **KNote Atlas** (en las
   - **Open card** (o doble clic) abre la ficha. En la aplicación Web las acciones también están en el menú del clic derecho.
 - **Settings** (ajustes): el **Language** (idioma) de las fichas (vacío: el de las notas), las **Words** (palabras) de su estado actual (de 300 a 1.500) y el máximo de notas que lee una ficha (**Sources**, de 5 a 40). **Save** los guarda.
 
+### Modelos locales grandes con Ollama
+
+Escribir una ficha, extraer conocimiento o resumir un documento largo hace leer mucho texto al modelo. Un modelo que no cabe entero en la memoria de la tarjeta gráfica (por ejemplo, uno de 35B con 16 GB) puede pasar más tiempo leyendo que escribiendo, porque Ollama le da el texto en trozos pequeños. Una **variante** del modelo que lee trozos mayores lo acelera: en un portátil con una RTX 5080 de 16 GB y 32 GB de RAM, la misma ficha pasó de 5 min 28 s a 4 min 5 s. La variante no es otro modelo: usa los mismos ficheros, sin ocupar otra vez su espacio en disco, y escribe con la misma calidad. Si el modelo cabe entero en la tarjeta gráfica, no suele hacer falta.
+
+**Crear la variante.** Con el modelo ya descargado (`ollama pull qwen4:35b-a3b`), guarda estas líneas en un fichero de texto llamado `Modelfile`, sin extensión:
+
+```
+FROM qwen4:35b-a3b
+PARAMETER num_batch 2048
+PARAMETER num_ctx 32768
+```
+
+Y ejecuta en su carpeta:
+
+```powershell
+ollama create qwen4-knote -f Modelfile
+```
+
+| Línea | Qué es |
+|---|---|
+| `FROM` | El modelo de partida. |
+| `num_batch` | Cuántos tokens lee de una vez. Un valor mayor lee más rápido, pero necesita más memoria. No está en la documentación de Ollama para este fichero: si una versión nueva deja de aceptarlo, la lectura volverá a ser lenta. |
+| `num_ctx` | El contexto, en tokens, para los programas que no piden otro. KNote pide el de **Context size**. |
+
+**Usarla en KNote.** Añade un proveedor de IA (**Kind** **Chat**, **Provider** **Ollama**) con `qwen4-knote` en **Model** y `32768` en **Context size**; vacío, estas tareas usan como mucho 16.384 tokens y hacen más llamadas. Para que sea el modelo por defecto de las tareas de un repositorio, elígelo como **Recommended LLM** en **KNote Atlas → Repository models**: cada equipo o servidor que haga esas tareas necesita la variante en su Ollama y su proveedor en KNote.
+
+**Mantenerla.** `ollama show qwen4-knote --parameters` muestra sus valores. Para cambiarlos, edita el fichero y repite `ollama create` con el mismo nombre; repítelo también después de actualizar el modelo original, porque la variante sigue con el anterior. `ollama rm qwen4-knote` borra la variante y conserva el original.
+
+**Si el modelo no arranca.** Un modelo así necesita también mucha memoria del equipo. Si a veces falla al cargarse (en Windows, con `CUDA error` en `%LOCALAPPDATA%\Ollama\server.log`), cierra los programas que no uses, amplía el archivo de paginación de Windows (por ejemplo, a 32 GB) o baja `num_batch` a `1024`.
+
 ### Chat room
 
 El chat room permite a los usuarios de un servidor Web de KNote hablar en **hilos**: cada hilo es una conversación sobre un tema, y cualquier usuario con rol Staff o superior en ese servidor puede leerlo, unirse y escribir en él. La aplicación Web y la de escritorio comparten el mismo chat room, el del servidor Web: un mensaje escrito en una aparece al momento en la otra.
@@ -781,7 +811,7 @@ Los modelos de IA que ofrece la aplicación Web se configuran en el servidor, en
 | `host` | La dirección del servidor de Ollama (solo Ollama). |
 | `webSearchApiKey` | Opcional, solo modelos de chat de Ollama: la clave de API de una cuenta de ollama.com, para que el asistente pueda buscar en Internet. Un secreto, como `apiKey`. |
 | `kind` | `Chat` (por defecto) para los modelos del asistente, o `Embeddings` para los modelos de la búsqueda por significado (solo Ollama y OpenAI; ver *Búsqueda por significado (KNote Atlas)*). |
-| `contextWindow` | Opcional, solo modelos de chat de Ollama: el tamaño de contexto en tokens (vacío: el del modelo). |
+| `contextWindow` | Opcional, solo modelos de chat de Ollama: el tamaño de contexto en tokens (vacío: el del modelo; ver *Modelos locales grandes con Ollama*). |
 
 El primer proveedor válido es el predefinido (del tipo `Chat`: los de `Embeddings` no se ofrecen al asistente). Un proveedor cuya configuración no es válida se descarta (el log del servidor indica por qué). Un modelo de embeddings se añade igual:
 

@@ -33,8 +33,10 @@ nunca lo pisa la IA, y describir o leer un recurso nunca cambia la fecha de modi
   `AiTaskCatalog.Find` lo encuentra).
 - **El motor**, `Ai/AiSummaryEngine`, genérico sobre piezas (`Model/Core/SummaryPieces`: páginas con «p. N» o trozos por párrafos): lotes que
   caben en el contexto (`SummaryBatches`, **unos 3 caracteres por token**: con 4 no cabían); un lote rechazado por el contexto
-  (`IsContextExceeded`: Ollama ya no recorta en silencio, rechaza) se lee en dos mitades (`AskFittingAsync`); apuntes, «resúmenes de
-  resúmenes» y redacción final con la tarea `SummarizeLongDocument`.
+  (`IsContextExceeded`: Ollama ya no recorta en silencio, rechaza) se lee en dos mitades (`AskFittingAsync`), y también uno que cabe pero
+  llena el contexto y corta la respuesta (`AiResourceTask.Answer.CutByContext`: Ollama acaba con `length` y menos tokens que el tope; una
+  ficha perdía así hechos sin avisar). Un corte que no se puede partir (una sola pieza, la redacción final) se queda como está, con aviso
+  en el log; apuntes, «resúmenes de resúmenes» y redacción final con la tarea `SummarizeLongDocument`.
 - **KNote fija el contexto** (`Ai/AiSummaryContext`: el «Context size» del proveedor o min(`/api/show`, 16.384) en Ollama; 32.000 en
   OpenAI y Anthropic). `Ai/AiDocumentProcessor` estima (`SummaryEstimate`, con el ritmo por modelo de `AI_SUMMARY_STATE`) y resume.
 - El resultado va a una **nota nueva** `@KNoteSummary` (no del sistema) en la carpeta de la nota del documento, relacionada con ella

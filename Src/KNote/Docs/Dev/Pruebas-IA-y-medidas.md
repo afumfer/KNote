@@ -60,8 +60,8 @@ en `C:\Dev\KNote-Atlas\Guia-evaluaciones.md`.
   - **un 500 de Ollama en una extracción** (2026-12-12, qwen3.6:35b-a3b, RTX 5080 Laptop): su registro
     (`%LOCALAPPDATA%\Ollama\server*.log`) mostraba que, al sacar el modelo de embeddings para cargar el de 35B (20,9 GB: 12,3 en la GPU
     y 8,4 en la CPU), `llama-server` caía en el arranque con un error de CUDA de la *flash attention* («shared object initialization
-    failed», `0xc0000409`). Es de Ollama o del driver, no de KNote: actualizar Ollama y el driver y, si se repite,
-    `OLLAMA_FLASH_ATTENTION=0`. KNote repite una vez la llamada que falla así (`AiResourceTask.IsTransient`). Ante un 500, el registro
+    failed», `0xc0000409`). No es de KNote. La causa probable es la falta de memoria virtual (ver «Modelos locales grandes en Ollama»):
+    ampliar el archivo de paginación; si se repite, actualizar Ollama y el driver, y `OLLAMA_FLASH_ATTENTION=0`. KNote repite una vez la llamada que falla así (`AiResourceTask.IsTransient`). Ante un 500, el registro
     de Ollama dice la causa antes que el código.
   - **«HttpClient.Timeout of 100 seconds elapsing»** (2026-12-13, `KnowledgeCardMeasure`, qwen3.6:35b-a3b): el cliente de chat de Ollama
     usaba el `HttpClient` por defecto, y un modelo grande con un lote largo tardaba más de 100 s en dar la primera palabra. Ahora usa
@@ -69,6 +69,38 @@ en `C:\Dev\KNote-Atlas\Guia-evaluaciones.md`.
     `TaskCanceledException` sin que nadie cancele: los trabajos de la IA (`AiDocumentProcessor`, `AiPeriodSummarizer`,
     `AiKnowledgeExtractor`, `AiKnowledgeWriter`) la terminan en «Failed» (`catch ... when (!cancellationToken.IsCancellationRequested)`);
     antes salía del trabajo como excepción. No se repite: otra espera igual de larga no suele servir.
+
+## Modelos locales grandes en Ollama
+
+Medido el 2026-12-18 con qwen4:35b-a3b (Q4_K_M, MoE) y Ollama 0.40.22 en una RTX 5080 Laptop (16 GB) con 32 GB de RAM. Cómo crear la
+variante `qwen4-knote`, en «Modelos locales grandes con Ollama» del manual.
+
+- **El cuello de botella es la lectura, no la memoria del contexto** (131.072 tokens solo ocupan unos 3,3 GB en este modelo): parte de los
+  expertos está en la RAM y cada lote del prompt paga un coste fijo. Ollama usa lotes de 512 si el modelo no cabe en la GPU. `num_batch`
+  fija `-b` y `-ub` de `llama-server`; KNote no lo envía (solo `num_ctx`, `AiChatClientFactory`), por eso va en la variante.
+
+  | Lote | Textos de ~11.000 tokens | Ficha real (7 llamadas, ~132.000 tokens leídos) |
+  |---|---|---|
+  | 512 | 450 tok/s | 603 tok/s, 5 min 28 s |
+  | 2048 | 662 tok/s | 1.083 tok/s, 4 min 5 s |
+  | 4096 | 705 tok/s | sin medir; 1,2 GB más de pesos en la RAM que con 2048 |
+
+  La generación no cambia con el lote (unos 62 tok/s). El día antes, el mismo modelo con 512 leía a unos 165 tok/s, sin causa conocida.
+- **El modo de energía apenas cuenta**: la misma ficha, 4 min 15 s en Silent, 4 min 5 s en Rendimiento y 3 min 57 s en Turbo (una ejecución
+  de cada uno).
+- **La memoria virtual sí**: con el modelo cargado quedaba menos de 1 GB y fallaron 2 de 11 cargas («shared object initialization failed»).
+  Con el archivo de paginación fijado en 32 GB no se ha repetido; es la causa probable, no demostrada.
+- **Un lote puede llenar el contexto** aunque Ollama lo acepte (32.411 tokens de 32.768) y cortar la respuesta: `AskFittingAsync` lo lee en
+  dos mitades (ver `Atlas-documentos-y-resumenes.md`).
+- **El modelo de embeddings saca de la GPU al de chat** al indexar la ficha recién escrita: la siguiente tarea vuelve a cargarlo (unos 17 s).
+- **Calidad**: para las fichas, `qwen3.5:9b` es mucho más rápido, pero el dueño lo descartó al comparar el resultado.
+
+Para medir, el registro de Ollama basta: `n_ubatch` (el lote), `prompt eval time` (la lectura), `eval time` (la escritura) y
+`truncated = 1` (una respuesta cortada por el contexto).
+
+```powershell
+Select-String "$env:LOCALAPPDATA\Ollama\server.log" -Pattern 'n_ubatch  ','eval time','truncated = 1','CUDA error' | Select-Object -Last 30 -ExpandProperty Line
+```
 
 ## Fotos, documentos y resúmenes (KNote Atlas)
 
