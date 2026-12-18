@@ -9,7 +9,9 @@
     <FileVersion>0.0.10.55</FileVersion>
   </PropertyGroup>
   <ItemGroup>
-    <PackageReference Include="Microsoft.AspNetCore.Components.WebView.WindowsForms" Version="10.0.120" />
+    <!-- WebView.WindowsForms asks for 10.0.0, which brings a vulnerable Microsoft.Extensions.Validation (CVE-2026-136568) -->
+    <PackageReference Include="Microsoft.AspNetCore.Components.WebView" Version="10.0.16" />
+    <PackageReference Include="Microsoft.AspNetCore.Components.WebView.WindowsForms" Version="10.0.130" />
   </ItemGroup>
   <ItemGroup>
     <ProjectReference Include="..\HtmlEditorControl\HTMLEditorControl.csproj" />

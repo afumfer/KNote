@@ -10,7 +10,6 @@ using KNote.Service.Interfaces;
 using KNote.Service.Services;
 using KNote.MessageBroker;
 using KNote.MessageBroker.RabbitMQ;
-using Microsoft.IdentityModel.Tokens;
 using System.Xml.XPath;
 using System.IO;
 
