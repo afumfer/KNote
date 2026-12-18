@@ -11,8 +11,8 @@ namespace KNote.Ai;
 /// the model's context and writes notes of each one; joins the notes while they don't fit together («summaries of summaries»);
 /// and writes the final text from them. It doesn't know where the pieces come from: what each call asks is given by the caller
 /// (LongDocumentRules for a document). Tool-less calls (AiResourceTask), with the reasoning turned off; it stops between calls when
-/// canceled, and nothing is kept: what it writes is only the result. A batch the provider refuses as longer than the context is read
-/// in two halves (AskFittingAsync).
+/// canceled, and nothing is kept: what it writes is only the result. A batch the provider refuses as longer than the context, or whose
+/// answer the context cut, is read in two halves (AskFittingAsync).
 /// </summary>
 public static class AiSummaryEngine
 {
@@ -66,7 +66,7 @@ public static class AiSummaryEngine
         {
             progress?.Invoke(new Step(EnumDocumentProcessPhase.Reading, callsDone, callsTotal));
             await AskFittingAsync(batch, requests.Batch,
-                request => AskAsync(chatClient, provider, systemPrompt, request, SummaryBatches.NotesOutputTokens, cancellationToken, logger),
+                request => ReadAsync(chatClient, provider, systemPrompt, request, SummaryBatches.NotesOutputTokens, cancellationToken, logger),
                 (_, answer, length) =>
                 {
                     read += length;
@@ -132,7 +132,7 @@ public static class AiSummaryEngine
                 }
                 progress?.Invoke(calls, planned);
                 await AskFittingAsync(group, join,
-                    request => AskAsync(chatClient, provider, systemPrompt, request, SummaryBatches.NotesOutputTokens, cancellationToken, logger),
+                    request => ReadAsync(chatClient, provider, systemPrompt, request, SummaryBatches.NotesOutputTokens, cancellationToken, logger),
                     (part, answer, length) =>
                     {
                         read += length;
@@ -156,20 +156,24 @@ public static class AiSummaryEngine
 
     /// <summary>
     /// The call of a batch (of pieces or of notes) and, if the provider refuses it as longer than the context (the characters per
-    /// token are an estimate: SummaryBatches.CharactersPerToken), the batch in two halves, each one read the same way. answered: each
-    /// call made, in order, with its items, its answer and the characters of its request; split: each batch split, before its halves.
-    /// A single item that doesn't fit is the provider's error.
+    /// token are an estimate: SummaryBatches.CharactersPerToken) or it fits but leaves no room for the whole answer, which comes cut,
+    /// the batch in two halves, each one read the same way. answered: each call whose answer is used, in order, with its items, its
+    /// answer and the characters of its request; split: each batch split, before its halves. A single item that doesn't fit is the
+    /// provider's error; one whose answer is cut keeps what the model wrote.
     /// </summary>
-    public static async Task AskFittingAsync<T>(IReadOnlyList<T> items, Func<IReadOnlyList<T>, string> request, Func<string, Task<string>> ask,
-        Action<IReadOnlyList<T>, string, int> answered, Action split)
+    private static async Task AskFittingAsync<T>(IReadOnlyList<T> items, Func<IReadOnlyList<T>, string> request,
+        Func<string, Task<AiResourceTask.Answer>> ask, Action<IReadOnlyList<T>, string, int> answered, Action split)
     {
         var text = request(items);
-        string answer;
+        AiResourceTask.Answer? answer = null;
         try
         {
             answer = await ask(text);
         }
         catch (Exception ex) when (items.Count > 1 && IsContextExceeded(ex))
+        {
+        }
+        if (answer == null || (answer.Value.CutByContext && items.Count > 1))
         {
             split?.Invoke();
             var half = items.Count / 2;
@@ -177,7 +181,7 @@ public static class AiSummaryEngine
             await AskFittingAsync(items.Skip(half).ToList(), request, ask, answered, split);
             return;
         }
-        answered(items, answer, text.Length);
+        answered(items, answer.Value.Text, text.Length);
     }
 
     /// <summary>Whether the provider refused the call as longer than the context (the message of the exception or of an inner one).</summary>
@@ -191,11 +195,15 @@ public static class AiSummaryEngine
 
     /// <summary>One call of the summary: a request with the system prompt, without tools; its answer, trimmed.</summary>
     public static async Task<string> AskAsync(IChatClient chatClient, AiProviderRef provider, string systemPrompt, string request,
-        int maxOutputTokens, CancellationToken cancellationToken, ILogger logger = null)
+        int maxOutputTokens, CancellationToken cancellationToken, ILogger logger = null) =>
+        (await ReadAsync(chatClient, provider, systemPrompt, request, maxOutputTokens, cancellationToken, logger)).Text;
+
+    private static async Task<AiResourceTask.Answer> ReadAsync(IChatClient chatClient, AiProviderRef provider, string systemPrompt, string request,
+        int maxOutputTokens, CancellationToken cancellationToken, ILogger logger)
     {
         cancellationToken.ThrowIfCancellationRequested();
         List<ChatMessage> messages = [new(ChatRole.System, systemPrompt), new(ChatRole.User, request)];
-        var answer = await AiResourceTask.AnswerAsync(chatClient, provider, messages, cancellationToken, maxOutputTokens, logger);
-        return answer.Trim();
+        var answer = await AiResourceTask.ReadAsync(chatClient, provider, messages, cancellationToken, maxOutputTokens, logger);
+        return answer with { Text = answer.Text.Trim() };
     }
 }

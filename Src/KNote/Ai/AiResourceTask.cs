@@ -42,7 +42,24 @@ internal static class AiResourceTask
     /// crashed loading the model answered 500 once and a run of 26 minutes was lost. The SDKs of OpenAI and Anthropic already retry.
     /// </summary>
     public static async Task<string> AnswerAsync(IChatClient chatClient, AiProviderRef provider, List<ChatMessage> messages,
+        CancellationToken cancellationToken, int maxOutputTokens = OllamaMaxOutputTokens, ILogger logger = null) =>
+        (await ReadAsync(chatClient, provider, messages, cancellationToken, maxOutputTokens, logger)).Text;
+
+    /// <summary>The answer of a call, and whether the end of the model's context cut it before its own cap (CutByContext).</summary>
+    internal readonly record struct Answer(string Text, bool CutByContext);
+
+    /// <summary>As AnswerAsync, for who can ask for less when the context cut the answer (AiSummaryEngine.AskFittingAsync).</summary>
+    public static async Task<Answer> ReadAsync(IChatClient chatClient, AiProviderRef provider, List<ChatMessage> messages,
         CancellationToken cancellationToken, int maxOutputTokens = OllamaMaxOutputTokens, ILogger logger = null)
+    {
+        var answer = await ReadRetryingAsync(chatClient, provider, messages, cancellationToken, maxOutputTokens, logger);
+        if (answer.CutByContext)
+            logger?.LogWarning("The context of the model «{model}» ended before its answer, which was cut.", provider.Model);
+        return answer;
+    }
+
+    private static async Task<Answer> ReadRetryingAsync(IChatClient chatClient, AiProviderRef provider, List<ChatMessage> messages,
+        CancellationToken cancellationToken, int maxOutputTokens, ILogger logger)
     {
         try
         {
@@ -81,14 +98,26 @@ internal static class AiResourceTask
         return false;
     }
 
-    private static async Task<string> AnswerOnceAsync(IChatClient chatClient, AiProviderRef provider, List<ChatMessage> messages,
+    private static async Task<Answer> AnswerOnceAsync(IChatClient chatClient, AiProviderRef provider, List<ChatMessage> messages,
         CancellationToken cancellationToken, int maxOutputTokens)
     {
         var answer = new StringBuilder();
-        await foreach (var update in chatClient.GetStreamingResponseAsync(messages, Options(provider, maxOutputTokens), cancellationToken))
-            foreach (var text in update.Contents.OfType<TextContent>())
-                answer.Append(text.Text);
-        return answer.ToString();
+        var options = Options(provider, maxOutputTokens);
+        ChatFinishReason? finishReason = null;
+        long? outputTokens = null;
+        await foreach (var update in chatClient.GetStreamingResponseAsync(messages, options, cancellationToken))
+        {
+            finishReason = update.FinishReason ?? finishReason;
+            foreach (var content in update.Contents)
+                if (content is TextContent text)
+                    answer.Append(text.Text);
+                else if (content is UsageContent usage)
+                    outputTokens = usage.Details.OutputTokenCount ?? outputTokens;
+        }
+        // Ollama ends with «length» both at the cap (num_predict) and at the end of the context: only the second one writes fewer
+        // tokens than the cap. The other providers get no cap, so their «length» says nothing of the context.
+        var cutByContext = finishReason == ChatFinishReason.Length && outputTokens < options.MaxOutputTokens;
+        return new Answer(answer.ToString(), cutByContext);
     }
 
     /// <summary>What the AI receives for the task, with the glossary terms of the texts. Without it (an error), KNote's rules and instructions.</summary>
