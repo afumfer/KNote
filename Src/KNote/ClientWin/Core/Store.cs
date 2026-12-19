@@ -770,7 +770,8 @@ public class Store
 
     #region KntScript and C# code execution
 
-    public async Task RunCode(NoteDto note, bool runInNewTask = true, CtrlBase caller = null)
+    // service: the one of the repository of the note, where the code it includes is (GetIncludeCode).
+    public async Task RunCode(NoteDto note, IKntService service, bool runInNewTask = true, CtrlBase caller = null)
     {
         if (!CheckCanRunScripts())
             return;
@@ -804,7 +805,7 @@ public class Store
                 case "cs":
                 case "py":
                 case "js":
-                    code = AppendIncludeCode(code, await GetIncludeCode(note.NoteId, ct.ForScript));
+                    code = AppendIncludeCode(code, await GetIncludeCode(service, note.NoteId, ct.ForScript));
                     if (runInNewTask)
                         RunScriptInOsConsole(ct.ForScript, code);
                     else
@@ -818,7 +819,7 @@ public class Store
                     break;
 
                 default:
-                    code = AppendIncludeCode(code, await GetIncludeCode(note.NoteId, "knt"));
+                    code = AppendIncludeCode(code, await GetIncludeCode(service, note.NoteId, "knt"));
 
                     if (runInNewTask)
                         RunKntSCodeInNewThread(code);
@@ -946,7 +947,7 @@ public class Store
     // runInNewTask happens to be true. Returns false (does nothing) for engines with no OS-process
     // console to speak of (knt, ln) - SupportsStdOutConsole - so the caller can tell the user this
     // note's script type doesn't support it instead of silently doing nothing.
-    public async Task<bool> RunCodeInStdOutConsole(NoteDto note, CtrlBase caller = null)
+    public async Task<bool> RunCodeInStdOutConsole(NoteDto note, IKntService service, CtrlBase caller = null)
     {
         if (!CheckCanRunScripts())
             return false;
@@ -955,7 +956,7 @@ public class Store
         if (ct == null || !SupportsStdOutConsole(ct.ForScript))
             return false;
 
-        var code = AppendIncludeCode(note?.Script ?? "", await GetIncludeCode(note.NoteId, ct.ForScript));
+        var code = AppendIncludeCode(note?.Script ?? "", await GetIncludeCode(service, note.NoteId, ct.ForScript));
 
         Cursor.Current = Cursors.WaitCursor;
         OnControllerNotification(caller, $"Running {ScriptEngineLabel(ct.ForScript)} in stdout console...");
@@ -1047,21 +1048,18 @@ public class Store
     // Includes are only pulled from notes explicitly linked to noteId via a TraceNote of type
     // "IncludeCode" (FromId = note providing the code, ToId = noteId, the note being run) - not
     // from every note in the database anymore. Several such TraceNotes are followed in TraceNote.Order.
-    public async Task<string> GetIncludeCode(Guid noteId, string codeType)
+    // service: the one of the repository of the note. The relations of a note are in its own database, so the
+    // catalog repository (GetAssistantServiceRef) has nothing to say here.
+    public async Task<string> GetIncludeCode(IKntService service, Guid noteId, string codeType)
     {
         string codeResult = string.Empty;
 
-        // No Assistant repository configured: there is nowhere to look for includes.
-        var assistantServiceRef = GetAssistantServiceRef();
-        if (assistantServiceRef == null)
-            return codeResult;
-
-        var traceNoteTypes = await assistantServiceRef.Service.TraceNoteTypes.GetAllAsync();
+        var traceNoteTypes = await service.TraceNoteTypes.GetAllAsync();
         var includeType = traceNoteTypes.Entity?.FirstOrDefault(t => t.Name == KntConst.IncludeCode);
         if (includeType == null)
             return codeResult;
 
-        var incomingTraces = await assistantServiceRef.Service.Notes.GetTraceNotesFromAsync(noteId);
+        var incomingTraces = await service.Notes.GetTraceNotesFromAsync(noteId);
         if (incomingTraces.Entity == null)
             return codeResult;
 
@@ -1071,7 +1069,7 @@ public class Store
 
         foreach (var trace in orderedIncludes)
         {
-            var inc = await assistantServiceRef.Service.Notes.GetAsync(trace.FromId);
+            var inc = await service.Notes.GetAsync(trace.FromId);
             var ct = inc.Entity?.GetContentTypeExt();
             if (ct != null && ct.ForScript == codeType)
                 codeResult += $"\r\n\r\n{inc.Entity.Script}";

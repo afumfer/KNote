@@ -65,7 +65,7 @@ public class StoreScriptAuthorizationTests
         var (store, notified) = CreateStore(EnumRoles.Staff);
         var note = new NoteDto { Script = "printline \"should not run\";", ContentType = "markdown" };
 
-        await store.RunCode(note);
+        await store.RunCode(note, null);
 
         Assert.AreEqual(1, notified.Count);
     }

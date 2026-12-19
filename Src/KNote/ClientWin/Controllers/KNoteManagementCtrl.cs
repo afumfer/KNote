@@ -677,7 +677,7 @@ public class KNoteManagementCtrl : CtrlViewBase<IViewKNoteManagement>
                 return;
             }
 
-            await Store.RunCode(note, caller: this);
+            await Store.RunCode(note, service, caller: this);
         }
         catch (Exception ex)
         {
@@ -1812,7 +1812,7 @@ public class KNoteManagementCtrl : CtrlViewBase<IViewKNoteManagement>
                 continue;
             }
 
-            await Store.RunCode(noteDto, runInNewTask, this);
+            await Store.RunCode(noteDto, NotesSelectorCtrl.Service, runInNewTask, this);
         }
 
         if (unsupportedNotes.Count > 0)
@@ -1838,7 +1838,7 @@ public class KNoteManagementCtrl : CtrlViewBase<IViewKNoteManagement>
         foreach (var note in selectedNotes)
         {
             var noteDto = (await NotesSelectorCtrl.Service.Notes.GetAsync(note.NoteId)).Entity;
-            var executed = await Store.RunCodeInStdOutConsole(noteDto, this);
+            var executed = await Store.RunCodeInStdOutConsole(noteDto, NotesSelectorCtrl.Service, this);
             if (!executed)
                 unsupportedNotes.Add($"#{note.NoteNumber}");
         }
