@@ -91,6 +91,8 @@ Server → Client, Model, Service, KNote.Ai, KNote.Reports
 - **Notas del sistema** (`KntConst.SystemNoteTypeNames`, `IsSystemNoteType`, `SystemFolderNames`: sesiones de IA, chat room,
   notas de KNote Atlas): fuera del índice semántico, de las herramientas del asistente, de la búsqueda de recursos, del panel de
   tareas, de las citas `#123`, del historial y de las relaciones sugeridas. Un uso nuevo de las notas las excluye igual.
+- **Tipos del sistema** (`Model/Core/SystemTypes`: tipos de nota y de relación que empiezan por `@`): las personas no los crean, cambian ni
+  borran, y un tipo nuevo de KNote va en ese catálogo con su descripción. **No es lo mismo que `IsSystemNoteType`**. Ver `Docs/Dev/Notas.md`.
 - **Notas de KNote** (extracciones y fichas de la base de conocimiento, `NoiseRules.KNoteNoteTypeNames`): no son del sistema (se indexan y
   se citan), pero **ninguna tarea de la IA las lee como fuente**. Una ficha editada a mano solo se vuelve a escribir con «Rewrite», su
   sección «People's notes» no se cambia nunca, y nada entra en el glosario sin que lo acepte una persona. Ver
@@ -137,7 +139,7 @@ No se carga sola: **léela antes de tocar** lo que dice cada línea. Ver `Docs/D
 | Documento | Léelo antes de tocar |
 |---|---|
 | `Docs/Dev/Autorizacion-y-cuentas.md` | roles, `[KntAuthorize]`, usuarios, contraseñas, tokens, sesión por repositorio |
-| `Docs/Dev/Notas.md` | guardar una nota, fecha de modificación, recursos, HTML, Mermaid, citas, alarmas, tareas, notas trazadas y las relaciones de KNote |
+| `Docs/Dev/Notas.md` | guardar una nota, fecha de modificación, recursos, HTML, Mermaid, citas, alarmas, tareas, notas trazadas, los tipos del sistema (`@`) y las relaciones de KNote |
 | `Docs/Dev/Historial.md` | `KLogs`, historial de notas y estructura, versiones, restaurar, borradas, «Repository changes» |
 | `Docs/Dev/Trabajos-en-segundo-plano.md` | el motor de trabajos, sus hosts, el panel «Background jobs», el mantenimiento |
 | `Docs/Dev/Atlas-busqueda.md` | índice semántico, búsqueda por significado, notas parecidas, evaluación |

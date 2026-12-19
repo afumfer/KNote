@@ -113,11 +113,32 @@ Detalle para trabajar en las notas y sus partes. Reglas generales en el `CLAUDE.
   marcados de un Tags Value dejaban de verse). En `ClientWin`, guardar vuelve a dibujar la lista de atributos: un atributo guardado por
   primera vez (una nota que creó KNote no tiene filas de atributos) cambia de id, y volver a editarlo no lo encontraba.
 
+## Tipos del sistema (`@`)
+
+Los tipos de nota y de relación cuyo nombre empieza por `@` son del sistema. Todo está en `Model/Core/SystemTypes`, que usan el `Service` y
+las dos apps:
+
+- **No es `KntConst.IsSystemNoteType`**, que habla de las *notas* (las que quedan fuera del índice, del asistente, de las citas…). Un resumen
+  o una plantilla es de un tipo del sistema y se busca como cualquier nota. **No cambies una comprobación por la otra.**
+- **Catálogo** (`NoteTypes`, `TraceNoteTypes`): los que conoce KNote, con la descripción que leen las personas. **Un tipo nuevo va en `KntConst` y en
+  el catálogo** (`SystemTypesTests` falla si falta). La descripción se lee siempre del catálogo (`KntSystemNotes.Describe`, en los comandos
+  de lectura); lo que guarda la base de datos no se reescribe.
+- **Protección en los comandos** (tipos y atributos, guardar y borrar): una persona no crea, cambia ni borra uno, ni le pone `@` a uno suyo
+  (`ReasonNotToSave`). KNote los crea con `KntSystemNotes.Ensure*Async`, dentro de su bypass. Un test que necesite uno lo crea con
+  `AddSystemNoteTypeAsync` (`Tests/Helpers`).
+- **Los que usan las personas** (`ForPeople`: `@Template`, `@Code`, `@Prompt`, `@Assistant`, `@IncludeCode`): un Admin los añade al repositorio con
+  `AddSystemTypeAsync` (`POST api/notetypes/system/{name}`, `api/tracenotetypes/system/{name}`). Son los únicos que ofrecen los selectores
+  (`Offered`, que conserva el que ya tiene la nota o la relación).
+- **Uno con `@` que no está en el catálogo es de una persona** (creado antes de reservar la marca): sale en su lista con un aviso
+  (`ListDescription`) y solo se puede renombrar sin `@` o borrar. KNote no lo cambia por su cuenta.
+- **En las dos apps**, la lista de tipos y la de atributos solo tienen los de las personas; los del sistema, debajo y a petición, solo para
+  leer: `ClientWin/Views/SystemItemsSection` y `Client/Shared/KntSystemItems` (+ `KntSystemTypes`).
+
 ## Relaciones de KNote (KNote Atlas 3b)
 
 - **Tipos de KNote** (`KntConst.KNoteTraceNoteTypeNames`): `@DerivedFrom` (resúmenes y traducciones) y las sugerencias `@Mentions`,
-  `@Similar` y `@Dismissed` (`SuggestionTraceNoteTypeNames`), **por su nombre exacto**, no por la `@` (`@IncludeCode` es un tipo de las
-  personas). Los crea `KntSystemNotes.EnsureTraceNoteTypeAsync` dentro de su bypass; el comando de tipos no deja crearlos, renombrarlos,
+  `@Similar` y `@Dismissed` (`SuggestionTraceNoteTypeNames`), **por su nombre exacto**, no por la `@` (`@IncludeCode`, también del sistema,
+  es para las relaciones de las personas). Los crea `KntSystemNotes.EnsureTraceNoteTypeAsync` dentro de su bypass; el comando de tipos no deja crearlos, renombrarlos,
   cambiarlos ni borrarlos, y los selectores de tipo de las dos apps no los ofrecen (salvo el de la relación que se edita).
 - **Las lecturas de siempre no traen las sugerencias** (`GetTraceNotesFromAsync`/`ToAsync` y todo lo que pasa por ellas: el editor, los
   informes, el asistente, KntScript): `IKntTraceNoteRepository.GetAllBy*Async(id, excludedTypeIds)` con `KntRelationTypes.SuggestionTypeIdsAsync`.
