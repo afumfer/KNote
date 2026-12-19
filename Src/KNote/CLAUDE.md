@@ -41,6 +41,7 @@ No hay CI. El `.editorconfig` solo permite `if` de una línea sin llaves (habitu
   `Tests/appsettings.json` o user-secrets (`f25fed7b-9b03-406c-8e4a-b98eb14f5579`). Inician sesión **una vez por ejecución**
   (el `Server` limita los inicios por minuto: 429). Sus datos tienen nombres fijos (`__TEST_..._###__`) y cada clase los borra
   antes y después de cada test (`DeleteNamedAsync`); solo `NotesTests` depende de datos (una nota con «Hopper»).
+- `SqlServerDatabaseCreationTests` necesita un SQL Server: `KNOTE_TEST_SQLSERVER` (p. ej. `.\SQLEXPRESS`); sin ella, se omite.
 - **`ClientWin.Tests/`** (`KNote.slnx`), sin `Server` ni BD real: ver `ClientWin.Tests/CLAUDE.md`. La categoría
   `RequiresRealAiProvider` (llamadas reales a proveedores de IA) no corre por defecto.
 - Un test que mira la base de datos tras un trabajo del motor espera a que **termine** (estado `Scheduled` o
@@ -71,7 +72,8 @@ Server → Client, Model, Service, KNote.Ai, KNote.Reports
 - **ORM intercambiable**: `RepositoryRef` (`Orm` = `Dapper`/`EntityFramework`, `Provider`, `ConnectionString`) se decide en un
   único punto, `Service/Core/KntRepositoryFactory.Create`, que antes pasa por `KntSchemaUpdater.EnsureUpToDate`: **solo EF crea
   y actualiza el esquema**, sea cual sea el ORM. En Sqlite pone la BD en modo WAL (sin él, las escrituras concurrentes del
-  `Server` fallaban con «database is locked»).
+  `Server` fallaban con «database is locked»). **Abrir un repositorio nunca crea su base de datos de SQL Server** (un nombre mal escrito
+  dejaría una vacía): solo al pedirlo, con `KntRepositoryFactory.CreateDatabase` (`ServiceRef`, `createDatabase: true`).
 - `KNote.Ai` es lo común de la IA de las dos apps (ver `Docs/Dev/Atlas-asistente.md`). Las versiones de los paquetes de IA se
   suben **solo ahí**, y después se pasan los smoke tests `RequiresRealAiProvider` (`ClientWin.Tests/CLAUDE.md`).
 - `Service` (comandos, autorización por comando, reglas de guardado): ver `Service/CLAUDE.md`.

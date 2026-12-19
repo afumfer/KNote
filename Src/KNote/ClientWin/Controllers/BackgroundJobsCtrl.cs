@@ -36,12 +36,16 @@ public class BackgroundJobsCtrl : CtrlViewBase<IViewBackgroundJobs>
     public bool IsShown { get; private set; }
 
     /// <summary>
-    /// The tab Scheduled (T.3b): the periodic jobs of each linked repository (JobScheduledRules.Rows: the app's, with their settings, and,
-    /// only seen, the ones another installation runs, T35), then the tasks of this computer (the autosave and the alarms check, T32).
+    /// The tab Scheduled (T.3b): the periodic jobs of its repository (JobScheduledRules.Rows: the app's, with their settings, and, only
+    /// seen, the ones another installation runs, T35), then, whatever the repository, the tasks of this computer (the autosave and the
+    /// alarms check, T32).
     /// </summary>
     public List<ScheduledLine> Scheduled { get; private set; } = new();
 
-    /// <summary>Why Scheduled could not be read (a repository that fails is left out and said here), or null.</summary>
+    /// <summary>The repository of the tab Scheduled: the one chosen or, once read, the first of Repositories (null until then).</summary>
+    public Guid? ScheduledRepositoryId { get; set; }
+
+    /// <summary>Why the jobs of the repository of Scheduled could not be read, or null.</summary>
     public string ScheduledError { get; private set; }
 
     /// <summary>A row of Scheduled with its texts; Row is null for a task of this computer.</summary>
@@ -51,27 +55,27 @@ public class BackgroundJobsCtrl : CtrlViewBase<IViewBackgroundJobs>
         public bool CanRunNow => Row?.RunsHere == true;
     }
 
-    /// <summary>A linked repository of the tab Log: its id and its name.</summary>
-    public sealed record LogRepository(Guid RepositoryId, string Name)
+    /// <summary>A linked repository, to choose the one of the tabs Scheduled and Log: its id and its name.</summary>
+    public sealed record LinkedRepository(Guid RepositoryId, string Name)
     {
         public override string ToString() => Name;
     }
 
-    /// <summary>The tab Log (T49): the linked repositories, the active one first.</summary>
-    public List<LogRepository> LogRepositories
+    /// <summary>The linked repositories the tabs Scheduled and Log (T49) choose from, the active one first.</summary>
+    public List<LinkedRepository> Repositories
     {
         get
         {
             var active = Store.GetActiveOrDefaultServiceRef()?.RepositoryRef?.RepositoryId;
             return Store.GetAllServiceRef()
                 .Where(s => s.RepositoryRef?.RepositoryId is Guid id && id != Guid.Empty)
-                .Select(s => new LogRepository(s.RepositoryRef.RepositoryId, s.Name))
+                .Select(s => new LinkedRepository(s.RepositoryRef.RepositoryId, s.Name))
                 .OrderBy(r => r.RepositoryId == active ? 0 : 1)
                 .ToList();
         }
     }
 
-    /// <summary>The repository of the tab Log (null: the first of LogRepositories).</summary>
+    /// <summary>The repository of the tab Log (null: the first of Repositories).</summary>
     public Guid? LogRepositoryId { get; set; }
 
     /// <summary>The rows read of the tab Log, the newest first; null until it is read.</summary>
@@ -137,43 +141,39 @@ public class BackgroundJobsCtrl : CtrlViewBase<IViewBackgroundJobs>
     }
 
     /// <summary>
-    /// Reads Scheduled again: the settings and states of each linked repository, off the UI thread; the last answer wins (a slower one that
+    /// Reads Scheduled again: the settings and states of its repository, off the UI thread; the last answer wins (a slower one that
     /// arrives after is dropped).
     /// </summary>
     public async Task LoadScheduledAsync()
     {
         var version = ++_scheduledVersion;
-        var repositories = Store.GetAllServiceRef().Where(s => s.RepositoryRef?.RepositoryId is Guid id && id != Guid.Empty).ToList();
+        var serviceRef = ServiceRefOf(ScheduledRepositoryId);
+        // Kept: the tab stays in the repository it shows when another one becomes the active one.
+        ScheduledRepositoryId = serviceRef?.RepositoryRef.RepositoryId;
         var engine = Store.Jobs.Engine;
-        var (lines, errors) = await Task.Run(async () =>
+        var (lines, error) = await Task.Run(async () =>
         {
             var found = new List<ScheduledLine>();
-            var failed = new List<string>();
-            var snapshot = engine.Snapshot();
-            var periodic = engine.PeriodicKinds();
-            foreach (var serviceRef in repositories)
+            if (serviceRef == null)
+                return (found, (string)null);
+            try
             {
-                try
-                {
-                    var service = serviceRef.Service;
-                    var settings = await service.Jobs.GetSettingsAsync().ConfigureAwait(false);
-                    var states = await service.Jobs.GetStatesAsync().ConfigureAwait(false);
-                    if (!settings.IsValid || !states.IsValid)
-                    {
-                        failed.Add($"{serviceRef.Name}: {(settings.IsValid ? states.ErrorMessage : settings.ErrorMessage)}");
-                        continue;
-                    }
-                    var repositoryId = serviceRef.RepositoryRef.RepositoryId;
-                    foreach (var row in JobScheduledRules.Rows(repositoryId, periodic, settings.Entity, states.Entity, snapshot, engine.Holder, DateTime.UtcNow))
-                        found.Add(new ScheduledLine(repositoryId, serviceRef.Name, JobTexts.KindName(row.Kind), JobTexts.Schedule(row.Settings),
-                            row.HandledBy, JobTexts.LastRun(row.LastRun), row.RunsHere ? JobTexts.ScheduledState(row) : row.Progress, row));
-                }
-                catch (Exception ex)
-                {
-                    failed.Add($"{serviceRef.Name}: {ex.Message}");
-                }
+                var service = serviceRef.Service;
+                var settings = await service.Jobs.GetSettingsAsync().ConfigureAwait(false);
+                var states = await service.Jobs.GetStatesAsync().ConfigureAwait(false);
+                if (!settings.IsValid || !states.IsValid)
+                    return (found, settings.IsValid ? states.ErrorMessage : settings.ErrorMessage);
+                var repositoryId = serviceRef.RepositoryRef.RepositoryId;
+                foreach (var row in JobScheduledRules.Rows(repositoryId, engine.PeriodicKinds(), settings.Entity, states.Entity, engine.Snapshot(),
+                             engine.Holder, DateTime.UtcNow))
+                    found.Add(new ScheduledLine(repositoryId, serviceRef.Name, JobTexts.KindName(row.Kind), JobTexts.Schedule(row.Settings),
+                        row.HandledBy, JobTexts.LastRun(row.LastRun), row.RunsHere ? JobTexts.ScheduledState(row) : row.Progress, row));
+                return (found, null);
             }
-            return (found, failed);
+            catch (Exception ex)
+            {
+                return (found, ex.Message);
+            }
         });
         if (version != _scheduledVersion)
             return;
@@ -185,7 +185,7 @@ public class BackgroundJobsCtrl : CtrlViewBase<IViewBackgroundJobs>
         lines.Add(new ScheduledLine(null, JobTexts.ThisComputerTasks, JobTexts.AlarmsCheck, JobTexts.AppTaskSchedule(general.AlarmActivated, general.AlarmSeconds),
             JobTexts.ThisComputer, JobTexts.AppTaskLast(Store.Jobs.LastAlarmsCheck, now), "", null));
         Scheduled = lines;
-        ScheduledError = errors.Count == 0 ? null : $"Some repositories could not be read: {string.Join(" · ", errors)}";
+        ScheduledError = error == null ? null : $"The scheduled jobs of {serviceRef.Name} could not be read: {error}";
         if (IsShown)
             View.RefreshView();
     }
@@ -210,12 +210,12 @@ public class BackgroundJobsCtrl : CtrlViewBase<IViewBackgroundJobs>
     }
 
     /// <summary>
-    /// «Settings ...»: the settings of the scheduled jobs of the repository of the line (or, without one, the active repository), Admin;
-    /// saved, Scheduled is read again.
+    /// «Settings ...»: the settings of the scheduled jobs of the repository of the line (or, without one, the repository of the tab),
+    /// Admin; saved, Scheduled is read again.
     /// </summary>
     public async Task OpenSettingsAsync(ScheduledLine line)
     {
-        var serviceRef = line?.RepositoryId is Guid repositoryId ? Store.GetServiceRefByRepositoryId(repositoryId) : Store.GetActiveOrDefaultServiceRef();
+        var serviceRef = line?.RepositoryId is Guid repositoryId ? Store.GetServiceRefByRepositoryId(repositoryId) : ServiceRefOf(ScheduledRepositoryId);
         if (serviceRef == null)
         {
             View.ShowInfo("There is no repository linked.");
@@ -265,11 +265,14 @@ public class BackgroundJobsCtrl : CtrlViewBase<IViewBackgroundJobs>
     // The last state seen of each job (the tab Log is read again when one stops running).
     private readonly Dictionary<Guid, EnumJobState> _seenStates = new();
 
-    private IKntService LogService()
+    private IKntService LogService() => ServiceRefOf(LogRepositoryId)?.Service;
+
+    // The repository chosen in a tab or, without one (or no longer linked), the first of Repositories.
+    private ServiceRef ServiceRefOf(Guid? repositoryId)
     {
-        var repositories = LogRepositories;
-        var repository = repositories.FirstOrDefault(r => r.RepositoryId == LogRepositoryId) ?? repositories.FirstOrDefault();
-        return repository == null ? null : Store.GetServiceRefByRepositoryId(repository.RepositoryId)?.Service;
+        var repositories = Repositories;
+        var repository = repositories.FirstOrDefault(r => r.RepositoryId == repositoryId) ?? repositories.FirstOrDefault();
+        return repository == null ? null : Store.GetServiceRefByRepositoryId(repository.RepositoryId);
     }
 
     private async Task<bool> ReadLogAsync(bool more)
@@ -336,12 +339,12 @@ public class BackgroundJobsCtrl : CtrlViewBase<IViewBackgroundJobs>
         }
     }
 
-    // A periodic job that starts or ends (not each progress): Scheduled is read again.
+    // A periodic job of the repository of the tab that starts or ends (not each progress): Scheduled is read again.
     private readonly Dictionary<Guid, EnumJobState> _lastStates = new();
 
     private async void ReloadScheduledOnChange(JobSnapshotDto job)
     {
-        if (!Scheduled.Any(l => l.CanRunNow && string.Equals(l.Row.Kind, job.Kind, StringComparison.OrdinalIgnoreCase)))
+        if (!Scheduled.Any(l => l.CanRunNow && l.RepositoryId == job.RepositoryId && string.Equals(l.Row.Kind, job.Kind, StringComparison.OrdinalIgnoreCase)))
             return;
         if (_lastStates.TryGetValue(job.JobId, out var state) && state == job.State)
             return;

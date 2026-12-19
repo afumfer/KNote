@@ -1,6 +1,7 @@
 ﻿using System;
 using System.Collections.Concurrent;
 using System.Collections.Generic;
+using System.Data.Common;
 using System.Linq;
 using KNote.Model;
 using Microsoft.EntityFrameworkCore;
@@ -49,6 +50,20 @@ public static class KntSchemaUpdater
     // and both running the check) is acceptable: EnsureUpToDate is idempotent by construction.
     private static readonly ConcurrentDictionary<string, bool> VerifiedConnectionStrings = new();
 
+    /// <summary>
+    /// Creates the database of a new repository, if it doesn't exist. Only for SQL Server, where opening a database that doesn't
+    /// exist fails (Sqlite creates its file), and only when the user asks for a new repository: EnsureUpToDate runs each time
+    /// one is opened, and a wrong name or a database that is missing must not leave a new empty one.
+    /// </summary>
+    public static void CreateDatabase(RepositoryRef repositoryRef)
+    {
+        if (repositoryRef.Provider != "Microsoft.Data.SqlClient")
+            return;
+
+        using var ctx = CreateContext(repositoryRef);
+        ctx.Database.EnsureCreated();
+    }
+
     public static void EnsureUpToDate(RepositoryRef repositoryRef)
     {
         if (VerifiedConnectionStrings.ContainsKey(repositoryRef.ConnectionString))
@@ -60,7 +75,7 @@ public static class KntSchemaUpdater
         // default (non-kept-open) connection handling closes the connection between commands, which
         // for a non-shared-cache Sqlite "Data Source=:memory:" (used by some test doubles) would
         // destroy the database created by EnsureCreated before the read/write below ever ran.
-        ctx.Database.OpenConnection();
+        OpenConnection(ctx);
         ctx.Database.EnsureCreated();
 
         var stored = ReadStoredRevision(ctx);
@@ -90,6 +105,20 @@ public static class KntSchemaUpdater
             UseWriteAheadLog(ctx);
 
         VerifiedConnectionStrings[repositoryRef.ConnectionString] = true;
+    }
+
+    // EF wraps the errors of SQL Server it considers transient, such as a database that doesn't exist, in one that only advises
+    // 'EnableRetryOnFailure': the user is told the one of the server.
+    private static void OpenConnection(KntDbContext ctx)
+    {
+        try
+        {
+            ctx.Database.OpenConnection();
+        }
+        catch (InvalidOperationException ex) when (ex.InnerException is DbException error)
+        {
+            throw new InvalidOperationException(error.Message, error);
+        }
     }
 
     // Sqlite allows one writer at a time. In its default mode (rollback journal) concurrent writes, such as those of

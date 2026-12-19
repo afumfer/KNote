@@ -1630,8 +1630,10 @@ public partial class NoteEditorForm : KntForm, IViewNoteEditorEmbeddable<NoteExt
         // each one is centered in the height of the line, so the texts are on the same line at any scaling.
         buttonFoldSuggested = new Button
         {
-            Anchor = AnchorStyles.Left, AutoSize = true, UseVisualStyleBackColor = true, FlatStyle = FlatStyle.Flat,
-            Margin = new Padding(LogicalToDeviceUnits(2), 0, 0, 0)
+            // Not AutoSize: it only grows from the default width (75), far too wide for an arrow; and fixed, the texts at its right
+            // don't move when it changes from one arrow to the other.
+            Anchor = AnchorStyles.Left, Size = LogicalToDeviceUnits(new Size(22, 22)), UseVisualStyleBackColor = true, FlatStyle = FlatStyle.Flat,
+            Margin = new Padding(LogicalToDeviceUnits(2), 0, LogicalToDeviceUnits(2), 0)
         };
         buttonFoldSuggested.FlatAppearance.BorderSize = 0;
         buttonFoldSuggested.Click += (s, e) =>
@@ -1640,12 +1642,11 @@ public partial class NoteEditorForm : KntForm, IViewNoteEditorEmbeddable<NoteExt
             ApplySuggestedFold();
         };
         var labelSuggested = new Label { AutoSize = true, Anchor = AnchorStyles.Left, Text = "Suggested by KNote:", Margin = Padding.Empty };
-        labelSuggestedStatus = new Label
+        labelSuggestedStatus = new SingleLineLabel
         {
-            // Not AutoSize (it would grow with its text and never cut it): as high as the line (its default height cut the text at 200 %)
-            // and its text centered in it, as the caption, centered in the line too.
-            AutoSize = false, Anchor = AnchorStyles.Top | AnchorStyles.Bottom | AnchorStyles.Left | AnchorStyles.Right, AutoEllipsis = true,
-            TextAlign = ContentAlignment.MiddleLeft,
+            // As high as the line (its default height cut the text at 200 %) and its text centered in it, as the caption, centered in the
+            // line too. A Label wrapped a long text and drew its first line higher than the caption.
+            Anchor = AnchorStyles.Top | AnchorStyles.Bottom | AnchorStyles.Left | AnchorStyles.Right,
             ForeColor = SystemColors.GrayText,
             Margin = new Padding(LogicalToDeviceUnits(12), 0, LogicalToDeviceUnits(6), 0)
         };

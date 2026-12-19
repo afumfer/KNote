@@ -56,7 +56,9 @@ public enum KntIcon
     Run,
     Stop,
 
-    // AI assistant
+    // AI assistant and KNote Atlas
+    AiAssistant,
+    Atlas,
     Send,
     Restart,
 

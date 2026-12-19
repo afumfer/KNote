@@ -20,6 +20,8 @@ secciones «En ClientWin».
     `InitializeComponent()`, porque el alto real de una `TextBox` lo decide su fuente;
   - ancho y separación de ese botón: `ControlLayout.SideButtonWidth` (27) y `SideButtonGap` (5), en píxeles lógicos. En el Designer se
     escriben esos valores y en código se pasan por `LogicalToDeviceUnits`. En una pareja `X` + `...` la separación se aplica a los dos;
+  - un texto de estado que puede no caber, junto a otros controles: `Utils/SingleLineLabel`. Un `Label` con `AutoEllipsis` parte el texto largo
+    y, si sus líneas no caben, pinta la primera más arriba que sus vecinos (pasaba en «Suggested by KNote» de `NoteEditorForm`);
   - una fila de botones a la derecha junto a una etiqueta: el panel no puede ser más estrecho que la fila. `Panel1MinSize` del
     `SplitContainer`, en código, porque el del Designer no se escala (`KNoteAIAssistantForm.AlignPromptHeader`).
 - **`Anchor = Right` en `NoteEditorForm` no es fiable**: una etiqueta `AutoSize` anclada a la derecha acabó sobre otro botón en el equipo del

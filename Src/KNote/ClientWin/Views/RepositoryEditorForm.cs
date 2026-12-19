@@ -11,6 +11,11 @@ public partial class RepositoryEditorForm : KntEditorForm, IViewEditor<Repositor
     #region Fields
 
     private readonly RepositoryEditorCtrl _ctrl;
+    // The folder of the resources the root URL was for (see textResourcesContainerRoot_TextChanged).
+    private string _resourcesFolder = "";
+    // A new repository: the directory the user chose for the database, if it exists, and whether they chose what to keep in it.
+    private string _databaseDirectory;
+    private bool _resourceContentChosen;
 
     #endregion
 
@@ -27,6 +32,14 @@ public partial class RepositoryEditorForm : KntEditorForm, IViewEditor<Repositor
         _ctrl = ctrl;
 
         panelSqLite.Resize += panelSqLite_Resize;
+
+        textResourcesContainerUrl.PlaceholderText = "Empty: the one of the folder";
+        textResourcesContainerRoot.TextChanged += textResourcesContainerRoot_TextChanged;
+        textSQLServer.PlaceholderText = @"For example, MYSERVER\SQLEXPRESS";
+
+        textName.TextChanged += (_, _) => FollowProposal();
+        textSqLiteDirectory.Validated += (_, _) => DatabaseDirectoryChosen();
+        checkResourceContentInDB.Click += (_, _) => _resourceContentChosen = true;
 
         tabPageNoteTypes.Controls.Add(_ctrl.NoteTypesManageCtrl.View.PanelView());
         tabPageTraceNoteTypes.Controls.Add(_ctrl.TraceNoteTypesManageCtrl.View.PanelView());
@@ -235,6 +248,10 @@ public partial class RepositoryEditorForm : KntEditorForm, IViewEditor<Repositor
         // point where the tab content and the button row would start overlapping instead.
         MinimumSize = new Size(Width, Height);
 
+        // The rest of the proposed values follow the name.
+        if (_ctrl.EditorMode == EnumRepositoryEditorMode.Create)
+            ActiveControl = textName;
+
         // Also run once explicitly: if the runtime DPI happens to match the Designer's
         // baked scale, AutoScale is a no-op and panelSqLite never actually fires Resize.
         panelSqLite_Resize(this, EventArgs.Empty);
@@ -262,6 +279,10 @@ public partial class RepositoryEditorForm : KntEditorForm, IViewEditor<Repositor
     private void radioDataBase_CheckedChanged(object sender, EventArgs e)
     {
         RefreshRadioDatabase();
+
+        // A SQL Server is usually shared, and the folder of the resources is not: their copy in the database is the one the others see.
+        if (_ctrl.EditorMode == EnumRepositoryEditorMode.Create && !_resourceContentChosen)
+            checkResourceContentInDB.Checked = radioMSSqlServer.Checked;
     }
 
     private void buttonSelectDirectory_Click(object sender, EventArgs e)
@@ -272,7 +293,36 @@ public partial class RepositoryEditorForm : KntEditorForm, IViewEditor<Repositor
             if (result == DialogResult.OK && !string.IsNullOrWhiteSpace(fbd.SelectedPath))
             {
                 textSqLiteDirectory.Text = fbd.SelectedPath;
+                DatabaseDirectoryChosen();
             }
+        }
+    }
+
+    // Once chosen, and not on each key: asking for a path of a network that doesn't answer takes a while.
+    private void DatabaseDirectoryChosen()
+    {
+        if (_ctrl.Proposal == null)
+            return;
+        _databaseDirectory = Directory.Exists(textSqLiteDirectory.Text) ? textSqLiteDirectory.Text : null;
+        FollowProposal();
+    }
+
+    // What KNote proposed changes with the name; what the user wrote is kept.
+    private void FollowProposal()
+    {
+        var old = _ctrl.Proposal;
+        if (old == null)
+            return;
+        _ctrl.Propose(textName.Text, _databaseDirectory);
+
+        Follow(textSqLiteDataBase, old.DatabaseFile, _ctrl.Proposal.DatabaseFile);
+        Follow(textResourcesContainerRoot, old.ResourcesFolder, _ctrl.Proposal.ResourcesFolder);
+        Follow(textSQLDataBase, old.SqlDatabase, _ctrl.Proposal.SqlDatabase);
+
+        static void Follow(TextBox box, string proposed, string proposedNow)
+        {
+            if (box.Text == proposed)
+                box.Text = proposedNow;
         }
     }
 
@@ -290,6 +340,13 @@ public partial class RepositoryEditorForm : KntEditorForm, IViewEditor<Repositor
                 textSqLiteDataBase.Text = ofd.FileName;
             }
         }
+    }
+
+    // The URL follows the folder, unless the user wrote another one.
+    private void textResourcesContainerRoot_TextChanged(object sender, EventArgs e)
+    {
+        textResourcesContainerUrl.Text = ResourcesRootUrl.Follow(textResourcesContainerUrl.Text, _resourcesFolder, textResourcesContainerRoot.Text);
+        _resourcesFolder = textResourcesContainerRoot.Text;
     }
 
     private void buttonSelectDirectoryResources_Click(object sender, EventArgs e)
@@ -370,6 +427,12 @@ public partial class RepositoryEditorForm : KntEditorForm, IViewEditor<Repositor
         }
         else
             radioSqLite.Checked = true;
+
+        if (_ctrl.Proposal != null)
+        {
+            textSQLServer.Text = _ctrl.ProposedSqlServer;
+            textSQLDataBase.Text = _ctrl.Proposal.SqlDatabase;
+        }
 
         RetentionToControls();
         CitationMarkToControls();

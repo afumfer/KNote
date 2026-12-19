@@ -112,7 +112,7 @@ public class BackgroundJobsCtrlTests
         var ctrl = new BackgroundJobsCtrl(store);
 
         CollectionAssert.AreEqual(new[] { active.RepositoryRef.RepositoryId, other.RepositoryRef.RepositoryId },
-            ctrl.LogRepositories.Select(r => r.RepositoryId).ToList(), "the active one first");
+            ctrl.Repositories.Select(r => r.RepositoryId).ToList(), "the active one first");
         Assert.AreEqual("", ctrl.LogSummary, "not read yet");
         Assert.IsTrue(await ctrl.LoadLogAsync());
 

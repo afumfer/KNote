@@ -192,7 +192,8 @@ manual, `Tests/Helpers/JobEngineTestKit`; dos motores sobre la misma BD para el 
   indicador de la barra de estado, `IViewKNoteManagement.ShowJobsIndicator`): *Now* se relee del motor en cada `JobChanged`. El indicador
   (`RefreshJobsIndicator`, `JobPanelRules.Running`) vuelve a mirar con un temporizador cuando el primero llega a 2 s, para no parpadear con el
   tic de las alarmas. *Scheduled* y *Log* se leen fuera del hilo de la UI (gana la última; *Scheduled* cada `ScheduledRefresh` sin mensajes
-  si falla); en *Scheduled* van también el autoguardado y la revisión de alarmas (`DesktopJobs.LastAutoSave`, `LastAlarmsCheck`). «Run now»
+  si falla), cada uno de un solo repositorio, el de su combo (`ScheduledRepositoryId`, `LogRepositoryId`; al principio, el activo); en
+  *Scheduled* van también, sea cual sea, el autoguardado y la revisión de alarmas (`DesktopJobs.LastAutoSave`, `LastAlarmsCheck`). «Run now»
   con `Store.Security.IsAuthorized` (ProjectManager+). «Settings ...» → `JobSettingsCtrl` (`[KntAuthorize(Admin)]`, modal,
   `Views/JobSettingsForm` en código): guardar junta con `JobScheduledRules.Merge` y llama a `KntJobEngine.RefreshAsync`. Listas con
   `KntListView` (ver `ClientWin-UI.md`).

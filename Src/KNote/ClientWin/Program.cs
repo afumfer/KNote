@@ -222,7 +222,7 @@ static class Program
                 Orm = "EntityFramework",
                 ResourcesContainer = "KntCntResources",
                 ResourcesContainerRootPath = pathResourcesCache,
-                ResourcesContainerRootUrl = @"file:///" + pathResourcesCache.Replace(Path.DirectorySeparatorChar, Path.AltDirectorySeparatorChar)
+                ResourcesContainerRootUrl = ResourcesRootUrl.FromFolder(pathResourcesCache)
             };
 
             // Linked below, with the rest of the configured repositories (there are none yet): the new
@@ -419,6 +419,8 @@ static class Program
     // config notices) when the repository can't be opened.
     static ServiceRef TryCreateServiceRef(Store store, RepositoryRef repositoryRef, bool enforceAuthorization = true)
     {
+        // Without it the notes of the repository can't be shown: the one of its folder, as the repository editor does.
+        repositoryRef.ResourcesContainerRootUrl = ResourcesRootUrl.OrFromFolder(repositoryRef.ResourcesContainerRootUrl, repositoryRef.ResourcesContainerRootPath);
         try
         {
             return new ServiceRef(repositoryRef, store.AppUserName, store.Settings.Connectivity.MessageBroker.Activated, store.Logger,
