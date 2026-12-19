@@ -78,9 +78,13 @@ public class ServiceRef
 
     #region Constructor
 
+    /// <param name="createDatabase">A new repository: its database is created if it doesn't exist. Otherwise it has to exist.</param>
     public ServiceRef(RepositoryRef repositoryRef, string userIdentityName, bool activateMessageBroker = false, ILogger logger = null,
-        bool enforceAuthorization = true)
+        bool enforceAuthorization = true, bool createDatabase = false)
     {
+        if (createDatabase)
+            KntRepositoryFactory.CreateDatabase(repositoryRef);
+
         RepositoryRef = repositoryRef;
         UserIdentityName = userIdentityName;
         ActivateMessageBroker = activateMessageBroker;

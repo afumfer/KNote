@@ -289,7 +289,9 @@ public class RepositoryEditorCtrl : CtrlEditorBase<IViewEditor<RepositoryRef>, R
             else if (EditorMode == EnumRepositoryEditorMode.Create)
             {
                 // Create repository and add link                    
-                var newService = new ServiceRef(Model, Store.AppUserName, false, Store.Logger);
+                ServiceRef newService;
+                using (new WaitCursor())
+                    newService = new ServiceRef(Model, Store.AppUserName, false, Store.Logger, createDatabase: true);
                 if (await newService.Service.CreateDataBase())
                 {
                     // The database chosen may already exist (and so keeps its own name).
