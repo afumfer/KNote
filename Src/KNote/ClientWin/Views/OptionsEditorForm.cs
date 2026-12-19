@@ -44,9 +44,44 @@ public partial class OptionsEditorForm : KntEditorForm, IViewEditor<OptionsModel
         new ToolTip().SetToolTip(checkBackgroundWork, JobTexts.BackgroundWorkHelp);
 
         _ctrl = ctrl;
+
+        CreateAdvancedTab();
     }
 
     #endregion 
+
+    #region Advanced tab
+
+    // Built here and not in the Designer, the last tab: settings that few users need.
+    private ComboBox comboCatalogRepository;
+
+    private void CreateAdvancedTab()
+    {
+        var layout = new TableLayoutPanel { Dock = DockStyle.Fill, ColumnCount = 2, RowCount = 2, Padding = new Padding(LogicalToDeviceUnits(6)) };
+        layout.ColumnStyles.Add(new ColumnStyle(SizeType.AutoSize));
+        layout.ColumnStyles.Add(new ColumnStyle(SizeType.Percent, 100));
+        layout.RowStyles.Add(new RowStyle(SizeType.AutoSize));
+        layout.RowStyles.Add(new RowStyle(SizeType.Percent, 100));
+
+        layout.Controls.Add(new Label { Text = "Catalog repository:", AutoSize = true, Anchor = AnchorStyles.Left }, 0, 0);
+        comboCatalogRepository = new ComboBox { DropDownStyle = ComboBoxStyle.DropDownList, Anchor = AnchorStyles.Left | AnchorStyles.Right };
+        layout.Controls.Add(comboCatalogRepository, 1, 0);
+
+        var help = new Label
+        {
+            Dock = DockStyle.Fill, ForeColor = SystemColors.GrayText, Margin = new Padding(3, LogicalToDeviceUnits(8), 3, 3),
+            Text = "Where KNote looks for the templates, code snippets, prompts and assistants of the catalog. It is one of your repositories: " +
+                "to use another one, link it or create it first in the Repositories menu."
+        };
+        layout.Controls.Add(help, 0, 1);
+        layout.SetColumnSpan(help, 2);
+
+        var tabAdvancedOptions = new TabPage("Advanced") { Padding = tabChatRoomOptions.Padding, UseVisualStyleBackColor = true };
+        tabAdvancedOptions.Controls.Add(layout);
+        tabOptions.TabPages.Add(tabAdvancedOptions);
+    }
+
+    #endregion
 
     #region Form events handler
 
@@ -210,6 +245,10 @@ public partial class OptionsEditorForm : KntEditorForm, IViewEditor<OptionsModel
         textSmtpUsername.Text = _ctrl.Model.SmtpUsername;
         textSmtpPassword.Text = _ctrl.Model.SmtpPassword;
         checkProcessEmailAlarms.Checked = _ctrl.Model.ProcessEmailAlarms;
+        var catalogRepositories = _ctrl.CatalogRepositories;
+        comboCatalogRepository.Items.Clear();
+        comboCatalogRepository.Items.AddRange(catalogRepositories.ToArray());
+        comboCatalogRepository.SelectedIndex = catalogRepositories.FindIndex(o => ReferenceEquals(o.Repository, _ctrl.Model.CatalogRepository.Repository));
 
         //var x5 = _ctrl.Model.LogActivated;
         //var x6 = _ctrl.Model.LogFile;
@@ -236,6 +275,7 @@ public partial class OptionsEditorForm : KntEditorForm, IViewEditor<OptionsModel
         _ctrl.Model.SmtpUsername = textSmtpUsername.Text;
         _ctrl.Model.SmtpPassword = textSmtpPassword.Text;
         _ctrl.Model.ProcessEmailAlarms = checkProcessEmailAlarms.Checked;
+        _ctrl.Model.CatalogRepository = (CatalogRepositoryOption)comboCatalogRepository.SelectedItem;
     }
 
     #endregion

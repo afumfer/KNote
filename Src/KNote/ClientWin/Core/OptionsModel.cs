@@ -288,6 +288,22 @@ public class OptionsModel : SmartModelDtoBase
         }
     }
 
+    // Where the catalog is (RepositoriesConfig.Assistant). Not the RepositoryRef itself, which would be taken for a child of this
+    // model: its own changes would be this model's.
+    private CatalogRepositoryOption _catalogRepository = new(null);
+    public CatalogRepositoryOption CatalogRepository
+    {
+        get { return _catalogRepository; }
+        set
+        {
+            if (!ReferenceEquals(_catalogRepository.Repository, value.Repository))
+            {
+                _catalogRepository = value;
+                OnPropertyChanged("CatalogRepository");
+            }
+        }
+    }
+
     public static OptionsModel From(AppUserSettings settings, AppUserState state)
     {
         var email = settings.Notifications.Email;
@@ -312,7 +328,8 @@ public class OptionsModel : SmartModelDtoBase
             SmtpFromDisplayName = email.FromDisplayName,
             SmtpUsername = email.Username,
             SmtpPassword = email.Password,
-            ProcessEmailAlarms = settings.Notifications.ProcessEmailAlarms
+            ProcessEmailAlarms = settings.Notifications.ProcessEmailAlarms,
+            CatalogRepository = CatalogRepositoryOption.Of(settings)
         };
         model.SetIsDirty(false);
         return model;
@@ -341,6 +358,7 @@ public class OptionsModel : SmartModelDtoBase
         email.Username = SmtpUsername;
         email.Password = SmtpPassword;
         settings.Notifications.ProcessEmailAlarms = ProcessEmailAlarms;
+        settings.Repositories.Assistant = CatalogRepository.Repository ?? new RepositoryRef();
     }
 
     // The model and the settings never share the entries (editing one doesn't change the other).

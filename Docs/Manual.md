@@ -96,6 +96,12 @@ When you link an existing repository, KNote only proposes the name of the resour
 
 **Upgrading from a previous version.** Earlier versions kept the repository's name (its *alias*) in `KNoteData.config`. The first time this version opens a repository, its database takes that alias as its name (or, if there is none, the name of the database: the SQLite file or the SQL Server database), and the alias is removed from the file. A repository that can't be opened keeps its alias until it can. If another user already opened a shared database with this version, you see the name that user's alias gave it; an Admin can rename it.
 
+**The catalog repository** (advanced). The templates, code snippets, prompts and assistants you choose with the options *... from catalog* and **Insert code snippet ...** are notes of the types `@Template`, `@Code`, `@Prompt` and `@Assistant`. By default KNote looks for them in the repository of the note you are working with. If you keep them all in one repository, choose it in **Options**, tab **Advanced**, **Catalog repository**: KNote takes them from there whatever note you are in, and also the code your scripts include (the relations of type `IncludeCode`).
+
+- The list has your linked repositories: to use another one, link it or create it first. The change applies when you accept the options, without restarting.
+- The catalog is only read. To change its notes, open them in the repository itself, as any other note.
+- Removing the link of that repository doesn't change the catalog: the list then shows it as *(not linked)*. If it couldn't be opened when KNote started, it is shown as *(not available)* and KNote tries again the next time it starts; meanwhile the repository of each note is used.
+
 ### Notes list (desktop app)
 
 **Refreshing the list.** **Edit → Refresh notes list** (`Ctrl+R`) reads the notes of the selected folder, search or filter again from the database and sorts them again. Use it after changing the field the list is ordered by (the priority, for instance): an edited note is updated in the list, but it isn't moved to its new place until the list is refreshed. The selected note stays selected.
@@ -206,7 +212,7 @@ The save dialogs (PDF and CSV) start in the folder where you last saved one of t
 | Button | What it does |
 |---|---|
 | **New**, **Open**, **Save** | Start empty code, open a code file (`.knts`, `.cs`, `.py`, `.js`, or `.txt` for a natural-language prompt) or save it. Opening a file selects its language from its extension. |
-| **Insert code snippet ...** | Inserts at the cursor a code snippet of the catalog (the notes of type `@Code` of the Assistant repository, or of the active folder's repository if there isn't one), the same catalog as the note editor's **Insert code snippet ...**. It also selects the snippet's language. |
+| **Insert code snippet ...** | Inserts at the cursor a code snippet of the catalog (the notes of type `@Code` of the catalog repository (see *Repositories*), or of the active folder's repository if there isn't one), the same catalog as the note editor's **Insert code snippet ...**. It also selects the snippet's language. |
 | **Language** | The language of the code: KntScript, C#, Python, JavaScript or Natural language. |
 | **Run** | **Run in integrated output console** (`F5`) shows the output in the console itself, where you can also type the input the program asks for. **Run in standard output (stdout)** (`Shift+F5`) runs it in a separate system console window; it is only available for C#, Python and JavaScript. A natural-language prompt is sent to the AI assistant, which answers in its own window. |
 
