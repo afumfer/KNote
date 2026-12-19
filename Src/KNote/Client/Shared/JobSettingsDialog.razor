@@ -50,13 +50,13 @@
                         <RadzenColumn Size="12" SizeSM="4">
                             @if (job.Daily)
                             {
-                                <KntField Label="Time (HH:mm)">
-                                    <RadzenTextBox @bind-Value="@job.At" Placeholder="03:00" MaxLength="5" Disabled="@saving.IsBusy" />
+                                <KntField Label="Time" Help="@JobTexts.TimeHelp">
+                                    <RadzenTextBox @bind-Value="@job.At" MaxLength="5" Disabled="@saving.IsBusy" />
                                 </KntField>
                             }
                             else
                             {
-                                <KntField Label="Minutes">
+                                <KntField Label="Minutes" Help="@JobTexts.MinutesHelp">
                                     <RadzenNumeric TValue="int" @bind-Value="@job.Minutes" Min="1" Max="10080" Disabled="@saving.IsBusy" />
                                 </KntField>
                             }
@@ -64,32 +64,28 @@
                     </RadzenRow>
                     @* The window only goes with «every N minutes»: with «every day at» it is shown empty and disabled (what was written in it
                        comes back when going to «every N minutes» again, and it is not saved). *@
-                    <RadzenRow Gap="1rem">
-                        <RadzenColumn Size="12" SizeSM="3">
-                            <KntField Label="Window from" Help="@(job.Daily ? JobTexts.WindowOnlyEveryMinutes : JobTexts.WindowHelp)">
-                                @if (job.Daily)
-                                {
-                                    <RadzenTextBox Value="" Disabled="true" />
-                                }
-                                else
-                                {
-                                    <RadzenTextBox @bind-Value="@job.WindowFrom" Placeholder="22:00" MaxLength="5" Disabled="@saving.IsBusy" />
-                                }
-                            </KntField>
-                        </RadzenColumn>
-                        <RadzenColumn Size="12" SizeSM="3">
-                            <KntField Label="Window to">
-                                @if (job.Daily)
-                                {
-                                    <RadzenTextBox Value="" Disabled="true" />
-                                }
-                                else
-                                {
-                                    <RadzenTextBox @bind-Value="@job.WindowTo" Placeholder="06:00" MaxLength="5" Disabled="@saving.IsBusy" />
-                                }
-                            </KntField>
-                        </RadzenColumn>
-                    </RadzenRow>
+                    <KntField Label="Window" Help="@(job.Daily ? JobTexts.WindowOnlyEveryMinutes : JobTexts.WindowHelp)">
+                        <RadzenStack Orientation="Orientation.Horizontal" AlignItems="AlignItems.Center" Gap="0.5rem">
+                            <span>from</span>
+                            @if (job.Daily)
+                            {
+                                <RadzenTextBox Value="" Disabled="true" Style="width: 6rem" aria-label="Window from" />
+                            }
+                            else
+                            {
+                                <RadzenTextBox @bind-Value="@job.WindowFrom" MaxLength="5" Disabled="@saving.IsBusy" Style="width: 6rem" aria-label="Window from" />
+                            }
+                            <span>to</span>
+                            @if (job.Daily)
+                            {
+                                <RadzenTextBox Value="" Disabled="true" Style="width: 6rem" aria-label="Window to" />
+                            }
+                            else
+                            {
+                                <RadzenTextBox @bind-Value="@job.WindowTo" MaxLength="5" Disabled="@saving.IsBusy" Style="width: 6rem" aria-label="Window to" />
+                            }
+                        </RadzenStack>
+                    </KntField>
                     <KntField Label="Days">
                         <RadzenCheckBoxList TValue="DayOfWeek" Value="@job.Days" ValueChanged="@((IEnumerable<DayOfWeek> days) => job.Days = days.ToList())"
                                             Orientation="Orientation.Horizontal" Disabled="@saving.IsBusy">
