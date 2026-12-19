@@ -28,6 +28,10 @@ Detalle para trabajar en las notas y sus partes. Reglas generales en el `CLAUDE.
   necesita lo lee: `GetResourceAsync` (también la IA), el editor de recursos y «Save as», los informes (la ruta del fichero) y la
   fusión del *message broker* (`KntNotesSaveExtendedAsyncCommand`). Guardar un recurso sin contenido conserva su fichero. **Un uso
   nuevo del contenido tiene que leerlo él.**
+- **URL raíz de los recursos** (`RepositoryRef.ResourcesContainerRootUrl`): en `ClientWin`, vacía es la de su carpeta
+  (`Model/Core/ResourcesRootUrl`, al aceptar el editor de repositorios y al arrancar). **No es `Uri.AbsoluteUri`**: solo se escapan
+  los símbolos ASCII (espacio, `#`, `%`, `&`…), porque el motor del editor HTML (IE) no encuentra la imagen si los acentos van como
+  `%C3%A9`. En el `Server`, vacía tiene su propio significado (ver `Server/CLAUDE.md`).
 - Tamaño máximo: `KntConst.MaxLenNoteResourceFile` (200 MB, `ResourceFileRules`).
 - Tests: `Tests/ServiceTests/NoteResourceFilesServiceTests`, `RepositoryParityTests/ResourceNameParityTests`.
 

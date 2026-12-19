@@ -170,6 +170,8 @@ public class RepositoryEditorCtrl : CtrlEditorBase<IViewEditor<RepositoryRef>, R
     public async override Task<bool> SaveModel()
     {
         View.RefreshModel();
+        // Empty, the root URL of the resources is the one of their folder.
+        Model.ResourcesContainerRootUrl = ResourcesRootUrl.OrFromFolder(Model.ResourcesContainerRootUrl, Model.ResourcesContainerRootPath);
 
         // The retention of the history (H25): checked and, if shorter, confirmed before anything is saved.
         if (EditorMode == EnumRepositoryEditorMode.Management && RetentionChanged)

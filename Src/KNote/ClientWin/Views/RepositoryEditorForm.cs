@@ -11,6 +11,8 @@ public partial class RepositoryEditorForm : KntEditorForm, IViewEditor<Repositor
     #region Fields
 
     private readonly RepositoryEditorCtrl _ctrl;
+    // The folder of the resources the root URL was for (see textResourcesContainerRoot_TextChanged).
+    private string _resourcesFolder = "";
 
     #endregion
 
@@ -27,6 +29,9 @@ public partial class RepositoryEditorForm : KntEditorForm, IViewEditor<Repositor
         _ctrl = ctrl;
 
         panelSqLite.Resize += panelSqLite_Resize;
+
+        textResourcesContainerUrl.PlaceholderText = "Empty: the one of the folder";
+        textResourcesContainerRoot.TextChanged += textResourcesContainerRoot_TextChanged;
 
         tabPageNoteTypes.Controls.Add(_ctrl.NoteTypesManageCtrl.View.PanelView());
         tabPageTraceNoteTypes.Controls.Add(_ctrl.TraceNoteTypesManageCtrl.View.PanelView());
@@ -290,6 +295,13 @@ public partial class RepositoryEditorForm : KntEditorForm, IViewEditor<Repositor
                 textSqLiteDataBase.Text = ofd.FileName;
             }
         }
+    }
+
+    // The URL follows the folder, unless the user wrote another one.
+    private void textResourcesContainerRoot_TextChanged(object sender, EventArgs e)
+    {
+        textResourcesContainerUrl.Text = ResourcesRootUrl.Follow(textResourcesContainerUrl.Text, _resourcesFolder, textResourcesContainerRoot.Text);
+        _resourcesFolder = textResourcesContainerRoot.Text;
     }
 
     private void buttonSelectDirectoryResources_Click(object sender, EventArgs e)

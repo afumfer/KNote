@@ -141,6 +141,24 @@ public class RepositoryEditorCtrlTests
     }
 
     [TestMethod]
+    [DataRow(EnumRepositoryEditorMode.Create)]
+    [DataRow(EnumRepositoryEditorMode.AddLink)]
+    public async Task WithoutTheRootUrlOfTheResources_ItIsTheOneOfTheirFolder(EnumRepositoryEditorMode mode)
+    {
+        var (ctrl, view, store) = CreateCtrl(mode);
+        Link(store, "Home", "home.db");
+        await ctrl.NewModel();
+        FillModel(ctrl.Model, "home.db", "Other");
+        ctrl.Model.ResourcesContainerRootUrl = " ";
+
+        Assert.IsFalse(await ctrl.SaveModel(), "the database is already linked: it ends before saving the configuration");
+
+        StringAssert.Contains(view.LastShownInfo, "already linked", "the URL is not asked for");
+        Assert.AreEqual(ResourcesRootUrl.FromFolder(_folder), ctrl.Model.ResourcesContainerRootUrl);
+        StringAssert.StartsWith(ctrl.Model.ResourcesContainerRootUrl, "file:///");
+    }
+
+    [TestMethod]
     public async Task Edit_WithoutName_IsRefused()
     {
         var (ctrl, view, store) = CreateCtrl(EnumRepositoryEditorMode.Management);
