@@ -575,6 +575,42 @@ public class NotesQueryParityTests
         Assert.AreEqual(0, await CountAsync($"*** {marker}", false), "*** doesn't turn it on");
     }
 
+    // A "!word" leaves out only the notes that have it: one without tags or description is found (in SQL Server "NULL NOT LIKE" is
+    // not true, and the Dapper repository left it out).
+    [TestMethod]
+    [DataRow("Dapper")]
+    [DataRow("EntityFramework")]
+    public async Task GetSearchMinimalAsync_ExcludedWord_FindsTheNotesWithoutTagsOrDescription(string orm)
+    {
+        using var db = new RepositoryTestDatabase();
+        using var repo = db.CreateRepository(orm);
+        var folderId = (await repo.Folders.AddAsync(new FolderDto { FolderId = Guid.NewGuid(), FolderNumber = 0, Name = "Excluded word" })).Entity.FolderId;
+        var marker = $"EXCLUDED{Guid.NewGuid():N}"[..20];
+
+        async Task<Guid> AddAsync(string topic, string? tags, string? description)
+        {
+            var noteId = await AddNoteAsync(repo, folderId, $"{marker} {topic}");
+            var note = (await repo.Notes.GetAsync(noteId)).Entity;
+            note.Tags = tags;
+            note.Description = description;
+            Assert.IsTrue((await repo.Notes.UpdateAsync(note)).IsValid);
+            return noteId;
+        }
+
+        var empty = await AddAsync("empty", null, null);
+        var other = await AddAsync("other", "blue", "Nothing here.");
+        var inTopic = await AddAsync("secret", null, null);
+        var inTags = await AddAsync("tags", "secret", null);
+        var inDescription = await AddAsync("description", null, "It is a secret.");
+
+        async Task<List<Guid>> SearchAsync(bool inDescriptionToo) =>
+            (await repo.Notes.GetSearchMinimalAsync(new NotesSearchDto { TextSearch = $"{marker} !secret", SearchInDescription = inDescriptionToo }))
+                .Entity.Select(n => n.NoteId).ToList();
+
+        CollectionAssert.AreEquivalent(new[] { empty, other, inDescription }, await SearchAsync(false));
+        CollectionAssert.AreEquivalent(new[] { empty, other }, await SearchAsync(true));
+    }
+
     // 4.6a: the filter's Description, also in the note's tasks and resources, if chosen.
     [TestMethod]
     [DataRow("Dapper")]
