@@ -3,6 +3,7 @@ using KNote.ClientWin.Core;
 using KNote.ClientWin.Tests.Fakes;
 using KNote.ClientWin.Tests.Helpers;
 using KNote.Model;
+using KNote.Model.Dto;
 using KNote.Model.Jobs;
 using KNote.Service.Core;
 
@@ -10,7 +11,7 @@ namespace KNote.ClientWin.Tests;
 
 /// <summary>
 /// The tab Scheduled of the panel «Background jobs» (BackgroundJobsCtrl, KNote's background jobs, T.3b) and «Scheduled jobs settings»
-/// (JobSettingsCtrl, T34): the periodic jobs of each linked repository with their settings, the ones another installation runs only seen
+/// (JobSettingsCtrl, T34): the periodic jobs of the repository chosen with their settings, the ones another installation runs only seen
 /// (T35) and the app's own tasks of this computer (T32); «Run now» for ProjectManagers and up; the settings for Admins, a job left as its
 /// defaults not kept.
 /// </summary>
@@ -37,7 +38,7 @@ public class JobSettingsCtrlTests
     }
 
     [TestMethod]
-    public async Task Scheduled_TheJobsOfEachRepository_TheOnesOfTheServerOnlySeen_AndTheTasksOfThisComputer()
+    public async Task Scheduled_TheJobsOfTheRepository_TheOnesOfTheServerOnlySeen_AndTheTasksOfThisComputer()
     {
         var (store, _, serviceRef) = NewRepository(EnumRoles.Staff, new JobsSettingsDto { Jobs = { Daily(JobKinds.HistoryPurge, 5) } });
         store.Settings.General.AutoSaveActivated = true;
@@ -68,6 +69,52 @@ public class JobSettingsCtrlTests
         Assert.IsFalse(ctrl.RunNow(purge), "Staff");
         Assert.AreEqual(1, notified.Count);
         Assert.IsTrue(view.RefreshViewCallCount > 0);
+
+        ctrl.Finalize();
+    }
+
+    [TestMethod]
+    public async Task Scheduled_ShowsOnlyTheRepositoryChosen_TheActiveOneAtFirst_AndItsSettings()
+    {
+        var (store, service, active) = NewRepository(EnumRoles.Admin, new JobsSettingsDto { Jobs = { Daily(JobKinds.HistoryPurge, 5) } });
+        var otherService = new FakeKntService();
+        var other = TestServiceRefFactory.CreateWithFakeService(otherService);
+        otherService.RepositoryRef = other.RepositoryRef;
+        otherService.JobsFake.GetSettingsAsyncImpl = () => throw new InvalidOperationException("The database is locked");
+        store.AddServiceRef(other);
+        store.Security.SetRepositoryRole(otherService, EnumRoles.Admin);
+        void Activate(ServiceRef serviceRef) => store.ChangeActiveFolderWithServiceRef(
+            new FolderWithServiceRef { ServiceRef = serviceRef, FolderInfo = new FolderInfoDto { FolderId = Guid.NewGuid() } });
+        Activate(active);
+        var settingsView = new FakeJobSettingsView { OnShowModal = () => new Result<EControllerResult>(EControllerResult.Executed) };
+        IKntService? settingsOf = null;
+        store.FactoryViews.Registry.Register<JobSettingsCtrl, IViewJobSettings>(c =>
+        {
+            settingsOf = c.Service;
+            return settingsView;
+        });
+        store.FactoryViews.Registry.Register<BackgroundJobsCtrl, IViewBackgroundJobs>(_ => new FakeBackgroundJobsView());
+        var ctrl = new BackgroundJobsCtrl(store);
+        ctrl.Run();
+        List<Guid?> Shown() => ctrl.Scheduled.Where(l => l.Row != null).Select(l => l.RepositoryId).Distinct().ToList();
+
+        await ctrl.LoadScheduledAsync();
+
+        Assert.AreEqual(active.RepositoryRef.RepositoryId, ctrl.ScheduledRepositoryId);
+        CollectionAssert.AreEqual(new List<Guid?> { active.RepositoryRef.RepositoryId }, Shown());
+        Assert.IsNull(ctrl.ScheduledError, "the other repository is not read");
+
+        Activate(other);
+        await ctrl.LoadScheduledAsync();
+        CollectionAssert.AreEqual(new List<Guid?> { active.RepositoryRef.RepositoryId }, Shown(), "it stays in the repository it shows");
+        await ctrl.OpenSettingsAsync(null);
+        Assert.AreSame(service, settingsOf, "without a line, the settings of the repository of the tab, not of the active one");
+
+        ctrl.ScheduledRepositoryId = other.RepositoryRef.RepositoryId;
+        await ctrl.LoadScheduledAsync();
+        Assert.IsEmpty(Shown());
+        StringAssert.Contains(ctrl.ScheduledError, "The database is locked");
+        Assert.AreEqual(2, ctrl.Scheduled.Count, "the tasks of this computer, whatever the repository");
 
         ctrl.Finalize();
     }

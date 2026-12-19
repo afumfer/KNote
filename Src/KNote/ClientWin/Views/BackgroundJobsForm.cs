@@ -12,8 +12,9 @@ namespace KNote.ClientWin.Views;
 // «Background jobs» (BackgroundJobsCtrl, KNote's background jobs, T.2b): a window built here and not in the Designer, not modal. The tab
 // Now (T16): what runs and what is queued in the app (the job, its repository, who asked for it, its
 // urgency and lane, its state with its reason or place in the queue, its progress and since when), read again at each change of a job;
-// at the foot «Cancel» (the jobs the user asked for; an Admin, any) and «Close». T.3b, the tab Scheduled: the periodic jobs
-// of each linked repository and the tasks of this computer, read when the tab is shown, with «Run now» and «Settings ...» at the foot. T.3c,
+// at the foot «Cancel» (the jobs the user asked for; an Admin, any) and «Close». T.3b, the tab Scheduled: a combo with the linked
+// repositories (the active one first), the periodic jobs of the one chosen and the tasks of this computer, read when the tab is shown, with
+// «Run now» and «Settings ...» at the foot. T.3c,
 // the tab Log (T49): a combo with the linked repositories (the active one first), the rows of its background jobs in the last days, read when
 // the tab is first shown, and «Open note ...», «Show more» and «Refresh» at the foot.
 public class BackgroundJobsForm : KntForm, IViewBackgroundJobs
@@ -26,6 +27,7 @@ public class BackgroundJobsForm : KntForm, IViewBackgroundJobs
     private readonly Button _cancel;
     private readonly TabControl _tabs;
     private readonly ListView _scheduled;
+    private readonly ComboBox _scheduledRepository;
     private readonly Label _scheduledError;
     private readonly Button _runNow;
     private readonly Button _settings;
@@ -36,7 +38,7 @@ public class BackgroundJobsForm : KntForm, IViewBackgroundJobs
     private readonly Button _openNote;
     private readonly Button _moreLog;
     private readonly Button _refreshLog;
-    private bool _settingLogRepository;
+    private bool _settingRepositories;
     // 3a.2: Scheduled is read again while it is shown (JobPanelRules.ScheduledRefresh): a lease that expires changes it without a job event.
     private readonly System.Windows.Forms.Timer _scheduledTimer;
     private const int LogTabIndex = 2;
@@ -82,7 +84,7 @@ public class BackgroundJobsForm : KntForm, IViewBackgroundJobs
         now.Controls.Add(_list);
         now.Controls.Add(_empty);
 
-        // T.3b, the tab Scheduled: the periodic jobs of each linked repository and the tasks of this computer.
+        // T.3b, the tab Scheduled: the periodic jobs of a linked repository (the active one first) and the tasks of this computer.
         var scheduledPage = new TabPage(JobTexts.ScheduledTab) { Padding = new Padding(3) };
         tabs.TabPages.Add(scheduledPage);
         _scheduled = new KntListView { Dock = DockStyle.Fill, MultiSelect = false, HideSelection = false, FullRowSelect = true, ShowItemToolTips = true };
@@ -96,8 +98,14 @@ public class BackgroundJobsForm : KntForm, IViewBackgroundJobs
         _scheduled.Resize += (s, e) => ListViewColumnResizer.FitToContent(_scheduled, ScheduledLastRunColumnIndex);
         _scheduled.SelectedIndexChanged += (s, e) => UpdateButtons();
         _scheduledError = new Label { Dock = DockStyle.Top, AutoSize = true, ForeColor = SystemColors.GrayText, Padding = new Padding(6, 4, 6, 4), Visible = false };
+        _scheduledRepository = CreateRepositoryCombo(async repositoryId =>
+        {
+            _ctrl.ScheduledRepositoryId = repositoryId;
+            await LoadScheduledAsync();
+        });
         scheduledPage.Controls.Add(_scheduled);
         scheduledPage.Controls.Add(_scheduledError);
+        scheduledPage.Controls.Add(CreateRepositoryRow(_scheduledRepository));
         _scheduledTimer = new System.Windows.Forms.Timer { Interval = (int)JobPanelRules.ScheduledRefresh.TotalMilliseconds };
         _scheduledTimer.Tick += async (s, e) =>
         {
@@ -107,19 +115,12 @@ public class BackgroundJobsForm : KntForm, IViewBackgroundJobs
         // T.3c, the tab Log (T49): the rows of the background jobs of a linked repository (the active one first) in the last days.
         var logPage = new TabPage(JobTexts.LogTab) { Padding = new Padding(3) };
         tabs.TabPages.Add(logPage);
-        _logRepository = new ComboBox { DropDownStyle = ComboBoxStyle.DropDownList, Width = 200, Margin = new Padding(0, 3, 12, 3) };
-        _logRepository.SelectedIndexChanged += async (s, e) =>
+        _logRepository = CreateRepositoryCombo(async repositoryId =>
         {
-            if (_settingLogRepository || _logRepository.SelectedItem is not LogRepository repository)
-                return;
-            _ctrl.LogRepositoryId = repository.RepositoryId;
+            _ctrl.LogRepositoryId = repositoryId;
             await LoadLogAsync();
-        };
-        _logSummary = new Label { AutoSize = true, ForeColor = SystemColors.GrayText, Margin = new Padding(3, 7, 3, 3) };
-        var logTop = new FlowLayoutPanel { Dock = DockStyle.Top, AutoSize = true, WrapContents = false, Padding = new Padding(3, 3, 3, 3) };
-        logTop.Controls.Add(new Label { Text = "Repository:", AutoSize = true, Margin = new Padding(3, 7, 3, 3) });
-        logTop.Controls.Add(_logRepository);
-        logTop.Controls.Add(_logSummary);
+        });
+        _logSummary = new Label { AutoSize = true, ForeColor = SystemColors.GrayText };
         _log = new KntListView { Dock = DockStyle.Fill, MultiSelect = false, HideSelection = false, FullRowSelect = true, ShowItemToolTips = true };
         ListViewStyle.ApplyStandard(_log);
         _log.Columns.Add("When", 150, HorizontalAlignment.Left);
@@ -134,7 +135,7 @@ public class BackgroundJobsForm : KntForm, IViewBackgroundJobs
             Text = JobTexts.LogHelp };
         logPage.Controls.Add(_log);
         logPage.Controls.Add(_logError);
-        logPage.Controls.Add(logTop);
+        logPage.Controls.Add(CreateRepositoryRow(_logRepository, _logSummary));
         logPage.Controls.Add(logHelp);
         logPage.Resize += (s, e) => logHelp.MaximumSize = new Size(Math.Max(100, logPage.ClientSize.Width - 8), 0);
 
@@ -217,6 +218,7 @@ public class BackgroundJobsForm : KntForm, IViewBackgroundJobs
 
     private void RefreshScheduled()
     {
+        RefreshRepositories(_scheduledRepository, _ctrl.ScheduledRepositoryId);
         var selected = SelectedScheduled();
         _scheduled.BeginUpdate();
         _scheduled.Items.Clear();
@@ -240,24 +242,7 @@ public class BackgroundJobsForm : KntForm, IViewBackgroundJobs
     // The tab Log: its repositories (the active one first), its rows and its header.
     private void RefreshLog()
     {
-        var repositories = _ctrl.LogRepositories;
-        _settingLogRepository = true;
-        try
-        {
-            _logRepository.BeginUpdate();
-            _logRepository.Items.Clear();
-            foreach (var repository in repositories)
-                _logRepository.Items.Add(repository);
-            _logRepository.EndUpdate();
-            var index = repositories.FindIndex(r => r.RepositoryId == _ctrl.LogRepositoryId);
-            _logRepository.SelectedIndex = repositories.Count == 0 ? -1 : Math.Max(0, index);
-            _logRepository.Enabled = repositories.Count > 1;
-        }
-        finally
-        {
-            _settingLogRepository = false;
-        }
-
+        RefreshRepositories(_logRepository, _ctrl.LogRepositoryId);
         var selected = SelectedLog()?.KLogId;
         _log.BeginUpdate();
         _log.Items.Clear();
@@ -308,6 +293,66 @@ public class BackgroundJobsForm : KntForm, IViewBackgroundJobs
     }
 
     #endregion
+
+    // The combo of the repositories of a tab; chosen, only when the user changes it (not when RefreshRepositories fills it).
+    private ComboBox CreateRepositoryCombo(Func<Guid, Task> chosen)
+    {
+        var combo = new ComboBox { DropDownStyle = ComboBoxStyle.DropDownList, Width = 200 };
+        combo.SelectedIndexChanged += async (s, e) =>
+        {
+            if (!_settingRepositories && combo.SelectedItem is LinkedRepository repository)
+                await chosen(repository.RepositoryId);
+        };
+        return combo;
+    }
+
+    // The line over the list of a tab: «Repository:», its combo and, if any, a text. Anchored only left, each one is centered in the height
+    // of the line, so their texts are level at any scaling (with a top margin, scaled, the labels were lower than the combo).
+    private static TableLayoutPanel CreateRepositoryRow(ComboBox combo, Label text = null)
+    {
+        var row = new TableLayoutPanel { Dock = DockStyle.Top, AutoSize = true, ColumnCount = 3, RowCount = 1, Padding = new Padding(3) };
+        row.ColumnStyles.Add(new ColumnStyle(SizeType.AutoSize));
+        row.ColumnStyles.Add(new ColumnStyle(SizeType.AutoSize));
+        row.ColumnStyles.Add(new ColumnStyle(SizeType.Percent, 100));
+        row.Controls.Add(new Label { Text = "Repository:", AutoSize = true, Anchor = AnchorStyles.Left, Margin = new Padding(3, 0, 3, 0) }, 0, 0);
+        combo.Anchor = AnchorStyles.Left;
+        combo.Margin = new Padding(0, 3, 12, 3);
+        row.Controls.Add(combo, 1, 0);
+        if (text != null)
+        {
+            text.Anchor = AnchorStyles.Left;
+            text.Margin = new Padding(3, 0, 3, 0);
+            row.Controls.Add(text, 2, 0);
+        }
+        return row;
+    }
+
+    // The repositories of a tab (the active one first) and the one it shows. Called at each change of a job: filled again only if they
+    // changed, and never while the user is choosing one.
+    private void RefreshRepositories(ComboBox combo, Guid? repositoryId)
+    {
+        if (combo.DroppedDown)
+            return;
+        var repositories = _ctrl.Repositories;
+        _settingRepositories = true;
+        try
+        {
+            if (!combo.Items.Cast<LinkedRepository>().SequenceEqual(repositories))
+            {
+                combo.BeginUpdate();
+                combo.Items.Clear();
+                foreach (var repository in repositories)
+                    combo.Items.Add(repository);
+                combo.EndUpdate();
+            }
+            combo.SelectedIndex = repositories.Count == 0 ? -1 : Math.Max(0, repositories.FindIndex(r => r.RepositoryId == repositoryId));
+            combo.Enabled = repositories.Count > 1;
+        }
+        finally
+        {
+            _settingRepositories = false;
+        }
+    }
 
     private JobSnapshotDto Selected() => _list.SelectedItems.Count == 0
         ? null
