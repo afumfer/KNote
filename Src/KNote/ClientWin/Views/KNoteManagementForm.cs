@@ -101,6 +101,8 @@ public partial class KNoteManagementForm : KntForm, IViewKNoteManagement
         toolEditNote.SetKntIcon(KntIcon.Edit);
         toolDeleteNote.SetKntIcon(KntIcon.Delete);
         toolPrintNotesList.SetKntIcon(KntIcon.Print);
+        toolAIAssistant.SetKntIcon(KntIcon.AiAssistant);
+        toolAtlas.SetKntIcon(KntIcon.Atlas);
         toolConfiguration.SetKntIcon(KntIcon.Settings);
         statusLabelUser.SetKntIcon(KntIcon.User);
 
@@ -552,6 +554,10 @@ public partial class KNoteManagementForm : KntForm, IViewKNoteManagement
             await _ctrl.DeleteNote();
         else if (menuSel == toolPrintNotesList)
             await _ctrl.PrintNotesList();
+        else if (menuSel == toolAIAssistant)
+            _ctrl.ShowKNoteAIAssistantConsole();
+        else if (menuSel == toolAtlas)
+            await _ctrl.ShowAtlasContextAsync();
         else if (menuSel == toolConfiguration)
             await _ctrl.ManagementRepository();
     }

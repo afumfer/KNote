@@ -90,7 +90,9 @@ internal static class KntIconCatalog
         [KntIcon.Run] = new(0xE990, 0xF605, Success),                 // play
         [KntIcon.Stop] = new(0xF729, 0xF72A, Danger),                 // stop
 
-        // AI assistant
+        // AI assistant and KNote Atlas (the same ideas as their icons in the Web: a robot, a globe with a lens)
+        [KntIcon.AiAssistant] = new(0xF07BD, 0xE1B8, Neutral),        // bot
+        [KntIcon.Atlas] = new(0, 0xE6BA, Neutral),                    // globe_search
         [KntIcon.Send] = new(0xEA8E, 0xF699, Neutral),                // send
         [KntIcon.Restart] = new(0xE0B3, 0xF13F, Neutral),             // arrow_counterclockwise
 

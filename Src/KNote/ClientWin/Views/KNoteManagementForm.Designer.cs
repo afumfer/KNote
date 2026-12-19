@@ -115,6 +115,9 @@
             toolStripSeparator1 = new ToolStripSeparator();
             toolPrintNotesList = new ToolStripButton();
             toolStripSeparator2 = new ToolStripSeparator();
+            toolAIAssistant = new ToolStripButton();
+            toolAtlas = new ToolStripButton();
+            toolStripSeparator3 = new ToolStripSeparator();
             toolConfiguration = new ToolStripButton();
             panelSupManagement = new Panel();
             labelReResources = new Label();
@@ -713,7 +716,7 @@
             // 
             // toolBarManagement
             // 
-            toolBarManagement.Items.AddRange(new ToolStripItem[] { toolNewNote, toolEditNote, toolDeleteNote, toolStripSeparator1, toolPrintNotesList, toolStripSeparator2, toolConfiguration });
+            toolBarManagement.Items.AddRange(new ToolStripItem[] { toolNewNote, toolEditNote, toolDeleteNote, toolStripSeparator1, toolPrintNotesList, toolStripSeparator2, toolAIAssistant, toolAtlas, toolStripSeparator3, toolConfiguration });
             toolBarManagement.Location = new Point(0, 24);
             toolBarManagement.Name = "toolBarManagement";
             toolBarManagement.Size = new Size(1014, 25);
@@ -762,6 +765,27 @@
             // 
             toolStripSeparator2.Name = "toolStripSeparator2";
             toolStripSeparator2.Size = new Size(6, 25);
+            // 
+            // toolAIAssistant
+            // 
+            toolAIAssistant.Name = "toolAIAssistant";
+            toolAIAssistant.Size = new Size(80, 22);
+            toolAIAssistant.Text = "AI Assistant  ";
+            toolAIAssistant.ToolTipText = "AI Assistant (F7)";
+            toolAIAssistant.Click += buttonToolBar_Click;
+            // 
+            // toolAtlas
+            // 
+            toolAtlas.Name = "toolAtlas";
+            toolAtlas.Size = new Size(80, 22);
+            toolAtlas.Text = "KNote Atlas  ";
+            toolAtlas.ToolTipText = "KNote Atlas (F8)";
+            toolAtlas.Click += buttonToolBar_Click;
+            // 
+            // toolStripSeparator3
+            // 
+            toolStripSeparator3.Name = "toolStripSeparator3";
+            toolStripSeparator3.Size = new Size(6, 25);
             // 
             // toolConfiguration
             // 
@@ -1099,6 +1123,9 @@
         private ToolStripSeparator toolStripSeparator1;
         private ToolStripSeparator toolStripSeparator2;
         private ToolStripButton toolPrintNotesList;
+        private ToolStripButton toolAIAssistant;
+        private ToolStripButton toolAtlas;
+        private ToolStripSeparator toolStripSeparator3;
         private ToolStripButton toolConfiguration;
         private Panel panelSupManagement;
         private Label labelFolderDetail;
