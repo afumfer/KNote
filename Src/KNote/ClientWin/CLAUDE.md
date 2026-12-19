@@ -72,6 +72,9 @@ CtrlBase
 - **El nombre y el id de un repositorio no se guardan aquí**: viven en su BD (`RepositoryRef.Name` y `RepositoryId` son `[XmlIgnore]`). La
   compatibilidad con el antiguo `<Alias>` (`RepositoryRef.LegacyAlias`, `AppInfoAlarmRowRepositoryMigration`) lleva el marcador
   `LEGACY(repository-alias)` y se quitará cuando todas las instalaciones hayan abierto sus repositorios con esta versión.
+- **`Settings.Repositories.Assistant`** es el **repositorio del catálogo** (en la interfaz, Options › Advanced › «Catalog repository»;
+  `CatalogRepositoryOption`): plantillas, código, prompts y asistentes. Tiene su propia copia de la configuración, se abre sin autorización
+  por usuario y solo se lee. Nunca es `null`: sin configurar, su `ConnectionString` es `null`.
 - **Secretos** (`SmtpPassword`, `AiProviderRef.ApiKey`, los tokens del chat room, las `ConnectionString` con `Password=`/`Pwd=`): cifrados
   con DPAPI (usuario actual) como `dpapi:<base64>`, **solo en la capa de fichero** (`AppUserSettingsSecrets` + `DpapiSecretProtector`); en
   memoria y en la UI, texto plano. **`Model` no conoce el cifrado** (lo comparten `Server` y `Client`). Sin prefijo, se lee en claro y se

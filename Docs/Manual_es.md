@@ -96,6 +96,12 @@ Al vincular un repositorio existente, KNote solo propone el nombre del contenedo
 
 **Actualización desde una versión anterior.** Las versiones anteriores guardaban el nombre del repositorio (su *alias*) en `KNoteData.config`. La primera vez que esta versión abre un repositorio, su base de datos toma ese alias como nombre (o, si no lo hay, el nombre de la base de datos: el fichero SQLite o la base de datos de SQL Server), y el alias se quita del fichero. Un repositorio que no se puede abrir conserva su alias hasta que se pueda. Si otro usuario ya abrió una base de datos compartida con esta versión, ves el nombre que le dio su alias; un Admin puede cambiarlo.
 
+**El repositorio del catálogo** (avanzado). Las plantillas, los fragmentos de código, los prompts y los asistentes que eliges con las opciones *... from catalog* e **Insert code snippet ...** son notas de los tipos `@Template`, `@Code`, `@Prompt` y `@Assistant`. Por defecto KNote las busca en el repositorio de la nota con la que trabajas. Si las tienes todas en un repositorio, elígelo en **Options**, pestaña **Advanced**, **Catalog repository** (repositorio del catálogo): KNote las toma de ahí estés en la nota que estés, y también el código que incluyen tus scripts (las relaciones de tipo `IncludeCode`).
+
+- La lista tiene tus repositorios vinculados: para usar otro, vincúlalo o créalo antes. El cambio se aplica al aceptar las opciones, sin reiniciar.
+- El catálogo solo se lee. Para cambiar sus notas, ábrelas en el propio repositorio, como cualquier otra nota.
+- Quitar el vínculo de ese repositorio no cambia el catálogo: la lista lo muestra entonces como *(not linked)* (no vinculado). Si no se pudo abrir al arrancar KNote, sale como *(not available)* (no disponible) y KNote lo intenta otra vez en el siguiente arranque; mientras tanto se usa el repositorio de cada nota.
+
 ### Lista de notas (aplicación de escritorio)
 
 **Refrescar la lista.** **Edit → Refresh notes list** (`Ctrl+R`) vuelve a leer de la base de datos las notas de la carpeta, búsqueda o filtro seleccionados y las ordena de nuevo. Úsalo después de cambiar el campo por el que se ordena la lista (la prioridad, por ejemplo): una nota editada se actualiza en la lista, pero no se mueve a su nuevo sitio hasta que se refresca la lista. La nota seleccionada sigue seleccionada.
@@ -206,7 +212,7 @@ Los diálogos de guardar (PDF y CSV) empiezan en la carpeta donde guardaste uno 
 | Botón | Qué hace |
 |---|---|
 | **New**, **Open**, **Save** | Empezar un código vacío, abrir un fichero de código (`.knts`, `.cs`, `.py`, `.js`, o `.txt` para un prompt en lenguaje natural) o guardarlo. Al abrir un fichero se selecciona su lenguaje según su extensión. |
-| **Insert code snippet ...** | Inserta en el cursor un fragmento de código del catálogo (las notas de tipo `@Code` del repositorio Assistant, o del repositorio de la carpeta activa si no lo hay), el mismo catálogo que **Insert code snippet ...** del editor de notas. También selecciona el lenguaje del fragmento. |
+| **Insert code snippet ...** | Inserta en el cursor un fragmento de código del catálogo (las notas de tipo `@Code` del repositorio del catálogo (ver *Repositorios*), o del repositorio de la carpeta activa si no lo hay), el mismo catálogo que **Insert code snippet ...** del editor de notas. También selecciona el lenguaje del fragmento. |
 | **Language** | El lenguaje del código: KntScript, C#, Python, JavaScript o Natural language. |
 | **Run** | **Run in integrated output console** (`F5`) muestra la salida en la propia consola, donde también puedes escribir la entrada que pida el programa. **Run in standard output (stdout)** (`Shift+F5`) lo ejecuta en una ventana de consola del sistema aparte; solo está disponible para C#, Python y JavaScript. Un prompt en lenguaje natural se envía al asistente de IA, que responde en su propia ventana. |
 
