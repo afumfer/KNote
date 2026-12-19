@@ -2378,7 +2378,8 @@ public class KntNoteRepository : KntRepositoryDapperBase, IKntNoteRepository
         return "(" + string.Join(" OR ", parts) + ")";
     }
 
-    // Negated match (a "!token") for one search token: every field checked above must NOT match.
+    // Negated match (a "!token") for one search token: every field checked above must NOT match. A field without a value doesn't
+    // have the word: in SQL Server "NULL NOT LIKE" is not true, and it left out every note without tags or description.
     private string BuildSearchTokenNotCondition(string tokenNot, string collate, bool searchDescription, bool searchInNoteTasks,
         bool searchInResources, List<Guid> resourcesExcluded, DynamicParameters parameters, ref int paramIndex)
     {
@@ -2387,12 +2388,12 @@ public class KntNoteRepository : KntRepositoryDapperBase, IKntNoteRepository
 
         var parts = new List<string>
         {
-            $"Topic{collate} NOT LIKE @{tokenParam}",
-            $"Tags{collate} NOT LIKE @{tokenParam}"
+            NotLike("Topic"),
+            NotLike("Tags")
         };
 
         if (searchDescription)
-            parts.Add($"Description{collate} NOT LIKE @{tokenParam}");
+            parts.Add(NotLike("Description"));
 
         if (searchInNoteTasks)
             parts.Add($"NOT {NoteTasksCondition(tokenParam, collate)}");
@@ -2401,6 +2402,8 @@ public class KntNoteRepository : KntRepositoryDapperBase, IKntNoteRepository
             parts.Add($"NOT {ResourcesCondition(tokenParam, collate, resourcesExcluded, parameters)}");
 
         return "(" + string.Join(" AND ", parts) + ")";
+
+        string NotLike(string column) => $"({column} IS NULL OR {column}{collate} NOT LIKE @{tokenParam})";
     }
 
     // A task of the note whose tags or description match.
