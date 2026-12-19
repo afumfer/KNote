@@ -78,6 +78,14 @@ Estos permisos los aplica la aplicación. Quien se conecte a la base de datos di
 
 Un repositorio es una base de datos de KNote, SQLite o SQL Server. El menú **Repository** vincula uno existente, crea uno nuevo o edita las propiedades del seleccionado. Su pestaña **General** pide, en este orden, el tipo de base de datos, dónde está (directorio y fichero en SQLite; servidor\instancia y base de datos en SQL Server), el contenedor de recursos (su nombre, si se guarda una copia de cada recurso en la base de datos, su carpeta raíz y su URL raíz) y el **Name** (nombre) del repositorio.
 
+**Valores por defecto.** **Create new repository** se abre con todo relleno, así que basta con darle un **Name** (nombre):
+
+- **SQLite**: la base de datos en `%LocalAppData%\KNote\Data` y los recursos en una carpeta propia dentro de `%LocalAppData%\KNote\Resources`, las dos con el nombre del repositorio (*Mi trabajo* da `Mi_trabajo.db` y `Mi_trabajo`). Cambian con el nombre hasta que escribas otra cosa en ellas, y KNote nunca propone un fichero que ya existe ni una carpeta que ya tiene algo dentro.
+- **SQL Server**: el servidor de otro repositorio que tengas vinculado, si lo hay, y la base de datos `KNote_` seguida del nombre. KNote crea la base de datos si no existe, así que tu cuenta de Windows necesita permiso para crear bases de datos en ese servidor. **Save a copy of the resource content in database** (guardar una copia del contenido de los recursos en la base de datos) sale marcada, porque los demás usuarios de la base de datos pueden no llegar a tu carpeta; en SQLite sale sin marcar.
+- Las carpetas que propone KNote se crean al aceptar. Una que escribas tú tiene que existir ya.
+
+Al vincular un repositorio existente, KNote solo propone el nombre del contenedor de recursos: lo demás es donde ya está ese repositorio.
+
 **La URL raíz de los recursos** es la dirección que usan las notas para sus imágenes y ficheros. Déjala vacía y KNote la calcula a partir de la carpeta raíz: `D:\Notas\Mis recursos` da `file:///D:/Notas/Mis%20recursos`. Si cambias la carpeta, la URL cambia con ella, salvo que hayas escrito otra (por ejemplo, la dirección de un servidor Web que publica esa misma carpeta), que se conserva tal cual.
 
 **El nombre se guarda en la base de datos.** El nombre que ves en el árbol de carpetas, la barra de estado y los títulos de las ventanas se guarda en la propia base de datos del repositorio, así que todo el que la abre, en la aplicación de escritorio o en la Web, ve el mismo nombre. Lo das al crear el repositorio, y un Admin del repositorio puede cambiarlo en **Edit repository properties**. No puede ser el nombre de otro repositorio que tengas vinculado. Al vincular un repositorio existente no se pide el nombre: es el de su base de datos.

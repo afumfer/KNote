@@ -159,6 +159,60 @@ public class RepositoryEditorCtrlTests
     }
 
     [TestMethod]
+    public async Task Create_AsProposed_CreatesTheRepositoryAndItsFolders()
+    {
+        var (ctrl, view, store) = CreateCtrl(EnumRepositoryEditorMode.Create);
+        Link(store, "New repository", "home.db");
+        await ctrl.NewModel();
+        var databaseFile = Path.Combine(ctrl.Proposal.DataFolder, ctrl.Proposal.DatabaseFile);
+        Assert.AreEqual("New repository 2", ctrl.Model.Name);
+        Assert.AreEqual("New_repository_2.db", ctrl.Proposal.DatabaseFile);
+        StringAssert.StartsWith(databaseFile, AppUserDataPath.Directory);
+        Assert.IsFalse(Directory.Exists(ctrl.Proposal.ResourcesFolder), "nothing is created until it is accepted");
+
+        ctrl.Model.Orm = "EntityFramework"; // As the form does.
+        await ctrl.SaveModel();
+
+        Assert.IsTrue(File.Exists(databaseFile), view.LastShownInfo);
+        Assert.IsTrue(Directory.Exists(ctrl.Proposal.ResourcesFolder));
+        Assert.AreEqual("KntCntResources", ctrl.Model.ResourcesContainer);
+        Assert.AreEqual(ResourcesRootUrl.FromFolder(ctrl.Proposal.ResourcesFolder), ctrl.Model.ResourcesContainerRootUrl);
+
+        ctrl.Propose(ctrl.Model.Name);
+        Assert.AreEqual("New_repository_2_2.db", ctrl.Proposal.DatabaseFile, "the one just created is not proposed again");
+    }
+
+    [TestMethod]
+    public async Task Create_InAFolderOfTheUserThatDoesNotExist_IsRefusedAndNotCreated()
+    {
+        var (ctrl, view, _) = CreateCtrl(EnumRepositoryEditorMode.Create);
+        await ctrl.NewModel();
+        FillModel(ctrl.Model, "new.db", "Other");
+        var missing = Path.Combine(_folder, "missing");
+        ctrl.Model.ResourcesContainerRootPath = missing;
+
+        Assert.IsFalse(await ctrl.SaveModel());
+
+        StringAssert.Contains(view.LastShownInfo, "directory does not exist");
+        Assert.IsFalse(Directory.Exists(missing));
+        Assert.IsFalse(Directory.Exists(ctrl.Proposal.ResourcesFolder));
+        Assert.IsFalse(File.Exists(DatabaseFile("new.db")));
+    }
+
+    [TestMethod]
+    public async Task AddLink_OnlyProposesTheContainer()
+    {
+        var (ctrl, _, _) = CreateCtrl(EnumRepositoryEditorMode.AddLink);
+
+        await ctrl.NewModel();
+
+        Assert.IsNull(ctrl.Proposal);
+        Assert.AreEqual("KntCntResources", ctrl.Model.ResourcesContainer);
+        Assert.IsNull(ctrl.Model.ConnectionString);
+        Assert.IsNull(ctrl.Model.ResourcesContainerRootPath);
+    }
+
+    [TestMethod]
     public async Task Edit_WithoutName_IsRefused()
     {
         var (ctrl, view, store) = CreateCtrl(EnumRepositoryEditorMode.Management);

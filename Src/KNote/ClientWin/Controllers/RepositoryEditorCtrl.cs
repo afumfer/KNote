@@ -39,6 +39,16 @@ public class RepositoryEditorCtrl : CtrlEditorBase<IViewEditor<RepositoryRef>, R
     public bool CitationMarkChanged => CitationMark != null && _storedCitationMark != null
         && !string.Equals(CitationMark.Trim(), _storedCitationMark, StringComparison.OrdinalIgnoreCase);
 
+    /// <summary>
+    /// What is proposed for the name of a new repository (null in the other modes) and its SQL Server. The view puts it in its boxes and,
+    /// while the user doesn't write something else in them, changes it with the name (Propose).
+    /// </summary>
+    public NewRepositoryProposal Proposal { get; private set; }
+    public string ProposedSqlServer => Defaults.SqlServer;
+
+    private NewRepositoryDefaults _defaults;
+    private NewRepositoryDefaults Defaults => _defaults ??= new NewRepositoryDefaults(AppUserDataPath.Directory, Store.GetAllServiceRef().Select(s => s.RepositoryRef));
+
     // Each mode is a different use case: linking a repository is open to anybody who signed in; creating
     // one takes an Admin somewhere (the application role); managing one takes an Admin in that repository.
     protected override KntAuthorizeAttribute RequiredAuthorization => EditorMode switch
@@ -162,10 +172,23 @@ public class RepositoryEditorCtrl : CtrlEditorBase<IViewEditor<RepositoryRef>, R
     {
         Service = service;
 
-        Model = new RepositoryRef();
+        Model = new RepositoryRef { ResourcesContainer = NewRepositoryDefaults.ResourcesContainer };
+
+        if (EditorMode == EnumRepositoryEditorMode.Create)
+        {
+            Model.Name = Defaults.Name;
+            Propose(Model.Name);
+            Model.Provider = "Microsoft.Data.Sqlite";
+            Model.ConnectionString = $"Data Source={Path.Combine(Proposal.DataFolder, Proposal.DatabaseFile)}";
+            Model.ResourcesContainerRootPath = Proposal.ResourcesFolder;
+            Model.ResourcesContainerRootUrl = ResourcesRootUrl.FromFolder(Proposal.ResourcesFolder);
+        }
 
         return Task.FromResult(true);
     }
+
+    /// <summary>The proposal for another name, with the Sqlite file in databaseFolder (null: the proposed one).</summary>
+    public void Propose(string name, string databaseFolder = null) => Proposal = Defaults.For(name, databaseFolder);
 
     public async override Task<bool> SaveModel()
     {
@@ -214,7 +237,7 @@ public class RepositoryEditorCtrl : CtrlEditorBase<IViewEditor<RepositoryRef>, R
         if (!Model.IsDirty())
             return true;
 
-        var msgVal = ValidateName() ?? Model.GetErrorMessage();
+        var msgVal = ValidateName() ?? CreateProposedFolders() ?? Model.GetErrorMessage();
         if (!string.IsNullOrEmpty(msgVal))
         {
             View.ShowInfo(msgVal);
@@ -383,6 +406,26 @@ public class RepositoryEditorCtrl : CtrlEditorBase<IViewEditor<RepositoryRef>, R
             && string.Equals(s.Name?.Trim(), Model.Name.Trim(), StringComparison.OrdinalIgnoreCase));
 
         return sameName == null ? null : $"There is already a linked repository named '{sameName.Name}'.";
+    }
+
+    // The folders KNote proposed are created with the repository; one the user wrote has to exist (RepositoryRef.Validate).
+    private string CreateProposedFolders()
+    {
+        if (Proposal == null)
+            return null;
+
+        try
+        {
+            if (Model.Provider == "Microsoft.Data.Sqlite" && Path.GetDirectoryName(Model.GetConnectionProperties()["Data Source"]) == Proposal.DataFolder)
+                Directory.CreateDirectory(Proposal.DataFolder);
+            if (Model.ResourcesContainerRootPath == Proposal.ResourcesFolder)
+                Directory.CreateDirectory(Proposal.ResourcesFolder);
+            return null;
+        }
+        catch (Exception ex)
+        {
+            return ex.Message;
+        }
     }
 
     // Copying a database copies its DB_REPOSITORYID too, so the copy can't be linked next to the original.

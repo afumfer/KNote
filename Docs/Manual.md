@@ -78,6 +78,14 @@ These permissions are enforced by the application. Somebody who connects to the 
 
 A repository is a KNote database, SQLite or SQL Server. The **Repository** menu links an existing one, creates a new one or edits the properties of the selected one. Their **General** tab asks, in this order, for the type of database, where it is (directory and file for SQLite; server\instance and database for SQL Server), the resources container (its name, whether to save a copy of each resource in the database, its root folder and its root URL) and the repository's **Name**.
 
+**Default values.** **Create new repository** opens with everything filled in, so giving it a **Name** is enough:
+
+- **SQLite**: the database in `%LocalAppData%\KNote\Data` and the resources in a folder of their own in `%LocalAppData%\KNote\Resources`, both named after the repository (*My work* gives `My_work.db` and `My_work`). They change with the name until you write something else in them, and KNote never proposes a file that already exists or a folder that already has something in it.
+- **SQL Server**: the server of another repository you have linked, if there is one, and the database `KNote_` followed by the name. KNote creates the database if it doesn't exist, so your Windows account needs permission to create databases on that server. **Save a copy of the resource content in database** is checked, because the other users of the database may not reach your folder; in SQLite it is unchecked.
+- The folders KNote proposes are created when you accept. One you write yourself must already exist.
+
+When you link an existing repository, KNote only proposes the name of the resources container: the rest is where that repository already is.
+
 **The root URL of the resources** is the address the notes use for their images and files. Leave it empty and KNote calculates it from the root folder: `D:\Notes\My resources` gives `file:///D:/Notes/My%20resources`. If you change the folder, the URL changes with it, unless you wrote another one (for example, the address of a web server that publishes the same folder), which is kept as it is.
 
 **The name is kept in the database.** The name you see in the folders tree, the status bar and the window titles is stored in the repository's own database, so everybody who opens it, in the desktop app or in the web app, sees the same name. You give it when you create the repository, and an Admin of the repository can change it in **Edit repository properties**. It can't be the name of another repository you have linked. When you link an existing repository the name isn't asked: it is the one in its database.
