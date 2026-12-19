@@ -155,41 +155,44 @@ public class JobSettingsForm : KntForm, IViewJobSettings
 
         var timeWidth = Math.Max(Px(60), TextRenderer.MeasureText("88:88", Font).Width + Px(16));
         var daily = Inline(new RadioButton { Text = "Every day at", AutoSize = true, Checked = job.Daily });
-        var at = Box(new TextBox { Text = job.At, Width = timeWidth, MaxLength = 5, PlaceholderText = "03:00" });
+        var at = Box(new TextBox { Width = timeWidth, MaxLength = 5 });
         var every = Inline(new RadioButton { Text = "Every N minutes", AutoSize = true, Checked = !job.Daily }, Px(24));
         var minutes = Box(new NumericUpDown { Minimum = 1, Maximum = 10080, Value = Math.Clamp(job.Minutes, 1, 10080),
             Width = Math.Max(Px(70), TextRenderer.MeasureText("10080", Font).Width + SystemInformation.VerticalScrollBarWidth + Px(16)) });
 
-        // The window only goes with «every N minutes»: with «every day at» it is shown empty and disabled (what was written in it comes
-        // back when going to «every N minutes» again, and it is not saved).
-        var from = Box(new TextBox { Width = timeWidth, MaxLength = 5, PlaceholderText = "22:00" });
-        var to = Box(new TextBox { Width = timeWidth, MaxLength = 5, PlaceholderText = "06:00" });
-        // Its two texts take the same room: changing «When» doesn't move anything.
-        var windowHelp = Inline(new Label { AutoSize = false, ForeColor = SystemColors.GrayText, TextAlign = ContentAlignment.MiddleLeft,
-            Size = new Size(Math.Max(TextRenderer.MeasureText(JobTexts.WindowHelp, Font).Width, TextRenderer.MeasureText(JobTexts.WindowOnlyEveryMinutes, Font).Width) + Px(8),
-                Font.Height + Px(4)) }, Px(12));
-        var showingWindow = false;
-        from.TextChanged += (s, e) => { if (!showingWindow && !job.Daily) job.WindowFrom = from.Text; };
-        to.TextChanged += (s, e) => { if (!showingWindow && !job.Daily) job.WindowTo = to.Text; };
+        // Only the boxes of the option chosen have something: the ones of the other (the window goes with «every N minutes») are shown empty
+        // and disabled, and what was written in them comes back when it is chosen again. The help is in labels, never inside an empty box,
+        // where it looks like data.
+        var from = Box(new TextBox { Width = timeWidth, MaxLength = 5 });
+        var to = Box(new TextBox { Width = timeWidth, MaxLength = 5 });
+        var whenHelp = Help(JobTexts.TimeHelp, JobTexts.MinutesHelp);
+        var windowHelp = Help(JobTexts.WindowHelp, JobTexts.WindowOnlyEveryMinutes);
+        var showing = false;
+        at.TextChanged += (s, e) => { if (!showing && job.Daily) job.At = at.Text; };
+        minutes.ValueChanged += (s, e) => job.Minutes = (int)minutes.Value;
+        from.TextChanged += (s, e) => { if (!showing && !job.Daily) job.WindowFrom = from.Text; };
+        to.TextChanged += (s, e) => { if (!showing && !job.Daily) job.WindowTo = to.Text; };
 
         void UpdateWhen()
         {
             job.Daily = daily.Checked;
             at.Enabled = daily.Checked;
             minutes.Enabled = !daily.Checked;
-            showingWindow = true;
+            showing = true;
+            at.Text = job.Daily ? job.At : "";
+            // Only its text: the value is kept.
+            minutes.Text = job.Daily ? "" : minutes.Value.ToString("0");
             from.Text = job.Daily ? "" : job.WindowFrom;
             to.Text = job.Daily ? "" : job.WindowTo;
-            showingWindow = false;
+            showing = false;
             from.Enabled = to.Enabled = !job.Daily;
+            whenHelp.Text = job.Daily ? JobTexts.TimeHelp : JobTexts.MinutesHelp;
             windowHelp.Text = job.Daily ? JobTexts.WindowOnlyEveryMinutes : JobTexts.WindowHelp;
         }
         daily.CheckedChanged += (s, e) => UpdateWhen();
         every.CheckedChanged += (s, e) => UpdateWhen();
-        at.TextChanged += (s, e) => job.At = at.Text;
-        minutes.ValueChanged += (s, e) => job.Minutes = (int)minutes.Value;
         UpdateWhen();
-        AddRow(table, "When", Flow(daily, at, every, minutes));
+        AddRow(table, "When", Flow(daily, at, every, minutes, whenHelp));
 
         AddRow(table, "Window", Flow(Inline(new Label { Text = "from", AutoSize = true }), from,
             Inline(new Label { Text = "to", AutoSize = true }, Px(8)), to, windowHelp));
@@ -222,6 +225,11 @@ public class JobSettingsForm : KntForm, IViewJobSettings
         control.Margin = new Padding(left < 0 ? Px(3) : left, Px(3), Px(6), Px(3));
         return control;
     }
+
+    // The help of a row, that changes with «When»: room for the longest of its texts, so changing it doesn't move anything.
+    private Label Help(params string[] texts) =>
+        Inline(new Label { AutoSize = false, ForeColor = SystemColors.GrayText, TextAlign = ContentAlignment.MiddleLeft,
+            Size = new Size(texts.Max(t => TextRenderer.MeasureText(t, Font).Width) + Px(8), Font.Height + Px(4)) }, Px(12));
 
     private T Box<T>(T control) where T : Control
     {

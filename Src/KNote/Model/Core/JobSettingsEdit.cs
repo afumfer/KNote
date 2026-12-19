@@ -72,7 +72,7 @@ public sealed class JobSettingsEdit
         if (Daily)
         {
             if (ParseTime(At) is not TimeSpan at)
-                return (null, $"{name}: the time of the day is HH:mm (03:00).");
+                return (null, $"{name}: write the time of the day as HH:mm (for example, 03:00).");
             schedule.At = at;
         }
         else
@@ -84,7 +84,7 @@ public sealed class JobSettingsEdit
         if (hasFrom || hasTo)
         {
             if (ParseTime(WindowFrom) is not TimeSpan from || ParseTime(WindowTo) is not TimeSpan to)
-                return (null, $"{name}: a window goes from a time HH:mm to another (22:00 to 06:00), or has none.");
+                return (null, $"{name}: a window goes from a time HH:mm to another (for example, from 22:00 to 06:00), or has none.");
             schedule.WindowFrom = from;
             schedule.WindowTo = to;
         }

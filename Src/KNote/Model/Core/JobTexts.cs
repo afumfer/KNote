@@ -182,8 +182,13 @@ public static class JobTexts
     public const string BackgroundWorkHelp =
         "The automatic work of KNote Atlas with the AI (keeping the index up to date...) runs on this computer. What a person asks for always runs.";
 
-    // The window of the editor «Scheduled jobs settings»: only with «every N minutes» (a time of the day says already when it runs).
-    public const string WindowHelp = "Empty: any time.";
+    // The help of the editor «Scheduled jobs settings», in labels beside the boxes: an hour suggested inside an empty box looks like data.
+    public const string TimeHelp = "HH:mm, 24 hours (for example, 03:00).";
+
+    public const string MinutesHelp = "From 1 to 10,080 minutes (7 days).";
+
+    // The window: only with «every N minutes» (a time of the day says already when it runs).
+    public const string WindowHelp = "HH:mm, both or none (for example, from 22:00 to 06:00). Empty: any time.";
 
     public const string WindowOnlyEveryMinutes = "Only with \"Every N minutes\".";
 
