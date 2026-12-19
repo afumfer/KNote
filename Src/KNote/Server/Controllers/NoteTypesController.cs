@@ -99,6 +99,30 @@ public class NoteTypesController : ControllerBase
         }
     }
 
+    // Adds to the repository a note type of the system that people use in their own notes (SystemTypes, ForPeople).
+    [HttpPost("system/{name}")]
+    [Authorize(Roles = "Admin")]
+    public async Task<IActionResult> AddSystemType(string name)
+    {
+        try
+        {
+            _logger.LogTrace("Add system type {name} at {dateTime}.", name, DateTime.Now);
+
+            var resApi = await _service.NoteTypes.AddSystemTypeAsync(name);
+            if (resApi.IsValid)
+                return Ok(resApi);
+            else
+                return BadRequest(resApi);
+        }
+        catch (Exception ex)
+        {
+            _logger.LogError(ex, "Add system type {name} at {dateTime}.", name, DateTime.Now);
+            var resApi = new Result<NoteTypeDto>();
+            resApi.AddErrorMessage(ex.ToApiErrorMessage());
+            return BadRequest(resApi);
+        }
+    }
+
     [HttpDelete("{id}")]
     [Authorize(Roles = "Admin")]
     public async Task<IActionResult> Delete(Guid id)

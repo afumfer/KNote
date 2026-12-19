@@ -23,7 +23,7 @@ public class SemanticIndexServiceTests
     {
         using var fixture = await SemanticIndexFixture.CreateAsync(orm);
         var note = await fixture.AddNoteAsync("Amstrad CPC 464", "# Restoration\n\nCleaned the case.");
-        var sessionsType = (await fixture.Service.NoteTypes.SaveAsync(new NoteTypeDto { Name = KntConst.ChatSessionsTag })).Entity;
+        var sessionsType = (await fixture.Service.AddSystemNoteTypeAsync(KntConst.ChatSessionsTag)).Entity;
         var session = await fixture.AddNoteAsync("A session", "A private conversation.", noteTypeId: sessionsType.NoteTypeId);
         var before = await fixture.StatusAsync();
 

@@ -92,7 +92,7 @@ public class NoisePolicyServiceTests
 
     private static async Task<Guid> AddTypeAsync(SemanticIndexFixture fixture, string name)
     {
-        var saved = await fixture.Service.NoteTypes.SaveAsync(new NoteTypeDto { Name = name });
+        var saved = SystemTypes.IsReservedName(name) ? await fixture.Service.AddSystemNoteTypeAsync(name) : await fixture.Service.NoteTypes.SaveAsync(new NoteTypeDto { Name = name });
         Assert.IsTrue(saved.IsValid, saved.ErrorMessage);
         return saved.Entity.NoteTypeId;
     }

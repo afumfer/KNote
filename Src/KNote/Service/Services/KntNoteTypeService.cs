@@ -46,6 +46,12 @@ public class KntNoteTypeService : KntServiceBase, IKntNoteTypeService
         return await ExecuteCommand(command);
     }
 
+    public async Task<Result<NoteTypeDto>> AddSystemTypeAsync(string name)
+    {
+        var command = new KntNoteTypeAddSystemTypeAsyncCommand(Service, name);
+        return await ExecuteCommand(command);
+    }
+
     #endregion
 
 }

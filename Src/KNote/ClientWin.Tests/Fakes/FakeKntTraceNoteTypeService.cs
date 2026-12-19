@@ -15,6 +15,7 @@ internal class FakeKntTraceNoteTypeService : IKntTraceNoteTypeService
     public Func<Guid, Task<Result<TraceNoteTypeDto>>>? GetAsyncImpl { get; set; }
     public Func<TraceNoteTypeDto, Task<Result<TraceNoteTypeDto>>>? SaveAsyncImpl { get; set; }
     public Func<Guid, Task<Result<TraceNoteTypeDto>>>? DeleteAsyncImpl { get; set; }
+    public Func<string, Task<Result<TraceNoteTypeDto>>>? AddSystemTypeAsyncImpl { get; set; }
 
     public Task<Result<List<TraceNoteTypeDto>>> GetAllAsync() =>
         (GetAllAsyncImpl ?? throw new NotSupportedException($"{nameof(GetAllAsync)} not configured for this test"))();
@@ -27,4 +28,7 @@ internal class FakeKntTraceNoteTypeService : IKntTraceNoteTypeService
 
     public Task<Result<TraceNoteTypeDto>> DeleteAsync(Guid id) =>
         (DeleteAsyncImpl ?? throw new NotSupportedException($"{nameof(DeleteAsync)} not configured for this test"))(id);
+
+    public Task<Result<TraceNoteTypeDto>> AddSystemTypeAsync(string name) =>
+        (AddSystemTypeAsyncImpl ?? throw new NotSupportedException($"{nameof(AddSystemTypeAsync)} not configured for this test"))(name);
 }

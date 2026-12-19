@@ -17,8 +17,7 @@ internal static class KntSearchEvaluationNotes
 
     public static async Task<NoteDto> TestQueriesNoteAsync(IKntService service, ResultBase result)
     {
-        var noteTypeId = await KntSystemNotes.EnsureNoteTypeAsync(service, KntConst.TestQueriesTag,
-            "KNote Atlas: the test queries of the search (one note).", BypassReason, result);
+        var noteTypeId = await KntSystemNotes.EnsureNoteTypeAsync(service, KntConst.TestQueriesTag, BypassReason, result);
         if (!result.IsValid)
             return null;
         var folder = await KntSystemNotes.EnsureFolderAsync(service, KntConst.AtlasFolderName, BypassReason, result);
@@ -49,8 +48,7 @@ internal static class KntSearchEvaluationNotes
 
     public static async Task<NoteDto> SaveReportAsync(IKntService service, string markdown, ResultBase result)
     {
-        var noteTypeId = await KntSystemNotes.EnsureNoteTypeAsync(service, KntConst.SearchEvaluationTag,
-            "KNote Atlas: the reports of the search evaluations.", BypassReason, result);
+        var noteTypeId = await KntSystemNotes.EnsureNoteTypeAsync(service, KntConst.SearchEvaluationTag, BypassReason, result);
         if (!result.IsValid)
             return null;
         var folder = await KntSystemNotes.EnsureFolderAsync(service, KntConst.AtlasFolderName, BypassReason, result);

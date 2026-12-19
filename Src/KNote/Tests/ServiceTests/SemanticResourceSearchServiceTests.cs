@@ -99,7 +99,7 @@ public class SemanticResourceSearchServiceTests
             TestDocuments.Pdf(string.Join("\n", Enumerable.Repeat("An introduction to the parts of the computer and how to use it.", 8)),
                 "Power supply regulator voltage transformer."), "application/pdf");
         Assert.IsTrue((await fixture.Service.ResourceContent.ReadDocumentAsync(manual.ResourceId)).IsValid);
-        var sessionsType = (await fixture.Service.NoteTypes.SaveAsync(new NoteTypeDto { Name = KntConst.ChatSessionsTag })).Entity;
+        var sessionsType = (await fixture.Service.AddSystemNoteTypeAsync(KntConst.ChatSessionsTag)).Entity;
         var session = await fixture.AddNoteAsync("A conversation", "", noteTypeId: sessionsType.NoteTypeId);
         await AddResourceAsync(session.NoteId, "attachment.png", "Grandparents on the beach with umbrellas and sand.", [1, 2, 3], "image/png");
         await fixture.RunAsync();

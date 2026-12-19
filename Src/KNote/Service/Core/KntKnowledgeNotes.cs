@@ -30,8 +30,7 @@ internal static class KntKnowledgeNotes
     /// <summary>The type, the attributes, the folder and the relation of the cards, created if missing; the classes of the profile added.</summary>
     public static async Task<Structure> EnsureAsync(IKntService service, ResultBase result, IEnumerable<string> moreClasses = null)
     {
-        var typeId = await KntSystemNotes.EnsureNoteTypeAsync(service, KntConst.KnowledgeCardTag,
-            "KNote Atlas: the cards of the knowledge base, what the notes say about a subject", BypassReason, result);
+        var typeId = await KntSystemNotes.EnsureNoteTypeAsync(service, KntConst.KnowledgeCardTag, BypassReason, result);
         if (!result.IsValid)
             return null;
         var classesId = await KntSystemNotes.EnsureAttributeAsync(service, typeId, KntConst.KnowledgeClassesAttribute,
@@ -39,8 +38,7 @@ internal static class KntKnowledgeNotes
         var stateId = await KntSystemNotes.EnsureAttributeAsync(service, typeId, KntConst.KnowledgeStateAttribute,
             "Active: KNote keeps it up to date; Archived: it is not brought up to date", 2, BypassReason, result, tabulatedValues: States);
         var folder = await KntSystemNotes.EnsureFolderAsync(service, KntConst.KnowledgeFolderName, BypassReason, result);
-        var derivedFromId = await KntSystemNotes.EnsureTraceNoteTypeAsync(service, KntConst.DerivedFromTraceNoteType,
-            "Where a summary of KNote Atlas comes from", BypassReason, result);
+        var derivedFromId = await KntSystemNotes.EnsureTraceNoteTypeAsync(service, KntConst.DerivedFromTraceNoteType, BypassReason, result);
         if (!result.IsValid)
             return null;
         await AddClassesAsync(service, classesId, (await ProfileClassesAsync(service)).Concat(moreClasses ?? Enumerable.Empty<string>()));
@@ -150,8 +148,7 @@ internal static class KntKnowledgeNotes
                 throw new InvalidOperationException(result.ErrorMessage);
             var text = TextLineEndings.ToCrLf(KnowledgeCatalog.Build(cards, await ProfileClassesAsync(service), now, await KntCitationMark.ReadAsync(service)));
 
-            var typeId = await KntSystemNotes.EnsureNoteTypeAsync(service, KntConst.KnowledgeCatalogTag,
-                "KNote Atlas: the catalog of the knowledge base, written by KNote", BypassReason, result);
+            var typeId = await KntSystemNotes.EnsureNoteTypeAsync(service, KntConst.KnowledgeCatalogTag, BypassReason, result);
             if (!result.IsValid)
                 throw new InvalidOperationException(result.ErrorMessage);
             var noteId = await KntSystemNotes.FindOrCreateAsync(service, result,

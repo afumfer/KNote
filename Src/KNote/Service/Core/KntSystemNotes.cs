@@ -40,8 +40,21 @@ internal static class KntSystemNotes
         return user;
     }
 
-    public static Task<Guid> EnsureNoteTypeAsync(IKntService service, string name, string description,
-        string bypassReason, ResultBase result) =>
+    // The types of the system are read with the description of the catalog, whatever the database keeps (other versions wrote others, or a
+    // person did).
+    public static void Describe(NoteTypeDto noteType)
+    {
+        if (SystemTypes.FindNoteType(noteType?.Name) is { } type)
+            noteType.Description = type.Description;
+    }
+
+    public static void Describe(TraceNoteTypeDto traceNoteType)
+    {
+        if (SystemTypes.FindTraceNoteType(traceNoteType?.Name) is { } type)
+            traceNoteType.Description = type.Description;
+    }
+
+    public static Task<Guid> EnsureNoteTypeAsync(IKntService service, string name, string bypassReason, ResultBase result) =>
         FindOrCreateAsync(service, result,
             find: async () =>
             {
@@ -61,7 +74,7 @@ internal static class KntSystemNotes
                     resSave = await service.NoteTypes.SaveAsync(new NoteTypeDto
                     {
                         Name = name,
-                        Description = description
+                        Description = SystemTypes.FindNoteType(name)?.Description
                     });
                 }
                 if (!resSave.IsValid)
@@ -70,8 +83,7 @@ internal static class KntSystemNotes
             });
 
     // A type of trace note of KNote (@DerivedFrom, stage 2): created the first time, as the note types.
-    public static Task<Guid> EnsureTraceNoteTypeAsync(IKntService service, string name, string description,
-        string bypassReason, ResultBase result) =>
+    public static Task<Guid> EnsureTraceNoteTypeAsync(IKntService service, string name, string bypassReason, ResultBase result) =>
         FindOrCreateAsync(service, result,
             find: async () =>
             {
@@ -91,7 +103,7 @@ internal static class KntSystemNotes
                     resSave = await service.TraceNoteTypes.SaveAsync(new TraceNoteTypeDto
                     {
                         Name = name,
-                        Description = description
+                        Description = SystemTypes.FindTraceNoteType(name)?.Description
                     });
                 }
                 if (!resSave.IsValid)

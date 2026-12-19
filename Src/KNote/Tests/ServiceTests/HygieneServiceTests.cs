@@ -78,7 +78,7 @@ public class HygieneServiceTests
         var less = await fixture.AddNoteAsync("Graphics chips", Long);
         var cover = await fixture.AddNoteAsync("Cover 1", "![cover](a.jpg)");
         var cover2 = await fixture.AddNoteAsync("Cover 2", "![cover](b.jpg)");
-        var summaryType = (await fixture.Service.NoteTypes.SaveAsync(new NoteTypeDto { Name = KntConst.SummaryTag })).Entity;
+        var summaryType = (await fixture.Service.AddSystemNoteTypeAsync(KntConst.SummaryTag)).Entity;
         var summary = await fixture.AddNoteAsync("Summary", Long, noteTypeId: summaryType.NoteTypeId);
         await RelateAsync(fixture, copy, one, similar, 1);
         await RelateAsync(fixture, one, other, similar, 0.96);
@@ -157,8 +157,8 @@ public class HygieneServiceTests
         await FolderAsync("Inside KNote Atlas", atlas);
         var withSystem = await FolderAsync("With one of the system", parent.FolderId);
         var withSummary = await FolderAsync("With a summary", parent.FolderId);
-        var systemType = (await fixture.Service.NoteTypes.SaveAsync(new NoteTypeDto { Name = KntConst.SearchEvaluationTag })).Entity;
-        var summaryType = (await fixture.Service.NoteTypes.SaveAsync(new NoteTypeDto { Name = KntConst.SummaryTag })).Entity;
+        var systemType = (await fixture.Service.AddSystemNoteTypeAsync(KntConst.SearchEvaluationTag)).Entity;
+        var summaryType = (await fixture.Service.AddSystemNoteTypeAsync(KntConst.SummaryTag)).Entity;
         await fixture.AddNoteAsync("Evaluation", Long, withSystem.FolderId, systemType.NoteTypeId);
         var summary = await fixture.AddNoteAsync("Summary", Long, withSummary.FolderId, summaryType.NoteTypeId);
         var alone = await fixture.AddNoteAsync("Alone", Long, one.FolderId);
@@ -202,9 +202,9 @@ public class HygieneServiceTests
                 return stored;
             }
             var note = await fixture.AddNoteAsync("Magazines", Long);
-            var summaryType = (await fixture.Service.NoteTypes.SaveAsync(new NoteTypeDto { Name = KntConst.SummaryTag })).Entity;
+            var summaryType = (await fixture.Service.AddSystemNoteTypeAsync(KntConst.SummaryTag)).Entity;
             var summary = await fixture.AddNoteAsync("Summary", Long, noteTypeId: summaryType.NoteTypeId);
-            var systemType = (await fixture.Service.NoteTypes.SaveAsync(new NoteTypeDto { Name = KntConst.SearchEvaluationTag })).Entity;
+            var systemType = (await fixture.Service.AddSystemNoteTypeAsync(KntConst.SearchEvaluationTag)).Entity;
             var system = await fixture.AddNoteAsync("Evaluation", Long, noteTypeId: systemType.NoteTypeId);
             var there = await AddAsync(note.NoteId, "El diseño de la máquina, presentación… (original).pdf", "Files/2025");
             await File.WriteAllBytesAsync(Path.Combine(root, "Files", "2025", there), [1]);

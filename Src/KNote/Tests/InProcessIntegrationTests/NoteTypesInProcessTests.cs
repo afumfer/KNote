@@ -1,5 +1,6 @@
 using System.Linq;
 using System.Net.Http;
+using System.Net;
 using System.Net.Http.Json;
 using KNote.Model;
 using KNote.Model.Dto;
@@ -98,5 +99,19 @@ public class NoteTypesInProcessTests
         Assert.IsTrue(httpRes.IsSuccessStatusCode);
         Assert.IsNotNull(res?.Entity);
         Assert.AreEqual(noteTypeId, res!.Entity!.NoteTypeId);
+    }
+
+    [TestMethod]
+    public async Task AddSystemType_OnlyTheOnesPeopleUse_AndTheyAreNotCreatedByHand()
+    {
+        var httpRes = await _httpClient.PostAsync($"api/notetypes/system/{Uri.EscapeDataString("@Template")}", null);
+        var res = await httpRes.Content.ReadFromJsonAsync<Result<NoteTypeDto>>();
+
+        Assert.IsTrue(httpRes.IsSuccessStatusCode);
+        Assert.AreEqual("@Template", res!.Entity!.Name);
+        Assert.IsFalse(string.IsNullOrEmpty(res.Entity.Description));
+
+        Assert.AreEqual(HttpStatusCode.BadRequest, (await _httpClient.PostAsync($"api/notetypes/system/{Uri.EscapeDataString("@KNoteGlossary")}", null)).StatusCode);
+        Assert.AreEqual(HttpStatusCode.BadRequest, (await _httpClient.PostAsJsonAsync("api/notetypes", new NoteTypeDto { Name = "@Mine" })).StatusCode);
     }
 }

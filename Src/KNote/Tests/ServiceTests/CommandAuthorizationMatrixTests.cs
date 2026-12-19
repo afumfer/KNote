@@ -193,7 +193,7 @@ public class CommandAuthorizationMatrixTests
         // Repository administration.
         Add(nameof(EnumRoles.Admin),
             "KntKAttributesSaveAsyncCommand", "KntKAttributesDeleteAsyncCommand",
-            "KntNoteTypeSaveAsyncCommand", "KntNoteTypeDeleteAsyncCommand",
+            "KntNoteTypeSaveAsyncCommand", "KntNoteTypeAddSystemTypeAsyncCommand", "KntTraceNoteTypeAddSystemTypeAsyncCommand", "KntNoteTypeDeleteAsyncCommand",
             "KntSystemValueSaveAsyncCommand", "KntSystemValueDeleteAsyncCommand", "KntSystemValueSaveRepositoryNameAsyncCommand",
             "KntSystemValueSaveRepositoryAiModelsAsyncCommand", "KntSystemValueSaveCitationMarkAsyncCommand",
             "KntSemanticSearchRunIndexAsyncCommand", "KntSemanticSearchDeleteModelIndexAsyncCommand",

@@ -1,5 +1,6 @@
 using System;
 using System.Collections.Generic;
+using System.Linq;
 using System.Threading.Tasks;
 using KNote.Model.Dto;
 using KNote.Model;
@@ -18,7 +19,10 @@ public class KntTraceNoteTypeGetAllAsyncCommand : KntCommandServiceBase<Result<L
 
     public override async Task<Result<List<TraceNoteTypeDto>>> Execute()
     {
-        return await Repository.TraceNoteTypes.GetAllAsync();
+        var result = await Repository.TraceNoteTypes.GetAllAsync();
+        foreach (var traceNoteType in result.Entity ?? new())
+            KntSystemNotes.Describe(traceNoteType);
+        return result;
     }
 }
 
@@ -32,15 +36,15 @@ public class KntTraceNoteTypeGetAsyncCommand : KntCommandServiceBase<Guid, Resul
 
     public override async Task<Result<TraceNoteTypeDto>> Execute()
     {
-        return await Repository.TraceNoteTypes.GetAsync(Param);
+        var result = await Repository.TraceNoteTypes.GetAsync(Param);
+        KntSystemNotes.Describe(result.Entity);
+        return result;
     }
 }
 
 [KntAuthorize(EnumRoles.Admin)]
 public class KntTraceNoteTypeSaveAsyncCommand : KntCommandSaveServiceBase<TraceNoteTypeDto, Result<TraceNoteTypeDto>>
 {
-    internal const string KNoteTypeMessage = "This type of relation is KNote's: it cannot be created, changed or deleted.";
-
     public KntTraceNoteTypeSaveAsyncCommand(IKntService service, TraceNoteTypeDto entity) : base(service, entity)
     {
 
@@ -50,17 +54,18 @@ public class KntTraceNoteTypeSaveAsyncCommand : KntCommandSaveServiceBase<TraceN
     {
         TraceNoteTypeDto before = null;
         Result<TraceNoteTypeDto> result;
-        // Stage 3b (B1): the types of KNote are created only by KNote (KntSystemNotes.EnsureTraceNoteTypeAsync, inside its bypass), and are
-        // never renamed nor changed; a type of the people is never given one of their names.
         if (Param.TraceNoteTypeId != Guid.Empty)
         {
             var resOld = await Repository.TraceNoteTypes.GetAsync(Param.TraceNoteTypeId);
             before = resOld.IsValid ? resOld.Entity : null;
         }
-        if (KntConst.IsKNoteTraceNoteType(before?.Name) || KntConst.IsKNoteTraceNoteType(Param.Name) && !KntAuthorizationBypass.IsActive)
+        // As the note types: created only by KNote (KntSystemNotes.EnsureTraceNoteTypeAsync) or with AddSystemTypeAsync, both inside a
+        // bypass, and never changed by people.
+        if (!KntAuthorizationBypass.IsActive
+            && SystemTypes.ReasonNotToSave(before?.Name, Param.Name, SystemTypes.FindTraceNoteType) is { } reason)
         {
             var refused = new Result<TraceNoteTypeDto>();
-            refused.AddErrorMessage(KNoteTypeMessage);
+            refused.AddErrorMessage(reason);
             return refused;
         }
 
@@ -98,9 +103,9 @@ public class KntTraceNoteTypeDeleteAsyncCommand : KntCommandServiceBase<Guid, Re
             result.AddListErrorMessage(resGetEntity.ListErrorMessage);
             return result;
         }
-        if (KntConst.IsKNoteTraceNoteType(resGetEntity.Entity?.Name))
+        if (SystemTypes.FindTraceNoteType(resGetEntity.Entity?.Name) != null)
         {
-            result.AddErrorMessage(KntTraceNoteTypeSaveAsyncCommand.KNoteTypeMessage);
+            result.AddErrorMessage(SystemTypes.ProtectedTypeMessage);
             return result;
         }
 
@@ -121,5 +126,40 @@ public class KntTraceNoteTypeDeleteAsyncCommand : KntCommandServiceBase<Guid, Re
             result.AddListErrorMessage(resDelEntity.ListErrorMessage);
 
         return result;
+    }
+}
+
+// As KntNoteTypeAddSystemTypeAsyncCommand, for the relation types (@IncludeCode).
+[KntAuthorize(EnumRoles.Admin)]
+public class KntTraceNoteTypeAddSystemTypeAsyncCommand : KntCommandServiceBase<string, Result<TraceNoteTypeDto>>
+{
+    public KntTraceNoteTypeAddSystemTypeAsyncCommand(IKntService service, string name) : base(service, name)
+    {
+
+    }
+
+    public override async Task<Result<TraceNoteTypeDto>> Execute()
+    {
+        var result = new Result<TraceNoteTypeDto>();
+        if (SystemTypes.FindTraceNoteType(Param) is not { ForPeople: true } type)
+        {
+            result.AddErrorMessage(SystemTypes.NotForPeopleMessage);
+            return result;
+        }
+
+        var resTypes = await Service.TraceNoteTypes.GetAllAsync();
+        if (!resTypes.IsValid)
+        {
+            result.AddListErrorMessage(resTypes.ListErrorMessage);
+            return result;
+        }
+        if (resTypes.Entity?.FirstOrDefault(t => t.Name == type.Name) is { } existing)
+        {
+            result.Entity = existing;
+            return result;
+        }
+
+        using (KntAuthorizationBypass.Begin(Service, $"add the relation type {type.Name}"))
+            return await Service.TraceNoteTypes.SaveAsync(new TraceNoteTypeDto { Name = type.Name, Description = type.Description });
     }
 }

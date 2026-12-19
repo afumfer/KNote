@@ -137,10 +137,9 @@ internal static class KntAtlasNotes
     #region Creating them
 
     /// <summary>The profile or the glossary: the oldest one or, without any, a new one with its template.</summary>
-    public static async Task<NoteDto> EnsureSingleAsync(IKntService service, string noteTypeName, string typeDescription,
-        string topic, string template, ResultBase result)
+    public static async Task<NoteDto> EnsureSingleAsync(IKntService service, string noteTypeName, string topic, string template, ResultBase result)
     {
-        var noteTypeId = await KntSystemNotes.EnsureNoteTypeAsync(service, noteTypeName, typeDescription, BypassReason, result);
+        var noteTypeId = await KntSystemNotes.EnsureNoteTypeAsync(service, noteTypeName, BypassReason, result);
         if (!result.IsValid)
             return null;
         var folder = await KntSystemNotes.EnsureFolderAsync(service, KntConst.AtlasFolderName, BypassReason, result);
@@ -156,8 +155,7 @@ internal static class KntAtlasNotes
     /// <summary>The note of instructions of a task: its active one, else its oldest one, else a new one (Mode Add, active).</summary>
     public static async Task<NoteDto> EnsureTaskPromptAsync(IKntService service, AiTask task, ResultBase result)
     {
-        var noteTypeId = await KntSystemNotes.EnsureNoteTypeAsync(service, KntConst.TaskPromptTag,
-            "KNote Atlas: the instructions of a task of the AI, added to KNote's or instead of them.", BypassReason, result);
+        var noteTypeId = await KntSystemNotes.EnsureNoteTypeAsync(service, KntConst.TaskPromptTag, BypassReason, result);
         if (!result.IsValid)
             return null;
         await KntSystemNotes.EnsureAttributeAsync(service, noteTypeId, KntConst.TaskPromptTaskAttributeName,

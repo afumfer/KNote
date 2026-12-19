@@ -32,7 +32,7 @@ public class SemanticSearchServiceTests
         using var fixture = await SemanticIndexFixture.CreateAsync(orm);
         var spectrum = await fixture.AddNoteAsync("Spectrum", "# Repair\n\nReplaced the keyboard membrane of the Spectrum.");
         var garden = await fixture.AddNoteAsync("Garden", "Planted tomatoes and lettuce.");
-        var sessionsType = (await fixture.Service.NoteTypes.SaveAsync(new NoteTypeDto { Name = KntConst.ChatSessionsTag })).Entity;
+        var sessionsType = (await fixture.Service.AddSystemNoteTypeAsync(KntConst.ChatSessionsTag)).Entity;
         var session = await fixture.AddNoteAsync("Keyboard membrane", Query, noteTypeId: sessionsType.NoteTypeId);
         await fixture.RunAsync();
 

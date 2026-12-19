@@ -118,4 +118,18 @@ public class TraceNoteTypesInProcessTests
         Assert.AreEqual(HttpStatusCode.Forbidden, post.StatusCode);
         Assert.AreEqual(HttpStatusCode.Forbidden, delete.StatusCode);
     }
+
+    [TestMethod]
+    public async Task AddSystemType_OnlyTheOnesPeopleUse_AndTheyAreNotCreatedByHand()
+    {
+        var httpRes = await _httpClient.PostAsync($"api/tracenotetypes/system/{Uri.EscapeDataString("@IncludeCode")}", null);
+        var res = await httpRes.Content.ReadFromJsonAsync<Result<TraceNoteTypeDto>>();
+
+        Assert.IsTrue(httpRes.IsSuccessStatusCode);
+        Assert.AreEqual("@IncludeCode", res!.Entity!.Name);
+        Assert.IsFalse(string.IsNullOrEmpty(res.Entity.Description));
+
+        Assert.AreEqual(HttpStatusCode.BadRequest, (await _httpClient.PostAsync($"api/tracenotetypes/system/{Uri.EscapeDataString("@Similar")}", null)).StatusCode);
+        Assert.AreEqual(HttpStatusCode.BadRequest, (await _httpClient.PostAsJsonAsync("api/tracenotetypes", new TraceNoteTypeDto { Name = "@Mine" })).StatusCode);
+    }
 }

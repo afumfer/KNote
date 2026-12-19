@@ -128,7 +128,7 @@ public class StoreRunCodeInteractiveConsoleTests
         }
         var main = await SaveAsync("Main", "printline \"main\";");
         var library = await SaveAsync("Library", "printline \"library\";");
-        var type = await service.TraceNoteTypes.SaveAsync(new TraceNoteTypeDto { Name = KntConst.IncludeCode });
+        var type = await service.TraceNoteTypes.AddSystemTypeAsync(KntConst.IncludeCode);
         Assert.IsTrue(type.IsValid, type.ErrorMessage);
         var trace = await service.Notes.SaveTraceNoteAsync(new TraceNoteDto { FromId = library.NoteId, ToId = main.NoteId, TraceNoteTypeId = type.Entity.TraceNoteTypeId, Order = 1 });
         Assert.IsTrue(trace.IsValid, trace.ErrorMessage);

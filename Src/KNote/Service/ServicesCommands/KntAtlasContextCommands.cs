@@ -184,8 +184,7 @@ public class KntAtlasContextCreateGlossaryAsyncCommand : KntCommandServiceBase<R
     public override async Task<Result<NoteDto>> Execute()
     {
         var result = new Result<NoteDto>();
-        result.Entity = await KntAtlasNotes.EnsureSingleAsync(Service, KntConst.GlossaryTag,
-            "KNote Atlas: the glossary of the repository (one note).", KntConst.GlossaryTopic, GlossaryTable.Template, result);
+        result.Entity = await KntAtlasNotes.EnsureSingleAsync(Service, KntConst.GlossaryTag, KntConst.GlossaryTopic, GlossaryTable.Template, result);
         return result;
     }
 }
@@ -408,6 +407,5 @@ public class KntAtlasContextComposeAsyncCommand : KntCommandServiceBase<AiCompos
 internal static class AtlasContextNotes
 {
     public static Task<NoteDto> ProfileAsync(IKntService service, ResultBase result) =>
-        KntAtlasNotes.EnsureSingleAsync(service, KntConst.ProfileTag, "KNote Atlas: the profile of the repository (one note).",
-            KntConst.ProfileTopic, AtlasTemplates.Profile, result);
+        KntAtlasNotes.EnsureSingleAsync(service, KntConst.ProfileTag, KntConst.ProfileTopic, AtlasTemplates.Profile, result);
 }

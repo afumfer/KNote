@@ -325,8 +325,7 @@ internal static class AiSessions
     // The note type, its two attributes and the folder of the sessions, created when missing.
     public static async Task<AiSessionsInfrastructure> EnsureInfrastructureAsync(IKntService service, ResultBase result)
     {
-        var noteTypeId = await KntSystemNotes.EnsureNoteTypeAsync(service, KntConst.ChatSessionsTag, "AI Assistant sessions",
-            InfrastructureBypassReason, result);
+        var noteTypeId = await KntSystemNotes.EnsureNoteTypeAsync(service, KntConst.ChatSessionsTag, InfrastructureBypassReason, result);
         if (!result.IsValid)
             return null;
 

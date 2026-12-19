@@ -33,7 +33,7 @@ public class SimilarNotesServiceTests
         var note = await fixture.AddNoteAsync("Spectrum repair", Keyboard);
         var similar = await fixture.AddNoteAsync("Spectrum keyboard", "Replaced the keyboard membrane of the Spectrum and cleaned the contacts.");
         var garden = await fixture.AddNoteAsync("Garden", Garden);
-        var sessionsType = (await fixture.Service.NoteTypes.SaveAsync(new NoteTypeDto { Name = KntConst.ChatSessionsTag })).Entity;
+        var sessionsType = (await fixture.Service.AddSystemNoteTypeAsync(KntConst.ChatSessionsTag)).Entity;
         var session = await fixture.AddNoteAsync("Spectrum repair", Keyboard, noteTypeId: sessionsType.NoteTypeId);
         await fixture.RunAsync();
 

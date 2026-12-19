@@ -54,7 +54,7 @@ public class ExtractionServiceTests
         notes.Similar = await fixture.AddNoteAsync("Cassette", "Tapes of games for the machine.");
         notes.Garden = await fixture.AddNoteAsync("Garden", "Planted tomatoes and lettuce.");
         notes.Archived = await fixture.AddNoteAsync("Old CPC history", Cpc, notes.Archive);
-        var summaryType = (await fixture.Service.NoteTypes.SaveAsync(new NoteTypeDto { Name = KntConst.SummaryTag })).Entity;
+        var summaryType = (await fixture.Service.AddSystemNoteTypeAsync(KntConst.SummaryTag)).Entity;
         notes.Summary = await fixture.AddNoteAsync("Summary of the CPC", Cpc, noteTypeId: summaryType.NoteTypeId);
         await RelateAsync(fixture, notes.Related.NoteId, notes.Direct.NoteId, null);
         await RelateAsync(fixture, notes.Direct.NoteId, notes.Similar.NoteId, await TypeAsync(fixture, KntConst.SimilarTraceNoteType));
