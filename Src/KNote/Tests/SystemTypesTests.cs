@@ -1,5 +1,6 @@
 using System.Reflection;
 using KNote.Model;
+using KNote.Model.Dto;
 
 namespace KNote.Tests;
 
@@ -56,4 +57,47 @@ public class SystemTypesTests
     [DataRow("@Mine", "Mine", null)]
     public void WhatPeopleCanSave(string before, string name, string reason) =>
         Assert.AreEqual(reason, SystemTypes.ReasonNotToSave(before, name, SystemTypes.FindNoteType));
+
+    private static List<NoteTypeDto> Types(params string[] names) =>
+        names.Select(n => new NoteTypeDto { NoteTypeId = Guid.NewGuid(), Name = n }).ToList();
+
+    private static string[] Names(IEnumerable<NoteTypeDto> types) => types.Select(t => t.Name).ToArray();
+
+    [TestMethod]
+    public void TheListsOfTheApps()
+    {
+        var types = Types("@KNoteSummary", "@Template", "@Mine", "Computer");
+
+        CollectionAssert.AreEqual(new[] { "@Mine", "Computer" }, Names(SystemTypes.OfPeople(types)));
+        CollectionAssert.AreEqual(new[] { "@Mine", "Computer", "@KNoteSummary", "@Template" }, Names(SystemTypes.PeopleFirst(types)));
+        CollectionAssert.AreEqual(new[] { "@Mine", "Computer", "@Template" }, Names(SystemTypes.Offered(types)));
+        CollectionAssert.AreEqual(new[] { "@Mine", "Computer", "@KNoteSummary", "@Template" }, Names(SystemTypes.Offered(types, types[0].NoteTypeId)),
+            "the one the note has now stays");
+    }
+
+    [TestMethod]
+    public void TheRelationsOffered_AreTheOnesOfPeople_AndIncludeCodeAtTheEnd()
+    {
+        var types = new[] { "@DerivedFrom", "@IncludeCode", "Blocks" }.Select(n => new TraceNoteTypeDto { TraceNoteTypeId = Guid.NewGuid(), Name = n }).ToList();
+
+        CollectionAssert.AreEqual(new[] { "Blocks", "@IncludeCode" }, SystemTypes.Offered(types).Select(t => t.Name).ToArray());
+        CollectionAssert.AreEqual(new[] { "Blocks", "@DerivedFrom", "@IncludeCode" }, SystemTypes.Offered(types, types[0].TraceNoteTypeId).Select(t => t.Name).ToArray());
+    }
+
+    [TestMethod]
+    public void Rows_TheOnesOfTheRepository_AndTheOnesPeopleCanAdd()
+    {
+        var rows = SystemTypes.Rows(Types("Computer", "@KNoteSummary", "@Code"));
+
+        CollectionAssert.AreEqual(new[] { "@Template", "@Code", "@Prompt", "@Assistant", "@KNoteSummary" }, rows.Select(r => r.Name).ToArray());
+        CollectionAssert.AreEqual(new[] { "@Template", "@Prompt", "@Assistant" }, rows.Where(r => r.CanAdd).Select(r => r.Name).ToArray());
+    }
+
+    [TestMethod]
+    public void ListDescription_OfAReservedName_SaysWhatToDo()
+    {
+        Assert.AreEqual("Mine", SystemTypes.ListDescription("Computer", "Mine"));
+        Assert.AreEqual("Reserved name: rename it without '@'. Mine", SystemTypes.ListDescription("@Mine", "Mine"));
+        Assert.AreEqual("Reserved name: rename it without '@'.", SystemTypes.ListDescription("@Mine", null));
+    }
 }

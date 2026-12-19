@@ -1,4 +1,5 @@
 ﻿using KNote.ClientWin.Core;
+using KNote.Model;
 using KNote.Model.Dto;
 using KNote.Service.Core;
 
@@ -36,7 +37,7 @@ public class NoteTypesSelectorCtrl : CtrlSelectorBase<IViewEmbeddable, NoteTypeD
 
             if (response.IsValid)
             {
-                ListEntities = response.Entity;
+                ListEntities = SystemTypes.Offered(response.Entity);
 
                 if(refreshView)
                     View.RefreshView();

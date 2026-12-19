@@ -25,6 +25,8 @@ public partial class NoteTypesManageForm : KntForm, IViewManageList<NoteTypeDto>
 
     private ListViewColumnSorter _sorter;
 
+    private readonly SystemItemsSection _systemTypes;
+
     #endregion
 
     #region Constructor
@@ -45,6 +47,10 @@ public partial class NoteTypesManageForm : KntForm, IViewManageList<NoteTypeDto>
         // before the control's window handle exists - is what actually makes it apply.
         ListViewStyle.ApplyStandard(listViewNoteTypes);
         _sorter = ListViewSortHelper.Attach(listViewNoteTypes);
+
+        _systemTypes = new SystemItemsSection(SystemTypes.ShowTypes, primaryColumn: 1, async name => await _ctrl.AddSystemTypeAsync(name),
+            ("Name", 170), ("Description", 200), (SystemTypes.InRepositoryColumn, 110));
+        _systemTypes.AttachUnder(listViewNoteTypes);
     }
 
     #endregion
@@ -74,6 +80,8 @@ public partial class NoteTypesManageForm : KntForm, IViewManageList<NoteTypeDto>
         // Reparenting into RepositoryEditorForm's TabPage doesn't reliably raise Resize the first
         // time the panel becomes visible, so size the primary column explicitly right after populating.
         ListViewColumnResizer.Resize(listViewNoteTypes, PrimaryColumnIndex);
+
+        _systemTypes.SetItems(_ctrl.SystemTypeRows.Select(t => (t.Name, t.CanAdd, new[] { t.Name, t.Description, t.InRepository ? "Yes" : "No" })));
     }
 
     public void AddItem(NoteTypeDto item)
@@ -89,7 +97,7 @@ public partial class NoteTypesManageForm : KntForm, IViewManageList<NoteTypeDto>
             return;
 
         listItem.Text = item.Name;
-        listItem.SubItems[1].Text = item.Description;
+        listItem.SubItems[1].Text = SystemTypes.ListDescription(item.Name, item.Description);
 
         ListViewSelectionHelper.SelectByKey(listViewNoteTypes, item.NoteTypeId.ToString(), _sorter);
     }
@@ -162,7 +170,7 @@ public partial class NoteTypesManageForm : KntForm, IViewManageList<NoteTypeDto>
     private ListViewItem NoteTypeDtoToListViewItem(NoteTypeDto type)
     {
         var item = new ListViewItem(type.Name) { Name = type.NoteTypeId.ToString() };
-        item.SubItems.Add(type.Description);
+        item.SubItems.Add(SystemTypes.ListDescription(type.Name, type.Description));
         return item;
     }
 

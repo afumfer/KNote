@@ -184,4 +184,58 @@ public class NoteTypesManageCtrlTests
 
         Assert.IsTrue(listChangedRaised);
     }
+
+    // The types of the system are apart: the list only has the ones of the people, also one that already started with '@'.
+    [TestMethod]
+    public async Task LoadEntitiesAsync_PutsTheTypesOfTheSystemApart()
+    {
+        var (ctrl, _, service) = CreateCtrl();
+        var types = new List<NoteTypeDto> { new() { Name = KntConst.SummaryTag }, new() { Name = "@Mine" }, new() { Name = "Blocks" } };
+        service.NoteTypesFake.GetAllAsyncImpl = () => Task.FromResult(new Result<List<NoteTypeDto>>(types));
+
+        await ctrl.LoadEntitiesAsync(service);
+
+        CollectionAssert.AreEqual(new[] { "@Mine", "Blocks" }, ctrl.ListEntities.Select(t => t.Name).ToArray());
+        CollectionAssert.AreEqual(new[] { "@Template", "@Code", "@Prompt", "@Assistant", "@KNoteSummary" }, ctrl.SystemTypeRows.Select(t => t.Name).ToArray());
+        Assert.AreEqual(KntConst.SummaryTag, ctrl.SystemTypeRows.Single(t => !t.CanAdd).Name);
+    }
+
+    [TestMethod]
+    public async Task AddSystemTypeAsync_AddsIt_ReadsTheListAgain_AndSaysSo()
+    {
+        var (ctrl, _, service) = CreateCtrl();
+        var types = new List<NoteTypeDto>();
+        service.NoteTypesFake.GetAllAsyncImpl = () => Task.FromResult(new Result<List<NoteTypeDto>>(types.ToList()));
+        service.NoteTypesFake.AddSystemTypeAsyncImpl = name =>
+        {
+            types.Add(new() { Name = name });
+            return Task.FromResult(new Result<NoteTypeDto>(types[0]));
+        };
+        await ctrl.LoadEntitiesAsync(service);
+        var changed = 0;
+        ctrl.ListChanged += (s, e) => changed++;
+
+        Assert.IsTrue(await ctrl.AddSystemTypeAsync(KntConst.TemplateTag));
+
+        Assert.IsEmpty(ctrl.ListEntities);
+        Assert.IsFalse(ctrl.SystemTypeRows.Single(t => t.Name == KntConst.TemplateTag).CanAdd);
+        Assert.AreEqual(1, changed);
+    }
+
+    [TestMethod]
+    public async Task AddSystemTypeAsync_Refused_ShowsIt()
+    {
+        var (ctrl, view, service) = CreateCtrl();
+        service.NoteTypesFake.AddSystemTypeAsyncImpl = name =>
+        {
+            var refused = new Result<NoteTypeDto>();
+            refused.AddErrorMessage("Refused");
+            return Task.FromResult(refused);
+        };
+        service.NoteTypesFake.GetAllAsyncImpl = () => Task.FromResult(new Result<List<NoteTypeDto>>(new List<NoteTypeDto>()));
+        await ctrl.LoadEntitiesAsync(service);
+
+        Assert.IsFalse(await ctrl.AddSystemTypeAsync(KntConst.SummaryTag));
+        Assert.AreEqual("Refused", view.LastShownInfo);
+    }
 }

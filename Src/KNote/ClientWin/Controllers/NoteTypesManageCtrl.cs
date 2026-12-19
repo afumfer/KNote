@@ -11,6 +11,13 @@ namespace KNote.ClientWin.Controllers;
 /// </summary>
 public class NoteTypesManageCtrl : CtrlManageListBase<IViewManageList<NoteTypeDto>, NoteTypeDto>
 {
+    #region Properties
+
+    /// <summary>The types of the system, apart: ListEntities only has the ones of the people.</summary>
+    public List<SystemTypeRow> SystemTypeRows { get; private set; } = new();
+
+    #endregion
+
     #region Constructor
 
     public NoteTypesManageCtrl(Store store) : base(store)
@@ -37,7 +44,8 @@ public class NoteTypesManageCtrl : CtrlManageListBase<IViewManageList<NoteTypeDt
 
             if (response.IsValid)
             {
-                ListEntities = response.Entity;
+                ListEntities = SystemTypes.OfPeople(response.Entity);
+                SystemTypeRows = SystemTypes.Rows(response.Entity);
 
                 if (refreshView)
                     View.RefreshView();
@@ -107,6 +115,29 @@ public class NoteTypesManageCtrl : CtrlManageListBase<IViewManageList<NoteTypeDt
             OnListChanged();
         }
         return deleted;
+    }
+
+    /// <summary>Adds to the repository a type of the system people use in their own notes (@Template, @IncludeCode...).</summary>
+    public async Task<bool> AddSystemTypeAsync(string name)
+    {
+        try
+        {
+            var response = await Service.NoteTypes.AddSystemTypeAsync(name);
+            if (!response.IsValid)
+            {
+                ShowResultError(response);
+                return false;
+            }
+        }
+        catch (Exception ex)
+        {
+            View.ShowInfo(RootExceptionMessage(ex));
+            return false;
+        }
+
+        var loaded = await LoadEntitiesAsync(Service);
+        OnListChanged();
+        return loaded;
     }
 
     #endregion

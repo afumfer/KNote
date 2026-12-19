@@ -1,6 +1,7 @@
 using System;
 using System.Collections.Generic;
 using System.Linq;
+using KNote.Model.Dto;
 
 namespace KNote.Model;
 
@@ -8,6 +9,12 @@ namespace KNote.Model;
 /// <param name="ForPeople">People use it in their own notes (@Template, @IncludeCode...), so they can add it to a repository and choose
 /// it; the others are only written by KNote.</param>
 public sealed record SystemTypeInfo(string Name, string Description, bool ForPeople = false);
+
+/// <summary>A type of the system in the list of a repository: one it has, or one people can add to it (InRepository false).</summary>
+public sealed record SystemTypeRow(string Name, string Description, bool InRepository)
+{
+    public bool CanAdd => !InRepository;
+}
 
 /// <summary>
 /// The types of the system: the note types and the relation types whose name starts with '@'. That mark is reserved: people never create,
@@ -76,4 +83,53 @@ public static class SystemTypes
             return ProtectedTypeMessage;
         return IsReservedName(name) ? ReservedNameMessage : null;
     }
+
+    #region The lists of the two apps
+
+    // Texts of the part of the types of the system, under the list of the people's.
+    public const string ShowTypes = "Show system types";
+    public const string ShowAttributes = "Show the attributes of the system types";
+    public const string AddToRepository = "Add to this repository";
+    public const string InRepositoryColumn = "In this repository";
+    public const string TypesHelp = "KNote uses these types, so they cannot be changed. You can add the ones for your own notes.";
+
+    /// <summary>The types people manage: all but the ones of the catalog.</summary>
+    public static List<NoteTypeDto> OfPeople(IEnumerable<NoteTypeDto> types) => types.Where(t => FindNoteType(t.Name) == null).ToList();
+
+    /// <inheritdoc cref="OfPeople(IEnumerable{NoteTypeDto})"/>
+    public static List<TraceNoteTypeDto> OfPeople(IEnumerable<TraceNoteTypeDto> types) => types.Where(t => FindTraceNoteType(t.Name) == null).ToList();
+
+    /// <summary>All of them, the ones of the system at the end (the filters).</summary>
+    public static List<NoteTypeDto> PeopleFirst(IEnumerable<NoteTypeDto> types) => types.OrderBy(t => FindNoteType(t.Name) != null).ToList();
+
+    /// <summary>
+    /// The types people choose for a note: theirs and, at the end, the ones of the system for them (@Template...); the one it has now is
+    /// always there.
+    /// </summary>
+    public static List<NoteTypeDto> Offered(IEnumerable<NoteTypeDto> types, Guid? currentId = null) =>
+        PeopleFirst(types.Where(t => FindNoteType(t.Name) is null or { ForPeople: true } || t.NoteTypeId == currentId));
+
+    /// <summary>As Offered of the note types, for the relations (@IncludeCode at the end).</summary>
+    public static List<TraceNoteTypeDto> Offered(IEnumerable<TraceNoteTypeDto> types, Guid? currentId = null) =>
+        types.Where(t => FindTraceNoteType(t.Name) is null or { ForPeople: true } || t.TraceNoteTypeId == currentId)
+            .OrderBy(t => FindTraceNoteType(t.Name) != null).ToList();
+
+    /// <summary>The types of the system of a repository, in the order of the catalog, with the ones people can add to it.</summary>
+    public static List<SystemTypeRow> Rows(IEnumerable<NoteTypeDto> types) => Rows(NoteTypes, types.Select(t => t.Name));
+
+    /// <inheritdoc cref="Rows(IEnumerable{NoteTypeDto})"/>
+    public static List<SystemTypeRow> Rows(IEnumerable<TraceNoteTypeDto> types) => Rows(TraceNoteTypes, types.Select(t => t.Name));
+
+    private static List<SystemTypeRow> Rows(IReadOnlyList<SystemTypeInfo> catalog, IEnumerable<string> names)
+    {
+        var existing = names.ToHashSet();
+        return catalog.Where(t => t.ForPeople || existing.Contains(t.Name))
+            .Select(t => new SystemTypeRow(t.Name, t.Description, existing.Contains(t.Name))).ToList();
+    }
+
+    /// <summary>The description of a type of the people in their list: one whose name is now reserved says what to do with it.</summary>
+    public static string ListDescription(string name, string description) =>
+        IsReservedName(name) ? $"Reserved name: rename it without '@'. {description}".TrimEnd() : description;
+
+    #endregion
 }

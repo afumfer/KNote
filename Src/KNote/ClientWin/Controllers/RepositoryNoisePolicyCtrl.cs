@@ -100,7 +100,7 @@ public class RepositoryNoisePolicyCtrl : CtrlViewEmbeddableBase<IViewNoisePolicy
                 return false;
             }
 
-            NoteTypes = (noteTypes.Entity ?? new()).Where(t => !NoiseRules.KNoteNoteTypeNames.Contains(t.Name)).OrderBy(t => t.Name).ToList();
+            NoteTypes = SystemTypes.PeopleFirst((noteTypes.Entity ?? new()).Where(t => !NoiseRules.KNoteNoteTypeNames.Contains(t.Name)).OrderBy(t => t.Name));
             await ShowAsync(policy.Entity);
             return true;
         }

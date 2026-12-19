@@ -8,7 +8,7 @@ namespace KNote.ClientWin.Tests;
 
 /// <summary>
 /// The types a person can choose for a relation in TraceNoteEditorCtrl (KNote Atlas, stage 3b, B1): never the types of KNote (@DerivedFrom,
-/// @Mentions, @Similar, @Dismissed), but the one of the relation edited stays; @IncludeCode is a type of the people.
+/// @Mentions, @Similar, @Dismissed), but the one of the relation edited stays; @IncludeCode, also of the system, is offered at the end.
 /// </summary>
 [TestClass]
 public class TraceNoteEditorCtrlTests

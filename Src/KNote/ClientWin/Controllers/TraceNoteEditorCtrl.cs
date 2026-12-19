@@ -82,7 +82,7 @@ public class TraceNoteEditorCtrl : CtrlEditorBase<IViewEditor<TraceNoteDto>, Tra
         // KNote Atlas, stage 3b (B1): the types of KNote (@DerivedFrom, the suggestions) are not for the relations of the people
         // (but the one of the relation edited stays).
         TraceNoteTypeOptions = response.IsValid
-            ? response.Entity.Where(t => !KntConst.IsKNoteTraceNoteType(t.Name) || t.TraceNoteTypeId == Model?.TraceNoteTypeId).ToList()
+            ? SystemTypes.Offered(response.Entity, Model?.TraceNoteTypeId)
             : new List<TraceNoteTypeDto>();
     }
 

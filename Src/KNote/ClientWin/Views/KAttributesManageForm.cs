@@ -27,6 +27,8 @@ public partial class KAttributesManageForm : KntForm, IViewManageList<KAttribute
 
     private ListViewColumnSorter _sorter;
 
+    private readonly SystemItemsSection _systemAttributes;
+
     #endregion
 
     #region Constructor
@@ -46,6 +48,10 @@ public partial class KAttributesManageForm : KntForm, IViewManageList<KAttribute
         // "Order" (column 2) sorts correctly with no custom comparer - ListViewColumnSorter's default
         // already compares numeric-looking columns numerically, not as text.
         _sorter = ListViewSortHelper.Attach(listViewAttributes);
+
+        _systemAttributes = new SystemItemsSection(SystemTypes.ShowAttributes, PrimaryColumnIndex, add: null,
+            ("Note type", 150), ("Order", 50), ("Name", 150), ("Data type", 100), ("Required", 70));
+        _systemAttributes.AttachUnder(listViewAttributes);
     }
 
     #endregion
@@ -60,6 +66,9 @@ public partial class KAttributesManageForm : KntForm, IViewManageList<KAttribute
     public override void RefreshView()
     {
         RebuildList();
+
+        _systemAttributes.SetItems(_ctrl.SystemAttributes.OrderBy(a => a.NoteTypeDto?.Name).ThenBy(a => a.Order)
+            .Select(a => (a.KAttributeId.ToString(), false, AttributeTexts(a))));
     }
 
     public void AddItem(KAttributeInfoDto item)
@@ -174,13 +183,11 @@ public partial class KAttributesManageForm : KntForm, IViewManageList<KAttribute
 
     private ListViewItem AttributeToListViewItem(KAttributeInfoDto item)
     {
-        var listItem = new ListViewItem(item.NoteTypeDto?.Name) { Name = item.KAttributeId.ToString() };
-        listItem.SubItems.Add(item.Order.ToString());
-        listItem.SubItems.Add(item.Name);
-        listItem.SubItems.Add(KntConst.KAttributes[item.KAttributeDataType]);
-        listItem.SubItems.Add(item.RequiredValueYesNo);
-        return listItem;
+        return new ListViewItem(AttributeTexts(item)) { Name = item.KAttributeId.ToString() };
     }
+
+    private static string[] AttributeTexts(KAttributeInfoDto item) =>
+        [item.NoteTypeDto?.Name ?? "", item.Order.ToString(), item.Name, KntConst.KAttributes[item.KAttributeDataType], item.RequiredValueYesNo];
 
     #endregion
 }

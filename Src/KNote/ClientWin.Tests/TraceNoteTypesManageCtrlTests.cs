@@ -33,23 +33,6 @@ public class TraceNoteTypesManageCtrlTests
         return (ctrl, manageView, service);
     }
 
-    // KNote Atlas, stage 3b (B1): the types of KNote are not managed by the people; @IncludeCode is one of theirs.
-    [TestMethod]
-    public async Task LoadEntitiesAsync_LeavesOutTheTypesOfKNote()
-    {
-        var (ctrl, _, service) = CreateCtrl();
-        var types = new List<TraceNoteTypeDto>
-        {
-            new() { Name = "Blocks" }, new() { Name = KntConst.DerivedFromTraceNoteType }, new() { Name = KntConst.SimilarTraceNoteType },
-            new() { Name = KntConst.MentionsTraceNoteType }, new() { Name = KntConst.DismissedTraceNoteType }, new() { Name = "@IncludeCode" }
-        };
-        service.TraceNoteTypesFake.GetAllAsyncImpl = () => Task.FromResult(new Result<List<TraceNoteTypeDto>>(types));
-
-        await ctrl.LoadEntitiesAsync(service);
-
-        CollectionAssert.AreEqual(new[] { "Blocks", "@IncludeCode" }, ctrl.ListEntities.Select(t => t.Name).ToArray());
-    }
-
     [TestMethod]
     public async Task LoadEntitiesAsync_Success_PopulatesListEntities_CallsRefreshView()
     {
@@ -200,5 +183,59 @@ public class TraceNoteTypesManageCtrlTests
         await ctrl.DeleteItemAsync(existing);
 
         Assert.IsTrue(listChangedRaised);
+    }
+
+    // The types of the system are apart: the list only has the ones of the people, also one that already started with '@'.
+    [TestMethod]
+    public async Task LoadEntitiesAsync_PutsTheTypesOfTheSystemApart()
+    {
+        var (ctrl, _, service) = CreateCtrl();
+        var types = new List<TraceNoteTypeDto> { new() { Name = KntConst.SimilarTraceNoteType }, new() { Name = "@Mine" }, new() { Name = "Blocks" } };
+        service.TraceNoteTypesFake.GetAllAsyncImpl = () => Task.FromResult(new Result<List<TraceNoteTypeDto>>(types));
+
+        await ctrl.LoadEntitiesAsync(service);
+
+        CollectionAssert.AreEqual(new[] { "@Mine", "Blocks" }, ctrl.ListEntities.Select(t => t.Name).ToArray());
+        CollectionAssert.AreEqual(new[] { "@IncludeCode", "@Similar" }, ctrl.SystemTypeRows.Select(t => t.Name).ToArray());
+        Assert.AreEqual(KntConst.SimilarTraceNoteType, ctrl.SystemTypeRows.Single(t => !t.CanAdd).Name);
+    }
+
+    [TestMethod]
+    public async Task AddSystemTypeAsync_AddsIt_ReadsTheListAgain_AndSaysSo()
+    {
+        var (ctrl, _, service) = CreateCtrl();
+        var types = new List<TraceNoteTypeDto>();
+        service.TraceNoteTypesFake.GetAllAsyncImpl = () => Task.FromResult(new Result<List<TraceNoteTypeDto>>(types.ToList()));
+        service.TraceNoteTypesFake.AddSystemTypeAsyncImpl = name =>
+        {
+            types.Add(new() { Name = name });
+            return Task.FromResult(new Result<TraceNoteTypeDto>(types[0]));
+        };
+        await ctrl.LoadEntitiesAsync(service);
+        var changed = 0;
+        ctrl.ListChanged += (s, e) => changed++;
+
+        Assert.IsTrue(await ctrl.AddSystemTypeAsync(KntConst.IncludeCode));
+
+        Assert.IsEmpty(ctrl.ListEntities);
+        Assert.IsFalse(ctrl.SystemTypeRows.Single(t => t.Name == KntConst.IncludeCode).CanAdd);
+        Assert.AreEqual(1, changed);
+    }
+
+    [TestMethod]
+    public async Task AddSystemTypeAsync_Refused_ShowsIt()
+    {
+        var (ctrl, view, service) = CreateCtrl();
+        service.TraceNoteTypesFake.AddSystemTypeAsyncImpl = name =>
+        {
+            var refused = new Result<TraceNoteTypeDto>();
+            refused.AddErrorMessage("Refused");
+            return Task.FromResult(refused);
+        };
+        service.TraceNoteTypesFake.GetAllAsyncImpl = () => Task.FromResult(new Result<List<TraceNoteTypeDto>>(new List<TraceNoteTypeDto>()));
+        await ctrl.LoadEntitiesAsync(service);
+
+        Assert.IsFalse(await ctrl.AddSystemTypeAsync(KntConst.SimilarTraceNoteType));
+        Assert.AreEqual("Refused", view.LastShownInfo);
     }
 }
