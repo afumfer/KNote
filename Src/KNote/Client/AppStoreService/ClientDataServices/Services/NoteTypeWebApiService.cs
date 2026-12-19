@@ -26,4 +26,8 @@ public class NoteTypeWebApiService : BaseService, INoteTypeWebApiService
 
     public Task<Result<NoteTypeDto>> DeleteAsync(Guid id, CancellationToken cancellationToken = default) =>
         SendAsync<NoteTypeDto>(ct => _httpClient.DeleteAsync($"api/notetypes/{id}", ct), "Delete note type", true, cancellationToken);
+
+    public Task<Result<NoteTypeDto>> AddSystemTypeAsync(string name, CancellationToken cancellationToken = default) =>
+        SendAsync<NoteTypeDto>(ct => _httpClient.PostAsync($"api/notetypes/system/{Uri.EscapeDataString(name)}", null, ct), "Add note type", true,
+            cancellationToken);
 }

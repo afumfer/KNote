@@ -31,16 +31,33 @@
                     <RadzenDataGridColumn TItem="KAttributeInfoDto" Property="Order" Title="Order" Width="60px"/>
                     <RadzenDataGridColumn TItem="KAttributeInfoDto" Property="Name" Title="Name" />
                     <RadzenDataGridColumn TItem="KAttributeInfoDto" Property="NoteTypeDto.Name" Title="Note type" Width="150px" />
-                    <RadzenDataGridColumn TItem="KAttributeInfoDto" Property="RequiredValueYesNo" Title="Requiered" Width="90px"/>                
+                    <RadzenDataGridColumn TItem="KAttributeInfoDto" Property="RequiredValueYesNo" Title="Required" Width="90px"/>
                 </Columns> 
             </RadzenDataGrid>
         </AllItems>
     </EntityList>
+
+    @if (systemAttributes != null)
+    {
+        <KntSystemItems Name="ShowSystemAttributes" Text="@SystemTypes.ShowAttributes">
+            <RadzenDataGrid Data="@systemAttributes" TItem="KAttributeInfoDto" EmptyText="No records found." AllowColumnResize="true" AllowSorting="true" Density="@Density.Compact"
+                            class="knt-admin-list knt-list" AllowAlternatingRows="false">
+                <Columns>
+                    <RadzenDataGridColumn TItem="KAttributeInfoDto" Property="Order" Title="Order" Width="60px" />
+                    <RadzenDataGridColumn TItem="KAttributeInfoDto" Property="Name" Title="Name" />
+                    <RadzenDataGridColumn TItem="KAttributeInfoDto" Property="NoteTypeDto.Name" Title="Note type" Width="200px" />
+                    <RadzenDataGridColumn TItem="KAttributeInfoDto" Property="RequiredValueYesNo" Title="Required" Width="90px" />
+                </Columns>
+            </RadzenDataGrid>
+        </KntSystemItems>
+    }
 </div>
 
 @code {
 
     private List<KAttributeInfoDto>? attributes { get; set; }
+    // The ones of the types of the system, apart: KNote depends on them, so they are only read.
+    private List<KAttributeInfoDto>? systemAttributes;
 
     protected async override Task OnInitializedAsync()
     {        
@@ -65,7 +82,9 @@
         loadFailed = !result.IsValid;
         if (result.IsValid)
         {
-            attributes = result.Entity;
+            var ofSystem = result.Entity.ToLookup(a => SystemTypes.FindNoteType(a.NoteTypeDto?.Name) != null);
+            attributes = ofSystem[false].ToList();
+            systemAttributes = ofSystem[true].OrderBy(a => a.NoteTypeDto?.Name).ThenBy(a => a.Order).ToList();
             selection = attributes.Where(x => selection.Any(s => s.KAttributeId == x.KAttributeId)).ToList();
         }
     }

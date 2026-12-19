@@ -1,0 +1,33 @@
+@* The types of the system (or their attributes) under the list of the people's, in the admin pages: a check box that shows
+   them, off at first, and a list that is only read (ChildContent), with its buttons (Tools) at the right. *@
+
+<div class="knt-system-items">
+    <div class="knt-system-items-head">
+        <RadzenStack Orientation="Orientation.Horizontal" AlignItems="AlignItems.Center" Gap="0.5rem">
+            <RadzenCheckBox Name="@Name" TValue="bool" @bind-Value="show" />
+            <RadzenLabel Text="@Text" Component="@Name" />
+        </RadzenStack>
+        @if (show)
+        {
+            @Tools
+        }
+    </div>
+    @if (show)
+    {
+        @if (!string.IsNullOrEmpty(Help))
+        {
+            <div class="knt-system-items-help">@Help</div>
+        }
+        @ChildContent
+    }
+</div>
+
+@code {
+    [Parameter][EditorRequired] public string Name { get; set; } = "";
+    [Parameter][EditorRequired] public string Text { get; set; } = "";
+    [Parameter] public string? Help { get; set; }
+    [Parameter] public RenderFragment? Tools { get; set; }
+    [Parameter] public RenderFragment? ChildContent { get; set; }
+
+    private bool show;
+}

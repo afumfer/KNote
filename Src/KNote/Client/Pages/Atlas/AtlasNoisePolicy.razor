@@ -145,7 +145,7 @@
         if (loadFailed)
             return;
 
-        noteTypes = (resTypes.Entity ?? new()).Where(t => !NoiseRules.KNoteNoteTypeNames.Contains(t.Name)).OrderBy(t => t.Name).ToList();
+        noteTypes = SystemTypes.PeopleFirst((resTypes.Entity ?? new()).Where(t => !NoiseRules.KNoteNoteTypeNames.Contains(t.Name)).OrderBy(t => t.Name));
         await ShowAsync(resPolicy.Entity);
     }
 
