@@ -228,7 +228,7 @@ public class SuggestedRelationsTests
         var fixture = await NewFixtureAsync();
         var note = await fixture.AddNoteAsync("Spectrum repair", Keyboard);
         var other = await fixture.AddNoteAsync("Spectrum keyboard", Keyboard);
-        var sessionsType = (await fixture.Service.NoteTypes.SaveAsync(new NoteTypeDto { Name = KntConst.ChatSessionsTag })).Entity;
+        var sessionsType = (await fixture.Service.AddSystemNoteTypeAsync(KntConst.ChatSessionsTag)).Entity;
         var session = await fixture.AddNoteAsync("Session", Keyboard, noteTypeId: sessionsType.NoteTypeId);
         await fixture.RunAsync();
         await RunTheJobAsync(fixture);

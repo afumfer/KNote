@@ -139,7 +139,7 @@ public class RelationsMaintenanceJobTests
         var second = await fixture.AddNoteAsync("Second", "A note.");
         var inTask = await fixture.AddNoteAsync("In a task", "A note.");
         var inCode = await fixture.AddNoteAsync("In code", "A note.");
-        var sessionsType = (await fixture.Service.NoteTypes.SaveAsync(new NoteTypeDto { Name = KntConst.ChatSessionsTag })).Entity;
+        var sessionsType = (await fixture.Service.AddSystemNoteTypeAsync(KntConst.ChatSessionsTag)).Entity;
         var system = await fixture.AddNoteAsync("A session", "A note.", noteTypeId: sessionsType.NoteTypeId);
         var (n1, n2, n3, n4, ns) = (await NumberAsync(fixture, first.NoteId), await NumberAsync(fixture, second.NoteId),
             await NumberAsync(fixture, inTask.NoteId), await NumberAsync(fixture, inCode.NoteId), await NumberAsync(fixture, system.NoteId));
@@ -222,7 +222,7 @@ public class RelationsMaintenanceJobTests
         for (var i = 0; i < 6; i++)
             copies.Add(await fixture.AddNoteAsync("Spectrum repair", Keyboard));
         var garden = await fixture.AddNoteAsync("Garden", Garden);
-        var sessionsType = (await fixture.Service.NoteTypes.SaveAsync(new NoteTypeDto { Name = KntConst.ChatSessionsTag })).Entity;
+        var sessionsType = (await fixture.Service.AddSystemNoteTypeAsync(KntConst.ChatSessionsTag)).Entity;
         var session = await fixture.AddNoteAsync("Spectrum repair", Keyboard, noteTypeId: sessionsType.NoteTypeId);
         await fixture.RunAsync();
         await TurnOnAsync(fixture.Service);

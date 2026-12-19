@@ -28,16 +28,32 @@
                             RowDoubleClick="@(args => OnEdit(args.Data!))">
                 <Columns>
                     <RadzenDataGridColumn TItem="TraceNoteTypeDto" Property="Name" Title="Name" />
-                    <RadzenDataGridColumn TItem="TraceNoteTypeDto" Property="Description" Title="Description" />
+                    <RadzenDataGridColumn TItem="TraceNoteTypeDto" Property="Description" Title="Description">
+                        <Template Context="type">@SystemTypes.ListDescription(type.Name, type.Description)</Template>
+                    </RadzenDataGridColumn>
                 </Columns>
             </RadzenDataGrid>
         </AllItems>
     </EntityList>
+
+    @if (systemTypes != null)
+    {
+        <KntSystemTypes Name="ShowSystemTraceNoteTypes" Rows="systemTypes" Add="AddSystemTypeAsync" />
+    }
 </div>
 
 @code {
 
     private List<TraceNoteTypeDto>? traceNoteTypes { get; set; }
+
+    // The types of the system, apart: the list only has the ones of the people.
+    private List<SystemTypeRow>? systemTypes;
+
+    private async Task AddSystemTypeAsync(string name)
+    {
+        if ((await store.TraceNoteTypes.AddSystemTypeAsync(name)).IsValid)
+            await Load();
+    }
 
     protected async override Task OnInitializedAsync()
     {
@@ -62,8 +78,8 @@
         loadFailed = !result.IsValid;
         if (result.IsValid)
         {
-            // KNote Atlas, stage 3b (B1): the types of KNote are not managed by the people.
-            traceNoteTypes = result.Entity.Where(t => !KntConst.IsKNoteTraceNoteType(t.Name)).ToList();
+            traceNoteTypes = SystemTypes.OfPeople(result.Entity);
+            systemTypes = SystemTypes.Rows(result.Entity);
             selection = traceNoteTypes!.Where(x => selection.Any(s => s.TraceNoteTypeId == x.TraceNoteTypeId)).ToList();
         }
 

@@ -164,7 +164,7 @@
         }
         else
         {
-            noteTypes = result.Entity;
+            noteTypes = SystemTypes.PeopleFirst(result.Entity);
         }
 
         await base.OnInitializedAsync();

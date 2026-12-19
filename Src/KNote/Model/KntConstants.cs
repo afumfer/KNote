@@ -28,6 +28,8 @@ public static class KntConst
     public static Dictionary<EnumRoles, string> Roles { get; private set; }
     public static Dictionary<EnumStatus, string> Status { get; private set; }
 
+    // The types of the system people use in their own notes. Every type that starts with '@' is of the system: see SystemTypes, the catalog
+    // with their descriptions (a new one goes there too).
     public static string TemplateTag { get; private set; } = "@Template";
     public static string PromptTag { get; private set; } = "@Prompt";
     public static string CodeTag { get; private set; } = "@Code";
@@ -80,7 +82,7 @@ public static class KntConst
     public static string DismissedTraceNoteType { get; private set; } = "@Dismissed";
 
     // The relation types of KNote (B1): out of the pickers of the people's relations, never renamed or deleted, never noted in the
-    // history. By their whole names: a type of the people's can also start with '@' (@IncludeCode).
+    // history. By their whole names: @IncludeCode is also a type of the system (SystemTypes), but people choose it in their relations.
     public static IReadOnlyList<string> KNoteTraceNoteTypeNames { get; } = new[]
     {
         DerivedFromTraceNoteType, MentionsTraceNoteType, SimilarTraceNoteType, DismissedTraceNoteType

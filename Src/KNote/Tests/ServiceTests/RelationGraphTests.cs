@@ -68,7 +68,7 @@ public class RelationGraphTests
         var note = await fixture.AddNoteAsync("Spectrum repair", Keyboard);
         var blocked = await fixture.AddNoteAsync("Order the membrane", Keyboard);
         var summary = await fixture.AddNoteAsync("Summary of the repairs", Garden);
-        var sessionsType = (await fixture.Service.NoteTypes.SaveAsync(new NoteTypeDto { Name = KntConst.ChatSessionsTag })).Entity;
+        var sessionsType = (await fixture.Service.AddSystemNoteTypeAsync(KntConst.ChatSessionsTag)).Entity;
         var session = await fixture.AddNoteAsync("Session", Keyboard, noteTypeId: sessionsType.NoteTypeId);
         await RelateAsync(fixture, note.NoteId, blocked.NoteId, await TypeAsync(fixture, "Blocks"));
         await RelateAsync(fixture, summary.NoteId, note.NoteId, await TypeAsync(fixture, KntConst.DerivedFromTraceNoteType));

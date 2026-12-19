@@ -10,4 +10,6 @@ public interface ITraceNoteTypeWebApiService
     Task<Result<TraceNoteTypeDto>> GetAsync(Guid id, CancellationToken cancellationToken = default);
     Task<Result<TraceNoteTypeDto>> SaveAsync(TraceNoteTypeDto traceNoteType, CancellationToken cancellationToken = default);
     Task<Result<TraceNoteTypeDto>> DeleteAsync(Guid id, CancellationToken cancellationToken = default);
+    // Adds to the repository a type of the system people use in their own notes (SystemTypes, ForPeople).
+    Task<Result<TraceNoteTypeDto>> AddSystemTypeAsync(string name, CancellationToken cancellationToken = default);
 }

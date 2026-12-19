@@ -96,6 +96,30 @@ public class TraceNoteTypesController : ControllerBase
         }
     }
 
+    // Adds to the repository a relation type of the system that people use in their own notes (SystemTypes, ForPeople).
+    [HttpPost("system/{name}")]
+    [Authorize(Roles = "Admin")]
+    public async Task<IActionResult> AddSystemType(string name)
+    {
+        try
+        {
+            _logger.LogTrace("Add system type {name} at {dateTime}.", name, DateTime.Now);
+
+            var resApi = await _service.TraceNoteTypes.AddSystemTypeAsync(name);
+            if (resApi.IsValid)
+                return Ok(resApi);
+            else
+                return BadRequest(resApi);
+        }
+        catch (Exception ex)
+        {
+            _logger.LogError(ex, "Add system type {name} at {dateTime}.", name, DateTime.Now);
+            var resApi = new Result<TraceNoteTypeDto>();
+            resApi.AddErrorMessage(ex.ToApiErrorMessage());
+            return BadRequest(resApi);
+        }
+    }
+
     // A type still used by trace notes is not deleted: the database refuses it (foreign key) and the error
     // comes back in the Result, as in ClientWin.
     [HttpDelete("{id}")]

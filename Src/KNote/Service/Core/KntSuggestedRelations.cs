@@ -163,8 +163,7 @@ internal static class KntSuggestedRelations
             return result;
         }
 
-        var dismissedId = await KntSystemNotes.EnsureTraceNoteTypeAsync(service, KntConst.DismissedTraceNoteType,
-            "Dismissed: a suggestion of KNote a person dismissed.", BypassReason, result);
+        var dismissedId = await KntSystemNotes.EnsureTraceNoteTypeAsync(service, KntConst.DismissedTraceNoteType, BypassReason, result);
         if (!result.IsValid || dismissedId == Guid.Empty)
         {
             if (result.IsValid)

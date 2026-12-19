@@ -8,7 +8,7 @@ namespace KNote.Service.Core;
 
 /// <summary>
 /// The types of relation of KNote (KNote Atlas, stage 3b, B1: KntConst.KNoteTraceNoteTypeNames) that exist in a repository, by their
-/// exact name (not by the prefix @: @IncludeCode is a type of the people).
+/// exact name (not by the prefix @: @IncludeCode, also of the system, is for the people's own relations).
 /// </summary>
 internal static class KntRelationTypes
 {

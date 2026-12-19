@@ -48,6 +48,8 @@ else
     [SupplyParameterFromQuery] public Guid? FolderId { get; set; }
 
     private NoteDto? note;
+    private List<NoteTypeDto> allNoteTypes = new();
+    // The ones offered for the note: the people's and the ones of the system for their notes (and the one the note has).
     private List<NoteTypeDto>? noteTypes;
 
     private bool showForm = false;
@@ -71,7 +73,7 @@ else
         var result = await store.NoteTypes.GetAllAsync(disposal.Token);
         if (result.IsValid)
         {
-            noteTypes = result.Entity;
+            allNoteTypes = result.Entity;
             if (NoteId == null)
                 await GetNewNote(await GetFolder(FolderId));
             else
@@ -123,6 +125,7 @@ else
             note = result.Entity;
             note.SetEmptyTextsForEditing();
             note.SetIsDirty(false);
+            noteTypes = SystemTypes.Offered(allNoteTypes, note.NoteTypeId);
             showForm = true;
         }
     }
@@ -171,6 +174,7 @@ else
             }
             note.SetIsNew(true);
             note.SetIsDirty(false);
+            noteTypes = SystemTypes.Offered(allNoteTypes, note.NoteTypeId);
             showForm = true;
         }
     }

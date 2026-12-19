@@ -132,10 +132,8 @@ public class KntSummarySaveDocumentSummaryAsyncCommand : KntCommandServiceBase<D
             return result;
         }
 
-        var summaryTypeId = await KntSystemNotes.EnsureNoteTypeAsync(Service, KntConst.SummaryTag,
-            "Summaries written by KNote Atlas", BypassReason, result);
-        var derivedFromId = await KntSystemNotes.EnsureTraceNoteTypeAsync(Service, KntConst.DerivedFromTraceNoteType,
-            "Where a summary of KNote Atlas comes from", BypassReason, result);
+        var summaryTypeId = await KntSystemNotes.EnsureNoteTypeAsync(Service, KntConst.SummaryTag, BypassReason, result);
+        var derivedFromId = await KntSystemNotes.EnsureTraceNoteTypeAsync(Service, KntConst.DerivedFromTraceNoteType, BypassReason, result);
         if (!result.IsValid)
             return result;
 
@@ -273,10 +271,8 @@ public class KntSummarySaveDocumentTranslationAsyncCommand : KntCommandServiceBa
             return null;
         }
 
-        var typeId = await KntSystemNotes.EnsureNoteTypeAsync(Service, KntConst.TranslationTag,
-            "Translations written by KNote Atlas", BypassReason, result);
-        var derivedFromId = await KntSystemNotes.EnsureTraceNoteTypeAsync(Service, KntConst.DerivedFromTraceNoteType,
-            "Where a summary of KNote Atlas comes from", BypassReason, result);
+        var typeId = await KntSystemNotes.EnsureNoteTypeAsync(Service, KntConst.TranslationTag, BypassReason, result);
+        var derivedFromId = await KntSystemNotes.EnsureTraceNoteTypeAsync(Service, KntConst.DerivedFromTraceNoteType, BypassReason, result);
         if (!result.IsValid)
             return null;
 
@@ -630,11 +626,9 @@ public class KntSummarySavePeriodSummaryAsyncCommand : KntCommandServiceBase<Per
     {
         var result = new Result<NoteDto>();
 
-        var summaryTypeId = await KntSystemNotes.EnsureNoteTypeAsync(Service, KntConst.SummaryTag,
-            "Summaries written by KNote Atlas", BypassReason, result);
+        var summaryTypeId = await KntSystemNotes.EnsureNoteTypeAsync(Service, KntConst.SummaryTag, BypassReason, result);
         var folder = await KntSystemNotes.EnsureFolderAsync(Service, KntConst.SummaryFolderName, BypassReason, result);
-        var derivedFromId = await KntSystemNotes.EnsureTraceNoteTypeAsync(Service, KntConst.DerivedFromTraceNoteType,
-            "Where a summary of KNote Atlas comes from", BypassReason, result);
+        var derivedFromId = await KntSystemNotes.EnsureTraceNoteTypeAsync(Service, KntConst.DerivedFromTraceNoteType, BypassReason, result);
         if (!result.IsValid)
             return result;
 
@@ -779,10 +773,8 @@ public class KntSummarySaveExtractionAsyncCommand : KntCommandServiceBase<Extrac
     {
         var result = new Result<NoteDto>();
 
-        var extractionTypeId = await KntSystemNotes.EnsureNoteTypeAsync(Service, KntConst.ExtractionTag,
-            "Extractions of knowledge written by KNote Atlas", BypassReason, result);
-        var derivedFromId = await KntSystemNotes.EnsureTraceNoteTypeAsync(Service, KntConst.DerivedFromTraceNoteType,
-            "Where a summary of KNote Atlas comes from", BypassReason, result);
+        var extractionTypeId = await KntSystemNotes.EnsureNoteTypeAsync(Service, KntConst.ExtractionTag, BypassReason, result);
+        var derivedFromId = await KntSystemNotes.EnsureTraceNoteTypeAsync(Service, KntConst.DerivedFromTraceNoteType, BypassReason, result);
         if (!result.IsValid)
             return result;
 

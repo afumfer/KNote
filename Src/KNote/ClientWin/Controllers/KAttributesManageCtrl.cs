@@ -12,6 +12,13 @@ namespace KNote.ClientWin.Controllers;
 /// </summary>
 public class KAttributesManageCtrl : CtrlManageListBase<IViewManageList<KAttributeInfoDto>, KAttributeInfoDto>
 {
+    #region Properties
+
+    /// <summary>The attributes of the types of the system, apart: ListEntities only has the ones people manage.</summary>
+    public List<KAttributeInfoDto> SystemAttributes { get; private set; } = new();
+
+    #endregion
+
     #region Constructor
 
     public KAttributesManageCtrl(Store store) : base(store)
@@ -38,7 +45,9 @@ public class KAttributesManageCtrl : CtrlManageListBase<IViewManageList<KAttribu
 
             if (response.IsValid)
             {
-                ListEntities = response.Entity;
+                var ofSystem = response.Entity.ToLookup(a => SystemTypes.FindNoteType(a.NoteTypeDto?.Name) != null);
+                ListEntities = ofSystem[false].ToList();
+                SystemAttributes = ofSystem[true].ToList();
 
                 if (refreshView)
                     View.RefreshView();

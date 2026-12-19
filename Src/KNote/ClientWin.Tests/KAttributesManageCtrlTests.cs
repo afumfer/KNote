@@ -136,4 +136,21 @@ public class KAttributesManageCtrlTests
         Assert.AreEqual(0, ctrl.ListEntities.Count);
         Assert.AreEqual(1, view.RemovedItems.Count);
     }
+
+    [TestMethod]
+    public async Task LoadEntitiesAsync_PutsTheAttributesOfTheTypesOfTheSystemApart()
+    {
+        var (ctrl, _, service) = CreateCtrl();
+        var attributes = new List<KAttributeInfoDto>
+        {
+            new() { Name = "AiModel", NoteTypeDto = new() { Name = KntConst.ChatSessionsTag } }, new() { Name = "Priority" },
+            new() { Name = "Processor", NoteTypeDto = new() { Name = "Computer" } }
+        };
+        service.KAttributesFake.GetAllAsyncImpl = () => Task.FromResult(new Result<List<KAttributeInfoDto>>(attributes));
+
+        await ctrl.LoadEntitiesAsync(service);
+
+        CollectionAssert.AreEqual(new[] { "Priority", "Processor" }, ctrl.ListEntities.Select(a => a.Name).ToArray());
+        CollectionAssert.AreEqual(new[] { "AiModel" }, ctrl.SystemAttributes.Select(a => a.Name).ToArray());
+    }
 }

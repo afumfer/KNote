@@ -735,7 +735,7 @@ public class Store
         if (noteType == null)
         {
             KntMessageBox.Show(
-                $"No note type named \"{item}\" was found. Create one with that exact name first (open the repository and go to its \"NoteTypes\" tab).",
+                $"The repository \"{serviceRef.Name}\" does not have the note type \"{item}\" yet. An administrator can add it: in the properties of the repository, tab \"Note types\", check \"{SystemTypes.ShowTypes}\", choose it and press \"{SystemTypes.AddToRepository}\".",
                 "KNote", MessageBoxButtons.OK, MessageBoxIcon.Warning);
             return null;
         }

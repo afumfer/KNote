@@ -5,6 +5,7 @@ using System.Threading.Tasks;
 using KNote.Model.Dto;
 using KNote.Model;
 using KNote.Model.Core;
+using KNote.Repository;
 using KNote.Service.Core;
 
 namespace KNote.Service.ServicesCommands;
@@ -61,6 +62,16 @@ public class KntKAttributesSaveAsyncCommand : KntCommandSaveServiceBase<KAttribu
 
     public override async Task<Result<KAttributeDto>> Execute()
     {
+        var resOld = Param.KAttributeId == Guid.Empty ? null : await Repository.KAttributes.GetAsync(Param.KAttributeId);
+
+        if (!KntAuthorizationBypass.IsActive
+            && (await IsOfSystemTypeAsync(Repository, resOld?.Entity?.NoteTypeId) || await IsOfSystemTypeAsync(Repository, Param.NoteTypeId)))
+        {
+            var refused = new Result<KAttributeDto>();
+            refused.AddErrorMessage(SystemTypes.ProtectedAttributeMessage);
+            return refused;
+        }
+
         // The DB unique index covers (Name, NoteTypeId) - see ModelBuilderExtensions and
         // KntSchemaUpdater revision 3 - which no longer blocks duplicate Names among *global*
         // attributes (NoteTypeId == null): SQL Server/Sqlite treat each NULL as distinct in a unique
@@ -86,7 +97,6 @@ public class KntKAttributesSaveAsyncCommand : KntCommandSaveServiceBase<KAttribu
         }
         else
         {
-            var resOld = await Repository.KAttributes.GetAsync(Param.KAttributeId);
             // Its history goes in the transaction of the attribute and its values (H10).
             var res = await Repository.KAttributes.UpdateAsync(Param, await PrepareHistoryAsync(resOld.IsValid ? resOld.Entity : null));
             // Its name is in the fragment of data of the notes that have it.
@@ -102,6 +112,10 @@ public class KntKAttributesSaveAsyncCommand : KntCommandSaveServiceBase<KAttribu
         return await KntHistory.PrepareStructureAsync(Service, HistoryEntities.KAttribute, Param.KAttributeId,
             KAttributeTitle(Param, names), StructureChangeDescriber.KAttribute(before, Param, names));
     }
+
+    // KNote depends on the attributes of the types of the system (the provider of a session, the state of a card...).
+    internal static async Task<bool> IsOfSystemTypeAsync(IKntRepository repository, Guid? noteTypeId) =>
+        noteTypeId is { } id && SystemTypes.FindNoteType((await repository.NoteTypes.GetAsync(id)).Entity?.Name) != null;
 
     // An attribute is known by its name and, if it is of a note type, the type: «Status (Computer)».
     internal static string KAttributeTitle(KAttributeInfoDto attribute, HistoryNames names) =>
@@ -125,6 +139,12 @@ public class KntKAttributesDeleteAsyncCommand : KntCommandServiceBase<Guid, Resu
         if (!resGetEntity.IsValid)
         {
             result.AddListErrorMessage(resGetEntity.ListErrorMessage);
+            return result;
+        }
+
+        if (await KntKAttributesSaveAsyncCommand.IsOfSystemTypeAsync(Repository, resGetEntity.Entity?.NoteTypeId))
+        {
+            result.AddErrorMessage(SystemTypes.ProtectedAttributeMessage);
             return result;
         }
 

@@ -1,5 +1,6 @@
 ﻿using System;
 using System.Collections.Generic;
+using System.Linq;
 using System.Threading.Tasks;
 using KNote.Model.Dto;
 using KNote.Model;
@@ -18,7 +19,10 @@ public class KntNoteTypeGetAllAsyncCommand : KntCommandServiceBase<Result<List<N
 
     public override async Task<Result<List<NoteTypeDto>>> Execute()
     {
-        return await Repository.NoteTypes.GetAllAsync();
+        var result = await Repository.NoteTypes.GetAllAsync();
+        foreach (var noteType in result.Entity ?? new())
+            KntSystemNotes.Describe(noteType);
+        return result;
     }
 }
 
@@ -32,7 +36,9 @@ public class KntNoteTypeGetAsyncCommand : KntCommandServiceBase<Guid, Result<Not
 
     public override async Task<Result<NoteTypeDto>> Execute()
     {
-        return await Repository.NoteTypes.GetAsync(Param);
+        var result = await Repository.NoteTypes.GetAsync(Param);
+        KntSystemNotes.Describe(result.Entity);
+        return result;
     }
 }
 
@@ -46,6 +52,18 @@ public class KntNoteTypeSaveAsyncCommand : KntCommandSaveServiceBase<NoteTypeDto
 
     public override async Task<Result<NoteTypeDto>> Execute()
     {
+        var resOld = Param.NoteTypeId == Guid.Empty ? null : await Repository.NoteTypes.GetAsync(Param.NoteTypeId);
+
+        // The types of the system are created only by KNote (KntSystemNotes.EnsureNoteTypeAsync) or with AddSystemTypeAsync, both inside a
+        // bypass, and never changed by people.
+        if (!KntAuthorizationBypass.IsActive
+            && SystemTypes.ReasonNotToSave(resOld?.Entity?.Name, Param.Name, SystemTypes.FindNoteType) is { } reason)
+        {
+            var refused = new Result<NoteTypeDto>();
+            refused.AddErrorMessage(reason);
+            return refused;
+        }
+
         if (Param.NoteTypeId == Guid.Empty)
         {
             Param.NoteTypeId = Guid.NewGuid();
@@ -56,7 +74,6 @@ public class KntNoteTypeSaveAsyncCommand : KntCommandSaveServiceBase<NoteTypeDto
         }
         else
         {
-            var resOld = await Repository.NoteTypes.GetAsync(Param.NoteTypeId);
             var res = await Repository.NoteTypes.UpdateAsync(Param);
             // Its name is in the fragment of data of its notes.
             if (res.IsValid && resOld.Entity is { } old && old.Name != Param.Name)
@@ -92,6 +109,12 @@ public class KntNoteTypeDeleteAsyncCommand : KntCommandServiceBase<Guid, Result<
             return result;
         }
 
+        if (SystemTypes.FindNoteType(resGetEntity.Entity?.Name) != null)
+        {
+            result.AddErrorMessage(SystemTypes.ProtectedTypeMessage);
+            return result;
+        }
+
         // Business rule, checked here instead of letting it surface as a raw FK-constraint DB
         // error: a note type still in use by existing notes can't be deleted. Living in the command
         // (not in a caller like ClientWin's NoteTypeEditorCtrl) means every consumer of this service
@@ -114,5 +137,41 @@ public class KntNoteTypeDeleteAsyncCommand : KntCommandServiceBase<Guid, Result<
             result.AddListErrorMessage(resDelEntity.ListErrorMessage);
 
         return result;
+    }
+}
+
+// A type of the system people use in their own notes (@Template, @Code...), added to the repository when they ask for it; the one it
+// already has, if any.
+[KntAuthorize(EnumRoles.Admin)]
+public class KntNoteTypeAddSystemTypeAsyncCommand : KntCommandServiceBase<string, Result<NoteTypeDto>>
+{
+    public KntNoteTypeAddSystemTypeAsyncCommand(IKntService service, string name) : base(service, name)
+    {
+
+    }
+
+    public override async Task<Result<NoteTypeDto>> Execute()
+    {
+        var result = new Result<NoteTypeDto>();
+        if (SystemTypes.FindNoteType(Param) is not { ForPeople: true } type)
+        {
+            result.AddErrorMessage(SystemTypes.NotForPeopleMessage);
+            return result;
+        }
+
+        var resTypes = await Service.NoteTypes.GetAllAsync();
+        if (!resTypes.IsValid)
+        {
+            result.AddListErrorMessage(resTypes.ListErrorMessage);
+            return result;
+        }
+        if (resTypes.Entity?.FirstOrDefault(t => t.Name == type.Name) is { } existing)
+        {
+            result.Entity = existing;
+            return result;
+        }
+
+        using (KntAuthorizationBypass.Begin(Service, $"add the note type {type.Name}"))
+            return await Service.NoteTypes.SaveAsync(new NoteTypeDto { Name = type.Name, Description = type.Description });
     }
 }

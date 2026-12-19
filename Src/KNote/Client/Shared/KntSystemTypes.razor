@@ -1,0 +1,41 @@
+@* The types of the system of the repository (Rows, SystemTypes.Rows): only read, but for the ones people can add to it (Add). *@
+
+<KntSystemItems Name="@Name" Text="@SystemTypes.ShowTypes" Help="@SystemTypes.TypesHelp">
+    <Tools>
+        <RadzenButton Text="@SystemTypes.AddToRepository" Icon="add" ButtonStyle="ButtonStyle.Primary" Variant="Variant.Text" Size="ButtonSize.Small"
+                      Disabled="@(Selected?.CanAdd != true)" IsBusy="@adding.IsBusy" Click="OnAdd" />
+    </Tools>
+    <ChildContent>
+        <RadzenDataGrid Data="@Rows" TItem="SystemTypeRow" AllowColumnResize="true" Density="@Density.Compact"
+                        class="knt-admin-list knt-list" AllowAlternatingRows="false"
+                        SelectionMode="DataGridSelectionMode.Single" @bind-Value="selection">
+            <Columns>
+                <RadzenDataGridColumn TItem="SystemTypeRow" Property="Name" Title="Name" Width="35%" />
+                <RadzenDataGridColumn TItem="SystemTypeRow" Property="Description" Title="Description" />
+                <RadzenDataGridColumn TItem="SystemTypeRow" Title="@SystemTypes.InRepositoryColumn" Width="140px">
+                    <Template Context="row">@(row.InRepository ? "Yes" : "No")</Template>
+                </RadzenDataGridColumn>
+            </Columns>
+        </RadzenDataGrid>
+    </ChildContent>
+</KntSystemItems>
+
+@code {
+    [Parameter][EditorRequired] public string Name { get; set; } = "";
+    [Parameter][EditorRequired] public List<SystemTypeRow> Rows { get; set; } = null!;
+    // Adds the type to the repository and reads the list again.
+    [Parameter][EditorRequired] public Func<string, Task> Add { get; set; } = null!;
+
+    private IList<SystemTypeRow> selection = new List<SystemTypeRow>();
+    // By its name: the rows are new ones each time the list is read.
+    private SystemTypeRow? Selected => Rows.FirstOrDefault(r => r.Name == selection.FirstOrDefault()?.Name);
+
+    // One at a time, as every write.
+    private readonly KntSingleFlight adding = new();
+
+    private Task OnAdd() => adding.RunAsync(async () =>
+    {
+        if (Selected is { CanAdd: true } row)
+            await Add(row.Name);
+    });
+}

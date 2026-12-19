@@ -34,7 +34,7 @@ else
         var result = await store.NoteTypes.GetAllAsync();
         if (result.IsValid)
         {
-            noteTypes = result.Entity;
+            noteTypes = SystemTypes.OfPeople(result.Entity);
             showForm = true;
         }
 

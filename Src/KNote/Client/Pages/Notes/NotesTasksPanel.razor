@@ -265,7 +265,7 @@
         // The filters' lists; the user filter starts with the user signed in (all users if the list can't be read).
         var types = await store.NoteTypes.GetAllAsync();
         if (types.IsValid)
-            noteTypes = types.Entity.Where(t => t.Name != KntConst.ChatSessionsTag && t.Name != KntConst.ChatRoomTag).OrderBy(t => t.Name).ToList();
+            noteTypes = SystemTypes.PeopleFirst(types.Entity.Where(t => t.Name != KntConst.ChatSessionsTag && t.Name != KntConst.ChatRoomTag).OrderBy(t => t.Name));
         var users = await store.Users.GetAllAsync();
         if (users.IsValid)
         {

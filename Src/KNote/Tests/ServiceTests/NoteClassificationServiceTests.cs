@@ -75,7 +75,7 @@ public class NoteClassificationServiceTests
     {
         using var fixture = await SemanticIndexFixture.CreateAsync();
         await SignInAsync(fixture);
-        var sessions = (await fixture.Service.NoteTypes.SaveAsync(new NoteTypeDto { Name = KntConst.ChatSessionsTag })).Entity.NoteTypeId;
+        var sessions = (await fixture.Service.AddSystemNoteTypeAsync(KntConst.ChatSessionsTag)).Entity.NoteTypeId;
         var own = await AddNoteAsync(fixture, "A conversation", "Hello.", sessions);
         var note = await AddNoteAsync(fixture, "Note", "Short text.");
 

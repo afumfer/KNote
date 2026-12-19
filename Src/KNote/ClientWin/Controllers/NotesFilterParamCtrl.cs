@@ -1,4 +1,5 @@
 using KNote.ClientWin.Core;
+using KNote.Model;
 using KNote.Model.Dto;
 using KNote.Service.Core;
 
@@ -74,7 +75,7 @@ public class NotesFilterParamCtrl : CtrlViewEmbeddableBase<IViewEmbeddable>
         }
 
         var response = await service.NoteTypes.GetAllAsync();
-        NoteTypes = response.IsValid ? response.Entity : new List<NoteTypeDto>();
+        NoteTypes = response.IsValid ? SystemTypes.PeopleFirst(response.Entity) : new List<NoteTypeDto>();
     }
 
     private IKntService _attributesService;

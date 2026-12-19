@@ -407,8 +407,7 @@ internal static class ChatRooms
     // The note type and the folder of the threads, created when missing.
     public static async Task<ChatRoomsInfrastructure> EnsureInfrastructureAsync(IKntService service, ResultBase result)
     {
-        var noteTypeId = await KntSystemNotes.EnsureNoteTypeAsync(service, KntConst.ChatRoomTag, "KNote chat room threads",
-            InfrastructureBypassReason, result);
+        var noteTypeId = await KntSystemNotes.EnsureNoteTypeAsync(service, KntConst.ChatRoomTag, InfrastructureBypassReason, result);
         if (!result.IsValid)
             return null;
 

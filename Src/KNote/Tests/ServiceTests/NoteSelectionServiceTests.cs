@@ -62,7 +62,7 @@ public class NoteSelectionServiceTests
         var citing = await AddNoteAsync(fixture, "Minutes", $"{Words(50)} as decided in #{citedNumber}.", fixture.HomeId, InPeriod);
         var tagged = await AddNoteAsync(fixture, "Draft", Words(60), fixture.HomeId, InPeriod, tags: "draft #NoKnowledge");
         var archived = await AddNoteAsync(fixture, "Archived", Words(60), archive, InPeriod);
-        var sessions = (await fixture.Service.NoteTypes.SaveAsync(new NoteTypeDto { Name = KntConst.ChatSessionsTag })).Entity.NoteTypeId;
+        var sessions = (await fixture.Service.AddSystemNoteTypeAsync(KntConst.ChatSessionsTag)).Entity.NoteTypeId;
         await AddNoteAsync(fixture, "A conversation", Words(60), fixture.HomeId, InPeriod, noteTypeId: sessions);
         Assert.IsTrue((await fixture.Service.Summaries.SaveNoisePolicyAsync(new NoisePolicyDto { ExcludedFolderIds = { archive } })).IsValid);
 

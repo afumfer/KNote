@@ -12,6 +12,13 @@ namespace KNote.ClientWin.Controllers;
 /// </summary>
 public class TraceNoteTypesManageCtrl : CtrlManageListBase<IViewManageList<TraceNoteTypeDto>, TraceNoteTypeDto>
 {
+    #region Properties
+
+    /// <summary>The types of the system, apart: ListEntities only has the ones of the people.</summary>
+    public List<SystemTypeRow> SystemTypeRows { get; private set; } = new();
+
+    #endregion
+
     #region Constructor
 
     public TraceNoteTypesManageCtrl(Store store) : base(store)
@@ -38,8 +45,8 @@ public class TraceNoteTypesManageCtrl : CtrlManageListBase<IViewManageList<Trace
 
             if (response.IsValid)
             {
-                // KNote Atlas, stage 3b (B1): the types of KNote are not managed by the people.
-                ListEntities = response.Entity.Where(t => !KntConst.IsKNoteTraceNoteType(t.Name)).ToList();
+                ListEntities = SystemTypes.OfPeople(response.Entity);
+                SystemTypeRows = SystemTypes.Rows(response.Entity);
 
                 if (refreshView)
                     View.RefreshView();
@@ -109,6 +116,29 @@ public class TraceNoteTypesManageCtrl : CtrlManageListBase<IViewManageList<Trace
             OnListChanged();
         }
         return deleted;
+    }
+
+    /// <summary>Adds to the repository a type of the system people use in their own notes (@Template, @IncludeCode...).</summary>
+    public async Task<bool> AddSystemTypeAsync(string name)
+    {
+        try
+        {
+            var response = await Service.TraceNoteTypes.AddSystemTypeAsync(name);
+            if (!response.IsValid)
+            {
+                ShowResultError(response);
+                return false;
+            }
+        }
+        catch (Exception ex)
+        {
+            View.ShowInfo(RootExceptionMessage(ex));
+            return false;
+        }
+
+        var loaded = await LoadEntitiesAsync(Service);
+        OnListChanged();
+        return loaded;
     }
 
     #endregion

@@ -71,9 +71,7 @@ internal static class KntRelevanceNotes
         await writeLock.WaitAsync();
         try
         {
-            var note = await KntAtlasNotes.EnsureSingleAsync(service, KntConst.RelevanceTag,
-                "KNote Atlas: the corrections of the selection of the summaries and the classification of the doubtful notes by the AI.",
-                KntConst.RelevanceTopic, RelevanceNote.Write(null, null), result);
+            var note = await KntAtlasNotes.EnsureSingleAsync(service, KntConst.RelevanceTag, KntConst.RelevanceTopic, RelevanceNote.Write(null, null), result);
             if (note == null || !result.IsValid)
                 return null;
 

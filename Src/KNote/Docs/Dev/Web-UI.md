@@ -93,7 +93,8 @@ Menú de acciones:
 Listas de administración:
 - `AllowSorting`, con todo en memoria y sin paginar.
 - `SelectionMode.Single` y la clase `knt-list`: sin rayado (`AllowAlternatingRows="false"`).
-- Dentro de `Admin`, `knt-admin-list` les da el alto de la ventana (`Admin.razor.css`), salvo en «This computer».
+- Dentro de `Admin`, `knt-admin-list` les da el alto de la ventana (`Admin.razor.css`), salvo en «This computer». Con una segunda lista
+  debajo (`Shared/KntSystemItems`, los tipos del sistema), las dos se reparten ese alto.
 
 ### Listas dentro de un editor
 

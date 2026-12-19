@@ -6,7 +6,7 @@ Están organizados por funcionalidad, no por proyecto: una funcionalidad cruza `
 | Documento | Léelo antes de tocar |
 |---|---|
 | `Autorizacion-y-cuentas.md` | roles, `[KntAuthorize]`, usuarios, contraseñas, tokens, sesión por repositorio |
-| `Notas.md` | guardar una nota, fecha de modificación, recursos, HTML, Mermaid, citas, alarmas, tareas, notas trazadas |
+| `Notas.md` | guardar una nota, fecha de modificación, recursos, HTML, Mermaid, citas, alarmas, tareas, notas trazadas, tipos del sistema (`@`) |
 | `Historial.md` | `KLogs`, historial de notas y estructura, versiones, restaurar, borradas, «Repository changes» |
 | `Trabajos-en-segundo-plano.md` | el motor de trabajos, sus hosts, el panel «Background jobs», el mantenimiento |
 | `Atlas-busqueda.md` | índice semántico, búsqueda por significado, notas parecidas, evaluación |

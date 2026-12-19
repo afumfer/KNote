@@ -45,12 +45,9 @@ internal static class KntRelationsMaintainer
         var runStarted = DateTime.Now;
 
         // B1: the types of KNote, created the first time (as @DerivedFrom).
-        var mentionsId = await KntSystemNotes.EnsureTraceNoteTypeAsync(service, KntConst.MentionsTraceNoteType,
-            "Mentions: the note cites the other one (suggested by KNote).", BypassReason, result);
-        var similarId = await KntSystemNotes.EnsureTraceNoteTypeAsync(service, KntConst.SimilarTraceNoteType,
-            "Similar: notes with a similar content (suggested by KNote).", BypassReason, result);
-        var dismissedId = await KntSystemNotes.EnsureTraceNoteTypeAsync(service, KntConst.DismissedTraceNoteType,
-            "Dismissed: a suggestion of KNote a person dismissed.", BypassReason, result);
+        var mentionsId = await KntSystemNotes.EnsureTraceNoteTypeAsync(service, KntConst.MentionsTraceNoteType, BypassReason, result);
+        var similarId = await KntSystemNotes.EnsureTraceNoteTypeAsync(service, KntConst.SimilarTraceNoteType, BypassReason, result);
+        var dismissedId = await KntSystemNotes.EnsureTraceNoteTypeAsync(service, KntConst.DismissedTraceNoteType, BypassReason, result);
         if (!result.IsValid || mentionsId == Guid.Empty || similarId == Guid.Empty || dismissedId == Guid.Empty)
         {
             if (result.IsValid)

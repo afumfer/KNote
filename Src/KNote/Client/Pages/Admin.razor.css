@@ -8,3 +8,17 @@
 .knt-admin ::deep .knt-admin-list {
     height: calc(100vh - 15.5rem);
 }
+
+/* The lists with the types of the system under them (Shared/KntSystemItems): the check box always in sight and, when it shows
+   them, the window shared by the two lists. */
+.knt-admin ::deep .rz-tabview-panel:has(.knt-system-items) .knt-admin-list {
+    height: calc(100vh - 18.5rem);
+}
+
+.knt-admin ::deep .rz-tabview-panel:has(.knt-system-items .rz-data-grid) .knt-admin-list {
+    height: max(8rem, calc((100vh - 18.5rem) * 0.52));
+}
+
+.knt-admin ::deep .rz-tabview-panel:has(.knt-system-items .rz-data-grid) .knt-system-items .knt-admin-list {
+    height: max(8rem, calc((100vh - 18.5rem) * 0.48 - 2rem));
+}

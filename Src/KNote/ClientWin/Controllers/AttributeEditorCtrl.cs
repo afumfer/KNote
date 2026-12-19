@@ -21,7 +21,7 @@ public class AttributeEditorCtrl : CtrlEditorBase<IViewEditor<KAttributeDto>, KA
 {
     #region Properties
 
-    /// <summary>Note types of the repository, for the "Note type" picker - loaded once per popup.</summary>
+    /// <summary>Note types of the repository people manage, for the "Note type" picker - loaded once per popup.</summary>
     public List<NoteTypeDto> NoteTypes { get; private set; } = new();
 
     #endregion
@@ -231,7 +231,7 @@ public class AttributeEditorCtrl : CtrlEditorBase<IViewEditor<KAttributeDto>, KA
     private async Task LoadNoteTypes()
     {
         var response = await Service.NoteTypes.GetAllAsync();
-        NoteTypes = response.IsValid ? response.Entity : new List<NoteTypeDto>();
+        NoteTypes = response.IsValid ? SystemTypes.OfPeople(response.Entity) : new List<NoteTypeDto>();
     }
 
     #endregion
