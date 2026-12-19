@@ -96,7 +96,7 @@ When you link an existing repository, KNote only proposes the name of the resour
 
 **Upgrading from a previous version.** Earlier versions kept the repository's name (its *alias*) in `KNoteData.config`. The first time this version opens a repository, its database takes that alias as its name (or, if there is none, the name of the database: the SQLite file or the SQL Server database), and the alias is removed from the file. A repository that can't be opened keeps its alias until it can. If another user already opened a shared database with this version, you see the name that user's alias gave it; an Admin can rename it.
 
-**The catalog repository** (advanced). The templates, code snippets, prompts and assistants you choose with the options *... from catalog* and **Insert code snippet ...** are notes of the types `@Template`, `@Code`, `@Prompt` and `@Assistant`. By default KNote looks for them in the repository of the note you are working with. If you keep them all in one repository, choose it in **Options**, tab **Advanced**, **Catalog repository**: KNote takes them from there whatever note you are in, and also the code your scripts include (the relations of type `IncludeCode`).
+**The catalog repository** (advanced). The templates, code snippets, prompts and assistants you choose with the options *... from catalog* and **Insert code snippet ...** are notes of the types `@Template`, `@Code`, `@Prompt` and `@Assistant`. By default KNote looks for them in the repository of the note you are working with. If you keep them all in one repository, choose it in **Options**, tab **Advanced**, **Catalog repository**: KNote takes them from there whatever note you are in.
 
 - The list has your linked repositories: to use another one, link it or create it first. The change applies when you accept the options, without restarting.
 - The catalog is only read. To change its notes, open them in the repository itself, as any other note.
@@ -217,6 +217,8 @@ The save dialogs (PDF and CSV) start in the folder where you last saved one of t
 | **Run** | **Run in integrated output console** (`F5`) shows the output in the console itself, where you can also type the input the program asks for. **Run in standard output (stdout)** (`Shift+F5`) runs it in a separate system console window; it is only available for C#, Python and JavaScript. A natural-language prompt is sent to the AI assistant, which answers in its own window. |
 
 If the code has changes that haven't been saved, **New**, **Open** and closing the window ask before discarding them.
+
+**Scripts that include other notes.** The script of a note can use the code of other notes of its repository: in its **Trace notes** tab, add those notes in the list **Trace node from**, with the relation type `@IncludeCode` (create it with that exact name in the repository's properties, tab **Trace note types**). When you run the note, KNote adds their scripts after its own, in the order of the relations. Only the ones in the same language are added, and a note that is included doesn't bring the ones it includes.
 
 ### AI assistant (desktop app)
 

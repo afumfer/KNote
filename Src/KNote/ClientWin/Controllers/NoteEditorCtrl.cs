@@ -1352,13 +1352,13 @@ public class NoteEditorCtrl : CtrlNoteEditorEmbeddableBase<IViewNoteEditorEmbedd
     public async Task RunCode(bool runInNewTask = true)
     {
         var m = (NoteDto)Model;
-        await Store.RunCode(m, runInNewTask, this);
+        await Store.RunCode(m, Service, runInNewTask, this);
     }
 
     public async Task RunCodeInStdOutConsole()
     {
         var m = (NoteDto)Model;
-        var executed = await Store.RunCodeInStdOutConsole(m, this);
+        var executed = await Store.RunCodeInStdOutConsole(m, Service, this);
         if (!executed)
             View.ShowInfo("This note's script type does not support running in a stdout console.");
     }

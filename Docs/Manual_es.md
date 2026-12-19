@@ -96,7 +96,7 @@ Al vincular un repositorio existente, KNote solo propone el nombre del contenedo
 
 **Actualización desde una versión anterior.** Las versiones anteriores guardaban el nombre del repositorio (su *alias*) en `KNoteData.config`. La primera vez que esta versión abre un repositorio, su base de datos toma ese alias como nombre (o, si no lo hay, el nombre de la base de datos: el fichero SQLite o la base de datos de SQL Server), y el alias se quita del fichero. Un repositorio que no se puede abrir conserva su alias hasta que se pueda. Si otro usuario ya abrió una base de datos compartida con esta versión, ves el nombre que le dio su alias; un Admin puede cambiarlo.
 
-**El repositorio del catálogo** (avanzado). Las plantillas, los fragmentos de código, los prompts y los asistentes que eliges con las opciones *... from catalog* e **Insert code snippet ...** son notas de los tipos `@Template`, `@Code`, `@Prompt` y `@Assistant`. Por defecto KNote las busca en el repositorio de la nota con la que trabajas. Si las tienes todas en un repositorio, elígelo en **Options**, pestaña **Advanced**, **Catalog repository** (repositorio del catálogo): KNote las toma de ahí estés en la nota que estés, y también el código que incluyen tus scripts (las relaciones de tipo `IncludeCode`).
+**El repositorio del catálogo** (avanzado). Las plantillas, los fragmentos de código, los prompts y los asistentes que eliges con las opciones *... from catalog* e **Insert code snippet ...** son notas de los tipos `@Template`, `@Code`, `@Prompt` y `@Assistant`. Por defecto KNote las busca en el repositorio de la nota con la que trabajas. Si las tienes todas en un repositorio, elígelo en **Options**, pestaña **Advanced**, **Catalog repository** (repositorio del catálogo): KNote las toma de ahí estés en la nota que estés.
 
 - La lista tiene tus repositorios vinculados: para usar otro, vincúlalo o créalo antes. El cambio se aplica al aceptar las opciones, sin reiniciar.
 - El catálogo solo se lee. Para cambiar sus notas, ábrelas en el propio repositorio, como cualquier otra nota.
@@ -217,6 +217,8 @@ Los diálogos de guardar (PDF y CSV) empiezan en la carpeta donde guardaste uno 
 | **Run** | **Run in integrated output console** (`F5`) muestra la salida en la propia consola, donde también puedes escribir la entrada que pida el programa. **Run in standard output (stdout)** (`Shift+F5`) lo ejecuta en una ventana de consola del sistema aparte; solo está disponible para C#, Python y JavaScript. Un prompt en lenguaje natural se envía al asistente de IA, que responde en su propia ventana. |
 
 Si el código tiene cambios sin guardar, **New**, **Open** y cerrar la ventana preguntan antes de descartarlos.
+
+**Scripts que incluyen otras notas.** El script de una nota puede usar el código de otras notas de su repositorio: en su pestaña **Trace notes**, añade esas notas en la lista **Trace node from**, con el tipo de relación `@IncludeCode` (créalo con ese nombre exacto en las propiedades del repositorio, pestaña **Trace note types**). Al ejecutar la nota, KNote añade sus scripts detrás del propio, en el orden de las relaciones. Solo se añaden los que están en el mismo lenguaje, y una nota incluida no trae las que ella incluye.
 
 ### Asistente de IA (aplicación de escritorio)
 

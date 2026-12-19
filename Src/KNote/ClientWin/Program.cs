@@ -261,7 +261,7 @@ static class Program
                 return false;
 
             // The Assistant repository is only read, as a catalog of templates, prompts and code
-            // snippets (Store.GetCatalogItem/GetIncludeCode): the user isn't registered there, so it
+            // snippets (Store.GetCatalogItem): the user isn't registered there, so it
             // runs without per-user authorization. Editing those notes goes through the repository's
             // own link, if it is also linked, which is authorized as usual.
             if (store.Settings.Repositories.Assistant?.ConnectionString != null)
