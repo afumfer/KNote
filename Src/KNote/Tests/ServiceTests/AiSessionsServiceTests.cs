@@ -178,6 +178,54 @@ public class AiSessionsServiceTests
         CollectionAssert.AreEqual(new[] { older.NoteId, newer.NoteId }, sessions.Entity.Select(s => s.NoteId).ToList());
     }
 
+    [TestMethod]
+    [DataRow("Dapper")]
+    [DataRow("EntityFramework")]
+    public async Task Find_LooksInWhatIsRead_OfTheSessionsOfTheUser_NotInTheHiddenMarkers(string orm)
+    {
+        using var db = new RepositoryTestDatabase();
+        var serviceA = await StaffServiceAsync(db, orm, "staffA");
+        var serviceB = await StaffServiceAsync(db, orm, "staffB");
+        var grid = NewSession("How is a grid grouped?", "With Radzen, in its Template. The value is array[0], 100% sure.");
+        grid.Turns.Add(new AiChatTurnDto { Prompt = "¿Y la paginación?", Answer = "See #123." });
+        grid = (await serviceA.AiSessions.SaveAsync(grid)).Entity;
+        await Task.Delay(50);
+        var other = (await serviceA.AiSessions.SaveAsync(NewSession("Recipes", "Nothing about it."))).Entity;
+        await serviceB.AiSessions.SaveAsync(NewSession("Mine", "Radzen too, of another user."));
+
+        async Task AssertFindsAsync(string text, params Guid[] expected)
+        {
+            var found = await serviceA.AiSessions.FindAsync(text);
+            Assert.IsTrue(found.IsValid, found.ErrorMessage);
+            CollectionAssert.AreEqual(expected, found.Entity, text);
+        }
+
+        await AssertFindsAsync("RADZEN", grid.NoteId);
+        await AssertFindsAsync("paginacion radzen", grid.NoteId);
+        await AssertFindsAsync("grid recipes");
+        await AssertFindsAsync("recipes", other.NoteId);
+        await AssertFindsAsync("array[0]", grid.NoteId);
+        await AssertFindsAsync("100%", grid.NoteId);
+        await AssertFindsAsync("%", grid.NoteId);
+        await AssertFindsAsync("#123", grid.NoteId);
+        await AssertFindsAsync("#12");
+        await AssertFindsAsync("a", other.NoteId, grid.NoteId);
+        // In the note of every session, not in what is read.
+        await AssertFindsAsync("totalTokens");
+        await AssertFindsAsync("knt-ai");
+    }
+
+    [TestMethod]
+    public async Task Find_WithoutAText_OrWithATooLongOne_IsRefused()
+    {
+        using var db = new RepositoryTestDatabase();
+        var service = await StaffServiceAsync(db, "Dapper", "staff1");
+
+        Assert.IsFalse((await service.AiSessions.FindAsync("  ")).IsValid);
+        Assert.IsFalse((await service.AiSessions.FindAsync(null)).IsValid);
+        Assert.IsFalse((await service.AiSessions.FindAsync(new string('x', ConversationFilterRules.MaxLength + 1))).IsValid);
+    }
+
     private static AiChatAttachmentUploadDto Upload(string name, Guid sessionNoteId = default, byte[] content = null) => new()
     {
         SessionNoteId = sessionNoteId,

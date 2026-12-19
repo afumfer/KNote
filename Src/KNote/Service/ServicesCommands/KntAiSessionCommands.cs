@@ -59,6 +59,31 @@ public class KntAiSessionsGetUserSessionsAsyncCommand : KntCommandServiceBase<Re
 }
 
 [KntAuthorize(EnumRoles.Staff)]
+public class KntAiSessionsFindAsyncCommand : KntCommandServiceBase<string, Result<List<Guid>>>
+{
+    public KntAiSessionsFindAsyncCommand(IKntService service, string text) : base(service, text)
+    {
+
+    }
+
+    public override Result ValidateParam() => KntConversationSearch.ValidateText(Param);
+
+    public override async Task<Result<List<Guid>>> Execute()
+    {
+        var result = new Result<List<Guid>>();
+
+        var user = await AiSessions.GetCurrentUserAsync(Service, result);
+        var infrastructure = await AiSessions.EnsureInfrastructureAsync(Service, result);
+        if (!result.IsValid)
+            return result;
+
+        result.Entity = await KntConversationSearch.FindAsync(Service, infrastructure.NoteTypeId, user.UserId, Param,
+            description => ConversationFilterRules.TextsOf(AiChatSessionTranscript.Parse(description)), result);
+        return result;
+    }
+}
+
+[KntAuthorize(EnumRoles.Staff)]
 public class KntAiSessionsGetAsyncCommand : KntCommandServiceBase<Guid, Result<AiChatSessionDto>>
 {
     public KntAiSessionsGetAsyncCommand(IKntService service, Guid noteId) : base(service, noteId)

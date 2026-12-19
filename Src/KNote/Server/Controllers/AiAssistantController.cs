@@ -163,6 +163,24 @@ public class AiAssistantController : ControllerBase
         }
     }
 
+    // The sessions with the words in their messages too, for the filter of the list: only their ids.
+    [HttpGet("sessions/find")]
+    public async Task<IActionResult> FindSessions([FromQuery] string text)
+    {
+        try
+        {
+            var resApi = await _service.AiSessions.FindAsync(text);
+            return resApi.IsValid ? Ok(resApi) : BadRequest(resApi);
+        }
+        catch (Exception ex)
+        {
+            _logger.LogError(ex, "FindSessions at {dateTime}.", DateTime.Now);
+            var resApi = new Result<List<Guid>>();
+            resApi.AddErrorMessage(ex.ToApiErrorMessage());
+            return BadRequest(resApi);
+        }
+    }
+
     // A file of a message: saved before the message is sent, to reach the model.
     [HttpPost("sessions/attachments")]
     public async Task<IActionResult> PostAttachment([FromBody] AiChatAttachmentUploadDto attachment)

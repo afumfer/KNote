@@ -19,6 +19,12 @@ public interface IKntChatRoomService
     /// <summary>Every thread, most recent activity first.</summary>
     Task<Result<List<ChatRoomThreadInfoDto>>> GetThreadsAsync();
 
+    /// <summary>
+    /// The threads with all the words of a text in their topic, their messages or who wrote them (ConversationFilterRules): only their
+    /// ThreadIds, most recent activity first. For the filter of the threads list, that already has them.
+    /// </summary>
+    Task<Result<List<Guid>>> FindThreadsAsync(string text);
+
     /// <summary>A thread with its participants and messages.</summary>
     Task<Result<ChatRoomThreadDto>> GetAsync(Guid threadId);
 

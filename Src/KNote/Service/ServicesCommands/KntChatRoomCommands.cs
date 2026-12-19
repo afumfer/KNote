@@ -68,6 +68,30 @@ public class KntChatRoomsGetThreadsAsyncCommand : KntCommandServiceBase<Result<L
 }
 
 [KntAuthorize(EnumRoles.Staff)]
+public class KntChatRoomsFindThreadsAsyncCommand : KntCommandServiceBase<string, Result<List<Guid>>>
+{
+    public KntChatRoomsFindThreadsAsyncCommand(IKntService service, string text) : base(service, text)
+    {
+
+    }
+
+    public override Result ValidateParam() => KntConversationSearch.ValidateText(Param);
+
+    public override async Task<Result<List<Guid>>> Execute()
+    {
+        var result = new Result<List<Guid>>();
+
+        var infrastructure = await ChatRooms.EnsureInfrastructureAsync(Service, result);
+        if (!result.IsValid)
+            return result;
+
+        result.Entity = await KntConversationSearch.FindAsync(Service, infrastructure.NoteTypeId, null, Param,
+            description => ConversationFilterRules.TextsOf(ChatRoomTranscript.Parse(description)), result);
+        return result;
+    }
+}
+
+[KntAuthorize(EnumRoles.Staff)]
 public class KntChatRoomsGetAsyncCommand : KntCommandServiceBase<Guid, Result<ChatRoomThreadDto>>
 {
     public KntChatRoomsGetAsyncCommand(IKntService service, Guid threadId) : base(service, threadId)

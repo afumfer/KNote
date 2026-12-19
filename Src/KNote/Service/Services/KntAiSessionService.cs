@@ -28,6 +28,12 @@ public class KntAiSessionService : KntServiceBase, IKntAiSessionService
         return await ExecuteCommand(command);
     }
 
+    public async Task<Result<List<Guid>>> FindAsync(string text)
+    {
+        var command = new KntAiSessionsFindAsyncCommand(Service, text);
+        return await ExecuteCommand(command);
+    }
+
     public async Task<Result<AiChatSessionDto>> GetAsync(Guid noteId)
     {
         var command = new KntAiSessionsGetAsyncCommand(Service, noteId);

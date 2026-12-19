@@ -162,6 +162,10 @@ public class AiAssistantInProcessTests
         Assert.IsTrue(listRes!.Entity.Any(s => s.NoteId == saveRes.Entity.NoteId && s.Topic == "What is KNote?"));
         Assert.AreEqual("fake-model", getRes!.Entity.Model);
         Assert.AreEqual("A notes manager.", getRes.Entity.Turns.Single().Answer);
+
+        var found = await _httpClient.GetFromJsonAsync<Result<List<Guid>>>($"api/aiassistant/sessions/find?text={Uri.EscapeDataString("notes MANAGER")}");
+        CollectionAssert.Contains(found!.Entity, saveRes.Entity.NoteId);
+        Assert.AreEqual(HttpStatusCode.BadRequest, (await _httpClient.GetAsync("api/aiassistant/sessions/find?text=")).StatusCode);
     }
 
     [TestMethod]

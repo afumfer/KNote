@@ -135,6 +135,37 @@ public class ChatRoomsServiceTests
     [TestMethod]
     [DataRow("Dapper")]
     [DataRow("EntityFramework")]
+    public async Task FindThreads_LooksInTheTopic_TheMessagesAndWhoWroteThem_OfEveryThread(string orm)
+    {
+        using var db = new RepositoryTestDatabase();
+        var serviceA = await StaffServiceAsync(db, orm, "staffA");
+        var serviceB = await StaffServiceAsync(db, orm, "staffB");
+        var release = (await serviceA.ChatRooms.CreateAsync("Release planning")).Entity;
+        await serviceA.ChatRooms.AddMessageAsync(new ChatRoomMessageDto { ThreadId = release.ThreadId, Text = "The migración is on Friday" });
+        await serviceB.ChatRooms.AddMessageAsync(new ChatRoomMessageDto { ThreadId = release.ThreadId, Text = "![photo.png](Container/2026/x_photo.png)" });
+        await Task.Delay(50);
+        var empty = (await serviceB.ChatRooms.CreateAsync("Lunch")).Entity;
+
+        async Task AssertFindsAsync(string text, params Guid[] expected)
+        {
+            var found = await serviceB.ChatRooms.FindThreadsAsync(text);
+            Assert.IsTrue(found.IsValid, found.ErrorMessage);
+            CollectionAssert.AreEqual(expected, found.Entity, text);
+        }
+
+        await AssertFindsAsync("migracion FRIDAY", release.ThreadId);
+        await AssertFindsAsync("planning friday", release.ThreadId);
+        await AssertFindsAsync("staffa", release.ThreadId);
+        await AssertFindsAsync("lunch", empty.ThreadId);
+        await AssertFindsAsync("photo", release.ThreadId);
+        await AssertFindsAsync("container");
+        await AssertFindsAsync("knt-chat");
+        await AssertFindsAsync($"#{empty.NoteNumber} lunch", empty.ThreadId);
+    }
+
+    [TestMethod]
+    [DataRow("Dapper")]
+    [DataRow("EntityFramework")]
     public async Task Join_AddsTheUserOnce(string orm)
     {
         using var db = new RepositoryTestDatabase();

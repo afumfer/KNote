@@ -72,6 +72,11 @@ public class ChatHub : Hub
         return await RunAsync(nameof(GetThreads), () => Service.ChatRooms.GetThreadsAsync());
     }
 
+    public async Task<Result<List<Guid>>> FindThreads(string text)
+    {
+        return await RunAsync(nameof(FindThreads), () => Service.ChatRooms.FindThreadsAsync(text));
+    }
+
     public async Task<Result<ChatRoomThreadInfoDto>> CreateThread(string topic)
     {
         return await RunAsync(nameof(CreateThread), async () =>

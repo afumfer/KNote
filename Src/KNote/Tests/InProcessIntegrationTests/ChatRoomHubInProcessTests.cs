@@ -104,6 +104,21 @@ public class ChatRoomHubInProcessTests
     }
 
     [TestMethod]
+    public async Task FindThreads_LooksInTheMessages_OfThreadsNotFollowedToo()
+    {
+        await using var a = await StartAsync(_staffAToken);
+        await using var b = await StartAsync(_staffBToken);
+        var thread = await CreateThreadAsync(a, "To be found");
+        await a.InvokeAsync<Result<ChatRoomMessageDto>>(ChatRoomHubContract.SendMessage, thread.ThreadId, "The xylophone is here");
+
+        var found = await b.InvokeAsync<Result<List<Guid>>>(ChatRoomHubContract.FindThreads, "XYLOPHONE here");
+        var nothing = await b.InvokeAsync<Result<List<Guid>>>(ChatRoomHubContract.FindThreads, " ");
+
+        CollectionAssert.AreEqual(new[] { thread.ThreadId }, found.Entity);
+        Assert.IsFalse(nothing.IsValid);
+    }
+
+    [TestMethod]
     public async Task Messages_AreSavedInTheThread_InTheOrderTheSubscribersReceiveThem_EvenWhenSentAtTheSameTime()
     {
         await using var a = await StartAsync(_staffAToken);

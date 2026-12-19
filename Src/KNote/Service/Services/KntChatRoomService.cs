@@ -28,6 +28,12 @@ public class KntChatRoomService : KntServiceBase, IKntChatRoomService
         return await ExecuteCommand(command);
     }
 
+    public async Task<Result<List<Guid>>> FindThreadsAsync(string text)
+    {
+        var command = new KntChatRoomsFindThreadsAsyncCommand(Service, text);
+        return await ExecuteCommand(command);
+    }
+
     public async Task<Result<ChatRoomThreadDto>> GetAsync(Guid threadId)
     {
         var command = new KntChatRoomsGetAsyncCommand(Service, threadId);
