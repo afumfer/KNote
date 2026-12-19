@@ -13,7 +13,7 @@
     <PackageReference Include="OllamaSharp" Version="5.5.6" />
     <PackageReference Include="OpenAI" Version="2.15.0" />
     <PackageReference Include="PdfPig" Version="0.1.16" />
-    <PackageReference Include="PDFtoImage" Version="6.0.0" />
+    <PackageReference Include="PDFtoImage" Version="6.1.0" />
     <PackageReference Include="SkiaSharp" Version="4.159.0" />
     <PackageReference Include="SkiaSharp.NativeAssets.Linux.NoDependencies" Version="4.159.0" />
   </ItemGroup>
