@@ -1,5 +1,6 @@
 using System.Text;
 using System.Text.RegularExpressions;
+using KNote.Reports.Resources;
 
 namespace KNote.Reports;
 
@@ -16,10 +17,10 @@ public static class ReportFileName
             ? lastExportFolder
             : Environment.GetFolderPath(Environment.SpecialFolder.MyDocuments);
 
-    public static string Sanitize(string text, string fallback = "KNote report")
+    public static string Sanitize(string text, string fallback = null)
     {
         if (string.IsNullOrWhiteSpace(text))
-            return fallback;
+            return fallback ?? ReportTexts.Report_FileNameFallback;
 
         var invalid = Path.GetInvalidFileNameChars();
         var sb = new StringBuilder(text.Length);

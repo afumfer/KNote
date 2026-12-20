@@ -78,7 +78,8 @@ public class ResourceTextsTests
         ("Model", nameof(KntTexts), KntTexts.ResourceManager),
         ("Service", nameof(KNote.Service.Resources.ServiceTexts), KNote.Service.Resources.ServiceTexts.ResourceManager),
         ("Ai", nameof(KNote.Ai.Resources.AiTexts), KNote.Ai.Resources.AiTexts.ResourceManager),
-        ("Server", nameof(KNote.Server.Resources.ServerTexts), KNote.Server.Resources.ServerTexts.ResourceManager)
+        ("Server", nameof(KNote.Server.Resources.ServerTexts), KNote.Server.Resources.ServerTexts.ResourceManager),
+        ("Reports", nameof(KNote.Reports.Resources.ReportTexts), KNote.Reports.Resources.ReportTexts.ResourceManager)
     ];
 
     [TestMethod]

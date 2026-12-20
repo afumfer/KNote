@@ -2,6 +2,7 @@ using System.Text;
 using KNote.Model;
 using KNote.Model.Core;
 using KNote.Model.Dto;
+using KNote.Reports.Resources;
 using KNote.Service.Core;
 
 namespace KNote.Reports;
@@ -10,7 +11,7 @@ namespace KNote.Reports;
 // gives, without the AI and with the whole lists. The number of a note is a link: noteUrl says where it goes in each app.
 public static class HygieneReport
 {
-    public const string Title = "Repository hygiene";
+    public static string Title => ReportTexts.Hygiene_Title;
 
     public static async Task<Result<ReportDocument>> CreateAsync(IKntService service, string repository, Func<int, string> noteUrl, DateTime generatedAt)
     {
@@ -33,31 +34,27 @@ public static class HygieneReport
 
         var body = new StringBuilder();
 
-        Section(body, "Possible duplicates", hygiene.DuplicatesCount,
-            "Pairs of notes that say almost the same; they may also be two versions or a translation. «Dismiss», in the tab «Trace notes» of either " +
-            "note, takes a pair out of this list.",
+        Section(body, ReportTexts.Hygiene_PossibleDuplicates, hygiene.DuplicatesCount, ReportTexts.Hygiene_PossibleDuplicatesHelp,
             HygieneRules.SuggestionsWarning(hygiene.SuggestionsOn, hygiene.SuggestionsComplete),
-            [("Similarity", 12), ("Note", 44), ("Other note", 44)],
+            [(ReportTexts.Field_Similarity, 12), (ReportTexts.Field_Note, 44), (ReportTexts.Hygiene_OtherNote, 44)],
             hygiene.Duplicates.Select(p => new[] { p.Similarity.ToString("0.00"), Note(p.Note, noteUrl, details: true), Note(p.OtherNote, noteUrl, details: true) }));
 
-        Section(body, "Short forgotten notes", hygiene.ForgottenNotesCount,
-            $"Less than {HygieneRules.ShortNoteCharacters} characters, without files, tasks or alarms that are on, and not modified for {HygieneRules.ForgottenMonths} months.",
-            null, [("Note", 44), ("Folder", 32), ("Modified", 12), ("Characters", 12)],
+        Section(body, ReportTexts.Hygiene_ShortForgotten, hygiene.ForgottenNotesCount,
+            string.Format(ReportTexts.Hygiene_ShortForgottenHelp, HygieneRules.ShortNoteCharacters, HygieneRules.ForgottenMonths),
+            null, [(ReportTexts.Field_Note, 44), (ReportTexts.Field_Folder, 32), (ReportTexts.Field_Modified, 12), (ReportTexts.Hygiene_Characters, 12)],
             hygiene.ForgottenNotes.Select(n => new[] { Note(n, noteUrl), ReportHtml.Encode(n.FolderPath), n.ModificationDateTime.ToString("d"), n.Characters.ToString() }));
 
-        Section(body, "Folders with nothing or only one note", hygiene.FoldersCount, "Without subfolders.",
-            null, [("Folder", 50), ("Its only note", 50)],
+        Section(body, ReportTexts.Hygiene_LonelyFolders, hygiene.FoldersCount, ReportTexts.Hygiene_WithoutSubfolders,
+            null, [(ReportTexts.Field_Folder, 50), (ReportTexts.Hygiene_ItsOnlyNote, 50)],
             hygiene.Folders.Select(f => new[]
             {
                 ReportHtml.Encode(f.Path),
-                f.Notes == 0 ? "<span class=\"knt-muted\">Empty</span>" : f.Note == null ? "<span class=\"knt-muted\">A note of the system</span>" : Note(f.Note, noteUrl)
+                f.Notes == 0 ? Muted(ReportTexts.Hygiene_Empty) : f.Note == null ? Muted(ReportTexts.Hygiene_SystemNote) : Note(f.Note, noteUrl)
             }));
 
-        Section(body, "Lost files", hygiene.FilesChecked ? hygiene.MissingFilesCount : null,
-            "Files that their note still lists but that are not in the resources folder. Copy them there from a backup or, if there is none, attach them " +
-            "again or delete them from their note.",
+        Section(body, ReportTexts.Hygiene_LostFiles, hygiene.FilesChecked ? hygiene.MissingFilesCount : null, ReportTexts.Hygiene_LostFilesHelp,
             HygieneRules.FilesWarning(hygiene.FilesChecked, hygiene.MissingFilesCount, hygiene.FilesCount),
-            [("File", 40), ("Note", 60)],
+            [(ReportTexts.Hygiene_File, 40), (ReportTexts.Field_Note, 60)],
             hygiene.MissingFiles.Select(f => new[] { ReportHtml.Encode(f.Name), Note(f.Note, noteUrl, details: true) }));
 
         var report = new ReportDocument
@@ -68,7 +65,7 @@ public static class HygieneReport
             FileNameBase = string.IsNullOrWhiteSpace(repository) ? Title : $"{Title} - {repository}",
             BodyHtml = body.ToString()
         };
-        report.Meta.Add(new ReportMetaItem("Generated", generatedAt.ToString("g")));
+        report.Meta.Add(new ReportMetaItem(ReportTexts.Field_Generated, generatedAt.ToString("g")));
         return report;
     }
 
@@ -81,7 +78,7 @@ public static class HygieneReport
         if (warning != null)
             body.AppendLine($"<p class=\"knt-notice\">{ReportHtml.Encode(warning)}</p>");
         if (count == 0)
-            body.AppendLine("<p class=\"knt-empty\">Nothing found.</p>");
+            body.AppendLine($"<p class=\"knt-empty\">{ReportHtml.Encode(ReportTexts.Hygiene_NothingFound)}</p>");
         else if (count > 0)
         {
             body.AppendLine("<table class=\"knt-grid\">");
@@ -94,6 +91,8 @@ public static class HygieneReport
         }
         body.AppendLine("</section>");
     }
+
+    private static string Muted(string text) => $"<span class=\"knt-muted\">{ReportHtml.Encode(text)}</span>";
 
     private static string Note(HygieneNoteDto note, Func<int, string> noteUrl, bool details = false)
     {

@@ -1,3 +1,4 @@
+using System.Globalization;
 using KNote.Reports;
 
 namespace KNote.ClientWin.Tests;
@@ -16,6 +17,28 @@ public class ReportHtmlTests
         StringAssert.Contains(landscape, "<body class=\"knt-landscape\">");
         StringAssert.Contains(portrait, "size: A4 portrait");
         StringAssert.Contains(portrait, "counter(pages)");
+    }
+
+    [TestMethod]
+    public void Render_InTheLanguageOfTheInterface_TranslatesItsTextsAndTheFooter()
+    {
+        var previous = CultureInfo.CurrentUICulture;
+        CultureInfo.CurrentUICulture = CultureInfo.GetCultureInfo("es");
+        try
+        {
+            var context = new NotesListContext { Source = NotesListSource.Folder, FolderPath = @"Home\Work" };
+            var snapshot = NotesGridColumns.Snapshot([], compact: false);
+            var html = ReportHtml.Render(NotesListReport.Build(snapshot, context, new DateTime(2026, 12, 20)));
+
+            StringAssert.Contains(html, "<html lang=\"es\">");
+            StringAssert.Contains(html, "Lista de notas");
+            StringAssert.Contains(html, "No hay notas en esta lista.");
+            StringAssert.Contains(html, "content: \"Página \" counter(page) \" de \" counter(pages);");
+        }
+        finally
+        {
+            CultureInfo.CurrentUICulture = previous;
+        }
     }
 
     [TestMethod]

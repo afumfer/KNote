@@ -2,7 +2,9 @@ using System.Net;
 using System.Reflection;
 using System.Text;
 using System.Text.RegularExpressions;
+using System.Globalization;
 using KNote.Model;
+using KNote.Reports.Resources;
 
 namespace KNote.Reports;
 
@@ -36,7 +38,7 @@ public static class ReportHtml
 
         var html = new StringBuilder();
         html.AppendLine("<!DOCTYPE html>");
-        html.AppendLine("<html lang=\"en\">");
+        html.AppendLine($"<html lang=\"{Encode(CultureInfo.CurrentUICulture.Name)}\">");
         html.AppendLine("<head>");
         html.AppendLine("<meta charset=\"utf-8\">");
         html.AppendLine($"<title>{Encode(string.IsNullOrWhiteSpace(report.Heading) ? report.Title : $"{report.Title} - {report.Heading}")}</title>");
@@ -45,7 +47,7 @@ public static class ReportHtml
         html.AppendLine($"@page {{ size: A4 {orientation};");
         html.AppendLine($"  @top-right {{ content: {CssString(Truncate(runningHeader, MaxRunningHeaderLength))}; }}");
         html.AppendLine($"  @bottom-left {{ content: {CssString(footer)}; }}");
-        html.AppendLine("  @bottom-right { content: \"Page \" counter(page) \" of \" counter(pages); }");
+        html.AppendLine($"  @bottom-right {{ content: {PageOfPages()}; }}");
         html.AppendLine("}");
         // The first page already shows the full header band.
         html.AppendLine("@page :first { @top-right { content: none; } }");
@@ -110,6 +112,15 @@ public static class ReportHtml
     // Placeholder for the page number an element (by id) ends up on - filled by FillPageReferences once
     // the report has been paginated (ReportDocument.ResolvePageReferences). The element must also be the
     // target of an internal link (<a href="#id">) for Chromium to record its page in the printed PDF.
+    // "Page {0} of {1}" in the language of the report, as the CSS content of the footer: its texts and the page counters.
+    private static string PageOfPages()
+        => string.Join(" ", Regex.Split(ReportTexts.Report_PageOfPages, @"(\{[01]\})").Where(p => p.Length > 0)
+            .Select(p => p switch { "{0}" => "counter(page)", "{1}" => "counter(pages)", _ => CssString(p) }));
+
+    // "Web page: <link>", for a note whose description is a link.
+    public static string WebPage(string url)
+        => string.Format(Encode(ReportTexts.Report_WebPage), $"<a href=\"{Encode(url)}\">{Encode(url)}</a>");
+
     public static string PageReference(string targetId)
         => $"<span class=\"knt-pageref\" data-ref=\"{Encode(targetId)}\"></span>";
 

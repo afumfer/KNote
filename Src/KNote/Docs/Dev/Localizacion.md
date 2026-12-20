@@ -60,6 +60,9 @@ satélite y `ResourceManager`, por `CultureInfo.CurrentUICulture`. El plan por f
 - **Textos que se juntan** (`" · {0} failed"`): sus espacios de los extremos son los mismos en todas las traducciones (lo comprueba
   el test). Un salto de línea dentro de un `<value>` se escribe `&#xA;`: con `core.autocrlf` git lo dejaría en CR LF.
 - **Al añadir o cambiar un texto, cambian el neutro y todas sus traducciones** en el mismo commit.
+- **Informes** (`Reports`, `ReportTexts`): el HTML lleva `<html lang>` del idioma de la interfaz y el pie «Page {0} of {1}» se pasa a
+  CSS con sus contadores (`ReportHtml.PageOfPages`). Las columnas de `NotesGridColumns` se construyen en cada llamada (el `Server`
+  atiende cada petición en su idioma). El `lang` de un libro (`NotesBook`) es el de su contenido.
 
 ## Qué se queda en inglés
 

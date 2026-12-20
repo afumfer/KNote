@@ -1,0 +1,380 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <resheader name="resmimetype">
+    <value>text/microsoft-resx</value>
+  </resheader>
+  <resheader name="version">
+    <value>2.0</value>
+  </resheader>
+  <resheader name="reader">
+    <value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <resheader name="writer">
+    <value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <data name="Field_Folder" xml:space="preserve">
+    <value>Folder</value>
+    <comment>A field or a column of a report.</comment>
+  </data>
+  <data name="Field_Topic" xml:space="preserve">
+    <value>Topic</value>
+    <comment>A field or a column of a report.</comment>
+  </data>
+  <data name="Field_Tags" xml:space="preserve">
+    <value>Tags</value>
+    <comment>A field or a column of a report.</comment>
+  </data>
+  <data name="Field_Status" xml:space="preserve">
+    <value>Status</value>
+    <comment>A field or a column of a report.</comment>
+  </data>
+  <data name="Field_Created" xml:space="preserve">
+    <value>Created</value>
+    <comment>A field or a column of a report.</comment>
+  </data>
+  <data name="Field_Modified" xml:space="preserve">
+    <value>Modified</value>
+    <comment>A field or a column of a report.</comment>
+  </data>
+  <data name="Field_Priority" xml:space="preserve">
+    <value>Priority</value>
+    <comment>A field or a column of a report.</comment>
+  </data>
+  <data name="Field_NoteType" xml:space="preserve">
+    <value>Note type</value>
+    <comment>A field or a column of a report.</comment>
+  </data>
+  <data name="Field_Description" xml:space="preserve">
+    <value>Description</value>
+    <comment>A field or a column of a report.</comment>
+  </data>
+  <data name="Field_Note" xml:space="preserve">
+    <value>Note</value>
+    <comment>A field or a column of a report.</comment>
+  </data>
+  <data name="Field_Similarity" xml:space="preserve">
+    <value>Similarity</value>
+    <comment>A field or a column of a report.</comment>
+  </data>
+  <data name="Field_Repository" xml:space="preserve">
+    <value>Repository</value>
+    <comment>A field of the header of a report.</comment>
+  </data>
+  <data name="Field_Generated" xml:space="preserve">
+    <value>Generated</value>
+    <comment>A field of the header of a report: when it was made.</comment>
+  </data>
+  <data name="Field_Attribute" xml:space="preserve">
+    <value>Attribute</value>
+    <comment>A field or a column of a report.</comment>
+  </data>
+  <data name="Field_Notes" xml:space="preserve">
+    <value>Notes</value>
+    <comment>A field of the header of a report: how many notes.</comment>
+  </data>
+  <data name="Report_PageOfPages" xml:space="preserve">
+    <value>Page {0} of {1}</value>
+    <comment>The footer of each page: {0} the page, {1} how many pages.</comment>
+  </data>
+  <data name="Report_NoTopic" xml:space="preserve">
+    <value>(No topic)</value>
+  </data>
+  <data name="Report_WebPage" xml:space="preserve">
+    <value>Web page: {0}</value>
+    <comment>{0}: the link.</comment>
+  </data>
+  <data name="Report_NoNotesInList" xml:space="preserve">
+    <value>There are no notes in this list.</value>
+  </data>
+  <data name="Report_ListTextFilter" xml:space="preserve">
+    <value>List text filter: {0}</value>
+  </data>
+  <data name="Report_FileNameFallback" xml:space="preserve">
+    <value>KNote report</value>
+    <comment>The name of the file of a report without another one.</comment>
+  </data>
+  <data name="Report_NoteNotExists" xml:space="preserve">
+    <value>The note doesn't exist.</value>
+  </data>
+  <data name="Report_NoFolderSelected" xml:space="preserve">
+    <value>No folder selected.</value>
+  </data>
+  <data name="Hygiene_Title" xml:space="preserve">
+    <value>Repository hygiene</value>
+  </data>
+  <data name="Hygiene_PossibleDuplicates" xml:space="preserve">
+    <value>Possible duplicates</value>
+  </data>
+  <data name="Hygiene_PossibleDuplicatesHelp" xml:space="preserve">
+    <value>Pairs of notes that say almost the same; they may also be two versions or a translation. «Dismiss», in the tab «Trace notes» of either note, takes a pair out of this list.</value>
+  </data>
+  <data name="Hygiene_OtherNote" xml:space="preserve">
+    <value>Other note</value>
+  </data>
+  <data name="Hygiene_ShortForgotten" xml:space="preserve">
+    <value>Short forgotten notes</value>
+  </data>
+  <data name="Hygiene_ShortForgottenHelp" xml:space="preserve">
+    <value>Less than {0} characters, without files, tasks or alarms that are on, and not modified for {1} months.</value>
+    <comment>{0}: characters, {1}: months.</comment>
+  </data>
+  <data name="Hygiene_Characters" xml:space="preserve">
+    <value>Characters</value>
+  </data>
+  <data name="Hygiene_LonelyFolders" xml:space="preserve">
+    <value>Folders with nothing or only one note</value>
+  </data>
+  <data name="Hygiene_WithoutSubfolders" xml:space="preserve">
+    <value>Without subfolders.</value>
+  </data>
+  <data name="Hygiene_ItsOnlyNote" xml:space="preserve">
+    <value>Its only note</value>
+  </data>
+  <data name="Hygiene_Empty" xml:space="preserve">
+    <value>Empty</value>
+  </data>
+  <data name="Hygiene_SystemNote" xml:space="preserve">
+    <value>A note of the system</value>
+  </data>
+  <data name="Hygiene_LostFiles" xml:space="preserve">
+    <value>Lost files</value>
+  </data>
+  <data name="Hygiene_LostFilesHelp" xml:space="preserve">
+    <value>Files that their note still lists but that are not in the resources folder. Copy them there from a backup or, if there is none, attach them again or delete them from their note.</value>
+  </data>
+  <data name="Hygiene_File" xml:space="preserve">
+    <value>File</value>
+  </data>
+  <data name="Hygiene_NothingFound" xml:space="preserve">
+    <value>Nothing found.</value>
+  </data>
+  <data name="Detail_Title" xml:space="preserve">
+    <value>Note details</value>
+  </data>
+  <data name="Detail_FileNameNew" xml:space="preserve">
+    <value>Note - {0}</value>
+    <comment>The name of the file: {0} the topic.</comment>
+  </data>
+  <data name="Detail_FileName" xml:space="preserve">
+    <value>Note {0} - {1}</value>
+    <comment>The name of the file: {0} the number, {1} the topic.</comment>
+  </data>
+  <data name="Detail_NoteNumber" xml:space="preserve">
+    <value>Note number</value>
+  </data>
+  <data name="Detail_New" xml:space="preserve">
+    <value>(new)</value>
+  </data>
+  <data name="Detail_FolderNumber" xml:space="preserve">
+    <value>Folder number</value>
+  </data>
+  <data name="Detail_NewNote" xml:space="preserve">
+    <value>New note</value>
+  </data>
+  <data name="Detail_NewNoteNotice" xml:space="preserve">
+    <value>Not saved yet: printed as shown in the editor.</value>
+  </data>
+  <data name="Detail_UnsavedChanges" xml:space="preserve">
+    <value>Unsaved changes</value>
+  </data>
+  <data name="Detail_UnsavedChangesNotice" xml:space="preserve">
+    <value>Printed as shown in the editor, including changes not saved yet.</value>
+  </data>
+  <data name="Detail_Properties" xml:space="preserve">
+    <value>Properties</value>
+  </data>
+  <data name="Detail_NoDescription" xml:space="preserve">
+    <value>No description.</value>
+  </data>
+  <data name="Detail_Attributes" xml:space="preserve">
+    <value>Attributes</value>
+  </data>
+  <data name="Detail_NoAttributes" xml:space="preserve">
+    <value>No attributes.</value>
+  </data>
+  <data name="Detail_Value" xml:space="preserve">
+    <value>Value</value>
+  </data>
+  <data name="Detail_Resources" xml:space="preserve">
+    <value>Resources</value>
+  </data>
+  <data name="Detail_NoResources" xml:space="preserve">
+    <value>No resources.</value>
+  </data>
+  <data name="Detail_Tasks" xml:space="preserve">
+    <value>Tasks</value>
+  </data>
+  <data name="Detail_NoTasks" xml:space="preserve">
+    <value>No tasks.</value>
+  </data>
+  <data name="Detail_Task" xml:space="preserve">
+    <value>Task</value>
+  </data>
+  <data name="Detail_Responsible" xml:space="preserve">
+    <value>Responsible</value>
+  </data>
+  <data name="Detail_Dates" xml:space="preserve">
+    <value>Dates</value>
+  </data>
+  <data name="Detail_Effort" xml:space="preserve">
+    <value>Effort</value>
+  </data>
+  <data name="Detail_Resolved" xml:space="preserve">
+    <value>Resolved</value>
+  </data>
+  <data name="Detail_Pending" xml:space="preserve">
+    <value>Pending</value>
+  </data>
+  <data name="Detail_PriorityN" xml:space="preserve">
+    <value>Priority {0}</value>
+  </data>
+  <data name="Detail_Start" xml:space="preserve">
+    <value>Start</value>
+  </data>
+  <data name="Detail_End" xml:space="preserve">
+    <value>End</value>
+  </data>
+  <data name="Detail_ExpectedStart" xml:space="preserve">
+    <value>Expected start</value>
+  </data>
+  <data name="Detail_ExpectedEnd" xml:space="preserve">
+    <value>Expected end</value>
+  </data>
+  <data name="Detail_Estimated" xml:space="preserve">
+    <value>Estimated</value>
+  </data>
+  <data name="Detail_Spent" xml:space="preserve">
+    <value>Spent</value>
+  </data>
+  <data name="Detail_Difficulty" xml:space="preserve">
+    <value>Difficulty</value>
+  </data>
+  <data name="Detail_TraceNotes" xml:space="preserve">
+    <value>Trace notes</value>
+  </data>
+  <data name="Detail_TraceNotesFrom" xml:space="preserve">
+    <value>Trace notes from</value>
+  </data>
+  <data name="Detail_TraceNotesTo" xml:space="preserve">
+    <value>Trace notes to</value>
+  </data>
+  <data name="Detail_None" xml:space="preserve">
+    <value>None.</value>
+  </data>
+  <data name="Detail_Number" xml:space="preserve">
+    <value>Number</value>
+  </data>
+  <data name="Detail_Type" xml:space="preserve">
+    <value>Type</value>
+  </data>
+  <data name="Detail_Order" xml:space="preserve">
+    <value>Order</value>
+  </data>
+  <data name="Detail_Weight" xml:space="preserve">
+    <value>Weight</value>
+  </data>
+  <data name="Detail_FileKind" xml:space="preserve">
+    <value>FILE</value>
+    <comment>Instead of the thumbnail of a resource that has no extension.</comment>
+  </data>
+  <data name="Book_Title" xml:space="preserve">
+    <value>Notes book</value>
+  </data>
+  <data name="Book_FileNamePrefix" xml:space="preserve">
+    <value>Book</value>
+    <comment>The start of the name of the file of a book.</comment>
+  </data>
+  <data name="Book_OneChapter" xml:space="preserve">
+    <value>1 chapter</value>
+  </data>
+  <data name="Book_Chapters" xml:space="preserve">
+    <value>{0} chapters</value>
+  </data>
+  <data name="Book_Contents" xml:space="preserve">
+    <value>Contents</value>
+  </data>
+  <data name="Book_Chapter" xml:space="preserve">
+    <value>Chapter {0}</value>
+  </data>
+  <data name="Book_NoText" xml:space="preserve">
+    <value>This note has no text.</value>
+  </data>
+  <data name="List_Title" xml:space="preserve">
+    <value>Notes list</value>
+  </data>
+  <data name="List_NoFolderSelected" xml:space="preserve">
+    <value>(No folder selected)</value>
+  </data>
+  <data name="List_SearchHeading" xml:space="preserve">
+    <value>Search: {0}</value>
+  </data>
+  <data name="List_FilterHeading" xml:space="preserve">
+    <value>Filter: {0}</value>
+  </data>
+  <data name="List_FolderNumber" xml:space="preserve">
+    <value>Folder number {0}</value>
+  </data>
+  <data name="List_SearchedByMeaning" xml:space="preserve">
+    <value>Searched by meaning</value>
+  </data>
+  <data name="List_SearchedIn" xml:space="preserve">
+    <value>Searched in: {0}</value>
+    <comment>{0}: where (topic, description, tasks, resources).</comment>
+  </data>
+  <data name="List_FileNamePrefix" xml:space="preserve">
+    <value>Notes</value>
+    <comment>The start of the name of the file of a list of notes.</comment>
+  </data>
+  <data name="List_FileSearch" xml:space="preserve">
+    <value>Search {0}</value>
+    <comment>In the name of the file: {0} the text searched.</comment>
+  </data>
+  <data name="List_FileFilter" xml:space="preserve">
+    <value>Filter {0}</value>
+    <comment>In the name of the file: {0} the criteria.</comment>
+  </data>
+  <data name="List_DescriptionAlsoTasks" xml:space="preserve">
+    <value>{0} (also in the tasks)</value>
+  </data>
+  <data name="List_DescriptionAlsoResources" xml:space="preserve">
+    <value>{0} (also in the resources)</value>
+  </data>
+  <data name="List_DescriptionAlsoBoth" xml:space="preserve">
+    <value>{0} (also in the tasks and the resources)</value>
+  </data>
+  <data name="List_FolderAndSubfolders" xml:space="preserve">
+    <value>{0} (and subfolders)</value>
+  </data>
+  <data name="List_TalksAbout" xml:space="preserve">
+    <value>Talks about</value>
+  </data>
+  <data name="List_NoCriteria" xml:space="preserve">
+    <value>(no criteria)</value>
+  </data>
+  <data name="List_ScopeTopic" xml:space="preserve">
+    <value>topic</value>
+    <comment>Where a search looked.</comment>
+  </data>
+  <data name="List_ScopeDescription" xml:space="preserve">
+    <value>description</value>
+    <comment>Where a search looked.</comment>
+  </data>
+  <data name="List_ScopeTasks" xml:space="preserve">
+    <value>tasks</value>
+    <comment>Where a search looked.</comment>
+  </data>
+  <data name="List_ScopeResources" xml:space="preserve">
+    <value>resources</value>
+    <comment>Where a search looked.</comment>
+  </data>
+  <data name="List_NotesOfLoaded" xml:space="preserve">
+    <value>{0} of {1}</value>
+    <comment>How many notes: {0} the ones shown, {1} the ones loaded.</comment>
+  </data>
+  <data name="List_OneNote" xml:space="preserve">
+    <value>1 note</value>
+  </data>
+  <data name="List_NotesCount" xml:space="preserve">
+    <value>{0} notes</value>
+  </data>
+</root>
