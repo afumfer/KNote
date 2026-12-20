@@ -111,7 +111,8 @@ cambia también `ClientWin` y el JSON de la API.
 - **Ventanas de la app** (`AppStoreService/KntWindows`, `js/kntWindows.js`): ver, editar y crear notas, el asistente y el chat room se
   abren en su ventana (`KntWindowLayout`). **El navegador solo deja abrirla justo tras un clic o una tecla: ninguna espera delante.** Cada
   ventana es otra instancia de la app (su `AppState`): lo que necesite se le pasa en la URL. Al guardar, `NotifyNoteSavedAsync` avisa a
-  las demás (`KntWindows.NoteSaved`). Cerrar con cambios pregunta con `WatchUnsavedChangesAsync`, **sin `NavigationLock`** (preguntaría
+  las demás (`KntWindows.NoteSaved`); lo que se guarda al momento y no es la nota (tareas, alarmas), con `NotifyNotePartChangedAsync`
+  (`NotePartChanged`), nunca con `NoteSaved` (otro editor de la nota diría que cambió). Cerrar con cambios pregunta con `WatchUnsavedChangesAsync`, **sin `NavigationLock`** (preguntaría
   siempre).
 - Un componente suscrito a `AppState.OnChange` implementa `IDisposable` y se desuscribe. `Nullable` activado: `[Parameter]
   [EditorRequired] public NoteDto Note { get; set; } = null!;`.

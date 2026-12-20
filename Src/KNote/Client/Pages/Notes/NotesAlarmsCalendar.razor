@@ -14,15 +14,10 @@
 @* The alarms calendar (read-only): the alarms of the notes in a day, week or month calendar, with the filters of the
    toolbar, and the alarm selected, with its note, at the right. A periodic alarm is shown every time it fires, from
    the creation of its note on (the Server expands them, Notes.GetAlarmsCalendarAsync); in the week and month views,
-   one of every few minutes is shown once a day. The calendar's own header is hidden: the toolbar moves it. *@
+   one of every few minutes is shown once a day. The calendar's own header is hidden: the toolbar moves it. Refresh
+   reads the period shown again, and so does an alarm or a note saved in another window of the app. *@
 
-<KntIndexHeader Section="KntSections.Alarms">
-    <IndexMenu>
-        <RadzenMenu>
-            <RadzenMenuItem Text="Refresh" Icon="refresh" Click="ReloadAsync" />
-        </RadzenMenu>
-    </IndexMenu>
-</KntIndexHeader>
+<KntIndexHeader Section="KntSections.Alarms" Subtitle="@Summary" />
 
 <div class="knt-alarms-page">
     <RadzenCard class="rz-p-2 knt-alarms-toolbar">
@@ -43,17 +38,15 @@
                                   Click="@(() => MoveAsync(1))" aria-label="@($"Next {ViewName}")" title="@($"Next {ViewName}")" />
                 </RadzenStack>
                 <span class="knt-alarms-title" aria-live="polite">@scheduler?.SelectedView?.Title</span>
-                <span class="knt-alarms-summary">
-                    @if (loadFailed)
-                    {
+                <RadzenButton Text="Refresh" Icon="refresh" Variant="Variant.Text" ButtonStyle="ButtonStyle.Base" Size="ButtonSize.Small"
+                              Click="ReloadAsync" IsBusy="@(reading > 0)" BusyText="Refresh" />
+                @if (loadFailed)
+                {
+                    <span class="knt-alarms-summary">
                         <span class="knt-load-error-text"><RadzenIcon Icon="error" /> The alarms could not be loaded.</span>
                         <RadzenButton Text="Retry" Icon="refresh" ButtonStyle="ButtonStyle.Primary" Size="ButtonSize.Small" Click="ReloadAsync" />
-                    }
-                    else if (calendar != null)
-                    {
-                        @Summary
-                    }
-                </span>
+                    </span>
+                }
             </RadzenStack>
 
             <RadzenStack Orientation="Orientation.Horizontal" AlignItems="AlignItems.Center" Wrap="FlexWrap.Wrap" Gap="0.5rem 0.75rem" class="knt-alarms-filters">
@@ -147,7 +140,11 @@
     private AlarmsCalendarDto? calendar;
     private List<AlarmAppointment> appointments = new();
     private bool loadFailed;
+    // The period is being read (Refresh is busy meanwhile).
+    private int reading;
     private readonly KntLatestRequest calendarRequest = new();
+    // The reads that only stop on leaving the page (the selected alarm's).
+    private readonly CancellationTokenSource disposal = new();
 
     private AlarmCalendarItemDto? selectedAlarm;
     private AlarmOccurrenceDto? selectedOccurrence;
@@ -155,11 +152,15 @@
 
     private string ViewName => viewIndex switch { 0 => "day", 1 => "week", _ => "month" };
 
+    // Below the page's title, as the folder's path in the Tree panel; a blank line until it is known (the header doesn't
+    // change its height), and when the period could not be read (the toolbar says it).
     private string Summary
     {
         get
         {
-            if (calendar!.Alarms.Count == 0)
+            if (calendar == null)
+                return " ";
+            if (calendar.Alarms.Count == 0)
                 return "No alarms in this period";
             var text = $"{calendar.Alarms.Count} {(calendar.Alarms.Count == 1 ? "alarm" : "alarms")} · {calendar.Occurrences.Count} {(calendar.Occurrences.Count == 1 ? "activation" : "activations")}";
             return calendar.Truncated ? text + " (too many: only the first ones are shown)" : text;
@@ -176,6 +177,7 @@
 
         canEdit = KntAccess.HasRole((await AuthenticationState).User, EnumRoles.Staff);
         kntWindows.NoteSaved += OnNoteSaved;
+        kntWindows.NotePartChanged += OnNotePartChanged;
 
         // The user filter starts with the user signed in (all users if the list can't be read).
         var users = await store.Users.GetAllAsync();
@@ -190,7 +192,10 @@
     public void Dispose()
     {
         kntWindows.NoteSaved -= OnNoteSaved;
+        kntWindows.NotePartChanged -= OnNotePartChanged;
         calendarRequest.Dispose();
+        disposal.Cancel();
+        disposal.Dispose();
     }
 
     private async Task OnLoadData(SchedulerLoadDataEventArgs args)
@@ -214,7 +219,16 @@
             GroupFrequentByDay = groupByDay
         };
 
-        var request = await calendarRequest.RunAsync(ct => store.Notes.GetAlarmsCalendarAsync(filter, ct));
+        KntRequestResult<Result<AlarmsCalendarDto>> request;
+        reading++;
+        try
+        {
+            request = await calendarRequest.RunAsync(ct => store.Notes.GetAlarmsCalendarAsync(filter, ct));
+        }
+        finally
+        {
+            reading--;
+        }
         if (request.Canceled)
             return;
 
@@ -222,7 +236,7 @@
         loadFailed = !result.IsValid;
         calendar = result.IsValid ? result.Entity : null;
         appointments = calendar == null ? new() : Appointments(calendar);
-        SyncSelection();
+        await SyncSelectionAsync();
     }
 
     private static List<AlarmAppointment> Appointments(AlarmsCalendarDto calendar)
@@ -234,21 +248,49 @@
             .ToList();
     }
 
-    // The alarm selected stays selected (with its new data) while it fires in the period; otherwise its detail stays,
-    // saying that it isn't in the period.
-    private void SyncSelection()
+    // The alarm selected stays selected, with its new data: the calendar's while it fires in the period (the same
+    // occurrence if it is still there, else one of that day, else its first one); otherwise its note's, saying that it
+    // isn't in the period (it may have left the period or the filters). If it was deleted, nothing is selected.
+    private async Task SyncSelectionAsync()
     {
-        if (selectedAlarm == null)
+        var current = selectedAlarm;
+        var shown = calendar;
+        // Without a calendar (it could not be read) the detail stays as it was.
+        if (current == null || shown == null)
             return;
 
-        var fresh = calendar?.Alarms.FirstOrDefault(a => a.KMessageId == selectedAlarm.KMessageId);
-        selectedOutOfRange = fresh == null;
+        var fresh = shown.Alarms.FirstOrDefault(a => a.KMessageId == current.KMessageId);
         if (fresh != null)
+        {
+            var occurrences = appointments.Where(a => a.Alarm.KMessageId == fresh.KMessageId).Select(a => a.Occurrence).ToList();
+            var previous = selectedOccurrence;
             selectedAlarm = fresh;
-        selectedOccurrence = appointments
-            .Where(a => a.Alarm.KMessageId == selectedAlarm.KMessageId)
-            .Select(a => a.Occurrence)
-            .FirstOrDefault(o => selectedOccurrence == null || o.DateTime.Date == selectedOccurrence.DateTime.Date);
+            selectedOutOfRange = false;
+            selectedOccurrence = occurrences.FirstOrDefault(o => o.DateTime == previous?.DateTime)
+                ?? occurrences.FirstOrDefault(o => o.DateTime.Date == previous?.DateTime.Date)
+                ?? occurrences.FirstOrDefault();
+            return;
+        }
+
+        selectedOccurrence = null;
+        selectedOutOfRange = true;
+        if (current.NoteId is not Guid noteId)
+            return;
+
+        var alarms = await store.Notes.GetAlarmsAsync(noteId, disposal.Token);
+        // Another alarm selected, or the period read again, meanwhile: that read decides.
+        if (selectedAlarm != current || calendar != shown || !alarms.IsValid)
+            return;
+        var alarm = alarms.Entity.FirstOrDefault(a => a.KMessageId == current.KMessageId);
+        if (alarm == null)
+        {
+            selectedAlarm = null;
+            selectedOutOfRange = false;
+            return;
+        }
+        var updated = current.GetSimpleDto<AlarmCalendarItemDto>();
+        updated.SetSimpleDto(alarm);
+        selectedAlarm = updated;
     }
 
     // Reads the period shown again (a filter changed, Refresh, Retry): through the scheduler, which calls LoadData.
@@ -341,8 +383,21 @@
             args.Attributes["style"] = "background-color: var(--rz-warning-lighter);";
     }
 
-    // A note saved in its window may have changed its alarms.
-    private void OnNoteSaved(Guid noteId) => _ = InvokeAsync(ReloadAsync);
+    // A note saved in its window may have changed its alarms; an alarm saved or deleted, the same. Read again always:
+    // the alarm may come into or leave the period or the filters; if what is shown doesn't change, nothing moves.
+    private void OnNoteSaved(Guid noteId) => RefreshInBackground();
+
+    private void OnNotePartChanged(Guid noteId, KntNotePart part)
+    {
+        if (part == KntNotePart.Alarms)
+            RefreshInBackground();
+    }
+
+    private void RefreshInBackground() => _ = InvokeAsync(async () =>
+    {
+        await ReloadAsync();
+        StateHasChanged();
+    });
 
     private sealed record UserOption(Guid Id, string Text);
 

@@ -807,6 +807,7 @@
         var result = await webApiService.Notes.SaveNoteTaskAsync(task);
         if (result.IsValid)
         {
+            await kntWindows.NotifyNotePartChangedAsync(Note.NoteId, KntNotePart.Tasks);
             tasks = null;
             await ShowPanel(3);
         }
@@ -823,6 +824,7 @@
         var result = await webApiService.Notes.DeleteNoteTaskAsync(task.NoteTaskId);
         if (result.IsValid)
         {
+            await kntWindows.NotifyNotePartChangedAsync(Note.NoteId, KntNotePart.Tasks);
             tasks = null;
             await ShowPanel(3);
         }
@@ -868,6 +870,8 @@
     {
         alarm.NoteId = Note.NoteId;
         var result = await webApiService.Notes.SaveAlarmAsync(alarm);
+        if (result.IsValid)
+            await kntWindows.NotifyNotePartChangedAsync(Note.NoteId, KntNotePart.Alarms);
         return result.IsValid;
     }
 
@@ -882,6 +886,7 @@
         var result = await webApiService.Notes.DeleteAlarmAsync(alarm.KMessageId);
         if (result.IsValid)
         {
+            await kntWindows.NotifyNotePartChangedAsync(Note.NoteId, KntNotePart.Alarms);
             alarms = null;
             await ShowPanel(4);
         }
