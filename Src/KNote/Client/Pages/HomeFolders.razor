@@ -1,6 +1,6 @@
 ﻿@* Home's side panel: Home itself first, then the folders directly inside it. Choosing one shows its notes
    (the page decides which, through SelectedFolderIdChanged); null stands for Home. *@
-<nav class="knt-home-folders" aria-label="Home folders">
+<nav class="knt-home-folders" aria-label="@WebTexts.HomeFolders_HomeFolders">
     <button type="button" class="@ItemClass(null)" aria-current="@AriaCurrent(null)" @onclick="@(() => SelectAsync(null))">
         <RadzenIcon Icon="@KntSections.Home.Icon" />
         <span class="knt-home-folder-name">@KntSections.Home.Text</span>

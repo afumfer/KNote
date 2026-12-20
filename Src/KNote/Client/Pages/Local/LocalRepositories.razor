@@ -8,35 +8,35 @@
 @inject DialogService dialogService
 @inject ContextMenuService contextMenuService
 
-<KntFormSection Icon="database" Title="Repositories"
-                Description="The notebooks of this computer. Unlinking one only removes it from the list: its database is never deleted.">
+<KntFormSection Icon="database" Title="@WebTexts.LocalRepositories_Repositories"
+                Description="@WebTexts.LocalRepositories_TheNotebooksOfThisComputerUnlinking">
     <div class="knt-local-actions">
-        <RadzenButton Text="New repository" Icon="add" Size="ButtonSize.Small" Click="() => OnAdd(LocalRepositoryKind.New)" />
-        <RadzenButton Text="Link existing database" Icon="link" Size="ButtonSize.Small" Variant="Variant.Outlined" Click="() => OnAdd(LocalRepositoryKind.Existing)" />
-        <RadzenButton Text="Link SQL Server" Icon="dns" Size="ButtonSize.Small" Variant="Variant.Outlined" Click="() => OnAdd(LocalRepositoryKind.SqlServer)" />
+        <RadzenButton Text="@WebTexts.LocalRepositories_NewRepository" Icon="add" Size="ButtonSize.Small" Click="() => OnAdd(LocalRepositoryKind.New)" />
+        <RadzenButton Text="@WebTexts.LocalRepositories_LinkExistingDatabase" Icon="link" Size="ButtonSize.Small" Variant="Variant.Outlined" Click="() => OnAdd(LocalRepositoryKind.Existing)" />
+        <RadzenButton Text="@WebTexts.LocalRepositories_LinkSQLServer" Icon="dns" Size="ButtonSize.Small" Variant="Variant.Outlined" Click="() => OnAdd(LocalRepositoryKind.SqlServer)" />
     </div>
     <EntityList List="repositories" LoadFailed="loadFailed" Retry="Load">
         <AllItems>
             <RadzenDataGrid Data="@repositories" TItem="LocalRepositoryDto" Density="@Density.Compact" AllowColumnResize="true"
                             class="knt-list" AllowAlternatingRows="false" CellContextMenu="OnCellContextMenu">
                 <Columns>
-                    <RadzenDataGridColumn TItem="LocalRepositoryDto" Title="Name">
+                    <RadzenDataGridColumn TItem="LocalRepositoryDto" Title="@WebTexts.Folder_Name">
                         <Template Context="repository">
                             @repository.Name
                             @if (repository.IsDefault)
                             {
-                                <RadzenBadge Text="Default" BadgeStyle="BadgeStyle.Primary" Shade="Shade.Lighter" IsPill="true" class="knt-local-badge" />
+                                <RadzenBadge Text="@WebTexts.Themes_Default" BadgeStyle="BadgeStyle.Primary" Shade="Shade.Lighter" IsPill="true" class="knt-local-badge" />
                             }
                             @if (!repository.IsOpen)
                             {
-                                <RadzenBadge Text="Not open" BadgeStyle="BadgeStyle.Danger" Shade="Shade.Lighter" IsPill="true" class="knt-local-badge" />
+                                <RadzenBadge Text="@WebTexts.LocalRepositories_NotOpen" BadgeStyle="BadgeStyle.Danger" Shade="Shade.Lighter" IsPill="true" class="knt-local-badge" />
                             }
                         </Template>
                     </RadzenDataGridColumn>
-                    <RadzenDataGridColumn TItem="LocalRepositoryDto" Title="Database">
+                    <RadzenDataGridColumn TItem="LocalRepositoryDto" Title="@WebTexts.LocalRepositories_Database">
                         <Template Context="repository"><span class="knt-local-path">@repository.Database</span></Template>
                     </RadzenDataGridColumn>
-                    <RadzenDataGridColumn TItem="LocalRepositoryDto" Title="Resources folder">
+                    <RadzenDataGridColumn TItem="LocalRepositoryDto" Title="@WebTexts.LocalRepositories_ResourcesFolder">
                         <Template Context="repository"><span class="knt-local-path">@repository.ResourcesFolder</span></Template>
                     </RadzenDataGridColumn>
                     <RadzenDataGridColumn TItem="LocalRepositoryDto" Width="56px" Sortable="false">
@@ -75,10 +75,10 @@
     {
         var actions = new List<KntAction>();
         if (repository.IsOpen)
-            actions.Add(new("Rename", "edit", () => OnRename(repository)));
+            actions.Add(new(WebTexts.LocalRepositories_Rename, "edit", () => OnRename(repository)));
         if (repository.IsOpen && !repository.IsDefault)
-            actions.Add(new("Make default", "star", () => Change(() => store.Local.SetDefaultRepositoryAsync(repository.Index))));
-        actions.Add(new("Unlink", "link_off", () => OnUnlink(repository), Danger: true));
+            actions.Add(new(WebTexts.LocalAiProviders_MakeDefault, "star", () => Change(() => store.Local.SetDefaultRepositoryAsync(repository.Index))));
+        actions.Add(new(WebTexts.LocalRepositories_Unlink, "link_off", () => OnUnlink(repository), Danger: true));
         return actions;
     }
 
@@ -95,7 +95,7 @@
 
     private async Task OnRename(LocalRepositoryDto repository)
     {
-        var result = await dialogService.OpenAsync<LocalRepositoryRename>("Rename repository",
+        var result = await dialogService.OpenAsync<LocalRepositoryRename>(WebTexts.LocalWebApi_RenameRepository,
             new Dictionary<string, object?> { { "Repository", repository } }, KntDialogs.Framed(KntDialogs.Small()));
         if (result is List<LocalRepositoryDto> list)
             repositories = list;
@@ -104,8 +104,8 @@
     private async Task OnUnlink(LocalRepositoryDto repository)
     {
         var confirmed = await dialogService.Confirm(
-            $"Unlink the repository - {repository.Name} -? It is only removed from the list: its database ({repository.Database}) is not deleted.",
-            "Unlink repository", new ConfirmOptions { OkButtonText = "Unlink", CancelButtonText = "Cancel" });
+            string.Format(WebTexts.LocalRepositories_UnlinkTheRepositoryItIsOnly, repository.Name, repository.Database),
+            WebTexts.LocalWebApi_UnlinkRepository, new ConfirmOptions { OkButtonText = WebTexts.LocalRepositories_Unlink, CancelButtonText = WebTexts.Folder_Cancel });
         if (confirmed == true)
             await Change(() => store.Local.UnlinkRepositoryAsync(repository.Index));
     }

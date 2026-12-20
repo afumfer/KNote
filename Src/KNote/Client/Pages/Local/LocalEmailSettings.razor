@@ -3,8 +3,8 @@
 
 @inject IStore store
 
-<KntFormSection Icon="mail" Title="E-mail"
-                Description="The account the Email alarms are sent from. They are turned on in each repository: Background jobs › Scheduled › Settings. Gmail needs an app password (see the manual).">
+<KntFormSection Icon="mail" Title="@WebTexts.LocalEmailSettings_EMail"
+                Description="@WebTexts.LocalEmailSettings_TheAccountTheEmailAlarmsAre">
     @if (email == null)
     {
         <RadzenProgressBarCircular ShowValue="false" Mode="ProgressBarMode.Indeterminate" Size="ProgressBarCircularSize.Small" />
@@ -12,30 +12,30 @@
     else
     {
         <div class="knt-local-fields">
-            <KntField Label="SMTP server" Component="Host">
+            <KntField Label="@WebTexts.LocalEmailSettings_SMTPServer" Component="Host">
                 <RadzenTextBox Name="Host" @bind-Value="@email.Host" Placeholder="smtp.gmail.com" />
             </KntField>
-            <KntField Label="Port" Component="Port">
+            <KntField Label="@WebTexts.LocalEmailSettings_Port" Component="Port">
                 <RadzenNumeric Name="Port" TValue="int" @bind-Value="@email.Port" Min="1" Max="65535" ShowUpDown="false" />
             </KntField>
-            <KntField Label="Sender's address" Component="FromAddress">
+            <KntField Label="@WebTexts.LocalEmailSettings_SenderSAddress" Component="FromAddress">
                 <RadzenTextBox Name="FromAddress" @bind-Value="@email.FromAddress" />
             </KntField>
-            <KntField Label="Sender's name" Component="FromDisplayName">
+            <KntField Label="@WebTexts.LocalEmailSettings_SenderSName" Component="FromDisplayName">
                 <RadzenTextBox Name="FromDisplayName" @bind-Value="@email.FromDisplayName" />
             </KntField>
-            <KntField Label="User" Component="Username" Help="Empty: the sender's address.">
+            <KntField Label="@WebTexts.AlarmDetailPane_User" Component="Username" Help="@WebTexts.LocalEmailSettings_EmptyTheSenderSAddress">
                 <RadzenTextBox Name="Username" @bind-Value="@email.Username" />
             </KntField>
-            <KntField Label="Password" Component="Password" Help="@(email.HasPassword ? "Saved: leave it empty to keep it." : "Kept encrypted.")">
+            <KntField Label="@WebTexts.Login_Password" Component="Password" Help="@(email.HasPassword ? WebTexts.LocalAiProviderEdit_SavedLeaveItEmptyToKeep : WebTexts.LocalEmailSettings_KeptEncrypted)">
                 <RadzenPassword Name="Password" @bind-Value="@email.Password" AutoCompleteType="AutoCompleteType.Off" />
             </KntField>
         </div>
-        <KntField Label="Secure connection (SSL/TLS)" Component="EnableSsl">
+        <KntField Label="@WebTexts.LocalEmailSettings_SecureConnectionSSLTLS" Component="EnableSsl">
             <RadzenSwitch Name="EnableSsl" @bind-Value="@email.EnableSsl" />
         </KntField>
         <div class="knt-local-actions">
-            <RadzenButton Text="Save e-mail" Icon="save" Size="ButtonSize.Small" Click="OnSave" IsBusy="@saving.IsBusy" />
+            <RadzenButton Text="@WebTexts.LocalEmailSettings_SaveEMail" Icon="save" Size="ButtonSize.Small" Click="OnSave" IsBusy="@saving.IsBusy" />
         </div>
     }
 </KntFormSection>

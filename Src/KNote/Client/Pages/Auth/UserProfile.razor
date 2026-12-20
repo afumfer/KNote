@@ -10,7 +10,7 @@
 
 @if (profile == null)
 {
-    <text>Loading ... </text>
+    <text>@WebTexts.FolderEdit_Loading </text>
 }
 else
 {
@@ -18,31 +18,31 @@ else
 
         <DataAnnotationsValidator />
 
-        <KntDialogFrame Icon="person" Title="My profile" Subtitle="@profile.UserName" OnClose="OnExit">
+        <KntDialogFrame Icon="person" Title="@WebTexts.AdminLogin_MyProfile" Subtitle="@profile.UserName" OnClose="OnExit">
             <ChildContent>
-                <KntFormSection Icon="badge" Title="Account" Description="Who you are and how to reach you.">
-                    <KntField Label="User name" Component="UserName" Help="To sign in. Only an administrator can change it.">
+                <KntFormSection Icon="badge" Title="@WebTexts.UserProfile_Account" Description="@WebTexts.UserProfile_WhoYouAreAndHowTo">
+                    <KntField Label="@WebTexts.Login_UserName" Component="UserName" Help="@WebTexts.UserProfile_ToSignInOnlyAnAdministrator">
                         <RadzenTextBox Name="UserName" Value="@profile.UserName" Disabled="true" />
                     </KntField>
-                    <KntField Label="Full name" Component="FullName" Required="true">
+                    <KntField Label="@WebTexts.Register_FullName" Component="FullName" Required="true">
                         <RadzenTextBox Name="FullName" @bind-Value="@profile.FullName" AutoCompleteType="AutoCompleteType.Name" />
                         <ValidationMessage For="@(() => profile.FullName)" />
                     </KntField>
-                    <KntField Label="Email" Component="EMail" Required="true" Help="Where a forgotten password is reset.">
+                    <KntField Label="@WebTexts.Alarm_Email" Component="EMail" Required="true" Help="@WebTexts.UserProfile_WhereAForgottenPasswordIsReset">
                         <RadzenTextBox Name="EMail" @bind-Value="@profile.EMail" Placeholder="name@example.com" AutoCompleteType="AutoCompleteType.Email" />
                         <ValidationMessage For="@(() => profile.EMail)" />
                     </KntField>
                     @if (EMailChanged)
                     {
-                        <KntField Label="Current password" Component="CurrentPassword" Required="true" Help="Needed to change the email.">
+                        <KntField Label="@WebTexts.ChangePassword_CurrentPassword" Component="CurrentPassword" Required="true" Help="@WebTexts.UserProfile_NeededToChangeTheEmail">
                             <RadzenPassword Name="CurrentPassword" @bind-Value="@profile.CurrentPassword" AutoCompleteType="AutoCompleteType.CurrentPassword" />
                         </KntField>
                     }
                 </KntFormSection>
             </ChildContent>
             <Footer>
-                <RadzenButton Text="Cancel" Click="OnExit" ButtonStyle="ButtonStyle.Base" Variant="Variant.Text" Disabled="@saving.IsBusy" />
-                <RadzenButton Text="Save" Icon="save" ButtonType="ButtonType.Submit" ButtonStyle="ButtonStyle.Primary" IsBusy="@saving.IsBusy" />
+                <RadzenButton Text="@WebTexts.Folder_Cancel" Click="OnExit" ButtonStyle="ButtonStyle.Base" Variant="Variant.Text" Disabled="@saving.IsBusy" />
+                <RadzenButton Text="@WebTexts.Folder_Save" Icon="save" ButtonType="ButtonType.Submit" ButtonStyle="ButtonStyle.Primary" IsBusy="@saving.IsBusy" />
             </Footer>
         </KntDialogFrame>
 
@@ -81,7 +81,7 @@ else
     {
         if (!formContext.Validate())
         {
-            Notify("Incorrect data, check the required attributes.");
+            Notify(WebTexts.Folder_IncorrectDataCheckTheRequiredAttributes);
             return;
         }
 
@@ -93,7 +93,7 @@ else
 
         if (EMailChanged && string.IsNullOrEmpty(profile.CurrentPassword))
         {
-            Notify("Enter your current password to change the email.");
+            Notify(WebTexts.UserProfile_EnterYourCurrentPasswordToChange);
             return;
         }
 
@@ -109,8 +109,8 @@ else
 
         if (profile != null && profile.IsDirty())
         {
-            var leave = await dialogService.Confirm("Do you want to leave and lose your changes?", KntConst.AppName,
-                new ConfirmOptions() { OkButtonText = "Yes", CancelButtonText = "No" });
+            var leave = await dialogService.Confirm(WebTexts.UserProfile_DoYouWantToLeaveAnd, KntConst.AppName,
+                new ConfirmOptions() { OkButtonText = WebTexts.FolderDialogs_Yes, CancelButtonText = "No" });
             if (leave != true)
                 return;
         }
@@ -119,7 +119,7 @@ else
     }
 
     private void Notify(string detail) =>
-        notificationService.Notify(new NotificationMessage { Severity = NotificationSeverity.Error, Summary = "My profile", Detail = detail, Duration = 12000 });
+        notificationService.Notify(new NotificationMessage { Severity = NotificationSeverity.Error, Summary = WebTexts.AdminLogin_MyProfile, Detail = detail, Duration = 12000 });
 
     public void Dispose() => closed = true;
 

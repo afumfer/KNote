@@ -12,9 +12,9 @@
 <KntIndexHeader Section="KntSections.Users">
     <IndexMenu>
         <RadzenMenu>
-            <RadzenMenuItem Text="New user ..." Icon="post_add"  Click="OnNew"></RadzenMenuItem>
-            <RadzenMenuItem Text="Edit user ..." Icon="edit" Disabled="@(Selected == null)" Click="@(() => OnEdit(Selected!))"></RadzenMenuItem>
-            <RadzenMenuItem Text="Delete user ..." Icon="delete" Disabled="@(Selected == null || deleting.IsBusy)" Click="@(() => OnDelete(Selected!))"></RadzenMenuItem>
+            <RadzenMenuItem Text="@WebTexts.UsersIndex_NewUser" Icon="post_add"  Click="OnNew"></RadzenMenuItem>
+            <RadzenMenuItem Text="@WebTexts.UsersIndex_EditUser" Icon="edit" Disabled="@(Selected == null)" Click="@(() => OnEdit(Selected!))"></RadzenMenuItem>
+            <RadzenMenuItem Text="@WebTexts.UsersIndex_DeleteUser" Icon="delete" Disabled="@(Selected == null || deleting.IsBusy)" Click="@(() => OnDelete(Selected!))"></RadzenMenuItem>
         </RadzenMenu>
     </IndexMenu>
 </KntIndexHeader>
@@ -28,10 +28,10 @@
                             CellContextMenu="OnCellContextMenu"
                             RowDoubleClick="@(args => OnEdit(args.Data!))">
                 <Columns>
-                    <RadzenDataGridColumn TItem="UserDto" Property="UserName" Title="User name" />
-                    <RadzenDataGridColumn TItem="UserDto" Property="FullName" Title="Full name" />
-                    <RadzenDataGridColumn TItem="UserDto" Property="EMail" Title="Email"  />
-                    <RadzenDataGridColumn TItem="UserDto" Property="RoleDefinition" Title="Roles" />                
+                    <RadzenDataGridColumn TItem="UserDto" Property="UserName" Title="@WebTexts.Login_UserName" />
+                    <RadzenDataGridColumn TItem="UserDto" Property="FullName" Title="@WebTexts.Register_FullName" />
+                    <RadzenDataGridColumn TItem="UserDto" Property="EMail" Title="@WebTexts.Alarm_Email"  />
+                    <RadzenDataGridColumn TItem="UserDto" Property="RoleDefinition" Title="@WebTexts.User_Roles" />                
                 </Columns> 
             </RadzenDataGrid>
         </AllItems>
@@ -96,7 +96,7 @@
 
     async Task OnNew()
     {        
-        var res = await dialogService.OpenAsync<UserNew>($"New user",
+        var res = await dialogService.OpenAsync<UserNew>(WebTexts.UserNew_NewUser,
                new Dictionary<string, object?>() {  },
                KntDialogs.Framed(KntDialogs.Medium()));
 
@@ -116,13 +116,13 @@
 
     private List<KntAction> ActionsOf(UserDto user) =>
     [
-        new("Edit", "edit", () => OnEdit(user)),
-        new("Delete", "delete", () => OnDelete(user), Danger: true)
+        new(WebTexts.FoldersIndex_Edit, "edit", () => OnEdit(user)),
+        new(WebTexts.FoldersIndex_Delete, "delete", () => OnDelete(user), Danger: true)
     ];
 
     async Task OnEdit(UserDto user)
     {        
-        var res = await dialogService.OpenAsync<UserEdit>($"Edit user",
+        var res = await dialogService.OpenAsync<UserEdit>(WebTexts.UserEdit_EditUser,
                new Dictionary<string, object?>() { { "UserId", user.UserId.ToString() } },
                KntDialogs.Framed(KntDialogs.Medium()));
 
@@ -140,9 +140,9 @@
     async Task DeleteAsync(UserDto item)
     {                
         var resultDialog = await dialogService.Confirm(
-            $"Are you sure you want delete user - {@item.UserName} - ({@item.FullName})?", 
-            "Delete user", 
-            new ConfirmOptions() { OkButtonText = "Yes", CancelButtonText = "No" });
+            string.Format(WebTexts.UsersIndex_AreYouSureYouWantDelete, @item.UserName, @item.FullName), 
+            WebTexts.UserWebApi_DeleteUser, 
+            new ConfirmOptions() { OkButtonText = WebTexts.FolderDialogs_Yes, CancelButtonText = "No" });
 
         if (resultDialog == true)
         {

@@ -6,10 +6,10 @@
 @inject DialogService dialogService
 @inject ContextMenuService contextMenuService
 
-<KntFormSection Icon="smart_toy" Title="AI providers"
-                Description="The AI models this computer uses (OpenAI, Anthropic or Ollama): chat models for the AI assistant (the first one is the default) and embedding models for the search by meaning.">
+<KntFormSection Icon="smart_toy" Title="@WebTexts.LocalAiProviders_AIProviders"
+                Description="@WebTexts.LocalAiProviders_TheAIModelsThisComputerUses">
     <div class="knt-local-actions">
-        <RadzenButton Text="Add provider" Icon="add" Size="ButtonSize.Small" Click="OnAdd" Disabled="@(providers == null)" />
+        <RadzenButton Text="@WebTexts.LocalAiProviders_AddProvider" Icon="add" Size="ButtonSize.Small" Click="OnAdd" Disabled="@(providers == null)" />
     </div>
     <EntityList List="providers" LoadFailed="loadFailed" Retry="Load">
         <AllItems>
@@ -17,24 +17,24 @@
                             class="knt-list" AllowAlternatingRows="false" CellContextMenu="OnCellContextMenu"
                             RowDoubleClick="@(args => OnEdit(args.Data!))">
                 <Columns>
-                    <RadzenDataGridColumn TItem="LocalAiProviderDto" Title="Alias">
+                    <RadzenDataGridColumn TItem="LocalAiProviderDto" Title="@WebTexts.LocalAiProviderEdit_Alias">
                         <Template Context="provider">
                             @provider.Alias
                             @if (provider == DefaultProvider)
                             {
-                                <RadzenBadge Text="Default" BadgeStyle="BadgeStyle.Primary" Shade="Shade.Lighter" IsPill="true" class="knt-local-badge" />
+                                <RadzenBadge Text="@WebTexts.Themes_Default" BadgeStyle="BadgeStyle.Primary" Shade="Shade.Lighter" IsPill="true" class="knt-local-badge" />
                             }
                         </Template>
                     </RadzenDataGridColumn>
-                    <RadzenDataGridColumn TItem="LocalAiProviderDto" Title="Kind">
-                        <Template Context="provider">@(provider.Kind == EnumAiProviderKind.Embeddings ? "Embeddings" : "Chat")</Template>
+                    <RadzenDataGridColumn TItem="LocalAiProviderDto" Title="@WebTexts.LocalAiProviderEdit_Kind">
+                        <Template Context="provider">@(provider.Kind == EnumAiProviderKind.Embeddings ? WebTexts.LocalAiProviderEdit_Embeddings : WebTexts.LocalAiProviderEdit_Chat)</Template>
                     </RadzenDataGridColumn>
-                    <RadzenDataGridColumn TItem="LocalAiProviderDto" Title="Provider">
-                        <Template Context="provider">@provider.Provider@(provider.Provider != EnumAiProvider.Ollama ? " (paid)" : "")</Template>
+                    <RadzenDataGridColumn TItem="LocalAiProviderDto" Title="@WebTexts.LocalAiProviderEdit_Provider">
+                        <Template Context="provider">@provider.Provider@(provider.Provider != EnumAiProvider.Ollama ? WebTexts.LocalAiProviders_Paid : "")</Template>
                     </RadzenDataGridColumn>
-                    <RadzenDataGridColumn TItem="LocalAiProviderDto" Property="Model" Title="Model" />
-                    <RadzenDataGridColumn TItem="LocalAiProviderDto" Title="API key">
-                        <Template Context="provider">@(provider.Provider == EnumAiProvider.Ollama ? (provider.HasWebSearchApiKey ? "Web search key saved" : "-") : provider.HasApiKey ? "Saved" : "None")</Template>
+                    <RadzenDataGridColumn TItem="LocalAiProviderDto" Property="Model" Title="@WebTexts.LongDocumentSummaryDialog_Model" />
+                    <RadzenDataGridColumn TItem="LocalAiProviderDto" Title="@WebTexts.LocalAiProviderEdit_APIKey">
+                        <Template Context="provider">@(provider.Provider == EnumAiProvider.Ollama ? (provider.HasWebSearchApiKey ? WebTexts.LocalAiProviders_WebSearchKeySaved : "-") : provider.HasApiKey ? WebTexts.LocalAiProviders_Saved : WebTexts.AtlasRepositoryModels_None)</Template>
                     </RadzenDataGridColumn>
                     <RadzenDataGridColumn TItem="LocalAiProviderDto" Width="56px" Sortable="false">
                         <Template Context="provider">
@@ -67,10 +67,10 @@
 
     private List<KntAction> ActionsOf(LocalAiProviderDto provider)
     {
-        var actions = new List<KntAction> { new("Edit", "edit", () => OnEdit(provider)) };
+        var actions = new List<KntAction> { new(WebTexts.FoldersIndex_Edit, "edit", () => OnEdit(provider)) };
         if (provider.Kind != EnumAiProviderKind.Embeddings && provider != DefaultProvider)
-            actions.Add(new("Make default", "star", () => Save(providers!.Where(p => p != provider).Prepend(provider).ToList())));
-        actions.Add(new("Remove", "delete", () => OnRemove(provider), Danger: true));
+            actions.Add(new(WebTexts.LocalAiProviders_MakeDefault, "star", () => Save(providers!.Where(p => p != provider).Prepend(provider).ToList())));
+        actions.Add(new(WebTexts.DeletedNotesDialog_Remove, "delete", () => OnRemove(provider), Danger: true));
         return actions;
     }
 
@@ -79,20 +79,20 @@
 
     private async Task OnAdd()
     {
-        if (await EditAsync(new LocalAiProviderDto { Provider = EnumAiProvider.OpenAI }, "New AI provider") is LocalAiProviderDto added)
+        if (await EditAsync(new LocalAiProviderDto { Provider = EnumAiProvider.OpenAI }, WebTexts.LocalAiProviders_NewAIProvider) is LocalAiProviderDto added)
             await Save(providers!.Append(added).ToList());
     }
 
     private async Task OnEdit(LocalAiProviderDto provider)
     {
-        if (await EditAsync(provider, "Edit AI provider") is LocalAiProviderDto edited)
+        if (await EditAsync(provider, WebTexts.LocalAiProviders_EditAIProvider) is LocalAiProviderDto edited)
             await Save(providers!.Select(p => p == provider ? edited : p).ToList());
     }
 
     private async Task OnRemove(LocalAiProviderDto provider)
     {
-        var confirmed = await dialogService.Confirm($"Remove the AI provider - {provider.Alias} - and its API key?", "Remove AI provider",
-            new ConfirmOptions { OkButtonText = "Remove", CancelButtonText = "Cancel" });
+        var confirmed = await dialogService.Confirm(string.Format(WebTexts.LocalAiProviders_RemoveTheAIProviderAndIts, provider.Alias), WebTexts.LocalAiProviders_RemoveAIProvider,
+            new ConfirmOptions { OkButtonText = WebTexts.DeletedNotesDialog_Remove, CancelButtonText = WebTexts.Folder_Cancel });
         if (confirmed == true)
             await Save(providers!.Where(p => p != provider).ToList());
     }

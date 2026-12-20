@@ -3595,4 +3595,575 @@
   <data name="ChatRoomThreadNew_TopicRequired" xml:space="preserve">
     <value>The topic is required.</value>
   </data>
+  <data name="AttributeEdit_InvalidAttributeIdentifier" xml:space="preserve">
+    <value>Invalid attribute identifier.</value>
+  </data>
+  <data name="Attribute_AnAttributeIsAFieldThat" xml:space="preserve">
+    <value>An attribute is a field that notes can fill in.</value>
+  </data>
+  <data name="Attribute_Behavior" xml:space="preserve">
+    <value>Behavior</value>
+  </data>
+  <data name="Attribute_WhatTheAttributeHoldsAndWhich" xml:space="preserve">
+    <value>What the attribute holds and which notes have it.</value>
+  </data>
+  <data name="Attribute_DataType" xml:space="preserve">
+    <value>Data type</value>
+  </data>
+  <data name="Attribute_OnlyTheNotesOfThisType" xml:space="preserve">
+    <value>Only the notes of this type have it. Empty: all the notes.</value>
+  </data>
+  <data name="Attribute_AllTheNotes" xml:space="preserve">
+    <value>All the notes</value>
+  </data>
+  <data name="Attribute_PositionAmongTheNoteSAttributes" xml:space="preserve">
+    <value>Position among the note's attributes.</value>
+  </data>
+  <data name="Attribute_RequiredValue" xml:space="preserve">
+    <value>Required value</value>
+  </data>
+  <data name="Attribute_ANoteCanTBeSaved" xml:space="preserve">
+    <value>A note can't be saved without it.</value>
+  </data>
+  <data name="Attribute_Values" xml:space="preserve">
+    <value>Values</value>
+  </data>
+  <data name="Attribute_TheTagsANoteCanChoose" xml:space="preserve">
+    <value>The tags a note can choose (several).</value>
+  </data>
+  <data name="Attribute_TheValuesANoteCanChoose" xml:space="preserve">
+    <value>The values a note can choose (one).</value>
+  </data>
+  <data name="Attribute_AddValue" xml:space="preserve">
+    <value>Add value</value>
+  </data>
+  <data name="Attribute_NoValuesYetAddTheFirst" xml:space="preserve">
+    <value>No values yet: add the first one.</value>
+  </data>
+  <data name="Attribute_EditValue" xml:space="preserve">
+    <value>Edit value</value>
+  </data>
+  <data name="Attribute_DeleteValue" xml:space="preserve">
+    <value>Delete value</value>
+  </data>
+  <data name="Attribute_NewAttribute" xml:space="preserve">
+    <value>New attribute</value>
+  </data>
+  <data name="Attribute_EditAttribute" xml:space="preserve">
+    <value>Edit attribute</value>
+  </data>
+  <data name="Attribute_ANewFieldForTheNotes" xml:space="preserve">
+    <value>A new field for the notes.</value>
+  </data>
+  <data name="Attribute_SaveAttribute" xml:space="preserve">
+    <value>Save attribute.</value>
+  </data>
+  <data name="Attribute_AreYouSureYouWantDelete" xml:space="preserve">
+    <value>Are you sure you want delete this attribute tabulated value?</value>
+  </data>
+  <data name="Attribute_EditAttributeTabulatedValue" xml:space="preserve">
+    <value>Edit attribute tabulated value</value>
+  </data>
+  <data name="AttributesIndex_NewAttribute" xml:space="preserve">
+    <value>New attribute ...</value>
+  </data>
+  <data name="AttributesIndex_EditAttribute" xml:space="preserve">
+    <value>Edit attribute ...</value>
+  </data>
+  <data name="AttributesIndex_DeleteAttribute" xml:space="preserve">
+    <value>Delete attribute ...</value>
+  </data>
+  <data name="AttributesIndex_Required" xml:space="preserve">
+    <value>Required</value>
+  </data>
+  <data name="AttributesIndex_AreYouSureYouWantDelete" xml:space="preserve">
+    <value>Are you sure you want delete attribute - {0})?</value>
+  </data>
+  <data name="AttributeValueEditor_NewValue" xml:space="preserve">
+    <value>New value</value>
+  </data>
+  <data name="AttributeValueEditor_PositionInTheListOfValues" xml:space="preserve">
+    <value>Position in the list of values.</value>
+  </data>
+  <data name="AttributeValueEditor_EditAttributeTabulatedValue" xml:space="preserve">
+    <value>Edit attribute tabulated value.</value>
+  </data>
+  <data name="AdminLogin_MyProfile" xml:space="preserve">
+    <value>My profile</value>
+  </data>
+  <data name="AdminLogin_SignOut" xml:space="preserve">
+    <value>Sign out</value>
+  </data>
+  <data name="AdminLogin_Login" xml:space="preserve">
+    <value>Login</value>
+  </data>
+  <data name="ChangePassword_CurrentPassword" xml:space="preserve">
+    <value>Current password</value>
+  </data>
+  <data name="ChangePassword_NewPassword" xml:space="preserve">
+    <value>New password</value>
+  </data>
+  <data name="ChangePassword_ConfirmTheNewPassword" xml:space="preserve">
+    <value>Confirm the new password</value>
+  </data>
+  <data name="ChangePassword_YourSessionsInOtherBrowsersAnd" xml:space="preserve">
+    <value>Your sessions in other browsers and devices will be closed.</value>
+  </data>
+  <data name="ChangePassword_AtLeastCharactersNotYourUser" xml:space="preserve">
+    <value>At least {0} characters, not your user name.</value>
+  </data>
+  <data name="ChangePassword_EnterYourCurrentPassword" xml:space="preserve">
+    <value>Enter your current password.</value>
+  </data>
+  <data name="ChangePassword_TheNewPasswordAndItsConfirmation" xml:space="preserve">
+    <value>The new password and its confirmation are not the same.</value>
+  </data>
+  <data name="ChooseRepository_YourUserHasAccessToSeveral" xml:space="preserve">
+    <value>Your user has access to several repositories.</value>
+  </data>
+  <data name="ChooseRepository_Repository" xml:space="preserve">
+    <value>Repository</value>
+  </data>
+  <data name="ChooseRepository_TheOneYouAreInIs" xml:space="preserve">
+    <value>The one you are in is selected.</value>
+  </data>
+  <data name="ForgotPassword_WeLlSendYouALink" xml:space="preserve">
+    <value>We'll send you a link to set a new one.</value>
+  </data>
+  <data name="ForgotPassword_UserNameOrEmail" xml:space="preserve">
+    <value>User name or email</value>
+  </data>
+  <data name="ForgotPassword_TheLinkGoesToTheEmail" xml:space="preserve">
+    <value>The link goes to the email of your user.</value>
+  </data>
+  <data name="ForgotPassword_CheckYourInboxAndTheSpam" xml:space="preserve">
+    <value>Check your inbox (and the spam folder): the link works once and for a short time.</value>
+  </data>
+  <data name="ForgotPassword_SendLink" xml:space="preserve">
+    <value>Send link</value>
+  </data>
+  <data name="ForgotPassword_EnterYourUserNameOrYour" xml:space="preserve">
+    <value>Enter your user name or your email.</value>
+  </data>
+  <data name="Login_SignInAgainToChooseAnother" xml:space="preserve">
+    <value>Sign in again to choose another repository.</value>
+  </data>
+  <data name="Login_WelcomeTo" xml:space="preserve">
+    <value>Welcome to {0}.</value>
+  </data>
+  <data name="Login_UserName" xml:space="preserve">
+    <value>User name</value>
+  </data>
+  <data name="Login_Password" xml:space="preserve">
+    <value>Password</value>
+  </data>
+  <data name="Logout_Logout" xml:space="preserve">
+    <value>Logout ...</value>
+  </data>
+  <data name="Register_CreateAccount" xml:space="preserve">
+    <value>Create account</value>
+  </data>
+  <data name="Register_RegisterToUse" xml:space="preserve">
+    <value>Register to use {0}.</value>
+  </data>
+  <data name="Register_ToSignIn" xml:space="preserve">
+    <value>To sign in.</value>
+  </data>
+  <data name="Register_FullName" xml:space="preserve">
+    <value>Full name</value>
+  </data>
+  <data name="Register_RegisterUser" xml:space="preserve">
+    <value>Register user</value>
+  </data>
+  <data name="ResetPassword_ThisLinkIsNotCompleteAsk" xml:space="preserve">
+    <value>This link is not complete. Ask for a new one with "Forgot your password?" in the sign-in dialog.</value>
+  </data>
+  <data name="ResetPassword_YourNewPasswordIsSetAnd" xml:space="preserve">
+    <value>Your new password is set, and you are signed in.</value>
+  </data>
+  <data name="UserProfile_Account" xml:space="preserve">
+    <value>Account</value>
+  </data>
+  <data name="UserProfile_WhoYouAreAndHowTo" xml:space="preserve">
+    <value>Who you are and how to reach you.</value>
+  </data>
+  <data name="UserProfile_ToSignInOnlyAnAdministrator" xml:space="preserve">
+    <value>To sign in. Only an administrator can change it.</value>
+  </data>
+  <data name="UserProfile_WhereAForgottenPasswordIsReset" xml:space="preserve">
+    <value>Where a forgotten password is reset.</value>
+  </data>
+  <data name="UserProfile_NeededToChangeTheEmail" xml:space="preserve">
+    <value>Needed to change the email.</value>
+  </data>
+  <data name="UserProfile_EnterYourCurrentPasswordToChange" xml:space="preserve">
+    <value>Enter your current password to change the email.</value>
+  </data>
+  <data name="UserProfile_DoYouWantToLeaveAnd" xml:space="preserve">
+    <value>Do you want to leave and lose your changes?</value>
+  </data>
+  <data name="HomeFolders_HomeFolders" xml:space="preserve">
+    <value>Home folders</value>
+  </data>
+  <data name="LocalAiProviderEdit_AIProvider" xml:space="preserve">
+    <value>AI provider</value>
+  </data>
+  <data name="LocalAiProviderEdit_ANewAIProvider" xml:space="preserve">
+    <value>A new AI provider.</value>
+  </data>
+  <data name="LocalAiProviderEdit_Alias" xml:space="preserve">
+    <value>Alias</value>
+  </data>
+  <data name="LocalAiProviderEdit_TheNameYouChooseItBy" xml:space="preserve">
+    <value>The name you choose it by.</value>
+  </data>
+  <data name="LocalAiProviderEdit_Kind" xml:space="preserve">
+    <value>Kind</value>
+  </data>
+  <data name="LocalAiProviderEdit_AChatModelTheAIAssistant" xml:space="preserve">
+    <value>A chat model (the AI assistant) or an embedding model (the search by meaning).</value>
+  </data>
+  <data name="LocalAiProviderEdit_Chat" xml:space="preserve">
+    <value>Chat</value>
+  </data>
+  <data name="LocalAiProviderEdit_Embeddings" xml:space="preserve">
+    <value>Embeddings</value>
+  </data>
+  <data name="LocalAiProviderEdit_Provider" xml:space="preserve">
+    <value>Provider</value>
+  </data>
+  <data name="LocalAiProviderEdit_OnlyOllamaAndOpenAIOfferEmbedding" xml:space="preserve">
+    <value>Only Ollama and OpenAI offer embedding models.</value>
+  </data>
+  <data name="LocalAiProviderEdit_Host" xml:space="preserve">
+    <value>Host</value>
+  </data>
+  <data name="LocalAiProviderEdit_WhereOllamaRunsForExampleHttp" xml:space="preserve">
+    <value>Where Ollama runs, for example http://localhost:11434.</value>
+  </data>
+  <data name="LocalAiProviderEdit_ContextSize" xml:space="preserve">
+    <value>Context size</value>
+  </data>
+  <data name="LocalAiProviderEdit_WebSearchAPIKey" xml:space="preserve">
+    <value>Web search API key</value>
+  </data>
+  <data name="LocalAiProviderEdit_RemoveTheSavedWebSearchKey" xml:space="preserve">
+    <value>Remove the saved web search key</value>
+  </data>
+  <data name="LocalAiProviderEdit_APIKey" xml:space="preserve">
+    <value>API key</value>
+  </data>
+  <data name="LocalAiProviderEdit_SavedLeaveItEmptyToKeep" xml:space="preserve">
+    <value>Saved: leave it empty to keep it.</value>
+  </data>
+  <data name="LocalAiProviderEdit_TheKeyTheProviderGivesYou" xml:space="preserve">
+    <value>The key the provider gives you. It is kept encrypted.</value>
+  </data>
+  <data name="LocalAiProviderEdit_Test" xml:space="preserve">
+    <value>Test</value>
+  </data>
+  <data name="LocalAiProviderEdit_Testing" xml:space="preserve">
+    <value>Testing...</value>
+  </data>
+  <data name="LocalAiProviderEdit_HowMuchTextTheModelReads" xml:space="preserve">
+    <value>How much text the model reads at once, in tokens (for example 131072). Empty: the model's own. Each change makes Ollama load the model again.</value>
+  </data>
+  <data name="LocalAiProviderEdit_OptionalTheKeyOfAnOllama" xml:space="preserve">
+    <value>Optional: the key of an ollama.com account, so that the assistant can search the Internet (ollama.com's web search). The model still runs where Host says. It is kept encrypted.</value>
+  </data>
+  <data name="LocalAiProviderEdit_TheEmbeddingModelForExampleQwen3" xml:space="preserve">
+    <value>The embedding model, for example qwen3-embedding:0.6b or text-embedding-3-small.</value>
+  </data>
+  <data name="LocalAiProviderEdit_TheModelOfTheProviderFor" xml:space="preserve">
+    <value>The model of the provider, for example gpt-4o-mini, claude-haiku-4-5 or qwen3.5:9b.</value>
+  </data>
+  <data name="LocalAiProviders_AIProviders" xml:space="preserve">
+    <value>AI providers</value>
+  </data>
+  <data name="LocalAiProviders_TheAIModelsThisComputerUses" xml:space="preserve">
+    <value>The AI models this computer uses (OpenAI, Anthropic or Ollama): chat models for the AI assistant (the first one is the default) and embedding models for the search by meaning.</value>
+  </data>
+  <data name="LocalAiProviders_AddProvider" xml:space="preserve">
+    <value>Add provider</value>
+  </data>
+  <data name="LocalAiProviders_Paid" xml:space="preserve">
+    <value> (paid)</value>
+  </data>
+  <data name="LocalAiProviders_WebSearchKeySaved" xml:space="preserve">
+    <value>Web search key saved</value>
+  </data>
+  <data name="LocalAiProviders_Saved" xml:space="preserve">
+    <value>Saved</value>
+  </data>
+  <data name="LocalAiProviders_MakeDefault" xml:space="preserve">
+    <value>Make default</value>
+  </data>
+  <data name="LocalAiProviders_NewAIProvider" xml:space="preserve">
+    <value>New AI provider</value>
+  </data>
+  <data name="LocalAiProviders_EditAIProvider" xml:space="preserve">
+    <value>Edit AI provider</value>
+  </data>
+  <data name="LocalAiProviders_RemoveTheAIProviderAndIts" xml:space="preserve">
+    <value>Remove the AI provider - {0} - and its API key?</value>
+  </data>
+  <data name="LocalAiProviders_RemoveAIProvider" xml:space="preserve">
+    <value>Remove AI provider</value>
+  </data>
+  <data name="LocalEmailSettings_EMail" xml:space="preserve">
+    <value>E-mail</value>
+  </data>
+  <data name="LocalEmailSettings_TheAccountTheEmailAlarmsAre" xml:space="preserve">
+    <value>The account the Email alarms are sent from. They are turned on in each repository: Background jobs › Scheduled › Settings. Gmail needs an app password (see the manual).</value>
+  </data>
+  <data name="LocalEmailSettings_SMTPServer" xml:space="preserve">
+    <value>SMTP server</value>
+  </data>
+  <data name="LocalEmailSettings_Port" xml:space="preserve">
+    <value>Port</value>
+  </data>
+  <data name="LocalEmailSettings_SenderSAddress" xml:space="preserve">
+    <value>Sender's address</value>
+  </data>
+  <data name="LocalEmailSettings_SenderSName" xml:space="preserve">
+    <value>Sender's name</value>
+  </data>
+  <data name="LocalEmailSettings_EmptyTheSenderSAddress" xml:space="preserve">
+    <value>Empty: the sender's address.</value>
+  </data>
+  <data name="LocalEmailSettings_KeptEncrypted" xml:space="preserve">
+    <value>Kept encrypted.</value>
+  </data>
+  <data name="LocalEmailSettings_SecureConnectionSSLTLS" xml:space="preserve">
+    <value>Secure connection (SSL/TLS)</value>
+  </data>
+  <data name="LocalEmailSettings_SaveEMail" xml:space="preserve">
+    <value>Save e-mail</value>
+  </data>
+  <data name="LocalRepositories_Repositories" xml:space="preserve">
+    <value>Repositories</value>
+  </data>
+  <data name="LocalRepositories_TheNotebooksOfThisComputerUnlinking" xml:space="preserve">
+    <value>The notebooks of this computer. Unlinking one only removes it from the list: its database is never deleted.</value>
+  </data>
+  <data name="LocalRepositories_NewRepository" xml:space="preserve">
+    <value>New repository</value>
+  </data>
+  <data name="LocalRepositories_LinkExistingDatabase" xml:space="preserve">
+    <value>Link existing database</value>
+  </data>
+  <data name="LocalRepositories_LinkSQLServer" xml:space="preserve">
+    <value>Link SQL Server</value>
+  </data>
+  <data name="LocalRepositories_NotOpen" xml:space="preserve">
+    <value>Not open</value>
+  </data>
+  <data name="LocalRepositories_Database" xml:space="preserve">
+    <value>Database</value>
+  </data>
+  <data name="LocalRepositories_ResourcesFolder" xml:space="preserve">
+    <value>Resources folder</value>
+  </data>
+  <data name="LocalRepositories_Rename" xml:space="preserve">
+    <value>Rename</value>
+  </data>
+  <data name="LocalRepositories_Unlink" xml:space="preserve">
+    <value>Unlink</value>
+  </data>
+  <data name="LocalRepositories_UnlinkTheRepositoryItIsOnly" xml:space="preserve">
+    <value>Unlink the repository - {0} -? It is only removed from the list: its database ({1}) is not deleted.</value>
+  </data>
+  <data name="LocalRepositoryAdd_DatabaseFile" xml:space="preserve">
+    <value>Database file</value>
+  </data>
+  <data name="LocalRepositoryAdd_TheFullPathOfTheDb" xml:space="preserve">
+    <value>The full path of the .db file in this computer, for example the database of the desktop app.</value>
+  </data>
+  <data name="LocalRepositoryAdd_ConnectionString" xml:space="preserve">
+    <value>Connection string</value>
+  </data>
+  <data name="LocalRepositoryAdd_AsInTheDesktopAppIt" xml:space="preserve">
+    <value>As in the desktop app. It is kept encrypted.</value>
+  </data>
+  <data name="LocalRepositoryAdd_AsTheAppShowsIt" xml:space="preserve">
+    <value>As the app shows it.</value>
+  </data>
+  <data name="LocalRepositoryAdd_EmptyTheNameKeptInThe" xml:space="preserve">
+    <value>Empty: the name kept in the database.</value>
+  </data>
+  <data name="LocalRepositoryAdd_ORM" xml:space="preserve">
+    <value>ORM</value>
+  </data>
+  <data name="LocalRepositoryAdd_HowTheDatabaseIsReadEntity" xml:space="preserve">
+    <value>How the database is read. Entity Framework, unless you know you need Dapper.</value>
+  </data>
+  <data name="LocalRepositoryAdd_WhereTheImagesAndAttachedFiles" xml:space="preserve">
+    <value>Where the images and attached files of its notes are.</value>
+  </data>
+  <data name="LocalRepositoryAdd_InTheDesktopAppTheResources" xml:space="preserve">
+    <value>In the desktop app, the resources folder of the repository. Empty: a new folder in the data folder.</value>
+  </data>
+  <data name="LocalRepositoryAdd_Container" xml:space="preserve">
+    <value>Container</value>
+  </data>
+  <data name="LocalRepositoryAdd_TheFolderInsideItTheDesktop" xml:space="preserve">
+    <value>The folder inside it (the desktop app's default: KntCntResources).</value>
+  </data>
+  <data name="LocalRepositoryAdd_Link" xml:space="preserve">
+    <value>Link</value>
+  </data>
+  <data name="LocalRepositoryAdd_LinkSQLServerDatabase" xml:space="preserve">
+    <value>Link SQL Server database</value>
+  </data>
+  <data name="LocalRepositoryAdd_ASQLiteDatabaseOfThisComputer" xml:space="preserve">
+    <value>A SQLite database of this computer.</value>
+  </data>
+  <data name="LocalRepositoryAdd_ADatabaseOfASQLServer" xml:space="preserve">
+    <value>A database of a SQL Server.</value>
+  </data>
+  <data name="LocalRepositoryAdd_AnEmptySQLiteDatabaseInThe" xml:space="preserve">
+    <value>An empty SQLite database in the data folder.</value>
+  </data>
+  <data name="LocalRepositoryRename_KeptInTheRepositorySDatabase" xml:space="preserve">
+    <value>Kept in the repository's database: the desktop app shows it too.</value>
+  </data>
+  <data name="LocalServerSettings_LocalServer" xml:space="preserve">
+    <value>Local server</value>
+  </data>
+  <data name="LocalServerSettings_KNoteLocalRunsInThisComputer" xml:space="preserve">
+    <value>KNote Local runs in this computer only. Your notes, settings and logs are in its data folder.</value>
+  </data>
+  <data name="LocalServerSettings_TheLocalServerHasStoppedTo" xml:space="preserve">
+    <value>The local server has stopped. To use KNote again, open it from its launcher (the KNote icon).</value>
+  </data>
+  <data name="LocalServerSettings_Address" xml:space="preserve">
+    <value>Address</value>
+  </data>
+  <data name="LocalServerSettings_DataFolder" xml:space="preserve">
+    <value>Data folder</value>
+  </data>
+  <data name="LocalServerSettings_AppliesTheNextTimeTheLocal" xml:space="preserve">
+    <value>Applies the next time the local server starts.</value>
+  </data>
+  <data name="LocalServerSettings_StopTheLocalServerKNoteWon" xml:space="preserve">
+    <value>Stop the local server? KNote won't work until you open it again from its launcher.</value>
+  </data>
+  <data name="LocalServerSettings_Stop" xml:space="preserve">
+    <value>Stop</value>
+  </data>
+  <data name="LocalSettingsIndex_SettingsOfKNoteLocalInThis" xml:space="preserve">
+    <value>Settings of KNote Local in this computer</value>
+  </data>
+  <data name="TraceNoteTypeEdit_EditTraceNoteType" xml:space="preserve">
+    <value>Edit trace note type</value>
+  </data>
+  <data name="TraceNoteTypeEdit_LoadingTraceNoteType" xml:space="preserve">
+    <value>Loading trace note type ...</value>
+  </data>
+  <data name="TraceNoteTypeEdit_InvalidTraceNoteTypeIdentifier" xml:space="preserve">
+    <value>Invalid trace note type identifier.</value>
+  </data>
+  <data name="TraceNoteType_ATypeSaysWhatATrace" xml:space="preserve">
+    <value>A type says what a trace between two notes means (depends on, follows, duplicates...).</value>
+  </data>
+  <data name="TraceNoteType_ANewTypeOfTraceBetween" xml:space="preserve">
+    <value>A new type of trace between notes.</value>
+  </data>
+  <data name="TraceNoteType_SaveTraceNoteType" xml:space="preserve">
+    <value>Save trace note type.</value>
+  </data>
+  <data name="TraceNoteTypeNew_NewTraceNoteType" xml:space="preserve">
+    <value>New trace note type</value>
+  </data>
+  <data name="TraceNoteTypesIndex_NewType" xml:space="preserve">
+    <value>New type ...</value>
+  </data>
+  <data name="TraceNoteTypesIndex_EditType" xml:space="preserve">
+    <value>Edit type ...</value>
+  </data>
+  <data name="TraceNoteTypesIndex_DeleteType" xml:space="preserve">
+    <value>Delete type ...</value>
+  </data>
+  <data name="TraceNoteTypesIndex_AreYouSureYouWantDelete" xml:space="preserve">
+    <value>Are you sure you want delete trace note type - {0} -?</value>
+  </data>
+  <data name="TypeEdit_EditNoteType" xml:space="preserve">
+    <value>Edit note type</value>
+  </data>
+  <data name="TypeEdit_LoadingNoteType" xml:space="preserve">
+    <value>Loading note type ...</value>
+  </data>
+  <data name="TypeEdit_InvalidNoteTypeIdentifier" xml:space="preserve">
+    <value>Invalid note type identifier.</value>
+  </data>
+  <data name="Type_ATypeGroupsNotesThatShare" xml:space="preserve">
+    <value>A type groups notes that share attributes.</value>
+  </data>
+  <data name="Type_ANewTypeOfNote" xml:space="preserve">
+    <value>A new type of note.</value>
+  </data>
+  <data name="Type_SaveNoteType" xml:space="preserve">
+    <value>Save note type.</value>
+  </data>
+  <data name="TypeNew_NewNoteType" xml:space="preserve">
+    <value>New note type</value>
+  </data>
+  <data name="TypesIndex_AreYouSureYouWantDelete" xml:space="preserve">
+    <value>Are you sure you want delete note type - {0})?</value>
+  </data>
+  <data name="UserEdit_EditUser" xml:space="preserve">
+    <value>Edit user</value>
+  </data>
+  <data name="UserEdit_InvalidUserIdentifier" xml:space="preserve">
+    <value>Invalid user identifier.</value>
+  </data>
+  <data name="User_WhoTheUserIsAndHow" xml:space="preserve">
+    <value>Who the user is and how to reach them.</value>
+  </data>
+  <data name="User_Roles" xml:space="preserve">
+    <value>Roles</value>
+  </data>
+  <data name="User_WhatTheUserCanDoThe" xml:space="preserve">
+    <value>What the user can do. The highest role selected is the one that counts.</value>
+  </data>
+  <data name="User_ANewUserOfTheApp" xml:space="preserve">
+    <value>A new user of the app.</value>
+  </data>
+  <data name="User_ReadsTheNotes" xml:space="preserve">
+    <value>Reads the notes.</value>
+  </data>
+  <data name="User_CreatesAndEditsNotesAndUses" xml:space="preserve">
+    <value>Creates and edits notes, and uses the AI assistant.</value>
+  </data>
+  <data name="User_AlsoManagesFoldersAndNoteTypes" xml:space="preserve">
+    <value>Also manages folders and note types.</value>
+  </data>
+  <data name="User_ManagesEverythingUsersIncluded" xml:space="preserve">
+    <value>Manages everything, users included.</value>
+  </data>
+  <data name="User_SaveUser" xml:space="preserve">
+    <value>Save user.</value>
+  </data>
+  <data name="UserNew_NewUser" xml:space="preserve">
+    <value>New user</value>
+  </data>
+  <data name="UserSetPassword_TheSessionsTheUserHasOpen" xml:space="preserve">
+    <value>The sessions the user has open will be closed. Give them the new password in a safe way.</value>
+  </data>
+  <data name="UsersIndex_NewUser" xml:space="preserve">
+    <value>New user ...</value>
+  </data>
+  <data name="UsersIndex_EditUser" xml:space="preserve">
+    <value>Edit user ...</value>
+  </data>
+  <data name="UsersIndex_DeleteUser" xml:space="preserve">
+    <value>Delete user ...</value>
+  </data>
+  <data name="UsersIndex_AreYouSureYouWantDelete" xml:space="preserve">
+    <value>Are you sure you want delete user - {0} - ({1})?</value>
+  </data>
+  <data name="ResetPassword_SetIn" xml:space="preserve">
+    <value>Your new password is set in: {0}.</value>
+    <comment>{0} the repositories.</comment>
+  </data>
 </root>

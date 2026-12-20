@@ -12,11 +12,11 @@
 
 @if (user != null)
 {
-    <UserForm Title="Edit user" OnValidSubmit="OnSave" OnExit="OnExit" OnSetPassword="OnSetPassword" Saving="saving.IsBusy" User="user"></UserForm>
+    <UserForm Title="@WebTexts.UserEdit_EditUser" OnValidSubmit="OnSave" OnExit="OnExit" OnSetPassword="OnSetPassword" Saving="saving.IsBusy" User="user"></UserForm>
 }
 else
 {
-    <text>Loading ... </text>
+    <text>@WebTexts.FolderEdit_Loading </text>
 }
 
 @code {
@@ -37,7 +37,7 @@ else
         var parseOk = Guid.TryParse(UserId, out id);
         if (!parseOk)
         {
-            await dialogService.Alert("Invalid user identifier.");
+            await dialogService.Alert(WebTexts.UserEdit_InvalidUserIdentifier);
             CloseDialog(null);
             return;
         }
@@ -78,7 +78,7 @@ else
         if (saving.IsBusy)
             return;
 
-        await dialogService.OpenAsync<UserSetPassword>("Set password",
+        await dialogService.OpenAsync<UserSetPassword>(WebTexts.UserWebApi_SetPassword,
             new Dictionary<string, object?>() { { "User", user } },
             KntDialogs.Framed(KntDialogs.Small()));
     }
@@ -97,9 +97,9 @@ else
         if (user.IsDirty())
         {
             var resultDialog = await dialogService.Confirm(
-                @"Do you want to leave the page and lose your changes?",
+                WebTexts.FolderEdit_DoYouWantToLeaveThe,
                 $"{KntConst.AppName}",
-                new ConfirmOptions() { OkButtonText = "Yes", CancelButtonText = "No" });
+                new ConfirmOptions() { OkButtonText = WebTexts.FolderDialogs_Yes, CancelButtonText = "No" });
 
             if (resultDialog == true)
             {

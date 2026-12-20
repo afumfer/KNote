@@ -4,12 +4,12 @@
 @inject IStore store
 @inject DialogService dialogService
 
-<KntFormSection Icon="dns" Title="Local server"
-                Description="KNote Local runs in this computer only. Your notes, settings and logs are in its data folder.">
+<KntFormSection Icon="dns" Title="@WebTexts.LocalServerSettings_LocalServer"
+                Description="@WebTexts.LocalServerSettings_KNoteLocalRunsInThisComputer">
     @if (stopped)
     {
         <RadzenAlert AlertStyle="AlertStyle.Info" Variant="Variant.Flat" Shade="Shade.Lighter" AllowClose="false">
-            The local server has stopped. To use KNote again, open it from its launcher (the KNote icon).
+            @WebTexts.LocalServerSettings_TheLocalServerHasStoppedTo
         </RadzenAlert>
     }
     else if (server == null)
@@ -19,16 +19,16 @@
     else
     {
         <div class="knt-local-fields">
-            <KntField Label="Address">
+            <KntField Label="@WebTexts.LocalServerSettings_Address">
                 <span class="knt-local-path">@server.Url/KNote</span>
             </KntField>
-            <KntField Label="Data folder">
+            <KntField Label="@WebTexts.LocalServerSettings_DataFolder">
                 <span class="knt-local-path">@server.DataPath</span>
             </KntField>
-            <KntField Label="Version">
+            <KntField Label="@WebTexts.DeletedNotesDialog_Version">
                 <span>@server.Version</span>
             </KntField>
-            <KntField Label="Port" Component="Port" Help="Applies the next time the local server starts.">
+            <KntField Label="@WebTexts.LocalEmailSettings_Port" Component="Port" Help="@WebTexts.LocalServerSettings_AppliesTheNextTimeTheLocal">
                 <RadzenNumeric Name="Port" TValue="int" @bind-Value="@port" Min="1024" Max="65535" ShowUpDown="false" />
             </KntField>
             <KntField Label="@JobTexts.BackgroundWork" Component="BackgroundWork" Help="@JobTexts.BackgroundWorkHelp">
@@ -36,8 +36,8 @@
             </KntField>
         </div>
         <div class="knt-local-actions">
-            <RadzenButton Text="Save port" Icon="save" Size="ButtonSize.Small" Click="OnSavePort" IsBusy="@saving.IsBusy" Disabled="@(port == server.Port)" />
-            <RadzenButton Text="Stop local server" Icon="power_settings_new" Size="ButtonSize.Small" ButtonStyle="ButtonStyle.Danger"
+            <RadzenButton Text="@WebTexts.LocalWebApi_SavePort" Icon="save" Size="ButtonSize.Small" Click="OnSavePort" IsBusy="@saving.IsBusy" Disabled="@(port == server.Port)" />
+            <RadzenButton Text="@WebTexts.LocalWebApi_StopLocalServer" Icon="power_settings_new" Size="ButtonSize.Small" ButtonStyle="ButtonStyle.Danger"
                           Variant="Variant.Outlined" Click="OnStop" />
         </div>
     }
@@ -81,8 +81,8 @@
 
     private async Task OnStop()
     {
-        var confirmed = await dialogService.Confirm("Stop the local server? KNote won't work until you open it again from its launcher.",
-            "Stop local server", new ConfirmOptions { OkButtonText = "Stop", CancelButtonText = "Cancel" });
+        var confirmed = await dialogService.Confirm(WebTexts.LocalServerSettings_StopTheLocalServerKNoteWon,
+            WebTexts.LocalWebApi_StopLocalServer, new ConfirmOptions { OkButtonText = WebTexts.LocalServerSettings_Stop, CancelButtonText = WebTexts.Folder_Cancel });
         if (confirmed == true && (await store.Local.StopAsync()).IsValid)
             stopped = true;
     }

@@ -7,46 +7,46 @@
 
 <KntDialogFrame Icon="database" Title="@TitleOf(Kind)" Subtitle="@SubtitleOf(Kind)" OnClose="() => dialogService.Close(null)">
     <ChildContent>
-        <KntFormSection Icon="storage" Title="Database">
+        <KntFormSection Icon="storage" Title="@WebTexts.LocalRepositories_Database">
             @if (Kind == LocalRepositoryKind.Existing)
             {
-                <KntField Label="Database file" Component="DatabasePath" Required="true"
-                          Help="The full path of the .db file in this computer, for example the database of the desktop app.">
+                <KntField Label="@WebTexts.LocalRepositoryAdd_DatabaseFile" Component="DatabasePath" Required="true"
+                          Help="@WebTexts.LocalRepositoryAdd_TheFullPathOfTheDb">
                     <RadzenTextBox Name="DatabasePath" @bind-Value="@repository.DatabasePath" Placeholder="C:\Users\me\AppData\Local\KNote\Data\knote.db" />
                 </KntField>
             }
             else if (Kind == LocalRepositoryKind.SqlServer)
             {
-                <KntField Label="Connection string" Component="ConnectionString" Required="true"
-                          Help="As in the desktop app. It is kept encrypted.">
+                <KntField Label="@WebTexts.LocalRepositoryAdd_ConnectionString" Component="ConnectionString" Required="true"
+                          Help="@WebTexts.LocalRepositoryAdd_AsInTheDesktopAppIt">
                     <RadzenPassword Name="ConnectionString" @bind-Value="@repository.ConnectionString" />
                 </KntField>
             }
-            <KntField Label="Name" Component="Name" Required="@(Kind == LocalRepositoryKind.New)"
-                      Help="@(Kind == LocalRepositoryKind.New ? "As the app shows it." : "Empty: the name kept in the database.")">
+            <KntField Label="@WebTexts.Folder_Name" Component="Name" Required="@(Kind == LocalRepositoryKind.New)"
+                      Help="@(Kind == LocalRepositoryKind.New ? WebTexts.LocalRepositoryAdd_AsTheAppShowsIt : WebTexts.LocalRepositoryAdd_EmptyTheNameKeptInThe)">
                 <RadzenTextBox Name="Name" @bind-Value="@repository.Name" />
             </KntField>
-            <KntField Label="ORM" Component="Orm" Help="How the database is read. Entity Framework, unless you know you need Dapper.">
+            <KntField Label="@WebTexts.LocalRepositoryAdd_ORM" Component="Orm" Help="@WebTexts.LocalRepositoryAdd_HowTheDatabaseIsReadEntity">
                 <RadzenDropDown Name="Orm" @bind-Value="@repository.Orm" Data="@(new[] { "EntityFramework", "Dapper" })" />
             </KntField>
         </KntFormSection>
 
         @if (Kind != LocalRepositoryKind.New)
         {
-            <KntFormSection Icon="perm_media" Title="Resources" Description="Where the images and attached files of its notes are.">
-                <KntField Label="Resources folder" Component="ResourcesFolder"
-                          Help="In the desktop app, the resources folder of the repository. Empty: a new folder in the data folder.">
+            <KntFormSection Icon="perm_media" Title="@WebTexts.Note_Resources" Description="@WebTexts.LocalRepositoryAdd_WhereTheImagesAndAttachedFiles">
+                <KntField Label="@WebTexts.LocalRepositories_ResourcesFolder" Component="ResourcesFolder"
+                          Help="@WebTexts.LocalRepositoryAdd_InTheDesktopAppTheResources">
                     <RadzenTextBox Name="ResourcesFolder" @bind-Value="@repository.ResourcesFolder" />
                 </KntField>
-                <KntField Label="Container" Component="ResourcesContainer" Help="The folder inside it (the desktop app's default: KntCntResources).">
+                <KntField Label="@WebTexts.LocalRepositoryAdd_Container" Component="ResourcesContainer" Help="@WebTexts.LocalRepositoryAdd_TheFolderInsideItTheDesktop">
                     <RadzenTextBox Name="ResourcesContainer" @bind-Value="@repository.ResourcesContainer" />
                 </KntField>
             </KntFormSection>
         }
     </ChildContent>
     <Footer>
-        <RadzenButton Text="Cancel" Click="() => dialogService.Close(null)" ButtonStyle="ButtonStyle.Base" Variant="Variant.Text" Disabled="@adding.IsBusy" />
-        <RadzenButton Text="@(Kind == LocalRepositoryKind.New ? "Create" : "Link")" Icon="add" Click="OnAdd" ButtonStyle="ButtonStyle.Primary" IsBusy="@adding.IsBusy" />
+        <RadzenButton Text="@WebTexts.Folder_Cancel" Click="() => dialogService.Close(null)" ButtonStyle="ButtonStyle.Base" Variant="Variant.Text" Disabled="@adding.IsBusy" />
+        <RadzenButton Text="@(Kind == LocalRepositoryKind.New ? WebTexts.AtlasKnowledgeNewCardDialog_Create : WebTexts.LocalRepositoryAdd_Link)" Icon="add" Click="OnAdd" ButtonStyle="ButtonStyle.Primary" IsBusy="@adding.IsBusy" />
     </Footer>
 </KntDialogFrame>
 
@@ -58,16 +58,16 @@
 
     public static string TitleOf(LocalRepositoryKind kind) => kind switch
     {
-        LocalRepositoryKind.Existing => "Link existing database",
-        LocalRepositoryKind.SqlServer => "Link SQL Server database",
-        _ => "New repository"
+        LocalRepositoryKind.Existing => WebTexts.LocalRepositories_LinkExistingDatabase,
+        LocalRepositoryKind.SqlServer => WebTexts.LocalRepositoryAdd_LinkSQLServerDatabase,
+        _ => WebTexts.LocalRepositories_NewRepository
     };
 
     private static string SubtitleOf(LocalRepositoryKind kind) => kind switch
     {
-        LocalRepositoryKind.Existing => "A SQLite database of this computer.",
-        LocalRepositoryKind.SqlServer => "A database of a SQL Server.",
-        _ => "An empty SQLite database in the data folder."
+        LocalRepositoryKind.Existing => WebTexts.LocalRepositoryAdd_ASQLiteDatabaseOfThisComputer,
+        LocalRepositoryKind.SqlServer => WebTexts.LocalRepositoryAdd_ADatabaseOfASQLServer,
+        _ => WebTexts.LocalRepositoryAdd_AnEmptySQLiteDatabaseInThe
     };
 
     protected override void OnInitialized()

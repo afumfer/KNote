@@ -12,9 +12,9 @@
 <KntIndexHeader Section="KntSections.Attributes">
     <IndexMenu>
         <RadzenMenu>
-            <RadzenMenuItem Text="New attribute ..." Icon="post_add"  Click="OnNew"></RadzenMenuItem>
-            <RadzenMenuItem Text="Edit attribute ..." Icon="edit" Disabled="@(Selected == null)" Click="@(() => OnEdit(Selected!))"></RadzenMenuItem>
-            <RadzenMenuItem Text="Delete attribute ..." Icon="delete" Disabled="@(Selected == null || deleting.IsBusy)" Click="@(() => OnDelete(Selected!))"></RadzenMenuItem>
+            <RadzenMenuItem Text="@WebTexts.AttributesIndex_NewAttribute" Icon="post_add"  Click="OnNew"></RadzenMenuItem>
+            <RadzenMenuItem Text="@WebTexts.AttributesIndex_EditAttribute" Icon="edit" Disabled="@(Selected == null)" Click="@(() => OnEdit(Selected!))"></RadzenMenuItem>
+            <RadzenMenuItem Text="@WebTexts.AttributesIndex_DeleteAttribute" Icon="delete" Disabled="@(Selected == null || deleting.IsBusy)" Click="@(() => OnDelete(Selected!))"></RadzenMenuItem>
         </RadzenMenu>
     </IndexMenu>
 </KntIndexHeader>
@@ -28,10 +28,10 @@
                             CellContextMenu="OnCellContextMenu"
                             RowDoubleClick="@(args => OnEdit(args.Data!))">
                 <Columns>
-                    <RadzenDataGridColumn TItem="KAttributeInfoDto" Property="Order" Title="Order" Width="60px"/>
-                    <RadzenDataGridColumn TItem="KAttributeInfoDto" Property="Name" Title="Name" />
-                    <RadzenDataGridColumn TItem="KAttributeInfoDto" Property="NoteTypeDto.Name" Title="Note type" Width="150px" />
-                    <RadzenDataGridColumn TItem="KAttributeInfoDto" Property="RequiredValueYesNo" Title="Required" Width="90px"/>
+                    <RadzenDataGridColumn TItem="KAttributeInfoDto" Property="Order" Title="@WebTexts.Folder_Order" Width="60px"/>
+                    <RadzenDataGridColumn TItem="KAttributeInfoDto" Property="Name" Title="@WebTexts.Folder_Name" />
+                    <RadzenDataGridColumn TItem="KAttributeInfoDto" Property="NoteTypeDto.Name" Title="@WebTexts.NotesFilterCriteria_NoteType" Width="150px" />
+                    <RadzenDataGridColumn TItem="KAttributeInfoDto" Property="RequiredValueYesNo" Title="@WebTexts.AttributesIndex_Required" Width="90px"/>
                 </Columns> 
             </RadzenDataGrid>
         </AllItems>
@@ -40,13 +40,13 @@
     @if (systemAttributes != null)
     {
         <KntSystemItems Name="ShowSystemAttributes" Text="@SystemTypes.ShowAttributes">
-            <RadzenDataGrid Data="@systemAttributes" TItem="KAttributeInfoDto" EmptyText="No records found." AllowColumnResize="true" AllowSorting="true" Density="@Density.Compact"
+            <RadzenDataGrid Data="@systemAttributes" TItem="KAttributeInfoDto" EmptyText="@WebTexts.EntityList_NoRecordsFound" AllowColumnResize="true" AllowSorting="true" Density="@Density.Compact"
                             class="knt-admin-list knt-list" AllowAlternatingRows="false">
                 <Columns>
-                    <RadzenDataGridColumn TItem="KAttributeInfoDto" Property="Order" Title="Order" Width="60px" />
-                    <RadzenDataGridColumn TItem="KAttributeInfoDto" Property="Name" Title="Name" />
-                    <RadzenDataGridColumn TItem="KAttributeInfoDto" Property="NoteTypeDto.Name" Title="Note type" Width="200px" />
-                    <RadzenDataGridColumn TItem="KAttributeInfoDto" Property="RequiredValueYesNo" Title="Required" Width="90px" />
+                    <RadzenDataGridColumn TItem="KAttributeInfoDto" Property="Order" Title="@WebTexts.Folder_Order" Width="60px" />
+                    <RadzenDataGridColumn TItem="KAttributeInfoDto" Property="Name" Title="@WebTexts.Folder_Name" />
+                    <RadzenDataGridColumn TItem="KAttributeInfoDto" Property="NoteTypeDto.Name" Title="@WebTexts.NotesFilterCriteria_NoteType" Width="200px" />
+                    <RadzenDataGridColumn TItem="KAttributeInfoDto" Property="RequiredValueYesNo" Title="@WebTexts.AttributesIndex_Required" Width="90px" />
                 </Columns>
             </RadzenDataGrid>
         </KntSystemItems>
@@ -91,7 +91,7 @@
 
     async Task OnNew()
     {
-        var res = await dialogService.OpenAsync<AttributeNew>($"New attribute",
+        var res = await dialogService.OpenAsync<AttributeNew>(WebTexts.Attribute_NewAttribute,
                new Dictionary<string, object?>() {  },
                KntDialogs.Framed(KntDialogs.Medium()));
 
@@ -111,13 +111,13 @@
 
     private List<KntAction> ActionsOf(KAttributeInfoDto attribute) =>
     [
-        new("Edit", "edit", () => OnEdit(attribute)),
-        new("Delete", "delete", () => OnDelete(attribute), Danger: true)
+        new(WebTexts.FoldersIndex_Edit, "edit", () => OnEdit(attribute)),
+        new(WebTexts.FoldersIndex_Delete, "delete", () => OnDelete(attribute), Danger: true)
     ];
 
     async Task OnEdit(KAttributeInfoDto attribute)
     {     
-        var res = await dialogService.OpenAsync<AttributeEdit>($"Edit attribute",
+        var res = await dialogService.OpenAsync<AttributeEdit>(WebTexts.Attribute_EditAttribute,
                new Dictionary<string, object?>() { { "AttributeId", attribute.KAttributeId.ToString() } },
                KntDialogs.Framed(KntDialogs.Medium()));
 
@@ -133,9 +133,9 @@
     async Task DeleteAsync(KAttributeInfoDto item)
     {
         var resultDialog = await dialogService.Confirm(
-            $"Are you sure you want delete attribute - {@item.Name})?", 
-            "Delete attribute", 
-            new ConfirmOptions() { OkButtonText = "Yes", CancelButtonText = "No" });
+            string.Format(WebTexts.AttributesIndex_AreYouSureYouWantDelete, @item.Name), 
+            WebTexts.KAttributeWebApi_DeleteAttribute, 
+            new ConfirmOptions() { OkButtonText = WebTexts.FolderDialogs_Yes, CancelButtonText = "No" });
 
         if (resultDialog == true)
         {

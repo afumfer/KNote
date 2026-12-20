@@ -12,11 +12,11 @@
 
 @if (noteType != null)
 {
-    <TypeForm Title="Edit note type" OnValidSubmit="OnSave" OnExit="OnExit" Saving="saving.IsBusy" NoteType="noteType" />
+    <TypeForm Title="@WebTexts.TypeEdit_EditNoteType" OnValidSubmit="OnSave" OnExit="OnExit" Saving="saving.IsBusy" NoteType="noteType" />
 }
 else
 {
-    <text>Loading note type ... </text>
+    <text>@WebTexts.TypeEdit_LoadingNoteType </text>
 }
 
 @code {
@@ -37,7 +37,7 @@ else
         var parseOk = Guid.TryParse(TypeId, out id);
         if (!parseOk)
         {            
-            await dialogService.Alert("Invalid note type identifier.");
+            await dialogService.Alert(WebTexts.TypeEdit_InvalidNoteTypeIdentifier);
             CloseDialog(null);
             return;
         }
@@ -87,9 +87,9 @@ else
         if (noteType.IsDirty())
         {
             var resultDialog = await dialogService.Confirm(
-                @"Do you want to leave the page and lose your changes?",
+                WebTexts.FolderEdit_DoYouWantToLeaveThe,
                 $"{KntConst.AppName}",
-                new ConfirmOptions() { OkButtonText = "Yes", CancelButtonText = "No" });
+                new ConfirmOptions() { OkButtonText = WebTexts.FolderDialogs_Yes, CancelButtonText = "No" });
 
             if (resultDialog == true)
             {

@@ -12,11 +12,11 @@
 
 @if (traceNoteType != null)
 {
-    <TraceNoteTypeForm Title="Edit trace note type" OnValidSubmit="OnSave" OnExit="OnExit" Saving="saving.IsBusy" TraceNoteType="traceNoteType" />
+    <TraceNoteTypeForm Title="@WebTexts.TraceNoteTypeEdit_EditTraceNoteType" OnValidSubmit="OnSave" OnExit="OnExit" Saving="saving.IsBusy" TraceNoteType="traceNoteType" />
 }
 else
 {
-    <text>Loading trace note type ... </text>
+    <text>@WebTexts.TraceNoteTypeEdit_LoadingTraceNoteType </text>
 }
 
 @code {
@@ -33,7 +33,7 @@ else
     {
         if (!Guid.TryParse(TypeId, out var id))
         {
-            await dialogService.Alert("Invalid trace note type identifier.");
+            await dialogService.Alert(WebTexts.TraceNoteTypeEdit_InvalidTraceNoteTypeIdentifier);
             CloseDialog(null);
             return;
         }
@@ -76,9 +76,9 @@ else
         }
 
         var resultDialog = await dialogService.Confirm(
-            @"Do you want to leave the page and lose your changes?",
+            WebTexts.FolderEdit_DoYouWantToLeaveThe,
             $"{KntConst.AppName}",
-            new ConfirmOptions() { OkButtonText = "Yes", CancelButtonText = "No" });
+            new ConfirmOptions() { OkButtonText = WebTexts.FolderDialogs_Yes, CancelButtonText = "No" });
 
         if (resultDialog == true)
             CloseDialog(null);

@@ -29,4 +29,53 @@
             document.documentElement.lang = code;
         }
     };
+
+    // The few texts of index.html, shown before the app (and its resources) is loaded: in the language chosen or the browser's.
+    var bootTexts = {
+        "cs": ["Načítání...", "Došlo k neošetřené chybě.", "Znovu načíst"],
+        "de": ["Wird geladen...", "Ein unerwarteter Fehler ist aufgetreten.", "Neu laden"],
+        "es": ["Cargando...", "Se ha producido un error no controlado.", "Volver a cargar"],
+        "fr": ["Chargement...", "Une erreur inattendue s'est produite.", "Recharger"],
+        "it": ["Caricamento...", "Si è verificato un errore non gestito.", "Ricarica"],
+        "ja": ["読み込み中...", "予期しないエラーが発生しました。", "再読み込み"],
+        "ko": ["로드 중...", "처리되지 않은 오류가 발생했습니다.", "다시 로드"],
+        "pl": ["Ładowanie...", "Wystąpił nieobsługiwany błąd.", "Załaduj ponownie"],
+        "pt-BR": ["Carregando...", "Ocorreu um erro não tratado.", "Recarregar"],
+        "ru": ["Загрузка...", "Произошла необработанная ошибка.", "Перезагрузить"],
+        "tr": ["Yükleniyor...", "İşlenmeyen bir hata oluştu.", "Yeniden yükle"],
+        "zh-Hans": ["正在加载...", "发生了未处理的错误。", "重新加载"],
+        "zh-Hant": ["正在載入...", "發生未處理的錯誤。", "重新載入"]
+    };
+
+    // As KntLanguages.Resolve: the code, its parent, the Chinese scripts by region, another one of the same language.
+    function resolve(code) {
+        if (!code) return null;
+        if (bootTexts[code]) return code;
+        var lower = code.toLowerCase();
+        if (lower.indexOf("zh") === 0)
+            return /-(tw|hk|mo|hant)/.test(lower) ? "zh-Hant" : "zh-Hans";
+        var base = lower.split("-")[0];
+        if (bootTexts[base]) return base;
+        for (var key in bootTexts)
+            if (key.toLowerCase().split("-")[0] === base) return key;
+        return null;
+    }
+
+    document.addEventListener("DOMContentLoaded", function () {
+        var chosen = window.kntLanguage.get();
+        var candidates = chosen ? [chosen] : (navigator.languages || [navigator.language]);
+        var texts = null;
+        for (var i = 0; i < candidates.length && !texts; i++) {
+            var code = resolve(candidates[i]);
+            if (code) texts = bootTexts[code];
+            else if (candidates[i] && candidates[i].toLowerCase().split("-")[0] === "en") break;
+        }
+        if (!texts) return;
+        var names = ["loading", "error", "reload"];
+        names.forEach(function (name, index) {
+            document.querySelectorAll('[data-knt-text="' + name + '"]').forEach(function (element) {
+                element.textContent = texts[index];
+            });
+        });
+    });
 })();

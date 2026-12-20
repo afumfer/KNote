@@ -8,16 +8,16 @@
 
 <EditForm Model="@this" Context="formContext" OnSubmit="OnChoose">
 
-    <KntDialogFrame Icon="storage" Title="Choose a repository" Subtitle="Your user has access to several repositories." OnClose="OnExit">
+    <KntDialogFrame Icon="storage" Title="@WebTexts.SignIn_ChooseARepository" Subtitle="@WebTexts.ChooseRepository_YourUserHasAccessToSeveral" OnClose="OnExit">
         <ChildContent>
-            <KntField Label="Repository" Component="RepositoryId" Required="true" Help="@(CurrentRepositoryId != null ? "The one you are in is selected." : null)">
+            <KntField Label="@WebTexts.ChooseRepository_Repository" Component="RepositoryId" Required="true" Help="@(CurrentRepositoryId != null ? WebTexts.ChooseRepository_TheOneYouAreInIs : null)">
                 <RadzenDropDown Name="RepositoryId" @bind-Value="@repositoryId" Data="@Repositories"
                                 TextProperty="@nameof(RepositoryInfoDto.Name)" ValueProperty="@nameof(RepositoryInfoDto.RepositoryId)" />
             </KntField>
         </ChildContent>
         <Footer>
-            <RadzenButton Text="Cancel" Click="OnExit" ButtonStyle="ButtonStyle.Base" Variant="Variant.Text" />
-            <RadzenButton Text="Sign in" Icon="login" ButtonType="ButtonType.Submit" ButtonStyle="ButtonStyle.Primary" Disabled="@(repositoryId == null)" />
+            <RadzenButton Text="@WebTexts.Folder_Cancel" Click="OnExit" ButtonStyle="ButtonStyle.Base" Variant="Variant.Text" />
+            <RadzenButton Text="@WebTexts.AccessDenied_SignIn" Icon="login" ButtonType="ButtonType.Submit" ButtonStyle="ButtonStyle.Primary" Disabled="@(repositoryId == null)" />
         </Footer>
     </KntDialogFrame>
 

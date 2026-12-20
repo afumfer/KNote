@@ -11,9 +11,9 @@
 <KntIndexHeader Section="KntSections.TraceNoteTypes">
     <IndexMenu>
         <RadzenMenu>
-            <RadzenMenuItem Text="New type ..." Icon="post_add" Click="OnNew"></RadzenMenuItem>
-            <RadzenMenuItem Text="Edit type ..." Icon="edit" Disabled="@(Selected == null)" Click="@(() => OnEdit(Selected!))"></RadzenMenuItem>
-            <RadzenMenuItem Text="Delete type ..." Icon="delete" Disabled="@(Selected == null || deleting.IsBusy)" Click="@(() => OnDelete(Selected!))"></RadzenMenuItem>
+            <RadzenMenuItem Text="@WebTexts.TraceNoteTypesIndex_NewType" Icon="post_add" Click="OnNew"></RadzenMenuItem>
+            <RadzenMenuItem Text="@WebTexts.TraceNoteTypesIndex_EditType" Icon="edit" Disabled="@(Selected == null)" Click="@(() => OnEdit(Selected!))"></RadzenMenuItem>
+            <RadzenMenuItem Text="@WebTexts.TraceNoteTypesIndex_DeleteType" Icon="delete" Disabled="@(Selected == null || deleting.IsBusy)" Click="@(() => OnDelete(Selected!))"></RadzenMenuItem>
         </RadzenMenu>
     </IndexMenu>
 </KntIndexHeader>
@@ -27,8 +27,8 @@
                             CellContextMenu="OnCellContextMenu"
                             RowDoubleClick="@(args => OnEdit(args.Data!))">
                 <Columns>
-                    <RadzenDataGridColumn TItem="TraceNoteTypeDto" Property="Name" Title="Name" />
-                    <RadzenDataGridColumn TItem="TraceNoteTypeDto" Property="Description" Title="Description">
+                    <RadzenDataGridColumn TItem="TraceNoteTypeDto" Property="Name" Title="@WebTexts.Folder_Name" />
+                    <RadzenDataGridColumn TItem="TraceNoteTypeDto" Property="Description" Title="@WebTexts.Note_Description">
                         <Template Context="type">@SystemTypes.ListDescription(type.Name, type.Description)</Template>
                     </RadzenDataGridColumn>
                 </Columns>
@@ -88,7 +88,7 @@
 
     async Task OnNew()
     {
-        var res = await dialogService.OpenAsync<TraceNoteTypeNew>($"New trace note type",
+        var res = await dialogService.OpenAsync<TraceNoteTypeNew>(WebTexts.TraceNoteTypeNew_NewTraceNoteType,
                new Dictionary<string, object?>() { },
                KntDialogs.Framed(KntDialogs.Small()));
 
@@ -108,13 +108,13 @@
 
     private List<KntAction> ActionsOf(TraceNoteTypeDto traceNoteType) =>
     [
-        new("Edit", "edit", () => OnEdit(traceNoteType)),
-        new("Delete", "delete", () => OnDelete(traceNoteType), Danger: true)
+        new(WebTexts.FoldersIndex_Edit, "edit", () => OnEdit(traceNoteType)),
+        new(WebTexts.FoldersIndex_Delete, "delete", () => OnDelete(traceNoteType), Danger: true)
     ];
 
     async Task OnEdit(TraceNoteTypeDto traceNoteType)
     {
-        var res = await dialogService.OpenAsync<TraceNoteTypeEdit>($"Edit trace note type",
+        var res = await dialogService.OpenAsync<TraceNoteTypeEdit>(WebTexts.TraceNoteTypeEdit_EditTraceNoteType,
                new Dictionary<string, object?>() { { "TypeId", traceNoteType.TraceNoteTypeId.ToString() } },
                KntDialogs.Framed(KntDialogs.Small()));
 
@@ -130,9 +130,9 @@
     async Task DeleteAsync(TraceNoteTypeDto item)
     {
         var resultDialog = await dialogService.Confirm(
-            $"Are you sure you want delete trace note type - {item.Name} -?",
-            "Delete trace note type",
-            new ConfirmOptions() { OkButtonText = "Yes", CancelButtonText = "No" });
+            string.Format(WebTexts.TraceNoteTypesIndex_AreYouSureYouWantDelete, item.Name),
+            WebTexts.TraceNoteTypeWebApi_DeleteTraceNoteType,
+            new ConfirmOptions() { OkButtonText = WebTexts.FolderDialogs_Yes, CancelButtonText = "No" });
 
         if (resultDialog == true)
         {

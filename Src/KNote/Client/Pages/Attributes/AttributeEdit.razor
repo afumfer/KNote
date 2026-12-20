@@ -16,7 +16,7 @@
 }
 else
 {
-    <text>Loading ... </text>
+    <text>@WebTexts.FolderEdit_Loading </text>
 }
 
 @code {
@@ -39,7 +39,7 @@ else
         var parseOk = Guid.TryParse(AttributeId, out id);
         if (!parseOk)
         {
-            await dialogService.Alert("Invalid attribute identifier.");
+            await dialogService.Alert(WebTexts.AttributeEdit_InvalidAttributeIdentifier);
             CloseDialog(null);
             return;
         }
@@ -104,9 +104,9 @@ else
         if (kattribute.IsDirty())
         {
             var resultDialog = await dialogService.Confirm(
-                @"Do you want to leave the page and lose your changes?",
+                WebTexts.FolderEdit_DoYouWantToLeaveThe,
                 $"{KntConst.AppName}",
-                new ConfirmOptions() { OkButtonText = "Yes", CancelButtonText = "No" });
+                new ConfirmOptions() { OkButtonText = WebTexts.FolderDialogs_Yes, CancelButtonText = "No" });
 
             if (resultDialog == true)
             {
