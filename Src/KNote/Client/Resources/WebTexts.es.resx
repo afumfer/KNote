@@ -2865,4 +2865,703 @@
   <data name="KntWindowLayout_OtherRepositoryNoName" xml:space="preserve">
     <value>Esta ventana trabaja en su repositorio; la sesión se ha iniciado en otro repositorio. Guarda lo que estás haciendo aquí y cierra la ventana.</value>
   </data>
+  <data name="AiActionsCard_TheAssistantWantsToDoThis" xml:space="preserve">
+    <value>El asistente quiere hacer esto:</value>
+  </data>
+  <data name="AiActionsCard_Reject" xml:space="preserve">
+    <value>Rechazar</value>
+  </data>
+  <data name="AiActionsCard_Accept" xml:space="preserve">
+    <value>Aceptar</value>
+  </data>
+  <data name="AIAssistant_AIModel" xml:space="preserve">
+    <value>Modelo de IA</value>
+  </data>
+  <data name="AIAssistant_NoAIProviders" xml:space="preserve">
+    <value>Sin proveedores de IA</value>
+  </data>
+  <data name="AIAssistant_NewConversation" xml:space="preserve">
+    <value>Conversación nueva</value>
+  </data>
+  <data name="AIAssistant_OpenInANewWindow" xml:space="preserve">
+    <value>Abrir en una ventana nueva</value>
+  </data>
+  <data name="AIAssistant_AttachFilesYouCanAlsoPaste" xml:space="preserve">
+    <value>Adjuntar ficheros (también puedes pegarlos o soltarlos aquí)</value>
+  </data>
+  <data name="AIAssistant_AskTheAssistantCtrlEnterTo" xml:space="preserve">
+    <value>Pregunta al asistente... (Ctrl+Intro para enviar)</value>
+  </data>
+  <data name="AIAssistant_StopTheAnswer" xml:space="preserve">
+    <value>Detener la respuesta</value>
+  </data>
+  <data name="AIAssistant_SendCtrlEnter" xml:space="preserve">
+    <value>Enviar (Ctrl+Intro)</value>
+  </data>
+  <data name="AIAssistant_NoAIProvidersAreConfiguredIn" xml:space="preserve">
+    <value>No hay proveedores de IA configurados en el servidor (sección "ai" de su configuración).</value>
+  </data>
+  <data name="AIAssistant_TheAssistantIsStillAnsweringDo" xml:space="preserve">
+    <value>El asistente aún está respondiendo. ¿Quieres salir y perder la respuesta?</value>
+  </data>
+  <data name="AIAssistant_TheConversationCouldNotBeSaved" xml:space="preserve">
+    <value>No se ha podido guardar la conversación. ¿Quieres salir y perder sus últimos mensajes?</value>
+  </data>
+  <data name="AIAssistant_TooManyFiles" xml:space="preserve">
+    <value>Demasiados ficheros</value>
+  </data>
+  <data name="AIAssistant_AMessageCanHaveFilesAt" xml:space="preserve">
+    <value>Un mensaje puede tener {0} ficheros como mucho.</value>
+  </data>
+  <data name="AIAssistant_ThisModelDoesNotSeeImages" xml:space="preserve">
+    <value>Este modelo no ve imágenes</value>
+  </data>
+  <data name="AIAssistant_WillNotReceiveItIsOnly" xml:space="preserve">
+    <value>{0} no recibirá {1}: solo se guarda con la conversación.</value>
+  </data>
+  <data name="AIAssistant_FileTooBig" xml:space="preserve">
+    <value>Fichero demasiado grande</value>
+  </data>
+  <data name="AIAssistant_MBAtMost" xml:space="preserve">
+    <value>{0}: {1:0.#} MB como mucho.</value>
+  </data>
+  <data name="AIAssistant_NoteCreated" xml:space="preserve">
+    <value>Nota #{0} creada: {1}</value>
+  </data>
+  <data name="AIAssistant_TheModelOfThisSessionIs" xml:space="preserve">
+    <value>{0} {1}, el modelo de esta sesión, ya no está disponible: continúa con {2}.</value>
+  </data>
+  <data name="AIAssistant_ChangingTheAIProviderStartsA" xml:space="preserve">
+    <value>Cambiar el proveedor de IA empieza una conversación nueva. ¿Quieres continuar?</value>
+  </data>
+  <data name="AIAssistant_TheConversationCouldNotBeSaved2" xml:space="preserve">
+    <value>No se ha podido guardar la conversación. ¿Quieres descartar sus últimos mensajes?</value>
+  </data>
+  <data name="AiChatView_AskTheAssistantAnythingItCan" xml:space="preserve">
+    <value>Pregunta al asistente lo que quieras. También puede buscar en tus notas y crearte tareas.</value>
+  </data>
+  <data name="AiChatView_Writing" xml:space="preserve">
+    <value>Escribiendo</value>
+  </data>
+  <data name="AiSessionsList_Sessions" xml:space="preserve">
+    <value>Sesiones</value>
+  </data>
+  <data name="AiSessionsList_NoSessionsYet" xml:space="preserve">
+    <value>Aún no hay sesiones.</value>
+  </data>
+  <data name="Atlas_TheAIOfThisRepository" xml:space="preserve">
+    <value>La IA de este repositorio</value>
+  </data>
+  <data name="Atlas_OnlyAnAdminChoosesTheAI" xml:space="preserve">
+    <value>Solo un Admin elige los modelos de IA del repositorio.</value>
+  </data>
+  <data name="Atlas_OnlyAnAdminCreatesOrUpdates" xml:space="preserve">
+    <value>Solo un Admin crea o actualiza el índice semántico.</value>
+  </data>
+  <data name="Atlas_OnlyAnAdminProcessesThePending" xml:space="preserve">
+    <value>Solo un Admin procesa los recursos pendientes del repositorio.</value>
+  </data>
+  <data name="Atlas_OnlyAStaffUserOrHigher" xml:space="preserve">
+    <value>Solo un usuario Staff o superior pide resúmenes.</value>
+  </data>
+  <data name="Atlas_OnlyAProjectManagerOrAnAdmin" xml:space="preserve">
+    <value>Solo un ProjectManager o un Admin programa resúmenes.</value>
+  </data>
+  <data name="Atlas_OnlyAStaffUserOrHigher2" xml:space="preserve">
+    <value>Solo un usuario Staff o superior extrae conocimiento.</value>
+  </data>
+  <data name="Atlas_OnlyAProjectManagerOrAnAdmin2" xml:space="preserve">
+    <value>Solo un ProjectManager o un Admin evalúa la búsqueda.</value>
+  </data>
+  <data name="AtlasExtraction_Request" xml:space="preserve">
+    <value>Petición</value>
+  </data>
+  <data name="AtlasExtraction_Format" xml:space="preserve">
+    <value>Formato</value>
+  </data>
+  <data name="AtlasExtraction_WhereToSearch" xml:space="preserve">
+    <value>Dónde buscar</value>
+  </data>
+  <data name="AtlasExtraction_SearchIn" xml:space="preserve">
+    <value>Buscar en</value>
+  </data>
+  <data name="AtlasExtraction_TheExtraction" xml:space="preserve">
+    <value>La extracción</value>
+  </data>
+  <data name="AtlasExtraction_TheAIWritesItInA" xml:space="preserve">
+    <value>La IA la escribe en una nota nueva, citando las notas que leyó. Las notas no cambian.</value>
+  </data>
+  <data name="AtlasExtraction_SaveIn" xml:space="preserve">
+    <value>Guardar en</value>
+  </data>
+  <data name="AtlasExtraction_EstimatingTheAISplitsTheRequest" xml:space="preserve">
+    <value>Estimando: la IA divide la petición en conceptos y KNote busca las notas…</value>
+  </data>
+  <data name="AtlasExtraction_TheSavedExtractionsCouldNotBe" xml:space="preserve">
+    <value>No se han podido leer las extracciones guardadas.</value>
+  </data>
+  <data name="AtlasExtraction_Date" xml:space="preserve">
+    <value>Fecha</value>
+  </data>
+  <data name="AtlasExtraction_Sources" xml:space="preserve">
+    <value>Fuentes</value>
+  </data>
+  <data name="AtlasExtraction_FromTo" xml:space="preserve">
+    <value>De {0} a {1:N0}.</value>
+  </data>
+  <data name="AtlasGlossaryProposals_TheProposedTermsCouldNotBe" xml:space="preserve">
+    <value>No se han podido leer los términos propuestos.</value>
+  </data>
+  <data name="AtlasGlossarySection_TheTermsAcronymsAndProperNames" xml:space="preserve">
+    <value>Los términos, siglas y nombres propios del repositorio. La IA solo recibe los términos que aparecen en la conversación.</value>
+  </data>
+  <data name="AtlasGlossarySection_TheGlossaryCouldNotBeRead" xml:space="preserve">
+    <value>No se ha podido leer el glosario.</value>
+  </data>
+  <data name="AtlasGlossarySection_Terms" xml:space="preserve">
+    <value>Términos</value>
+  </data>
+  <data name="AtlasGlossarySection_OpenInTheEditor" xml:space="preserve">
+    <value>Abrir en el editor</value>
+  </data>
+  <data name="AtlasKNoteInstructionsDialog_KNoteSInstructions" xml:space="preserve">
+    <value>Instrucciones de KNote · {0}</value>
+  </data>
+  <data name="AtlasKnowledge_TheKnowledgeBaseCouldNotBe" xml:space="preserve">
+    <value>No se ha podido leer la base de conocimiento.</value>
+  </data>
+  <data name="AtlasKnowledge_Class" xml:space="preserve">
+    <value>Clase</value>
+  </data>
+  <data name="AtlasKnowledge_Card" xml:space="preserve">
+    <value>Ficha</value>
+  </data>
+  <data name="AtlasKnowledge_Written" xml:space="preserve">
+    <value>Escrita</value>
+  </data>
+  <data name="AtlasKnowledge_TheOneWriteNowUpdateNow" xml:space="preserve">
+    <value>El que usan «Escribir ahora», «Actualizar ahora» y «Reescribir».</value>
+  </data>
+  <data name="AtlasKnowledge_Notes" xml:space="preserve">
+    <value>Notas</value>
+  </data>
+  <data name="AtlasKnowledge_Examples" xml:space="preserve">
+    <value>Ejemplos</value>
+  </data>
+  <data name="AtlasKnowledge_Detail" xml:space="preserve">
+    <value>Detalle</value>
+  </data>
+  <data name="AtlasKnowledge_Settings" xml:space="preserve">
+    <value>Ajustes</value>
+  </data>
+  <data name="AtlasKnowledge_TheMostNotesACardReads" xml:space="preserve">
+    <value>Las notas que lee una ficha como mucho, de {0} a {1}.</value>
+  </data>
+  <data name="AtlasKnowledge_CreatedWritesIt" xml:space="preserve">
+    <value>«{0}» creada: «{1}» la escribe.</value>
+  </data>
+  <data name="AtlasKnowledgeAddDialog_ChooseACard" xml:space="preserve">
+    <value>Elige una ficha</value>
+  </data>
+  <data name="AtlasKnowledgeNewCardDialog_NewCard" xml:space="preserve">
+    <value>Ficha nueva</value>
+  </data>
+  <data name="AtlasKnowledgeNewCardDialog_ACardOfTheKnowledgeBase" xml:space="preserve">
+    <value>Una ficha de la base de conocimiento: KNote la escribe a partir de las notas que hablan de ello.</value>
+  </data>
+  <data name="AtlasKnowledgeNewCardDialog_TheSubjectOfTheCardA" xml:space="preserve">
+    <value>El asunto de la ficha: un ordenador, una persona, una empresa…</value>
+  </data>
+  <data name="AtlasKnowledgeNewCardDialog_Classes" xml:space="preserve">
+    <value>Clases</value>
+  </data>
+  <data name="AtlasKnowledgeNewCardDialog_TheClassesOfTheProfileOf" xml:space="preserve">
+    <value>Las clases del perfil del repositorio.</value>
+  </data>
+  <data name="AtlasKnowledgeNewCardDialog_OtherClasses" xml:space="preserve">
+    <value>Otras clases</value>
+  </data>
+  <data name="AtlasKnowledgeNewCardDialog_SeparatedByCommas" xml:space="preserve">
+    <value>Separadas por comas.</value>
+  </data>
+  <data name="AtlasKnowledgeNewCardDialog_NotesToStartFrom" xml:space="preserve">
+    <value>Notas de partida</value>
+  </data>
+  <data name="AtlasKnowledgeNewCardDialog_OptionalTheNotesItStartsFrom" xml:space="preserve">
+    <value>Opcional: las notas de las que parte, por sus números (#12, #34).</value>
+  </data>
+  <data name="AtlasKnowledgeNewCardDialog_Create" xml:space="preserve">
+    <value>Crear</value>
+  </data>
+  <data name="AtlasKnowledgeProposeDialog_Propose" xml:space="preserve">
+    <value>Proponer</value>
+  </data>
+  <data name="AtlasNoisePolicy_TheNoisePolicyCouldNotBe" xml:space="preserve">
+    <value>No se ha podido leer la política de ruido.</value>
+  </data>
+  <data name="AtlasNoisePolicy_OnlyAProjectManagerOrAnAdmin" xml:space="preserve">
+    <value>Solo un ProjectManager o un Admin cambia la política de ruido.</value>
+  </data>
+  <data name="AtlasNoisePolicy_NoteTypesLeftOut" xml:space="preserve">
+    <value>Tipos de nota excluidos</value>
+  </data>
+  <data name="AtlasNoisePolicy_TheRepositoryHasNoNoteTypes" xml:space="preserve">
+    <value>El repositorio no tiene tipos de nota propios.</value>
+  </data>
+  <data name="AtlasNoisePolicy_AddFolder" xml:space="preserve">
+    <value>Añadir una carpeta…</value>
+  </data>
+  <data name="AtlasNoisePolicy_NoFolderIsLeftOutEach" xml:space="preserve">
+    <value>No se excluye ninguna carpeta. Cada carpeta se excluye por sí sola: sus subcarpetas no.</value>
+  </data>
+  <data name="AtlasNoisePolicy_RemoveFromTheList" xml:space="preserve">
+    <value>Quitar de la lista</value>
+  </data>
+  <data name="AtlasNoisePolicy_CountAgain" xml:space="preserve">
+    <value>Volver a contar</value>
+  </data>
+  <data name="AtlasNoisePolicy_CountTheNotesAgainWithThe" xml:space="preserve">
+    <value>Volver a contar las notas, con los cambios que hayan tenido mientras tanto</value>
+  </data>
+  <data name="AtlasNoisePolicy_DiscardChanges" xml:space="preserve">
+    <value>Descartar los cambios</value>
+  </data>
+  <data name="AtlasNoisePolicy_SavePolicy" xml:space="preserve">
+    <value>Guardar la política</value>
+  </data>
+  <data name="AtlasNoisePolicy_KNoteSOwnFoldersAreAlways" xml:space="preserve">
+    <value>Las carpetas propias de KNote siempre se excluyen.</value>
+  </data>
+  <data name="AtlasPeriodSummary_FromTheBeginning" xml:space="preserve">
+    <value>Desde el principio</value>
+  </data>
+  <data name="AtlasPeriodSummary_TheFolderAndItsSubfolders" xml:space="preserve">
+    <value>La carpeta y sus subcarpetas.</value>
+  </data>
+  <data name="AtlasPeriodSummary_Keywords" xml:space="preserve">
+    <value>Palabras clave</value>
+  </data>
+  <data name="AtlasPeriodSummary_AsInTheSearchToLeave" xml:space="preserve">
+    <value>Como en la búsqueda: ! para excluir una palabra, las frases entre comillas.</value>
+  </data>
+  <data name="AtlasPeriodSummary_ByMeaningAmongTheNotesOf" xml:space="preserve">
+    <value>Por significado, entre las notas del periodo.</value>
+  </data>
+  <data name="AtlasPeriodSummary_TheSelectionCouldNotBePrepared" xml:space="preserve">
+    <value>No se ha podido preparar la selección.</value>
+  </data>
+  <data name="AtlasPeriodSummary_NoteRelevance" xml:space="preserve">
+    <value>Relevancia de la nota (#{0})</value>
+  </data>
+  <data name="AtlasPeriodSummary_ReviewSelection" xml:space="preserve">
+    <value>Revisar la selección…</value>
+  </data>
+  <data name="AtlasPeriodSummary_Summary" xml:space="preserve">
+    <value>Resumen</value>
+  </data>
+  <data name="AtlasPeriodSummary_TheAIReadsTheNotesThat" xml:space="preserve">
+    <value>La IA lee por lotes las notas que entran y escribe el resumen en una nota nueva de la carpeta «KNote Summary», citándolas como #123. Las notas no cambian.</value>
+  </data>
+  <data name="AtlasPeriodSummary_Subject" xml:space="preserve">
+    <value>Asunto</value>
+  </data>
+  <data name="AtlasPeriodSummary_Classify" xml:space="preserve">
+    <value>Clasificar</value>
+  </data>
+  <data name="AtlasPeriodSummary_ReviewSelection2" xml:space="preserve">
+    <value>Revisar la selección</value>
+  </data>
+  <data name="AtlasPersonalization_TheContextTheAIReceivesIn" xml:space="preserve">
+    <value>El contexto que recibe la IA en este repositorio</value>
+  </data>
+  <data name="AtlasPersonalization_TheAIReceivesThisContextIn" xml:space="preserve">
+    <value>La IA recibe este contexto en cada tarea, para que conozca tu repositorio: para qué es, su vocabulario y cómo quieres que trabaje. El perfil, el glosario y las instrucciones son notas de la carpeta «KNote Atlas»: las escribes en el editor de notas, y solo un ProjectManager o un Admin las guarda.</value>
+  </data>
+  <data name="AtlasProfileSection_ItTellsTheAIWhatThis" xml:space="preserve">
+    <value>Le dice a la IA para qué es este repositorio. La IA lo recibe en todas sus tareas.</value>
+  </data>
+  <data name="AtlasProfileSection_TheProfileCouldNotBeRead" xml:space="preserve">
+    <value>No se ha podido leer el perfil.</value>
+  </data>
+  <data name="AtlasPromptSection_TheTextTheAIGetsAs" xml:space="preserve">
+    <value>El texto que recibe la IA, tal como se envía. Entran los términos del glosario que aparecen en el texto de prueba.</value>
+  </data>
+  <data name="AtlasPromptSection_Task" xml:space="preserve">
+    <value>Tarea</value>
+  </data>
+  <data name="AtlasPromptSection_TestText" xml:space="preserve">
+    <value>Texto de prueba</value>
+  </data>
+  <data name="AtlasPromptSection_ShowItsTerms" xml:space="preserve">
+    <value>Mostrar sus términos</value>
+  </data>
+  <data name="AtlasPromptSection_WhatTheAIReceivesCouldNot" xml:space="preserve">
+    <value>No se ha podido componer lo que recibe la IA.</value>
+  </data>
+  <data name="AtlasRepositoryModels_TheModelsEveryoneWorkingWithThis" xml:space="preserve">
+    <value>Los modelos que usan todos los que trabajan con este repositorio: el modelo de embeddings de la búsqueda por significado (todas sus notas se indexan con él) y el LLM recomendado para sus tareas de IA. Dónde se ejecuta cada modelo se configura en cada instalación (sus proveedores de IA).</value>
+  </data>
+  <data name="AtlasRepositoryModels_TheModelsCouldNotBeRead" xml:space="preserve">
+    <value>No se han podido leer los modelos.</value>
+  </data>
+  <data name="AtlasRepositoryModels_EmbeddingModel" xml:space="preserve">
+    <value>Modelo de embeddings</value>
+  </data>
+  <data name="AtlasRepositoryModels_NoneNoSearchByMeaning" xml:space="preserve">
+    <value>Ninguno: sin búsqueda por significado</value>
+  </data>
+  <data name="AtlasRepositoryModels_Dimensions" xml:space="preserve">
+    <value>Dimensiones</value>
+  </data>
+  <data name="AtlasRepositoryModels_EmptyTheModelSOwnFewer" xml:space="preserve">
+    <value>Vacío: las del modelo. Menos solo con modelos hechos para ello.</value>
+  </data>
+  <data name="AtlasRepositoryModels_QueryInstruction" xml:space="preserve">
+    <value>Instrucción de consulta</value>
+  </data>
+  <data name="AtlasRepositoryModels_SentBeforeEachSearchForThe" xml:space="preserve">
+    <value>Se envía antes de cada búsqueda, para los modelos que la esperan (Qwen3-Embedding). Vacío: la búsqueda sola.</value>
+  </data>
+  <data name="AtlasRepositoryModels_RecommendedLLM" xml:space="preserve">
+    <value>LLM recomendado</value>
+  </data>
+  <data name="AtlasRepositoryModels_None" xml:space="preserve">
+    <value>Ninguno</value>
+  </data>
+  <data name="AtlasRepositoryModels_SaveModels" xml:space="preserve">
+    <value>Guardar los modelos</value>
+  </data>
+  <data name="AtlasRepositoryModels_APaidModelBuildingTheIndex" xml:space="preserve">
+    <value>Un modelo de pago: crear el índice envía el contenido de todas las notas al proveedor.</value>
+  </data>
+  <data name="AtlasRepositoryModels_ChangingItMeansBuildingTheSemantic" xml:space="preserve">
+    <value>Cambiarlo supone volver a crear el índice semántico.</value>
+  </data>
+  <data name="AtlasRepositoryModels_APaidModelTheAITasks" xml:space="preserve">
+    <value>Un modelo de pago: las tareas de IA envían el contenido de las notas al proveedor.</value>
+  </data>
+  <data name="AtlasRepositoryModels_OptionalTheModelTheAITasks" xml:space="preserve">
+    <value>Opcional: el modelo que deberían usar las tareas de IA de este repositorio.</value>
+  </data>
+  <data name="AtlasRepositoryModels_NotAvailableInThisServer" xml:space="preserve">
+    <value>{0} (no disponible en este servidor)</value>
+  </data>
+  <data name="AtlasRepositoryModels_TheRepositoryUsesTheEmbeddingModel" xml:space="preserve">
+    <value>El repositorio usa el modelo de embeddings {0}. Con otro modelo u otras dimensiones hay que volver a crear su índice semántico. ¿Cambiarlo?</value>
+  </data>
+  <data name="AtlasRepositoryModels_ChangeTheEmbeddingModel" xml:space="preserve">
+    <value>Cambiar el modelo de embeddings</value>
+  </data>
+  <data name="AtlasResources_WhatIsPendingCouldNotBe" xml:space="preserve">
+    <value>No se ha podido leer lo pendiente.</value>
+  </data>
+  <data name="AtlasReviewSelectionDialog_NoNote" xml:space="preserve">
+    <value>Ninguna nota.</value>
+  </data>
+  <data name="AtlasReviewSelectionDialog_In" xml:space="preserve">
+    <value>Dentro</value>
+  </data>
+  <data name="AtlasReviewSelectionDialog_Reason" xml:space="preserve">
+    <value>Motivo</value>
+  </data>
+  <data name="AtlasReviewSelectionDialog_Doubtful" xml:space="preserve">
+    <value>Dudosa</value>
+  </data>
+  <data name="AtlasReviewSelectionDialog_Out" xml:space="preserve">
+    <value>Fuera</value>
+  </data>
+  <data name="AtlasReviewSourcesDialog_Read" xml:space="preserve">
+    <value>Leída</value>
+  </data>
+  <data name="AtlasReviewSourcesDialog_Concept" xml:space="preserve">
+    <value>Concepto</value>
+  </data>
+  <data name="AtlasReviewSourcesDialog_Why" xml:space="preserve">
+    <value>Por qué</value>
+  </data>
+  <data name="AtlasScheduledSummaries_New" xml:space="preserve">
+    <value>Nuevo…</value>
+  </data>
+  <data name="AtlasScheduledSummaries_Edit" xml:space="preserve">
+    <value>Editar…</value>
+  </data>
+  <data name="AtlasScheduledSummaries_RunNow" xml:space="preserve">
+    <value>Ejecutar ahora</value>
+  </data>
+  <data name="AtlasScheduledSummaries_OpenLastSummary" xml:space="preserve">
+    <value>Abrir el último resumen</value>
+  </data>
+  <data name="AtlasScheduledSummaries_NextTime" xml:space="preserve">
+    <value>Próxima vez</value>
+  </data>
+  <data name="AtlasScheduledSummaries_LastResult" xml:space="preserve">
+    <value>Último resultado</value>
+  </data>
+  <data name="AtlasScheduledSummaries_NotEmailed" xml:space="preserve">
+    <value>Sin correo</value>
+  </data>
+  <data name="AtlasScheduledSummaries_NewScheduledSummary" xml:space="preserve">
+    <value>Resumen programado nuevo</value>
+  </data>
+  <data name="AtlasScheduledSummaries_EditScheduledSummary" xml:space="preserve">
+    <value>Editar el resumen programado</value>
+  </data>
+  <data name="AtlasScheduledSummaries_DeleteScheduledSummary" xml:space="preserve">
+    <value>Borrar el resumen programado</value>
+  </data>
+  <data name="AtlasScheduledSummaryEdit_ScheduledSummary" xml:space="preserve">
+    <value>Resumen programado</value>
+  </data>
+  <data name="AtlasScheduledSummaryEdit_ANewScheduledSummary" xml:space="preserve">
+    <value>Un resumen programado nuevo.</value>
+  </data>
+  <data name="AtlasScheduledSummaryEdit_Frequency" xml:space="preserve">
+    <value>Frecuencia</value>
+  </data>
+  <data name="AtlasScheduledSummaryEdit_Weekly" xml:space="preserve">
+    <value>Semanal</value>
+  </data>
+  <data name="AtlasScheduledSummaryEdit_Monthly" xml:space="preserve">
+    <value>Mensual</value>
+  </data>
+  <data name="AtlasScheduledSummaryEdit_DayOfTheWeek" xml:space="preserve">
+    <value>Día de la semana</value>
+  </data>
+  <data name="AtlasScheduledSummaryEdit_ItSummarizesThePreviousWeekMonday" xml:space="preserve">
+    <value>Resume la semana anterior, de lunes a domingo.</value>
+  </data>
+  <data name="AtlasScheduledSummaryEdit_DayOfTheMonth" xml:space="preserve">
+    <value>Día del mes</value>
+  </data>
+  <data name="AtlasScheduledSummaryEdit_From1To28ItSummarizes" xml:space="preserve">
+    <value>De 1 a 28. Resume el mes anterior.</value>
+  </data>
+  <data name="AtlasScheduledSummaryEdit_OfTheInstallationThatMakesIt" xml:space="preserve">
+    <value>De la instalación que lo hace.</value>
+  </data>
+  <data name="AtlasScheduledSummaryEdit_TheNotesOfThePeriodAs" xml:space="preserve">
+    <value>Las notas del periodo, como en «Resumen de un periodo».</value>
+  </data>
+  <data name="AtlasScheduledSummaryEdit_EmptyTheNameAndTheDates" xml:space="preserve">
+    <value>Vacío: el nombre y las fechas del periodo.</value>
+  </data>
+  <data name="AtlasScheduledSummaryEdit_EmailAddresses" xml:space="preserve">
+    <value>Direcciones de correo electrónico</value>
+  </data>
+  <data name="AtlasSemanticIndex_TheMeaningOfEveryNoteIts" xml:space="preserve">
+    <value>El significado de cada nota (sus datos, texto, tareas y recursos descritos), calculado con el modelo de embeddings del repositorio, que usa la búsqueda por significado. Las notas que cambian se actualizan antes de cada búsqueda por significado o con Actualizar ahora.</value>
+  </data>
+  <data name="AtlasSemanticIndex_TheStatusOfTheIndexCould" xml:space="preserve">
+    <value>No se ha podido leer el estado del índice.</value>
+  </data>
+  <data name="AtlasSemanticIndex_TheRepositoryHasNoEmbeddingModel" xml:space="preserve">
+    <value>El repositorio no tiene modelo de embeddings: elige uno arriba para crear su índice.</value>
+  </data>
+  <data name="AtlasSemanticIndex_Rebuild" xml:space="preserve">
+    <value>Volver a crear</value>
+  </data>
+  <data name="AtlasSemanticIndex_CreateIndex" xml:space="preserve">
+    <value>Crear el índice</value>
+  </data>
+  <data name="AtlasSemanticIndex_UpdateNow" xml:space="preserve">
+    <value>Actualizar ahora</value>
+  </data>
+  <data name="AtlasSemanticIndex_RemoveThisIndex" xml:space="preserve">
+    <value>Quitar este índice</value>
+  </data>
+  <data name="AtlasSemanticIndex_RemoveTheIndexOfTheModel" xml:space="preserve">
+    <value>¿Quitar el índice del modelo {0} ({1} fragmentos)?</value>
+  </data>
+  <data name="AtlasSemanticIndex_RemoveAnIndex" xml:space="preserve">
+    <value>Quitar un índice</value>
+  </data>
+  <data name="AtlasTaskPromptsSection_EachTaskOfKNoteAtlasHas" xml:space="preserve">
+    <value>Cada tarea de KNote Atlas tiene las instrucciones de KNote. Una nota de instrucciones las amplía o las sustituye en este repositorio (las reglas fijas de KNote siempre se mantienen).</value>
+  </data>
+  <data name="AtlasTaskPromptsSection_TheTaskInstructionsCouldNotBe" xml:space="preserve">
+    <value>No se han podido leer las instrucciones de las tareas.</value>
+  </data>
+  <data name="AtlasTaskPromptsSection_Customize" xml:space="preserve">
+    <value>Personalizar</value>
+  </data>
+  <data name="AtlasTaskPromptsSection_SeeKNoteS" xml:space="preserve">
+    <value>Ver las de KNote</value>
+  </data>
+  <data name="AtlasTaskPromptsSection_Added" xml:space="preserve">
+    <value>Ampliadas (#{0})</value>
+  </data>
+  <data name="AtlasTaskPromptsSection_Replaced" xml:space="preserve">
+    <value>Sustituidas (#{0})</value>
+  </data>
+  <data name="AtlasTaskPromptsSection_KNoteS" xml:space="preserve">
+    <value>Las de KNote</value>
+  </data>
+  <data name="SearchEvaluation_TestQueries" xml:space="preserve">
+    <value>Consultas de prueba</value>
+  </data>
+  <data name="SearchEvaluation_TheSearchesToMeasureWithThe" xml:space="preserve">
+    <value>Las búsquedas que se miden, con las notas que deberían encontrar, en la nota «Search test queries» de la carpeta «KNote Atlas». Escribe búsquedas que de verdad haces, con tus palabras, sin mirar las notas.</value>
+  </data>
+  <data name="SearchEvaluation_TheTestQueriesCouldNotBe" xml:space="preserve">
+    <value>No se han podido leer las consultas de prueba.</value>
+  </data>
+  <data name="SearchEvaluation_ReadAgain" xml:space="preserve">
+    <value>Volver a leer</value>
+  </data>
+  <data name="SearchEvaluation_Indexes" xml:space="preserve">
+    <value>Índices</value>
+  </data>
+  <data name="SearchEvaluation_TheIndexesOfTheRepositoryTo" xml:space="preserve">
+    <value>Los índices del repositorio que se comparan: el actual y los que se conservan de otros modelos (crea uno cambiando el modelo de embeddings del repositorio y volviendo atrás). Un índice se puede elegir si este servidor tiene su modelo.</value>
+  </data>
+  <data name="SearchEvaluation_TheRepositoryHasNoSemanticIndex" xml:space="preserve">
+    <value>El repositorio aún no tiene índice semántico (Panel de administración › KNote Atlas).</value>
+  </data>
+  <data name="SearchEvaluation_Current" xml:space="preserve">
+    <value> (actual)</value>
+  </data>
+  <data name="SearchEvaluation_ItsModelIsNotInThis" xml:space="preserve">
+    <value>· su modelo no está en este servidor</value>
+  </data>
+  <data name="SearchEvaluation_Evaluate" xml:space="preserve">
+    <value>Evaluar</value>
+  </data>
+  <data name="SearchEvaluation_SavedAs" xml:space="preserve">
+    <value>Guardado como #{0}</value>
+  </data>
+  <data name="SearchEvaluation_SaveAsNote" xml:space="preserve">
+    <value>Guardar como nota</value>
+  </data>
+  <data name="ChatRoom_ConnectAgain" xml:space="preserve">
+    <value>Volver a conectar</value>
+  </data>
+  <data name="ChatRoom_StopFollowingThisThread" xml:space="preserve">
+    <value>Dejar de seguir este hilo</value>
+  </data>
+  <data name="ChatRoom_NewThread" xml:space="preserve">
+    <value>Hilo nuevo</value>
+  </data>
+  <data name="ChatRoom_ChooseAThread" xml:space="preserve">
+    <value>Elige un hilo</value>
+  </data>
+  <data name="ChatRoom_PickAThreadOnTheRight" xml:space="preserve">
+    <value>Elige un hilo a la derecha para leerlo y escribir en él, o empieza uno nuevo.</value>
+  </data>
+  <data name="ChatRoom_WriteAMessageMarkdownOrPaste" xml:space="preserve">
+    <value>Escribe un mensaje (Markdown), o pega o suelta una imagen... Intro para enviar, Mayús+Intro para una línea nueva</value>
+  </data>
+  <data name="ChatRoom_ChooseAThreadFirst" xml:space="preserve">
+    <value>Elige antes un hilo</value>
+  </data>
+  <data name="ChatRoom_TheImageIsSentToThe" xml:space="preserve">
+    <value>La imagen se envía al hilo que se muestra.</value>
+  </data>
+  <data name="ChatRoom_ImageTooBig" xml:space="preserve">
+    <value>Imagen demasiado grande</value>
+  </data>
+  <data name="ChatRoom_OnlyImages" xml:space="preserve">
+    <value>Solo imágenes</value>
+  </data>
+  <data name="ChatRoom_OnlyImagesPngJpgGifWebp" xml:space="preserve">
+    <value>Solo se pueden enviar imágenes (png, jpg, gif, webp) al chat room.</value>
+  </data>
+  <data name="ChatRoom_Connected" xml:space="preserve">
+    <value>Conectado</value>
+  </data>
+  <data name="ChatRoom_Connecting" xml:space="preserve">
+    <value>Conectando</value>
+  </data>
+  <data name="ChatRoom_Reconnecting" xml:space="preserve">
+    <value>Reconectando</value>
+  </data>
+  <data name="ChatRoom_NotAllowed" xml:space="preserve">
+    <value>Sin permiso</value>
+  </data>
+  <data name="ChatRoom_Disconnected" xml:space="preserve">
+    <value>Desconectado</value>
+  </data>
+  <data name="ChatRoomThreadNew_ANewConversationOfTheChat" xml:space="preserve">
+    <value>Una conversación nueva del chat room, abierta a todos los usuarios Staff.</value>
+  </data>
+  <data name="ChatRoomThreadNew_WhatTheThreadIsAboutIt" xml:space="preserve">
+    <value>De qué trata el hilo. No se puede cambiar después.</value>
+  </data>
+  <data name="ChatRoomThreadsList_Threads" xml:space="preserve">
+    <value>Hilos</value>
+  </data>
+  <data name="ChatRoomThreadsList_NoThreadsYet" xml:space="preserve">
+    <value>Aún no hay hilos.</value>
+  </data>
+  <data name="ChatRoomThreadsList_StartTheFirstOneWithNew" xml:space="preserve">
+    <value>Empieza el primero con Hilo nuevo.</value>
+  </data>
+  <data name="ChatRoomThreadsList_FollowedItsNewMessagesAreNotified" xml:space="preserve">
+    <value>Seguido: se avisa de sus mensajes nuevos</value>
+  </data>
+  <data name="AIAssistant_ImagesAreSentTo" xml:space="preserve">
+    <value>Las imágenes se envían a {0}.</value>
+  </data>
+  <data name="AtlasGlossarySection_NoGlossaryYet" xml:space="preserve">
+    <value>Este repositorio aún no tiene glosario.</value>
+  </data>
+  <data name="AtlasNoisePolicy_FoldersLeftOut" xml:space="preserve">
+    <value>Carpetas excluidas ({0})</value>
+  </data>
+  <data name="AtlasProfileSection_NoProfileYet" xml:space="preserve">
+    <value>Este repositorio aún no tiene perfil.</value>
+  </data>
+  <data name="AtlasProfileSection_Words" xml:space="preserve">
+    <value>{0} palabras (recomendado: hasta {1})</value>
+  </data>
+  <data name="AtlasRepositoryModels_NoEmbeddingsProvider" xml:space="preserve">
+    <value>Este servidor no tiene ningún proveedor de embeddings con el modelo {0}: aquí no funcionará la búsqueda por significado.</value>
+  </data>
+  <data name="AtlasRepositoryModels_NoChatProvider" xml:space="preserve">
+    <value>Este servidor no tiene ningún proveedor de chat con el modelo {0}: aquí las tareas de IA usarán otro.</value>
+  </data>
+  <data name="AtlasScheduledSummaries_NoRecommendedLlm" xml:space="preserve">
+    <value>{0}: no se hace ningún resumen programado hasta que tenga uno.</value>
+  </data>
+  <data name="AtlasScheduledSummaries_MadeWith" xml:space="preserve">
+    <value>Hecho con el LLM recomendado del repositorio, {0}.</value>
+  </data>
+  <data name="AtlasScheduledSummaries_NotSent" xml:space="preserve">
+    <value>No enviado: {0}</value>
+  </data>
+  <data name="AtlasSemanticIndex_Model" xml:space="preserve">
+    <value>· modelo {0}</value>
+  </data>
+  <data name="AtlasSemanticIndex_NoEmbeddingsProvider" xml:space="preserve">
+    <value>Este servidor no tiene ningún proveedor de embeddings con el modelo {0}: aquí no se puede crear ni actualizar el índice.</value>
+  </data>
+  <data name="AtlasSemanticIndex_IndexesOfOtherModels" xml:space="preserve">
+    <value>Índices de otros modelos</value>
+  </data>
+  <data name="AtlasSemanticIndex_KeptToCompare" xml:space="preserve">
+    <value>(se conservan para compararlos)</value>
+  </data>
+  <data name="AtlasSemanticIndex_NotesFragments" xml:space="preserve">
+    <value>{0} · {1} notas · {2} fragmentos</value>
+  </data>
+  <data name="SearchEvaluation_NotesFragments" xml:space="preserve">
+    <value>· {0} notas · {1} fragmentos</value>
+  </data>
+  <data name="SearchEvaluation_AndMore" xml:space="preserve">
+    <value>… y {0} más.</value>
+  </data>
+  <data name="SearchEvaluation_AlsoWithoutInstruction" xml:space="preserve">
+    <value>También sin la instrucción de consulta («{0}»)</value>
+  </data>
+  <data name="SearchEvaluation_QueryOf" xml:space="preserve">
+    <value>Consulta {0} de {1}…</value>
+  </data>
+  <data name="AiSessionsList_Tokens" xml:space="preserve">
+    <value>{0} tokens</value>
+  </data>
+  <data name="ChatRoom_Online" xml:space="preserve">
+    <value>{0} conectados</value>
+  </data>
+  <data name="ChatRoomThreadNew_TopicRequired" xml:space="preserve">
+    <value>El tema es obligatorio.</value>
+  </data>
 </root>

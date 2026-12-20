@@ -7,30 +7,30 @@
 
 @inject DialogService dialogService
 
-<KntDialogFrame Icon="@KntSections.AtlasScheduledSummaries.Icon" Title="Scheduled summary"
-                Subtitle="@(string.IsNullOrWhiteSpace(Schedule.Name) ? "A new scheduled summary." : Schedule.Name)"
+<KntDialogFrame Icon="@KntSections.AtlasScheduledSummaries.Icon" Title="@WebTexts.AtlasScheduledSummaryEdit_ScheduledSummary"
+                Subtitle="@(string.IsNullOrWhiteSpace(Schedule.Name) ? WebTexts.AtlasScheduledSummaryEdit_ANewScheduledSummary : Schedule.Name)"
                 OnClose="() => dialogService.Close(null)">
     <ChildContent>
-        <KntFormSection Icon="schedule" Title="When">
+        <KntFormSection Icon="schedule" Title="@WebTexts.NoteHistory_When">
             <RadzenRow Gap="1rem">
                 <RadzenColumn Size="12" SizeSM="8">
-                    <KntField Label="Name" Component="ScheduleName" Required="true">
+                    <KntField Label="@WebTexts.Folder_Name" Component="ScheduleName" Required="true">
                         <RadzenTextBox Name="ScheduleName" @bind-Value="@schedule.Name" MaxLength="@ScheduledSummaryRules.MaxNameLength" />
                     </KntField>
                 </RadzenColumn>
                 <RadzenColumn Size="12" SizeSM="4">
-                    <KntField Label="Enabled" Component="ScheduleEnabled">
+                    <KntField Label="@WebTexts.JobSettingsDialog_Enabled" Component="ScheduleEnabled">
                         <RadzenSwitch Name="ScheduleEnabled" @bind-Value="@schedule.Enabled" />
                     </KntField>
                 </RadzenColumn>
             </RadzenRow>
             <RadzenRow Gap="1rem">
                 <RadzenColumn Size="12" SizeSM="4">
-                    <KntField Label="Frequency" Component="ScheduleFrequency">
+                    <KntField Label="@WebTexts.AtlasScheduledSummaryEdit_Frequency" Component="ScheduleFrequency">
                         <RadzenSelectBar Name="ScheduleFrequency" TValue="EnumScheduleFrequency" @bind-Value="@schedule.Frequency" Size="ButtonSize.Small">
                             <Items>
-                                <RadzenSelectBarItem Text="Weekly" Value="@EnumScheduleFrequency.Weekly" />
-                                <RadzenSelectBarItem Text="Monthly" Value="@EnumScheduleFrequency.Monthly" />
+                                <RadzenSelectBarItem Text="@WebTexts.AtlasScheduledSummaryEdit_Weekly" Value="@EnumScheduleFrequency.Weekly" />
+                                <RadzenSelectBarItem Text="@WebTexts.AtlasScheduledSummaryEdit_Monthly" Value="@EnumScheduleFrequency.Monthly" />
                             </Items>
                         </RadzenSelectBar>
                     </KntField>
@@ -38,56 +38,56 @@
                 <RadzenColumn Size="12" SizeSM="4">
                     @if (schedule.Frequency == EnumScheduleFrequency.Weekly)
                     {
-                        <KntField Label="Day of the week" Component="ScheduleDayOfWeek" Help="It summarizes the previous week, Monday to Sunday.">
+                        <KntField Label="@WebTexts.AtlasScheduledSummaryEdit_DayOfTheWeek" Component="ScheduleDayOfWeek" Help="@WebTexts.AtlasScheduledSummaryEdit_ItSummarizesThePreviousWeekMonday">
                             <RadzenDropDown Name="ScheduleDayOfWeek" TValue="DayOfWeek" @bind-Value="@schedule.DayOfWeek" Data="@Days" />
                         </KntField>
                     }
                     else
                     {
-                        <KntField Label="Day of the month" Component="ScheduleDayOfMonth" Help="From 1 to 28. It summarizes the previous month.">
+                        <KntField Label="@WebTexts.AtlasScheduledSummaryEdit_DayOfTheMonth" Component="ScheduleDayOfMonth" Help="@WebTexts.AtlasScheduledSummaryEdit_From1To28ItSummarizes">
                             <RadzenNumeric Name="ScheduleDayOfMonth" TValue="int" @bind-Value="@schedule.DayOfMonth"
                                            Min="@ScheduledSummaryRules.MinDayOfMonth" Max="@ScheduledSummaryRules.MaxDayOfMonth" />
                         </KntField>
                     }
                 </RadzenColumn>
                 <RadzenColumn Size="12" SizeSM="4">
-                    <KntField Label="Time" Component="ScheduleTime" Help="Of the installation that makes it.">
+                    <KntField Label="@WebTexts.NoteKTasks_Time" Component="ScheduleTime" Help="@WebTexts.AtlasScheduledSummaryEdit_OfTheInstallationThatMakesIt">
                         <RadzenDropDown Name="ScheduleTime" TValue="int" @bind-Value="@schedule.TimeOfDayMinutes" Data="@times"
                                         TextProperty="Text" ValueProperty="Minutes" />
                     </KntField>
                 </RadzenColumn>
             </RadzenRow>
         </KntFormSection>
-        <KntFormSection Icon="filter_list" Title="Notes" Description="The notes of the period, as in «Period summary».">
-            <KntField Label="Folder" Component="ScheduleFolder" Help="The folder and its subfolders.">
-                <KntFolderPicker FolderName="@(schedule.FolderPath ?? "All folders")" FolderSelected="OnFolderSelected" FolderReset="OnFolderReset"
-                                 ResetTitle="All folders" />
+        <KntFormSection Icon="filter_list" Title="@WebTexts.AtlasKnowledge_Notes" Description="@WebTexts.AtlasScheduledSummaryEdit_TheNotesOfThePeriodAs">
+            <KntField Label="@WebTexts.DeletedNotesDialog_Folder" Component="ScheduleFolder" Help="@WebTexts.AtlasPeriodSummary_TheFolderAndItsSubfolders">
+                <KntFolderPicker FolderName="@(schedule.FolderPath ?? WebTexts.NotesTasksPanel_AllFolders)" FolderSelected="OnFolderSelected" FolderReset="OnFolderReset"
+                                 ResetTitle="@WebTexts.NotesTasksPanel_AllFolders" />
             </KntField>
             <RadzenRow Gap="1rem">
                 <RadzenColumn Size="12" SizeSM="@(ShowMeaning ? 6 : 12)">
-                    <KntField Label="Keywords" Component="ScheduleKeywords" Help="As in the search: ! to leave a word out, phrases in quotes.">
+                    <KntField Label="@WebTexts.AtlasPeriodSummary_Keywords" Component="ScheduleKeywords" Help="@WebTexts.AtlasPeriodSummary_AsInTheSearchToLeave">
                         <RadzenTextBox Name="ScheduleKeywords" @bind-Value="@schedule.Keywords" />
                     </KntField>
                 </RadzenColumn>
                 @if (ShowMeaning)
                 {
                     <RadzenColumn Size="12" SizeSM="6">
-                        <KntField Label="Talks about…" Component="ScheduleMeaning" Help="By meaning, among the notes of the period.">
+                        <KntField Label="@WebTexts.NotesFilterCriteria_TalksAbout" Component="ScheduleMeaning" Help="@WebTexts.AtlasPeriodSummary_ByMeaningAmongTheNotesOf">
                             <RadzenTextBox Name="ScheduleMeaning" @bind-Value="@schedule.MeaningText" />
                         </KntField>
                     </RadzenColumn>
                 }
             </RadzenRow>
         </KntFormSection>
-        <KntFormSection Icon="summarize" Title="Summary">
+        <KntFormSection Icon="summarize" Title="@WebTexts.AtlasPeriodSummary_Summary">
             <RadzenRow Gap="1rem">
                 <RadzenColumn Size="12" SizeSM="8">
-                    <KntField Label="Subject" Component="ScheduleSubject" Help="Empty: the name and the dates of the period.">
+                    <KntField Label="@WebTexts.AtlasPeriodSummary_Subject" Component="ScheduleSubject" Help="@WebTexts.AtlasScheduledSummaryEdit_EmptyTheNameAndTheDates">
                         <RadzenTextBox Name="ScheduleSubject" @bind-Value="@schedule.Subject" Placeholder="@DefaultSubject" />
                     </KntField>
                 </RadzenColumn>
                 <RadzenColumn Size="12" SizeSM="4">
-                    <KntField Label="Words" Component="ScheduleWords" Help="@SummaryTexts.WordsHelp">
+                    <KntField Label="@WebTexts.NotesSearch_Words" Component="ScheduleWords" Help="@SummaryTexts.WordsHelp">
                         <RadzenNumeric Name="ScheduleWords" TValue="int" @bind-Value="@schedule.Words" Min="@PeriodSummaryRules.MinWords"
                                        Max="@PeriodSummaryRules.MaxWords" Step="100" />
                     </KntField>
@@ -95,7 +95,7 @@
             </RadzenRow>
             <RadzenRow Gap="1rem">
                 <RadzenColumn Size="12" SizeSM="4">
-                    <KntField Label="Language" Component="ScheduleLanguage" Help="@SummaryTexts.PeriodLanguageHelp">
+                    <KntField Label="@WebTexts.LongDocumentSummaryDialog_Language" Component="ScheduleLanguage" Help="@SummaryTexts.PeriodLanguageHelp">
                         <RadzenAutoComplete Name="ScheduleLanguage" @bind-Value="@schedule.Language" Data="@SummaryTexts.Languages"
                                             FilterCaseSensitivity="FilterCaseSensitivity.CaseInsensitive" MinLength="0" OpenOnFocus="true" />
                     </KntField>
@@ -110,8 +110,8 @@
                 </RadzenColumn>
             </RadzenRow>
         </KntFormSection>
-        <KntFormSection Icon="mail" Title="Email">
-            <KntField Label="Email addresses" Component="ScheduleAddresses"
+        <KntFormSection Icon="mail" Title="@WebTexts.Alarm_Email">
+            <KntField Label="@WebTexts.AtlasScheduledSummaryEdit_EmailAddresses" Component="ScheduleAddresses"
                       Help="@ScheduledSummaryRules.AddressesHelp">
                 <RadzenTextArea Name="ScheduleAddresses" @bind-Value="@addresses" Rows="2" Style="width: 100%" />
             </KntField>
@@ -127,8 +127,8 @@
         }
     </ChildContent>
     <Footer>
-        <RadzenButton Text="Cancel" Click="() => dialogService.Close(null)" ButtonStyle="ButtonStyle.Base" Variant="Variant.Text" />
-        <RadzenButton Text="Accept" Icon="check" Click="OnAccept" ButtonStyle="ButtonStyle.Primary" />
+        <RadzenButton Text="@WebTexts.Folder_Cancel" Click="() => dialogService.Close(null)" ButtonStyle="ButtonStyle.Base" Variant="Variant.Text" />
+        <RadzenButton Text="@WebTexts.AiActionsCard_Accept" Icon="check" Click="OnAccept" ButtonStyle="ButtonStyle.Primary" />
     </Footer>
 </KntDialogFrame>
 

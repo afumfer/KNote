@@ -25,7 +25,7 @@
 <KntFormSection Icon="@KntSections.AtlasExtraction.Icon" Title="@KntSections.AtlasExtraction.Text" Description="@ExtractionSectionRules.Help">
     <RadzenRow Gap="1rem">
         <RadzenColumn Size="12">
-            <KntField Label="Request" Component="ExtractionRequest" Help="@ExtractionSectionRules.RequestHelp">
+            <KntField Label="@WebTexts.AtlasExtraction_Request" Component="ExtractionRequest" Help="@ExtractionSectionRules.RequestHelp">
                 <RadzenTextArea Name="ExtractionRequest" Value="@request" @oninput="OnRequestInput" Rows="3" MaxLength="@ExtractionPlanRules.MaxRequestLength"
                                 Style="width: 100%" Disabled="@Running" />
             </KntField>
@@ -33,13 +33,13 @@
     </RadzenRow>
     <RadzenRow Gap="1rem">
         <RadzenColumn Size="12" SizeSM="4">
-            <KntField Label="Format" Component="ExtractionFormat">
+            <KntField Label="@WebTexts.AtlasExtraction_Format" Component="ExtractionFormat">
                 <RadzenDropDown Name="ExtractionFormat" TValue="EnumExtractionFormat" @bind-Value="@format" @bind-Value:after="OnKeptFieldChanged"
                                 Data="@formats" TextProperty="Text" ValueProperty="Value" Disabled="@Running" />
             </KntField>
         </RadzenColumn>
         <RadzenColumn Size="12" SizeSM="4">
-            <KntField Label="Words" Component="ExtractionWords" Help="@WordsHelp">
+            <KntField Label="@WebTexts.NotesSearch_Words" Component="ExtractionWords" Help="@WordsHelp">
                 <RadzenNumeric Name="ExtractionWords" TValue="int" @bind-Value="@words" @bind-Value:after="OnKeptFieldChanged" Min="@ExtractionDocument.MinWords"
                                Max="@ExtractionDocument.MaxWords" Step="100" Disabled="@Running" />
             </KntField>
@@ -47,10 +47,10 @@
     </RadzenRow>
 </KntFormSection>
 
-<KntFormSection Icon="travel_explore" Title="Where to search">
+<KntFormSection Icon="travel_explore" Title="@WebTexts.AtlasExtraction_WhereToSearch">
     <RadzenRow Gap="1rem">
         <RadzenColumn Size="12" SizeSM="8">
-            <KntField Label="Search in" Component="ExtractionSearchFolder" Help="@ExtractionSectionRules.SearchInHelp">
+            <KntField Label="@WebTexts.AtlasExtraction_SearchIn" Component="ExtractionSearchFolder" Help="@ExtractionSectionRules.SearchInHelp">
                 <KntFolderPicker FolderName="@(searchFolder?.Name ?? ExtractionSectionRules.AllFolders)" FolderSelected="OnSearchFolderSelected"
                                  FolderReset="OnSearchFolderReset" ResetTitle="@ExtractionSectionRules.AllFolders" />
             </KntField>
@@ -58,13 +58,13 @@
     </RadzenRow>
     <RadzenRow Gap="1rem">
         <RadzenColumn Size="12" SizeSM="4">
-            <KntField Label="From" Component="ExtractionFrom" Help="@ExtractionSectionRules.PeriodHelp">
+            <KntField Label="@WebTexts.NoteHistory_From" Component="ExtractionFrom" Help="@ExtractionSectionRules.PeriodHelp">
                 <RadzenDatePicker Name="ExtractionFrom" TValue="DateTime?" @bind-Value="@from" @bind-Value:after="OnFieldChanged" DateFormat="d" AllowClear="true"
                                   Disabled="@Running" />
             </KntField>
         </RadzenColumn>
         <RadzenColumn Size="12" SizeSM="4">
-            <KntField Label="To" Component="ExtractionTo">
+            <KntField Label="@WebTexts.NotesFilterCriteria_To" Component="ExtractionTo">
                 <RadzenDatePicker Name="ExtractionTo" TValue="DateTime?" @bind-Value="@to" @bind-Value:after="OnFieldChanged" DateFormat="d" AllowClear="true"
                                   Disabled="@Running" />
             </KntField>
@@ -72,10 +72,10 @@
     </RadzenRow>
 </KntFormSection>
 
-<KntFormSection Icon="auto_stories" Title="The extraction" Description="The AI writes it in a new note, citing the notes it read. The notes don't change.">
+<KntFormSection Icon="auto_stories" Title="@WebTexts.AtlasExtraction_TheExtraction" Description="@WebTexts.AtlasExtraction_TheAIWritesItInA">
     <RadzenRow Gap="1rem">
         <RadzenColumn Size="12" SizeSM="8">
-            <KntField Label="Save in" Component="ExtractionSaveFolder" Help="@ExtractionSectionRules.SaveInHelp">
+            <KntField Label="@WebTexts.AtlasExtraction_SaveIn" Component="ExtractionSaveFolder" Help="@ExtractionSectionRules.SaveInHelp">
                 <KntFolderPicker FolderName="@(saveFolder?.Name ?? ExtractionSectionRules.DefaultSaveFolder)" FolderSelected="OnSaveFolderSelected"
                                  FolderReset="OnSaveFolderReset" ResetTitle="@ExtractionSectionRules.DefaultSaveFolder" />
             </KntField>
@@ -83,13 +83,13 @@
     </RadzenRow>
     <RadzenRow Gap="1rem">
         <RadzenColumn Size="12" SizeSM="4">
-            <KntField Label="Language" Component="ExtractionLanguage" Help="@ExtractionSectionRules.LanguageHelp">
+            <KntField Label="@WebTexts.LongDocumentSummaryDialog_Language" Component="ExtractionLanguage" Help="@ExtractionSectionRules.LanguageHelp">
                 <RadzenAutoComplete Name="ExtractionLanguage" @bind-Value="@language" @bind-Value:after="OnKeptFieldChanged" Data="@SummaryTexts.Languages" Disabled="@Running"
                                     FilterCaseSensitivity="FilterCaseSensitivity.CaseInsensitive" MinLength="0" OpenOnFocus="true" />
             </KntField>
         </RadzenColumn>
         <RadzenColumn Size="12" SizeSM="8">
-            <KntField Label="Model" Component="ExtractionModel">
+            <KntField Label="@WebTexts.LongDocumentSummaryDialog_Model" Component="ExtractionModel">
                 <RadzenDropDown Name="ExtractionModel" TValue="string" @bind-Value="@providerAlias" @bind-Value:after="OnKeptFieldChanged" Data="@models" Disabled="@Running"
                                 TextProperty="Text" ValueProperty="Value" />
             </KntField>
@@ -105,7 +105,7 @@
     }
     else if (estimating.IsBusy)
     {
-        <RadzenText TextStyle="TextStyle.Body2" class="rz-my-0">Estimating: the AI splits the request in concepts and KNote searches the notes…</RadzenText>
+        <RadzenText TextStyle="TextStyle.Body2" class="rz-my-0">@WebTexts.AtlasExtraction_EstimatingTheAISplitsTheRequest</RadzenText>
     }
     else if (estimate != null)
     {
@@ -148,7 +148,7 @@
                           IsBusy="@canceling.IsBusy" Click="OnCancel" />
         }
         <RadzenButton Text="@SummaryTexts.Estimate" Icon="calculate" ButtonStyle="ButtonStyle.Base" Variant="Variant.Text" Size="ButtonSize.Small"
-                      IsBusy="@estimating.IsBusy" BusyText="Estimating…" Disabled="@(Running || checkingUpdate.IsBusy || FieldsError != null)" Click="OnEstimate" />
+                      IsBusy="@estimating.IsBusy" BusyText="@WebTexts.LongDocumentSummaryDialog_Estimating" Disabled="@(Running || checkingUpdate.IsBusy || FieldsError != null)" Click="OnEstimate" />
         <RadzenButton Text="@ExtractionSectionRules.ReviewSources" Icon="checklist" ButtonStyle="ButtonStyle.Base" Variant="Variant.Text" Size="ButtonSize.Small"
                       Disabled="@(estimating.IsBusy || !(estimate?.Extraction?.Sources.Count > 0))" Click="OnReview" />
         <RadzenButton Text="@ExtractionSectionRules.Extract" Icon="auto_stories" ButtonStyle="ButtonStyle.Primary" Size="ButtonSize.Small"
@@ -169,7 +169,7 @@
                       Click="@(() => OnAddToCard(SelectedSaved))" Disabled="@(!KnowledgeCandidateSectionRules.CanPropose(SelectedSaved))" />
         <RadzenButton Text="@ExtractionSectionRules.Refresh" Icon="refresh" Size="ButtonSize.Small" Variant="Variant.Text" Click="LoadSavedAsync" />
     </RadzenStack>
-    <EntityList List="saved" LoadFailed="savedLoadFailed" Retry="LoadSavedAsync" FailedText="The saved extractions could not be read.">
+    <EntityList List="saved" LoadFailed="savedLoadFailed" Retry="LoadSavedAsync" FailedText="@WebTexts.AtlasExtraction_TheSavedExtractionsCouldNotBe">
         <NotRecordsFound>
             <RadzenText TextStyle="TextStyle.Body2" class="rz-my-0">@ExtractionSectionRules.NoSaved</RadzenText>
         </NotRecordsFound>
@@ -178,17 +178,17 @@
                             AllowAlternatingRows="false" SelectionMode="DataGridSelectionMode.Single" @bind-Value="savedSelection"
                             CellContextMenu="OnSavedContextMenu" RowDoubleClick="@(args => OnOpenSaved(args.Data!))">
                 <Columns>
-                    <RadzenDataGridColumn TItem="SavedExtractionDto" Title="Note" Width="80px">
+                    <RadzenDataGridColumn TItem="SavedExtractionDto" Title="@WebTexts.Windows_Note" Width="80px">
                         <Template Context="item">#@item.NoteNumber</Template>
                     </RadzenDataGridColumn>
-                    <RadzenDataGridColumn TItem="SavedExtractionDto" Property="Topic" Title="Topic" />
-                    <RadzenDataGridColumn TItem="SavedExtractionDto" Title="Date" Width="110px">
+                    <RadzenDataGridColumn TItem="SavedExtractionDto" Property="Topic" Title="@WebTexts.FolderNotesOrderEditor_Topic" />
+                    <RadzenDataGridColumn TItem="SavedExtractionDto" Title="@WebTexts.AtlasExtraction_Date" Width="110px">
                         <Template Context="item">@item.Date.ToString("yyyy-MM-dd")</Template>
                     </RadzenDataGridColumn>
-                    <RadzenDataGridColumn TItem="SavedExtractionDto" Title="Model">
+                    <RadzenDataGridColumn TItem="SavedExtractionDto" Title="@WebTexts.LongDocumentSummaryDialog_Model">
                         <Template Context="item">@item.Header?.Model</Template>
                     </RadzenDataGridColumn>
-                    <RadzenDataGridColumn TItem="SavedExtractionDto" Title="Sources" Width="90px" TextAlign="TextAlign.Right">
+                    <RadzenDataGridColumn TItem="SavedExtractionDto" Title="@WebTexts.AtlasExtraction_Sources" Width="90px" TextAlign="TextAlign.Right">
                         <Template Context="item">@ExtractionSectionRules.SourcesText(item)</Template>
                     </RadzenDataGridColumn>
                     <RadzenDataGridColumn TItem="SavedExtractionDto" Title="">
@@ -218,7 +218,7 @@
     private static readonly List<Option<EnumExtractionFormat>> formats =
         ExtractionSectionRules.Formats.Select(f => new Option<EnumExtractionFormat>(ExtractionDocument.FormatName(f), f)).ToList();
 
-    private static string WordsHelp => $"From {ExtractionDocument.MinWords} to {ExtractionDocument.MaxWords:N0}.";
+    private static string WordsHelp => string.Format(WebTexts.AtlasExtraction_FromTo, ExtractionDocument.MinWords, ExtractionDocument.MaxWords);
 
     private string request = "";
     private EnumExtractionFormat format = EnumExtractionFormat.Synthesis;
@@ -567,7 +567,7 @@
         RenderFragment message = @<div>@foreach (var line in question.Split("\n\n")) { <p class="rz-my-2">@line</p> }</div>;
         var go = await dialogService.Confirm(message, ExtractionSectionRules.SavedTitle, new ConfirmOptions
         {
-            OkButtonText = ExtractionSectionRules.Update, CancelButtonText = "Cancel",
+            OkButtonText = ExtractionSectionRules.Update, CancelButtonText = WebTexts.Folder_Cancel,
             AutoFocusFirstElement = !ExtractionSectionRules.NothingChanged(item, estimate)
         });
         if (go != true || disposal.IsCancellationRequested)

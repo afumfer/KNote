@@ -26,19 +26,19 @@
             @if (chat.State == ChatRoomConnectionState.Disconnected)
             {
                 <RadzenButton Icon="sync" ButtonStyle="ButtonStyle.Secondary" Click="Reconnect"
-                              MouseEnter="@(args => tooltipService.Open(args, "Connect again", new TooltipOptions { Position = TooltipPosition.Left }))" />
+                              MouseEnter="@(args => tooltipService.Open(args, WebTexts.ChatRoom_ConnectAgain, new TooltipOptions { Position = TooltipPosition.Left }))" />
             }
             @if (chat.CurrentThread != null)
             {
                 <RadzenButton Icon="notifications_off" ButtonStyle="ButtonStyle.Base" Variant="Variant.Text" Click="Unfollow" Disabled="@(!Connected)"
-                              MouseEnter="@(args => tooltipService.Open(args, "Stop following this thread", new TooltipOptions { Position = TooltipPosition.Left }))" />
+                              MouseEnter="@(args => tooltipService.Open(args, WebTexts.ChatRoom_StopFollowingThisThread, new TooltipOptions { Position = TooltipPosition.Left }))" />
             }
             <RadzenButton Icon="add_comment" ButtonStyle="ButtonStyle.Secondary" Click="NewThread" Disabled="@(!Connected)"
-                          MouseEnter="@(args => tooltipService.Open(args, "New thread", new TooltipOptions { Position = TooltipPosition.Left }))" />
+                          MouseEnter="@(args => tooltipService.Open(args, WebTexts.ChatRoom_NewThread, new TooltipOptions { Position = TooltipPosition.Left }))" />
             @if (!InWindow)
             {
                 <RadzenButton Icon="open_in_new" ButtonStyle="ButtonStyle.Base" Variant="Variant.Text" Click="OpenInWindow"
-                              MouseEnter="@(args => tooltipService.Open(args, "Open in a new window", new TooltipOptions { Position = TooltipPosition.Left }))" />
+                              MouseEnter="@(args => tooltipService.Open(args, WebTexts.AIAssistant_OpenInANewWindow, new TooltipOptions { Position = TooltipPosition.Left }))" />
             }
         </RadzenStack>
         </div>
@@ -60,11 +60,11 @@
             {
                 <div class="chat-room-empty">
                     <span class="chat-room-empty-icon"><RadzenIcon Icon="forum" /></span>
-                    <RadzenText TextStyle="TextStyle.H6" class="rz-my-0">Choose a thread</RadzenText>
+                    <RadzenText TextStyle="TextStyle.H6" class="rz-my-0">@WebTexts.ChatRoom_ChooseAThread</RadzenText>
                     <RadzenText TextStyle="TextStyle.Body2" class="rz-my-0">
-                        Pick a thread on the right to read it and write in it, or start a new one.
+                        @WebTexts.ChatRoom_PickAThreadOnTheRight
                     </RadzenText>
-                    <RadzenButton Text="New thread" Icon="add_comment" ButtonStyle="ButtonStyle.Primary" Click="NewThread"
+                    <RadzenButton Text="@WebTexts.ChatRoom_NewThread" Icon="add_comment" ButtonStyle="ButtonStyle.Primary" Click="NewThread"
                                   Disabled="@(!Connected)" class="rz-mt-2" />
                 </div>
             }
@@ -73,13 +73,13 @@
                 <RadzenChat @key="thread.ThreadId" @ref="chatView" Messages="@ChatMessages" Users="@ChatUsers" CurrentUserId="@chat.UserName"
                             MessageSent="OnMessageSent" Disabled="@(!Connected)" ShowUsers="true" MaxVisibleUsers="8"
                             ShowUserNames="true" ShowDateSeparator="true" ShowClearButton="false" TimestampFormat="HH:mm"
-                            Placeholder="Write a message (Markdown), or paste or drop an image ... Enter to send, Shift+Enter for a new line"
+                            Placeholder="@WebTexts.ChatRoom_WriteAMessageMarkdownOrPaste"
                             EmptyMessage="No messages yet: write the first one." class="chat-room-chat">
                     <TitleContent>
                         <span class="chat-room-title">
                             <span class="chat-room-topic">@thread.Topic</span>
                             <span class="chat-room-number">#@thread.NoteNumber</span>
-                            <span class="chat-room-online"><span class="chat-room-online-dot"></span>@thread.OnlineUserNames.Count online</span>
+                            <span class="chat-room-online"><span class="chat-room-online-dot"></span>@string.Format(WebTexts.ChatRoom_Online, thread.OnlineUserNames.Count)</span>
                         </span>
                     </TitleContent>
                     <MessageTemplate>
@@ -206,7 +206,7 @@
     {
         if (thread == null || !Connected)
         {
-            Notify(NotificationSeverity.Warning, "Choose a thread first", "The image is sent to the thread shown.");
+            Notify(NotificationSeverity.Warning, WebTexts.ChatRoom_ChooseAThreadFirst, WebTexts.ChatRoom_TheImageIsSentToThe);
             return;
         }
 
@@ -217,11 +217,11 @@
 
     [JSInvokable]
     public void OnImageTooBig(string fileName) =>
-        Notify(NotificationSeverity.Warning, "Image too big", $"{fileName}: {KntConst.MaxLenResourceFile / 1_000_000.0:0.#} MB at most.");
+        Notify(NotificationSeverity.Warning, WebTexts.ChatRoom_ImageTooBig, string.Format(WebTexts.AIAssistant_MBAtMost, fileName, KntConst.MaxLenResourceFile / 1_000_000.0));
 
     [JSInvokable]
     public void OnNotAnImage() =>
-        Notify(NotificationSeverity.Warning, "Only images", "Only images (png, jpg, gif, webp) can be sent to the chat room.");
+        Notify(NotificationSeverity.Warning, WebTexts.ChatRoom_OnlyImages, WebTexts.ChatRoom_OnlyImagesPngJpgGifWebp);
 
     private void Notify(NotificationSeverity severity, string summary, string detail) =>
         notificationService.Notify(new NotificationMessage { Severity = severity, Summary = summary, Detail = detail, Duration = 6000 });
@@ -250,7 +250,7 @@
 
     private async Task NewThread()
     {
-        var topic = await dialogService.OpenAsync<ChatRoomThreadNew>("New thread", new Dictionary<string, object?>(),
+        var topic = await dialogService.OpenAsync<ChatRoomThreadNew>(WebTexts.ChatRoom_NewThread, new Dictionary<string, object?>(),
             KntDialogs.Framed(KntDialogs.Small()));
         if (topic is string text && !string.IsNullOrWhiteSpace(text))
             await chat.CreateThreadAsync(text);
@@ -299,10 +299,10 @@
 
     private string StateText => chat.State switch
     {
-        ChatRoomConnectionState.Connected => "Connected",
-        ChatRoomConnectionState.Connecting => "Connecting",
-        ChatRoomConnectionState.Reconnecting => "Reconnecting",
-        ChatRoomConnectionState.NotAuthorized => "Not allowed",
-        _ => "Disconnected"
+        ChatRoomConnectionState.Connected => WebTexts.ChatRoom_Connected,
+        ChatRoomConnectionState.Connecting => WebTexts.ChatRoom_Connecting,
+        ChatRoomConnectionState.Reconnecting => WebTexts.ChatRoom_Reconnecting,
+        ChatRoomConnectionState.NotAuthorized => WebTexts.ChatRoom_NotAllowed,
+        _ => WebTexts.ChatRoom_Disconnected
     };
 }

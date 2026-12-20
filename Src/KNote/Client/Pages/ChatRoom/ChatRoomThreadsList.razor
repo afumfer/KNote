@@ -6,7 +6,7 @@
 <div class="chat-threads">
     <div class="chat-threads-header">
         <span class="chat-threads-icon"><RadzenIcon Icon="forum" /></span>
-        <span class="chat-threads-title">Threads</span>
+        <span class="chat-threads-title">@WebTexts.ChatRoomThreadsList_Threads</span>
         @if (Threads.Count > 0)
         {
             <RadzenBadge BadgeStyle="BadgeStyle.Primary" Shade="Shade.Lighter" IsPill="true" Text="@ConversationFilterRules.Count(ShownThreads.Count, Threads.Count, Filter.Text)" />
@@ -22,8 +22,8 @@
     {
         <div class="chat-threads-empty">
             <RadzenIcon Icon="forum" />
-            <RadzenText TextStyle="TextStyle.Body2" class="rz-my-0">No threads yet.</RadzenText>
-            <RadzenText TextStyle="TextStyle.Caption" class="rz-my-0">Start the first one with New thread.</RadzenText>
+            <RadzenText TextStyle="TextStyle.Body2" class="rz-my-0">@WebTexts.ChatRoomThreadsList_NoThreadsYet</RadzenText>
+            <RadzenText TextStyle="TextStyle.Caption" class="rz-my-0">@WebTexts.ChatRoomThreadsList_StartTheFirstOneWithNew</RadzenText>
         </div>
     }
     else if (ShownThreads.Count > 0)
@@ -45,7 +45,7 @@
                             @if (IsFollowed(thread.ThreadId))
                             {
                                 <span class="chat-thread-followed"><RadzenIcon Icon="notifications_active"
-                                    MouseEnter="@(args => tooltipService.Open(args, "Followed: its new messages are notified", new TooltipOptions { Position = TooltipPosition.Left }))" /></span>
+                                    MouseEnter="@(args => tooltipService.Open(args, WebTexts.ChatRoomThreadsList_FollowedItsNewMessagesAreNotified, new TooltipOptions { Position = TooltipPosition.Left }))" /></span>
                             }
                         </div>
                     </div>

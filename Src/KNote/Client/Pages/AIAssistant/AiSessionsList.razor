@@ -4,7 +4,7 @@
 <div class="ai-sessions">
     <div class="ai-sessions-header">
         <span class="ai-sessions-icon"><RadzenIcon Icon="forum" /></span>
-        <span class="ai-sessions-title">Sessions</span>
+        <span class="ai-sessions-title">@WebTexts.AiSessionsList_Sessions</span>
         @if (Sessions.Count > 0)
         {
             <RadzenBadge BadgeStyle="BadgeStyle.Primary" Shade="Shade.Lighter" IsPill="true" Text="@ConversationFilterRules.Count(ShownSessions.Count, Sessions.Count, Filter.Text)" />
@@ -20,7 +20,7 @@
     {
         <div class="ai-sessions-empty">
             <RadzenIcon Icon="history" />
-            <RadzenText TextStyle="TextStyle.Body2" class="rz-my-0">No sessions yet.</RadzenText>
+            <RadzenText TextStyle="TextStyle.Body2" class="rz-my-0">@WebTexts.AiSessionsList_NoSessionsYet</RadzenText>
         </div>
     }
     else if (ShownSessions.Count > 0)
@@ -37,7 +37,7 @@
                             <span>@session.ModificationDateTime.ToString("g")</span>
                             @if (session.NoteId == SelectedNoteId && SelectedTokens > 0)
                             {
-                                <span class="ai-session-tokens"><RadzenIcon Icon="toll" />@SelectedTokens.ToString("N0") tokens</span>
+                                <span class="ai-session-tokens"><RadzenIcon Icon="toll" />@string.Format(WebTexts.AiSessionsList_Tokens, SelectedTokens.ToString("N0"))</span>
                             }
                         </div>
                     </div>

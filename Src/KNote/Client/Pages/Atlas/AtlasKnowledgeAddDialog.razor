@@ -18,7 +18,7 @@
             {
                 <KntField Label="@KnowledgeAddRules.CardLabel" Component="KnowledgeAddCard" Help="@KnowledgeAddRules.AddHelp">
                     <RadzenDropDown Name="KnowledgeAddCard" TValue="Guid?" @bind-Value="@cardId" Data="@options" TextProperty="Text" ValueProperty="Value"
-                                    AllowFiltering="true" FilterCaseSensitivity="FilterCaseSensitivity.CaseInsensitive" Placeholder="Choose a card" Style="width: 100%" />
+                                    AllowFiltering="true" FilterCaseSensitivity="FilterCaseSensitivity.CaseInsensitive" Placeholder="@WebTexts.AtlasKnowledgeAddDialog_ChooseACard" Style="width: 100%" />
                 </KntField>
                 <RadzenText TextStyle="TextStyle.Body2" class="rz-my-0">@KnowledgeAddRules.Preview(Card, NoteIds)</RadzenText>
                 @if (VariantText is { } variantText)
@@ -37,7 +37,7 @@
     </ChildContent>
     <Footer>
         <RadzenStack Orientation="Orientation.Horizontal" AlignItems="AlignItems.Center" JustifyContent="JustifyContent.End" Gap="0.5rem">
-            <RadzenButton Text="Cancel" ButtonStyle="ButtonStyle.Base" Variant="Variant.Text" Click="OnCancel" />
+            <RadzenButton Text="@WebTexts.Folder_Cancel" ButtonStyle="ButtonStyle.Base" Variant="Variant.Text" Click="OnCancel" />
             <RadzenButton Text="@KnowledgeAddRules.AddAction" Icon="check" ButtonStyle="ButtonStyle.Primary" IsBusy="@adding.IsBusy" Disabled="@(Card == null)" Click="OnAdd" />
         </RadzenStack>
     </Footer>

@@ -16,7 +16,7 @@
    tab goes in the address (?tab=) and is remembered in the browser; /atlas/evaluation, the old page of the evaluation, opens
    its tab. *@
 
-<KntIndexHeader Section="KntSections.Atlas" Subtitle="The AI of this repository" />
+<KntIndexHeader Section="KntSections.Atlas" Subtitle="@WebTexts.Atlas_TheAIOfThisRepository" />
 
 <div class="rz-pt-2 knt-atlas">
     @* The pages shown in the tabs draw their headers in compact style. *@
@@ -104,16 +104,16 @@
 
     private static readonly List<AtlasTab> tabs =
     [
-        new(ModelsTab, KntSections.AtlasModels, EnumRoles.Admin, "Only an Admin chooses the AI models of the repository."),
+        new(ModelsTab, KntSections.AtlasModels, EnumRoles.Admin, WebTexts.Atlas_OnlyAnAdminChoosesTheAI),
         new(PersonalizationTab, KntSections.AtlasPersonalization, EnumRoles.Guest, ""),
-        new(IndexTab, KntSections.AtlasSemanticIndex, EnumRoles.Admin, "Only an Admin creates or updates the semantic index."),
-        new(ResourcesTab, KntSections.AtlasResources, EnumRoles.Admin, "Only an Admin processes the pending resources of the repository."),
+        new(IndexTab, KntSections.AtlasSemanticIndex, EnumRoles.Admin, WebTexts.Atlas_OnlyAnAdminCreatesOrUpdates),
+        new(ResourcesTab, KntSections.AtlasResources, EnumRoles.Admin, WebTexts.Atlas_OnlyAnAdminProcessesThePending),
         new(NoiseTab, KntSections.AtlasNoisePolicy, EnumRoles.Guest, ""),
-        new(SummaryTab, KntSections.AtlasPeriodSummary, EnumRoles.Staff, "Only a Staff user or higher asks for summaries."),
-        new(ScheduledTab, KntSections.AtlasScheduledSummaries, EnumRoles.ProjectManager, "Only a ProjectManager or an Admin schedules summaries."),
-        new(ExtractionTab, KntSections.AtlasExtraction, EnumRoles.Staff, "Only a Staff user or higher extracts knowledge."),
+        new(SummaryTab, KntSections.AtlasPeriodSummary, EnumRoles.Staff, WebTexts.Atlas_OnlyAStaffUserOrHigher),
+        new(ScheduledTab, KntSections.AtlasScheduledSummaries, EnumRoles.ProjectManager, WebTexts.Atlas_OnlyAProjectManagerOrAnAdmin),
+        new(ExtractionTab, KntSections.AtlasExtraction, EnumRoles.Staff, WebTexts.Atlas_OnlyAStaffUserOrHigher2),
         new(KnowledgeTab, KntSections.AtlasKnowledge, EnumRoles.Guest, ""),
-        new(EvaluationTab, KntSections.SearchEvaluation, EnumRoles.ProjectManager, "Only a ProjectManager or an Admin evaluates the search.")
+        new(EvaluationTab, KntSections.SearchEvaluation, EnumRoles.ProjectManager, WebTexts.Atlas_OnlyAProjectManagerOrAnAdmin2)
     ];
 
     private EnumRoles role = EnumRoles.Guest;

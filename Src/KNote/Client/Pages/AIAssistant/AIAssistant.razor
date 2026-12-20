@@ -22,17 +22,17 @@
     <IndexMenu>
         <RadzenStack Orientation="Orientation.Horizontal" AlignItems="AlignItems.Center" Gap="0.5rem">
             <RadzenIcon Icon="psychology" Style="color: var(--rz-text-secondary-color)"
-                        MouseEnter="@(args => tooltipService.Open(args, "AI model", new TooltipOptions { Position = TooltipPosition.Left }))" />
+                        MouseEnter="@(args => tooltipService.Open(args, WebTexts.AIAssistant_AIModel, new TooltipOptions { Position = TooltipPosition.Left }))" />
             <RadzenDropDown TValue="string" Data="@providers" TextProperty="Alias" ValueProperty="Alias"
                             Value="@providerAlias" Change="@OnProviderChange" Disabled="@(streaming || providers.Count == 0)"
-                            Placeholder="No AI providers" Style="width: 16rem" />
+                            Placeholder="@WebTexts.AIAssistant_NoAIProviders" Style="width: 16rem" />
             <RadzenButton Icon="add_comment" ButtonStyle="ButtonStyle.Secondary" Click="NewConversation" Disabled="@streaming"
-                          MouseEnter="@(args => tooltipService.Open(args, "New conversation", new TooltipOptions { Position = TooltipPosition.Left }))" />
+                          MouseEnter="@(args => tooltipService.Open(args, WebTexts.AIAssistant_NewConversation, new TooltipOptions { Position = TooltipPosition.Left }))" />
             @if (!InWindow)
             {
                 <RadzenButton Icon="open_in_new" ButtonStyle="ButtonStyle.Base" Variant="Variant.Text" Click="OpenInWindow"
                               Disabled="@(streaming || pendingSave)"
-                              MouseEnter="@(args => tooltipService.Open(args, "Open in a new window", new TooltipOptions { Position = TooltipPosition.Left }))" />
+                              MouseEnter="@(args => tooltipService.Open(args, WebTexts.AIAssistant_OpenInANewWindow, new TooltipOptions { Position = TooltipPosition.Left }))" />
             }
         </RadzenStack>
     </IndexMenu>
@@ -67,7 +67,7 @@
                         }
                         @if (SentToProvider != null)
                         {
-                            <RadzenText TextStyle="TextStyle.Caption" class="rz-my-0">Images are sent to @SentToProvider.</RadzenText>
+                            <RadzenText TextStyle="TextStyle.Caption" class="rz-my-0">@string.Format(WebTexts.AIAssistant_ImagesAreSentTo, SentToProvider)</RadzenText>
                         }
                     </div>
                 }
@@ -87,20 +87,20 @@
                     }
                     <RadzenButton Icon="attach_file" ButtonStyle="ButtonStyle.Base" Variant="Variant.Text" Click="PickFiles"
                                   Disabled="@(streaming || uploadingFiles || currentProvider == null)"
-                                  MouseEnter="@(args => tooltipService.Open(args, "Attach files (you can also paste or drop them here)", new TooltipOptions { Position = TooltipPosition.Top }))" />
+                                  MouseEnter="@(args => tooltipService.Open(args, WebTexts.AIAssistant_AttachFilesYouCanAlsoPaste, new TooltipOptions { Position = TooltipPosition.Top }))" />
                     <RadzenTextArea @bind-Value="promptInput" Immediate="true" class="ai-prompt-input"
-                                    Placeholder="Ask the assistant ... (Ctrl+Enter to send)" Disabled="@(streaming || currentProvider == null)"
+                                    Placeholder="@WebTexts.AIAssistant_AskTheAssistantCtrlEnterTo" Disabled="@(streaming || currentProvider == null)"
                                     @onkeydown="OnPromptKeyDown" />
                     @if (streaming)
                     {
                         <RadzenButton Icon="stop" ButtonStyle="ButtonStyle.Danger" Click="StopAnswer"
-                                      MouseEnter="@(args => tooltipService.Open(args, "Stop the answer", new TooltipOptions { Position = TooltipPosition.Left }))" />
+                                      MouseEnter="@(args => tooltipService.Open(args, WebTexts.AIAssistant_StopTheAnswer, new TooltipOptions { Position = TooltipPosition.Left }))" />
                     }
                     else
                     {
                         <RadzenButton Icon="send" ButtonStyle="ButtonStyle.Primary" Click="Send"
                                       Disabled="@(string.IsNullOrWhiteSpace(promptInput) || currentProvider == null)"
-                                      MouseEnter="@(args => tooltipService.Open(args, "Send (Ctrl+Enter)", new TooltipOptions { Position = TooltipPosition.Left }))" />
+                                      MouseEnter="@(args => tooltipService.Open(args, WebTexts.AIAssistant_SendCtrlEnter, new TooltipOptions { Position = TooltipPosition.Left }))" />
                     }
                 </RadzenStack>
                 </div>
@@ -203,8 +203,8 @@
             notificationService.Notify(new NotificationMessage
             {
                 Severity = NotificationSeverity.Warning,
-                Summary = "AI Assistant",
-                Detail = "No AI providers are configured in the server (section \"ai\" of its configuration).",
+                Summary = WebTexts.Windows_AIAssistant,
+                Detail = WebTexts.AIAssistant_NoAIProvidersAreConfiguredIn,
                 Duration = 10000
             });
 
@@ -287,8 +287,8 @@
     {
         if (streaming)
         {
-            var leave = await dialogService.Confirm("The assistant is still answering. Do you want to leave and lose the answer?",
-                "AI Assistant", new ConfirmOptions { OkButtonText = "Yes", CancelButtonText = "No" });
+            var leave = await dialogService.Confirm(WebTexts.AIAssistant_TheAssistantIsStillAnsweringDo,
+                WebTexts.Windows_AIAssistant, new ConfirmOptions { OkButtonText = WebTexts.FolderDialogs_Yes, CancelButtonText = "No" });
             if (leave != true)
             {
                 context.PreventNavigation();
@@ -299,8 +299,8 @@
 
         if (!await SaveSessionAsync())
         {
-            var leave = await dialogService.Confirm("The conversation could not be saved. Do you want to leave and lose its last messages?",
-                "AI Assistant", new ConfirmOptions { OkButtonText = "Yes", CancelButtonText = "No" });
+            var leave = await dialogService.Confirm(WebTexts.AIAssistant_TheConversationCouldNotBeSaved,
+                WebTexts.Windows_AIAssistant, new ConfirmOptions { OkButtonText = WebTexts.FolderDialogs_Yes, CancelButtonText = "No" });
             if (leave != true)
                 context.PreventNavigation();
         }
@@ -371,7 +371,7 @@
     {
         if (pendingFiles.Count >= AiAttachmentRules.MaxPerMessage)
         {
-            NotifyFile("Too many files", $"A message can have {AiAttachmentRules.MaxPerMessage} files at most.");
+            NotifyFile(WebTexts.AIAssistant_TooManyFiles, string.Format(WebTexts.AIAssistant_AMessageCanHaveFilesAt, AiAttachmentRules.MaxPerMessage));
             return;
         }
 
@@ -390,13 +390,13 @@
         {
             var capabilities = await store.AiAssistant.GetCapabilitiesAsync(currentProvider.Alias);
             if (capabilities.IsValid && capabilities.Entity?.SupportsImages == false)
-                NotifyFile("This model does not see images", $"{currentProvider.Alias} will not receive {fileName}: it is only saved with the conversation.");
+                NotifyFile(WebTexts.AIAssistant_ThisModelDoesNotSeeImages, string.Format(WebTexts.AIAssistant_WillNotReceiveItIsOnly, currentProvider.Alias, fileName));
         }
     }
 
     [JSInvokable]
     public void OnAttachmentTooBig(string fileName) =>
-        NotifyFile("File too big", $"{fileName}: {KntConst.MaxLenResourceFile / 1_000_000.0:0.#} MB at most.");
+        NotifyFile(WebTexts.AIAssistant_FileTooBig, string.Format(WebTexts.AIAssistant_MBAtMost, fileName, KntConst.MaxLenResourceFile / 1_000_000.0));
 
     private void NotifyFile(string summary, string detail) =>
         notificationService.Notify(new NotificationMessage { Severity = NotificationSeverity.Warning, Summary = summary, Detail = detail, Duration = 8000 });
@@ -595,8 +595,8 @@
         notificationService.Notify(new NotificationMessage
         {
             Severity = NotificationSeverity.Success,
-            Summary = "AI Assistant",
-            Detail = $"Note #{note.NoteNumber} created: {note.Text}",
+            Summary = WebTexts.Windows_AIAssistant,
+            Detail = string.Format(WebTexts.AIAssistant_NoteCreated, note.NoteNumber, note.Text),
             Duration = 6000
         });
         StateHasChanged();
@@ -696,8 +696,8 @@
                 notificationService.Notify(new NotificationMessage
                 {
                     Severity = NotificationSeverity.Info,
-                    Summary = "AI Assistant",
-                    Detail = $"{session.Provider} {session.Model}, the model of this session, is no longer available: it continues with {provider.Alias}.",
+                    Summary = WebTexts.Windows_AIAssistant,
+                    Detail = string.Format(WebTexts.AIAssistant_TheModelOfThisSessionIs, session.Provider, session.Model, provider.Alias),
                     Duration = 8000
                 });
         }
@@ -713,8 +713,8 @@
 
         if (session.Turns.Count > 0)
         {
-            var confirm = await dialogService.Confirm("Changing the AI provider starts a new conversation. Do you want to continue?",
-                "AI Assistant", new ConfirmOptions { OkButtonText = "Yes", CancelButtonText = "No" });
+            var confirm = await dialogService.Confirm(WebTexts.AIAssistant_ChangingTheAIProviderStartsA,
+                WebTexts.Windows_AIAssistant, new ConfirmOptions { OkButtonText = WebTexts.FolderDialogs_Yes, CancelButtonText = "No" });
             if (confirm != true || !await LeaveSessionAsync())
             {
                 // Back to the provider in use.
@@ -733,8 +733,8 @@
         if (await SaveSessionAsync())
             return true;
 
-        var discard = await dialogService.Confirm("The conversation could not be saved. Do you want to discard its last messages?",
-            "AI Assistant", new ConfirmOptions { OkButtonText = "Yes", CancelButtonText = "No" });
+        var discard = await dialogService.Confirm(WebTexts.AIAssistant_TheConversationCouldNotBeSaved2,
+            WebTexts.Windows_AIAssistant, new ConfirmOptions { OkButtonText = WebTexts.FolderDialogs_Yes, CancelButtonText = "No" });
         return discard == true;
     }
 

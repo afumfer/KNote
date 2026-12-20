@@ -16,8 +16,8 @@
         @if (loadFailed)
         {
             <div class="knt-load-error">
-                <span class="knt-load-error-text">The noise policy could not be read.</span>
-                <RadzenButton Text="Retry" Icon="refresh" Size="ButtonSize.Small" Click="Load" />
+                <span class="knt-load-error-text">@WebTexts.AtlasNoisePolicy_TheNoisePolicyCouldNotBe</span>
+                <RadzenButton Text="@WebTexts.FoldersIndex_Retry" Icon="refresh" Size="ButtonSize.Small" Click="Load" />
             </div>
         }
         else
@@ -30,15 +30,15 @@
         @if (!CanSave)
         {
             <RadzenAlert AlertStyle="AlertStyle.Info" Shade="Shade.Lighter" Variant="Variant.Flat" AllowClose="false" Size="AlertSize.Small">
-                Only a ProjectManager or an Admin changes the noise policy.
+                @WebTexts.AtlasNoisePolicy_OnlyAProjectManagerOrAnAdmin
             </RadzenAlert>
         }
         <RadzenRow Gap="1rem">
             <RadzenColumn Size="12" SizeMD="6">
-                <KntField Label="Note types left out" Component="ExcludedNoteTypes">
+                <KntField Label="@WebTexts.AtlasNoisePolicy_NoteTypesLeftOut" Component="ExcludedNoteTypes">
                     @if (noteTypes.Count == 0)
                     {
-                        <div class="knt-empty-state-text">The repository has no note types of its own.</div>
+                        <div class="knt-empty-state-text">@WebTexts.AtlasNoisePolicy_TheRepositoryHasNoNoteTypes</div>
                     }
                     else
                     {
@@ -50,15 +50,15 @@
             </RadzenColumn>
             <RadzenColumn Size="12" SizeMD="6">
                 <div class="knt-list-header">
-                    <span>Folders left out (@policy.ExcludedFolderIds.Count)</span>
+                    <span>@string.Format(WebTexts.AtlasNoisePolicy_FoldersLeftOut, policy.ExcludedFolderIds.Count)</span>
                     @if (CanSave)
                     {
-                        <RadzenButton Text="Add folder…" Icon="create_new_folder" Variant="Variant.Text" Size="ButtonSize.Small" Click="AddFolder" />
+                        <RadzenButton Text="@WebTexts.AtlasNoisePolicy_AddFolder" Icon="create_new_folder" Variant="Variant.Text" Size="ButtonSize.Small" Click="AddFolder" />
                     }
                 </div>
                 @if (policy.ExcludedFolderIds.Count == 0)
                 {
-                    <div class="knt-empty-state-text">No folder is left out. Each folder is left out on its own: its subfolders are not.</div>
+                    <div class="knt-empty-state-text">@WebTexts.AtlasNoisePolicy_NoFolderIsLeftOutEach</div>
                 }
                 else
                 {
@@ -71,7 +71,7 @@
                             @if (CanSave)
                             {
                                 <RadzenButton Icon="close" Variant="Variant.Text" ButtonStyle="ButtonStyle.Base" Size="ButtonSize.ExtraSmall"
-                                              Click="@(() => RemoveFolder(id))" MouseEnter="@(args => tooltipService.Open(args, "Remove from the list"))" />
+                                              Click="@(() => RemoveFolder(id))" MouseEnter="@(args => tooltipService.Open(args, WebTexts.AtlasNoisePolicy_RemoveFromTheList))" />
                             }
                         </RadzenStack>
                     }
@@ -93,18 +93,18 @@
                 }
             </div>
             @* The notes change without the policy (a tag #NoKnowledge written meanwhile): counted again on demand. *@
-            <RadzenButton Text="Count again" Icon="refresh" Variant="Variant.Text" Size="ButtonSize.Small" Disabled="@(count == null)"
-                          Click="RecountAsync" MouseEnter="@(args => tooltipService.Open(args, "Count the notes again, with the changes made to them meanwhile"))" />
+            <RadzenButton Text="@WebTexts.AtlasNoisePolicy_CountAgain" Icon="refresh" Variant="Variant.Text" Size="ButtonSize.Small" Disabled="@(count == null)"
+                          Click="RecountAsync" MouseEnter="@(args => tooltipService.Open(args, WebTexts.AtlasNoisePolicy_CountTheNotesAgainWithThe))" />
         </RadzenStack>
         @if (CanSave)
         {
             <RadzenStack Orientation="Orientation.Horizontal" JustifyContent="JustifyContent.End" Gap="0.5rem">
                 @if (IsChanged)
                 {
-                    <RadzenButton Text="Discard changes" Variant="Variant.Text" ButtonStyle="ButtonStyle.Base" Size="ButtonSize.Small"
+                    <RadzenButton Text="@WebTexts.AtlasNoisePolicy_DiscardChanges" Variant="Variant.Text" ButtonStyle="ButtonStyle.Base" Size="ButtonSize.Small"
                                   Disabled="@saving.IsBusy" Click="Discard" />
                 }
-                <RadzenButton Text="Save policy" Icon="save" Size="ButtonSize.Small" Click="OnSave" IsBusy="@saving.IsBusy" Disabled="@(!IsChanged)" />
+                <RadzenButton Text="@WebTexts.AtlasNoisePolicy_SavePolicy" Icon="save" Size="ButtonSize.Small" Click="OnSave" IsBusy="@saving.IsBusy" Disabled="@(!IsChanged)" />
             </RadzenStack>
         }
     }
@@ -181,14 +181,14 @@
     {
         if (policy == null)
             return;
-        var res = await dialogService.OpenAsync<KntFolderSelector>("Folder selector", new Dictionary<string, object?>(), KntDialogs.Framed(KntDialogs.Medium()));
+        var res = await dialogService.OpenAsync<KntFolderSelector>(WebTexts.NotesFilterCriteria_FolderSelector, new Dictionary<string, object?>(), KntDialogs.Framed(KntDialogs.Medium()));
         if (res is not FolderDto folder || disposal.IsCancellationRequested)
             return;
         if (KntConst.SystemFolderNames.Contains(folder.Name))
         {
             notificationService.Notify(new NotificationMessage
             {
-                Severity = NotificationSeverity.Info, Summary = KntSections.AtlasNoisePolicy.Text, Detail = "KNote's own folders are always left out."
+                Severity = NotificationSeverity.Info, Summary = KntSections.AtlasNoisePolicy.Text, Detail = WebTexts.AtlasNoisePolicy_KNoteSOwnFoldersAreAlways
             });
             return;
         }

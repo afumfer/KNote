@@ -19,7 +19,7 @@
         {
             @if (loadFailed)
             {
-                <AtlasLoadError Text="The proposed terms could not be read." Retry="RefreshAsync" />
+                <AtlasLoadError Text="@WebTexts.AtlasGlossaryProposals_TheProposedTermsCouldNotBe" Retry="RefreshAsync" />
             }
             else
             {
@@ -56,7 +56,7 @@
                     <RadzenDataGridColumn TItem="GlossaryProposalDto" Title="@GlossaryProposalSectionRules.OthersLabel" Width="140px">
                         <Template Context="item">@GlossaryProposalSectionRules.Others(item)</Template>
                     </RadzenDataGridColumn>
-                    <RadzenDataGridColumn TItem="GlossaryProposalDto" Title="From" Width="220px">
+                    <RadzenDataGridColumn TItem="GlossaryProposalDto" Title="@WebTexts.NoteHistory_From" Width="220px">
                         <Template Context="item"><span title="@GlossaryProposalSectionRules.From(item)">@GlossaryProposalSectionRules.From(item)</span></Template>
                     </RadzenDataGridColumn>
                 </Columns>

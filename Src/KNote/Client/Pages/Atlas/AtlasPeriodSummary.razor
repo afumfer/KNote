@@ -21,39 +21,39 @@
 <KntFormSection Icon="@KntSections.AtlasPeriodSummary.Icon" Title="@KntSections.AtlasPeriodSummary.Text" Description="@NoteRelevanceRules.SelectionHelp">
     <RadzenRow Gap="1rem">
         <RadzenColumn Size="12" SizeSM="4">
-            <KntField Label="From" Component="SelectionFrom">
+            <KntField Label="@WebTexts.NoteHistory_From" Component="SelectionFrom">
                 <RadzenDatePicker Name="SelectionFrom" TValue="DateTime" Value="@from" ValueChanged="OnFromChanged" DateFormat="d"
                                   Disabled="@fromTheBeginning" />
             </KntField>
             <RadzenStack Orientation="Orientation.Horizontal" AlignItems="AlignItems.Center" Gap="0.5rem" class="rz-mt-1">
                 <RadzenCheckBox Name="SelectionFromBeginning" TValue="bool" Value="@fromTheBeginning" ValueChanged="OnFromTheBeginningChanged" />
-                <RadzenLabel Text="From the beginning" Component="SelectionFromBeginning" />
+                <RadzenLabel Text="@WebTexts.AtlasPeriodSummary_FromTheBeginning" Component="SelectionFromBeginning" />
             </RadzenStack>
         </RadzenColumn>
         <RadzenColumn Size="12" SizeSM="4">
-            <KntField Label="To" Component="SelectionTo">
+            <KntField Label="@WebTexts.NotesFilterCriteria_To" Component="SelectionTo">
                 <RadzenDatePicker Name="SelectionTo" TValue="DateTime" Value="@to" ValueChanged="OnToChanged" DateFormat="d" />
             </KntField>
         </RadzenColumn>
     </RadzenRow>
     <RadzenRow Gap="1rem">
         <RadzenColumn Size="12" SizeSM="8">
-            <KntField Label="Folder" Component="SelectionFolder" Help="The folder and its subfolders.">
-                <KntFolderPicker FolderName="@(folder?.Name ?? "All folders")" FolderSelected="OnFolderSelected" FolderReset="OnFolderReset"
-                                 ResetTitle="All folders" />
+            <KntField Label="@WebTexts.DeletedNotesDialog_Folder" Component="SelectionFolder" Help="@WebTexts.AtlasPeriodSummary_TheFolderAndItsSubfolders">
+                <KntFolderPicker FolderName="@(folder?.Name ?? WebTexts.NotesTasksPanel_AllFolders)" FolderSelected="OnFolderSelected" FolderReset="OnFolderReset"
+                                 ResetTitle="@WebTexts.NotesTasksPanel_AllFolders" />
             </KntField>
         </RadzenColumn>
     </RadzenRow>
     <RadzenRow Gap="1rem">
         <RadzenColumn Size="12" SizeSM="@(meaningAvailable ? 4 : 8)">
-            <KntField Label="Keywords" Component="SelectionKeywords" Help="As in the search: ! to leave a word out, phrases in quotes.">
+            <KntField Label="@WebTexts.AtlasPeriodSummary_Keywords" Component="SelectionKeywords" Help="@WebTexts.AtlasPeriodSummary_AsInTheSearchToLeave">
                 <RadzenTextBox Name="SelectionKeywords" Value="@keywords" Change="OnKeywordsChanged" />
             </KntField>
         </RadzenColumn>
         @if (meaningAvailable)
         {
             <RadzenColumn Size="12" SizeSM="4">
-                <KntField Label="Talks about…" Component="SelectionMeaning" Help="By meaning, among the notes of the period.">
+                <KntField Label="@WebTexts.NotesFilterCriteria_TalksAbout" Component="SelectionMeaning" Help="@WebTexts.AtlasPeriodSummary_ByMeaningAmongTheNotesOf">
                     <RadzenTextBox Name="SelectionMeaning" Value="@meaningText" Change="OnMeaningChanged" />
                 </KntField>
             </RadzenColumn>
@@ -65,7 +65,7 @@
             {
                 @if (loadFailed)
                 {
-                    <span class="knt-load-error-text">The selection could not be prepared.</span>
+                    <span class="knt-load-error-text">@WebTexts.AtlasPeriodSummary_TheSelectionCouldNotBePrepared</span>
                 }
                 else
                 {
@@ -78,12 +78,12 @@
                 @if (selection.RelevanceNote is { } relevance)
                 {
                     @* Read-only: KNote writes it. *@
-                    <RadzenButton Text="@($"Note relevance (#{relevance.NoteNumber})")" Icon="fact_check" Variant="Variant.Text"
+                    <RadzenButton Text="@(string.Format(WebTexts.AtlasPeriodSummary_NoteRelevance, relevance.NoteNumber))" Icon="fact_check" Variant="Variant.Text"
                                   Size="ButtonSize.ExtraSmall" class="rz-p-0" Click="@(() => kntWindows.OpenViewAsync(relevance.NoteId))" />
                 }
             }
         </div>
-        <RadzenButton Text="Review selection…" Icon="checklist" Size="ButtonSize.Small" Disabled="@(selection == null || selection.Notes.Count == 0 || classifying.IsBusy)"
+        <RadzenButton Text="@WebTexts.AtlasPeriodSummary_ReviewSelection" Icon="checklist" Size="ButtonSize.Small" Disabled="@(selection == null || selection.Notes.Count == 0 || classifying.IsBusy)"
                       Click="OnReview" />
     </RadzenStack>
     @if (classifying.IsBusy)
@@ -93,7 +93,7 @@
                 <RadzenText TextStyle="TextStyle.Body2" class="rz-my-0">@classifyText</RadzenText>
                 <RadzenProgressBar Value="@classifyDone" Max="@Math.Max(classifyTotal, 1)" ShowValue="false" Style="height: 6px" />
             </div>
-            <RadzenButton Text="Cancel" Variant="Variant.Text" ButtonStyle="ButtonStyle.Base" Size="ButtonSize.Small" Click="OnCancelClassify" />
+            <RadzenButton Text="@WebTexts.Folder_Cancel" Variant="Variant.Text" ButtonStyle="ButtonStyle.Base" Size="ButtonSize.Small" Click="OnCancelClassify" />
         </RadzenStack>
     }
     else if (selection != null && NoteClassificationRules.PendingCount(selection) > 0)
@@ -105,28 +105,28 @@
     }
 </KntFormSection>
 
-<KntFormSection Icon="summarize" Title="Summary" Description="The AI reads the notes that go in by batches and writes the summary in a new note of the folder «KNote Summary», citing them as #123. The notes don't change.">
+<KntFormSection Icon="summarize" Title="@WebTexts.AtlasPeriodSummary_Summary" Description="@WebTexts.AtlasPeriodSummary_TheAIReadsTheNotesThat">
     <RadzenRow Gap="1rem">
         <RadzenColumn Size="12" SizeSM="8">
-            <KntField Label="Subject" Component="SummarySubject" Help="@SummaryTexts.SubjectHelp">
+            <KntField Label="@WebTexts.AtlasPeriodSummary_Subject" Component="SummarySubject" Help="@SummaryTexts.SubjectHelp">
                 <RadzenTextBox Name="SummarySubject" @bind-Value="@subject" @bind-Value:after="SaveParametersAsync" Placeholder="@DefaultSubject" Disabled="@Running" />
             </KntField>
         </RadzenColumn>
         <RadzenColumn Size="12" SizeSM="4">
-            <KntField Label="Words" Component="SummaryWords" Help="@SummaryTexts.WordsHelp">
+            <KntField Label="@WebTexts.NotesSearch_Words" Component="SummaryWords" Help="@SummaryTexts.WordsHelp">
                 <RadzenNumeric Name="SummaryWords" TValue="int" @bind-Value="@words" @bind-Value:after="SaveParametersAsync" Min="@PeriodSummaryRules.MinWords" Max="@PeriodSummaryRules.MaxWords" Step="100" Disabled="@Running" />
             </KntField>
         </RadzenColumn>
     </RadzenRow>
     <RadzenRow Gap="1rem">
         <RadzenColumn Size="12" SizeSM="4">
-            <KntField Label="Language" Component="SummaryLanguage" Help="@SummaryTexts.PeriodLanguageHelp">
+            <KntField Label="@WebTexts.LongDocumentSummaryDialog_Language" Component="SummaryLanguage" Help="@SummaryTexts.PeriodLanguageHelp">
                 <RadzenAutoComplete Name="SummaryLanguage" @bind-Value="@language" @bind-Value:after="SaveParametersAsync" Data="@SummaryTexts.Languages" Disabled="@Running"
                                     FilterCaseSensitivity="FilterCaseSensitivity.CaseInsensitive" MinLength="0" OpenOnFocus="true" />
             </KntField>
         </RadzenColumn>
         <RadzenColumn Size="12" SizeSM="8">
-            <KntField Label="Model" Component="SummaryModel">
+            <KntField Label="@WebTexts.LongDocumentSummaryDialog_Model" Component="SummaryModel">
                 <RadzenDropDown Name="SummaryModel" TValue="string" @bind-Value="@providerAlias" @bind-Value:after="SaveParametersAsync" Data="@models" Disabled="@Running"
                                 TextProperty="Text" ValueProperty="Value" />
             </KntField>
@@ -182,7 +182,7 @@
                           IsBusy="@canceling.IsBusy" Click="OnCancelSummary" />
         }
         <RadzenButton Text="@SummaryTexts.Estimate" Icon="calculate" ButtonStyle="ButtonStyle.Base" Variant="Variant.Text" Size="ButtonSize.Small"
-                      IsBusy="@estimating.IsBusy" BusyText="Estimating…" Disabled="@(Running || NoNotes)" Click="OnEstimate" />
+                      IsBusy="@estimating.IsBusy" BusyText="@WebTexts.LongDocumentSummaryDialog_Estimating" Disabled="@(Running || NoNotes)" Click="OnEstimate" />
         <RadzenButton Text="@SummaryTexts.Generate" Icon="summarize" ButtonStyle="ButtonStyle.Primary" Size="ButtonSize.Small"
                       IsBusy="@starting.IsBusy" Disabled="@(Running || NoNotes || classifying.IsBusy)" Click="OnGenerate" />
     </RadzenStack>
@@ -208,7 +208,7 @@
 
     // 2.5b: the summary.
     private sealed record Option(string Text, string? Value);
-    private List<Option> models = [new("The repository's recommended model", null)];
+    private List<Option> models = [new(WebTexts.LongDocumentSummaryDialog_TheRepositorySRecommendedModel, null)];
     private List<AiProviderInfoDto> providers = [];
     private string subject = "";
     private int words = PeriodSummaryRules.DefaultWords;
@@ -330,7 +330,7 @@
         if (listed.IsValid)
         {
             providers = listed.Entity;
-            models = [new("The repository's recommended model", null), .. providers.Select(p => new Option($"{p.Alias} ({p.Model})", p.Alias))];
+            models = [new(WebTexts.LongDocumentSummaryDialog_TheRepositorySRecommendedModel, null), .. providers.Select(p => new Option($"{p.Alias} ({p.Model})", p.Alias))];
             providerAlias = providers.Any(p => p.Alias == saved?.ProviderAlias) ? saved!.ProviderAlias : null;
         }
 
@@ -497,7 +497,7 @@
             return;
         }
         var ok = await dialogService.Confirm(NoteClassificationRules.Confirmation(toClassify.Count, describer.Entity.Model, describer.Entity.IsPaid),
-            "Classify doubtful notes", new ConfirmOptions { OkButtonText = "Classify", CancelButtonText = "Cancel" });
+            WebTexts.SummaryWebApi_ClassifyDoubtfulNotes, new ConfirmOptions { OkButtonText = WebTexts.AtlasPeriodSummary_Classify, CancelButtonText = WebTexts.Folder_Cancel });
         if (ok != true || disposal.IsCancellationRequested)
             return;
 
@@ -552,7 +552,7 @@
     {
         if (selection == null)
             return;
-        var saved = await dialogService.OpenAsync<AtlasReviewSelectionDialog>("Review selection",
+        var saved = await dialogService.OpenAsync<AtlasReviewSelectionDialog>(WebTexts.AtlasPeriodSummary_ReviewSelection2,
             new Dictionary<string, object?> { [nameof(AtlasReviewSelectionDialog.Selection)] = selection },
             KntDialogs.Framed(KntDialogs.Large()));
         if (saved is true && !disposal.IsCancellationRequested)

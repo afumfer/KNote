@@ -19,25 +19,25 @@
         @if (string.IsNullOrWhiteSpace(info.LlmModel))
         {
             <RadzenAlert AlertStyle="AlertStyle.Warning" Shade="Shade.Lighter" Variant="Variant.Flat" AllowClose="false" Size="AlertSize.Small">
-                @JobTexts.NoRecommendedLlm: no scheduled summary is made until it has one.
+                @string.Format(WebTexts.AtlasScheduledSummaries_NoRecommendedLlm, JobTexts.NoRecommendedLlm)
             </RadzenAlert>
         }
         else
         {
-            <RadzenText TextStyle="TextStyle.Body2" class="rz-mb-2">Made with the repository's recommended LLM, <b>@info.LlmModel</b>.</RadzenText>
+            <RadzenText TextStyle="TextStyle.Body2" class="rz-mb-2">@KntMarkup.Format(WebTexts.AtlasScheduledSummaries_MadeWith, KntMarkup.Bold(info.LlmModel))</RadzenText>
         }
     }
     <RadzenStack Orientation="Orientation.Horizontal" Gap="0.5rem" class="rz-mb-2" Wrap="FlexWrap.Wrap">
-        <RadzenButton Text="New…" Icon="add" Size="ButtonSize.Small" Click="OnNew" Disabled="@(info == null || saving.IsBusy)" />
-        <RadzenButton Text="Edit…" Icon="edit" Size="ButtonSize.Small" Variant="Variant.Text" Click="@(() => OnEdit(Selected!))"
+        <RadzenButton Text="@WebTexts.AtlasScheduledSummaries_New" Icon="add" Size="ButtonSize.Small" Click="OnNew" Disabled="@(info == null || saving.IsBusy)" />
+        <RadzenButton Text="@WebTexts.AtlasScheduledSummaries_Edit" Icon="edit" Size="ButtonSize.Small" Variant="Variant.Text" Click="@(() => OnEdit(Selected!))"
                       Disabled="@(Selected == null || saving.IsBusy)" />
-        <RadzenButton Text="Delete" Icon="delete" Size="ButtonSize.Small" Variant="Variant.Text" Click="@(() => OnDelete(Selected!))"
+        <RadzenButton Text="@WebTexts.FoldersIndex_Delete" Icon="delete" Size="ButtonSize.Small" Variant="Variant.Text" Click="@(() => OnDelete(Selected!))"
                       Disabled="@(Selected == null || saving.IsBusy)" />
-        <RadzenButton Text="Run now" Icon="play_arrow" Size="ButtonSize.Small" Variant="Variant.Text" Click="@(() => OnRunNow(Selected!))"
+        <RadzenButton Text="@WebTexts.AtlasScheduledSummaries_RunNow" Icon="play_arrow" Size="ButtonSize.Small" Variant="Variant.Text" Click="@(() => OnRunNow(Selected!))"
                       Disabled="@(Selected == null || running.IsBusy)" />
-        <RadzenButton Text="Open last summary" Icon="open_in_new" Size="ButtonSize.Small" Variant="Variant.Text" Click="@(() => OnOpenNote(Selected!))"
+        <RadzenButton Text="@WebTexts.AtlasScheduledSummaries_OpenLastSummary" Icon="open_in_new" Size="ButtonSize.Small" Variant="Variant.Text" Click="@(() => OnOpenNote(Selected!))"
                       Disabled="@(Selected == null || LastNote(Selected) == null)" />
-        <RadzenButton Text="Refresh" Icon="refresh" Size="ButtonSize.Small" Variant="Variant.Text" Click="Load" />
+        <RadzenButton Text="@WebTexts.DeletedNotesDialog_Refresh" Icon="refresh" Size="ButtonSize.Small" Variant="Variant.Text" Click="Load" />
     </RadzenStack>
     <EntityList List="schedules" LoadFailed="loadFailed" Retry="Load" FailedText="@ScheduledSummaryRules.LoadFailed">
         <AllItems>
@@ -45,17 +45,17 @@
                             class="knt-list" AllowAlternatingRows="false" SelectionMode="DataGridSelectionMode.Single" @bind-Value="selection"
                             CellContextMenu="OnCellContextMenu" RowDoubleClick="@(args => OnEdit(args.Data!))">
                 <Columns>
-                    <RadzenDataGridColumn TItem="ScheduledSummaryDto" Property="Name" Title="Name" />
-                    <RadzenDataGridColumn TItem="ScheduledSummaryDto" Title="When">
+                    <RadzenDataGridColumn TItem="ScheduledSummaryDto" Property="Name" Title="@WebTexts.Folder_Name" />
+                    <RadzenDataGridColumn TItem="ScheduledSummaryDto" Title="@WebTexts.NoteHistory_When">
                         <Template Context="schedule">@ScheduledSummaryRules.FrequencyText(schedule)</Template>
                     </RadzenDataGridColumn>
-                    <RadzenDataGridColumn TItem="ScheduledSummaryDto" Title="Next time" Width="140px">
+                    <RadzenDataGridColumn TItem="ScheduledSummaryDto" Title="@WebTexts.AtlasScheduledSummaries_NextTime" Width="140px">
                         <Template Context="schedule">@ScheduledSummaryRules.NextText(schedule, DateTime.Now)</Template>
                     </RadzenDataGridColumn>
-                    <RadzenDataGridColumn TItem="ScheduledSummaryDto" Title="Folder">
+                    <RadzenDataGridColumn TItem="ScheduledSummaryDto" Title="@WebTexts.DeletedNotesDialog_Folder">
                         <Template Context="schedule">@(schedule.FolderPath ?? ScheduledSummaryRules.AllFolders)</Template>
                     </RadzenDataGridColumn>
-                    <RadzenDataGridColumn TItem="ScheduledSummaryDto" Title="Last result">
+                    <RadzenDataGridColumn TItem="ScheduledSummaryDto" Title="@WebTexts.AtlasScheduledSummaries_LastResult">
                         <Template Context="schedule">
                             @{
                                 var state = StateOf(schedule);
@@ -63,14 +63,14 @@
                             <span>@ScheduledSummaryRules.ResultText(state, mark)</span>
                         </Template>
                     </RadzenDataGridColumn>
-                    <RadzenDataGridColumn TItem="ScheduledSummaryDto" Title="Email">
+                    <RadzenDataGridColumn TItem="ScheduledSummaryDto" Title="@WebTexts.Alarm_Email">
                         <Template Context="schedule">
                             @{
                                 var state = StateOf(schedule);
                             }
                             @if (!string.IsNullOrEmpty(state?.EmailError))
                             {
-                                <span class="knt-load-error-text">Not sent: @state.EmailError</span>
+                                <span class="knt-load-error-text">@string.Format(WebTexts.AtlasScheduledSummaries_NotSent, state.EmailError)</span>
                             }
                             else
                             {
@@ -158,7 +158,7 @@
         info?.States.FirstOrDefault(s => s.ScheduleId == schedule.ScheduleId);
 
     private static string AddressesText(ScheduledSummaryDto schedule) =>
-        schedule.EmailAddresses.Count == 0 ? "Not emailed" : ScheduledSummaryRules.AddressesText(schedule.EmailAddresses);
+        schedule.EmailAddresses.Count == 0 ? WebTexts.AtlasScheduledSummaries_NotEmailed : ScheduledSummaryRules.AddressesText(schedule.EmailAddresses);
 
     private void OnCellContextMenu(DataGridCellMouseEventArgs<ScheduledSummaryDto> args)
     {
@@ -168,10 +168,10 @@
 
     private List<KntAction> ActionsOf(ScheduledSummaryDto schedule)
     {
-        var actions = new List<KntAction> { new("Edit", "edit", () => OnEdit(schedule)), new("Run now", "play_arrow", () => OnRunNow(schedule)) };
+        var actions = new List<KntAction> { new(WebTexts.FoldersIndex_Edit, "edit", () => OnEdit(schedule)), new(WebTexts.AtlasScheduledSummaries_RunNow, "play_arrow", () => OnRunNow(schedule)) };
         if (LastNote(schedule) != null)
-            actions.Add(new("Open last summary", "open_in_new", () => OnOpenNote(schedule)));
-        actions.Add(new("Delete", "delete", () => OnDelete(schedule), Danger: true));
+            actions.Add(new(WebTexts.AtlasScheduledSummaries_OpenLastSummary, "open_in_new", () => OnOpenNote(schedule)));
+        actions.Add(new(WebTexts.FoldersIndex_Delete, "delete", () => OnDelete(schedule), Danger: true));
         return actions;
     }
 
@@ -183,20 +183,20 @@
 
     private async Task OnNew()
     {
-        if (await EditAsync(new ScheduledSummaryDto(), "New scheduled summary") is ScheduledSummaryDto added)
+        if (await EditAsync(new ScheduledSummaryDto(), WebTexts.AtlasScheduledSummaries_NewScheduledSummary) is ScheduledSummaryDto added)
             await Save(schedules!.Append(added).ToList());
     }
 
     private async Task OnEdit(ScheduledSummaryDto schedule)
     {
-        if (await EditAsync(schedule, "Edit scheduled summary") is ScheduledSummaryDto edited)
+        if (await EditAsync(schedule, WebTexts.AtlasScheduledSummaries_EditScheduledSummary) is ScheduledSummaryDto edited)
             await Save(schedules!.Select(s => s.ScheduleId == schedule.ScheduleId ? edited : s).ToList());
     }
 
     private async Task OnDelete(ScheduledSummaryDto schedule)
     {
         var confirmed = await dialogService.Confirm(ScheduledSummaryRules.DeleteQuestion(schedule),
-            "Delete scheduled summary", new ConfirmOptions { OkButtonText = "Delete", CancelButtonText = "Cancel" });
+            WebTexts.AtlasScheduledSummaries_DeleteScheduledSummary, new ConfirmOptions { OkButtonText = WebTexts.FoldersIndex_Delete, CancelButtonText = WebTexts.Folder_Cancel });
         if (confirmed == true)
             await Save(schedules!.Where(s => s.ScheduleId != schedule.ScheduleId).ToList());
     }
