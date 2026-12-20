@@ -3,6 +3,7 @@ using System.Collections.Generic;
 using System.Linq;
 using System.Text.RegularExpressions;
 using KNote.Model.Dto;
+using KNote.Model.Resources;
 
 namespace KNote.Model.Core;
 
@@ -161,10 +162,10 @@ public static class GlossaryProposalRules
     {
         var clean = Clean(term);
         if (!clean.Any(char.IsLetter))
-            return "The term is required.";
+            return KntTexts.GlossaryProposal_TheTermIsRequired;
         if (clean.Length > MaxTermLength || clean.Split(' ').Length > MaxTermWords)
-            return $"A term has at most {MaxTermLength} characters and {MaxTermWords} words.";
-        return clean.Contains(',') ? "A term can't have commas: in the glossary they separate the other ways of writing it." : null;
+            return string.Format(KntTexts.GlossaryProposal_ATermHasAtMostCharacters, MaxTermLength, MaxTermWords);
+        return clean.Contains(',') ? KntTexts.GlossaryProposal_ATermCanTHaveCommas : null;
     }
 
     /// <summary>A term in one line, without Markdown around it.</summary>

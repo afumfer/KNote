@@ -5,6 +5,7 @@ using System.Linq;
 using System.Text;
 using System.Text.Json.Serialization;
 using System.Threading.Tasks;
+using KNote.Model.Resources;
 
 namespace KNote.Model.Dto;
 
@@ -64,28 +65,28 @@ public class NoteKAttributeDto : NoteKAttributeInfoDto
                     int outputInt;
                     if (!int.TryParse(Value, out outputInt))
                         results.Add(new ValidationResult
-                            ("The value must be integer type."
+                            (KntTexts.NoteKAttribute_TheValueMustBeIntegerType
                             , new[] { "Value" }));
                     break;
                 case EnumKAttributeDataType.Double:
                     double outputDbl;
                     if (!double.TryParse(Value, out outputDbl))
                         results.Add(new ValidationResult
-                         ("The value must be double type. "
+                         (KntTexts.NoteKAttribute_TheValueMustBeDoubleType
                          , new[] { "Value" }));
                     break;
                 case EnumKAttributeDataType.DateTime:
                     DateTime outputDateTime;
                     if (!DateTime.TryParse(Value, out outputDateTime))
                         results.Add(new ValidationResult
-                         ("The value must be Date Time type. "
+                         (KntTexts.NoteKAttribute_TheValueMustBeDateTime
                          , new[] { "Value" }));
                     break;
                 case EnumKAttributeDataType.Bool:
                     bool outputBool;
                     if (!bool.TryParse(Value, out outputBool))
                         results.Add(new ValidationResult
-                         ("The value must be boolean type. "
+                         (KntTexts.NoteKAttribute_TheValueMustBeBooleanType
                          , new[] { "Value" }));
                     break;
                 default:
@@ -95,7 +96,7 @@ public class NoteKAttributeDto : NoteKAttributeInfoDto
 
         if (RequiredValue && string.IsNullOrEmpty(Value))
             results.Add(new ValidationResult
-                     ("Value is required. "
+                     (KntTexts.NoteKAttribute_ValueIsRequired
                      , new[] { "Value" }));
 
         // ---

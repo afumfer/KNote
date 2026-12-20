@@ -6,6 +6,7 @@ using KNote.Model.Dto;
 using KNote.Model;
 using KNote.Model.Core;
 using KNote.Service.Core;
+using KNote.Service.Resources;
 
 namespace KNote.Service.ServicesCommands;
 
@@ -105,7 +106,7 @@ public class KntNoteTypeDeleteAsyncCommand : KntCommandServiceBase<Guid, Result<
 
         if (!resGetEntity.IsValid)
         {
-            result.AddListErrorMessage(resGetEntity.ListErrorMessage);
+            result.AddErrors(resGetEntity);
             return result;
         }
 
@@ -122,7 +123,7 @@ public class KntNoteTypeDeleteAsyncCommand : KntCommandServiceBase<Guid, Result<
         var notesUsingType = await Repository.Notes.GetFilterMinimalAsync(new NotesFilterDto { NoteTypeId = Param });
         if (notesUsingType.IsValid && notesUsingType.Entity?.Count > 0)
         {
-            result.AddErrorMessage($"Can't delete this note type: {notesUsingType.Entity.Count} note(s) still use it.");
+            result.AddErrorMessage(string.Format(ServiceTexts.NoteType_CanTDeleteThisNoteType, notesUsingType.Entity.Count));
             return result;
         }
 
@@ -134,7 +135,7 @@ public class KntNoteTypeDeleteAsyncCommand : KntCommandServiceBase<Guid, Result<
                 StructureChangeDescriber.NoteType(resGetEntity.Entity, null, null));
         }
         else
-            result.AddListErrorMessage(resDelEntity.ListErrorMessage);
+            result.AddErrors(resDelEntity);
 
         return result;
     }
@@ -162,7 +163,7 @@ public class KntNoteTypeAddSystemTypeAsyncCommand : KntCommandServiceBase<string
         var resTypes = await Service.NoteTypes.GetAllAsync();
         if (!resTypes.IsValid)
         {
-            result.AddListErrorMessage(resTypes.ListErrorMessage);
+            result.AddErrors(resTypes);
             return result;
         }
         if (resTypes.Entity?.FirstOrDefault(t => t.Name == type.Name) is { } existing)

@@ -3,6 +3,7 @@ using System.Collections.Generic;
 using System.Linq;
 using System.Text.Json;
 using System.Text.Json.Serialization;
+using KNote.Model.Resources;
 
 namespace KNote.Model.Jobs;
 
@@ -41,18 +42,18 @@ public class JobScheduleDto
     public string GetErrorMessage()
     {
         if (At == null && EveryMinutes == null)
-            return "A schedule needs a time of the day or a number of minutes.";
+            return KntTexts.JobDtos_AScheduleNeedsATimeOf;
         if (EveryMinutes is < 1 or > 10080)
-            return "The minutes of a schedule go from 1 to 10080 (a week).";
+            return KntTexts.JobDtos_TheMinutesOfAScheduleGo;
         if (At is { } at && (at < TimeSpan.Zero || at >= TimeSpan.FromDays(1)))
-            return "The time of a schedule is a time of the day.";
+            return KntTexts.JobDtos_TheTimeOfAScheduleIs;
         if (WindowFrom.HasValue != WindowTo.HasValue)
-            return "A window needs its start and its end.";
+            return KntTexts.JobDtos_AWindowNeedsItsStartAnd;
         if (HasWindow && (WindowFrom < TimeSpan.Zero || WindowFrom >= TimeSpan.FromDays(1) || WindowTo < TimeSpan.Zero
             || WindowTo >= TimeSpan.FromDays(1) || WindowFrom == WindowTo))
-            return "A window goes from one time of the day to another.";
+            return KntTexts.JobDtos_AWindowGoesFromOneTime;
         if (At != null && HasWindow)
-            return "A window is only for \"every N minutes\": a time of the day says already when the job runs.";
+            return KntTexts.JobDtos_AWindowIsOnlyForEvery;
         return null;
     }
 
@@ -92,9 +93,9 @@ public class JobSettingsDto
     public string GetErrorMessage()
     {
         if (string.IsNullOrWhiteSpace(Kind))
-            return "Each job needs its kind.";
+            return KntTexts.JobDtos_EachJobNeedsItsKind;
         if (MaxItems is < 1)
-            return $"The limit of {Kind} is 1 or more.";
+            return string.Format(KntTexts.JobDtos_TheLimitOfIs1Or, Kind);
         return Schedule?.GetErrorMessage() is string error ? $"{Kind}: {error}" : null;
     }
 }
@@ -117,9 +118,9 @@ public class JobsSettingsDto
     {
         var jobs = Jobs ?? new();
         if (jobs.Any(j => j == null))
-            return "The settings of a job are empty.";
+            return KntTexts.JobDtos_TheSettingsOfAJobAre;
         if (jobs.GroupBy(j => j.Kind?.Trim(), StringComparer.OrdinalIgnoreCase).FirstOrDefault(g => g.Count() > 1) is { } repeated)
-            return $"The job {repeated.Key} is twice in the settings.";
+            return string.Format(KntTexts.JobDtos_TheJobIsTwiceInThe, repeated.Key);
         return jobs.Select(j => j.GetErrorMessage()).FirstOrDefault(e => e != null);
     }
 

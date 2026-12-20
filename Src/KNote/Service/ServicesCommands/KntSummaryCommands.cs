@@ -8,6 +8,7 @@ using KNote.Model;
 using KNote.Model.Core;
 using KNote.Model.Dto;
 using KNote.Service.Core;
+using KNote.Service.Resources;
 
 namespace KNote.Service.ServicesCommands;
 
@@ -38,7 +39,7 @@ public class KntSummaryPrepareDocumentAsyncCommand : KntCommandServiceBase<Guid,
         var kept = await Repository.Notes.GetResourceTextAsync(Param);
         if (!kept.IsValid)
         {
-            result.AddListErrorMessage(kept.ListErrorMessage);
+            result.AddErrors(kept);
             return result;
         }
         var text = kept.Entity;
@@ -48,14 +49,18 @@ public class KntSummaryPrepareDocumentAsyncCommand : KntCommandServiceBase<Guid,
             var error = KntSummaryTexts.ReadError(outcome);
             if (error != null)
             {
-                result.AddErrorMessage(error);
+                var code = outcome switch { EnumDocumentReadOutcome.NotAvailable => KntErrorCodes.FileNotAvailable, EnumDocumentReadOutcome.Unreadable => KntErrorCodes.Unreadable, _ => null };
+                if (code != null)
+                    result.AddError(code, error);
+                else
+                    result.AddErrorMessage(error);
                 return result;
             }
             text = read;
         }
         if (text.State == EnumExtractedState.Unreadable)
         {
-            result.AddErrorMessage(AiDocumentRules.UnreadableMessage);
+            result.AddError(KntErrorCodes.Unreadable, AiDocumentRules.UnreadableMessage);
             return result;
         }
 
@@ -111,11 +116,11 @@ public class KntSummarySaveDocumentSummaryAsyncCommand : KntCommandServiceBase<D
     {
         var result = new Result();
         if (Param == null || Param.ResourceId == Guid.Empty)
-            result.AddErrorMessage("The document is required.");
+            result.AddErrorMessage(ServiceTexts.Summary_TheDocumentIsRequired);
         else if (string.IsNullOrWhiteSpace(Param.Summary))
-            result.AddErrorMessage("The AI gave no summary.");
+            result.AddErrorMessage(ServiceTexts.Summary_TheAIGaveNoSummary);
         else if (string.IsNullOrWhiteSpace(Param.Model))
-            result.AddErrorMessage("The model that wrote the summary is required.");
+            result.AddErrorMessage(ServiceTexts.Summary_TheModelThatWroteTheSummary);
         return result;
     }
 
@@ -140,7 +145,7 @@ public class KntSummarySaveDocumentSummaryAsyncCommand : KntCommandServiceBase<D
         var newNote = await Service.Notes.NewExtendedAsync(new NoteInfoDto { NoteTypeId = summaryTypeId });
         if (!newNote.IsValid)
         {
-            result.AddListErrorMessage(newNote.ListErrorMessage);
+            result.AddErrors(newNote);
             return result;
         }
 
@@ -172,7 +177,7 @@ public class KntSummarySaveDocumentSummaryAsyncCommand : KntCommandServiceBase<D
         var saved = await Service.Notes.SaveExtendedAsync(summary);
         if (!saved.IsValid)
         {
-            result.AddListErrorMessage(saved.ListErrorMessage);
+            result.AddErrors(saved);
             return result;
         }
 
@@ -207,13 +212,13 @@ public class KntSummarySaveDocumentTranslationAsyncCommand : KntCommandServiceBa
     {
         var result = new Result();
         if (Param == null || Param.ResourceId == Guid.Empty)
-            result.AddErrorMessage("The document is required.");
+            result.AddErrorMessage(ServiceTexts.Summary_TheDocumentIsRequired);
         else if (string.IsNullOrWhiteSpace(Param.Language))
             result.AddErrorMessage(KntSummaryTexts.LanguageRequired);
         else if (string.IsNullOrWhiteSpace(Param.Model))
-            result.AddErrorMessage("The model that translated is required.");
+            result.AddErrorMessage(ServiceTexts.Summary_TheModelThatTranslatedIsRequired);
         else if (Param.Text == null || Param.Parts <= 0 || Param.FromPart < 0 || Param.NextPart <= Param.FromPart || Param.NextPart > Param.Parts)
-            result.AddErrorMessage("The part of the translation is not valid.");
+            result.AddErrorMessage(ServiceTexts.Summary_ThePartOfTheTranslationIs);
         return result;
     }
 
@@ -279,7 +284,7 @@ public class KntSummarySaveDocumentTranslationAsyncCommand : KntCommandServiceBa
         var newNote = await Service.Notes.NewExtendedAsync(new NoteInfoDto { NoteTypeId = typeId });
         if (!newNote.IsValid)
         {
-            result.AddListErrorMessage(newNote.ListErrorMessage);
+            result.AddErrors(newNote);
             return null;
         }
 
@@ -295,7 +300,7 @@ public class KntSummarySaveDocumentTranslationAsyncCommand : KntCommandServiceBa
         var saved = await Service.Notes.SaveExtendedAsync(translation);
         if (!saved.IsValid)
         {
-            result.AddListErrorMessage(saved.ListErrorMessage);
+            result.AddErrors(saved);
             return null;
         }
         return saved.Entity.GetSimpleDto<NoteDto>();
@@ -319,7 +324,7 @@ public class KntSummarySaveDocumentTranslationAsyncCommand : KntCommandServiceBa
         var saved = await Service.Notes.SaveAsync(translation);
         if (!saved.IsValid)
         {
-            result.AddListErrorMessage(saved.ListErrorMessage);
+            result.AddErrors(saved);
             return null;
         }
         return saved.Entity;
@@ -350,7 +355,7 @@ public class KntSummaryGetDocumentTranslationsAsyncCommand : KntCommandServiceBa
         var relations = await Service.Notes.GetTraceNotesFromAsync(note.NoteId);
         if (!relations.IsValid)
         {
-            result.AddListErrorMessage(relations.ListErrorMessage);
+            result.AddErrors(relations);
             return result;
         }
 
@@ -407,7 +412,7 @@ public class KntSummarySaveNoisePolicyAsyncCommand : KntCommandServiceBase<Noise
         var written = await KntNoisePolicy.WriteAsync(Service, policy);
         if (!written.IsValid)
         {
-            result.AddListErrorMessage(written.ListErrorMessage);
+            result.AddErrors(written);
             return result;
         }
         result.Entity = policy;
@@ -440,7 +445,7 @@ public class KntSummaryCountNoiseAsyncCommand : KntCommandServiceBase<NoisePolic
         var notes = await Repository.Notes.GetClassificationsAsync();
         if (!notes.IsValid)
         {
-            result.AddListErrorMessage(notes.ListErrorMessage);
+            result.AddErrors(notes);
             return result;
         }
         var context = await KntNoisePolicy.LoadContextAsync(Service);
@@ -465,7 +470,7 @@ public class KntSummaryPrepareSelectionAsyncCommand : KntCommandServiceBase<Note
     {
         var result = new Result();
         if (Param == null)
-            result.AddErrorMessage("The period of the selection is required.");
+            result.AddErrorMessage(ServiceTexts.Summary_ThePeriodOfTheSelectionIs);
         else if (Param.To.Date < Param.From.Date)
             result.AddErrorMessage(KntNoteSelection.PeriodError);
         return result;
@@ -500,7 +505,7 @@ public class KntSummarySaveRelevanceCorrectionsAsyncCommand : KntCommandServiceB
         var notes = await Repository.Notes.GetClassificationsAsync();
         if (!notes.IsValid)
         {
-            result.AddListErrorMessage(notes.ListErrorMessage);
+            result.AddErrors(notes);
             return result;
         }
         var kNoteNotes = notes.Entity
@@ -550,7 +555,7 @@ public class KntSummarySaveRelevanceAiAnswersAsyncCommand : KntCommandServiceBas
         var notes = await Repository.Notes.GetClassificationsAsync();
         if (!notes.IsValid)
         {
-            result.AddListErrorMessage(notes.ListErrorMessage);
+            result.AddErrors(notes);
             return result;
         }
         var kNoteNotes = notes.Entity
@@ -581,7 +586,7 @@ public class KntSummaryPreparePeriodAsyncCommand : KntCommandServiceBase<PeriodS
     {
         var result = new Result();
         if (Param?.Selection == null)
-            result.AddErrorMessage("The period of the summary is required.");
+            result.AddErrorMessage(ServiceTexts.Summary_ThePeriodOfTheSummaryIs);
         else if (Param.Selection.To.Date < Param.Selection.From.Date)
             result.AddErrorMessage(KntNoteSelection.PeriodError);
         return result;
@@ -612,13 +617,13 @@ public class KntSummarySavePeriodSummaryAsyncCommand : KntCommandServiceBase<Per
     {
         var result = new Result();
         if (Param?.Request?.Selection == null)
-            result.AddErrorMessage("The period of the summary is required.");
+            result.AddErrorMessage(ServiceTexts.Summary_ThePeriodOfTheSummaryIs);
         else if (string.IsNullOrWhiteSpace(Param.Executive) && (Param.Sections?.All(s => string.IsNullOrWhiteSpace(s.Text)) ?? true))
-            result.AddErrorMessage("The AI gave no summary.");
+            result.AddErrorMessage(ServiceTexts.Summary_TheAIGaveNoSummary);
         else if (Param.Prepared?.Notes == null || Param.Prepared.Notes.Count == 0)
             result.AddErrorMessage(PeriodSummaryRules.NoNotes);
         else if (string.IsNullOrWhiteSpace(Param.Model))
-            result.AddErrorMessage("The model that wrote the summary is required.");
+            result.AddErrorMessage(ServiceTexts.Summary_TheModelThatWroteTheSummary);
         return result;
     }
 
@@ -636,7 +641,7 @@ public class KntSummarySavePeriodSummaryAsyncCommand : KntCommandServiceBase<Per
         var classifications = await Service.Repository.Notes.GetClassificationsAsync();
         if (!classifications.IsValid)
         {
-            result.AddListErrorMessage(classifications.ListErrorMessage);
+            result.AddErrors(classifications);
             return result;
         }
         var context = await KntNoisePolicy.LoadContextAsync(Service);
@@ -647,7 +652,7 @@ public class KntSummarySavePeriodSummaryAsyncCommand : KntCommandServiceBase<Per
         var newNote = await Service.Notes.NewExtendedAsync(new NoteInfoDto { NoteTypeId = summaryTypeId });
         if (!newNote.IsValid)
         {
-            result.AddListErrorMessage(newNote.ListErrorMessage);
+            result.AddErrors(newNote);
             return result;
         }
 
@@ -668,7 +673,7 @@ public class KntSummarySavePeriodSummaryAsyncCommand : KntCommandServiceBase<Per
         var folderDto = await Service.Folders.GetAsync(folder.FolderId);
         if (!folderDto.IsValid)
         {
-            result.AddListErrorMessage(folderDto.ListErrorMessage);
+            result.AddErrors(folderDto);
             return result;
         }
         summary.FolderId = folder.FolderId;
@@ -688,7 +693,7 @@ public class KntSummarySavePeriodSummaryAsyncCommand : KntCommandServiceBase<Per
         var saved = await Service.Notes.SaveExtendedAsync(summary);
         if (!saved.IsValid)
         {
-            result.AddListErrorMessage(saved.ListErrorMessage);
+            result.AddErrors(saved);
             return result;
         }
 
@@ -721,11 +726,11 @@ public class KntSummaryPrepareExtractionAsyncCommand : KntCommandServiceBase<Ext
     {
         var result = new Result();
         if (Param == null)
-            result.AddErrorMessage("The request of the extraction is required.");
+            result.AddErrorMessage(ServiceTexts.Summary_TheRequestOfTheExtractionIs);
         else if (ExtractionPlanRules.RequestError(Param.Request) is string error)
             result.AddErrorMessage(error);
         else if (Param.Concepts == null || !Param.Concepts.Any(c => !string.IsNullOrWhiteSpace(c?.Name)))
-            result.AddErrorMessage("The concepts of the extraction are required.");
+            result.AddErrorMessage(ServiceTexts.Summary_TheConceptsOfTheExtractionAre);
         else if (Param.From != null && Param.To != null && Param.To.Value.Date < Param.From.Value.Date)
             result.AddErrorMessage(KntNoteSelection.PeriodError);
         return result;
@@ -757,15 +762,15 @@ public class KntSummarySaveExtractionAsyncCommand : KntCommandServiceBase<Extrac
     {
         var result = new Result();
         if (Param?.Request == null)
-            result.AddErrorMessage("The request of the extraction is required.");
+            result.AddErrorMessage(ServiceTexts.Summary_TheRequestOfTheExtractionIs);
         else if (ExtractionPlanRules.RequestError(Param.Request.Request) is string error)
             result.AddErrorMessage(error);
         else if (string.IsNullOrWhiteSpace(Param.Body))
-            result.AddErrorMessage("The AI wrote nothing.");
+            result.AddErrorMessage(ServiceTexts.Knowledge_TheAIWroteNothing);
         else if (Param.Prepared?.Notes == null || Param.Prepared.Notes.Count == 0)
             result.AddErrorMessage(ExtractionSourceRules.NoSources);
         else if (string.IsNullOrWhiteSpace(Param.Model))
-            result.AddErrorMessage("The model that wrote the extraction is required.");
+            result.AddErrorMessage(ServiceTexts.Summary_TheModelThatWroteTheExtraction);
         return result;
     }
 
@@ -782,7 +787,7 @@ public class KntSummarySaveExtractionAsyncCommand : KntCommandServiceBase<Extrac
         var classifications = await Service.Repository.Notes.GetClassificationsAsync();
         if (!classifications.IsValid)
         {
-            result.AddListErrorMessage(classifications.ListErrorMessage);
+            result.AddErrors(classifications);
             return result;
         }
         var context = await KntNoisePolicy.LoadContextAsync(Service);
@@ -828,7 +833,7 @@ public class KntSummarySaveExtractionAsyncCommand : KntCommandServiceBase<Extrac
             var summariesDto = await Service.Folders.GetAsync(summaries.FolderId);
             if (!summariesDto.IsValid)
             {
-                result.AddListErrorMessage(summariesDto.ListErrorMessage);
+                result.AddErrors(summariesDto);
                 return result;
             }
             folder = summariesDto.Entity;
@@ -849,7 +854,7 @@ public class KntSummarySaveExtractionAsyncCommand : KntCommandServiceBase<Extrac
             var newNote = await Service.Notes.NewExtendedAsync(new NoteInfoDto { NoteTypeId = extractionTypeId });
             if (!newNote.IsValid)
             {
-                result.AddListErrorMessage(newNote.ListErrorMessage);
+                result.AddErrors(newNote);
                 return result;
             }
             extraction = newNote.Entity;
@@ -894,7 +899,7 @@ public class KntSummarySaveExtractionAsyncCommand : KntCommandServiceBase<Extrac
         var saved = await Service.Notes.SaveExtendedAsync(extraction);
         if (!saved.IsValid)
         {
-            result.AddListErrorMessage(saved.ListErrorMessage);
+            result.AddErrors(saved);
             return result;
         }
 
@@ -927,7 +932,7 @@ public class KntSummaryGetSavedExtractionsAsyncCommand : KntCommandServiceBase<R
         var types = await Service.NoteTypes.GetAllAsync();
         if (!types.IsValid)
         {
-            result.AddListErrorMessage(types.ListErrorMessage);
+            result.AddErrors(types);
             return result;
         }
         // Without the type, nothing was extracted yet (it is created by the first extraction).
@@ -938,7 +943,7 @@ public class KntSummaryGetSavedExtractionsAsyncCommand : KntCommandServiceBase<R
         var notes = await Service.Notes.GetFilterAsync(new NotesFilterDto { NoteTypeId = type.NoteTypeId });
         if (!notes.IsValid)
         {
-            result.AddListErrorMessage(notes.ListErrorMessage);
+            result.AddErrors(notes);
             return result;
         }
 
@@ -962,20 +967,20 @@ public class KntSummaryGetSavedExtractionsAsyncCommand : KntCommandServiceBase<R
 // The texts of the commands of the summaries, common to both apps.
 public static class KntSummaryTexts
 {
-    public const string NotADocument = "It is not a document KNote reads (PDF, DOCX, ODT, TXT or MD).";
-    public const string NoText = "The document has no text to summarize: if it is scanned, transcribe its pages first.";
-    public const string DocumentChanged = "The document was replaced while it was being processed: nothing was saved.";
-    public const string LanguageRequired = "The language of the translation is required.";
-    public const string TranslationChanged = "The translation is not where it was left (its note or its document changed): start it again.";
-    public const string NotAnExtraction = "It is not an extraction of knowledge with its header: it can't be updated.";
+    public static string NotADocument => ServiceTexts.ResourceContent_ItIsNotADocumentKNote;
+    public static string NoText => ServiceTexts.Summary_TheDocumentHasNoTextTo;
+    public static string DocumentChanged => ServiceTexts.Summary_TheDocumentWasReplacedWhileIt;
+    public static string LanguageRequired => ServiceTexts.Summary_TheLanguageOfTheTranslationIs;
+    public static string TranslationChanged => ServiceTexts.Summary_TheTranslationIsNotWhereIt;
+    public static string NotAnExtraction => ServiceTexts.Summary_ItIsNotAnExtractionOf;
 
     public static string ReadError(EnumDocumentReadOutcome outcome) => outcome switch
     {
         EnumDocumentReadOutcome.Read => null,
         EnumDocumentReadOutcome.Unreadable => AiDocumentRules.UnreadableMessage,
-        EnumDocumentReadOutcome.NoReader => "This installation can't read documents.",
+        EnumDocumentReadOutcome.NoReader => ServiceTexts.ResourceContent_ThisInstallationCanTReadDocuments,
         EnumDocumentReadOutcome.NotAvailable => AiDocumentRules.FileNotAvailableMessage,
-        EnumDocumentReadOutcome.Changed => "Its file was replaced while it was being read: try again.",
+        EnumDocumentReadOutcome.Changed => ServiceTexts.ResourceContent_ItsFileWasReplacedWhileIt2,
         _ => NotADocument
     };
 }
@@ -1023,7 +1028,7 @@ public class KntSummarySaveScheduledSummariesAsyncCommand : KntCommandServiceBas
     {
         var result = new Result();
         if (Param == null)
-            result.AddErrorMessage("The schedules are not valid.");
+            result.AddErrorMessage(ServiceTexts.Summary_TheSchedulesAreNotValid);
         else
             foreach (var error in ScheduledSummaryRules.Errors(Param))
                 result.AddErrorMessage(error);
@@ -1045,7 +1050,7 @@ public class KntSummarySaveScheduledSummariesAsyncCommand : KntCommandServiceBas
                 schedule.ScheduleId = Guid.NewGuid();
             if (schedule.FolderId is Guid folder && !folders.Contains(folder))
             {
-                result.AddErrorMessage($"«{schedule.Name}»: its folder no longer exists.");
+                result.AddErrorMessage(string.Format(ServiceTexts.Summary_ItsFolderNoLongerExists, schedule.Name));
                 return result;
             }
             var stored = before.Schedules.FirstOrDefault(s => s.ScheduleId == schedule.ScheduleId);
@@ -1057,7 +1062,7 @@ public class KntSummarySaveScheduledSummariesAsyncCommand : KntCommandServiceBas
         var written = await KntScheduledSummaries.WriteAsync(Service, schedules);
         if (!written.IsValid)
         {
-            result.AddListErrorMessage(written.ListErrorMessage);
+            result.AddErrors(written);
             return result;
         }
 
@@ -1099,7 +1104,7 @@ public class KntSummaryRunScheduledSummaryNowAsyncCommand : KntCommandServiceBas
         var schedules = await KntScheduledSummaries.ReadAsync(Service);
         if (!schedules.Schedules.Any(s => s.ScheduleId == Param))
         {
-            result.AddErrorMessage("The schedule no longer exists.");
+            result.AddErrorMessage(ServiceTexts.Summary_TheScheduleNoLongerExists);
             return result;
         }
 
@@ -1112,7 +1117,7 @@ public class KntSummaryRunScheduledSummaryNowAsyncCommand : KntCommandServiceBas
         });
         if (!marked)
         {
-            result.AddErrorMessage("The schedule could not be marked to run now: try again.");
+            result.AddErrorMessage(ServiceTexts.Summary_TheScheduleCouldNotBeMarked);
             return result;
         }
 
@@ -1121,11 +1126,10 @@ public class KntSummaryRunScheduledSummaryNowAsyncCommand : KntCommandServiceBas
         var keeper = await Jobs.KntJobsState.KeeperAsync(Service, Jobs.ScheduledSummaries.JobKind, Jobs.ScheduledSummaries.Defaults);
         var mine = Service.JobHost?.InstallationId;
         result.Entity =
-            !settings.Enabled ? $"The job «{JobTexts.KindName(Jobs.ScheduledSummaries.JobKind)}» is turned off in this repository " +
-                "(Background jobs › Scheduled): it is made when the job is turned on."
-            : !model.IsValid || string.IsNullOrWhiteSpace(model.Entity?.Value) ? $"{JobTexts.NoRecommendedLlm}: it is made when it has one."
+            !settings.Enabled ? string.Format(ServiceTexts.Summary_TheJobIsTurnedOffIn, JobTexts.KindName(Jobs.ScheduledSummaries.JobKind))
+            : !model.IsValid || string.IsNullOrWhiteSpace(model.Entity?.Value) ? string.Format(ServiceTexts.Summary_ItIsMadeWhenItHas, JobTexts.NoRecommendedLlm)
             : keeper != null && !string.Equals(keeper.InstallationId, mine, StringComparison.OrdinalIgnoreCase)
-                ? $"It is made by {JobTexts.Maintainer(keeper, mine)} at its next run, within {Jobs.ScheduledSummaries.EveryMinutes} minutes."
+                ? string.Format(ServiceTexts.Summary_ItIsMadeByAtIts, JobTexts.Maintainer(keeper, mine), Jobs.ScheduledSummaries.EveryMinutes)
             : null;
         return result;
     }
@@ -1190,7 +1194,7 @@ public class KntSummarySaveScheduledSummaryRunAsyncCommand : KntCommandServiceBa
     {
         var result = new Result();
         if (Param.State == null || Param.State.ScheduleId == Guid.Empty)
-            result.AddErrorMessage("The run is not valid.");
+            result.AddErrorMessage(ServiceTexts.ResourceContent_TheRunIsNotValid);
         return result;
     }
 
@@ -1221,7 +1225,7 @@ public class KntSummarySaveScheduledSummaryRunAsyncCommand : KntCommandServiceBa
         });
         if (exists && !written)
         {
-            result.AddErrorMessage("The result of the scheduled summary could not be kept.");
+            result.AddErrorMessage(ServiceTexts.Summary_TheResultOfTheScheduledSummary);
             return result;
         }
         result.Entity = due;

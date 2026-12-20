@@ -36,7 +36,7 @@ internal static class KntKnowledgeUpdate
         var rows = await service.Repository.History.GetNotesChangedBetweenAsync(since, null);
         if (!rows.IsValid)
         {
-            result.AddListErrorMessage(rows.ListErrorMessage);
+            result.AddErrors(rows);
             return null;
         }
         var rowsByNote = rows.Entity.GroupBy(r => r.EntityId).ToDictionary(g => g.Key, g => g.ToList());

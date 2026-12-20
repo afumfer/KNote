@@ -4,6 +4,7 @@ using System.Globalization;
 using System.Linq;
 using System.Text.RegularExpressions;
 using KNote.Model.Dto;
+using KNote.Model.Resources;
 
 namespace KNote.Model.Core;
 
@@ -251,9 +252,9 @@ public static class RelationSuggestionRules
     /// <summary>B10: the direction of the mentions of a line (nothing for a similar one: it is so both ways).</summary>
     public static string DirectionText(SuggestedRelationDto line) => line switch
     {
-        { Cites: true, CitedBy: true } => "They cite each other",
-        { Cites: true } => "This note cites it",
-        { CitedBy: true } => "It cites this note",
+        { Cites: true, CitedBy: true } => KntTexts.RelationSuggestion_TheyCiteEachOther,
+        { Cites: true } => KntTexts.RelationSuggestion_ThisNoteCitesIt,
+        { CitedBy: true } => KntTexts.RelationSuggestion_ItCitesThisNote,
         _ => ""
     };
 

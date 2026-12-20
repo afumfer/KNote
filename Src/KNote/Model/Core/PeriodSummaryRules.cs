@@ -5,6 +5,7 @@ using System.IO;
 using System.Linq;
 using System.Text;
 using KNote.Model.Dto;
+using KNote.Model.Resources;
 
 namespace KNote.Model.Core;
 
@@ -27,7 +28,7 @@ public static class PeriodSummaryRules
     public const int MaxChangesLength = 1500;
     public const int MaxChangeLength = 300;
 
-    public const string NoNotes = "No note of the selection goes into the summary: change the period or the filters.";
+    public static string NoNotes => KntTexts.PeriodSummary_NoNoteOfTheSelectionGoes;
 
     public static int ClampWords(int words) => Math.Clamp(words <= 0 ? DefaultWords : words, MinWords, MaxWords);
 

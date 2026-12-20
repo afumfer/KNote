@@ -20,7 +20,7 @@ public static class HygieneReport
             result.Entity = Build(hygiene.Entity, repository, noteUrl, generatedAt);
         else
         {
-            result.AddListErrorMessage(hygiene.ListErrorMessage);
+            result.AddErrors(hygiene);
             result.NotAuthorized = hygiene.NotAuthorized;
         }
         return result;

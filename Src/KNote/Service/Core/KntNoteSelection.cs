@@ -7,6 +7,7 @@ using KNote.Model;
 using KNote.Model.Core;
 using KNote.Model.Dto;
 using KNote.Service.Interfaces;
+using KNote.Service.Resources;
 
 namespace KNote.Service.Core;
 
@@ -20,7 +21,7 @@ namespace KNote.Service.Core;
 /// </summary>
 internal static class KntNoteSelection
 {
-    public const string PeriodError = "The end of the period is before its start.";
+    public static string PeriodError => ServiceTexts.NoteSelection_TheEndOfThePeriodIs;
 
     public static async Task<NoteSelectionResultDto> BuildAsync(IKntService service, NoteSelectionRequestDto request,
         CancellationToken cancellationToken, ResultBase result, Dictionary<Guid, (NoteSelectionSourceDto Source, string Text)> texts = null,
@@ -41,7 +42,7 @@ internal static class KntNoteSelection
             resChanged = await service.Repository.History.GetNotesChangedBetweenAsync(from, to);
         if (!resChanged.IsValid)
         {
-            result.AddListErrorMessage(resChanged.ListErrorMessage);
+            result.AddErrors(resChanged);
             return null;
         }
         var changedRows = resChanged.Entity.GroupBy(r => r.EntityId).ToDictionary(g => g.Key, g => g.ToList());
@@ -51,7 +52,7 @@ internal static class KntNoteSelection
             resSources = await service.Repository.Notes.GetSelectionSourcesAsync(from, to, changedRows.Keys);
         if (!resSources.IsValid)
         {
-            result.AddListErrorMessage(resSources.ListErrorMessage);
+            result.AddErrors(resSources);
             return null;
         }
         var sources = resSources.Entity;
@@ -73,7 +74,7 @@ internal static class KntNoteSelection
             var found = await service.Notes.GetSearchMinimalAsync(new NotesSearchDto { TextSearch = request.Keywords, SearchInDescription = true });
             if (!found.IsValid)
             {
-                result.AddListErrorMessage(found.ListErrorMessage);
+                result.AddErrors(found);
                 return null;
             }
             var ids = found.Entity.Select(n => n.NoteId).ToHashSet();
@@ -188,7 +189,7 @@ internal static class KntNoteSelection
         }
         catch (Exception ex) when (ex is not OperationCanceledException)
         {
-            result.AddErrorMessage($"The model {index.Models.EmbeddingModel} could not calculate the vector of «{text}»: {ex.Message}");
+            result.AddErrorMessage(string.Format(ServiceTexts.ExtractionSources_TheModelCouldNotCalculateThe, index.Models.EmbeddingModel, text, ex.Message));
             return (null, refresh.beingUpdated, refresh.maintainedBy);
         }
 
@@ -227,7 +228,7 @@ internal static class KntNoteSelection
             var attributes = await service.Repository.KAttributes.GetAllAsync();
             if (!attributes.IsValid)
             {
-                result.AddListErrorMessage(attributes.ListErrorMessage);
+                result.AddErrors(attributes);
                 return null;
             }
             allAttributes = attributes.Entity;
@@ -238,7 +239,7 @@ internal static class KntNoteSelection
                 var values = await service.Repository.Notes.GetAttributeValuesAsync(conceptIds);
                 if (!values.IsValid)
                 {
-                    result.AddListErrorMessage(values.ListErrorMessage);
+                    result.AddErrors(values);
                     return null;
                 }
                 attributeValues = PeriodConceptRules.ValuesByNote(values.Entity, attributes.Entity, conceptIds);
@@ -250,7 +251,7 @@ internal static class KntNoteSelection
         var resLater = await service.Repository.History.GetNotesChangedBetweenAsync(to, null);
         if (!resLater.IsValid)
         {
-            result.AddListErrorMessage(resLater.ListErrorMessage);
+            result.AddErrors(resLater);
             return null;
         }
         var laterRows = resLater.Entity.Where(r => (r.Fields & EnumHistoryFields.NoteData) != 0)
@@ -349,7 +350,7 @@ internal static class KntNoteSelection
             var res = await service.Repository.Notes.GetAsync(noteId);
             if (!res.IsValid)
             {
-                result.AddListErrorMessage(res.ListErrorMessage);
+                result.AddErrors(res);
                 return null;
             }
             var note = res.Entity;

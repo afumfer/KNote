@@ -8,6 +8,7 @@ using KNote.Model;
 using KNote.Model.Core;
 using KNote.Model.Dto;
 using Microsoft.Extensions.Logging;
+using KNote.Service.Resources;
 
 namespace KNote.Service.Core;
 
@@ -122,7 +123,7 @@ internal static class KntGlossaryProposals
             var glossary = await service.AtlasContext.CreateGlossaryAsync();
             if (!glossary.IsValid)
             {
-                result.AddListErrorMessage(glossary.ListErrorMessage);
+                result.AddErrors(glossary);
                 return;
             }
             var note = glossary.Entity;
@@ -140,7 +141,7 @@ internal static class KntGlossaryProposals
             note.Description = text;
             var saved = await service.Notes.SaveAsync(note);
             if (!saved.IsValid)
-                result.AddListErrorMessage(saved.ListErrorMessage);
+                result.AddErrors(saved);
         }
         finally
         {
@@ -165,14 +166,14 @@ internal static class KntGlossaryProposals
 /// <summary>The texts of the proposals for the glossary, common to both apps.</summary>
 public static class KntGlossaryTexts
 {
-    public const string Required = "The proposed term is required.";
-    public const string NotThere = "That term is no longer in the list: somebody accepted or dismissed it, or it is in the glossary now.";
-    public const string Busy = "The proposed terms are being changed by somebody else: try again.";
+    public static string Required => ServiceTexts.GlossaryProposals_TheProposedTermIsRequired;
+    public static string NotThere => ServiceTexts.GlossaryProposals_ThatTermIsNoLongerIn;
+    public static string Busy => ServiceTexts.GlossaryProposals_TheProposedTermsAreBeingChanged;
 
-    public static string AlreadyThere(string term) => $"«{term}» is already in the glossary: nothing was added.";
+    public static string AlreadyThere(string term) => string.Format(ServiceTexts.GlossaryProposals_IsAlreadyInTheGlossaryNothing, term);
 
     public static string MeaningRequired(string term) => GlossaryProposalSectionRules.MeaningRequired(term);
 
     public static string Html(int noteNumber) =>
-        $"The glossary, the note #{noteNumber}, is written in HTML: KNote only adds terms to one in Markdown. Add the term in the note editor.";
+        string.Format(ServiceTexts.GlossaryProposals_TheGlossaryTheNoteIsWritten, noteNumber);
 }

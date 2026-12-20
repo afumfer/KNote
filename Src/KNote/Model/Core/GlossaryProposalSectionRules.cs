@@ -2,6 +2,7 @@ using System;
 using System.Collections.Generic;
 using System.Linq;
 using KNote.Model.Dto;
+using KNote.Model.Resources;
 
 namespace KNote.Model.Core;
 
@@ -14,22 +15,21 @@ public sealed record GlossaryTermInput(string Term, string Meaning, string AlsoW
 /// </summary>
 public static class GlossaryProposalSectionRules
 {
-    public const string Title = "Proposed terms";
-    public const string Help = "Terms the AI found in the notes while it wrote the knowledge cards, and other names of a card proposed by people. " +
-        "Nothing goes into the glossary until a ProjectManager accepts it; a term dismissed is not proposed again.";
-    public const string None = "There are no proposed terms now.";
-    public const string Accept = "Accept";
-    public const string Edit = "Edit…";
-    public const string EditTitle = "Edit and accept";
-    public const string Dismiss = "Dismiss";
-    public const string OpenNote = "Open note";
-    public const string DecideAction = "Deciding the proposed terms";
+    public static string Title => KntTexts.GlossaryProposalSection_ProposedTerms;
+    public static string Help => KntTexts.GlossaryProposalSection_TermsTheAIFoundInThe;
+    public static string None => KntTexts.GlossaryProposalSection_ThereAreNoProposedTermsNow;
+    public static string Accept => KntTexts.GlossaryProposalSection_Accept;
+    public static string Edit => KntTexts.GlossaryProposalSection_Edit;
+    public static string EditTitle => KntTexts.GlossaryProposalSection_EditAndAccept;
+    public static string Dismiss => KntTexts.KnowledgeCandidateSection_Dismiss;
+    public static string OpenNote => KntTexts.KnowledgeCandidateSection_OpenNote;
+    public static string DecideAction => KntTexts.GlossaryProposalSection_DecidingTheProposedTerms;
 
-    public const string TermLabel = "Term";
-    public const string VariantLabel = "Other way of writing it";
-    public const string MeaningLabel = "Meaning";
-    public const string OthersLabel = "Also written as";
-    public const string OthersHelp = "Separated by commas.";
+    public static string TermLabel => KntTexts.GlossaryProposalSection_Term;
+    public static string VariantLabel => KntTexts.GlossaryProposalSection_OtherWayOfWritingIt;
+    public static string MeaningLabel => KntTexts.GlossaryProposalSection_Meaning;
+    public static string OthersLabel => KntTexts.GlossaryProposalSection_AlsoWrittenAs;
+    public static string OthersHelp => KntTexts.GlossaryProposalSection_SeparatedByCommas;
 
     // The notes shown of a proposal, besides its card.
     private const int MaxSamples = 3;
@@ -40,7 +40,7 @@ public static class GlossaryProposalSectionRules
 
     /// <summary>The meaning in the list; of another name of a card, the term it goes with.</summary>
     public static string What(GlossaryProposalDto proposal) => proposal?.VariantOf == null ? proposal?.Meaning ?? ""
-        : $"Another way of writing «{proposal.VariantOf}»" + (proposal.NeedsMeaning ? ", that is not in the glossary yet: it needs a meaning" : "");
+        : string.Format(KntTexts.GlossaryProposalSection_AnotherWayOfWriting, proposal.VariantOf) + (proposal.NeedsMeaning ? KntTexts.GlossaryProposalSection_ThatIsNotInTheGlossary : "");
 
     public static string Others(GlossaryProposalDto proposal) => string.Join(", ", proposal?.AlsoWrittenAs ?? new List<string>());
 
@@ -49,7 +49,7 @@ public static class GlossaryProposalSectionRules
     {
         var parts = new List<string>();
         if (proposal?.Card != null)
-            parts.Add($"Card «{proposal.Card.Topic}»");
+            parts.Add(string.Format(KntTexts.GlossaryProposalSection_Card, proposal.Card.Topic));
         if (proposal?.Notes?.Count > 0)
             parts.Add(string.Join(", ", proposal.Notes.Select(n => $"#{n.NoteNumber}")));
         if (!string.IsNullOrWhiteSpace(proposal?.ProposedBy))
@@ -71,7 +71,7 @@ public static class GlossaryProposalSectionRules
 
     /// <summary>The label of the meaning: of another name of a card, the meaning of the term.</summary>
     public static string MeaningLabelOf(GlossaryProposalDto proposal) =>
-        proposal?.VariantOf == null ? MeaningLabel : $"{MeaningLabel} of «{proposal.VariantOf}»";
+        proposal?.VariantOf == null ? MeaningLabel : string.Format(KntTexts.GlossaryProposalSection_Of, MeaningLabel, proposal.VariantOf);
 
     /// <summary>The fields of «Edit…» when it opens: as proposed.</summary>
     public static GlossaryTermInput Input(GlossaryProposalDto proposal) =>
@@ -85,7 +85,7 @@ public static class GlossaryProposalSectionRules
         if (error == null && AsksMeaning(proposal) && GlossaryProposalRules.Meaning(input.Meaning).Length == 0)
             error = MeaningRequired(proposal.VariantOf ?? GlossaryProposalRules.Clean(input.Term));
         if (error == null && AsksOthers(proposal) && others.FirstOrDefault(v => GlossaryProposalRules.TermError(v) != null) is { } wrong)
-            error = $"«{wrong}» can't be another way of writing it. {GlossaryProposalRules.TermError(wrong)}";
+            error = string.Format(KntTexts.GlossaryProposalSection_CanTBeAnotherWayOf, wrong, GlossaryProposalRules.TermError(wrong));
         if (error != null)
             return null;
         return new GlossaryProposalAcceptDto
@@ -96,18 +96,18 @@ public static class GlossaryProposalSectionRules
         };
     }
 
-    public static string MeaningRequired(string term) => $"«{term}» needs a meaning to be added to the glossary.";
+    public static string MeaningRequired(string term) => string.Format(KntTexts.GlossaryProposalSection_NeedsAMeaningToBeAdded, term);
 
     /// <summary>What was done, in the line under the list.</summary>
     public static string Accepted(GlossaryProposalDto proposal, GlossaryProposalAcceptDto accepted)
     {
         var term = GlossaryProposalRules.Clean(accepted?.Term ?? proposal?.Term);
-        return proposal?.VariantOf == null ? $"«{term}» is in the glossary now."
-            : $"«{term}» is in the glossary now, as another way of writing «{proposal.VariantOf}».";
+        return proposal?.VariantOf == null ? string.Format(KntTexts.GlossaryProposalSection_IsInTheGlossaryNow, term)
+            : string.Format(KntTexts.GlossaryProposalSection_IsInTheGlossaryNowAs, term, proposal.VariantOf);
     }
 
     public static string Dismissed(GlossaryProposalDto proposal) =>
-        $"«{proposal?.Term}» dismissed: the AI doesn't propose it again. It can still be written in the note of the glossary.";
+        string.Format(KntTexts.GlossaryProposalSection_DismissedTheAIDoesnTPropose, proposal?.Term);
 
     /// <summary>The one selected in a list read again: the same one or, if it was decided (index, its place), the one that took its place.</summary>
     public static GlossaryProposalDto Next(IReadOnlyList<GlossaryProposalDto> proposals, GlossaryProposalDto selected, int index)

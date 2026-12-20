@@ -5,6 +5,7 @@ using System.Linq;
 using System.Security.Cryptography;
 using System.Text;
 using KNote.Model.Dto;
+using KNote.Model.Resources;
 
 namespace KNote.Model.Core;
 
@@ -87,14 +88,14 @@ public static class DocumentProcessRules
     public static string ExtractionError(DocumentProcessRequestDto request)
     {
         if (request?.Extraction == null)
-            return "The request of the extraction is required.";
+            return KntTexts.DocumentProcess_TheRequestOfTheExtractionIs;
         request.Extraction.Words = ExtractionDocument.ClampWords(request.Extraction.Words);
         return ExtractionPlanRules.RequestError(request.Extraction.Request);
     }
 
     /// <summary>Why a card of the knowledge base (stage 5) can't be written, or null: without the card.</summary>
     public static string KnowledgeCardError(DocumentProcessRequestDto request) =>
-        request?.KnowledgeCard == null || request.KnowledgeCard.NoteId == Guid.Empty ? "The card to write is required." : null;
+        request?.KnowledgeCard == null || request.KnowledgeCard.NoteId == Guid.Empty ? KntTexts.DocumentProcess_TheCardToWriteIsRequired : null;
 
     /// <summary>Whether a user can queue one more run, with these runs of theirs queued or running (T24).</summary>
     public static bool CanQueue(int liveRuns) => liveRuns < MaxPerUser;

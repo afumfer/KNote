@@ -7,6 +7,7 @@ using KNote.Model.Core;
 using KNote.Model.Dto;
 using KNote.Service.Core;
 using Microsoft.Extensions.Logging;
+using KNote.Service.Resources;
 
 namespace KNote.Service.ServicesCommands;
 
@@ -35,9 +36,9 @@ public class KntAtlasContextGetProfileInfoAsyncCommand : KntCommandServiceBase<R
         info.Note = KntAtlasNotes.Ref(notes[0]);
         info.Words = AtlasMarkdown.CountWords(AtlasMarkdown.Clean(KntAtlasNotes.Text(Service, note)));
         if (info.Words > info.MaxWords)
-            info.Notices.Add($"The profile has {info.Words} words: the AI receives only the first {info.MaxWords}.");
+            info.Notices.Add(string.Format(ServiceTexts.AtlasContext_TheProfileHasWordsTheAI, info.Words, info.MaxWords));
         if (notes.Count > 1)
-            info.Notices.Add($"There are {notes.Count} profiles: KNote uses the oldest one, #{notes[0].NoteNumber}.");
+            info.Notices.Add(string.Format(ServiceTexts.AtlasContext_ThereAreProfilesKNoteUsesThe, notes.Count, notes[0].NoteNumber));
         return result;
     }
 }
@@ -74,7 +75,7 @@ public class KntAtlasContextFillProfileFoldersAndTypesAsyncCommand : KntCommandS
             return result;
         if (string.Equals(note.GetContentTypeExt().ForDescription, "html", StringComparison.OrdinalIgnoreCase))
         {
-            result.AddErrorMessage("The profile is written in HTML: folders and types can only be filled in a profile in Markdown.");
+            result.AddErrorMessage(ServiceTexts.AtlasContext_TheProfileIsWrittenInHTML);
             return result;
         }
 
@@ -82,8 +83,8 @@ public class KntAtlasContextFillProfileFoldersAndTypesAsyncCommand : KntCommandS
         var resTypes = await Service.NoteTypes.GetAllAsync();
         if (!resFolders.IsValid || !resTypes.IsValid)
         {
-            result.AddListErrorMessage(resFolders.ListErrorMessage);
-            result.AddListErrorMessage(resTypes.ListErrorMessage);
+            result.AddErrors(resFolders);
+            result.AddErrors(resTypes);
             return result;
         }
 
@@ -121,7 +122,7 @@ public class KntAtlasContextFillProfileFoldersAndTypesAsyncCommand : KntCommandS
         note.Description = text;
         var resSave = await Service.Notes.SaveAsync(note);
         if (!resSave.IsValid)
-            result.AddListErrorMessage(resSave.ListErrorMessage);
+            result.AddErrors(resSave);
         result.Entity = resSave.Entity;
         return result;
     }
@@ -150,7 +151,7 @@ public class KntAtlasContextGetGlossaryInfoAsyncCommand : KntCommandServiceBase<
         info.Terms = terms.Count;
         info.Issues = issues;
         if (notes.Count > 1)
-            info.Notices.Add($"There are {notes.Count} glossaries: KNote uses the oldest one, #{notes[0].NoteNumber}.");
+            info.Notices.Add(string.Format(ServiceTexts.AtlasContext_ThereAreGlossariesKNoteUsesThe, notes.Count, notes[0].NoteNumber));
         return result;
     }
 }
@@ -317,7 +318,7 @@ public class KntAtlasContextGetTaskPromptsAsyncCommand : KntCommandServiceBase<R
                 Note = KntAtlasNotes.Ref((used ?? prompts.FirstOrDefault())?.Note)
             };
             if (active.Count > 1)
-                status.Notices.Add($"The task «{task.Name}» has {active.Count} active notes: KNote uses the oldest one, #{used.Note.NoteNumber}.");
+                status.Notices.Add(string.Format(ServiceTexts.AtlasContext_TheTaskHasActiveNotesKNote, task.Name, active.Count, used.Note.NoteNumber));
             result.Entity.Add(status);
         }
         return result;
@@ -336,7 +337,7 @@ public class KntAtlasContextCustomizeTaskAsyncCommand : KntCommandServiceBase<st
     {
         var result = new Result();
         if (AiTaskCatalog.Find(Param) == null)
-            result.AddErrorMessage($"«{Param}» is not a task of KNote Atlas.");
+            result.AddErrorMessage(string.Format(ServiceTexts.AtlasContext_IsNotATaskOfKNote, Param));
         return result;
     }
 
@@ -360,7 +361,7 @@ public class KntAtlasContextComposeAsyncCommand : KntCommandServiceBase<AiCompos
     {
         var result = new Result();
         if (Param == null || AiTaskCatalog.Find(Param.TaskKey) == null)
-            result.AddErrorMessage($"«{Param?.TaskKey}» is not a task of KNote Atlas.");
+            result.AddErrorMessage(string.Format(ServiceTexts.AtlasContext_IsNotATaskOfKNote, Param?.TaskKey));
         return result;
     }
 

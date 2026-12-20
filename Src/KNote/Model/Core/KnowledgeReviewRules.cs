@@ -2,6 +2,7 @@ using System;
 using System.Collections.Generic;
 using System.Linq;
 using KNote.Model.Dto;
+using KNote.Model.Resources;
 
 namespace KNote.Model.Core;
 
@@ -11,21 +12,19 @@ namespace KNote.Model.Core;
 /// </summary>
 public static class KnowledgeReviewRules
 {
-    public const string Title = "To review";
-    public const string Help = "What asks for the attention of who is responsible: the contradictions between the notes of a card, the cards " +
-        "edited by hand that KNote no longer writes and the cards whose notes don't change for a long time.";
-    public const string NothingToReview = "Nothing to review.";
-    public const string MarkReviewed = "Mark as reviewed";
-    public const string KeepEdited = "Keep as edited";
-    public const string Keep = "Keep";
-    public const string OpenCard = "Open card";
-    public const string OpenNote = "Open note";
-    public const string Rewrite = KnowledgeSectionRules.Rewrite;
-    public const string Archive = KnowledgeSectionRules.ArchiveText;
-    public const string MarkReviewedHelp = "It is marked «(reviewed)» in the card and leaves «To review» while its notes don't change.";
-    public const string CommentLabel = "Why (optional)";
-    public const string CommentHelp = "Written in «People's notes» of the card, quoting the contradiction: who reads the card sees it, and the AI " +
-        "takes it into account the next time it writes it.";
+    public static string Title => KntTexts.KnowledgeReview_ToReview;
+    public static string Help => KntTexts.KnowledgeReview_WhatAsksForTheAttentionOf;
+    public static string NothingToReview => KntTexts.KnowledgeReview_NothingToReview;
+    public static string MarkReviewed => KntTexts.KnowledgeReview_MarkAsReviewed;
+    public static string KeepEdited => KntTexts.KnowledgeReview_KeepAsEdited;
+    public static string Keep => KntTexts.KnowledgeReview_Keep;
+    public static string OpenCard => KntTexts.KnowledgeReview_OpenCard;
+    public static string OpenNote => KntTexts.KnowledgeCandidateSection_OpenNote;
+    public static string Rewrite => KnowledgeSectionRules.Rewrite;
+    public static string Archive => KnowledgeSectionRules.ArchiveText;
+    public static string MarkReviewedHelp => KntTexts.KnowledgeReview_ItIsMarkedReviewedInThe;
+    public static string CommentLabel => KntTexts.KnowledgeReview_WhyOptional;
+    public static string CommentHelp => KntTexts.KnowledgeReview_WrittenInPeopleSNotesOf;
 
     /// <summary>The line over the list: how many of each kind.</summary>
     public static string Summary(IEnumerable<KnowledgeReviewItemDto> items)
@@ -41,8 +40,8 @@ public static class KnowledgeReviewRules
                 parts.Add(count == 1 ? $"1 {one}" : $"{count:N0} {many}");
         }
         Add(EnumKnowledgeReviewKind.Contradiction, "contradiction", "contradictions");
-        Add(EnumKnowledgeReviewKind.EditedByHand, "card edited by hand", "cards edited by hand");
-        Add(EnumKnowledgeReviewKind.ArchiveProposal, "proposal to archive", "proposals to archive");
+        Add(EnumKnowledgeReviewKind.EditedByHand, KntTexts.KnowledgeReview_CardEditedByHand, KntTexts.KnowledgeReview_CardsEditedByHand);
+        Add(EnumKnowledgeReviewKind.ArchiveProposal, KntTexts.KnowledgeReview_ProposalToArchive, KntTexts.KnowledgeReview_ProposalsToArchive);
         return string.Join(" · ", parts);
     }
 
@@ -52,9 +51,9 @@ public static class KnowledgeReviewRules
     /// <summary>What an item is.</summary>
     public static string What(KnowledgeReviewItemDto item) => item?.Kind switch
     {
-        EnumKnowledgeReviewKind.Contradiction => "Contradiction",
-        EnumKnowledgeReviewKind.EditedByHand => "Edited by hand",
-        EnumKnowledgeReviewKind.ArchiveProposal => "Proposal to archive",
+        EnumKnowledgeReviewKind.Contradiction => KntTexts.KnowledgeReview_Contradiction,
+        EnumKnowledgeReviewKind.EditedByHand => KntTexts.KnowledgeSection_EditedByHand2,
+        EnumKnowledgeReviewKind.ArchiveProposal => KntTexts.KnowledgeReview_ProposalToArchive2,
         _ => ""
     };
 
@@ -62,10 +61,10 @@ public static class KnowledgeReviewRules
     public static string Detail(KnowledgeReviewItemDto item) => item?.Kind switch
     {
         EnumKnowledgeReviewKind.Contradiction => item.Text ?? "",
-        EnumKnowledgeReviewKind.EditedByHand => "KNote no longer writes it on its own: «Rewrite» writes it again, «Keep as edited» leaves it as it is.",
+        EnumKnowledgeReviewKind.EditedByHand => KntTexts.KnowledgeReview_KNoteNoLongerWritesItOn,
         EnumKnowledgeReviewKind.ArchiveProposal => item.Since is DateTime since
-            ? $"Its notes haven't changed since {since:yyyy-MM-dd}: «Archive» it, or «Keep» it active."
-            : "Its notes haven't changed for a long time: «Archive» it, or «Keep» it active.",
+            ? string.Format(KntTexts.KnowledgeReview_ItsNotesHavenTChangedSince, since)
+            : KntTexts.KnowledgeReview_ItsNotesHavenTChangedFor,
         _ => ""
     };
 
@@ -81,12 +80,11 @@ public static class KnowledgeReviewRules
 
     /// <summary>What «Keep as edited» asks before keeping a card edited by hand as it is (K7).</summary>
     public static string KeepEditedQuestion(KnowledgeReviewItemDto item) =>
-        $"Keep «{item?.Name}» as it was edited?\n\nKNote doesn't write it on its own and it leaves «To review». If somebody edits it again, " +
-        "it comes back here; «Rewrite» makes it KNote's again.";
+        string.Format(KntTexts.KnowledgeReview_KeepAsItWasEditedKNote, item?.Name);
 
     /// <summary>What «Keep» asks before keeping active a card proposed to archive (K19).</summary>
     public static string KeepQuestion(KnowledgeReviewItemDto item) =>
-        $"Keep «{item?.Name}» active?\n\nIt is not proposed to archive again for {KnowledgeUpdateRules.ArchiveAfterMonths} months.";
+        string.Format(KntTexts.KnowledgeReview_KeepActiveItIsNotProposed, item?.Name, KnowledgeUpdateRules.ArchiveAfterMonths);
 
     /// <summary>The item of the same card and kind (and contradiction) in a list read again, to keep it selected; null if it is gone.</summary>
     public static KnowledgeReviewItemDto Same(IEnumerable<KnowledgeReviewItemDto> items, KnowledgeReviewItemDto item) =>

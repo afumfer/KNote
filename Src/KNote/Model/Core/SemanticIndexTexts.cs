@@ -1,5 +1,6 @@
 using System;
 using KNote.Model.Dto;
+using KNote.Model.Resources;
 
 namespace KNote.Model;
 
@@ -11,10 +12,10 @@ public static class SemanticIndexTexts
 {
     public static string Status(SemanticIndexStatusDto status) => status.Status switch
     {
-        EnumSemanticIndexStatus.Ready when status.Rebuilding => "Being rebuilt (the old vectors are used meanwhile)",
-        EnumSemanticIndexStatus.Ready => "Ready",
-        EnumSemanticIndexStatus.Building => "Being created (not finished: the next run goes on)",
-        _ => "Not created"
+        EnumSemanticIndexStatus.Ready when status.Rebuilding => KntTexts.SemanticIndex_BeingRebuiltTheOldVectorsAre,
+        EnumSemanticIndexStatus.Ready => KntTexts.SemanticIndex_Ready,
+        EnumSemanticIndexStatus.Building => KntTexts.SemanticIndex_BeingCreatedNotFinishedTheNext,
+        _ => KntTexts.SemanticIndex_NotCreated
     };
 
     // Whether the search by meaning can be offered: an index with notes, and this installation with its model. Without
@@ -24,8 +25,9 @@ public static class SemanticIndexTexts
 
     // The notice of a search by meaning that left notes not up to date (D8), with «Update index» beside it.
     public static string PendingInSearch(int pendingNotes) =>
-        $"{pendingNotes} {(pendingNotes == 1 ? "note is" : "notes are")} not up to date in the semantic index: "
-        + "they may be missing from the results or found by their previous content.";
+        pendingNotes == 1
+            ? KntTexts.SemanticIndex_1NoteIsNotUpTo
+            : string.Format(KntTexts.SemanticIndex_NotesAreNotUpToDate, pendingNotes);
 
     /// <summary>
     /// Whether a search by meaning shows its notice (4.6b): notes not up to date that a full indexing can bring up to date. The ones
@@ -48,19 +50,23 @@ public static class SemanticIndexTexts
         {
             text += " " + Maintained(maintainedBy, pending);
             if (notesWithoutFiles > 0)
-                text += $" Besides, {notesWithoutFiles} {(notesWithoutFiles == 1 ? "note has" : "notes have")} documents whose file is not in this installation.";
+                text += WithoutFiles(notesWithoutFiles);
             return text;
         }
         if (beingUpdated)
-            text += $" {(forFullRun > 0 ? "The others are" : pending == 1 ? "It is" : "They are")} being brought up to date in the background: " +
-                $"«{SearchAgain}» when it ends.";
+            text += forFullRun > 0 ? string.Format(KntTexts.SemanticIndex_TheOthersAreBeingBroughtUp, SearchAgain)
+                : pending == 1 ? string.Format(KntTexts.SemanticIndex_ItIsBeingBroughtUpTo, SearchAgain)
+                : string.Format(KntTexts.SemanticIndex_TheyAreBeingBroughtUpTo, SearchAgain);
         if (forFullRun > 0)
-            text += $" {(forFullRun == pending ? (pending == 1 ? "It waits" : "They wait") : $"{forFullRun} of them {(forFullRun == 1 ? "waits" : "wait")}")} for the full " +
-                "indexing (documents not read yet, too long, or failed several times here).";
+            text += forFullRun == pending
+                ? pending == 1 ? KntTexts.SemanticIndex_ItWaitsForTheFullIndexing
+                    : KntTexts.SemanticIndex_TheyWaitForTheFullIndexing
+                : forFullRun == 1 ? KntTexts.SemanticIndex_1OfThemWaitsForThe
+                : string.Format(KntTexts.SemanticIndex_OfThemWaitForTheFull, forFullRun);
         if (!canRunIndex)
-            text += " An Admin can bring the index up to date in KNote Atlas › Semantic index.";
+            text += KntTexts.SemanticIndex_AnAdminCanBringTheIndex;
         if (notesWithoutFiles > 0)
-            text += $" Besides, {notesWithoutFiles} {(notesWithoutFiles == 1 ? "note has" : "notes have")} documents whose file is not in this installation.";
+            text += WithoutFiles(notesWithoutFiles);
         return text;
     }
 
@@ -68,92 +74,95 @@ public static class SemanticIndexTexts
     /// Whether a search asks for the quick update of the index in the background (J6, T5, T14): only for the notes it can bring up to
     /// date (not the ones that wait for the full indexing, nor the ones with documents whose file is not here).
     /// </summary>
+    private static string WithoutFiles(int notes) => notes == 1
+        ? KntTexts.SemanticIndex_Besides1NoteHasDocumentsWhose
+        : string.Format(KntTexts.SemanticIndex_BesidesNotesHaveDocumentsWhoseFile, notes);
+
     public static bool NeedsRefresh(int pendingNotes, int notesForFullRun, int notesWithoutFiles) =>
         pendingNotes - Math.Max(0, notesWithoutFiles) - Math.Max(0, notesForFullRun) > 0;
 
-    public const string SearchAgain = "Search again";
+    public static string SearchAgain => KntTexts.SemanticIndex_SearchAgain;
 
     // The window of a long search by meaning (ClientWin): what it is waiting for (never the index: a background job brings it up to date).
-    public const string FirstSearchSlower =
-        "The first search after starting KNote reads the vectors of the index and loads the model: it takes longer.";
+    public static string FirstSearchSlower => KntTexts.SemanticIndex_TheFirstSearchAfterStartingKNote;
 
     // The update a search asked for ended: the notice offers to repeat it (the results are not changed under the user's eyes).
-    public const string IndexUpdated = "The semantic index has been brought up to date.";
+    public static string IndexUpdated => KntTexts.SemanticIndex_TheSemanticIndexHasBeenBrought;
 
     // The similar notes of a note that is not up to date in the index (T5): calculated with what there is.
-    public const string NoteBeingUpdated = "This note is being brought up to date in the semantic index: its similar notes may change.";
+    public static string NoteBeingUpdated => KntTexts.SemanticIndex_ThisNoteIsBeingBroughtUp;
 
-    public const string NoteNotIndexedYet = "This note is not in the semantic index yet.";
+    public static string NoteNotIndexedYet => KntTexts.SemanticIndex_ThisNoteIsNotInThe;
 
-    public const string NoteNotIndexedBeingUpdated = "This note is not in the semantic index yet: it is being brought up to date, try again in a moment.";
+    public static string NoteNotIndexedBeingUpdated => KntTexts.SemanticIndex_ThisNoteIsNotInThe2;
 
     // «Talks about…» of a selection (T5).
-    public const string SelectionBeingUpdated = "Some notes are being brought up to date in the semantic index: «Talks about…» may change when it ends.";
+    public static string SelectionBeingUpdated => KntTexts.SemanticIndex_SomeNotesAreBeingBroughtUp;
 
     /// <summary>
     /// Stage 3a, A8: the pending notes are brought up to date by the maintenance of the index (maintainedBy: JobTexts.Maintainer, «the Server»,
     /// «this computer»...), within a few minutes; the search asked for nothing.
     /// </summary>
     public static string Maintained(string maintainedBy, int pendingNotes = 2) =>
-        $"The index maintenance ({maintainedBy}) brings {(pendingNotes == 1 ? "it" : "them")} up to date: search again in a few minutes.";
+        pendingNotes == 1
+            ? string.Format(KntTexts.SemanticIndex_TheIndexMaintenanceBringsItUp, maintainedBy)
+            : string.Format(KntTexts.SemanticIndex_TheIndexMaintenanceBringsThemUp, maintainedBy);
 
     public static string NoteMaintained(string maintainedBy) =>
-        $"This note is not up to date in the semantic index: the index maintenance ({maintainedBy}) brings it up to date, and its similar notes may change.";
+        string.Format(KntTexts.SemanticIndex_ThisNoteIsNotUpTo, maintainedBy);
 
     public static string NoteNotIndexedMaintained(string maintainedBy) =>
-        $"This note is not in the semantic index yet: the index maintenance ({maintainedBy}) adds it, try again in a few minutes.";
+        string.Format(KntTexts.SemanticIndex_ThisNoteIsNotInThe3, maintainedBy);
 
     public static string SelectionMaintained(string maintainedBy) =>
-        $"Some notes are not up to date in the semantic index: the index maintenance ({maintainedBy}) brings them up to date, and «Talks about…» may change.";
+        string.Format(KntTexts.SemanticIndex_SomeNotesAreNotUpTo, maintainedBy);
 
-    public const string UpdateIndex = "Update index";
+    public static string UpdateIndex => KntTexts.SemanticIndex_UpdateIndex;
 
-    public const string UpdateIndexHelp = "Brings the whole semantic index up to date, as «Update now» of KNote Atlas › Semantic index, in the " +
-        "background (you can go on working), and searches again when it ends.";
+    public static string UpdateIndexHelp => KntTexts.SemanticIndex_BringsTheWholeSemanticIndexUp;
 
-    public const string UpdateIndexQuestion = "Bring the whole semantic index of the repository up to date now? It runs in the background, as " +
-        "«Update now» of KNote Atlas › Semantic index: you can go on working, and the search is repeated when it ends. With a paid model, " +
-        "the texts of the notes are sent to its provider.";
+    public static string UpdateIndexQuestion => KntTexts.SemanticIndex_BringTheWholeSemanticIndexOf;
 
     public static string Counts(SemanticIndexStatusDto status) =>
-        $"{status.IndexedNotes} of {status.TotalNotes} notes indexed · {status.PendingNotes} pending · {status.Chunks} fragments";
+        string.Format(KntTexts.SemanticIndex_OfNotesIndexedPendingFragments, status.IndexedNotes, status.TotalNotes, status.PendingNotes, status.Chunks);
 
     // Null before the first complete creation.
     public static string LastCreation(SemanticIndexStatusDto status) =>
         status.CompletedDateTime == null
             ? null
-            : $"Last complete creation: {status.CompletedDateTime.Value:g}"
+            : string.Format(KntTexts.SemanticIndex_LastCompleteCreation, status.CompletedDateTime.Value)
               + (status.LastBuildSeconds != null ? $" ({Duration(status.LastBuildSeconds.Value)})" : "");
 
     public static string Progress(SemanticIndexProgressDto progress) => progress.Phase switch
     {
-        EnumSemanticIndexPhase.Queued => "Queued" + (progress.QueuePosition > 0 ? $" (position {progress.QueuePosition})" : "")
-            + ": one index is created at a time.",
-        EnumSemanticIndexPhase.Preparing => "Preparing…",
-        EnumSemanticIndexPhase.Indexing => $"{(progress.Rebuild ? "Rebuilding" : "Indexing")}: {progress.NotesDone} of {progress.NotesTotal} notes"
-            + (progress.RemainingSeconds is double left && left > 0 ? $" · about {Duration(left)} left" : ""),
-        EnumSemanticIndexPhase.Completed => $"Done: {progress.NotesDone} notes in {Duration(progress.ElapsedSeconds)}"
-            + (progress.DocumentsNotAvailable > 0 ? $" · {progress.DocumentsNotAvailable} documents not available here" : "") + ".",
-        EnumSemanticIndexPhase.Canceled => $"Canceled after {progress.NotesDone} notes: what is done is kept.",
-        _ => $"Failed: {progress.Message}"
+        EnumSemanticIndexPhase.Queued => KntTexts.Job_Queued + (progress.QueuePosition > 0 ? string.Format(KntTexts.ResourceProcessing_Position, progress.QueuePosition) : "")
+            + KntTexts.SemanticIndex_OneIndexIsCreatedAtA,
+        EnumSemanticIndexPhase.Preparing => KntTexts.ResourceProcessing_Preparing,
+        EnumSemanticIndexPhase.Indexing => (progress.Rebuild ? string.Format(KntTexts.SemanticIndex_RebuildingOfNotes, progress.NotesDone, progress.NotesTotal) : string.Format(KntTexts.SemanticIndex_IndexingOfNotes, progress.NotesDone, progress.NotesTotal))
+            + (progress.RemainingSeconds is double left && left > 0 ? string.Format(KntTexts.Summary_AboutLeft, Duration(left)) : ""),
+        EnumSemanticIndexPhase.Completed => string.Format(KntTexts.SemanticIndex_DoneNotesIn, progress.NotesDone, Duration(progress.ElapsedSeconds))
+            + (progress.DocumentsNotAvailable > 0 ? string.Format(KntTexts.SemanticIndex_DocumentsNotAvailableHere, progress.DocumentsNotAvailable) : "") + ".",
+        EnumSemanticIndexPhase.Canceled => string.Format(KntTexts.SemanticIndex_CanceledAfterNotesWhatIsDone, progress.NotesDone),
+        _ => string.Format(KntTexts.ResourceProcessing_Failed, progress.Message)
     };
 
     public static string Errors(SemanticIndexProgressDto progress) =>
-        progress.ErrorsCount == 0 ? null : $"{progress.ErrorsCount} notes failed (they are tried again in the next run):";
+        progress.ErrorsCount == 0 ? null : string.Format(KntTexts.SemanticIndex_NotesFailedTheyAreTriedAgain, progress.ErrorsCount);
 
     public static string RunTitle(SemanticIndexStatusDto status, bool rebuild) =>
-        rebuild ? "Rebuild the semantic index"
-        : status.Status == EnumSemanticIndexStatus.None ? "Create the semantic index"
-        : "Update the semantic index";
+        rebuild ? KntTexts.SemanticIndex_RebuildTheSemanticIndex
+        : status.Status == EnumSemanticIndexStatus.None ? KntTexts.SemanticIndex_CreateTheSemanticIndex
+        : KntTexts.SemanticIndex_UpdateTheSemanticIndex;
 
     /// <summary>What a run is going to do, before it starts: how many notes, with which model, how long and, with a paid model, that their content is sent.</summary>
     public static string RunConfirmation(SemanticIndexStatusDto status, bool rebuild, bool paidModel)
     {
         var notes = rebuild ? status.TotalNotes : status.PendingNotes;
-        var estimate = status.NotesPerMinute is double pace && pace > 0 ? $" It should take about {Duration(notes / pace * 60)}." : "";
-        var paid = paidModel ? $" {status.EmbeddingModel} is a paid model: the content of these notes is sent to its provider." : "";
-        var what = rebuild ? "calculates again the meaning of" : "calculates the meaning of";
-        return $"KNote {what} {notes} notes with the model {status.IndexKey}.{estimate}{paid} You can go on working meanwhile; canceling keeps what is done.";
+        var estimate = status.NotesPerMinute is double pace && pace > 0 ? string.Format(KntTexts.ResourceProcessing_ItShouldTakeAbout, Duration(notes / pace * 60)) : "";
+        var paid = paidModel ? string.Format(KntTexts.SemanticIndex_IsAPaidModelTheContent, status.EmbeddingModel) : "";
+        var what = rebuild ? string.Format(KntTexts.SemanticIndex_KNoteCalculatesAgainTheMeaningOf, notes, status.IndexKey)
+            : string.Format(KntTexts.SemanticIndex_KNoteCalculatesTheMeaningOfNotes, notes, status.IndexKey);
+        return string.Format(KntTexts.SemanticIndex_YouCanGoOnWorkingMeanwhile, what, estimate, paid);
     }
 
     public static string Duration(double seconds)

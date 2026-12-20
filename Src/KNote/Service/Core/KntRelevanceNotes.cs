@@ -102,7 +102,7 @@ internal static class KntRelevanceNotes
             var saved = await service.Notes.SaveAsync(note);
             if (!saved.IsValid)
             {
-                result.AddListErrorMessage(saved.ListErrorMessage);
+                result.AddErrors(saved);
                 return null;
             }
             return corrections;

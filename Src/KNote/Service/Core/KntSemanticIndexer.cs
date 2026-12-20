@@ -9,6 +9,7 @@ using KNote.Model;
 using KNote.Model.Dto;
 using KNote.Repository;
 using Microsoft.Extensions.Logging;
+using KNote.Service.Resources;
 
 namespace KNote.Service.Core;
 
@@ -89,7 +90,7 @@ internal static class KntSemanticIndexer
             if (!await runLock.WaitAsync(0))
             {
                 progress.Phase = EnumSemanticIndexPhase.Completed;
-                progress.Message = "The semantic index is being updated by another run.";
+                progress.Message = ServiceTexts.SemanticIndexer_TheSemanticIndexIsBeingUpdated;
                 return result;
             }
         }
@@ -136,13 +137,13 @@ internal static class KntSemanticIndexer
         var indexKey = models.GetIndexKey();
         if (indexKey == null)
         {
-            Fail(progress, result, "The repository has no embedding model (KNote Atlas, repository's AI models).");
+            Fail(progress, result, ServiceTexts.SemanticIndexer_TheRepositoryHasNoEmbeddingModel);
             return;
         }
         var generator = service.EmbeddingGenerators?.Find(models.EmbeddingModel);
         if (generator == null)
         {
-            Fail(progress, result, $"This installation has no embeddings provider with the model {models.EmbeddingModel} (AI providers).");
+            Fail(progress, result, string.Format(ServiceTexts.SemanticIndexer_ThisInstallationHasNoEmbeddingsProvider, models.EmbeddingModel));
             return;
         }
         progress.IndexKey = indexKey;

@@ -12,6 +12,7 @@ using KNote.Service.Core;
 using KNote.Reports;
 using Microsoft.Extensions.Logging;
 using KNote.Repository.EntityFramework.Entities;
+using KNote.Server.Resources;
 
 namespace KNote.Server.Controllers;
 
@@ -371,7 +372,7 @@ public class NotesController : ControllerBase
             _logger.LogTrace("UploadResource {dateTime}.", DateTime.Now);
             if (file == null)
             {
-                resApi.AddErrorMessage("The file is required.");
+                resApi.AddErrorMessage(ServerTexts.Notes_TheFileIsRequired);
                 return BadRequest(resApi);
             }
 
@@ -716,8 +717,8 @@ public class NotesController : ControllerBase
             var resTo = await _service.Notes.GetTraceNotesToAsync(id);
             if (!resFrom.IsValid || !resTo.IsValid)
             {
-                resApi.AddListErrorMessage(resFrom.ListErrorMessage);
-                resApi.AddListErrorMessage(resTo.ListErrorMessage);
+                resApi.AddErrors(resFrom);
+                resApi.AddErrors(resTo);
                 return BadRequest(resApi);
             }
 

@@ -12,6 +12,7 @@ using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Http;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.Extensions.Logging;
+using KNote.Server.Resources;
 
 namespace KNote.Server.Controllers;
 
@@ -106,13 +107,13 @@ public class ResourceContentController : ControllerBase
             var photo = await _service.ResourceContent.GetPhotoFileAsync(id);
             if (!photo.IsValid)
             {
-                result.AddListErrorMessage(photo.ListErrorMessage);
+                result.AddErrors(photo);
                 return result;
             }
             var reduced = AiImageReducer.Reduce(photo.Entity.ContentArrayBytes, AiPhotoRules.ContentType(photo.Entity.FileType, photo.Entity.Name),
                 ThumbnailSide);
             if (reduced == null)
-                result.AddErrorMessage("The photo could not be read.");
+                result.AddErrorMessage(ServerTexts.ResourceContent_ThePhotoCouldNotBeRead);
             else
                 result.Entity = new ResourceThumbnailDto { ContentType = reduced.ContentType, ContentBase64 = Convert.ToBase64String(reduced.Content) };
             return result;
@@ -129,7 +130,7 @@ public class ResourceContentController : ControllerBase
         {
             var scanned = await _service.ResourceContent.GetScannedDocumentsAsync(id);
             var result = new Result<ScannedDocumentDto> { Entity = scanned.Entity?.FirstOrDefault() };
-            result.AddListErrorMessage(scanned.ListErrorMessage);
+            result.AddErrors(scanned);
             return result;
         });
 
@@ -180,7 +181,7 @@ public class ResourceContentController : ControllerBase
             var result = new Result<ResourceProcessingProgressDto>();
             if (options == null || !options.Any)
             {
-                result.AddErrorMessage("Choose what to process.");
+                result.AddErrorMessage(ServerTexts.ResourceContent_ChooseWhatToProcess);
                 return result;
             }
             // The photos and the scanned pages need a model that sees images; the documents, any model.

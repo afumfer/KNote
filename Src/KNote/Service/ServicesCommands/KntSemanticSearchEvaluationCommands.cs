@@ -7,6 +7,7 @@ using System.Threading.Tasks;
 using KNote.Model;
 using KNote.Model.Dto;
 using KNote.Service.Core;
+using KNote.Service.Resources;
 
 namespace KNote.Service.ServicesCommands;
 
@@ -34,25 +35,25 @@ public class KntSemanticSearchGetSearchEvaluationAsyncCommand : KntCommandServic
         var resNotes = await Service.Notes.GetFilterMinimalAsync(new NotesFilterDto());
         if (!resNotes.IsValid)
         {
-            result.AddListErrorMessage(resNotes.ListErrorMessage);
+            result.AddErrors(resNotes);
             return result;
         }
         var numbers = resNotes.Entity.Select(n => n.NoteNumber).ToHashSet();
         foreach (var query in queries)
             foreach (var missing in query.ExpectedNotes.Where(n => !numbers.Contains(n)))
-                issues.Add($"Row {query.Row}: the note #{missing} does not exist.");
+                issues.Add(string.Format(ServiceTexts.SemanticSearchEvaluation_RowTheNoteDoesNotExist, query.Row, missing));
 
         var resModels = await Service.SystemValues.GetRepositoryAiModelsAsync();
         if (!resModels.IsValid)
         {
-            result.AddListErrorMessage(resModels.ListErrorMessage);
+            result.AddErrors(resModels);
             return result;
         }
         var currentKey = resModels.Entity.GetIndexKey();
         var resIndexes = await Repository.SemanticIndex.GetIndexModelsAsync();
         if (!resIndexes.IsValid)
         {
-            result.AddListErrorMessage(resIndexes.ListErrorMessage);
+            result.AddErrors(resIndexes);
             return result;
         }
 
@@ -105,9 +106,9 @@ public class KntSemanticSearchEvaluateQueryAsyncCommand : KntCommandServiceBase<
     {
         var result = new Result();
         if (string.IsNullOrWhiteSpace(Param?.Query?.Query))
-            result.AddErrorMessage("The test query is required.");
+            result.AddErrorMessage(ServiceTexts.SemanticSearchEvaluation_TheTestQueryIsRequired);
         else if (Param.Query.ExpectedNotes == null || Param.Query.ExpectedNotes.Count == 0)
-            result.AddErrorMessage("The test query has no expected notes.");
+            result.AddErrorMessage(ServiceTexts.SemanticSearchEvaluation_TheTestQueryHasNoExpected);
         return result;
     }
 
@@ -127,7 +128,7 @@ public class KntSemanticSearchEvaluateQueryAsyncCommand : KntCommandServiceBase<
         var resModels = await Service.SystemValues.GetRepositoryAiModelsAsync();
         if (!resModels.IsValid)
         {
-            result.AddListErrorMessage(resModels.ListErrorMessage);
+            result.AddErrors(resModels);
             return result;
         }
         var models = resModels.Entity;
@@ -229,7 +230,7 @@ public class KntSemanticSearchSaveSearchEvaluationReportAsyncCommand : KntComman
     {
         var result = new Result();
         if (string.IsNullOrWhiteSpace(Param?.Markdown))
-            result.AddErrorMessage("The report is required.");
+            result.AddErrorMessage(ServiceTexts.SemanticSearchEvaluation_TheReportIsRequired);
         return result;
     }
 

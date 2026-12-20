@@ -60,7 +60,7 @@ public class UserProfileCtrl : CtrlEditorBase<IViewEditor<UserProfileDto>, UserP
             var resProfile = await service.Users.GetProfileAsync();
             if (!resProfile.IsValid)
             {
-                result.AddListErrorMessage(resProfile.ListErrorMessage);
+                result.AddErrors(resProfile);
                 return result;
             }
 

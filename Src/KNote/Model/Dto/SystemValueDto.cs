@@ -26,7 +26,7 @@ public class SystemValueDto : SmartModelDtoBase
     }
 
     private string _scope;
-    [Required(ErrorMessage = KMSG)]
+    [KntRequired]
     [MaxLength(256)]
     public string Scope
     {
@@ -42,7 +42,7 @@ public class SystemValueDto : SmartModelDtoBase
     }
 
     private string _key;
-    [Required(ErrorMessage = KMSG)]
+    [KntRequired]
     [MaxLength(256)]
     public string Key
     {

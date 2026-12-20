@@ -6,6 +6,7 @@ using System.Threading.Tasks;
 using KNote.Model;
 using KNote.Model.Core;
 using KNote.Model.Dto;
+using KNote.Service.Resources;
 
 namespace KNote.Service.Core;
 
@@ -40,7 +41,7 @@ internal static class KntExtractionSources
         var classifications = await service.Repository.Notes.GetClassificationsAsync();
         if (!classifications.IsValid)
         {
-            result.AddListErrorMessage(classifications.ListErrorMessage);
+            result.AddErrors(classifications);
             return null;
         }
         var notes = classifications.Entity.GroupBy(n => n.NoteId).ToDictionary(g => g.Key, g => g.First());
@@ -179,13 +180,13 @@ internal static class KntExtractionSources
         var changed = await service.Repository.History.GetNotesChangedBetweenAsync(from, to);
         if (!changed.IsValid)
         {
-            result.AddListErrorMessage(changed.ListErrorMessage);
+            result.AddErrors(changed);
             return null;
         }
         var inPeriod = await service.Repository.Notes.GetSelectionSourcesAsync(from, to, changed.Entity.Select(r => r.EntityId).Distinct().ToList());
         if (!inPeriod.IsValid)
         {
-            result.AddListErrorMessage(inPeriod.ListErrorMessage);
+            result.AddErrors(inPeriod);
             return null;
         }
         scope.IntersectWith(inPeriod.Entity.Select(s => s.NoteId));
@@ -227,7 +228,7 @@ internal static class KntExtractionSources
                 }
                 catch (Exception ex) when (ex is not OperationCanceledException)
                 {
-                    prepared.MeaningNotUsed = $"The model {index.Models.EmbeddingModel} could not calculate the vector of «{phrase}»: {ex.Message}";
+                    prepared.MeaningNotUsed = string.Format(ServiceTexts.ExtractionSources_TheModelCouldNotCalculateThe, index.Models.EmbeddingModel, phrase, ex.Message);
                     meaning.Clear();
                     meaning.Vectors.Clear();
                     meaning.Snapshot = null;
@@ -261,7 +262,7 @@ internal static class KntExtractionSources
             });
             if (!found.IsValid)
             {
-                result.AddListErrorMessage(found.ListErrorMessage);
+                result.AddErrors(found);
                 return null;
             }
             // Checked from the most recently modified, by pages, until MaxPerSearch of this keyword are kept (KNote's own notes not
@@ -342,7 +343,8 @@ internal static class KntExtractionSources
         var incoming = await service.Repository.TraceNotes.GetAllByToIdAsync(from.NoteId, kNoteTypeIds);
         if (!outgoing.IsValid || !incoming.IsValid)
         {
-            result.AddListErrorMessage(outgoing.ListErrorMessage.Concat(incoming.ListErrorMessage).ToList());
+            result.AddErrors(outgoing);
+            result.AddErrors(incoming);
             return null;
         }
         widened.AddRange((outgoing.Entity ?? new()).Select(t => t.ToId).Concat((incoming.Entity ?? new()).Select(t => t.FromId))
@@ -353,7 +355,7 @@ internal static class KntExtractionSources
             var suggested = await service.Repository.TraceNotes.GetSuggestedAsync(from.NoteId, suggestedTypeIds);
             if (!suggested.IsValid)
             {
-                result.AddListErrorMessage(suggested.ListErrorMessage);
+                result.AddErrors(suggested);
                 return null;
             }
             widened.AddRange((suggested.Entity ?? new()).Where(s => s.OtherNoteId != from.NoteId)
@@ -445,7 +447,7 @@ internal static class KntExtractionSources
         var read = await service.Repository.Notes.GetSelectionSourcesAsync(NoPeriod, NoPeriod, missing);
         if (!read.IsValid)
         {
-            result.AddListErrorMessage(read.ListErrorMessage);
+            result.AddErrors(read);
             return false;
         }
         foreach (var source in read.Entity)
@@ -533,7 +535,7 @@ internal static class KntExtractionSources
         var contents = await service.Repository.SemanticIndex.GetChunkContentsAsync(chosen);
         if (!contents.IsValid)
         {
-            result.AddListErrorMessage(contents.ListErrorMessage);
+            result.AddErrors(contents);
             return false;
         }
         var byId = contents.Entity.ToDictionary(c => c.NoteChunkId);

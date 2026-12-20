@@ -10,6 +10,7 @@ using KNote.Model.Dto;
 using KNote.Service.Core;
 using Microsoft.Extensions.Logging;
 using Microsoft.Extensions.Options;
+using KNote.Server.Resources;
 
 namespace KNote.Server.Helpers;
 
@@ -124,16 +125,16 @@ public class KntPasswordResetMail
         var repositories = WebUtility.HtmlEncode(string.Join(", ", tokens.Select(t => t.RepositoryName)));
         var minutes = (int)LinkLifetime.TotalMinutes;
 
-        var subject = $"{KntConst.AppName} - Set a new password";
+        var subject = string.Format(ServerTexts.PasswordResetMail_SetANewPassword, KntConst.AppName);
         var body =
             $"<p>Hello {name},</p>" +
-            $"<p>Someone asked to set a new password for your {KntConst.AppName} user <b>{WebUtility.HtmlEncode(user.UserName)}</b>. " +
-            $"To do it, open this link within the next {minutes} minutes:</p>" +
+            string.Format(ServerTexts.PasswordResetMail_PSomeoneAskedToSetA, KntConst.AppName, WebUtility.HtmlEncode(user.UserName)) +
+            string.Format(ServerTexts.PasswordResetMail_ToDoItOpenThisLink, minutes) +
             $"<p><a href=\"{link}\">{link}</a></p>" +
             (tokens.Count == 1
-                ? $"<p>The new password is set in the repository <b>{repositories}</b>.</p>"
-                : $"<p>The new password is set in all your repositories with this user and email: <b>{repositories}</b>.</p>") +
-            "<p>The link works once. If you didn't ask for it, ignore this message: your password doesn't change.</p>";
+                ? string.Format(ServerTexts.PasswordResetMail_PTheNewPasswordIsSet, repositories)
+                : string.Format(ServerTexts.PasswordResetMail_PTheNewPasswordIsSet2, repositories)) +
+            ServerTexts.PasswordResetMail_PTheLinkWorksOnceIf;
 
         return (subject, body);
     }

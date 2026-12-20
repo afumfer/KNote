@@ -5,6 +5,7 @@ using System.Text;
 using System.Text.Json;
 using System.Text.RegularExpressions;
 using KNote.Model.Dto;
+using KNote.Model.Resources;
 
 namespace KNote.Model.Core;
 
@@ -90,9 +91,9 @@ public static class ExtractionPlanRules
     {
         var length = request?.Trim().Length ?? 0;
         if (length < MinRequestLength)
-            return "Write what you want to extract.";
+            return KntTexts.ExtractionPlan_WriteWhatYouWantToExtract;
         if (length > MaxRequestLength)
-            return $"The request is too long: at most {MaxRequestLength:N0} characters.";
+            return string.Format(KntTexts.ExtractionPlan_TheRequestIsTooLongAt, MaxRequestLength);
         return null;
     }
 

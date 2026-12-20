@@ -386,10 +386,10 @@
                 var result = await store.Notes.TranscribePageAsync(Resource.ResourceId, page);
                 if (result.IsValid)
                     transcribed++;
-                else if (!result.ErrorMessage.Contains(AiTranscriptionRules.NotPendingMessage))
+                else if (!result.HasError(KntErrorCodes.NotPendingTranscription))
                 {
                     errors.Add($"{DocumentTexts.PageHeading(page)}: {result.ErrorMessage}");
-                    if (result.ErrorMessage.Contains(AiDocumentRules.FileNotAvailableMessage))
+                    if (result.HasError(KntErrorCodes.FileNotAvailable))
                         break;
                 }
                 transcribeDone++;

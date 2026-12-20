@@ -54,7 +54,7 @@ public static class AiNoteClassifier
 
     private static Result<List<RelevanceAiAnswerDto>> Failed(Result<List<RelevanceAiAnswerDto>> result, ResultBase failed)
     {
-        result.AddListErrorMessage(failed.ListErrorMessage);
+        result.AddErrors(failed);
         if (failed.NotAuthorized)
             result.NotAuthorized = true;
         return result;

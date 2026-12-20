@@ -7,6 +7,7 @@ using KNote.Model;
 using KNote.Model.Core;
 using KNote.Model.Dto;
 using KNote.Service.Jobs;
+using KNote.Service.Resources;
 
 namespace KNote.Service.Core;
 
@@ -19,7 +20,7 @@ namespace KNote.Service.Core;
 /// </summary>
 internal static class KntRelationGraph
 {
-    public const string DerivedFromLabel = "Derived from";
+    public static string DerivedFromLabel => ServiceTexts.RelationGraph_DerivedFrom;
 
     public static async Task<Result<RelationGraphDto>> GetAsync(IKntService service, RelationGraphRequest request, CancellationToken cancellationToken)
     {
@@ -36,7 +37,7 @@ internal static class KntRelationGraph
             return result;
         if (note == null || systemNotes.Contains(request.NoteId))
         {
-            result.AddErrorMessage("The note does not exist, or it is a note of KNote's system.");
+            result.AddErrorMessage(ServiceTexts.RelationGraph_TheNoteDoesNotExistOr);
             return result;
         }
 
@@ -74,7 +75,7 @@ internal static class KntRelationGraph
                     var kept = await service.Repository.TraceNotes.GetSuggestedAsync(neighbour, suggestedTypeIds);
                     if (!kept.IsValid)
                     {
-                        result.AddListErrorMessage(kept.ListErrorMessage);
+                        result.AddErrors(kept);
                         return result;
                     }
                     ofNeighbour.AddRange(SuggestedLinks(neighbour, RelationSuggestionRules.Lines(neighbour, kept.Entity ?? new()), systemNotes));
@@ -117,8 +118,8 @@ internal static class KntRelationGraph
         var to = await service.Repository.TraceNotes.GetAllByToIdAsync(noteId, excluded);
         if (!from.IsValid || !to.IsValid)
         {
-            result.AddListErrorMessage(from.ListErrorMessage);
-            result.AddListErrorMessage(to.ListErrorMessage);
+            result.AddErrors(from);
+            result.AddErrors(to);
             return null;
         }
 
@@ -156,7 +157,7 @@ internal static class KntRelationGraph
         var resNotes = await service.Repository.Notes.GetClassificationsAsync();
         if (!resNotes.IsValid)
         {
-            result.AddListErrorMessage(resNotes.ListErrorMessage);
+            result.AddErrors(resNotes);
             return null;
         }
         var systemTypes = (await KntSystemNotes.GetSystemNoteTypeIdsAsync(service.Repository)).ToHashSet();

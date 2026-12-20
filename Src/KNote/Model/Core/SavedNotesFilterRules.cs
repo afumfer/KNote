@@ -6,6 +6,7 @@ using System.Text.Json;
 using System.Text.Json.Serialization;
 using System.Text.Unicode;
 using KNote.Model.Dto;
+using KNote.Model.Resources;
 
 namespace KNote.Model;
 
@@ -19,30 +20,30 @@ public static class SavedNotesFilterRules
 
     #region Texts of the panel
 
-    public const string Label = "Saved filters";
-    public const string NoFilters = "(no saved filters)";
-    public const string Save = "Save";
-    public const string SaveAsNew = "Save as new ...";
-    public const string Rename = "Rename ...";
-    public const string Delete = "Delete ...";
+    public static string Label => KntTexts.SavedNotesFilter_SavedFilters;
+    public static string NoFilters => KntTexts.SavedNotesFilter_NoSavedFilters;
+    public static string Save => KntTexts.SavedNotesFilter_Save;
+    public static string SaveAsNew => KntTexts.SavedNotesFilter_SaveAsNew;
+    public static string Rename => KntTexts.SavedNotesFilter_Rename;
+    public static string Delete => KntTexts.SavedNotesFilter_Delete;
 
-    public const string ListHelp = "Your saved filters in this repository. Choosing one applies it.";
-    public const string SaveHelp = "Save the changes in the filter chosen";
-    public const string SaveAsNewHelp = "Save the criteria of this panel as a new filter";
-    public const string MoreHelp = "Rename or delete the filter chosen";
+    public static string ListHelp => KntTexts.SavedNotesFilter_YourSavedFiltersInThisRepository;
+    public static string SaveHelp => KntTexts.SavedNotesFilter_SaveTheChangesInTheFilter;
+    public static string SaveAsNewHelp => KntTexts.SavedNotesFilter_SaveTheCriteriaOfThisPanel;
+    public static string MoreHelp => KntTexts.SavedNotesFilter_RenameOrDeleteTheFilterChosen;
 
-    public const string NewTitle = "New saved filter";
-    public const string NewHelp = "Only you see it, in both apps.";
-    public const string RenameTitle = "Rename filter";
+    public static string NewTitle => KntTexts.SavedNotesFilter_NewSavedFilter;
+    public static string NewHelp => KntTexts.SavedNotesFilter_OnlyYouSeeItInBoth;
+    public static string RenameTitle => KntTexts.SavedNotesFilter_RenameFilter;
 
-    public const string NameRequired = "The name of the filter is required.";
-    public const string NotFound = "The saved filter does not exist.";
+    public static string NameRequired => KntTexts.SavedNotesFilter_TheNameOfTheFilterIs;
+    public static string NotFound => KntTexts.SavedNotesFilter_TheSavedFilterDoesNotExist;
 
-    public static string NameTooLong => $"The name of the filter can't be longer than {MaxNameLength} characters.";
+    public static string NameTooLong => string.Format(KntTexts.SavedNotesFilter_TheNameOfTheFilterCan, MaxNameLength);
 
-    public static string NameInUse(string name) => $"You already have a filter called «{name}».";
+    public static string NameInUse(string name) => string.Format(KntTexts.SavedNotesFilter_YouAlreadyHaveAFilterCalled, name);
 
-    public static string DeleteQuestion(string name) => $"Are you sure you want to delete the saved filter «{name}»?";
+    public static string DeleteQuestion(string name) => string.Format(KntTexts.SavedNotesFilter_AreYouSureYouWantTo, name);
 
     /// <summary>The name in the list, with a mark while the panel has changes that are not saved.</summary>
     public static string ListName(string name, bool changed) => changed ? $"{name} *" : name;
@@ -50,13 +51,15 @@ public static class SavedNotesFilterRules
     /// <summary>Why a filter just chosen was not applied; null if it has all its criteria.</summary>
     public static string MissingNotice(SavedNotesFilterDto saved) =>
         saved.MissingCriteria?.Count > 0
-            ? $"The filter «{saved.Name}» has not been applied because part of it no longer exists: {string.Join(", ", saved.MissingCriteria)}. " +
-              "Check the other criteria and apply it, or save it to keep it as it is now."
+            ? Missing(saved.Name, string.Join(", ", saved.MissingCriteria))
             : null;
+
+    private static string Missing(string name, string missing) =>
+        string.Format(KntTexts.SavedNotesFilter_TheFilterHasNotBeenApplied, name, missing);
 
     /// <summary>A filter with «Talks about…» in a repository that cannot search by meaning.</summary>
     public static string MeaningNotice(string name) =>
-        $"The filter «{name}» has a text in «Talks about…», which is not applied: this repository cannot search by meaning now.";
+        string.Format(KntTexts.SavedNotesFilter_TheFilterHasATextIn, name);
 
     #endregion
 
@@ -233,7 +236,7 @@ public sealed class StoredNotesFilter
                 saved.FolderName = folderName;
             }
             else
-                saved.MissingCriteria.Add($"the folder «{FolderName}»");
+                saved.MissingCriteria.Add(string.Format(KntTexts.SavedNotesFilter_TheFolder, FolderName));
         }
 
         if (NoteTypeId is { } noteTypeId)
@@ -244,7 +247,7 @@ public sealed class StoredNotesFilter
                 saved.NoteTypeName = noteTypeName;
             }
             else
-                saved.MissingCriteria.Add($"the note type «{NoteTypeName}»");
+                saved.MissingCriteria.Add(string.Format(KntTexts.SavedNotesFilter_TheNoteType, NoteTypeName));
         }
 
         foreach (var attribute in Attributes ?? new())
@@ -252,7 +255,7 @@ public sealed class StoredNotesFilter
             if (attributes.TryGetValue(attribute.AttributeId, out var attributeName))
                 filter.AttributesFilter.Add(new AtrFilterDto { AtrId = attribute.AttributeId, AtrName = attributeName, Value = attribute.Value });
             else
-                saved.MissingCriteria.Add($"the attribute «{attribute.Name}»");
+                saved.MissingCriteria.Add(string.Format(KntTexts.SavedNotesFilter_TheAttribute, attribute.Name));
         }
 
         saved.Filter = SavedNotesFilterRules.Criteria(filter);

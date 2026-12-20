@@ -1,6 +1,7 @@
 using System;
 using System.Collections.Generic;
 using System.ComponentModel.DataAnnotations;
+using KNote.Model.Resources;
 
 namespace KNote.Model.Dto;
 
@@ -135,12 +136,12 @@ public class RepositoryAiModelsDto : SmartModelDtoBase
 
         if (EmbeddingDimensions is int dimensions && (dimensions < MinEmbeddingDimensions || dimensions > MaxEmbeddingDimensions))
             results.Add(new ValidationResult(
-                $"The dimensions must be between {MinEmbeddingDimensions} and {MaxEmbeddingDimensions} (or empty: the model's own).",
+                string.Format(KntTexts.RepositoryAiModels_TheDimensionsMustBeBetweenAnd, MinEmbeddingDimensions, MaxEmbeddingDimensions),
                 new[] { "EmbeddingDimensions" }));
 
         if (Normalize(EmbeddingModel) == null && (EmbeddingDimensions != null || Normalize(QueryInstruction) != null))
             results.Add(new ValidationResult(
-                "The dimensions and the query instruction need an embedding model.",
+                KntTexts.RepositoryAiModels_TheDimensionsAndTheQueryInstruction,
                 new[] { "EmbeddingModel" }));
 
         return results;

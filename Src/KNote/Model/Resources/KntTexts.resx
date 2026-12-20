@@ -24,4 +24,2596 @@
     <value>Language</value>
     <comment>Title or label of the language selectors.</comment>
   </data>
+  <data name="Job_TurnedOffInThisRepository" xml:space="preserve">
+    <value>Turned off in this repository</value>
+  </data>
+  <data name="Job_OffOnThisComputer" xml:space="preserve">
+    <value>Off on this computer</value>
+  </data>
+  <data name="Job_SomeoneIsUsingTheModelIt" xml:space="preserve">
+    <value>Someone is using the model: it goes on after</value>
+  </data>
+  <data name="Job_ItHasNoValidSchedule" xml:space="preserve">
+    <value>It has no valid schedule</value>
+  </data>
+  <data name="Job_OutsideItsWindow" xml:space="preserve">
+    <value>Outside its window ({0}–{1})</value>
+  </data>
+  <data name="Job_OutsideItsWindow2" xml:space="preserve">
+    <value>Outside its window</value>
+  </data>
+  <data name="Job_TheServerKeepsThisJob" xml:space="preserve">
+    <value>The Server keeps this job</value>
+  </data>
+  <data name="Job_AnotherComputerKeepsThisJob" xml:space="preserve">
+    <value>Another computer keeps this job ({0})</value>
+  </data>
+  <data name="Job_Until" xml:space="preserve">
+    <value> until {0:t}</value>
+  </data>
+  <data name="Job_ThisServer" xml:space="preserve">
+    <value>this Server</value>
+  </data>
+  <data name="Job_ThisComputer" xml:space="preserve">
+    <value>this computer</value>
+  </data>
+  <data name="Job_TheServer" xml:space="preserve">
+    <value>the Server</value>
+  </data>
+  <data name="Job_AnotherComputer" xml:space="preserve">
+    <value>another computer: {0}</value>
+  </data>
+  <data name="Job_ThisInstallationDoesNotKeepThis" xml:space="preserve">
+    <value>This installation does not keep this job yet: it is tried again in a moment</value>
+  </data>
+  <data name="Job_NeedsTheRoleStaffOrHigher" xml:space="preserve">
+    <value>Needs the role Staff or higher in this repository</value>
+  </data>
+  <data name="Job_TheRepositoryHasNoRecommendedLLM" xml:space="preserve">
+    <value>The repository has no recommended LLM (KNote Atlas › Repository models)</value>
+  </data>
+  <data name="Job_CanTSeeImagesOnlyThe" xml:space="preserve">
+    <value>{0} can't see images: only the documents with text were processed</value>
+  </data>
+  <data name="Job_TheRepositoryHasNoEmbeddingModel" xml:space="preserve">
+    <value>The repository has no embedding model (KNote Atlas › Repository models)</value>
+  </data>
+  <data name="Job_TheModelIsNotConfiguredOn" xml:space="preserve">
+    <value>The model {0} is not configured on this computer</value>
+  </data>
+  <data name="Job_NextRun" xml:space="preserve">
+    <value>Next run {0:g}</value>
+  </data>
+  <data name="Job_NextInItsLane" xml:space="preserve">
+    <value>Next in its lane</value>
+  </data>
+  <data name="Job_QueuedInItsLane" xml:space="preserve">
+    <value>Queued ({0} in its lane)</value>
+  </data>
+  <data name="Job_Light" xml:space="preserve">
+    <value>Light</value>
+  </data>
+  <data name="Job_BackgroundJobs" xml:space="preserve">
+    <value>Background jobs</value>
+  </data>
+  <data name="Job_BackgroundJobs2" xml:space="preserve">
+    <value>Background jobs ...</value>
+  </data>
+  <data name="Job_Now" xml:space="preserve">
+    <value>Now</value>
+  </data>
+  <data name="Job_NothingRunsOrWaitsNow" xml:space="preserve">
+    <value>Nothing runs or waits now.</value>
+  </data>
+  <data name="Job_Cancel" xml:space="preserve">
+    <value>Cancel</value>
+  </data>
+  <data name="Job_1JobRunning" xml:space="preserve">
+    <value>1 job running</value>
+  </data>
+  <data name="Job_JobsRunning" xml:space="preserve">
+    <value>{0} jobs running</value>
+  </data>
+  <data name="Job_KNoteSBackgroundJobsClickTo" xml:space="preserve">
+    <value>KNote's background jobs: click to see them.</value>
+  </data>
+  <data name="Job_HistoryPurge" xml:space="preserve">
+    <value>History purge</value>
+  </data>
+  <data name="Job_EmailAlarms" xml:space="preserve">
+    <value>Email alarms</value>
+  </data>
+  <data name="Job_AlarmsCheck" xml:space="preserve">
+    <value>Alarms check</value>
+  </data>
+  <data name="Job_SemanticIndex" xml:space="preserve">
+    <value>Semantic index</value>
+  </data>
+  <data name="Job_SemanticIndexQuickUpdate" xml:space="preserve">
+    <value>Semantic index, quick update</value>
+  </data>
+  <data name="Job_SemanticIndexMaintenance" xml:space="preserve">
+    <value>Semantic index maintenance</value>
+  </data>
+  <data name="Job_ProcessPendingResources" xml:space="preserve">
+    <value>Process pending resources</value>
+  </data>
+  <data name="Job_PhotosAndDocuments" xml:space="preserve">
+    <value>Photos and documents</value>
+  </data>
+  <data name="Job_SuggestedRelations" xml:space="preserve">
+    <value>Suggested relations</value>
+  </data>
+  <data name="Job_ScheduledSummaries" xml:space="preserve">
+    <value>Scheduled summaries</value>
+  </data>
+  <data name="Job_KnowledgeBase" xml:space="preserve">
+    <value>Knowledge base</value>
+  </data>
+  <data name="Job_SummariesExtractionsAndCards" xml:space="preserve">
+    <value>Summaries, extractions and cards</value>
+  </data>
+  <data name="Job_AlarmNotices" xml:space="preserve">
+    <value>Alarm notices</value>
+  </data>
+  <data name="Job_AskedFor" xml:space="preserve">
+    <value>Asked for</value>
+  </data>
+  <data name="Job_Maintenance" xml:space="preserve">
+    <value>Maintenance</value>
+  </data>
+  <data name="Job_WhenIdle" xml:space="preserve">
+    <value>When idle</value>
+  </data>
+  <data name="Job_Running" xml:space="preserve">
+    <value>Running</value>
+  </data>
+  <data name="Job_Running2" xml:space="preserve">
+    <value>Running · {0}</value>
+  </data>
+  <data name="Job_Queued" xml:space="preserve">
+    <value>Queued</value>
+  </data>
+  <data name="Job_Waiting" xml:space="preserve">
+    <value>Waiting</value>
+  </data>
+  <data name="Job_Waiting2" xml:space="preserve">
+    <value>Waiting · {0}</value>
+  </data>
+  <data name="Job_Of" xml:space="preserve">
+    <value>{0:N0} of {1:N0}</value>
+  </data>
+  <data name="Job_Scheduled" xml:space="preserve">
+    <value>Scheduled</value>
+  </data>
+  <data name="Job_ThisRepositoryHasNoScheduledJobs" xml:space="preserve">
+    <value>This repository has no scheduled jobs.</value>
+  </data>
+  <data name="Job_RunNow" xml:space="preserve">
+    <value>Run now</value>
+  </data>
+  <data name="Job_RunsTheJobNowWithoutWaiting" xml:space="preserve">
+    <value>Runs the job now, without waiting for its schedule (Project manager and up).</value>
+  </data>
+  <data name="Job_Settings" xml:space="preserve">
+    <value>Settings ...</value>
+  </data>
+  <data name="Job_TheScheduleOfTheJobsOf" xml:space="preserve">
+    <value>The schedule of the jobs of this repository (Admin).</value>
+  </data>
+  <data name="Job_ScheduledJobsSettings" xml:space="preserve">
+    <value>Scheduled jobs settings</value>
+  </data>
+  <data name="Job_TheSettingsOfTheScheduledJobs" xml:space="preserve">
+    <value>The settings of the scheduled jobs were saved.</value>
+  </data>
+  <data name="Job_AskedForItIsInThe" xml:space="preserve">
+    <value>Asked for: it is in the panel, tab Now.</value>
+  </data>
+  <data name="Job_AnotherInstallationRunsThisJobIt" xml:space="preserve">
+    <value>Another installation runs this job: it cannot be run or set from here.</value>
+  </data>
+  <data name="Job_ThisComputer2" xml:space="preserve">
+    <value>This computer</value>
+  </data>
+  <data name="Job_ThisServer2" xml:space="preserve">
+    <value>This Server</value>
+  </data>
+  <data name="Job_TheServer2" xml:space="preserve">
+    <value>The Server</value>
+  </data>
+  <data name="Job_AnotherComputer2" xml:space="preserve">
+    <value>Another computer</value>
+  </data>
+  <data name="Job_AnotherInstallation" xml:space="preserve">
+    <value>Another installation</value>
+  </data>
+  <data name="Job_NobodyNowTheFirstInstallationThat" xml:space="preserve">
+    <value>Nobody now: the first installation that looks takes it</value>
+  </data>
+  <data name="Job_AutosaveOfTheNotes" xml:space="preserve">
+    <value>Autosave of the notes</value>
+  </data>
+  <data name="Job_ThisBrowser" xml:space="preserve">
+    <value>This browser</value>
+  </data>
+  <data name="Job_TheWebSOwnTaskThis" xml:space="preserve">
+    <value>The Web's own task: this browser checks the alarms of the app while KNote is open in it (Staff and up). It is not a job of the Server.</value>
+  </data>
+  <data name="Job_NotYet" xml:space="preserve">
+    <value>Not yet</value>
+  </data>
+  <data name="Job_Off" xml:space="preserve">
+    <value>Off</value>
+  </data>
+  <data name="Job_BackgroundWorkOnThisComputer" xml:space="preserve">
+    <value>Background work on this computer</value>
+  </data>
+  <data name="Job_TheAutomaticWorkOfKNoteAtlas" xml:space="preserve">
+    <value>The automatic work of KNote Atlas with the AI (keeping the index up to date...) runs on this computer. What a person asks for always runs.</value>
+  </data>
+  <data name="Job_HHMm24HoursForExample" xml:space="preserve">
+    <value>HH:mm, 24 hours (for example, 03:00).</value>
+  </data>
+  <data name="Job_From1To10080Minutes" xml:space="preserve">
+    <value>From 1 to 10,080 minutes (7 days).</value>
+  </data>
+  <data name="Job_HHMmBothOrNoneFor" xml:space="preserve">
+    <value>HH:mm, both or none (for example, from 22:00 to 06:00). Empty: any time.</value>
+  </data>
+  <data name="Job_OnlyWithEveryNMinutes" xml:space="preserve">
+    <value>Only with "Every N minutes".</value>
+  </data>
+  <data name="Job_EveryDayAt" xml:space="preserve">
+    <value>Every day at {0}</value>
+  </data>
+  <data name="Job_NoSchedule" xml:space="preserve">
+    <value>No schedule</value>
+  </data>
+  <data name="Job_EveryMinute" xml:space="preserve">
+    <value>Every minute</value>
+  </data>
+  <data name="Job_EveryHour" xml:space="preserve">
+    <value>Every hour</value>
+  </data>
+  <data name="Job_EveryHours" xml:space="preserve">
+    <value>Every {0} hours</value>
+  </data>
+  <data name="Job_EveryMinutes" xml:space="preserve">
+    <value>Every {0} minutes</value>
+  </data>
+  <data name="Job_NothingToDo" xml:space="preserve">
+    <value>Nothing to do</value>
+  </data>
+  <data name="Job_Done" xml:space="preserve">
+    <value>Done</value>
+  </data>
+  <data name="Job_DoneMoreLeft" xml:space="preserve">
+    <value>Done, more left</value>
+  </data>
+  <data name="Job_Failed" xml:space="preserve">
+    <value>Failed</value>
+  </data>
+  <data name="Job_Canceled" xml:space="preserve">
+    <value>Canceled</value>
+  </data>
+  <data name="Job_EverySecond" xml:space="preserve">
+    <value>Every second</value>
+  </data>
+  <data name="Job_EverySeconds" xml:space="preserve">
+    <value>Every {0} seconds</value>
+  </data>
+  <data name="Job_JustNow" xml:space="preserve">
+    <value>just now</value>
+  </data>
+  <data name="Job_MinAgo" xml:space="preserve">
+    <value>{0} min ago</value>
+  </data>
+  <data name="Job_HAgo" xml:space="preserve">
+    <value>{0} h ago</value>
+  </data>
+  <data name="Job_Log" xml:space="preserve">
+    <value>Log</value>
+  </data>
+  <data name="Job_NoBackgroundJobDidAnythingIn" xml:space="preserve">
+    <value>No background job did anything in this repository in the last 7 days.</value>
+  </data>
+  <data name="Job_OneRowForTheRunsOf" xml:space="preserve">
+    <value>One row for the runs of a day of a job in an installation, by whom asked for them; a failure has its own row. The runs with nothing to do are not noted.</value>
+  </data>
+  <data name="Job_1RowInTheLastDays" xml:space="preserve">
+    <value>1 row in the last {0} days</value>
+  </data>
+  <data name="Job_RowsInTheLastDays" xml:space="preserve">
+    <value>{0:N0} rows in the last {1} days</value>
+  </data>
+  <data name="Job_BackgroundJob" xml:space="preserve">
+    <value>Background job</value>
+  </data>
+  <data name="Job_1NoticeDelivered" xml:space="preserve">
+    <value>1 notice delivered</value>
+  </data>
+  <data name="Job_NoticesDelivered" xml:space="preserve">
+    <value>{0:N0} notices delivered</value>
+  </data>
+  <data name="Summary_ExtendedSummary" xml:space="preserve">
+    <value>Extended summary</value>
+  </data>
+  <data name="Summary_ExtendedSummaryOfTheDocument" xml:space="preserve">
+    <value>Extended summary of the document...</value>
+  </data>
+  <data name="Summary_Estimate" xml:space="preserve">
+    <value>Estimate</value>
+  </data>
+  <data name="Summary_Generate" xml:space="preserve">
+    <value>Generate</value>
+  </data>
+  <data name="Summary_OpenTheNote" xml:space="preserve">
+    <value>Open the note</value>
+  </data>
+  <data name="Summary_TranscribeThemFirst" xml:space="preserve">
+    <value>Transcribe them first</value>
+  </data>
+  <data name="Summary_EmptyTheLanguageOfTheDocument" xml:space="preserve">
+    <value>Empty: the language of the document.</value>
+  </data>
+  <data name="Summary_TheAIReadsTheWholeDocument" xml:space="preserve">
+    <value>The AI reads the whole document by parts and writes its extended summary in a new note, next to the note of the document and related to it. The note of the document doesn't change.</value>
+  </data>
+  <data name="Summary_AnExtendedSummaryIsBeingWritten" xml:space="preserve">
+    <value>An extended summary is being written: it goes on if you close this window.</value>
+  </data>
+  <data name="Summary_UpdatingTheSearchIndexWaitUntil" xml:space="preserve">
+    <value>Updating the search index: wait until it ends.</value>
+  </data>
+  <data name="Summary_YouAlreadyHaveExtendedSummariesTranslations" xml:space="preserve">
+    <value>You already have {0} extended summaries, translations, period summaries or extractions queued or running: wait until one ends.</value>
+  </data>
+  <data name="Summary_ItWillStartAfter1Job" xml:space="preserve">
+    <value>It will start after 1 job of the AI queue.</value>
+  </data>
+  <data name="Summary_ItWillStartAfterJobsOf" xml:space="preserve">
+    <value>It will start after {0} jobs of the AI queue.</value>
+  </data>
+  <data name="Summary_QueuedNumberInTheAIQueue" xml:space="preserve">
+    <value>queued, number {0} in the AI queue</value>
+  </data>
+  <data name="Summary_QueuedInTheAIQueue" xml:space="preserve">
+    <value>queued in the AI queue</value>
+  </data>
+  <data name="Summary_TranslateDocument" xml:space="preserve">
+    <value>Translate document</value>
+  </data>
+  <data name="Summary_TranslateTheWholeDocument" xml:space="preserve">
+    <value>Translate the whole document...</value>
+  </data>
+  <data name="Summary_Continue" xml:space="preserve">
+    <value>Continue</value>
+  </data>
+  <data name="Summary_TheLanguageToTranslateItInto" xml:space="preserve">
+    <value>The language to translate it into.</value>
+  </data>
+  <data name="Summary_TheAITranslatesTheWholeDocument" xml:space="preserve">
+    <value>The AI translates the whole document page by page into the text of a new note, next to the note of the document and related to it. The note of the document doesn't change. If it stops, «Continue» goes on with it.</value>
+  </data>
+  <data name="Summary_ATranslationIsBeingWrittenIt" xml:space="preserve">
+    <value>A translation is being written: it goes on if you close this window.</value>
+  </data>
+  <data name="Summary_PeriodSummary" xml:space="preserve">
+    <value>Period summary</value>
+  </data>
+  <data name="Summary_ASummaryIsBeingWrittenIt" xml:space="preserve">
+    <value>A summary is being written: it goes on if you leave this page or close the window.</value>
+  </data>
+  <data name="Summary_EmptyThePeriodAndTheSubject" xml:space="preserve">
+    <value>Empty: the period and the subject of the filters.</value>
+  </data>
+  <data name="Summary_EmptyTheLanguageOfTheNotes" xml:space="preserve">
+    <value>Empty: the language of the notes.</value>
+  </data>
+  <data name="Summary_ConceptAttributes" xml:space="preserve">
+    <value>Concept attributes</value>
+  </data>
+  <data name="Summary_TheIndexByConceptGroupsThe" xml:space="preserve">
+    <value>The index «By concept» groups the notes by the values of these attributes, and the AI reads them.</value>
+  </data>
+  <data name="Summary_FromTo" xml:space="preserve">
+    <value>From {0} to {1:N0}.</value>
+  </data>
+  <data name="Summary_ExtractKnowledge" xml:space="preserve">
+    <value>Extract knowledge</value>
+  </data>
+  <data name="Summary_AnExtractionIsBeingWrittenIt" xml:space="preserve">
+    <value>An extraction is being written: it goes on if you leave this page or close the window.</value>
+  </data>
+  <data name="Summary_KnowledgeCard" xml:space="preserve">
+    <value>Knowledge card</value>
+  </data>
+  <data name="Summary_ACardIsBeingWrittenIt" xml:space="preserve">
+    <value>A card is being written: it goes on if you leave this page or close the window.</value>
+  </data>
+  <data name="Summary_NotFinishedNote" xml:space="preserve">
+    <value>Not finished: {0}, {1} (note #{2}).</value>
+  </data>
+  <data name="Summary_ThereIsATranslationIntoNot" xml:space="preserve">
+    <value>There is a translation into {0} not finished (note #{1}, {2}).&#xA;&#xA;Continue it instead of starting another one? (No: start another one.)</value>
+  </data>
+  <data name="Summary_Pages1Of" xml:space="preserve">
+    <value>pages 1–{0} of {1}</value>
+  </data>
+  <data name="Summary_PartOfThePage1Of" xml:space="preserve">
+    <value>part of the page 1 of {0}</value>
+  </data>
+  <data name="Summary_OfParts" xml:space="preserve">
+    <value>{0} of {1} parts</value>
+  </data>
+  <data name="Summary_ShortAboutWords" xml:space="preserve">
+    <value>Short (about {0} words)</value>
+  </data>
+  <data name="Summary_LongAboutWords" xml:space="preserve">
+    <value>Long (about {0:N0} words)</value>
+  </data>
+  <data name="Summary_MediumAboutWords" xml:space="preserve">
+    <value>Medium (about {0} words)</value>
+  </data>
+  <data name="Summary_PagesCharactersToTheModel" xml:space="preserve">
+    <value>{0} pages, {1:N0} characters: {2} to the model.</value>
+  </data>
+  <data name="Summary_CharactersToTheModel" xml:space="preserve">
+    <value>{0:N0} characters: {1} to the model.</value>
+  </data>
+  <data name="Summary_AboutWith" xml:space="preserve">
+    <value>About {0} with {1}.</value>
+  </data>
+  <data name="Summary_NoTimeYetItsFirstTranslation" xml:space="preserve">
+    <value>{0}: no time yet, its first translation will say its pace.</value>
+  </data>
+  <data name="Summary_NoTimeYetItsFirstExtended" xml:space="preserve">
+    <value>{0}: no time yet, its first extended summary will say its pace.</value>
+  </data>
+  <data name="Summary_ItGoesOnFromThePage" xml:space="preserve">
+    <value>It goes on from the page {0}.</value>
+  </data>
+  <data name="Summary_TheWholeDocumentIsSentTo" xml:space="preserve">
+    <value>The whole document is sent to the provider, which charges for it.</value>
+  </data>
+  <data name="Summary_TheWholeDocumentIsSentTo2" xml:space="preserve">
+    <value>The whole document is sent to {0}, which charges for it.</value>
+  </data>
+  <data name="Summary_NoNoteToReadToThe" xml:space="preserve">
+    <value>No note to read: {0} to the model.</value>
+  </data>
+  <data name="Summary_ToReadCharactersToTheModel" xml:space="preserve">
+    <value>{0} to read, {1:N0} characters: {2} to the model.</value>
+  </data>
+  <data name="Summary_NoTimeYet" xml:space="preserve">
+    <value>{0}: no time yet.</value>
+  </data>
+  <data name="Summary_CharactersInWhatHappenedToThe" xml:space="preserve">
+    <value>{0}, {1:N0} characters, {2} in «What happened»: {3} to the model.</value>
+  </data>
+  <data name="Summary_NoTimeYetItsFirstPeriod" xml:space="preserve">
+    <value>{0}: no time yet, its first period summary will say its pace.</value>
+  </data>
+  <data name="Summary_FirstTheAIIsAskedAbout" xml:space="preserve">
+    <value>First, the AI is asked about 1 doubtful note (in those calls).</value>
+  </data>
+  <data name="Summary_FirstTheAIIsAskedAbout2" xml:space="preserve">
+    <value>First, the AI is asked about {0} doubtful notes (in those calls).</value>
+  </data>
+  <data name="Summary_Concepts" xml:space="preserve">
+    <value>Concepts: {0}.</value>
+  </data>
+  <data name="Summary_SearchedOnlyByWords" xml:space="preserve">
+    <value>Searched only by words: {0}</value>
+  </data>
+  <data name="Summary_TheSearchIndexIsBeingUpdated" xml:space="preserve">
+    <value>The search index is being updated: the newest changes may not be found yet.</value>
+  </data>
+  <data name="Summary_ToReadOfFound" xml:space="preserve">
+    <value>{0} to read of {1:N0} found</value>
+  </data>
+  <data name="Summary_LeftOutByTheLimitOf" xml:space="preserve">
+    <value> ({0:N0} left out by the limit of {1})</value>
+  </data>
+  <data name="Summary_CharactersToTheModel2" xml:space="preserve">
+    <value>{0}, {1:N0} characters: {2} to the model.</value>
+  </data>
+  <data name="Summary_SearchingForFoundNoNote" xml:space="preserve">
+    <value>Searching for {0} found no note.</value>
+  </data>
+  <data name="Summary_NoTimeYetItsFirstPeriod2" xml:space="preserve">
+    <value>{0}: no time yet, its first period summary or extraction will say its pace.</value>
+  </data>
+  <data name="Summary_ScannedPagesWithoutTextAreLeft" xml:space="preserve">
+    <value>Scanned pages without text are left out ({0}: {1}). Transcribe them first to include them too.</value>
+  </data>
+  <data name="Summary_WaitingInTheQueue" xml:space="preserve">
+    <value>Waiting in the queue ({0})</value>
+  </data>
+  <data name="Summary_WaitingInTheQueue2" xml:space="preserve">
+    <value>Waiting in the queue</value>
+  </data>
+  <data name="Summary_PreparingTheNotes" xml:space="preserve">
+    <value>Preparing the notes</value>
+  </data>
+  <data name="Summary_Preparing" xml:space="preserve">
+    <value>Preparing</value>
+  </data>
+  <data name="Summary_PreparingTheDocument" xml:space="preserve">
+    <value>Preparing the document</value>
+  </data>
+  <data name="Summary_FindingTheNotesOfTheCard" xml:space="preserve">
+    <value>Finding the notes of the card</value>
+  </data>
+  <data name="Summary_FindingTheNotesAboutTheRequest" xml:space="preserve">
+    <value>Finding the notes about the request</value>
+  </data>
+  <data name="Summary_AskingTheAIAboutTheDoubtful" xml:space="preserve">
+    <value>Asking the AI about the doubtful notes: {0} of {1}</value>
+  </data>
+  <data name="Summary_ReadingTheNotesOf" xml:space="preserve">
+    <value>Reading the notes: {0} of {1}</value>
+  </data>
+  <data name="Summary_ReadingTheDocumentOf" xml:space="preserve">
+    <value>Reading the document: {0} of {1}</value>
+  </data>
+  <data name="Summary_JoiningItsNotesOf" xml:space="preserve">
+    <value>Joining its notes: {0} of {1}</value>
+  </data>
+  <data name="Summary_WritingTheSummaryOf" xml:space="preserve">
+    <value>Writing the summary: {0} of {1}</value>
+  </data>
+  <data name="Summary_WritingTheExtraction" xml:space="preserve">
+    <value>Writing the extraction</value>
+  </data>
+  <data name="Summary_WritingTheCard" xml:space="preserve">
+    <value>Writing the card</value>
+  </data>
+  <data name="Summary_WritingTheExtendedSummary" xml:space="preserve">
+    <value>Writing the extended summary</value>
+  </data>
+  <data name="Summary_SavingTheNote" xml:space="preserve">
+    <value>Saving the note</value>
+  </data>
+  <data name="Summary_TranslatingPageOf" xml:space="preserve">
+    <value>Translating: page {0} of {1}</value>
+  </data>
+  <data name="Summary_TranslatingPartOf" xml:space="preserve">
+    <value>Translating: part {0} of {1}</value>
+  </data>
+  <data name="Summary_CanceledWhatWasTranslatedIsIn" xml:space="preserve">
+    <value>Canceled: what was translated is in the note #{0}; «Continue» goes on with it.</value>
+  </data>
+  <data name="Summary_CanceledNothingWasKept" xml:space="preserve">
+    <value>Canceled: nothing was kept.</value>
+  </data>
+  <data name="Summary_ItFailedWhatWasTranslatedIs" xml:space="preserve">
+    <value>It failed: {0} What was translated is in the note #{1}.</value>
+  </data>
+  <data name="Summary_ItFailed" xml:space="preserve">
+    <value>It failed: {0}</value>
+  </data>
+  <data name="Summary_AboutLeft" xml:space="preserve">
+    <value> · about {0} left</value>
+  </data>
+  <data name="Summary_Min" xml:space="preserve">
+    <value>{0:0} min</value>
+  </data>
+  <data name="Summary_1Call" xml:space="preserve">
+    <value>1 call</value>
+  </data>
+  <data name="Summary_Calls" xml:space="preserve">
+    <value>{0} calls</value>
+  </data>
+  <data name="Summary_1Note" xml:space="preserve">
+    <value>1 note</value>
+  </data>
+  <data name="Summary_Notes" xml:space="preserve">
+    <value>{0:N0} notes</value>
+  </data>
+  <data name="Summary_1Part" xml:space="preserve">
+    <value>1 part</value>
+  </data>
+  <data name="Summary_Parts" xml:space="preserve">
+    <value>{0} parts</value>
+  </data>
+  <data name="Summary_TheNotesAreSentToThe" xml:space="preserve">
+    <value>The notes are sent to the provider, which charges for it.</value>
+  </data>
+  <data name="Summary_TheNotesAreSentToWhich" xml:space="preserve">
+    <value>The notes are sent to {0}, which charges for it.</value>
+  </data>
+  <data name="Summary_DoneTheTranslationIsInThe" xml:space="preserve">
+    <value>Done: the translation is in the note #{0}.</value>
+  </data>
+  <data name="Summary_DoneTheSummaryIsInThe" xml:space="preserve">
+    <value>Done: the summary is in the note #{0}.</value>
+  </data>
+  <data name="Summary_DoneTheExtractionIsInThe" xml:space="preserve">
+    <value>Done: the extraction is in the note #{0}.</value>
+  </data>
+  <data name="Summary_DoneTheCardIsInThe" xml:space="preserve">
+    <value>Done: the card is in the note #{0}.</value>
+  </data>
+  <data name="Summary_DoneTheExtendedSummaryIsIn" xml:space="preserve">
+    <value>Done: the extended summary is in the note #{0}.</value>
+  </data>
+  <data name="ResourceProcessing_DescribeWithAI" xml:space="preserve">
+    <value>Describe with AI</value>
+  </data>
+  <data name="ResourceProcessing_TheAIDescribesThePhotosAnd" xml:space="preserve">
+    <value>The AI describes the photos and writes the short summaries of the documents of the notes that have no description of their own, KNote reads the text of the documents not read yet and the AI transcribes their scanned pages, so that the search finds them by what they show or say. What a person wrote and locked is never changed, and none of this changes the date of a note.</value>
+  </data>
+  <data name="ResourceProcessing_PhotosDescribeThem" xml:space="preserve">
+    <value>Photos: describe them</value>
+  </data>
+  <data name="ResourceProcessing_DocumentsReadTheirTextAndWrite" xml:space="preserve">
+    <value>Documents: read their text and write their short summary</value>
+  </data>
+  <data name="ResourceProcessing_ScannedPagesTranscribeThemSlowSome" xml:space="preserve">
+    <value>Scanned pages: transcribe them (slow: some seconds per page)</value>
+  </data>
+  <data name="ResourceProcessing_AlsoThePagesWithTheText" xml:space="preserve">
+    <value>Also the pages with the text of an old recognition (OCR layer), usually worse</value>
+  </data>
+  <data name="ResourceProcessing_LeaveThemAsTheyAreNot" xml:space="preserve">
+    <value>Leave them as they are (not described)</value>
+  </data>
+  <data name="ResourceProcessing_KeepThemAndLockThem" xml:space="preserve">
+    <value>Keep them and lock them</value>
+  </data>
+  <data name="ResourceProcessing_ReplaceThemWithTheAIS" xml:space="preserve">
+    <value>Replace them with the AI's, written from them (it can't be undone)</value>
+  </data>
+  <data name="ResourceProcessing_PhotosWithoutADescriptionOfTheir" xml:space="preserve">
+    <value>Photos: {0} without a description of their own · {1} with one written by a person, not locked. Documents: {2} without a description of their own · {3} with one written by a person, not locked · {4} not read yet. Scanned pages: {5} to transcribe</value>
+  </data>
+  <data name="ResourceProcessing_WithAnOCRLayer" xml:space="preserve">
+    <value> ({0} with an OCR layer)</value>
+  </data>
+  <data name="ResourceProcessing_In" xml:space="preserve">
+    <value> in {0}.</value>
+  </data>
+  <data name="ResourceProcessing_PerPhoto" xml:space="preserve">
+    <value>{0} per photo</value>
+  </data>
+  <data name="ResourceProcessing_PerDocument" xml:space="preserve">
+    <value>{0} per document</value>
+  </data>
+  <data name="ResourceProcessing_PerPage" xml:space="preserve">
+    <value>{0} per page</value>
+  </data>
+  <data name="ResourceProcessing_LastRun" xml:space="preserve">
+    <value>Last run: {0:g}</value>
+  </data>
+  <data name="ResourceProcessing_And" xml:space="preserve">
+    <value>{0} and {1}</value>
+  </data>
+  <data name="ResourceProcessing_HasADescriptionWrittenByA" xml:space="preserve">
+    <value>{0} has a description written by a person, not locked. It can't be told apart from one written by hand:</value>
+  </data>
+  <data name="ResourceProcessing_HaveADescriptionWrittenByA" xml:space="preserve">
+    <value>{0} have a description written by a person, not locked. They can't be told apart from one written by hand:</value>
+  </data>
+  <data name="ResourceProcessing_Describes" xml:space="preserve">
+    <value>describes {0}</value>
+  </data>
+  <data name="ResourceProcessing_Transcribes" xml:space="preserve">
+    <value>transcribes {0}</value>
+  </data>
+  <data name="ResourceProcessing_WritesTheShortSummaryOf" xml:space="preserve">
+    <value>writes the short summary of {0}</value>
+  </data>
+  <data name="ResourceProcessing_TheAIWithTheModel" xml:space="preserve">
+    <value>The AI {0} with the model {1}.</value>
+  </data>
+  <data name="ResourceProcessing_KNoteReadsTheTextOfFirst" xml:space="preserve">
+    <value> KNote reads the text of {0} first (without the AI)</value>
+  </data>
+  <data name="ResourceProcessing_AndTheirScannedPagesAreTranscribed" xml:space="preserve">
+    <value>, and their scanned pages are transcribed too.</value>
+  </data>
+  <data name="ResourceProcessing_ItShouldTakeAbout" xml:space="preserve">
+    <value> It should take about {0}.</value>
+  </data>
+  <data name="ResourceProcessing_DescriptionsWrittenByPeopleAreLocked" xml:space="preserve">
+    <value> {0} descriptions written by people are locked to keep them.</value>
+  </data>
+  <data name="ResourceProcessing_IsAPaidModelTheseAre" xml:space="preserve">
+    <value> {0} is a paid model: these {1} are sent to its provider.</value>
+  </data>
+  <data name="ResourceProcessing_YouCanGoOnWorkingMeanwhile" xml:space="preserve">
+    <value>{0}{1}{2}{3}{4} You can go on working meanwhile; canceling keeps what is done.</value>
+  </data>
+  <data name="ResourceProcessing_Position" xml:space="preserve">
+    <value> (position {0})</value>
+  </data>
+  <data name="ResourceProcessing_OneRunOfKNoteAtlasAt" xml:space="preserve">
+    <value>: one run of KNote Atlas at a time.</value>
+  </data>
+  <data name="ResourceProcessing_Preparing" xml:space="preserve">
+    <value>Preparing…</value>
+  </data>
+  <data name="ResourceProcessing_ReadingDocumentsOf" xml:space="preserve">
+    <value>Reading documents: {0} of {1}</value>
+  </data>
+  <data name="ResourceProcessing_TranscribingScannedPagesOf" xml:space="preserve">
+    <value>Transcribing scanned pages: {0} of {1}</value>
+  </data>
+  <data name="ResourceProcessing_ShortSummariesOfDocumentsOf" xml:space="preserve">
+    <value>Short summaries of documents: {0} of {1}</value>
+  </data>
+  <data name="ResourceProcessing_DescribingPhotosOf" xml:space="preserve">
+    <value>Describing photos: {0} of {1}</value>
+  </data>
+  <data name="ResourceProcessing_DoneIn" xml:space="preserve">
+    <value>Done: {0} in {1}</value>
+  </data>
+  <data name="ResourceProcessing_CanceledAfterWhatIsDoneIs" xml:space="preserve">
+    <value>Canceled after {0}{1}: what is done is kept.</value>
+  </data>
+  <data name="ResourceProcessing_Failed" xml:space="preserve">
+    <value>Failed: {0}</value>
+  </data>
+  <data name="ResourceProcessing_1ResourceFailedTriedAgainIn" xml:space="preserve">
+    <value>1 resource failed (tried again in the next run):</value>
+  </data>
+  <data name="ResourceProcessing_ResourcesFailedTriedAgainInThe" xml:space="preserve">
+    <value>{0} resources failed (tried again in the next run):</value>
+  </data>
+  <data name="ResourceProcessing_Described" xml:space="preserve">
+    <value>{0} described</value>
+  </data>
+  <data name="ResourceProcessing_WithAShortSummary" xml:space="preserve">
+    <value>{0} with a short summary</value>
+  </data>
+  <data name="ResourceProcessing_Read" xml:space="preserve">
+    <value>{0} read</value>
+  </data>
+  <data name="ResourceProcessing_Transcribed" xml:space="preserve">
+    <value>{0} transcribed</value>
+  </data>
+  <data name="ResourceProcessing_And2" xml:space="preserve">
+    <value> and </value>
+  </data>
+  <data name="ResourceProcessing_Locked" xml:space="preserve">
+    <value> · {0} locked</value>
+  </data>
+  <data name="ResourceProcessing_ScannedWaitingForTranscription" xml:space="preserve">
+    <value> · {0} scanned, waiting for transcription</value>
+  </data>
+  <data name="ResourceProcessing_ThatCanTBeRead" xml:space="preserve">
+    <value> · {0} that can't be read</value>
+  </data>
+  <data name="ResourceProcessing_NotAvailableHere" xml:space="preserve">
+    <value> · {0} not available here</value>
+  </data>
+  <data name="ResourceProcessing_1Photo" xml:space="preserve">
+    <value>1 photo</value>
+  </data>
+  <data name="ResourceProcessing_Photos" xml:space="preserve">
+    <value>{0} photos</value>
+  </data>
+  <data name="ResourceProcessing_1Document" xml:space="preserve">
+    <value>1 document</value>
+  </data>
+  <data name="ResourceProcessing_Documents" xml:space="preserve">
+    <value>{0} documents</value>
+  </data>
+  <data name="ResourceProcessing_1ScannedPage" xml:space="preserve">
+    <value>1 scanned page</value>
+  </data>
+  <data name="ResourceProcessing_ScannedPages" xml:space="preserve">
+    <value>{0} scanned pages</value>
+  </data>
+  <data name="SemanticIndex_BeingRebuiltTheOldVectorsAre" xml:space="preserve">
+    <value>Being rebuilt (the old vectors are used meanwhile)</value>
+  </data>
+  <data name="SemanticIndex_Ready" xml:space="preserve">
+    <value>Ready</value>
+  </data>
+  <data name="SemanticIndex_BeingCreatedNotFinishedTheNext" xml:space="preserve">
+    <value>Being created (not finished: the next run goes on)</value>
+  </data>
+  <data name="SemanticIndex_NotCreated" xml:space="preserve">
+    <value>Not created</value>
+  </data>
+  <data name="SemanticIndex_1NoteIsNotUpTo" xml:space="preserve">
+    <value>1 note is not up to date in the semantic index: it may be missing from the results or found by its previous content.</value>
+  </data>
+  <data name="SemanticIndex_NotesAreNotUpToDate" xml:space="preserve">
+    <value>{0} notes are not up to date in the semantic index: they may be missing from the results or found by their previous content.</value>
+  </data>
+  <data name="SemanticIndex_TheOthersAreBeingBroughtUp" xml:space="preserve">
+    <value> The others are being brought up to date in the background: «{0}» when it ends.</value>
+  </data>
+  <data name="SemanticIndex_ItIsBeingBroughtUpTo" xml:space="preserve">
+    <value> It is being brought up to date in the background: «{0}» when it ends.</value>
+  </data>
+  <data name="SemanticIndex_TheyAreBeingBroughtUpTo" xml:space="preserve">
+    <value> They are being brought up to date in the background: «{0}» when it ends.</value>
+  </data>
+  <data name="SemanticIndex_ItWaitsForTheFullIndexing" xml:space="preserve">
+    <value> It waits for the full indexing (documents not read yet, too long, or failed several times here).</value>
+  </data>
+  <data name="SemanticIndex_TheyWaitForTheFullIndexing" xml:space="preserve">
+    <value> They wait for the full indexing (documents not read yet, too long, or failed several times here).</value>
+  </data>
+  <data name="SemanticIndex_1OfThemWaitsForThe" xml:space="preserve">
+    <value> 1 of them waits for the full indexing (documents not read yet, too long, or failed several times here).</value>
+  </data>
+  <data name="SemanticIndex_OfThemWaitForTheFull" xml:space="preserve">
+    <value> {0} of them wait for the full indexing (documents not read yet, too long, or failed several times here).</value>
+  </data>
+  <data name="SemanticIndex_AnAdminCanBringTheIndex" xml:space="preserve">
+    <value> An Admin can bring the index up to date in KNote Atlas › Semantic index.</value>
+  </data>
+  <data name="SemanticIndex_Besides1NoteHasDocumentsWhose" xml:space="preserve">
+    <value> Besides, 1 note has documents whose file is not in this installation.</value>
+  </data>
+  <data name="SemanticIndex_BesidesNotesHaveDocumentsWhoseFile" xml:space="preserve">
+    <value> Besides, {0} notes have documents whose file is not in this installation.</value>
+  </data>
+  <data name="SemanticIndex_SearchAgain" xml:space="preserve">
+    <value>Search again</value>
+  </data>
+  <data name="SemanticIndex_TheFirstSearchAfterStartingKNote" xml:space="preserve">
+    <value>The first search after starting KNote reads the vectors of the index and loads the model: it takes longer.</value>
+  </data>
+  <data name="SemanticIndex_TheSemanticIndexHasBeenBrought" xml:space="preserve">
+    <value>The semantic index has been brought up to date.</value>
+  </data>
+  <data name="SemanticIndex_ThisNoteIsBeingBroughtUp" xml:space="preserve">
+    <value>This note is being brought up to date in the semantic index: its similar notes may change.</value>
+  </data>
+  <data name="SemanticIndex_ThisNoteIsNotInThe" xml:space="preserve">
+    <value>This note is not in the semantic index yet.</value>
+  </data>
+  <data name="SemanticIndex_ThisNoteIsNotInThe2" xml:space="preserve">
+    <value>This note is not in the semantic index yet: it is being brought up to date, try again in a moment.</value>
+  </data>
+  <data name="SemanticIndex_SomeNotesAreBeingBroughtUp" xml:space="preserve">
+    <value>Some notes are being brought up to date in the semantic index: «Talks about…» may change when it ends.</value>
+  </data>
+  <data name="SemanticIndex_TheIndexMaintenanceBringsItUp" xml:space="preserve">
+    <value>The index maintenance ({0}) brings it up to date: search again in a few minutes.</value>
+  </data>
+  <data name="SemanticIndex_TheIndexMaintenanceBringsThemUp" xml:space="preserve">
+    <value>The index maintenance ({0}) brings them up to date: search again in a few minutes.</value>
+  </data>
+  <data name="SemanticIndex_ThisNoteIsNotUpTo" xml:space="preserve">
+    <value>This note is not up to date in the semantic index: the index maintenance ({0}) brings it up to date, and its similar notes may change.</value>
+  </data>
+  <data name="SemanticIndex_ThisNoteIsNotInThe3" xml:space="preserve">
+    <value>This note is not in the semantic index yet: the index maintenance ({0}) adds it, try again in a few minutes.</value>
+  </data>
+  <data name="SemanticIndex_SomeNotesAreNotUpTo" xml:space="preserve">
+    <value>Some notes are not up to date in the semantic index: the index maintenance ({0}) brings them up to date, and «Talks about…» may change.</value>
+  </data>
+  <data name="SemanticIndex_UpdateIndex" xml:space="preserve">
+    <value>Update index</value>
+  </data>
+  <data name="SemanticIndex_BringsTheWholeSemanticIndexUp" xml:space="preserve">
+    <value>Brings the whole semantic index up to date, as «Update now» of KNote Atlas › Semantic index, in the background (you can go on working), and searches again when it ends.</value>
+  </data>
+  <data name="SemanticIndex_BringTheWholeSemanticIndexOf" xml:space="preserve">
+    <value>Bring the whole semantic index of the repository up to date now? It runs in the background, as «Update now» of KNote Atlas › Semantic index: you can go on working, and the search is repeated when it ends. With a paid model, the texts of the notes are sent to its provider.</value>
+  </data>
+  <data name="SemanticIndex_OfNotesIndexedPendingFragments" xml:space="preserve">
+    <value>{0} of {1} notes indexed · {2} pending · {3} fragments</value>
+  </data>
+  <data name="SemanticIndex_LastCompleteCreation" xml:space="preserve">
+    <value>Last complete creation: {0:g}</value>
+  </data>
+  <data name="SemanticIndex_OneIndexIsCreatedAtA" xml:space="preserve">
+    <value>: one index is created at a time.</value>
+  </data>
+  <data name="SemanticIndex_RebuildingOfNotes" xml:space="preserve">
+    <value>Rebuilding: {0} of {1} notes</value>
+  </data>
+  <data name="SemanticIndex_IndexingOfNotes" xml:space="preserve">
+    <value>Indexing: {0} of {1} notes</value>
+  </data>
+  <data name="SemanticIndex_DoneNotesIn" xml:space="preserve">
+    <value>Done: {0} notes in {1}</value>
+  </data>
+  <data name="SemanticIndex_DocumentsNotAvailableHere" xml:space="preserve">
+    <value> · {0} documents not available here</value>
+  </data>
+  <data name="SemanticIndex_CanceledAfterNotesWhatIsDone" xml:space="preserve">
+    <value>Canceled after {0} notes: what is done is kept.</value>
+  </data>
+  <data name="SemanticIndex_NotesFailedTheyAreTriedAgain" xml:space="preserve">
+    <value>{0} notes failed (they are tried again in the next run):</value>
+  </data>
+  <data name="SemanticIndex_RebuildTheSemanticIndex" xml:space="preserve">
+    <value>Rebuild the semantic index</value>
+  </data>
+  <data name="SemanticIndex_CreateTheSemanticIndex" xml:space="preserve">
+    <value>Create the semantic index</value>
+  </data>
+  <data name="SemanticIndex_UpdateTheSemanticIndex" xml:space="preserve">
+    <value>Update the semantic index</value>
+  </data>
+  <data name="SemanticIndex_IsAPaidModelTheContent" xml:space="preserve">
+    <value> {0} is a paid model: the content of these notes is sent to its provider.</value>
+  </data>
+  <data name="SemanticIndex_KNoteCalculatesAgainTheMeaningOf" xml:space="preserve">
+    <value>KNote calculates again the meaning of {0} notes with the model {1}.</value>
+  </data>
+  <data name="SemanticIndex_KNoteCalculatesTheMeaningOfNotes" xml:space="preserve">
+    <value>KNote calculates the meaning of {0} notes with the model {1}.</value>
+  </data>
+  <data name="SemanticIndex_YouCanGoOnWorkingMeanwhile" xml:space="preserve">
+    <value>{0}{1}{2} You can go on working meanwhile; canceling keeps what is done.</value>
+  </data>
+  <data name="Document_ReadDocument" xml:space="preserve">
+    <value>Read document</value>
+  </data>
+  <data name="Document_ReadAgain" xml:space="preserve">
+    <value>Read again</value>
+  </data>
+  <data name="Document_ScannedPageTranscriptionPending" xml:space="preserve">
+    <value>Scanned page: transcription pending</value>
+  </data>
+  <data name="Document_ItsTranscriptionComesLaterMeanwhileThe" xml:space="preserve">
+    <value>Its transcription comes later; meanwhile, the text of its OCR layer, if it has one.</value>
+  </data>
+  <data name="Document_TheDocumentHasBeenReadAlready" xml:space="preserve">
+    <value>The document has been read already. Read it again, in case KNote reads it better now?</value>
+  </data>
+  <data name="Document_NothingWasReadFromIt" xml:space="preserve">
+    <value>Nothing was read from it.</value>
+  </data>
+  <data name="Document_NotReadYetReadItTo" xml:space="preserve">
+    <value>Not read yet. Read it to see its text and to find it by what it says.</value>
+  </data>
+  <data name="Document_ReadWithScannedPagesPendingTranscription" xml:space="preserve">
+    <value>Read, with scanned pages pending transcription.</value>
+  </data>
+  <data name="Document_ItCanTBeReadIt" xml:space="preserve">
+    <value>It can't be read: it is protected, encrypted or damaged.</value>
+  </data>
+  <data name="Document_Pages" xml:space="preserve">
+    <value> {0} pages</value>
+  </data>
+  <data name="Document_ReadOfThemScanned" xml:space="preserve">
+    <value>Read:{0}, {1} of them scanned. {2}</value>
+  </data>
+  <data name="Document_Page" xml:space="preserve">
+    <value>Page {0}</value>
+  </data>
+  <data name="Document_TranscribeScannedPages" xml:space="preserve">
+    <value>Transcribe scanned pages</value>
+  </data>
+  <data name="Document_AutomaticTranscription" xml:space="preserve">
+    <value>Automatic transcription</value>
+  </data>
+  <data name="Document_WrittenByTheAIFromThe" xml:space="preserve">
+    <value>Written by the AI from the scanned page: it may be wrong in a page of poor quality.</value>
+  </data>
+  <data name="Document_SeeTheOriginalPage" xml:space="preserve">
+    <value>See the original page</value>
+  </data>
+  <data name="Document_ThereAreNoScannedPagesTo" xml:space="preserve">
+    <value>There are no scanned pages to transcribe in this document.</value>
+  </data>
+  <data name="Document_TheAITranscribesOfThisDocument" xml:space="preserve">
+    <value>The AI transcribes {0} of this document with the model {1}, one after another.</value>
+  </data>
+  <data name="Document_IsAPaidModelThePages" xml:space="preserve">
+    <value> {0} is a paid model: the pages are sent to its provider.</value>
+  </data>
+  <data name="Document_EachPageIsKeptAsSoon" xml:space="preserve">
+    <value> Each page is kept as soon as it is transcribed: canceling keeps them, and you can go on later.</value>
+  </data>
+  <data name="Document_TranscribingPageOf" xml:space="preserve">
+    <value>Transcribing page {0} of {1}…</value>
+  </data>
+  <data name="Document_CanceledAfterTranscribedWhatIsDone" xml:space="preserve">
+    <value>Canceled after {0} transcribed: what is done is kept.</value>
+  </data>
+  <data name="Document_OfScannedPagesTranscribed" xml:space="preserve">
+    <value>{0} of {1} scanned pages transcribed.</value>
+  </data>
+  <data name="Document_ItsShortSummaryWasWrittenToo" xml:space="preserve">
+    <value> Its short summary was written too.</value>
+  </data>
+  <data name="Document_ShowingPages1Of" xml:space="preserve">
+    <value>Showing pages 1–{0} of {1}.</value>
+  </data>
+  <data name="Document_CopyToDescription" xml:space="preserve">
+    <value>Copy to description</value>
+  </data>
+  <data name="Document_CopyTheSelectedTextToThe" xml:space="preserve">
+    <value>Copy the selected text to the description of the note, where its cursor is</value>
+  </data>
+  <data name="Document_SelectSomeTextOfTheDocument" xml:space="preserve">
+    <value>Select some text of the document first.</value>
+  </data>
+  <data name="Document_CopiedToTheDescriptionSaveThe" xml:space="preserve">
+    <value>Copied to the description: save the note to keep it.</value>
+  </data>
+  <data name="ScheduledSummary_MonthlyDayAt" xml:space="preserve">
+    <value>Monthly, day {0} at {1}</value>
+  </data>
+  <data name="ScheduledSummary_WeeklyAt" xml:space="preserve">
+    <value>Weekly, {0} at {1}</value>
+  </data>
+  <data name="ScheduledSummary_AskedToRunNow" xml:space="preserve">
+    <value>Asked to run now</value>
+  </data>
+  <data name="ScheduledSummary_RunningSince" xml:space="preserve">
+    <value>Running since {0}{1}</value>
+  </data>
+  <data name="ScheduledSummary_Done" xml:space="preserve">
+    <value>Done {0}{1}</value>
+  </data>
+  <data name="ScheduledSummary_Note" xml:space="preserve">
+    <value>, note {0}</value>
+  </data>
+  <data name="ScheduledSummary_EmailedTo" xml:space="preserve">
+    <value>, emailed to {0}</value>
+  </data>
+  <data name="ScheduledSummary_Failed" xml:space="preserve">
+    <value>Failed {0}{1}</value>
+  </data>
+  <data name="ScheduledSummary_AttemptOf" xml:space="preserve">
+    <value> (attempt {0} of {1})</value>
+  </data>
+  <data name="ScheduledSummary_AskedToRunNow2" xml:space="preserve">
+    <value>{0} · asked to run now</value>
+  </data>
+  <data name="ScheduledSummary_NoteBB" xml:space="preserve">
+    <value>, note &lt;b&gt;{0}&lt;/b&gt;</value>
+  </data>
+  <data name="ScheduledSummary_DOCTYPEHtmlHtmlHeadMetaCharset" xml:space="preserve">
+    <value>&lt;!DOCTYPE html&gt;&lt;html&gt;&lt;head&gt;&lt;meta charset="utf-8"&gt;&lt;/head&gt;&lt;body style="font-family:Segoe UI,Arial,sans-serif"&gt;&lt;p style="color:#555"&gt;Scheduled summary «{0}» of the repository «{1}», {2} - {3}{4}.&lt;/p&gt;&lt;hr&gt;</value>
+  </data>
+  <data name="ScheduledSummary_PeriodSummariesThatKNoteMakesBy" xml:space="preserve">
+    <value>Period summaries that KNote makes by itself and emails: weekly (the previous week, Monday to Sunday) or monthly (the previous month), at a time of the installation that keeps the job «Scheduled summaries» (Background jobs). A new schedule starts at its next time; «Run now» makes its last period at once. A summary takes the model for minutes: schedule them at night.</value>
+  </data>
+  <data name="ScheduledSummary_OnlyAProjectManagerOrAnAdmin" xml:space="preserve">
+    <value>Only a ProjectManager or an Admin schedules summaries.</value>
+  </data>
+  <data name="ScheduledSummary_AskedItIsMadeInA" xml:space="preserve">
+    <value>Asked: it is made in a moment and its result appears here.</value>
+  </data>
+  <data name="ScheduledSummary_AllFolders" xml:space="preserve">
+    <value>All folders</value>
+  </data>
+  <data name="ScheduledSummary_TheScheduledSummariesCouldNotBe" xml:space="preserve">
+    <value>The scheduled summaries could not be read.</value>
+  </data>
+  <data name="ScheduledSummary_NoScheduledSummaryIsMadeUntil" xml:space="preserve">
+    <value>{0}: no scheduled summary is made until it has one.</value>
+  </data>
+  <data name="ScheduledSummary_MadeWithTheRepositorySRecommended" xml:space="preserve">
+    <value>Made with the repository's recommended LLM, {0}.</value>
+  </data>
+  <data name="ScheduledSummary_NotSent" xml:space="preserve">
+    <value>Not sent: {0}</value>
+  </data>
+  <data name="ScheduledSummary_NotEmailed" xml:space="preserve">
+    <value>Not emailed</value>
+  </data>
+  <data name="ScheduledSummary_DeleteTheScheduledSummaryTheSummaries" xml:space="preserve">
+    <value>Delete the scheduled summary - {0} -? The summaries it made are kept.</value>
+  </data>
+  <data name="ScheduledSummary_SeparatedByCommasSemicolonsOrLines" xml:space="preserve">
+    <value>Separated by commas, semicolons or lines; {0} at most. Empty: the summary is only kept in its note.</value>
+  </data>
+  <data name="ScheduledSummary_Name" xml:space="preserve">
+    <value>Name</value>
+  </data>
+  <data name="ScheduledSummary_AScheduleNeedsAName" xml:space="preserve">
+    <value>A schedule needs a name.</value>
+  </data>
+  <data name="ScheduledSummary_TheNameIsLongerThanCharacters" xml:space="preserve">
+    <value>The name «{0}…» is longer than {1} characters.</value>
+  </data>
+  <data name="ScheduledSummary_ThereIsAlreadyAScheduleNamed" xml:space="preserve">
+    <value>There is already a schedule named «{0}».</value>
+  </data>
+  <data name="ScheduledSummary_TheSchedule" xml:space="preserve">
+    <value>The schedule</value>
+  </data>
+  <data name="ScheduledSummary_TheFrequencyIsNotValid" xml:space="preserve">
+    <value>{0}: the frequency is not valid.</value>
+  </data>
+  <data name="ScheduledSummary_TheDayOfTheWeekIs" xml:space="preserve">
+    <value>{0}: the day of the week is not valid.</value>
+  </data>
+  <data name="ScheduledSummary_TheDayOfTheMonthGoes" xml:space="preserve">
+    <value>{0}: the day of the month goes from {1} to {2}.</value>
+  </data>
+  <data name="ScheduledSummary_TheTimeIsNotValid" xml:space="preserve">
+    <value>{0}: the time is not valid.</value>
+  </data>
+  <data name="ScheduledSummary_EmailAddressesAtMost" xml:space="preserve">
+    <value>{0}: {1} email addresses at most.</value>
+  </data>
+  <data name="ScheduledSummary_NotValidEmailAddress" xml:space="preserve">
+    <value>{0}: not valid email address: {1}.</value>
+  </data>
+  <data name="ScheduledSummary_NotValidEmailAddresses" xml:space="preserve">
+    <value>{0}: not valid email addresses: {1}.</value>
+  </data>
+  <data name="ScheduledSummary_SchedulesAtMost" xml:space="preserve">
+    <value>{0} schedules at most.</value>
+  </data>
+  <data name="ScheduledSummary_AScheduleIsEmpty" xml:space="preserve">
+    <value>A schedule is empty.</value>
+  </data>
+  <data name="ScheduledSummary_TwoSchedulesHaveTheSameId" xml:space="preserve">
+    <value>Two schedules have the same id.</value>
+  </data>
+  <data name="PeriodSummary_NoNoteOfTheSelectionGoes" xml:space="preserve">
+    <value>No note of the selection goes into the summary: change the period or the filters.</value>
+  </data>
+  <data name="History_NoChanges" xml:space="preserve">
+    <value>No changes</value>
+  </data>
+  <data name="History_1Change" xml:space="preserve">
+    <value>1 change</value>
+  </data>
+  <data name="History_Changes" xml:space="preserve">
+    <value>{0} changes</value>
+  </data>
+  <data name="History_FromTo" xml:space="preserve">
+    <value>{0} from {1} to {2}</value>
+  </data>
+  <data name="History_Notes" xml:space="preserve">
+    <value>Notes</value>
+  </data>
+  <data name="History_Folders" xml:space="preserve">
+    <value>Folders</value>
+  </data>
+  <data name="History_NoteTypes" xml:space="preserve">
+    <value>Note types</value>
+  </data>
+  <data name="History_Attributes" xml:space="preserve">
+    <value>Attributes</value>
+  </data>
+  <data name="History_RelationTypes" xml:space="preserve">
+    <value>Relation types</value>
+  </data>
+  <data name="History_Users" xml:space="preserve">
+    <value>Users</value>
+  </data>
+  <data name="History_Settings" xml:space="preserve">
+    <value>Settings</value>
+  </data>
+  <data name="History_Created" xml:space="preserve">
+    <value>Created</value>
+  </data>
+  <data name="History_Updated" xml:space="preserve">
+    <value>Updated</value>
+  </data>
+  <data name="History_Deleted" xml:space="preserve">
+    <value>Deleted</value>
+  </data>
+  <data name="History_Restored" xml:space="preserve">
+    <value>Restored</value>
+  </data>
+  <data name="History_Removed" xml:space="preserve">
+    <value>Removed</value>
+  </data>
+  <data name="History_Ran" xml:space="preserve">
+    <value>Ran</value>
+  </data>
+  <data name="History_TheVersionsAreEmptiedInEach" xml:space="preserve">
+    <value>The versions are emptied in each note the next time it is saved, and those of the deleted notes when another note is deleted or the repository is opened. An emptied version can't be brought back.</value>
+  </data>
+  <data name="History_AllTheVersionsMonthsOlderOnes" xml:space="preserve">
+    <value>All the versions: {0} → {1} months. Older ones keep one a day.</value>
+  </data>
+  <data name="History_OneVersionADayMonthsOlder" xml:space="preserve">
+    <value>One version a day: {0} → {1} months. Older ones keep one a month.</value>
+  </data>
+  <data name="History_VersionsPerNoteTheOldestOnes" xml:space="preserve">
+    <value>Versions per note: {0} → {1}. The oldest ones above it are emptied.</value>
+  </data>
+  <data name="History_DaysInTheDeletedNotesNotes" xml:space="preserve">
+    <value>Days in the deleted notes: {0} → {1}. Notes deleted before can no longer be recovered.</value>
+  </data>
+  <data name="History_DaysOfTheBackgroundJobsLog" xml:space="preserve">
+    <value>Days of the background jobs log: {0} → 0. The jobs are no longer noted, and their rows are deleted.</value>
+  </data>
+  <data name="History_DaysOfTheBackgroundJobsLog2" xml:space="preserve">
+    <value>Days of the background jobs log: {0} → {1}. Older rows of the jobs are deleted.</value>
+  </data>
+  <data name="History_LargestNoteCopiedMBBiggerNotes" xml:space="preserve">
+    <value>Largest note copied: {0} → {1} MB. Bigger notes will be noted without their copy.</value>
+  </data>
+  <data name="History_ThisChangeIsNotInThe" xml:space="preserve">
+    <value>This change is not in the history of the note.</value>
+  </data>
+  <data name="History_TheCopyOfThisVersionIs" xml:space="preserve">
+    <value>The copy of this version is no longer kept.</value>
+  </data>
+  <data name="History_IncludesLaterChangesUpToThe" xml:space="preserve">
+    <value>Includes later changes, up to {0}: the copies in between were not kept.</value>
+  </data>
+  <data name="HistoryRowStates_Recoverable" xml:space="preserve">
+    <value>Recoverable</value>
+  </data>
+  <data name="HistoryRowStates_RecoverableByStaffAndUp" xml:space="preserve">
+    <value>Recoverable by Staff and up</value>
+  </data>
+  <data name="HistoryRowStates_CanTBeRecovered" xml:space="preserve">
+    <value>Can't be recovered</value>
+  </data>
+  <data name="HistoryRowStates_OnlyNoted" xml:space="preserve">
+    <value>Only noted</value>
+  </data>
+  <data name="HistoryRowStates_TheNoteNow" xml:space="preserve">
+    <value>The note now</value>
+  </data>
+  <data name="HistoryRowStates_IncludesLaterChanges" xml:space="preserve">
+    <value>Includes later changes</value>
+  </data>
+  <data name="HistoryRowStates_CanTBeRestored" xml:space="preserve">
+    <value>Can't be restored</value>
+  </data>
+  <data name="HistoryRowStates_TheNoteIsInTheDeleted" xml:space="preserve">
+    <value>The note is in the deleted notes: «Recover deleted notes ...» brings it back until that day.</value>
+  </data>
+  <data name="HistoryRowStates_TheNoteIsInTheDeleted2" xml:space="preserve">
+    <value>The note is in the deleted notes: a user with the Staff role or higher can recover it.</value>
+  </data>
+  <data name="HistoryRowStates_TheNoteWasDeletedAndIts" xml:space="preserve">
+    <value>The note was deleted and its copy is no longer kept: it can't be recovered.</value>
+  </data>
+  <data name="HistoryRowStates_FoldersNoteTypesAttributesRelationTypes" xml:space="preserve">
+    <value>Folders, note types, attributes, relation types, users and settings: their changes are only noted, they can't be restored.</value>
+  </data>
+  <data name="HistoryRowStates_TheNoteAsItWasAfter" xml:space="preserve">
+    <value>The note as it was after this change is the note as it is now: there is nothing to restore.</value>
+  </data>
+  <data name="HistoryRowStates_RestoringItBringsBackALater" xml:space="preserve">
+    <value>Restoring it brings back a later version: the copies in between are no longer kept.</value>
+  </data>
+  <data name="HistoryRowStates_ThereIsNoCopyOfThe" xml:space="preserve">
+    <value>There is no copy of the note after this change, or it is its deletion: it can't be restored.</value>
+  </data>
+  <data name="ExtractionSection_AskForWhatYouWantTo" xml:space="preserve">
+    <value>Ask for what you want to know: the AI splits it in concepts, KNote finds the notes that talk about them (by meaning, by words and one step out, the ones related to or cited by them) and the AI writes what they say in a new note, citing them. The notes don't change.</value>
+  </data>
+  <data name="ExtractionSection_WhatYouWantToKnowAs" xml:space="preserve">
+    <value>What you want to know, as you would ask a person who has read your notes.</value>
+  </data>
+  <data name="ExtractionSection_TheFolderAndItsSubfolders" xml:space="preserve">
+    <value>The folder and its subfolders.</value>
+  </data>
+  <data name="ExtractionSection_OptionalOnlyTheNotesModifiedFrom" xml:space="preserve">
+    <value>Optional: only the notes modified from, until or between these dates.</value>
+  </data>
+  <data name="ExtractionSection_EmptyTheFolderKNoteSummary" xml:space="preserve">
+    <value>Empty: the folder «KNote Summary».</value>
+  </data>
+  <data name="ExtractionSection_EmptyTheLanguageOfTheRequest" xml:space="preserve">
+    <value>Empty: the language of the request.</value>
+  </data>
+  <data name="ExtractionSection_TheRepositorySRecommendedModel" xml:space="preserve">
+    <value>The repository's recommended model</value>
+  </data>
+  <data name="ExtractionSection_Extract" xml:space="preserve">
+    <value>Extract</value>
+  </data>
+  <data name="ExtractionSection_ReviewSources" xml:space="preserve">
+    <value>Review sources…</value>
+  </data>
+  <data name="ExtractionSection_ReviewSources2" xml:space="preserve">
+    <value>Review sources</value>
+  </data>
+  <data name="ExtractionSection_EstimateItToSeeAndReview" xml:space="preserve">
+    <value>Estimate it to see and review the notes it will read.</value>
+  </data>
+  <data name="ExtractionSection_ThePeriodEndsBeforeItStarts" xml:space="preserve">
+    <value>The period ends before it starts.</value>
+  </data>
+  <data name="ExtractionSection_LeftOut" xml:space="preserve">
+    <value>{0}. Left out: {1}</value>
+  </data>
+  <data name="ExtractionSection_LeftOutByTheLimitOf" xml:space="preserve">
+    <value>{0}. Left out by the limit of {1}</value>
+  </data>
+  <data name="ExtractionSection_OfNotesFoundWillBeRead" xml:space="preserve">
+    <value>{0:N0} of {1:N0} notes found will be read</value>
+  </data>
+  <data name="ExtractionSection_AtMostTheFirstOnesOf" xml:space="preserve">
+    <value> (at most {0}: the first ones of the list)</value>
+  </data>
+  <data name="ExtractionSection_KNoteSOwnNotesFoundNever" xml:space="preserve">
+    <value>; KNote's own notes found, never read: {0:N0}</value>
+  </data>
+  <data name="ExtractionSection_SourcesReviewedNotesWillBeRead" xml:space="preserve">
+    <value>Sources reviewed: {0:N0} notes will be read, as you chose.</value>
+  </data>
+  <data name="ExtractionSection_TheEstimateWasDiscardedChangedEstimate" xml:space="preserve">
+    <value>The estimate was discarded: «{0}» changed. Estimate it again to see the notes it will read.</value>
+  </data>
+  <data name="ExtractionSection_SavedExtractions" xml:space="preserve">
+    <value>Saved extractions</value>
+  </data>
+  <data name="ExtractionSection_UpdateSearchesTheNotesAgainAnd" xml:space="preserve">
+    <value>«Update» searches the notes again and writes the extraction with the model chosen above (the other fields are the extraction's own). If nobody changed its text, it is replaced and the previous one stays in its History; else a new note is created.</value>
+  </data>
+  <data name="ExtractionSection_NoExtractionWasSavedInThis" xml:space="preserve">
+    <value>No extraction was saved in this repository yet.</value>
+  </data>
+  <data name="ExtractionSection_ItsHeaderWasRemovedItCan" xml:space="preserve">
+    <value>Its header was removed: it can't be updated.</value>
+  </data>
+  <data name="ExtractionSection_HeaderRemoved" xml:space="preserve">
+    <value>header removed</value>
+  </data>
+  <data name="ExtractionSection_Open" xml:space="preserve">
+    <value>Open</value>
+  </data>
+  <data name="ExtractionSection_Update" xml:space="preserve">
+    <value>Update</value>
+  </data>
+  <data name="ExtractionSection_Refresh" xml:space="preserve">
+    <value>Refresh</value>
+  </data>
+  <data name="ExtractionSection_SearchingTheNotesAgainToSee" xml:space="preserve">
+    <value>Searching the notes again to see what changed…</value>
+  </data>
+  <data name="ExtractionSection_1NewSource" xml:space="preserve">
+    <value>1 new source</value>
+  </data>
+  <data name="ExtractionSection_NewSources" xml:space="preserve">
+    <value>{0} new sources</value>
+  </data>
+  <data name="ExtractionSection_Changed" xml:space="preserve">
+    <value>{0} changed</value>
+  </data>
+  <data name="ExtractionSection_NoLongerRead" xml:space="preserve">
+    <value>{0} no longer read</value>
+  </data>
+  <data name="ExtractionSection_Since" xml:space="preserve">
+    <value>Since{0}: {1}.</value>
+  </data>
+  <data name="ExtractionSection_NoSourceChangedSince" xml:space="preserve">
+    <value>No source changed since{0}.</value>
+  </data>
+  <data name="ExtractionSection_About" xml:space="preserve">
+    <value>, about {0}</value>
+  </data>
+  <data name="ExtractionSection_WritingItTakes1CallTo" xml:space="preserve">
+    <value>Writing it takes 1 call to {0}{1}.</value>
+  </data>
+  <data name="ExtractionSection_WritingItTakesCallsTo" xml:space="preserve">
+    <value>Writing it takes {0:N0} calls to {1}{2}.</value>
+  </data>
+  <data name="ExtractionSection_ItsTextIsReplacedInThe" xml:space="preserve">
+    <value>Its text is replaced in #{0}; the current one stays in its History.</value>
+  </data>
+  <data name="ExtractionSection_WasEditedAfterKNoteWroteIt" xml:space="preserve">
+    <value>#{0} was edited after KNote wrote it: it is not changed, the update goes to a new note related to it.</value>
+  </data>
+  <data name="ExtractionSection_UpdateIt" xml:space="preserve">
+    <value>Update it?</value>
+  </data>
+  <data name="ExtractionSection_WriteItAgainAnyway" xml:space="preserve">
+    <value>Write it again anyway?</value>
+  </data>
+  <data name="AiAction_TheseKindsOfChange" xml:space="preserve">
+    <value>these kinds of change</value>
+  </data>
+  <data name="AiAction_DonTAskAgainForIn" xml:space="preserve">
+    <value>Don't ask again for {0} in this conversation</value>
+  </data>
+  <data name="AiAction_TextAddedToNotes" xml:space="preserve">
+    <value>text added to notes</value>
+  </data>
+  <data name="AiAction_ReplacingTheTextOfNotes" xml:space="preserve">
+    <value>replacing the text of notes</value>
+  </data>
+  <data name="AiAction_MovingNotes" xml:space="preserve">
+    <value>moving notes</value>
+  </data>
+  <data name="AiAction_FilesAttachedToNotes" xml:space="preserve">
+    <value>files attached to notes</value>
+  </data>
+  <data name="AiAction_EmailAlarms" xml:space="preserve">
+    <value>email alarms</value>
+  </data>
+  <data name="AiAction_NoteRelations" xml:space="preserve">
+    <value>note relations</value>
+  </data>
+  <data name="AiAction_NewFolders" xml:space="preserve">
+    <value>new folders</value>
+  </data>
+  <data name="AiAction_SummariesAndTranslationsOfDocuments" xml:space="preserve">
+    <value>summaries and translations of documents</value>
+  </data>
+  <data name="AiAction_ExtractionsOfKnowledge" xml:space="preserve">
+    <value>extractions of knowledge</value>
+  </data>
+  <data name="AiAction_KnowledgeCardsProposed" xml:space="preserve">
+    <value>knowledge cards proposed</value>
+  </data>
+  <data name="AiAction_ThisKindOfChange" xml:space="preserve">
+    <value>this kind of change</value>
+  </data>
+  <data name="AiAction_MoreCharacters" xml:space="preserve">
+    <value>{0}… ({1} more characters)</value>
+  </data>
+  <data name="AiAction_WhatItHasNowIsReplaced" xml:space="preserve">
+    <value>{0}. **What it has now is replaced**: you can bring it back from the tab «History» of the note, while that version is kept. The new text:&#xA;&#xA;{1}</value>
+  </data>
+  <data name="AiAction_Started" xml:space="preserve">
+    <value>▶ Started: {0}</value>
+  </data>
+  <data name="AiAction_Started2" xml:space="preserve">
+    <value>▶ Started ({0}): {1}</value>
+  </data>
+  <data name="AiAction_Rejected" xml:space="preserve">
+    <value>✖ Rejected: {0}</value>
+  </data>
+  <data name="AiAction_NotConfirmed" xml:space="preserve">
+    <value>✖ Not confirmed: {0}</value>
+  </data>
+  <data name="KnowledgeSection_WithoutClass" xml:space="preserve">
+    <value>Without class</value>
+  </data>
+  <data name="KnowledgeSection_Archived" xml:space="preserve">
+    <value>Archived</value>
+  </data>
+  <data name="KnowledgeSection_WriteNow" xml:space="preserve">
+    <value>Write now</value>
+  </data>
+  <data name="KnowledgeSection_UpdateNow" xml:space="preserve">
+    <value>Update now</value>
+  </data>
+  <data name="KnowledgeSection_ChooseACard" xml:space="preserve">
+    <value>Choose a card.</value>
+  </data>
+  <data name="KnowledgeSection_NoCardsYetNewCardCreates" xml:space="preserve">
+    <value>No cards yet: «New card…» creates the first one.</value>
+  </data>
+  <data name="KnowledgeSection_TheCardsOfTheKnowledgeBase" xml:space="preserve">
+    <value>The cards of the knowledge base: notes KNote writes from the notes that talk about a subject, citing them. Anyone reads them; a ProjectManager creates, writes and archives them. «People's notes» of a card is for the people: KNote never changes it.</value>
+  </data>
+  <data name="KnowledgeSection_HowTheCardsAreWrittenTheir" xml:space="preserve">
+    <value>How the cards are written: their language (empty: the one of the notes), the words of their current state and the most notes a card reads.</value>
+  </data>
+  <data name="KnowledgeSection_NewCard" xml:space="preserve">
+    <value>New card…</value>
+  </data>
+  <data name="KnowledgeSection_OpenTheCatalog" xml:space="preserve">
+    <value>Open the catalog</value>
+  </data>
+  <data name="KnowledgeSection_Archive" xml:space="preserve">
+    <value>Archive</value>
+  </data>
+  <data name="KnowledgeSection_Reactivate" xml:space="preserve">
+    <value>Reactivate</value>
+  </data>
+  <data name="KnowledgeSection_SearchingTheNotesOfTheCard" xml:space="preserve">
+    <value>Searching the notes of the card…</value>
+  </data>
+  <data name="KnowledgeSection_ManagingTheKnowledgeBase" xml:space="preserve">
+    <value>Managing the knowledge base</value>
+  </data>
+  <data name="KnowledgeSection_1Card" xml:space="preserve">
+    <value>1 card</value>
+  </data>
+  <data name="KnowledgeSection_Cards" xml:space="preserve">
+    <value>{0:N0} cards</value>
+  </data>
+  <data name="KnowledgeSection_Archived2" xml:space="preserve">
+    <value>{0:N0} archived</value>
+  </data>
+  <data name="KnowledgeSection_NotWrittenYet" xml:space="preserve">
+    <value>{0:N0} not written yet</value>
+  </data>
+  <data name="KnowledgeSection_EditedByHand" xml:space="preserve">
+    <value>{0:N0} edited by hand</value>
+  </data>
+  <data name="KnowledgeSection_NotWrittenYet2" xml:space="preserve">
+    <value>Not written yet</value>
+  </data>
+  <data name="KnowledgeSection_EditedByHandKept" xml:space="preserve">
+    <value>Edited by hand (kept)</value>
+  </data>
+  <data name="KnowledgeSection_EditedByHand2" xml:space="preserve">
+    <value>Edited by hand</value>
+  </data>
+  <data name="KnowledgeSection_1NoteToRead" xml:space="preserve">
+    <value>1 note to read</value>
+  </data>
+  <data name="KnowledgeSection_NotesToRead" xml:space="preserve">
+    <value>{0} notes to read</value>
+  </data>
+  <data name="KnowledgeSection_IsArchivedReactivateItToWrite" xml:space="preserve">
+    <value>«{0}» is archived: «Reactivate» it to write it again.</value>
+  </data>
+  <data name="KnowledgeSection_WasEditedByHandKNoteNo" xml:space="preserve">
+    <value>«{0}» was edited by hand: KNote no longer writes it on its own. «Rewrite» writes it again from all its notes (the text edited stays in the history).</value>
+  </data>
+  <data name="KnowledgeSection_RewriteFromAllItsNotesThe" xml:space="preserve">
+    <value>Rewrite «{0}» from all its notes?&#xA;&#xA;The AI writes its current state, facts, timeline and open questions again; «People's notes» stays as it is and the current text stays in the history of the note.</value>
+  </data>
+  <data name="KnowledgeSection_TheChangesMadeByHandIn" xml:space="preserve">
+    <value>&#xA;&#xA;The changes made by hand in those parts are replaced.</value>
+  </data>
+  <data name="KnowledgeSection_Rewrite" xml:space="preserve">
+    <value>Rewrite</value>
+  </data>
+  <data name="KnowledgeSection_ArchiveItIsNoLongerBrought" xml:space="preserve">
+    <value>Archive «{0}»?&#xA;&#xA;It is no longer brought up to date; it is still searched and cited, and the catalog lists it apart. «Reactivate» makes it active again.</value>
+  </data>
+  <data name="KnowledgeSection_TheJob" xml:space="preserve">
+    <value>The job «{0}»</value>
+  </data>
+  <data name="KnowledgeSection_IsOffTheCardsAreOnly" xml:space="preserve">
+    <value>{0} is off: the cards are only written with «{1}». An Admin turns it on in Background jobs.</value>
+  </data>
+  <data name="KnowledgeSection_IsOnLastRun" xml:space="preserve">
+    <value>{0} is on · last run: {1}</value>
+  </data>
+  <data name="KnowledgeSection_IsNotTheNumberOfA" xml:space="preserve">
+    <value>«{0}» is not the number of a note: write them as #12, #34.</value>
+  </data>
+  <data name="RepositoryRef_Repository" xml:space="preserve">
+    <value>{0} repository</value>
+  </data>
+  <data name="RepositoryRef_ProviderIsInvalidSupportedProvidersAre" xml:space="preserve">
+    <value>Provider is invalid. (Supported providers are Microsoft.Data.SqlClient or Microsoft.Data.Sqlite.</value>
+  </data>
+  <data name="RepositoryRef_ResourcesRootPathDirectoryDoesNot" xml:space="preserve">
+    <value>Resources root path directory does not exist.</value>
+  </data>
+  <data name="RepositoryRef_ORMIsInvalidSupportedORMsAre" xml:space="preserve">
+    <value>ORM is invalid. (Supported ORMs are Dapper or EntityFramework.</value>
+  </data>
+  <data name="RepositoryRef_DatabaseDirectoryAndFileNameCannot" xml:space="preserve">
+    <value>Database directory and file name cannot be empty.</value>
+  </data>
+  <data name="RepositoryRef_DatabaseDirectoryDoesNotExist" xml:space="preserve">
+    <value>Database directory does not exist.</value>
+  </data>
+  <data name="RepositoryRef_DatabaseAndSqlServerNameCannot" xml:space="preserve">
+    <value>Database and sql server name cannot be empty.</value>
+  </data>
+  <data name="NoteTask_ModificationDateCannotBeGreaterThan" xml:space="preserve">
+    <value>Modification date cannot be greater than creation date </value>
+  </data>
+  <data name="NoteTask_TheEndDateCannotBeHigher" xml:space="preserve">
+    <value>The end date cannot be higher than the start date</value>
+  </data>
+  <data name="NoteTask_TheStartDateCannotBeHigher" xml:space="preserve">
+    <value>The start date cannot be higher than the resolution date </value>
+  </data>
+  <data name="NoteTask_IfTheResolvedIndicatorIsActive" xml:space="preserve">
+    <value>If the resolved indicator is active, you must enter a resolution date </value>
+  </data>
+  <data name="KnowledgeCandidateSection_Candidates" xml:space="preserve">
+    <value>Candidates</value>
+  </data>
+  <data name="KnowledgeCandidateSection_SubjectsThatCouldHaveACard" xml:space="preserve">
+    <value>Subjects that could have a card, found in the notes without the AI: terms of the glossary, names repeated in many notes and groups of similar notes; and the ones people propose from an extraction. A ProjectManager accepts them (the card is created), adds their notes to a card that exists, or dismisses them (they are not found again).</value>
+  </data>
+  <data name="KnowledgeCandidateSection_Accept" xml:space="preserve">
+    <value>Accept…</value>
+  </data>
+  <data name="KnowledgeCandidateSection_AcceptCandidate" xml:space="preserve">
+    <value>Accept candidate</value>
+  </data>
+  <data name="KnowledgeCandidateSection_Dismiss" xml:space="preserve">
+    <value>Dismiss</value>
+  </data>
+  <data name="KnowledgeCandidateSection_OpenNote" xml:space="preserve">
+    <value>Open note</value>
+  </data>
+  <data name="KnowledgeCandidateSection_OpenExtraction" xml:space="preserve">
+    <value>Open extraction</value>
+  </data>
+  <data name="KnowledgeCandidateSection_ThereAreNoCandidatesNow" xml:space="preserve">
+    <value>There are no candidates now.</value>
+  </data>
+  <data name="KnowledgeCandidateSection_TheNotesWereNotLookedAt" xml:space="preserve">
+    <value>The notes were not looked at yet: the job «Knowledge base» does it once a day, when it is on.</value>
+  </data>
+  <data name="KnowledgeCandidateSection_ProposeAsKnowledgeCard" xml:space="preserve">
+    <value>Propose as knowledge card…</value>
+  </data>
+  <data name="KnowledgeCandidateSection_ProposeAsKnowledgeCard2" xml:space="preserve">
+    <value>Propose as knowledge card</value>
+  </data>
+  <data name="KnowledgeCandidateSection_TheSubjectOfTheCardThe" xml:space="preserve">
+    <value>The subject of the card. The card would start from the notes this extraction read. A ProjectManager decides it in «Knowledge base», among the candidates.</value>
+  </data>
+  <data name="KnowledgeCandidateSection_LastSearchNotesRead" xml:space="preserve">
+    <value>last search {0:yyyy-MM-dd HH:mm}, {1:N0} notes read</value>
+  </data>
+  <data name="KnowledgeCandidateSection_Glossary" xml:space="preserve">
+    <value>Glossary</value>
+  </data>
+  <data name="KnowledgeCandidateSection_RepeatedName" xml:space="preserve">
+    <value>Repeated name</value>
+  </data>
+  <data name="KnowledgeCandidateSection_SimilarNotes" xml:space="preserve">
+    <value>Similar notes</value>
+  </data>
+  <data name="KnowledgeCandidateSection_Extraction" xml:space="preserve">
+    <value>Extraction #{0}</value>
+  </data>
+  <data name="KnowledgeCandidateSection_FromTheAssistant" xml:space="preserve">
+    <value>From the assistant</value>
+  </data>
+  <data name="KnowledgeCandidateSection_ItHasNoNotesToStart" xml:space="preserve">
+    <value>It has no notes to start from: KNote searches them by the name of the card.</value>
+  </data>
+  <data name="KnowledgeCandidateSection_ItStartsFromItsNote" xml:space="preserve">
+    <value>It starts from its note.</value>
+  </data>
+  <data name="KnowledgeCandidateSection_ItStartsFromItsNotes" xml:space="preserve">
+    <value>It starts from its {0} notes.</value>
+  </data>
+  <data name="KnowledgeCandidateSection_ItStartsFromOfItsNotes" xml:space="preserve">
+    <value>It starts from {0} of its {1:N0} notes.</value>
+  </data>
+  <data name="KnowledgeCandidateSection_WhenKNoteWritesItItAlso" xml:space="preserve">
+    <value> When KNote writes it, it also searches the others by its name.</value>
+  </data>
+  <data name="KnowledgeCandidateSection_DismissKNoteDoesnTProposeIt" xml:space="preserve">
+    <value>Dismiss «{0}»?&#xA;&#xA;KNote doesn't propose it again, and it can't be undone here. A card with that name can still be created with «{1}».</value>
+  </data>
+  <data name="KnowledgeCandidateSection_ProposedAProjectManagerDecidesItIn" xml:space="preserve">
+    <value>«{0}» proposed: a ProjectManager decides it in «Knowledge base».</value>
+  </data>
+  <data name="KnowledgeReview_ToReview" xml:space="preserve">
+    <value>To review</value>
+  </data>
+  <data name="KnowledgeReview_WhatAsksForTheAttentionOf" xml:space="preserve">
+    <value>What asks for the attention of who is responsible: the contradictions between the notes of a card, the cards edited by hand that KNote no longer writes and the cards whose notes don't change for a long time.</value>
+  </data>
+  <data name="KnowledgeReview_NothingToReview" xml:space="preserve">
+    <value>Nothing to review.</value>
+  </data>
+  <data name="KnowledgeReview_MarkAsReviewed" xml:space="preserve">
+    <value>Mark as reviewed</value>
+  </data>
+  <data name="KnowledgeReview_KeepAsEdited" xml:space="preserve">
+    <value>Keep as edited</value>
+  </data>
+  <data name="KnowledgeReview_Keep" xml:space="preserve">
+    <value>Keep</value>
+  </data>
+  <data name="KnowledgeReview_OpenCard" xml:space="preserve">
+    <value>Open card</value>
+  </data>
+  <data name="KnowledgeReview_ItIsMarkedReviewedInThe" xml:space="preserve">
+    <value>It is marked «(reviewed)» in the card and leaves «To review» while its notes don't change.</value>
+  </data>
+  <data name="KnowledgeReview_WhyOptional" xml:space="preserve">
+    <value>Why (optional)</value>
+  </data>
+  <data name="KnowledgeReview_WrittenInPeopleSNotesOf" xml:space="preserve">
+    <value>Written in «People's notes» of the card, quoting the contradiction: who reads the card sees it, and the AI takes it into account the next time it writes it.</value>
+  </data>
+  <data name="KnowledgeReview_CardEditedByHand" xml:space="preserve">
+    <value>card edited by hand</value>
+  </data>
+  <data name="KnowledgeReview_CardsEditedByHand" xml:space="preserve">
+    <value>cards edited by hand</value>
+  </data>
+  <data name="KnowledgeReview_ProposalToArchive" xml:space="preserve">
+    <value>proposal to archive</value>
+  </data>
+  <data name="KnowledgeReview_ProposalsToArchive" xml:space="preserve">
+    <value>proposals to archive</value>
+  </data>
+  <data name="KnowledgeReview_Contradiction" xml:space="preserve">
+    <value>Contradiction</value>
+  </data>
+  <data name="KnowledgeReview_ProposalToArchive2" xml:space="preserve">
+    <value>Proposal to archive</value>
+  </data>
+  <data name="KnowledgeReview_KNoteNoLongerWritesItOn" xml:space="preserve">
+    <value>KNote no longer writes it on its own: «Rewrite» writes it again, «Keep as edited» leaves it as it is.</value>
+  </data>
+  <data name="KnowledgeReview_ItsNotesHavenTChangedSince" xml:space="preserve">
+    <value>Its notes haven't changed since {0:yyyy-MM-dd}: «Archive» it, or «Keep» it active.</value>
+  </data>
+  <data name="KnowledgeReview_ItsNotesHavenTChangedFor" xml:space="preserve">
+    <value>Its notes haven't changed for a long time: «Archive» it, or «Keep» it active.</value>
+  </data>
+  <data name="KnowledgeReview_KeepAsItWasEditedKNote" xml:space="preserve">
+    <value>Keep «{0}» as it was edited?&#xA;&#xA;KNote doesn't write it on its own and it leaves «To review». If somebody edits it again, it comes back here; «Rewrite» makes it KNote's again.</value>
+  </data>
+  <data name="KnowledgeReview_KeepActiveItIsNotProposed" xml:space="preserve">
+    <value>Keep «{0}» active?&#xA;&#xA;It is not proposed to archive again for {1} months.</value>
+  </data>
+  <data name="AiProviderRef_HostIsRequiredForTheOllama" xml:space="preserve">
+    <value>Host is required for the Ollama provider.</value>
+  </data>
+  <data name="AiProviderRef_TheContextSizeMustBeBetween" xml:space="preserve">
+    <value>The context size must be between {0} and {1} tokens.</value>
+  </data>
+  <data name="SavedNotesFilter_SavedFilters" xml:space="preserve">
+    <value>Saved filters</value>
+  </data>
+  <data name="SavedNotesFilter_NoSavedFilters" xml:space="preserve">
+    <value>(no saved filters)</value>
+  </data>
+  <data name="SavedNotesFilter_Save" xml:space="preserve">
+    <value>Save</value>
+  </data>
+  <data name="SavedNotesFilter_SaveAsNew" xml:space="preserve">
+    <value>Save as new ...</value>
+  </data>
+  <data name="SavedNotesFilter_Rename" xml:space="preserve">
+    <value>Rename ...</value>
+  </data>
+  <data name="SavedNotesFilter_Delete" xml:space="preserve">
+    <value>Delete ...</value>
+  </data>
+  <data name="SavedNotesFilter_YourSavedFiltersInThisRepository" xml:space="preserve">
+    <value>Your saved filters in this repository. Choosing one applies it.</value>
+  </data>
+  <data name="SavedNotesFilter_SaveTheChangesInTheFilter" xml:space="preserve">
+    <value>Save the changes in the filter chosen</value>
+  </data>
+  <data name="SavedNotesFilter_SaveTheCriteriaOfThisPanel" xml:space="preserve">
+    <value>Save the criteria of this panel as a new filter</value>
+  </data>
+  <data name="SavedNotesFilter_RenameOrDeleteTheFilterChosen" xml:space="preserve">
+    <value>Rename or delete the filter chosen</value>
+  </data>
+  <data name="SavedNotesFilter_NewSavedFilter" xml:space="preserve">
+    <value>New saved filter</value>
+  </data>
+  <data name="SavedNotesFilter_OnlyYouSeeItInBoth" xml:space="preserve">
+    <value>Only you see it, in both apps.</value>
+  </data>
+  <data name="SavedNotesFilter_RenameFilter" xml:space="preserve">
+    <value>Rename filter</value>
+  </data>
+  <data name="SavedNotesFilter_TheNameOfTheFilterIs" xml:space="preserve">
+    <value>The name of the filter is required.</value>
+  </data>
+  <data name="SavedNotesFilter_TheSavedFilterDoesNotExist" xml:space="preserve">
+    <value>The saved filter does not exist.</value>
+  </data>
+  <data name="SavedNotesFilter_TheNameOfTheFilterCan" xml:space="preserve">
+    <value>The name of the filter can't be longer than {0} characters.</value>
+  </data>
+  <data name="SavedNotesFilter_YouAlreadyHaveAFilterCalled" xml:space="preserve">
+    <value>You already have a filter called «{0}».</value>
+  </data>
+  <data name="SavedNotesFilter_AreYouSureYouWantTo" xml:space="preserve">
+    <value>Are you sure you want to delete the saved filter «{0}»?</value>
+  </data>
+  <data name="SavedNotesFilter_TheFilterHasNotBeenApplied" xml:space="preserve">
+    <value>The filter «{0}» has not been applied because part of it no longer exists: {1}. Check the other criteria and apply it, or save it to keep it as it is now.</value>
+  </data>
+  <data name="SavedNotesFilter_TheFilterHasATextIn" xml:space="preserve">
+    <value>The filter «{0}» has a text in «Talks about…», which is not applied: this repository cannot search by meaning now.</value>
+  </data>
+  <data name="SavedNotesFilter_TheFolder" xml:space="preserve">
+    <value>the folder «{0}»</value>
+  </data>
+  <data name="SavedNotesFilter_TheNoteType" xml:space="preserve">
+    <value>the note type «{0}»</value>
+  </data>
+  <data name="SavedNotesFilter_TheAttribute" xml:space="preserve">
+    <value>the attribute «{0}»</value>
+  </data>
+  <data name="NoteClassification_ClassifyDoubtfulNotesWithAI" xml:space="preserve">
+    <value>Classify doubtful notes with AI…</value>
+  </data>
+  <data name="NoteClassification_1DoubtfulNote" xml:space="preserve">
+    <value>1 doubtful note</value>
+  </data>
+  <data name="NoteClassification_DoubtfulNotes" xml:space="preserve">
+    <value>{0:N0} doubtful notes</value>
+  </data>
+  <data name="NoteClassification_CanBeAskedToTheAI" xml:space="preserve">
+    <value>{0} can be asked to the AI.</value>
+  </data>
+  <data name="NoteClassification_CanBeAskedToTheAI2" xml:space="preserve">
+    <value>{0} can be asked to the AI: the first {1} now, the rest in another run.</value>
+  </data>
+  <data name="NoteClassification_TheAIWillClassifyIn1" xml:space="preserve">
+    <value>The AI will classify {0} in 1 call to the model {1}. </value>
+  </data>
+  <data name="NoteClassification_TheAIWillClassifyInCalls" xml:space="preserve">
+    <value>The AI will classify {0} in {1} calls to the model {2}. </value>
+  </data>
+  <data name="NoteClassification_ItReadsTheTopicTheFolder" xml:space="preserve">
+    <value>It reads the topic, the folder, the type, the tags and the beginning of the text of each note. Its answers are remembered while the notes don't change.</value>
+  </data>
+  <data name="NoteClassification_IsAPaidModelTheBeginning" xml:space="preserve">
+    <value>&#xA;&#xA;{0} is a paid model: the beginning of these notes is sent to its provider.</value>
+  </data>
+  <data name="NoteClassification_Continue" xml:space="preserve">
+    <value>&#xA;&#xA;Continue?</value>
+  </data>
+  <data name="NoteClassification_AskingTheAIBatchOf" xml:space="preserve">
+    <value>Asking the AI: batch {0} of {1}…</value>
+  </data>
+  <data name="NoteClassification_TheAIClassifiedOf" xml:space="preserve">
+    <value>The AI classified {0} of {1}.</value>
+  </data>
+  <data name="NoteClassification_1BatchFailedThoseNotesStay" xml:space="preserve">
+    <value> 1 batch failed: those notes stay doubtful.</value>
+  </data>
+  <data name="NoteClassification_BatchesFailedThoseNotesStayDoubtful" xml:space="preserve">
+    <value> {0} batches failed: those notes stay doubtful.</value>
+  </data>
+  <data name="NoteRelevance_TheNotesModifiedInThePeriod" xml:space="preserve">
+    <value>The notes modified in the period or with task activity in it (a task that started or ended), of the folder and its subfolders, with the keywords and about what «Talks about…» says, if given. Each one goes in, is doubtful or stays out, with its reason; KNote's own notes are always out. «Review selection» shows them and lets you change them: the changes are remembered for the next summaries, without touching the notes.</value>
+  </data>
+  <data name="NoteRelevance_KNoteSOwnNotesAreNot" xml:space="preserve">
+    <value>KNote's own notes are not in the selection.</value>
+  </data>
+  <data name="NoteRelevance_NoNoteWasModifiedOrHad" xml:space="preserve">
+    <value>No note was modified or had task activity in the period, with these filters.</value>
+  </data>
+  <data name="NoteRelevance_InDoubtfulOut" xml:space="preserve">
+    <value>{0:N0} in, {1:N0} doubtful, {2:N0} out.</value>
+  </data>
+  <data name="NoteRelevance_OfNotesWouldGoIntoThe" xml:space="preserve">
+    <value>{0:N0} of {1:N0} notes would go into the summary</value>
+  </data>
+  <data name="GlossaryProposalSection_ProposedTerms" xml:space="preserve">
+    <value>Proposed terms</value>
+  </data>
+  <data name="GlossaryProposalSection_TermsTheAIFoundInThe" xml:space="preserve">
+    <value>Terms the AI found in the notes while it wrote the knowledge cards, and other names of a card proposed by people. Nothing goes into the glossary until a ProjectManager accepts it; a term dismissed is not proposed again.</value>
+  </data>
+  <data name="GlossaryProposalSection_ThereAreNoProposedTermsNow" xml:space="preserve">
+    <value>There are no proposed terms now.</value>
+  </data>
+  <data name="GlossaryProposalSection_Accept" xml:space="preserve">
+    <value>Accept</value>
+  </data>
+  <data name="GlossaryProposalSection_Edit" xml:space="preserve">
+    <value>Edit…</value>
+  </data>
+  <data name="GlossaryProposalSection_EditAndAccept" xml:space="preserve">
+    <value>Edit and accept</value>
+  </data>
+  <data name="GlossaryProposalSection_DecidingTheProposedTerms" xml:space="preserve">
+    <value>Deciding the proposed terms</value>
+  </data>
+  <data name="GlossaryProposalSection_Term" xml:space="preserve">
+    <value>Term</value>
+  </data>
+  <data name="GlossaryProposalSection_OtherWayOfWritingIt" xml:space="preserve">
+    <value>Other way of writing it</value>
+  </data>
+  <data name="GlossaryProposalSection_Meaning" xml:space="preserve">
+    <value>Meaning</value>
+  </data>
+  <data name="GlossaryProposalSection_AlsoWrittenAs" xml:space="preserve">
+    <value>Also written as</value>
+  </data>
+  <data name="GlossaryProposalSection_SeparatedByCommas" xml:space="preserve">
+    <value>Separated by commas.</value>
+  </data>
+  <data name="GlossaryProposalSection_AnotherWayOfWriting" xml:space="preserve">
+    <value>Another way of writing «{0}»</value>
+  </data>
+  <data name="GlossaryProposalSection_ThatIsNotInTheGlossary" xml:space="preserve">
+    <value>, that is not in the glossary yet: it needs a meaning</value>
+  </data>
+  <data name="GlossaryProposalSection_Card" xml:space="preserve">
+    <value>Card «{0}»</value>
+  </data>
+  <data name="GlossaryProposalSection_Of" xml:space="preserve">
+    <value>{0} of «{1}»</value>
+  </data>
+  <data name="GlossaryProposalSection_CanTBeAnotherWayOf" xml:space="preserve">
+    <value>«{0}» can't be another way of writing it. {1}</value>
+  </data>
+  <data name="GlossaryProposalSection_NeedsAMeaningToBeAdded" xml:space="preserve">
+    <value>«{0}» needs a meaning to be added to the glossary.</value>
+  </data>
+  <data name="GlossaryProposalSection_IsInTheGlossaryNow" xml:space="preserve">
+    <value>«{0}» is in the glossary now.</value>
+  </data>
+  <data name="GlossaryProposalSection_IsInTheGlossaryNowAs" xml:space="preserve">
+    <value>«{0}» is in the glossary now, as another way of writing «{1}».</value>
+  </data>
+  <data name="GlossaryProposalSection_DismissedTheAIDoesnTPropose" xml:space="preserve">
+    <value>«{0}» dismissed: the AI doesn't propose it again. It can still be written in the note of the glossary.</value>
+  </data>
+  <data name="KnowledgeAdd_AddToACard" xml:space="preserve">
+    <value>Add to a card…</value>
+  </data>
+  <data name="KnowledgeAdd_AddToACard2" xml:space="preserve">
+    <value>Add to a card</value>
+  </data>
+  <data name="KnowledgeAdd_Add" xml:space="preserve">
+    <value>Add</value>
+  </data>
+  <data name="KnowledgeAdd_Card" xml:space="preserve">
+    <value>Card</value>
+  </data>
+  <data name="KnowledgeAdd_TheCardReadsTheseNotesBesides" xml:space="preserve">
+    <value>The card reads these notes besides its own. Nothing is written now.</value>
+  </data>
+  <data name="KnowledgeAdd_ThereIsNoActiveCardTo" xml:space="preserve">
+    <value>There is no active card to add them to: «New card…» creates one.</value>
+  </data>
+  <data name="KnowledgeAdd_TheNotesOfTheCandidate" xml:space="preserve">
+    <value>The notes of the candidate «{0}»</value>
+  </data>
+  <data name="KnowledgeAdd_TheNotesOfTheExtraction" xml:space="preserve">
+    <value>The notes of the extraction #{0} {1}</value>
+  </data>
+  <data name="KnowledgeAdd_ProposeForTheGlossaryAsAnother" xml:space="preserve">
+    <value>Propose «{0}» for the glossary, as another way of writing «{1}»</value>
+  </data>
+  <data name="KnowledgeAdd_WaitsInOfTheGlossary" xml:space="preserve">
+    <value> «{0}» waits in «{1}» of the glossary.</value>
+  </data>
+  <data name="KnowledgeAdd_WasNotProposedItIsIn" xml:space="preserve">
+    <value> «{0}» was not proposed: it is in the glossary already, or the proposed terms were being changed.</value>
+  </data>
+  <data name="KnowledgeAdd_NoNoteAdded" xml:space="preserve">
+    <value>no note added</value>
+  </data>
+  <data name="KnowledgeAdd_1NoteAdded" xml:space="preserve">
+    <value>1 note added</value>
+  </data>
+  <data name="KnowledgeAdd_NotesAdded" xml:space="preserve">
+    <value>{0} notes added</value>
+  </data>
+  <data name="KnowledgeAdd_NoNoteToAdd" xml:space="preserve">
+    <value>no note to add</value>
+  </data>
+  <data name="KnowledgeAdd_1NoteToAdd" xml:space="preserve">
+    <value>1 note to add</value>
+  </data>
+  <data name="KnowledgeAdd_NotesToAdd" xml:space="preserve">
+    <value>{0} notes to add</value>
+  </data>
+  <data name="KnowledgeAdd_ItHasAlready" xml:space="preserve">
+    <value>{0:N0} it has already</value>
+  </data>
+  <data name="KnowledgeAdd_LeftOutAtMostEachTime" xml:space="preserve">
+    <value>{0:N0} left out (at most {1} each time and {2} chosen for a card)</value>
+  </data>
+  <data name="KnowledgeAdd_TheCardWasEditedByHand" xml:space="preserve">
+    <value>The card was edited by hand: only «{0}» reads them.</value>
+  </data>
+  <data name="KnowledgeAdd_ReadsThemOrTheJobKnowledge" xml:space="preserve">
+    <value>«{0}» reads them, or the job «Knowledge base».</value>
+  </data>
+  <data name="KnowledgeAdd_Archived" xml:space="preserve">
+    <value> (archived)</value>
+  </data>
+  <data name="KnowledgeAdd_ItLooksLike" xml:space="preserve">
+    <value>It looks like {0}. </value>
+  </data>
+  <data name="KnowledgeAdd_IfItIsTheSameSubject" xml:space="preserve">
+    <value>If it is the same subject, use that card instead of another one.</value>
+  </data>
+  <data name="KnowledgeAdd_IfItIsTheSameSubject2" xml:space="preserve">
+    <value>If it is the same subject, don't create another card: «{0}» adds its notes to that one.</value>
+  </data>
+  <data name="DocumentTranslation_TheContextOfTheModelTokens" xml:space="preserve">
+    <value>The context of the model ({0} tokens) is too small to translate: give its provider a larger «Context size».</value>
+  </data>
+  <data name="FolderInfo_AFolderCannotBeTheParent" xml:space="preserve">
+    <value>A folder cannot be the parent of itself </value>
+  </data>
+  <data name="ResourceInfo_IfTheContentIsInThe" xml:space="preserve">
+    <value>If the content is in the database, you must enter its content in base 64  </value>
+  </data>
+  <data name="NoteMinimal_TheFolderIdAttributeCannotBeEmpty" xml:space="preserve">
+    <value>The FolderId attribute cannot be empty.</value>
+  </data>
+  <data name="NoteMinimal_ModificationDateCannotBeGreaterThan" xml:space="preserve">
+    <value>Modification date cannot be greater than creation date.</value>
+  </data>
+  <data name="TaskPanel_ItHasNoStartDateIts" xml:space="preserve">
+    <value>It has no start date: its creation date is used.</value>
+  </data>
+  <data name="TaskPanel_ItIsMarkedAsResolvedBut" xml:space="preserve">
+    <value>It is marked as resolved but has no end date: it is treated as open.</value>
+  </data>
+  <data name="TaskPanel_ItHasAnEndDateBut" xml:space="preserve">
+    <value>It has an end date but is not marked as resolved: it is treated as resolved.</value>
+  </data>
+  <data name="TaskPanel_ItsEndDateIsEarlierThan" xml:space="preserve">
+    <value>Its end date is earlier than its start date: its duration is not valid.</value>
+  </data>
+  <data name="TaskPanel_StartsIn" xml:space="preserve">
+    <value>Starts in {0}</value>
+  </data>
+  <data name="TaskPanel_OpenedToday" xml:space="preserve">
+    <value>Opened today</value>
+  </data>
+  <data name="TaskPanel_Open" xml:space="preserve">
+    <value>Open {0}</value>
+  </data>
+  <data name="TaskPanel_Late" xml:space="preserve">
+    <value>Late {0}</value>
+  </data>
+  <data name="TaskPanel_ResolvedLater" xml:space="preserve">
+    <value>Resolved later</value>
+  </data>
+  <data name="TaskPanel_InvalidDuration" xml:space="preserve">
+    <value>Invalid duration</value>
+  </data>
+  <data name="TaskPanel_SameDay" xml:space="preserve">
+    <value>Same day</value>
+  </data>
+  <data name="TaskPanel_Took" xml:space="preserve">
+    <value>Took {0}</value>
+  </data>
+  <data name="TaskPanel_DOverPlan" xml:space="preserve">
+    <value>{0} d over plan</value>
+  </data>
+  <data name="TaskPanel_DAheadOfPlan" xml:space="preserve">
+    <value>{0} d ahead of plan</value>
+  </data>
+  <data name="TaskPanel_OnTime" xml:space="preserve">
+    <value>On time</value>
+  </data>
+  <data name="TaskPanel_InconsistentData" xml:space="preserve">
+    <value>Inconsistent data</value>
+  </data>
+  <data name="Noise_InByItsTag" xml:space="preserve">
+    <value>In by its tag {0}</value>
+  </data>
+  <data name="Noise_OneOfKNoteSOwnNotes" xml:space="preserve">
+    <value>One of KNote's own notes</value>
+  </data>
+  <data name="Noise_OutByItsTag" xml:space="preserve">
+    <value>Out by its tag {0}</value>
+  </data>
+  <data name="Noise_ItsNoteTypeIsLeftOut" xml:space="preserve">
+    <value>Its note type is left out</value>
+  </data>
+  <data name="Noise_ItsFolderIsLeftOut" xml:space="preserve">
+    <value>Its folder is left out</value>
+  </data>
+  <data name="Noise_OfWouldBeLeftOutOf" xml:space="preserve">
+    <value>Of {0}, {1} would be left out of the summaries and {2} would go in.</value>
+  </data>
+  <data name="Noise_ByTheirNoteType" xml:space="preserve">
+    <value>By their note type: {0}.</value>
+  </data>
+  <data name="Noise_ByTheirFolder" xml:space="preserve">
+    <value>By their folder: {0}.</value>
+  </data>
+  <data name="Noise_ByTheTag" xml:space="preserve">
+    <value>By the tag {0}: {1}.</value>
+  </data>
+  <data name="Noise_KNoteSOwnNotesAlwaysOut" xml:space="preserve">
+    <value>KNote's own notes (always out): {0}.</value>
+  </data>
+  <data name="Noise_KeptByTheTagAlthoughThe" xml:space="preserve">
+    <value>Kept by the tag {0}, although the policy would leave them out: {1}.</value>
+  </data>
+  <data name="Noise_TheNotesOfTheNoteTypes" xml:space="preserve">
+    <value>The notes of the note types and of the folders left out never go into a summary. A folder is left out on its own: its subfolders go in unless they are left out too. A note with the tag #NoKnowledge is always out, and one with #Knowledge always in, although its type or its folder are left out. KNote's own notes are always out.</value>
+  </data>
+  <data name="AiWebSearch_SearchTheInternet" xml:space="preserve">
+    <value>Search the Internet</value>
+  </data>
+  <data name="AiWebSearch_InternetSearchIsOnWhatIs" xml:space="preserve">
+    <value>Internet search is on: what is searched leaves this computer and reaches Anthropic's search, which bills each search.</value>
+  </data>
+  <data name="AiWebSearch_InternetSearchIsOnWhatIs2" xml:space="preserve">
+    <value>Internet search is on: what is searched leaves this computer and reaches OpenAI's search.</value>
+  </data>
+  <data name="AiWebSearch_InternetSearchIsOnWhatIs3" xml:space="preserve">
+    <value>Internet search is on: what is searched leaves this computer and reaches ollama.com's web search, even if the model runs on this computer.</value>
+  </data>
+  <data name="KMessage_TheMessageOrAlarmDateTime" xml:space="preserve">
+    <value>The message or alarm date-time in mandatory.</value>
+  </data>
+  <data name="KMessage_TheMinutesAreMandatoryInTypes" xml:space="preserve">
+    <value>The minutes are mandatory in types of periodic alarms 'in minutes'.</value>
+  </data>
+  <data name="RelationSuggestion_TheyCiteEachOther" xml:space="preserve">
+    <value>They cite each other</value>
+  </data>
+  <data name="RelationSuggestion_ThisNoteCitesIt" xml:space="preserve">
+    <value>This note cites it</value>
+  </data>
+  <data name="RelationSuggestion_ItCitesThisNote" xml:space="preserve">
+    <value>It cites this note</value>
+  </data>
+  <data name="AiDocument_TheDocumentIsScannedItsShort" xml:space="preserve">
+    <value>The document is scanned: its short summary waits for the transcription of its pages.</value>
+  </data>
+  <data name="AiDocument_TheDocumentCanTBeRead" xml:space="preserve">
+    <value>The document can't be read: it is protected, encrypted or damaged.</value>
+  </data>
+  <data name="AiDocument_TheFileOfTheDocumentIs" xml:space="preserve">
+    <value>The file of the document is not available in this installation.</value>
+  </data>
+  <data name="NoteComparer_ChangedNotShown" xml:space="preserve">
+    <value>Changed (not shown)</value>
+  </data>
+  <data name="NoteComparer_Topic" xml:space="preserve">
+    <value>Topic</value>
+  </data>
+  <data name="NoteComparer_Folder" xml:space="preserve">
+    <value>Folder</value>
+  </data>
+  <data name="NoteComparer_Type" xml:space="preserve">
+    <value>Type</value>
+  </data>
+  <data name="NoteComparer_Tags" xml:space="preserve">
+    <value>Tags</value>
+  </data>
+  <data name="NoteComparer_Priority" xml:space="preserve">
+    <value>Priority</value>
+  </data>
+  <data name="NoteComparer_DescriptionFormat" xml:space="preserve">
+    <value>Description format</value>
+  </data>
+  <data name="NoteComparer_DescriptionBlocked" xml:space="preserve">
+    <value>Description blocked</value>
+  </data>
+  <data name="NoteComparer_Yes" xml:space="preserve">
+    <value>Yes</value>
+  </data>
+  <data name="NoteComparer_ScriptFormat" xml:space="preserve">
+    <value>Script format</value>
+  </data>
+  <data name="NoteComparer_Script" xml:space="preserve">
+    <value>Script</value>
+  </data>
+  <data name="ExtractionSource_NoNoteTalksAboutWhatYou" xml:space="preserve">
+    <value>No note talks about what you asked for: change the request or where to search.</value>
+  </data>
+  <data name="ServerCOMConfig_ThePortNameIsRequired" xml:space="preserve">
+    <value>The port name is required.</value>
+  </data>
+  <data name="ServerCOMConfig_TheBaudRateMustBeGreater" xml:space="preserve">
+    <value>The baud rate must be greater than zero.</value>
+  </data>
+  <data name="ServerCOMConfig_TheHandshakeMustBeBetween0" xml:space="preserve">
+    <value>The handshake must be between 0 (None) and 3 (RequestToSendXOnXOff).</value>
+  </data>
+  <data name="ServerCOMConfig_TheParityMustBeBetween0" xml:space="preserve">
+    <value>The parity must be between 0 (None) and 4 (Space).</value>
+  </data>
+  <data name="ServerCOMConfig_TheDataBitsMustBeBetween" xml:space="preserve">
+    <value>The data bits must be between 5 and 8.</value>
+  </data>
+  <data name="ServerCOMConfig_TheStopBitsMustBeBetween" xml:space="preserve">
+    <value>The stop bits must be between 1 (One) and 3 (OnePointFive).</value>
+  </data>
+  <data name="ServerCOMConfig_TheRetroDelayMustBeBetween" xml:space="preserve">
+    <value>The retro delay must be between 0 and 5000 milliseconds.</value>
+  </data>
+  <data name="AiAttachment_IsEmpty" xml:space="preserve">
+    <value>{0} is empty.</value>
+  </data>
+  <data name="AiAttachment_IsTooBigMBAtMost" xml:space="preserve">
+    <value>{0} is too big: {1:0.#} MB at most.</value>
+  </data>
+  <data name="AiPhoto_TheFileOfThePhotoIs" xml:space="preserve">
+    <value>The file of the photo is not available in this installation.</value>
+  </data>
+  <data name="AiTranscription_ThePageCouldNotBeTranscribed" xml:space="preserve">
+    <value>The page could not be transcribed: the model gave no text.</value>
+  </data>
+  <data name="AiTranscription_ThePageIsNotPendingOf" xml:space="preserve">
+    <value>The page is not pending of a transcription: it was transcribed or the document was read again.</value>
+  </data>
+  <data name="AtlasJobProgress_ForTheNoteJustWritten" xml:space="preserve">
+    <value>For the note #{0} just written</value>
+  </data>
+  <data name="AtlasJobProgress_ForTheNoteJustWritten2" xml:space="preserve">
+    <value>For the note just written</value>
+  </data>
+  <data name="AtlasJobProgress_ForTheResourcesJustProcessed" xml:space="preserve">
+    <value>For the resources just processed</value>
+  </data>
+  <data name="ConversationFilter_Filter" xml:space="preserve">
+    <value>Filter</value>
+  </data>
+  <data name="ConversationFilter_AlsoInTheMessages" xml:space="preserve">
+    <value>Also in the messages</value>
+  </data>
+  <data name="ConversationFilter_TheConversationsWithAllTheseWords" xml:space="preserve">
+    <value>The conversations with all these words in their title, in any order, or with a number (#123).</value>
+  </data>
+  <data name="ConversationFilter_LooksForTheWordsAlsoIn" xml:space="preserve">
+    <value>Looks for the words also in the text of the conversations: with many of them it takes a little longer.</value>
+  </data>
+  <data name="ConversationFilter_ClearTheFilterEsc" xml:space="preserve">
+    <value>Clear the filter (Esc)</value>
+  </data>
+  <data name="ConversationFilter_NoConversationMatchesTheFilter" xml:space="preserve">
+    <value>No conversation matches the filter.</value>
+  </data>
+  <data name="ConversationFilter_OnlyTheTitlesAreFiltered" xml:space="preserve">
+    <value>Only the titles are filtered: {0}</value>
+  </data>
+  <data name="ConversationFilter_Of" xml:space="preserve">
+    <value>{0} of {1}</value>
+  </data>
+  <data name="DocumentProcess_TheRequestOfTheExtractionIs" xml:space="preserve">
+    <value>The request of the extraction is required.</value>
+  </data>
+  <data name="DocumentProcess_TheCardToWriteIsRequired" xml:space="preserve">
+    <value>The card to write is required.</value>
+  </data>
+  <data name="ExtractionPlan_WriteWhatYouWantToExtract" xml:space="preserve">
+    <value>Write what you want to extract.</value>
+  </data>
+  <data name="ExtractionPlan_TheRequestIsTooLongAt" xml:space="preserve">
+    <value>The request is too long: at most {0:N0} characters.</value>
+  </data>
+  <data name="GlossaryProposal_TheTermIsRequired" xml:space="preserve">
+    <value>The term is required.</value>
+  </data>
+  <data name="GlossaryProposal_ATermHasAtMostCharacters" xml:space="preserve">
+    <value>A term has at most {0} characters and {1} words.</value>
+  </data>
+  <data name="GlossaryProposal_ATermCanTHaveCommas" xml:space="preserve">
+    <value>A term can't have commas: in the glossary they separate the other ways of writing it.</value>
+  </data>
+  <data name="GlossaryTable_RowWithoutATerm" xml:space="preserve">
+    <value>Row {0}: without a term.</value>
+  </data>
+  <data name="GlossaryTable_RowHasNoMeaning" xml:space="preserve">
+    <value>Row {0}: «{1}» has no meaning.</value>
+  </data>
+  <data name="GlossaryTable_RowIsRepeatedRow" xml:space="preserve">
+    <value>Row {0}: «{1}» is repeated (row {2}).</value>
+  </data>
+  <data name="JobLog_1Run" xml:space="preserve">
+    <value>1 run</value>
+  </data>
+  <data name="JobLog_Runs" xml:space="preserve">
+    <value>{0} runs</value>
+  </data>
+  <data name="JobLog_On" xml:space="preserve">
+    <value>{0} on {1}</value>
+  </data>
+  <data name="JobLog_1Item" xml:space="preserve">
+    <value>1 item</value>
+  </data>
+  <data name="JobLog_Items" xml:space="preserve">
+    <value>{0} items</value>
+  </data>
+  <data name="JobLog_Last" xml:space="preserve">
+    <value>last: {0}</value>
+  </data>
+  <data name="JobLog_Canceled" xml:space="preserve">
+    <value>{0} canceled</value>
+  </data>
+  <data name="JobLog_Failed" xml:space="preserve">
+    <value>{0} failed</value>
+  </data>
+  <data name="JobLog_Failed2" xml:space="preserve">
+    <value>{0} failed: {1}</value>
+  </data>
+  <data name="JobScheduled_RunningIn" xml:space="preserve">
+    <value>Running in {0}: {1} ({2})</value>
+  </data>
+  <data name="JobScheduled_RunningIn2" xml:space="preserve">
+    <value>Running in {0} ({1})</value>
+  </data>
+  <data name="JobSettingsEdit_WriteTheTimeOfTheDay" xml:space="preserve">
+    <value>{0}: write the time of the day as HH:mm (for example, 03:00).</value>
+  </data>
+  <data name="JobSettingsEdit_AWindowGoesFromATime" xml:space="preserve">
+    <value>{0}: a window goes from a time HH:mm to another (for example, from 22:00 to 06:00), or has none.</value>
+  </data>
+  <data name="JobSettingsEdit_ChooseAtLeastOneDay" xml:space="preserve">
+    <value>{0}: choose at least one day.</value>
+  </data>
+  <data name="Knowledge_WriteTheNameOfTheCard" xml:space="preserve">
+    <value>Write the name of the card.</value>
+  </data>
+  <data name="Knowledge_TheNameOfACardHas" xml:space="preserve">
+    <value>The name of a card has at most {0} characters.</value>
+  </data>
+  <data name="Knowledge_ThereIsACardAlready" xml:space="preserve">
+    <value>There is a card «{0}» already (#{1}).</value>
+  </data>
+  <data name="Knowledge_TheSettingsOfTheKnowledgeBase" xml:space="preserve">
+    <value>The settings of the knowledge base are required.</value>
+  </data>
+  <data name="Knowledge_TheLanguageHasAtMostCharacters" xml:space="preserve">
+    <value>The language has at most {0} characters.</value>
+  </data>
+  <data name="Knowledge_TheWordsOfACardGo" xml:space="preserve">
+    <value>The words of a card go from {0} to {1:N0}.</value>
+  </data>
+  <data name="Knowledge_TheNotesACardReadsGo" xml:space="preserve">
+    <value>The notes a card reads go from {0} to {1}.</value>
+  </data>
+  <data name="ResourceDescription_WrittenByTheAI" xml:space="preserve">
+    <value>Written by the AI ({0}).</value>
+  </data>
+  <data name="ResourceDescription_LockedWithoutADescriptionTheAI" xml:space="preserve">
+    <value>Locked without a description: the AI won't describe this resource.</value>
+  </data>
+  <data name="ResourceDescription_WrittenByAPerson" xml:space="preserve">
+    <value>Written by a person.</value>
+  </data>
+  <data name="ResourceDescription_WrittenByAPersonNotLocked" xml:space="preserve">
+    <value>Written by a person, not locked: the AI may rewrite it and this text would be lost.</value>
+  </data>
+  <data name="ResourceFile_IsTooBigAtMost" xml:space="preserve">
+    <value>{0} is too big: {1} at most.</value>
+  </data>
+  <data name="ResourceFile_ThisNoteAlreadyHasAResource" xml:space="preserve">
+    <value>This note already has a resource with the file "{0}". Choose another file, or rename it before adding it.</value>
+  </data>
+  <data name="SearchTestQueries_RowWithoutAQuery" xml:space="preserve">
+    <value>Row {0}: without a query.</value>
+  </data>
+  <data name="SearchTestQueries_RowIsNotANoteNumber" xml:space="preserve">
+    <value>Row {0}: «{1}» is not a note number (#123).</value>
+  </data>
+  <data name="SearchTestQueries_RowHasNoExpectedNotes" xml:space="preserve">
+    <value>Row {0}: «{1}» has no expected notes.</value>
+  </data>
+  <data name="AiChatSession_TheAnswerWasCutItReached" xml:space="preserve">
+    <value>The answer was cut: it reached the output token limit.</value>
+  </data>
+  <data name="AiChatSession_Thinking" xml:space="preserve">
+    <value>Thinking…</value>
+  </data>
+  <data name="AiChatSession_Reasoning" xml:space="preserve">
+    <value>Reasoning</value>
+  </data>
+  <data name="AiChatSession_SearchingTheInternet" xml:space="preserve">
+    <value>Searching the Internet…</value>
+  </data>
+  <data name="AiChatSession_ReadingAPageOfTheInternet" xml:space="preserve">
+    <value>Reading a page of the Internet…</value>
+  </data>
+  <data name="AiChatSession_Using" xml:space="preserve">
+    <value>Using {0}</value>
+  </data>
+  <data name="AiChatSession_ThoughtForS" xml:space="preserve">
+    <value>Thought for {0} s</value>
+  </data>
+  <data name="AiChatSession_TokensEstimated" xml:space="preserve">
+    <value>~{0} tokens (estimated)</value>
+  </data>
+  <data name="AiChatSession_InOutReasoningTokens" xml:space="preserve">
+    <value>{0} in · {1} out · {2} reasoning · {3} tokens</value>
+  </data>
+  <data name="AiChatSession_InOutTokens" xml:space="preserve">
+    <value>{0} in · {1} out · {2} tokens</value>
+  </data>
+  <data name="AiChatSession_Tokens" xml:space="preserve">
+    <value>{0} tokens</value>
+  </data>
+  <data name="HistoryRetention_TheMonthsWithOneVersionA" xml:space="preserve">
+    <value>The months with one version a day can't be fewer than the months with all of them.</value>
+  </data>
+  <data name="NoteKAttribute_TheValueMustBeIntegerType" xml:space="preserve">
+    <value>The value must be integer type.</value>
+  </data>
+  <data name="NoteKAttribute_TheValueMustBeDoubleType" xml:space="preserve">
+    <value>The value must be double type. </value>
+  </data>
+  <data name="NoteKAttribute_TheValueMustBeDateTime" xml:space="preserve">
+    <value>The value must be Date Time type. </value>
+  </data>
+  <data name="NoteKAttribute_TheValueMustBeBooleanType" xml:space="preserve">
+    <value>The value must be boolean type. </value>
+  </data>
+  <data name="NoteKAttribute_ValueIsRequired" xml:space="preserve">
+    <value>Value is required. </value>
+  </data>
+  <data name="NoteType_EnterNewTypeNoteName" xml:space="preserve">
+    <value>(Enter new type note name)</value>
+  </data>
+  <data name="Reports_TheBookWillHaveNotesOne" xml:space="preserve">
+    <value>The book will have {0} notes (one chapter each): generating it may take a long time.</value>
+  </data>
+  <data name="RepositoryAiModels_TheDimensionsMustBeBetweenAnd" xml:space="preserve">
+    <value>The dimensions must be between {0} and {1} (or empty: the model's own).</value>
+  </data>
+  <data name="RepositoryAiModels_TheDimensionsAndTheQueryInstruction" xml:space="preserve">
+    <value>The dimensions and the query instruction need an embedding model.</value>
+  </data>
+  <data name="Resource_IfTheContentIsInThe" xml:space="preserve">
+    <value>If the content is in the database, you must enter its content </value>
+  </data>
+  <data name="TraceNote_ANoteCannotBeTracedTo" xml:space="preserve">
+    <value>A note cannot be traced to itself (FromId and ToId are the same note).</value>
+  </data>
+  <data name="JobDtos_AScheduleNeedsATimeOf" xml:space="preserve">
+    <value>A schedule needs a time of the day or a number of minutes.</value>
+  </data>
+  <data name="JobDtos_TheMinutesOfAScheduleGo" xml:space="preserve">
+    <value>The minutes of a schedule go from 1 to 10080 (a week).</value>
+  </data>
+  <data name="JobDtos_TheTimeOfAScheduleIs" xml:space="preserve">
+    <value>The time of a schedule is a time of the day.</value>
+  </data>
+  <data name="JobDtos_AWindowNeedsItsStartAnd" xml:space="preserve">
+    <value>A window needs its start and its end.</value>
+  </data>
+  <data name="JobDtos_AWindowGoesFromOneTime" xml:space="preserve">
+    <value>A window goes from one time of the day to another.</value>
+  </data>
+  <data name="JobDtos_AWindowIsOnlyForEvery" xml:space="preserve">
+    <value>A window is only for "every N minutes": a time of the day says already when the job runs.</value>
+  </data>
+  <data name="JobDtos_EachJobNeedsItsKind" xml:space="preserve">
+    <value>Each job needs its kind.</value>
+  </data>
+  <data name="JobDtos_TheLimitOfIs1Or" xml:space="preserve">
+    <value>The limit of {0} is 1 or more.</value>
+  </data>
+  <data name="JobDtos_TheSettingsOfAJobAre" xml:space="preserve">
+    <value>The settings of a job are empty.</value>
+  </data>
+  <data name="JobDtos_TheJobIsTwiceInThe" xml:space="preserve">
+    <value>The job {0} is twice in the settings.</value>
+  </data>
+  <data name="PasswordPolicy_PasswordIsRequired" xml:space="preserve">
+    <value>Password is required.</value>
+  </data>
+  <data name="PasswordPolicy_ThePasswordMustHaveAtLeast" xml:space="preserve">
+    <value>The password must have at least {0} characters.</value>
+  </data>
+  <data name="PasswordPolicy_ThePasswordCanTHaveMore" xml:space="preserve">
+    <value>The password can't have more than {0} characters.</value>
+  </data>
+  <data name="PasswordPolicy_ThePasswordCanTBeThe" xml:space="preserve">
+    <value>The password can't be the user name.</value>
+  </data>
+  <data name="AiProvider_ProviderIsInvalid" xml:space="preserve">
+    <value>Provider is invalid. (Supported providers are {0}).</value>
+  </data>
+  <data name="AiProvider_KindIsInvalid" xml:space="preserve">
+    <value>Kind is invalid. (Supported kinds are {0}).</value>
+  </data>
+  <data name="AiProvider_NoEmbeddingModels" xml:space="preserve">
+    <value>{0} does not offer embedding models. (Providers with embeddings are {1}).</value>
+  </data>
+  <data name="History_ChangesSinceStart" xml:space="preserve">
+    <value>{0} (the history starts on {1:d})</value>
+  </data>
+  <data name="HistoryRowState_RecoverableUntil" xml:space="preserve">
+    <value>Recoverable until {0:d}</value>
+  </data>
+  <data name="Validation_AttributeRequired" xml:space="preserve">
+    <value>Attribute {0} is required.</value>
+  </data>
+  <data name="Validation_NoteTypeRequired" xml:space="preserve">
+    <value>Note type {0} is required.</value>
+  </data>
+  <data name="RepositoryRef_ContainerNameRequired" xml:space="preserve">
+    <value>Resources container name is required.</value>
+  </data>
+  <data name="RepositoryRef_ContainerRootRequired" xml:space="preserve">
+    <value>Resources container root folder is required.</value>
+  </data>
+  <data name="RepositoryRef_ContainerUrlRequired" xml:space="preserve">
+    <value>Resources container URL is required.</value>
+  </data>
+  <data name="AiAction_Tags" xml:space="preserve">
+    <value>tags</value>
+  </data>
+  <data name="AiAction_Tasks" xml:space="preserve">
+    <value>tasks</value>
+  </data>
+  <data name="AiAction_Alarms" xml:space="preserve">
+    <value>alarms</value>
+  </data>
+  <data name="AiAction_Attributes" xml:space="preserve">
+    <value>attributes</value>
+  </data>
+  <data name="AttributeType_String" xml:space="preserve">
+    <value>String</value>
+  </data>
+  <data name="AttributeType_TextArea" xml:space="preserve">
+    <value>Text Area</value>
+  </data>
+  <data name="AttributeType_Integer" xml:space="preserve">
+    <value>Integer</value>
+  </data>
+  <data name="AttributeType_Double" xml:space="preserve">
+    <value>Double</value>
+  </data>
+  <data name="AttributeType_DateTime" xml:space="preserve">
+    <value>Date Time</value>
+  </data>
+  <data name="AttributeType_Boolean" xml:space="preserve">
+    <value>Boolean</value>
+  </data>
+  <data name="AttributeType_TabulatedValue" xml:space="preserve">
+    <value>Tabulated Value</value>
+  </data>
+  <data name="AttributeType_TagsValue" xml:space="preserve">
+    <value>Tags Value</value>
+  </data>
+  <data name="AlarmType_Standard" xml:space="preserve">
+    <value>Standard</value>
+  </data>
+  <data name="AlarmType_Daily" xml:space="preserve">
+    <value>Daily</value>
+  </data>
+  <data name="AlarmType_Weekly" xml:space="preserve">
+    <value>Weekly</value>
+  </data>
+  <data name="AlarmType_Monthly" xml:space="preserve">
+    <value>Monthly</value>
+  </data>
+  <data name="AlarmType_Annual" xml:space="preserve">
+    <value>Annual</value>
+  </data>
+  <data name="AlarmType_InMinutes" xml:space="preserve">
+    <value>InMinutes</value>
+  </data>
+  <data name="NotificationType_PostIt" xml:space="preserve">
+    <value>PostIt</value>
+  </data>
+  <data name="NotificationType_Email" xml:space="preserve">
+    <value>Email</value>
+  </data>
+  <data name="NotificationType_AppInfo" xml:space="preserve">
+    <value>Application info</value>
+  </data>
+  <data name="NotificationType_ExecuteKntScript" xml:space="preserve">
+    <value>Execute KntScript</value>
+  </data>
+  <data name="ActionType_UserAlarm" xml:space="preserve">
+    <value>User Alarm</value>
+  </data>
+  <data name="ActionType_NoteAlarm" xml:space="preserve">
+    <value>Note Alarm</value>
+  </data>
+  <data name="ActionType_UserMessage" xml:space="preserve">
+    <value>User Message</value>
+  </data>
+  <data name="ActionType_NoteMessage" xml:space="preserve">
+    <value>Note Message</value>
+  </data>
+  <data name="ActionType_ScriptExecution" xml:space="preserve">
+    <value>Script Execution</value>
+  </data>
+  <data name="FolderRepository_EntityNotFound" xml:space="preserve">
+    <value>Entity not found.</value>
+  </data>
+  <data name="FolderRepository_EntityNotInserted" xml:space="preserve">
+    <value>Entity not inserted</value>
+  </data>
+  <data name="FolderRepository_EntityNotUpdated" xml:space="preserve">
+    <value>Entity not updated</value>
+  </data>
+  <data name="FolderRepository_EntityNotDeleted" xml:space="preserve">
+    <value>Entity not deleted</value>
+  </data>
+  <data name="KAttributeRepository_YouCanNotChangeTheNote" xml:space="preserve">
+    <value>You can not change the note type for this attribute. This attribute is already being used by several notes. </value>
+  </data>
+  <data name="KAttributeRepository_EntityTabulatedValueNotUpdated" xml:space="preserve">
+    <value>Entity tabulated value - {0} - not updated.</value>
+  </data>
+  <data name="NoteRepository_AtributeValueNoteEntityNotInserted" xml:space="preserve">
+    <value>Atribute-value note entity not inserted</value>
+  </data>
+  <data name="NoteRepository_AtributeValueNoteEntityNotSaved" xml:space="preserve">
+    <value>Atribute-value note entity not saved</value>
+  </data>
+  <data name="FolderRepository_CanTFindEntityForUpdate" xml:space="preserve">
+    <value>Can't find entity for update.</value>
+  </data>
+  <data name="NoteRepository_TaskNotFound" xml:space="preserve">
+    <value>Task not found.</value>
+  </data>
+  <data name="NoteRepository_InvalidTagsParameters" xml:space="preserve">
+    <value>Invalid tags parameters.</value>
+  </data>
 </root>

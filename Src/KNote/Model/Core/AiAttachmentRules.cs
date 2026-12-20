@@ -3,6 +3,7 @@ using System.Collections.Generic;
 using System.IO;
 using System.Linq;
 using KNote.Model.Dto;
+using KNote.Model.Resources;
 
 namespace KNote.Model;
 
@@ -27,9 +28,9 @@ public static class AiAttachmentRules
 
     /// <summary>Why a file cannot be attached, or null.</summary>
     public static string SizeError(string fileName, long length) => length == 0
-        ? $"{fileName} is empty."
+        ? string.Format(KntTexts.AiAttachment_IsEmpty, fileName)
         : length > KntConst.MaxLenResourceFile
-            ? $"{fileName} is too big: {KntConst.MaxLenResourceFile / 1_000_000.0:0.#} MB at most."
+            ? string.Format(KntTexts.AiAttachment_IsTooBigMBAtMost, fileName, KntConst.MaxLenResourceFile / 1_000_000.0)
             : null;
 
     /// <summary>The name without folders, with only letters, digits, spaces, '.', '_' and '-': anything else could break a file name.</summary>

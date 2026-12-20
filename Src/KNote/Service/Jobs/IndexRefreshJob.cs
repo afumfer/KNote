@@ -3,6 +3,7 @@ using System.Threading.Tasks;
 using KNote.Model.Jobs;
 using KNote.Service.Core;
 using KNote.Service.Interfaces;
+using KNote.Service.Resources;
 
 namespace KNote.Service.Jobs;
 
@@ -27,12 +28,12 @@ public sealed class IndexRefreshJob : IKntJob
     {
         var service = context.Service;
         if (service == null)
-            return KntJobOutcome.Failed("The repository is no longer open here.");
-        context.Report(0, 0, "Bringing the pending notes up to date");
+            return KntJobOutcome.Failed(ServiceTexts.HistoryPurgeJob_TheRepositoryIsNoLongerOpen);
+        context.Report(0, 0, ServiceTexts.IndexRefreshJob_BringingThePendingNotesUpTo);
         var result = await service.SemanticSearch.RefreshPendingAsync(new SemanticIndexRefreshRequest { CancellationToken = context.Cancel })
             .ConfigureAwait(false);
         if (!result.IsValid)
-            return KntJobOutcome.Failed(result.ListErrorMessage.FirstOrDefault() ?? "The semantic index could not be brought up to date.");
+            return KntJobOutcome.Failed(result.ListErrorMessage.FirstOrDefault() ?? ServiceTexts.IndexRefreshJob_TheSemanticIndexCouldNotBe);
 
         var progress = result.Entity;
         if (progress == null || (progress.NotesDone == 0 && progress.ErrorsCount == 0))
@@ -41,5 +42,6 @@ public sealed class IndexRefreshJob : IKntJob
     }
 
     public static string Message(int notes, int errors) =>
-        $"{notes} {(notes == 1 ? "note" : "notes")} brought up to date" + (errors > 0 ? $" · {errors} failed" : "");
+        (notes == 1 ? ServiceTexts.IndexRefresh_OneNoteUpToDate : string.Format(ServiceTexts.IndexRefresh_NotesUpToDate, notes))
+        + (errors > 0 ? " · " + string.Format(ServiceTexts.Outcome_Failed, errors) : "");
 }

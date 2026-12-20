@@ -5,6 +5,7 @@ using System.Threading.Tasks;
 using KNote.Model;
 using KNote.Model.Dto;
 using KNote.Service.Core;
+using KNote.Service.Resources;
 
 namespace KNote.Service.ServicesCommands;
 
@@ -34,7 +35,7 @@ public class KntChatRoomsGetThreadsAsyncCommand : KntCommandServiceBase<Result<L
         var resNotes = await Service.Notes.GetFilterMinimalAsync(new NotesFilterDto { NoteTypeId = infrastructure.NoteTypeId });
         if (!resNotes.IsValid)
         {
-            result.AddListErrorMessage(resNotes.ListErrorMessage);
+            result.AddErrors(resNotes);
             return result;
         }
 
@@ -45,7 +46,7 @@ public class KntChatRoomsGetThreadsAsyncCommand : KntCommandServiceBase<Result<L
         });
         if (!resUserNotes.IsValid)
         {
-            result.AddListErrorMessage(resUserNotes.ListErrorMessage);
+            result.AddErrors(resUserNotes);
             return result;
         }
         var userThreads = resUserNotes.Entity.Select(n => n.NoteId).ToHashSet();
@@ -140,9 +141,9 @@ public class KntChatRoomsCreateAsyncCommand : KntCommandServiceBase<string, Resu
     {
         var result = new Result();
         if (string.IsNullOrWhiteSpace(Param))
-            result.AddErrorMessage("The topic of the thread is required.");
+            result.AddErrorMessage(ServiceTexts.ChatRoom_TheTopicOfTheThreadIs);
         else if (Param.Trim().Length > ChatRoomThreadInfoDto.MaxTopicLength)
-            result.AddErrorMessage($"The topic of the thread can't be longer than {ChatRoomThreadInfoDto.MaxTopicLength} characters.");
+            result.AddErrorMessage(string.Format(ServiceTexts.ChatRoom_TheTopicOfTheThreadCan, ChatRoomThreadInfoDto.MaxTopicLength));
         return result;
     }
 
@@ -180,7 +181,7 @@ public class KntChatRoomsGetGeneralAsyncCommand : KntCommandServiceBase<Result<C
         var resNotes = await Service.Notes.GetFilterMinimalAsync(new NotesFilterDto { NoteTypeId = infrastructure.NoteTypeId });
         if (!resNotes.IsValid)
         {
-            result.AddListErrorMessage(resNotes.ListErrorMessage);
+            result.AddErrors(resNotes);
             return result;
         }
 
@@ -200,7 +201,7 @@ public class KntChatRoomsGetGeneralAsyncCommand : KntCommandServiceBase<Result<C
         var resTasks = await Service.Notes.GetNoteTasksAsync(general.NoteId);
         if (!resTasks.IsValid)
         {
-            result.AddListErrorMessage(resTasks.ListErrorMessage);
+            result.AddErrors(resTasks);
             return result;
         }
 
@@ -261,15 +262,15 @@ public class KntChatRoomsAddMessageAsyncCommand : KntCommandServiceBase<ChatRoom
     {
         var result = new Result();
         if (Param == null)
-            result.AddErrorMessage("The message is required.");
+            result.AddErrorMessage(ServiceTexts.ChatRoom_TheMessageIsRequired);
         else
         {
             if (Param.ThreadId == Guid.Empty)
-                result.AddErrorMessage("The thread of the message is required.");
+                result.AddErrorMessage(ServiceTexts.ChatRoom_TheThreadOfTheMessageIs);
             if (string.IsNullOrWhiteSpace(Param.Text))
-                result.AddErrorMessage("The message is empty.");
+                result.AddErrorMessage(ServiceTexts.ChatRoom_TheMessageIsEmpty);
             else if (Param.Text.Length > ChatRoomMessageDto.MaxTextLength)
-                result.AddErrorMessage($"The message can't be longer than {ChatRoomMessageDto.MaxTextLength} characters.");
+                result.AddErrorMessage(string.Format(ServiceTexts.ChatRoom_TheMessageCanTBeLonger, ChatRoomMessageDto.MaxTextLength));
         }
         return result;
     }
@@ -304,7 +305,7 @@ public class KntChatRoomsAddMessageAsyncCommand : KntCommandServiceBase<ChatRoom
         var resSave = await Service.Notes.SaveAsync(note);
         if (!resSave.IsValid)
         {
-            result.AddListErrorMessage(resSave.ListErrorMessage);
+            result.AddErrors(resSave);
             return result;
         }
 
@@ -328,19 +329,19 @@ public class KntChatRoomsAddImageAsyncCommand : KntCommandServiceBase<ChatRoomIm
         var result = new Result();
         if (Param == null)
         {
-            result.AddErrorMessage("The image is required.");
+            result.AddErrorMessage(ServiceTexts.ChatRoom_TheImageIsRequired);
             return result;
         }
 
         if (Param.ThreadId == Guid.Empty)
-            result.AddErrorMessage("The thread of the image is required.");
+            result.AddErrorMessage(ServiceTexts.ChatRoom_TheThreadOfTheImageIs);
         if (!ChatRoomImageDto.SupportedContentTypes.Contains(Param.ContentType))
-            result.AddErrorMessage($"Only images can be sent ({string.Join(", ", ChatRoomImageDto.SupportedContentTypes)}).");
+            result.AddErrorMessage(string.Format(ServiceTexts.ChatRoom_OnlyImages, string.Join(", ", ChatRoomImageDto.SupportedContentTypes)));
         var content = Content();
         if (content == null || content.Length == 0)
-            result.AddErrorMessage("The image is empty.");
+            result.AddErrorMessage(ServiceTexts.ChatRoom_TheImageIsEmpty);
         else if (content.Length > KntConst.MaxLenResourceFile)
-            result.AddErrorMessage($"The image is too big: {KntConst.MaxLenResourceFile / 1_000_000.0:0.#} MB at most.");
+            result.AddErrorMessage(string.Format(ServiceTexts.ChatRoom_TheImageIsTooBigMB, KntConst.MaxLenResourceFile / 1_000_000.0));
         return result;
     }
 
@@ -374,7 +375,7 @@ public class KntChatRoomsAddImageAsyncCommand : KntCommandServiceBase<ChatRoomIm
         });
         if (!resSave.IsValid)
         {
-            result.AddListErrorMessage(resSave.ListErrorMessage);
+            result.AddErrors(resSave);
             return result;
         }
 
@@ -444,7 +445,7 @@ internal static class ChatRooms
 
     public static Task<NoteDto> GetThreadNoteAsync(IKntService service, Guid threadId, ChatRoomsInfrastructure infrastructure,
         ResultBase result) =>
-        KntSystemNotes.GetNoteOfTypeAsync(service, threadId, infrastructure.NoteTypeId, "The chat room thread does not exist.", result);
+        KntSystemNotes.GetNoteOfTypeAsync(service, threadId, infrastructure.NoteTypeId, ServiceTexts.ChatRoom_TheChatRoomThreadDoesNot, result);
 
     public static async Task<ChatRoomThreadInfoDto> CreateThreadAsync(IKntService service, string topic,
         ChatRoomsInfrastructure infrastructure, UserDto user, ResultBase result)
@@ -453,7 +454,7 @@ internal static class ChatRooms
         var resNew = await service.Notes.NewExtendedAsync(new NoteInfoDto { NoteTypeId = infrastructure.NoteTypeId });
         if (!resNew.IsValid)
         {
-            result.AddListErrorMessage(resNew.ListErrorMessage);
+            result.AddErrors(resNew);
             return null;
         }
 
@@ -471,7 +472,7 @@ internal static class ChatRooms
         var resSave = await service.Notes.SaveExtendedAsync(note);
         if (!resSave.IsValid)
         {
-            result.AddListErrorMessage(resSave.ListErrorMessage);
+            result.AddErrors(resSave);
             return null;
         }
 
@@ -486,7 +487,7 @@ internal static class ChatRooms
         var resTasks = await service.Notes.GetNoteTasksAsync(threadId);
         if (!resTasks.IsValid)
         {
-            result.AddListErrorMessage(resTasks.ListErrorMessage);
+            result.AddErrors(resTasks);
             return null;
         }
 
@@ -497,7 +498,7 @@ internal static class ChatRooms
         var resUsers = await service.Users.GetAllAsync();
         if (!resUsers.IsValid)
         {
-            result.AddListErrorMessage(resUsers.ListErrorMessage);
+            result.AddErrors(resUsers);
             return null;
         }
 
@@ -512,7 +513,7 @@ internal static class ChatRooms
         var resTasks = await service.Notes.GetNoteTasksAsync(threadId);
         if (!resTasks.IsValid)
         {
-            result.AddListErrorMessage(resTasks.ListErrorMessage);
+            result.AddErrors(resTasks);
             return;
         }
         if (resTasks.Entity != null && resTasks.Entity.Any(t => t.UserId == user.UserId))
@@ -520,7 +521,7 @@ internal static class ChatRooms
 
         var resSave = await service.Notes.SaveNoteTaskAsync(NewParticipantTask(threadId, user));
         if (!resSave.IsValid)
-            result.AddListErrorMessage(resSave.ListErrorMessage);
+            result.AddErrors(resSave);
     }
 
     public static void FillInfo(ChatRoomThreadInfoDto thread, NoteInfoDto note, bool isParticipant)

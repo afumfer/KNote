@@ -7,6 +7,7 @@ using KNote.Model.Dto;
 using KNote.Server.Helpers;
 using KNote.Service.Core;
 using Microsoft.Extensions.AI;
+using KNote.Server.Resources;
 
 namespace KNote.Server.Ai;
 
@@ -74,7 +75,7 @@ public class ServerAiToolsHost : IKNoteAiToolsHost
         if (!CanProcessDocuments)
         {
             var refused = new Result<DocumentProcessProgressDto>();
-            refused.AddErrorMessage("This Server can't run this from the assistant.");
+            refused.AddErrorMessage(ServerTexts.ServerAiToolsHost_ThisServerCanTRunThis);
             return Task.FromResult(refused);
         }
 

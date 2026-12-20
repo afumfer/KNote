@@ -7,6 +7,7 @@ using System.Linq;
 using System.Reflection;
 using System.Text;
 using System.Threading.Tasks;
+using KNote.Model.Resources;
 
 namespace KNote.Repository.EntityFramework;
 
@@ -36,7 +37,7 @@ public class KntNoteTypeRepository : KntRepositoryEFBase, IKntNoteTypeRepository
                 .Select(t => t.GetSimpleDto<NoteTypeDto>())
                 .OrderBy(t => t.Name)
                 .ToList();
-            result.AddListErrorMessage(resGenRep.ListErrorMessage);
+            result.AddErrors(resGenRep);
 
             await CloseIsTempConnection(ctx);
         }
@@ -60,7 +61,7 @@ public class KntNoteTypeRepository : KntRepositoryEFBase, IKntNoteTypeRepository
             var resGenRep = await noteTypes.GetAsync((object)id);
 
             result.Entity = resGenRep.Entity?.GetSimpleDto<NoteTypeDto>();
-            result.AddListErrorMessage(resGenRep.ListErrorMessage);
+            result.AddErrors(resGenRep);
             
             await CloseIsTempConnection(ctx);
         }
@@ -87,7 +88,7 @@ public class KntNoteTypeRepository : KntRepositoryEFBase, IKntNoteTypeRepository
             var resGenRep = await noteTypes.AddAsync(newEntity);
 
             result.Entity = resGenRep.Entity?.GetSimpleDto<NoteTypeDto>();
-            result.AddListErrorMessage(resGenRep.ListErrorMessage);
+            result.AddErrors(resGenRep);
 
             await CloseIsTempConnection(ctx);
         }
@@ -121,11 +122,11 @@ public class KntNoteTypeRepository : KntRepositoryEFBase, IKntNoteTypeRepository
             else
             {
                 resGenRep.Entity = null;
-                resGenRep.AddErrorMessage("Can't find entity for update.");
+                resGenRep.AddErrorMessage(KntTexts.FolderRepository_CanTFindEntityForUpdate);
             }
             
             result.Entity = resGenRep.Entity?.GetSimpleDto<NoteTypeDto>();
-            result.AddListErrorMessage(resGenRep.ListErrorMessage);
+            result.AddErrors(resGenRep);
 
             await CloseIsTempConnection(ctx);
         }
@@ -148,7 +149,7 @@ public class KntNoteTypeRepository : KntRepositoryEFBase, IKntNoteTypeRepository
 
             var resGenRep = await noteTypes.DeleteAsync(id);
             if (!resGenRep.IsValid)
-                result.AddListErrorMessage(resGenRep.ListErrorMessage);
+                result.AddErrors(resGenRep);
 
             await CloseIsTempConnection(ctx);
         }

@@ -3,6 +3,7 @@ using System.Collections.Generic;
 using System.Threading.Tasks;
 using KNote.Model.Jobs;
 using KNote.Service.Core;
+using KNote.Service.Resources;
 
 namespace KNote.Service.Jobs;
 
@@ -29,13 +30,13 @@ public sealed class HistoryPurgeJob : IKntJob
     {
         var service = context.Service;
         if (service == null)
-            return KntJobOutcome.Failed("The repository is no longer open here.");
+            return KntJobOutcome.Failed(ServiceTexts.HistoryPurgeJob_TheRepositoryIsNoLongerOpen);
         var touched = new List<Guid>();
-        context.Report(0, 3, "Emptying the deleted notes");
+        context.Report(0, 3, ServiceTexts.HistoryPurgeJob_EmptyingTheDeletedNotes);
         var trash = await KntHistory.PurgeDeletedNotesAsync(service, touched).ConfigureAwait(false);
-        context.Report(1, 3, "Applying the retention");
+        context.Report(1, 3, ServiceTexts.HistoryPurgeJob_ApplyingTheRetention);
         var (notes, copies) = await KntHistory.ApplyRetentionToAllAsync(service, context.Cancel, touched).ConfigureAwait(false);
-        context.Report(2, 3, "Deleting the old rows of the jobs");
+        context.Report(2, 3, ServiceTexts.HistoryPurgeJob_DeletingTheOldRowsOfThe);
         var retention = await KntHistory.RetentionAsync(service).ConfigureAwait(false);
         var jobRows = await KntHistory.PurgeJobRowsAsync(service, retention, DateTime.Now).ConfigureAwait(false);
         context.Report(3, 3, null);
@@ -49,11 +50,13 @@ public sealed class HistoryPurgeJob : IKntJob
     {
         var parts = new List<string>();
         if (copies > 0)
-            parts.Add($"Emptied {copies} {(copies == 1 ? "copy" : "copies")} of {notes} {(notes == 1 ? "note" : "notes")}");
+            parts.Add(copies == 1 ? ServiceTexts.HistoryPurge_EmptiedOneCopy
+                : notes == 1 ? string.Format(ServiceTexts.HistoryPurge_EmptiedCopiesOfOneNote, copies)
+                : string.Format(ServiceTexts.HistoryPurge_EmptiedCopiesOfNotes, copies, notes));
         if (trash > 0)
-            parts.Add($"{trash} deleted {(trash == 1 ? "note" : "notes")} emptied");
+            parts.Add(trash == 1 ? ServiceTexts.HistoryPurge_OneDeletedNoteEmptied : string.Format(ServiceTexts.HistoryPurge_DeletedNotesEmptied, trash));
         if (jobRows > 0)
-            parts.Add($"{jobRows} job {(jobRows == 1 ? "row" : "rows")} removed");
+            parts.Add(jobRows == 1 ? ServiceTexts.HistoryPurge_OneJobRowRemoved : string.Format(ServiceTexts.HistoryPurge_JobRowsRemoved, jobRows));
         return string.Join(" · ", parts);
     }
 }

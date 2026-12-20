@@ -6,6 +6,7 @@ using System.Threading.Tasks;
 using System.ComponentModel.DataAnnotations;
 using System.IO;
 using System.Xml.Serialization;
+using KNote.Model.Resources;
 
 namespace KNote.Model;
 
@@ -76,7 +77,7 @@ public class RepositoryRef : SmartModelDtoBase
     public bool ShouldSerializeLegacyAlias() => RepositoryId == Guid.Empty && !string.IsNullOrEmpty(_legacyAlias);
 
     private string _connectionString;
-    [Required(ErrorMessage = KMSG)]
+    [KntRequired]
     public string ConnectionString
     {
         get { return _connectionString; }
@@ -91,7 +92,7 @@ public class RepositoryRef : SmartModelDtoBase
     }
 
     private string _provider;
-    [Required(ErrorMessage = KMSG)]
+    [KntRequired]
     public string Provider
     {
         get { return _provider; }
@@ -106,7 +107,7 @@ public class RepositoryRef : SmartModelDtoBase
     }
 
     private string _orm;
-    [Required(ErrorMessage = KMSG)]
+    [KntRequired]
     public string Orm
     {
         get { return _orm; }
@@ -121,7 +122,7 @@ public class RepositoryRef : SmartModelDtoBase
     }
 
     private string _resourcesContainer;
-    [Required(ErrorMessage = "Resources continer name is required.")]
+    [KntRequired(nameof(KntTexts.RepositoryRef_ContainerNameRequired))]
     public string ResourcesContainer
     {
         get { return _resourcesContainer; }
@@ -136,7 +137,7 @@ public class RepositoryRef : SmartModelDtoBase
     }
 
     private string _resourcesContainerRootPath;
-    [Required(ErrorMessage = "Resources continer root folder is required.")]
+    [KntRequired(nameof(KntTexts.RepositoryRef_ContainerRootRequired))]
     public string ResourcesContainerRootPath
     {
         get { return _resourcesContainerRootPath; }
@@ -151,7 +152,7 @@ public class RepositoryRef : SmartModelDtoBase
     }
 
     private string _resourcesContainerRootUrl;
-    [Required(ErrorMessage = "Resources continer URL is required.")]
+    [KntRequired(nameof(KntTexts.RepositoryRef_ContainerUrlRequired))]
     public string ResourcesContainerRootUrl
     {
         get { return _resourcesContainerRootUrl; }
@@ -229,7 +230,7 @@ public class RepositoryRef : SmartModelDtoBase
             // A connection string GetConnectionProperties can't split: fall back to the generic name.
         }
 
-        return $"{KntConst.AppName} repository";
+        return string.Format(KntTexts.RepositoryRef_Repository, KntConst.AppName);
     }
 
     public override IEnumerable<ValidationResult> Validate(ValidationContext validationContext)
@@ -272,21 +273,21 @@ public class RepositoryRef : SmartModelDtoBase
         if (Provider != "Microsoft.Data.Sqlite" && Provider != "Microsoft.Data.SqlClient")
         {
             results.Add(new ValidationResult
-             ("Provider is invalid. (Supported providers are Microsoft.Data.SqlClient or Microsoft.Data.Sqlite."
+             (KntTexts.RepositoryRef_ProviderIsInvalidSupportedProvidersAre
              , new[] { "ConnectionString" }));
         }
 
         if (!Directory.Exists(ResourcesContainerRootPath))
         {
             results.Add(new ValidationResult
-             ("Resources root path directory does not exist."
+             (KntTexts.RepositoryRef_ResourcesRootPathDirectoryDoesNot
              , new[] { "ResourcesContainerRootPath" }));
         }
 
         if (Orm != "Dapper" && Orm != "EntityFramework")
         {
             results.Add(new ValidationResult
-             ("ORM is invalid. (Supported ORMs are Dapper or EntityFramework."
+             (KntTexts.RepositoryRef_ORMIsInvalidSupportedORMsAre
              , new[] { "ConnectionString" }));
         }
 
@@ -298,14 +299,14 @@ public class RepositoryRef : SmartModelDtoBase
             if (string.IsNullOrEmpty(directory) || string.IsNullOrEmpty(dataBase))
             {
                 results.Add(new ValidationResult
-                 ("Database directory and file name cannot be empty."
+                 (KntTexts.RepositoryRef_DatabaseDirectoryAndFileNameCannot
                  , new[] { "ConnectionString" }));
             }
 
             if (!Directory.Exists(directory))
             {
                 results.Add(new ValidationResult
-                 ("Database directory does not exist."
+                 (KntTexts.RepositoryRef_DatabaseDirectoryDoesNotExist
                  , new[] { "ConnectionString" }));
             }
         }
@@ -316,7 +317,7 @@ public class RepositoryRef : SmartModelDtoBase
             if (string.IsNullOrEmpty(sqlServer) || string.IsNullOrEmpty(dataBase))
             {
                 results.Add(new ValidationResult
-                 ("Database and sql server name cannot be empty."
+                 (KntTexts.RepositoryRef_DatabaseAndSqlServerNameCannot
                  , new[] { "ConnectionString" }));
             }
         }

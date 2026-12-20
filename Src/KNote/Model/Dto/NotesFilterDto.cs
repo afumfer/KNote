@@ -66,7 +66,7 @@ public class AtrFilterDto : SmartModelDtoBase
     #region Properties 
 
     private Guid _atrId;
-    [Required(ErrorMessage = KMSG)]
+    [KntRequired]
     public Guid AtrId
     {
         get { return _atrId; }
@@ -95,7 +95,7 @@ public class AtrFilterDto : SmartModelDtoBase
     }
 
     private string _value;
-    [Required(ErrorMessage = KMSG)]
+    [KntRequired]
     public string Value
     {
         get { return _value; }

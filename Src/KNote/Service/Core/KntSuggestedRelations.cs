@@ -7,6 +7,7 @@ using KNote.Model;
 using KNote.Model.Core;
 using KNote.Model.Dto;
 using KNote.Service.Jobs;
+using KNote.Service.Resources;
 
 namespace KNote.Service.Core;
 
@@ -33,7 +34,7 @@ internal static class KntSuggestedRelations
         var note = (await service.Repository.Notes.GetAsync(noteId)).Entity;
         if (note == null)
         {
-            result.AddErrorMessage("The note does not exist.");
+            result.AddErrorMessage(ServiceTexts.SuggestedRelations_TheNoteDoesNotExist);
             return result;
         }
 
@@ -71,7 +72,7 @@ internal static class KntSuggestedRelations
         var resKept = await service.Repository.TraceNotes.GetSuggestedAsync(noteId, await KntRelationTypes.SuggestedTypeIdsAsync(service));
         if (!resKept.IsValid)
         {
-            result.AddListErrorMessage(resKept.ListErrorMessage);
+            result.AddErrors(resKept);
             return result;
         }
         var kept = resKept.Entity ?? new();
@@ -124,12 +125,12 @@ internal static class KntSuggestedRelations
 
         if (await KntRelationTypes.IsKNoteTypeAsync(service, request.TraceNoteTypeId))
         {
-            result.AddErrorMessage("This type of relation is KNote's: choose another one.");
+            result.AddErrorMessage(ServiceTexts.SuggestedRelations_ThisTypeOfRelationIsKNote);
             return result;
         }
         if (request.TraceNoteTypeId is Guid typeId && !(await service.Repository.TraceNoteTypes.GetAsync(typeId)).IsValid)
         {
-            result.AddErrorMessage("The type of relation does not exist.");
+            result.AddErrorMessage(ServiceTexts.SuggestedRelations_TheTypeOfRelationDoesNot);
             return result;
         }
 
@@ -159,7 +160,7 @@ internal static class KntSuggestedRelations
         var resPair = new Result<TraceNoteDto>();
         if (!await CheckPairAsync(service, pair.NoteId, pair.OtherNoteId, resPair))
         {
-            result.AddListErrorMessage(resPair.ListErrorMessage);
+            result.AddErrors(resPair);
             return result;
         }
 
@@ -167,7 +168,7 @@ internal static class KntSuggestedRelations
         if (!result.IsValid || dismissedId == Guid.Empty)
         {
             if (result.IsValid)
-                result.AddErrorMessage("The type of the dismissed suggestions could not be created.");
+                result.AddErrorMessage(ServiceTexts.SuggestedRelations_TheTypeOfTheDismissedSuggestions);
             return result;
         }
 
@@ -179,7 +180,7 @@ internal static class KntSuggestedRelations
             TraceNoteTypeId = dismissedId
         }, await KntRelationTypes.SuggestedTypeIdsAsync(service));
         if (!resAdd.IsValid)
-            result.AddListErrorMessage(resAdd.ListErrorMessage);
+            result.AddErrors(resAdd);
         return result;
     }
 
@@ -189,7 +190,7 @@ internal static class KntSuggestedRelations
     {
         if (noteId == Guid.Empty || otherNoteId == Guid.Empty || noteId == otherNoteId)
         {
-            result.AddErrorMessage("Two different notes are required.");
+            result.AddErrorMessage(ServiceTexts.SuggestedRelations_TwoDifferentNotesAreRequired);
             return false;
         }
         var eligible = await KntRelationsMaintainer.EligibleNotesAsync(service, result);
@@ -198,12 +199,12 @@ internal static class KntSuggestedRelations
         var eligibleIds = eligible.Select(n => n.NoteId).ToHashSet();
         if (!eligibleIds.Contains(noteId) || !eligibleIds.Contains(otherNoteId))
         {
-            result.AddErrorMessage("The note does not exist, or KNote does not suggest relations of it.");
+            result.AddErrorMessage(ServiceTexts.SuggestedRelations_TheNoteDoesNotExistOr);
             return false;
         }
         if ((await KntRelationTypes.PairedNoteIdsAsync(service, noteId)).Contains(otherNoteId))
         {
-            result.AddErrorMessage("These notes are already related, or the suggestion was dismissed.");
+            result.AddErrorMessage(ServiceTexts.SuggestedRelations_TheseNotesAreAlreadyRelatedOr);
             return false;
         }
         return true;

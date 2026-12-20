@@ -2,6 +2,7 @@
 using System.Collections.Generic;
 using System.Linq;
 using System.Text;
+using KNote.Model.Resources;
 using static System.Net.WebRequestMethods;
 
 namespace KNote.Model;
@@ -21,10 +22,46 @@ public static class KntConst
     // attachments of the assistant and the images of the chat room keep MaxLenResourceFile.
     public static long MaxLenNoteResourceFile { get; private set; } = 200L * 1024 * 1024;
     public static string VirtualHostNameToFolderMapping = @"https://knote.resources";
-    public static Dictionary<EnumKAttributeDataType, string> KAttributes { get; private set; }
-    public static Dictionary<EnumAlarmType, string> AlarmType { get; private set; }   
-    public static Dictionary<EnumNotificationType, string> NotificationType { get; private set; }    
-    public static Dictionary<EnumActionType, string> ActionType { get; private set; }
+    // The names of these kinds, in the language of the interface (a new dictionary each time: never frozen in one language).
+    public static Dictionary<EnumKAttributeDataType, string> KAttributes => new()
+    {
+        { EnumKAttributeDataType.String, KntTexts.AttributeType_String },
+        { EnumKAttributeDataType.TextArea, KntTexts.AttributeType_TextArea },
+        { EnumKAttributeDataType.Int, KntTexts.AttributeType_Integer },
+        { EnumKAttributeDataType.Double, KntTexts.AttributeType_Double },
+        { EnumKAttributeDataType.DateTime, KntTexts.AttributeType_DateTime },
+        { EnumKAttributeDataType.Bool, KntTexts.AttributeType_Boolean },
+        { EnumKAttributeDataType.TabulatedValue, KntTexts.AttributeType_TabulatedValue },
+        { EnumKAttributeDataType.TagsValue, KntTexts.AttributeType_TagsValue }
+    };
+
+    public static Dictionary<EnumAlarmType, string> AlarmType => new()
+    {
+        { EnumAlarmType.Standard, KntTexts.AlarmType_Standard },
+        { EnumAlarmType.Daily, KntTexts.AlarmType_Daily },
+        { EnumAlarmType.Weekly, KntTexts.AlarmType_Weekly },
+        { EnumAlarmType.Monthly, KntTexts.AlarmType_Monthly },
+        { EnumAlarmType.Annual, KntTexts.AlarmType_Annual },
+        { EnumAlarmType.InMinutes, KntTexts.AlarmType_InMinutes }
+    };
+
+    public static Dictionary<EnumNotificationType, string> NotificationType => new()
+    {
+        { EnumNotificationType.PostIt, KntTexts.NotificationType_PostIt },
+        { EnumNotificationType.Email, KntTexts.NotificationType_Email },
+        { EnumNotificationType.AppInfo, KntTexts.NotificationType_AppInfo },
+        { EnumNotificationType.ExecuteKntScript, KntTexts.NotificationType_ExecuteKntScript }
+    };
+
+    public static Dictionary<EnumActionType, string> ActionType => new()
+    {
+        { EnumActionType.UserAlarm, KntTexts.ActionType_UserAlarm },
+        { EnumActionType.NoteAlarm, KntTexts.ActionType_NoteAlarm },
+        { EnumActionType.UserMessage, KntTexts.ActionType_UserMessage },
+        { EnumActionType.NoteMessage, KntTexts.ActionType_NoteMessage },
+        { EnumActionType.ScriptExecution, KntTexts.ActionType_ScriptExecution }
+    };
+
     public static Dictionary<EnumRoles, string> Roles { get; private set; }
     public static Dictionary<EnumStatus, string> Status { get; private set; }
 
@@ -223,18 +260,6 @@ public static class KntConst
 
     static KntConst()
     {
-        KAttributes = new Dictionary<EnumKAttributeDataType, string>
-        {
-            { EnumKAttributeDataType.String, "String"},
-            { EnumKAttributeDataType.TextArea, "Text Area"},
-            { EnumKAttributeDataType.Int, "Integer"},
-            { EnumKAttributeDataType.Double, "Double"},
-            { EnumKAttributeDataType.DateTime, "Date Time"},
-            { EnumKAttributeDataType.Bool, "Boolean"},
-            { EnumKAttributeDataType.TabulatedValue, "Tabulated Value"},
-            { EnumKAttributeDataType.TagsValue, "Tags Value"}
-        };
-
         Roles = new Dictionary<EnumRoles, string>
         {
             { EnumRoles.Guest, "Guest"},
@@ -247,33 +272,6 @@ public static class KntConst
         {
             { EnumStatus.Resolved, "Resolved"},
             { EnumStatus.AlarmsPending, "Alarms Pending"}
-        };
-
-        AlarmType = new Dictionary<EnumAlarmType, string>
-        {
-            { EnumAlarmType.Standard, "Standard" },
-            { EnumAlarmType.Daily, "Daily" },
-            { EnumAlarmType.Weekly, "Weekly" },
-            { EnumAlarmType.Monthly, "Monthly" },
-            { EnumAlarmType.Annual, "Annual" },
-            { EnumAlarmType.InMinutes, "InMinutes" }
-        };
-
-        NotificationType = new Dictionary<EnumNotificationType, string> 
-        {                
-            { EnumNotificationType.PostIt, "PostIt" },
-            { EnumNotificationType.Email, "Email" },
-            { EnumNotificationType.AppInfo, "Application info" },
-            { EnumNotificationType.ExecuteKntScript, "Execute KntScript" }
-        };
-
-        ActionType = new Dictionary<EnumActionType, string> 
-        {
-            { EnumActionType.UserAlarm, "User Alarm" },
-            { EnumActionType.NoteAlarm, "Note Alarm" },
-            { EnumActionType.UserMessage, "User Message" },
-            { EnumActionType.NoteMessage, "Note Message" },
-            { EnumActionType.ScriptExecution, "Script Execution" }
         };
 
         StringBuilder info = new();

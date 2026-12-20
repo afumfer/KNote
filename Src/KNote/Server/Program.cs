@@ -22,6 +22,7 @@ using KNote.Server.Local;
 using KNote.MessageBroker.RabbitMQ;
 using KNote.Service.Core;
 using Microsoft.Extensions.Logging;
+using KNote.Server.Resources;
 
 // KNote Local (a data folder: Local__DataPath, or the Local environment): its logs go to the data folder.
 var localData = KntLocalData.FromEnvironment();
@@ -104,12 +105,12 @@ try
                 var repository = repositories.FindForUser(context.Principal);
                 if (repository == null)
                 {
-                    context.Fail("The session is not in a repository of this server.");
+                    context.Fail(ServerTexts.Program_TheSessionIsNotInA);
                     return;
                 }
                 var stamps = services.GetRequiredService<KntPasswordStamps>();
                 if (!await stamps.IsValidAsync(context.Principal, repository, repositories))
-                    context.Fail("The session is closed: the password of the user has changed.");
+                    context.Fail(ServerTexts.Program_TheSessionIsClosedThePassword);
             }
         };
     });

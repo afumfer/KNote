@@ -1193,7 +1193,7 @@ public class NoteEditorCtrl : CtrlNoteEditorEmbeddableBase<IViewNoteEditorEmbedd
     {
         var scanned = await Service.ResourceContent.GetScannedDocumentsAsync(resource.ResourceId);
         var result = new Result<ScannedDocumentDto> { Entity = scanned.Entity?.FirstOrDefault() };
-        result.AddListErrorMessage(scanned.ListErrorMessage);
+        result.AddErrors(scanned);
         return result;
     }
 
@@ -1221,10 +1221,10 @@ public class NoteEditorCtrl : CtrlNoteEditorEmbeddableBase<IViewNoteEditorEmbedd
                 var res = await AiPageTranscriber.TranscribeAsync(Service, chatClient, provider, document.ResourceId, pages[i], Store.Logger, cancellationToken);
                 if (res.IsValid)
                     transcribed++;
-                else if (!res.ListErrorMessage.Contains(AiTranscriptionRules.NotPendingMessage))
+                else if (!res.HasError(KntErrorCodes.NotPendingTranscription))
                 {
                     errors.Add($"{DocumentTexts.PageHeading(pages[i])}: {res.ErrorMessage}");
-                    if (res.ListErrorMessage.Contains(AiDocumentRules.FileNotAvailableMessage))
+                    if (res.HasError(KntErrorCodes.FileNotAvailable))
                         break;
                 }
             }

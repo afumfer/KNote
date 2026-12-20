@@ -8,6 +8,7 @@ using KNote.Model.Core;
 using KNote.Model.Dto;
 using KNote.Service.Core;
 using Microsoft.Extensions.Logging;
+using KNote.Service.Resources;
 
 namespace KNote.Service.ServicesCommands;
 
@@ -52,7 +53,7 @@ public class KntKnowledgeSaveSettingsAsyncCommand : KntCommandServiceBase<Knowle
         var written = await KntKnowledgeNotes.WriteSettingsAsync(Service, settings);
         if (!written.IsValid)
         {
-            result.AddListErrorMessage(written.ListErrorMessage);
+            result.AddErrors(written);
             return result;
         }
         await KntHistory.NoteStructureAsync(Service, HistoryEntities.SystemValue, HistoryRules.SettingId(KntConst.AiScope, KntConst.AiKnowledgeSettingsKey),
@@ -211,7 +212,7 @@ public class KntKnowledgeCreateCardAsyncCommand : KntCommandServiceBase<Knowledg
         var created = await Service.Notes.NewAsync(new NoteInfoDto { NoteTypeId = structure.CardTypeId });
         if (!created.IsValid)
         {
-            result.AddListErrorMessage(created.ListErrorMessage);
+            result.AddErrors(created);
             return result;
         }
         var note = created.Entity;
@@ -230,7 +231,7 @@ public class KntKnowledgeCreateCardAsyncCommand : KntCommandServiceBase<Knowledg
         var saved = await Service.Notes.SaveAsync(note);
         if (!saved.IsValid)
         {
-            result.AddListErrorMessage(saved.ListErrorMessage);
+            result.AddErrors(saved);
             return result;
         }
 
@@ -261,7 +262,7 @@ public class KntKnowledgePrepareCardAsyncCommand : KntCommandServiceBase<Knowled
     {
         var result = new Result();
         if (Param == null || Param.NoteId == Guid.Empty)
-            result.AddErrorMessage("The card to write is required.");
+            result.AddErrorMessage(ServiceTexts.Knowledge_TheCardToWriteIsRequired);
         return result;
     }
 
@@ -331,14 +332,14 @@ public class KntKnowledgeSaveCardAsyncCommand : KntCommandServiceBase<KnowledgeC
     {
         var result = new Result();
         if (Param?.Request == null || Param.Request.NoteId == Guid.Empty)
-            result.AddErrorMessage("The card to write is required.");
+            result.AddErrorMessage(ServiceTexts.Knowledge_TheCardToWriteIsRequired);
         else if (string.IsNullOrWhiteSpace(Param.CurrentState) && string.IsNullOrWhiteSpace(Param.Facts))
-            result.AddErrorMessage("The AI wrote nothing.");
+            result.AddErrorMessage(ServiceTexts.Knowledge_TheAIWroteNothing);
         else if (Param.Prepared?.Sources?.Notes == null
             || (Param.Prepared.Sources.Notes.Count == 0 && !(Param.Prepared.Update?.Unchanged?.Count > 0)))
             result.AddErrorMessage(KntKnowledgeTexts.NoSources);
         else if (string.IsNullOrWhiteSpace(Param.Model))
-            result.AddErrorMessage("The model that wrote the card is required.");
+            result.AddErrorMessage(ServiceTexts.Knowledge_TheModelThatWroteTheCard);
         return result;
     }
 
@@ -420,7 +421,7 @@ public class KntKnowledgeSaveCardAsyncCommand : KntCommandServiceBase<KnowledgeC
             saved = await Service.Notes.SaveExtendedAsync(note);
         if (!saved.IsValid)
         {
-            result.AddListErrorMessage(saved.ListErrorMessage);
+            result.AddErrors(saved);
             return result;
         }
 
@@ -469,7 +470,7 @@ public class KntKnowledgeNextCardToMaintainAsyncCommand : KntCommandServiceBase<
         var classifications = await Repository.Notes.GetClassificationsAsync();
         if (!classifications.IsValid)
         {
-            result.AddListErrorMessage(classifications.ListErrorMessage);
+            result.AddErrors(classifications);
             return result;
         }
         var context = await KntNoisePolicy.LoadContextAsync(Service);
@@ -503,7 +504,7 @@ public class KntKnowledgeNextCardToMaintainAsyncCommand : KntCommandServiceBase<
         var changed = await Repository.History.GetNotesChangedBetweenAsync(date, null);
         if (!changed.IsValid)
         {
-            result.AddListErrorMessage(changed.ListErrorMessage);
+            result.AddErrors(changed);
             return null;
         }
         var changedSince = changed.Entity.Select(r => r.EntityId).Where(existing.Contains).ToHashSet();
@@ -547,7 +548,7 @@ public class KntKnowledgeNextCardToMaintainAsyncCommand : KntCommandServiceBase<
         var resNote = await Service.Notes.GetAsync(card.NoteId);
         if (!resNote.IsValid)
         {
-            result.AddListErrorMessage(resNote.ListErrorMessage);
+            result.AddErrors(resNote);
             return false;
         }
         var note = resNote.Entity;
@@ -558,7 +559,7 @@ public class KntKnowledgeNextCardToMaintainAsyncCommand : KntCommandServiceBase<
             saved = await Service.Notes.SaveAsync(note);
         if (!saved.IsValid)
         {
-            result.AddListErrorMessage(saved.ListErrorMessage);
+            result.AddErrors(saved);
             return false;
         }
         due.Card.State = KntConst.KnowledgeArchived;
@@ -636,9 +637,9 @@ public class KntKnowledgeMarkContradictionReviewedAsyncCommand : KntCommandServi
     {
         var result = new Result();
         if (Param == null || Param.NoteId == Guid.Empty || string.IsNullOrWhiteSpace(Param.Hash))
-            result.AddErrorMessage("The contradiction to mark is required.");
+            result.AddErrorMessage(ServiceTexts.Knowledge_TheContradictionToMarkIsRequired);
         else if ((Param.Comment?.Trim().Length ?? 0) > KnowledgeCard.MaxReviewCommentLength)
-            result.AddErrorMessage($"The comment is too long: at most {KnowledgeCard.MaxReviewCommentLength} characters.");
+            result.AddErrorMessage(string.Format(ServiceTexts.Knowledge_TheCommentIsTooLongAt, KnowledgeCard.MaxReviewCommentLength));
         return result;
     }
 
@@ -665,7 +666,7 @@ public class KntKnowledgeMarkContradictionReviewedAsyncCommand : KntCommandServi
         var saved = await Service.Notes.SaveAsync(note);
         if (!saved.IsValid)
         {
-            result.AddListErrorMessage(saved.ListErrorMessage);
+            result.AddErrors(saved);
             return result;
         }
         result.Entity = KnowledgeCard.Info(saved.Entity);
@@ -790,7 +791,7 @@ public class KntKnowledgeGetCardsToReviewAsyncCommand : KntCommandServiceBase<Re
             var note = await Service.Notes.GetAsync(card.NoteId);
             if (!note.IsValid)
             {
-                result.AddListErrorMessage(note.ListErrorMessage);
+                result.AddErrors(note);
                 return result;
             }
             var reviewed = (card.Header?.ReviewedContradictions ?? new List<string>()).ToHashSet();
@@ -947,7 +948,7 @@ public class KntKnowledgeAddNotesToCardAsyncCommand : KntCommandServiceBase<Know
             var saved = await KntKnowledgeCommandsCommon.SaveHeaderAsync(Service, note, card.Header, new Result<KnowledgeCardInfoDto>());
             if (!saved.IsValid)
             {
-                result.AddListErrorMessage(saved.ListErrorMessage);
+                result.AddErrors(saved);
                 return result;
             }
             card = saved.Entity;
@@ -1134,7 +1135,7 @@ internal static class KntKnowledgeCommandsCommon
         var saved = await service.Notes.SaveAsync(note);
         if (!saved.IsValid)
         {
-            result.AddListErrorMessage(saved.ListErrorMessage);
+            result.AddErrors(saved);
             return result;
         }
         await KntKnowledgeNotes.WriteCatalogAsync(service, structure, DateTime.Now);
@@ -1150,7 +1151,7 @@ internal static class KntKnowledgeCommandsCommon
         var saved = await service.Notes.SaveAsync(note);
         if (!saved.IsValid)
         {
-            result.AddListErrorMessage(saved.ListErrorMessage);
+            result.AddErrors(saved);
             return result;
         }
         result.Entity = KnowledgeCard.Info(saved.Entity);
@@ -1221,7 +1222,7 @@ internal static class KntKnowledgeCommandsCommon
         var classifications = await service.Repository.Notes.GetClassificationsAsync();
         if (!classifications.IsValid)
         {
-            result.AddListErrorMessage(classifications.ListErrorMessage);
+            result.AddErrors(classifications);
             return null;
         }
         var context = await KntNoisePolicy.LoadContextAsync(service);
@@ -1249,35 +1250,34 @@ internal static class KntKnowledgeCommandsCommon
 /// <summary>The texts of the commands of the knowledge base, common to both apps.</summary>
 public static class KntKnowledgeTexts
 {
-    public const string NotACard = "It is not a card of the knowledge base.";
-    public const string NoSources = "No note talks about the subject of the card: change its name, or give it notes to start from.";
+    public static string NotACard => ServiceTexts.Knowledge_ItIsNotACardOf;
+    public static string NoSources => ServiceTexts.Knowledge_NoNoteTalksAboutTheSubject;
 
     public static string EditedByHand(string name) =>
-        $"«{name}» was edited by hand: KNote doesn't write it again by itself. «Rewrite» does (its version before stays in its history), " +
-        "or write in «People's notes», which KNote never changes.";
+        string.Format(ServiceTexts.Knowledge_WasEditedByHandKNoteDoesn, name);
 
-    public static string Archived(string name) => $"«{name}» is archived: it is not written again.";
+    public static string Archived(string name) => string.Format(ServiceTexts.Knowledge_IsArchivedItIsNotWritten, name);
 
-    public const string MaintenanceNeverRewrites = "The maintenance of the knowledge base never rewrites a card: only a person asks for «Rewrite».";
+    public static string MaintenanceNeverRewrites => ServiceTexts.Knowledge_TheMaintenanceOfTheKnowledgeBase;
 
     public static string UpToDate(string name, DateTime since) =>
-        $"Nothing changed since {since:yyyy-MM-dd HH:mm}: «{name}» is up to date. «Rewrite» writes it again from all its notes.";
+        string.Format(ServiceTexts.Knowledge_NothingChangedSinceIsUpTo, since, name);
 
-    public static string NoStartNote(int number) => $"There is no note #{number} to start from (or it is a note of KNote).";
+    public static string NoStartNote(int number) => string.Format(ServiceTexts.Knowledge_ThereIsNoNoteToStart, number);
 
-    public const string NoSuchContradiction = "The card no longer has that contradiction: it was written again meanwhile.";
+    public static string NoSuchContradiction => ServiceTexts.Knowledge_TheCardNoLongerHasThat;
 
-    public static string WrittenMeanwhile(string name) => $"«{name}» was written again meanwhile: bring it up to date again.";
+    public static string WrittenMeanwhile(string name) => string.Format(ServiceTexts.Knowledge_WasWrittenAgainMeanwhileBringIt, name);
 
     public static string WithoutHeader(string name) =>
-        $"«{name}» lost the hidden data KNote keeps at its beginning (a person edited it): «Rewrite» writes it again with them.";
+        string.Format(ServiceTexts.Knowledge_LostTheHiddenDataKNoteKeeps, name);
 
-    public const string AddFromWhere = "Choose a candidate or a saved extraction to add its notes.";
+    public static string AddFromWhere => ServiceTexts.Knowledge_ChooseACandidateOrASaved;
 
-    public static string NothingToAdd(string name) => $"«{name}» has all those notes already.";
+    public static string NothingToAdd(string name) => string.Format(ServiceTexts.Knowledge_HasAllThoseNotesAlready, name);
 
     public static string CardFull(string name) =>
-        $"«{name}» has {KnowledgeAddRules.MaxCardNotes} notes chosen by people already, the most a card reads: no more can be added.";
+        string.Format(ServiceTexts.Knowledge_HasNotesChosenByPeopleAlready, name, KnowledgeAddRules.MaxCardNotes);
 
-    public static string NotEdited(string name) => $"«{name}» is as KNote wrote it: there is no edition to keep.";
+    public static string NotEdited(string name) => string.Format(ServiceTexts.Knowledge_IsAsKNoteWroteItThere, name);
 }

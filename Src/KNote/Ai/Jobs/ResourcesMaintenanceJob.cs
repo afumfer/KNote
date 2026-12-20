@@ -5,6 +5,7 @@ using KNote.Model.Jobs;
 using KNote.Service.Core;
 using KNote.Service.Jobs;
 using Microsoft.Extensions.AI;
+using KNote.Ai.Resources;
 
 namespace KNote.Ai.Jobs;
 
@@ -48,7 +49,7 @@ public sealed class ResourcesMaintenanceJob : IKntJob, IKntJobServiceCondition
     {
         var service = context.Service;
         if (service == null)
-            return KntJobOutcome.Failed("The repository is no longer open here.");
+            return KntJobOutcome.Failed(AiTexts.KnowledgeMaintenanceJob_TheRepositoryIsNoLongerOpen);
         if (await ResourcesMaintenance.CannotMaintainAsync(service).ConfigureAwait(false) is string reason)
             return KntJobOutcome.NothingToDo(reason);
         var (provider, noModel) = await ModelAsync(service).ConfigureAwait(false);
@@ -73,7 +74,7 @@ public sealed class ResourcesMaintenanceJob : IKntJob, IKntJobServiceCondition
 
         var progress = result.Entity;
         if (!result.IsValid && progress == null)
-            return KntJobOutcome.Failed(result.ListErrorMessage.FirstOrDefault() ?? "The photos and the documents could not be processed.");
+            return KntJobOutcome.Failed(result.ListErrorMessage.FirstOrDefault() ?? AiTexts.ResourcesMaintenanceJob_ThePhotosAndTheDocumentsCould);
         var items = progress.PhotosDescribed + progress.DocumentsRead + progress.PagesTranscribed + progress.DocumentsSummarized;
         if (progress.Phase == EnumResourceProcessingPhase.Completed && items == 0 && progress.ErrorsCount == 0 && !progress.LimitReached)
             return KntJobOutcome.NothingToDo();

@@ -3,6 +3,7 @@ using System.Linq;
 using System.Text;
 using System.Text.RegularExpressions;
 using KNote.Model.Dto;
+using KNote.Model.Resources;
 
 namespace KNote.Model;
 
@@ -132,10 +133,10 @@ public static class ResourceDescriptionRules
     public static string Author(string description, bool descriptionByUser, string descriptionModel, string name)
     {
         if (!string.IsNullOrEmpty(descriptionModel))
-            return $"Written by the AI ({descriptionModel}).";
+            return string.Format(KntTexts.ResourceDescription_WrittenByTheAI, descriptionModel);
         if (!HasOwnDescription(description, name))
-            return descriptionByUser ? "Locked without a description: the AI won't describe this resource." : "";
-        return descriptionByUser ? "Written by a person." : "Written by a person, not locked: the AI may rewrite it and this text would be lost.";
+            return descriptionByUser ? KntTexts.ResourceDescription_LockedWithoutADescriptionTheAI : "";
+        return descriptionByUser ? KntTexts.ResourceDescription_WrittenByAPerson : KntTexts.ResourceDescription_WrittenByAPersonNotLocked;
     }
 
     /// <summary>Whether a person's text is not protected: the editors show <see cref="Author"/> as a warning.</summary>

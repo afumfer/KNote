@@ -6,6 +6,7 @@ using System.Text;
 using System.Text.Json;
 using System.Text.RegularExpressions;
 using KNote.Model.Dto;
+using KNote.Model.Resources;
 
 namespace KNote.Model.Core;
 
@@ -90,7 +91,7 @@ public static class DocumentTranslationRules
     /// <summary>Why the context is too small to translate (a part doesn't fit in a call), or null.</summary>
     public static string ContextTooSmall(int contextTokens, int callCharacters) =>
         callCharacters < MaxPartLength
-            ? $"The context of the model ({contextTokens} tokens) is too small to translate: give its provider a larger «Context size»."
+            ? string.Format(KntTexts.DocumentTranslation_TheContextOfTheModelTokens, contextTokens)
             : null;
 
     /// <summary>

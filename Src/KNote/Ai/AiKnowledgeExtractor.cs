@@ -5,6 +5,7 @@ using KNote.Model.Dto;
 using KNote.Service.Core;
 using Microsoft.Extensions.AI;
 using Microsoft.Extensions.Logging;
+using KNote.Ai.Resources;
 
 namespace KNote.Ai;
 
@@ -38,7 +39,7 @@ public static class AiKnowledgeExtractor
         var extraction = request.Extraction;
         if (extraction.Concepts == null && createChatClient == null)
         {
-            result.AddErrorMessage("The concepts of the request are asked to the AI: a model is required.");
+            result.AddErrorMessage(AiTexts.AiKnowledgeExtractor_TheConceptsOfTheRequestAre);
             return result;
         }
 
@@ -46,7 +47,7 @@ public static class AiKnowledgeExtractor
         var prepared = await service.Summaries.PrepareExtractionAsync(With(extraction, concepts), cancellationToken);
         if (!prepared.IsValid)
         {
-            result.AddListErrorMessage(prepared.ListErrorMessage);
+            result.AddErrors(prepared);
             result.NotAuthorized = prepared.NotAuthorized;
             return result;
         }

@@ -3,6 +3,7 @@ using System.Linq;
 using System.Text;
 using System.Text.RegularExpressions;
 using KNote.Model.Dto;
+using KNote.Model.Resources;
 
 namespace KNote.Model;
 
@@ -12,19 +13,19 @@ namespace KNote.Model;
 /// </summary>
 public static class DocumentTexts
 {
-    public const string ReadDocument = "Read document";
-    public const string ReadAgain = "Read again";
-    public const string ScannedPage = "Scanned page: transcription pending";
-    public const string ScannedPageHelp = "Its transcription comes later; meanwhile, the text of its OCR layer, if it has one.";
-    public const string ReadAgainQuestion = "The document has been read already. Read it again, in case KNote reads it better now?";
-    public const string NothingRead = "Nothing was read from it.";
+    public static string ReadDocument => KntTexts.Document_ReadDocument;
+    public static string ReadAgain => KntTexts.Document_ReadAgain;
+    public static string ScannedPage => KntTexts.Document_ScannedPageTranscriptionPending;
+    public static string ScannedPageHelp => KntTexts.Document_ItsTranscriptionComesLaterMeanwhileThe;
+    public static string ReadAgainQuestion => KntTexts.Document_TheDocumentHasBeenReadAlready;
+    public static string NothingRead => KntTexts.Document_NothingWasReadFromIt;
 
     public static string State(EnumExtractedState state) => state switch
     {
-        EnumExtractedState.NotRead => "Not read yet. Read it to see its text and to find it by what it says.",
-        EnumExtractedState.Partial => "Read, with scanned pages pending transcription.",
+        EnumExtractedState.NotRead => KntTexts.Document_NotReadYetReadItTo,
+        EnumExtractedState.Partial => KntTexts.Document_ReadWithScannedPagesPendingTranscription,
         EnumExtractedState.Complete => "Read.",
-        EnumExtractedState.Unreadable => "It can't be read: it is protected, encrypted or damaged.",
+        EnumExtractedState.Unreadable => KntTexts.Document_ItCanTBeReadIt,
         _ => ""
     };
 
@@ -36,21 +37,21 @@ public static class DocumentTexts
         if (read.State == EnumExtractedState.Unreadable)
             return State(read.State);
 
-        var pages = read.Pages > 1 ? $" {read.Pages} pages" : "";
+        var pages = read.Pages > 1 ? string.Format(KntTexts.Document_Pages, read.Pages) : "";
         if (read.PagesToTranscribe == 0)
             return $"Read{(pages.Length > 0 ? ":" + pages : "")}.";
-        return $"Read:{pages}, {read.PagesToTranscribe} of them scanned. {ScannedPageHelp}";
+        return string.Format(KntTexts.Document_ReadOfThemScanned, pages, read.PagesToTranscribe, ScannedPageHelp);
     }
 
-    public static string PageHeading(int number) => $"Page {number}";
+    public static string PageHeading(int number) => string.Format(KntTexts.Document_Page, number);
 
     // KNote Atlas 4.5b: transcribing the scanned pages of one document, and the pages transcribed in the viewers.
-    public const string TranscribePages = "Transcribe scanned pages";
-    public const string AutomaticTranscription = "Automatic transcription";
-    public const string AutomaticTranscriptionHelp = "Written by the AI from the scanned page: it may be wrong in a page of poor quality.";
-    public const string SeeOriginalPage = "See the original page";
-    public const string WithOcrPages = "Also the pages with the text of an old recognition (OCR layer), usually worse";
-    public const string NoPagesToTranscribe = "There are no scanned pages to transcribe in this document.";
+    public static string TranscribePages => KntTexts.Document_TranscribeScannedPages;
+    public static string AutomaticTranscription => KntTexts.Document_AutomaticTranscription;
+    public static string AutomaticTranscriptionHelp => KntTexts.Document_WrittenByTheAIFromThe;
+    public static string SeeOriginalPage => KntTexts.Document_SeeTheOriginalPage;
+    public static string WithOcrPages => KntTexts.ResourceProcessing_AlsoThePagesWithTheText;
+    public static string NoPagesToTranscribe => KntTexts.Document_ThereAreNoScannedPagesTo;
 
     /// <summary>
     /// What transcribing the pages of a document is going to do, before it starts: how many pages, with which model, how long
@@ -58,24 +59,24 @@ public static class DocumentTexts
     /// </summary>
     public static string TranscriptionConfirmation(int pages, ResourceDescriberDto describer, double? secondsPerPage)
     {
-        var text = $"The AI transcribes {ResourceProcessingTexts.Pages(pages)} of this document with the model {describer.Model}, one after another.";
+        var text = string.Format(KntTexts.Document_TheAITranscribesOfThisDocument, ResourceProcessingTexts.Pages(pages), describer.Model);
         if (ResourceProcessingRules.EstimateSeconds(pages, secondsPerPage) is double seconds && pages > 0)
-            text += $" It should take about {SemanticIndexTexts.Duration(seconds)}.";
+            text += string.Format(KntTexts.ResourceProcessing_ItShouldTakeAbout, SemanticIndexTexts.Duration(seconds));
         if (describer.IsPaid)
-            text += $" {describer.Model} is a paid model: the pages are sent to its provider.";
-        return text + " Each page is kept as soon as it is transcribed: canceling keeps them, and you can go on later.";
+            text += string.Format(KntTexts.Document_IsAPaidModelThePages, describer.Model);
+        return text + KntTexts.Document_EachPageIsKeptAsSoon;
     }
 
     public static string TranscriptionProgress(int done, int total) =>
-        $"Transcribing page {Math.Min(done + 1, total)} of {total}…";
+        string.Format(KntTexts.Document_TranscribingPageOf, Math.Min(done + 1, total), total);
 
     /// <summary>What transcribing the pages of a document did.</summary>
     public static string TranscriptionResult(int transcribed, int total, bool canceled, bool summarized)
     {
         var text = canceled
-            ? $"Canceled after {ResourceProcessingTexts.Pages(transcribed)} transcribed: what is done is kept."
-            : $"{transcribed} of {total} scanned pages transcribed.";
-        return summarized ? text + " Its short summary was written too." : text;
+            ? string.Format(KntTexts.Document_CanceledAfterTranscribedWhatIsDone, ResourceProcessingTexts.Pages(transcribed))
+            : string.Format(KntTexts.Document_OfScannedPagesTranscribed, transcribed, total);
+        return summarized ? text + KntTexts.Document_ItsShortSummaryWasWrittenToo : text;
     }
 
     /// <summary>
@@ -105,7 +106,7 @@ public static class DocumentTexts
 
     /// <summary>How much of the text is shown (null: all of it).</summary>
     public static string Showing(int pagesShown, int pagesCount) =>
-        pagesShown < pagesCount ? $"Showing pages 1–{pagesShown} of {pagesCount}." : null;
+        pagesShown < pagesCount ? string.Format(KntTexts.Document_ShowingPages1Of, pagesShown, pagesCount) : null;
 
     /// <summary>
     /// A kept text as a person reads it (ClientWin's text box): the pages of a PDF with their heading and the scanned ones
@@ -133,10 +134,10 @@ public static class DocumentTexts
     }
 
     // KNote Atlas, stage 2 (2.1b2): the text selected in the text of a document, copied to the description of its note.
-    public const string CopyToDescription = "Copy to description";
-    public const string CopyToDescriptionHelp = "Copy the selected text to the description of the note, where its cursor is";
-    public const string SelectTextFirst = "Select some text of the document first.";
-    public const string CopiedToDescription = "Copied to the description: save the note to keep it.";
+    public static string CopyToDescription => KntTexts.Document_CopyToDescription;
+    public static string CopyToDescriptionHelp => KntTexts.Document_CopyTheSelectedTextToThe;
+    public static string SelectTextFirst => KntTexts.Document_SelectSomeTextOfTheDocument;
+    public static string CopiedToDescription => KntTexts.Document_CopiedToTheDescriptionSaveThe;
 
     /// <summary>
     /// The text selected, as it goes to the description: without what KNote shows around it (the headings of the pages and the marks

@@ -5,6 +5,7 @@ using KNote.Model.Core;
 using KNote.Model.Dto;
 using KNote.Service.Core;
 using Microsoft.Extensions.AI;
+using KNote.Ai.Resources;
 
 namespace KNote.Ai;
 
@@ -15,7 +16,7 @@ namespace KNote.Ai;
 public partial class KNoteAiTools
 {
     private const int MaxCardText = 500;
-    private const string EmailAlarmNotice = " (sent only if KNote's email alarms are on)";
+    private static string EmailAlarmNotice => AiTexts.AiActionTools_SentOnlyIfKNoteSEmail;
 
     private readonly HashSet<string> _autoApprovedKinds = new();
     private readonly HashSet<Guid> _newNoteIds = new();
@@ -69,7 +70,7 @@ public partial class KNoteAiTools
         if (action.NoteId is Guid noteId && !_host.CanChangeNote(noteId))
         {
             action.Status = EnumAiActionStatus.Failed;
-            action.Result = "The note is open in an editor: close it and ask again.";
+            action.Result = AiTexts.AiActionTools_TheNoteIsOpenInAn;
             return;
         }
 
@@ -229,7 +230,7 @@ public partial class KNoteAiTools
         var action = new AiActionDto
         {
             Kind = AiActionRules.CreateNote,
-            Text = $"Create the note ({topic})",
+            Text = string.Format(AiTexts.AiActionTools_CreateTheNote, topic),
             Topic = topic,
             Content = content,
             FolderId = target.FolderId,
@@ -266,7 +267,7 @@ public partial class KNoteAiTools
         return await ProposeAsync(new AiActionDto
         {
             Kind = AiActionRules.AppendToNote,
-            Text = $"Add to #{noteNumber} ({note.Topic}): {Shown(content)}",
+            Text = string.Format(AiTexts.AiActionTools_AddTo, noteNumber, note.Topic, Shown(content)),
             NoteId = note.NoteId,
             NoteNumber = noteNumber,
             Content = content
@@ -298,7 +299,7 @@ public partial class KNoteAiTools
         return await ProposeAsync(new AiActionDto
         {
             Kind = AiActionRules.ReplaceNoteText,
-            Text = $"Replace the whole text of #{noteNumber} ({note.Topic}), {note.Description?.Length ?? 0} → {text.Length} characters",
+            Text = string.Format(AiTexts.AiActionTools_ReplaceTheWholeTextOfCharacters, noteNumber, note.Topic, note.Description?.Length ?? 0, text.Length),
             NoteId = note.NoteId,
             NoteNumber = noteNumber,
             Content = content,
@@ -330,7 +331,7 @@ public partial class KNoteAiTools
         return await ProposeAsync(new AiActionDto
         {
             Kind = AiActionRules.MoveNote,
-            Text = $"Move #{noteNumber} ({note.Topic}) from {folders.Path(note.FolderId)} to {folders.Path(target.FolderId)}",
+            Text = string.Format(AiTexts.AiActionTools_MoveFromTo, noteNumber, note.Topic, folders.Path(note.FolderId), folders.Path(target.FolderId)),
             NoteId = note.NoteId,
             NoteNumber = noteNumber,
             FolderId = target.FolderId
@@ -355,7 +356,7 @@ public partial class KNoteAiTools
         return await ProposeAsync(new AiActionDto
         {
             Kind = AiActionRules.AttachFile,
-            Text = $"Attach {file.FileName} to #{noteNumber} ({note.Topic})",
+            Text = string.Format(AiTexts.AiActionTools_AttachTo, file.FileName, noteNumber, note.Topic),
             NoteId = note.NoteId,
             NoteNumber = noteNumber,
             SessionNoteId = _sessionNoteId,
@@ -395,16 +396,16 @@ public partial class KNoteAiTools
         if (AiActionRules.ChangeTags(note.Tags, add, remove) == AiActionRules.ChangeTags(note.Tags, null, null))
             return "Error: that does not change the tags of the note.";
 
-        var changes = new List<string>();
-        if (add?.Length > 0)
-            changes.Add($"add {string.Join(", ", add.Select(t => $"*{t}*"))}");
-        if (remove?.Length > 0)
-            changes.Add($"remove {string.Join(", ", remove.Select(t => $"*{t}*"))}");
+        var added = add?.Length > 0 ? string.Join(", ", add.Select(t => $"*{t}*")) : null;
+        var removed = remove?.Length > 0 ? string.Join(", ", remove.Select(t => $"*{t}*")) : null;
+        var text = added != null && removed != null ? string.Format(AiTexts.Action_TagsAddAndRemove, noteNumber, note.Topic, added, removed)
+            : added != null ? string.Format(AiTexts.Action_TagsAdd, noteNumber, note.Topic, added)
+            : string.Format(AiTexts.Action_TagsRemove, noteNumber, note.Topic, removed);
 
         return await ProposeAsync(new AiActionDto
         {
             Kind = AiActionRules.SetTags,
-            Text = $"Tags of #{noteNumber} ({note.Topic}): {string.Join(" and ", changes)}",
+            Text = text,
             NoteId = note.NoteId,
             NoteNumber = noteNumber,
             AddTags = add?.ToList(),
@@ -442,11 +443,11 @@ public partial class KNoteAiTools
             due = date;
         }
 
-        var by = due != null ? $", by {AiActionRules.DateText(due.Value, withTime: false)}" : "";
+        var by = due != null ? string.Format(AiTexts.AiActionTools_By, AiActionRules.DateText(due.Value, withTime: false)) : "";
         return await ProposeAsync(new AiActionDto
         {
             Kind = AiActionRules.AddTask,
-            Text = $"Task on #{noteNumber} ({note.Topic}) for {UserText(assignee)}{by}: {Shown(description)}",
+            Text = string.Format(AiTexts.AiActionTools_TaskOnFor, noteNumber, note.Topic, UserText(assignee), by, Shown(description)),
             NoteId = note.NoteId,
             NoteNumber = noteNumber,
             UserId = assignee.UserId,
@@ -467,7 +468,7 @@ public partial class KNoteAiTools
         int? minutesFromNow = null,
         [Description("How it repeats: none, daily, weekly, monthly or yearly. By default, none.")]
         string repeat = null) =>
-        ProposeAlarmAsync(AiActionRules.AddAlarm, "Alarm", "", noteNumber, message, when, minutesFromNow, repeat);
+        ProposeAlarmAsync(AiActionRules.AddAlarm, AiTexts.AiActionTools_Alarm, "", noteNumber, message, when, minutesFromNow, repeat);
 
     [Description("Proposes adding an alarm sent by email to a note.")]
     private Task<string> AddEmailAlarmAsync(
@@ -481,7 +482,7 @@ public partial class KNoteAiTools
         int? minutesFromNow = null,
         [Description("How it repeats: none, daily, weekly, monthly or yearly. By default, none.")]
         string repeat = null) =>
-        ProposeAlarmAsync(AiActionRules.AddEmailAlarm, "Email alarm", EmailAlarmNotice, noteNumber, message, when, minutesFromNow, repeat);
+        ProposeAlarmAsync(AiActionRules.AddEmailAlarm, AiTexts.AiActionTools_EmailAlarm, EmailAlarmNotice, noteNumber, message, when, minutesFromNow, repeat);
 
     private async Task<string> ProposeAlarmAsync(string kind, string name, string notice, int noteNumber, string message, string when,
         int? minutesFromNow, string repeat)
@@ -504,7 +505,7 @@ public partial class KNoteAiTools
         return await ProposeAsync(new AiActionDto
         {
             Kind = kind,
-            Text = $"{name} on #{noteNumber} ({note.Topic}), {AiActionRules.DateText(date.Value)}{AiActionRules.AlarmRepeatText(type.Value)}: {Shown(message)}{notice}",
+            Text = string.Format(AiTexts.AiActionTools_On, name, noteNumber, note.Topic, AiActionRules.DateText(date.Value), AiActionRules.AlarmRepeatText(type.Value), Shown(message), notice),
             NoteId = note.NoteId,
             NoteNumber = noteNumber,
             Content = message,
@@ -552,11 +553,11 @@ public partial class KNoteAiTools
         if (newValue == found.Value)
             return $"Error: {found.Name} of the note #{noteNumber} already has that value.";
 
-        var before = string.IsNullOrEmpty(found.Value) ? "(empty)" : found.Value;
+        var before = string.IsNullOrEmpty(found.Value) ? AiTexts.AiActionTools_Empty : found.Value;
         return await ProposeAsync(new AiActionDto
         {
             Kind = AiActionRules.SetAttribute,
-            Text = $"{found.Name} of #{noteNumber} ({note.Topic}): {Shown(before)} → {Shown(newValue)}",
+            Text = string.Format(AiTexts.AiActionTools_Of, found.Name, noteNumber, note.Topic, Shown(before), Shown(newValue)),
             NoteId = note.NoteId,
             NoteNumber = noteNumber,
             AttributeId = found.KAttributeId,
@@ -588,11 +589,11 @@ public partial class KNoteAiTools
         if (typeError != null)
             return typeError;
 
-        var asType = type != null ? $", as {type.Name}" : "";
+        var asType = type != null ? string.Format(AiTexts.AiActionTools_As, type.Name) : "";
         return await ProposeAsync(new AiActionDto
         {
             Kind = AiActionRules.RelateNotes,
-            Text = $"Relate #{noteNumber} ({note.Topic}) to #{relatedNoteNumber} ({target.Topic}){asType}",
+            Text = string.Format(AiTexts.AiActionTools_RelateTo, noteNumber, note.Topic, relatedNoteNumber, target.Topic, asType),
             NoteId = note.NoteId,
             NoteNumber = noteNumber,
             TargetNoteId = target.NoteId,
@@ -634,7 +635,7 @@ public partial class KNoteAiTools
         return await ProposeAsync(new AiActionDto
         {
             Kind = AiActionRules.CreateFolder,
-            Text = $"Create the folder {name.Trim()} in {folders.Path(parentId)}",
+            Text = string.Format(AiTexts.AiActionTools_CreateTheFolderIn, name.Trim(), folders.Path(parentId)),
             FolderId = parentId,
             Topic = name.Trim()
         });

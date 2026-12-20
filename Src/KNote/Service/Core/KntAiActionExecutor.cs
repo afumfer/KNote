@@ -4,6 +4,7 @@ using System.Threading.Tasks;
 using KNote.Model;
 using KNote.Model.Core;
 using KNote.Model.Dto;
+using KNote.Service.Resources;
 
 namespace KNote.Service.Core;
 
@@ -15,9 +16,9 @@ namespace KNote.Service.Core;
 /// </summary>
 public static class KntAiActionExecutor
 {
-    public const string NoteNotFound = "Note not found.";
-    public const string NoteLocked = "The note is locked and cannot be changed.";
-    public const string NoteChanged = "The note has changed since this was proposed, so nothing was replaced. Ask again.";
+    public static string NoteNotFound => ServiceTexts.AiActionExecutor_NoteNotFound;
+    public static string NoteLocked => ServiceTexts.AiActionExecutor_TheNoteIsLockedAndCannot;
+    public static string NoteChanged => ServiceTexts.AiActionExecutor_TheNoteHasChangedSinceThis;
 
     public static async Task ExecuteAsync(IKntService service, AiActionDto action)
     {
@@ -40,7 +41,7 @@ public static class KntAiActionExecutor
                 AiActionRules.RelateNotes => await RelateNotesAsync(service, action),
                 AiActionRules.CreateFolder => await CreateFolderAsync(service, action),
                 AiActionRules.ProposeCard => await ProposeCardAsync(service, action),
-                _ => $"Unknown action: {action.Kind}."
+                _ => string.Format(ServiceTexts.AiActionExecutor_UnknownAction, action.Kind)
             };
             action.Status = error == null ? EnumAiActionStatus.Done : EnumAiActionStatus.Failed;
             action.Result = error;
@@ -85,17 +86,17 @@ public static class KntAiActionExecutor
     public static async Task<string> GetNewFolderErrorAsync(IKntService service, Guid parentId, string name)
     {
         if (string.IsNullOrWhiteSpace(name))
-            return "The name of the folder is required.";
+            return ServiceTexts.AiActionExecutor_TheNameOfTheFolderIs;
 
         if (!await IsUserFolderAsync(service, parentId))
-            return "The parent folder was not found.";
+            return ServiceTexts.AiActionExecutor_TheParentFolderWasNotFound;
 
         var folders = await service.Folders.GetAllAsync();
         if (!folders.IsValid)
             return folders.ErrorMessage;
 
         return folders.Entity.Any(f => f.ParentId == parentId && string.Equals(f.Name, name.Trim(), StringComparison.OrdinalIgnoreCase))
-            ? $"There is already a folder {name.Trim()} there."
+            ? string.Format(ServiceTexts.AiActionExecutor_ThereIsAlreadyAFolderThere, name.Trim())
             : null;
     }
 
@@ -110,7 +111,7 @@ public static class KntAiActionExecutor
     {
         var folder = await service.Folders.GetAsync(action.FolderId ?? Guid.Empty);
         if (!folder.IsValid || folder.Entity == null)
-            return "The folder of the note was not found.";
+            return ServiceTexts.AiActionExecutor_TheFolderOfTheNoteWas;
 
         var newNote = await service.Notes.NewExtendedAsync();
         if (!newNote.IsValid)
@@ -129,7 +130,7 @@ public static class KntAiActionExecutor
 
         action.NoteId = saved.Entity.NoteId;
         action.NoteNumber = saved.Entity.NoteNumber;
-        action.Text = $"Created the note #{saved.Entity.NoteNumber} ({action.Topic})";
+        action.Text = string.Format(ServiceTexts.AiActionExecutor_CreatedTheNote, saved.Entity.NoteNumber, action.Topic);
         return null;
     }
 
@@ -157,7 +158,7 @@ public static class KntAiActionExecutor
         if (AssistantKnowledgeRules.ReplaceError(note.NoteTypeDto?.Name) is string replaceError)
             return replaceError;
         if (string.IsNullOrWhiteSpace(action.Content))
-            return "The new text of the note is required.";
+            return ServiceTexts.AiActionExecutor_TheNewTextOfTheNote;
         if (action.TextStamp != AiActionRules.TextStamp(note.Description))
             return NoteChanged;
 
@@ -175,7 +176,7 @@ public static class KntAiActionExecutor
 
         var folderId = action.FolderId ?? Guid.Empty;
         if (!await IsUserFolderAsync(service, folderId))
-            return "The folder was not found.";
+            return ServiceTexts.AiActionExecutor_TheFolderWasNotFound;
 
         var moved = await service.Notes.UtilPatchFolderAsync(note.NoteId, folderId);
         return moved.IsValid ? null : moved.ErrorMessage;
@@ -223,7 +224,7 @@ public static class KntAiActionExecutor
 
         var user = await service.Users.GetAsync(action.UserId ?? Guid.Empty);
         if (!user.IsValid || user.Entity == null)
-            return "The user of the task was not found.";
+            return ServiceTexts.AiActionExecutor_TheUserOfTheTaskWas;
 
         var tasks = await service.Notes.GetNoteTasksAsync(note.NoteId);
         if (!tasks.IsValid)
@@ -287,7 +288,7 @@ public static class KntAiActionExecutor
 
         var attribute = note.KAttributesDto?.FirstOrDefault(a => a.KAttributeId == action.AttributeId);
         if (attribute == null)
-            return "The note does not have that attribute.";
+            return ServiceTexts.AiActionExecutor_TheNoteDoesNotHaveThat;
 
         attribute.Value = action.Value;
 

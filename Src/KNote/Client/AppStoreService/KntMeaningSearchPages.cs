@@ -60,7 +60,7 @@ public sealed class KntMeaningSearchPages : IDisposable
         {
             if (_found == found)
                 _found = null;
-            pageResult.AddListErrorMessage(result.ListErrorMessage);
+            pageResult.AddErrors(result);
             return pageResult;
         }
 

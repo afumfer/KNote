@@ -3,6 +3,7 @@ using System.Collections.Generic;
 using System.Linq;
 using System.Text.RegularExpressions;
 using KNote.Model.Dto;
+using KNote.Model.Resources;
 
 namespace KNote.Model.Core;
 
@@ -20,12 +21,12 @@ public static class KnowledgeRules
     {
         var line = Name(name);
         if (line.Length == 0)
-            return "Write the name of the card.";
+            return KntTexts.Knowledge_WriteTheNameOfTheCard;
         if (line.Length > MaxNameLength)
-            return $"The name of a card has at most {MaxNameLength} characters.";
+            return string.Format(KntTexts.Knowledge_TheNameOfACardHas, MaxNameLength);
         var same = (cards ?? Enumerable.Empty<KnowledgeCardInfoDto>())
             .FirstOrDefault(c => c.NoteId != noteId && SameName(c.Name, line));
-        return same != null ? $"There is a card «{same.Name}» already (#{same.NoteNumber})." : null;
+        return same != null ? string.Format(KntTexts.Knowledge_ThereIsACardAlready, same.Name, same.NoteNumber) : null;
     }
 
     /// <summary>The name of a card as it is kept: in one line, without repeated spaces or spaces at its ends.</summary>
@@ -41,15 +42,15 @@ public static class KnowledgeRules
         var errors = new List<string>();
         if (settings == null)
         {
-            errors.Add("The settings of the knowledge base are required.");
+            errors.Add(KntTexts.Knowledge_TheSettingsOfTheKnowledgeBase);
             return errors;
         }
         if ((settings.Language?.Trim().Length ?? 0) > MaxLanguageLength)
-            errors.Add($"The language has at most {MaxLanguageLength} characters.");
+            errors.Add(string.Format(KntTexts.Knowledge_TheLanguageHasAtMostCharacters, MaxLanguageLength));
         if (settings.Words < KnowledgeSettingsDto.MinWords || settings.Words > KnowledgeSettingsDto.MaxWords)
-            errors.Add($"The words of a card go from {KnowledgeSettingsDto.MinWords} to {KnowledgeSettingsDto.MaxWords:N0}.");
+            errors.Add(string.Format(KntTexts.Knowledge_TheWordsOfACardGo, KnowledgeSettingsDto.MinWords, KnowledgeSettingsDto.MaxWords));
         if (settings.MaxSources < KnowledgeSettingsDto.MinSources || settings.MaxSources > KnowledgeSettingsDto.MaxSourcesLimit)
-            errors.Add($"The notes a card reads go from {KnowledgeSettingsDto.MinSources} to {KnowledgeSettingsDto.MaxSourcesLimit}.");
+            errors.Add(string.Format(KntTexts.Knowledge_TheNotesACardReadsGo, KnowledgeSettingsDto.MinSources, KnowledgeSettingsDto.MaxSourcesLimit));
         return errors;
     }
 

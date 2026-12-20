@@ -20,8 +20,6 @@ namespace KNote.Model;
 /// </summary>
 public abstract class SmartModelDtoBase : ModelBase, INotifyPropertyChanged
 {
-    protected const string KMSG = "Attribute {0} is required. ";
-    
     protected bool _isDirty = false;
     protected bool _isNew = false;
     protected bool _isDeleted = false;

@@ -2,6 +2,7 @@ using System;
 using System.Collections.Generic;
 using System.Linq;
 using System.Text;
+using KNote.Model.Resources;
 
 namespace KNote.Model;
 
@@ -21,7 +22,7 @@ public static class AiWebSearchRules
     public const int MaxPageLength = 6000;
     public const int MaxPageLinks = 20;
 
-    /// <summary>Added to the system message while "Search the Internet" is on.</summary>
+    /// <summary>Added to the system message while KntTexts.AiWebSearch_SearchTheInternet is on.</summary>
     public const string SystemRules =
         "- You can search the Internet. Do it when the answer is not in the notes, or to complete or check them, if the user " +
         "asks for it or it is needed. Cite each thing you take from the Internet with its link, as [title](url): #123 is only " +
@@ -43,15 +44,15 @@ public static class AiWebSearchRules
         "- You cannot search the Internet with this AI model. If the user asks you to, say so. You can still search the notes. " +
         "Do not say or imply that you searched, and do not give links or dates from memory as if you had found them.";
 
-    public const string ToggleText = "Search the Internet";
+    public static string ToggleText => KntTexts.AiWebSearch_SearchTheInternet;
 
     /// <summary>What the user is told while the search is on (chapter 23): the searches leave the computer.</summary>
     public static string Notice(string provider) =>
-        "Internet search is on: what is searched leaves this computer and reaches " + provider switch
+        provider switch
         {
-            EnumAiProvider.Anthropic => "Anthropic's search, which bills each search.",
-            EnumAiProvider.OpenAI => "OpenAI's search.",
-            _ => "ollama.com's web search, even if the model runs on this computer."
+            EnumAiProvider.Anthropic => KntTexts.AiWebSearch_InternetSearchIsOnWhatIs,
+            EnumAiProvider.OpenAI => KntTexts.AiWebSearch_InternetSearchIsOnWhatIs2,
+            _ => KntTexts.AiWebSearch_InternetSearchIsOnWhatIs3
         };
 
     /// <summary>

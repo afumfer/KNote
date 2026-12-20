@@ -2,6 +2,7 @@
 using System.Collections.Generic;
 using System.ComponentModel.DataAnnotations;
 using System.Text;
+using KNote.Model.Resources;
 
 namespace KNote.Model.Dto;
 
@@ -24,13 +25,13 @@ public class NoteTypeDto : SmartModelDtoBase
     }
 
     private string _name;
-    [Required(ErrorMessage = "Note type {0} is required. ")]
+    [KntRequired(nameof(KntTexts.Validation_NoteTypeRequired))]
     [MaxLength(256)]
     public string Name
     {
         get {
             if (_name == null)
-                _name = "(Enter new type note name)";
+                _name = KntTexts.NoteType_EnterNewTypeNoteName;
             return _name; 
         }
         set

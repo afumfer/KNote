@@ -63,24 +63,40 @@ public class ResourceTextsTests
                 if (!expected.SetEquals(actual))
                     problems.Add($"{translation.Path}: {key} has the parameters {{{string.Join(",", actual.Order())}}}, " +
                         $"English {{{string.Join(",", expected.Order())}}}.");
+                // A text that is joined to another one (" · {0} failed") keeps its spaces at the ends in every language.
+                if (Ends(english.Texts[key]) != Ends(translation.Texts[key]))
+                    problems.Add($"{translation.Path}: {key} doesn't have the spaces at its ends of English: «{translation.Texts[key]}».");
             }
         }
 
         Assert.AreEqual(0, problems.Count, string.Join(Environment.NewLine, problems));
     }
 
-    [TestMethod]
-    public void TheTranslationsOfModel_AreInItsSatelliteAssemblies()
-    {
-        var translations = ReadTextsFiles().Where(f => f.Name == nameof(KntTexts) && f.Culture != null &&
-            f.Path.StartsWith(Path.Combine(SourceFolder.Root, "Model") + Path.DirectorySeparatorChar)).ToList();
+    // The projects whose texts these tests can load (the others are checked by their own test projects or by hand).
+    private static readonly (string Folder, string Name, System.Resources.ResourceManager Manager)[] LoadedTexts =
+    [
+        ("Model", nameof(KntTexts), KntTexts.ResourceManager),
+        ("Service", nameof(KNote.Service.Resources.ServiceTexts), KNote.Service.Resources.ServiceTexts.ResourceManager),
+        ("Ai", nameof(KNote.Ai.Resources.AiTexts), KNote.Ai.Resources.AiTexts.ResourceManager),
+        ("Server", nameof(KNote.Server.Resources.ServerTexts), KNote.Server.Resources.ServerTexts.ResourceManager)
+    ];
 
-        Assert.AreNotEqual(0, translations.Count);
-        foreach (var translation in translations)
+    [TestMethod]
+    public void TheTranslations_AreInTheSatelliteAssemblies()
+    {
+        var files = ReadTextsFiles();
+        foreach (var (folder, name, manager) in LoadedTexts)
         {
-            var culture = CultureInfo.GetCultureInfo(translation.Culture);
-            foreach (var (key, value) in translation.Texts)
-                Assert.AreEqual(value, KntTexts.ResourceManager.GetString(key, culture), $"{translation.Culture}: {key}");
+            var translations = files.Where(f => f.Name == name && f.Culture != null &&
+                f.Path.StartsWith(Path.Combine(SourceFolder.Root, folder) + Path.DirectorySeparatorChar)).ToList();
+
+            Assert.AreNotEqual(0, translations.Count, $"{folder}: {name} has no translations.");
+            foreach (var translation in translations)
+            {
+                var culture = CultureInfo.GetCultureInfo(translation.Culture);
+                foreach (var (key, value) in translation.Texts)
+                    Assert.AreEqual(value, manager.GetString(key, culture), $"{name}.{translation.Culture}: {key}");
+            }
         }
     }
 
@@ -102,6 +118,8 @@ public class ResourceTextsTests
         XDocument.Load(path).Root!.Elements("data")
             .Where(d => d.Attribute("type") == null && d.Attribute("mimetype") == null)
             .ToDictionary(d => d.Attribute("name")!.Value, d => d.Element("value")?.Value ?? "");
+
+    private static (bool Start, bool End) Ends(string text) => (text.Length > 0 && char.IsWhiteSpace(text[0]), text.Length > 0 && char.IsWhiteSpace(text[^1]));
 
     private static HashSet<int> Parameters(string text) =>
         Parameter.Matches(text.Replace("{{", "").Replace("}}", ""))

@@ -3,6 +3,7 @@ using System.Collections.Generic;
 using System.Linq;
 using KNote.Model.Dto;
 using KNote.Model.Jobs;
+using KNote.Model.Resources;
 
 namespace KNote.Model.Core;
 
@@ -79,7 +80,7 @@ public static class JobLogRules
         {
             result.Failures += Math.Max(1, run.Failures);
             result.Errors = (result.Errors ?? new())
-                .Append(HistoryRules.Truncate(string.IsNullOrWhiteSpace(run.Message) ? "Failed" : run.Message.Trim(), JobRunDetailsDto.MaxErrorLength))
+                .Append(HistoryRules.Truncate(string.IsNullOrWhiteSpace(run.Message) ? KntTexts.Job_Failed : run.Message.Trim(), JobRunDetailsDto.MaxErrorLength))
                 .TakeLast(JobRunDetailsDto.MaxErrors).ToList();
         }
         else
@@ -106,18 +107,18 @@ public static class JobLogRules
     {
         if (details == null)
             return "";
-        var runs = details.Runs == 1 ? "1 run" : $"{details.Runs} runs";
-        var parts = new List<string> { string.IsNullOrWhiteSpace(details.Computer) ? runs : $"{runs} on {details.Computer}" };
+        var runs = details.Runs == 1 ? KntTexts.JobLog_1Run : string.Format(KntTexts.JobLog_Runs, details.Runs);
+        var parts = new List<string> { string.IsNullOrWhiteSpace(details.Computer) ? runs : string.Format(KntTexts.JobLog_On, runs, details.Computer) };
         if (details.Items > 0)
-            parts.Add(details.Items == 1 ? "1 item" : $"{details.Items} items");
+            parts.Add(details.Items == 1 ? KntTexts.JobLog_1Item : string.Format(KntTexts.JobLog_Items, details.Items));
         if (!string.IsNullOrWhiteSpace(details.LastMessage))
-            parts.Add(details.Runs == 1 ? details.LastMessage : $"last: {details.LastMessage}");
+            parts.Add(details.Runs == 1 ? details.LastMessage : string.Format(KntTexts.JobLog_Last, details.LastMessage));
         if (details.Canceled > 0)
-            parts.Add($"{details.Canceled} canceled");
+            parts.Add(string.Format(KntTexts.JobLog_Canceled, details.Canceled));
         if (details.Failures > 0)
         {
             var error = details.Errors?.LastOrDefault();
-            parts.Add(string.IsNullOrWhiteSpace(error) ? $"{details.Failures} failed" : $"{details.Failures} failed: {error}");
+            parts.Add(string.IsNullOrWhiteSpace(error) ? string.Format(KntTexts.JobLog_Failed, details.Failures) : string.Format(KntTexts.JobLog_Failed2, details.Failures, error));
         }
         return string.Join(" · ", parts);
     }

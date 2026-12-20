@@ -3,6 +3,7 @@ using KNote.Model.Core;
 using KNote.Model.Dto;
 using Microsoft.Extensions.AI;
 using Microsoft.Extensions.Logging;
+using KNote.Ai.Resources;
 
 namespace KNote.Ai;
 
@@ -42,7 +43,7 @@ public static class AiSummaryEngine
     /// <summary>Why the context is too small for these budgets (a summary, a shorter one or a larger «Context size»), or null.</summary>
     public static string ContextTooSmall(int contextTokens, int batchCharacters, int finalCharacters) =>
         batchCharacters < SummaryBatches.MinInputCharacters || finalCharacters < SummaryBatches.MinInputCharacters
-            ? $"The context of the model ({contextTokens} tokens) is too small for this summary: ask for a shorter one, or give its provider a larger «Context size»."
+            ? string.Format(AiTexts.AiSummaryEngine_TheContextOfTheModelTokens, contextTokens)
             : null;
 
     public static async Task<Outcome> RunAsync(IChatClient chatClient, AiProviderRef provider, string systemPrompt, int contextTokens,

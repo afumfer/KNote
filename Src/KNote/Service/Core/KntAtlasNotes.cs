@@ -4,6 +4,7 @@ using System.Linq;
 using System.Threading.Tasks;
 using KNote.Model;
 using KNote.Model.Dto;
+using KNote.Service.Resources;
 
 namespace KNote.Service.Core;
 
@@ -29,8 +30,7 @@ internal static class KntAtlasNotes
         KntConst.ProfileTag, KntConst.GlossaryTag, KntConst.TaskPromptTag, KntConst.TestQueriesTag, KntConst.RelevanceTag
     };
 
-    public const string NotAllowedMessage =
-        "Only a ProjectManager or an Admin can change the notes of KNote Atlas (profile, glossary, task instructions, test queries and note relevance).";
+    public static string NotAllowedMessage => ServiceTexts.AtlasNotes_OnlyAProjectManagerOrAnAdmin;
 
     public static readonly IReadOnlyList<string> TaskPromptModes = new[] { "Add", "Replace" };
 
@@ -73,7 +73,7 @@ internal static class KntAtlasNotes
         var resNotes = await service.Notes.GetFilterMinimalAsync(new NotesFilterDto { NoteTypeId = noteTypeId });
         if (!resNotes.IsValid)
         {
-            result.AddListErrorMessage(resNotes.ListErrorMessage);
+            result.AddErrors(resNotes);
             return new List<NoteMinimalDto>();
         }
         return resNotes.Entity.OrderBy(n => n.NoteNumber).ToList();
@@ -191,7 +191,7 @@ internal static class KntAtlasNotes
         var resNew = await service.Notes.NewAsync(new NoteInfoDto { NoteTypeId = noteTypeId });
         if (!resNew.IsValid)
         {
-            result.AddListErrorMessage(resNew.ListErrorMessage);
+            result.AddErrors(resNew);
             return null;
         }
         var note = resNew.Entity;
@@ -210,7 +210,7 @@ internal static class KntAtlasNotes
         var resSave = await service.Notes.SaveAsync(note);
         if (!resSave.IsValid)
         {
-            result.AddListErrorMessage(resSave.ListErrorMessage);
+            result.AddErrors(resSave);
             return null;
         }
         return resSave.Entity;
@@ -225,7 +225,7 @@ internal static class KntAtlasNotes
         var resTypes = await service.NoteTypes.GetAllAsync();
         if (!resTypes.IsValid)
         {
-            result.AddListErrorMessage(resTypes.ListErrorMessage);
+            result.AddErrors(resTypes);
             return null;
         }
         return resTypes.Entity?.FirstOrDefault(t => t.Name == noteTypeName)?.NoteTypeId;
@@ -236,7 +236,7 @@ internal static class KntAtlasNotes
         var resNote = await service.Notes.GetAsync(noteId);
         if (!resNote.IsValid)
         {
-            result.AddListErrorMessage(resNote.ListErrorMessage);
+            result.AddErrors(resNote);
             return null;
         }
         return resNote.Entity;

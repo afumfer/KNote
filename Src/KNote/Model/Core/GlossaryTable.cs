@@ -4,6 +4,7 @@ using System.Globalization;
 using System.Linq;
 using System.Text;
 using KNote.Model.Dto;
+using KNote.Model.Resources;
 
 namespace KNote.Model;
 
@@ -42,18 +43,18 @@ public static class GlossaryTable
                 .ToList();
             if (term.Length == 0)
             {
-                issues.Add($"Row {row}: without a term.");
+                issues.Add(string.Format(KntTexts.GlossaryTable_RowWithoutATerm, row));
                 continue;
             }
             if (meaning.Length == 0)
             {
-                issues.Add($"Row {row}: «{term}» has no meaning.");
+                issues.Add(string.Format(KntTexts.GlossaryTable_RowHasNoMeaning, row, term));
                 continue;
             }
             var key = Normalize(term);
             if (seen.TryGetValue(key, out var first))
             {
-                issues.Add($"Row {row}: «{term}» is repeated (row {first}).");
+                issues.Add(string.Format(KntTexts.GlossaryTable_RowIsRepeatedRow, row, term, first));
                 continue;
             }
             seen[key] = row;

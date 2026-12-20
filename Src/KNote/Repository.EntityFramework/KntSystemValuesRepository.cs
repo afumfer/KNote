@@ -8,6 +8,7 @@ using System.Linq;
 using System.Reflection;
 using System.Text;
 using System.Threading.Tasks;
+using KNote.Model.Resources;
 
 namespace KNote.Repository.EntityFramework;
 
@@ -35,7 +36,7 @@ public class KntSystemValuesRepository : KntRepositoryEFBase, IKntSystemValuesRe
 
             var resRep = await systemValues.GetAllAsync();
             result.Entity = resRep.Entity?.Select(sv => sv.GetSimpleDto<SystemValueDto>()).ToList();
-            result.AddListErrorMessage(resRep.ListErrorMessage);
+            result.AddErrors(resRep);
 
             await CloseIsTempConnection(ctx);
         }
@@ -58,7 +59,7 @@ public class KntSystemValuesRepository : KntRepositoryEFBase, IKntSystemValuesRe
 
             var resRep = await systemValues.GetAsync(sv => sv.Scope == scope && sv.Key == key);
             result.Entity = resRep.Entity?.GetSimpleDto<SystemValueDto>();
-            result.AddListErrorMessage(resRep.ListErrorMessage);
+            result.AddErrors(resRep);
             
 
             await CloseIsTempConnection(ctx);
@@ -82,7 +83,7 @@ public class KntSystemValuesRepository : KntRepositoryEFBase, IKntSystemValuesRe
 
             var resRep = await systemValues.GetAsync((object)id);
             result.Entity = resRep.Entity?.GetSimpleDto<SystemValueDto>();
-            result.AddListErrorMessage(resRep.ListErrorMessage);
+            result.AddErrors(resRep);
 
             await CloseIsTempConnection(ctx);
         }
@@ -109,7 +110,7 @@ public class KntSystemValuesRepository : KntRepositoryEFBase, IKntSystemValuesRe
             var resGenRep = await systemValues.AddAsync(newEntity);
 
             result.Entity = resGenRep.Entity?.GetSimpleDto<SystemValueDto>();
-            result.AddListErrorMessage(resGenRep.ListErrorMessage);
+            result.AddErrors(resGenRep);
 
             await CloseIsTempConnection(ctx);
         }
@@ -150,11 +151,11 @@ public class KntSystemValuesRepository : KntRepositoryEFBase, IKntSystemValuesRe
             else
             {
                 resGenRep.Entity = null;
-                resGenRep.AddErrorMessage("Can't find entity for update.");
+                resGenRep.AddErrorMessage(KntTexts.FolderRepository_CanTFindEntityForUpdate);
             }
 
             result.Entity = resGenRep.Entity?.GetSimpleDto<SystemValueDto>();
-            result.AddListErrorMessage(resGenRep.ListErrorMessage);
+            result.AddErrors(resGenRep);
 
             await CloseIsTempConnection(ctx);
         }
@@ -215,7 +216,7 @@ public class KntSystemValuesRepository : KntRepositoryEFBase, IKntSystemValuesRe
 
             var resGenRep = await systemValues.DeleteAsync(id);
             if (!resGenRep.IsValid)
-                result.AddListErrorMessage(resGenRep.ListErrorMessage);
+                result.AddErrors(resGenRep);
 
             await CloseIsTempConnection(ctx);
         }

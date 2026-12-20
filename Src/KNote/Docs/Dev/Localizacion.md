@@ -45,11 +45,20 @@ satélite y `ResourceManager`, por `CultureInfo.CurrentUICulture`. El plan por f
   pública, una propiedad por texto, en `obj`): no hay `Designer.cs` ni herramienta personalizada de Visual Studio, es igual con
   `dotnet build` y VS Code, y un texto que no existe no compila. Las traducciones no siguen el patrón: solo son satélites.
 - **Un `.resx` por área, no por clase**. `Model/Resources/KntTexts.resx`: lo que comparten las dos apps (enumerados, roles, estados,
-  validaciones de los DTO); cada proyecto, los suyos.
+  validaciones de los DTO); cada proyecto, los suyos: `ServiceTexts`, `AiTexts`, `ServerTexts`, `ReportTexts`,
+  `WebTexts` (Client), `WinTexts` (ClientWin), `LauncherTexts`. Los repositorios usan `KntTexts`.
 - **Claves semánticas** (`Area_Que`, p. ej. `Language_System`), con un `comment` que diga dónde sale y qué es cada `{n}`.
 - **Parámetros con formato compuesto** (`string.Format(XxxTexts.Clave, a, b)`), nunca frases a trozos ni concatenadas: cada idioma
   ordena la frase a su manera. Singular y plural, dos claves.
-- **Un texto traducido no es una constante**: nada compara mensajes para decidir. Para saber qué falló, un código, no su texto.
+- **Un texto traducido no es una constante**: nada compara mensajes para decidir. Para saber qué falló, un código, no su texto:
+  `Result.AddError(KntErrorCodes.X, mensaje)` y `HasError(KntErrorCodes.X)`; `AddErrors(otro)` copia los mensajes y los códigos de otro
+  `Result` (también por JSON: `ErrorCodes`).
+- **Ni `const` ni `static readonly`**: el `Server` atiende cada petición en su idioma, así que un texto se lee cada vez
+  (`static string X => XxxTexts.Clave;`). Una lista de textos (`KntConst.AlarmType`…), una propiedad que la construye cada vez.
+- **Validaciones de los DTO**: `[KntRequired]` (`Model/Core`, un `RequiredAttribute` con su mensaje en `KntTexts`), o
+  `ErrorMessageResourceType` en los demás atributos; nunca `ErrorMessage = "..."`.
+- **Textos que se juntan** (`" · {0} failed"`): sus espacios de los extremos son los mismos en todas las traducciones (lo comprueba
+  el test). Un salto de línea dentro de un `<value>` se escribe `&#xA;`: con `core.autocrlf` git lo dejaría en CR LF.
 - **Al añadir o cambiar un texto, cambian el neutro y todas sus traducciones** en el mismo commit.
 
 ## Qué se queda en inglés
@@ -57,6 +66,12 @@ satélite y `ResourceManager`, por `CultureInfo.CurrentUICulture`. El plan por f
 - Todo lo que va o viene del LLM: prompts, descripciones y resultados de las herramientas (`KNote.Ai`, `AiPromptComposer`). Sí se traduce
   lo de la IA que ve la persona (tarjetas de acción, estados, avisos).
 - Logs, mensajes técnicos y `KLogs.RegistryMessage` (se guarda en la BD; lo ya guardado queda en el idioma en que se escribió).
+  También las excepciones (`ArgumentException`, `KntRepositoryException` «KNote repository error…»), las etiquetas de
+  `KntTimings.Measure`, los motivos de `KntAuthorizationBypass` y el `ToString()` de los parámetros.
+- Lo que KNote **guarda como dato o contenido de una nota**: los títulos y descripciones de las notas, tipos y atributos del sistema, los
+  `EntityTitle` del historial de la estructura (`KntHistory.*Title`), los textos de las notas de KNote (resúmenes, extracciones,
+  `SearchEvaluationReport`), los valores tabulados (`Add`/`Replace`) y `Status`. Los roles son nombres propios.
+- Lo que se guarda en el idioma del momento: el resultado de un trabajo en su historial y el texto de una tarjeta de acción del asistente.
 - KntScript y su biblioteca, KntLab, KntRedmineApi.
 - **Marcadores que el código busca**: `KnowledgeCard.PeopleNotesHeading`, los nombres `@` de `SystemTypes`, `KntConst.SystemFolderNames` y
   las etiquetas del sistema.
@@ -66,6 +81,7 @@ satélite y `ResourceManager`, por `CultureInfo.CurrentUICulture`. El plan por f
 - `Tests` y `ClientWin.Tests` fijan `CurrentUICulture` en `en` en su `[AssemblyInitialize]` (`TestAssemblySetup`): comparan los textos
   con los ingleses, también en una máquina en otro idioma. Los formatos siguen siendo los de la máquina.
 - `Tests/ResourceTextsTests` lee los `Resources\*Texts*.resx` de **todas** las fuentes (`Client` y `ClientWin` incluidos): cada traducción
-  tiene las claves del neutro, ninguna vacía y con los mismos `{n}`, y es de un idioma de `KntLanguages`. Un `{n}` de más o una llave
-  fuera de sitio solo fallarían al mostrarse.
+  tiene las claves del neutro, ninguna vacía, con los mismos `{n}` y los mismos espacios en los extremos, y es de un idioma de
+  `KntLanguages`; y las de `Model`, `Service`, `Ai` y `Server` se leen de sus ensamblados satélite. Un `{n}` de más o una llave fuera de
+  sitio solo fallarían al mostrarse.
 - `Tests/KntLanguagesTests`: la resolución del idioma y que `Directory.Build.props` conserve todos los satélites.

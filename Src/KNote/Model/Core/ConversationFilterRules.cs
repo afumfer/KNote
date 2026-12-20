@@ -3,6 +3,7 @@ using System.Collections.Generic;
 using System.Linq;
 using System.Text.RegularExpressions;
 using KNote.Model.Dto;
+using KNote.Model.Resources;
 
 namespace KNote.Model;
 
@@ -18,29 +19,29 @@ public static class ConversationFilterRules
 
     #region Texts of the lists
 
-    public const string FilterLabel = "Filter";
+    public static string FilterLabel => KntTexts.ConversationFilter_Filter;
 
-    public const string InMessages = "Also in the messages";
+    public static string InMessages => KntTexts.ConversationFilter_AlsoInTheMessages;
 
-    public const string FilterHelp = "The conversations with all these words in their title, in any order, or with a number (#123).";
+    public static string FilterHelp => KntTexts.ConversationFilter_TheConversationsWithAllTheseWords;
 
-    public const string InMessagesHelp = "Looks for the words also in the text of the conversations: with many of them it takes a little longer.";
+    public static string InMessagesHelp => KntTexts.ConversationFilter_LooksForTheWordsAlsoIn;
 
-    public const string ClearHelp = "Clear the filter (Esc)";
+    public static string ClearHelp => KntTexts.ConversationFilter_ClearTheFilterEsc;
 
-    public const string NothingFound = "No conversation matches the filter.";
+    public static string NothingFound => KntTexts.ConversationFilter_NoConversationMatchesTheFilter;
 
     public const string Searching = "Searching...";
 
     /// <summary>The reason given by a search in the messages that could not be done.</summary>
-    public static string MessagesNotSearched(string error) => $"Only the titles are filtered: {error}";
+    public static string MessagesNotSearched(string error) => string.Format(KntTexts.ConversationFilter_OnlyTheTitlesAreFiltered, error);
 
     /// <summary>The title of a list: «Sessions (120)», «Sessions (3 of 120)» with a filter, «Sessions» without any.</summary>
     public static string Title(string name, int shown, int total, string filter) =>
         total == 0 ? name : $"{name} ({Count(shown, total, filter)})";
 
     /// <summary>How many of a list are shown: «120», «3 of 120» with a filter.</summary>
-    public static string Count(int shown, int total, string filter) => IsEmpty(filter) ? $"{total}" : $"{shown} of {total}";
+    public static string Count(int shown, int total, string filter) => IsEmpty(filter) ? $"{total}" : string.Format(KntTexts.ConversationFilter_Of, shown, total);
 
     #endregion
 

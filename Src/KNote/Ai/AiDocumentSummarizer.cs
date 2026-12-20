@@ -3,6 +3,7 @@ using KNote.Model.Dto;
 using KNote.Service.Core;
 using Microsoft.Extensions.AI;
 using Microsoft.Extensions.Logging;
+using KNote.Ai.Resources;
 
 namespace KNote.Ai;
 
@@ -27,14 +28,14 @@ public static class AiDocumentSummarizer
         var context = await service.ResourceContent.GetDocumentContextAsync(resourceId);
         if (!context.IsValid)
         {
-            result.AddListErrorMessage(context.ListErrorMessage);
+            result.AddErrors(context);
             return result;
         }
         var document = context.Entity;
         var resource = document.Resource;
         if (!replacePersonDescription && AiDocumentRules.HasPersonDescription(resource))
         {
-            result.AddErrorMessage("Its description was written by a person: it is not replaced without asking.");
+            result.AddErrorMessage(AiTexts.AiDocumentSummarizer_ItsDescriptionWasWrittenByA);
             return result;
         }
 
@@ -50,7 +51,7 @@ public static class AiDocumentSummarizer
         var summary = AiPhotoRules.CleanDescription(await AiResourceTask.AnswerAsync(chatClient, provider, messages, cancellationToken));
         if (summary.Length == 0)
         {
-            result.AddErrorMessage($"The model {provider.Model} gave no summary.");
+            result.AddErrorMessage(string.Format(AiTexts.AiDocumentSummarizer_TheModelGaveNoSummary, provider.Model));
             return result;
         }
 

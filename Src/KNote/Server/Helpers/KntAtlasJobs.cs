@@ -18,6 +18,7 @@ using Microsoft.Extensions.DependencyInjection;
 using Microsoft.Extensions.Hosting;
 using Microsoft.Extensions.Logging;
 using Microsoft.Extensions.Options;
+using KNote.Server.Resources;
 
 namespace KNote.Server.Helpers;
 
@@ -100,8 +101,8 @@ public class KntAtlasJobs : BackgroundService
         _engine.Register(new ScheduledSummariesJob(() => providers?.ChatProviders ?? [], provider => chatClients.Create(provider, []),
             () => email?.Value is { } config && !string.IsNullOrWhiteSpace(config.Host) && !string.IsNullOrWhiteSpace(config.FromAddress)
                 ? SmtpSettings.FromConfig(config) : null,
-            emailSender, localData != null ? "The email account of this computer is not configured (This computer › Email)"
-                : "The email account of this Server is not configured (the \"Email\" section: Host, FromAddress)"));
+            emailSender, localData != null ? ServerTexts.Alarms_TheEmailAccountOfThisComputer
+                : ServerTexts.Alarms_TheEmailAccountOfThisServer));
         // KNote Atlas, stage 5 (K14): the maintenance of the knowledge base, off by default, with the recommended LLM among the Server's chat
         // providers.
         _engine.Register(new KnowledgeMaintenanceJob(() => providers?.ChatProviders ?? [], provider => chatClients.Create(provider, [])));
@@ -534,7 +535,7 @@ public class KntAtlasJobs : BackgroundService
     private static Result<T> NoRepository<T>(T failed)
     {
         var result = new Result<T>(failed);
-        result.AddErrorMessage("The repository is no longer in this Server.");
+        result.AddErrorMessage(ServerTexts.AtlasJobs_TheRepositoryIsNoLongerIn);
         return result;
     }
 

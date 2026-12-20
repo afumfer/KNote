@@ -1,6 +1,7 @@
 using System.Runtime.CompilerServices;
 using KNote.Model;
 using Microsoft.Extensions.AI;
+using KNote.Ai.Resources;
 
 namespace KNote.Ai;
 
@@ -10,7 +11,7 @@ namespace KNote.Ai;
 // card, a note created) is never asked again: it would propose it or do it twice.
 public static class AiEmptyAnswer
 {
-    public const string NoAnswer = "*The AI model ended without writing an answer. Ask again, or choose another model.*";
+    public static string NoAnswer => AiTexts.AiEmptyAnswer_TheAIModelEndedWithoutWriting;
 
     public const string GoOnPrompt = "[Your last answer came out empty: the user has seen nothing. Go on from here: call the tool you still need " +
         "or answer the user now, in their language. Do not mention this message.]";

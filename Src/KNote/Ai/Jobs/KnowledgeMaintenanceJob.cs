@@ -7,6 +7,7 @@ using KNote.Service.Core;
 using KNote.Service.Jobs;
 using Microsoft.Extensions.AI;
 using Microsoft.Extensions.Logging;
+using KNote.Ai.Resources;
 
 namespace KNote.Ai.Jobs;
 
@@ -49,7 +50,7 @@ public sealed class KnowledgeMaintenanceJob : IKntJob, IKntJobServiceCondition
     {
         var service = context.Service;
         if (service == null)
-            return KntJobOutcome.Failed("The repository is no longer open here.");
+            return KntJobOutcome.Failed(AiTexts.KnowledgeMaintenanceJob_TheRepositoryIsNoLongerOpen);
         if (await KnowledgeMaintenance.CannotMaintainAsync(service).ConfigureAwait(false) is string reason)
             return KntJobOutcome.NothingToDo(reason);
         var (provider, noModel) = await AiJobModels.RecommendedLlmAsync(service, _chatProviders).ConfigureAwait(false);

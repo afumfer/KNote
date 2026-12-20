@@ -1,6 +1,7 @@
 using System;
 using System.Collections.Generic;
 using KNote.Model.Dto;
+using KNote.Model.Resources;
 
 namespace KNote.Model;
 
@@ -46,13 +47,13 @@ public static class TaskPanelRules
     {
         var reasons = new List<string>();
         if (task.StartDate == null)
-            reasons.Add("It has no start date: its creation date is used.");
+            reasons.Add(KntTexts.TaskPanel_ItHasNoStartDateIts);
         if (task.Resolved && task.EndDate == null)
-            reasons.Add("It is marked as resolved but has no end date: it is treated as open.");
+            reasons.Add(KntTexts.TaskPanel_ItIsMarkedAsResolvedBut);
         if (!task.Resolved && task.EndDate != null)
-            reasons.Add("It has an end date but is not marked as resolved: it is treated as resolved.");
+            reasons.Add(KntTexts.TaskPanel_ItHasAnEndDateBut);
         if (task.EndDate != null && task.EndDate.Value.Date < EffectiveStart(task))
-            reasons.Add("Its end date is earlier than its start date: its duration is not valid.");
+            reasons.Add(KntTexts.TaskPanel_ItsEndDateIsEarlierThan);
         return reasons;
     }
 
@@ -70,37 +71,37 @@ public static class TaskPanelRules
         switch (column)
         {
             case EnumTaskPanelColumn.Pending:
-                list.Add(new($"Starts in {Days(start - d)}"));
+                list.Add(new(string.Format(KntTexts.TaskPanel_StartsIn, Days(start - d))));
                 break;
             case EnumTaskPanelColumn.InProgress:
                 var open = (d - start).Days;
-                list.Add(new(open == 0 ? "Opened today" : $"Open {Days(d - start)}"));
+                list.Add(new(open == 0 ? KntTexts.TaskPanel_OpenedToday : string.Format(KntTexts.TaskPanel_Open, Days(d - start))));
                 if (expectedEnd != null && expectedEnd < d)
-                    list.Add(new($"Late {Days(d - expectedEnd.Value)}", EnumTaskPanelIndicatorKind.Late));
+                    list.Add(new(string.Format(KntTexts.TaskPanel_Late, Days(d - expectedEnd.Value)), EnumTaskPanelIndicatorKind.Late));
                 if (IsResolved(task))
-                    list.Add(new("Resolved later", EnumTaskPanelIndicatorKind.Good));
+                    list.Add(new(KntTexts.TaskPanel_ResolvedLater, EnumTaskPanelIndicatorKind.Good));
                 break;
             case EnumTaskPanelColumn.Resolved:
                 var end = task.EndDate.Value.Date;
                 if (end < start)
-                    list.Add(new("Invalid duration", EnumTaskPanelIndicatorKind.Inconsistent));
+                    list.Add(new(KntTexts.TaskPanel_InvalidDuration, EnumTaskPanelIndicatorKind.Inconsistent));
                 else
-                    list.Add(new(end == start ? "Same day" : $"Took {Days(end - start)}"));
+                    list.Add(new(end == start ? KntTexts.TaskPanel_SameDay : string.Format(KntTexts.TaskPanel_Took, Days(end - start))));
                 if (expectedEnd != null)
                 {
                     var deviation = (end - expectedEnd.Value).Days;
                     if (deviation > 0)
-                        list.Add(new($"{deviation} d over plan", EnumTaskPanelIndicatorKind.Late));
+                        list.Add(new(string.Format(KntTexts.TaskPanel_DOverPlan, deviation), EnumTaskPanelIndicatorKind.Late));
                     else if (deviation < 0)
-                        list.Add(new($"{-deviation} d ahead of plan", EnumTaskPanelIndicatorKind.Good));
+                        list.Add(new(string.Format(KntTexts.TaskPanel_DAheadOfPlan, -deviation), EnumTaskPanelIndicatorKind.Good));
                     else
-                        list.Add(new("On time", EnumTaskPanelIndicatorKind.Good));
+                        list.Add(new(KntTexts.TaskPanel_OnTime, EnumTaskPanelIndicatorKind.Good));
                 }
                 break;
         }
 
         if (InconsistencyReasons(task).Count > 0)
-            list.Add(new("Inconsistent data", EnumTaskPanelIndicatorKind.Inconsistent));
+            list.Add(new(KntTexts.TaskPanel_InconsistentData, EnumTaskPanelIndicatorKind.Inconsistent));
         return list;
     }
 

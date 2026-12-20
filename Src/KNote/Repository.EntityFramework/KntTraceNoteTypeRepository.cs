@@ -6,6 +6,7 @@ using System.Collections.Generic;
 using System.Linq;
 using System.Reflection;
 using System.Threading.Tasks;
+using KNote.Model.Resources;
 
 namespace KNote.Repository.EntityFramework;
 
@@ -35,7 +36,7 @@ public class KntTraceNoteTypeRepository : KntRepositoryEFBase, IKntTraceNoteType
                 .Select(t => t.GetSimpleDto<TraceNoteTypeDto>())
                 .OrderBy(t => t.Name)
                 .ToList();
-            result.AddListErrorMessage(resGenRep.ListErrorMessage);
+            result.AddErrors(resGenRep);
 
             await CloseIsTempConnection(ctx);
         }
@@ -59,7 +60,7 @@ public class KntTraceNoteTypeRepository : KntRepositoryEFBase, IKntTraceNoteType
             var resGenRep = await traceNoteTypes.GetAsync((object)id);
 
             result.Entity = resGenRep.Entity?.GetSimpleDto<TraceNoteTypeDto>();
-            result.AddListErrorMessage(resGenRep.ListErrorMessage);
+            result.AddErrors(resGenRep);
 
             await CloseIsTempConnection(ctx);
         }
@@ -86,7 +87,7 @@ public class KntTraceNoteTypeRepository : KntRepositoryEFBase, IKntTraceNoteType
             var resGenRep = await traceNoteTypes.AddAsync(newEntity);
 
             result.Entity = resGenRep.Entity?.GetSimpleDto<TraceNoteTypeDto>();
-            result.AddListErrorMessage(resGenRep.ListErrorMessage);
+            result.AddErrors(resGenRep);
 
             await CloseIsTempConnection(ctx);
         }
@@ -120,11 +121,11 @@ public class KntTraceNoteTypeRepository : KntRepositoryEFBase, IKntTraceNoteType
             else
             {
                 resGenRep.Entity = null;
-                resGenRep.AddErrorMessage("Can't find entity for update.");
+                resGenRep.AddErrorMessage(KntTexts.FolderRepository_CanTFindEntityForUpdate);
             }
 
             result.Entity = resGenRep.Entity?.GetSimpleDto<TraceNoteTypeDto>();
-            result.AddListErrorMessage(resGenRep.ListErrorMessage);
+            result.AddErrors(resGenRep);
 
             await CloseIsTempConnection(ctx);
         }
@@ -147,7 +148,7 @@ public class KntTraceNoteTypeRepository : KntRepositoryEFBase, IKntTraceNoteType
 
             var resGenRep = await traceNoteTypes.DeleteAsync(id);
             if (!resGenRep.IsValid)
-                result.AddListErrorMessage(resGenRep.ListErrorMessage);
+                result.AddErrors(resGenRep);
 
             await CloseIsTempConnection(ctx);
         }

@@ -3,6 +3,7 @@ using System.Reflection;
 using Dapper;
 using KNote.Model;
 using KNote.Model.Dto;
+using KNote.Model.Resources;
 
 namespace KNote.Repository.Dapper;
 
@@ -76,7 +77,7 @@ public class KntTraceNoteRepository : KntRepositoryDapperBase, IKntTraceNoteRepo
                     WHERE TraceNoteId = @Id";
             var entity = await db.QueryFirstOrDefaultAsync<TraceNoteDto>(sql.ToString(), new { Id = id });
             if (entity == null)
-                result.AddErrorMessage("Entity not found.");
+                result.AddErrorMessage(KntTexts.FolderRepository_EntityNotFound);
             result.Entity = entity;
 
             await CloseIsTempConnection(db);
@@ -102,7 +103,7 @@ public class KntTraceNoteRepository : KntRepositoryDapperBase, IKntTraceNoteRepo
             var r = await ExecuteNotedAsync(db, sql.ToString(),
                 new { entity.TraceNoteId, entity.FromId, entity.ToId, entity.Order, entity.Weight, entity.TraceNoteTypeId }, history);
             if (r == 0)
-                result.AddErrorMessage("Entity not inserted");
+                result.AddErrorMessage(KntTexts.FolderRepository_EntityNotInserted);
             result.Entity = entity;
 
             await CloseIsTempConnection(db);
@@ -133,7 +134,7 @@ public class KntTraceNoteRepository : KntRepositoryDapperBase, IKntTraceNoteRepo
             var r = await ExecuteNotedAsync(db, sql.ToString(),
                 new { entity.TraceNoteId, entity.FromId, entity.ToId, entity.Order, entity.Weight, entity.TraceNoteTypeId }, history);
             if (r == 0)
-                result.AddErrorMessage("Entity not updated");
+                result.AddErrorMessage(KntTexts.FolderRepository_EntityNotUpdated);
             result.Entity = entity;
 
             await CloseIsTempConnection(db);
@@ -157,7 +158,7 @@ public class KntTraceNoteRepository : KntRepositoryDapperBase, IKntTraceNoteRepo
             var sql = @"DELETE FROM TraceNotes WHERE TraceNoteId = @Id";
             var r = await ExecuteNotedAsync(db, sql.ToString(), new { Id = id }, history);
             if (r == 0)
-                result.AddErrorMessage("Entity not deleted");
+                result.AddErrorMessage(KntTexts.FolderRepository_EntityNotDeleted);
 
             await CloseIsTempConnection(db);
 
@@ -311,7 +312,7 @@ public class KntTraceNoteRepository : KntRepositoryDapperBase, IKntTraceNoteRepo
                 var r = await db.ExecuteAsync(sql,
                     new { entity.TraceNoteId, entity.FromId, entity.ToId, entity.Order, entity.Weight, entity.TraceNoteTypeId }, transaction);
                 if (r == 0)
-                    result.AddErrorMessage("Entity not inserted");
+                    result.AddErrorMessage(KntTexts.FolderRepository_EntityNotInserted);
                 else
                 {
                     foreach (var write in history?.Where(w => w?.Row != null) ?? Enumerable.Empty<KLogWriteDto>())

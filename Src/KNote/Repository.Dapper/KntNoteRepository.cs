@@ -7,6 +7,7 @@ using Microsoft.Data.Sqlite;
 using System.Data;
 using System.Transactions;
 using System.Reflection;
+using KNote.Model.Resources;
 
 namespace KNote.Repository.Dapper;
 
@@ -184,7 +185,7 @@ public class KntNoteRepository : KntRepositoryDapperBase, IKntNoteRepository
                 result.Entity.KAttributesDto = atrList;
             }
             else
-                result.AddErrorMessage("Entity not found.");
+                result.AddErrorMessage(KntTexts.FolderRepository_EntityNotFound);
 
             await CloseIsTempConnection(db);
             
@@ -318,7 +319,7 @@ public class KntNoteRepository : KntRepositoryDapperBase, IKntNoteRepository
 
                             if (rA == 0)
                             {
-                                result.AddErrorMessage("Atribute-value note entity not inserted");
+                                result.AddErrorMessage(KntTexts.NoteRepository_AtributeValueNoteEntityNotInserted);
                             }
                         }
                     }
@@ -475,7 +476,7 @@ public class KntNoteRepository : KntRepositoryDapperBase, IKntNoteRepository
 
                         if (rA == 0)
                         {
-                            result.AddErrorMessage("Atribute-value note entity not saved");
+                            result.AddErrorMessage(KntTexts.NoteRepository_AtributeValueNoteEntityNotSaved);
                         }
                     }
                 }
@@ -523,7 +524,7 @@ public class KntNoteRepository : KntRepositoryDapperBase, IKntNoteRepository
                 var r = await db.ExecuteAsync(sql.ToString(), new { Id = id }, transaction);
 
                 if (r == 0)
-                    result.AddErrorMessage("Entity not deleted");
+                    result.AddErrorMessage(KntTexts.FolderRepository_EntityNotDeleted);
                 else
                 {
                     await KntHistoryWriter.WriteAsync(db, transaction, history);
@@ -624,7 +625,7 @@ public class KntNoteRepository : KntRepositoryDapperBase, IKntNoteRepository
             var entity = await db.QueryFirstOrDefaultAsync<ResourceDto>(sql.ToString(), new { Id = idNoteResource });
 
             if (entity == null)
-                result.AddErrorMessage("Entity not found.");
+                result.AddErrorMessage(KntTexts.FolderRepository_EntityNotFound);
 
             result.Entity = entity;
 
@@ -663,7 +664,7 @@ public class KntNoteRepository : KntRepositoryDapperBase, IKntNoteRepository
                     entity.ContentInDB, entity.ContentArrayBytes, entity.NoteId }, history);
                 
             if (r == 0)
-                result.AddErrorMessage("Entity not inserted");
+                result.AddErrorMessage(KntTexts.FolderRepository_EntityNotInserted);
 
             result.Entity = entity;
 
@@ -717,7 +718,7 @@ public class KntNoteRepository : KntRepositoryDapperBase, IKntNoteRepository
                     entity.NoteId
                 }, history);
             if (r == 0)
-                result.AddErrorMessage("Entity not updated");
+                result.AddErrorMessage(KntTexts.FolderRepository_EntityNotUpdated);
 
             result.Entity = entity;
 
@@ -904,7 +905,7 @@ public class KntNoteRepository : KntRepositoryDapperBase, IKntNoteRepository
             var r = await ExecuteNotedAsync(db, sql.ToString(), new { Id = id }, history);
 
             if (r == 0)
-                result.AddErrorMessage("Entity not deleted");
+                result.AddErrorMessage(KntTexts.FolderRepository_EntityNotDeleted);
 
             await CloseIsTempConnection(db);
             
@@ -1167,7 +1168,7 @@ public class KntNoteRepository : KntRepositoryDapperBase, IKntNoteRepository
             var entity = await db.QueryFirstOrDefaultAsync<NoteTaskDto>(sql.ToString(), new { Id = idNoteTask });
 
             if (entity == null)
-                result.AddErrorMessage("Entity not found.");
+                result.AddErrorMessage(KntTexts.FolderRepository_EntityNotFound);
 
             result.Entity = entity;
 
@@ -1223,7 +1224,7 @@ public class KntNoteRepository : KntRepositoryDapperBase, IKntNoteRepository
                 }, history);
 
             if (r == 0)
-                result.AddErrorMessage("Entity not inserted");
+                result.AddErrorMessage(KntTexts.FolderRepository_EntityNotInserted);
 
             result.Entity = entity;
 
@@ -1286,7 +1287,7 @@ public class KntNoteRepository : KntRepositoryDapperBase, IKntNoteRepository
                 }, history);
 
             if (r == 0)
-                result.AddErrorMessage("Entity not updated");
+                result.AddErrorMessage(KntTexts.FolderRepository_EntityNotUpdated);
 
             result.Entity = entity;
 
@@ -1313,7 +1314,7 @@ public class KntNoteRepository : KntRepositoryDapperBase, IKntNoteRepository
             var r = await ExecuteNotedAsync(db, sql.ToString(), new { Id = id }, history);
 
             if (r == 0)             
-                result.AddErrorMessage("Entity not deleted");
+                result.AddErrorMessage(KntTexts.FolderRepository_EntityNotDeleted);
 
             await CloseIsTempConnection(db);
         
@@ -1376,7 +1377,7 @@ public class KntNoteRepository : KntRepositoryDapperBase, IKntNoteRepository
             var entity = await db.QueryFirstOrDefaultAsync<KMessageDto>(sql.ToString(), new { Id = messageId });
 
             if (entity == null)
-                result.AddErrorMessage("Entity not found.");
+                result.AddErrorMessage(KntTexts.FolderRepository_EntityNotFound);
 
             result.Entity = entity;
 
@@ -1421,7 +1422,7 @@ public class KntNoteRepository : KntRepositoryDapperBase, IKntNoteRepository
                 }, history);
 
             if (r == 0)
-                result.AddErrorMessage("Entity not inserted");
+                result.AddErrorMessage(KntTexts.FolderRepository_EntityNotInserted);
 
             result.Entity = entity;
 
@@ -1461,7 +1462,7 @@ public class KntNoteRepository : KntRepositoryDapperBase, IKntNoteRepository
                 }, history);
 
             if (r == 0)
-                result.AddErrorMessage("Entity not updated");
+                result.AddErrorMessage(KntTexts.FolderRepository_EntityNotUpdated);
 
             result.Entity = entity;
 
@@ -1488,7 +1489,7 @@ public class KntNoteRepository : KntRepositoryDapperBase, IKntNoteRepository
             var r = await ExecuteNotedAsync(db, sql.ToString(), new { Id = messageId }, history);
 
             if (r == 0)
-                result.AddErrorMessage("Entity not deleted");
+                result.AddErrorMessage(KntTexts.FolderRepository_EntityNotDeleted);
 
             await CloseIsTempConnection(db);
             
@@ -1519,7 +1520,7 @@ public class KntNoteRepository : KntRepositoryDapperBase, IKntNoteRepository
             var entity = await db.QueryFirstOrDefaultAsync<WindowDto>(sql.ToString(), new { NoteId = noteId, UserId = userId });
 
             if (entity == null)
-                result.AddErrorMessage("Entity not found.");
+                result.AddErrorMessage(KntTexts.FolderRepository_EntityNotFound);
 
             result.Entity = entity;
 
@@ -1576,7 +1577,7 @@ public class KntNoteRepository : KntRepositoryDapperBase, IKntNoteRepository
                 });
 
             if (r == 0)
-                result.AddErrorMessage("Entity not inserted");
+                result.AddErrorMessage(KntTexts.FolderRepository_EntityNotInserted);
 
             result.Entity = entity;
 
@@ -1648,7 +1649,7 @@ public class KntNoteRepository : KntRepositoryDapperBase, IKntNoteRepository
                 });
 
             if (r == 0)
-                result.AddErrorMessage("Entity not updated");            
+                result.AddErrorMessage(KntTexts.FolderRepository_EntityNotUpdated);            
 
             result.Entity = entity;
 
@@ -2081,7 +2082,7 @@ public class KntNoteRepository : KntRepositoryDapperBase, IKntNoteRepository
                     }, transaction);
 
                 if (r == 0)
-                    result.AddErrorMessage("Entity not updated");
+                    result.AddErrorMessage(KntTexts.FolderRepository_EntityNotUpdated);
                 else
                 {
                     await KntHistoryWriter.WriteAsync(db, transaction, history);
@@ -2128,7 +2129,7 @@ public class KntNoteRepository : KntRepositoryDapperBase, IKntNoteRepository
                 sql = @"UPDATE Notes SET Tags = @NewTag, ModificationDateTime = @ModificationDateTime WHERE NoteId = @NoteId";
                 var r = await db.ExecuteAsync(sql.ToString(), new { NoteId = noteId, NewTag = actualTag, ModificationDateTime = DateTime.Now }, transaction);
                 if (r == 0)
-                    result.AddErrorMessage("Entity not updated");
+                    result.AddErrorMessage(KntTexts.FolderRepository_EntityNotUpdated);
                 else
                 {
                     await KntHistoryWriter.WriteAsync(db, transaction, history);

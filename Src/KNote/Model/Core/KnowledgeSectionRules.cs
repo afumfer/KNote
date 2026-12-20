@@ -4,6 +4,7 @@ using System.Linq;
 using System.Text.RegularExpressions;
 using KNote.Model.Dto;
 using KNote.Model.Jobs;
+using KNote.Model.Resources;
 
 namespace KNote.Model.Core;
 
@@ -17,24 +18,22 @@ public sealed record KnowledgeSectionRow(string Group, KnowledgeCardInfoDto Card
 /// </summary>
 public static class KnowledgeSectionRules
 {
-    public const string WithoutClass = "Without class";
-    public const string Archived = "Archived";
-    public const string WriteNow = "Write now";
-    public const string UpdateNow = "Update now";
-    public const string ChooseACard = "Choose a card.";
-    public const string NoCards = "No cards yet: «New card…» creates the first one.";
-    public const string Help = "The cards of the knowledge base: notes KNote writes from the notes that talk about a subject, citing them. " +
-        "Anyone reads them; a ProjectManager creates, writes and archives them. «People's notes» of a card is for the people: KNote never changes it.";
-    public const string SettingsHelp = "How the cards are written: their language (empty: the one of the notes), the words of their current " +
-        "state and the most notes a card reads.";
-    public const string NewCardText = "New card…";
-    public const string Open = "Open";
-    public const string OpenCatalog = "Open the catalog";
-    public const string ArchiveText = "Archive";
-    public const string ReactivateText = "Reactivate";
-    public const string Refresh = "Refresh";
-    public const string Checking = "Searching the notes of the card…";
-    public const string ManageAction = "Managing the knowledge base";
+    public static string WithoutClass => KntTexts.KnowledgeSection_WithoutClass;
+    public static string Archived => KntTexts.KnowledgeSection_Archived;
+    public static string WriteNow => KntTexts.KnowledgeSection_WriteNow;
+    public static string UpdateNow => KntTexts.KnowledgeSection_UpdateNow;
+    public static string ChooseACard => KntTexts.KnowledgeSection_ChooseACard;
+    public static string NoCards => KntTexts.KnowledgeSection_NoCardsYetNewCardCreates;
+    public static string Help => KntTexts.KnowledgeSection_TheCardsOfTheKnowledgeBase;
+    public static string SettingsHelp => KntTexts.KnowledgeSection_HowTheCardsAreWrittenTheir;
+    public static string NewCardText => KntTexts.KnowledgeSection_NewCard;
+    public static string Open => KntTexts.ExtractionSection_Open;
+    public static string OpenCatalog => KntTexts.KnowledgeSection_OpenTheCatalog;
+    public static string ArchiveText => KntTexts.KnowledgeSection_Archive;
+    public static string ReactivateText => KntTexts.KnowledgeSection_Reactivate;
+    public static string Refresh => KntTexts.ExtractionSection_Refresh;
+    public static string Checking => KntTexts.KnowledgeSection_SearchingTheNotesOfTheCard;
+    public static string ManageAction => KntTexts.KnowledgeSection_ManagingTheKnowledgeBase;
 
     /// <summary>
     /// The rows of the list: the classes of the active cards (the ones of the profile in its order, then the others by name), «Without
@@ -63,16 +62,16 @@ public static class KnowledgeSectionRules
         var all = (cards ?? Enumerable.Empty<KnowledgeCardInfoDto>()).Where(c => c != null).ToList();
         if (all.Count == 0)
             return NoCards;
-        var parts = new List<string> { all.Count == 1 ? "1 card" : $"{all.Count:N0} cards" };
+        var parts = new List<string> { all.Count == 1 ? KntTexts.KnowledgeSection_1Card : string.Format(KntTexts.KnowledgeSection_Cards, all.Count) };
         var archived = all.Count(c => c.IsArchived);
         var notWritten = all.Count(c => !c.IsArchived && !c.IsWritten);
         var edited = all.Count(c => !c.IsArchived && c.IsWritten && c.EditedByHand);
         if (archived > 0)
-            parts.Add($"{archived:N0} archived");
+            parts.Add(string.Format(KntTexts.KnowledgeSection_Archived2, archived));
         if (notWritten > 0)
-            parts.Add($"{notWritten:N0} not written yet");
+            parts.Add(string.Format(KntTexts.KnowledgeSection_NotWrittenYet, notWritten));
         if (edited > 0)
-            parts.Add($"{edited:N0} edited by hand");
+            parts.Add(string.Format(KntTexts.KnowledgeSection_EditedByHand, edited));
         return string.Join(" · ", parts);
     }
 
@@ -82,7 +81,7 @@ public static class KnowledgeSectionRules
 
     /// <summary>When a card was last written (local time), or «Not yet».</summary>
     public static string Written(KnowledgeCardInfoDto card) =>
-        card?.Header?.Date is DateTime date ? $"{date:yyyy-MM-dd HH:mm}" : "Not yet";
+        card?.Header?.Date is DateTime date ? $"{date:yyyy-MM-dd HH:mm}" : KntTexts.Job_NotYet;
 
     /// <summary>The model a card was last written with (empty if never written).</summary>
     public static string Model(KnowledgeCardInfoDto card) => card?.IsWritten == true ? card.Header.Model ?? "" : "";
@@ -94,14 +93,14 @@ public static class KnowledgeSectionRules
         if (card == null)
             return "";
         if (card.IsArchived)
-            return "Archived";
+            return KntTexts.KnowledgeSection_Archived;
         if (!card.IsWritten)
-            return "Not written yet";
+            return KntTexts.KnowledgeSection_NotWrittenYet2;
         var pending = KnowledgeAddRules.Pending(card.Header).Count;
         return string.Join(" · ", new[]
         {
-            !card.EditedByHand ? null : card.EditKept ? "Edited by hand (kept)" : "Edited by hand",
-            pending == 0 ? null : pending == 1 ? "1 note to read" : $"{pending} notes to read"
+            !card.EditedByHand ? null : card.EditKept ? KntTexts.KnowledgeSection_EditedByHandKept : KntTexts.KnowledgeSection_EditedByHand2,
+            pending == 0 ? null : pending == 1 ? KntTexts.KnowledgeSection_1NoteToRead : string.Format(KntTexts.KnowledgeSection_NotesToRead, pending)
         }.Where(m => m != null));
     }
 
@@ -117,20 +116,18 @@ public static class KnowledgeSectionRules
         if (card == null)
             return ChooseACard;
         if (card.IsArchived)
-            return $"«{card.Name}» is archived: «Reactivate» it to write it again.";
+            return string.Format(KntTexts.KnowledgeSection_IsArchivedReactivateItToWrite, card.Name);
         if (!rewrite && card.IsWritten && card.EditedByHand)
-            return $"«{card.Name}» was edited by hand: KNote no longer writes it on its own. «Rewrite» writes it again from all its notes " +
-                "(the text edited stays in the history).";
+            return string.Format(KntTexts.KnowledgeSection_WasEditedByHandKNoteNo, card.Name);
         return null;
     }
 
     /// <summary>What «Rewrite» asks before writing a card again from all its notes.</summary>
     public static string RewriteQuestion(KnowledgeCardInfoDto card)
     {
-        var question = $"Rewrite «{card?.Name}» from all its notes?\n\nThe AI writes its current state, facts, timeline and open questions " +
-            "again; «People's notes» stays as it is and the current text stays in the history of the note.";
+        var question = string.Format(KntTexts.KnowledgeSection_RewriteFromAllItsNotesThe, card?.Name);
         if (card?.EditedByHand == true && card.IsWritten)
-            question += "\n\nThe changes made by hand in those parts are replaced.";
+            question += KntTexts.KnowledgeSection_TheChangesMadeByHandIn;
         return question;
     }
 
@@ -148,22 +145,21 @@ public static class KnowledgeSectionRules
     /// <summary>The title of the question of the action (its text).</summary>
     public static string WriteTitle(KnowledgeCardInfoDto card, bool rewrite) => rewrite ? Rewrite : WriteLabel(card);
 
-    public const string Rewrite = "Rewrite";
+    public static string Rewrite => KntTexts.KnowledgeSection_Rewrite;
 
     /// <summary>What «Archive» asks.</summary>
     public static string ArchiveQuestion(KnowledgeCardInfoDto card) =>
-        $"Archive «{card?.Name}»?\n\nIt is no longer brought up to date; it is still searched and cited, and the catalog lists it apart. " +
-        "«Reactivate» makes it active again.";
+        string.Format(KntTexts.KnowledgeSection_ArchiveItIsNoLongerBrought, card?.Name);
 
     /// <summary>
     /// The line of the job «Knowledge base» (K14): off, with who turns it on; on, with its last run and its next one (or who runs it).
     /// </summary>
     public static string JobLine(JobScheduledDto row)
     {
-        var name = $"The job «{JobTexts.KindName(JobKinds.KnowledgeMaintenance)}»";
+        var name = string.Format(KntTexts.KnowledgeSection_TheJob, JobTexts.KindName(JobKinds.KnowledgeMaintenance));
         if (row?.Settings?.Enabled != true)
-            return $"{name} is off: the cards are only written with «{WriteNow}». An Admin turns it on in Background jobs.";
-        var line = $"{name} is on · last run: {JobTexts.LastRun(row.LastRun)}";
+            return string.Format(KntTexts.KnowledgeSection_IsOffTheCardsAreOnly, name, WriteNow);
+        var line = string.Format(KntTexts.KnowledgeSection_IsOnLastRun, name, JobTexts.LastRun(row.LastRun));
         var state = row.RunsHere ? JobTexts.ScheduledState(row) : row.Progress;
         if (!string.IsNullOrWhiteSpace(state))
             line += $" · {state}";
@@ -189,7 +185,7 @@ public static class KnowledgeSectionRules
         {
             var digits = part.TrimStart('#');
             if (!int.TryParse(digits, out var number) || number <= 0)
-                return (new List<int>(), $"«{part}» is not the number of a note: write them as #12, #34.");
+                return (new List<int>(), string.Format(KntTexts.KnowledgeSection_IsNotTheNumberOfA, part));
             if (!numbers.Contains(number))
                 numbers.Add(number);
         }

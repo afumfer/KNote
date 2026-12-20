@@ -4,6 +4,7 @@ using System.ComponentModel.DataAnnotations;
 using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
+using KNote.Model.Resources;
 
 namespace KNote.Model.Dto;
 
@@ -26,7 +27,7 @@ public class KAttributeInfoDto : SmartModelDtoBase
     }
 
     private string _name;
-    [Required(ErrorMessage = KMSG)]
+    [KntRequired]
     [MaxLength(256)]
     public string Name
     {
@@ -88,7 +89,7 @@ public class KAttributeInfoDto : SmartModelDtoBase
         get
         {
             if (_requiredValue)
-                return "Yes";
+                return KntTexts.NoteComparer_Yes;
             else
                 return "No";                
         }

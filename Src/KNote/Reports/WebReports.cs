@@ -156,7 +156,7 @@ public class WebReports
         var found = await _service.SemanticSearch.SearchAsync(search);
         if (!found.IsValid)
         {
-            result.AddListErrorMessage(found.ListErrorMessage);
+            result.AddErrors(found);
             return result;
         }
         result.Entity = NoteListSorter.Sort(found.Entity.Notes, request.OrderColumn, request.OrderAscending).Cast<NoteMinimalDto>().ToList();
@@ -217,7 +217,7 @@ public class WebReports
     private static Result<T> Failed<T>(ResultBase failed)
     {
         var result = new Result<T>();
-        result.AddListErrorMessage(failed.ListErrorMessage);
+        result.AddErrors(failed);
         result.NotAuthorized = failed.NotAuthorized;
         return result;
     }

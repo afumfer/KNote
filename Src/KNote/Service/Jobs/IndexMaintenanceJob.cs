@@ -8,6 +8,7 @@ using KNote.Model.Dto;
 using KNote.Model.Jobs;
 using KNote.Service.Core;
 using KNote.Service.Interfaces;
+using KNote.Service.Resources;
 
 namespace KNote.Service.Jobs;
 
@@ -63,7 +64,7 @@ public sealed class IndexMaintenanceJob : IKntJob, IKntJobServiceCondition
     {
         var service = context.Service;
         if (service == null)
-            return KntJobOutcome.Failed("The repository is no longer open here.");
+            return KntJobOutcome.Failed(ServiceTexts.HistoryPurgeJob_TheRepositoryIsNoLongerOpen);
         if (await CannotMaintainAsync(service).ConfigureAwait(false) is string reason)
             return KntJobOutcome.NothingToDo(reason);
 
@@ -79,7 +80,7 @@ public sealed class IndexMaintenanceJob : IKntJob, IKntJobServiceCondition
 
         var progress = result.Entity;
         if (!result.IsValid)
-            return KntJobOutcome.Failed(result.ListErrorMessage.FirstOrDefault() ?? "The semantic index could not be maintained.",
+            return KntJobOutcome.Failed(result.ListErrorMessage.FirstOrDefault() ?? ServiceTexts.IndexMaintenanceJob_TheSemanticIndexCouldNotBe,
                 progress?.NotesDone ?? 0);
         if (progress == null || progress.Phase == EnumSemanticIndexPhase.Completed && progress.NotesDone == 0 && progress.ErrorsCount == 0)
             return KntJobOutcome.NothingToDo(progress?.Message);

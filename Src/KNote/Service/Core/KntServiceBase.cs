@@ -3,6 +3,7 @@ using System.Threading.Tasks;
 using KNote.Model;
 using KNote.Repository;
 using Microsoft.Extensions.Logging;
+using KNote.Service.Resources;
 
 namespace KNote.Service.Core;
 
@@ -36,8 +37,8 @@ public abstract class KntServiceBase
             if (!validParam.IsValid)
             {
                 var result = new TResult();
-                result.AddErrorMessage("Invalid param. ");
-                result.AddListErrorMessage(validParam.ListErrorMessage);
+                result.AddErrorMessage(ServiceTexts.ServiceBase_InvalidParam);
+                result.AddErrors(validParam);
                 Service.Logger?.LogTrace("Service Validate - {param} is not valid, errors: {errorMessage}", command.Param, validParam.ErrorMessage);
                 return (result, CommandOutcome.ValidationFailed);
             }
@@ -121,8 +122,8 @@ public abstract class KntServiceBase
         else
         {
             var result = new TResult();
-            result.AddErrorMessage("Not authorized. ");
-            result.AddListErrorMessage(validAuthorization.ListErrorMessage);
+            result.AddErrorMessage(ServiceTexts.ServiceBase_NotAuthorized);
+            result.AddErrors(validAuthorization);
             result.NotAuthorized = true;
             Service.Logger?.LogInformation("Service authorization is not valid for {command}: {errorMessage}", command.GetType(), validAuthorization.ErrorMessage);
             return (result, CommandOutcome.NotAuthorized);

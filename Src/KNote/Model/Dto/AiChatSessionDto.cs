@@ -2,6 +2,7 @@ using System;
 using System.Collections.Generic;
 using System.Globalization;
 using System.Text.Json.Serialization;
+using KNote.Model.Resources;
 
 namespace KNote.Model.Dto;
 
@@ -49,34 +50,36 @@ public class AiChatTurnDto
 
     public TimeSpan ProcessingTime { get; set; }
 
-    public const string TruncatedNotice = "The answer was cut: it reached the output token limit.";
+    public static string TruncatedNotice => KntTexts.AiChatSession_TheAnswerWasCutItReached;
 
     // While the model reasons; the title of its reasoning until the answer is complete.
-    public const string ThinkingText = "Thinking…";
-    public const string ReasoningText = "Reasoning";
+    public static string ThinkingText => KntTexts.AiChatSession_Thinking;
+    public static string ReasoningText => KntTexts.AiChatSession_Reasoning;
 
     // While a tool works: what the user sees.
     public static string ToolActivityText(string toolName) => toolName switch
     {
-        AiWebSearchRules.WebSearchName => "Searching the Internet…",
-        AiWebSearchRules.WebFetchName => "Reading a page of the Internet…",
-        _ => $"Using {toolName}"
+        AiWebSearchRules.WebSearchName => KntTexts.AiChatSession_SearchingTheInternet,
+        AiWebSearchRules.WebFetchName => KntTexts.AiChatSession_ReadingAPageOfTheInternet,
+        _ => string.Format(KntTexts.AiChatSession_Using, toolName)
     };
 
     // The title of the reasoning of an answer: "Thought for 63 s".
     public string ReasoningTitle() =>
-        ReasoningTime is TimeSpan time ? $"Thought for {Math.Max(1, (int)Math.Round(time.TotalSeconds))} s" : ReasoningText;
+        ReasoningTime is TimeSpan time ? string.Format(KntTexts.AiChatSession_ThoughtForS, Math.Max(1, (int)Math.Round(time.TotalSeconds))) : ReasoningText;
 
     // What the answer cost, in one line: "3 in · 2 out · 5 tokens · 1.2 s".
     public string UsageSummary()
     {
         string tokens;
         if (TokensEstimated)
-            tokens = $"~{TotalTokens} tokens (estimated)";
+            tokens = string.Format(KntTexts.AiChatSession_TokensEstimated, TotalTokens);
         else if (InputTokens.HasValue || OutputTokens.HasValue)
-            tokens = $"{InputTokens ?? 0} in · {OutputTokens ?? 0} out · {(ReasoningTokens is long reasoning ? $"{reasoning} reasoning · " : "")}{TotalTokens} tokens";
+            tokens = ReasoningTokens is long reasoning
+                ? string.Format(KntTexts.AiChatSession_InOutReasoningTokens, InputTokens ?? 0, OutputTokens ?? 0, reasoning, TotalTokens)
+                : string.Format(KntTexts.AiChatSession_InOutTokens, InputTokens ?? 0, OutputTokens ?? 0, TotalTokens);
         else
-            tokens = $"{TotalTokens} tokens";
+            tokens = string.Format(KntTexts.AiChatSession_Tokens, TotalTokens);
 
         return $"{tokens} · {ProcessingTime.TotalSeconds.ToString("0.0", CultureInfo.InvariantCulture)} s";
     }

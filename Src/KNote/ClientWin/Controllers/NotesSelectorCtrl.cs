@@ -373,7 +373,7 @@ public class NotesSelectorCtrl : CtrlSyncableSelectorBase<IViewNotesSelector, No
         var found = await service.SemanticSearch.SearchAsync(request, cancellationToken).WaitAsync(cancellationToken);
         if (!found.IsValid)
         {
-            response.AddListErrorMessage(found.ListErrorMessage);
+            response.AddErrors(found);
             return (response, null);
         }
         response.Entity = request.ResourceKind == EnumResourceKind.All

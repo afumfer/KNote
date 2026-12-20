@@ -3,6 +3,7 @@ using System.Collections.Generic;
 using System.Linq;
 using KNote.Model.Core;
 using KNote.Model.Dto;
+using KNote.Model.Resources;
 
 namespace KNote.Model;
 
@@ -12,65 +13,59 @@ namespace KNote.Model;
 /// </summary>
 public static class SummaryTexts
 {
-    public const string Title = "Extended summary";
-    public const string MenuItem = "Extended summary of the document...";
-    public const string Estimate = "Estimate";
-    public const string Generate = "Generate";
-    public const string Cancel = "Cancel";
-    public const string OpenNote = "Open the note";
-    public const string TranscribeFirst = "Transcribe them first";
-    public const string LanguageHelp = "Empty: the language of the document.";
-    public const string Intro =
-        "The AI reads the whole document by parts and writes its extended summary in a new note, next to the note of the document and related " +
-        "to it. The note of the document doesn't change.";
-    public const string Running = "An extended summary is being written: it goes on if you close this window.";
-    public const string IndexRunning = "Updating the search index: wait until it ends.";
+    public static string Title => KntTexts.Summary_ExtendedSummary;
+    public static string MenuItem => KntTexts.Summary_ExtendedSummaryOfTheDocument;
+    public static string Estimate => KntTexts.Summary_Estimate;
+    public static string Generate => KntTexts.Summary_Generate;
+    public static string Cancel => KntTexts.Job_Cancel;
+    public static string OpenNote => KntTexts.Summary_OpenTheNote;
+    public static string TranscribeFirst => KntTexts.Summary_TranscribeThemFirst;
+    public static string LanguageHelp => KntTexts.Summary_EmptyTheLanguageOfTheDocument;
+    public static string Intro => KntTexts.Summary_TheAIReadsTheWholeDocument;
+    public static string Running => KntTexts.Summary_AnExtendedSummaryIsBeingWritten;
+    public static string IndexRunning => KntTexts.Summary_UpdatingTheSearchIndexWaitUntil;
 
     // Several queued, one after another (T.3a, T24): the most of a user (DocumentProcessRules.MaxPerUser).
-    public static readonly string TooMany =
-        $"You already have {DocumentProcessRules.MaxPerUser} extended summaries, translations, period summaries or extractions queued or running: " +
-        "wait until one ends.";
+    public static string TooMany => string.Format(KntTexts.Summary_YouAlreadyHaveExtendedSummariesTranslations, DocumentProcessRules.MaxPerUser);
 
     /// <summary>What a new run would wait for (the estimate, T24): nothing if the AI queue is empty.</summary>
     public static string JobsAhead(int jobs) => jobs switch
     {
         <= 0 => "",
-        1 => "It will start after 1 job of the AI queue.",
-        _ => $"It will start after {jobs} jobs of the AI queue."
+        1 => KntTexts.Summary_ItWillStartAfter1Job,
+        _ => string.Format(KntTexts.Summary_ItWillStartAfterJobsOf, jobs)
     };
 
     /// <summary>Of a run the assistant started (process_document, T24): where it waits, if it is queued; null if it started.</summary>
     public static string QueuedAs(DocumentProcessProgressDto run) =>
         run is { Phase: EnumDocumentProcessPhase.Queued }
-            ? run.QueuePosition > 0 ? $"queued, number {run.QueuePosition} in the AI queue" : "queued in the AI queue"
+            ? run.QueuePosition > 0 ? string.Format(KntTexts.Summary_QueuedNumberInTheAIQueue, run.QueuePosition) : KntTexts.Summary_QueuedInTheAIQueue
             : null;
 
     // The translation (2.1b2).
-    public const string TranslateTitle = "Translate document";
-    public const string TranslateMenuItem = "Translate the whole document...";
-    public const string Continue = "Continue";
-    public const string TranslateLanguageHelp = "The language to translate it into.";
-    public const string TranslateIntro =
-        "The AI translates the whole document page by page into the text of a new note, next to the note of the document and related " +
-        "to it. The note of the document doesn't change. If it stops, «Continue» goes on with it.";
-    public const string TranslateRunning = "A translation is being written: it goes on if you close this window.";
+    public static string TranslateTitle => KntTexts.Summary_TranslateDocument;
+    public static string TranslateMenuItem => KntTexts.Summary_TranslateTheWholeDocument;
+    public static string Continue => KntTexts.Summary_Continue;
+    public static string TranslateLanguageHelp => KntTexts.Summary_TheLanguageToTranslateItInto;
+    public static string TranslateIntro => KntTexts.Summary_TheAITranslatesTheWholeDocument;
+    public static string TranslateRunning => KntTexts.Summary_ATranslationIsBeingWrittenIt;
 
     // The summary of a period (2.5b): the section «Period summary» of KNote Atlas.
-    public const string PeriodTitle = "Period summary";
-    public const string PeriodRunning = "A summary is being written: it goes on if you leave this page or close the window.";
-    public const string SubjectHelp = "Empty: the period and the subject of the filters.";
-    public const string PeriodLanguageHelp = "Empty: the language of the notes.";
-    public const string ConceptAttributesLabel = "Concept attributes";
-    public const string ConceptAttributesHelp = "The index «By concept» groups the notes by the values of these attributes, and the AI reads them.";
-    public static string WordsHelp => $"From {PeriodSummaryRules.MinWords} to {PeriodSummaryRules.MaxWords:N0}.";
+    public static string PeriodTitle => KntTexts.Summary_PeriodSummary;
+    public static string PeriodRunning => KntTexts.Summary_ASummaryIsBeingWrittenIt;
+    public static string SubjectHelp => KntTexts.Summary_EmptyThePeriodAndTheSubject;
+    public static string PeriodLanguageHelp => KntTexts.Summary_EmptyTheLanguageOfTheNotes;
+    public static string ConceptAttributesLabel => KntTexts.Summary_ConceptAttributes;
+    public static string ConceptAttributesHelp => KntTexts.Summary_TheIndexByConceptGroupsThe;
+    public static string WordsHelp => string.Format(KntTexts.Summary_FromTo, PeriodSummaryRules.MinWords, PeriodSummaryRules.MaxWords);
 
     // The extraction of knowledge (stage 5): the section «Extract knowledge» of KNote Atlas (5.2).
-    public const string ExtractionTitle = "Extract knowledge";
-    public const string ExtractionRunning = "An extraction is being written: it goes on if you leave this page or close the window.";
+    public static string ExtractionTitle => KntTexts.Summary_ExtractKnowledge;
+    public static string ExtractionRunning => KntTexts.Summary_AnExtractionIsBeingWrittenIt;
 
     // A card of the knowledge base (stage 5, «Write now»).
-    public const string KnowledgeCardTitle = "Knowledge card";
-    public const string KnowledgeCardRunning = "A card is being written: it goes on if you leave this page or close the window.";
+    public static string KnowledgeCardTitle => KntTexts.Summary_KnowledgeCard;
+    public static string KnowledgeCardRunning => KntTexts.Summary_ACardIsBeingWrittenIt;
 
     public static string TitleOf(EnumDocumentProcessKind kind) => kind switch
     {
@@ -96,12 +91,11 @@ public static class SummaryTexts
 
     /// <summary>A translation not finished of the document, in a line: its language, how far it went and its note.</summary>
     public static string Unfinished(DocumentTranslationDto translation) =>
-        $"Not finished: {translation.Language}, {Done(translation)} (note #{translation.NoteNumber}).";
+        string.Format(KntTexts.Summary_NotFinishedNote, translation.Language, Done(translation), translation.NoteNumber);
 
     /// <summary>The question before starting a translation into the language of one not finished.</summary>
     public static string ContinueInstead(DocumentTranslationDto translation) =>
-        $"There is a translation into {translation.Language} not finished (note #{translation.NoteNumber}, {Done(translation)}).\n\n" +
-        "Continue it instead of starting another one? (No: start another one.)";
+        string.Format(KntTexts.Summary_ThereIsATranslationIntoNot, translation.Language, translation.NoteNumber, Done(translation));
 
     /// <summary>Whether «Open the note» has a note to open: the summary or the translation done, or what was translated of one stopped.</summary>
     public static bool HasNote(DocumentProcessProgressDto progress) =>
@@ -110,8 +104,8 @@ public static class SummaryTexts
 
     private static string Done(DocumentTranslationDto translation) =>
         translation.Paged
-            ? (translation.NextPage ?? 1) > 1 ? $"pages 1–{translation.NextPage - 1} of {translation.PagesCount}" : $"part of the page 1 of {translation.PagesCount}"
-            : $"{translation.NextPart} of {translation.Parts} parts";
+            ? (translation.NextPage ?? 1) > 1 ? string.Format(KntTexts.Summary_Pages1Of, translation.NextPage - 1, translation.PagesCount) : string.Format(KntTexts.Summary_PartOfThePage1Of, translation.PagesCount)
+            : string.Format(KntTexts.Summary_OfParts, translation.NextPart, translation.Parts);
 
     // The languages offered (any other can be written).
     public static IReadOnlyList<string> Languages { get; } = new[] { "English", "Spanish", "French", "German", "Italian", "Portuguese" };
@@ -120,9 +114,9 @@ public static class SummaryTexts
 
     public static string LengthText(EnumSummaryLength length) => length switch
     {
-        EnumSummaryLength.Short => $"Short (about {(int)length} words)",
-        EnumSummaryLength.Long => $"Long (about {(int)length:N0} words)",
-        _ => $"Medium (about {(int)length} words)"
+        EnumSummaryLength.Short => string.Format(KntTexts.Summary_ShortAboutWords, (int)length),
+        EnumSummaryLength.Long => string.Format(KntTexts.Summary_LongAboutWords, (int)length),
+        _ => string.Format(KntTexts.Summary_MediumAboutWords, (int)length)
     };
 
     /// <summary>What the estimate says, line by line.</summary>
@@ -137,17 +131,17 @@ public static class SummaryTexts
         var lines = new List<string>
         {
             estimate.Paged
-                ? $"{estimate.Pages} pages, {estimate.Characters:N0} characters: {Calls(estimate.Calls)} to the model."
-                : $"{estimate.Characters:N0} characters: {Calls(estimate.Calls)} to the model.",
-            estimate.Seconds is double seconds ? $"About {Duration(seconds)} with {estimate.Model}."
-                : $"{estimate.Model}: no time yet, its first {(estimate.Kind == EnumDocumentProcessKind.Translate ? "translation" : "extended summary")} will say its pace."
+                ? string.Format(KntTexts.Summary_PagesCharactersToTheModel, estimate.Pages, estimate.Characters, Calls(estimate.Calls))
+                : string.Format(KntTexts.Summary_CharactersToTheModel, estimate.Characters, Calls(estimate.Calls)),
+            estimate.Seconds is double seconds ? string.Format(KntTexts.Summary_AboutWith, Duration(seconds), estimate.Model)
+                : estimate.Kind == EnumDocumentProcessKind.Translate ? string.Format(KntTexts.Summary_NoTimeYetItsFirstTranslation, estimate.Model) : string.Format(KntTexts.Summary_NoTimeYetItsFirstExtended, estimate.Model)
         };
         if (estimate.FromPage is int fromPage)
-            lines.Insert(0, $"It goes on from the page {fromPage}.");
+            lines.Insert(0, string.Format(KntTexts.Summary_ItGoesOnFromThePage, fromPage));
         if (estimate.MissingPages?.Count > 0)
             lines.Add(MissingPages(estimate.MissingPages));
         if (estimate.IsPaid)
-            lines.Add($"The whole document is sent to {providerName ?? "the provider"}, which charges for it.");
+            lines.Add(providerName == null ? KntTexts.Summary_TheWholeDocumentIsSentTo : string.Format(KntTexts.Summary_TheWholeDocumentIsSentTo2, providerName));
         if (estimate.JobsAhead > 0)
             lines.Add(JobsAhead(estimate.JobsAhead));
         return lines;
@@ -159,12 +153,12 @@ public static class SummaryTexts
     {
         var lines = new List<string>
         {
-            estimate.Notes == 0 ? $"No note to read: {Calls(estimate.Calls)} to the model."
-                : $"{(estimate.Notes == 1 ? "1 note" : $"{estimate.Notes:N0} notes")} to read, {estimate.Characters:N0} characters: {Calls(estimate.Calls)} to the model.",
-            estimate.Seconds is double seconds ? $"About {Duration(seconds)} with {estimate.Model}." : $"{estimate.Model}: no time yet."
+            estimate.Notes == 0 ? string.Format(KntTexts.Summary_NoNoteToReadToThe, Calls(estimate.Calls))
+                : string.Format(KntTexts.Summary_ToReadCharactersToTheModel, Notes(estimate.Notes), estimate.Characters, Calls(estimate.Calls)),
+            estimate.Seconds is double seconds ? string.Format(KntTexts.Summary_AboutWith, Duration(seconds), estimate.Model) : string.Format(KntTexts.Summary_NoTimeYet, estimate.Model)
         };
         if (estimate.IsPaid)
-            lines.Add($"The notes are sent to {providerName ?? "the provider"}, which charges for it.");
+            lines.Add(NotesSent(providerName));
         if (estimate.JobsAhead > 0)
             lines.Add(JobsAhead(estimate.JobsAhead));
         return lines;
@@ -175,15 +169,14 @@ public static class SummaryTexts
     {
         var lines = new List<string>
         {
-            $"{(estimate.Notes == 1 ? "1 note" : $"{estimate.Notes:N0} notes")}, {estimate.Characters:N0} characters, " +
-                $"{(estimate.Sections == 1 ? "1 part" : $"{estimate.Sections} parts")} in «What happened»: {Calls(estimate.Calls)} to the model.",
-            estimate.Seconds is double seconds ? $"About {Duration(seconds)} with {estimate.Model}."
-                : $"{estimate.Model}: no time yet, its first period summary will say its pace."
+            string.Format(KntTexts.Summary_CharactersInWhatHappenedToThe, Notes(estimate.Notes), estimate.Characters, Parts(estimate.Sections), Calls(estimate.Calls)),
+            estimate.Seconds is double seconds ? string.Format(KntTexts.Summary_AboutWith, Duration(seconds), estimate.Model)
+                : string.Format(KntTexts.Summary_NoTimeYetItsFirstPeriod, estimate.Model)
         };
         if (estimate.DoubtfulToClassify > 0)
-            lines.Insert(1, $"First, the AI is asked about {(estimate.DoubtfulToClassify == 1 ? "1 doubtful note" : $"{estimate.DoubtfulToClassify} doubtful notes")} (in those calls).");
+            lines.Insert(1, estimate.DoubtfulToClassify == 1 ? KntTexts.Summary_FirstTheAIIsAskedAbout : string.Format(KntTexts.Summary_FirstTheAIIsAskedAbout2, estimate.DoubtfulToClassify));
         if (estimate.IsPaid)
-            lines.Add($"The notes are sent to {providerName ?? "the provider"}, which charges for it.");
+            lines.Add(NotesSent(providerName));
         if (estimate.JobsAhead > 0)
             lines.Add(JobsAhead(estimate.JobsAhead));
         return lines;
@@ -197,11 +190,14 @@ public static class SummaryTexts
         var lines = new List<string>();
         var concepts = prepared.Concepts ?? new List<ExtractionConceptDto>();
         if (concepts.Count > 0)
-            lines.Add($"Concepts: {string.Join(", ", concepts.Select(c => $"«{c.Name}»"))}.");
+        {
+            var names = string.Join(", ", concepts.Select(c => $"«{c.Name}»"));
+            lines.Add(string.Format(KntTexts.Summary_Concepts, names));
+        }
         if (!string.IsNullOrWhiteSpace(prepared.MeaningNotUsed))
-            lines.Add($"Searched only by words: {prepared.MeaningNotUsed.Trim()}");
+            lines.Add(string.Format(KntTexts.Summary_SearchedOnlyByWords, prepared.MeaningNotUsed.Trim()));
         else if (prepared.IndexBeingUpdated)
-            lines.Add("The search index is being updated: the newest changes may not be found yet.");
+            lines.Add(KntTexts.Summary_TheSearchIndexIsBeingUpdated);
         if (estimate.Notes == 0)
         {
             lines.Add(ExtractionSourceRules.NoSources);
@@ -209,23 +205,26 @@ public static class SummaryTexts
         }
 
         var found = prepared.Sources?.Count ?? 0;
-        var read = $"{(estimate.Notes == 1 ? "1 note" : $"{estimate.Notes:N0} notes")} to read of {found:N0} found";
+        var read = string.Format(KntTexts.Summary_ToReadOfFound, Notes(estimate.Notes), found);
         if (prepared.OverTheLimit > 0)
-            read += $" ({prepared.OverTheLimit:N0} left out by the limit of {ExtractionSourceRules.MaxSources})";
-        lines.Add($"{read}, {estimate.Characters:N0} characters: {Calls(estimate.Calls)} to the model.");
+            read += string.Format(KntTexts.Summary_LeftOutByTheLimitOf, prepared.OverTheLimit, ExtractionSourceRules.MaxSources);
+        lines.Add(string.Format(KntTexts.Summary_CharactersToTheModel2, read, estimate.Characters, Calls(estimate.Calls)));
         if (prepared.ConceptsWithoutSources?.Count > 0)
-            lines.Add($"Searching for {string.Join(", ", prepared.ConceptsWithoutSources.Select(c => $"«{c}»"))} found no note.");
-        lines.Add(estimate.Seconds is double seconds ? $"About {Duration(seconds)} with {estimate.Model}."
-            : $"{estimate.Model}: no time yet, its first period summary or extraction will say its pace.");
+        {
+            var names = string.Join(", ", prepared.ConceptsWithoutSources.Select(c => $"«{c}»"));
+            lines.Add(string.Format(KntTexts.Summary_SearchingForFoundNoNote, names));
+        }
+        lines.Add(estimate.Seconds is double seconds ? string.Format(KntTexts.Summary_AboutWith, Duration(seconds), estimate.Model)
+            : string.Format(KntTexts.Summary_NoTimeYetItsFirstPeriod2, estimate.Model));
         if (estimate.IsPaid)
-            lines.Add($"The notes are sent to {providerName ?? "the provider"}, which charges for it.");
+            lines.Add(NotesSent(providerName));
         if (estimate.JobsAhead > 0)
             lines.Add(JobsAhead(estimate.JobsAhead));
         return lines;
     }
 
     public static string MissingPages(IReadOnlyCollection<int> pages) =>
-        $"Scanned pages without text are left out ({pages.Count}: {LongDocumentRules.Ranges(pages)}). Transcribe them first to include them too.";
+        string.Format(KntTexts.Summary_ScannedPagesWithoutTextAreLeft, pages.Count, LongDocumentRules.Ranges(pages));
 
     /// <summary>How the summary goes, in a line.</summary>
     public static string Progress(DocumentProcessProgressDto progress)
@@ -234,39 +233,39 @@ public static class SummaryTexts
             return "";
         var what = progress.Phase switch
         {
-            EnumDocumentProcessPhase.Queued => progress.QueuePosition > 0 ? $"Waiting in the queue ({progress.QueuePosition})" : "Waiting in the queue",
+            EnumDocumentProcessPhase.Queued => progress.QueuePosition > 0 ? string.Format(KntTexts.Summary_WaitingInTheQueue, progress.QueuePosition) : KntTexts.Summary_WaitingInTheQueue2,
             EnumDocumentProcessPhase.Preparing => progress.Kind switch
             {
-                EnumDocumentProcessKind.PeriodSummary => "Preparing the notes",
-                EnumDocumentProcessKind.Extraction or EnumDocumentProcessKind.KnowledgeCard => "Preparing",
-                _ => "Preparing the document"
+                EnumDocumentProcessKind.PeriodSummary => KntTexts.Summary_PreparingTheNotes,
+                EnumDocumentProcessKind.Extraction or EnumDocumentProcessKind.KnowledgeCard => KntTexts.Summary_Preparing,
+                _ => KntTexts.Summary_PreparingTheDocument
             },
             EnumDocumentProcessPhase.FindingSources => progress.Kind == EnumDocumentProcessKind.KnowledgeCard
-                ? "Finding the notes of the card" : "Finding the notes about the request",
-            EnumDocumentProcessPhase.Classifying => $"Asking the AI about the doubtful notes: {progress.CallsDone} of {progress.CallsTotal}",
+                ? KntTexts.Summary_FindingTheNotesOfTheCard : KntTexts.Summary_FindingTheNotesAboutTheRequest,
+            EnumDocumentProcessPhase.Classifying => string.Format(KntTexts.Summary_AskingTheAIAboutTheDoubtful, progress.CallsDone, progress.CallsTotal),
             EnumDocumentProcessPhase.Reading => progress.Kind is EnumDocumentProcessKind.PeriodSummary or EnumDocumentProcessKind.Extraction
                 or EnumDocumentProcessKind.KnowledgeCard
-                ? $"Reading the notes: {progress.CallsDone} of {progress.CallsTotal}"
-                : $"Reading the document: {progress.CallsDone} of {progress.CallsTotal}",
-            EnumDocumentProcessPhase.Joining => $"Joining its notes: {progress.CallsDone} of {progress.CallsTotal}",
+                ? string.Format(KntTexts.Summary_ReadingTheNotesOf, progress.CallsDone, progress.CallsTotal)
+                : string.Format(KntTexts.Summary_ReadingTheDocumentOf, progress.CallsDone, progress.CallsTotal),
+            EnumDocumentProcessPhase.Joining => string.Format(KntTexts.Summary_JoiningItsNotesOf, progress.CallsDone, progress.CallsTotal),
             EnumDocumentProcessPhase.Writing => progress.Kind == EnumDocumentProcessKind.PeriodSummary
-                ? $"Writing the summary: {progress.CallsDone} of {progress.CallsTotal}" : progress.Kind == EnumDocumentProcessKind.Extraction
-                ? "Writing the extraction" : progress.Kind == EnumDocumentProcessKind.KnowledgeCard ? "Writing the card" : "Writing the extended summary",
-            EnumDocumentProcessPhase.Saving => "Saving the note",
+                ? string.Format(KntTexts.Summary_WritingTheSummaryOf, progress.CallsDone, progress.CallsTotal) : progress.Kind == EnumDocumentProcessKind.Extraction
+                ? KntTexts.Summary_WritingTheExtraction : progress.Kind == EnumDocumentProcessKind.KnowledgeCard ? KntTexts.Summary_WritingTheCard : KntTexts.Summary_WritingTheExtendedSummary,
+            EnumDocumentProcessPhase.Saving => KntTexts.Summary_SavingTheNote,
             EnumDocumentProcessPhase.Translating => progress.Page is int page
-                ? $"Translating: page {page} of {progress.PagesCount}"
-                : $"Translating: part {Math.Min(progress.CallsDone + 1, progress.CallsTotal)} of {progress.CallsTotal}",
+                ? string.Format(KntTexts.Summary_TranslatingPageOf, page, progress.PagesCount)
+                : string.Format(KntTexts.Summary_TranslatingPartOf, Math.Min(progress.CallsDone + 1, progress.CallsTotal), progress.CallsTotal),
             EnumDocumentProcessPhase.Completed => progress.NoteNumber is int number
-                ? $"Done: the {What(progress)} is in the note #{number}." : "Done.",
+                ? DoneIn(progress, number) : "Done.",
             EnumDocumentProcessPhase.Canceled => progress.NoteNumber is int kept
-                ? $"Canceled: what was translated is in the note #{kept}; «Continue» goes on with it." : "Canceled: nothing was kept.",
+                ? string.Format(KntTexts.Summary_CanceledWhatWasTranslatedIsIn, kept) : KntTexts.Summary_CanceledNothingWasKept,
             EnumDocumentProcessPhase.Failed => progress.NoteNumber is int partial
-                ? $"It failed: {progress.Message} What was translated is in the note #{partial}."
-                : $"It failed: {progress.Message}",
+                ? string.Format(KntTexts.Summary_ItFailedWhatWasTranslatedIs, progress.Message, partial)
+                : string.Format(KntTexts.Summary_ItFailed, progress.Message),
             _ => progress.Phase.ToString()
         };
         if (!progress.IsFinished && progress.RemainingSeconds is double remaining && remaining >= 1)
-            what += $" · about {Duration(remaining)} left";
+            what += string.Format(KntTexts.Summary_AboutLeft, Duration(remaining));
         return what;
     }
 
@@ -276,17 +275,24 @@ public static class SummaryTexts
 
     public static string Duration(double seconds) =>
         seconds < 90 ? $"{Math.Max(1, Math.Round(seconds)):0} s"
-        : seconds < 5400 ? $"{Math.Round(seconds / 60):0} min"
+        : seconds < 5400 ? string.Format(KntTexts.Summary_Min, Math.Round(seconds / 60))
         : $"{seconds / 3600:0.#} h";
 
-    private static string Calls(int calls) => calls == 1 ? "1 call" : $"{calls} calls";
+    private static string Calls(int calls) => calls == 1 ? KntTexts.Summary_1Call : string.Format(KntTexts.Summary_Calls, calls);
 
-    private static string What(DocumentProcessProgressDto progress) => progress.Kind switch
+    private static string Notes(int notes) => notes == 1 ? KntTexts.Summary_1Note : string.Format(KntTexts.Summary_Notes, notes);
+
+    private static string Parts(int parts) => parts == 1 ? KntTexts.Summary_1Part : string.Format(KntTexts.Summary_Parts, parts);
+
+    private static string NotesSent(string providerName) =>
+        providerName == null ? KntTexts.Summary_TheNotesAreSentToThe : string.Format(KntTexts.Summary_TheNotesAreSentToWhich, providerName);
+
+    private static string DoneIn(DocumentProcessProgressDto progress, int number) => progress.Kind switch
     {
-        EnumDocumentProcessKind.Translate => "translation",
-        EnumDocumentProcessKind.PeriodSummary => "summary",
-        EnumDocumentProcessKind.Extraction => "extraction",
-        EnumDocumentProcessKind.KnowledgeCard => "card",
-        _ => "extended summary"
+        EnumDocumentProcessKind.Translate => string.Format(KntTexts.Summary_DoneTheTranslationIsInThe, number),
+        EnumDocumentProcessKind.PeriodSummary => string.Format(KntTexts.Summary_DoneTheSummaryIsInThe, number),
+        EnumDocumentProcessKind.Extraction => string.Format(KntTexts.Summary_DoneTheExtractionIsInThe, number),
+        EnumDocumentProcessKind.KnowledgeCard => string.Format(KntTexts.Summary_DoneTheCardIsInThe, number),
+        _ => string.Format(KntTexts.Summary_DoneTheExtendedSummaryIsIn, number)
     };
 }

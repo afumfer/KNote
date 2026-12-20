@@ -7,6 +7,7 @@ using Microsoft.AspNetCore.RateLimiting;
 using Microsoft.Extensions.Configuration;
 using Microsoft.Extensions.DependencyInjection;
 using Microsoft.Extensions.Options;
+using KNote.Server.Resources;
 
 namespace KNote.Server.Helpers;
 
@@ -31,7 +32,7 @@ public static class KntRateLimits
     public const string SignIn = "knt-sign-in";
     public const string PasswordReset = "knt-password-reset";
 
-    private const string TooManyAttempts = "Too many attempts. Try again later.";
+    private static string TooManyAttempts => ServerTexts.RateLimits_TooManyAttemptsTryAgainLater;
 
     public static IServiceCollection KntAddRateLimits(this IServiceCollection services, IConfiguration configuration)
     {

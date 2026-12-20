@@ -47,7 +47,7 @@ public class SystemValuesController : ControllerBase
             var resService = await _service.SystemValues.GetRepositoryInfoAsync();
 
             var resApi = new Result<string>(resService.Entity?.Name);
-            resApi.AddListErrorMessage(resService.ListErrorMessage);
+            resApi.AddErrors(resService);
             return resApi.IsValid ? Ok(resApi) : BadRequest(resApi);
         }
         catch (Exception ex)
@@ -70,7 +70,7 @@ public class SystemValuesController : ControllerBase
             var resService = await _service.SystemValues.GetRepositoryInfoAsync();
 
             var resApi = new Result<string>(resService.Entity?.CitationMark);
-            resApi.AddListErrorMessage(resService.ListErrorMessage);
+            resApi.AddErrors(resService);
             return resApi.IsValid ? Ok(resApi) : BadRequest(resApi);
         }
         catch (Exception ex)
