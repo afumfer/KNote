@@ -266,6 +266,8 @@ Every conversation with the AI assistant is kept as a **session**, so you can co
 
 **Going back to a session.** The **Sessions** panel lists your sessions, the most recent first; choose one to see it again and go on with it. It continues with the AI model it was held with; if that model is no longer configured, it continues with your default one and KNote tells you so. The panel only lists your own sessions, and only you can open or continue them from the assistant.
 
+**Finding a session.** With many sessions, write in **Filter**, above the list: it keeps the sessions with all the words in their title, in any order and whatever their case and accents, and the panel's title tells how many there are (*3 of 120*). `#123` finds the session of that number. Tick **Also in the messages** to look also in the text of the conversations (your questions, the answers, what the assistant did and the names of the files): it takes a little longer, so KNote waits until you stop writing. The button at its right, or `Esc`, clears the filter. The session you have open stays open even if the filter hides it; the filter is cleared by itself when a new session is saved, so you see it, and isn't kept when you close the assistant.
+
 **Privacy.** Sessions are ordinary notes: anybody who can browse the **AI Assistant sessions** folder of a shared repository can open them as any other note. Don't write in a conversation anything you wouldn't write in a note of that repository.
 
 **Desktop app.** Sessions are kept only when you open the assistant from the menu. When a KntScript script or a note's natural-language code (`ln`) uses the assistant, nothing is saved (a script can turn it on with `PersistSession = true`). The **Sessions** panel is hidden then.
@@ -623,6 +625,8 @@ The chat room lets the users of a KNote web server talk in **threads**: each thr
 **Following threads.** While you are connected you *follow* the threads you take part in and the ones you open: their new messages arrive at once, and the ones of a thread you aren't looking at are counted as new in the threads list (the thread is shown in bold). The new messages of the threads you don't follow are counted too. **Stop following** stops receiving the messages of the thread shown until you open it again. The header of a thread shows who is in it now.
 
 **Messages.** They are written in Markdown (bold, lists, code, links...): **Enter** sends the message and **Shift+Enter** starts a new line. For your safety, any HTML that a message contains is shown as text. Links open in your web browser.
+
+**Finding a thread.** **Filter**, above the list, works as the one of the AI assistant's sessions: the threads with all the words in their title, or with their number (`#123`), and, with **Also in the messages**, in their messages and in the names of who wrote them, whether you follow the thread or not. The thread shown stays open even if the filter hides it, and the filter is cleared when you create a thread and when you close the chat room. If the web server has an older version of KNote, the desktop app filters only by title and tells you so.
 
 **Images.** Paste an image into the message box or drop it (png, jpg, gif or webp, up to 5 MB) and it is sent to the thread shown. Each image is kept as a resource of the thread's note, in the resources folder of the web server (the same as the images of the notes, so the server needs its resources settings: `ResourcesContainer` and their folder and url), and is sent as a message. Click an image to see it at its size.
 

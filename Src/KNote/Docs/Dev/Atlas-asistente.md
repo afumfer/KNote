@@ -25,6 +25,13 @@ Especificación: `C:\Dev\KNote-Atlas\03-Etapa-1.md`. Lo común de la IA de las d
 - La conversación va en `Description` con `Model/Dto/AiChatSessionTranscript`: Markdown legible con un comentario HTML oculto por mensaje
   (el del asistente lleva el uso en JSON), del que se recuperan los turnos exactamente. **Formato común** de las dos apps, que se retoman
   las sesiones la una a la otra (con su proveedor y modelo si siguen configurados: `AiProviderSelection.ForSession`).
+- **Filtro de la lista** (el mismo que el de los hilos del chat room, en las dos apps): las reglas y los textos en
+  `Model/Core/ConversationFilterRules`, y lo que tiene el usuario ahora en `Model/Core/ConversationFilter` (el título, en memoria mientras
+  escribe; los mensajes, 500 ms después y solo vale la última respuesta). `AiSessions.FindAsync` busca en los mensajes con
+  `Service/Core/KntConversationSearch`: el repositorio da las notas candidatas con su filtro de siempre (solo letras y dígitos, sin
+  comodines) y **decide lo que se lee de la conversación** (`TextsOf`), no las marcas ocultas. El `Ctrl` o la página tiene el
+  `ConversationFilter` y la lista filtrada; `Views/ConversationFilterPanel` y `Shared/KntConversationFilter` son la caja. Se borra cuando
+  aparece en la lista una sesión recién guardada. En `ClientWin` la búsqueda va en otro hilo (Sqlite es síncrono y pararía la ventana).
 
 ## Contexto (`IKntService.AtlasContext`, `KntAtlasContextCommands.cs`)
 
