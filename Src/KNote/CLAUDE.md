@@ -110,6 +110,9 @@ Server → Client, Model, Service, KNote.Ai, KNote.Reports
 - **Identidad del repositorio**: `DB_REPOSITORYID` (un `Guid` por BD, la clave de un repositorio en las apps) y
   `DB_REPOSITORYNAME` en `SystemValues`; viven en la BD, nunca en la configuración. La compatibilidad con el antiguo alias lleva
   el marcador `LEGACY(repository-alias)`.
+- **Textos de la interfaz** (ver `Docs/Dev/Localizacion.md`): un texto nuevo que ve la persona va en el `Resources\XxxTexts.resx`
+  del área, en inglés, **con sus traducciones** en el mismo commit; con `{n}`, nunca concatenado; nada compara un mensaje para
+  decidir. Lo que va al LLM, los logs y los marcadores que el código busca, en inglés y fuera de los recursos.
 - **Manuales**: si cambia algo de cara al usuario, `Docs/Manual.md` y `Docs/Manual_es.md` (en la raíz del repositorio), con la
   convención bilingüe de siempre.
 
@@ -150,6 +153,7 @@ No se carga sola: **léela antes de tocar** lo que dice cada línea. Ver `Docs/D
 | `Docs/Dev/KNote-Local.md` | KNote Local en el `Server` y en la Web |
 | `Docs/Dev/Web-UI.md` | detalle de la UI de `Client` con Radzen |
 | `Docs/Dev/ClientWin-UI.md` | detalle de la UI de `ClientWin` (DPI, modo oscuro, WebView2, informes) |
+| `Docs/Dev/Localizacion.md` | los idiomas de la interfaz, los `Resources\XxxTexts.resx`, qué se queda en inglés |
 | `Docs/Dev/Pruebas-IA-y-medidas.md` | smoke tests con modelos reales y medidas contra copias de repositorios |
 
 Las especificaciones y decisiones de KNote Atlas, del historial y del motor de trabajos están fuera del repositorio, en
