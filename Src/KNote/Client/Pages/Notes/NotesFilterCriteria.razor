@@ -7,6 +7,11 @@
 @* Criteria of the notes filter (NotesFilter's side panel): compact fields with floating labels, the same text
    size as the notes list. *@
 
+@* Out of the EditForm: it draws everything in it again with the criteria of another filter. *@
+<div class="knt-saved-filters">
+    <NotesSavedFilters Criteria="@CurrentCriteria()" Chosen="@savedFilter" ChosenChanged="OnSavedFilterChanged" Selected="OnSavedFilterSelected" />
+</div>
+
 <EditForm Model="notesFilter" Context="formContext">
 
     <DataAnnotationsValidator></DataAnnotationsValidator>
@@ -16,14 +21,14 @@
         <RadzenFormField Text="Topic" Variant="Variant.Outlined" Component="Topic">
             <Start><RadzenIcon Icon="title" /></Start>
             <ChildContent>
-                <RadzenTextBox Name="Topic" @bind-Value="@notesFilter.Topic" InputSize="InputSize.Small" />
+                <RadzenTextBox Name="Topic" @bind-Value="@notesFilter.Topic" Immediate="true" InputSize="InputSize.Small" />
             </ChildContent>
         </RadzenFormField>
 
         <RadzenFormField Text="Description" Variant="Variant.Outlined" Component="Description">
             <Start><RadzenIcon Icon="notes" /></Start>
             <ChildContent>
-                <RadzenTextBox Name="Description" @bind-Value="@notesFilter.Description" InputSize="InputSize.Small" />
+                <RadzenTextBox Name="Description" @bind-Value="@notesFilter.Description" Immediate="true" InputSize="InputSize.Small" />
             </ChildContent>
         </RadzenFormField>
         @* KNote Atlas 4.6a: the text of Description also in the note's tasks and resources (as ClientWin's filter). *@
@@ -42,7 +47,7 @@
         <RadzenFormField Text="Tags" Variant="Variant.Outlined" Component="Tags">
             <Start><RadzenIcon Icon="sell" /></Start>
             <ChildContent>
-                <RadzenTextBox Name="Tags" @bind-Value="@notesFilter.Tags" InputSize="InputSize.Small" />
+                <RadzenTextBox Name="Tags" @bind-Value="@notesFilter.Tags" Immediate="true" InputSize="InputSize.Small" />
             </ChildContent>
         </RadzenFormField>
 
@@ -70,6 +75,11 @@
                               Click="SelectFolder" MouseEnter="@(args => tooltipService.Open(args, "Select folder"))" />
             </End>
         </RadzenFormField>
+        @* As in the desktop app's filter. *@
+        <RadzenStack Orientation="Orientation.Horizontal" AlignItems="AlignItems.Center" Gap="0.5rem" class="knt-filter-description-options">
+            <RadzenCheckBox Name="FilterIncludeSubfolders" TValue="bool" @bind-Value="@notesFilter.IncludeChildFolders" Disabled="@(notesFilter.FolderId == null)" />
+            <RadzenLabel Text="Include subfolders" Component="FilterIncludeSubfolders" />
+        </RadzenStack>
 
         <RadzenStack Gap="0.25rem">
             <RadzenText TextStyle="TextStyle.Overline" class="rz-m-0">Modified between</RadzenText>
@@ -103,13 +113,13 @@
         </RadzenStack>
 
         @* KNote Atlas: by meaning among the notes that meet the other criteria (only with a semantic index). *@
-        @if (MeaningAvailable)
+        @if (MeaningAvailable == true)
         {
             <RadzenFormField Text="Talks about…" Variant="Variant.Outlined" Component="MeaningText"
                              MouseEnter="@(args => tooltipService.Open(args, "The 100 notes most similar to this text, among the ones that meet the other criteria"))">
                 <Start><RadzenIcon Icon="manage_search" /></Start>
                 <ChildContent>
-                    <RadzenTextBox Name="MeaningText" @bind-Value="@notesFilter.MeaningText" InputSize="InputSize.Small"
+                    <RadzenTextBox Name="MeaningText" @bind-Value="@notesFilter.MeaningText" Immediate="true" InputSize="InputSize.Small"
                                    MaxLength="@SemanticSearchRequestDto.MaxTextLength" />
                 </ChildContent>
             </RadzenFormField>
@@ -133,12 +143,14 @@
     [Parameter] public NotesFilterDto? Filter { get; set; }
     [Parameter] public string? FolderName { get; set; }
     [Parameter] public EventCallback<string?> FolderNameChanged { get; set; }
-    // The search by meaning can be offered (the field «Talks about…»).
-    [Parameter] public bool MeaningAvailable { get; set; }
+    // The search by meaning can be offered (the field «Talks about…»); null while it is not known.
+    [Parameter] public bool? MeaningAvailable { get; set; }
 
     private NotesFilterDto notesFilter = new NotesFilterDto();
     private List<NoteTypeDto> noteTypes = new List<NoteTypeDto>();
     private string folderName = "";
+    // The saved filter chosen (null: none).
+    private SavedNotesFilterDto? savedFilter;
 
     protected async override Task OnInitializedAsync()
     {
@@ -195,15 +207,65 @@
         notesFilter.ModifiedFrom = null;
         notesFilter.ModifiedTo = null;
         notesFilter.AttributesFilter = new List<AtrFilterDto>();             
+        notesFilter.IncludeChildFolders = false;
         folderName = "";
+        OnSavedFilterChanged(null);
 
         await SelectFilterAsync();
     }
 
+    // The criteria of the form. Where «Talks about…» is not offered, the one of the saved filter: it is not lost when saving it.
+    private NotesFilterDto CurrentCriteria()
+    {
+        var criteria = notesFilter.GetSimpleDto<NotesFilterDto>();
+        if (MeaningAvailable != true)
+            criteria.MeaningText = savedFilter?.Filter.MeaningText;
+        return criteria;
+    }
+
+    private NotesFilterDto CriteriaToApply()
+    {
+        var criteria = notesFilter.GetSimpleDto<NotesFilterDto>();
+        if (MeaningAvailable == false)
+            criteria.MeaningText = null;
+        return criteria;
+    }
+
+    private void OnSavedFilterChanged(SavedNotesFilterDto? filter)
+    {
+        savedFilter = filter;
+        RememberSavedFilter();
+    }
+
+    // Back to the page, the criteria are the ones applied: the filter chosen is kept only with them. With others not applied, saving it
+    // then would write over it the ones of before.
+    private void RememberSavedFilter() => store.AppState.NotesSavedFilterId =
+        store.AppState.NotesFilter is { } applied && SavedNotesFilterRules.SameCriteria(applied, CriteriaToApply()) ? savedFilter?.NoteId : null;
+
+    private async Task OnSavedFilterSelected(SavedNotesFilterDto filter)
+    {
+        notesFilter = SavedNotesFilterRules.Criteria(filter.Filter);
+        folderName = filter.FolderName ?? "";
+
+        // It would give more notes than it should: the user decides.
+        if (SavedNotesFilterRules.MissingNotice(filter) is { } missing)
+        {
+            NotifyOfFilter(missing);
+            return;
+        }
+        if (notesFilter.HasMeaningText && MeaningAvailable == false)
+            NotifyOfFilter(SavedNotesFilterRules.MeaningNotice(filter.Name));
+        await SelectFilterAsync();
+    }
+
+    private void NotifyOfFilter(string text) =>
+        notificationService.Notify(new NotificationMessage { Severity = NotificationSeverity.Warning, Summary = "Saved filter", Detail = text, Duration = 12000 });
+
     private async Task SelectFilterAsync()
     {
         await FolderNameChanged.InvokeAsync(folderName);
-        await FilterSelected.InvokeAsync(notesFilter.GetSimpleDto<NotesFilterDto>());
+        await FilterSelected.InvokeAsync(CriteriaToApply());
+        RememberSavedFilter();
     }
     
     private void OnFolderSelected(FolderDto f)
@@ -225,6 +287,7 @@
     private void OnResetFolder()
     {
         notesFilter.FolderId = null;
+        notesFilter.IncludeChildFolders = false;
         folderName = "";
     }
 

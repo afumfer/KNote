@@ -2,6 +2,7 @@ using KNote.ClientWin.Core;
 using KNote.Model;
 using KNote.Model.Dto;
 using KNote.Service.Core;
+using Microsoft.Extensions.Logging;
 
 namespace KNote.ClientWin.Controllers;
 
@@ -100,6 +101,111 @@ public class NotesFilterParamCtrl : CtrlViewEmbeddableBase<IViewEmbeddable>
             return new List<string>();
         var response = await _attributesService.KAttributes.GetKAttributeTabulatedValuesAsync(attribute.KAttributeId);
         return response.IsValid ? response.Entity.OrderBy(v => v.Order).Select(v => v.Value).ToList() : new List<string>();
+    }
+
+    #endregion
+
+    #region Saved filters (IKntSavedFilterService)
+
+    private IKntService _savedFiltersService;
+
+    // The user's filters in the repository chosen, and the one chosen in the panel (null: none).
+    public List<SavedNotesFilterDto> SavedFilters { get; private set; } = new();
+
+    public SavedNotesFilterDto SavedFilter { get; private set; }
+
+    // The filters of a repository (the other app may have changed them). The one chosen stays chosen if it is still there.
+    public async Task LoadSavedFiltersAsync(IKntService service)
+    {
+        if (_savedFiltersService != service)
+        {
+            SavedFilters = new();
+            SavedFilter = null;
+        }
+        _savedFiltersService = service;
+        if (service == null)
+            return;
+
+        // Without them the panel filters as always: no window in the way.
+        Result<List<SavedNotesFilterDto>> response;
+        try
+        {
+            response = await service.SavedFilters.GetAllAsync();
+        }
+        catch (Exception ex)
+        {
+            Store.Logger?.LogWarning(ex, "The saved filters of {repository} could not be read.", service.RepositoryRef?.Name);
+            return;
+        }
+        if (_savedFiltersService != service)
+            return; // another repository chosen meanwhile
+
+        SavedFilters = response.Entity ?? new();
+        SavedFilter = SavedFilters.FirstOrDefault(f => f.NoteId == SavedFilter?.NoteId);
+    }
+
+    public void ChooseSavedFilter(SavedNotesFilterDto filter) => SavedFilter = filter;
+
+    // Before asking for a name: whoever can't save is told now.
+    public async Task<bool> CanSaveFiltersAsync()
+    {
+        var service = _savedFiltersService;
+        if (service == null)
+            return false;
+        if (!service.EnforceAuthorization || await service.GetCurrentUserRoleAsync() >= EnumRoles.Staff)
+            return true;
+        Store.NotifyAccessDenied(
+            $"Saving filters requires the role '{KntConst.Roles[EnumRoles.Staff]}' in the repository '{service.RepositoryRef?.Name}'.");
+        return false;
+    }
+
+    // What is wrong with a name, for the window that asks for it; null if nothing.
+    public string NewFilterNameError(string name) => SavedNotesFilterRules.NameError(name, SavedFilters, Guid.Empty);
+
+    public string RenameFilterNameError(string name) => SavedNotesFilterRules.NameError(name, SavedFilters, SavedFilter?.NoteId ?? Guid.Empty);
+
+    public Task<bool> SaveAsNewFilterAsync(string name, NotesFilterDto criteria) =>
+        SaveFilterAsync(new SavedNotesFilterDto { Name = name, Filter = SavedNotesFilterRules.Criteria(criteria) });
+
+    public Task<bool> SaveFilterAsync(NotesFilterDto criteria) => SavedFilter == null
+        ? Task.FromResult(false)
+        : SaveFilterAsync(new SavedNotesFilterDto { NoteId = SavedFilter.NoteId, Name = SavedFilter.Name, Filter = SavedNotesFilterRules.Criteria(criteria) });
+
+    // Only its name: the changes of the panel are still not saved.
+    public Task<bool> RenameFilterAsync(string name) => SavedFilter == null
+        ? Task.FromResult(false)
+        : SaveFilterAsync(new SavedNotesFilterDto { NoteId = SavedFilter.NoteId, Name = name });
+
+    public async Task<bool> DeleteFilterAsync()
+    {
+        if (SavedFilter == null)
+            return false;
+        var response = await _savedFiltersService.SavedFilters.DeleteAsync(SavedFilter.NoteId);
+        if (!response.IsValid)
+        {
+            ShowResultError(response);
+            return false;
+        }
+        SavedFilter = null;
+        await LoadSavedFiltersAsync(_savedFiltersService);
+        return true;
+    }
+
+    // Saved, it is the one chosen.
+    private async Task<bool> SaveFilterAsync(SavedNotesFilterDto filter)
+    {
+        if (_savedFiltersService == null)
+            return false;
+        var service = _savedFiltersService;
+        var response = await service.SavedFilters.SaveAsync(filter);
+        if (!response.IsValid)
+            ShowResultError(response);
+        else if (_savedFiltersService == service)
+            SavedFilter = response.Entity;
+        // Also after an error: it may no longer exist.
+        if (_savedFiltersService == service)
+            await LoadSavedFiltersAsync(service);
+        return response.IsValid;
     }
 
     #endregion

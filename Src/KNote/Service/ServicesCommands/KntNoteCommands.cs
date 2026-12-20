@@ -206,7 +206,7 @@ public class KntNotesGetFilterAsyncCommand : KntCommandServiceBase<NotesFilterDt
 
     public override async Task<Result<List<NoteInfoDto>>> Execute()
     {
-        await KntResourcesSearch.PrepareAsync(Service, Param);
+        await KntNotesQueries.PrepareAsync(Service, Param);
         return await Repository.Notes.GetFilterAsync(Param);
     }
 }
@@ -221,7 +221,7 @@ public class KntNotesGetMinimalFilterAsyncCommand : KntCommandServiceBase<NotesF
 
     public override async Task<Result<List<NoteMinimalDto>>> Execute()
     {
-        await KntResourcesSearch.PrepareAsync(Service, Param);
+        await KntNotesQueries.PrepareAsync(Service, Param);
         return await Repository.Notes.GetFilterMinimalAsync(Param);
     }
 }
@@ -236,7 +236,7 @@ public class KntNotesGetSearchAsyncCommand : KntCommandServiceBase<NotesSearchDt
 
     public override async Task<Result<List<NoteInfoDto>>> Execute()
     {
-        await KntResourcesSearch.PrepareAsync(Service, Param);
+        await KntNotesQueries.PrepareAsync(Service, Param);
         return await Repository.Notes.GetSearchAsync(Param);
     }
 }
@@ -251,7 +251,7 @@ public class KntNotesGetMinimalSearchAsyncCommand : KntCommandServiceBase<NotesS
 
     public override async Task<Result<List<NoteMinimalDto>>> Execute()
     {
-        await KntResourcesSearch.PrepareAsync(Service, Param);
+        await KntNotesQueries.PrepareAsync(Service, Param);
         return await Repository.Notes.GetSearchMinimalAsync(Param);
     }
 }
@@ -268,20 +268,36 @@ public class KntNotesGetHygieneReportAsyncCommand : KntCommandServiceBase<int, R
     public override Task<Result<HygieneReportDto>> Execute() => KntHygiene.GetAsync(Service, DateTime.Now, Param);
 }
 
-// KNote Atlas, stage 4 (D18): searching in the resources of the notes leaves out the ones of the system notes (the attachments of
-// the conversations of the assistant, the images of the chat room), so that the option finds nothing inside them (§ 7).
-internal static class KntResourcesSearch
+// What the Service leaves out of the searches and the filters of the notes:
+// - KNote Atlas, stage 4 (D18): searching in the resources of the notes, the ones of the system notes (the attachments of the
+//   conversations of the assistant, the images of the chat room), so that the option finds nothing inside them (§ 7).
+// - The saved filters (IKntSavedFilterService): the note of a filter has its same words, so it would always be in its own results. They are
+//   seen by their note type, or in a folder.
+internal static class KntNotesQueries
 {
     public static async Task PrepareAsync(IKntService service, NotesSearchDto search)
     {
-        if (search?.SearchInResources == true)
+        if (search == null)
+            return;
+        if (search.SearchInResources)
             search.ResourcesExcludedNoteTypeIds = await KntSystemNotes.GetSystemNoteTypeIdsAsync(service.Repository);
+        search.ExcludeNoteTypeIds = await WithoutSavedFiltersAsync(service, search.ExcludeNoteTypeIds);
     }
 
     public static async Task PrepareAsync(IKntService service, NotesFilterDto filter)
     {
-        if (filter?.SearchInResources == true && !string.IsNullOrEmpty(filter.Description))
+        if (filter == null)
+            return;
+        if (filter.SearchInResources && !string.IsNullOrEmpty(filter.Description))
             filter.ResourcesExcludedNoteTypeIds = await KntSystemNotes.GetSystemNoteTypeIdsAsync(service.Repository);
+        if (filter.NoteTypeId == null && filter.FolderId == null)
+            filter.ExcludeNoteTypeIds = await WithoutSavedFiltersAsync(service, filter.ExcludeNoteTypeIds);
+    }
+
+    private static async Task<List<Guid>> WithoutSavedFiltersAsync(IKntService service, List<Guid> excluded)
+    {
+        var noteType = (await service.Repository.NoteTypes.GetAllAsync()).Entity?.FirstOrDefault(t => t.Name == KntConst.SavedFilterTag);
+        return noteType == null ? excluded : (excluded ?? new()).Union(new[] { noteType.NoteTypeId }).ToList();
     }
 }
 

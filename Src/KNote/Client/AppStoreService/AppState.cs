@@ -107,6 +107,8 @@ public class AppState
     public NotesListPosition? NotesTreePosition { get; set; }
     public NotesFilterDto? NotesFilter { get; set; }
     public string? NotesFilterFolderName { get; set; }
+    // The saved filter chosen in the panel (IKntSavedFilterService).
+    public Guid? NotesSavedFilterId { get; set; }
     public NotesListPosition? NotesFilterPosition { get; set; }
     public NotesListPosition? NotesSearchPosition { get; set; }
     // Compact or extended view of the notes lists (NotesListViewToggle); null until read from the browser.
@@ -128,6 +130,7 @@ public class AppState
         NotesTreePosition = null;
         NotesFilter = null;
         NotesFilterFolderName = null;
+        NotesSavedFilterId = null;
         NotesFilterPosition = null;
         NotesSearchPosition = null;
         NotifyStateChanged();

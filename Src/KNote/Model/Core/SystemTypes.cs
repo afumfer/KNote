@@ -40,6 +40,7 @@ public static class SystemTypes
         new(KntConst.AssistantTag, "Ready-made AI requests to run from a note.", ForPeople: true),
         new(KntConst.ChatSessionsTag, "Saved conversations with the AI assistant."),
         new(KntConst.ChatRoomTag, "Conversations of the chat room."),
+        new(KntConst.SavedFilterTag, "Filters of the notes saved by their users."),
         new(KntConst.SummaryTag, "Summaries written by KNote."),
         new(KntConst.TranslationTag, "Translations written by KNote."),
         new(KntConst.ExtractionTag, "Documents KNote writes with what your notes say about a subject."),

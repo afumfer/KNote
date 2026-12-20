@@ -95,6 +95,27 @@ Detalle para trabajar en las notas y sus partes. Reglas generales en el `CLAUDE.
 - Tests: `Tests/AlarmOccurrencesTests`, `TasksWindowTests`, `TaskPanelRulesTests`, `ServiceTests/AlarmsCalendarServiceTests` y
   `TasksPanelServiceTests`.
 
+## Filtros de notas guardados
+
+- `IKntSavedFilterService` (`KntSavedFilterCommands`): leer, Guest; guardar, cambiar el nombre (`Filter` a `null`: solo el nombre) y borrar, Staff.
+  Siempre los del usuario actual. La API: `api/savedfilters`.
+- **Cada filtro es una nota del sistema** (`KntConst.SavedFilterTag`, `@KNoteNotesFilter`, en «KNote Filters»; tipo y carpeta se crean con
+  el primer guardado, leer no crea nada): el nombre es el tema, los criterios van en la descripción (JSON en un bloque de código) y una tarea
+  la une a su usuario, como las sesiones de IA. Fuera del historial. No es secreto: la nota la puede abrir quien entre en su carpeta.
+- Reglas puras y textos de los dos paneles en `Model/Core/SavedNotesFilterRules`: nombre único por usuario, qué es un cambio (`IsChanged`),
+  leer y escribir la descripción. **Un criterio nuevo de `NotesFilterDto` se añade también a `StoredNotesFilter`, `ToStored`,
+  `ToSavedFilter` y `Criteria`**, o no se guardará.
+- Lo que ya no existe (carpeta, tipo, atributo) llega en `MissingCriteria`: el panel se rellena sin ello, avisa y **no aplica el filtro**
+  (daría más notas de las esperadas).
+- Las búsquedas y los filtros de notas no dan estas notas si no se elige su tipo o una carpeta (`KntNotesQueries` en `KntNoteCommands`, con
+  `ExcludeNoteTypeIds`, sin cambios en los repositorios).
+- Web: `NotesSavedFilters.razor` va fuera del `EditForm` de `NotesFilterCriteria` (que vuelve a crear a sus hijos al cambiar su modelo). Al volver
+  a la página se recuerda el filtro elegido solo si sus criterios son los aplicados: con otros, guardarlo escribiría encima los de antes.
+- `ClientWin`: el panel se desplaza dentro de otro (`panelScroll`), porque los controles anclados a la derecha de un panel con `AutoScroll` no
+  siguen su ancho.
+- Tests: `SavedNotesFilterRulesTests`, `ServiceTests/SavedFiltersServiceTests`, `InProcessIntegrationTests/SavedFiltersInProcessTests` y
+  `ClientWin.Tests/NotesFilterSavedFiltersTests`.
+
 ## Filtro por atributos
 
 - `NotesFilterDto.AttributesFilter`: cada atributo con su valor. Un atributo **Tags Value** (las dos apps guardan «A, B», separador

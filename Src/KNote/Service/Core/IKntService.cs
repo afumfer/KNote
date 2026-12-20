@@ -89,6 +89,7 @@ public interface IKntService : IDisposable
     IKntTraceNoteTypeService TraceNoteTypes { get; }
     IKntAiSessionService AiSessions { get; }
     IKntChatRoomService ChatRooms { get; }
+    IKntSavedFilterService SavedFilters { get; }
     IKntSemanticSearchService SemanticSearch { get; }
     IKntAtlasContextService AtlasContext { get; }
     IKntResourceContentService ResourceContent { get; }

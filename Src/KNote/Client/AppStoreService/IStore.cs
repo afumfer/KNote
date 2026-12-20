@@ -28,6 +28,7 @@ public interface IStore
     ISummaryWebApiService Summaries { get; }
     IJobWebApiService Jobs { get; }
     IKnowledgeWebApiService Knowledge { get; }
+    ISavedFilterWebApiService SavedFilters { get; }
 
     ChatRoomHub ChatRoom { get; }
 

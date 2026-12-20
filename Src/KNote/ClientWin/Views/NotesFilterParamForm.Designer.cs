@@ -60,6 +60,11 @@ namespace KNote.ClientWin.Views
             this.labelTopic = new System.Windows.Forms.Label();
             this.comboRepositories = new System.Windows.Forms.ComboBox();
             this.labelRepository = new System.Windows.Forms.Label();
+            this.labelSavedFilters = new System.Windows.Forms.Label();
+            this.buttonSaveFilter = new System.Windows.Forms.Button();
+            this.buttonSaveAsNewFilter = new System.Windows.Forms.Button();
+            this.buttonMoreFilter = new System.Windows.Forms.Button();
+            this.comboSavedFilters = new System.Windows.Forms.ComboBox();
             this.labelHelp = new System.Windows.Forms.Label();
             this.pictureBox1 = new System.Windows.Forms.PictureBox();
             this.buttonClean = new System.Windows.Forms.Button();
@@ -100,6 +105,11 @@ namespace KNote.ClientWin.Views
             this.panelForm.Controls.Add(this.labelDescription);
             this.panelForm.Controls.Add(this.textTopic);
             this.panelForm.Controls.Add(this.labelTopic);
+            this.panelForm.Controls.Add(this.comboSavedFilters);
+            this.panelForm.Controls.Add(this.buttonMoreFilter);
+            this.panelForm.Controls.Add(this.buttonSaveAsNewFilter);
+            this.panelForm.Controls.Add(this.buttonSaveFilter);
+            this.panelForm.Controls.Add(this.labelSavedFilters);
             this.panelForm.Controls.Add(this.comboRepositories);
             this.panelForm.Controls.Add(this.labelRepository);
             this.panelForm.Controls.Add(this.labelHelp);
@@ -109,7 +119,7 @@ namespace KNote.ClientWin.Views
             this.panelForm.Dock = System.Windows.Forms.DockStyle.Fill;
             this.panelForm.Location = new System.Drawing.Point(0, 0);
             this.panelForm.Name = "panelForm";
-            this.panelForm.Size = new System.Drawing.Size(437, 654);
+            this.panelForm.Size = new System.Drawing.Size(437, 711);
             this.panelForm.TabIndex = 0;
             //
             // listViewAttributes
@@ -122,53 +132,53 @@ namespace KNote.ClientWin.Views
             this.columnValue});
             this.listViewAttributes.FullRowSelect = true;
             this.listViewAttributes.HideSelection = false;
-            this.listViewAttributes.Location = new System.Drawing.Point(7, 488);
+            this.listViewAttributes.Location = new System.Drawing.Point(7, 545);
             this.listViewAttributes.MultiSelect = false;
             this.listViewAttributes.Name = "listViewAttributes";
             this.listViewAttributes.Size = new System.Drawing.Size(424, 95);
-            this.listViewAttributes.TabIndex = 22;
+            this.listViewAttributes.TabIndex = 27;
             this.listViewAttributes.UseCompatibleStateImageBehavior = false;
             this.listViewAttributes.View = System.Windows.Forms.View.Details;
             //
             // labelModified
             //
             this.labelModified.AutoSize = true;
-            this.labelModified.Location = new System.Drawing.Point(7, 430);
+            this.labelModified.Location = new System.Drawing.Point(7, 487);
             this.labelModified.Name = "labelModified";
             this.labelModified.Size = new System.Drawing.Size(103, 15);
-            this.labelModified.TabIndex = 25;
+            this.labelModified.TabIndex = 30;
             this.labelModified.Text = "Modified between:";
             //
             // textModifiedFrom
             //
-            this.textModifiedFrom.Location = new System.Drawing.Point(121, 426);
+            this.textModifiedFrom.Location = new System.Drawing.Point(121, 483);
             this.textModifiedFrom.Name = "textModifiedFrom";
             this.textModifiedFrom.Size = new System.Drawing.Size(120, 23);
-            this.textModifiedFrom.TabIndex = 26;
+            this.textModifiedFrom.TabIndex = 31;
             //
             // buttonModifiedFrom
             //
-            this.buttonModifiedFrom.Location = new System.Drawing.Point(243, 426);
+            this.buttonModifiedFrom.Location = new System.Drawing.Point(243, 483);
             this.buttonModifiedFrom.Name = "buttonModifiedFrom";
             this.buttonModifiedFrom.Size = new System.Drawing.Size(27, 23);
-            this.buttonModifiedFrom.TabIndex = 27;
+            this.buttonModifiedFrom.TabIndex = 32;
             this.buttonModifiedFrom.Text = "...";
             this.buttonModifiedFrom.UseVisualStyleBackColor = true;
             this.buttonModifiedFrom.Click += new System.EventHandler(this.buttonModifiedFrom_Click);
             //
             // textModifiedTo
             //
-            this.textModifiedTo.Location = new System.Drawing.Point(282, 426);
+            this.textModifiedTo.Location = new System.Drawing.Point(282, 483);
             this.textModifiedTo.Name = "textModifiedTo";
             this.textModifiedTo.Size = new System.Drawing.Size(120, 23);
-            this.textModifiedTo.TabIndex = 28;
+            this.textModifiedTo.TabIndex = 33;
             //
             // buttonModifiedTo
             //
-            this.buttonModifiedTo.Location = new System.Drawing.Point(404, 426);
+            this.buttonModifiedTo.Location = new System.Drawing.Point(404, 483);
             this.buttonModifiedTo.Name = "buttonModifiedTo";
             this.buttonModifiedTo.Size = new System.Drawing.Size(27, 23);
-            this.buttonModifiedTo.TabIndex = 29;
+            this.buttonModifiedTo.TabIndex = 34;
             this.buttonModifiedTo.Text = "...";
             this.buttonModifiedTo.UseVisualStyleBackColor = true;
             this.buttonModifiedTo.Click += new System.EventHandler(this.buttonModifiedTo_Click);
@@ -177,21 +187,21 @@ namespace KNote.ClientWin.Views
             //
             this.labelMeaningText.Anchor = ((System.Windows.Forms.AnchorStyles)((System.Windows.Forms.AnchorStyles.Bottom | System.Windows.Forms.AnchorStyles.Left)));
             this.labelMeaningText.AutoSize = true;
-            this.labelMeaningText.Location = new System.Drawing.Point(7, 591);
+            this.labelMeaningText.Location = new System.Drawing.Point(7, 648);
             this.labelMeaningText.Name = "labelMeaningText";
             this.labelMeaningText.Size = new System.Drawing.Size(80, 15);
-            this.labelMeaningText.TabIndex = 23;
+            this.labelMeaningText.TabIndex = 28;
             this.labelMeaningText.Text = "Talks about…:";
             //
             // textMeaningText
             //
             this.textMeaningText.Anchor = ((System.Windows.Forms.AnchorStyles)(((System.Windows.Forms.AnchorStyles.Bottom | System.Windows.Forms.AnchorStyles.Left)
             | System.Windows.Forms.AnchorStyles.Right)));
-            this.textMeaningText.Location = new System.Drawing.Point(7, 609);
+            this.textMeaningText.Location = new System.Drawing.Point(7, 666);
             this.textMeaningText.MaxLength = 1000;
             this.textMeaningText.Name = "textMeaningText";
             this.textMeaningText.Size = new System.Drawing.Size(424, 23);
-            this.textMeaningText.TabIndex = 24;
+            this.textMeaningText.TabIndex = 29;
             //
             // columnAttribute
             //
@@ -206,39 +216,39 @@ namespace KNote.ClientWin.Views
             // buttonRemoveAttribute
             //
             this.buttonRemoveAttribute.Anchor = ((System.Windows.Forms.AnchorStyles)((System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Right)));
-            this.buttonRemoveAttribute.Location = new System.Drawing.Point(401, 461);
+            this.buttonRemoveAttribute.Location = new System.Drawing.Point(401, 518);
             this.buttonRemoveAttribute.Name = "buttonRemoveAttribute";
             this.buttonRemoveAttribute.Size = new System.Drawing.Size(27, 23);
-            this.buttonRemoveAttribute.TabIndex = 21;
+            this.buttonRemoveAttribute.TabIndex = 26;
             this.buttonRemoveAttribute.UseVisualStyleBackColor = true;
             this.buttonRemoveAttribute.Click += new System.EventHandler(this.buttonRemoveAttribute_Click);
             //
             // buttonAddAttribute
             //
             this.buttonAddAttribute.Anchor = ((System.Windows.Forms.AnchorStyles)((System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Right)));
-            this.buttonAddAttribute.Location = new System.Drawing.Point(373, 461);
+            this.buttonAddAttribute.Location = new System.Drawing.Point(373, 518);
             this.buttonAddAttribute.Name = "buttonAddAttribute";
             this.buttonAddAttribute.Size = new System.Drawing.Size(27, 23);
-            this.buttonAddAttribute.TabIndex = 20;
+            this.buttonAddAttribute.TabIndex = 25;
             this.buttonAddAttribute.UseVisualStyleBackColor = true;
             this.buttonAddAttribute.Click += new System.EventHandler(this.buttonAddAttribute_Click);
             //
             // labelAttributes
             //
             this.labelAttributes.AutoSize = true;
-            this.labelAttributes.Location = new System.Drawing.Point(7, 465);
+            this.labelAttributes.Location = new System.Drawing.Point(7, 522);
             this.labelAttributes.Name = "labelAttributes";
             this.labelAttributes.Size = new System.Drawing.Size(67, 15);
-            this.labelAttributes.TabIndex = 19;
+            this.labelAttributes.TabIndex = 24;
             this.labelAttributes.Text = "Attributes:";
             //
             // buttonFolderSelect
             //
             this.buttonFolderSelect.Anchor = ((System.Windows.Forms.AnchorStyles)((System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Right)));
-            this.buttonFolderSelect.Location = new System.Drawing.Point(401, 370);
+            this.buttonFolderSelect.Location = new System.Drawing.Point(401, 427);
             this.buttonFolderSelect.Name = "buttonFolderSelect";
             this.buttonFolderSelect.Size = new System.Drawing.Size(27, 26);
-            this.buttonFolderSelect.TabIndex = 17;
+            this.buttonFolderSelect.TabIndex = 22;
             this.buttonFolderSelect.Text = "...";
             this.buttonFolderSelect.UseVisualStyleBackColor = true;
             this.buttonFolderSelect.Click += new System.EventHandler(this.buttonFolderSelect_Click);
@@ -246,10 +256,10 @@ namespace KNote.ClientWin.Views
             // buttonFolderClear
             //
             this.buttonFolderClear.Anchor = ((System.Windows.Forms.AnchorStyles)((System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Right)));
-            this.buttonFolderClear.Location = new System.Drawing.Point(369, 370);
+            this.buttonFolderClear.Location = new System.Drawing.Point(369, 427);
             this.buttonFolderClear.Name = "buttonFolderClear";
             this.buttonFolderClear.Size = new System.Drawing.Size(27, 26);
-            this.buttonFolderClear.TabIndex = 16;
+            this.buttonFolderClear.TabIndex = 21;
             this.buttonFolderClear.Text = "X";
             this.buttonFolderClear.UseVisualStyleBackColor = true;
             this.buttonFolderClear.Click += new System.EventHandler(this.buttonFolderClear_Click);
@@ -259,29 +269,29 @@ namespace KNote.ClientWin.Views
             this.textFolder.Anchor = ((System.Windows.Forms.AnchorStyles)(((System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Left)
             | System.Windows.Forms.AnchorStyles.Right)));
             this.textFolder.Enabled = false;
-            this.textFolder.Location = new System.Drawing.Point(7, 372);
+            this.textFolder.Location = new System.Drawing.Point(7, 429);
             this.textFolder.Name = "textFolder";
             this.textFolder.Size = new System.Drawing.Size(357, 23);
-            this.textFolder.TabIndex = 15;
+            this.textFolder.TabIndex = 20;
             //
             // checkIncludeChildFolders
             //
             this.checkIncludeChildFolders.AutoSize = true;
             this.checkIncludeChildFolders.Enabled = false;
-            this.checkIncludeChildFolders.Location = new System.Drawing.Point(7, 401);
+            this.checkIncludeChildFolders.Location = new System.Drawing.Point(7, 458);
             this.checkIncludeChildFolders.Name = "checkIncludeChildFolders";
             this.checkIncludeChildFolders.Size = new System.Drawing.Size(105, 19);
-            this.checkIncludeChildFolders.TabIndex = 18;
+            this.checkIncludeChildFolders.TabIndex = 23;
             this.checkIncludeChildFolders.Text = "Include subfolders";
             this.checkIncludeChildFolders.UseVisualStyleBackColor = true;
             //
             // labelFolder
             //
             this.labelFolder.AutoSize = true;
-            this.labelFolder.Location = new System.Drawing.Point(7, 354);
+            this.labelFolder.Location = new System.Drawing.Point(7, 411);
             this.labelFolder.Name = "labelFolder";
             this.labelFolder.Size = new System.Drawing.Size(45, 15);
-            this.labelFolder.TabIndex = 14;
+            this.labelFolder.TabIndex = 19;
             this.labelFolder.Text = "Folder:";
             //
             // comboNoteType
@@ -290,92 +300,92 @@ namespace KNote.ClientWin.Views
             | System.Windows.Forms.AnchorStyles.Right)));
             this.comboNoteType.DropDownStyle = System.Windows.Forms.ComboBoxStyle.DropDownList;
             this.comboNoteType.FormattingEnabled = true;
-            this.comboNoteType.Location = new System.Drawing.Point(7, 323);
+            this.comboNoteType.Location = new System.Drawing.Point(7, 380);
             this.comboNoteType.Name = "comboNoteType";
             this.comboNoteType.Size = new System.Drawing.Size(424, 23);
-            this.comboNoteType.TabIndex = 13;
+            this.comboNoteType.TabIndex = 18;
             //
             // labelNoteType
             //
             this.labelNoteType.AutoSize = true;
-            this.labelNoteType.Location = new System.Drawing.Point(7, 305);
+            this.labelNoteType.Location = new System.Drawing.Point(7, 362);
             this.labelNoteType.Name = "labelNoteType";
             this.labelNoteType.Size = new System.Drawing.Size(68, 15);
-            this.labelNoteType.TabIndex = 12;
+            this.labelNoteType.TabIndex = 17;
             this.labelNoteType.Text = "Note type:";
             //
             // textTags
             //
             this.textTags.Anchor = ((System.Windows.Forms.AnchorStyles)(((System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Left)
             | System.Windows.Forms.AnchorStyles.Right)));
-            this.textTags.Location = new System.Drawing.Point(7, 274);
+            this.textTags.Location = new System.Drawing.Point(7, 331);
             this.textTags.Name = "textTags";
             this.textTags.Size = new System.Drawing.Size(424, 23);
-            this.textTags.TabIndex = 11;
+            this.textTags.TabIndex = 16;
             //
             // labelTags
             //
             this.labelTags.AutoSize = true;
-            this.labelTags.Location = new System.Drawing.Point(7, 256);
+            this.labelTags.Location = new System.Drawing.Point(7, 313);
             this.labelTags.Name = "labelTags";
             this.labelTags.Size = new System.Drawing.Size(35, 15);
-            this.labelTags.TabIndex = 10;
+            this.labelTags.TabIndex = 15;
             this.labelTags.Text = "Tags:";
             //
             // textDescription
             //
             this.textDescription.Anchor = ((System.Windows.Forms.AnchorStyles)(((System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Left)
             | System.Windows.Forms.AnchorStyles.Right)));
-            this.textDescription.Location = new System.Drawing.Point(7, 201);
+            this.textDescription.Location = new System.Drawing.Point(7, 258);
             this.textDescription.Name = "textDescription";
             this.textDescription.Size = new System.Drawing.Size(424, 23);
-            this.textDescription.TabIndex = 9;
+            this.textDescription.TabIndex = 14;
             // 
             // checkDescriptionInTasks
             // 
             this.checkDescriptionInTasks.AutoSize = true;
-            this.checkDescriptionInTasks.Location = new System.Drawing.Point(7, 228);
+            this.checkDescriptionInTasks.Location = new System.Drawing.Point(7, 285);
             this.checkDescriptionInTasks.Name = "checkDescriptionInTasks";
             this.checkDescriptionInTasks.Size = new System.Drawing.Size(145, 19);
-            this.checkDescriptionInTasks.TabIndex = 30;
+            this.checkDescriptionInTasks.TabIndex = 35;
             this.checkDescriptionInTasks.Text = "Also in the note tasks";
             this.checkDescriptionInTasks.UseVisualStyleBackColor = true;
             // 
             // checkDescriptionInResources
             // 
             this.checkDescriptionInResources.AutoSize = true;
-            this.checkDescriptionInResources.Location = new System.Drawing.Point(170, 228);
+            this.checkDescriptionInResources.Location = new System.Drawing.Point(170, 285);
             this.checkDescriptionInResources.Name = "checkDescriptionInResources";
             this.checkDescriptionInResources.Size = new System.Drawing.Size(145, 19);
-            this.checkDescriptionInResources.TabIndex = 31;
+            this.checkDescriptionInResources.TabIndex = 36;
             this.checkDescriptionInResources.Text = "Also in the resources";
             this.checkDescriptionInResources.UseVisualStyleBackColor = true;
             //
             // labelDescription
             //
             this.labelDescription.AutoSize = true;
-            this.labelDescription.Location = new System.Drawing.Point(7, 183);
+            this.labelDescription.Location = new System.Drawing.Point(7, 240);
             this.labelDescription.Name = "labelDescription";
             this.labelDescription.Size = new System.Drawing.Size(72, 15);
-            this.labelDescription.TabIndex = 8;
+            this.labelDescription.TabIndex = 13;
             this.labelDescription.Text = "Description:";
             //
             // textTopic
             //
             this.textTopic.Anchor = ((System.Windows.Forms.AnchorStyles)(((System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Left)
             | System.Windows.Forms.AnchorStyles.Right)));
-            this.textTopic.Location = new System.Drawing.Point(7, 152);
+            this.textTopic.Location = new System.Drawing.Point(7, 209);
             this.textTopic.Name = "textTopic";
             this.textTopic.Size = new System.Drawing.Size(424, 23);
-            this.textTopic.TabIndex = 7;
+            this.textTopic.TabIndex = 12;
             //
             // labelTopic
             //
             this.labelTopic.AutoSize = true;
-            this.labelTopic.Location = new System.Drawing.Point(7, 134);
+            this.labelTopic.Location = new System.Drawing.Point(7, 191);
             this.labelTopic.Name = "labelTopic";
             this.labelTopic.Size = new System.Drawing.Size(41, 15);
-            this.labelTopic.TabIndex = 6;
+            this.labelTopic.TabIndex = 11;
             this.labelTopic.Text = "Topic:";
             //
             // comboRepositories
@@ -389,6 +399,60 @@ namespace KNote.ClientWin.Views
             this.comboRepositories.Size = new System.Drawing.Size(424, 23);
             this.comboRepositories.TabIndex = 5;
             this.comboRepositories.SelectedIndexChanged += new System.EventHandler(this.comboRepositories_SelectedIndexChanged);
+            //
+            // labelSavedFilters
+            //
+            this.labelSavedFilters.AutoSize = true;
+            this.labelSavedFilters.Location = new System.Drawing.Point(7, 140);
+            this.labelSavedFilters.Name = "labelSavedFilters";
+            this.labelSavedFilters.Size = new System.Drawing.Size(74, 15);
+            this.labelSavedFilters.TabIndex = 6;
+            this.labelSavedFilters.Text = "Saved filters:";
+            //
+            // buttonSaveFilter
+            //
+            this.buttonSaveFilter.Anchor = ((System.Windows.Forms.AnchorStyles)((System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Right)));
+            this.buttonSaveFilter.Location = new System.Drawing.Point(226, 133);
+            this.buttonSaveFilter.Name = "buttonSaveFilter";
+            this.buttonSaveFilter.Size = new System.Drawing.Size(56, 25);
+            this.buttonSaveFilter.TabIndex = 8;
+            this.buttonSaveFilter.Text = "Save";
+            this.buttonSaveFilter.UseVisualStyleBackColor = true;
+            this.buttonSaveFilter.Click += new System.EventHandler(this.buttonSaveFilter_Click);
+            //
+            // buttonSaveAsNewFilter
+            //
+            this.buttonSaveAsNewFilter.Anchor = ((System.Windows.Forms.AnchorStyles)((System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Right)));
+            this.buttonSaveAsNewFilter.Location = new System.Drawing.Point(286, 133);
+            this.buttonSaveAsNewFilter.Name = "buttonSaveAsNewFilter";
+            this.buttonSaveAsNewFilter.Size = new System.Drawing.Size(112, 25);
+            this.buttonSaveAsNewFilter.TabIndex = 9;
+            this.buttonSaveAsNewFilter.Text = "Save as new ...";
+            this.buttonSaveAsNewFilter.UseVisualStyleBackColor = true;
+            this.buttonSaveAsNewFilter.Click += new System.EventHandler(this.buttonSaveAsNewFilter_Click);
+            //
+            // buttonMoreFilter
+            //
+            this.buttonMoreFilter.Anchor = ((System.Windows.Forms.AnchorStyles)((System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Right)));
+            this.buttonMoreFilter.Location = new System.Drawing.Point(402, 133);
+            this.buttonMoreFilter.Name = "buttonMoreFilter";
+            this.buttonMoreFilter.Size = new System.Drawing.Size(27, 25);
+            this.buttonMoreFilter.TabIndex = 10;
+            this.buttonMoreFilter.Text = "";
+            this.buttonMoreFilter.UseVisualStyleBackColor = true;
+            this.buttonMoreFilter.Click += new System.EventHandler(this.buttonMoreFilter_Click);
+            //
+            // comboSavedFilters
+            //
+            this.comboSavedFilters.Anchor = ((System.Windows.Forms.AnchorStyles)(((System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Left)
+            | System.Windows.Forms.AnchorStyles.Right)));
+            this.comboSavedFilters.DropDownStyle = System.Windows.Forms.ComboBoxStyle.DropDownList;
+            this.comboSavedFilters.FormattingEnabled = true;
+            this.comboSavedFilters.Location = new System.Drawing.Point(5, 161);
+            this.comboSavedFilters.Name = "comboSavedFilters";
+            this.comboSavedFilters.Size = new System.Drawing.Size(424, 23);
+            this.comboSavedFilters.TabIndex = 7;
+            this.comboSavedFilters.SelectionChangeCommitted += new System.EventHandler(this.comboSavedFilters_SelectionChangeCommitted);
             //
             // labelRepository
             //
@@ -448,7 +512,7 @@ namespace KNote.ClientWin.Views
             this.panelBottom.Controls.Add(this.buttonCancel);
             this.panelBottom.Controls.Add(this.buttonAccept);
             this.panelBottom.Dock = System.Windows.Forms.DockStyle.Bottom;
-            this.panelBottom.Location = new System.Drawing.Point(0, 654);
+            this.panelBottom.Location = new System.Drawing.Point(0, 711);
             this.panelBottom.Name = "panelBottom";
             this.panelBottom.Size = new System.Drawing.Size(437, 50);
             this.panelBottom.TabIndex = 1;
@@ -479,7 +543,7 @@ namespace KNote.ClientWin.Views
             //
             this.AutoScaleDimensions = new System.Drawing.SizeF(7F, 15F);
             this.AutoScaleMode = System.Windows.Forms.AutoScaleMode.Font;
-            this.ClientSize = new System.Drawing.Size(437, 704);
+            this.ClientSize = new System.Drawing.Size(437, 761);
             this.Controls.Add(this.panelForm);
             this.Controls.Add(this.panelBottom);
             this.MaximizeBox = false;
@@ -509,6 +573,11 @@ namespace KNote.ClientWin.Views
         private System.Windows.Forms.PictureBox pictureBox1;
         private System.Windows.Forms.Label labelHelp;
         private System.Windows.Forms.Label labelRepository;
+        private System.Windows.Forms.Label labelSavedFilters;
+        private System.Windows.Forms.ComboBox comboSavedFilters;
+        private System.Windows.Forms.Button buttonSaveFilter;
+        private System.Windows.Forms.Button buttonSaveAsNewFilter;
+        private System.Windows.Forms.Button buttonMoreFilter;
         private System.Windows.Forms.ComboBox comboRepositories;
         private System.Windows.Forms.Label labelTopic;
         private System.Windows.Forms.TextBox textTopic;
