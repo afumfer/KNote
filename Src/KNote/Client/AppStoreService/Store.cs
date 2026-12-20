@@ -135,6 +135,9 @@ public class Store : IStore, IDisposable
     private IKnowledgeWebApiService? _knowledge;
     public IKnowledgeWebApiService Knowledge => _knowledge ??= new KnowledgeWebApiService(AppState, _httpClient);
 
+    private ISavedFilterWebApiService? _savedFilters;
+    public ISavedFilterWebApiService SavedFilters => _savedFilters ??= new SavedFilterWebApiService(AppState, _httpClient);
+
     private IAiAssistantWebApiService? _aiAssistant;
     public IAiAssistantWebApiService AiAssistant
     {

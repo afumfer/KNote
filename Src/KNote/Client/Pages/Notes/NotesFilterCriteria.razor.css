@@ -1,9 +1,17 @@
 /* Compact criteria, in line with the notes list: smaller labels and icons. */
 
+.knt-saved-filters {
+    padding-bottom: 0.5rem;
+    margin-bottom: 0.75rem;
+    border-bottom: var(--rz-border-normal);
+}
+
+.knt-saved-filters ::deep .rz-form-field,
 .knt-filter-criteria ::deep .rz-form-field {
     width: 100%;
 }
 
+.knt-saved-filters ::deep .rz-form-field-start .rzi,
 .knt-filter-criteria ::deep .rz-form-field-start .rzi,
 .knt-filter-criteria ::deep .rz-form-field-end .rzi {
     font-size: 1rem;
@@ -11,6 +19,7 @@
     height: 1rem;
 }
 
+.knt-saved-filters ::deep .rz-form-field-label,
 .knt-filter-criteria ::deep .rz-form-field-label {
     font-size: 0.8125rem;
 }

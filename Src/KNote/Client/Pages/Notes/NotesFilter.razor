@@ -70,7 +70,8 @@
     private string? folderName;
     private int filterVersion;
     // The search by meaning can be offered (the criteria's «Talks about…», SemanticIndexTexts.CanSearch).
-    private bool meaningAvailable;
+    // Null while it is not known.
+    private bool? meaningAvailable;
     // The notes found by meaning of the filter applied, if it has a «Talks about…» (null: the filter of always).
     private KntMeaningSearchPages? meaningPages;
     private readonly CancellationTokenSource disposal = new();

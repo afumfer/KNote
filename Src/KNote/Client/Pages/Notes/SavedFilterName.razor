@@ -1,0 +1,56 @@
+@* The name of a saved filter of the notes, new or renamed (NotesSavedFilters): saved here, so that a name the server refuses can be
+   corrected. Closes with the filter saved. *@
+
+@inject IStore store
+@inject DialogService dialogService
+
+<KntDialogFrame Icon="bookmark" Title="@(IsNew ? SavedNotesFilterRules.NewTitle : SavedNotesFilterRules.RenameTitle)" Subtitle="@(IsNew ? null : Filter.Name)" OnClose="OnExit">
+    <ChildContent>
+        <KntFormSection Icon="badge" Title="Name" Description="@SavedNotesFilterRules.NewHelp">
+            <KntField Label="Name" Component="FilterName" Required="true">
+                <RadzenTextBox Name="FilterName" @bind-Value="@name" Immediate="true" MaxLength="@SavedNotesFilterRules.MaxNameLength" @onkeydown="OnKeyDown" />
+                @if (error != null)
+                {
+                    <RadzenText TextStyle="TextStyle.Caption" class="rz-m-0 rz-color-danger">@error</RadzenText>
+                }
+            </KntField>
+        </KntFormSection>
+    </ChildContent>
+    <Footer>
+        <RadzenButton Text="Cancel" Click="OnExit" ButtonStyle="ButtonStyle.Base" Variant="Variant.Text" Disabled="@saving.IsBusy" />
+        <RadzenButton Text="Save" Icon="save" Click="OnSave" ButtonStyle="ButtonStyle.Primary" IsBusy="@saving.IsBusy" />
+    </Footer>
+</KntDialogFrame>
+
+@code {
+    // What is saved: a new one with its criteria, or the id of the one whose name changes.
+    [Parameter][EditorRequired] public SavedNotesFilterDto Filter { get; set; } = null!;
+    // The user's filters: two can't have the same name.
+    [Parameter][EditorRequired] public List<SavedNotesFilterDto> Filters { get; set; } = null!;
+
+    private string name = "";
+    private string? error;
+    private readonly KntSingleFlight saving = new();
+
+    private bool IsNew => Filter.NoteId == Guid.Empty;
+
+    protected override void OnInitialized() => name = Filter.Name ?? "";
+
+    private void OnExit()
+    {
+        if (!saving.IsBusy)
+            dialogService.Close(null);
+    }
+
+    private Task OnKeyDown(KeyboardEventArgs args) => args.Key == "Enter" ? OnSave() : Task.CompletedTask;
+
+    private Task OnSave() => saving.RunAsync(async () =>
+    {
+        error = SavedNotesFilterRules.NameError(name, Filters, Filter.NoteId);
+        if (error != null)
+            return;
+        var result = await store.SavedFilters.SaveAsync(new SavedNotesFilterDto { NoteId = Filter.NoteId, Name = name, Filter = Filter.Filter });
+        if (result.IsValid)
+            dialogService.Close(result.Entity);
+    });
+}

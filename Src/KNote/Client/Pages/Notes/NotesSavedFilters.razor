@@ -1,0 +1,147 @@
+@* The saved filters of the user, over the criteria of the notes filter (NotesFilterCriteria): the list, and saving, renaming and deleting
+   them. Choosing one is told with Selected: the criteria are filled and applied there. *@
+
+@using KNote.Client.Auth
+
+@implements IDisposable
+
+@inject IStore store
+@inject KntAccess access
+@inject DialogService dialogService
+@inject TooltipService tooltipService
+
+<RadzenStack Gap="0.25rem">
+    <RadzenFormField Text="@(filters.Count == 0 ? "No saved filters" : SavedNotesFilterRules.Label)" Variant="Variant.Outlined" Component="SavedFilter"
+                     MouseEnter="@(args => Help(args, SavedNotesFilterRules.ListHelp, TooltipPosition.Right))">
+        <Start><RadzenIcon Icon="bookmark" /></Start>
+        <ChildContent>
+            <RadzenDropDown Name="SavedFilter" TValue="Guid?" Value="@Chosen?.NoteId" Change="@(value => OnChoose(value as Guid?))" Disabled="@(filters.Count == 0)"
+                            Data="@filters" TextProperty="@nameof(SavedNotesFilterDto.Name)" ValueProperty="@nameof(SavedNotesFilterDto.NoteId)"
+                            InputSize="InputSize.Small">
+                <ValueTemplate>@SavedNotesFilterRules.ListName(((SavedNotesFilterDto)context).Name, Changed)</ValueTemplate>
+            </RadzenDropDown>
+        </ChildContent>
+    </RadzenFormField>
+    <RadzenStack Orientation="Orientation.Horizontal" AlignItems="AlignItems.Center" JustifyContent="JustifyContent.End" Wrap="FlexWrap.Wrap" Gap="0.25rem">
+        <RadzenButton Text="@SavedNotesFilterRules.Save" Icon="save" Variant="Variant.Text" Size="ButtonSize.ExtraSmall" Disabled="@(!Changed || saving.IsBusy)"
+                      Click="OnSave" MouseEnter="@(args => Help(args, SavedNotesFilterRules.SaveHelp))" />
+        <RadzenButton Text="@SavedNotesFilterRules.SaveAsNew" Icon="bookmark_add" Variant="Variant.Text" Size="ButtonSize.ExtraSmall" Disabled="@saving.IsBusy"
+                      Click="OnSaveAsNew" MouseEnter="@(args => Help(args, SavedNotesFilterRules.SaveAsNewHelp))" />
+        @if (Chosen != null)
+        {
+            <KntActionsMenu Actions="@actions" Size="ButtonSize.ExtraSmall" Tooltip="@SavedNotesFilterRules.MoreHelp" />
+        }
+    </RadzenStack>
+</RadzenStack>
+
+@code {
+    [CascadingParameter] private Task<AuthenticationState> AuthenticationState { get; set; } = null!;
+
+    // The criteria of the panel now, applied or not.
+    [Parameter][EditorRequired] public NotesFilterDto Criteria { get; set; } = null!;
+    // The filter chosen (null: none).
+    [Parameter] public SavedNotesFilterDto? Chosen { get; set; }
+    [Parameter] public EventCallback<SavedNotesFilterDto?> ChosenChanged { get; set; }
+    // The user chose one of the list.
+    [Parameter] public EventCallback<SavedNotesFilterDto> Selected { get; set; }
+
+    private List<SavedNotesFilterDto> filters = new();
+    private List<KntAction> actions = null!;
+    private readonly CancellationTokenSource disposal = new();
+    // One change at a time: a click repeated saves or deletes once.
+    private readonly KntSingleFlight saving = new();
+
+    private bool Changed => SavedNotesFilterRules.IsChanged(Chosen, Criteria);
+
+    protected override async Task OnInitializedAsync()
+    {
+        actions = new()
+        {
+            new KntAction(SavedNotesFilterRules.Rename, "edit", OnRename),
+            new KntAction(SavedNotesFilterRules.Delete, "delete", OnDelete, Danger: true)
+        };
+        // Back to the page: the one chosen before.
+        await LoadAsync(store.AppState.NotesSavedFilterId);
+    }
+
+    public void Dispose()
+    {
+        disposal.Cancel();
+        disposal.Dispose();
+    }
+
+    private async Task LoadAsync(Guid? chosenId)
+    {
+        var result = await store.SavedFilters.GetAllAsync(disposal.Token);
+        if (disposal.IsCancellationRequested || !result.IsValid)
+            return;
+        filters = result.Entity;
+        await SetChosenAsync(filters.FirstOrDefault(f => f.NoteId == chosenId));
+    }
+
+    private Task SetChosenAsync(SavedNotesFilterDto? filter)
+    {
+        Chosen = filter;
+        return ChosenChanged.InvokeAsync(filter);
+    }
+
+    private async Task OnChoose(Guid? id)
+    {
+        if (filters.FirstOrDefault(f => f.NoteId == id) is not { } filter)
+            return;
+        await SetChosenAsync(filter);
+        await Selected.InvokeAsync(filter);
+    }
+
+    private Task<bool> CanSaveAsync() => access.CheckAsync(AuthenticationState, EnumRoles.Staff, "Saving filters");
+
+    private Task OnSave() => saving.RunAsync(async () =>
+    {
+        if (Chosen == null || !await CanSaveAsync())
+            return;
+        var result = await store.SavedFilters.SaveAsync(new SavedNotesFilterDto { NoteId = Chosen.NoteId, Name = Chosen.Name, Filter = SavedNotesFilterRules.Criteria(Criteria) });
+        // Also after an error: it may no longer exist.
+        await LoadAsync(result.IsValid ? result.Entity.NoteId : Chosen.NoteId);
+    });
+
+    private Task OnSaveAsNew() => AskNameAsync(new SavedNotesFilterDto { Filter = SavedNotesFilterRules.Criteria(Criteria) });
+
+    // Without criteria, only its name is saved: the changes of the panel are still not saved.
+    private Task OnRename() => Chosen == null ? Task.CompletedTask : AskNameAsync(new SavedNotesFilterDto { NoteId = Chosen.NoteId, Name = Chosen.Name });
+
+    private async Task AskNameAsync(SavedNotesFilterDto filter)
+    {
+        if (!await CanSaveAsync())
+            return;
+        var result = await dialogService.OpenAsync<SavedFilterName>("Saved filter",
+            new Dictionary<string, object?> { { "Filter", filter }, { "Filters", filters } }, KntDialogs.Framed(KntDialogs.Small()));
+        if (result is not SavedNotesFilterDto saved)
+            return;
+        await LoadAsync(saved.NoteId);
+        // Rename is not an event of this component, but an action of the menu: it has to be drawn again.
+        StateHasChanged();
+    }
+
+    private async Task OnDelete()
+    {
+        await saving.RunAsync(DeleteAsync);
+        // Not busy now (it was when the list was read again).
+        StateHasChanged();
+    }
+
+    private async Task DeleteAsync()
+    {
+        if (Chosen == null || !await CanSaveAsync())
+            return;
+        var confirmed = await dialogService.Confirm(SavedNotesFilterRules.DeleteQuestion(Chosen.Name), "Delete filter",
+            new ConfirmOptions { OkButtonText = "Yes", CancelButtonText = "No" });
+        if (confirmed != true)
+            return;
+        var result = await store.SavedFilters.DeleteAsync(Chosen.NoteId);
+        await LoadAsync(result.IsValid ? null : Chosen.NoteId);
+    }
+
+    // Below the buttons: at their right, it would be over the next one.
+    private void Help(ElementReference element, string text, TooltipPosition position = TooltipPosition.Bottom) =>
+        tooltipService.Open(element, text, new TooltipOptions { Position = position });
+}
