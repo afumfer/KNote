@@ -1,8 +1,10 @@
 // Windows of the app (AppStoreService/KntWindows): a note is viewed or edited in a window of its own, one per note
 // and use (the AI assistant and the chat room, one each), and the windows of the app tell each other when a note is
-// saved and when the session changes (BroadcastChannel, same origin).
+// saved, when a task or an alarm of a note is saved or deleted, and when the session changes (BroadcastChannel, same
+// origin).
 
 const channel = new BroadcastChannel('knote-notes');
+const notePartChannel = new BroadcastChannel('knote-note-parts');
 const sessionChannel = new BroadcastChannel('knote-session');
 
 // The new windows cascade from this one: each one a step further down and right, back to the first step after a
@@ -67,6 +69,18 @@ export function listenNoteSaved(dotNet) {
     const onMessage = e => dotNet.invokeMethodAsync('OnNoteSaved', e.data.noteId);
     channel.addEventListener('message', onMessage);
     return { dispose: () => channel.removeEventListener('message', onMessage) };
+}
+
+// part: 'Tasks' or 'Alarms' (KntNotePart).
+export function notifyNotePartChanged(noteId, part) {
+    notePartChannel.postMessage({ noteId, part });
+}
+
+// dotNet.OnNotePartChanged(noteId, part) when another window saves or deletes a task or an alarm of a note.
+export function listenNotePartChanged(dotNet) {
+    const onMessage = e => dotNet.invokeMethodAsync('OnNotePartChanged', e.data.noteId, e.data.part);
+    notePartChannel.addEventListener('message', onMessage);
+    return { dispose: () => notePartChannel.removeEventListener('message', onMessage) };
 }
 
 // A window signed in (repositoryId: its session's repository) or signed out (null).

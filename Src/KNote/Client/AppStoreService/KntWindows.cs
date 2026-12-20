@@ -10,8 +10,10 @@ namespace KNote.Client.AppStoreService;
 ///   (a new note gets a new window, which becomes the note's edit window once saved);
 /// - the graph of a note (notes/graph/{id}): one per note;
 /// - the AI assistant (aiassistant/window) and the chat room (chat/window): one for each.
-/// The windows of the app tell each other when a note is saved (NoteSaved), so that the lists show it changed, and
-/// when the session changes (SessionChanged, see AuthenticationProviderJWT and the layouts).
+/// The windows of the app tell each other when a note is saved (NoteSaved), so that the lists show it changed, when
+/// a task or an alarm of a note is saved or deleted (NotePartChanged: they are saved at once, not with the note; the
+/// tasks panel and the alarms calendar show them), and when the session changes (SessionChanged, see
+/// AuthenticationProviderJWT and the layouts).
 /// Without its script (js/kntWindows.js, not loaded when the server can't be reached: already notified) the windows
 /// aren't opened, and this window goes on as it can (closing it goes to Home).
 /// </summary>
@@ -22,6 +24,7 @@ public class KntWindows : IAsyncDisposable
     private readonly IStore _store;
     private IJSObjectReference? _module;
     private IJSObjectReference? _listener;
+    private IJSObjectReference? _notePartListener;
     private IJSObjectReference? _sessionListener;
     private IJSObjectReference? _noteLinksListener;
     private DotNetObjectReference<KntWindows>? _dotNetRef;
@@ -36,11 +39,15 @@ public class KntWindows : IAsyncDisposable
     /// <summary>A note was saved in another window of the app (its id).</summary>
     public event Action<Guid>? NoteSaved;
 
+    /// <summary>A task or an alarm of a note (its id) was saved or deleted in another window of the app. Not a NoteSaved:
+    /// the note itself didn't change (another window editing it must not say it was changed elsewhere).</summary>
+    public event Action<Guid, KntNotePart>? NotePartChanged;
+
     /// <summary>Another window of the app signed in (the repository of its session) or out (null).</summary>
     public event Action<Guid?>? SessionChanged;
 
-    /// <summary>Hears NoteSaved and SessionChanged. Called by the layouts: it also loads the script beforehand, since a
-    /// window has to be opened right after the click that asks for it (or the browser blocks it).</summary>
+    /// <summary>Hears NoteSaved, NotePartChanged and SessionChanged. Called by the layouts: it also loads the script
+    /// beforehand, since a window has to be opened right after the click that asks for it (or the browser blocks it).</summary>
     public async Task StartAsync()
     {
         var module = await GetModuleAsync();
@@ -49,6 +56,7 @@ public class KntWindows : IAsyncDisposable
 
         _dotNetRef = DotNetObjectReference.Create(this);
         _listener = await module.InvokeAsync<IJSObjectReference>("listenNoteSaved", _dotNetRef);
+        _notePartListener = await module.InvokeAsync<IJSObjectReference>("listenNotePartChanged", _dotNetRef);
         _sessionListener = await module.InvokeAsync<IJSObjectReference>("listenSessionChanged", _dotNetRef);
         _noteLinksListener = await module.InvokeAsync<IJSObjectReference>("listenNoteLinks", _dotNetRef);
     }
@@ -129,6 +137,20 @@ public class KntWindows : IAsyncDisposable
             NoteSaved?.Invoke(id);
     }
 
+    /// <summary>Tells the other windows of the app that a task or an alarm of a note was saved or deleted.</summary>
+    public async Task NotifyNotePartChangedAsync(Guid noteId, KntNotePart part)
+    {
+        if (await GetModuleAsync() is { } module)
+            await module.InvokeVoidAsync("notifyNotePartChanged", noteId.ToString(), part.ToString());
+    }
+
+    [JSInvokable]
+    public void OnNotePartChanged(string noteId, string part)
+    {
+        if (Guid.TryParse(noteId, out var id) && Enum.TryParse<KntNotePart>(part, out var value))
+            NotePartChanged?.Invoke(id, value);
+    }
+
     /// <summary>Tells the other windows of the app that this one signed in (repositoryId) or out (null).</summary>
     public async Task NotifySessionChangedAsync(Guid? repositoryId)
     {
@@ -166,7 +188,7 @@ public class KntWindows : IAsyncDisposable
 
     public async ValueTask DisposeAsync()
     {
-        foreach (var listener in new[] { _listener, _sessionListener, _noteLinksListener })
+        foreach (var listener in new[] { _listener, _notePartListener, _sessionListener, _noteLinksListener })
         {
             if (listener == null)
                 continue;
@@ -177,4 +199,11 @@ public class KntWindows : IAsyncDisposable
             await _module.DisposeAsync();
         _dotNetRef?.Dispose();
     }
+}
+
+/// <summary>The parts of a note saved at once, not with the note (KntWindows.NotePartChanged).</summary>
+public enum KntNotePart
+{
+    Tasks,
+    Alarms
 }

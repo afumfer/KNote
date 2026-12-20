@@ -16,15 +16,10 @@
    Pending, as they were on the cut-off date (today, or the end of a past window), and the task selected, with its note,
    at the right. The window (unit, size, reference date) is moved from the toolbar; the Server works out the window, the
    tasks of each column and their totals (Notes.GetTasksPanelAsync), and each column is read a page at a time. In a
-   narrow window one column is shown at a time (the tabs) and the task goes below. *@
+   narrow window one column is shown at a time (the tabs) and the task goes below. Refresh reads it again as it is, and
+   so does a task or a note saved in another window of the app. *@
 
-<KntIndexHeader Section="KntSections.TasksPanel">
-    <IndexMenu>
-        <RadzenMenu>
-            <RadzenMenuItem Text="Refresh" Icon="refresh" Click="LoadAsync" />
-        </RadzenMenu>
-    </IndexMenu>
-</KntIndexHeader>
+<KntIndexHeader Section="KntSections.TasksPanel" Subtitle="@OutsideText" />
 
 <div class="knt-taskspanel-page">
     <RadzenCard class="rz-p-2 knt-taskspanel-toolbar">
@@ -68,17 +63,15 @@
                     <RadzenDatePicker TValue="DateTime?" Name="GoToDate" Value="goToDate" Change="OnGoToDate" DateFormat="d" ShowTime="false"
                                       InputSize="InputSize.Small" Style="width: 9.5rem" />
                 </RadzenStack>
-                <span class="knt-taskspanel-outside">
-                    @if (loadFailed)
-                    {
+                <RadzenButton Text="Refresh" Icon="refresh" Variant="Variant.Text" ButtonStyle="ButtonStyle.Base" Size="ButtonSize.Small"
+                              Click="RefreshAsync" IsBusy="@(reading > 0)" BusyText="Refresh" />
+                @if (loadFailed)
+                {
+                    <span class="knt-taskspanel-outside">
                         <span class="knt-load-error-text"><RadzenIcon Icon="error" /> The tasks could not be loaded.</span>
-                        <RadzenButton Text="Retry" Icon="refresh" ButtonStyle="ButtonStyle.Primary" Size="ButtonSize.Small" Click="LoadAsync" />
-                    }
-                    else if (panel != null)
-                    {
-                        @(panel.OutsideCount == 0 ? "Every task is in this period" : $"{panel.OutsideCount:N0} {(panel.OutsideCount == 1 ? "task" : "tasks")} out of this period")
-                    }
-                </span>
+                        <RadzenButton Text="Retry" Icon="refresh" ButtonStyle="ButtonStyle.Primary" Size="ButtonSize.Small" Click="RefreshAsync" />
+                    </span>
+                }
             </RadzenStack>
 
             <RadzenStack Orientation="Orientation.Horizontal" AlignItems="AlignItems.Center" Wrap="FlexWrap.Wrap" Gap="0.5rem 0.75rem" class="knt-taskspanel-filters">
@@ -212,9 +205,13 @@
 
     private TasksPanelDto? panel;
     private bool loadFailed;
+    // The panel is being read (Refresh is busy meanwhile).
+    private int reading;
     private EnumTaskPanelColumn? loadingMore;
     private readonly KntLatestRequest panelRequest = new();
     private readonly KntLatestRequest moreRequest = new();
+    // The reads that only stop on leaving the page (the selected task's).
+    private readonly CancellationTokenSource disposal = new();
 
     private TaskPanelItemDto? selected;
     private bool selectedOutOfWindow;
@@ -226,6 +223,12 @@
     private bool HasFilters => noteTypeId != null || userId != myUserId || !string.IsNullOrWhiteSpace(tags) || !string.IsNullOrWhiteSpace(text) || folder != null;
 
     private bool EmptyWindow => panel != null && panel.Columns.All(c => c.TotalCount == 0);
+
+    // Below the page's title, as the folder's path in the Tree panel; a blank line until it is known (the header doesn't
+    // change its height), and when the panel could not be read (the toolbar says it).
+    private string OutsideText => panel == null || loadFailed ? " "
+        : panel.OutsideCount == 0 ? "Every task is in this period"
+        : $"{panel.OutsideCount:N0} {(panel.OutsideCount == 1 ? "task" : "tasks")} out of this period";
 
     private string RangeText => panel == null ? "…" : $"{panel.WindowStart:d MMM yyyy} – {panel.WindowEnd:d MMM yyyy}";
 
@@ -261,6 +264,7 @@
 
         canEdit = KntAccess.HasRole((await AuthenticationState).User, EnumRoles.Staff);
         kntWindows.NoteSaved += OnNoteSaved;
+        kntWindows.NotePartChanged += OnNotePartChanged;
 
         // The filters' lists; the user filter starts with the user signed in (all users if the list can't be read).
         var types = await store.NoteTypes.GetAllAsync();
@@ -279,8 +283,11 @@
     public void Dispose()
     {
         kntWindows.NoteSaved -= OnNoteSaved;
+        kntWindows.NotePartChanged -= OnNotePartChanged;
         panelRequest.Dispose();
         moreRequest.Dispose();
+        disposal.Cancel();
+        disposal.Dispose();
     }
 
     private TasksPanelFilterDto Filter() => new()
@@ -297,14 +304,32 @@
         IncludeChildFolders = true
     };
 
-    // The window and its columns, read again (a filter or the window changed, Refresh, Retry, a note saved).
-    private async Task LoadAsync()
+    // The window and its columns, read again (a filter or the window changed). keepPlace (Refresh, Retry, a task or a
+    // note saved in another window): the same window and filters, and each column reads as many tasks as it shows
+    // (those of "Load more" too, up to the Server's limit), so that the user goes on where they were.
+    private Task LoadAsync() => ReadPanelAsync(keepPlace: false);
+
+    private Task RefreshAsync() => ReadPanelAsync(keepPlace: true);
+
+    private async Task ReadPanelAsync(bool keepPlace)
     {
         moreRequest.Cancel();
         loadingMore = null;
 
         var filter = Filter();
-        var request = await panelRequest.RunAsync(ct => store.Notes.GetTasksPanelAsync(filter, ct));
+        if (keepPlace && panel != null)
+            filter.PageSize = Math.Max(filter.PageSize, panel.Columns.Select(c => c.Tasks.Count).DefaultIfEmpty().Max());
+
+        KntRequestResult<Result<TasksPanelDto>> request;
+        reading++;
+        try
+        {
+            request = await panelRequest.RunAsync(ct => store.Notes.GetTasksPanelAsync(filter, ct));
+        }
+        finally
+        {
+            reading--;
+        }
         if (request.Canceled)
             return;
 
@@ -314,7 +339,7 @@
             return;
 
         panel = result.Entity;
-        SyncSelection();
+        await SyncSelectionAsync();
     }
 
     // "Load more": the next page of a column, after the tasks it has.
@@ -338,17 +363,42 @@
         current.TotalCount = page.TotalCount;
     }
 
-    // The task selected stays selected (with its new data) while it is in the window; otherwise its detail stays,
-    // saying that it isn't in the period shown.
-    private void SyncSelection()
+    // The task selected stays selected, with its new data: the panel's while it shows it; otherwise its note's (it may
+    // have left the period or the filters, or be in a page not read), saying if it isn't in the period shown. If it
+    // was deleted, nothing is selected.
+    private async Task SyncSelectionAsync()
     {
-        if (selected == null || panel == null)
+        var current = selected;
+        var shown = panel;
+        if (current == null || shown == null)
             return;
 
-        var fresh = panel.Columns.SelectMany(c => c.Tasks).FirstOrDefault(t => t.NoteTaskId == selected.NoteTaskId);
-        selectedOutOfWindow = fresh == null && !TaskPanelRules.Overlaps(selected, panel.WindowStart, panel.WindowEnd, panel.Today);
+        var fresh = shown.Columns.SelectMany(c => c.Tasks).FirstOrDefault(t => t.NoteTaskId == current.NoteTaskId);
         if (fresh != null)
+        {
             selected = fresh;
+            selectedOutOfWindow = false;
+            return;
+        }
+
+        var tasks = await store.Notes.GetNoteTasksAsync(current.NoteId, disposal.Token);
+        // Another task selected, or the panel read again, meanwhile: that read decides.
+        if (selected != current || panel != shown)
+            return;
+        if (tasks.IsValid)
+        {
+            var task = tasks.Entity.FirstOrDefault(t => t.NoteTaskId == current.NoteTaskId);
+            if (task == null)
+            {
+                selected = null;
+                selectedOutOfWindow = false;
+                return;
+            }
+            var updated = current.GetSimpleDto<TaskPanelItemDto>();
+            updated.SetSimpleDto(task);
+            selected = updated;
+        }
+        selectedOutOfWindow = !TaskPanelRules.Overlaps(selected, shown.WindowStart, shown.WindowEnd, shown.Today);
     }
 
     private void OnSelect(TaskPanelItemDto task)
@@ -449,10 +499,20 @@
         }
     }
 
-    // A note saved in its window may have changed its tasks.
-    private void OnNoteSaved(Guid noteId) => _ = InvokeAsync(async () =>
+    // A note saved in its window may have changed its tasks; a task saved or deleted, the same. Read again always: the
+    // task may come into or leave the period or the filters, which only the Server knows, and the count of the tasks
+    // out of the period changes too; if what is shown doesn't change, nothing moves on the screen.
+    private void OnNoteSaved(Guid noteId) => RefreshInBackground();
+
+    private void OnNotePartChanged(Guid noteId, KntNotePart part)
     {
-        await LoadAsync();
+        if (part == KntNotePart.Tasks)
+            RefreshInBackground();
+    }
+
+    private void RefreshInBackground() => _ = InvokeAsync(async () =>
+    {
+        await RefreshAsync();
         StateHasChanged();
     });
 
