@@ -21,6 +21,7 @@ internal class FakeKntService : IKntService
     public FakeKntKAttributeService KAttributesFake { get; } = new();
     public FakeKntFolderService FoldersFake { get; } = new();
     public FakeKntAiSessionService AiSessionsFake { get; } = new();
+    public FakeKntSavedFilterService SavedFiltersFake { get; } = new();
     public FakeKntSemanticSearchService SemanticSearchFake { get; } = new();
     public FakeKntResourceContentService ResourceContentFake { get; } = new();
     public FakeKntSummaryService SummariesFake { get; } = new();
@@ -63,6 +64,7 @@ internal class FakeKntService : IKntService
     public IKntTraceNoteTypeService TraceNoteTypes => TraceNoteTypesFake;
     public IKntAiSessionService AiSessions => AiSessionsFake;
     public IKntChatRoomService ChatRooms => throw new NotSupportedException();
+    public IKntSavedFilterService SavedFilters => SavedFiltersFake;
     public IKntSemanticSearchService SemanticSearch => SemanticSearchFake;
     public IKntAtlasContextService AtlasContext => AtlasContextFake;
     public IKntResourceContentService ResourceContent => ResourceContentFake;

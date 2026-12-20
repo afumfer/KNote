@@ -161,6 +161,9 @@ public class KntService : IKntService, IDisposable
         }
     }
 
+    private IKntSavedFilterService _savedFilters;
+    public IKntSavedFilterService SavedFilters => _savedFilters ??= new KntSavedFilterService(this);
+
     private IKntSemanticSearchService _semanticSearch;
     public IKntSemanticSearchService SemanticSearch
     {

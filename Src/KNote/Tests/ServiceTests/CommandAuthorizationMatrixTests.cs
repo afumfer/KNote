@@ -129,6 +129,10 @@ public class CommandAuthorizationMatrixTests
             "KntChatRoomsGetGeneralAsyncCommand", "KntChatRoomsJoinAsyncCommand", "KntChatRoomsAddMessageAsyncCommand",
             "KntChatRoomsAddImageAsyncCommand", "KntChatRoomsFindThreadsAsyncCommand");
 
+        // The saved filters of the notes: reading them, as filtering the notes; saving them, as any note.
+        Add(nameof(EnumRoles.Guest), "KntSavedFiltersGetAllAsyncCommand");
+        Add(nameof(EnumRoles.Staff), "KntSavedFiltersSaveAsyncCommand", "KntSavedFiltersDeleteAsyncCommand");
+
         // KNote Atlas: what the AI receives, put together for the assistant (Staff, like the assistant).
         Add(nameof(EnumRoles.Staff), "KntAtlasContextComposeAsyncCommand");
 

@@ -50,6 +50,10 @@ public static class KntConst
     public static string ChatRoomFolderName { get; private set; } = "KNote Chat Room";
     public static string ChatRoomGeneralThreadTopic { get; private set; } = "General";
 
+    // The filters of the notes the users save are notes of this NoteType, kept in this folder (see IKntSavedFilterService).
+    public static string SavedFilterTag { get; private set; } = "@KNoteNotesFilter";
+    public static string SavedFiltersFolderName { get; private set; } = "KNote Filters";
+
     // KNote Atlas keeps its own notes in this folder: the test queries of the search (one note of this NoteType) and the
     // reports of their evaluations (notes of this other one). Both are system notes: out of the semantic index.
     public static string AtlasFolderName { get; private set; } = "KNote Atlas";
@@ -123,25 +127,25 @@ public static class KntConst
     public static string RelevanceTopic { get; private set; } = "Note relevance";
 
     // The note types of KNote's own notes: out of the tasks panel, of the semantic index, of the tools of the AI and of the
-    // citations (they only link users to those notes, keep private conversations, or are KNote Atlas' test queries and
+    // citations (they only link users to those notes, keep private conversations or saved filters, or are KNote Atlas' test queries and
     // reports, which would find themselves, or the context it gives the AI: profile, glossary and task instructions, or the
     // relevance of the notes for the summaries).
     public static IReadOnlyList<string> SystemNoteTypeNames { get; } = new[]
     {
         ChatSessionsTag, ChatRoomTag, TestQueriesTag, SearchEvaluationTag, ProfileTag, GlossaryTag, TaskPromptTag, RelevanceTag,
-        KnowledgeCatalogTag
+        KnowledgeCatalogTag, SavedFilterTag
     };
 
     // The folders of those notes.
-    public static IReadOnlyList<string> SystemFolderNames { get; } = new[] { AtlasFolderName, AiSessionsFolderName, ChatRoomFolderName };
+    public static IReadOnlyList<string> SystemFolderNames { get; } = new[] { AtlasFolderName, AiSessionsFolderName, ChatRoomFolderName, SavedFiltersFolderName };
 
     public static bool IsSystemNoteType(string noteTypeName) => noteTypeName != null && SystemNoteTypeNames.Contains(noteTypeName);
 
-    // The notes KNote writes by itself, out of the history: the assistant's conversations, the chat room, «Note relevance»
-    // and the evaluation reports. The system notes people write (profile, glossary, task instructions, test queries) are in it.
+    // The notes KNote writes by itself, out of the history: the assistant's conversations, the chat room, the saved filters,
+    // «Note relevance» and the evaluation reports. The system notes people write (profile, glossary, task instructions, test queries) are in it.
     public static IReadOnlyList<string> HistoryExcludedNoteTypeNames { get; } = new[]
     {
-        ChatSessionsTag, ChatRoomTag, RelevanceTag, SearchEvaluationTag, KnowledgeCatalogTag
+        ChatSessionsTag, ChatRoomTag, RelevanceTag, SearchEvaluationTag, KnowledgeCatalogTag, SavedFilterTag
     };
 
     // The most occurrences of alarms the alarms calendar of the web receives at once (AlarmsCalendarDto.Truncated).
