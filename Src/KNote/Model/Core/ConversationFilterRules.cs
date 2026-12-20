@@ -30,9 +30,17 @@ public static class ConversationFilterRules
 
     public const string NothingFound = "No conversation matches the filter.";
 
+    public const string Searching = "Searching...";
+
+    /// <summary>The reason given by a search in the messages that could not be done.</summary>
+    public static string MessagesNotSearched(string error) => $"Only the titles are filtered: {error}";
+
     /// <summary>The title of a list: «Sessions (120)», «Sessions (3 of 120)» with a filter, «Sessions» without any.</summary>
     public static string Title(string name, int shown, int total, string filter) =>
-        total == 0 ? name : IsEmpty(filter) ? $"{name} ({total})" : $"{name} ({shown} of {total})";
+        total == 0 ? name : $"{name} ({Count(shown, total, filter)})";
+
+    /// <summary>How many of a list are shown: «120», «3 of 120» with a filter.</summary>
+    public static string Count(int shown, int total, string filter) => IsEmpty(filter) ? $"{total}" : $"{shown} of {total}";
 
     #endregion
 

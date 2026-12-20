@@ -202,6 +202,7 @@ public class KNoteAIAssistantCtrl : CtrlBase
         ControllerName = "KNoteAIAssistant Controller";
         ServiceRef = store.GetActiveOrDefaultServiceRef();
         RootSystemChat = KntConst.DefaultRootSystemChat;
+        SessionsFilter = new ConversationFilter(FindSessionsAsync);
     }
 
     #endregion
@@ -742,8 +743,39 @@ public class KNoteAIAssistantCtrl : CtrlBase
 
     #region Sessions
 
-    // The user's sessions in ServiceRef, most recently modified first (empty when they can't be read).
+    // The user's sessions in ServiceRef, most recently modified first, read by GetSessionsAsync.
+    public List<AiChatSessionInfoDto> Sessions { get; private set; } = new();
+
+    // The filter of the sessions list, and the ones it lets through. The session in the chat stays open without being in them.
+    public ConversationFilter SessionsFilter { get; }
+
+    public List<AiChatSessionInfoDto> ShownSessions => SessionsFilter.Apply(Sessions);
+
+    // Reads the sessions again (none when they can't be read), with the filter there was.
     public async Task<List<AiChatSessionInfoDto>> GetSessionsAsync()
+    {
+        var sessions = await ReadSessionsAsync();
+        var isNew = IsCurrent(sessions) && !IsCurrent(Sessions);
+        Sessions = sessions;
+
+        // A conversation just saved for the first time has to be seen, whatever was being looked for.
+        if (isNew)
+            SessionsFilter.Clear();
+        else
+            _ = SessionsFilter.RefreshAsync();
+        return sessions;
+
+        bool IsCurrent(List<AiChatSessionInfoDto> list) => list.Any(s => s.NoteId == _session.NoteId);
+    }
+
+    // In another thread: Sqlite works synchronously, and reading many conversations would stop the window.
+    private Task<Result<List<Guid>>> FindSessionsAsync(string text)
+    {
+        var service = ServiceRef.Service;
+        return Task.Run(() => service.AiSessions.FindAsync(text));
+    }
+
+    private async Task<List<AiChatSessionInfoDto>> ReadSessionsAsync()
     {
         try
         {

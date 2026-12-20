@@ -70,6 +70,11 @@ public class KntChatCtrl : CtrlBase, IDisposable
     // Every thread, most recent activity first.
     public List<ChatRoomThreadInfoDto> Threads { get; private set; } = new();
 
+    // The filter of the threads list, and the ones it lets through. The thread shown stays open without being in them.
+    public ConversationFilter ThreadsFilter { get; }
+
+    public List<ChatRoomThreadInfoDto> ShownThreads => ThreadsFilter.Apply(Threads);
+
     public Guid? CurrentThreadId { get; private set; }
 
     // ChatRoomImageDto.SupportedContentTypes, by the extensions of their files (for a file dialog).
@@ -91,6 +96,7 @@ public class KntChatCtrl : CtrlBase, IDisposable
     {
         ControllerName = "KntChat controller";
         SaveSettings = () => Store.SaveConfig();
+        ThreadsFilter = new ConversationFilter(FindThreadsAsync);
     }
 
     #endregion
@@ -261,6 +267,8 @@ public class KntChatCtrl : CtrlBase, IDisposable
         // ThreadCreated may have arrived first, without IsParticipant (the same for everybody).
         Threads.RemoveAll(t => t.ThreadId == res.Entity.ThreadId);
         Threads.Insert(0, res.Entity);
+        // The new thread has to be seen, whatever was being looked for.
+        ThreadsFilter.Clear();
         await SelectThreadAsync(res.Entity.ThreadId);
         return res.Entity;
     }
@@ -443,6 +451,21 @@ public class KntChatCtrl : CtrlBase, IDisposable
 
         View?.RefreshThreads();
         View?.RefreshConversation();
+        RefreshThreadsFilter();
+    }
+
+    // The threads or their messages have changed: the ones found by their messages may be others.
+    private void RefreshThreadsFilter() => _ = ThreadsFilter.RefreshAsync();
+
+    private async Task<Result<List<Guid>>> FindThreadsAsync(string text)
+    {
+        var res = await InvokeAsync<List<Guid>>(ChatRoomHubContract.FindThreads, text);
+        if (res.IsValid || !ChatRoomHubContract.IsMissingMethod(res.ErrorMessage))
+            return res;
+
+        var missing = new Result<List<Guid>>();
+        missing.AddErrorMessage(ChatRoomHubContract.FindThreadsMissing);
+        return missing;
     }
 
     // A connection that succeeds - whether from the automatic startup attempt or from the user manually reopening
@@ -512,6 +535,7 @@ public class KntChatCtrl : CtrlBase, IDisposable
         else if (!IsOwn(message.UserName))
             _unread[message.ThreadId] = UnreadCount(message.ThreadId) + 1;
         View?.RefreshThreads();
+        RefreshThreadsFilter();
 
         if (!IsOwn(message.UserName))
             ReceiveMessage?.Invoke(this, new ControllerEventArgs<string>($"{message.UserName}: {message.Text}"));
@@ -532,6 +556,7 @@ public class KntChatCtrl : CtrlBase, IDisposable
         if (!_followed.ContainsKey(activity.ThreadId) && !IsOwn(activity.UserName))
             _unread[activity.ThreadId] = UnreadCount(activity.ThreadId) + 1;
         View?.RefreshThreads();
+        RefreshThreadsFilter();
     }
 
     private void OnOnlineUsersChanged(ChatRoomOnlineUsersDto online)

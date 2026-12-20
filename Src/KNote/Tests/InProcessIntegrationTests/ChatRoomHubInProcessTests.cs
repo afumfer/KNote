@@ -119,6 +119,17 @@ public class ChatRoomHubInProcessTests
     }
 
     [TestMethod]
+    public async Task AMethodTheServerDoesNotHave_IsToldApart()
+    {
+        await using var a = await StartAsync(_staffAToken);
+
+        var missing = await Assert.ThrowsExactlyAsync<Microsoft.AspNetCore.SignalR.HubException>(() => a.InvokeAsync<Result<List<Guid>>>("FindThreadsOfAnotherVersion", "text"));
+
+        Assert.IsTrue(ChatRoomHubContract.IsMissingMethod(missing.Message), missing.Message);
+        Assert.IsFalse(ChatRoomHubContract.IsMissingMethod("You are not connected to the chat room."));
+    }
+
+    [TestMethod]
     public async Task Messages_AreSavedInTheThread_InTheOrderTheSubscribersReceiveThem_EvenWhenSentAtTheSameTime()
     {
         await using var a = await StartAsync(_staffAToken);
