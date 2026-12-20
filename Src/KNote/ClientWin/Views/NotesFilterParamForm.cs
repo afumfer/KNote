@@ -2,6 +2,7 @@ using KNote.ClientWin.Controllers;
 using KNote.ClientWin.Core;
 using KNote.ClientWin.Utils;
 using KntIcons;
+using KNote.Model;
 using KNote.Model.Dto;
 using KNote.Service.Core;
 
@@ -27,6 +28,12 @@ public partial class NotesFilterParamForm : KntForm, IViewEmbeddable
     private ListViewColumnSorter _sorter;
     // «Talks about…» shown (as in the Designer). Not the controls' Visible: false while the form is not shown.
     private bool _meaningTextShown = true;
+    // The panel is being filled from a filter, not by the user.
+    private bool _fillingPanel;
+
+    private readonly ToolTip _toolTip = new();
+    private readonly Panel _scrollPanel = new() { Name = "panelScroll", Dock = DockStyle.Fill, AutoScroll = true };
+    private readonly int _minPanelHeight;
 
     #endregion
 
@@ -51,6 +58,20 @@ public partial class NotesFilterParamForm : KntForm, IViewEmbeddable
 
         // Until the repository is known to search by meaning (RefreshMeaningTextAsync).
         SetMeaningTextVisible(false);
+
+        ConfigureSavedFilters();
+
+        // In a low window, the panel scrolls: the fields anchored to the bottom went up over the others. Inside another panel, which is
+        // the one that scrolls: the controls anchored to the right of a panel that scrolls don't follow its width.
+        _minPanelHeight = MinPanelHeight();
+        Controls.Remove(panelForm);
+        panelForm.Dock = DockStyle.None;
+        panelForm.Location = Point.Empty;
+        _scrollPanel.Controls.Add(panelForm);
+        _scrollPanel.SizeChanged += (_, _) => FitPanel();
+        Controls.Add(_scrollPanel);
+        _scrollPanel.BringToFront();
+        FitPanel();
     }
 
     #endregion
@@ -59,7 +80,7 @@ public partial class NotesFilterParamForm : KntForm, IViewEmbeddable
 
     public Control PanelView()
     {
-        return panelForm;
+        return _scrollPanel;
     }
 
     public override void RefreshView()
@@ -93,17 +114,34 @@ public partial class NotesFilterParamForm : KntForm, IViewEmbeddable
 
     private void buttonClean_Click(object sender, EventArgs e)
     {
-        CleanView();
+        _ctrl.ChooseSavedFilter(null);
+        FillPanel(CleanView);
     }
 
     private void buttonFilter_Click(object sender, EventArgs e)
     {
-        if (!TryGetDate(textModifiedFrom, out var modifiedFrom) || !TryGetDate(textModifiedTo, out var modifiedTo))
+        if (!CheckDate(textModifiedFrom) || !CheckDate(textModifiedTo))
             return;
 
+        var notesFilter = GetCriteria();
+        if (!_meaningTextShown)
+            notesFilter.MeaningText = null;
+
+        var filter = new SelectedNotesInServiceRef
+        {
+            ServiceRef = comboRepositories.SelectedItem as ServiceRef,
+            NotesFilter = notesFilter
+        };
+
+        _ctrl.NotifyFilterApplied(filter);
+    }
+
+    // The criteria of the panel. A text that is not a date counts as none (CheckDate tells it before using them).
+    private NotesFilterDto GetCriteria()
+    {
         var selectedNoteType = comboNoteType.SelectedItem as NoteTypeDto;
 
-        var notesFilter = new NotesFilterDto
+        return new NotesFilterDto
         {
             Topic = string.IsNullOrWhiteSpace(textTopic.Text) ? null : textTopic.Text,
             Description = string.IsNullOrWhiteSpace(textDescription.Text) ? null : textDescription.Text,
@@ -115,23 +153,21 @@ public partial class NotesFilterParamForm : KntForm, IViewEmbeddable
             FolderId = _folderId,
             IncludeChildFolders = _folderId != null && checkIncludeChildFolders.Checked,
             AttributesFilter = new List<AtrFilterDto>(_attributesFilter),
-            ModifiedFrom = modifiedFrom,
-            ModifiedTo = modifiedTo,
-            MeaningText = _meaningTextShown && !string.IsNullOrWhiteSpace(textMeaningText.Text) ? textMeaningText.Text.Trim() : null
+            ModifiedFrom = _ctrl.Store.KntTextUtils.TextToDateTime(textModifiedFrom.Text),
+            ModifiedTo = _ctrl.Store.KntTextUtils.TextToDateTime(textModifiedTo.Text),
+            // Not shown (the repository can't search by meaning now), the one of the filter chosen: it is not lost when saving it.
+            MeaningText = !_meaningTextShown ? _ctrl.SavedFilter?.Filter.MeaningText
+                : string.IsNullOrWhiteSpace(textMeaningText.Text) ? null : textMeaningText.Text.Trim()
         };
-
-        var filter = new SelectedNotesInServiceRef
-        {
-            ServiceRef = comboRepositories.SelectedItem as ServiceRef,
-            NotesFilter = notesFilter
-        };
-
-        _ctrl.NotifyFilterApplied(filter);
     }
 
     private async void comboRepositories_SelectedIndexChanged(object sender, EventArgs e)
     {
         var serviceRef = comboRepositories.SelectedItem as ServiceRef;
+
+        // The filters are of each repository.
+        await _ctrl.LoadSavedFiltersAsync(null);
+        ShowSavedFilters();
 
         await _ctrl.LoadNoteTypes(serviceRef?.Service);
         await _ctrl.LoadKAttributes(serviceRef?.Service);
@@ -143,6 +179,9 @@ public partial class NotesFilterParamForm : KntForm, IViewEmbeddable
         listViewAttributes.Items.Clear();
 
         await RefreshMeaningTextAsync(serviceRef);
+        // Not shown, they are read when it is (PanelForm_VisibleChanged).
+        if (panelForm.Visible)
+            await LoadSavedFiltersAsync();
     }
 
     private void buttonFolderSelect_Click(object sender, EventArgs e)
@@ -159,12 +198,14 @@ public partial class NotesFilterParamForm : KntForm, IViewEmbeddable
             _folderId = folderSelector.SelectedEntity.FolderInfo.FolderId;
             textFolder.Text = folderSelector.SelectedEntity.FolderInfo.Name;
             checkIncludeChildFolders.Enabled = true;
+            RefreshSavedFiltersState();
         }
     }
 
     private void buttonFolderClear_Click(object sender, EventArgs e)
     {
         ClearFolderSelection();
+        RefreshSavedFiltersState();
     }
 
     private void buttonAddAttribute_Click(object sender, EventArgs e)
@@ -174,6 +215,7 @@ public partial class NotesFilterParamForm : KntForm, IViewEmbeddable
         {
             _attributesFilter.Add(dlg.Result);
             AddAttributeRow(dlg.Result);
+            RefreshSavedFiltersState();
         }
     }
 
@@ -188,6 +230,7 @@ public partial class NotesFilterParamForm : KntForm, IViewEmbeddable
 
         listViewAttributes.Items.Remove(item);
         ListViewSelectionHelper.SelectFirst(listViewAttributes, _sorter);
+        RefreshSavedFiltersState();
     }
 
     private void buttonAccept_Click(object sender, EventArgs e)
@@ -257,11 +300,13 @@ public partial class NotesFilterParamForm : KntForm, IViewEmbeddable
         _meaningTextShown = visible;
     }
 
+    private bool IsDateOrEmpty(TextBox text) =>
+        string.IsNullOrWhiteSpace(text.Text) || _ctrl.Store.KntTextUtils.TextToDateTime(text.Text) != null;
+
     // Empty, no date; a text that is not a date is said, not ignored: the filter would give other notes.
-    private bool TryGetDate(TextBox text, out DateTime? date)
+    private bool CheckDate(TextBox text)
     {
-        date = _ctrl.Store.KntTextUtils.TextToDateTime(text.Text);
-        if (date != null || string.IsNullOrWhiteSpace(text.Text))
+        if (IsDateOrEmpty(text))
             return true;
 
         ShowInfo($"'{text.Text}' is not a date.");
@@ -304,6 +349,253 @@ public partial class NotesFilterParamForm : KntForm, IViewEmbeddable
         textFolder.Text = "";
         checkIncludeChildFolders.Checked = false;
         checkIncludeChildFolders.Enabled = false;
+    }
+
+    // The whole width, without the scroll bar if it is needed. Not from ClientSize: it depends on the bars that the size set here shows.
+    private void FitPanel()
+    {
+        var scrolls = _scrollPanel.Height < _minPanelHeight;
+        var barWidth = scrolls ? SystemInformation.GetVerticalScrollBarWidthForDpi(_scrollPanel.DeviceDpi) : 0;
+        panelForm.Size = new Size(Math.Max(0, _scrollPanel.Width - barWidth), scrolls ? _minPanelHeight : _scrollPanel.Height);
+        // Its bars were decided with the size of before.
+        _scrollPanel.PerformLayout();
+    }
+
+    // Down to the attributes, with room for a few, and «Talks about…».
+    private int MinPanelHeight() => listViewAttributes.Top + LogicalToDeviceUnits(60 + 8) + (textMeaningText.Bottom - labelMeaningText.Top) + LogicalToDeviceUnits(12);
+
+    #endregion
+
+    #region Saved filters
+
+    // One of the list: its name, with a mark while the panel has changes not saved.
+    private sealed record SavedFilterItem(SavedNotesFilterDto Filter, bool Changed)
+    {
+        public override string ToString() => SavedNotesFilterRules.ListName(Filter.Name, Changed);
+    }
+
+    private void ConfigureSavedFilters()
+    {
+        buttonMoreFilter.SetKntIcon(KntIcon.More);
+        buttonMoreFilter.AccessibleName = SavedNotesFilterRules.MoreHelp;
+        _toolTip.SetToolTip(comboSavedFilters, SavedNotesFilterRules.ListHelp);
+        _toolTip.SetToolTip(buttonSaveFilter, SavedNotesFilterRules.SaveHelp);
+        _toolTip.SetToolTip(buttonSaveAsNewFilter, SavedNotesFilterRules.SaveAsNewHelp);
+        _toolTip.SetToolTip(buttonMoreFilter, SavedNotesFilterRules.MoreHelp);
+        Disposed += (_, _) => _toolTip.Dispose();
+
+        // The wheel over the list closed would choose (and apply) one filter after another.
+        comboSavedFilters.MouseWheel += (_, e) =>
+        {
+            if (!comboSavedFilters.DroppedDown && e is HandledMouseEventArgs handled)
+                handled.Handled = true;
+        };
+
+        foreach (var text in new[] { textTopic, textDescription, textTags, textModifiedFrom, textModifiedTo, textMeaningText })
+            text.TextChanged += (_, _) => RefreshSavedFiltersState();
+        foreach (var check in new[] { checkDescriptionInTasks, checkDescriptionInResources, checkIncludeChildFolders })
+            check.CheckedChanged += (_, _) => RefreshSavedFiltersState();
+        comboNoteType.SelectedIndexChanged += (_, _) => RefreshSavedFiltersState();
+
+        panelForm.VisibleChanged += PanelForm_VisibleChanged;
+        ShowSavedFilters();
+    }
+
+    // Read each time the panel is shown: the user may have saved others in the web app.
+    private async void PanelForm_VisibleChanged(object sender, EventArgs e)
+    {
+        if (panelForm.Visible)
+            await LoadSavedFiltersAsync();
+    }
+
+    private async Task LoadSavedFiltersAsync()
+    {
+        await _ctrl.LoadSavedFiltersAsync((comboRepositories.SelectedItem as ServiceRef)?.Service);
+        if (!IsDisposed)
+            ShowSavedFilters();
+    }
+
+    private void ShowSavedFilters()
+    {
+        comboSavedFilters.BeginUpdate();
+        comboSavedFilters.Items.Clear();
+        foreach (var filter in _ctrl.SavedFilters)
+            comboSavedFilters.Items.Add(new SavedFilterItem(filter, false));
+        comboSavedFilters.Enabled = comboSavedFilters.Items.Count > 0;
+        if (!comboSavedFilters.Enabled)
+            comboSavedFilters.Items.Add(SavedNotesFilterRules.NoFilters);
+        comboSavedFilters.EndUpdate();
+        RefreshSavedFiltersState();
+    }
+
+    // The filter chosen in the list, if it has changes, and what can be done with it.
+    private void RefreshSavedFiltersState()
+    {
+        if (_fillingPanel)
+            return;
+
+        var chosen = _ctrl.SavedFilter;
+        var changed = chosen != null && (!IsDateOrEmpty(textModifiedFrom) || !IsDateOrEmpty(textModifiedTo)
+            || SavedNotesFilterRules.IsChanged(chosen, GetCriteria()));
+
+        if (comboSavedFilters.Enabled)
+        {
+            var index = -1;
+            for (var i = 0; i < comboSavedFilters.Items.Count; i++)
+            {
+                var item = (SavedFilterItem)comboSavedFilters.Items[i];
+                var isChosen = item.Filter.NoteId == chosen?.NoteId;
+                if (isChosen)
+                    index = i;
+                if (item.Changed != (isChosen && changed))
+                    comboSavedFilters.Items[i] = item with { Changed = isChosen && changed };
+            }
+            comboSavedFilters.SelectedIndex = index;
+        }
+        else
+            comboSavedFilters.SelectedIndex = 0;
+
+        buttonSaveFilter.Enabled = changed;
+        buttonMoreFilter.Enabled = chosen != null;
+    }
+
+    // Once the list is closed: applying it, or a notice, opens a window.
+    private void comboSavedFilters_SelectionChangeCommitted(object sender, EventArgs e)
+    {
+        if (comboSavedFilters.SelectedItem is SavedFilterItem item)
+            comboSavedFilters.BeginInvoke(() => ChooseSavedFilter(item.Filter));
+    }
+
+    private void ChooseSavedFilter(SavedNotesFilterDto saved)
+    {
+        _ctrl.ChooseSavedFilter(saved);
+        FillPanel(() => ShowCriteria(saved));
+
+        // It would give more notes than it should: the user decides.
+        if (SavedNotesFilterRules.MissingNotice(saved) is { } missing)
+        {
+            ShowInfo(missing);
+            return;
+        }
+        if (saved.Filter.HasMeaningText && !_meaningTextShown)
+            ShowInfo(SavedNotesFilterRules.MeaningNotice(saved.Name));
+        buttonFilter_Click(this, EventArgs.Empty);
+    }
+
+    private void FillPanel(Action fill)
+    {
+        _fillingPanel = true;
+        try
+        {
+            fill();
+        }
+        finally
+        {
+            _fillingPanel = false;
+        }
+        RefreshSavedFiltersState();
+    }
+
+    private void ShowCriteria(SavedNotesFilterDto saved)
+    {
+        CleanView();
+
+        var filter = saved.Filter;
+        textTopic.Text = filter.Topic;
+        textDescription.Text = filter.Description;
+        checkDescriptionInTasks.Checked = filter.SearchInNoteTasks;
+        checkDescriptionInResources.Checked = filter.SearchInResources;
+        textTags.Text = filter.Tags;
+        textModifiedFrom.Text = filter.ModifiedFrom?.ToShortDateString();
+        textModifiedTo.Text = filter.ModifiedTo?.ToShortDateString();
+        if (_meaningTextShown)
+            textMeaningText.Text = filter.MeaningText;
+
+        var noteType = comboNoteType.Items.OfType<NoteTypeDto>().FirstOrDefault(t => t.NoteTypeId == filter.NoteTypeId);
+        if (noteType == null && filter.NoteTypeId != null)
+        {
+            // Created after the panel read them.
+            noteType = new NoteTypeDto { NoteTypeId = filter.NoteTypeId.Value, Name = saved.NoteTypeName };
+            comboNoteType.Items.Add(noteType);
+        }
+        if (noteType != null)
+            comboNoteType.SelectedItem = noteType;
+
+        if (filter.FolderId != null)
+        {
+            _folderId = filter.FolderId;
+            textFolder.Text = saved.FolderName;
+            checkIncludeChildFolders.Enabled = true;
+            checkIncludeChildFolders.Checked = filter.IncludeChildFolders;
+        }
+
+        foreach (var attribute in SavedNotesFilterRules.Criteria(filter).AttributesFilter)
+        {
+            _attributesFilter.Add(attribute);
+            AddAttributeRow(attribute);
+        }
+    }
+
+    private async void buttonSaveFilter_Click(object sender, EventArgs e)
+    {
+        if (CheckDate(textModifiedFrom) && CheckDate(textModifiedTo) && await _ctrl.CanSaveFiltersAsync())
+            await ChangeSavedFiltersAsync(() => _ctrl.SaveFilterAsync(GetCriteria()));
+    }
+
+    private async void buttonSaveAsNewFilter_Click(object sender, EventArgs e)
+    {
+        if (!CheckDate(textModifiedFrom) || !CheckDate(textModifiedTo) || !await _ctrl.CanSaveFiltersAsync())
+            return;
+        using var form = new SavedFilterNameForm(SavedNotesFilterRules.NewTitle, "", _ctrl.NewFilterNameError);
+        if (form.ShowDialog(this) == DialogResult.OK)
+            await ChangeSavedFiltersAsync(() => _ctrl.SaveAsNewFilterAsync(form.FilterName, GetCriteria()));
+    }
+
+    private void buttonMoreFilter_Click(object sender, EventArgs e)
+    {
+        var menu = new KntContextMenuStrip();
+        menu.Items.Add(SavedNotesFilterRules.Rename, null, async (_, _) => await RenameSavedFilterAsync()).SetKntIcon(KntIcon.Edit);
+        menu.Items.Add(SavedNotesFilterRules.Delete, null, async (_, _) => await DeleteSavedFilterAsync()).SetKntIcon(KntIcon.Delete);
+        // The menu freed once its click ran (the click comes after Closed).
+        menu.Closed += (_, _) => buttonMoreFilter.BeginInvoke(menu.Dispose);
+        menu.Show(buttonMoreFilter, new Point(0, buttonMoreFilter.Height));
+    }
+
+    private async Task RenameSavedFilterAsync()
+    {
+        if (_ctrl.SavedFilter == null || !await _ctrl.CanSaveFiltersAsync())
+            return;
+        using var form = new SavedFilterNameForm(SavedNotesFilterRules.RenameTitle, _ctrl.SavedFilter.Name, _ctrl.RenameFilterNameError);
+        if (form.ShowDialog(this) == DialogResult.OK)
+            await ChangeSavedFiltersAsync(() => _ctrl.RenameFilterAsync(form.FilterName));
+    }
+
+    private async Task DeleteSavedFilterAsync()
+    {
+        if (_ctrl.SavedFilter == null || !await _ctrl.CanSaveFiltersAsync())
+            return;
+        if (ShowInfo(SavedNotesFilterRules.DeleteQuestion(_ctrl.SavedFilter.Name), KntConst.AppName, MessageBoxButtons.YesNo,
+                MessageBoxIcon.Question) == DialogResult.Yes)
+            await ChangeSavedFiltersAsync(_ctrl.DeleteFilterAsync);
+    }
+
+    // One at a time: the buttons wait disabled.
+    private async Task ChangeSavedFiltersAsync(Func<Task> change)
+    {
+        buttonSaveFilter.Enabled = buttonSaveAsNewFilter.Enabled = buttonMoreFilter.Enabled = false;
+        try
+        {
+            await change();
+        }
+        catch (Exception ex)
+        {
+            ShowInfo(ex.Message);
+        }
+        finally
+        {
+            buttonSaveAsNewFilter.Enabled = true;
+            ShowSavedFilters();
+        }
     }
 
     #endregion
