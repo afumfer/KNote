@@ -104,6 +104,10 @@ public class AiAssistantWebApiService : BaseService, IAiAssistantWebApiService
         SendAsync<List<AiChatSessionInfoDto>>(ct => _httpClient.GetAsync("api/aiassistant/sessions", ct), "Get AI sessions",
             cancellationToken: cancellationToken);
 
+    public Task<Result<List<Guid>>> FindSessionsAsync(string text, CancellationToken cancellationToken = default) =>
+        SendAsync<List<Guid>>(ct => _httpClient.GetAsync($"api/aiassistant/sessions/find?text={Uri.EscapeDataString(text)}", ct), "Find AI sessions",
+            notifyErrors: false, cancellationToken: cancellationToken);
+
     public Task<Result<AiChatSessionDto>> GetSessionAsync(Guid noteId, CancellationToken cancellationToken = default) =>
         SendAsync<AiChatSessionDto>(ct => _httpClient.GetAsync($"api/aiassistant/sessions/{noteId}", ct), "Get AI session",
             cancellationToken: cancellationToken);

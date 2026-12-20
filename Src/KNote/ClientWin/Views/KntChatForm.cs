@@ -17,6 +17,7 @@ public partial class KntChatForm : KntForm, IViewChatRoom
 
     private readonly KntChatCtrl _ctrl;
     private readonly ChatRoomWebRenderer _conversation;
+    private readonly ConversationFilterPanel _threadsFilter;
     // The menu items with a keyboard shortcut, by its text (AiChatHtml.ShortcutText).
     private readonly Dictionary<string, ToolStripMenuItem> _menuShortcuts;
     private const string ViewCaptionText = "Chat room";
@@ -52,6 +53,12 @@ public partial class KntChatForm : KntForm, IViewChatRoom
         listViewThreads.Columns.Add("New", LogicalToDeviceUnits(38), HorizontalAlignment.Right);
         listViewThreads.Columns.Add("Activity", LogicalToDeviceUnits(70), HorizontalAlignment.Left);
         ListViewColumnResizer.Attach(listViewThreads, 0);
+        _threadsFilter = new ConversationFilterPanel(_ctrl.ThreadsFilter);
+        _threadsFilter.AttachOver(listViewThreads);
+        _ctrl.ThreadsFilter.Changed += RefreshThreads;
+        // The texts over the list start where it does, as the one of the filter.
+        labelRepository.AlignTextTo(0);
+        labelThreads.AlignTextTo(0);
 
         _menuShortcuts = MenuItems(menuChatRoom.Items)
             .Where(item => item.ShortcutKeys != Keys.None)
@@ -125,12 +132,13 @@ public partial class KntChatForm : KntForm, IViewChatRoom
 
     public void RefreshThreads()
     {
+        var threads = _ctrl.ShownThreads;
         _syncingThreads = true;
         listViewThreads.BeginUpdate();
         try
         {
             listViewThreads.Items.Clear();
-            foreach (var thread in _ctrl.Threads)
+            foreach (var thread in threads)
             {
                 var unread = _ctrl.UnreadCount(thread.ThreadId);
                 var followed = _ctrl.IsFollowed(thread.ThreadId);
@@ -154,7 +162,8 @@ public partial class KntChatForm : KntForm, IViewChatRoom
             _syncingThreads = false;
         }
 
-        labelThreads.Text = _ctrl.Threads.Count > 0 ? $"Threads ({_ctrl.Threads.Count}):" : "Threads:";
+        labelThreads.Text = $"{ConversationFilterRules.Title("Threads", threads.Count, _ctrl.Threads.Count, _ctrl.ThreadsFilter.Text)}:";
+        _threadsFilter.ShowState(threads.Count, _ctrl.Threads.Count);
     }
 
     public void RefreshConversation()
@@ -268,11 +277,14 @@ public partial class KntChatForm : KntForm, IViewChatRoom
         {
             Hide();
             e.Cancel = true;
+            // The filter isn't kept for the next time the window is shown.
+            _ = _ctrl.ThreadsFilter.SetAsync("", false);
         }
     }
 
     protected override void OnFormClosed(FormClosedEventArgs e)
     {
+        _ctrl.ThreadsFilter.Changed -= RefreshThreads;
         _conversation.Dispose();
         base.OnFormClosed(e);
     }
@@ -510,10 +522,14 @@ public partial class KntChatForm : KntForm, IViewChatRoom
         try
         {
             var thread = _ctrl.CurrentThread;
+            // The user may be writing the filter when the chat room connects again.
+            var filtering = _threadsFilter.ContainsFocus;
             await _conversation.LoadAsync(thread?.Messages ?? new List<ChatRoomMessageDto>(), _ctrl.UserName,
                 thread == null ? NoThreadText : "No messages yet: write the first one.", _ctrl.ServerBaseUrl);
             // Loading the page moves the focus into WebView2: back to the message box, to type in it right away.
-            if (textMessage.Enabled && ContainsFocus)
+            if (filtering && ContainsFocus)
+                _threadsFilter.FocusText();
+            else if (textMessage.Enabled && ContainsFocus)
                 ActiveControl = textMessage;
         }
         catch (Exception ex)

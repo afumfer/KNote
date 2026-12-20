@@ -40,6 +40,11 @@
     color: var(--rz-text-title-color);
 }
 
+/* «3 of 120»: the theme writes the badges in capitals. */
+.ai-sessions-header ::deep .rz-badge {
+    text-transform: none;
+}
+
 .ai-sessions-empty {
     display: flex;
     flex-direction: column;

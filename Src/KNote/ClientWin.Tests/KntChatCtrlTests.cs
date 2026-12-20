@@ -436,6 +436,63 @@ public class KntChatCtrlTests
         Assert.AreEqual(1, setup.View.AppendedMessages.Count);
     }
 
+    private static Guid[] Shown(Setup setup) => setup.Ctrl.ShownThreads.Select(t => t.ThreadId).ToArray();
+
+    [TestMethod]
+    public async Task ThreadsFilter_LooksInTheTopics_AndInTheMessagesWithTheHub()
+    {
+        var setup = CreateCtrl();
+        setup.Connection.InvokeImpl = (method, args) => method == ChatRoomHubContract.FindThreads
+            ? new Result<List<Guid>>(new List<Guid> { ThreadC.ThreadId })
+            : Hub(method, args);
+        Start(setup);
+        setup.Ctrl.ThreadsFilter.Pause = TimeSpan.Zero;
+        await setup.Ctrl.SelectThreadAsync(ThreadB.ThreadId);
+
+        await setup.Ctrl.ThreadsFilter.SetAsync("a", false);
+        CollectionAssert.AreEqual(new[] { ThreadA.ThreadId }, Shown(setup));
+        Assert.AreEqual(ThreadB.ThreadId, setup.Ctrl.CurrentThreadId, "the one shown stays open");
+
+        await setup.Ctrl.ThreadsFilter.SetAsync("a", true);
+        CollectionAssert.AreEqual(new[] { ThreadA.ThreadId, ThreadC.ThreadId }, Shown(setup));
+        Assert.AreEqual(3, setup.Ctrl.Threads.Count);
+    }
+
+    [TestMethod]
+    public async Task ThreadsFilter_WithAnOlderServer_FiltersTheTopics_AndSaysWhy()
+    {
+        var setup = CreateCtrl();
+        setup.Connection.InvokeImpl = (method, args) => method == ChatRoomHubContract.FindThreads
+            ? throw new InvalidOperationException("Failed to invoke 'FindThreads' due to an error on the server. HubException: Method does not exist.")
+            : Hub(method, args);
+        Start(setup);
+        setup.Ctrl.ThreadsFilter.Pause = TimeSpan.Zero;
+
+        await setup.Ctrl.ThreadsFilter.SetAsync("a", true);
+
+        CollectionAssert.AreEqual(new[] { ThreadA.ThreadId }, Shown(setup));
+        StringAssert.Contains(setup.Ctrl.ThreadsFilter.Notice, ChatRoomHubContract.FindThreadsMissing);
+        Assert.AreEqual(0, setup.View.ShowInfoCallCount, "nothing interrupts who is writing");
+    }
+
+    [TestMethod]
+    public async Task ThreadsFilter_IsKeptWhenAMessageArrives_AndClearedForANewThread()
+    {
+        var setup = CreateCtrl();
+        setup.Connection.InvokeImpl = (method, args) => method == ChatRoomHubContract.CreateThread
+            ? new Result<ChatRoomThreadInfoDto>(new ChatRoomThreadInfoDto { ThreadId = Guid.NewGuid(), Topic = "New one", IsParticipant = true })
+            : Hub(method, args);
+        Start(setup);
+        await setup.Ctrl.ThreadsFilter.SetAsync("a", false);
+
+        setup.Ctrl.OnMessageReceived(Message(ThreadB.ThreadId, "maria", "hi"));
+        CollectionAssert.AreEqual(new[] { ThreadA.ThreadId }, Shown(setup));
+
+        await setup.Ctrl.CreateThreadAsync("New one");
+        Assert.AreEqual("", setup.Ctrl.ThreadsFilter.Text);
+        Assert.AreEqual(4, setup.Ctrl.ShownThreads.Count);
+    }
+
     private static List<Guid> Subscribed(Setup setup) =>
         setup.Connection.Invocations.Where(i => i.Method == ChatRoomHubContract.Subscribe).Select(i => (Guid)i.Args[0]).ToList();
 }

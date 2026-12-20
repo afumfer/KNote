@@ -107,7 +107,7 @@
         </div>
     </RadzenSplitterPane>
     <RadzenSplitterPane Size="@paneSizes[1]" Min="200px" Max="45%" Collapsible="true">
-        <ChatRoomThreadsList Threads="@chat.Threads" SelectedThreadId="@chat.CurrentThreadId" UnreadCount="@chat.UnreadCount"
+        <ChatRoomThreadsList Threads="@chat.Threads" ShownThreads="@chat.ShownThreads" Filter="@chat.ThreadsFilter" SelectedThreadId="@chat.CurrentThreadId" UnreadCount="@chat.UnreadCount"
                              IsFollowed="@chat.IsFollowed" Disabled="@(!Connected)" OnSelect="SelectThread" />
     </RadzenSplitterPane>
 </RadzenSplitter>
@@ -180,6 +180,8 @@
     {
         chat.PageVisible = false;
         chat.Changed -= OnChatChanged;
+        // The filter isn't kept for the next time the page is shown.
+        _ = chat.ThreadsFilter.SetAsync("", false);
 
         try
         {

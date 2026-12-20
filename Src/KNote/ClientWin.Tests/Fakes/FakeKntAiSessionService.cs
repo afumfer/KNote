@@ -12,6 +12,7 @@ namespace KNote.ClientWin.Tests.Fakes;
 internal class FakeKntAiSessionService : IKntAiSessionService
 {
     public Func<Task<Result<List<AiChatSessionInfoDto>>>>? GetUserSessionsAsyncImpl { get; set; }
+    public Func<string, Task<Result<List<Guid>>>>? FindAsyncImpl { get; set; }
     public Func<Guid, Task<Result<AiChatSessionDto>>>? GetAsyncImpl { get; set; }
     public Func<AiChatSessionDto, Task<Result<AiChatSessionDto>>>? SaveAsyncImpl { get; set; }
     public Func<AiChatAttachmentUploadDto, Task<Result<AiChatAttachmentDto>>>? AddAttachmentAsyncImpl { get; set; }
@@ -19,6 +20,9 @@ internal class FakeKntAiSessionService : IKntAiSessionService
 
     public Task<Result<List<AiChatSessionInfoDto>>> GetUserSessionsAsync() =>
         (GetUserSessionsAsyncImpl ?? throw new NotSupportedException($"{nameof(GetUserSessionsAsync)} not configured for this test"))();
+
+    public Task<Result<List<Guid>>> FindAsync(string text) =>
+        (FindAsyncImpl ?? throw new NotSupportedException($"{nameof(FindAsync)} not configured for this test"))(text);
 
     public Task<Result<AiChatSessionDto>> GetAsync(Guid noteId) =>
         (GetAsyncImpl ?? throw new NotSupportedException($"{nameof(GetAsync)} not configured for this test"))(noteId);

@@ -104,6 +104,32 @@ public class ChatRoomHubInProcessTests
     }
 
     [TestMethod]
+    public async Task FindThreads_LooksInTheMessages_OfThreadsNotFollowedToo()
+    {
+        await using var a = await StartAsync(_staffAToken);
+        await using var b = await StartAsync(_staffBToken);
+        var thread = await CreateThreadAsync(a, "To be found");
+        await a.InvokeAsync<Result<ChatRoomMessageDto>>(ChatRoomHubContract.SendMessage, thread.ThreadId, "The xylophone is here");
+
+        var found = await b.InvokeAsync<Result<List<Guid>>>(ChatRoomHubContract.FindThreads, "XYLOPHONE here");
+        var nothing = await b.InvokeAsync<Result<List<Guid>>>(ChatRoomHubContract.FindThreads, " ");
+
+        CollectionAssert.AreEqual(new[] { thread.ThreadId }, found.Entity);
+        Assert.IsFalse(nothing.IsValid);
+    }
+
+    [TestMethod]
+    public async Task AMethodTheServerDoesNotHave_IsToldApart()
+    {
+        await using var a = await StartAsync(_staffAToken);
+
+        var missing = await Assert.ThrowsExactlyAsync<Microsoft.AspNetCore.SignalR.HubException>(() => a.InvokeAsync<Result<List<Guid>>>("FindThreadsOfAnotherVersion", "text"));
+
+        Assert.IsTrue(ChatRoomHubContract.IsMissingMethod(missing.Message), missing.Message);
+        Assert.IsFalse(ChatRoomHubContract.IsMissingMethod("You are not connected to the chat room."));
+    }
+
+    [TestMethod]
     public async Task Messages_AreSavedInTheThread_InTheOrderTheSubscribersReceiveThem_EvenWhenSentAtTheSameTime()
     {
         await using var a = await StartAsync(_staffAToken);

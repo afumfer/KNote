@@ -159,6 +159,57 @@ public class KNoteAIAssistantCtrlSessionTests
         Assert.AreEqual(1, ctrl.ChatTurns.Count);
     }
 
+    [TestMethod]
+    public async Task SessionsFilter_LooksInTheTopics_AndInTheMessagesWithTheService()
+    {
+        var (ctrl, sessions, _) = CreateCtrl(persistSession: true);
+        var grid = new AiChatSessionInfoDto { NoteId = Guid.NewGuid(), Topic = "A grid" };
+        var mail = new AiChatSessionInfoDto { NoteId = Guid.NewGuid(), Topic = "A mail" };
+        var other = new AiChatSessionInfoDto { NoteId = Guid.NewGuid(), Topic = "Other" };
+        sessions.GetUserSessionsAsyncImpl = () => Task.FromResult(Valid(new List<AiChatSessionInfoDto> { grid, mail, other }));
+        sessions.FindAsyncImpl = text => Task.FromResult(Valid(new List<Guid> { mail.NoteId }));
+        ctrl.SessionsFilter.Pause = TimeSpan.Zero;
+        await ctrl.GetSessionsAsync();
+
+        await ctrl.SessionsFilter.SetAsync("GRID", false);
+        CollectionAssert.AreEqual(new[] { grid }, ctrl.ShownSessions);
+
+        await ctrl.SessionsFilter.SetAsync("GRID", true);
+        CollectionAssert.AreEqual(new[] { grid, mail }, ctrl.ShownSessions);
+
+        await ctrl.GetSessionsAsync();
+        Assert.AreEqual("GRID", ctrl.SessionsFilter.Text, "kept when the list is read again");
+    }
+
+    [TestMethod]
+    public async Task SessionsFilter_IsClearedWhenANewConversationIsSaved()
+    {
+        var (ctrl, sessions, _) = CreateCtrl(persistSession: true);
+        var list = new List<AiChatSessionInfoDto> { new() { NoteId = Guid.NewGuid(), Topic = "A grid" } };
+        sessions.GetUserSessionsAsyncImpl = () => Task.FromResult(Valid(list.ToList()));
+        sessions.SaveAsyncImpl = session =>
+        {
+            if (session.NoteId == Guid.Empty)
+            {
+                session.NoteId = Guid.NewGuid();
+                list.Insert(0, new AiChatSessionInfoDto { NoteId = session.NoteId, Topic = "Hello" });
+            }
+            return Task.FromResult(Valid(session));
+        };
+        await ctrl.GetSessionsAsync();
+        await ctrl.SessionsFilter.SetAsync("grid", false);
+
+        await ctrl.StreamCompletionAsync("Hello");
+        await ctrl.GetSessionsAsync();
+        Assert.AreEqual("", ctrl.SessionsFilter.Text);
+        Assert.AreEqual(2, ctrl.ShownSessions.Count);
+
+        await ctrl.SessionsFilter.SetAsync("grid", false);
+        await ctrl.StreamCompletionAsync("Again");
+        await ctrl.GetSessionsAsync();
+        Assert.AreEqual("grid", ctrl.SessionsFilter.Text, "not new any more");
+    }
+
     private static async IAsyncEnumerable<ChatResponseUpdate> StreamOf(params string[] chunks)
     {
         foreach (var chunk in chunks)

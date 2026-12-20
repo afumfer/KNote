@@ -18,6 +18,12 @@ public interface IKntAiSessionService
     /// <summary>The user's sessions, most recently modified first.</summary>
     Task<Result<List<AiChatSessionInfoDto>>> GetUserSessionsAsync();
 
+    /// <summary>
+    /// The user's sessions with all the words of a text in their topic or their messages (ConversationFilterRules): only their NoteIds,
+    /// most recently modified first. For the filter of the sessions list, that already has them.
+    /// </summary>
+    Task<Result<List<Guid>>> FindAsync(string text);
+
     Task<Result<AiChatSessionDto>> GetAsync(Guid noteId);
 
     /// <summary>

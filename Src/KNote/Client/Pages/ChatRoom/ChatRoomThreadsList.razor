@@ -1,4 +1,4 @@
-@* The chat room threads, most recent activity first: choosing one shows it. Each one tells whether it is followed
+@* The chat room threads, most recent activity first and with their filter: choosing one shows it. Each one tells whether it is followed
    in this session and how many messages arrived since it was last seen. Presentation only (see ChatRoom). *@
 
 @inject TooltipService tooltipService
@@ -9,9 +9,14 @@
         <span class="chat-threads-title">Threads</span>
         @if (Threads.Count > 0)
         {
-            <RadzenBadge BadgeStyle="BadgeStyle.Primary" Shade="Shade.Lighter" IsPill="true" Text="@Threads.Count.ToString()" />
+            <RadzenBadge BadgeStyle="BadgeStyle.Primary" Shade="Shade.Lighter" IsPill="true" Text="@ConversationFilterRules.Count(ShownThreads.Count, Threads.Count, Filter.Text)" />
         }
     </div>
+
+    @if (Threads.Count > 0)
+    {
+        <KntConversationFilter Filter="@Filter" NothingShown="@(ShownThreads.Count == 0)" />
+    }
 
     @if (Threads.Count == 0)
     {
@@ -21,9 +26,9 @@
             <RadzenText TextStyle="TextStyle.Caption" class="rz-my-0">Start the first one with New thread.</RadzenText>
         </div>
     }
-    else
+    else if (ShownThreads.Count > 0)
     {
-        <RadzenListBox TValue="Guid" Data="@Threads" ValueProperty="ThreadId" Value="@(SelectedThreadId ?? Guid.Empty)"
+        <RadzenListBox TValue="Guid" Data="@ShownThreads" ValueProperty="ThreadId" Value="@(SelectedThreadId ?? Guid.Empty)"
                        Change="@OnChange" Disabled="@Disabled" class="chat-threads-list">
             <Template>
                 @{
@@ -56,6 +61,11 @@
 
 @code {
     [Parameter] [EditorRequired] public List<ChatRoomThreadInfoDto> Threads { get; set; } = null!;
+
+    // The threads that meet the filter.
+    [Parameter] [EditorRequired] public List<ChatRoomThreadInfoDto> ShownThreads { get; set; } = null!;
+
+    [Parameter] [EditorRequired] public ConversationFilter Filter { get; set; } = null!;
 
     // The thread shown (null: none).
     [Parameter] public Guid? SelectedThreadId { get; set; }

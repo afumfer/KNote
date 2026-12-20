@@ -24,6 +24,19 @@ public static class ChatRoomHubContract
     /// <summary>() -> Result&lt;List&lt;ChatRoomThreadInfoDto&gt;&gt;: every thread, most recent activity first.</summary>
     public const string GetThreads = "GetThreads";
 
+    /// <summary>
+    /// (string text) -> Result&lt;List&lt;Guid&gt;&gt;: the threads with all the words in their topic or their messages, for the filter of the
+    /// threads list. An older Server doesn't have it.
+    /// </summary>
+    public const string FindThreads = "FindThreads";
+
+    /// <summary>What is said when the Server doesn't have FindThreads.</summary>
+    public const string FindThreadsMissing = "this server has an older version, without the search in the messages.";
+
+    /// <summary>Whether a call failed because the Server doesn't have that method (an older version).</summary>
+    public static bool IsMissingMethod(string error) => error?.Contains("Method does not exist", StringComparison.OrdinalIgnoreCase) == true
+        || error?.Contains("Unknown hub method", StringComparison.OrdinalIgnoreCase) == true;
+
     /// <summary>(string topic) -> Result&lt;ChatRoomThreadInfoDto&gt;. Announced to everybody with ThreadCreated.</summary>
     public const string CreateThread = "CreateThread";
 

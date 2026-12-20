@@ -40,6 +40,11 @@
     color: var(--rz-text-title-color);
 }
 
+/* «3 of 120»: the theme writes the badges in capitals. */
+.chat-threads-header ::deep .rz-badge {
+    text-transform: none;
+}
+
 .chat-threads-empty {
     display: flex;
     flex-direction: column;

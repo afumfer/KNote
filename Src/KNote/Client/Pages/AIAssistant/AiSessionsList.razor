@@ -1,4 +1,4 @@
-@* The user's AI assistant sessions, most recent first: choosing one resumes it. The one in the chat also shows
+@* The user's AI assistant sessions, most recent first and with their filter: choosing one resumes it. The one in the chat also shows
    its tokens. Presentation only (see AIAssistant). *@
 
 <div class="ai-sessions">
@@ -7,9 +7,14 @@
         <span class="ai-sessions-title">Sessions</span>
         @if (Sessions.Count > 0)
         {
-            <RadzenBadge BadgeStyle="BadgeStyle.Primary" Shade="Shade.Lighter" IsPill="true" Text="@Sessions.Count.ToString()" />
+            <RadzenBadge BadgeStyle="BadgeStyle.Primary" Shade="Shade.Lighter" IsPill="true" Text="@ConversationFilterRules.Count(ShownSessions.Count, Sessions.Count, Filter.Text)" />
         }
     </div>
+
+    @if (Sessions.Count > 0)
+    {
+        <KntConversationFilter Filter="@Filter" NothingShown="@(ShownSessions.Count == 0)" />
+    }
 
     @if (Sessions.Count == 0)
     {
@@ -18,9 +23,9 @@
             <RadzenText TextStyle="TextStyle.Body2" class="rz-my-0">No sessions yet.</RadzenText>
         </div>
     }
-    else
+    else if (ShownSessions.Count > 0)
     {
-        <RadzenListBox TValue="Guid" Data="@Sessions" ValueProperty="NoteId" Value="@SelectedNoteId"
+        <RadzenListBox TValue="Guid" Data="@ShownSessions" ValueProperty="NoteId" Value="@SelectedNoteId"
                        Change="@OnChange" Disabled="@Disabled" class="ai-sessions-list">
             <Template>
                 @{ var session = (AiChatSessionInfoDto)context; }
@@ -44,6 +49,11 @@
 
 @code {
     [Parameter] [EditorRequired] public List<AiChatSessionInfoDto> Sessions { get; set; } = null!;
+
+    // The sessions that meet the filter.
+    [Parameter] [EditorRequired] public List<AiChatSessionInfoDto> ShownSessions { get; set; } = null!;
+
+    [Parameter] [EditorRequired] public ConversationFilter Filter { get; set; } = null!;
 
     // The session in the chat (Guid.Empty for a new one, not saved yet).
     [Parameter] public Guid SelectedNoteId { get; set; }

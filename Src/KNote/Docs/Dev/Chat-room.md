@@ -10,6 +10,10 @@
 - Imágenes: recursos de la nota (`AddImageAsync`: png/jpg/gif/webp, `KntConst.MaxLenResourceFile`), enviadas como un mensaje con su
   Markdown, con la ruta relativa a los recursos como las descripciones.
 - El hilo `General` (`GetGeneralAsync`) es el de KntScript.
+- **Filtro de los hilos**: `ThreadsFilter` en `KntChatCtrl` y en `ChatRoomHub` (ver «Filtro de la lista» en `Atlas-asistente.md`), con
+  `FindThreadsAsync` (método `FindThreads` del hub) para los mensajes: busca en todos los hilos, seguidos o no, y también en quién escribe. Se
+  busca de nuevo al llegar un mensaje y al reconectar, y se borra al crear un hilo y al cerrar. Un `Server` anterior no tiene el método:
+  `ChatRoomHubContract.IsMissingMethod` lo distingue y solo se filtra por el título, con un aviso junto a la lista.
 - **El servicio no ordena las escrituras**: añadir un mensaje lee y reescribe la nota, así que **el que llama las serializa por hilo** (el
   hub del `Server`).
 - El contrato del hub (rutas, métodos, eventos) está en `Model/Dto/ChatRoomHubContract`, compartido por `Server`, `Client` y `ClientWin`.

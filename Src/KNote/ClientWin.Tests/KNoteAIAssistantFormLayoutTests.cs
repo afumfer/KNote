@@ -105,7 +105,9 @@ public class KNoteAIAssistantFormLayoutTests
             var sessions = Field<ListView>(form, "listViewSessions");
 
             Assert.AreEqual(label.Bottom + form.LogicalToDeviceUnits(4), combo.Top);
-            Assert.AreEqual(header.Bottom, sessions.Top);
+            var filter = header.Parent!.Controls.OfType<ConversationFilterPanel>().Single();
+            Assert.AreEqual(header.Bottom, filter.Top);
+            Assert.AreEqual(filter.Bottom, sessions.Top);
             Assert.AreEqual(combo.Bottom + header.Padding.Bottom, header.Height);
         });
     }

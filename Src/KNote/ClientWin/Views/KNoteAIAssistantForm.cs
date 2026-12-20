@@ -17,6 +17,7 @@ public partial class KNoteAIAssistantForm : KntForm, IViewBase
     private readonly AiChatWebRenderer _chatView;
     // The files of the message being written.
     private readonly FlowLayoutPanel _attachmentsBar;
+    private readonly ConversationFilterPanel _sessionsFilter;
 
     // "Search the Internet" (KNote Atlas, chapter 23): a toggle next to Attach, and the notice while it is on.
     private readonly Button _buttonWebSearch;
@@ -62,6 +63,10 @@ public partial class KNoteAIAssistantForm : KntForm, IViewBase
         listViewSessions.Columns.Add("Session", LogicalToDeviceUnits(140), HorizontalAlignment.Left);
         listViewSessions.Columns.Add("Modified", LogicalToDeviceUnits(100), HorizontalAlignment.Left);
         ListViewColumnResizer.Attach(listViewSessions, 0);
+        _sessionsFilter = new ConversationFilterPanel(_ctrl.SessionsFilter);
+        _sessionsFilter.AttachOver(listViewSessions);
+        _ctrl.SessionsFilter.Changed += ShowSessions;
+        FormClosed += (_, _) => _ctrl.SessionsFilter.Changed -= ShowSessions;
 
         _menuShortcuts = MenuItems(menuAssistant.Items)
             .Where(item => item.ShortcutKeys != Keys.None)
@@ -788,10 +793,16 @@ public partial class KNoteAIAssistantForm : KntForm, IViewBase
         }
     }
 
-    // The user's sessions, most recent first, with the one in the chat selected.
     private async Task LoadSessionsAsync()
     {
-        var sessions = await _ctrl.GetSessionsAsync();
+        await _ctrl.GetSessionsAsync();
+        ShowSessions();
+    }
+
+    // The user's sessions that meet the filter, most recent first, with the one in the chat selected.
+    private void ShowSessions()
+    {
+        var sessions = _ctrl.ShownSessions;
 
         _syncingSessions = true;
         listViewSessions.BeginUpdate();
@@ -810,6 +821,9 @@ public partial class KNoteAIAssistantForm : KntForm, IViewBase
             listViewSessions.EndUpdate();
             _syncingSessions = false;
         }
+
+        labelSessions.Text = $"{ConversationFilterRules.Title("Sessions", sessions.Count, _ctrl.Sessions.Count, _ctrl.SessionsFilter.Text)} in the repository:";
+        _sessionsFilter.ShowState(sessions.Count, _ctrl.Sessions.Count);
 
         SelectCurrentSession();
     }
@@ -1009,7 +1023,9 @@ public partial class KNoteAIAssistantForm : KntForm, IViewBase
             // Sending keeps the current mode: the chat view adds the turn as it arrives.
             UpdateViewButtons();
             ScrollMarkdownToEnd();
-            ActiveControl = textPrompt;
+            // The user may be looking for another session when the answer ends.
+            if (!_sessionsFilter.ContainsFocus)
+                ActiveControl = textPrompt;
         }
     }
 
