@@ -69,9 +69,9 @@ else if (SemanticIndexTexts.ShowsPendingNotice(Pending, WithoutFiles) || run != 
 
     private string RunText => run?.Phase switch
     {
-        EnumSemanticIndexPhase.Queued => "Queued: one run of KNote Atlas at a time.",
-        EnumSemanticIndexPhase.Indexing => $"Updating the index: {run.NotesDone} of {run.NotesTotal}…",
-        _ => "Updating the index…"
+        EnumSemanticIndexPhase.Queued => WebTexts.SemanticPendingNotice_QueuedOneRunOfKNoteAtlas,
+        EnumSemanticIndexPhase.Indexing => string.Format(WebTexts.SemanticPendingNotice_UpdatingTheIndexOf, run.NotesDone, run.NotesTotal),
+        _ => WebTexts.SemanticPendingNotice_UpdatingTheIndex
     };
 
     protected override async Task OnInitializedAsync()
@@ -115,7 +115,7 @@ else if (SemanticIndexTexts.ShowsPendingNotice(Pending, WithoutFiles) || run != 
     private async Task UpdateIndexAsync()
     {
         if (await dialogService.Confirm(SemanticIndexTexts.UpdateIndexQuestion, SemanticIndexTexts.UpdateIndex,
-                new ConfirmOptions { OkButtonText = SemanticIndexTexts.UpdateIndex, CancelButtonText = "Cancel" }) != true)
+                new ConfirmOptions { OkButtonText = SemanticIndexTexts.UpdateIndex, CancelButtonText = WebTexts.Folder_Cancel }) != true)
             return;
 
         var started = await store.SemanticSearch.RunIndexAsync(false);

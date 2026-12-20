@@ -6,8 +6,8 @@
 
 <KntDialogFrame Icon="bookmark" Title="@(IsNew ? SavedNotesFilterRules.NewTitle : SavedNotesFilterRules.RenameTitle)" Subtitle="@(IsNew ? null : Filter.Name)" OnClose="OnExit">
     <ChildContent>
-        <KntFormSection Icon="badge" Title="Name" Description="@SavedNotesFilterRules.NewHelp">
-            <KntField Label="Name" Component="FilterName" Required="true">
+        <KntFormSection Icon="badge" Title="@WebTexts.Folder_Name" Description="@SavedNotesFilterRules.NewHelp">
+            <KntField Label="@WebTexts.Folder_Name" Component="FilterName" Required="true">
                 <RadzenTextBox Name="FilterName" @bind-Value="@name" Immediate="true" MaxLength="@SavedNotesFilterRules.MaxNameLength" @onkeydown="OnKeyDown" />
                 @if (error != null)
                 {
@@ -17,8 +17,8 @@
         </KntFormSection>
     </ChildContent>
     <Footer>
-        <RadzenButton Text="Cancel" Click="OnExit" ButtonStyle="ButtonStyle.Base" Variant="Variant.Text" Disabled="@saving.IsBusy" />
-        <RadzenButton Text="Save" Icon="save" Click="OnSave" ButtonStyle="ButtonStyle.Primary" IsBusy="@saving.IsBusy" />
+        <RadzenButton Text="@WebTexts.Folder_Cancel" Click="OnExit" ButtonStyle="ButtonStyle.Base" Variant="Variant.Text" Disabled="@saving.IsBusy" />
+        <RadzenButton Text="@WebTexts.Folder_Save" Icon="save" Click="OnSave" ButtonStyle="ButtonStyle.Primary" IsBusy="@saving.IsBusy" />
     </Footer>
 </KntDialogFrame>
 

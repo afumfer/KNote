@@ -18,27 +18,27 @@
             </div>
             @if (SignedIn)
             {
-                <div class="knt-access-title">You don't have access to this page</div>
-                <div class="knt-access-text">Your role doesn't allow you to see this page. If you need it, ask an administrator.</div>
+                <div class="knt-access-title">@WebTexts.AccessDenied_YouDonTHaveAccessTo</div>
+                <div class="knt-access-text">@WebTexts.AccessDenied_YourRoleDoesnTAllowYou</div>
                 <RadzenStack Orientation="Orientation.Horizontal" JustifyContent="JustifyContent.Center" Gap="0.5rem" class="rz-mt-2">
                     @if (InWindow)
                     {
-                        <RadzenButton Text="Close window" Icon="close" ButtonStyle="ButtonStyle.Primary" Click="@(() => kntWindows.CloseAsync())" />
+                        <RadzenButton Text="@WebTexts.AccessDenied_CloseWindow" Icon="close" ButtonStyle="ButtonStyle.Primary" Click="@(() => kntWindows.CloseAsync())" />
                     }
                     else
                     {
-                        <RadzenButton Text="Back to Home" Icon="home" ButtonStyle="ButtonStyle.Primary" Click="@(() => navigationManager.NavigateTo(""))" />
+                        <RadzenButton Text="@WebTexts.AccessDenied_BackToHome" Icon="home" ButtonStyle="ButtonStyle.Primary" Click="@(() => navigationManager.NavigateTo(""))" />
                     }
                 </RadzenStack>
             }
             else
             {
-                <div class="knt-access-title">Sign in to continue</div>
-                <div class="knt-access-text">This page is only available to signed in users. Sign in with your account, or register if you don't have one yet.</div>
+                <div class="knt-access-title">@WebTexts.AccessDenied_SignInToContinue</div>
+                <div class="knt-access-text">@WebTexts.AccessDenied_ThisPageIsOnlyAvailableTo</div>
                 <RadzenStack Orientation="Orientation.Horizontal" JustifyContent="JustifyContent.Center" Gap="0.5rem" class="rz-mt-2">
-                    <RadzenButton Text="Register" Icon="how_to_reg" ButtonStyle="ButtonStyle.Base" Variant="Variant.Text"
+                    <RadzenButton Text="@WebTexts.SignIn_Register" Icon="how_to_reg" ButtonStyle="ButtonStyle.Base" Variant="Variant.Text"
                                   Disabled="@signIn.IsBusy" Click="@(() => signIn.RegisterAsync(goHome: false))" />
-                    <RadzenButton Text="Sign in" Icon="login" ButtonStyle="ButtonStyle.Primary"
+                    <RadzenButton Text="@WebTexts.AccessDenied_SignIn" Icon="login" ButtonStyle="ButtonStyle.Primary"
                                   IsBusy="@signIn.IsBusy" Click="@(() => signIn.SignInAsync(goHome: false))" />
                 </RadzenStack>
             }

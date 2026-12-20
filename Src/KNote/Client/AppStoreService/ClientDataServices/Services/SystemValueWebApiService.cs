@@ -2,6 +2,7 @@
 using KNote.Client.AppStoreService.ClientDataServices.Base;
 using KNote.Model;
 using KNote.Model.Dto;
+using KNote.Client.Resources;
 
 namespace KNote.Client.AppStoreService.ClientDataServices;
 
@@ -13,7 +14,7 @@ public class SystemValueWebApiService : BaseService, ISystemValueWebApiService
     }
 
     public Task<Result<string>> GetRepositoryNameAsync(CancellationToken cancellationToken = default) =>
-        SendAsync<string>(ct => _httpClient.GetAsync($"api/systemvalues/repositoryname", ct), "Get repository name",
+        SendAsync<string>(ct => _httpClient.GetAsync($"api/systemvalues/repositoryname", ct), WebTexts.SystemValueWebApi_GetRepositoryName,
             cancellationToken: cancellationToken);
 
     // The mark once read, and the reading under way (the viewers of a page ask at the same time: one request).
@@ -37,11 +38,11 @@ public class SystemValueWebApiService : BaseService, ISystemValueWebApiService
 
     public async Task<Result<string>> LoadCitationMarkAsync()
     {
-        var result = await SendAsync<string>(ct => _httpClient.GetAsync("api/systemvalues/citationmark", ct), "Get the mark of note citations", notifyErrors: false);
+        var result = await SendAsync<string>(ct => _httpClient.GetAsync("api/systemvalues/citationmark", ct), WebTexts.SystemValueWebApi_GetTheMarkOfNoteCitations, notifyErrors: false);
         if (result.IsValid && NoteCitationLinker.IsValidMark(result.Entity))
             result.Entity = _citationMark = NoteCitationLinker.NormalizeMark(result.Entity);
         else if (result.IsValid)
-            result.AddErrorMessage("The mark of note citations read is not valid.");
+            result.AddErrorMessage(WebTexts.SystemValueWebApi_TheMarkOfNoteCitationsRead);
         return result;
     }
 
@@ -54,7 +55,7 @@ public class SystemValueWebApiService : BaseService, ISystemValueWebApiService
     public async Task<Result<RepositoryInfoDto>> SaveCitationMarkAsync(string mark)
     {
         var result = await SendAsync<RepositoryInfoDto>(ct => _httpClient.PutAsJsonAsync("api/systemvalues/citationmark", mark, ct),
-            "Save the mark of note citations", true);
+            WebTexts.SystemValueWebApi_SaveTheMarkOfNoteCitations, true);
         if (result.IsValid && result.Entity != null)
             _citationMark = NoteCitationLinker.NormalizeMark(result.Entity.CitationMark);
         return result;

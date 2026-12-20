@@ -18,9 +18,9 @@
 <KntIndexHeader Section="KntSections.NotesFilter">
     <IndexMenu>
         <RadzenMenu>
-            <RadzenMenuItem Text="New note" Icon="post_add"  Click="OnNew"></RadzenMenuItem>
-            <RadzenMenuItem Text="Edit note ..." Icon="edit" Disabled="@(!(notesGrid?.HasCurrent ?? false))" Click="@(() => notesGrid!.EditCurrentAsync())"></RadzenMenuItem>
-            <RadzenMenuItem Text="Delete note ..." Icon="delete" Disabled="@(!(notesGrid?.HasCurrent ?? false) || deleting.IsBusy)" Click="@(() => notesGrid!.DeleteCurrentAsync())"></RadzenMenuItem>
+            <RadzenMenuItem Text="@WebTexts.NoteWebApi_NewNote" Icon="post_add"  Click="OnNew"></RadzenMenuItem>
+            <RadzenMenuItem Text="@WebTexts.NotesFilter_EditNote" Icon="edit" Disabled="@(!(notesGrid?.HasCurrent ?? false))" Click="@(() => notesGrid!.EditCurrentAsync())"></RadzenMenuItem>
+            <RadzenMenuItem Text="@WebTexts.NotesFilter_DeleteNote" Icon="delete" Disabled="@(!(notesGrid?.HasCurrent ?? false) || deleting.IsBusy)" Click="@(() => notesGrid!.DeleteCurrentAsync())"></RadzenMenuItem>
             <NotesUtilsMenu Changed="OnNotesRecovered" />
             <NotesViewOptionsMenu Grid="notesGrid" Changed="StateHasChanged" />
             <NotesPrintExportMenu Grid="notesGrid" Request="ReportRequest" ListName="Filtered notes" />
@@ -170,7 +170,7 @@
     // Creating a note needs Staff (KntAccess, checked with no wait before: it opens a window).
     async Task OnNew()
     {
-        if (await access.CheckAsync(AuthenticationState, EnumRoles.Staff, "Creating notes"))
+        if (await access.CheckAsync(AuthenticationState, EnumRoles.Staff, WebTexts.NotesFilter_CreatingNotes))
             await kntWindows.OpenNewAsync();
     }
 
@@ -206,9 +206,9 @@
     async Task DeleteAsync(NoteMinimalDto item)
     {
         var resultDialog = await dialogService.Confirm(
-            $"Are you sure you want delete note - {@item.Topic} - ({@item.NoteNumber})?",
-            "Delete note",
-            new ConfirmOptions() { OkButtonText = "Yes", CancelButtonText = "No" });
+            string.Format(WebTexts.Index_AreYouSureYouWantDelete, @item.Topic, @item.NoteNumber),
+            WebTexts.NoteWebApi_DeleteNote,
+            new ConfirmOptions() { OkButtonText = WebTexts.FolderDialogs_Yes, CancelButtonText = "No" });
 
         if (resultDialog == true)
         {

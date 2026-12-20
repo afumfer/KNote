@@ -16,18 +16,18 @@
 
 @attribute [Authorize(Roles = "Guest, Staff, ProjectManager, Admin")]
 
-<KntIndexHeader TextHead="@(folder?.Name ?? "( No folder selected )")" Subtitle="@folderPath" Icon="@KntSections.TreePanel.Icon">
+<KntIndexHeader TextHead="@(folder?.Name ?? WebTexts.NotesTree_NoFolderSelected)" Subtitle="@folderPath" Icon="@KntSections.TreePanel.Icon">
     <IndexMenu>
         <RadzenMenu>
-            <RadzenMenuItem Text="New note" Icon="post_add"  Click="OnNew"></RadzenMenuItem>
-            <RadzenMenuItem Text="Edit note ..." Icon="edit" Disabled="@(!(notesGrid?.HasCurrent ?? false))" Click="@(() => notesGrid!.EditCurrentAsync())"></RadzenMenuItem>
-            <RadzenMenuItem Text="Delete note ..." Icon="delete" Disabled="@(!(notesGrid?.HasCurrent ?? false) || deleting.IsBusy)" Click="@(() => notesGrid!.DeleteCurrentAsync())"></RadzenMenuItem>
+            <RadzenMenuItem Text="@WebTexts.NoteWebApi_NewNote" Icon="post_add"  Click="OnNew"></RadzenMenuItem>
+            <RadzenMenuItem Text="@WebTexts.NotesFilter_EditNote" Icon="edit" Disabled="@(!(notesGrid?.HasCurrent ?? false))" Click="@(() => notesGrid!.EditCurrentAsync())"></RadzenMenuItem>
+            <RadzenMenuItem Text="@WebTexts.NotesFilter_DeleteNote" Icon="delete" Disabled="@(!(notesGrid?.HasCurrent ?? false) || deleting.IsBusy)" Click="@(() => notesGrid!.DeleteCurrentAsync())"></RadzenMenuItem>
             @* The selected folder (managing folders needs ProjectManager, checked when chosen) and the tree. *@
-            <RadzenMenuItem Text="Folder" Icon="folder" class="knt-menu-separator">
-                <RadzenMenuItem Text="New folder ..." Icon="create_new_folder" Click="OnNewFolder" />
-                <RadzenMenuItem Text="Edit folder ..." Icon="edit" Disabled="@(folder == null)" Click="@(() => OnEditFolder(folder!))" />
-                <RadzenMenuItem Text="Delete folder ..." Icon="delete" Disabled="@(folder == null || folderAction.IsBusy)" Click="@(() => OnDeleteFolder(folder!))" />
-                <RadzenMenuItem Text="Refresh tree" Icon="refresh" Click="RefreshTreeFolders" />
+            <RadzenMenuItem Text="@WebTexts.DeletedNotesDialog_Folder" Icon="folder" class="knt-menu-separator">
+                <RadzenMenuItem Text="@WebTexts.FoldersIndex_NewFolder" Icon="create_new_folder" Click="OnNewFolder" />
+                <RadzenMenuItem Text="@WebTexts.FoldersIndex_EditFolder" Icon="edit" Disabled="@(folder == null)" Click="@(() => OnEditFolder(folder!))" />
+                <RadzenMenuItem Text="@WebTexts.FoldersIndex_DeleteFolder" Icon="delete" Disabled="@(folder == null || folderAction.IsBusy)" Click="@(() => OnDeleteFolder(folder!))" />
+                <RadzenMenuItem Text="@WebTexts.FoldersIndex_RefreshTree" Icon="refresh" Click="RefreshTreeFolders" />
             </RadzenMenuItem>
             <NotesUtilsMenu Changed="OnNotesRecovered" />
             <NotesViewOptionsMenu Grid="notesGrid" Changed="StateHasChanged" />
@@ -44,8 +44,8 @@
             @if (treeFailed)
             {
                 <div class="knt-load-error">
-                    <span class="knt-load-error-text"><RadzenIcon Icon="error" /> The folders could not be loaded.</span>
-                    <RadzenButton Text="Retry" Icon="refresh" ButtonStyle="ButtonStyle.Primary" Size="ButtonSize.Small" Click="RefreshTreeFolders" />
+                    <span class="knt-load-error-text"><RadzenIcon Icon="error" /> @WebTexts.FoldersIndex_TheFoldersCouldNotBeLoaded</span>
+                    <RadzenButton Text="@WebTexts.FoldersIndex_Retry" Icon="refresh" ButtonStyle="ButtonStyle.Primary" Size="ButtonSize.Small" Click="RefreshTreeFolders" />
                 </div>
             }
             else
@@ -160,7 +160,7 @@
 
         folder = f;
         // Also for a folder at the root (its path is its name).
-        folderPath = $"Full path: {FolderPath(foldersTree, f.FolderId) ?? f.Name}";
+        folderPath = string.Format(WebTexts.NotesTree_FullPath, FolderPath(foldersTree, f.FolderId) ?? f.Name);
         appState.SelectedFolder = folder.GetSimpleDto<FolderDto>();
     }
 
@@ -251,7 +251,7 @@
     // Creating a note needs Staff (KntAccess, checked with no wait before: it opens a window).
     async Task OnNew()
     {
-        if (await access.CheckAsync(AuthenticationState, EnumRoles.Staff, "Creating notes"))
+        if (await access.CheckAsync(AuthenticationState, EnumRoles.Staff, WebTexts.NotesFilter_CreatingNotes))
             await kntWindows.OpenNewAsync();
     }
 
@@ -276,9 +276,9 @@
     async Task DeleteAsync(NoteMinimalDto item)
     {                
         var resultDialog = await dialogService.Confirm(
-            $"Are you sure you want delete note - {@item.Topic} - ({@item.NoteNumber})?", 
-            "Delete note", 
-            new ConfirmOptions() { OkButtonText = "Yes", CancelButtonText = "No" });
+            string.Format(WebTexts.Index_AreYouSureYouWantDelete, @item.Topic, @item.NoteNumber), 
+            WebTexts.NoteWebApi_DeleteNote, 
+            new ConfirmOptions() { OkButtonText = WebTexts.FolderDialogs_Yes, CancelButtonText = "No" });
 
         if (resultDialog == true)
         {
@@ -294,13 +294,13 @@
     // change the tree is read again, with the selected folder.
     private readonly KntSingleFlight folderAction = new();
 
-    private Task<bool> CanManageFoldersAsync() => access.CheckAsync(AuthenticationState, EnumRoles.ProjectManager, "Managing folders");
+    private Task<bool> CanManageFoldersAsync() => access.CheckAsync(AuthenticationState, EnumRoles.ProjectManager, WebTexts.NotesTree_ManagingFolders);
 
     // A right click on a folder of the tree.
     private List<KntAction> FolderActionsOf(FolderDto f) =>
     [
-        new("Edit folder", "edit", () => OnEditFolder(f)),
-        new("Delete folder", "delete", () => OnDeleteFolder(f), Danger: true)
+        new(WebTexts.FolderDialogs_EditFolder, "edit", () => OnEditFolder(f)),
+        new(WebTexts.FolderWebApi_DeleteFolder, "delete", () => OnDeleteFolder(f), Danger: true)
     ];
 
     private Task OnNewFolder() => folderAction.RunAsync(async () =>

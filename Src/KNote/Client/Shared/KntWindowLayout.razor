@@ -83,9 +83,9 @@
     private async Task ShowOtherRepositoryNoticeAsync()
     {
         var name = await store.SystemValues.GetRepositoryNameAsync();
-        var repository = name.IsValid && !string.IsNullOrEmpty(name.Entity) ? $"the repository {name.Entity}" : "its repository";
-        otherRepositoryNotice = $"This window works in {repository}; the session has been started in another repository. " +
-            "Save what you are doing here and close the window.";
+        otherRepositoryNotice = name.IsValid && !string.IsNullOrEmpty(name.Entity)
+            ? string.Format(WebTexts.KntWindowLayout_OtherRepository, name.Entity)
+            : WebTexts.KntWindowLayout_OtherRepositoryNoName;
         StateHasChanged();
     }
 
@@ -95,11 +95,11 @@
     {
         var renewed = await loginService.SessionRefusedAsync();
         if (renewed == true)
-            notificationService.Notify(new NotificationMessage { Severity = NotificationSeverity.Info, Summary = "Session renewed",
-                Detail = "Your session was renewed in another window of the app. Try again.", Duration = 6000 });
+            notificationService.Notify(new NotificationMessage { Severity = NotificationSeverity.Info, Summary = WebTexts.WindowLayout_SessionRenewed,
+                Detail = WebTexts.WindowLayout_YourSessionWasRenewedInAnother, Duration = 6000 });
         else if (renewed == false)
-            notificationService.Notify(new NotificationMessage { Severity = NotificationSeverity.Warning, Summary = "Session ended",
-                Detail = "Your session has ended: it expired or your password was changed. Sign in again.", Duration = 12000 });
+            notificationService.Notify(new NotificationMessage { Severity = NotificationSeverity.Warning, Summary = WebTexts.WindowLayout_SessionEnded,
+                Detail = WebTexts.WindowLayout_YourSessionHasEndedItExpired, Duration = 12000 });
     }
 
     private void NotifyError(string summary, string details)

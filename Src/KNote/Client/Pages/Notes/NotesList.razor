@@ -3,9 +3,9 @@
 @* The note cards of Home. While they are read, placeholder cards with their shape (shown only when the read lasts,
    NotesList.razor.css); with none, a centered empty state that says where the notes come from. *@
 
-<EntityList List="Notes" LoadFailed="LoadFailed" Retry="Retry" FailedText="The notes could not be loaded.">
+<EntityList List="Notes" LoadFailed="LoadFailed" Retry="Retry" FailedText="@WebTexts.NotesGrid_TheNotesCouldNotBeLoaded">
     <Loading>
-        <div class="knt-note-skeletons" role="status" aria-label="Loading notes">
+        <div class="knt-note-skeletons" role="status" aria-label="@WebTexts.NotesList_LoadingNotes">
             @for (var i = 0; i < 3; i++)
             {
                 <div class="knt-note-skeleton">

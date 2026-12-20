@@ -13,7 +13,7 @@
 <RadzenStack Gap="1.5rem">
 
     <RadzenStack Gap="0.5rem">
-        <RadzenText TextStyle="TextStyle.Overline" TagName="TagName.H3" class="rz-my-0">Theme</RadzenText>
+        <RadzenText TextStyle="TextStyle.Overline" TagName="TagName.H3" class="rz-my-0">@WebTexts.ThemeSelector_Theme</RadzenText>
         @foreach (var family in KntThemes.Families)
         {
             var colors = KntThemes.Colors(dark ? family.Dark : family.Light);
@@ -36,31 +36,31 @@
     </RadzenStack>
 
     <RadzenStack Gap="0.5rem">
-        <RadzenText TextStyle="TextStyle.Overline" TagName="TagName.H3" class="rz-my-0">Mode</RadzenText>
+        <RadzenText TextStyle="TextStyle.Overline" TagName="TagName.H3" class="rz-my-0">@WebTexts.FolderNotesOrderEditor_Mode</RadzenText>
         <RadzenSelectBar TValue="bool" Value="@dark" Change="@(value => SetTheme(KntThemes.FamilyOf(themeService.Theme), value))"
                          Style="width: 100%">
             <Items>
-                <RadzenSelectBarItem Text="Light" Icon="light_mode" Value="false" />
-                <RadzenSelectBarItem Text="Dark" Icon="dark_mode" Value="true" />
+                <RadzenSelectBarItem Text="@WebTexts.ThemeSelector_Light" Icon="light_mode" Value="false" />
+                <RadzenSelectBarItem Text="@WebTexts.ThemeSelector_Dark" Icon="dark_mode" Value="true" />
             </Items>
         </RadzenSelectBar>
     </RadzenStack>
 
     <RadzenStack Gap="0.5rem">
-        <RadzenText TextStyle="TextStyle.Overline" TagName="TagName.H3" class="rz-my-0">Home header</RadzenText>
+        <RadzenText TextStyle="TextStyle.Overline" TagName="TagName.H3" class="rz-my-0">@WebTexts.ThemeSelector_HomeHeader</RadzenText>
         <RadzenSelectBar TValue="string" Value="@homeHeader" Change="@SetHomeHeader" Style="width: 100%">
             <Items>
-                <RadzenSelectBarItem Text="Soft" Value="@("soft")" />
-                <RadzenSelectBarItem Text="Ink" Value="@("ink")" />
+                <RadzenSelectBarItem Text="@WebTexts.ThemeSelector_Soft" Value="@("soft")" />
+                <RadzenSelectBarItem Text="@WebTexts.ThemeSelector_Ink" Value="@("ink")" />
             </Items>
         </RadzenSelectBar>
     </RadzenStack>
 
     <RadzenStack Gap="0.5rem">
-        <RadzenText TextStyle="TextStyle.Overline" TagName="TagName.H3" class="rz-my-0">Accessibility</RadzenText>
+        <RadzenText TextStyle="TextStyle.Overline" TagName="TagName.H3" class="rz-my-0">@WebTexts.ThemeSelector_Accessibility</RadzenText>
         <RadzenStack Orientation="Orientation.Horizontal" AlignItems="AlignItems.Center" Gap="0.5rem">
             <RadzenSwitch Name="Wcag" Value="@(themeService.Wcag == true)" Change="@(value => themeService.SetWcag(value))" />
-            <RadzenLabel Text="High contrast (WCAG)" Component="Wcag" />
+            <RadzenLabel Text="@WebTexts.ThemeSelector_HighContrastWCAG" Component="Wcag" />
         </RadzenStack>
     </RadzenStack>
     <RadzenStack Gap="0.5rem">

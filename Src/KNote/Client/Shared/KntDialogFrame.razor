@@ -17,7 +17,7 @@
         </div>
         @* Out of the tab order, so that the dialog focuses its first field (Esc also closes it). *@
         <RadzenButton Icon="close" Variant="Variant.Text" ButtonStyle="ButtonStyle.Base" Size="ButtonSize.Small" class="knt-dialog-close" TabIndex="-1"
-                      Click="CloseAsync" MouseEnter="@(args => tooltipService.Open(args, "Close"))" />
+                      Click="CloseAsync" MouseEnter="@(args => tooltipService.Open(args, WebTexts.DeletedNotesDialog_Close))" />
     </div>
     <div class="knt-dialog-body">
         @ChildContent

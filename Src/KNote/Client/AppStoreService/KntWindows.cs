@@ -1,6 +1,7 @@
 using KNote.Client.Helpers;
 using Microsoft.AspNetCore.Components;
 using Microsoft.JSInterop;
+using KNote.Client.Resources;
 
 namespace KNote.Client.AppStoreService;
 
@@ -68,7 +69,7 @@ public class KntWindows : IAsyncDisposable
 
     [JSInvokable]
     public void OnNoteLinkBlocked() =>
-        _store.AppState.NotifyError("Note window", "The browser blocked the window: allow pop-ups for this site.");
+        _store.AppState.NotifyError(WebTexts.Windows_NoteWindow, WebTexts.Windows_TheBrowserBlockedTheWindowAllow);
 
     public Task<bool> OpenViewAsync(Guid noteId) =>
         OpenAsync($"notes/view/{noteId}", $"knt-note-view-{noteId}", 900, 800);
@@ -82,7 +83,7 @@ public class KntWindows : IAsyncDisposable
 
     /// <summary>The graph of a note (NoteGraph): one window per note.</summary>
     public Task<bool> OpenGraphAsync(Guid noteId) =>
-        OpenAsync($"notes/graph/{noteId}", $"knt-note-graph-{noteId}", 1100, 850, "Graph");
+        OpenAsync($"notes/graph/{noteId}", $"knt-note-graph-{noteId}", 1100, 850, WebTexts.Windows_Graph);
 
     /// <summary>A new note, in the folder selected in the app (AppState.SelectedFolder, the tree panel's), if any.</summary>
     public Task<bool> OpenNewAsync()
@@ -94,11 +95,11 @@ public class KntWindows : IAsyncDisposable
 
     /// <summary>The AI assistant, resuming the session given (a saved one), if any.</summary>
     public Task<bool> OpenAiAssistantAsync(Guid? sessionId) =>
-        OpenAsync(WithId("aiassistant/window", "sessionId", sessionId), "knt-aiassistant", 1100, 850, "AI Assistant");
+        OpenAsync(WithId("aiassistant/window", "sessionId", sessionId), "knt-aiassistant", 1100, 850, WebTexts.Windows_AIAssistant);
 
     /// <summary>The chat room, showing the thread given, if any.</summary>
     public Task<bool> OpenChatRoomAsync(Guid? threadId) =>
-        OpenAsync(WithId("chat/window", "threadId", threadId), "knt-chatroom", 1100, 800, "Chat room");
+        OpenAsync(WithId("chat/window", "threadId", threadId), "knt-chatroom", 1100, 800, WebTexts.ChatRoomHub_ChatRoom);
 
     /// <summary>A new note was saved in this window: it becomes the note's edit window (OpenEditAsync brings it to the
     /// front, and reloading it loads the note).</summary>
@@ -170,8 +171,9 @@ public class KntWindows : IAsyncDisposable
         id is Guid value && value != Guid.Empty ? $"{path}?{name}={value}" : path;
 
     // title: what the window shows, for the notice when the browser blocks it.
-    private async Task<bool> OpenAsync(string path, string name, int width, int height, string title = "Note")
+    private async Task<bool> OpenAsync(string path, string name, int width, int height, string? title = null)
     {
+        title ??= WebTexts.Windows_Note;
         var module = await GetModuleAsync();
         if (module == null)
             return false;
@@ -179,7 +181,7 @@ public class KntWindows : IAsyncDisposable
         var url = _navigationManager.ToAbsoluteUri(path).ToString();
         var opened = await module.InvokeAsync<bool>("openWindow", url, name, width, height);
         if (!opened)
-            _store.AppState.NotifyError($"{title} window", "The browser blocked the window: allow pop-ups for this site.");
+            _store.AppState.NotifyError(string.Format(WebTexts.Windows_Window, title), WebTexts.Windows_TheBrowserBlockedTheWindowAllow);
         return opened;
     }
 

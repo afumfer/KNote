@@ -25,19 +25,19 @@
                 <RadzenTabsItem Text="@JobTexts.NowTab">
                     <RadzenStack Gap="0.75rem">
                         <div class="knt-list-header">
-                            <span>@(jobs.Count == 0 ? JobTexts.NothingNow : jobs.Count == 1 ? "1 job" : $"{jobs.Count} jobs")</span>
+                            <span>@(jobs.Count == 0 ? JobTexts.NothingNow : jobs.Count == 1 ? WebTexts.BackgroundJobsDialog_1Job : string.Format(WebTexts.BackgroundJobsDialog_Jobs, jobs.Count))</span>
                             <RadzenStack Orientation="Orientation.Horizontal" Gap="0.5rem">
                                 <RadzenButton Text="@JobTexts.CancelJob" Icon="cancel" ButtonStyle="ButtonStyle.Danger" Size="ButtonSize.Small"
                                               Disabled="@(!CanCancel(Selected))" IsBusy="@canceling.IsBusy" Click="CancelAsync" />
-                                <RadzenButton Text="Refresh" Icon="refresh" Variant="Variant.Text" ButtonStyle="ButtonStyle.Base" Size="ButtonSize.Small"
+                                <RadzenButton Text="@WebTexts.DeletedNotesDialog_Refresh" Icon="refresh" Variant="Variant.Text" ButtonStyle="ButtonStyle.Base" Size="ButtonSize.Small"
                                               Click="RefreshAsync" />
                             </RadzenStack>
                         </div>
                         @if (store.JobsHub.ReadFailed)
                         {
                             <div class="knt-load-error">
-                                <span class="knt-load-error-text">The background jobs could not be read.</span>
-                                <RadzenButton Text="Retry" Icon="refresh" ButtonStyle="ButtonStyle.Base" Click="RefreshAsync" />
+                                <span class="knt-load-error-text">@WebTexts.BackgroundJobsDialog_TheBackgroundJobsCouldNotBe</span>
+                                <RadzenButton Text="@WebTexts.FoldersIndex_Retry" Icon="refresh" ButtonStyle="ButtonStyle.Base" Click="RefreshAsync" />
                             </div>
                         }
                         else if (jobs.Count > 0)
@@ -45,25 +45,25 @@
                             <RadzenDataGrid TItem="JobSnapshotDto" Data="@jobs" Density="Density.Compact" AllowColumnResize="true"
                                             AllowAlternatingRows="false" SelectionMode="DataGridSelectionMode.Single" @bind-Value="@selected" class="knt-list">
                                 <Columns>
-                                    <RadzenDataGridColumn TItem="JobSnapshotDto" Title="Job" Width="200px">
+                                    <RadzenDataGridColumn TItem="JobSnapshotDto" Title="@WebTexts.BackgroundJobsDialog_Job" Width="200px">
                                         <Template Context="job">@JobTexts.KindName(job.Kind)</Template>
                                     </RadzenDataGridColumn>
-                                    <RadzenDataGridColumn TItem="JobSnapshotDto" Title="Asked for by" Width="110px">
+                                    <RadzenDataGridColumn TItem="JobSnapshotDto" Title="@WebTexts.BackgroundJobsDialog_AskedForBy" Width="110px">
                                         <Template Context="job">@JobTexts.RequestedBy(job)</Template>
                                     </RadzenDataGridColumn>
-                                    <RadzenDataGridColumn TItem="JobSnapshotDto" Title="Urgency" Width="100px">
+                                    <RadzenDataGridColumn TItem="JobSnapshotDto" Title="@WebTexts.BackgroundJobsDialog_Urgency" Width="100px">
                                         <Template Context="job">@JobTexts.Priority(job.Priority)</Template>
                                     </RadzenDataGridColumn>
-                                    <RadzenDataGridColumn TItem="JobSnapshotDto" Title="Lane" Width="60px">
+                                    <RadzenDataGridColumn TItem="JobSnapshotDto" Title="@WebTexts.BackgroundJobsDialog_Lane" Width="60px">
                                         <Template Context="job">@JobTexts.Lane(job.Lane)</Template>
                                     </RadzenDataGridColumn>
-                                    <RadzenDataGridColumn TItem="JobSnapshotDto" Title="State">
+                                    <RadzenDataGridColumn TItem="JobSnapshotDto" Title="@WebTexts.NoteHistory_State">
                                         <Template Context="job">@JobTexts.State(job)</Template>
                                     </RadzenDataGridColumn>
-                                    <RadzenDataGridColumn TItem="JobSnapshotDto" Title="Progress" Width="100px" TextAlign="TextAlign.Right">
+                                    <RadzenDataGridColumn TItem="JobSnapshotDto" Title="@WebTexts.NoteTaskEditor_Progress" Width="100px" TextAlign="TextAlign.Right">
                                         <Template Context="job">@JobTexts.Progress(job)</Template>
                                     </RadzenDataGridColumn>
-                                    <RadzenDataGridColumn TItem="JobSnapshotDto" Title="Since" Width="80px">
+                                    <RadzenDataGridColumn TItem="JobSnapshotDto" Title="@WebTexts.BackgroundJobsDialog_Since" Width="80px">
                                         <Template Context="job">@((job.Started ?? job.Enqueued).ToLocalTime().ToString("t"))</Template>
                                     </RadzenDataGridColumn>
                                 </Columns>
@@ -74,22 +74,22 @@
                 <RadzenTabsItem Text="@JobTexts.ScheduledTab">
                     <RadzenStack Gap="0.75rem">
                         <div class="knt-list-header">
-                            <span>@(scheduled == null ? "" : scheduled.Count == 0 ? JobTexts.NothingScheduled : scheduled.Count == 1 ? "1 job" : $"{scheduled.Count} jobs")</span>
+                            <span>@(scheduled == null ? "" : scheduled.Count == 0 ? JobTexts.NothingScheduled : scheduled.Count == 1 ? WebTexts.BackgroundJobsDialog_1Job : string.Format(WebTexts.BackgroundJobsDialog_Jobs, scheduled.Count))</span>
                             <RadzenStack Orientation="Orientation.Horizontal" Gap="0.5rem">
                                 <RadzenButton Text="@JobTexts.RunNow" Icon="play_arrow" Size="ButtonSize.Small" Disabled="@(SelectedScheduled?.RunsHere != true)"
                                               IsBusy="@running.IsBusy" Click="RunNowAsync"
                                               MouseEnter="@(args => tooltipService.Open(args, JobTexts.RunNowHelp))" />
                                 <RadzenButton Text="@JobTexts.SettingsButton" Icon="schedule" Size="ButtonSize.Small" ButtonStyle="ButtonStyle.Base"
                                               Click="OpenSettingsAsync" MouseEnter="@(args => tooltipService.Open(args, JobTexts.SettingsHelp))" />
-                                <RadzenButton Text="Refresh" Icon="refresh" Variant="Variant.Text" ButtonStyle="ButtonStyle.Base" Size="ButtonSize.Small"
+                                <RadzenButton Text="@WebTexts.DeletedNotesDialog_Refresh" Icon="refresh" Variant="Variant.Text" ButtonStyle="ButtonStyle.Base" Size="ButtonSize.Small"
                                               Click="LoadScheduledAsync" />
                             </RadzenStack>
                         </div>
                         @if (scheduledFailed)
                         {
                             <div class="knt-load-error">
-                                <span class="knt-load-error-text">The scheduled jobs could not be read.</span>
-                                <RadzenButton Text="Retry" Icon="refresh" ButtonStyle="ButtonStyle.Base" Click="LoadScheduledAsync" />
+                                <span class="knt-load-error-text">@WebTexts.BackgroundJobsDialog_TheScheduledJobsCouldNotBe</span>
+                                <RadzenButton Text="@WebTexts.FoldersIndex_Retry" Icon="refresh" ButtonStyle="ButtonStyle.Base" Click="LoadScheduledAsync" />
                             </div>
                         }
                         else if (scheduled == null)
@@ -101,19 +101,19 @@
                             <RadzenDataGrid TItem="JobScheduledDto" Data="@scheduled" Density="Density.Compact" AllowColumnResize="true"
                                             AllowAlternatingRows="false" SelectionMode="DataGridSelectionMode.Single" @bind-Value="@selectedScheduled" class="knt-list">
                                 <Columns>
-                                    <RadzenDataGridColumn TItem="JobScheduledDto" Title="Job" Width="160px">
+                                    <RadzenDataGridColumn TItem="JobScheduledDto" Title="@WebTexts.BackgroundJobsDialog_Job" Width="160px">
                                         <Template Context="row">@JobTexts.KindName(row.Kind)</Template>
                                     </RadzenDataGridColumn>
-                                    <RadzenDataGridColumn TItem="JobScheduledDto" Title="Schedule" Width="170px">
+                                    <RadzenDataGridColumn TItem="JobScheduledDto" Title="@WebTexts.BackgroundJobsDialog_Schedule" Width="170px">
                                         <Template Context="row"><span class="knt-wrap">@JobTexts.Schedule(row.Settings)</span></Template>
                                     </RadzenDataGridColumn>
-                                    <RadzenDataGridColumn TItem="JobScheduledDto" Title="Handled by" Width="170px">
+                                    <RadzenDataGridColumn TItem="JobScheduledDto" Title="@WebTexts.BackgroundJobsDialog_HandledBy" Width="170px">
                                         <Template Context="row"><span class="knt-wrap">@row.HandledBy</span></Template>
                                     </RadzenDataGridColumn>
-                                    <RadzenDataGridColumn TItem="JobScheduledDto" Title="Last run">
+                                    <RadzenDataGridColumn TItem="JobScheduledDto" Title="@WebTexts.BackgroundJobsDialog_LastRun">
                                         <Template Context="row"><span class="knt-wrap">@JobTexts.LastRun(row.LastRun)</span></Template>
                                     </RadzenDataGridColumn>
-                                    <RadzenDataGridColumn TItem="JobScheduledDto" Title="State" Width="170px">
+                                    <RadzenDataGridColumn TItem="JobScheduledDto" Title="@WebTexts.NoteHistory_State" Width="170px">
                                         <Template Context="row"><span class="knt-wrap">@(row.RunsHere ? JobTexts.ScheduledState(row) : row.Progress)</span></Template>
                                     </RadzenDataGridColumn>
                                 </Columns>
@@ -124,12 +124,12 @@
                         <RadzenDataGrid TItem="BrowserTask" Data="@BrowserTasks" Density="Density.Compact" AllowColumnResize="true"
                                         AllowAlternatingRows="false" class="knt-list">
                             <Columns>
-                                <RadzenDataGridColumn TItem="BrowserTask" Title="Job" Width="160px" Property="@nameof(BrowserTask.Job)" />
-                                <RadzenDataGridColumn TItem="BrowserTask" Title="Schedule" Width="170px">
+                                <RadzenDataGridColumn TItem="BrowserTask" Title="@WebTexts.BackgroundJobsDialog_Job" Width="160px" Property="@nameof(BrowserTask.Job)" />
+                                <RadzenDataGridColumn TItem="BrowserTask" Title="@WebTexts.BackgroundJobsDialog_Schedule" Width="170px">
                                     <Template Context="row"><span class="knt-wrap">@row.Schedule</span></Template>
                                 </RadzenDataGridColumn>
-                                <RadzenDataGridColumn TItem="BrowserTask" Title="Handled by" Width="170px" Property="@nameof(BrowserTask.HandledBy)" />
-                                <RadzenDataGridColumn TItem="BrowserTask" Title="Last run" Property="@nameof(BrowserTask.LastRun)" />
+                                <RadzenDataGridColumn TItem="BrowserTask" Title="@WebTexts.BackgroundJobsDialog_HandledBy" Width="170px" Property="@nameof(BrowserTask.HandledBy)" />
+                                <RadzenDataGridColumn TItem="BrowserTask" Title="@WebTexts.BackgroundJobsDialog_LastRun" Property="@nameof(BrowserTask.LastRun)" />
                             </Columns>
                         </RadzenDataGrid>
                         <RadzenText TextStyle="TextStyle.Caption" class="rz-mb-0">@JobTexts.ThisBrowserHelp</RadzenText>
@@ -142,15 +142,15 @@
                             <RadzenStack Orientation="Orientation.Horizontal" Gap="0.5rem">
                                 <RadzenButton Text="@LogOpenText" Icon="open_in_new" Size="ButtonSize.Small" Disabled="@(!CanOpenLog(SelectedLog))"
                                               Click="() => OpenLogAsync(SelectedLog)" />
-                                <RadzenButton Text="Refresh" Icon="refresh" Variant="Variant.Text" ButtonStyle="ButtonStyle.Base" Size="ButtonSize.Small"
+                                <RadzenButton Text="@WebTexts.DeletedNotesDialog_Refresh" Icon="refresh" Variant="Variant.Text" ButtonStyle="ButtonStyle.Base" Size="ButtonSize.Small"
                                               Click="LoadLogAsync" />
                             </RadzenStack>
                         </div>
                         @if (logFailed)
                         {
                             <div class="knt-load-error">
-                                <span class="knt-load-error-text">The log of the background jobs could not be read.</span>
-                                <RadzenButton Text="Retry" Icon="refresh" ButtonStyle="ButtonStyle.Base" Click="LoadLogAsync" />
+                                <span class="knt-load-error-text">@WebTexts.BackgroundJobsDialog_TheLogOfTheBackgroundJobs</span>
+                                <RadzenButton Text="@WebTexts.FoldersIndex_Retry" Icon="refresh" ButtonStyle="ButtonStyle.Base" Click="LoadLogAsync" />
                             </div>
                         }
                         else if (log == null)
@@ -163,10 +163,10 @@
                                             AllowAlternatingRows="false" SelectionMode="DataGridSelectionMode.Single" @bind-Value="@selectedLog" class="knt-list"
                                             RowDoubleClick="args => OpenLogAsync(args.Data)">
                                 <Columns>
-                                    <RadzenDataGridColumn TItem="KLogDto" Title="When" Width="150px">
+                                    <RadzenDataGridColumn TItem="KLogDto" Title="@WebTexts.NoteHistory_When" Width="150px">
                                         <Template Context="row">@HistoryRules.WhenText(row)</Template>
                                     </RadzenDataGridColumn>
-                                    <RadzenDataGridColumn TItem="KLogDto" Title="Job" Width="160px">
+                                    <RadzenDataGridColumn TItem="KLogDto" Title="@WebTexts.BackgroundJobsDialog_Job" Width="160px">
                                         <Template Context="row">
                                             @if (JobTexts.LogFailed(row))
                                             {
@@ -175,10 +175,10 @@
                                             @JobTexts.LogJob(row)
                                         </Template>
                                     </RadzenDataGridColumn>
-                                    <RadzenDataGridColumn TItem="KLogDto" Title="Asked for by" Width="110px">
+                                    <RadzenDataGridColumn TItem="KLogDto" Title="@WebTexts.BackgroundJobsDialog_AskedForBy" Width="110px">
                                         <Template Context="row">@JobTexts.LogRequestedBy(row)</Template>
                                     </RadzenDataGridColumn>
-                                    <RadzenDataGridColumn TItem="KLogDto" Title="What happened">
+                                    <RadzenDataGridColumn TItem="KLogDto" Title="@WebTexts.BackgroundJobsDialog_WhatHappened">
                                         <Template Context="row"><span class="knt-wrap">@row.RegistryMessage</span></Template>
                                     </RadzenDataGridColumn>
                                 </Columns>
@@ -186,7 +186,7 @@
                             @if (log.HasMore)
                             {
                                 <RadzenStack Orientation="Orientation.Horizontal" JustifyContent="JustifyContent.Center">
-                                    <RadzenButton Text="Show more" Icon="expand_more" Variant="Variant.Text" ButtonStyle="ButtonStyle.Base"
+                                    <RadzenButton Text="@WebTexts.NoteHistory_ShowMore" Icon="expand_more" Variant="Variant.Text" ButtonStyle="ButtonStyle.Base"
                                                   IsBusy="@loadingMoreLog" Click="ShowMoreLogAsync" />
                                 </RadzenStack>
                             }
@@ -351,7 +351,7 @@
 
     private bool CanOpenLog(KLogDto? row) => JobLogRules.NotesToOpen(row!, logNotes).Count > 0;
 
-    private string LogOpenText => JobLogRules.NotesToOpen(SelectedLog!, logNotes).Count > 1 ? "Open note ..." : "Open note";
+    private string LogOpenText => JobLogRules.NotesToOpen(SelectedLog!, logNotes).Count > 1 ? WebTexts.RepositoryChangesDialog_OpenNote : WebTexts.NoteSuggestedRelations_OpenNote;
 
     // The only note, at once in the same click; several, chosen in a list (T48).
     private Task OpenLogAsync(KLogDto? row) => CanOpenLog(row) ? JobNotesDialog.OpenAsync(row, logNotes, kntWindows, dialogService) : Task.CompletedTask;
@@ -396,7 +396,7 @@
     private Task RunNowAsync() => running.RunAsync(async () =>
     {
         var row = SelectedScheduled;
-        if (row?.RunsHere != true || !await access.CheckAsync(AuthenticationState, EnumRoles.ProjectManager, "Running a scheduled job now"))
+        if (row?.RunsHere != true || !await access.CheckAsync(AuthenticationState, EnumRoles.ProjectManager, WebTexts.BackgroundJobsDialog_RunningAScheduledJobNow))
             return;
         var result = await store.Jobs.RunNowAsync(row.Kind);
         if (result.IsValid && !closed)
@@ -406,7 +406,7 @@
 
     private async Task OpenSettingsAsync()
     {
-        if (!await access.CheckAsync(AuthenticationState, EnumRoles.Admin, "Changing the settings of the scheduled jobs"))
+        if (!await access.CheckAsync(AuthenticationState, EnumRoles.Admin, WebTexts.BackgroundJobsDialog_ChangingTheSettingsOfTheScheduled))
             return;
         var saved = await dialogService.OpenAsync<JobSettingsDialog>(JobTexts.SettingsTitle, new Dictionary<string, object?>(),
             KntDialogs.Framed(KntDialogs.Medium()));
@@ -435,8 +435,8 @@
         var job = Selected;
         if (!CanCancel(job))
             return;
-        var confirmed = await dialogService.Confirm($"Cancel «{JobTexts.KindName(job!.Kind)}»? What is done is kept.", JobTexts.PanelTitle,
-            new ConfirmOptions { OkButtonText = JobTexts.CancelJob, CancelButtonText = "Keep it" });
+        var confirmed = await dialogService.Confirm(string.Format(WebTexts.BackgroundJobsDialog_CancelWhatIsDoneIsKept, JobTexts.KindName(job!.Kind)), JobTexts.PanelTitle,
+            new ConfirmOptions { OkButtonText = JobTexts.CancelJob, CancelButtonText = WebTexts.BackgroundJobsDialog_KeepIt });
         if (confirmed == true && !closed)
             await store.JobsHub.CancelAsync(job.JobId);
     });

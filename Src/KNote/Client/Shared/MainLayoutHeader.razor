@@ -14,7 +14,7 @@
 <RadzenButton Icon="palette" Variant="Variant.Text" ButtonStyle="ButtonStyle.Base" Click="OpenThemeSelector"
               MouseEnter="@(args => ShowTooltip(args, WebTexts.Appearance_Title))" />
 
-<span @ref="themeToggle" @onmouseenter="@(() => ShowTooltip(themeToggle, "Light / dark mode"))">
+<span @ref="themeToggle" @onmouseenter="@(() => ShowTooltip(themeToggle, WebTexts.MainLayoutHeader_LightDarkMode))">
     <RadzenAppearanceToggle />
 </span>
 

@@ -25,15 +25,15 @@
     <RadzenCard class="rz-p-2 knt-taskspanel-toolbar">
         <RadzenStack Gap="0.5rem">
             <RadzenStack Orientation="Orientation.Horizontal" AlignItems="AlignItems.Center" Wrap="FlexWrap.Wrap" Gap="0.5rem 1rem">
-                <RadzenSelectBar TValue="EnumTasksWindowUnit" Value="unit" Change="OnUnitChanged" Size="ButtonSize.Small" aria-label="Unit of the period">
+                <RadzenSelectBar TValue="EnumTasksWindowUnit" Value="unit" Change="OnUnitChanged" Size="ButtonSize.Small" aria-label="@WebTexts.NotesTasksPanel_UnitOfThePeriod">
                     <Items>
-                        <RadzenSelectBarItem Text="Days" Value="EnumTasksWindowUnit.Days" />
-                        <RadzenSelectBarItem Text="Weeks" Value="EnumTasksWindowUnit.Weeks" />
-                        <RadzenSelectBarItem Text="Months" Value="EnumTasksWindowUnit.Months" />
+                        <RadzenSelectBarItem Text="@WebTexts.NotesTasksPanel_Days" Value="EnumTasksWindowUnit.Days" />
+                        <RadzenSelectBarItem Text="@WebTexts.NotesTasksPanel_Weeks" Value="EnumTasksWindowUnit.Weeks" />
+                        <RadzenSelectBarItem Text="@WebTexts.NotesTasksPanel_Months" Value="EnumTasksWindowUnit.Months" />
                     </Items>
                 </RadzenSelectBar>
                 <RadzenStack Orientation="Orientation.Horizontal" AlignItems="AlignItems.Center" Gap="0.375rem">
-                    <RadzenLabel Text="Size" Component="WindowSize" class="knt-taskspanel-label" />
+                    <RadzenLabel Text="@WebTexts.NotesTasksPanel_Size" Component="WindowSize" class="knt-taskspanel-label" />
                     <RadzenDropDown TValue="int" Name="WindowSize" Value="size" Change="@(v => OnSizeChanged((int)v))" Data="@Sizes"
                                     InputSize="InputSize.Small" Style="width: 4.5rem" />
                 </RadzenStack>
@@ -48,7 +48,7 @@
                             @RangeSubText
                             @if (panel != null && (panel.Today < panel.WindowStart || panel.Today > panel.WindowEnd))
                             {
-                                <span class="knt-taskspanel-badge">Not including today</span>
+                                <span class="knt-taskspanel-badge">@WebTexts.NotesTasksPanel_NotIncludingToday</span>
                             }
                         </span>
                     </div>
@@ -57,56 +57,56 @@
                     <RadzenButton Icon="keyboard_double_arrow_right" Variant="Variant.Text" ButtonStyle="ButtonStyle.Base" Size="ButtonSize.Small"
                                   Click="@(() => MoveAsync(size))" aria-label="@MoveText(size)" title="@MoveText(size)" />
                 </RadzenStack>
-                <RadzenButton Text="Today" ButtonStyle="ButtonStyle.Primary" Size="ButtonSize.Small" Click="TodayAsync" />
+                <RadzenButton Text="@WebTexts.NotesAlarmsCalendar_Today" ButtonStyle="ButtonStyle.Primary" Size="ButtonSize.Small" Click="TodayAsync" />
                 <RadzenStack Orientation="Orientation.Horizontal" AlignItems="AlignItems.Center" Gap="0.375rem">
-                    <RadzenLabel Text="Go to" Component="GoToDate" class="knt-taskspanel-label" />
+                    <RadzenLabel Text="@WebTexts.NotesTasksPanel_GoTo" Component="GoToDate" class="knt-taskspanel-label" />
                     <RadzenDatePicker TValue="DateTime?" Name="GoToDate" Value="goToDate" Change="OnGoToDate" DateFormat="d" ShowTime="false"
                                       InputSize="InputSize.Small" Style="width: 9.5rem" />
                 </RadzenStack>
-                <RadzenButton Text="Refresh" Icon="refresh" Variant="Variant.Text" ButtonStyle="ButtonStyle.Base" Size="ButtonSize.Small"
-                              Click="RefreshAsync" IsBusy="@(reading > 0)" BusyText="Refresh" />
+                <RadzenButton Text="@WebTexts.DeletedNotesDialog_Refresh" Icon="refresh" Variant="Variant.Text" ButtonStyle="ButtonStyle.Base" Size="ButtonSize.Small"
+                              Click="RefreshAsync" IsBusy="@(reading > 0)" BusyText="@WebTexts.DeletedNotesDialog_Refresh" />
                 @if (loadFailed)
                 {
                     <span class="knt-taskspanel-outside">
-                        <span class="knt-load-error-text"><RadzenIcon Icon="error" /> The tasks could not be loaded.</span>
-                        <RadzenButton Text="Retry" Icon="refresh" ButtonStyle="ButtonStyle.Primary" Size="ButtonSize.Small" Click="RefreshAsync" />
+                        <span class="knt-load-error-text"><RadzenIcon Icon="error" /> @WebTexts.NotesTasksPanel_TheTasksCouldNotBeLoaded</span>
+                        <RadzenButton Text="@WebTexts.FoldersIndex_Retry" Icon="refresh" ButtonStyle="ButtonStyle.Primary" Size="ButtonSize.Small" Click="RefreshAsync" />
                     </span>
                 }
             </RadzenStack>
 
             <RadzenStack Orientation="Orientation.Horizontal" AlignItems="AlignItems.Center" Wrap="FlexWrap.Wrap" Gap="0.5rem 0.75rem" class="knt-taskspanel-filters">
-                <RadzenFormField Text="Note type" Variant="Variant.Outlined">
+                <RadzenFormField Text="@WebTexts.NotesFilterCriteria_NoteType" Variant="Variant.Outlined">
                     <Start><RadzenIcon Icon="category" /></Start>
                     <ChildContent>
                         <RadzenDropDown TValue="Guid?" @bind-Value="noteTypeId" Change="LoadAsync" Data="@noteTypes" TextProperty="Name" ValueProperty="NoteTypeId"
-                                        AllowClear="true" Placeholder="All" InputSize="InputSize.Small" />
+                                        AllowClear="true" Placeholder="@WebTexts.NotesAlarmsCalendar_All" InputSize="InputSize.Small" />
                     </ChildContent>
                 </RadzenFormField>
-                <RadzenFormField Text="User" Variant="Variant.Outlined">
+                <RadzenFormField Text="@WebTexts.AlarmDetailPane_User" Variant="Variant.Outlined">
                     <Start><RadzenIcon Icon="person" /></Start>
                     <ChildContent>
                         <RadzenDropDown TValue="Guid" @bind-Value="userId" Change="LoadAsync" Data="@userOptions" TextProperty="Text" ValueProperty="Id"
                                         AllowFiltering="true" FilterCaseSensitivity="FilterCaseSensitivity.CaseInsensitive" InputSize="InputSize.Small" />
                     </ChildContent>
                 </RadzenFormField>
-                <RadzenFormField Text="Note tags (any)" Variant="Variant.Outlined">
+                <RadzenFormField Text="@WebTexts.NotesTasksPanel_NoteTagsAny" Variant="Variant.Outlined">
                     <Start><RadzenIcon Icon="sell" /></Start>
                     <ChildContent>
-                        <RadzenTextBox @bind-Value="tags" Change="@(_ => LoadAsync())" InputSize="InputSize.Small" Placeholder="Words, with spaces or commas" />
+                        <RadzenTextBox @bind-Value="tags" Change="@(_ => LoadAsync())" InputSize="InputSize.Small" Placeholder="@WebTexts.NotesTasksPanel_WordsWithSpacesOrCommas" />
                     </ChildContent>
                 </RadzenFormField>
-                <RadzenFormField Text="Search" Variant="Variant.Outlined">
+                <RadzenFormField Text="@WebTexts.NotesSearch_Search2" Variant="Variant.Outlined">
                     <Start><RadzenIcon Icon="search" /></Start>
                     <ChildContent>
-                        <RadzenTextBox @bind-Value="text" Change="@(_ => LoadAsync())" InputSize="InputSize.Small" Placeholder="Task, note topic or #number" />
+                        <RadzenTextBox @bind-Value="text" Change="@(_ => LoadAsync())" InputSize="InputSize.Small" Placeholder="@WebTexts.NotesTasksPanel_TaskNoteTopicOrNumber" />
                     </ChildContent>
                 </RadzenFormField>
                 <div class="knt-taskspanel-folder">
-                    <KntFolderPicker FolderName="@(folder?.Name ?? "All folders")" FolderSelected="OnFolderSelected" FolderReset="OnFolderReset" ResetTitle="All folders" />
+                    <KntFolderPicker FolderName="@(folder?.Name ?? WebTexts.NotesTasksPanel_AllFolders)" FolderSelected="OnFolderSelected" FolderReset="OnFolderReset" ResetTitle="@WebTexts.NotesTasksPanel_AllFolders" />
                 </div>
                 @if (HasFilters)
                 {
-                    <RadzenButton Text="Clear filters" Icon="filter_alt_off" Variant="Variant.Text" ButtonStyle="ButtonStyle.Base" Size="ButtonSize.Small" Click="ClearFiltersAsync" />
+                    <RadzenButton Text="@WebTexts.NotesTasksPanel_ClearFilters" Icon="filter_alt_off" Variant="Variant.Text" ButtonStyle="ButtonStyle.Base" Size="ButtonSize.Small" Click="ClearFiltersAsync" />
                 }
             </RadzenStack>
         </RadzenStack>
@@ -121,29 +121,29 @@
                         <div class="knt-taskspanel-banner">
                             @if (panel!.NearestTaskDate == null && panel.OutsideCount == 0)
                             {
-                                <span>No task matches the filters.</span>
+                                <span>@WebTexts.NotesTasksPanel_NoTaskMatchesTheFilters</span>
                                 @if (userId != AllUsers)
                                 {
-                                    <RadzenButton Text="Show every user's tasks" Icon="group" ButtonStyle="ButtonStyle.Base" Size="ButtonSize.Small" Click="AllUsersAsync" />
+                                    <RadzenButton Text="@WebTexts.NotesTasksPanel_ShowEveryUserSTasks" Icon="group" ButtonStyle="ButtonStyle.Base" Size="ButtonSize.Small" Click="AllUsersAsync" />
                                 }
                                 @if (HasFilters)
                                 {
-                                    <RadzenButton Text="Clear filters" Icon="filter_alt_off" ButtonStyle="ButtonStyle.Base" Size="ButtonSize.Small" Click="ClearFiltersAsync" />
+                                    <RadzenButton Text="@WebTexts.NotesTasksPanel_ClearFilters" Icon="filter_alt_off" ButtonStyle="ButtonStyle.Base" Size="ButtonSize.Small" Click="ClearFiltersAsync" />
                                 }
                             }
                             else
                             {
-                                <span>No tasks in this period.</span>
-                                <RadzenButton Text="Go to today" Icon="today" ButtonStyle="ButtonStyle.Base" Size="ButtonSize.Small" Click="TodayAsync" />
+                                <span>@WebTexts.NotesTasksPanel_NoTasksInThisPeriod</span>
+                                <RadzenButton Text="@WebTexts.NotesTasksPanel_GoToToday" Icon="today" ButtonStyle="ButtonStyle.Base" Size="ButtonSize.Small" Click="TodayAsync" />
                                 @if (panel.NearestTaskDate != null)
                                 {
-                                    <RadzenButton Text="@($"Go to the nearest task ({panel.NearestTaskDate.Value:d})")" Icon="near_me" ButtonStyle="ButtonStyle.Base" Size="ButtonSize.Small"
+                                    <RadzenButton Text="@(string.Format(WebTexts.NotesTasksPanel_GoToTheNearestTask, panel.NearestTaskDate.Value))" Icon="near_me" ButtonStyle="ButtonStyle.Base" Size="ButtonSize.Small"
                                                   Click="@(() => GoToAsync(panel.NearestTaskDate.Value))" />
                                 }
                             }
                         </div>
                     }
-                    <RadzenSelectBar TValue="EnumTaskPanelColumn" @bind-Value="activeColumn" Size="ButtonSize.Small" class="knt-taskspanel-tabs" aria-label="Column shown">
+                    <RadzenSelectBar TValue="EnumTaskPanelColumn" @bind-Value="activeColumn" Size="ButtonSize.Small" class="knt-taskspanel-tabs" aria-label="@WebTexts.NotesTasksPanel_ColumnShown">
                         <Items>
                             @foreach (var info in Columns)
                             {
@@ -180,9 +180,9 @@
 
     private static readonly ColumnInfo[] Columns =
     {
-        new(EnumTaskPanelColumn.Resolved, "Resolved", "task_alt", "resolved", "No tasks resolved in this period."),
-        new(EnumTaskPanelColumn.InProgress, "In progress", "pending", "inprogress", "No tasks in progress in this period."),
-        new(EnumTaskPanelColumn.Pending, "Pending", "schedule", "pending", "No tasks pending in this period.")
+        new(EnumTaskPanelColumn.Resolved, WebTexts.NoteKTasks_Resolved2, "task_alt", "resolved", WebTexts.NotesTasksPanel_NoTasksResolvedInThisPeriod),
+        new(EnumTaskPanelColumn.InProgress, WebTexts.NotesTasksPanel_InProgress, "pending", "inprogress", WebTexts.NotesTasksPanel_NoTasksInProgressInThis),
+        new(EnumTaskPanelColumn.Pending, WebTexts.NoteKTasks_Pending, "schedule", "pending", WebTexts.NotesTasksPanel_NoTasksPendingInThisPeriod)
     };
 
     private KntPaneSizes paneSizes = null!;
@@ -195,7 +195,7 @@
     private DateTime? goToDate;
 
     private List<NoteTypeDto> noteTypes = new();
-    private List<UserOption> userOptions = new() { new(AllUsers, "All users") };
+    private List<UserOption> userOptions = new() { new(AllUsers, WebTexts.NotesAlarmsCalendar_AllUsers) };
     private Guid? noteTypeId;
     private Guid userId = AllUsers;
     private Guid myUserId = AllUsers;
@@ -227,8 +227,8 @@
     // Below the page's title, as the folder's path in the Tree panel; a blank line until it is known (the header doesn't
     // change its height), and when the panel could not be read (the toolbar says it).
     private string OutsideText => panel == null || loadFailed ? " "
-        : panel.OutsideCount == 0 ? "Every task is in this period"
-        : $"{panel.OutsideCount:N0} {(panel.OutsideCount == 1 ? "task" : "tasks")} out of this period";
+        : panel.OutsideCount == 0 ? WebTexts.NotesTasksPanel_EveryTaskIsInThisPeriod
+        : string.Format(panel.OutsideCount == 1 ? WebTexts.NotesTasksPanel_OutOfThisPeriodOne : WebTexts.NotesTasksPanel_OutOfThisPeriodMany, panel.OutsideCount);
 
     private string RangeText => panel == null ? "…" : $"{panel.WindowStart:d MMM yyyy} – {panel.WindowEnd:d MMM yyyy}";
 

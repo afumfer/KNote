@@ -14,15 +14,15 @@
     @if (alarmNotices.NotificationPermission == "default")
     {
         <div class="knt-alarm-notices-permission">
-            <span>Allow desktop notifications to see the alarms while the app is not on screen.</span>
-            <RadzenButton Text="Allow" Icon="notifications_active" Size="ButtonSize.Small" ButtonStyle="ButtonStyle.Primary"
+            <span>@WebTexts.AlarmNoticesPanel_AllowDesktopNotificationsToSeeThe</span>
+            <RadzenButton Text="@WebTexts.AlarmNoticesPanel_Allow" Icon="notifications_active" Size="ButtonSize.Small" ButtonStyle="ButtonStyle.Primary"
                           Variant="Variant.Outlined" Click="alarmNotices.RequestNotificationPermissionAsync" />
         </div>
     }
     else if (alarmNotices.NotificationPermission == "denied")
     {
         <div class="knt-alarm-notices-permission">
-            <span>Desktop notifications are blocked for this site: the alarms are shown while the app is on screen.</span>
+            <span>@WebTexts.AlarmNoticesPanel_DesktopNotificationsAreBlockedForThis</span>
         </div>
     }
 
@@ -30,18 +30,18 @@
     {
         <div class="knt-empty-state">
             <RadzenIcon Icon="notifications" />
-            <div class="knt-empty-state-title">No alarm notices</div>
-            <div class="knt-empty-state-text">The Application info alarms of your notes appear here when they are due, until you remove them.</div>
+            <div class="knt-empty-state-title">@WebTexts.AlarmNoticesPanel_NoAlarmNotices</div>
+            <div class="knt-empty-state-text">@WebTexts.AlarmNoticesPanel_TheApplicationInfoAlarmsOfYour</div>
         </div>
     }
     else
     {
         <div class="knt-list-header">
             <span>@alarmNotices.Notices.Count @(alarmNotices.Notices.Count == 1 ? "notice" : "notices")</span>
-            <RadzenButton Text="Remove all" Icon="clear_all" Size="ButtonSize.Small" Variant="Variant.Text" Click="RemoveAll" />
+            <RadzenButton Text="@WebTexts.AlarmNoticesPanel_RemoveAll" Icon="clear_all" Size="ButtonSize.Small" Variant="Variant.Text" Click="RemoveAll" />
         </div>
 
-        <div class="knt-alarm-notice-list" role="list" aria-label="Alarm notices">
+        <div class="knt-alarm-notice-list" role="list" aria-label="@WebTexts.AlarmWebApi_AlarmNotices">
             @foreach (var item in alarmNotices.Notices)
             {
                 var notice = item.Notice;
@@ -61,7 +61,7 @@
                     </div>
                     <RadzenButton Icon="close" Variant="Variant.Text" ButtonStyle="ButtonStyle.Base" Size="ButtonSize.Small"
                                   Click="() => alarmNotices.RemoveAsync(notice.KMessageId)"
-                                  MouseEnter="@(args => ShowTooltip(args, "Remove"))" />
+                                  MouseEnter="@(args => ShowTooltip(args, WebTexts.DeletedNotesDialog_Remove))" />
                 </div>
             }
         </div>
@@ -78,8 +78,8 @@
 
     private async Task RemoveAll()
     {
-        var confirmed = await dialogService.Confirm("Remove all the alarm notices?", "Alarm notices",
-            new ConfirmOptions { OkButtonText = "Remove all", CancelButtonText = "Cancel" });
+        var confirmed = await dialogService.Confirm(WebTexts.AlarmNoticesPanel_RemoveAllTheAlarmNotices, WebTexts.AlarmWebApi_AlarmNotices,
+            new ConfirmOptions { OkButtonText = WebTexts.AlarmNoticesPanel_RemoveAll, CancelButtonText = WebTexts.Folder_Cancel });
         if (confirmed == true)
             await alarmNotices.RemoveAllAsync();
     }

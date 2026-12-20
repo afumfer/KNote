@@ -9,8 +9,8 @@
     {
         <div class="knt-empty-state rz-m-2">
             <RadzenIcon Icon="alarm" />
-            <div class="knt-empty-state-title">Select an alarm</div>
-            <div class="knt-empty-state-text">Click an alarm in the calendar to see it here, with the note it belongs to.</div>
+            <div class="knt-empty-state-title">@WebTexts.AlarmDetailPane_SelectAnAlarm</div>
+            <div class="knt-empty-state-text">@WebTexts.AlarmDetailPane_ClickAnAlarmInTheCalendar</div>
         </div>
     }
     else
@@ -25,32 +25,32 @@
             </div>
             <RadzenStack Orientation="Orientation.Horizontal" Gap="0.25rem">
                 <RadzenButton Icon="visibility" Variant="Variant.Text" ButtonStyle="ButtonStyle.Base" Size="ButtonSize.Small"
-                              Click="@(() => kntWindows.OpenViewAsync(Alarm.NoteId!.Value))" aria-label="View note" title="View note" />
+                              Click="@(() => kntWindows.OpenViewAsync(Alarm.NoteId!.Value))" aria-label="@WebTexts.AlarmDetailPane_ViewNote" title="@WebTexts.AlarmDetailPane_ViewNote" />
                 @if (CanEdit)
                 {
                     <RadzenButton Icon="edit" Variant="Variant.Text" ButtonStyle="ButtonStyle.Base" Size="ButtonSize.Small"
-                                  Click="@(() => kntWindows.OpenEditAsync(Alarm.NoteId!.Value))" aria-label="Edit note (its alarms)" title="Edit note (its alarms)" />
+                                  Click="@(() => kntWindows.OpenEditAsync(Alarm.NoteId!.Value))" aria-label="@WebTexts.AlarmDetailPane_EditNoteItsAlarms" title="@WebTexts.AlarmDetailPane_EditNoteItsAlarms" />
                 }
             </RadzenStack>
         </div>
 
         @if (OutOfRange)
         {
-            <div class="knt-alarm-detail-notice"><RadzenIcon Icon="info" /> This alarm doesn't fire in the period shown now.</div>
+            <div class="knt-alarm-detail-notice"><RadzenIcon Icon="info" /> @WebTexts.AlarmDetailPane_ThisAlarmDoesnTFireIn</div>
         }
 
         <dl class="knt-alarm-detail-fields">
             @if (Occurrence != null)
             {
-                <div><dt>Fires</dt><dd>@Occurrence.DateTime.ToString("f")@(Occurrence.Count > 1 ? $" (and {Occurrence.Count - 1} more times that day)" : "")</dd></div>
+                <div><dt>@WebTexts.AlarmDetailPane_Fires</dt><dd>@Occurrence.DateTime.ToString("f")@(Occurrence.Count > 1 ? string.Format(WebTexts.AlarmDetailPane_AndMoreTimesThatDay, Occurrence.Count - 1) : "")</dd></div>
             }
-            <div><dt>Next activation</dt><dd>@(Alarm.AlarmActivated == true ? Alarm.AlarmDateTime?.ToString("f") : "None (deactivated)")</dd></div>
-            <div><dt>Periodicity</dt><dd>@KntAlarmTexts.Periodicity(Alarm)</dd></div>
-            <div><dt>Notification</dt><dd>@KntAlarmTexts.Notification(Alarm.NotificationType)</dd></div>
-            <div><dt>User</dt><dd>@(Alarm.UserFullName ?? "No user")</dd></div>
+            <div><dt>@WebTexts.AlarmDetailPane_NextActivation</dt><dd>@(Alarm.AlarmActivated == true ? Alarm.AlarmDateTime?.ToString("f") : WebTexts.AlarmDetailPane_NoneDeactivated)</dd></div>
+            <div><dt>@WebTexts.AlarmDetailPane_Periodicity</dt><dd>@KntAlarmTexts.Periodicity(Alarm)</dd></div>
+            <div><dt>@WebTexts.AlarmDetailPane_Notification</dt><dd>@KntAlarmTexts.Notification(Alarm.NotificationType)</dd></div>
+            <div><dt>@WebTexts.AlarmDetailPane_User</dt><dd>@(Alarm.UserFullName ?? WebTexts.AlarmDetailPane_NoUser)</dd></div>
             @if (AlarmOccurrences.IsPeriodic(Alarm))
             {
-                <div><dt>Repeats since</dt><dd>@Alarm.NoteCreationDateTime.ToString("d") (note created)</dd></div>
+                <div><dt>@WebTexts.AlarmDetailPane_RepeatsSince</dt><dd>@Alarm.NoteCreationDateTime.ToString("d") @WebTexts.AlarmDetailPane_NoteCreated</dd></div>
             }
         </dl>
         @if (!string.IsNullOrWhiteSpace(Alarm.Comment))
@@ -78,12 +78,12 @@
         get
         {
             if (Alarm!.AlarmActivated != true)
-                return "Deactivated";
+                return WebTexts.AlarmDetailPane_Deactivated;
             if (Occurrence == null)
-                return "Activated";
+                return WebTexts.AlarmDetailPane_Activated;
             if (Occurrence.DateTime == Alarm.AlarmDateTime)
-                return "Next activation";
-            return Occurrence.DateTime < Alarm.AlarmDateTime ? "Already fired" : "Will fire";
+                return WebTexts.AlarmDetailPane_NextActivation;
+            return Occurrence.DateTime < Alarm.AlarmDateTime ? WebTexts.AlarmDetailPane_AlreadyFired : WebTexts.AlarmDetailPane_WillFire;
         }
     }
 }

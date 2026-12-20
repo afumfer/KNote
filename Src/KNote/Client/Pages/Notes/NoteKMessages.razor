@@ -4,21 +4,21 @@
    whether it is activated and its comment, by date. Double click (or Enter) edits an alarm. *@
 
 <div class="knt-list-header">
-    <span>@Alarms.Count @(Alarms.Count == 1 ? "alarm" : "alarms")@(Alarms.Count > 0 ? $" · {Alarms.Count(a => a.AlarmActivated == true)} activated" : "")</span>
-    <RadzenButton Text="Add alarm" Icon="alarm_add" Click="() => OnNew.InvokeAsync(null)" ButtonStyle="ButtonStyle.Primary" Size="ButtonSize.Small" Disabled="@Busy" />
+    <span>@Alarms.Count @(Alarms.Count == 1 ? "alarm" : "alarms")@(Alarms.Count > 0 ? string.Format(WebTexts.NoteKMessages_Activated, Alarms.Count(a => a.AlarmActivated == true)) : "")</span>
+    <RadzenButton Text="@WebTexts.NoteKMessages_AddAlarm" Icon="alarm_add" Click="() => OnNew.InvokeAsync(null)" ButtonStyle="ButtonStyle.Primary" Size="ButtonSize.Small" Disabled="@Busy" />
 </div>
 
 @if (Alarms.Count == 0)
 {
     <div class="knt-empty-state">
         <RadzenIcon Icon="alarm" />
-        <div class="knt-empty-state-title">No alarms yet</div>
-        <div class="knt-empty-state-text">Add alarms to be reminded of the note when it is due (a new note has to be saved first).</div>
+        <div class="knt-empty-state-title">@WebTexts.NoteKMessages_NoAlarmsYet</div>
+        <div class="knt-empty-state-text">@WebTexts.NoteKMessages_AddAlarmsToBeRemindedOf</div>
     </div>
 }
 else
 {
-    <div class="knt-alarm-list" role="list" aria-label="Alarms">
+    <div class="knt-alarm-list" role="list" aria-label="@WebTexts.Note_Alarms">
         @foreach (var alarm in Ordered)
         {
             <div class="knt-alarm @(alarm.AlarmActivated == true ? null : "knt-alarm-off")" role="listitem" tabindex="0"
@@ -27,7 +27,7 @@ else
                 <div class="knt-alarm-body">
                     <div class="knt-alarm-title">
                         @(alarm.AlarmDateTime?.ToString("g") ?? "-")
-                        <span class="knt-alarm-state">@(alarm.AlarmActivated == true ? "Activated" : "Not activated")</span>
+                        <span class="knt-alarm-state">@(alarm.AlarmActivated == true ? WebTexts.AlarmDetailPane_Activated : WebTexts.NoteKMessages_NotActivated)</span>
                     </div>
                     <div class="knt-alarm-meta">
                         <span><RadzenIcon Icon="repeat" />@KntAlarmTexts.Periodicity(alarm)</span>
@@ -41,9 +41,9 @@ else
                 </div>
                 <div class="knt-alarm-actions">
                     <RadzenButton Icon="edit" Variant="Variant.Text" ButtonStyle="ButtonStyle.Base" Size="ButtonSize.Small"
-                                  Click="() => OnEdit.InvokeAsync(alarm)" Disabled="@Busy" MouseEnter="@(args => tooltipService.Open(args, "Edit alarm"))" />
+                                  Click="() => OnEdit.InvokeAsync(alarm)" Disabled="@Busy" MouseEnter="@(args => tooltipService.Open(args, WebTexts.Note_EditAlarm))" />
                     <RadzenButton Icon="delete" Variant="Variant.Text" ButtonStyle="ButtonStyle.Danger" Size="ButtonSize.Small"
-                                  Click="() => OnDelete.InvokeAsync(alarm)" Disabled="@Busy" MouseEnter="@(args => tooltipService.Open(args, "Delete alarm"))" />
+                                  Click="() => OnDelete.InvokeAsync(alarm)" Disabled="@Busy" MouseEnter="@(args => tooltipService.Open(args, WebTexts.NoteWebApi_DeleteAlarm))" />
                 </div>
             </div>
         }

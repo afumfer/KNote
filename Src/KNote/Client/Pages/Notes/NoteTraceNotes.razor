@@ -9,8 +9,8 @@
     {
         @* KNote Atlas, stage 3b (B15): the note and its relations, drawn. *@
         <RadzenStack Orientation="Orientation.Horizontal" JustifyContent="JustifyContent.End" class="rz-pb-2">
-            <RadzenButton Text="Graph ..." Icon="@NoteGraph.Icon" Variant="Variant.Text" ButtonStyle="ButtonStyle.Base" Size="ButtonSize.Small"
-                          Click="() => OnGraph.InvokeAsync()" MouseEnter="@(args => tooltipService.Open(args, "The note and its relations, drawn"))" />
+            <RadzenButton Text="@WebTexts.NoteTraceNotes_Graph" Icon="@NoteGraph.Icon" Variant="Variant.Text" ButtonStyle="ButtonStyle.Base" Size="ButtonSize.Small"
+                          Click="() => OnGraph.InvokeAsync()" MouseEnter="@(args => tooltipService.Open(args, WebTexts.NoteTraceNotes_TheNoteAndItsRelationsDrawn))" />
         </RadzenStack>
     }
     <RadzenRow Gap="1.25rem">
@@ -44,24 +44,24 @@
             <div class="knt-trace-panel-head">
                 <span class="knt-trace-panel-icon"><RadzenIcon Icon="@(outgoing ? "call_made" : "call_received")" /></span>
                 <div class="knt-trace-panel-caption">
-                    <h3 class="knt-trace-panel-title">@(outgoing ? "Trace notes to" : "Trace notes from")</h3>
-                    <div class="knt-trace-panel-description">@(outgoing ? "Other notes this note leads to." : "Other notes that lead to this note.")</div>
+                    <h3 class="knt-trace-panel-title">@(outgoing ? WebTexts.NoteTraceNotes_TraceNotesTo : WebTexts.NoteTraceNotes_TraceNotesFrom)</h3>
+                    <div class="knt-trace-panel-description">@(outgoing ? WebTexts.NoteTraceNotes_OtherNotesThisNoteLeadsTo : WebTexts.NoteTraceNotes_OtherNotesThatLeadToThis)</div>
                 </div>
             </div>
 
             <div class="knt-list-header">
                 <span>@list.Count @(list.Count == 1 ? "relation" : "relations")</span>
-                <RadzenButton Text="Add" Icon="add_link" Click="() => OnNew.InvokeAsync(outgoing)" ButtonStyle="ButtonStyle.Primary" Size="ButtonSize.Small" Disabled="@Busy" />
+                <RadzenButton Text=WebTexts.NoteResourceEditor_Add Icon="add_link" Click="() => OnNew.InvokeAsync(outgoing)" ButtonStyle="ButtonStyle.Primary" Size="ButtonSize.Small" Disabled="@Busy" />
             </div>
 
             @if (list.Count == 0)
             {
                 <div class="knt-empty-state">
                     <RadzenIcon Icon="@(outgoing ? "call_made" : "call_received")" />
-                    <div class="knt-empty-state-title">@(outgoing ? "Not traced to other notes" : "Not traced from other notes")</div>
+                    <div class="knt-empty-state-title">@(outgoing ? WebTexts.NoteTraceNotes_NotTracedToOtherNotes : WebTexts.NoteTraceNotes_NotTracedFromOtherNotes)</div>
                     <div class="knt-empty-state-text">
-                        @(outgoing ? "Add the notes this one leads to (it follows from them, depends on them...)."
-                                   : "Add the notes that lead to this one.")
+                        @(outgoing ? WebTexts.NoteTraceNotes_AddTheNotesThisOneLeads
+                                   : WebTexts.NoteTraceNotes_AddTheNotesThatLeadTo)
                         A new note has to be saved first.
                     </div>
                 </div>
@@ -75,7 +75,7 @@
                              @ondblclick="() => OnOpenNote.InvokeAsync(traceNote)" @onkeydown="@(e => OnTraceKey(e, traceNote))">
                             <span class="knt-trace-number">@traceNote.RelatedNoteNumber</span>
                             <div class="knt-trace-body">
-                                <div class="knt-trace-title">@(string.IsNullOrEmpty(traceNote.RelatedNoteTopic) ? "(note not found)" : traceNote.RelatedNoteTopic)</div>
+                                <div class="knt-trace-title">@(string.IsNullOrEmpty(traceNote.RelatedNoteTopic) ? WebTexts.NoteTraceNotes_NoteNotFound : traceNote.RelatedNoteTopic)</div>
                                 <div class="knt-trace-meta">
                                     @if (!string.IsNullOrEmpty(traceNote.TraceNoteTypeName))
                                     {

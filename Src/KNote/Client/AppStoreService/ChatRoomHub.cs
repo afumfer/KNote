@@ -4,6 +4,7 @@ using System.Security.Claims;
 using KNote.Model;
 using KNote.Model.Dto;
 using Microsoft.AspNetCore.SignalR.Client;
+using KNote.Client.Resources;
 
 namespace KNote.Client.AppStoreService;
 
@@ -168,7 +169,7 @@ public class ChatRoomHub : IAsyncDisposable
         }
         catch (HttpRequestException ex) when (ex.StatusCode is HttpStatusCode.Unauthorized or HttpStatusCode.Forbidden)
         {
-            ConnectionError = "The chat room is for Staff users.";
+            ConnectionError = WebTexts.ChatRoomHub_TheChatRoomIsForStaff;
             await SetStateAsync(ChatRoomConnectionState.NotAuthorized);
         }
         catch (Exception ex)
@@ -301,19 +302,19 @@ public class ChatRoomHub : IAsyncDisposable
             res = await ReadResultAsync(httpRes);
             if (res == null)
             {
-                _appState.NotifyError("Chat room", $"The image could not be sent ({(int)httpRes.StatusCode} {httpRes.ReasonPhrase}).");
+                _appState.NotifyError(WebTexts.ChatRoomHub_ChatRoom, string.Format(WebTexts.ChatRoomHub_TheImageCouldNotBeSent, (int)httpRes.StatusCode, httpRes.ReasonPhrase));
                 return false;
             }
         }
         catch (Exception ex)
         {
-            _appState.NotifyError("Chat room", $"The image could not be sent: {ex.Message}");
+            _appState.NotifyError(WebTexts.ChatRoomHub_ChatRoom, string.Format(WebTexts.ChatRoomHub_TheImageCouldNotBeSent2, ex.Message));
             return false;
         }
 
         if (res?.IsValid != true)
         {
-            _appState.NotifyError("Chat room", res?.ErrorMessage ?? "The image could not be sent.");
+            _appState.NotifyError(WebTexts.ChatRoomHub_ChatRoom, res?.ErrorMessage ?? WebTexts.ChatRoomHub_TheImageCouldNotBeSent3);
             return false;
         }
 
@@ -373,8 +374,8 @@ public class ChatRoomHub : IAsyncDisposable
         if (message.UserName != _connectedUserName && !IsOnScreen(message.ThreadId))
         {
             _unread[message.ThreadId] = UnreadCount(message.ThreadId) + 1;
-            var topic = Threads.FirstOrDefault(t => t.ThreadId == message.ThreadId)?.Topic ?? "Chat room";
-            _appState.NotifySuccess($"Chat room - {topic}", $"{message.UserName}: {Shorten(message.Text)}");
+            var topic = Threads.FirstOrDefault(t => t.ThreadId == message.ThreadId)?.Topic ?? WebTexts.ChatRoomHub_ChatRoom;
+            _appState.NotifySuccess(string.Format(WebTexts.ChatRoomHub_ChatRoom2, topic), $"{message.UserName}: {Shorten(message.Text)}");
         }
         NotifyChanged();
         RefreshThreadsFilter();
@@ -408,7 +409,7 @@ public class ChatRoomHub : IAsyncDisposable
             return await _connection.InvokeAsync<Result<List<Guid>>>(ChatRoomHubContract.FindThreads, text);
 
         var notConnected = new Result<List<Guid>>();
-        notConnected.AddErrorMessage("Not connected to the chat room.");
+        notConnected.AddErrorMessage(WebTexts.ChatRoomHub_NotConnectedToTheChatRoom);
         return notConnected;
     }
 
@@ -471,7 +472,7 @@ public class ChatRoomHub : IAsyncDisposable
     {
         if (_connection == null || _connection.State != HubConnectionState.Connected)
         {
-            _appState.NotifyError("Chat room", "Not connected to the chat room.");
+            _appState.NotifyError(WebTexts.ChatRoomHub_ChatRoom, WebTexts.ChatRoomHub_NotConnectedToTheChatRoom);
             return null;
         }
 
@@ -479,12 +480,12 @@ public class ChatRoomHub : IAsyncDisposable
         {
             var res = await _connection.InvokeCoreAsync<TResult>(method, args);
             if (!res.IsValid)
-                _appState.NotifyError("Chat room", res.ErrorMessage);
+                _appState.NotifyError(WebTexts.ChatRoomHub_ChatRoom, res.ErrorMessage);
             return res;
         }
         catch (Exception ex)
         {
-            _appState.NotifyError("Chat room", ex.Message);
+            _appState.NotifyError(WebTexts.ChatRoomHub_ChatRoom, ex.Message);
             return null;
         }
     }

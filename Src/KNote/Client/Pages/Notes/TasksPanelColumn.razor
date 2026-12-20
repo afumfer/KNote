@@ -6,7 +6,7 @@
     <header class="knt-tasks-column-head">
         <RadzenIcon Icon="@Icon" class="knt-tasks-column-icon" />
         <h2 class="knt-tasks-column-title">@Name</h2>
-        <span class="knt-tasks-column-count" aria-label="@($"{Column?.TotalCount ?? 0} tasks")">@(Column?.TotalCount.ToString("N0") ?? "–")</span>
+        <span class="knt-tasks-column-count" aria-label="@(string.Format(WebTexts.TasksPanelColumn_Tasks, Column?.TotalCount ?? 0))">@(Column?.TotalCount.ToString("N0") ?? "–")</span>
     </header>
     <div class="knt-tasks-column-list">
         @if (Column == null)
@@ -33,14 +33,14 @@
                     </span>
                     <span class="knt-task-card-title">@Title(task)</span>
                     <span class="knt-task-card-dates">
-                        <span>Start</span><b>@TaskPanelRules.EffectiveStart(task).ToString("d")</b>
+                        <span>@WebTexts.NoteTaskEditor_Start</span><b>@TaskPanelRules.EffectiveStart(task).ToString("d")</b>
                         @if (task.EndDate != null)
                         {
-                            <span>End</span><b>@task.EndDate.Value.ToString("d")</b>
+                            <span>@WebTexts.NoteTaskEditor_End</span><b>@task.EndDate.Value.ToString("d")</b>
                         }
                         @if (task.ExpectedEndDate != null)
                         {
-                            <span>Expected end</span><b>@task.ExpectedEndDate.Value.ToString("d")</b>
+                            <span>@WebTexts.NoteTaskEditor_ExpectedEnd</span><b>@task.ExpectedEndDate.Value.ToString("d")</b>
                         }
                     </span>
                     <span class="knt-task-card-foot">
@@ -54,7 +54,7 @@
             }
             @if (Column.Tasks.Count < Column.TotalCount)
             {
-                <RadzenButton Text="@($"Load more ({Column.TotalCount - Column.Tasks.Count:N0} left)")" Icon="expand_more" Variant="Variant.Outlined"
+                <RadzenButton Text="@(string.Format(WebTexts.TasksPanelColumn_LoadMoreLeft, Column.TotalCount - Column.Tasks.Count))" Icon="expand_more" Variant="Variant.Outlined"
                               ButtonStyle="ButtonStyle.Base" Size="ButtonSize.Small" class="knt-tasks-column-more"
                               Disabled="@LoadingMore" Click="() => OnLoadMore.InvokeAsync(Column.Column)" />
             }
@@ -80,6 +80,6 @@
     public static string Title(NoteTaskDto task)
     {
         var topic = task.GetTopic();
-        return topic.Length > 0 ? topic : "(No topic)";
+        return topic.Length > 0 ? topic : WebTexts.NoteKTasks_NoTopic;
     }
 }

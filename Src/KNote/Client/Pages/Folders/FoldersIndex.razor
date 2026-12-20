@@ -12,10 +12,10 @@
 <KntIndexHeader Section="KntSections.Folders">
     <IndexMenu>
         <RadzenMenu>
-            <RadzenMenuItem Text="New folder ..." Icon="post_add"  Click="OnNew"></RadzenMenuItem>
-            <RadzenMenuItem Text="Edit folder ..." Icon="edit" Disabled="@(selectedFolder == null)" Click="@(() => OnEdit(selectedFolder!))"></RadzenMenuItem>
-            <RadzenMenuItem Text="Delete folder ..." Icon="delete" Disabled="@(selectedFolder == null || deleting.IsBusy)" Click="@(() => OnDelete(selectedFolder!))"></RadzenMenuItem>
-            <RadzenMenuItem Text="Refresh tree" Icon="refresh"  Click="OnRefreshTree" ></RadzenMenuItem>
+            <RadzenMenuItem Text="@WebTexts.FoldersIndex_NewFolder" Icon="post_add"  Click="OnNew"></RadzenMenuItem>
+            <RadzenMenuItem Text="@WebTexts.FoldersIndex_EditFolder" Icon="edit" Disabled="@(selectedFolder == null)" Click="@(() => OnEdit(selectedFolder!))"></RadzenMenuItem>
+            <RadzenMenuItem Text="@WebTexts.FoldersIndex_DeleteFolder" Icon="delete" Disabled="@(selectedFolder == null || deleting.IsBusy)" Click="@(() => OnDelete(selectedFolder!))"></RadzenMenuItem>
+            <RadzenMenuItem Text="@WebTexts.FoldersIndex_RefreshTree" Icon="refresh"  Click="OnRefreshTree" ></RadzenMenuItem>
         </RadzenMenu>
     </IndexMenu>
 </KntIndexHeader>
@@ -24,13 +24,13 @@
     @if (treeFailed)
     {
         <div class="knt-load-error">
-            <span class="knt-load-error-text"><RadzenIcon Icon="error" /> The folders could not be loaded.</span>
-            <RadzenButton Text="Retry" Icon="refresh" ButtonStyle="ButtonStyle.Primary" Size="ButtonSize.Small" Click="OnRefreshTree" />
+            <span class="knt-load-error-text"><RadzenIcon Icon="error" /> @WebTexts.FoldersIndex_TheFoldersCouldNotBeLoaded</span>
+            <RadzenButton Text="@WebTexts.FoldersIndex_Retry" Icon="refresh" ButtonStyle="ButtonStyle.Primary" Size="ButtonSize.Small" Click="OnRefreshTree" />
         </div>
     }
     else if (foldersTree == null)
     {
-        <RadzenLabel class="rz-m-2" Text="Loading tree folders ..." />
+        <RadzenLabel class="rz-m-2" Text="@WebTexts.FoldersIndex_LoadingTreeFolders" />
     }
     else
     {
@@ -118,8 +118,8 @@
     // A right click on a folder; the header buttons and a double click act on the selected one.
     private List<KntAction> ActionsOf(FolderDto folder) =>
     [
-        new("Edit", "edit", () => OnEdit(folder)),
-        new("Delete", "delete", () => OnDelete(folder), Danger: true)
+        new(WebTexts.FoldersIndex_Edit, "edit", () => OnEdit(folder)),
+        new(WebTexts.FoldersIndex_Delete, "delete", () => OnDelete(folder), Danger: true)
     ];
 
     async Task OnEdit(FolderDto folder)

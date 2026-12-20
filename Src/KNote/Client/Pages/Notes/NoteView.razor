@@ -18,12 +18,12 @@
 
 <PageTitle>@(note?.Topic ?? KntConst.AppName)</PageTitle>
 
-<ToolingHeader Title="Note view" Icon="article">
+<ToolingHeader Title="@WebTexts.NoteView_NoteView" Icon="article">
     <Buttons>
         <RadzenButton Icon="edit" Click="OnEdit" ButtonStyle="ButtonStyle.Primary" Disabled="@(note == null)"
-                      MouseEnter="@(args => tooltipService.Open(args, "Edit note", new TooltipOptions { Position = TooltipPosition.Left }))" />
+                      MouseEnter="@(args => tooltipService.Open(args, WebTexts.NoteView_EditNote, new TooltipOptions { Position = TooltipPosition.Left }))" />
         <RadzenButton Icon="close" Click="kntWindows.CloseAsync" ButtonStyle="ButtonStyle.Secondary"
-                      MouseEnter="@(args => tooltipService.Open(args, "Close", new TooltipOptions { Position = TooltipPosition.Left }))" />
+                      MouseEnter="@(args => tooltipService.Open(args, WebTexts.DeletedNotesDialog_Close, new TooltipOptions { Position = TooltipPosition.Left }))" />
     </Buttons>
 </ToolingHeader>
 
@@ -33,11 +33,11 @@
 }
 else if (notFound)
 {
-    <text>@(NoteNumber != null ? $"Note #{NoteNumber} not found." : "The note could not be loaded.")</text>
+    <text>@(NoteNumber != null ? string.Format(WebTexts.NoteView_NoteNotFound, NoteNumber) : WebTexts.NoteEdit_TheNoteCouldNotBeLoaded)</text>
 }
 else
 {
-    <text>Loading ... </text>
+    <text>@WebTexts.FolderEdit_Loading </text>
 }
 
 
@@ -54,7 +54,7 @@ else
     // browser blocks it).
     private async Task OnEdit()
     {
-        if (note != null && await access.CheckAsync(AuthenticationState, EnumRoles.Staff, "Editing notes"))
+        if (note != null && await access.CheckAsync(AuthenticationState, EnumRoles.Staff, WebTexts.NoteItem_EditingNotes))
             await kntWindows.OpenEditAsync(note.NoteId);
     }
 

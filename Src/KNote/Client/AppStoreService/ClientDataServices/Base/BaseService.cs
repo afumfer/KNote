@@ -1,5 +1,6 @@
 ﻿using KNote.Model;
 using System.Net.Http.Json;
+using KNote.Client.Resources;
 
 namespace KNote.Client.AppStoreService.ClientDataServices.Base;
 
@@ -52,7 +53,7 @@ public class BaseService
         catch (OperationCanceledException) when (timeoutSource.IsCancellationRequested)
         {
             var res = new Result<T>();
-            res.AddErrorMessage($"Error. The web server did not respond in {timeout!.Value.TotalSeconds:0} seconds.");
+            res.AddErrorMessage(string.Format(WebTexts.Base_ErrorTheWebServerDidNot, timeout!.Value.TotalSeconds));
             if (notifyErrors)
                 _appState.NotifyError(action, res.ErrorMessage);
             return res;
@@ -61,7 +62,7 @@ public class BaseService
         {
             // OperationCanceledException not asked for: HttpClient's timeout.
             var res = new Result<T>();
-            res.AddErrorMessage($"Error. The web server could not be reached: {ex.Message}");
+            res.AddErrorMessage(string.Format(WebTexts.Base_ErrorTheWebServerCouldNot, ex.Message));
             if (notifyErrors)
                 _appState.NotifyError(action, res.ErrorMessage);
             return res;
@@ -78,7 +79,7 @@ public class BaseService
         if (httpRes.StatusCode == System.Net.HttpStatusCode.Unauthorized && _appState.UserName != null)
         {
             res = new Result<T>();
-            res.AddErrorMessage("The session has ended. Sign in again.");
+            res.AddErrorMessage(WebTexts.Base_TheSessionHasEndedSignIn);
             _appState.NotifySessionEnded();
             return res;
         }
@@ -106,13 +107,13 @@ public class BaseService
         if (res == null)
         {
             res = new Result<T>();
-            res.AddErrorMessage($"Error. The web server has responded with the following message: StatusCode - {httpRes.StatusCode}. Reason Phrase - {httpRes.ReasonPhrase}");
+            res.AddErrorMessage(string.Format(WebTexts.Base_ErrorTheWebServerHasResponded, httpRes.StatusCode, httpRes.ReasonPhrase));
         }
 
         if (res.IsValid)
         {
             if (emitNotifySucess)
-                _appState.NotifySuccess(action, $"The action '{action}' has been executed.");
+                _appState.NotifySuccess(action, string.Format(WebTexts.Base_TheActionHasBeenExecuted, action));
         }
         else if (notifyErrors)
             _appState.NotifyError(action, res.ErrorMessage);
@@ -132,7 +133,7 @@ public class BaseService
     protected static Result<T> CancelledResult<T>()
     {
         var res = new Result<T>();
-        res.AddErrorMessage("The request was cancelled.");
+        res.AddErrorMessage(WebTexts.Base_TheRequestWasCancelled);
         return res;
     }
 

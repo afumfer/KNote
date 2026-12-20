@@ -13,7 +13,7 @@
 <div class="knt-note-preview @(pending ? "knt-note-preview-pending" : null)">
     @if (pending)
     {
-        <div class="knt-note-preview-bar" role="progressbar" aria-label="Loading the note"></div>
+        <div class="knt-note-preview-bar" role="progressbar" aria-label="@WebTexts.NotePreviewPane_LoadingTheNote"></div>
     }
     @if (note != null)
     {
@@ -23,7 +23,7 @@
     }
     else
     {
-        <div class="knt-note-preview-empty">@(NoteId == null ? "Select a note to preview it." : loadFailed ? "The note could not be loaded." : "Loading ...")</div>
+        <div class="knt-note-preview-empty">@(NoteId == null ? WebTexts.NotePreviewPane_SelectANoteToPreviewIt : loadFailed ? WebTexts.NoteEdit_TheNoteCouldNotBeLoaded : WebTexts.FolderEdit_Loading)</div>
     }
 </div>
 

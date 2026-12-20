@@ -11,11 +11,11 @@
 
 @if (folder != null)
 {
-    <FolderForm Title="Edit folder" OnValidSubmit="OnSave" OnExit="OnExit" Saving="saving.IsBusy" Folder="folder" />
+    <FolderForm Title="@WebTexts.FolderDialogs_EditFolder" OnValidSubmit="OnSave" OnExit="OnExit" Saving="saving.IsBusy" Folder="folder" />
 }
 else
 {
-    <text>Loading ... </text>
+    <text>@WebTexts.FolderEdit_Loading </text>
 }
 
 @code {
@@ -38,7 +38,7 @@ else
         var parseOk = Guid.TryParse(FolderId, out id);
         if (!parseOk)
         {
-            await dialogService.Alert("Invalid folder identifier.");
+            await dialogService.Alert(WebTexts.FolderEdit_InvalidFolderIdentifier);
             CloseDialog(null);
             return;
         }
@@ -107,9 +107,9 @@ else
         if (folder.IsDirty())
         {
             var resultDialog = await dialogService.Confirm(
-                @"Do you want to leave the page and lose your changes?",
+                WebTexts.FolderEdit_DoYouWantToLeaveThe,
                 $"{KntConst.AppName}",
-                new ConfirmOptions() { OkButtonText = "Yes", CancelButtonText = "No" });
+                new ConfirmOptions() { OkButtonText = WebTexts.FolderDialogs_Yes, CancelButtonText = "No" });
 
             if (resultDialog == true)
             {

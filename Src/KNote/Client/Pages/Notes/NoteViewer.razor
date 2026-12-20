@@ -15,12 +15,12 @@
                      class="rz-pb-2 rz-border-bottom">
             <RadzenText TextStyle="TextStyle.H5" TagName="TagName.H4" class="rz-m-0">@Note.Topic</RadzenText>
             <RadzenStack Orientation="Orientation.Horizontal" Gap="0" class="rz-m-0">
-                <RadzenButton Text="Graph ..." Icon="@NoteGraph.Icon" Variant="Variant.Text" Size="ButtonSize.Small" Click="OnGraph"
-                              MouseEnter="@(args => tooltipService.Open(args, "The note and its relations, drawn"))" />
+                <RadzenButton Text="@WebTexts.NoteTraceNotes_Graph" Icon="@NoteGraph.Icon" Variant="Variant.Text" Size="ButtonSize.Small" Click="OnGraph"
+                              MouseEnter="@(args => tooltipService.Open(args, WebTexts.NoteTraceNotes_TheNoteAndItsRelationsDrawn))" />
                 @if (canSuggest)
                 {
-                    <RadzenButton Text="Suggested" Icon="@NoteSuggestedRelations.Icon" Variant="Variant.Text" Size="ButtonSize.Small" Click="OnSuggested"
-                                  MouseEnter="@(args => tooltipService.Open(args, "The notes KNote finds related to this one: cited, citing it or similar"))" />
+                    <RadzenButton Text="@WebTexts.NoteGraph_Suggested" Icon="@NoteSuggestedRelations.Icon" Variant="Variant.Text" Size="ButtonSize.Small" Click="OnSuggested"
+                                  MouseEnter="@(args => tooltipService.Open(args, WebTexts.NoteViewer_TheNotesKNoteFindsRelatedTo))" />
                 }
             </RadzenStack>
         </RadzenStack>
@@ -33,10 +33,10 @@
             <span class="knt-note-footer-number">#@Note.NoteNumber</span>
             @if (!string.IsNullOrWhiteSpace(Note.Tags))
             {
-                <span>Tags: @Note.Tags</span>
+                <span>@string.Format(WebTexts.NoteViewer_Tags, Note.Tags)</span>
             }
-            <span>Created: @Note.CreationDateTime.ToString("g")</span>
-            <span>Modified: @Note.ModificationDateTime.ToString("g")</span>
+            <span>@string.Format(WebTexts.NoteViewer_Created, Note.CreationDateTime.ToString("g"))</span>
+            <span>@string.Format(WebTexts.NoteViewer_Modified, Note.ModificationDateTime.ToString("g"))</span>
         </div>
     </RadzenStack>
 </RadzenCard>
@@ -68,7 +68,7 @@
     private Task OnGraph() => kntWindows.OpenGraphAsync(Note.NoteId);
 
     private Task OnSuggested() =>
-        dialogService.OpenAsync<NoteSuggestedRelationsDialog>("Suggested by KNote",
+        dialogService.OpenAsync<NoteSuggestedRelationsDialog>(WebTexts.NoteSuggestedRelations_SuggestedByKNote,
             new Dictionary<string, object?> { { "NoteId", Note.NoteId }, { "Subtitle", $"#{Note.NoteNumber} · {Note.Topic}" } },
             KntDialogs.Framed(KntDialogs.Medium()));
 

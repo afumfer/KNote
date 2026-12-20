@@ -1,5 +1,6 @@
 ﻿using KNote.Client.AppStoreService;
 using Microsoft.JSInterop;
+using KNote.Client.Resources;
 
 namespace KNote.Client.Helpers;
 
@@ -19,7 +20,7 @@ public static class IJSRuntimeExtensionMethods
         }
         catch (JSException)
         {
-            appState.NotifyError("Load page", $"Error. Part of the page ({path.TrimStart('.', '/')}) could not be loaded: the web server may not be reachable.");
+            appState.NotifyError(WebTexts.IJSRuntimeExtensionMethods_LoadPage, string.Format(WebTexts.IJSRuntimeExtensionMethods_ErrorPartOfThePageCould, path.TrimStart('.', '/')));
             return null;
         }
     }

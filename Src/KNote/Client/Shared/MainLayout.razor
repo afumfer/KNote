@@ -124,8 +124,8 @@
         if (repositoryChanged)
         {
             navigationManager.NavigateTo("");
-            notificationService.Notify(new NotificationMessage { Severity = NotificationSeverity.Info, Summary = "Session changed",
-                Detail = "The session was started in another repository in another tab of the app.", Duration = 6000 });
+            notificationService.Notify(new NotificationMessage { Severity = NotificationSeverity.Info, Summary = WebTexts.MainLayout_SessionChanged,
+                Detail = WebTexts.MainLayout_TheSessionWasStartedInAnother, Duration = 6000 });
         }
     }
 
@@ -135,11 +135,11 @@
     {
         var renewed = await loginService.SessionRefusedAsync();
         if (renewed == true)
-            notificationService.Notify(new NotificationMessage { Severity = NotificationSeverity.Info, Summary = "Session renewed",
-                Detail = "Your session was renewed in another window of the app. Try again.", Duration = 6000 });
+            notificationService.Notify(new NotificationMessage { Severity = NotificationSeverity.Info, Summary = WebTexts.WindowLayout_SessionRenewed,
+                Detail = WebTexts.WindowLayout_YourSessionWasRenewedInAnother, Duration = 6000 });
         else if (renewed == false)
-            notificationService.Notify(new NotificationMessage { Severity = NotificationSeverity.Warning, Summary = "Session ended",
-                Detail = "Your session has ended: it expired or your password was changed. Sign in again.", Duration = 12000 });
+            notificationService.Notify(new NotificationMessage { Severity = NotificationSeverity.Warning, Summary = WebTexts.WindowLayout_SessionEnded,
+                Detail = WebTexts.WindowLayout_YourSessionHasEndedItExpired, Duration = 12000 });
     }
 
     private async Task ToggleMenuAsync()

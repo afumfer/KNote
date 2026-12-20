@@ -11,7 +11,7 @@
 @inject TooltipService tooltipService
 
 <RadzenStack Gap="0.25rem">
-    <RadzenFormField Text="@(filters.Count == 0 ? "No saved filters" : SavedNotesFilterRules.Label)" Variant="Variant.Outlined" Component="SavedFilter"
+    <RadzenFormField Text="@(filters.Count == 0 ? WebTexts.NotesSavedFilters_NoSavedFilters : SavedNotesFilterRules.Label)" Variant="Variant.Outlined" Component="SavedFilter"
                      MouseEnter="@(args => Help(args, SavedNotesFilterRules.ListHelp, TooltipPosition.Right))">
         <Start><RadzenIcon Icon="bookmark" /></Start>
         <ChildContent>
@@ -93,7 +93,7 @@
         await Selected.InvokeAsync(filter);
     }
 
-    private Task<bool> CanSaveAsync() => access.CheckAsync(AuthenticationState, EnumRoles.Staff, "Saving filters");
+    private Task<bool> CanSaveAsync() => access.CheckAsync(AuthenticationState, EnumRoles.Staff, WebTexts.NotesSavedFilters_SavingFilters);
 
     private Task OnSave() => saving.RunAsync(async () =>
     {
@@ -113,7 +113,7 @@
     {
         if (!await CanSaveAsync())
             return;
-        var result = await dialogService.OpenAsync<SavedFilterName>("Saved filter",
+        var result = await dialogService.OpenAsync<SavedFilterName>(WebTexts.NotesFilterCriteria_SavedFilter,
             new Dictionary<string, object?> { { "Filter", filter }, { "Filters", filters } }, KntDialogs.Framed(KntDialogs.Small()));
         if (result is not SavedNotesFilterDto saved)
             return;
@@ -133,8 +133,8 @@
     {
         if (Chosen == null || !await CanSaveAsync())
             return;
-        var confirmed = await dialogService.Confirm(SavedNotesFilterRules.DeleteQuestion(Chosen.Name), "Delete filter",
-            new ConfirmOptions { OkButtonText = "Yes", CancelButtonText = "No" });
+        var confirmed = await dialogService.Confirm(SavedNotesFilterRules.DeleteQuestion(Chosen.Name), WebTexts.SavedFilterWebApi_DeleteFilter,
+            new ConfirmOptions { OkButtonText = WebTexts.FolderDialogs_Yes, CancelButtonText = "No" });
         if (confirmed != true)
             return;
         var result = await store.SavedFilters.DeleteAsync(Chosen.NoteId);

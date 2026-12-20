@@ -10,10 +10,10 @@
                         class="knt-admin-list knt-list" AllowAlternatingRows="false"
                         SelectionMode="DataGridSelectionMode.Single" @bind-Value="selection">
             <Columns>
-                <RadzenDataGridColumn TItem="SystemTypeRow" Property="Name" Title="Name" Width="35%" />
-                <RadzenDataGridColumn TItem="SystemTypeRow" Property="Description" Title="Description" />
+                <RadzenDataGridColumn TItem="SystemTypeRow" Property="Name" Title="@WebTexts.Folder_Name" Width="35%" />
+                <RadzenDataGridColumn TItem="SystemTypeRow" Property="Description" Title="@WebTexts.Note_Description" />
                 <RadzenDataGridColumn TItem="SystemTypeRow" Title="@SystemTypes.InRepositoryColumn" Width="140px">
-                    <Template Context="row">@(row.InRepository ? "Yes" : "No")</Template>
+                    <Template Context="row">@(row.InRepository ? WebTexts.FolderDialogs_Yes : "No")</Template>
                 </RadzenDataGridColumn>
             </Columns>
         </RadzenDataGrid>

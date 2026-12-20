@@ -5,6 +5,7 @@ using KNote.Model;
 using KNote.Model.Dto;
 using Microsoft.AspNetCore.Components;
 using Radzen;
+using KNote.Client.Resources;
 
 namespace KNote.Client.Auth;
 
@@ -57,7 +58,7 @@ public class KntSignIn
 
     private async Task SignInCoreAsync(bool goHome)
     {
-        UserCredentialsDto? credentials = await dialogService.OpenAsync<Login>($"{KntConst.AppName} login",
+        UserCredentialsDto? credentials = await dialogService.OpenAsync<Login>(string.Format(WebTexts.SignIn_Login, KntConst.AppName),
             new Dictionary<string, object?>(), KntDialogs.Framed(KntDialogs.Small()));
         if (credentials == null)
             return;
@@ -70,7 +71,7 @@ public class KntSignIn
     private async Task ChangeRepositoryCoreAsync()
     {
         var current = loginService.RepositoryId;
-        UserCredentialsDto? credentials = await dialogService.OpenAsync<Login>("Change repository",
+        UserCredentialsDto? credentials = await dialogService.OpenAsync<Login>(WebTexts.SignIn_ChangeRepository,
             new Dictionary<string, object?> { { "UserName", store.AppState.UserName }, { "ChangingRepository", true } },
             KntDialogs.Framed(KntDialogs.Small()));
         if (credentials == null)
@@ -81,10 +82,10 @@ public class KntSignIn
             return;
         if (result.success && AuthenticationProviderJWT.RepositoryIdOf(result.token) == current)
         {
-            notificationService.Notify(new NotificationMessage { Severity = NotificationSeverity.Info, Summary = "Change repository",
+            notificationService.Notify(new NotificationMessage { Severity = NotificationSeverity.Info, Summary = WebTexts.SignIn_ChangeRepository,
                 Detail = result.Repositories == null && credentials.RepositoryId == null
-                    ? "Your user has no other repository in this server."
-                    : "You are still in the same repository.", Duration = 6000 });
+                    ? WebTexts.SignIn_YourUserHasNoOtherRepository
+                    : WebTexts.SignIn_YouAreStillInTheSame, Duration = 6000 });
             return;
         }
 
@@ -100,7 +101,7 @@ public class KntSignIn
         if (result?.Repositories is not { Count: > 1 } repositories)
             return result;
 
-        Guid? repositoryId = await dialogService.OpenAsync<ChooseRepository>("Choose a repository",
+        Guid? repositoryId = await dialogService.OpenAsync<ChooseRepository>(WebTexts.SignIn_ChooseARepository,
             new Dictionary<string, object?> { { "Repositories", repositories }, { "CurrentRepositoryId", currentRepositoryId } },
             KntDialogs.Framed(KntDialogs.Small()));
         if (repositoryId == null)
@@ -112,7 +113,7 @@ public class KntSignIn
 
     private async Task RegisterCoreAsync(bool goHome)
     {
-        UserRegisterDto? newUser = await dialogService.OpenAsync<Register>("Register",
+        UserRegisterDto? newUser = await dialogService.OpenAsync<Register>(WebTexts.SignIn_Register,
             new Dictionary<string, object?>(), KntDialogs.Framed(KntDialogs.Medium()));
         if (newUser == null)
             return;
@@ -125,11 +126,11 @@ public class KntSignIn
     {
         if (result == null || !result.success)
         {
-            await dialogService.Alert(result?.error ?? "The user could not be signed in.", "Error", new AlertOptions { OkButtonText = "OK" });
+            await dialogService.Alert(result?.error ?? WebTexts.SignIn_TheUserCouldNotBeSigned, WebTexts.SignIn_Error, new AlertOptions { OkButtonText = "OK" });
             return;
         }
 
-        notificationService.Notify(new NotificationMessage { Severity = NotificationSeverity.Success, Summary = "Login user.", Detail = "Authenticated use.", Duration = 3000 });
+        notificationService.Notify(new NotificationMessage { Severity = NotificationSeverity.Success, Summary = WebTexts.SignIn_LoginUser, Detail = WebTexts.SignIn_AuthenticatedUse, Duration = 3000 });
         await loginService.Login(result.token);
         if (goHome)
             navigationManager.NavigateTo("");

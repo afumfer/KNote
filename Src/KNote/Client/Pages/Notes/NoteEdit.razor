@@ -23,7 +23,7 @@
 @if (changedElsewhere)
 {
     <RadzenAlert AlertStyle="AlertStyle.Warning" Variant="Variant.Flat" Shade="Shade.Lighter" Size="AlertSize.ExtraSmall" AllowClose="false" class="rz-mx-0 rz-mt-0 rz-mb-1">
-        This note was changed elsewhere. Saving it now may replace those changes: close it and open it again to see them.
+        @WebTexts.NoteEdit_ThisNoteWasChangedElsewhereSaving
     </RadzenAlert>
 }
 @if (showForm)
@@ -33,11 +33,11 @@
 }
 else if (loadFailed)
 {
-    <text>The note could not be loaded.</text>
+    <text>@WebTexts.NoteEdit_TheNoteCouldNotBeLoaded</text>
 }
 else
 {
-    <text>Loading ... </text>
+    <text>@WebTexts.FolderEdit_Loading </text>
 }
 
 @code {
@@ -217,7 +217,7 @@ else
                 await kntWindows.NotifyNoteSavedAsync(note.NoteId);
             }
             if (result.Entity.Notices.Count > 0)
-                await dialogService.Alert(string.Join(" ", result.Entity.Notices), restored ? "Version restored" : "Restore",
+                await dialogService.Alert(string.Join(" ", result.Entity.Notices), restored ? WebTexts.NoteEdit_VersionRestored : WebTexts.NoteEdit_Restore,
                     new AlertOptions { OkButtonText = "Ok" });
         });
         return restored;
@@ -231,9 +231,9 @@ else
         if (note != null && note.IsDirty())
         {
             var resultDialog = await dialogService.Confirm(
-                @"Do you want to close the window and lose your changes?",
+                WebTexts.NoteEdit_DoYouWantToCloseThe,
                 $"{KntConst.AppName}",
-                new ConfirmOptions() { OkButtonText = "Yes", CancelButtonText = "No" });
+                new ConfirmOptions() { OkButtonText = WebTexts.FolderDialogs_Yes, CancelButtonText = "No" });
 
             if (resultDialog != true)
                 return;
@@ -249,9 +249,9 @@ else
             return;
 
         var resultDialog = await dialogService.Confirm(
-            "Do you want to leave the note and lose your changes?",
+            WebTexts.NoteEdit_DoYouWantToLeaveThe,
             $"{KntConst.AppName}",
-            new ConfirmOptions() { OkButtonText = "Yes", CancelButtonText = "No" });
+            new ConfirmOptions() { OkButtonText = WebTexts.FolderDialogs_Yes, CancelButtonText = "No" });
 
         if (resultDialog != true)
             context.PreventNavigation();

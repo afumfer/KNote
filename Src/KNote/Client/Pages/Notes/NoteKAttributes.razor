@@ -10,13 +10,13 @@
 {
     <div class="knt-empty-state">
         <RadzenIcon Icon="fact_check" />
-        <div class="knt-empty-state-title">This note has no attributes</div>
-        <div class="knt-empty-state-text">Choose a type in Overview: the note gets the attributes of its type.</div>
+        <div class="knt-empty-state-title">@WebTexts.NoteKAttributes_ThisNoteHasNoAttributes</div>
+        <div class="knt-empty-state-text">@WebTexts.NoteKAttributes_ChooseATypeInOverviewThe</div>
     </div>
 }
 else
 {
-    <KntFormSection Icon="fact_check" Title="Attributes" Description="The fields of the note's type, and the ones of all the notes.">
+    <KntFormSection Icon="fact_check" Title="@WebTexts.Note_Attributes" Description="@WebTexts.NoteKAttributes_TheFieldsOfTheNoteS">
         <RadzenRow Gap="1rem">
             @foreach (var KAttribute in Attributes)
             {
@@ -53,13 +53,13 @@ else
                                             Data="@KAttribute.TagsValues" TextProperty="Value" ValueProperty="Key"
                                             Value="@SelectedTags(KAttribute)"
                                             ValueChanged="@((IEnumerable<string> tags) => onAttributeChange(KAttribute, string.Join(", ", tags ?? [])))"
-                                            Placeholder="Choose tags" />
+                                            Placeholder="@WebTexts.NoteKAttributes_ChooseTags" />
                         }
                         else if (KAttribute.KAttributeDataType == EnumKAttributeDataType.TabulatedValue)
                         {
                             <RadzenDropDown TValue="string" @bind-Value="@KAttribute.ValueTabulate"
                                             Data="@KAttribute.TabulatedValues" TextProperty="Value" ValueProperty="Value"
-                                            AllowClear="true" Placeholder="Choose a value" />
+                                            AllowClear="true" Placeholder="@WebTexts.NoteKAttributeFilterSelector_ChooseAValue" />
                         }
                     </KntField>
                 </RadzenColumn>

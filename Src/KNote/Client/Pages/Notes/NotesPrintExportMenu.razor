@@ -16,11 +16,11 @@
 @inject KntAccess access
 
 @* The last item of the bar: its dropdown opens to the left (knt-menu-end, KntIndexHeader). *@
-<RadzenMenuItem Text="Print/Export" Icon="print" class="knt-menu-separator knt-menu-end">
-    <RadzenMenuItem Text="Print list ..." Icon="table_rows" Click="PrintListAsync" />
-    <RadzenMenuItem Text="Print as book ..." Icon="menu_book" Click="PrintBookAsync" />
-    <RadzenMenuItem Text="Print note details ..." Icon="description" Disabled="@(Grid?.Current == null)" Click="PrintNoteAsync" />
-    <RadzenMenuItem Text="Export to CSV ..." Icon="download" Click="ExportCsv" />
+<RadzenMenuItem Text="@WebTexts.NotesPrintExportMenu_PrintExport" Icon="print" class="knt-menu-separator knt-menu-end">
+    <RadzenMenuItem Text="@WebTexts.NotesPrintExportMenu_PrintList" Icon="table_rows" Click="PrintListAsync" />
+    <RadzenMenuItem Text="@WebTexts.NotesPrintExportMenu_PrintAsBook" Icon="menu_book" Click="PrintBookAsync" />
+    <RadzenMenuItem Text="@WebTexts.NotesPrintExportMenu_PrintNoteDetails" Icon="description" Disabled="@(Grid?.Current == null)" Click="PrintNoteAsync" />
+    <RadzenMenuItem Text="@WebTexts.NotesPrintExportMenu_ExportToCSV" Icon="download" Click="ExportCsv" />
 </RadzenMenuItem>
 
 @code {
@@ -38,7 +38,7 @@
 
     private IJSObjectReference? module;
 
-    private Task<bool> CanReportAsync() => access.CheckAsync(AuthenticationState, EnumRoles.Staff, "Printing and exporting notes");
+    private Task<bool> CanReportAsync() => access.CheckAsync(AuthenticationState, EnumRoles.Staff, WebTexts.NotesPrintExportMenu_PrintingAndExportingNotes);
 
     private async Task PrintListAsync()
     {
@@ -46,7 +46,7 @@
             return;
 
         var request = BuildRequest();
-        await KntReportPreview.OpenAsync(dialogService, "Notes list", ListName, _ => store.Reports.GetNotesListAsync(request));
+        await KntReportPreview.OpenAsync(dialogService, WebTexts.NotesPrintExportMenu_NotesList, ListName, _ => store.Reports.GetNotesListAsync(request));
     }
 
     private async Task PrintBookAsync()
@@ -57,16 +57,16 @@
         var notesCount = Grid!.TotalCount;
         if (LargeNotesBook.Is(notesCount))
         {
-            var confirmed = await dialogService.Confirm($"{LargeNotesBook.Warning(notesCount)} Do you want to continue?", "Notes book",
-                new ConfirmOptions { OkButtonText = "Yes", CancelButtonText = "No" });
+            var confirmed = await dialogService.Confirm(string.Format(WebTexts.NotesPrintExportMenu_DoYouWantToContinue, LargeNotesBook.Warning(notesCount)), WebTexts.NotesPrintExportMenu_NotesBook,
+                new ConfirmOptions { OkButtonText = WebTexts.FolderDialogs_Yes, CancelButtonText = "No" });
             if (confirmed != true)
                 return;
         }
 
         var request = BuildRequest();
-        await KntReportPreview.OpenAsync(dialogService, "Notes book", ListName,
+        await KntReportPreview.OpenAsync(dialogService, WebTexts.NotesPrintExportMenu_NotesBook, ListName,
             cancellationToken => store.Reports.GetNotesBookAsync(request, cancellationToken),
-            $"Generating the book ({notesCount} {(notesCount == 1 ? "note" : "notes")}) ...");
+            notesCount == 1 ? WebTexts.NotesPrintExportMenu_GeneratingTheBookOne : string.Format(WebTexts.NotesPrintExportMenu_GeneratingTheBookMany, notesCount));
     }
 
     private async Task PrintNoteAsync()
@@ -75,7 +75,7 @@
         if (note == null || !await CanReportAsync())
             return;
 
-        await KntReportPreview.OpenAsync(dialogService, "Note details", $"#{note.NoteNumber} {note.Topic}",
+        await KntReportPreview.OpenAsync(dialogService, WebTexts.NotesPrintExportMenu_NoteDetails, $"#{note.NoteNumber} {note.Topic}",
             _ => store.Reports.GetNoteDetailAsync(note.NoteId));
     }
 
@@ -102,8 +102,9 @@
         notificationService.Notify(new NotificationMessage
         {
             Severity = NotificationSeverity.Success,
-            Summary = "Export to CSV",
-            Detail = $"Notes list exported ({notesCount} {(notesCount == 1 ? "note" : "notes")}): {result.Entity.FileName}"
+            Summary = WebTexts.NotesPrintExportMenu_ExportToCSV2,
+            Detail = notesCount == 1 ? string.Format(WebTexts.NotesPrintExportMenu_ExportedOne, result.Entity.FileName)
+                : string.Format(WebTexts.NotesPrintExportMenu_ExportedMany, notesCount, result.Entity.FileName)
         });
     }
 
@@ -116,7 +117,7 @@
         {
             Severity = NotificationSeverity.Info,
             Summary = "Print/Export",
-            Detail = $"There are no notes in the list to {action}."
+            Detail = string.Format(WebTexts.NotesPrintExportMenu_ThereAreNoNotesInThe, action)
         });
         return false;
     }

@@ -1,4 +1,5 @@
 using Radzen;
+using KNote.Client.Resources;
 
 namespace KNote.Client.Shared;
 
@@ -15,11 +16,11 @@ public static class KntThemes
 
     public static readonly KntThemeFamily[] Families =
     [
-        new("Software", "software", "software-dark"),
-        new("Standard", "standard", "standard-dark"),
-        new("Material", "material", "material-dark"),
-        new("Humanistic", "humanistic", "humanistic-dark"),
-        new("Default", "default", "dark")
+        new(WebTexts.Themes_Software, "software", "software-dark"),
+        new(WebTexts.Themes_Standard, "standard", "standard-dark"),
+        new(WebTexts.Themes_Material, "material", "material-dark"),
+        new(WebTexts.Themes_Humanistic, "humanistic", "humanistic-dark"),
+        new(WebTexts.Themes_Default, "default", "dark")
     ];
 
     public static bool IsKnown(string? theme) => Families.Any(f => f.Light == theme || f.Dark == theme);

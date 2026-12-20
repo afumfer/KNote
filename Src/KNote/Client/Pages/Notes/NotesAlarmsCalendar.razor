@@ -23,59 +23,59 @@
     <RadzenCard class="rz-p-2 knt-alarms-toolbar">
         <RadzenStack Gap="0.5rem">
             <RadzenStack Orientation="Orientation.Horizontal" AlignItems="AlignItems.Center" Wrap="FlexWrap.Wrap" Gap="0.5rem 1rem">
-                <RadzenSelectBar TValue="int" Value="viewIndex" Change="OnViewChanged" Size="ButtonSize.Small" aria-label="Calendar view">
+                <RadzenSelectBar TValue="int" Value="viewIndex" Change="OnViewChanged" Size="ButtonSize.Small" aria-label="@WebTexts.NotesAlarmsCalendar_CalendarView">
                     <Items>
-                        <RadzenSelectBarItem Text="Day" Value="0" />
-                        <RadzenSelectBarItem Text="Week" Value="1" />
-                        <RadzenSelectBarItem Text="Month" Value="2" />
+                        <RadzenSelectBarItem Text="@WebTexts.NotesAlarmsCalendar_Day" Value="0" />
+                        <RadzenSelectBarItem Text="@WebTexts.NotesAlarmsCalendar_Week" Value="1" />
+                        <RadzenSelectBarItem Text="@WebTexts.NotesAlarmsCalendar_Month" Value="2" />
                     </Items>
                 </RadzenSelectBar>
                 <RadzenStack Orientation="Orientation.Horizontal" AlignItems="AlignItems.Center" Gap="0.25rem">
                     <RadzenButton Icon="chevron_left" Variant="Variant.Text" ButtonStyle="ButtonStyle.Base" Size="ButtonSize.Small"
-                                  Click="@(() => MoveAsync(-1))" aria-label="@($"Previous {ViewName}")" title="@($"Previous {ViewName}")" />
-                    <RadzenButton Text="Today" ButtonStyle="ButtonStyle.Primary" Size="ButtonSize.Small" Click="TodayAsync" />
+                                  Click="@(() => MoveAsync(-1))" aria-label="@(string.Format(WebTexts.NotesAlarmsCalendar_Previous, ViewName))" title="@(string.Format(WebTexts.NotesAlarmsCalendar_Previous, ViewName))" />
+                    <RadzenButton Text="@WebTexts.NotesAlarmsCalendar_Today" ButtonStyle="ButtonStyle.Primary" Size="ButtonSize.Small" Click="TodayAsync" />
                     <RadzenButton Icon="chevron_right" Variant="Variant.Text" ButtonStyle="ButtonStyle.Base" Size="ButtonSize.Small"
-                                  Click="@(() => MoveAsync(1))" aria-label="@($"Next {ViewName}")" title="@($"Next {ViewName}")" />
+                                  Click="@(() => MoveAsync(1))" aria-label="@(string.Format(WebTexts.NotesAlarmsCalendar_Next, ViewName))" title="@(string.Format(WebTexts.NotesAlarmsCalendar_Next, ViewName))" />
                 </RadzenStack>
                 <span class="knt-alarms-title" aria-live="polite">@scheduler?.SelectedView?.Title</span>
-                <RadzenButton Text="Refresh" Icon="refresh" Variant="Variant.Text" ButtonStyle="ButtonStyle.Base" Size="ButtonSize.Small"
-                              Click="ReloadAsync" IsBusy="@(reading > 0)" BusyText="Refresh" />
+                <RadzenButton Text="@WebTexts.DeletedNotesDialog_Refresh" Icon="refresh" Variant="Variant.Text" ButtonStyle="ButtonStyle.Base" Size="ButtonSize.Small"
+                              Click="ReloadAsync" IsBusy="@(reading > 0)" BusyText="@WebTexts.DeletedNotesDialog_Refresh" />
                 @if (loadFailed)
                 {
                     <span class="knt-alarms-summary">
-                        <span class="knt-load-error-text"><RadzenIcon Icon="error" /> The alarms could not be loaded.</span>
-                        <RadzenButton Text="Retry" Icon="refresh" ButtonStyle="ButtonStyle.Primary" Size="ButtonSize.Small" Click="ReloadAsync" />
+                        <span class="knt-load-error-text"><RadzenIcon Icon="error" /> @WebTexts.NotesAlarmsCalendar_TheAlarmsCouldNotBeLoaded</span>
+                        <RadzenButton Text="@WebTexts.FoldersIndex_Retry" Icon="refresh" ButtonStyle="ButtonStyle.Primary" Size="ButtonSize.Small" Click="ReloadAsync" />
                     </span>
                 }
             </RadzenStack>
 
             <RadzenStack Orientation="Orientation.Horizontal" AlignItems="AlignItems.Center" Wrap="FlexWrap.Wrap" Gap="0.5rem 0.75rem" class="knt-alarms-filters">
-                <RadzenFormField Text="User" Variant="Variant.Outlined">
+                <RadzenFormField Text="@WebTexts.AlarmDetailPane_User" Variant="Variant.Outlined">
                     <Start><RadzenIcon Icon="person" /></Start>
                     <ChildContent>
                         <RadzenDropDown TValue="Guid" @bind-Value="userId" Change="ReloadAsync" Data="@userOptions" TextProperty="Text" ValueProperty="Id"
                                         AllowFiltering="true" FilterCaseSensitivity="FilterCaseSensitivity.CaseInsensitive" InputSize="InputSize.Small" />
                     </ChildContent>
                 </RadzenFormField>
-                <RadzenFormField Text="Periodicity" Variant="Variant.Outlined">
+                <RadzenFormField Text="@WebTexts.AlarmDetailPane_Periodicity" Variant="Variant.Outlined">
                     <Start><RadzenIcon Icon="repeat" /></Start>
                     <ChildContent>
                         <RadzenDropDown TValue="IEnumerable<EnumAlarmType>" @bind-Value="alarmTypes" Change="ReloadAsync" Multiple="true" AllowClear="true"
-                                        Data="@KntAlarmTexts.Periodicities" TextProperty="Text" ValueProperty="Value" Placeholder="All"
+                                        Data="@KntAlarmTexts.Periodicities" TextProperty="Text" ValueProperty="Value" Placeholder="@WebTexts.NotesAlarmsCalendar_All"
                                         MaxSelectedLabels="2" InputSize="InputSize.Small" />
                     </ChildContent>
                 </RadzenFormField>
-                <RadzenFormField Text="Notification" Variant="Variant.Outlined">
+                <RadzenFormField Text="@WebTexts.AlarmDetailPane_Notification" Variant="Variant.Outlined">
                     <Start><RadzenIcon Icon="notifications" /></Start>
                     <ChildContent>
                         <RadzenDropDown TValue="IEnumerable<EnumNotificationType>" @bind-Value="notificationTypes" Change="ReloadAsync" Multiple="true" AllowClear="true"
-                                        Data="@KntAlarmTexts.Notifications" TextProperty="Text" ValueProperty="Value" Placeholder="All"
+                                        Data="@KntAlarmTexts.Notifications" TextProperty="Text" ValueProperty="Value" Placeholder="@WebTexts.NotesAlarmsCalendar_All"
                                         MaxSelectedLabels="2" InputSize="InputSize.Small" />
                     </ChildContent>
                 </RadzenFormField>
                 <RadzenStack Orientation="Orientation.Horizontal" AlignItems="AlignItems.Center" Gap="0.5rem">
                     <RadzenSwitch @bind-Value="includeDeactivated" Change="@(_ => ReloadAsync())" Name="IncludeDeactivated" />
-                    <RadzenLabel Text="Include deactivated" Component="IncludeDeactivated" />
+                    <RadzenLabel Text="@WebTexts.NotesAlarmsCalendar_IncludeDeactivated" Component="IncludeDeactivated" />
                 </RadzenStack>
             </RadzenStack>
         </RadzenStack>
@@ -128,7 +128,7 @@
     private int initialViewIndex;
     private bool canEdit;
 
-    private List<UserOption> userOptions = new() { new(AllUsers, "All users") };
+    private List<UserOption> userOptions = new() { new(AllUsers, WebTexts.NotesAlarmsCalendar_AllUsers) };
     private Guid userId = AllUsers;
     private IEnumerable<EnumAlarmType> alarmTypes = Array.Empty<EnumAlarmType>();
     private IEnumerable<EnumNotificationType> notificationTypes = Array.Empty<EnumNotificationType>();
@@ -161,9 +161,9 @@
             if (calendar == null)
                 return " ";
             if (calendar.Alarms.Count == 0)
-                return "No alarms in this period";
+                return WebTexts.NotesAlarmsCalendar_NoAlarmsInThisPeriod;
             var text = $"{calendar.Alarms.Count} {(calendar.Alarms.Count == 1 ? "alarm" : "alarms")} · {calendar.Occurrences.Count} {(calendar.Occurrences.Count == 1 ? "activation" : "activations")}";
-            return calendar.Truncated ? text + " (too many: only the first ones are shown)" : text;
+            return calendar.Truncated ? text + WebTexts.NotesAlarmsCalendar_TooManyOnlyTheFirstOnes : text;
         }
     }
 
@@ -412,7 +412,7 @@
             var end = occurrence.DateTime.AddMinutes(30);
             End = end.Date > occurrence.DateTime.Date ? occurrence.DateTime.Date.AddDays(1).AddTicks(-1) : end;
             Text = $"#{alarm.NoteNumber} {alarm.NoteTopic}" +
-                (occurrence.Count > 1 ? $" ({KntAlarmTexts.Periodicity(alarm).ToLowerInvariant()}, {occurrence.Count} times)" : "");
+                (occurrence.Count > 1 ? string.Format(WebTexts.NotesAlarmsCalendar_Times, KntAlarmTexts.Periodicity(alarm).ToLowerInvariant(), occurrence.Count) : "");
         }
 
         public AlarmCalendarItemDto Alarm { get; }

@@ -13,10 +13,10 @@
         {
             @* The reason the Server gives; if it is for good (the copy is no longer kept...), no «Retry». *@
             <div class="knt-load-error">
-                <span class="knt-load-error-text">@(string.IsNullOrEmpty(error) ? "The version could not be loaded." : error)</span>
+                <span class="knt-load-error-text">@(string.IsNullOrEmpty(error) ? WebTexts.NoteVersionDialog_TheVersionCouldNotBeLoaded : error)</span>
                 @if (!HistoryRules.IsPermanentVersionError(error))
                 {
-                    <RadzenButton Text="Retry" Icon="refresh" ButtonStyle="ButtonStyle.Base" Click="LoadAsync" />
+                    <RadzenButton Text="@WebTexts.FoldersIndex_Retry" Icon="refresh" ButtonStyle="ButtonStyle.Base" Click="LoadAsync" />
                 }
             </div>
         }
@@ -36,7 +36,7 @@
 
                 <div class="knt-version-change">@version.Change</div>
 
-                <h2 class="knt-version-topic">@(string.IsNullOrWhiteSpace(version.Topic) ? "Untitled note" : version.Topic)</h2>
+                <h2 class="knt-version-topic">@(string.IsNullOrWhiteSpace(version.Topic) ? WebTexts.Note_UntitledNote : version.Topic)</h2>
 
                 <div class="knt-version-meta">
                     <span><RadzenIcon Icon="folder" />@version.FolderPath</span>
@@ -48,7 +48,7 @@
                     {
                         <span><RadzenIcon Icon="sell" />@version.Tags</span>
                     }
-                    <span><RadzenIcon Icon="low_priority" />Priority @version.Priority</span>
+                    <span><RadzenIcon Icon="low_priority" />@string.Format(WebTexts.NoteVersionDialog_Priority, version.Priority)</span>
                 </div>
 
                 @if (version.Attributes.Count > 0)
@@ -64,7 +64,7 @@
                 <div class="knt-version-description">
                     @if (string.IsNullOrWhiteSpace(version.Description))
                     {
-                        <span class="knt-empty-state">No description.</span>
+                        <span class="knt-empty-state">@WebTexts.NoteKTasks_NoDescription</span>
                     }
                     else
                     {
@@ -79,10 +79,10 @@
             @if (CanRestore)
             {
                 @* The History tab asks and restores (H23): true is «restore this one». *@
-                <RadzenButton Text="Restore" Icon="restore" ButtonStyle="ButtonStyle.Primary" Disabled="@(version == null)"
+                <RadzenButton Text="@WebTexts.NoteEdit_Restore" Icon="restore" ButtonStyle="ButtonStyle.Primary" Disabled="@(version == null)"
                               Click="() => dialogService.Close(true)" />
             }
-            <RadzenButton Text="Close" ButtonStyle="ButtonStyle.Base" Variant="Variant.Text" Click="() => dialogService.Close(null)" />
+            <RadzenButton Text="@WebTexts.DeletedNotesDialog_Close" ButtonStyle="ButtonStyle.Base" Variant="Variant.Text" Click="() => dialogService.Close(null)" />
         </RadzenStack>
     </Footer>
 </KntDialogFrame>
@@ -100,8 +100,8 @@
     private string? error;
     private readonly CancellationTokenSource disposal = new();
 
-    private string Title => string.IsNullOrEmpty(NoteTitle) ? "Version of the note" : $"Version of {NoteTitle}";
-    private string Subtitle => $"As it was after the change of {HistoryRules.WhenText(Row)}" + (string.IsNullOrEmpty(Row.UserName) ? "" : $" by {Row.UserName}");
+    private string Title => string.IsNullOrEmpty(NoteTitle) ? WebTexts.NoteVersionDialog_VersionOfTheNote : string.Format(WebTexts.NoteVersionDialog_VersionOf, NoteTitle);
+    private string Subtitle => string.Format(WebTexts.NoteVersionDialog_AsItWasAfterTheChange, HistoryRules.WhenText(Row)) + (string.IsNullOrEmpty(Row.UserName) ? "" : string.Format(WebTexts.NoteCompareDialog_By, Row.UserName));
 
     protected override Task OnInitializedAsync() => LoadAsync();
 

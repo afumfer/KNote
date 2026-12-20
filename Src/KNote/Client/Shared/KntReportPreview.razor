@@ -16,7 +16,7 @@
             {
                 <div class="knt-empty-state">
                     <RadzenIcon Icon="error" />
-                    <div class="knt-empty-state-title">The report could not be generated</div>
+                    <div class="knt-empty-state-title">@WebTexts.ReportPreview_TheReportCouldNotBeGenerated</div>
                 </div>
             }
             else if (report == null)
@@ -32,8 +32,8 @@
         </div>
     </ChildContent>
     <Footer>
-        <RadzenButton Text="Close" ButtonStyle="ButtonStyle.Base" Variant="Variant.Text" Click="@(() => dialogService.Close(null))" />
-        <RadzenButton Text="Print ..." Icon="print" ButtonStyle="ButtonStyle.Primary" Disabled="@(report == null)" Click="PrintAsync" />
+        <RadzenButton Text="@WebTexts.DeletedNotesDialog_Close" ButtonStyle="ButtonStyle.Base" Variant="Variant.Text" Click="@(() => dialogService.Close(null))" />
+        <RadzenButton Text="@WebTexts.ReportPreview_Print" Icon="print" ButtonStyle="ButtonStyle.Primary" Disabled="@(report == null)" Click="PrintAsync" />
     </Footer>
 </KntDialogFrame>
 

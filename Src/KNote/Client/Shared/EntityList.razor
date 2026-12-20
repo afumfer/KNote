@@ -7,14 +7,14 @@
 {
     <div class="knt-load-error">
         <span class="knt-load-error-text"><RadzenIcon Icon="error" /> @FailedText</span>
-        <RadzenButton Text="Retry" Icon="refresh" ButtonStyle="ButtonStyle.Primary" Size="ButtonSize.Small" Click="Retry" />
+        <RadzenButton Text="@WebTexts.FoldersIndex_Retry" Icon="refresh" ButtonStyle="ButtonStyle.Primary" Size="ButtonSize.Small" Click="Retry" />
     </div>
 }
 else if (List == null)
 {
     @if (Loading == null)
     {
-        <RadzenLabel Text="Loading ..."/>
+        <RadzenLabel Text="@WebTexts.FolderEdit_Loading"/>
         <RadzenProgressBar  ProgressBarStyle="ProgressBarStyle.Light" Value="100" ShowValue="false" Mode="ProgressBarMode.Indeterminate" />
     }
     else
@@ -26,7 +26,7 @@ else if (List.Count == 0)
 {
     @if (NotRecordsFound == null)
     {
-        <p>No records found.</p>    
+        <p>@WebTexts.EntityList_NoRecordsFound</p>    
     }
     else
     {

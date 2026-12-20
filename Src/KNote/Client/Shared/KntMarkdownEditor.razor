@@ -22,7 +22,7 @@
         <RadzenSelectBar TValue="string" Value="@mode" ValueChanged="@((string value) => SetModeAsync(value))" Size="ButtonSize.Small">
             <Items>
                 <RadzenSelectBarItem Text="Markdown" Value="@SourceMode" Icon="code" />
-                <RadzenSelectBarItem Text="Preview" Value="@PreviewMode" Icon="visibility" />
+                <RadzenSelectBarItem Text="@WebTexts.MarkdownEditor_Preview" Value="@PreviewMode" Icon="visibility" />
             </Items>
         </RadzenSelectBar>
     </div>
@@ -33,7 +33,7 @@
         <div class="knt-md-editor-preview" style="height: @Height">
             <ViewMarkdown MarkdownContent="@editorText">
                 <TemplateContent>
-                    <span class="knt-md-editor-empty">No description yet.</span>
+                    <span class="knt-md-editor-empty">@WebTexts.MarkdownEditor_NoDescriptionYet</span>
                 </TemplateContent>
             </ViewMarkdown>
         </div>
@@ -76,8 +76,8 @@
                         {
                             @* A new one after each choice: it shows Format block again (it keeps the one chosen). *@
                             <RadzenDropDown @key="formatChoices" TValue="int?" Value="@((int?)null)" ValueChanged="@((int? level) => OnFormatBlockAsync(level))"
-                                            Data="@HeadingLevels" TextProperty="Text" ValueProperty="Level" Placeholder="Format block"
-                                            TabIndex="-1" Disabled="@(editor == null)" class="knt-md-editor-format" aria-label="Format block" />
+                                            Data="@HeadingLevels" TextProperty="Text" ValueProperty="Level" Placeholder="@WebTexts.MarkdownEditor_FormatBlock"
+                                            TabIndex="-1" Disabled="@(editor == null)" class="knt-md-editor-format" aria-label="@WebTexts.MarkdownEditor_FormatBlock" />
                         }
                     }
                 </div>
@@ -119,19 +119,19 @@
     // The toolbar, as Radzen's; null: the headings (Format block).
     private static readonly Tool[]?[] ToolGroups =
     [
-        [new("undo", "undo", "Undo (Ctrl+Z)"), new("redo", "redo", "Redo (Ctrl+Y)")],
+        [new("undo", "undo", WebTexts.MarkdownEditor_UndoCtrlZ), new("redo", "redo", WebTexts.MarkdownEditor_RedoCtrlY)],
         null,
-        [new("format_bold", "bold", "Bold (Ctrl+B)"), new("format_italic", "italic", "Italic (Ctrl+I)"), new("strikethrough_s", "strikethrough", "Strikethrough")],
-        [new("format_quote", "quote", "Quote"), new("code", "code", "Code"), new("code_blocks", "codeBlock", "Code block")],
-        [new("format_list_bulleted", "bullet", "Bulleted list"), new("format_list_numbered", "numbered", "Numbered list"), new("checklist", "task", "Task list")],
-        [new("link", "link", "Link (Ctrl+K)"), new("image", "image", "Image"), new("horizontal_rule", "rule", "Horizontal line")],
-        [new("table_chart", "table", "Table")],
+        [new("format_bold", "bold", WebTexts.MarkdownEditor_BoldCtrlB), new("format_italic", "italic", WebTexts.MarkdownEditor_ItalicCtrlI), new("strikethrough_s", "strikethrough", WebTexts.MarkdownEditor_Strikethrough)],
+        [new("format_quote", "quote", WebTexts.MarkdownEditor_Quote), new("code", "code", WebTexts.MarkdownEditor_Code), new("code_blocks", "codeBlock", WebTexts.MarkdownEditor_CodeBlock)],
+        [new("format_list_bulleted", "bullet", WebTexts.MarkdownEditor_BulletedList), new("format_list_numbered", "numbered", WebTexts.MarkdownEditor_NumberedList), new("checklist", "task", WebTexts.MarkdownEditor_TaskList)],
+        [new("link", "link", WebTexts.MarkdownEditor_LinkCtrlK), new("image", "image", WebTexts.MarkdownEditor_Image), new("horizontal_rule", "rule", WebTexts.MarkdownEditor_HorizontalLine)],
+        [new("table_chart", "table", WebTexts.MarkdownEditor_Table)],
     ];
 
     private record HeadingLevel(int Level, string Text);
 
     private static readonly HeadingLevel[] HeadingLevels =
-        [new(0, "Normal"), .. Enumerable.Range(1, 6).Select(level => new HeadingLevel(level, $"Heading {level}"))];
+        [new(0, WebTexts.MarkdownEditor_Normal), .. Enumerable.Range(1, 6).Select(level => new HeadingLevel(level, string.Format(WebTexts.MarkdownEditor_Heading, level)))];
 
     private string mode = SourceMode;
     private bool modeLoaded;

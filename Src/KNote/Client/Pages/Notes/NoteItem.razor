@@ -8,7 +8,7 @@
                  Wrap="FlexWrap.Wrap" class="rz-m-1 rz-p-2 knt-background-subtle rz-border-radius-1">
         <RadzenStack Gap="0.25rem">
             <span class="knt-note-card-title">@Note.Topic (#@Note.NoteNumber)</span>
-            <span class="knt-note-card-info">Last modification: @(Note.ModificationDateTime.ToShortDateString()) - Tags: @(Note.Tags)</span>
+            <span class="knt-note-card-info">@string.Format(WebTexts.NoteItem_Info, Note.ModificationDateTime.ToShortDateString(), Note.Tags)</span>
         </RadzenStack>
         <KntActionsMenu Actions="@actions" />
     </RadzenStack>
@@ -41,15 +41,15 @@
     {
         actions =
         [
-            new("View", "launch", () => OnNoteView.InvokeAsync(Note)),
-            new("Edit", "edit", async () =>
+            new(WebTexts.NoteItem_View, "launch", () => OnNoteView.InvokeAsync(Note)),
+            new(WebTexts.FoldersIndex_Edit, "edit", async () =>
             {
-                if (await access.CheckAsync(AuthenticationState, EnumRoles.Staff, "Editing notes"))
+                if (await access.CheckAsync(AuthenticationState, EnumRoles.Staff, WebTexts.NoteItem_EditingNotes))
                     await OnNoteEdit.InvokeAsync(Note);
             }),
-            new("Delete", "delete", async () =>
+            new(WebTexts.FoldersIndex_Delete, "delete", async () =>
             {
-                if (await access.CheckAsync(AuthenticationState, EnumRoles.Staff, "Deleting notes"))
+                if (await access.CheckAsync(AuthenticationState, EnumRoles.Staff, WebTexts.NoteItem_DeletingNotes))
                     await OnNoteDelete.InvokeAsync(Note);
             }, Danger: true)
         ];

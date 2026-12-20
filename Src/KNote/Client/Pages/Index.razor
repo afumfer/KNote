@@ -54,11 +54,11 @@
     // Without notes, Home says which folder they come from: Home itself or the one chosen in the side panel.
     private string? SelectedFolderName => folders?.FirstOrDefault(f => f.FolderId == selectedFolderId)?.Name;
 
-    private string EmptyTitle => SelectedFolderName is { } name ? $"No notes in {name} yet" : "No notes in Home yet";
+    private string EmptyTitle => SelectedFolderName is { } name ? string.Format(WebTexts.Index_NoNotesInYet, name) : WebTexts.Index_NoNotesInHomeYet;
 
     private string EmptyText => SelectedFolderName is { } name
-        ? $"The notes saved in the folder {name} are shown here."
-        : "The notes saved in the Home folder are shown here.";
+        ? string.Format(WebTexts.Index_TheNotesSavedInTheFolder, name)
+        : WebTexts.Index_TheNotesSavedInTheHome;
 
     // The repository's name (read by MainLayout): empty while it is read, the application's name if it can't be.
     private string Title => store.AppState.RepositoryName switch
@@ -165,9 +165,9 @@
     async Task DeleteAsync(NoteInfoDto item)
     {
         var resultDialog = await dialogService.Confirm(
-            $"Are you sure you want delete note - {@item.Topic} - ({@item.NoteNumber})?",
-            "Delete note",
-            new ConfirmOptions() { OkButtonText = "Yes", CancelButtonText = "No" });
+            string.Format(WebTexts.Index_AreYouSureYouWantDelete, @item.Topic, @item.NoteNumber),
+            WebTexts.NoteWebApi_DeleteNote,
+            new ConfirmOptions() { OkButtonText = WebTexts.FolderDialogs_Yes, CancelButtonText = "No" });
 
         if (resultDialog == true)
         {
