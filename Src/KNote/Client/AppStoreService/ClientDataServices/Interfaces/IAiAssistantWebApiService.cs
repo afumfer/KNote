@@ -17,6 +17,9 @@ public interface IAiAssistantWebApiService
 
     Task<Result<List<AiChatSessionInfoDto>>> GetSessionsAsync(CancellationToken cancellationToken = default);
 
+    // The sessions with all the words of text in their messages, for the filter of their list (without notifying the errors).
+    Task<Result<List<Guid>>> FindSessionsAsync(string text, CancellationToken cancellationToken = default);
+
     Task<Result<AiChatSessionDto>> GetSessionAsync(Guid noteId, CancellationToken cancellationToken = default);
 
     Task<Result<AiChatSessionDto>> SaveSessionAsync(AiChatSessionDto session, CancellationToken cancellationToken = default);

@@ -1,0 +1,67 @@
+@inject TooltipService tooltipService
+
+@* The filter over a list of conversations (the sessions of the AI assistant, the threads of the chat room): its box, the button that
+   clears it (as Esc), the check box that searches also in the messages and, only when there is something to say, a notice. The list is
+   filtered by who shows it, when ConversationFilter.Changed says so. *@
+
+<div class="conversation-filter" @ref="panel">
+    <div class="conversation-filter-row">
+        <RadzenLabel Text="@ConversationFilterRules.FilterLabel" Component="@TextName" />
+        <RadzenTextBox @ref="textBox" Name="@TextName" Value="@Filter.Text" ValueChanged="@OnText" Immediate="true" class="conversation-filter-text"
+                       MaxLength="@ConversationFilterRules.MaxLength" @onkeydown="OnKeyDown"
+                       MouseEnter="@(_ => ShowHelp(ConversationFilterRules.FilterHelp))" />
+        <RadzenButton Icon="close" ButtonStyle="ButtonStyle.Base" Variant="Variant.Text" Size="ButtonSize.Small" Click="Clear"
+                      Disabled="@(Filter.Text.Length == 0)" aria-label="@ConversationFilterRules.ClearHelp"
+                      MouseEnter="@(_ => ShowHelp(ConversationFilterRules.ClearHelp))" />
+    </div>
+    <div class="conversation-filter-row">
+        <RadzenCheckBox TValue="bool" Name="@InMessagesName" Value="@Filter.InMessages" ValueChanged="@OnInMessages" />
+        <RadzenLabel Text="@ConversationFilterRules.InMessages" Component="@InMessagesName"
+                     MouseEnter="@(_ => ShowHelp(ConversationFilterRules.InMessagesHelp))" />
+        @if (Filter.Searching)
+        {
+            <span class="conversation-filter-note">@ConversationFilterRules.Searching</span>
+        }
+    </div>
+    @if (Notice != null)
+    {
+        <div class="conversation-filter-note">@Notice</div>
+    }
+</div>
+
+@code {
+    private const string TextName = "ConversationFilterText";
+    private const string InMessagesName = "ConversationFilterInMessages";
+
+    [Parameter] [EditorRequired] public ConversationFilter Filter { get; set; } = null!;
+
+    // Whether the filter leaves the list empty.
+    [Parameter] public bool NothingShown { get; set; }
+
+    private ElementReference panel;
+    private RadzenTextBox? textBox;
+
+    private string? Notice => Filter.Notice ?? (NothingShown && !Filter.Searching ? ConversationFilterRules.NothingFound : null);
+
+    private void OnText(string? text) => _ = Filter.SetAsync(text, Filter.InMessages);
+
+    private void OnInMessages(bool inMessages) => _ = Filter.SetAsync(Filter.Text, inMessages);
+
+    private void OnKeyDown(KeyboardEventArgs args)
+    {
+        if (args.Key == "Escape")
+            Filter.Clear();
+    }
+
+    private async Task Clear()
+    {
+        tooltipService.Close();
+        Filter.Clear();
+        if (textBox != null)
+            await textBox.FocusAsync();
+    }
+
+    // At the left of the whole filter: next to each control it would cover the others.
+    private void ShowHelp(string text) =>
+        tooltipService.Open(panel, text, new TooltipOptions { Position = TooltipPosition.Left });
+}

@@ -43,6 +43,8 @@ public class ChatRoomHub : IAsyncDisposable
         _appState = appState;
         _httpClient = httpClient;
         _hubUri = hubUri;
+        ThreadsFilter = new ConversationFilter(FindThreadsAsync);
+        ThreadsFilter.Changed += NotifyChanged;
     }
 
     #region State
@@ -56,6 +58,11 @@ public class ChatRoomHub : IAsyncDisposable
 
     // Every thread, most recent activity first.
     public List<ChatRoomThreadInfoDto> Threads { get; private set; } = new();
+
+    // The filter of the threads list, and the ones it lets through. The thread shown stays open without being in them.
+    public ConversationFilter ThreadsFilter { get; }
+
+    public List<ChatRoomThreadInfoDto> ShownThreads => ThreadsFilter.Apply(Threads);
 
     public Guid? CurrentThreadId { get; private set; }
 
@@ -188,6 +195,7 @@ public class ChatRoomHub : IAsyncDisposable
             await FollowAsync(threadId);
 
         NotifyChanged();
+        RefreshThreadsFilter();
     }
 
     private Task SetStateAsync(ChatRoomConnectionState state)
@@ -244,6 +252,8 @@ public class ChatRoomHub : IAsyncDisposable
         // ThreadCreated may have arrived first, without IsParticipant (the same for everybody).
         Threads.RemoveAll(t => t.ThreadId == thread.ThreadId);
         Threads.Insert(0, thread);
+        // The new thread has to be seen, whatever was being looked for.
+        ThreadsFilter.Clear();
         await SelectThreadAsync(thread.ThreadId);
         return thread;
     }
@@ -367,6 +377,7 @@ public class ChatRoomHub : IAsyncDisposable
             _appState.NotifySuccess($"Chat room - {topic}", $"{message.UserName}: {Shorten(message.Text)}");
         }
         NotifyChanged();
+        RefreshThreadsFilter();
     }
 
     private void OnThreadCreated(ChatRoomThreadInfoDto thread)
@@ -384,6 +395,21 @@ public class ChatRoomHub : IAsyncDisposable
         if (!_followed.ContainsKey(activity.ThreadId) && activity.UserName != _connectedUserName)
             _unread[activity.ThreadId] = UnreadCount(activity.ThreadId) + 1;
         NotifyChanged();
+        RefreshThreadsFilter();
+    }
+
+    // The threads or their messages have changed: the ones found by their messages may be others.
+    private void RefreshThreadsFilter() => _ = ThreadsFilter.RefreshAsync();
+
+    // Without notifying its errors: the filter says them, next to the list.
+    private async Task<Result<List<Guid>>> FindThreadsAsync(string text)
+    {
+        if (_connection?.State == HubConnectionState.Connected)
+            return await _connection.InvokeAsync<Result<List<Guid>>>(ChatRoomHubContract.FindThreads, text);
+
+        var notConnected = new Result<List<Guid>>();
+        notConnected.AddErrorMessage("Not connected to the chat room.");
+        return notConnected;
     }
 
     private void OnOnlineUsersChanged(ChatRoomOnlineUsersDto online)

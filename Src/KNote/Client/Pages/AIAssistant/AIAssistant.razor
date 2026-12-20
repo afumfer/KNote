@@ -108,7 +108,7 @@
         </RadzenSplitter>
     </RadzenSplitterPane>
     <RadzenSplitterPane Size="25%" Min="200px" Max="45%" Collapsible="true">
-        <AiSessionsList Sessions="@sessions" SelectedNoteId="@session.NoteId" SelectedTokens="@TotalTokens"
+        <AiSessionsList Sessions="@sessions" ShownSessions="@shownSessions" Filter="@sessionsFilter" SelectedNoteId="@session.NoteId" SelectedTokens="@TotalTokens"
                         Disabled="@streaming" OnSelect="OpenSession" />
     </RadzenSplitterPane>
 </RadzenSplitter>
@@ -130,6 +130,9 @@
     private string? providerAlias;
 
     private List<AiChatSessionInfoDto> sessions = new();
+    // The sessions that meet the filter. The one in the chat stays open without being in them.
+    private List<AiChatSessionInfoDto> shownSessions = new();
+    private ConversationFilter sessionsFilter = null!;
     private AiChatSessionDto session = new();
     // The session has turns not saved yet (a save failed): saved again before leaving it.
     private bool pendingSave;
@@ -188,6 +191,9 @@
 
     protected override async Task OnInitializedAsync()
     {
+        sessionsFilter = new ConversationFilter(text => store.AiAssistant.FindSessionsAsync(text));
+        sessionsFilter.Changed += OnSessionsFilterChanged;
+
         var resProviders = await store.AiAssistant.GetProvidersAsync();
         if (resProviders.IsValid)
             providers = resProviders.Entity ?? new();
@@ -240,6 +246,7 @@
     {
         answerCancellation?.Cancel();
         answerCancellation?.Dispose();
+        sessionsFilter.Changed -= OnSessionsFilterChanged;
 
         try
         {
@@ -602,8 +609,27 @@
     private async Task LoadSessionsAsync()
     {
         var res = await store.AiAssistant.GetSessionsAsync();
-        if (res.IsValid)
-            sessions = res.Entity ?? new();
+        if (!res.IsValid)
+            return;
+
+        var read = res.Entity ?? new();
+        var isNew = IsCurrent(read) && !IsCurrent(sessions);
+        sessions = read;
+        shownSessions = sessionsFilter.Apply(sessions);
+
+        // A conversation just saved for the first time has to be seen, whatever was being looked for.
+        if (isNew)
+            sessionsFilter.Clear();
+        else
+            _ = sessionsFilter.RefreshAsync();
+
+        bool IsCurrent(List<AiChatSessionInfoDto> list) => list.Any(s => s.NoteId == session.NoteId);
+    }
+
+    private void OnSessionsFilterChanged()
+    {
+        shownSessions = sessionsFilter.Apply(sessions);
+        StateHasChanged();
     }
 
     // The save running, if any.
