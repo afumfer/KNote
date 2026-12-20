@@ -280,7 +280,14 @@ las dos apps:
   `Notes/NotesAlarmsCalendar` (`RadzenScheduler` con `ShowHeader="false"`; la vista con `SelectView`, porque `SelectedIndex` solo fija la
   inicial; cada `LoadData` pide el rango visible con `KntLatestRequest`; estilos en `AppointmentRender` con variables del tema) y
   `Notes/NotesTasksPanel` (la ventana se manda con el hoy del navegador; páginas de 40 por columna; indicadores de `TaskPanelRules`, no
-  propios; `localStorage` `KNoteTasksPanelWindow`).
+  propios; `localStorage` `KNoteTasksPanelWindow`). Las tareas y las alarmas se guardan al momento en `NoteForm`, no con la nota: al
+  guardar o borrar una, `KntWindows.NotifyNotePartChangedAsync` avisa a las demás ventanas (`NotePartChanged`, otro `BroadcastChannel`;
+  no `NoteSaved`, que haría decir a otro editor de la misma nota que «cambió en otra parte»). Las dos páginas lo oyen (y `NoteSaved`) y
+  vuelven a leer **siempre**, como **Refresh**: si el cambio entra o sale del periodo o de los filtros solo lo sabe el `Server`. Al volver a
+  leer conservan el sitio (el panel pide `PageSize` = las tareas que muestra la columna más larga, lo de «Load more», hasta el límite de
+  200) y la selección: con los datos del periodo si está en él; si no, con los de su nota (`GetNoteTasksAsync`/`GetAlarmsAsync`,
+  combinados con `GetSimpleDto`/`SetSimpleDto`) y el aviso de fuera del periodo; borrada, nada seleccionado. Lo que cambia otro navegador
+  u otro usuario no avisa (no hay notificación del `Server`).
 
 ## En ClientWin
 
