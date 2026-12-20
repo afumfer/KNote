@@ -16,6 +16,28 @@ satélite y `ResourceManager`, por `CultureInfo.CurrentUICulture`. El plan por f
 - **Solo el idioma**: la elección cambia `CurrentUICulture`. Los formatos (fechas, números, separador del CSV, `CurrentCulture`) siguen la
   configuración regional del sistema o del navegador.
 
+## Cómo se elige y se aplica
+
+- **`KntLanguages.Apply(elegido)`**, una vez, al arrancar cada app y antes de mostrar nada: fija `DefaultThreadCurrentUICulture` (también
+  los hilos del pool, donde corren los trabajos) y `CurrentUICulture`. `SystemUICulture` es el del sistema (o del navegador) tal como
+  arrancó el proceso. **Cambiar de idioma exige reiniciar** (las listas estáticas de textos se calculan una vez).
+- **ClientWin**: `GeneralConfig.UiLanguage` en `KNoteData.config` (vacío: el del sistema). `Program.Main` lo lee con
+  `AppConfigStorage.ReadUiLanguage` **antes del splash**, sin cargar la configuración. Se elige en Opciones › General; al cambiarlo,
+  `KNoteManagementCtrl.Options` ofrece reiniciar (como el modo de color).
+- **Web**: la cookie `KNoteLanguage` (`KntLanguages.CookieName`; sin ella, el del navegador), con `js/knt-language.js`. `Program.cs` la
+  aplica antes de `RunAsync` y pone `<html lang>`. Se elige en el panel de Apariencia (`KntThemeSelector`), que vuelve a abrir la app.
+  `BlazorWebAssemblyLoadAllGlobalizationData`: el idioma puede no ser el del navegador. Los satélites de la cultura elegida se cargan
+  aunque el navegador esté en otro idioma (comprobado).
+- **Server** (`Helpers/KntLanguage`): el suyo, `Localization:DefaultLanguage` o el del sistema (en KNote Local, el del usuario), para lo
+  que hace solo (trabajos programados, correos). El de **cada petición**, con `UseRequestLocalization` y un proveedor propio: la cookie y,
+  sin ella, el primer idioma de `Accept-Language` (`KntLanguage.Of`, con `KntLanguages.Resolve`); antes de la autenticación, y responde
+  `Content-Language`. Los formatos siguen siendo los del servidor (la única cultura admitida); los informes ponen los del usuario con
+  `?culture=` (`ReportsController.UseCulture`, solo `CurrentCulture`). **Los hubs**: `KntHubLanguageFilter` pone en cada llamada el de la
+  petición que abrió la conexión (la cookie llega también en ella).
+- **Trabajos** (`KntJobEngine`): cada uno corre con el idioma de quien lo pidió (el del hilo al encolarlo); los programados, con el del
+  proceso.
+- Los tests que llaman a un `Server` externo (`WebApiTestBase`) piden inglés (`Accept-Language: en`).
+
 ## Dónde van los textos
 
 - **En `Resources\XxxTexts.resx` de cada proyecto** (el nombre termina en `Texts`): el neutro en inglés y sus traducciones al lado

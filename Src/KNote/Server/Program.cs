@@ -4,6 +4,7 @@ using System.Linq;
 using System.Threading.Tasks;
 using System.Text.Json.Serialization;
 using Microsoft.AspNetCore.ResponseCompression;
+using Microsoft.AspNetCore.SignalR;
 using Microsoft.AspNetCore.Authentication.JwtBearer;
 using Microsoft.Extensions.Configuration;
 using Microsoft.AspNetCore.Builder;
@@ -39,6 +40,10 @@ try
 
     // KNote Local: the user's configuration of the data folder over the rest (see Server/CLAUDE.md, "KNote Local").
     var localProtector = localData != null ? builder.KntAddLocalConfiguration(localData, logger) : null;
+
+    // The language of the interface of what the server does by itself (Localization:DefaultLanguage, else the system's); each request
+    // has its own (UseKntRequestLanguage). See Docs/Dev/Localizacion.md.
+    builder.KntApplyDefaultLanguage();
 
     ////////////////////////////////////////////////////////////////
     // Configure the application and add services to the container.
@@ -118,7 +123,7 @@ try
         .AddJsonOptions(options =>
         options.JsonSerializerOptions.ReferenceHandler = ReferenceHandler.IgnoreCycles);
     builder.Services.AddRazorPages();
-    builder.Services.AddSignalR();
+    builder.Services.AddSignalR(options => options.AddFilter<KntHubLanguageFilter>());
     builder.Services.AddSingleton<ChatRoomManager>();
     builder.Services.AddResponseCompression(opts =>
     {
@@ -163,6 +168,9 @@ try
 
     app.UseStaticFiles(clientStaticFileOptions);
     app.KntAddResourcesStaticFiles(appSettings, repositories);
+
+    // The language of each request (before the authentication, whose messages are in it too).
+    app.UseKntRequestLanguage();
 
     app.UseRouting();
     app.UseRateLimiter();

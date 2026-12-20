@@ -14,6 +14,10 @@ public static class KntLanguages
 {
     public const string Neutral = "en";
 
+    // The web app's choice, in the browser: the code of the language, or none for the browser's. A cookie, so that the Server knows it
+    // in each request (also in the connections of the hubs).
+    public const string CookieName = "KNoteLanguage";
+
     public sealed record Language(string Code, string NativeName);
 
     public static IReadOnlyList<Language> All { get; } = new Language[]
@@ -38,6 +42,26 @@ public static class KntLanguages
         string.IsNullOrWhiteSpace(code) ? null : All.FirstOrDefault(l => string.Equals(l.Code, code.Trim(), StringComparison.OrdinalIgnoreCase));
 
     public static bool IsSupported(string code) => Find(code) != null;
+
+    /// <summary>The language of the system (in the web app, of the browser), as the process started: before Apply changed it.</summary>
+    public static CultureInfo SystemUICulture { get; } = CultureInfo.CurrentUICulture;
+
+    /// <summary>The language the system's option gives (Resolve with none chosen).</summary>
+    public static Language SystemLanguage => Find(Resolve(null, SystemUICulture));
+
+    /// <summary>
+    /// Sets the language of the interface for the whole process (also the threads of the pool, where the jobs run): the one chosen or,
+    /// without it, the system's (Resolve). Once, when an app starts, before it shows anything. The formats (CurrentCulture) stay the
+    /// system's. Gives the code applied.
+    /// </summary>
+    public static string Apply(string chosen)
+    {
+        var code = Resolve(chosen, SystemUICulture);
+        var culture = CultureInfo.GetCultureInfo(code);
+        CultureInfo.DefaultThreadCurrentUICulture = culture;
+        CultureInfo.CurrentUICulture = culture;
+        return code;
+    }
 
     /// <summary>
     /// The language the interface is shown in. The one chosen by the user, if KNote has it. If not (none chosen, or one KNote no

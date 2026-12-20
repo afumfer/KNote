@@ -49,6 +49,9 @@ public class GeneralConfig
     // Color mode of the desktop app (ClientWin). Applied once, at startup: changing it takes a restart.
     public AppColorMode ColorMode { get; set; } = AppColorMode.Light;
 
+    // Language of the interface of the desktop app (a code of KntLanguages); empty, the system's. Applied once, at startup.
+    public string UiLanguage { get; set; } = "";
+
     // «Background work on this computer» (KNote's background jobs, T1, T36): the automatic work of KNote Atlas with the AI runs in this
     // app. Off by default (a desktop app is closed and opened, and its user works with the model); the Server keeps it on.
     public bool BackgroundWork { get; set; }

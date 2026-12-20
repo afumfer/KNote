@@ -12,6 +12,9 @@
     <!-- The SDK (11.0.100) does not update the build's compressed copy of _framework/dotnet.js on an incremental build:
          the Server served an old boot config and the app did not start until a Clean. Compressed only when publishing. -->
     <DisableBuildCompression>true</DisableBuildCompression>
+    <!-- The language of the interface can be another than the browser's (Docs/Dev/Localizacion.md): the globalization data of every
+         language, not only of the browser's. -->
+    <BlazorWebAssemblyLoadAllGlobalizationData>true</BlazorWebAssemblyLoadAllGlobalizationData>
   </PropertyGroup>
   <ItemGroup>
     <PackageReference Include="Markdig" Version="1.7.1" />

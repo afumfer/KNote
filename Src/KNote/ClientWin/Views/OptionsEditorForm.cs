@@ -2,6 +2,8 @@ using KNote.ClientWin.Controllers;
 using KNote.ClientWin.Core;
 using KNote.Service.Core;
 using KNote.Model;
+using KNote.Model.Core;
+using KNote.Model.Resources;
 using KNote.Model.Dto;
 
 namespace KNote.ClientWin.Views;
@@ -24,6 +26,9 @@ public partial class OptionsEditorForm : KntEditorForm, IViewEditor<OptionsModel
         (AppColorMode.System, "Use the Windows setting")
     };
 
+    // Items of comboUiLanguage, in the same order: the system's (empty) and each language, by its own name.
+    private static readonly string[] UiLanguages = new[] { "" }.Concat(KntLanguages.All.Select(l => l.Code)).ToArray();
+
     // Items of comboAuthenticationMode, in the same order.
     private static readonly (AppAuthenticationMode Mode, string Text)[] AuthenticationModes =
     {
@@ -41,6 +46,8 @@ public partial class OptionsEditorForm : KntEditorForm, IViewEditor<OptionsModel
         this.Text = $"{KntConst.AppName} options";
         comboColorMode.Items.AddRange(ColorModes.Select(c => (object)c.Text).ToArray());
         comboAuthenticationMode.Items.AddRange(AuthenticationModes.Select(a => (object)a.Text).ToArray());
+        comboUiLanguage.Items.Add(string.Format(KntTexts.Language_SystemWithName, KntLanguages.SystemLanguage.NativeName));
+        comboUiLanguage.Items.AddRange(KntLanguages.All.Select(l => (object)l.NativeName).ToArray());
         new ToolTip().SetToolTip(checkBackgroundWork, JobTexts.BackgroundWorkHelp);
 
         _ctrl = ctrl;
@@ -237,6 +244,7 @@ public partial class OptionsEditorForm : KntEditorForm, IViewEditor<OptionsModel
         RefreshChatStatus();
         comboColorMode.SelectedIndex = Math.Max(0, Array.FindIndex(ColorModes, c => c.Mode == _ctrl.Model.ColorMode));
         comboAuthenticationMode.SelectedIndex = Math.Max(0, Array.FindIndex(AuthenticationModes, a => a.Mode == _ctrl.Model.AuthenticationMode));
+        comboUiLanguage.SelectedIndex = Math.Max(0, Array.FindIndex(UiLanguages, c => string.Equals(c, _ctrl.Model.UiLanguage ?? "", StringComparison.OrdinalIgnoreCase)));
         textSmtpHost.Text = _ctrl.Model.SmtpHost;
         textSmtpPort.Text = _ctrl.Model.SmtpPort.ToString();
         checkSmtpEnableSsl.Checked = _ctrl.Model.SmtpEnableSsl;
@@ -267,6 +275,7 @@ public partial class OptionsEditorForm : KntEditorForm, IViewEditor<OptionsModel
             _ctrl.Model.ChatHubRepositories = new();
         _ctrl.Model.ColorMode = ColorModes[comboColorMode.SelectedIndex].Mode;
         _ctrl.Model.AuthenticationMode = AuthenticationModes[comboAuthenticationMode.SelectedIndex].Mode;
+        _ctrl.Model.UiLanguage = UiLanguages[Math.Max(0, comboUiLanguage.SelectedIndex)];
         _ctrl.Model.SmtpHost = textSmtpHost.Text;
         _ctrl.Model.SmtpPort = _ctrl.Store.KntTextUtils.TextToInt(textSmtpPort.Text);
         _ctrl.Model.SmtpEnableSsl = checkSmtpEnableSsl.Checked;

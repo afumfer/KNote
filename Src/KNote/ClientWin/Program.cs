@@ -8,6 +8,7 @@ using KNote.ClientWin.Core;
 using KNote.ClientWin.Controllers;
 using KNote.ClientWin.Utils;
 using KNote.Model;
+using KNote.Model.Core;
 using KNote.Service.Core;
 using NLog.Extensions.Logging;
 
@@ -43,6 +44,8 @@ static class Program
 #endif
         // Visual styles, text rendering and high DPI mode (SystemAware) come from the csproj.
         ApplicationConfiguration.Initialize();
+        // The language of the interface, before the first window (Docs/Dev/Localizacion.md): changing it takes a restart.
+        KntLanguages.Apply(AppConfigStorage.ReadUiLanguage(AppUserDataPath.ConfigFile));
         Store appStore = new Store(new FactoryViewsWinForms());
         appStore.AccessDeniedNotifier = message =>
             KntMessageBox.Show(message, KntConst.AppName, MessageBoxButtons.OK, MessageBoxIcon.Warning);

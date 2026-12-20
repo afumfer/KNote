@@ -363,4 +363,27 @@ public class AppConfigStorageTests
     {
         Assert.AreEqual(_stateFile, NewStorage().StateFile);
     }
+
+    [TestMethod]
+    public void ReadUiLanguage_GivesTheSavedLanguage_BeforeLoading()
+    {
+        var settings = new AppUserSettings();
+        settings.General.UiLanguage = "de";
+        NewStorage().Save(settings, new AppUserState());
+
+        Assert.AreEqual("de", AppConfigStorage.ReadUiLanguage(_file));
+        Assert.AreEqual("de", NewStorage().Load().Settings.General.UiLanguage);
+    }
+
+    [TestMethod]
+    public void ReadUiLanguage_WithNoFile_OrTheOldFormat_OrAFileThatCantBeRead_IsNull()
+    {
+        Assert.IsNull(AppConfigStorage.ReadUiLanguage(_file));
+
+        PlaceV1Fixture();
+        Assert.IsNull(AppConfigStorage.ReadUiLanguage(_file));
+
+        File.WriteAllText(_file, "<AppUserSettings><General>");
+        Assert.IsNull(AppConfigStorage.ReadUiLanguage(_file));
+    }
 }

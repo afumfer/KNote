@@ -1,4 +1,4 @@
-<?xml version="1.0" encoding="utf-8"?>
+﻿<?xml version="1.0" encoding="utf-8"?>
 <root>
   <resheader name="resmimetype">
     <value>text/microsoft-resx</value>
@@ -19,5 +19,8 @@
   <data name="Language_SystemWithName" xml:space="preserve">
     <value>Idioma del sistema ({0})</value>
     <comment>The same option, with the language it gives now. {0}: the native name of that language (KntLanguages).</comment>
+  </data>
+  <data name="Language_Title" xml:space="preserve">
+    <value>Idioma</value>
   </data>
 </root>

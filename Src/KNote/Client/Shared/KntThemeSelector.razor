@@ -4,6 +4,8 @@
 
 @implements IDisposable
 
+@using KNote.Model.Core
+
 @inject ThemeService themeService
 @inject IJSRuntime js
 
@@ -61,6 +63,12 @@
             <RadzenLabel Text="High contrast (WCAG)" Component="Wcag" />
         </RadzenStack>
     </RadzenStack>
+    <RadzenStack Gap="0.5rem">
+        <RadzenText TextStyle="TextStyle.Overline" TagName="TagName.H3" class="rz-my-0">@KntTexts.Language_Title</RadzenText>
+        <RadzenDropDown TValue="string" Data="@languages" TextProperty="Text" ValueProperty="Code" Value="@language"
+                        Change="@(value => SetLanguage((string)value))" Name="Language" Style="width: 100%" />
+        <RadzenText TextStyle="TextStyle.Caption" class="rz-my-0">@WebTexts.Appearance_LanguageHelp</RadzenText>
+    </RadzenStack>
 
 </RadzenStack>
 </div>
@@ -72,9 +80,17 @@
     // Style of the Home header: kept by js/knt-theme.js (cookie + attribute of <html>), not by ThemeService.
     private string homeHeader = "soft";
 
+    // The language of the interface (Docs/Dev/Localizacion.md): the browser's (an empty code) or one of KNote's, by its own name.
+    // Kept by js/knt-language.js, which starts the app again with the new one.
+    private sealed record LanguageOption(string Code, string Text);
+    private readonly List<LanguageOption> languages = new[] { new LanguageOption("", string.Format(KntTexts.Language_SystemWithName, KntLanguages.SystemLanguage.NativeName)) }
+        .Concat(KntLanguages.All.Select(l => new LanguageOption(l.Code, l.NativeName))).ToList();
+    private string language = "";
+
     protected override void OnInitialized()
     {
         homeHeader = ((IJSInProcessRuntime)js).Invoke<string>("kntTheme.getHomeHeader");
+        language = KntLanguages.Find(((IJSInProcessRuntime)js).Invoke<string?>("kntLanguage.get"))?.Code ?? "";
 
         // The header's light/dark toggle can change the theme while the panel is open.
         themeService.ThemeChanged += OnThemeChanged;
@@ -94,6 +110,14 @@
     {
         homeHeader = style;
         ((IJSInProcessRuntime)js).InvokeVoid("kntTheme.setHomeHeader", style);
+    }
+
+    private void SetLanguage(string code)
+    {
+        if (code == language)
+            return;
+        language = code;
+        ((IJSInProcessRuntime)js).InvokeVoid("kntLanguage.set", code);
     }
 
     private void OnThemeChanged()

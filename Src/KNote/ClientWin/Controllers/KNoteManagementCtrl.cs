@@ -2053,6 +2053,7 @@ public class KNoteManagementCtrl : CtrlViewBase<IViewKNoteManagement>
     {
         var optionsEditorCtrl = new OptionsEditorCtrl(Store);
         var colorMode = Store.Settings.General.ColorMode;
+        var uiLanguage = Store.Settings.General.UiLanguage ?? "";
         var authenticationMode = Store.Settings.Security.AuthenticationMode;
 
         optionsEditorCtrl.LoadModel(
@@ -2065,8 +2066,10 @@ public class KNoteManagementCtrl : CtrlViewBase<IViewKNoteManagement>
             // TODO: refresh context management
             // ... for next major version
 
-            // Both are applied once, at startup.
+            // They are applied once, at startup.
             var changesOnRestart = new List<string>();
+            if (!string.Equals(Store.Settings.General.UiLanguage ?? "", uiLanguage, StringComparison.OrdinalIgnoreCase))
+                changesOnRestart.Add("language");
             if (Store.Settings.General.ColorMode != colorMode)
                 changesOnRestart.Add("color mode");
             if (Store.Settings.Security.AuthenticationMode != authenticationMode)

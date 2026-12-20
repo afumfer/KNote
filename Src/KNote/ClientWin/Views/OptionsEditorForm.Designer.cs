@@ -76,6 +76,8 @@ namespace KNote.ClientWin.Views
             this.comboColorMode = new System.Windows.Forms.ComboBox();
             this.labelAuthenticationMode = new System.Windows.Forms.Label();
             this.comboAuthenticationMode = new System.Windows.Forms.ComboBox();
+            this.labelUiLanguage = new System.Windows.Forms.Label();
+            this.comboUiLanguage = new System.Windows.Forms.ComboBox();
             this.panelForm.SuspendLayout();
             this.tabOptions.SuspendLayout();
             this.tabGlobalOptions.SuspendLayout();
@@ -125,6 +127,8 @@ namespace KNote.ClientWin.Views
             // 
             // tabGlobalOptions
             // 
+            this.tabGlobalOptions.Controls.Add(this.comboUiLanguage);
+            this.tabGlobalOptions.Controls.Add(this.labelUiLanguage);
             this.tabGlobalOptions.Controls.Add(this.checkBackgroundWork);
             this.tabGlobalOptions.Controls.Add(this.comboAuthenticationMode);
             this.tabGlobalOptions.Controls.Add(this.labelAuthenticationMode);
@@ -413,6 +417,24 @@ namespace KNote.ClientWin.Views
             this.comboAuthenticationMode.Size = new System.Drawing.Size(295, 23);
             this.comboAuthenticationMode.TabIndex = 13;
             //
+            // labelUiLanguage
+            //
+            this.labelUiLanguage.AutoSize = true;
+            this.labelUiLanguage.Location = new System.Drawing.Point(13, 204);
+            this.labelUiLanguage.Name = "labelUiLanguage";
+            this.labelUiLanguage.Size = new System.Drawing.Size(62, 15);
+            this.labelUiLanguage.TabIndex = 15;
+            this.labelUiLanguage.Text = "Language:";
+            this.labelUiLanguage.TextAlign = System.Drawing.ContentAlignment.MiddleLeft;
+            //
+            // comboUiLanguage
+            //
+            this.comboUiLanguage.DropDownStyle = System.Windows.Forms.ComboBoxStyle.DropDownList;
+            this.comboUiLanguage.Location = new System.Drawing.Point(95, 200);
+            this.comboUiLanguage.Name = "comboUiLanguage";
+            this.comboUiLanguage.Size = new System.Drawing.Size(295, 23);
+            this.comboUiLanguage.TabIndex = 16;
+            //
             // tabChatRoomOptions
             //
             this.tabChatRoomOptions.Controls.Add(this.labelChatHubUrl);
@@ -577,6 +599,8 @@ namespace KNote.ClientWin.Views
         private ComboBox comboColorMode;
         private Label labelAuthenticationMode;
         private ComboBox comboAuthenticationMode;
+        private Label labelUiLanguage;
+        private ComboBox comboUiLanguage;
         private System.Windows.Forms.TabPage tabEmailOptions;
         private Label labelSmtpHost;
         private TextBox textSmtpHost;

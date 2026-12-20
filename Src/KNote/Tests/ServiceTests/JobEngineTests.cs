@@ -64,6 +64,38 @@ public class JobEngineTests
         return db;
     }
 
+    #region The language of the interface
+
+    [TestMethod]
+    public async Task AJob_RunsInTheLanguageOfWhoAskedForIt()
+    {
+        string? language = null;
+        var report = new TestJob("Report", EnumJobLane.Light);
+        report.RunImpl = _ =>
+        {
+            language = System.Globalization.CultureInfo.CurrentUICulture.Name;
+            return Task.FromResult(KntJobOutcome.Done(1));
+        };
+        var (engine, _) = NewEngine(report);
+
+        Guid jobId;
+        var previous = System.Globalization.CultureInfo.CurrentUICulture;
+        try
+        {
+            System.Globalization.CultureInfo.CurrentUICulture = System.Globalization.CultureInfo.GetCultureInfo("es");
+            jobId = engine.Enqueue(Repository, "Report");
+        }
+        finally
+        {
+            System.Globalization.CultureInfo.CurrentUICulture = previous;
+        }
+        await engine.CompletionAsync(jobId).Within();
+
+        Assert.AreEqual("es", language);
+    }
+
+    #endregion
+
     #region Lanes, urgencies and yielding
 
     [TestMethod]

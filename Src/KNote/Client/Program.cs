@@ -5,6 +5,8 @@ using Microsoft.AspNetCore.Components.Web;
 using KNote.Client.AppStoreService;
 using KNote.Client.Auth;
 using Radzen;
+using Microsoft.JSInterop;
+using KNote.Model.Core;
 
 
 var builder = WebAssemblyHostBuilder.CreateDefault(args);
@@ -32,4 +34,12 @@ builder.Services.AddScoped<KntAccess>();
 
 builder.Services.AddRadzenComponents();
 
-await builder.Build().RunAsync();
+var host = builder.Build();
+
+// The language of the interface (Docs/Dev/Localizacion.md): the one chosen in this browser, else the browser's. Before the app starts:
+// changing it starts the app again (js/knt-language.js).
+var js = host.Services.GetRequiredService<IJSRuntime>();
+var language = KntLanguages.Apply(await js.InvokeAsync<string?>("kntLanguage.get"));
+await js.InvokeVoidAsync("kntLanguage.setDocumentLanguage", language);
+
+await host.RunAsync();

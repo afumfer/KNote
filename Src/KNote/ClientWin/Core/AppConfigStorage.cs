@@ -47,6 +47,27 @@ public sealed class AppConfigStorage
 
     public string PreMigrationBackupFile => SettingsFile + PreMigrationBackupSuffix;
 
+    /// <summary>
+    /// The language of the interface (GeneralConfig.UiLanguage), read before anything else: the app applies it before it shows its first
+    /// window, before the configuration is loaded. Null with no file, in the old format (it had none) or if it can't be read: the system's.
+    /// </summary>
+    public static string ReadUiLanguage(string settingsFile)
+    {
+        try
+        {
+            if (!File.Exists(settingsFile))
+                return null;
+            var root = System.Xml.Linq.XDocument.Load(settingsFile).Root;
+            return root?.Name.LocalName == V2SettingsRoot
+                ? root.Element(nameof(AppUserSettings.General))?.Element(nameof(GeneralConfig.UiLanguage))?.Value
+                : null;
+        }
+        catch (Exception ex) when (ex is IOException or UnauthorizedAccessException or XmlException)
+        {
+            return null;
+        }
+    }
+
     /// <summary>Returns null when there is no configuration yet (first run).</summary>
     public AppConfigLoadResult Load()
     {

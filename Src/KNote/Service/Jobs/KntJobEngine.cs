@@ -1,5 +1,6 @@
 using System;
 using System.Collections.Generic;
+using System.Globalization;
 using System.Linq;
 using System.Threading;
 using System.Threading.Tasks;
@@ -79,6 +80,9 @@ public sealed class KntJobEngine : IAsyncDisposable
         public CancellationTokenSource Cancel { get; } = new();
         public CancellationTokenSource Yield { get; set; } = new();
         public TaskCompletionSource<KntJobOutcome> Completion { get; } = new(TaskCreationOptions.RunContinuationsAsynchronously);
+        // The language of the interface of whoever asked for it (the scheduled ones: the engine's, the default of the process): it runs
+        // with it, for the texts it leaves (Docs/Dev/Localizacion.md).
+        public CultureInfo UiCulture { get; } = CultureInfo.CurrentUICulture;
         public DateTime LastProgressEvent { get; set; }
         public DateTime LastHeartbeat { get; set; }
 
@@ -788,6 +792,7 @@ public sealed class KntJobEngine : IAsyncDisposable
 
     private async Task RunAsync(Entry entry)
     {
+        CultureInfo.CurrentUICulture = entry.UiCulture;
         KntJobOutcome outcome;
         JobSettingsDto settings = null;
         IKntService service = null;

@@ -66,6 +66,21 @@ public class OptionsModel : SmartModelDtoBase
         }
     }
 
+    // Applied on the next start (KntLanguages.Apply, in Program): a code of KntLanguages, or empty for the system's.
+    private string _uiLanguage = "";
+    public string UiLanguage
+    {
+        get { return _uiLanguage; }
+        set
+        {
+            if (_uiLanguage != value)
+            {
+                _uiLanguage = value;
+                OnPropertyChanged("UiLanguage");
+            }
+        }
+    }
+
     // Applied on the next start (see AppTheme).
     private AppColorMode _colorMode;
     public AppColorMode ColorMode
@@ -315,6 +330,7 @@ public class OptionsModel : SmartModelDtoBase
             AutoSaveActivated = settings.General.AutoSaveActivated,
             AutoSaveSeconds = settings.General.AutoSaveSeconds,
             ColorMode = settings.General.ColorMode,
+            UiLanguage = settings.General.UiLanguage ?? "",
             BackgroundWork = settings.General.BackgroundWork,
             AuthenticationMode = settings.Security.AuthenticationMode,
             ChatHubUrl = settings.Connectivity.ChatHub.Url,
@@ -344,6 +360,7 @@ public class OptionsModel : SmartModelDtoBase
         settings.General.AutoSaveActivated = AutoSaveActivated;
         settings.General.AutoSaveSeconds = AutoSaveSeconds;
         settings.General.ColorMode = ColorMode;
+        settings.General.UiLanguage = UiLanguage ?? "";
         settings.General.BackgroundWork = BackgroundWork;
         settings.Security.AuthenticationMode = AuthenticationMode;
         settings.Connectivity.ChatHub.Url = ChatHubUrl;
