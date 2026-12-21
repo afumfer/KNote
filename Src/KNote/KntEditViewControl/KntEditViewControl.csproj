@@ -5,8 +5,8 @@
     <UseWindowsForms>true</UseWindowsForms>
     <ImplicitUsings>enable</ImplicitUsings>
     <Version>0.0.10</Version>
-    <AssemblyVersion>0.0.10.60</AssemblyVersion>
-    <FileVersion>0.0.10.60</FileVersion>
+    <AssemblyVersion>0.0.10.62</AssemblyVersion>
+    <FileVersion>0.0.10.62</FileVersion>
   </PropertyGroup>
   <ItemGroup>
     <!-- WebView.WindowsForms asks for 10.0.0, which brings a vulnerable Microsoft.Extensions.Validation (CVE-2026-136568) -->
