@@ -101,4 +101,8 @@
   <ItemGroup>
     <ProjectReference Include="..\KntIcons\KntIcons.csproj" />
   </ItemGroup>
+  <ItemGroup>
+    <!-- The texts of each form in the language of the interface (Docs/Dev/Localizacion.md), nested under the form. -->
+    <Compile Update="**\*.Texts.cs" DependentUpon="$([System.String]::Copy('%(Filename)').Replace('.Texts', '.cs'))" />
+  </ItemGroup>
 </Project>

@@ -3,6 +3,7 @@ using KNote.ClientWin.Core;
 using KNote.Model;
 using KNote.Model.Dto;
 using KNote.ClientWin.Utils;
+using KNote.ClientWin.Resources;
 
 namespace KNote.ClientWin.Views;
 
@@ -19,6 +20,7 @@ public partial class NoteAttributeEditorForm : KntEditorForm, IViewEditor<NoteKA
     public NoteAttributeEditorForm(NoteAttributeEditorCtrl ctrl)
     {
         InitializeComponent();
+        ApplyTexts();
 
         _ctrl = ctrl;
     }
@@ -104,7 +106,7 @@ public partial class NoteAttributeEditorForm : KntEditorForm, IViewEditor<NoteKA
 
     private void ModelToControlCheck()
     {
-        labelAttribute.Text = "Check option:";
+        labelAttribute.Text = WinTexts.NoteAttributeEditor_CheckOption;
         // An attribute that was never given a value has none (or one written elsewhere): unchecked, never an error,
         // which left the editor without opening.
         checkValue.Checked = bool.TryParse(_ctrl.Model.Value, out var value) && value;
@@ -138,7 +140,7 @@ public partial class NoteAttributeEditorForm : KntEditorForm, IViewEditor<NoteKA
     private async void ModelToControlListView()
     {
         PersonalizeListView(listViewValue);
-        listViewValue.Columns.Add("Name", LogicalToDeviceUnits(450), HorizontalAlignment.Left);
+        listViewValue.Columns.Add(WinTexts.AttributeEditor_Name, LogicalToDeviceUnits(450), HorizontalAlignment.Left);
         listViewValue.Visible = true;
         SetValueControl(listViewValue, ValueLayout.Tall);
         var res = await _ctrl.Service.KAttributes.GetKAttributeTabulatedValuesAsync(_ctrl.Model.KAttributeId);

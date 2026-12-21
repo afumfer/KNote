@@ -1,5 +1,6 @@
 using KNote.Model.Dto;
 using KNote.Service.Core;
+using KNote.ClientWin.Resources;
 
 namespace KNote.ClientWin.Core;
 
@@ -91,7 +92,7 @@ public class TraceSelectedNotesJob
 
     public string Summary()
     {
-        var summary = $"Trace notes created: {Created}. Skipped (already traced or target note): {Skipped}. Errors: {Errors.Count}.";
+        var summary = string.Format(WinTexts.TraceSelectedNotesJob_TraceNotesCreatedSkippedAlreadyTraced, Created, Skipped, Errors.Count);
         if (Errors.Count > 0)
             summary += Environment.NewLine + string.Join(Environment.NewLine, Errors);
         return summary;

@@ -2,6 +2,7 @@ using KNote.ClientWin.Controllers;
 using KNote.ClientWin.Core;
 using KNote.Model.Dto;
 using KNote.ClientWin.Utils;
+using KNote.ClientWin.Resources;
 
 namespace KNote.ClientWin.Views;
 
@@ -22,6 +23,7 @@ public partial class UsersSelectorForm : KntForm, IViewEmbeddable
     public UsersSelectorForm(UsersSelectorCtrl ctrl)
     {
         InitializeComponent();
+        ApplyTexts();
 
         _ctrl = ctrl;
     }
@@ -46,9 +48,9 @@ public partial class UsersSelectorForm : KntForm, IViewEmbeddable
                     item.Selected = true;
             }
 
-            listViewUsers.Columns.Add("User name", LogicalToDeviceUnits(100), HorizontalAlignment.Left);
-            listViewUsers.Columns.Add("Full name", LogicalToDeviceUnits(160), HorizontalAlignment.Left);
-            listViewUsers.Columns.Add("Email", LogicalToDeviceUnits(160), HorizontalAlignment.Left);
+            listViewUsers.Columns.Add(WinTexts.UsersManage_UserName, LogicalToDeviceUnits(100), HorizontalAlignment.Left);
+            listViewUsers.Columns.Add(WinTexts.UsersManage_FullName, LogicalToDeviceUnits(160), HorizontalAlignment.Left);
+            listViewUsers.Columns.Add(WinTexts.Management_Email, LogicalToDeviceUnits(160), HorizontalAlignment.Left);
         }
     }
 

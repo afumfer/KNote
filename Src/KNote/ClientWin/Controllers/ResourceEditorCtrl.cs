@@ -2,6 +2,7 @@
 using KNote.Model;
 using KNote.Model.Dto;
 using KNote.Service.Core;
+using KNote.ClientWin.Resources;
 
 namespace KNote.ClientWin.Controllers;
 
@@ -11,7 +12,7 @@ public class ResourceEditorCtrl : CtrlEditorBase<IViewEditor<ResourceDto>, Resou
 
     public ResourceEditorCtrl(Store store): base(store)
     {
-        ControllerName = "Resource editor";        
+        ControllerName = WinTexts.ResourceEditorForm_Text;        
     }
 
     #endregion
@@ -115,7 +116,7 @@ public class ResourceEditorCtrl : CtrlEditorBase<IViewEditor<ResourceDto>, Resou
 
     public async override Task<bool> DeleteModel(IKntService service, Guid id)
     {
-        var result = View.ShowInfo("Are you sure you want to delete this resource?", "Delete resource", MessageBoxButtons.YesNo);
+        var result = View.ShowInfo(WinTexts.ResourceEditor_AreYouSureYouWantTo, WinTexts.ResourceEditor_DeleteResource, MessageBoxButtons.YesNo);
         if (result == DialogResult.Yes || result == DialogResult.Yes)
         {
             try

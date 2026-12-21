@@ -4,6 +4,7 @@ using KNote.Model.Core;
 using KNote.Model.Dto;
 using KNote.Service.Core;
 using KNote.Service.ServicesCommands;
+using KNote.ClientWin.Resources;
 
 namespace KNote.ClientWin.Controllers;
 
@@ -29,7 +30,7 @@ public class RepositoryNoisePolicyCtrl : CtrlViewEmbeddableBase<IViewNoisePolicy
 
     public RepositoryNoisePolicyCtrl(Store store) : base(store)
     {
-        ControllerName = "Noise policy";
+        ControllerName = WinTexts.RepositoryNoisePolicyForm_Text;
     }
 
     #endregion
@@ -58,9 +59,9 @@ public class RepositoryNoisePolicyCtrl : CtrlViewEmbeddableBase<IViewNoisePolicy
     public bool IsChanged => Policy != null && Saved != null
         && (!Policy.ExcludedNoteTypeIds.ToHashSet().SetEquals(Saved.ExcludedNoteTypeIds) || !Policy.ExcludedFolderIds.ToHashSet().SetEquals(Saved.ExcludedFolderIds));
 
-    public string CountText => Policy == null ? "" : Count == null ? "Counting…" : string.Join("\r\n", NoiseRules.CountLines(Count));
+    public string CountText => Policy == null ? "" : Count == null ? WinTexts.RepositoryNoisePolicy_Counting : string.Join("\r\n", NoiseRules.CountLines(Count));
 
-    public string ReadOnlyText => CanSave ? "" : "Only a ProjectManager or an Admin changes the noise policy.";
+    public string ReadOnlyText => CanSave ? "" : WinTexts.RepositoryNoisePolicy_OnlyAProjectManagerOrAnAdmin;
 
     // Chooses a folder of the repository (the folder selector; replaced by the tests).
     internal Func<FolderInfoDto> ChooseFolder { get; set; }
@@ -139,7 +140,7 @@ public class RepositoryNoisePolicyCtrl : CtrlViewEmbeddableBase<IViewNoisePolicy
             return false;
         if (KntConst.SystemFolderNames.Contains(folder.Name))
         {
-            View.ShowInfo("KNote's own folders are always left out.", ControllerName);
+            View.ShowInfo(WinTexts.RepositoryNoisePolicy_KNoteSOwnFoldersAreAlways, ControllerName);
             return false;
         }
         if (Policy.ExcludedFolderIds.Contains(folder.FolderId))
@@ -201,7 +202,7 @@ public class RepositoryNoisePolicyCtrl : CtrlViewEmbeddableBase<IViewNoisePolicy
         if (!HasPendingChanges())
             return true;
 
-        var answer = View.ShowInfo("The noise policy has changes not saved. Save them?", ControllerName,
+        var answer = View.ShowInfo(WinTexts.RepositoryNoisePolicy_TheNoisePolicyHasChangesNot, ControllerName,
             MessageBoxButtons.YesNoCancel, MessageBoxIcon.Question);
 
         switch (answer)

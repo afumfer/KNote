@@ -2,6 +2,7 @@
 using KNote.Model;
 using KNote.Model.Dto;
 using KNote.Service.Core;
+using KNote.ClientWin.Resources;
 //using Microsoft.Identity.Client;
 
 namespace KNote.ClientWin.Controllers;
@@ -36,7 +37,7 @@ public class PostItEditorCtrl : CtrlNoteEditorBase<IViewPostItEditor<NoteDto>, N
 
     public PostItEditorCtrl(Store store): base(store)
     {
-        ControllerName = "PostIt editor";
+        ControllerName = WinTexts.PostItEditor_PostItEditor;
         Store.Events.Subscribe<EntityDeleted<NoteExtendedDto>>(OnNoteDeletedElsewhere);
         Store.Events.Subscribe<EntitySaved<FolderDto>>(OnFolderSavedElsewhere);
         Store.Events.Subscribe<EntitySaved<RepositoryRef>>(OnRepositorySavedElsewhere);
@@ -188,7 +189,7 @@ public class PostItEditorCtrl : CtrlNoteEditorBase<IViewPostItEditor<NoteDto>, N
         {
             if (!File.Exists(filePath))
             {
-                View.ShowInfo($"The file '{filePath}' does not exist.", KntConst.AppName);
+                View.ShowInfo(string.Format(WinTexts.NoteEditor_TheFileDoesNotExist, filePath), KntConst.AppName);
                 return null;
             }
 
@@ -226,7 +227,7 @@ public class PostItEditorCtrl : CtrlNoteEditorBase<IViewPostItEditor<NoteDto>, N
         }
         catch (Exception ex)
         {
-            View.ShowInfo($"Error: {ex.Message}");
+            View.ShowInfo(string.Format(WinTexts.NoteEditor_Error, ex.Message));
             return null;
         }
     }
@@ -314,7 +315,7 @@ public class PostItEditorCtrl : CtrlNoteEditorBase<IViewPostItEditor<NoteDto>, N
 
     public async override Task<bool> DeleteModel(IKntService service, Guid noteId)
     {
-        var result = View.ShowInfo("Are you sure you want to delete this note?", "Delete note", MessageBoxButtons.YesNo);
+        var result = View.ShowInfo(WinTexts.NoteEditor_AreYouSureYouWantTo, WinTexts.KNoteManagementForm_ToolDeleteNote_ToolTipText, MessageBoxButtons.YesNo);
         if (result == DialogResult.Yes || result == DialogResult.Yes)
         {
             try
@@ -397,13 +398,13 @@ public class PostItEditorCtrl : CtrlNoteEditorBase<IViewPostItEditor<NoteDto>, N
             if (resAlarm && resSaveStatus)
                 Finalize();
             else                    
-                View.ShowInfo("The alarm could not be saved.");
+                View.ShowInfo(WinTexts.PostItEditor_TheAlarmCouldNotBeSaved);
 
             return resAlarm;
         }
         else
         {                
-            View.ShowInfo("This note could not be saved.");
+            View.ShowInfo(WinTexts.PostItEditor_ThisNoteCouldNotBeSaved);
             return false;
         }
     }
@@ -442,7 +443,7 @@ public class PostItEditorCtrl : CtrlNoteEditorBase<IViewPostItEditor<NoteDto>, N
             AlarmType = EnumAlarmType.Standard,
             AlarmDateTime = alarmDateTime,
             AlarmMinutes = 0,
-            Comment = "(Fast alarm)",
+            Comment = WinTexts.PostItEditor_FastAlarm,
             AlarmActivated = true
 
         };
@@ -471,13 +472,13 @@ public class PostItEditorCtrl : CtrlNoteEditorBase<IViewPostItEditor<NoteDto>, N
             if (resAlarm && resSaveStatus)
                 Finalize();
             else
-                View.ShowInfo("Task could not be saved.");
+                View.ShowInfo(WinTexts.PostItEditor_TaskCouldNotBeSaved);
 
             return resAlarm;
         }
         else
         {
-            View.ShowInfo("This note could not be saved.");
+            View.ShowInfo(WinTexts.PostItEditor_ThisNoteCouldNotBeSaved);
             return false;
         }
     }

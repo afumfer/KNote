@@ -5,6 +5,7 @@ using KNote.Model;
 using KNote.Model.Core;
 using KNote.Model.Dto;
 using KNote.Service.Core;
+using KNote.ClientWin.Resources;
 
 namespace KNote.ClientWin.Controllers;
 
@@ -20,7 +21,7 @@ public class NoteCompareCtrl : CtrlViewBase<IViewNoteCompare>
 
     public NoteCompareCtrl(Store store, IKntService service, Guid noteId, KLogDto row, string noteTitle) : base(store)
     {
-        ControllerName = "Compare note versions";
+        ControllerName = WinTexts.NoteCompare_CompareNoteVersions;
         Service = service;
         NoteId = noteId;
         Row = row;
@@ -39,10 +40,10 @@ public class NoteCompareCtrl : CtrlViewBase<IViewNoteCompare>
     public NoteComparisonDto Comparison { get; private set; }
     public string Error { get; private set; }
 
-    public string Title => string.IsNullOrEmpty(NoteTitle) ? "Compare versions of the note" : $"Compare versions of {NoteTitle}";
+    public string Title => string.IsNullOrEmpty(NoteTitle) ? WinTexts.NoteCompare_CompareVersionsOfTheNote : string.Format(WinTexts.NoteCompare_CompareVersionsOf, NoteTitle);
 
-    public string Subtitle => $"The change of {HistoryRules.WhenText(Row)}"
-        + (string.IsNullOrEmpty(Row?.UserName) ? "" : $" by {Row.UserName}");
+    public string Subtitle => string.Format(WinTexts.NoteCompare_TheChangeOf, HistoryRules.WhenText(Row))
+        + (string.IsNullOrEmpty(Row?.UserName) ? "" : string.Format(WinTexts.NoteCompare_By, Row.UserName));
 
     #endregion
 
@@ -84,7 +85,7 @@ public class NoteCompareCtrl : CtrlViewBase<IViewNoteCompare>
         if (!string.IsNullOrEmpty(comparison.Notice))
             html.Append("<p class=\"knt-cmp-notice\">").Append(E(comparison.Notice)).Append("</p>");
         if (comparison.Same)
-            html.Append("<p><i>No differences.</i></p>");
+            html.Append("<p><i>").Append(E(WinTexts.NoteCompare_NoDifferences)).Append("</i></p>");
 
         if (comparison.Fields.Count > 0)
         {
@@ -103,9 +104,12 @@ public class NoteCompareCtrl : CtrlViewBase<IViewNoteCompare>
             var counts = new List<string>();
             if (text.Added > 0) counts.Add($"+{text.Added}");
             if (text.Removed > 0) counts.Add($"−{text.Removed}");
-            var lines = text.Added + text.Removed == 1 ? "line" : "lines";
-            html.Append("<p class=\"knt-cmp-text-header\"><b>Text: ").Append(text.Replaced ? "replaced " : "")
-                .Append(E($"({string.Join(" ", counts)} {lines})")).Append("</b> <span class=\"knt-cmp-legend\">− ")
+            var one = text.Added + text.Removed == 1;
+            var summary = string.Format(text.Replaced
+                ? (one ? WinTexts.NoteCompare_ReplacedLinesOne : WinTexts.NoteCompare_ReplacedLinesMany)
+                : (one ? WinTexts.NoteCompare_LinesOne : WinTexts.NoteCompare_LinesMany), string.Join(" ", counts));
+            html.Append("<p class=\"knt-cmp-text-header\"><b>").Append(E(string.Format(WinTexts.NoteCompare_Text, summary)))
+                .Append("</b> <span class=\"knt-cmp-legend\">− ")
                 .Append(E(comparison.BeforeLabel)).Append(" · + ").Append(E(comparison.AfterLabel)).Append("</span></p>");
 
             html.Append("<table class=\"knt-cmp-text\">");
@@ -114,7 +118,7 @@ public class NoteCompareCtrl : CtrlViewBase<IViewNoteCompare>
                 if (line.Kind == EnumComparisonLine.Folded)
                 {
                     html.Append("<tr class=\"knt-cmp-folded\"><td></td><td></td><td></td><td>")
-                        .Append(line.Skipped == 1 ? "… 1 unchanged line" : $"… {line.Skipped} unchanged lines").Append("</td></tr>");
+                        .Append(line.Skipped == 1 ? WinTexts.NoteCompare_1UnchangedLine : string.Format(WinTexts.NoteCompare_UnchangedLines, line.Skipped)).Append("</td></tr>");
                     continue;
                 }
                 var (css, sign) = line.Kind switch
@@ -135,7 +139,7 @@ public class NoteCompareCtrl : CtrlViewBase<IViewNoteCompare>
                 html.Append("</td></tr>");
             }
             if (text.Truncated)
-                html.Append("<tr class=\"knt-cmp-folded\"><td></td><td></td><td></td><td>… too many lines: the rest are not shown.</td></tr>");
+                html.Append("<tr class=\"knt-cmp-folded\"><td></td><td></td><td></td><td>").Append(E(WinTexts.NoteCompare_TooManyLines)).Append("</td></tr>");
             html.Append("</table>");
         }
 

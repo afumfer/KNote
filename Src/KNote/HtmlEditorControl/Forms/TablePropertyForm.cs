@@ -48,6 +48,7 @@ namespace MSDN.Html.Editor
 			// Required for Windows Form Designer support
 			//
 			InitializeComponent();
+			ApplyTexts();
 			this.Icon = KntIconProvider.CreateIcon(KntIcon.Table, this.DeviceDpi);
 
 			// define the dropdown list value

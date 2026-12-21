@@ -2,6 +2,7 @@ using KNote.ClientWin.Core;
 using KNote.Model;
 using KNote.Model.Dto;
 using KNote.Service.Core;
+using KNote.ClientWin.Resources;
 
 namespace KNote.ClientWin.Controllers;
 
@@ -18,7 +19,7 @@ public class RepositorySemanticIndexCtrl : CtrlViewEmbeddableBase<IViewSemanticI
 
     public RepositorySemanticIndexCtrl(Store store) : base(store)
     {
-        ControllerName = "Repository semantic index";
+        ControllerName = WinTexts.RepositorySemanticIndexForm_Text;
         Store.Events.Subscribe<SemanticIndexProgressChanged>(OnProgressChanged);
         Store.Events.Subscribe<ResourceProcessingProgressChanged>(OnResourcesProgressChanged);
     }
@@ -49,12 +50,12 @@ public class RepositorySemanticIndexCtrl : CtrlViewEmbeddableBase<IViewSemanticI
 
     public bool CanRebuild => CanRun && Status.Status != EnumSemanticIndexStatus.None;
 
-    public string RunText => Status?.Status == EnumSemanticIndexStatus.None ? "&Create index" : "&Update now";
+    public string RunText => Status?.Status == EnumSemanticIndexStatus.None ? WinTexts.RepositorySemanticIndexForm_ButtonRun : WinTexts.RepositorySemanticIndex_UpdateNow;
 
     public string StatusText =>
         Status == null ? "" : Status.IndexKey == null
-            ? "The repository has no embedding model: choose one in Â«Repository modelsÂ» to create its index."
-            : $"{SemanticIndexTexts.Status(Status)} · model {Status.IndexKey}";
+            ? WinTexts.RepositorySemanticIndex_TheRepositoryHasNoEmbeddingModel
+            : string.Format(WinTexts.RepositorySemanticIndex_Model, SemanticIndexTexts.Status(Status), Status.IndexKey);
 
     public string CountsText => Status?.IndexKey == null ? "" : SemanticIndexTexts.Counts(Status);
 
@@ -62,11 +63,11 @@ public class RepositorySemanticIndexCtrl : CtrlViewEmbeddableBase<IViewSemanticI
 
     public string WarningText =>
         Status?.IndexKey != null && !Status.EmbeddingModelAvailable
-            ? $"This installation has no embeddings provider with the model {Status.EmbeddingModel}: the index cannot be created or updated here (Tools > Manage AI providers)."
+            ? string.Format(WinTexts.RepositorySemanticIndex_ThisInstallationHasNoEmbeddingsProvider, Status.EmbeddingModel)
             : OtherRepositoryRunning
-                ? $"The index of {Store.SemanticIndex.RepositoryName} is being created: one index at a time."
+                ? string.Format(WinTexts.RepositorySemanticIndex_TheIndexOfIsBeingCreated, Store.SemanticIndex.RepositoryName)
                 : Store.ResourceProcessing.IsRunning
-                    ? $"The resources of {Store.ResourceProcessing.RepositoryName} are being processed: a run started now waits in the queue until they end."
+                    ? string.Format(WinTexts.RepositorySemanticIndex_TheResourcesOfAreBeingProcessed, Store.ResourceProcessing.RepositoryName)
                     : "";
 
     public string ProgressText => Progress is { } progress ? SemanticIndexTexts.Progress(progress) : "";
@@ -153,7 +154,7 @@ public class RepositorySemanticIndexCtrl : CtrlViewEmbeddableBase<IViewSemanticI
         if (index == null)
             return false;
 
-        var answer = View.ShowInfo($"Remove the index of the model {index.IndexKey} ({index.Chunks} fragments)?", "Remove an index",
+        var answer = View.ShowInfo(string.Format(WinTexts.RepositorySemanticIndex_RemoveTheIndexOfTheModel, index.IndexKey, index.Chunks), WinTexts.RepositorySemanticIndex_RemoveAnIndex,
             MessageBoxButtons.YesNo, MessageBoxIcon.Question);
         if (answer != DialogResult.Yes)
             return false;

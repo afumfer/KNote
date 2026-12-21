@@ -1,3 +1,5 @@
+using KNote.Launcher.Resources;
+
 namespace KNote.Launcher;
 
 /// <summary>
@@ -37,20 +39,20 @@ public sealed record LauncherOptions(bool NoBrowser, bool AppWindow, bool Stop, 
                     if (i + 1 < args.Length && int.TryParse(args[++i], out var value) && value is >= 1024 and <= 65535)
                         port = value;
                     else
-                        return Invalid("--port needs a number between 1024 and 65535.");
+                        return Invalid(LauncherTexts.Launcher_PortNeedsNumber);
                     break;
                 case "--data":
                     if (i + 1 >= args.Length)
-                        return Invalid("--data needs a folder.");
+                        return Invalid(LauncherTexts.Launcher_DataNeedsFolder);
                     dataPath = args[++i];
                     break;
                 case "--server":
                     if (i + 1 >= args.Length)
-                        return Invalid("--server needs the path of KNote.Server.dll.");
+                        return Invalid(LauncherTexts.Launcher_ServerNeedsPath);
                     serverPath = args[++i];
                     break;
                 default:
-                    return Invalid($"Unknown argument: {args[i]}.");
+                    return Invalid(string.Format(LauncherTexts.Launcher_UnknownArgument, args[i]));
             }
         }
         return new LauncherOptions(noBrowser, appWindow, stop, port, dataPath, serverPath, null);

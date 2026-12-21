@@ -1,6 +1,7 @@
 using KNote.ClientWin.Controllers;
 using KNote.ClientWin.Core;
 using KNote.Model.Dto;
+using KNote.ClientWin.Resources;
 
 namespace KNote.ClientWin.Views;
 
@@ -20,6 +21,7 @@ public partial class RepositorySemanticIndexForm : KntForm, IViewSemanticIndex
     public RepositorySemanticIndexForm(RepositorySemanticIndexCtrl ctrl)
     {
         InitializeComponent();
+        ApplyTexts();
 
         _ctrl = ctrl;
     }
@@ -117,7 +119,7 @@ public partial class RepositorySemanticIndexForm : KntForm, IViewSemanticIndex
 
     private sealed record OtherIndexItem(SemanticIndexModelDto Index)
     {
-        public override string ToString() => $"{Index.IndexKey} · {Index.Notes} notes · {Index.Chunks} fragments";
+        public override string ToString() => string.Format(WinTexts.RepositorySemanticIndex_NotesFragments, Index.IndexKey, Index.Notes, Index.Chunks);
     }
 
     #endregion

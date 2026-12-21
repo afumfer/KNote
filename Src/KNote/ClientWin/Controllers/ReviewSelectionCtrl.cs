@@ -3,6 +3,7 @@ using KNote.Model;
 using KNote.Model.Core;
 using KNote.Model.Dto;
 using KNote.Service.Core;
+using KNote.ClientWin.Resources;
 
 namespace KNote.ClientWin.Controllers;
 
@@ -25,7 +26,7 @@ public class ReviewSelectionCtrl : CtrlViewBase<IViewReviewSelection>
 
     public ReviewSelectionCtrl(Store store, IKntService service, NoteSelectionResultDto selection) : base(store)
     {
-        ControllerName = "Review selection";
+        ControllerName = WinTexts.ReviewSelectionForm_Text;
         Service = service;
         Selection = selection ?? new NoteSelectionResultDto();
     }
@@ -67,9 +68,9 @@ public class ReviewSelectionCtrl : CtrlViewBase<IViewReviewSelection>
 
     public static string ListText(EnumSelectionDecision decision) => decision switch
     {
-        EnumSelectionDecision.In => "In",
-        EnumSelectionDecision.Doubtful => "Doubtful",
-        _ => "Out"
+        EnumSelectionDecision.In => WinTexts.ReviewSelection_In,
+        EnumSelectionDecision.Doubtful => WinTexts.ReviewSelection_Doubtful,
+        _ => WinTexts.ReviewSelection_Out
     };
 
     public bool IsChecked(NoteSelectionDto note) => _checked.TryGetValue(note.NoteId, out var value) ? value : note.IsIncluded;

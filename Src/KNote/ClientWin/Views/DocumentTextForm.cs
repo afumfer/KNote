@@ -1,6 +1,7 @@
 using KNote.ClientWin.Controllers;
 using KNote.Model;
 using KNote.Model.Dto;
+using KNote.ClientWin.Resources;
 
 namespace KNote.ClientWin.Views;
 
@@ -32,6 +33,7 @@ public partial class DocumentTextForm : KntForm
     public DocumentTextForm()
     {
         InitializeComponent();
+        ApplyTexts();
     }
 
     // transcribe: «Transcribe the scanned pages of the selected document» of the note's editor, which starts it when shown.
@@ -45,7 +47,7 @@ public partial class DocumentTextForm : KntForm
         _format = format;
         _isPdf = format == EnumDocumentFormat.Pdf;
         _transcribeWhenShown = transcribe;
-        Text = $"{resource.GetTitle()} - text";
+        Text = string.Format(WinTexts.DocumentText_Text, resource.GetTitle());
         labelFile.Text = resource.NameOut;
         buttonTranscribe.Text = DocumentTexts.TranscribePages;
         buttonOriginalPage.Text = DocumentTexts.SeeOriginalPage;
@@ -137,7 +139,7 @@ public partial class DocumentTextForm : KntForm
         buttonTranscribe.Visible = false;
         progressLoad.Value = 0;
         progressLoad.Visible = true;
-        labelState.Text = "Loading the text…";
+        labelState.Text = WinTexts.DocumentText_LoadingTheText;
 
         var result = await _ctrl.GetDocumentTextAsync(_resource);
         if (loading.IsCancellationRequested || IsDisposed)
@@ -190,7 +192,7 @@ public partial class DocumentTextForm : KntForm
             return;
 
         buttonRead.Enabled = false;
-        labelState.Text = "Reading the document…";
+        labelState.Text = WinTexts.DocumentText_ReadingTheDocument;
         UseWaitCursor = true;
         Result<DocumentReadDto> result;
         try
@@ -260,7 +262,7 @@ public partial class DocumentTextForm : KntForm
         var pages = scanned.Entity.PagesToTranscribe(withOcr.Value);
 
         _transcribing = new CancellationTokenSource();
-        buttonTranscribe.Text = "Cancel";
+        buttonTranscribe.Text = WinTexts.LongDocumentSummaryForm_ButtonCancelRun;
         buttonRead.Enabled = false;
         progressLoad.Value = 0;
         progressLoad.Visible = true;
@@ -304,10 +306,10 @@ public partial class DocumentTextForm : KntForm
         var all = scanned.PagesToTranscribe(withOcrLayer: true).Count;
         var text = DocumentTexts.TranscriptionConfirmation(all, describer, secondsPerPage);
         if (scanned.OcrPages.Count > 0)
-            text += $"{Environment.NewLine}{Environment.NewLine}{scanned.OcrPages.Count} of them have an OCR layer: unchecking the box below leaves them out.";
+            text += string.Format(WinTexts.DocumentText_OfThemHaveAnOCRLayer, Environment.NewLine, Environment.NewLine, scanned.OcrPages.Count);
         text += $"{Environment.NewLine}{Environment.NewLine}{DocumentTexts.AutomaticTranscriptionHelp}";
 
-        var transcribe = new TaskDialogButton("Transcribe");
+        var transcribe = new TaskDialogButton(WinTexts.DocumentText_Transcribe);
         var page = new TaskDialogPage
         {
             Caption = KntConst.AppName,

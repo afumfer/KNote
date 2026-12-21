@@ -2616,4 +2616,7 @@
   <data name="NoteRepository_InvalidTagsParameters" xml:space="preserve">
     <value>Invalid tags parameters.</value>
   </data>
+  <data name="ConversationFilter_Searching" xml:space="preserve">
+    <value>Searching...</value>
+  </data>
 </root>

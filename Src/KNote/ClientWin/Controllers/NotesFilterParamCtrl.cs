@@ -3,6 +3,7 @@ using KNote.Model;
 using KNote.Model.Dto;
 using KNote.Service.Core;
 using Microsoft.Extensions.Logging;
+using KNote.ClientWin.Resources;
 
 namespace KNote.ClientWin.Controllers;
 
@@ -35,7 +36,7 @@ public class NotesFilterParamCtrl : CtrlViewEmbeddableBase<IViewEmbeddable>
 
     public NotesFilterParamCtrl(Store store) : base(store)
     {
-        ControllerName = "Notes filter param";
+        ControllerName = WinTexts.NotesFilterParam_NotesFilterParam;
     }
 
     #endregion
@@ -155,7 +156,7 @@ public class NotesFilterParamCtrl : CtrlViewEmbeddableBase<IViewEmbeddable>
         if (!service.EnforceAuthorization || await service.GetCurrentUserRoleAsync() >= EnumRoles.Staff)
             return true;
         Store.NotifyAccessDenied(
-            $"Saving filters requires the role '{KntConst.Roles[EnumRoles.Staff]}' in the repository '{service.RepositoryRef?.Name}'.");
+            string.Format(WinTexts.NotesFilterParam_SavingFiltersRequiresTheRoleIn, KntConst.Roles[EnumRoles.Staff], service.RepositoryRef?.Name));
         return false;
     }
 

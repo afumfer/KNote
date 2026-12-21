@@ -11,6 +11,7 @@ public partial class SavedFilterNameForm : KntForm
     public SavedFilterNameForm(string title, string name, Func<string, string> nameError)
     {
         InitializeComponent();
+        ApplyTexts();
         _nameError = nameError;
         Text = title;
         labelHelp.Text = SavedNotesFilterRules.NewHelp;

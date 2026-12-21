@@ -4,6 +4,7 @@ using KNote.Model.Core;
 using KNote.Model.Dto;
 using KNote.Service.Core;
 using KNote.Service.ServicesCommands;
+using KNote.ClientWin.Resources;
 
 namespace KNote.ClientWin.Controllers;
 
@@ -45,26 +46,26 @@ public class AtlasCtrl : CtrlViewBase<IViewAtlas>
 
     public static string SectionText(EnumAtlasSection section) => section switch
     {
-        EnumAtlasSection.Models => "Repository models",
-        EnumAtlasSection.Personalization => "AI personalization",
-        EnumAtlasSection.SemanticIndex => "Semantic index",
-        EnumAtlasSection.NoisePolicy => "Noise policy",
-        EnumAtlasSection.PeriodSummary => "Period summary",
+        EnumAtlasSection.Models => WinTexts.Atlas_RepositoryModels,
+        EnumAtlasSection.Personalization => WinTexts.Atlas_AIPersonalization,
+        EnumAtlasSection.SemanticIndex => WinTexts.Atlas_SemanticIndex,
+        EnumAtlasSection.NoisePolicy => WinTexts.RepositoryNoisePolicyForm_Text,
+        EnumAtlasSection.PeriodSummary => WinTexts.RepositoryPeriodSummaryForm_Text,
         EnumAtlasSection.ScheduledSummaries => ScheduledSummaryRules.Title,
         EnumAtlasSection.Extraction => SummaryTexts.ExtractionTitle,
-        EnumAtlasSection.Knowledge => "Knowledge base",
+        EnumAtlasSection.Knowledge => WinTexts.Atlas_KnowledgeBase,
         _ => ResourceProcessingTexts.Title
     };
 
     // Why a section is disabled.
     public static string WhoCanUse(EnumAtlasSection section) => section switch
     {
-        EnumAtlasSection.Models => "Only an Admin chooses the AI models of the repository.",
-        EnumAtlasSection.SemanticIndex => "Only an Admin creates or updates the semantic index.",
-        EnumAtlasSection.Resources => "Only an Admin processes the pending resources of the repository.",
-        EnumAtlasSection.PeriodSummary => "Only a Staff user or higher asks for summaries.",
+        EnumAtlasSection.Models => WinTexts.Atlas_OnlyAnAdminChoosesTheAI,
+        EnumAtlasSection.SemanticIndex => WinTexts.Atlas_OnlyAnAdminCreatesOrUpdates,
+        EnumAtlasSection.Resources => WinTexts.Atlas_OnlyAnAdminProcessesThePending,
+        EnumAtlasSection.PeriodSummary => WinTexts.Atlas_OnlyAStaffUserOrHigher,
         EnumAtlasSection.ScheduledSummaries => ScheduledSummaryRules.WhoCanUse,
-        EnumAtlasSection.Extraction => "Only a Staff user or higher extracts knowledge.",
+        EnumAtlasSection.Extraction => WinTexts.Atlas_OnlyAStaffUserOrHigher2,
         _ => ""
     };
 

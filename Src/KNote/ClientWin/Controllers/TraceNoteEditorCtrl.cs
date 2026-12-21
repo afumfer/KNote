@@ -2,6 +2,7 @@ using KNote.ClientWin.Core;
 using KNote.Model;
 using KNote.Model.Dto;
 using KNote.Service.Core;
+using KNote.ClientWin.Resources;
 
 namespace KNote.ClientWin.Controllers;
 
@@ -43,7 +44,7 @@ public class TraceNoteEditorCtrl : CtrlEditorBase<IViewEditor<TraceNoteDto>, Tra
 
     public TraceNoteEditorCtrl(Store store) : base(store)
     {
-        ControllerName = "Trace note editor";
+        ControllerName = WinTexts.TraceNoteEditorForm_Text;
     }
 
     #endregion
@@ -113,7 +114,7 @@ public class TraceNoteEditorCtrl : CtrlEditorBase<IViewEditor<TraceNoteDto>, Tra
 
         if (RelatedNoteId == Guid.Empty)
         {
-            View.ShowInfo("You must select the related note.");
+            View.ShowInfo(WinTexts.TraceNoteEditor_YouMustSelectTheRelatedNote);
             return false;
         }
 
@@ -188,7 +189,7 @@ public class TraceNoteEditorCtrl : CtrlEditorBase<IViewEditor<TraceNoteDto>, Tra
         // Required by CtrlEditorBase but not exercised by the "Trace notes" tab: trace notes are
         // only ever removed from the parent note's own in-memory list (NoteEditorCtrl.DeleteTraceNote,
         // mirroring DeleteTask), never deleted standalone through this controller.
-        var result = View.ShowInfo("Are you sure you want to delete this trace note?", "Delete trace note", MessageBoxButtons.YesNo);
+        var result = View.ShowInfo(WinTexts.TraceNoteEditor_AreYouSureYouWantTo, WinTexts.TraceNoteEditor_DeleteTraceNote, MessageBoxButtons.YesNo);
         if (result == DialogResult.Yes)
         {
             try

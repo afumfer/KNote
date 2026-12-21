@@ -17,6 +17,7 @@ public partial class HeavyProcessForm : KntForm, IViewHeavyProcess
     public HeavyProcessForm(HeavyProcessCtrl ctrl)  // Func<Task> process
     {
         InitializeComponent();
+        ApplyTexts();
 
         _ctrl = ctrl;
     }

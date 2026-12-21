@@ -2,6 +2,7 @@ using KNote.ClientWin.Controllers;
 using KNote.ClientWin.Core;
 using KNote.ClientWin.Utils;
 using KNote.Model.Dto;
+using KNote.ClientWin.Resources;
 
 namespace KNote.ClientWin.Views;
 
@@ -25,6 +26,7 @@ public partial class ReviewSelectionForm : KntForm, IViewReviewSelection
     public ReviewSelectionForm(ReviewSelectionCtrl ctrl)
     {
         InitializeComponent();
+        ApplyTexts();
 
         _ctrl = ctrl;
         foreach (var decision in Decisions)
@@ -33,10 +35,10 @@ public partial class ReviewSelectionForm : KntForm, IViewReviewSelection
             var page = new TabPage($"{ReviewSelectionCtrl.ListText(decision)} ({notes.Count})");
             var list = new ListView { Dock = DockStyle.Fill, View = View.Details, HideSelection = false, MultiSelect = false };
             list.Columns.Add("#", LogicalToDeviceUnits(60), HorizontalAlignment.Right);
-            list.Columns.Add("Topic", LogicalToDeviceUnits(220));
-            list.Columns.Add("Folder", LogicalToDeviceUnits(120));
-            list.Columns.Add("Modified", LogicalToDeviceUnits(90));
-            list.Columns.Add("Reason", LogicalToDeviceUnits(420));
+            list.Columns.Add(WinTexts.DeletedNotes_Topic, LogicalToDeviceUnits(220));
+            list.Columns.Add(WinTexts.DeletedNotes_Folder, LogicalToDeviceUnits(120));
+            list.Columns.Add(WinTexts.AIAssistant_Modified, LogicalToDeviceUnits(90));
+            list.Columns.Add(WinTexts.ReviewSelection_Reason, LogicalToDeviceUnits(420));
             // It sets the boxes (and the full row): without checkBoxes, it would take them away.
             ListViewStyle.ApplyStandard(list, checkBoxes: true);
             list.ItemChecked += list_ItemChecked;
@@ -56,7 +58,7 @@ public partial class ReviewSelectionForm : KntForm, IViewReviewSelection
         _filling = true;
         try
         {
-            Text = $"Review selection · {_ctrl.CountText}";
+            Text = string.Format(WinTexts.ReviewSelection_ReviewSelection, _ctrl.CountText);
             for (var i = 0; i < Decisions.Length; i++)
             {
                 var list = _lists[i];

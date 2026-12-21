@@ -46,7 +46,7 @@ namespace MSDN.Html.Editor
             this.bInsert.Name = "bInsert";
             this.bInsert.Size = new System.Drawing.Size(75, 23);
             this.bInsert.TabIndex = 0;
-            this.bInsert.Text = "Insertar Href";
+            this.bInsert.Text = "Insert Href";
             // 
             // bRemove
             // 
@@ -56,7 +56,7 @@ namespace MSDN.Html.Editor
             this.bRemove.Name = "bRemove";
             this.bRemove.Size = new System.Drawing.Size(80, 23);
             this.bRemove.TabIndex = 1;
-            this.bRemove.Text = "Eliminar Href";
+            this.bRemove.Text = "Remove Href";
             // 
             // bCancel
             // 
@@ -66,7 +66,7 @@ namespace MSDN.Html.Editor
             this.bCancel.Name = "bCancel";
             this.bCancel.Size = new System.Drawing.Size(75, 23);
             this.bCancel.TabIndex = 2;
-            this.bCancel.Text = "Cancelar";
+            this.bCancel.Text = "Cancel";
             // 
             // labelText
             // 

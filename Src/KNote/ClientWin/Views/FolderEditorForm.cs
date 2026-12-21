@@ -4,6 +4,7 @@ using KNote.Model;
 using KNote.Model.Core;
 using KNote.Model.Dto;
 using KNote.ClientWin.Utils;
+using KNote.ClientWin.Resources;
 
 namespace KNote.ClientWin.Views;
 
@@ -25,13 +26,13 @@ public partial class FolderEditorForm : KntEditorForm, IViewEditor<FolderDto>
     // the DataPropertyName/HeaderText pairs configured for dataGridNotes in NotesSelectorForm.
     private static readonly (string Column, string Label)[] OrderableColumns =
     {
-        ("NoteNumber", "Number"),
-        ("Topic", "Topic"),
-        ("Priority", "Priority"),
-        ("Tags", "Tags"),
-        ("InternalTags", "Status"),
-        ("ModificationDateTime", "Modification date"),
-        ("CreationDateTime", "Creation date"),
+        ("NoteNumber", WinTexts.FolderEditor_Number),
+        (WinTexts.DeletedNotes_Topic, WinTexts.DeletedNotes_Topic),
+        (WinTexts.FolderEditor_Priority, WinTexts.FolderEditor_Priority),
+        (WinTexts.FolderEditor_Tags, WinTexts.FolderEditor_Tags),
+        ("InternalTags", WinTexts.FolderEditor_Status),
+        ("ModificationDateTime", WinTexts.FolderEditor_ModificationDate),
+        ("CreationDateTime", WinTexts.FolderEditor_CreationDate),
     };
 
     #endregion
@@ -42,6 +43,7 @@ public partial class FolderEditorForm : KntEditorForm, IViewEditor<FolderDto>
     {
 
         InitializeComponent();
+        ApplyTexts();
 
         buttonFolderSearch.AlignToTextBox(textParentFolder);
 
@@ -49,14 +51,14 @@ public partial class FolderEditorForm : KntEditorForm, IViewEditor<FolderDto>
 
         comboOrderMode.Items.AddRange(new object[]
         {
-            "By note number (default)",
-            "Fixed order",
-            "Follow last order used in the notes selector"
+            WinTexts.FolderEditor_ByNoteNumberDefault,
+            WinTexts.FolderEditor_FixedOrder,
+            WinTexts.FolderEditor_FollowLastOrderUsedInThe
         });
 
         comboOrderColumn.Items.AddRange(OrderableColumns.Select(c => (object)c.Label).ToArray());
 
-        comboOrderDirection.Items.AddRange(new object[] { "Ascending", "Descending" });
+        comboOrderDirection.Items.AddRange(new object[] { WinTexts.FolderEditor_Ascending, WinTexts.FolderEditor_Descending });
     }
 
     #endregion
@@ -96,7 +98,7 @@ public partial class FolderEditorForm : KntEditorForm, IViewEditor<FolderDto>
         {
             _selectedParentFolder = null;
             _selectedParentFolderId = null;
-            textParentFolder.Text = "(root)";
+            textParentFolder.Text = WinTexts.FolderEditor_Root;
         }
     }
 
@@ -132,7 +134,7 @@ public partial class FolderEditorForm : KntEditorForm, IViewEditor<FolderDto>
         textTags.Text = _ctrl.Model.Tags;
         textOrder.Text = _ctrl.Model.Order.ToString();
         SetOrderNotesControls(NoteOrderCriteria.Parse(_ctrl.Model.OrderNotes));
-        textParentFolder.Text = (_ctrl.Model.ParentFolderDto?.Name == null) ? "(root)" : _ctrl.Model.ParentFolderDto?.Name;
+        textParentFolder.Text = (_ctrl.Model.ParentFolderDto?.Name == null) ? WinTexts.FolderEditor_Root : _ctrl.Model.ParentFolderDto?.Name;
         _selectedParentFolderId = _ctrl.Model.ParentId;
         _selectedParentFolder = _ctrl.Model.ParentFolderDto;
     }
@@ -198,7 +200,7 @@ public partial class FolderEditorForm : KntEditorForm, IViewEditor<FolderDto>
             case NoteOrderMode.Fixed:
                 var column = OrderableColumns[comboOrderColumn.SelectedIndex].Label;
                 var direction = comboOrderDirection.SelectedIndex == 0 ? "ascending" : "descending";
-                labelOrderNotesInfo.Text = $"Notes in this folder will always be shown ordered by: {column} ({direction}).";
+                labelOrderNotesInfo.Text = string.Format(WinTexts.FolderEditor_NotesInThisFolderWillAlways, column, direction);
                 break;
 
             case NoteOrderMode.Auto:
@@ -206,16 +208,16 @@ public partial class FolderEditorForm : KntEditorForm, IViewEditor<FolderDto>
                 {
                     var cachedLabel = OrderableColumns.FirstOrDefault(c => c.Column == _loadedOrderCriteria.Column).Label ?? _loadedOrderCriteria.Column;
                     var cachedDirection = _loadedOrderCriteria.Ascending ? "ascending" : "descending";
-                    labelOrderNotesInfo.Text = $"The current order for this folder is: {cachedLabel} ({cachedDirection}) - it was updated automatically the last time you sorted this folder's notes in the selector.";
+                    labelOrderNotesInfo.Text = string.Format(WinTexts.FolderEditor_TheCurrentOrderForThisFolder, cachedLabel, cachedDirection);
                 }
                 else
                 {
-                    labelOrderNotesInfo.Text = "This folder will follow the last order you apply to its notes in the selector. None has been set yet, so note number will be used meanwhile.";
+                    labelOrderNotesInfo.Text = WinTexts.FolderEditor_ThisFolderWillFollowTheLast;
                 }
                 break;
 
             default:
-                labelOrderNotesInfo.Text = "Notes in this folder will be shown ordered by note number.";
+                labelOrderNotesInfo.Text = WinTexts.FolderEditorForm_LabelOrderNotesInfo;
                 break;
         }
     }

@@ -6,6 +6,7 @@ using KNote.Model.Jobs;
 using KNote.Service.Core;
 using KNote.Service.ServicesCommands;
 using Microsoft.Extensions.Logging;
+using KNote.ClientWin.Resources;
 
 namespace KNote.ClientWin.Controllers;
 
@@ -49,7 +50,7 @@ public class RepositoryScheduledSummariesCtrl : CtrlViewEmbeddableBase<IViewSche
     public bool LoadFailed { get; private set; }
 
     public string StatusText => Info != null ? ScheduledSummaryRules.ModelText(Info.LlmModel)
-        : LoadFailed ? ScheduledSummaryRules.LoadFailed : "Reading…";
+        : LoadFailed ? ScheduledSummaryRules.LoadFailed : WinTexts.RepositoryScheduledSummaries_Reading;
 
     // The mark of the note citations of the repository, for the notes of the results.
     public string Mark => Service?.RepositoryRef?.CitationMark ?? NoteCitationLinker.DefaultMark;
@@ -152,7 +153,7 @@ public class RepositoryScheduledSummariesCtrl : CtrlViewEmbeddableBase<IViewSche
     {
         if (schedule == null || Info == null)
             return false;
-        if (View.ShowInfo(ScheduledSummaryRules.DeleteQuestion(schedule), "Delete scheduled summary", MessageBoxButtons.YesNo,
+        if (View.ShowInfo(ScheduledSummaryRules.DeleteQuestion(schedule), WinTexts.RepositoryScheduledSummaries_DeleteScheduledSummary, MessageBoxButtons.YesNo,
                 MessageBoxIcon.Question) != DialogResult.Yes)
             return false;
         return await SaveAsync(Schedules.Where(s => s.ScheduleId != schedule.ScheduleId).ToList());
@@ -197,8 +198,7 @@ public class RepositoryScheduledSummariesCtrl : CtrlViewEmbeddableBase<IViewSche
     }
 
     // «Background work on this computer» off and nobody else keeping the job: this app does not make it.
-    public const string NotDoneHere = "«Background work on this computer» is off (Options › Global options): it is made by the installation "
-        + "that keeps the job «Scheduled summaries» (Background jobs › Scheduled), or here when it is turned on.";
+    public static string NotDoneHere => WinTexts.RepositoryScheduledSummaries_BackgroundWorkOnThisComputerIs;
 
     public async Task<bool> OpenLastSummaryAsync(ScheduledSummaryDto schedule)
     {

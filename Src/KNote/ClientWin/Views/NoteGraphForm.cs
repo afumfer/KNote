@@ -4,6 +4,7 @@ using KntIcons;
 using KntWebView;
 using Microsoft.Extensions.Logging;
 using Microsoft.Web.WebView2.Core;
+using KNote.ClientWin.Resources;
 
 namespace KNote.ClientWin.Views;
 
@@ -16,7 +17,7 @@ public class NoteGraphForm : KntForm, IViewNoteGraph
 {
     #region Private fields
 
-    private const string Hint = "Click a note to open it. Solid: relations; dashed: Derived from and suggestions.";
+    private static string Hint => WinTexts.NoteGraph_ClickANoteToOpenIt;
 
     private readonly NoteGraphCtrl _ctrl;
     private readonly KntEditView _graphView;
@@ -51,17 +52,17 @@ public class NoteGraphForm : KntForm, IViewNoteGraph
         // 96 dpi, scaled once with the form; the buttons, as FooterButtons (wider in OnLoad if their text doesn't fit). Laid out from left
         // to right in LayoutHeader, with the sizes already scaled; the status takes what is left.
         _header = new Panel { Dock = DockStyle.Top, Height = 41 };
-        _suggested = new CheckBox { Text = "Suggested", Checked = _ctrl.Suggested, AutoSize = false, Size = new Size(112, 29) };
+        _suggested = new CheckBox { Text = WinTexts.NoteGraph_Suggested, Checked = _ctrl.Suggested, AutoSize = false, Size = new Size(112, 29) };
         WithIcon(_suggested, KntIcon.Suggested);
         _suggested.CheckedChanged += async (s, e) => await ReloadAsync(() => _ctrl.SetSuggestedAsync(_suggested.Checked));
         // Created with the longest of its texts, which FitTexts measures.
-        _level = FooterButtons.Create("One more level");
+        _level = FooterButtons.Create(WinTexts.NoteGraph_OneMoreLevel);
         WithIcon(_level, KntIcon.Add);
         _level.Click += async (s, e) => await ReloadAsync(_ctrl.ToggleLevelAsync);
         // The zoom as in the web app: icons only (what they do, in their tooltips), «Fit» between «Zoom out» and «Zoom in».
-        _zoomOut = ZoomButton(KntIcon.ZoomOut, "Zoom out", -1);
-        _fit = ZoomButton(KntIcon.ZoomFit, "Fit: as wide as the window (at most twice its own size)", 0);
-        _zoomIn = ZoomButton(KntIcon.ZoomIn, "Zoom in", 1);
+        _zoomOut = ZoomButton(KntIcon.ZoomOut, WinTexts.ReportPreviewForm_ButtonZoomOut, -1);
+        _fit = ZoomButton(KntIcon.ZoomFit, WinTexts.NoteGraph_FitAsWideAsTheWindow, 0);
+        _zoomIn = ZoomButton(KntIcon.ZoomIn, WinTexts.ReportPreviewForm_ButtonZoomIn, 1);
         _status = new Label
         {
             AutoSize = false, AutoEllipsis = true, TextAlign = ContentAlignment.MiddleLeft, ForeColor = SystemColors.GrayText, Text = Hint
@@ -85,7 +86,7 @@ public class NoteGraphForm : KntForm, IViewNoteGraph
         Text = _ctrl.Title;
         _level.Text = _ctrl.LevelText;
         _level.SetKntIcon(_ctrl.Levels == 1 ? KntIcon.Add : KntIcon.Remove);
-        var status = _ctrl.Error ?? (string.IsNullOrEmpty(_ctrl.Graph?.SuggestedNotice) ? Hint : $"Without the suggestions: {_ctrl.Graph.SuggestedNotice}");
+        var status = _ctrl.Error ?? (string.IsNullOrEmpty(_ctrl.Graph?.SuggestedNotice) ? Hint : string.Format(WinTexts.NoteGraph_WithoutTheSuggestions, _ctrl.Graph.SuggestedNotice));
         _status.Text = status;
         _toolTip.SetToolTip(_status, status);
     }

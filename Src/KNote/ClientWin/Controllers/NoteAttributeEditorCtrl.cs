@@ -2,6 +2,7 @@
 using KNote.Model;
 using KNote.Model.Dto;
 using KNote.Service.Core;
+using KNote.ClientWin.Resources;
 
 namespace KNote.ClientWin.Controllers;
 
@@ -11,7 +12,7 @@ public class NoteAttributeEditorCtrl : CtrlEditorBase<IViewEditor<NoteKAttribute
 
     public NoteAttributeEditorCtrl(Store store): base (store)
     {
-        ControllerName = "Note attribute editor";
+        ControllerName = WinTexts.NoteAttributeEditorForm_Text;
     }
 
     #endregion

@@ -32,6 +32,7 @@ namespace MSDN.Html.Editor
 			// Required for Windows Form Designer support
 			//
 			InitializeComponent();
+			ApplyTexts();
 			this.Icon = KntIconProvider.CreateIcon(KntIcon.Image, this.DeviceDpi);
 
 			// define the text for the alignment

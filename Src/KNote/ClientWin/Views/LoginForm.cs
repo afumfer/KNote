@@ -2,6 +2,7 @@ using KNote.ClientWin.Controllers;
 using KNote.ClientWin.Core;
 using KNote.Model;
 using KntIcons;
+using KNote.ClientWin.Resources;
 
 namespace KNote.ClientWin.Views;
 
@@ -18,7 +19,8 @@ public partial class LoginForm : KntForm, IViewEditor<LoginModel>
     public LoginForm(LoginCtrl ctrl)
     {
         InitializeComponent();
-        this.Text = $"{KntConst.AppName} - Sign in";
+        ApplyTexts();
+        this.Text = string.Format(WinTexts.Login_SignIn, KntConst.AppName);
         // A dark band like the management window's header, with a light icon over it.
         pictureBoxSignIn.SetKntIcon(KntIcon.SignIn, 56, Color.WhiteSmoke);
 
@@ -42,7 +44,7 @@ public partial class LoginForm : KntForm, IViewEditor<LoginModel>
     }
 
     private void linkForgotPassword_LinkClicked(object sender, LinkLabelLinkClickedEventArgs e)
-        => ShowInfo(_ctrl.ForgotPasswordHelp, "Forgot your password?");
+        => ShowInfo(_ctrl.ForgotPasswordHelp, WinTexts.LoginForm_LinkForgotPassword);
 
     private void linkWindowsAccount_LinkClicked(object sender, LinkLabelLinkClickedEventArgs e)
     {
@@ -61,7 +63,7 @@ public partial class LoginForm : KntForm, IViewEditor<LoginModel>
     {
         textUserName.Text = _ctrl.Model.UserName;
         textPassword.Text = _ctrl.Model.Password;
-        linkWindowsAccount.Text = $"Use my Windows account ({_ctrl.WindowsUserName}) instead";
+        linkWindowsAccount.Text = string.Format(WinTexts.Login_UseMyWindowsAccountInstead, _ctrl.WindowsUserName);
 
         // The user name is usually remembered from the last time: start on the password then.
         ActiveControl = string.IsNullOrEmpty(textUserName.Text) ? textUserName : textPassword;

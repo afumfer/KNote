@@ -1,5 +1,6 @@
 using System.ComponentModel.DataAnnotations;
 using KNote.Model;
+using KNote.ClientWin.Resources;
 
 namespace KNote.ClientWin.Core;
 
@@ -389,14 +390,14 @@ public class OptionsModel : SmartModelDtoBase
         if (AlarmSeconds < 30 || AlarmSeconds > 300)
         {
             results.Add(new ValidationResult
-                ("The alarm seconds must be in a range between 30 and 300."
+                (WinTexts.OptionsModel_TheAlarmSecondsMustBeIn
                 , new[] { "AlarmSeconds" }));
         }
 
         if (AutoSaveSeconds < 60 || AutoSaveSeconds > 600)
         {
             results.Add(new ValidationResult
-                ("The auto save seconds must be in a range between 60 and 600."
+                (WinTexts.OptionsModel_TheAutoSaveSecondsMustBe
                 , new[] { "AutoSaveSeconds" }));
         }
 

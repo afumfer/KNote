@@ -1,6 +1,7 @@
 using KNote.ClientWin.Core;
 using KNote.Model.Core;
 using KNote.Model.Dto;
+using KNote.ClientWin.Resources;
 
 namespace KNote.ClientWin.Views;
 
@@ -51,7 +52,7 @@ internal class KnowledgeAddToCardForm : KntForm
         table.Controls.Add(_variant);
 
         var buttons = new FlowLayoutPanel { Dock = DockStyle.Bottom, FlowDirection = FlowDirection.RightToLeft, AutoSize = true, Padding = new Padding(6) };
-        var cancel = FooterButtons.Create("Cancel");
+        var cancel = FooterButtons.Create(WinTexts.LongDocumentSummaryForm_ButtonCancelRun);
         cancel.DialogResult = DialogResult.Cancel;
         _add = FooterButtons.Create(KnowledgeAddRules.AddAction);
         _add.DialogResult = DialogResult.OK;

@@ -2,6 +2,7 @@ using KNote.ClientWin.Core;
 using KNote.Model;
 using KNote.Model.Dto;
 using KNote.Service.Core;
+using KNote.ClientWin.Resources;
 
 namespace KNote.ClientWin.Controllers;
 
@@ -22,7 +23,7 @@ public class UserRegisterCtrl : CtrlEditorBase<IViewEditor<UserRegisterDto>, Use
 
     public UserRegisterCtrl(Store store) : base(store)
     {
-        ControllerName = "User register";
+        ControllerName = WinTexts.UserRegister_UserRegister;
     }
 
     #endregion
@@ -63,7 +64,7 @@ public class UserRegisterCtrl : CtrlEditorBase<IViewEditor<UserRegisterDto>, Use
         // declared on UserRegisterDto and has no Validate override of its own, so it's checked here.
         var msgVal = Model.GetErrorMessage();
         if (string.IsNullOrWhiteSpace(Model.Password))
-            msgVal += "Password is required.\n";
+            msgVal += WinTexts.UserEditor_PasswordIsRequired;
         if (!string.IsNullOrEmpty(msgVal))
         {
             View.ShowInfo(msgVal);

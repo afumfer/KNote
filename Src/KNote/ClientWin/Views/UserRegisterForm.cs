@@ -1,6 +1,7 @@
 using KNote.ClientWin.Controllers;
 using KNote.ClientWin.Core;
 using KNote.Model.Dto;
+using KNote.ClientWin.Resources;
 
 namespace KNote.ClientWin.Views;
 
@@ -17,6 +18,7 @@ public partial class UserRegisterForm : KntForm, IViewEditor<UserRegisterDto>
     public UserRegisterForm(UserRegisterCtrl ctrl)
     {
         InitializeComponent();
+        ApplyTexts();
 
         _ctrl = ctrl;
     }
@@ -48,9 +50,8 @@ public partial class UserRegisterForm : KntForm, IViewEditor<UserRegisterDto>
 
     protected override void ModelToControls()
     {
-        var alias = _ctrl.RepositoryName ?? "this repository";
-        labelInfo.Text = $"The user '{_ctrl.Model.UserName}' is not registered in '{alias}'. " +
-            "Please provide the following details to register it.";
+        var alias = _ctrl.RepositoryName ?? WinTexts.UserRegister_ThisRepository;
+        labelInfo.Text = string.Format(WinTexts.UserRegister_TheUserIsNotRegisteredIn, _ctrl.Model.UserName, alias);
 
         textUserName.Text = _ctrl.Model.UserName;
         textFullName.Text = _ctrl.Model.FullName;

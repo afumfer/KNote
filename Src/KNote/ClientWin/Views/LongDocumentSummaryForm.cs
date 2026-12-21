@@ -3,6 +3,7 @@ using KNote.ClientWin.Core;
 using KNote.ClientWin.Utils;
 using KNote.Model;
 using KNote.Model.Dto;
+using KNote.ClientWin.Resources;
 
 namespace KNote.ClientWin.Views;
 
@@ -18,6 +19,7 @@ public partial class LongDocumentSummaryForm : KntForm, IViewLongDocumentSummary
     public LongDocumentSummaryForm()
     {
         InitializeComponent();
+        ApplyTexts();
     }
 
     public LongDocumentSummaryForm(LongDocumentSummaryCtrl ctrl) : this()
@@ -104,7 +106,7 @@ public partial class LongDocumentSummaryForm : KntForm, IViewLongDocumentSummary
     {
         buttonEstimate.Enabled = false;
         labelEstimate.ForeColor = SystemColors.GrayText;
-        labelEstimate.Text = "Estimating…";
+        labelEstimate.Text = WinTexts.LongDocumentSummary_Estimating;
         try
         {
             await _ctrl.EstimateAsync();

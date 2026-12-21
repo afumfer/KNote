@@ -3,6 +3,7 @@ using KNote.ClientWin.Core;
 using KNote.Model.Dto;
 using KNote.Service.Core;
 using KntIcons;
+using KNote.ClientWin.Resources;
 
 namespace KNote.ClientWin.Views;
 
@@ -19,6 +20,7 @@ public partial class NotesSearchParamForm : KntForm, IViewEmbeddable
     public NotesSearchParamForm(NotesSearchParamCtrl ctrl)
     {
         InitializeComponent();
+        ApplyTexts();
 
         _ctrl = ctrl;
 

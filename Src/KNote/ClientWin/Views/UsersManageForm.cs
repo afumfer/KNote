@@ -4,6 +4,7 @@ using KNote.ClientWin.Utils;
 using KntIcons;
 using KNote.Model;
 using KNote.Model.Dto;
+using KNote.ClientWin.Resources;
 
 namespace KNote.ClientWin.Views;
 
@@ -33,6 +34,7 @@ public partial class UsersManageForm : KntForm, IViewManageList<UserDto>
     public UsersManageForm(UsersManageCtrl ctrl)
     {
         InitializeComponent();
+        ApplyTexts();
 
         buttonAdd.SetKntIcon(KntIcon.Add);
         buttonDelete.SetKntIcon(KntIcon.Remove);
@@ -60,10 +62,10 @@ public partial class UsersManageForm : KntForm, IViewManageList<UserDto>
         // Only the primary column (see PrimaryColumnIndex) is ever resized dynamically - every other
         // column needs a real, fixed pixel width here: a "-2" (native auto-size) width on a column
         // nothing else manages is what used to leave "Roles" collapsed to ~0px.
-        listViewUsers.Columns.Add("User name", LogicalToDeviceUnits(130), HorizontalAlignment.Left);
-        listViewUsers.Columns.Add("Full name", LogicalToDeviceUnits(180), HorizontalAlignment.Left);
-        listViewUsers.Columns.Add("Email", LogicalToDeviceUnits(180), HorizontalAlignment.Left);
-        listViewUsers.Columns.Add("Roles", LogicalToDeviceUnits(200), HorizontalAlignment.Left);
+        listViewUsers.Columns.Add(WinTexts.UsersManage_UserName, LogicalToDeviceUnits(130), HorizontalAlignment.Left);
+        listViewUsers.Columns.Add(WinTexts.UsersManage_FullName, LogicalToDeviceUnits(180), HorizontalAlignment.Left);
+        listViewUsers.Columns.Add(WinTexts.Management_Email, LogicalToDeviceUnits(180), HorizontalAlignment.Left);
+        listViewUsers.Columns.Add(WinTexts.UsersManage_Roles, LogicalToDeviceUnits(200), HorizontalAlignment.Left);
 
         if (_ctrl.ListEntities != null)
         {
@@ -118,7 +120,7 @@ public partial class UsersManageForm : KntForm, IViewManageList<UserDto>
         var item = SelectedItem();
         if (item == null)
         {
-            KntMessageBox.Show("There is no user selected.", KntConst.AppName);
+            KntMessageBox.Show(WinTexts.UsersManage_ThereIsNoUserSelected, KntConst.AppName);
             return;
         }
         await _ctrl.DeleteItemAsync(item);
@@ -148,7 +150,7 @@ public partial class UsersManageForm : KntForm, IViewManageList<UserDto>
         var item = SelectedItem();
         if (item == null)
         {
-            KntMessageBox.Show("There is no user selected.", KntConst.AppName);
+            KntMessageBox.Show(WinTexts.UsersManage_ThereIsNoUserSelected, KntConst.AppName);
             return;
         }
         await _ctrl.EditItemAsync(item);

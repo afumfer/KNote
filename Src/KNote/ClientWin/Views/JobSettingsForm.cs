@@ -2,6 +2,7 @@ using KNote.ClientWin.Controllers;
 using KNote.ClientWin.Core;
 using KNote.ClientWin.Utils;
 using KNote.Model;
+using KNote.ClientWin.Resources;
 
 namespace KNote.ClientWin.Views;
 
@@ -38,9 +39,9 @@ public class JobSettingsForm : KntForm, IViewJobSettings
         _jobsPanel = new Panel { Dock = DockStyle.Fill, AutoScroll = true, Padding = new Padding(10, 8, 10, 4) };
 
         var buttons = _buttons = new FlowLayoutPanel { Dock = DockStyle.Bottom, FlowDirection = FlowDirection.RightToLeft, AutoSize = true, Padding = new Padding(6) };
-        var cancel = FooterButtons.Create("Cancel");
+        var cancel = FooterButtons.Create(WinTexts.LongDocumentSummaryForm_ButtonCancelRun);
         cancel.DialogResult = DialogResult.Cancel;
-        _save = FooterButtons.Create("Save");
+        _save = FooterButtons.Create(WinTexts.Common_Save);
         _save.Click += async (s, e) => await SaveAsync();
         buttons.Controls.Add(cancel);
         buttons.Controls.Add(_save);
@@ -149,14 +150,14 @@ public class JobSettingsForm : KntForm, IViewJobSettings
         table.ColumnStyles.Add(new ColumnStyle(SizeType.AutoSize));
         table.ColumnStyles.Add(new ColumnStyle(SizeType.Percent, 100));
 
-        var enabled = new CheckBox { Text = "Enabled", AutoSize = true, Checked = job.Enabled, Margin = new Padding(Px(3), Px(2), Px(3), Px(6)) };
+        var enabled = new CheckBox { Text = WinTexts.JobSettings_Enabled, AutoSize = true, Checked = job.Enabled, Margin = new Padding(Px(3), Px(2), Px(3), Px(6)) };
         enabled.CheckedChanged += (s, e) => job.Enabled = enabled.Checked;
         AddRow(table, null, enabled);
 
         var timeWidth = Math.Max(Px(60), TextRenderer.MeasureText("88:88", Font).Width + Px(16));
-        var daily = Inline(new RadioButton { Text = "Every day at", AutoSize = true, Checked = job.Daily });
+        var daily = Inline(new RadioButton { Text = WinTexts.JobSettings_EveryDayAt, AutoSize = true, Checked = job.Daily });
         var at = Box(new TextBox { Width = timeWidth, MaxLength = 5 });
-        var every = Inline(new RadioButton { Text = "Every N minutes", AutoSize = true, Checked = !job.Daily }, Px(24));
+        var every = Inline(new RadioButton { Text = WinTexts.JobSettings_EveryNMinutes, AutoSize = true, Checked = !job.Daily }, Px(24));
         var minutes = Box(new NumericUpDown { Minimum = 1, Maximum = 10080, Value = Math.Clamp(job.Minutes, 1, 10080),
             Width = Math.Max(Px(70), TextRenderer.MeasureText("10080", Font).Width + SystemInformation.VerticalScrollBarWidth + Px(16)) });
 
@@ -192,10 +193,10 @@ public class JobSettingsForm : KntForm, IViewJobSettings
         daily.CheckedChanged += (s, e) => UpdateWhen();
         every.CheckedChanged += (s, e) => UpdateWhen();
         UpdateWhen();
-        AddRow(table, "When", Flow(daily, at, every, minutes, whenHelp));
+        AddRow(table, WinTexts.BackgroundJobs_When, Flow(daily, at, every, minutes, whenHelp));
 
-        AddRow(table, "Window", Flow(Inline(new Label { Text = "from", AutoSize = true }), from,
-            Inline(new Label { Text = "to", AutoSize = true }, Px(8)), to, windowHelp));
+        AddRow(table, WinTexts.JobSettings_Window, Flow(Inline(new Label { Text = WinTexts.JobSettings_From, AutoSize = true }), from,
+            Inline(new Label { Text = WinTexts.JobSettings_To, AutoSize = true }, Px(8)), to, windowHelp));
 
         var days = new List<Control>();
         foreach (var day in JobSettingsEdit.Week)
@@ -209,7 +210,7 @@ public class JobSettingsForm : KntForm, IViewJobSettings
             };
             days.Add(check);
         }
-        AddRow(table, "Days", Flow(days.ToArray()));
+        AddRow(table, WinTexts.JobSettings_Days, Flow(days.ToArray()));
 
         group.Controls.Add(table);
         return group;

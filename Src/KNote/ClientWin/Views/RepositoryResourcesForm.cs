@@ -21,6 +21,7 @@ public partial class RepositoryResourcesForm : KntForm, IViewResourceProcessing
     public RepositoryResourcesForm(RepositoryResourcesCtrl ctrl)
     {
         InitializeComponent();
+        ApplyTexts();
 
         _ctrl = ctrl;
         labelDescription.Text = ResourceProcessingTexts.Description;

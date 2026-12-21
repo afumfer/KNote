@@ -4,6 +4,7 @@ using KNote.Model;
 using KNote.Model.Dto;
 using KNote.Service.Core;
 using KntIcons;
+using KNote.ClientWin.Resources;
 
 namespace KNote.ClientWin.Views;
 
@@ -22,6 +23,7 @@ public partial class FoldersSelectorForm : KntForm, IViewSelector<FolderWithServ
     public FoldersSelectorForm(FoldersSelectorCtrl ctrl)
     {
         InitializeComponent();
+        ApplyTexts();
 
         _ctrl = ctrl;
 
@@ -50,7 +52,7 @@ public partial class FoldersSelectorForm : KntForm, IViewSelector<FolderWithServ
 
             foreach (var serviceRef in _ctrl.ServicesRef)
             {
-                _ctrl.NotifyMessage($"Loading folderes in {serviceRef.Name} ...");
+                _ctrl.NotifyMessage(string.Format(WinTexts.FoldersSelector_LoadingFolderesIn, serviceRef.Name));
 
                 rootRepNode = new TreeNode("[" + serviceRef.Name + "]", 2, 2);         
                 rootRepNode.Tag = serviceRef;                
@@ -130,7 +132,7 @@ public partial class FoldersSelectorForm : KntForm, IViewSelector<FolderWithServ
             treeViewFolders.SelectedNode = newNode;
         }
         else
-            _ctrl.ShowMessage("The parent node of the new node is not correct.", KntConst.AppName);
+            _ctrl.ShowMessage(WinTexts.FoldersSelector_TheParentNodeOfTheNew, KntConst.AppName);
     }
 
     public void DeleteItem(FolderWithServiceRef item)
@@ -239,7 +241,7 @@ public partial class FoldersSelectorForm : KntForm, IViewSelector<FolderWithServ
         }
         else
         {
-            _ctrl.ShowMessage("You have not selected a folder. Select a folder and click 'Accept' button or press 'Cancel' button to abort the folder selection..", KntConst.AppName);
+            _ctrl.ShowMessage(WinTexts.FoldersSelector_YouHaveNotSelectedAFolder, KntConst.AppName);
             this.DialogResult = DialogResult.None;
         }
     }

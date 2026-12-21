@@ -2,6 +2,7 @@ using KNote.ClientWin.Core;
 using KNote.Model;
 using KNote.Model.Dto;
 using KNote.Service.Core;
+using KNote.ClientWin.Resources;
 
 namespace KNote.ClientWin.Controllers;
 
@@ -22,7 +23,7 @@ public class NoteTypesManageCtrl : CtrlManageListBase<IViewManageList<NoteTypeDt
 
     public NoteTypesManageCtrl(Store store) : base(store)
     {
-        ControllerName = "Note types management";
+        ControllerName = WinTexts.NoteTypesManage_NoteTypesManagement;
     }
 
     #endregion

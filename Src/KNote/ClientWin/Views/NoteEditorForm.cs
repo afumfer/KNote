@@ -11,6 +11,7 @@ using KntIcons;
 using System;
 using System.Data;
 using System.Diagnostics;
+using KNote.ClientWin.Resources;
 
 namespace KNote.ClientWin.Views;
 
@@ -89,6 +90,7 @@ public partial class NoteEditorForm : KntForm, IViewNoteEditorEmbeddable<NoteExt
     public NoteEditorForm(NoteEditorCtrl ctrl)
     {
         InitializeComponent();
+        ApplyTexts();
         KntEditView.UseMonospaceFont(textScriptCode);
 
         _ctrl = ctrl;
@@ -235,11 +237,11 @@ public partial class NoteEditorForm : KntForm, IViewNoteEditorEmbeddable<NoteExt
     {
         buttonTraceGraph = new Button
         {
-            Text = "Graph ...", AutoSize = true, AutoSizeMode = AutoSizeMode.GrowOnly, UseVisualStyleBackColor = true,
+            Text = WinTexts.NoteEditor_Graph, AutoSize = true, AutoSizeMode = AutoSizeMode.GrowOnly, UseVisualStyleBackColor = true,
             Font = buttonTraceFromAdd.Font, Top = buttonTraceFromAdd.Top, Height = buttonTraceFromAdd.Height
         };
         buttonTraceGraph.Click += async (s, e) => await _ctrl.ShowGraphAsync();
-        new ToolTip().SetToolTip(buttonTraceGraph, "The note and its relations, drawn");
+        new ToolTip().SetToolTip(buttonTraceGraph, WinTexts.NoteEditor_TheNoteAndItsRelationsDrawn);
         panelTraceFromHeader.Controls.Add(buttonTraceGraph);
     }
 
@@ -355,7 +357,7 @@ public partial class NoteEditorForm : KntForm, IViewNoteEditorEmbeddable<NoteExt
 
     public async Task RefreshFolderAndRepositoryDisplayAsync()
     {
-        Text = $"Note editor [{_ctrl.ServiceRef?.Name}]";
+        Text = string.Format(WinTexts.NoteEditor_NoteEditor2, _ctrl.ServiceRef?.Name);
 
         // No note is loaded yet (e.g. KNoteManagementCtrl.NoteEditorCtrl - the embedded main-window
         // editor - runs its first RefreshView() before any note has been selected into it) or the
@@ -428,7 +430,7 @@ public partial class NoteEditorForm : KntForm, IViewNoteEditorEmbeddable<NoteExt
             var savedOk = await SaveModel();
             if (!savedOk)
             {
-                if (KntMessageBox.Show("Do yo want exit?", KntConst.AppName, MessageBoxButtons.YesNo) == DialogResult.Yes)
+                if (KntMessageBox.Show(WinTexts.NoteEditor_DoYoWantExit, KntConst.AppName, MessageBoxButtons.YesNo) == DialogResult.Yes)
                 {
                     _ctrl.Finalize();
                     return;
@@ -535,7 +537,7 @@ public partial class NoteEditorForm : KntForm, IViewNoteEditorEmbeddable<NoteExt
             var ct = _ctrl.Model.GetContentTypeExt();
             if (ct.DescriptionBlocked)
             {
-                ShowInfo($"This note is locked and cannot be edited.");
+                ShowInfo(WinTexts.NoteEditor_ThisNoteIsLockedAndCannot);
                 return;
             }
 
@@ -553,7 +555,7 @@ public partial class NoteEditorForm : KntForm, IViewNoteEditorEmbeddable<NoteExt
         }
         catch (Exception ex)
         {
-            _ctrl.ShowMessage($"The following error has occurred: {ex.Message}", "Note editor");
+            _ctrl.ShowMessage(string.Format(WinTexts.NoteEditor_TheFollowingErrorHasOccurred, ex.Message), WinTexts.NoteEditor_NoteEditor);
         }
 
     }
@@ -565,7 +567,7 @@ public partial class NoteEditorForm : KntForm, IViewNoteEditorEmbeddable<NoteExt
             var ct = _ctrl.Model.GetContentTypeExt();
             if (ct.DescriptionBlocked)
             {
-                ShowInfo($"This note is locked and cannot be edited.");
+                ShowInfo(WinTexts.NoteEditor_ThisNoteIsLockedAndCannot);
                 return;
             }
 
@@ -595,7 +597,7 @@ public partial class NoteEditorForm : KntForm, IViewNoteEditorEmbeddable<NoteExt
         }
         catch (Exception ex)
         {
-            _ctrl.ShowMessage($"You can not navigate to the indicated address in the description of this note. (The following error has occurred: {ex.Message})", "Note editor");
+            _ctrl.ShowMessage(string.Format(WinTexts.NoteEditor_YouCanNotNavigateToThe, ex.Message), WinTexts.NoteEditor_NoteEditor);
         }
     }
 
@@ -606,7 +608,7 @@ public partial class NoteEditorForm : KntForm, IViewNoteEditorEmbeddable<NoteExt
             var ct = _ctrl.Model.GetContentTypeExt();
             if (ct.DescriptionBlocked)
             {
-                ShowInfo($"This note is locked and cannot be edited.");
+                ShowInfo(WinTexts.NoteEditor_ThisNoteIsLockedAndCannot);
                 return;
             }
 
@@ -619,7 +621,7 @@ public partial class NoteEditorForm : KntForm, IViewNoteEditorEmbeddable<NoteExt
         }
         catch (Exception ex)
         {
-            _ctrl.ShowMessage($"The following error has occurred: {ex.Message}", "Note editor");
+            _ctrl.ShowMessage(string.Format(WinTexts.NoteEditor_TheFollowingErrorHasOccurred, ex.Message), WinTexts.NoteEditor_NoteEditor);
         }
 
     }
@@ -637,7 +639,7 @@ public partial class NoteEditorForm : KntForm, IViewNoteEditorEmbeddable<NoteExt
         }
         catch (Exception ex)
         {
-            _ctrl.ShowMessage($"The following error has occurred: {ex.Message}", "Note editor");
+            _ctrl.ShowMessage(string.Format(WinTexts.NoteEditor_TheFollowingErrorHasOccurred, ex.Message), WinTexts.NoteEditor_NoteEditor);
         }
     }
 
@@ -855,7 +857,7 @@ public partial class NoteEditorForm : KntForm, IViewNoteEditorEmbeddable<NoteExt
     {
         if (listViewAlarms.SelectedItems.Count == 0)
         {
-            KntMessageBox.Show("There is no selected alert.", KntConst.AppName);
+            KntMessageBox.Show(WinTexts.NoteEditor_ThereIsNoSelectedAlert, KntConst.AppName);
             return;
         }
         var messageId = Guid.Parse(listViewAlarms.SelectedItems[0].Name);
@@ -892,7 +894,7 @@ public partial class NoteEditorForm : KntForm, IViewNoteEditorEmbeddable<NoteExt
     {
         if (listViewTasks.SelectedItems.Count == 0)
         {
-            KntMessageBox.Show("There is no task selected .", KntConst.AppName);
+            KntMessageBox.Show(WinTexts.NoteEditor_ThereIsNoTaskSelected, KntConst.AppName);
             return;
         }
         string delTsk = listViewTasks.SelectedItems[0].Name;
@@ -953,7 +955,7 @@ public partial class NoteEditorForm : KntForm, IViewNoteEditorEmbeddable<NoteExt
         }
         catch (Exception ex)
         {
-            ShowInfo("The following error has occurred: " + ex.Message);
+            ShowInfo(string.Format(WinTexts.NoteEditor_TheFollowingErrorHasOccurred, ex.Message));
         }
     }
 
@@ -973,16 +975,16 @@ public partial class NoteEditorForm : KntForm, IViewNoteEditorEmbeddable<NoteExt
 
         var selected = SelectedResourceNow();
         var menu = new ContextMenuStrip();
-        menu.Items.Add("Describe the photos and write the short summaries of the documents of the note...", null, async (s, a) => await DescribePhotosAsync(null));
-        var single = menu.Items.Add(selected != null && DocumentTextRules.IsDocument(selected) ? "Short summary of the selected document..." : "Describe the selected photo...",
+        menu.Items.Add(WinTexts.NoteEditor_DescribeThePhotosAndWriteThe, null, async (s, a) => await DescribePhotosAsync(null));
+        var single = menu.Items.Add(selected != null && DocumentTextRules.IsDocument(selected) ? WinTexts.NoteEditor_ShortSummaryOfTheSelectedDocument : WinTexts.NoteEditor_DescribeTheSelectedPhoto,
             null, async (s, a) => await DescribePhotosAsync(selected));
         single.Enabled = selected != null && (AiPhotoRules.CanDescribe(selected) || AiDocumentRules.CanSummarize(selected));
         // KNote Atlas, stage 4 (4.4b): the text KNote read of a document, and «Read document» there.
         menu.Items.Add(new ToolStripSeparator());
-        var documentText = menu.Items.Add("Text of the selected document...", null, (s, a) => ShowDocumentText(selected));
+        var documentText = menu.Items.Add(WinTexts.NoteEditor_TextOfTheSelectedDocument, null, (s, a) => ShowDocumentText(selected));
         documentText.Enabled = selected != null && DocumentTextRules.IsDocument(selected);
         // 4.5b: its scanned pages, in the same window (it starts when shown).
-        var transcribe = menu.Items.Add("Transcribe the scanned pages of the selected document...", null, (s, a) => ShowDocumentText(selected, transcribe: true));
+        var transcribe = menu.Items.Add(WinTexts.NoteEditor_TranscribeTheScannedPagesOfThe, null, (s, a) => ShowDocumentText(selected, transcribe: true));
         transcribe.Enabled = selected != null && DocumentTextRules.FormatOf(selected.FileType, selected.Name) == EnumDocumentFormat.Pdf;
         // KNote Atlas, stage 2 (2.1a2): the summary of the whole document in a new note.
         var summarize = menu.Items.Add(SummaryTexts.MenuItem, null, async (s, a) => await ShowLongDocumentSummaryAsync(selected));
@@ -1007,7 +1009,7 @@ public partial class NoteEditorForm : KntForm, IViewNoteEditorEmbeddable<NoteExt
     {
         if (!NoteEditorCtrl.CanReadNow(document))
         {
-            ShowInfo("Save the note first: the document is new or has changes not saved.");
+            ShowInfo(WinTexts.NoteEditor_SaveTheNoteFirstTheDocument);
             return;
         }
         await _ctrl.ShowLongDocumentSummaryAsync(document, () => ShowDocumentText(document, transcribe: true), kind);
@@ -1019,7 +1021,7 @@ public partial class NoteEditorForm : KntForm, IViewNoteEditorEmbeddable<NoteExt
     {
         if (!NoteEditorCtrl.CanReadNow(document))
         {
-            ShowInfo("Save the note first: the document is new or has changes not saved.");
+            ShowInfo(WinTexts.NoteEditor_SaveTheNoteFirstTheDocument);
             return;
         }
         using var form = new DocumentTextForm(_ctrl, document, transcribe, _ctrl.EditMode ? InsertTextInDescription : null);
@@ -1040,8 +1042,8 @@ public partial class NoteEditorForm : KntForm, IViewNoteEditorEmbeddable<NoteExt
         {
             // What is decided here is what the note has now: with changes not saved, it may not be what will be saved.
             var changed = resources.Any(r => (AiPhotoRules.IsPhoto(r) || AiDocumentRules.IsDocument(r)) && (r.IsNew() || r.IsDirty()));
-            ShowInfo("There are no photos to describe nor documents without a short summary: they are locked or already done by the AI." +
-                (changed ? " If you changed some of them, save the note first." : ""));
+            ShowInfo(WinTexts.NoteEditor_ThereAreNoPhotosToDescribe +
+                (changed ? WinTexts.NoteEditor_IfYouChangedSomeOfThem : ""));
             return;
         }
 
@@ -1050,7 +1052,7 @@ public partial class NoteEditorForm : KntForm, IViewNoteEditorEmbeddable<NoteExt
         candidates = candidates.Except(unsaved).ToList();
         if (candidates.Count == 0)
         {
-            ShowInfo("Save the note first: the photos and documents are new or have changes not saved.");
+            ShowInfo(WinTexts.NoteEditor_SaveTheNoteFirstThePhotos);
             return;
         }
 
@@ -1083,8 +1085,8 @@ public partial class NoteEditorForm : KntForm, IViewNoteEditorEmbeddable<NoteExt
         var visible = resourceButtons.Select(b => b.Visible).ToArray();
         foreach (var button in resourceButtons)
             button.Visible = false;
-        buttonDescribePhotos.Text = "Cancel";
-        toolTipHelps.SetToolTip(buttonDescribePhotos, "Stop after the one being done");
+        buttonDescribePhotos.Text = WinTexts.LongDocumentSummaryForm_ButtonCancelRun;
+        toolTipHelps.SetToolTip(buttonDescribePhotos, WinTexts.NoteEditor_StopAfterTheOneBeingDone);
         LayoutResourcesHeader();
         var described = 0;
         var cancelled = false;
@@ -1109,13 +1111,13 @@ public partial class NoteEditorForm : KntForm, IViewNoteEditorEmbeddable<NoteExt
                 resourceButtons[i].Visible = visible[i];
             buttonDescribePhotos.Text = text;
             buttonDescribePhotos.Enabled = true;
-            toolTipHelps.SetToolTip(buttonDescribePhotos, "Describe the photos and write the short summaries of the documents with the AI");
+            toolTipHelps.SetToolTip(buttonDescribePhotos, WinTexts.NoteEditorForm_ButtonDescribePhotos_ToolTip);
             LayoutResourcesHeader();
 
             UpdatePreviewResource(_selectedResource);
-            var summary = $"{described} of {photos.Count} done" + (cancelled ? " (cancelled)." : ".");
+            var summary = string.Format(cancelled ? WinTexts.NoteEditor_DoneSummaryCancelled : WinTexts.NoteEditor_DoneSummary, described, photos.Count);
             if (unsaved.Count > 0)
-                summary += $" {unsaved.Count} not done: new or with changes not saved.";
+                summary += string.Format(WinTexts.NoteEditor_NotDoneNewOrWithChanges, unsaved.Count);
             if (errors.Count > 0)
                 summary += Environment.NewLine + Environment.NewLine + string.Join(Environment.NewLine, errors);
             ShowInfo(summary);
@@ -1138,18 +1140,20 @@ public partial class NoteEditorForm : KntForm, IViewNoteEditorEmbeddable<NoteExt
         if (documents.Count - personDocuments > 0)
             what.Add(ResourceProcessingTexts.Documents(documents.Count - personDocuments));
         var text = single
-            ? $"The {(isDocument ? "short summary of the document will be written" : "photo will be described")} by {describer.Model}."
-            : $"{(what.Count > 0 ? string.Join(" and ", what) : "The resources chosen below")} will be processed by {describer.Model}, one after another.";
+            ? string.Format(isDocument ? WinTexts.NoteEditor_DocumentSummaryWillBeWrittenBy : WinTexts.NoteEditor_PhotoWillBeDescribedBy, describer.Model)
+            : what.Count == 0 ? string.Format(WinTexts.NoteEditor_ResourcesWillBeProcessedBy, describer.Model)
+            : string.Format(WinTexts.NoteEditor_WillBeProcessedBy, what.Count == 1 ? what[0] : string.Format(WinTexts.NoteEditor_AndJoin, what[0], what[1]), describer.Model);
         if (documents.Count > 0)
-            text += $"{Environment.NewLine}{Environment.NewLine}A document not read yet is read first. A scanned one without text waits for the transcription of its pages.";
+            text += string.Format(WinTexts.NoteEditor_ADocumentNotReadYetIs, Environment.NewLine, Environment.NewLine);
         if (describer.IsPaid)
-            text += $"{Environment.NewLine}{Environment.NewLine}{describer.Model} is a paid model: the {(photos.Count > 0 && documents.Count > 0 ? "photos and the documents" : photos.Count > 0 ? "photos" : "documents")} are sent to {describer.Provider}.";
+            text += Environment.NewLine + Environment.NewLine + string.Format(photos.Count > 0 && documents.Count > 0 ? WinTexts.NoteEditor_PaidPhotosAndDocuments
+                : photos.Count > 0 ? WinTexts.NoteEditor_PaidPhotos : WinTexts.NoteEditor_PaidDocuments, describer.Model, describer.Provider);
 
-        var describe = new TaskDialogButton(isDocument ? "Summarize" : "Describe");
+        var describe = new TaskDialogButton(isDocument ? WinTexts.NoteEditor_Summarize : WinTexts.NoteEditor_Describe);
         var page = new TaskDialogPage
         {
             Caption = KntConst.AppName,
-            Heading = single ? (isDocument ? "Short summary of the document" : "Describe photo") : ResourceProcessingTexts.DescribeWithAi,
+            Heading = single ? (isDocument ? WinTexts.NoteEditor_ShortSummaryOfTheDocument : WinTexts.NoteEditor_DescribePhoto) : ResourceProcessingTexts.DescribeWithAi,
             Text = text,
             Buttons = { describe, TaskDialogButton.Cancel },
             DefaultButton = describe
@@ -1157,7 +1161,7 @@ public partial class NoteEditorForm : KntForm, IViewNoteEditorEmbeddable<NoteExt
 
         TaskDialogRadioButton skip = null, keep = null, replace = null;
         if (persons > 0 && single)
-            page.Text += $"{Environment.NewLine}{Environment.NewLine}Its description was written by a person and is not locked: the AI will use it (its names and facts) to write its own, which replaces it. It can't be undone.";
+            page.Text += string.Format(WinTexts.NoteEditor_ItsDescriptionWasWrittenByA, Environment.NewLine, Environment.NewLine);
         else if (persons > 0)
         {
             page.Text += $"{Environment.NewLine}{Environment.NewLine}{ResourceProcessingTexts.PersonDescriptions(personPhotos, personDocuments)}";
@@ -1180,7 +1184,7 @@ public partial class NoteEditorForm : KntForm, IViewNoteEditorEmbeddable<NoteExt
     {
         if (listViewResources.SelectedItems.Count == 0)
         {
-            KntMessageBox.Show("There is no resource selected.", KntConst.AppName);
+            KntMessageBox.Show(WinTexts.NoteEditor_ThereIsNoResourceSelected, KntConst.AppName);
             return;
         }
 
@@ -1191,11 +1195,11 @@ public partial class NoteEditorForm : KntForm, IViewNoteEditorEmbeddable<NoteExt
     {
         if (_selectedResource == null)
         {
-            ShowInfo("There is no selected resource.");
+            ShowInfo(WinTexts.NoteEditor_ThereIsNoSelectedResource);
             return;
         }
 
-        saveFileDialog.Title = "Save resource file as ...";
+        saveFileDialog.Title = WinTexts.NoteEditor_SaveResourceFileAs;
         saveFileDialog.InitialDirectory = Path.GetTempPath();
         saveFileDialog.FileName = _selectedResource.NameOut;
         if (saveFileDialog.ShowDialog() == DialogResult.OK)
@@ -1213,7 +1217,7 @@ public partial class NoteEditorForm : KntForm, IViewNoteEditorEmbeddable<NoteExt
             }
             catch (Exception ex)
             {
-                ShowInfo($"File could not be saved, the following error has occurred: {ex.Message}.");
+                ShowInfo(string.Format(WinTexts.NoteEditor_FileCouldNotBeSavedThe, ex.Message));
             }
         }
     }
@@ -1472,9 +1476,9 @@ public partial class NoteEditorForm : KntForm, IViewNoteEditorEmbeddable<NoteExt
         }
 
         // Width of -2 indicates auto-size.
-        listViewAttributes.Columns.Add("Order", LogicalToDeviceUnits(0), HorizontalAlignment.Left);
-        listViewAttributes.Columns.Add("Name", LogicalToDeviceUnits(250), HorizontalAlignment.Left);
-        listViewAttributes.Columns.Add("Value", -2, HorizontalAlignment.Left);
+        listViewAttributes.Columns.Add(WinTexts.AttributeEditor_Order, LogicalToDeviceUnits(0), HorizontalAlignment.Left);
+        listViewAttributes.Columns.Add(WinTexts.AttributeEditor_Name, LogicalToDeviceUnits(250), HorizontalAlignment.Left);
+        listViewAttributes.Columns.Add(WinTexts.NotesFilterParamForm_ColumnValue, -2, HorizontalAlignment.Left);
         // Always ascending by Order (column 0) - see the comment above; no user-driven sort to respect.
         ListViewSortHelper.ApplyDefaultSort(listViewAttributes);
         listView_Resize(listViewAttributes, EventArgs.Empty);
@@ -1493,9 +1497,9 @@ public partial class NoteEditorForm : KntForm, IViewNoteEditorEmbeddable<NoteExt
                 listViewResources.Items.Add(ResourceDtoToListViewItem(res));
         }
 
-        listViewResources.Columns.Add("Order", LogicalToDeviceUnits(70), HorizontalAlignment.Left);
-        listViewResources.Columns.Add("Name", LogicalToDeviceUnits(200), HorizontalAlignment.Left);
-        listViewResources.Columns.Add("File type", LogicalToDeviceUnits(100), HorizontalAlignment.Left);
+        listViewResources.Columns.Add(WinTexts.AttributeEditor_Order, LogicalToDeviceUnits(70), HorizontalAlignment.Left);
+        listViewResources.Columns.Add(WinTexts.AttributeEditor_Name, LogicalToDeviceUnits(200), HorizontalAlignment.Left);
+        listViewResources.Columns.Add(WinTexts.NoteEditor_FileType, LogicalToDeviceUnits(100), HorizontalAlignment.Left);
         ListViewSortHelper.ApplyInitialOrder(listViewResources, _resourcesSorter);
         listViewResources_Resize(listViewResources, EventArgs.Empty);
     }
@@ -1511,17 +1515,17 @@ public partial class NoteEditorForm : KntForm, IViewNoteEditorEmbeddable<NoteExt
         }
 
         // Width of -2 indicates auto-size.
-        listViewTasks.Columns.Add("Priority", LogicalToDeviceUnits(50), HorizontalAlignment.Left);
+        listViewTasks.Columns.Add(WinTexts.FolderEditor_Priority, LogicalToDeviceUnits(50), HorizontalAlignment.Left);
         listViewTasks.Columns.Add("Topic/Tags", LogicalToDeviceUnits(250), HorizontalAlignment.Left);
-        listViewTasks.Columns.Add("Resolved", LogicalToDeviceUnits(60), HorizontalAlignment.Left);
-        listViewTasks.Columns.Add("Start", LogicalToDeviceUnits(120), HorizontalAlignment.Left);
-        listViewTasks.Columns.Add("End", LogicalToDeviceUnits(120), HorizontalAlignment.Left);
-        listViewTasks.Columns.Add("Est. time", LogicalToDeviceUnits(50), HorizontalAlignment.Left);
-        listViewTasks.Columns.Add("Spend time", LogicalToDeviceUnits(50), HorizontalAlignment.Left);
+        listViewTasks.Columns.Add(WinTexts.NoteEditor_Resolved, LogicalToDeviceUnits(60), HorizontalAlignment.Left);
+        listViewTasks.Columns.Add(WinTexts.NoteEditor_Start, LogicalToDeviceUnits(120), HorizontalAlignment.Left);
+        listViewTasks.Columns.Add(WinTexts.NoteEditor_End, LogicalToDeviceUnits(120), HorizontalAlignment.Left);
+        listViewTasks.Columns.Add(WinTexts.NoteEditor_EstTime, LogicalToDeviceUnits(50), HorizontalAlignment.Left);
+        listViewTasks.Columns.Add(WinTexts.NoteEditor_SpendTime, LogicalToDeviceUnits(50), HorizontalAlignment.Left);
         listViewTasks.Columns.Add("Dif.", LogicalToDeviceUnits(50), HorizontalAlignment.Left);
-        listViewTasks.Columns.Add("Ex start", LogicalToDeviceUnits(120), HorizontalAlignment.Left);
-        listViewTasks.Columns.Add("Ex end", LogicalToDeviceUnits(120), HorizontalAlignment.Left);
-        listViewTasks.Columns.Add("User", LogicalToDeviceUnits(250), HorizontalAlignment.Left);
+        listViewTasks.Columns.Add(WinTexts.NoteEditor_ExStart, LogicalToDeviceUnits(120), HorizontalAlignment.Left);
+        listViewTasks.Columns.Add(WinTexts.NoteEditor_ExEnd, LogicalToDeviceUnits(120), HorizontalAlignment.Left);
+        listViewTasks.Columns.Add(WinTexts.KntChatForm_ToolStripStatusUser, LogicalToDeviceUnits(250), HorizontalAlignment.Left);
         ListViewSortHelper.ApplyInitialOrder(listViewTasks, _tasksSorter);
         listView_Resize(listViewTasks, EventArgs.Empty);
     }
@@ -1537,13 +1541,13 @@ public partial class NoteEditorForm : KntForm, IViewNoteEditorEmbeddable<NoteExt
         }
 
         // Width of -2 indicates auto-size.
-        listViewAlarms.Columns.Add("Date time", LogicalToDeviceUnits(130), HorizontalAlignment.Left);
-        listViewAlarms.Columns.Add("User", LogicalToDeviceUnits(130), HorizontalAlignment.Left);
-        listViewAlarms.Columns.Add("Activated", LogicalToDeviceUnits(80), HorizontalAlignment.Left);
-        listViewAlarms.Columns.Add("Alarm periodicity", LogicalToDeviceUnits(120), HorizontalAlignment.Left);
-        listViewAlarms.Columns.Add("Min", LogicalToDeviceUnits(50), HorizontalAlignment.Left);
-        listViewAlarms.Columns.Add("Notification type", LogicalToDeviceUnits(120), HorizontalAlignment.Left);
-        listViewAlarms.Columns.Add("Comment", -2, HorizontalAlignment.Left);
+        listViewAlarms.Columns.Add(WinTexts.NoteEditor_DateTime, LogicalToDeviceUnits(130), HorizontalAlignment.Left);
+        listViewAlarms.Columns.Add(WinTexts.KntChatForm_ToolStripStatusUser, LogicalToDeviceUnits(130), HorizontalAlignment.Left);
+        listViewAlarms.Columns.Add(WinTexts.NoteEditor_Activated, LogicalToDeviceUnits(80), HorizontalAlignment.Left);
+        listViewAlarms.Columns.Add(WinTexts.NoteEditor_AlarmPeriodicity, LogicalToDeviceUnits(120), HorizontalAlignment.Left);
+        listViewAlarms.Columns.Add(WinTexts.NoteEditor_Min, LogicalToDeviceUnits(50), HorizontalAlignment.Left);
+        listViewAlarms.Columns.Add(WinTexts.NoteEditor_NotificationType, LogicalToDeviceUnits(120), HorizontalAlignment.Left);
+        listViewAlarms.Columns.Add(WinTexts.AppInfoAlarms_Comment, -2, HorizontalAlignment.Left);
         ListViewSortHelper.ApplyInitialOrder(listViewAlarms, _alarmsSorter);
         listView_Resize(listViewAlarms, EventArgs.Empty);
     }
@@ -1579,19 +1583,19 @@ public partial class NoteEditorForm : KntForm, IViewNoteEditorEmbeddable<NoteExt
         foreach (var row in rowsTo)
             listViewTraceNoteTo.Items.Add(TraceNoteRowToListViewItem(row));
 
-        listViewTraceNoteFrom.Columns.Add("Number", LogicalToDeviceUnits(60), HorizontalAlignment.Left);
-        listViewTraceNoteFrom.Columns.Add("Topic", LogicalToDeviceUnits(300), HorizontalAlignment.Left);
-        listViewTraceNoteFrom.Columns.Add("Tags", LogicalToDeviceUnits(150), HorizontalAlignment.Left);
-        listViewTraceNoteFrom.Columns.Add("Type", LogicalToDeviceUnits(110), HorizontalAlignment.Left);
-        listViewTraceNoteFrom.Columns.Add("Order", LogicalToDeviceUnits(55), HorizontalAlignment.Left);
-        listViewTraceNoteFrom.Columns.Add("Weight", LogicalToDeviceUnits(55), HorizontalAlignment.Left);
+        listViewTraceNoteFrom.Columns.Add(WinTexts.FolderEditor_Number, LogicalToDeviceUnits(60), HorizontalAlignment.Left);
+        listViewTraceNoteFrom.Columns.Add(WinTexts.DeletedNotes_Topic, LogicalToDeviceUnits(300), HorizontalAlignment.Left);
+        listViewTraceNoteFrom.Columns.Add(WinTexts.FolderEditor_Tags, LogicalToDeviceUnits(150), HorizontalAlignment.Left);
+        listViewTraceNoteFrom.Columns.Add(WinTexts.NoteEditor_Type, LogicalToDeviceUnits(110), HorizontalAlignment.Left);
+        listViewTraceNoteFrom.Columns.Add(WinTexts.AttributeEditor_Order, LogicalToDeviceUnits(55), HorizontalAlignment.Left);
+        listViewTraceNoteFrom.Columns.Add(WinTexts.NoteEditor_Weight, LogicalToDeviceUnits(55), HorizontalAlignment.Left);
 
-        listViewTraceNoteTo.Columns.Add("Number", LogicalToDeviceUnits(60), HorizontalAlignment.Left);
-        listViewTraceNoteTo.Columns.Add("Topic", LogicalToDeviceUnits(300), HorizontalAlignment.Left);
-        listViewTraceNoteTo.Columns.Add("Tags", LogicalToDeviceUnits(150), HorizontalAlignment.Left);
-        listViewTraceNoteTo.Columns.Add("Type", LogicalToDeviceUnits(110), HorizontalAlignment.Left);
-        listViewTraceNoteTo.Columns.Add("Order", LogicalToDeviceUnits(55), HorizontalAlignment.Left);
-        listViewTraceNoteTo.Columns.Add("Weight", LogicalToDeviceUnits(55), HorizontalAlignment.Left);
+        listViewTraceNoteTo.Columns.Add(WinTexts.FolderEditor_Number, LogicalToDeviceUnits(60), HorizontalAlignment.Left);
+        listViewTraceNoteTo.Columns.Add(WinTexts.DeletedNotes_Topic, LogicalToDeviceUnits(300), HorizontalAlignment.Left);
+        listViewTraceNoteTo.Columns.Add(WinTexts.FolderEditor_Tags, LogicalToDeviceUnits(150), HorizontalAlignment.Left);
+        listViewTraceNoteTo.Columns.Add(WinTexts.NoteEditor_Type, LogicalToDeviceUnits(110), HorizontalAlignment.Left);
+        listViewTraceNoteTo.Columns.Add(WinTexts.AttributeEditor_Order, LogicalToDeviceUnits(55), HorizontalAlignment.Left);
+        listViewTraceNoteTo.Columns.Add(WinTexts.NoteEditor_Weight, LogicalToDeviceUnits(55), HorizontalAlignment.Left);
 
         ListViewSortHelper.ApplyInitialOrder(listViewTraceNoteFrom, _traceNoteFromSorter);
         ListViewSortHelper.ApplyInitialOrder(listViewTraceNoteTo, _traceNoteToSorter);
@@ -1613,10 +1617,10 @@ public partial class NoteEditorForm : KntForm, IViewNoteEditorEmbeddable<NoteExt
     {
         listViewSuggested = new ListView { Dock = DockStyle.Fill, MultiSelect = false, HideSelection = false, ShowItemToolTips = true };
         ListViewStyle.ApplyStandard(listViewSuggested);
-        listViewSuggested.Columns.Add("Kind", LogicalToDeviceUnits(150), HorizontalAlignment.Left);
-        listViewSuggested.Columns.Add("Direction", LogicalToDeviceUnits(130), HorizontalAlignment.Left);
-        listViewSuggested.Columns.Add("Number", LogicalToDeviceUnits(60), HorizontalAlignment.Left);
-        listViewSuggested.Columns.Add("Topic", LogicalToDeviceUnits(300), HorizontalAlignment.Left);
+        listViewSuggested.Columns.Add(WinTexts.AiProvidersManage_Kind, LogicalToDeviceUnits(150), HorizontalAlignment.Left);
+        listViewSuggested.Columns.Add(WinTexts.NoteEditor_Direction, LogicalToDeviceUnits(130), HorizontalAlignment.Left);
+        listViewSuggested.Columns.Add(WinTexts.FolderEditor_Number, LogicalToDeviceUnits(60), HorizontalAlignment.Left);
+        listViewSuggested.Columns.Add(WinTexts.DeletedNotes_Topic, LogicalToDeviceUnits(300), HorizontalAlignment.Left);
         listViewSuggested.Resize += (s, e) => ListViewColumnResizer.Resize(listViewSuggested, SuggestedPrimaryColumnIndex);
         listViewSuggested.DoubleClick += async (s, e) => await OpenSuggestedNoteAsync();
         listViewSuggested.KeyDown += async (s, e) =>
@@ -1641,7 +1645,7 @@ public partial class NoteEditorForm : KntForm, IViewNoteEditorEmbeddable<NoteExt
             _ctrl.SuggestedRelationsCollapsed = !_ctrl.SuggestedRelationsCollapsed;
             ApplySuggestedFold();
         };
-        var labelSuggested = new Label { AutoSize = true, Anchor = AnchorStyles.Left, Text = "Suggested by KNote:", Margin = Padding.Empty };
+        var labelSuggested = new Label { AutoSize = true, Anchor = AnchorStyles.Left, Text = WinTexts.NoteEditor_SuggestedByKNote, Margin = Padding.Empty };
         labelSuggestedStatus = new SingleLineLabel
         {
             // As high as the line (its default height cut the text at 200 %) and its text centered in it, as the caption, centered in the
@@ -1650,9 +1654,9 @@ public partial class NoteEditorForm : KntForm, IViewNoteEditorEmbeddable<NoteExt
             ForeColor = SystemColors.GrayText,
             Margin = new Padding(LogicalToDeviceUnits(12), 0, LogicalToDeviceUnits(6), 0)
         };
-        buttonConfirmSuggestion = new Button { Text = "Confirm ...", Anchor = AnchorStyles.Right, AutoSize = true, UseVisualStyleBackColor = true, Margin = new Padding(0, 0, LogicalToDeviceUnits(4), 0) };
+        buttonConfirmSuggestion = new Button { Text = WinTexts.NoteEditor_Confirm, Anchor = AnchorStyles.Right, AutoSize = true, UseVisualStyleBackColor = true, Margin = new Padding(0, 0, LogicalToDeviceUnits(4), 0) };
         buttonConfirmSuggestion.Click += async (s, e) => await ConfirmSuggestionAsync();
-        buttonDismissSuggestion = new Button { Text = "Dismiss", Anchor = AnchorStyles.Right, AutoSize = true, UseVisualStyleBackColor = true, Margin = Padding.Empty };
+        buttonDismissSuggestion = new Button { Text = WinTexts.NoteEditor_Dismiss, Anchor = AnchorStyles.Right, AutoSize = true, UseVisualStyleBackColor = true, Margin = Padding.Empty };
         buttonDismissSuggestion.Click += async (s, e) => await DismissSuggestionAsync();
         panelSuggestedHeader = new TableLayoutPanel
         {
@@ -1671,8 +1675,8 @@ public partial class NoteEditorForm : KntForm, IViewNoteEditorEmbeddable<NoteExt
         panelSuggestedHeader.Controls.Add(buttonConfirmSuggestion, 3, 0);
         panelSuggestedHeader.Controls.Add(buttonDismissSuggestion, 4, 0);
         _suggestedToolTip = new ToolTip();
-        _suggestedToolTip.SetToolTip(buttonConfirmSuggestion, "Make the selected suggestion a relation of this note");
-        _suggestedToolTip.SetToolTip(buttonDismissSuggestion, "KNote won't suggest the selected note again for this one");
+        _suggestedToolTip.SetToolTip(buttonConfirmSuggestion, WinTexts.NoteEditor_MakeTheSelectedSuggestionARelation);
+        _suggestedToolTip.SetToolTip(buttonDismissSuggestion, WinTexts.NoteEditor_KNoteWonTSuggestTheSelected);
 
         splitContainerTraceSuggested = new SplitContainer { Dock = DockStyle.Fill, Orientation = Orientation.Horizontal, Size = tabTraceNotes.ClientSize };
         tabTraceNotes.Controls.Remove(splitContainerTraceNotes);
@@ -1699,7 +1703,7 @@ public partial class NoteEditorForm : KntForm, IViewNoteEditorEmbeddable<NoteExt
         var split = splitContainerTraceSuggested;
         var folded = _ctrl.SuggestedRelationsCollapsed;
         buttonFoldSuggested.Text = folded ? "▸" : "▾";
-        _suggestedToolTip.SetToolTip(buttonFoldSuggested, folded ? "Unfold" : "Fold");
+        _suggestedToolTip.SetToolTip(buttonFoldSuggested, folded ? WinTexts.NoteEditor_Unfold : WinTexts.NoteEditor_Fold);
         listViewSuggested.Visible = !folded;
         progressSuggested.Visible = !folded && _suggestedLoading;
         if (split.Panel2Collapsed || split.Height <= 0)
@@ -1731,7 +1735,7 @@ public partial class NoteEditorForm : KntForm, IViewNoteEditorEmbeddable<NoteExt
     {
         var version = ++_suggestedVersion;
         buttonConfirmSuggestion.Visible = buttonDismissSuggestion.Visible = _ctrl.EditMode && !_ctrl.ConsultMode;
-        labelSuggestedStatus.Text = "Looking for suggestions…";
+        labelSuggestedStatus.Text = WinTexts.NoteEditor_LookingForSuggestions;
         _suggestedLoading = true;
         progressSuggested.Visible = !_ctrl.SuggestedRelationsCollapsed && !splitContainerTraceSuggested.Panel2Collapsed;
 
@@ -1772,7 +1776,7 @@ public partial class NoteEditorForm : KntForm, IViewNoteEditorEmbeddable<NoteExt
         {
             var kind = RelationSuggestionRules.KindText(line);
             if (line.Similarity is double similarity && SemanticSearchRules.IsPossibleDuplicate((float)similarity))
-                kind += "   ⚠ Possible duplicate";
+                kind += WinTexts.NoteEditor_PossibleDuplicate;
             var item = new ListViewItem(kind) { Name = line.NoteId.ToString(), ToolTipText = line.Fragment };
             item.SubItems.Add(RelationSuggestionRules.DirectionText(line));
             item.SubItems.Add($"#{line.NoteNumber}");
@@ -1784,13 +1788,13 @@ public partial class NoteEditorForm : KntForm, IViewNoteEditorEmbeddable<NoteExt
         if (!string.IsNullOrEmpty(notice))
             status.Add(notice);
         if (group.NotSavedYet)
-            status.Add("Not saved yet: the note changed, calculated now; KNote will save them soon.");
+            status.Add(WinTexts.NoteEditor_NotSavedYetTheNoteChanged);
         if (!string.IsNullOrEmpty(group.SimilarNotice))
             status.Add(group.SimilarNotice);
         if (_suggested.Count == 0)
             status.Add(group.JobOn
-                ? "No suggestions: no note this one cites, that cites it or that is similar to it, not related to it yet."
-                : $"No suggestions: no other note not related to this one is {SemanticSearchRules.MinSimilarNotes:0.00} or more similar.");
+                ? WinTexts.NoteEditor_NoSuggestionsNoNoteThisOne
+                : string.Format(WinTexts.NoteEditor_NoSuggestionsNoOtherNoteNot, SemanticSearchRules.MinSimilarNotes));
         labelSuggestedStatus.Text = string.Join("  ·  ", status);
         _suggestedToolTip.SetToolTip(labelSuggestedStatus, labelSuggestedStatus.Text);
         ListViewColumnResizer.Resize(listViewSuggested, SuggestedPrimaryColumnIndex);
@@ -1814,7 +1818,7 @@ public partial class NoteEditorForm : KntForm, IViewNoteEditorEmbeddable<NoteExt
         var line = SelectedSuggestion();
         if (line == null)
         {
-            ShowInfo("Select the suggestion to confirm.");
+            ShowInfo(WinTexts.NoteEditor_SelectTheSuggestionToConfirm);
             return;
         }
 
@@ -1833,12 +1837,12 @@ public partial class NoteEditorForm : KntForm, IViewNoteEditorEmbeddable<NoteExt
         var line = SelectedSuggestion();
         if (line == null)
         {
-            ShowInfo("Select the suggestion to dismiss.");
+            ShowInfo(WinTexts.NoteEditor_SelectTheSuggestionToDismiss);
             return;
         }
 
         if (await _ctrl.DismissSuggestionAsync(line))
-            await RefreshSuggestedRelationsAsync($"KNote won't suggest #{line.NoteNumber} again for this note.");
+            await RefreshSuggestedRelationsAsync(string.Format(WinTexts.NoteEditor_KNoteWonTSuggestAgainFor, line.NoteNumber));
     }
 
     #endregion
@@ -1852,11 +1856,11 @@ public partial class NoteEditorForm : KntForm, IViewNoteEditorEmbeddable<NoteExt
     {
         listViewHistory = new ListView { Dock = DockStyle.Fill, MultiSelect = false, HideSelection = false, ShowItemToolTips = true };
         ListViewStyle.ApplyStandard(listViewHistory);
-        listViewHistory.Columns.Add("When", LogicalToDeviceUnits(170), HorizontalAlignment.Left);
-        listViewHistory.Columns.Add("Who", LogicalToDeviceUnits(100), HorizontalAlignment.Left);
-        listViewHistory.Columns.Add("From", LogicalToDeviceUnits(80), HorizontalAlignment.Left);
-        listViewHistory.Columns.Add("Change", LogicalToDeviceUnits(400), HorizontalAlignment.Left);
-        listViewHistory.Columns.Add("State", LogicalToDeviceUnits(160), HorizontalAlignment.Left);
+        listViewHistory.Columns.Add(WinTexts.BackgroundJobs_When, LogicalToDeviceUnits(170), HorizontalAlignment.Left);
+        listViewHistory.Columns.Add(WinTexts.NoteEditor_Who, LogicalToDeviceUnits(100), HorizontalAlignment.Left);
+        listViewHistory.Columns.Add(WinTexts.Common_Origin, LogicalToDeviceUnits(80), HorizontalAlignment.Left);
+        listViewHistory.Columns.Add(WinTexts.NoteEditor_Change, LogicalToDeviceUnits(400), HorizontalAlignment.Left);
+        listViewHistory.Columns.Add(WinTexts.AtlasForm_ColumnState, LogicalToDeviceUnits(160), HorizontalAlignment.Left);
         listViewHistory.Resize += (s, e) => ListViewColumnResizer.Resize(listViewHistory, HistoryPrimaryColumnIndex);
         listViewHistory.DoubleClick += async (s, e) => await SeeVersionAsync();
         listViewHistory.KeyDown += async (s, e) =>
@@ -1866,31 +1870,31 @@ public partial class NoteEditorForm : KntForm, IViewNoteEditorEmbeddable<NoteExt
         };
 
         labelHistoryStatus = new Label { AutoSize = true, ForeColor = SystemColors.GrayText, Location = new Point(LogicalToDeviceUnits(5), LogicalToDeviceUnits(12)) };
-        buttonSeeVersion = new Button { Text = "See this version", Dock = DockStyle.Right, AutoSize = true, UseVisualStyleBackColor = true };
+        buttonSeeVersion = new Button { Text = WinTexts.DeletedNotes_SeeThisVersion, Dock = DockStyle.Right, AutoSize = true, UseVisualStyleBackColor = true };
         buttonSeeVersion.Click += async (s, e) => await SeeVersionAsync();
-        var buttonRefreshHistory = new Button { Text = "Refresh", Dock = DockStyle.Right, AutoSize = true, UseVisualStyleBackColor = true };
+        var buttonRefreshHistory = new Button { Text = WinTexts.BackgroundJobs_Refresh, Dock = DockStyle.Right, AutoSize = true, UseVisualStyleBackColor = true };
         buttonRefreshHistory.Click += async (s, e) => await RefreshHistoryAsync();
-        buttonMoreHistory = new Button { Text = "Show more", Dock = DockStyle.Right, AutoSize = true, UseVisualStyleBackColor = true, Visible = false };
+        buttonMoreHistory = new Button { Text = WinTexts.BackgroundJobs_ShowMore, Dock = DockStyle.Right, AutoSize = true, UseVisualStyleBackColor = true, Visible = false };
         buttonMoreHistory.Click += async (s, e) => await LoadHistoryPageAsync(_historyRows.Count);
         var panelHistoryHeader = new Panel { Dock = DockStyle.Top, Height = LogicalToDeviceUnits(34), Padding = new Padding(0, LogicalToDeviceUnits(4), LogicalToDeviceUnits(4), LogicalToDeviceUnits(4)) };
         panelHistoryHeader.Controls.Add(labelHistoryStatus);
         panelHistoryHeader.Controls.Add(buttonMoreHistory);
         panelHistoryHeader.Controls.Add(buttonRefreshHistory);
         panelHistoryHeader.Controls.Add(buttonSeeVersion);
-        buttonCompareVersion = new Button { Text = "Compare", Dock = DockStyle.Right, AutoSize = true, UseVisualStyleBackColor = true, Enabled = false };
+        buttonCompareVersion = new Button { Text = WinTexts.NoteEditor_Compare, Dock = DockStyle.Right, AutoSize = true, UseVisualStyleBackColor = true, Enabled = false };
         buttonCompareVersion.Click += async (s, e) => await CompareVersionAsync();
         panelHistoryHeader.Controls.Add(buttonCompareVersion);
-        buttonRestoreVersion = new Button { Text = "Restore", Dock = DockStyle.Right, AutoSize = true, UseVisualStyleBackColor = true, Enabled = false };
+        buttonRestoreVersion = new Button { Text = WinTexts.NoteEditor_Restore, Dock = DockStyle.Right, AutoSize = true, UseVisualStyleBackColor = true, Enabled = false };
         buttonRestoreVersion.Click += async (s, e) => await RestoreVersionAsync();
         panelHistoryHeader.Controls.Add(buttonRestoreVersion);
         listViewHistory.SelectedIndexChanged += (s, e) => UpdateHistoryButtons();
         var toolTip = new ToolTip();
-        toolTip.SetToolTip(buttonSeeVersion, "The note as it was after the selected change");
-        toolTip.SetToolTip(buttonCompareVersion, "What the selected change did, or that version against the note now");
-        toolTip.SetToolTip(buttonRestoreVersion, "The note as it was after the selected change (in the note's own window)");
-        toolTip.SetToolTip(buttonMoreHistory, "The older changes");
+        toolTip.SetToolTip(buttonSeeVersion, WinTexts.NoteEditor_TheNoteAsItWasAfter);
+        toolTip.SetToolTip(buttonCompareVersion, WinTexts.NoteEditor_WhatTheSelectedChangeDidOr);
+        toolTip.SetToolTip(buttonRestoreVersion, WinTexts.NoteEditor_TheNoteAsItWasAfter2);
+        toolTip.SetToolTip(buttonMoreHistory, WinTexts.NoteEditor_TheOlderChanges);
 
-        tabHistory = new TabPage("History  ") { ImageIndex = 7, Padding = tabTraceNotes.Padding, UseVisualStyleBackColor = false };
+        tabHistory = new TabPage(WinTexts.NoteEditor_History) { ImageIndex = 7, Padding = tabTraceNotes.Padding, UseVisualStyleBackColor = false };
         tabHistory.Controls.Add(listViewHistory);
         // What the states of the rows mean (the tones of their rows), under the list.
         _historyLegend = new HistoryStatesLegend { Dock = DockStyle.Bottom, Padding = new Padding(LogicalToDeviceUnits(4), LogicalToDeviceUnits(4), LogicalToDeviceUnits(4), LogicalToDeviceUnits(2)) };
@@ -1914,7 +1918,7 @@ public partial class NoteEditorForm : KntForm, IViewNoteEditorEmbeddable<NoteExt
             listViewHistory.Items.Clear();
             UpdateHistoryButtons();
         }
-        labelHistoryStatus.Text = "Loading the history…";
+        labelHistoryStatus.Text = WinTexts.NoteEditor_LoadingTheHistory;
         buttonMoreHistory.Visible = false;
 
         Result<NoteHistoryPageDto> result;
@@ -1932,7 +1936,7 @@ public partial class NoteEditorForm : KntForm, IViewNoteEditorEmbeddable<NoteExt
 
         if (result == null)
         {
-            labelHistoryStatus.Text = "Save the note to start its history.";
+            labelHistoryStatus.Text = WinTexts.NoteEditor_SaveTheNoteToStartIts;
             return;
         }
         if (!result.IsValid)
@@ -1961,8 +1965,8 @@ public partial class NoteEditorForm : KntForm, IViewNoteEditorEmbeddable<NoteExt
         listViewHistory.EndUpdate();
         _historyLegend.SetStates(_historyStates.Values);
         labelHistoryStatus.Text = _historyTotal == 0
-            ? "No changes noted yet: the history starts the day it was installed."
-            : _historyTotal == 1 ? "1 change" : $"{_historyTotal} changes";
+            ? WinTexts.NoteEditor_NoChangesNotedYetTheHistory
+            : _historyTotal == 1 ? WinTexts.NoteEditor_1Change : string.Format(WinTexts.NoteEditor_Changes, _historyTotal);
         buttonMoreHistory.Visible = _historyRows.Count < _historyTotal;
         ListViewColumnResizer.Resize(listViewHistory, HistoryPrimaryColumnIndex);
     }
@@ -1986,7 +1990,7 @@ public partial class NoteEditorForm : KntForm, IViewNoteEditorEmbeddable<NoteExt
         var row = SelectedHistoryRow();
         if (row == null)
         {
-            ShowInfo("Select the change whose version you want to see.");
+            ShowInfo(WinTexts.NoteEditor_SelectTheChangeWhoseVersionYou);
             return;
         }
         await _ctrl.ShowVersionAsync(row, CanRestoreHistoryRow(row));
@@ -2101,7 +2105,7 @@ public partial class NoteEditorForm : KntForm, IViewNoteEditorEmbeddable<NoteExt
     {
         if (listView.SelectedItems.Count == 0)
         {
-            KntMessageBox.Show("There is no trace note selected.", KntConst.AppName);
+            KntMessageBox.Show(WinTexts.NoteEditor_ThereIsNoTraceNoteSelected, KntConst.AppName);
             return;
         }
         var traceNoteId = Guid.Parse(listView.SelectedItems[0].Name);
@@ -2118,7 +2122,7 @@ public partial class NoteEditorForm : KntForm, IViewNoteEditorEmbeddable<NoteExt
     {
         if (listView.SelectedItems.Count == 0)
         {
-            KntMessageBox.Show("There is no trace note selected.", KntConst.AppName);
+            KntMessageBox.Show(WinTexts.NoteEditor_ThereIsNoTraceNoteSelected, KntConst.AppName);
             return;
         }
         var traceNoteId = Guid.Parse(listView.SelectedItems[0].Name);
@@ -2416,7 +2420,7 @@ public partial class NoteEditorForm : KntForm, IViewNoteEditorEmbeddable<NoteExt
     {
         if (listViewAlarms.SelectedItems.Count == 0)
         {
-            KntMessageBox.Show("There is no alert selected.", KntConst.AppName);
+            KntMessageBox.Show(WinTexts.NoteEditor_ThereIsNoAlertSelected, KntConst.AppName);
             return;
         }
         var messageId = Guid.Parse(listViewAlarms.SelectedItems[0].Name);
@@ -2445,7 +2449,7 @@ public partial class NoteEditorForm : KntForm, IViewNoteEditorEmbeddable<NoteExt
     {
         if (listViewTasks.SelectedItems.Count == 0)
         {
-            KntMessageBox.Show("There is no task selected.", KntConst.AppName);
+            KntMessageBox.Show(WinTexts.NoteEditor_ThereIsNoTaskSelected2, KntConst.AppName);
             return;
         }
         var idTask = Guid.Parse(listViewTasks.SelectedItems[0].Name);
@@ -2481,7 +2485,7 @@ public partial class NoteEditorForm : KntForm, IViewNoteEditorEmbeddable<NoteExt
     {
         if (_selectedResource == null)
         {
-            KntMessageBox.Show("There is no resource selected.", KntConst.AppName);
+            KntMessageBox.Show(WinTexts.NoteEditor_ThereIsNoResourceSelected, KntConst.AppName);
             return;
         }
         var idResource = _selectedResource.ResourceId;
@@ -2498,7 +2502,7 @@ public partial class NoteEditorForm : KntForm, IViewNoteEditorEmbeddable<NoteExt
     {
         if (listViewAttributes.SelectedItems.Count == 0)
         {
-            KntMessageBox.Show("There is no attribute selected.", KntConst.AppName);
+            KntMessageBox.Show(WinTexts.KAttributesManage_ThereIsNoAttributeSelected, KntConst.AppName);
             return;
         }
         var idAttribute = Guid.Parse(listViewAttributes.SelectedItems[0].Name);
@@ -2581,14 +2585,14 @@ public partial class NoteEditorForm : KntForm, IViewNoteEditorEmbeddable<NoteExt
         // Content_DragDrop (a drag&drop is not gated by any button's Enabled state).
         if (_ctrl.Model.GetContentTypeExt().DescriptionBlocked)
         {
-            ShowInfo("This note is locked and cannot be edited.");
+            ShowInfo(WinTexts.NoteEditor_ThisNoteIsLockedAndCannot);
             return;
         }
 
         // If navigate mode then msgbox and return
         if (!buttonNavigate.Enabled)
         {
-            _ctrl.ShowMessage("Cannot insert a resource into the text when editing mode (markdown or html) is not active", KntConst.AppName);
+            _ctrl.ShowMessage(WinTexts.NoteEditor_CannotInsertAResourceIntoThe, KntConst.AppName);
             return;
         }
 
@@ -2629,7 +2633,7 @@ public partial class NoteEditorForm : KntForm, IViewNoteEditorEmbeddable<NoteExt
         // If navigate mode then msgbox and return
         if (!buttonNavigate.Enabled)
         {
-            _ctrl.ShowMessage("Cannot search text when editing mode in markdown format is not active", KntConst.AppName);
+            _ctrl.ShowMessage(WinTexts.NoteEditor_CannotSearchTextWhenEditingMode, KntConst.AppName);
             return;
         }
 
@@ -2639,7 +2643,7 @@ public partial class NoteEditorForm : KntForm, IViewNoteEditorEmbeddable<NoteExt
 
         var listVars = new List<ReadVarItem> {new ReadVarItem
         {
-            Label = "Text for search",
+            Label = WinTexts.NoteEditor_TextForSearch,
             VarIdent = "textSearch",
             VarValue = "",
             VarNewValueText = ""
@@ -2648,7 +2652,7 @@ public partial class NoteEditorForm : KntForm, IViewNoteEditorEmbeddable<NoteExt
         // Form for capture text to search
         var formReadVar = new ReadVarForm(listVars);
 
-        formReadVar.Text = "Search for text in the note description";
+        formReadVar.Text = WinTexts.NoteEditor_SearchForTextInTheNote;
         formReadVar.Width = formReadVar.LogicalToDeviceUnits(500);   // its height is the one of its rows
 
         var result = formReadVar.ShowDialog();
@@ -2660,7 +2664,7 @@ public partial class NoteEditorForm : KntForm, IViewNoteEditorEmbeddable<NoteExt
 
         if (string.IsNullOrEmpty(_textSearch))
         {
-            _ctrl.ShowMessage("Please, insert text for find.", KntConst.AppName);
+            _ctrl.ShowMessage(WinTexts.NoteEditor_PleaseInsertTextForFind, KntConst.AppName);
             return;
         }
 
@@ -2672,13 +2676,13 @@ public partial class NoteEditorForm : KntForm, IViewNoteEditorEmbeddable<NoteExt
         // If navigate mode then msgbox and return
         if (!buttonNavigate.Enabled)
         {
-            _ctrl.ShowMessage("Cannot search text when editing mode in markdown format is not active", KntConst.AppName);
+            _ctrl.ShowMessage(WinTexts.NoteEditor_CannotSearchTextWhenEditingMode, KntConst.AppName);
             return;
         }
 
         if (string.IsNullOrEmpty(_textSearch))
         {
-            _ctrl.ShowMessage("You have not entered text to continue a search. Please, insert text for find with Ctrl-F key.", KntConst.AppName);
+            _ctrl.ShowMessage(WinTexts.NoteEditor_YouHaveNotEnteredTextTo, KntConst.AppName);
             return;
         }
 
@@ -2700,7 +2704,7 @@ public partial class NoteEditorForm : KntForm, IViewNoteEditorEmbeddable<NoteExt
         }
         else
         {
-            _ctrl.ShowMessage("Search text not found.", KntConst.AppName);
+            _ctrl.ShowMessage(WinTexts.NoteEditor_SearchTextNotFound, KntConst.AppName);
         }
 
         _indexTextSearch = _indexTextSearchNew + _textSearch.Length;
@@ -2710,14 +2714,14 @@ public partial class NoteEditorForm : KntForm, IViewNoteEditorEmbeddable<NoteExt
     {
         if (_ctrl.Model.GetContentTypeExt().DescriptionBlocked)
         {
-            ShowInfo("This note is locked and cannot be edited.");
+            ShowInfo(WinTexts.NoteEditor_ThisNoteIsLockedAndCannot);
             return;
         }
 
         // If navigate mode then msgbox and return
         if (!buttonNavigate.Enabled)
         {
-            _ctrl.ShowMessage("Cannot insert a template into the text when editing mode (markdown or html) is not active", KntConst.AppName);
+            _ctrl.ShowMessage(WinTexts.NoteEditor_CannotInsertATemplateIntoThe, KntConst.AppName);
             return;
         }
 
@@ -2748,9 +2752,9 @@ public partial class NoteEditorForm : KntForm, IViewNoteEditorEmbeddable<NoteExt
     private string InsertTextInDescription(string selected)
     {
         if (!_ctrl.EditMode)
-            return "The note is open to read: it can't be changed here.";
+            return WinTexts.NoteEditor_TheNoteIsOpenToRead;
         if (_ctrl.Model.GetContentTypeExt().DescriptionBlocked)
-            return "This note is locked and cannot be edited.";
+            return WinTexts.NoteEditor_ThisNoteIsLockedAndCannot;
         var text = DocumentTexts.ForDescription(selected);
         if (text.Length == 0)
             return DocumentTexts.SelectTextFirst;
@@ -2835,7 +2839,7 @@ public partial class NoteEditorForm : KntForm, IViewNoteEditorEmbeddable<NoteExt
     {
         if (_ctrl.Model.GetContentTypeExt().DescriptionBlocked)
         {
-            ShowInfo("This note is locked and cannot be edited.");
+            ShowInfo(WinTexts.NoteEditor_ThisNoteIsLockedAndCannot);
             return;
         }
 
@@ -2873,7 +2877,7 @@ public partial class NoteEditorForm : KntForm, IViewNoteEditorEmbeddable<NoteExt
     {
         if (listViewResources.SelectedItems.Count == 0)
         {
-            KntMessageBox.Show("There is no task selected .", KntConst.AppName);
+            KntMessageBox.Show(WinTexts.NoteEditor_ThereIsNoTaskSelected, KntConst.AppName);
             return;
         }
         var delRes = listViewResources.SelectedItems[0].Name;

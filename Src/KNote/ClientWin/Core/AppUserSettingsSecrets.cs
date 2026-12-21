@@ -1,5 +1,6 @@
 using System.Xml.Serialization;
 using KNote.Model;
+using KNote.ClientWin.Resources;
 
 namespace KNote.ClientWin.Core;
 
@@ -78,31 +79,31 @@ public sealed class AppUserSettingsSecrets
     private static IEnumerable<Secret> Secrets(AppUserSettings settings)
     {
         var email = settings.Notifications.Email;
-        yield return new Secret("e-mail account password", () => email.Password, v => email.Password = v);
+        yield return new Secret(WinTexts.AppUserSettingsSecrets_EMailAccountPassword, () => email.Password, v => email.Password = v);
 
         foreach (var chatRepository in settings.Connectivity.ChatHub.Repositories)
         {
             var c = chatRepository;
-            yield return new Secret($"chat room sign-in token of '{c.Name}'", () => c.Token, v => c.Token = v);
+            yield return new Secret(string.Format(WinTexts.AppUserSettingsSecrets_ChatRoomSignInTokenOf, c.Name), () => c.Token, v => c.Token = v);
         }
 
         foreach (var provider in settings.Ai.Providers)
         {
             var p = provider;
-            yield return new Secret($"API key of AI provider '{p.Alias}'", () => p.ApiKey, v => p.ApiKey = v);
-            yield return new Secret($"web search key of AI provider '{p.Alias}'", () => p.WebSearchApiKey, v => p.WebSearchApiKey = v);
+            yield return new Secret(string.Format(WinTexts.AppUserSettingsSecrets_APIKeyOfAIProvider, p.Alias), () => p.ApiKey, v => p.ApiKey = v);
+            yield return new Secret(string.Format(WinTexts.AppUserSettingsSecrets_WebSearchKeyOfAIProvider, p.Alias), () => p.WebSearchApiKey, v => p.WebSearchApiKey = v);
         }
 
         foreach (var repository in settings.Repositories.Items)
         {
             var r = repository;
-            yield return new Secret($"connection string of repository '{r.Name}'",
+            yield return new Secret(string.Format(WinTexts.AppUserSettingsSecrets_ConnectionStringOfRepository, r.Name),
                 () => r.ConnectionString, v => r.ConnectionString = v, OnlyWhenPasswordInside: true);
         }
 
         var assistant = settings.Repositories.Assistant;
         if (assistant != null)
-            yield return new Secret("connection string of the assistant repository",
+            yield return new Secret(WinTexts.AppUserSettingsSecrets_ConnectionStringOfTheAssistantRepository,
                 () => assistant.ConnectionString, v => assistant.ConnectionString = v, OnlyWhenPasswordInside: true);
     }
 }

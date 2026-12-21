@@ -7,6 +7,7 @@ using KNote.Model.Jobs;
 using KNote.Service.Core;
 using Microsoft.Extensions.AI;
 using Microsoft.Extensions.Logging;
+using KNote.ClientWin.Resources;
 
 namespace KNote.ClientWin.Controllers;
 
@@ -35,7 +36,7 @@ public class RepositoryKnowledgeCtrl : CtrlViewEmbeddableBase<IViewKnowledge>
 
     public RepositoryKnowledgeCtrl(Store store) : base(store)
     {
-        ControllerName = "Knowledge base";
+        ControllerName = WinTexts.Atlas_KnowledgeBase;
         Store.Events.Subscribe<DocumentProcessingProgressChanged>(OnProgressChanged);
         Store.Events.Subscribe<JobChanged>(OnJobChanged);
         Store.Events.Subscribe<EntitySaved<NoteExtendedDto>>(OnNoteSaved);
@@ -313,7 +314,7 @@ public class RepositoryKnowledgeCtrl : CtrlViewEmbeddableBase<IViewKnowledge>
         var provider = await ProviderToUseAsync();
         if (provider == null)
         {
-            View.ShowInfo("There is no AI provider of chat configured (Tools › Manage AI providers).");
+            View.ShowInfo(WinTexts.LongDocumentSummary_ThereIsNoAIProviderOf);
             return false;
         }
         var service = Service;
@@ -450,7 +451,7 @@ public class RepositoryKnowledgeCtrl : CtrlViewEmbeddableBase<IViewKnowledge>
         if (!note.IsValid)
             View.ShowInfo(note.ErrorMessage);
         else if (note.Entity == null)
-            View.ShowInfo($"Note #{noteNumber} not found.");
+            View.ShowInfo(string.Format(WinTexts.RepositoryKnowledge_NoteNotFound, noteNumber));
         else
             await OpenAsync(note.Entity.NoteId);
     }
@@ -469,7 +470,7 @@ public class RepositoryKnowledgeCtrl : CtrlViewEmbeddableBase<IViewKnowledge>
             return false;
         }
         Settings = Copy(saved.Entity);
-        Notice = "Settings saved.";
+        Notice = WinTexts.RepositoryKnowledge_SettingsSaved;
         View.RefreshView();
         return true;
     }
@@ -539,7 +540,7 @@ public class RepositoryKnowledgeCtrl : CtrlViewEmbeddableBase<IViewKnowledge>
             }
             await RefreshAsync();
             Selected = Base?.Cards.FirstOrDefault(c => c.NoteId == created.Entity.NoteId);
-            Notice = $"«{created.Entity.Topic}» created: «{KnowledgeSectionRules.WriteNow}» writes it.";
+            Notice = string.Format(WinTexts.RepositoryKnowledge_CreatedWritesIt, created.Entity.Topic, KnowledgeSectionRules.WriteNow);
             View.RefreshView();
             return true;
         }

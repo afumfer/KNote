@@ -2,6 +2,7 @@ using KNote.ClientWin.Core;
 using KNote.Model;
 using KNote.Model.Dto;
 using KNote.Service.Core;
+using KNote.ClientWin.Resources;
 
 namespace KNote.ClientWin.Controllers;
 
@@ -23,7 +24,7 @@ public class KAttributesManageCtrl : CtrlManageListBase<IViewManageList<KAttribu
 
     public KAttributesManageCtrl(Store store) : base(store)
     {
-        ControllerName = "Attributes management";
+        ControllerName = WinTexts.KAttributesManage_AttributesManagement;
     }
 
     #endregion

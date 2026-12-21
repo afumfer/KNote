@@ -1,5 +1,6 @@
 using KNote.ClientWin.Controllers;
 using KNote.ClientWin.Core;
+using KNote.ClientWin.Resources;
 
 namespace KNote.ClientWin.Views;
 
@@ -16,6 +17,7 @@ public partial class ChangePasswordForm : KntForm, IViewEditor<ChangePasswordMod
     public ChangePasswordForm(ChangePasswordCtrl ctrl)
     {
         InitializeComponent();
+        ApplyTexts();
 
         _ctrl = ctrl;
     }
@@ -47,7 +49,7 @@ public partial class ChangePasswordForm : KntForm, IViewEditor<ChangePasswordMod
 
     protected override void ModelToControls()
     {
-        labelInfo.Text = $"Your password changes in every linked repository: {_ctrl.RepositoriesText}.";
+        labelInfo.Text = string.Format(WinTexts.ChangePassword_YourPasswordChangesInEveryLinked, _ctrl.RepositoriesText);
         labelPolicy.Text = _ctrl.PasswordPolicyText;
 
         textCurrentPassword.Text = _ctrl.Model.CurrentPassword;

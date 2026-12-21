@@ -6,6 +6,7 @@ using KNote.Reports;
 using System.Data;
 using KNote.ClientWin.Utils;
 using KNote.Model;
+using KNote.ClientWin.Resources;
 using KntIcons;
 
 namespace KNote.ClientWin.Views;
@@ -72,6 +73,7 @@ public partial class NotesSelectorForm : KntForm, IViewNotesSelector
     public NotesSelectorForm(NotesSelectorCtrl ctrl)
     {
         InitializeComponent();
+        ApplyTexts();
 
         _ctrl = ctrl;
 
@@ -480,7 +482,7 @@ public partial class NotesSelectorForm : KntForm, IViewNotesSelector
         
         dataGridNotes.Columns[1].DataPropertyName = "NoteNumber";
         dataGridNotes.Columns[1].Width = LogicalToDeviceUnits(80); // room for the sort glyph next to right-aligned numbers
-        dataGridNotes.Columns[1].HeaderText = "Number";        
+        dataGridNotes.Columns[1].HeaderText = WinTexts.FolderEditor_Number;        
         dataGridNotes.Columns[1].DefaultCellStyle.Alignment = DataGridViewContentAlignment.MiddleRight;
 
         dataGridNotes.Columns[2].DataPropertyName = "Topic";
@@ -489,31 +491,31 @@ public partial class NotesSelectorForm : KntForm, IViewNotesSelector
         // Not AutoSizeMode.Fill: that would forbid the user from widening Topic. Instead FitTopicColumn
         // stretches it over any free space on the right whenever the grid is resized.
         dataGridNotes.Columns[2].Resizable = DataGridViewTriState.True;
-        dataGridNotes.Columns[2].HeaderText = "Topic";        
+        dataGridNotes.Columns[2].HeaderText = WinTexts.DeletedNotes_Topic;        
 
         dataGridNotes.Columns[3].DataPropertyName = "Priority";
         dataGridNotes.Columns[3].Width = LogicalToDeviceUnits(70);
-        dataGridNotes.Columns[3].HeaderText = "Priority";
+        dataGridNotes.Columns[3].HeaderText = WinTexts.FolderEditor_Priority;
         dataGridNotes.Columns[3].DefaultCellStyle.Alignment = DataGridViewContentAlignment.MiddleRight;
 
         dataGridNotes.Columns[4].DataPropertyName = "Tags";
         dataGridNotes.Columns[4].Width = LogicalToDeviceUnits(140);
-        dataGridNotes.Columns[4].HeaderText = "Tags";
+        dataGridNotes.Columns[4].HeaderText = WinTexts.FolderEditor_Tags;
 
         dataGridNotes.Columns[5].DataPropertyName = "InternalTags";
         dataGridNotes.Columns[5].Width = LogicalToDeviceUnits(150);
-        dataGridNotes.Columns[5].HeaderText = "Status";
+        dataGridNotes.Columns[5].HeaderText = WinTexts.FolderEditor_Status;
 
         dataGridNotes.Columns[6].DataPropertyName = "ModificationDateTime";
         dataGridNotes.Columns[6].Width = LogicalToDeviceUnits(160);
-        dataGridNotes.Columns[6].HeaderText = "Modification date";
+        dataGridNotes.Columns[6].HeaderText = WinTexts.FolderEditor_ModificationDate;
         dataGridNotes.Columns[6].DefaultCellStyle.Alignment = DataGridViewContentAlignment.MiddleRight;
         // Widths of the two date columns are fitted to their content once data is loaded
         // (FitDateColumns); a fixed pixel width doesn't follow the font/DPI and wastes space.
 
         dataGridNotes.Columns[7].DataPropertyName = "CreationDateTime";
         dataGridNotes.Columns[7].Width = LogicalToDeviceUnits(150);
-        dataGridNotes.Columns[7].HeaderText = "Creation date";
+        dataGridNotes.Columns[7].HeaderText = WinTexts.FolderEditor_CreationDate;
         dataGridNotes.Columns[7].DefaultCellStyle.Alignment = DataGridViewContentAlignment.MiddleRight;
 
         dataGridNotes.Columns[8].DataPropertyName = "FolderId";
@@ -526,7 +528,7 @@ public partial class NotesSelectorForm : KntForm, IViewNotesSelector
         // Sorted by the code, as the others (Programmatic: the grid cannot sort an unbound column of a bound list).
         var similarity = new DataGridViewTextBoxColumn
         {
-            Name = SimilarityColumn, HeaderText = "Similarity", Width = LogicalToDeviceUnits(80),
+            Name = SimilarityColumn, HeaderText = WinTexts.NotesSelector_Similarity, Width = LogicalToDeviceUnits(80),
             SortMode = DataGridViewColumnSortMode.Programmatic, Visible = false
         };
         similarity.DefaultCellStyle.Alignment = DataGridViewContentAlignment.MiddleRight;
@@ -534,7 +536,7 @@ public partial class NotesSelectorForm : KntForm, IViewNotesSelector
         similarity.DisplayIndex = dataGridNotes.Columns["Topic"].DisplayIndex + 1;
         dataGridNotes.Columns.Add(new DataGridViewTextBoxColumn
         {
-            Name = FragmentColumn, HeaderText = "Fragment", Width = LogicalToDeviceUnits(360),
+            Name = FragmentColumn, HeaderText = WinTexts.NotesSelector_Fragment, Width = LogicalToDeviceUnits(360),
             SortMode = DataGridViewColumnSortMode.Programmatic, Visible = false
         });
 
@@ -549,14 +551,14 @@ public partial class NotesSelectorForm : KntForm, IViewNotesSelector
         thumbnail.DisplayIndex = dataGridNotes.Columns["NoteNumber"].DisplayIndex;
         var resourceColumn = new DataGridViewTextBoxColumn
         {
-            Name = ResourceColumn, HeaderText = "Resource", Width = LogicalToDeviceUnits(220),
+            Name = ResourceColumn, HeaderText = WinTexts.NotesSelector_Resource, Width = LogicalToDeviceUnits(220),
             SortMode = DataGridViewColumnSortMode.NotSortable, Visible = false
         };
         dataGridNotes.Columns.Add(resourceColumn);
         resourceColumn.DisplayIndex = dataGridNotes.Columns["Topic"].DisplayIndex;
         var page = new DataGridViewTextBoxColumn
         {
-            Name = PageColumn, HeaderText = "Page", Width = LogicalToDeviceUnits(50),
+            Name = PageColumn, HeaderText = WinTexts.DocumentTextForm_LabelPage, Width = LogicalToDeviceUnits(50),
             SortMode = DataGridViewColumnSortMode.NotSortable, Visible = false
         };
         page.DefaultCellStyle.Alignment = DataGridViewContentAlignment.MiddleRight;
@@ -647,8 +649,8 @@ public partial class NotesSelectorForm : KntForm, IViewNotesSelector
             : pending
             ? SemanticIndexTexts.PendingInSearch(_ctrl.PendingNotes, _ctrl.NotesForFullRun, _ctrl.NotesWithoutFiles, canRun, _ctrl.IndexBeingUpdated,
                 _ctrl.IndexMaintainedBy)
-                + (_ctrl.IndexRunning ? " The index is being brought up to date: the search is repeated when it ends." : "")
-            : photos ? $"{ResourceProcessingTexts.Photos(count)} found." : "";
+                + (_ctrl.IndexRunning ? WinTexts.NotesSelector_TheIndexIsBeingBroughtUp : "")
+            : photos ? string.Format(WinTexts.NotesSelector_Found, ResourceProcessingTexts.Photos(count)) : "";
         _buttonSearchAgain.Visible = updated;
         _buttonUpdateIndex.Visible = pending && canRun && !updated;
         _buttonUpdateIndex.Enabled = !_ctrl.Store.SemanticIndex.IsRunning;
@@ -783,7 +785,7 @@ public partial class NotesSelectorForm : KntForm, IViewNotesSelector
             _ctrl.RunFullIndex();
             RefreshMeaningNotice();
         };
-        _buttonSearchAgain = NoticeButton(SemanticIndexTexts.SearchAgain, KntIcon.Search, "The same search, with the index up to date");
+        _buttonSearchAgain = NoticeButton(SemanticIndexTexts.SearchAgain, KntIcon.Search, WinTexts.NotesSelector_TheSameSearchWithTheIndex);
         _buttonSearchAgain.Visible = false;
         _buttonSearchAgain.Click += async (s, e) =>
         {
@@ -798,7 +800,7 @@ public partial class NotesSelectorForm : KntForm, IViewNotesSelector
             }
             RefreshMeaningNotice();
         };
-        _buttonGallery = NoticeButton("Gallery", KntIcon.Image, "The photos found, with big thumbnails, in a window");
+        _buttonGallery = NoticeButton(WinTexts.NotesSelector_Gallery, KntIcon.Image, WinTexts.NotesSelector_ThePhotosFoundWithBigThumbnails);
         _buttonGallery.Visible = false;
         _buttonGallery.Click += (s, e) => ShowGallery();
         _panelMeaningNotice = new Panel
@@ -1060,7 +1062,7 @@ public partial class NotesSelectorForm : KntForm, IViewNotesSelector
     // Well-known extension label recognized below to keep its context-menu item's Checked state in
     // sync with _ctrl.EnableTextFilter - the generic Extensions mechanism only supports fire-and-forget
     // clicks, so this is the one entry that also needs its checkmark refreshed each time the menu opens.
-    public const string ToggleTextFilterMenuText = "Show list filter";
+    public static string ToggleTextFilterMenuText => WinTexts.KNoteManagementForm_MenuListFilterVisible;
 
     private ToolStripMenuItem _menuToggleTextFilter;
 
@@ -1083,8 +1085,8 @@ public partial class NotesSelectorForm : KntForm, IViewNotesSelector
                 }
 
         // KNote Atlas, stage 4 (D14): a resource found, and its note.
-        _menuOpenResource = new ToolStripMenuItem("Open resource", null, (s, a) => { if (SelectedHit() is ResourceSearchHitDto hit) OpenResource(hit); });
-        _menuOpenNote = new ToolStripMenuItem("Open note", null, (s, a) => { if (SelectedHit() is ResourceSearchHitDto hit) OpenNote(hit); });
+        _menuOpenResource = new ToolStripMenuItem(WinTexts.NotesSelector_OpenResource, null, (s, a) => { if (SelectedHit() is ResourceSearchHitDto hit) OpenResource(hit); });
+        _menuOpenNote = new ToolStripMenuItem(WinTexts.JobNotesOpener_OpenNote2, null, (s, a) => { if (SelectedHit() is ResourceSearchHitDto hit) OpenNote(hit); });
         _menuResourceSeparator = new ToolStripSeparator();
         contextMenu.Items.Insert(0, _menuResourceSeparator);
         contextMenu.Items.Insert(0, _menuOpenNote);

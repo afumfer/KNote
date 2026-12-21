@@ -5,6 +5,7 @@ using KNote.Model.Dto;
 using KNote.Reports;
 using KNote.Service.Core;
 using KNote.Service.ServicesCommands;
+using KNote.ClientWin.Resources;
 
 namespace KNote.ClientWin.Controllers;
 
@@ -110,7 +111,7 @@ public class NotesSelectorCtrl : CtrlSyncableSelectorBase<IViewNotesSelector, No
 
     public NotesSelectorCtrl(Store store) : base(store)
     {
-        ControllerName = "Notes selector";
+        ControllerName = WinTexts.NotesSelectorForm_Text;
         HiddenColumns = "";
         Store.Events.Subscribe<SemanticIndexProgressChanged>(OnIndexProgressChanged);
     }

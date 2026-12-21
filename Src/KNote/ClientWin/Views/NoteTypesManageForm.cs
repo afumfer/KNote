@@ -4,6 +4,7 @@ using KNote.ClientWin.Utils;
 using KntIcons;
 using KNote.Model;
 using KNote.Model.Dto;
+using KNote.ClientWin.Resources;
 
 namespace KNote.ClientWin.Views;
 
@@ -34,6 +35,7 @@ public partial class NoteTypesManageForm : KntForm, IViewManageList<NoteTypeDto>
     public NoteTypesManageForm(NoteTypesManageCtrl ctrl)
     {
         InitializeComponent();
+        ApplyTexts();
 
         buttonAdd.SetKntIcon(KntIcon.Add);
         buttonDelete.SetKntIcon(KntIcon.Remove);
@@ -49,7 +51,7 @@ public partial class NoteTypesManageForm : KntForm, IViewManageList<NoteTypeDto>
         _sorter = ListViewSortHelper.Attach(listViewNoteTypes);
 
         _systemTypes = new SystemItemsSection(SystemTypes.ShowTypes, primaryColumn: 1, async name => await _ctrl.AddSystemTypeAsync(name),
-            ("Name", 170), ("Description", 200), (SystemTypes.InRepositoryColumn, 110));
+            (WinTexts.AttributeEditor_Name, 170), (WinTexts.NoteAttributeEditorForm_LabelDescription, 200), (SystemTypes.InRepositoryColumn, 110));
         _systemTypes.AttachUnder(listViewNoteTypes);
     }
 
@@ -66,8 +68,8 @@ public partial class NoteTypesManageForm : KntForm, IViewManageList<NoteTypeDto>
     {
         listViewNoteTypes.Clear();
 
-        listViewNoteTypes.Columns.Add("Name", LogicalToDeviceUnits(200), HorizontalAlignment.Left);
-        listViewNoteTypes.Columns.Add("Description", -2, HorizontalAlignment.Left);
+        listViewNoteTypes.Columns.Add(WinTexts.AttributeEditor_Name, LogicalToDeviceUnits(200), HorizontalAlignment.Left);
+        listViewNoteTypes.Columns.Add(WinTexts.NoteAttributeEditorForm_LabelDescription, -2, HorizontalAlignment.Left);
 
         if (_ctrl.ListEntities != null)
         {
@@ -81,7 +83,7 @@ public partial class NoteTypesManageForm : KntForm, IViewManageList<NoteTypeDto>
         // time the panel becomes visible, so size the primary column explicitly right after populating.
         ListViewColumnResizer.Resize(listViewNoteTypes, PrimaryColumnIndex);
 
-        _systemTypes.SetItems(_ctrl.SystemTypeRows.Select(t => (t.Name, t.CanAdd, new[] { t.Name, t.Description, t.InRepository ? "Yes" : "No" })));
+        _systemTypes.SetItems(_ctrl.SystemTypeRows.Select(t => (t.Name, t.CanAdd, new[] { t.Name, t.Description, t.InRepository ? WinTexts.NoteTypesManage_Yes : "No" })));
     }
 
     public void AddItem(NoteTypeDto item)
@@ -122,7 +124,7 @@ public partial class NoteTypesManageForm : KntForm, IViewManageList<NoteTypeDto>
         var item = SelectedItem();
         if (item == null)
         {
-            KntMessageBox.Show("There is no note type selected.", KntConst.AppName);
+            KntMessageBox.Show(WinTexts.NoteTypesManage_ThereIsNoNoteTypeSelected, KntConst.AppName);
             return;
         }
         await _ctrl.DeleteItemAsync(item);
@@ -152,7 +154,7 @@ public partial class NoteTypesManageForm : KntForm, IViewManageList<NoteTypeDto>
         var item = SelectedItem();
         if (item == null)
         {
-            KntMessageBox.Show("There is no note type selected.", KntConst.AppName);
+            KntMessageBox.Show(WinTexts.NoteTypesManage_ThereIsNoNoteTypeSelected, KntConst.AppName);
             return;
         }
         await _ctrl.EditItemAsync(item);

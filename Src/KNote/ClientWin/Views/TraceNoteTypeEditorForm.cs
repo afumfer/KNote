@@ -17,6 +17,7 @@ public partial class TraceNoteTypeEditorForm : KntEditorForm, IViewEditor<TraceN
     public TraceNoteTypeEditorForm(TraceNoteTypeEditorCtrl ctrl)
     {
         InitializeComponent();
+        ApplyTexts();
 
         _ctrl = ctrl;
     }

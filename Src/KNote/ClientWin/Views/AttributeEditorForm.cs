@@ -4,6 +4,7 @@ using KNote.ClientWin.Utils;
 using KntIcons;
 using KNote.Model;
 using KNote.Model.Dto;
+using KNote.ClientWin.Resources;
 
 namespace KNote.ClientWin.Views;
 
@@ -17,7 +18,7 @@ public partial class AttributeEditorForm : KntEditorForm, IViewEditor<KAttribute
     // NoteTypeDto so comboNoteType.DisplayMember="Name" works uniformly for every item, with an
     // explicit Name so NoteTypeDto's own "(Enter new type note name)" placeholder default (for a
     // null Name) never shows up here.
-    private static readonly NoteTypeDto NoNoteTypeItem = new() { NoteTypeId = Guid.Empty, Name = "(none)" };
+    private static readonly NoteTypeDto NoNoteTypeItem = new() { NoteTypeId = Guid.Empty, Name = WinTexts.AttributeEditor_None };
 
     // Primary/growing column for ListViewColumnResizer - "Description" is the tabulated value's
     // descriptive, most variable-length column; "Value"/"Order" stay at their designer width.
@@ -32,6 +33,7 @@ public partial class AttributeEditorForm : KntEditorForm, IViewEditor<KAttribute
     public AttributeEditorForm(AttributeEditorCtrl ctrl)
     {
         InitializeComponent();
+        ApplyTexts();
 
         buttonAddTabValue.SetKntIcon(KntIcon.Add);
         buttonDeleteTabValue.SetKntIcon(KntIcon.Remove);
@@ -81,7 +83,7 @@ public partial class AttributeEditorForm : KntEditorForm, IViewEditor<KAttribute
         var selected = SelectedTabulatedValue();
         if (selected == Guid.Empty)
         {
-            KntMessageBox.Show("There is no tabulated value selected.", KntConst.AppName);
+            KntMessageBox.Show(WinTexts.AttributeEditor_ThereIsNoTabulatedValueSelected, KntConst.AppName);
             return;
         }
         if (_ctrl.DeleteTabulatedValue(selected))
@@ -115,7 +117,7 @@ public partial class AttributeEditorForm : KntEditorForm, IViewEditor<KAttribute
         var selected = SelectedTabulatedValue();
         if (selected == Guid.Empty)
         {
-            KntMessageBox.Show("There is no tabulated value selected.", KntConst.AppName);
+            KntMessageBox.Show(WinTexts.AttributeEditor_ThereIsNoTabulatedValueSelected, KntConst.AppName);
             return;
         }
         var value = _ctrl.EditTabulatedValue(selected);
@@ -166,9 +168,9 @@ public partial class AttributeEditorForm : KntEditorForm, IViewEditor<KAttribute
         // Only the primary column (see PrimaryColumnIndex) is ever resized dynamically - every other
         // column needs a real, fixed pixel width here: a "-2" (native auto-size) width on a column
         // nothing else manages is what used to leave "Order" collapsed.
-        listViewTabulatedValues.Columns.Add("Value", LogicalToDeviceUnits(150), HorizontalAlignment.Left);
-        listViewTabulatedValues.Columns.Add("Description", LogicalToDeviceUnits(150), HorizontalAlignment.Left);
-        listViewTabulatedValues.Columns.Add("Order", LogicalToDeviceUnits(60), HorizontalAlignment.Left);
+        listViewTabulatedValues.Columns.Add(WinTexts.NotesFilterParamForm_ColumnValue, LogicalToDeviceUnits(150), HorizontalAlignment.Left);
+        listViewTabulatedValues.Columns.Add(WinTexts.NoteAttributeEditorForm_LabelDescription, LogicalToDeviceUnits(150), HorizontalAlignment.Left);
+        listViewTabulatedValues.Columns.Add(WinTexts.AttributeEditor_Order, LogicalToDeviceUnits(60), HorizontalAlignment.Left);
         foreach (var value in _ctrl.Model.KAttributeValues)
             listViewTabulatedValues.Items.Add(TabulatedValueToListViewItem(value));
         ListViewSortHelper.ApplyInitialOrder(listViewTabulatedValues, _sorter);

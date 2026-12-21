@@ -484,7 +484,7 @@ namespace KntWebView
             }
             catch (Exception ex)
             {
-                MessageBox.Show($"You can not execute to the indicated script. ({ex.Message})");
+                MessageBox.Show(string.Format(KntEditViewControl.Resources.EditViewTexts.EditView_CannotExecuteScript, ex.Message));
             }
         }
 
@@ -697,7 +697,7 @@ namespace KntWebView
             }
             catch (Exception ex)
             {
-                MessageBox.Show($"You can not navigate to the indicated string. ({ex.Message})");
+                MessageBox.Show(string.Format(KntEditViewControl.Resources.EditViewTexts.EditView_CannotNavigate, ex.Message));
             }
         }
 

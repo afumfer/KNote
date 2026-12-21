@@ -1,6 +1,7 @@
 using System.Reflection;
 using KNote.Model;
 using KNote.Service.Core;
+using KNote.ClientWin.Resources;
 
 namespace KNote.ClientWin.Core;
 
@@ -62,7 +63,7 @@ public class KntSecurityContext
     public string GetRepositoryRoleName(IKntService service)
     {
         var role = GetRepositoryRole(service);
-        return role == null ? "no role" : KntConst.Roles[role.Value];
+        return role == null ? WinTexts.SecurityContext_NoRole : KntConst.Roles[role.Value];
     }
 
     /// <summary>

@@ -22,6 +22,7 @@ public partial class RepositoryAiModelsForm : KntForm, IViewEditorEmbeddable<Rep
     public RepositoryAiModelsForm(RepositoryAiModelsCtrl ctrl)
     {
         InitializeComponent();
+        ApplyTexts();
 
         _ctrl = ctrl;
     }

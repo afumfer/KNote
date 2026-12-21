@@ -31,7 +31,7 @@ public static class ConversationFilterRules
 
     public static string NothingFound => KntTexts.ConversationFilter_NoConversationMatchesTheFilter;
 
-    public const string Searching = "Searching...";
+    public static string Searching => KntTexts.ConversationFilter_Searching;
 
     /// <summary>The reason given by a search in the messages that could not be done.</summary>
     public static string MessagesNotSearched(string error) => string.Format(KntTexts.ConversationFilter_OnlyTheTitlesAreFiltered, error);

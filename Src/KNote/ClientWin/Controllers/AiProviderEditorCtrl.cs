@@ -2,6 +2,7 @@ using KNote.Ai;
 using KNote.ClientWin.Core;
 using KNote.Model;
 using KNote.Service.Core;
+using KNote.ClientWin.Resources;
 
 namespace KNote.ClientWin.Controllers;
 
@@ -18,7 +19,7 @@ public class AiProviderEditorCtrl : CtrlEditorBase<IViewEditor<AiProviderRef>, A
 
     public AiProviderEditorCtrl(Store store) : base(store)
     {
-        ControllerName = "AI provider editor";
+        ControllerName = WinTexts.AiProviderEditorForm_Text;
     }
 
     #endregion
@@ -80,8 +81,8 @@ public class AiProviderEditorCtrl : CtrlEditorBase<IViewEditor<AiProviderRef>, A
 
     public override Task<bool> DeleteModel()
     {
-        var result = View.ShowInfo($"Are you sure you want to delete the '{Model.Alias}' AI provider?",
-            "Delete AI provider", MessageBoxButtons.YesNo);
+        var result = View.ShowInfo(string.Format(WinTexts.AiProviderEditor_AreYouSureYouWantTo, Model.Alias),
+            WinTexts.AiProviderEditor_DeleteAIProvider, MessageBoxButtons.YesNo);
         if (result != DialogResult.Yes)
             return Task.FromResult(false);
 

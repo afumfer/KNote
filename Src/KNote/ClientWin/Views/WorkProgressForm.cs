@@ -1,5 +1,6 @@
 using KNote.ClientWin.Utils;
 using KNote.Model;
+using KNote.ClientWin.Resources;
 
 namespace KNote.ClientWin.Views;
 
@@ -37,13 +38,13 @@ public class WorkProgressForm : KntForm
         };
         _cancel = new Button
         {
-            Text = "Cancel", Size = new Size(LogicalToDeviceUnits(90), LogicalToDeviceUnits(29)),
+            Text = WinTexts.LongDocumentSummaryForm_ButtonCancelRun, Size = new Size(LogicalToDeviceUnits(90), LogicalToDeviceUnits(29)),
             Location = new Point(ClientSize.Width - margin - LogicalToDeviceUnits(90), bar.Bottom + LogicalToDeviceUnits(12))
         };
         _cancel.Click += (s, e) =>
         {
             _cancel.Enabled = false;
-            _label.Text = "Canceling…";
+            _label.Text = WinTexts.WorkProgress_Canceling;
             cancellation.Cancel();
         };
         CancelButton = _cancel;

@@ -4,6 +4,7 @@ using KNote.Model;
 using KNote.Reports;
 using KNote.Service.Core;
 using Microsoft.Extensions.Logging;
+using KNote.ClientWin.Resources;
 
 namespace KNote.ClientWin.Controllers;
 
@@ -35,7 +36,7 @@ public class NotesListCsvExportCtrl : CtrlViewBase<IViewFileExport>
 
     public NotesListCsvExportCtrl(Store store) : base(store)
     {
-        ControllerName = "Export notes list to CSV";
+        ControllerName = WinTexts.NotesListCsvExport_ExportNotesListToCSV;
     }
 
     #endregion
@@ -56,14 +57,14 @@ public class NotesListCsvExportCtrl : CtrlViewBase<IViewFileExport>
         {
             if (Snapshot == null || Snapshot.Rows.Count == 0)
             {
-                View.ShowInfo("There are no notes in the list to export.");
+                View.ShowInfo(WinTexts.NotesListCsvExport_ThereAreNoNotesInThe);
                 return false;
             }
 
             var context = await GetContextAsync(Snapshot.TextFilter);
             var fileName = ReportFileName.Sanitize(context.FileNameBase(DateTime.Now)) + ".csv";
 
-            var path = View.PromptForSaveFile("Export notes list to CSV", "CSV file (*.csv)|*.csv",
+            var path = View.PromptForSaveFile(WinTexts.NotesListCsvExport_ExportNotesListToCSV, WinTexts.NotesListCsvExport_CSVFileCsvCsv,
                 ReportFileName.InitialFolder(Store.State.Reports.LastExportFolder), fileName);
             if (string.IsNullOrEmpty(path))
                 return false;
@@ -72,9 +73,9 @@ public class NotesListCsvExportCtrl : CtrlViewBase<IViewFileExport>
                 await File.WriteAllTextAsync(path, NotesListCsv.Build(Snapshot), NotesListCsv.FileEncoding);
 
             Store.State.Reports.LastExportFolder = Path.GetDirectoryName(path);
-            NotifyMessage($"Notes list exported to CSV: {path}");
+            NotifyMessage(string.Format(WinTexts.NotesListCsvExport_NotesListExportedToCSV, path));
 
-            if (View.ShowInfo($"Notes list exported to CSV ({Snapshot.Rows.Count} notes):\r\n{path}\r\n\r\nDo you want to open it now?", KntConst.AppName,
+            if (View.ShowInfo(string.Format(WinTexts.NotesListCsvExport_NotesListExportedToCSVNotes, Snapshot.Rows.Count, path), KntConst.AppName,
                     MessageBoxButtons.YesNo, MessageBoxIcon.Question) == DialogResult.Yes)
                 OpenExportedFile(path);
 
@@ -83,7 +84,7 @@ public class NotesListCsvExportCtrl : CtrlViewBase<IViewFileExport>
         catch (Exception ex)
         {
             Store.Logger?.LogError(ex, "ExportNotesListToCsv: {message}", ex.Message);
-            View.ShowInfo($"The notes list could not be exported: {ex.Message}");
+            View.ShowInfo(string.Format(WinTexts.NotesListCsvExport_TheNotesListCouldNotBe, ex.Message));
             return false;
         }
         finally
@@ -101,7 +102,7 @@ public class NotesListCsvExportCtrl : CtrlViewBase<IViewFileExport>
         catch (Exception ex)
         {
             Store.Logger?.LogError(ex, "OpenFile {path}: {message}", path, ex.Message);
-            View.ShowInfo($"The file could not be opened: {ex.Message}");
+            View.ShowInfo(string.Format(WinTexts.NotesListCsvExport_TheFileCouldNotBeOpened, ex.Message));
         }
     }
 

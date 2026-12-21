@@ -1,5 +1,6 @@
 using KNote.Model;
 using KNote.ClientWin.Utils;
+using KNote.ClientWin.Resources;
 
 namespace KNote.ClientWin.Views;
 
@@ -81,7 +82,7 @@ public class KntEditorForm : KntForm
     {
         if (FormIsDirty)
         {
-            if (KntMessageBox.Show("You have modified this entity, are you sure you want to exit without recording?", KntConst.AppName, MessageBoxButtons.YesNo) == DialogResult.No)
+            if (KntMessageBox.Show(WinTexts.Editor_YouHaveModifiedThisEntityAre, KntConst.AppName, MessageBoxButtons.YesNo) == DialogResult.No)
                 return false;
         }
 

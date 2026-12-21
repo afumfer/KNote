@@ -5,6 +5,7 @@ using KntScript;
 using KntIcons;
 using KNote.ClientWin.Utils;
 using System.Runtime.InteropServices;
+using KNote.ClientWin.Resources;
 
 namespace KNote.ClientWin.Views;
 
@@ -35,9 +36,10 @@ public partial class KNoteManagementForm : KntForm, IViewKNoteManagement
     public KNoteManagementForm(KNoteManagementCtrl ctrl)
     {
         InitializeComponent();
-        menuManagement.Text = $"{KntConst.AppName} menu management";
-        menuHide.Text = $"&Hide {KntConst.AppName} management";
-        menuKNoteLab.Text = $"{KntConst.AppName} &lab ...";
+        ApplyTexts();
+        menuManagement.Text = string.Format(WinTexts.Management_MenuManagement, KntConst.AppName);
+        menuHide.Text = string.Format(WinTexts.Management_HideManagement, KntConst.AppName);
+        menuKNoteLab.Text = string.Format(WinTexts.Management_Lab, KntConst.AppName);
         Text = $"{KntConst.AppName} Management";
 
         _ctrl = ctrl;
@@ -53,11 +55,11 @@ public partial class KNoteManagementForm : KntForm, IViewKNoteManagement
         SetIcons();
 
         // «Recover deleted notes» (the history, H24): under «Delete note», with a name that isn't read as it.
-        menuRecoverDeletedNotes = new ToolStripMenuItem { Name = "menuRecoverDeletedNotes", Text = "Recover deleted notes ..." };
+        menuRecoverDeletedNotes = new ToolStripMenuItem { Name = "menuRecoverDeletedNotes", Text = WinTexts.Management_RecoverDeletedNotes };
         menuRecoverDeletedNotes.Click += menu_Click;
         menuEdit.DropDownItems.Insert(menuEdit.DropDownItems.IndexOf(menuDeleteNote) + 1, menuRecoverDeletedNotes);
         // «Repository changes» (H28), next to it.
-        menuRepositoryChanges = new ToolStripMenuItem { Name = "menuRepositoryChanges", Text = "Repository changes ..." };
+        menuRepositoryChanges = new ToolStripMenuItem { Name = "menuRepositoryChanges", Text = WinTexts.Management_RepositoryChanges };
         menuRepositoryChanges.Click += menu_Click;
         menuEdit.DropDownItems.Insert(menuEdit.DropDownItems.IndexOf(menuRecoverDeletedNotes) + 1, menuRepositoryChanges);
 
@@ -71,7 +73,7 @@ public partial class KNoteManagementForm : KntForm, IViewKNoteManagement
         {
             BorderSides = ToolStripStatusLabelBorderSides.Left,
             Visible = false,
-            ToolTipText = "Its progress, in the KNote Atlas window (Tools > KNote Atlas)."
+            ToolTipText = WinTexts.Management_ItsProgressInTheKNoteAtlas
         };
         statusBarManagement.Items.Insert(statusBarManagement.Items.IndexOf(statusLabelUser), _statusLabelSemanticIndex);
 
@@ -81,7 +83,7 @@ public partial class KNoteManagementForm : KntForm, IViewKNoteManagement
         menuBackgroundJobs.Click += (s, e) => _ctrl.ShowBackgroundJobs();
         menuTools.DropDownItems.Insert(menuTools.DropDownItems.IndexOf(menuAtlas) + 1, menuBackgroundJobs);
         // «Repository hygiene» (KNote Atlas, stage 6), next to it.
-        var menuRepositoryHygiene = new ToolStripMenuItem { Name = "menuRepositoryHygiene", Text = "Repository hygiene ..." };
+        var menuRepositoryHygiene = new ToolStripMenuItem { Name = "menuRepositoryHygiene", Text = WinTexts.Management_RepositoryHygiene };
         menuRepositoryHygiene.Click += async (s, e) => await _ctrl.RepositoryHygiene();
         menuTools.DropDownItems.Insert(menuTools.DropDownItems.IndexOf(menuBackgroundJobs) + 1, menuRepositoryHygiene);
         _statusLabelJobs = new ToolStripStatusLabel
@@ -155,14 +157,14 @@ public partial class KNoteManagementForm : KntForm, IViewKNoteManagement
         if (_ctrl.SelectMode == EnumSelectMode.Folders)
         {
             if (string.IsNullOrEmpty(_ctrl.SelectedFolderInfo?.Name))
-                msg1 = "(No folder selected)";
+                msg1 = WinTexts.Management_NoFolderSelected;
             else
                 msg1 = $"{_ctrl.SelectedFolderInfo?.Name}";
         }
         else
-            msg1 = "(Filtered notes)";
+            msg1 = WinTexts.Management_FilteredNotes;
 
-        msg2 = $"{_ctrl.FolderPath?.ToString()}  [{_ctrl.SelectedFolderInfo?.FolderNumber.ToString()}]  ·  Notes: {_ctrl.CountNotes?.ToString()}";
+        msg2 = string.Format(WinTexts.Management_Notes, _ctrl.FolderPath?.ToString(), _ctrl.SelectedFolderInfo?.FolderNumber.ToString(), _ctrl.CountNotes?.ToString());
 
         // Updated even while the header panel is hidden, so it is current as soon as it is shown again.
         labelFolder.Text = msg1;
@@ -221,7 +223,7 @@ public partial class KNoteManagementForm : KntForm, IViewKNoteManagement
         var listVars = new List<ReadVarItem> { new ReadVarItem
         {
             Label = label,
-            VarIdent = "Value",
+            VarIdent = WinTexts.NotesFilterParamForm_ColumnValue,
             VarValue = "",
             VarNewValueText = ""
         }};
@@ -531,7 +533,7 @@ public partial class KNoteManagementForm : KntForm, IViewKNoteManagement
             _ctrl.ShowKntCOMPortServerConsole();
         }
         else
-            KntMessageBox.Show("In construction ... ");
+            KntMessageBox.Show(WinTexts.Management_InConstruction);
     }
 
     private void menuView_DropDownOpening(object sender, EventArgs e)

@@ -2,6 +2,7 @@
 using KNote.Model;
 using KNote.Service.Core;
 using Microsoft.Extensions.Logging;
+using KNote.ClientWin.Resources;
 
 namespace KNote.ClientWin.Controllers;
 
@@ -16,7 +17,7 @@ public class OptionsEditorCtrl : CtrlEditorBase<IViewEditor<OptionsModel>, Optio
 
     public OptionsEditorCtrl(Store store) : base(store)
     {
-        ControllerName = "Options editor";
+        ControllerName = WinTexts.OptionsEditor_OptionsEditor;
     }
 
     #endregion 
@@ -95,7 +96,7 @@ public class OptionsEditorCtrl : CtrlEditorBase<IViewEditor<OptionsModel>, Optio
         catch (Exception ex)
         {
             Store.Logger?.LogError(ex, "Catalog repository {name} could not be opened.", repository.Name);
-            View.ShowInfo($"The repository '{repository.Name}' could not be opened, so it can't be the catalog repository.{Environment.NewLine}({ex.Message})");
+            View.ShowInfo(string.Format(WinTexts.OptionsEditor_TheRepositoryCouldNotBeOpened, repository.Name, Environment.NewLine, ex.Message));
             return null;
         }
     }

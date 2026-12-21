@@ -2,6 +2,7 @@
 using KNote.ClientWin.Core;
 using KNote.Model;
 using KNote.Model.Dto;
+using KNote.ClientWin.Resources;
 
 namespace KNote.ClientWin.Views;
 
@@ -30,6 +31,7 @@ public partial class ResourceEditorForm : KntEditorForm, IViewEditor<ResourceDto
     public ResourceEditorForm(ResourceEditorCtrl ctrl)
     {
         InitializeComponent();
+        ApplyTexts();
 
         _ctrl = ctrl;
     }
@@ -74,7 +76,7 @@ public partial class ResourceEditorForm : KntEditorForm, IViewEditor<ResourceDto
 
     private async void buttonSelectFile_Click(object sender, EventArgs e)
     {
-        openFileDialog.Title = "Select file for KeyNote resource";
+        openFileDialog.Title = WinTexts.ResourceEditor_SelectFileForKeyNoteResource;
         if (openFileDialog.ShowDialog() == DialogResult.OK)
         {
             var fileTmp = openFileDialog.FileName;

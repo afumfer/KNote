@@ -2,6 +2,7 @@
 using KNote.Model.Dto;
 using KNote.Model;
 using KNote.Service.Core;
+using KNote.ClientWin.Resources;
 
 namespace KNote.ClientWin.Controllers;
 
@@ -95,7 +96,7 @@ public class RepositoryEditorCtrl : CtrlEditorBase<IViewEditor<RepositoryRef>, R
 
     public RepositoryEditorCtrl(Store store) : base(store)
     {
-        ControllerName = "Repository editor";
+        ControllerName = WinTexts.RepositoryEditorForm_Text;
     }
 
     #endregion
@@ -207,8 +208,8 @@ public class RepositoryEditorCtrl : CtrlEditorBase<IViewEditor<RepositoryRef>, R
             }
             var reductions = KNote.Model.Core.HistoryRules.RetentionReductions(_storedRetention, Retention);
             if (reductions.Count > 0 && View.ShowInfo(string.Join(Environment.NewLine, reductions) + Environment.NewLine + Environment.NewLine
-                    + KNote.Model.Core.HistoryRules.RetentionApplies + Environment.NewLine + Environment.NewLine + "Save the shorter retention?",
-                    "A shorter retention", MessageBoxButtons.YesNo, MessageBoxIcon.Warning) != DialogResult.Yes)
+                    + KNote.Model.Core.HistoryRules.RetentionApplies + Environment.NewLine + Environment.NewLine + WinTexts.RepositoryEditor_SaveTheShorterRetention,
+                    WinTexts.RepositoryEditor_AShorterRetention, MessageBoxButtons.YesNo, MessageBoxIcon.Warning) != DialogResult.Yes)
                 return false;
             var resRetention = await Service.History.SaveRetentionAsync(Retention);
             if (!resRetention.IsValid)
@@ -304,7 +305,7 @@ public class RepositoryEditorCtrl : CtrlEditorBase<IViewEditor<RepositoryRef>, R
                 }
                 else
                 {
-                    View.ShowInfo("Invalid database.");
+                    View.ShowInfo(WinTexts.RepositoryEditor_InvalidDatabase);
                     return false;
                 }
             }
@@ -330,7 +331,7 @@ public class RepositoryEditorCtrl : CtrlEditorBase<IViewEditor<RepositoryRef>, R
                     var authentication = await Store.AuthenticateRepositoryAsync(newService.Service);
                     if (!authentication.IsValid)
                     {
-                        View.ShowInfo($"The repository has been created, but it has not been linked.{Environment.NewLine}{authentication.ErrorMessage}");
+                        View.ShowInfo(string.Format(WinTexts.RepositoryEditor_TheRepositoryHasBeenCreatedBut, Environment.NewLine, authentication.ErrorMessage));
                         return false;
                     }
 
@@ -342,7 +343,7 @@ public class RepositoryEditorCtrl : CtrlEditorBase<IViewEditor<RepositoryRef>, R
                 }
                 else
                 {
-                    View.ShowInfo("Can't create database.");
+                    View.ShowInfo(WinTexts.RepositoryEditor_CanTCreateDatabase);
                     return false;
                 }
             }
@@ -368,7 +369,7 @@ public class RepositoryEditorCtrl : CtrlEditorBase<IViewEditor<RepositoryRef>, R
         Service = service;
         var serviceForDelete = Store.GetServiceRef(id);
 
-        var result = View.ShowInfo($"Are you sure you want remove {serviceForDelete?.RepositoryRef.Name} repository link?", "Delete note", MessageBoxButtons.YesNo);
+        var result = View.ShowInfo(string.Format(WinTexts.RepositoryEditor_AreYouSureYouWantRemove, serviceForDelete?.RepositoryRef.Name), WinTexts.KNoteManagementForm_ToolDeleteNote_ToolTipText, MessageBoxButtons.YesNo);
         if (result == DialogResult.Yes || result == DialogResult.Yes)
         {
             try
@@ -400,12 +401,12 @@ public class RepositoryEditorCtrl : CtrlEditorBase<IViewEditor<RepositoryRef>, R
             return null;
 
         if (string.IsNullOrWhiteSpace(Model.Name))
-            return "The repository name is required.";
+            return WinTexts.RepositoryEditor_TheRepositoryNameIsRequired;
 
         var sameName = Store.GetAllServiceRef().FirstOrDefault(s => s.RepositoryId != Model.RepositoryId
             && string.Equals(s.Name?.Trim(), Model.Name.Trim(), StringComparison.OrdinalIgnoreCase));
 
-        return sameName == null ? null : $"There is already a linked repository named '{sameName.Name}'.";
+        return sameName == null ? null : string.Format(WinTexts.RepositoryEditor_ThereIsAlreadyALinkedRepository, sameName.Name);
     }
 
     // The folders KNote proposed are created with the repository; one the user wrote has to exist (RepositoryRef.Validate).
@@ -433,7 +434,7 @@ public class RepositoryEditorCtrl : CtrlEditorBase<IViewEditor<RepositoryRef>, R
     {
         var linked = Store.GetServiceRefByRepositoryId(newService.RepositoryId);
 
-        return linked == null ? null : $"This database is already linked as '{linked.Name}' (or it is a copy of that one), so it can't be linked again.";
+        return linked == null ? null : string.Format(WinTexts.RepositoryEditor_ThisDatabaseIsAlreadyLinkedAs, linked.Name);
     }
 
     #endregion

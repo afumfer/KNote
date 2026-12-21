@@ -5,6 +5,7 @@ using KntIcons;
 using KNote.Model;
 using KNote.Model.Dto;
 using KNote.Service.Core;
+using KNote.ClientWin.Resources;
 
 namespace KNote.ClientWin.Views;
 
@@ -14,7 +15,7 @@ public partial class NotesFilterParamForm : KntForm, IViewEmbeddable
 
     // Sentinel item for "no note type" (NotesFilterDto.NoteTypeId is nullable): a real NoteTypeDto
     // so comboNoteType.DisplayMember="Name" works uniformly for every item.
-    private static readonly NoteTypeDto NoNoteTypeItem = new() { NoteTypeId = Guid.Empty, Name = "(none)" };
+    private static readonly NoteTypeDto NoNoteTypeItem = new() { NoteTypeId = Guid.Empty, Name = WinTexts.AttributeEditor_None };
 
     private readonly NotesFilterParamCtrl _ctrl;
 
@@ -42,6 +43,7 @@ public partial class NotesFilterParamForm : KntForm, IViewEmbeddable
     public NotesFilterParamForm(NotesFilterParamCtrl ctrl)
     {
         InitializeComponent();
+        ApplyTexts();
 
         buttonFolderClear.AlignToTextBox(textFolder);
         buttonFolderSelect.AlignToTextBox(textFolder);
@@ -309,7 +311,7 @@ public partial class NotesFilterParamForm : KntForm, IViewEmbeddable
         if (IsDateOrEmpty(text))
             return true;
 
-        ShowInfo($"'{text.Text}' is not a date.");
+        ShowInfo(string.Format(WinTexts.NotesFilterParam_IsNotADate, text.Text));
         text.Focus();
         return false;
     }

@@ -2615,4 +2615,7 @@
   <data name="NoteRepository_InvalidTagsParameters" xml:space="preserve">
     <value>Parámetros de etiquetas no válidos.</value>
   </data>
+  <data name="ConversationFilter_Searching" xml:space="preserve">
+    <value>Buscando...</value>
+  </data>
 </root>

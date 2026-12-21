@@ -1,5 +1,6 @@
 using KNote.Model.Core;
 using KNote.Model.Dto;
+using KNote.ClientWin.Resources;
 
 namespace KNote.ClientWin.Views;
 
@@ -27,7 +28,7 @@ internal class KnowledgeProposeForm : KntForm
         table.ColumnStyles.Add(new ColumnStyle(SizeType.Percent, 100));
         table.Controls.Add(new Label { Text = $"#{extraction.NoteNumber} {extraction.Topic}", AutoSize = true, MaximumSize = new Size(480, 0),
             UseMnemonic = false, Font = new Font(Font, FontStyle.Bold), Margin = new Padding(3, 4, 3, 4) });
-        table.Controls.Add(new Label { Text = "Name", AutoSize = true, Margin = new Padding(3, 8, 3, 2) });
+        table.Controls.Add(new Label { Text = WinTexts.AttributeEditor_Name, AutoSize = true, Margin = new Padding(3, 8, 3, 2) });
         _name = new TextBox { Dock = DockStyle.Top, MaxLength = KnowledgeRules.MaxNameLength, Margin = new Padding(3, 2, 3, 2),
             Text = previousName ?? KnowledgeCandidateSectionRules.ProposedName(extraction) };
         table.Controls.Add(_name);
@@ -36,9 +37,9 @@ internal class KnowledgeProposeForm : KntForm
             ForeColor = SystemColors.GrayText, Margin = new Padding(3, 0, 3, 6) });
 
         var buttons = new FlowLayoutPanel { Dock = DockStyle.Bottom, FlowDirection = FlowDirection.RightToLeft, AutoSize = true, Padding = new Padding(6) };
-        var cancel = FooterButtons.Create("Cancel");
+        var cancel = FooterButtons.Create(WinTexts.LongDocumentSummaryForm_ButtonCancelRun);
         cancel.DialogResult = DialogResult.Cancel;
-        var propose = FooterButtons.Create("Propose");
+        var propose = FooterButtons.Create(WinTexts.KnowledgePropose_Propose);
         propose.DialogResult = DialogResult.OK;
         buttons.Controls.Add(cancel);
         buttons.Controls.Add(propose);

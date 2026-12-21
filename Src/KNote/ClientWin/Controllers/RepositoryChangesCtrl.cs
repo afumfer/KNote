@@ -3,6 +3,7 @@ using KNote.Model;
 using KNote.Model.Core;
 using KNote.Model.Dto;
 using KNote.Service.Core;
+using KNote.ClientWin.Resources;
 
 namespace KNote.ClientWin.Controllers;
 
@@ -22,7 +23,7 @@ public class RepositoryChangesCtrl : CtrlViewBase<IViewRepositoryChanges>
 
     public RepositoryChangesCtrl(Store store, IKntService service) : base(store)
     {
-        ControllerName = "Repository changes";
+        ControllerName = WinTexts.RepositoryChanges_RepositoryChanges;
         Service = service;
     }
 
@@ -57,7 +58,7 @@ public class RepositoryChangesCtrl : CtrlViewBase<IViewRepositoryChanges>
     /// <summary>How many changes, in which period and, if it starts before the history, since when there is history.</summary>
     public string Summary => HistoryRules.ChangesSummary(Total, Query.From, Query.To, Since);
 
-    public string Title => $"Repository changes [{Service?.RepositoryRef?.Name}]";
+    public string Title => string.Format(WinTexts.RepositoryChanges_RepositoryChanges2, Service?.RepositoryRef?.Name);
 
     private bool _sinceRead;
 
@@ -139,7 +140,7 @@ public class RepositoryChangesCtrl : CtrlViewBase<IViewRepositoryChanges>
         : row?.EntityName == HistoryEntities.Note && _existingNotes.Contains(row.EntityId);
 
     /// <summary>The text of «Open note»: «Open note ...» on a row of a background job with several notes (T48: it asks which).</summary>
-    public string OpenText(KLogDto row) => row?.EntityName == HistoryEntities.Job ? JobNotesOpener.OpenText(row, _existingNotes) : "Open note";
+    public string OpenText(KLogDto row) => row?.EntityName == HistoryEntities.Job ? JobNotesOpener.OpenText(row, _existingNotes) : WinTexts.JobNotesOpener_OpenNote2;
 
     /// <summary>The deleted note of a row, to select it in «Recover deleted notes» (null if the row isn't a deletion of a note).</summary>
     public static Guid? DeletedNoteOf(KLogDto row) =>

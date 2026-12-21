@@ -4,6 +4,7 @@ using KNote.ClientWin.Utils;
 using KNote.Model;
 using KNote.Model.Core;
 using KNote.Model.Dto;
+using KNote.ClientWin.Resources;
 
 namespace KNote.ClientWin.Views;
 
@@ -26,6 +27,7 @@ public partial class RepositoryPeriodSummaryForm : KntForm, IViewPeriodSummary
     public RepositoryPeriodSummaryForm(RepositoryPeriodSummaryCtrl ctrl)
     {
         InitializeComponent();
+        ApplyTexts();
 
         _ctrl = ctrl;
         labelDescription.Text = NoteRelevanceRules.SelectionHelp;
@@ -240,7 +242,7 @@ public partial class RepositoryPeriodSummaryForm : KntForm, IViewPeriodSummary
         for (var i = 0; i < checkedConcepts.Items.Count; i++)
             checkedConcepts.SetItemChecked(i, _ctrl.ConceptAttributeIds.Contains(((PeriodConceptRules.Choice)checkedConcepts.Items[i]).KAttributeId));
         labelConcepts.Text = _ctrl.ConceptChoices.Count == 0
-            ? $"{SummaryTexts.ConceptAttributesLabel}: the repository has no attributes that group the notes"
+            ? string.Format(WinTexts.RepositoryPeriodSummary_TheRepositoryHasNoAttributesThat, SummaryTexts.ConceptAttributesLabel)
             : SummaryTexts.ConceptAttributesLabel;
 
         var running = _ctrl.IsRunning;

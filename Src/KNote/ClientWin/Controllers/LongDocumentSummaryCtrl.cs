@@ -3,6 +3,7 @@ using KNote.ClientWin.Core;
 using KNote.Model;
 using KNote.Model.Dto;
 using KNote.Service.Core;
+using KNote.ClientWin.Resources;
 
 namespace KNote.ClientWin.Controllers;
 
@@ -107,7 +108,7 @@ public class LongDocumentSummaryCtrl : CtrlViewBase<IViewLongDocumentSummary>
         EstimateError = null;
         if (Provider == null)
         {
-            EstimateError = "There is no AI provider of chat configured (Tools › Manage AI providers).";
+            EstimateError = WinTexts.LongDocumentSummary_ThereIsNoAIProviderOf;
             View.RefreshView();
             return;
         }

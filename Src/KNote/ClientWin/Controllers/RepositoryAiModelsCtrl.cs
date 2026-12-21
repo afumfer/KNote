@@ -2,6 +2,7 @@ using KNote.ClientWin.Core;
 using KNote.Model;
 using KNote.Model.Dto;
 using KNote.Service.Core;
+using KNote.ClientWin.Resources;
 
 namespace KNote.ClientWin.Controllers;
 
@@ -19,7 +20,7 @@ public class RepositoryAiModelsCtrl : CtrlEditorBase<IViewEditorEmbeddable<Repos
 
     public RepositoryAiModelsCtrl(Store store) : base(store)
     {
-        ControllerName = "Repository AI models";
+        ControllerName = WinTexts.RepositoryAiModelsForm_Text;
     }
 
     #endregion
@@ -93,8 +94,8 @@ public class RepositoryAiModelsCtrl : CtrlEditorBase<IViewEditorEmbeddable<Repos
         if (ChangesEmbeddingModel(Model))
         {
             var answer = View.ShowInfo(
-                $"The repository uses the embedding model {Saved.EmbeddingModel}. With another model or other dimensions its semantic index has to be built again. Change it?",
-                "Change the embedding model", MessageBoxButtons.YesNo, MessageBoxIcon.Warning);
+                string.Format(WinTexts.RepositoryAiModels_TheRepositoryUsesTheEmbeddingModel, Saved.EmbeddingModel),
+                WinTexts.RepositoryAiModels_ChangeTheEmbeddingModel, MessageBoxButtons.YesNo, MessageBoxIcon.Warning);
             if (answer != DialogResult.Yes)
                 return false;
         }
@@ -167,8 +168,8 @@ public class RepositoryAiModelsCtrl : CtrlEditorBase<IViewEditorEmbeddable<Repos
         if (!HasPendingChanges())
             return true;
 
-        var answer = View.ShowInfo("The repository's AI models (Repository models) have changes not saved. Save them?",
-            "Repository AI models", MessageBoxButtons.YesNoCancel, MessageBoxIcon.Question);
+        var answer = View.ShowInfo(WinTexts.RepositoryAiModels_TheRepositorySAIModelsRepository,
+            WinTexts.RepositoryAiModelsForm_Text, MessageBoxButtons.YesNoCancel, MessageBoxIcon.Question);
 
         switch (answer)
         {
@@ -192,15 +193,15 @@ public class RepositoryAiModelsCtrl : CtrlEditorBase<IViewEditorEmbeddable<Repos
     {
         model = RepositoryAiModelsDto.Normalize(model);
         if (model == null)
-            return "No embedding model: no search by meaning in this repository.";
+            return WinTexts.RepositoryAiModels_NoEmbeddingModelNoSearchBy;
 
         var provider = ProviderOf(p => p.IsEmbeddings, model);
         if (provider == null)
-            return "This installation has no embeddings provider with this model: the search by meaning will not work here (Tools > Manage AI providers).";
+            return WinTexts.RepositoryAiModels_ThisInstallationHasNoEmbeddingsProvider;
 
         return provider.IsPaid
-            ? $"A paid model ({provider.Provider}): building the index sends the content of every note to the provider."
-            : $"Available in this installation ({provider.Provider}, {provider.Alias}).";
+            ? string.Format(WinTexts.RepositoryAiModels_APaidModelBuildingTheIndex, provider.Provider)
+            : string.Format(WinTexts.RepositoryAiModels_AvailableInThisInstallation, provider.Provider, provider.Alias);
     }
 
     // The same for the recommended LLM, among the chat providers.
@@ -208,15 +209,15 @@ public class RepositoryAiModelsCtrl : CtrlEditorBase<IViewEditorEmbeddable<Repos
     {
         model = RepositoryAiModelsDto.Normalize(model);
         if (model == null)
-            return "No recommended LLM: each AI task uses the installation's default.";
+            return WinTexts.RepositoryAiModels_NoRecommendedLLMEachAITask;
 
         var provider = ProviderOf(p => p.IsChat, model);
         if (provider == null)
-            return "This installation has no chat provider with this model: the AI tasks will use another one here (Tools > Manage AI providers).";
+            return WinTexts.RepositoryAiModels_ThisInstallationHasNoChatProvider;
 
         return provider.IsPaid
-            ? $"A paid model ({provider.Provider}): the AI tasks send the content of the notes to the provider."
-            : $"Available in this installation ({provider.Provider}, {provider.Alias}).";
+            ? string.Format(WinTexts.RepositoryAiModels_APaidModelTheAITasks, provider.Provider)
+            : string.Format(WinTexts.RepositoryAiModels_AvailableInThisInstallation, provider.Provider, provider.Alias);
     }
 
     #endregion

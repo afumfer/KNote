@@ -1,6 +1,7 @@
 using KNote.ClientWin.Controllers;
 using KNote.ClientWin.Core;
 using KNote.Model;
+using KNote.ClientWin.Resources;
 
 namespace KNote.ClientWin.Views;
 
@@ -17,6 +18,7 @@ public partial class AiProviderEditorForm : KntEditorForm, IViewEditor<AiProvide
     public AiProviderEditorForm(AiProviderEditorCtrl ctrl)
     {
         InitializeComponent();
+        ApplyTexts();
 
         _ctrl = ctrl;
 
@@ -79,7 +81,7 @@ public partial class AiProviderEditorForm : KntEditorForm, IViewEditor<AiProvide
         try
         {
             var result = await _ctrl.TestAsync(candidate);
-            ShowInfo(result.IsValid ? result.Entity : result.ErrorMessage, "Test AI provider",
+            ShowInfo(result.IsValid ? result.Entity : result.ErrorMessage, WinTexts.AiProviderEditor_TestAIProvider,
                 MessageBoxButtons.OK, result.IsValid ? MessageBoxIcon.Information : MessageBoxIcon.Warning);
         }
         finally

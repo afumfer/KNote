@@ -2,6 +2,7 @@ using KNote.ClientWin.Core;
 using KNote.Model;
 using KNote.Model.Dto;
 using KNote.Service.Core;
+using KNote.ClientWin.Resources;
 
 namespace KNote.ClientWin.Controllers;
 
@@ -18,7 +19,7 @@ public class KAttributeTabulatedValueEditorCtrl : CtrlEditorBase<IViewEditor<KAt
 
     public KAttributeTabulatedValueEditorCtrl(Store store) : base(store)
     {
-        ControllerName = "Attribute tabulated value editor";
+        ControllerName = WinTexts.KAttributeTabulatedValueEditor_AttributeTabulatedValueEditor;
     }
 
     #endregion

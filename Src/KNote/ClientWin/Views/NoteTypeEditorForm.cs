@@ -17,6 +17,7 @@ public partial class NoteTypeEditorForm : KntEditorForm, IViewEditor<NoteTypeDto
     public NoteTypeEditorForm(NoteTypeEditorCtrl ctrl)
     {
         InitializeComponent();
+        ApplyTexts();
 
         _ctrl = ctrl;
     }

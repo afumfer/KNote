@@ -1,6 +1,7 @@
 using KNote.ClientWin.Controllers;
 using KNote.ClientWin.Core;
 using Microsoft.Extensions.Logging;
+using KNote.ClientWin.Resources;
 
 namespace KNote.ClientWin.Views;
 
@@ -33,7 +34,7 @@ public class NoteCompareForm : KntForm, IViewNoteCompare
         MinimumSize = new Size(480, 360);
         ShowInTaskbar = true;
 
-        _withCurrentNote = new CheckBox { Text = "Compare with the current note", AutoSize = true };
+        _withCurrentNote = new CheckBox { Text = WinTexts.NoteCompare_CompareWithTheCurrentNote, AutoSize = true };
         _withCurrentNote.CheckedChanged += async (s, e) => await ReloadAsync();
         var header = new FlowLayoutPanel { Dock = DockStyle.Top, AutoSize = true, Padding = new Padding(10, 6, 10, 4) };
         header.Controls.Add(_withCurrentNote);
@@ -44,7 +45,7 @@ public class NoteCompareForm : KntForm, IViewNoteCompare
         };
 
         var buttons = new FlowLayoutPanel { Dock = DockStyle.Bottom, FlowDirection = FlowDirection.RightToLeft, AutoSize = true, Padding = new Padding(6) };
-        var close = FooterButtons.Create("Close");
+        var close = FooterButtons.Create(WinTexts.ReportPreviewForm_ButtonClose);
         close.DialogResult = DialogResult.Cancel;
         close.Click += (s, e) => Close();
         buttons.Controls.Add(close);

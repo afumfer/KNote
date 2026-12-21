@@ -2,6 +2,7 @@
 using KNote.Model;
 using KNote.Model.Dto;
 using KNote.Service.Core;
+using KNote.ClientWin.Resources;
 
 namespace KNote.ClientWin.Controllers;
 
@@ -11,7 +12,7 @@ public class MessageEditorCtrl : CtrlEditorBase<IViewEditor<KMessageDto>, KMessa
 
     public MessageEditorCtrl(Store store): base(store)
     {
-        ControllerName = "Message / alarm editor";
+        ControllerName = WinTexts.MessageEditor_MessageAlarmEditor;
     }
 
     #endregion
@@ -114,7 +115,7 @@ public class MessageEditorCtrl : CtrlEditorBase<IViewEditor<KMessageDto>, KMessa
 
     public async override Task<bool> DeleteModel(IKntService service, Guid id)
     {
-        var result = View.ShowInfo("Are you sure you want to delete this alert/message?", "Delete message", MessageBoxButtons.YesNo);
+        var result = View.ShowInfo(WinTexts.MessageEditor_AreYouSureYouWantTo, WinTexts.MessageEditor_DeleteMessage, MessageBoxButtons.YesNo);
         if (result == DialogResult.Yes || result == DialogResult.Yes)
         {
             try
@@ -169,7 +170,7 @@ public class MessageEditorCtrl : CtrlEditorBase<IViewEditor<KMessageDto>, KMessa
         var resCanLoadEntities = await usersSelector.LoadEntities(Service, false);
         if (!resCanLoadEntities)
         {
-            View.ShowInfo("Cannot load the list of users");
+            View.ShowInfo(WinTexts.MessageEditor_CannotLoadTheListOfUsers);
             return false;
         }
 

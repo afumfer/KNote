@@ -3,6 +3,7 @@ using KNote.Model;
 using KNote.Model.Dto;
 using KNote.Service.Core;
 using Microsoft.Extensions.Logging;
+using KNote.ClientWin.Resources;
 
 namespace KNote.ClientWin.Controllers;
 
@@ -38,7 +39,7 @@ public class FoldersSelectorCtrl : CtrlSyncableSelectorBase<IViewSelector<Folder
 
     public FoldersSelectorCtrl(Store store) : base(store)
     {
-        ControllerName = "Folders selector";
+        ControllerName = WinTexts.FoldersSelectorForm_Text;
         ListEntities = new List<FolderWithServiceRef>();
     }
 

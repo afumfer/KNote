@@ -1,5 +1,6 @@
 using KNote.Model;
 using KNote.Service.Core;
+using KNote.ClientWin.Resources;
 
 namespace KNote.ClientWin.Core;
 
@@ -45,5 +46,5 @@ public class RepositoriesOperation<T> where T : ResultBase
     // One line per repository where it failed, with why.
     public string FailedText() => string.Join(Environment.NewLine, Failed.Select(f => $"   {Name(f.Service)}: {f.Error?.Trim()}"));
 
-    private static string Name(IKntService service) => service.RepositoryRef?.Name ?? "(repository)";
+    private static string Name(IKntService service) => service.RepositoryRef?.Name ?? WinTexts.RepositoriesOperation_Repository;
 }

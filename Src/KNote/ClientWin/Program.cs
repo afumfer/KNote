@@ -11,6 +11,7 @@ using KNote.Model;
 using KNote.Model.Core;
 using KNote.Service.Core;
 using NLog.Extensions.Logging;
+using KNote.ClientWin.Resources;
 
 namespace KNote.ClientWin;
 
@@ -144,7 +145,7 @@ static class Program
         {
             // Not rethrown: that ended the process with no message at all for the user.
             appStore.Logger?.LogCritical(ex, "KNote has stopped because there was an exception.");
-            KntMessageBox.Show($"{KntConst.AppName} could not start and will be closed. The error has been logged.\r\n\r\n{ex.Message}",
+            KntMessageBox.Show(string.Format(WinTexts.Program_CouldNotStartAndWillBe, KntConst.AppName, ex.Message),
                 KntConst.AppName, MessageBoxButtons.OK, MessageBoxIcon.Error);
         }
         finally
@@ -348,8 +349,7 @@ static class Program
                 if (alreadyLinked != null)
                 {
                     store.Logger?.LogWarning("Repository {database} not linked: same repository id as {alias}.", r.GetDefaultName(), alreadyLinked.Name);
-                    store.AddConfigNotice($"The database '{r.GetDefaultName()}' is the same as (or a copy of) the one of the repository "
-                        + $"'{alreadyLinked.Name}', which is already linked, so it is not linked again in this session.");
+                    store.AddConfigNotice(string.Format(WinTexts.Program_TheDatabaseIsTheSameAs, r.GetDefaultName(), alreadyLinked.Name));
                     continue;
                 }
 
@@ -362,7 +362,7 @@ static class Program
                 {
                     store.Logger?.LogError(ex, "Checking the current user in repository {alias} failed.", r.Name);
                     authentication = new Result();
-                    authentication.AddErrorMessage($"The user '{store.AppUserName}' could not be checked in the repository '{r.Name}', so it is not available in this session.{Environment.NewLine}({ex.Message})");
+                    authentication.AddErrorMessage(string.Format(WinTexts.Program_TheUserCouldNotBeChecked, store.AppUserName, r.Name, Environment.NewLine, ex.Message));
                 }
 
                 if (authentication.IsValid)
@@ -383,8 +383,7 @@ static class Program
                 return true;
             }
 
-            var answer = KntMessageBox.Show($"{string.Join(Environment.NewLine + Environment.NewLine, refusals)}"
-                + $"{Environment.NewLine}{Environment.NewLine}{KntConst.AppName} needs at least one repository. Do you want to try again?",
+            var answer = KntMessageBox.Show(string.Format(WinTexts.Program_NeedsAtLeastOneRepositoryDo, string.Join(Environment.NewLine + Environment.NewLine, refusals), Environment.NewLine, Environment.NewLine, KntConst.AppName),
                 KntConst.AppName, MessageBoxButtons.YesNo, MessageBoxIcon.Warning);
             if (answer != DialogResult.Yes)
                 return false;
@@ -414,7 +413,7 @@ static class Program
 
         File.Copy(backupFile, configFile);
         store.Logger?.LogWarning("{configFile} was missing and has been restored from its backup.", configFile);
-        store.AddConfigNotice($"'{Path.GetFileName(configFile)}' was missing, so it has been restored from its last backup.");
+        store.AddConfigNotice(string.Format(WinTexts.Program_WasMissingSoItHasBeen, Path.GetFileName(configFile)));
         return true;
     }
 
@@ -432,8 +431,7 @@ static class Program
         catch (Exception ex)
         {
             store.Logger?.LogError(ex, "Repository {alias} could not be opened.", repositoryRef.Name);
-            store.AddConfigNotice($"The repository '{repositoryRef.Name}' could not be opened, so it is not available in this session. "
-                + $"It will be tried again the next time {KntConst.AppName} starts.{Environment.NewLine}({ex.Message})");
+            store.AddConfigNotice(string.Format(WinTexts.Program_TheRepositoryCouldNotBeOpened, repositoryRef.Name, KntConst.AppName, Environment.NewLine, ex.Message));
             return null;
         }
     }
@@ -453,7 +451,7 @@ static class Program
         {
             store.Logger?.LogError(e.Exception, "Unhandled exception in the UI thread.");
             KntMessageBox.Show(
-                $"An unexpected error has occurred and has been logged. {KntConst.AppName} will keep running.\r\n\r\n{e.Exception.Message}",
+                string.Format(WinTexts.Program_AnUnexpectedErrorHasOccurredAnd, KntConst.AppName, e.Exception.Message),
                 KntConst.AppName, MessageBoxButtons.OK, MessageBoxIcon.Error);
         };
 

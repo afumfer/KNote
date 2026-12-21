@@ -7,6 +7,7 @@ using KNote.Model;
 using KNote.Reports;
 using KntIcons;
 using Microsoft.Web.WebView2.Core;
+using KNote.ClientWin.Resources;
 
 namespace KNote.ClientWin.Views;
 
@@ -47,6 +48,7 @@ public partial class ReportPreviewForm : KntForm, IViewBase
     public ReportPreviewForm(ReportPreviewCtrl ctrl)
     {
         InitializeComponent();
+        ApplyTexts();
 
         _ctrl = ctrl;
 
@@ -76,7 +78,7 @@ public partial class ReportPreviewForm : KntForm, IViewBase
     public override void ShowView()
     {
         Text = $"{KntConst.AppName} - {_ctrl.Report?.Title}";
-        statusLabel.Text = _ctrl.Report?.Orientation == ReportOrientation.Landscape ? "A4 landscape" : "A4 portrait";
+        statusLabel.Text = _ctrl.Report?.Orientation == ReportOrientation.Landscape ? WinTexts.ReportPreview_A4Landscape : WinTexts.ReportPreview_A4Portrait;
         SetInitialSize();
         base.ShowView();
     }
@@ -104,7 +106,7 @@ public partial class ReportPreviewForm : KntForm, IViewBase
         catch (Exception ex)
         {
             await LeaveWebView2CallbackAsync();
-            _ctrl.ReportError("The report preview could not be initialized", ex);
+            _ctrl.ReportError(WinTexts.ReportPreview_TheReportPreviewCouldNotBe, ex);
         }
     }
 
@@ -206,7 +208,7 @@ public partial class ReportPreviewForm : KntForm, IViewBase
     private async Task ResolvePageReferencesAsync()
     {
         var status = statusLabel.Text;
-        statusLabel.Text = "Paginating ...";
+        statusLabel.Text = WinTexts.ReportPreview_Paginating;
         UseWaitCursor = true;
         try
         {
@@ -246,7 +248,7 @@ public partial class ReportPreviewForm : KntForm, IViewBase
         }
         catch (Exception ex)
         {
-            _ctrl.ReportError("The report could not be printed", ex);
+            _ctrl.ReportError(WinTexts.ReportPreview_TheReportCouldNotBePrinted, ex);
         }
     }
 
@@ -254,8 +256,8 @@ public partial class ReportPreviewForm : KntForm, IViewBase
     {
         using var dialog = new SaveFileDialog
         {
-            Title = "Save report as PDF",
-            Filter = "PDF document (*.pdf)|*.pdf",
+            Title = WinTexts.ReportPreview_SaveReportAsPDF,
+            Filter = WinTexts.ReportPreview_PDFDocumentPdfPdf,
             DefaultExt = "pdf",
             AddExtension = true,
             OverwritePrompt = true,
@@ -282,18 +284,18 @@ public partial class ReportPreviewForm : KntForm, IViewBase
 
         if (error != null)
         {
-            _ctrl.ReportError("The PDF file could not be saved", error);
+            _ctrl.ReportError(WinTexts.ReportPreview_ThePDFFileCouldNotBe, error);
             return;
         }
 
         if (!saved)
         {
-            ShowInfo($"The PDF file could not be saved:\r\n{dialog.FileName}", "KNote - Report", MessageBoxButtons.OK, MessageBoxIcon.Warning);
+            ShowInfo(string.Format(WinTexts.ReportPreview_ThePDFFileCouldNotBe2, dialog.FileName), WinTexts.ReportPreview_KNoteReport, MessageBoxButtons.OK, MessageBoxIcon.Warning);
             return;
         }
 
         _ctrl.PdfSaved(dialog.FileName);
-        if (ShowInfo($"Report saved as PDF:\r\n{dialog.FileName}\r\n\r\nDo you want to open it now?", "KNote - Report",
+        if (ShowInfo(string.Format(WinTexts.ReportPreview_ReportSavedAsPDFDoYou, dialog.FileName), WinTexts.ReportPreview_KNoteReport,
                 MessageBoxButtons.YesNo, MessageBoxIcon.Question) == DialogResult.Yes)
             OpenExternal(dialog.FileName);
     }
@@ -358,7 +360,7 @@ public partial class ReportPreviewForm : KntForm, IViewBase
         }
         catch (Exception ex)
         {
-            _ctrl.ReportError($"Could not open {target}", ex);
+            _ctrl.ReportError(string.Format(WinTexts.ReportPreview_CouldNotOpen, target), ex);
         }
     }
 

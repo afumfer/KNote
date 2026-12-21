@@ -4,6 +4,7 @@ using System.Text.Json;
 using KNote.Model;
 using KNote.Model.Dto;
 using Microsoft.AspNetCore.SignalR.Client;
+using KNote.ClientWin.Resources;
 
 namespace KNote.ClientWin.Core;
 
@@ -54,7 +55,7 @@ public static class ChatRoomServer
         var baseUrl = BaseUrl(hubUrl);
         if (baseUrl == null)
         {
-            result.AddErrorMessage($"The chat hub url must be the address of a KNote Server ending in {ChatRoomHubContract.Path}.");
+            result.AddErrorMessage(string.Format(WinTexts.ChatRoomServer_TheChatHubUrlMustBe, ChatRoomHubContract.Path));
             return result;
         }
 
@@ -77,12 +78,12 @@ public static class ChatRoomServer
             if (answer != null)
                 return answer;
             result.AddErrorMessage(response.StatusCode is HttpStatusCode.Unauthorized or HttpStatusCode.Forbidden
-                ? "The chat room server refused your sign in (it expired, or your user is not Staff there). Sign in again from Options."
-                : $"The server refused the image ({(int)response.StatusCode} {response.ReasonPhrase}).");
+                ? WinTexts.ChatRoomServer_TheChatRoomServerRefusedYour
+                : string.Format(WinTexts.ChatRoomServer_TheServerRefusedTheImage, (int)response.StatusCode, response.ReasonPhrase));
         }
         catch (Exception ex)
         {
-            result.AddErrorMessage($"The image could not be sent: {ex.Message}");
+            result.AddErrorMessage(string.Format(WinTexts.ChatRoomServer_TheImageCouldNotBeSent, ex.Message));
         }
 
         return result;
@@ -104,12 +105,12 @@ public static class ChatRoomServer
         var loginUrl = LoginUrl(hubUrl);
         if (loginUrl == null)
         {
-            result.AddErrorMessage($"The chat hub url must be the address of a KNote Server ending in {ChatRoomHubContract.Path} (e.g. https://server/KNote/chathub).");
+            result.AddErrorMessage(string.Format(WinTexts.ChatRoomServer_TheChatHubUrlMustBe2, ChatRoomHubContract.Path));
             return result;
         }
         if (string.IsNullOrWhiteSpace(userName) || string.IsNullOrEmpty(password))
         {
-            result.AddErrorMessage("Enter the user name and the password of your user in the KNote Server.");
+            result.AddErrorMessage(WinTexts.ChatRoomServer_EnterTheUserNameAndThe);
             return result;
         }
 
@@ -141,15 +142,15 @@ public static class ChatRoomServer
                         result.Entity.Add(new ChatHubRepositoryConfig { RepositoryId = repository.RepositoryId, Name = repository.Name, Token = repositoryToken.token });
                 }
                 if (result.Entity.Count == 0)
-                    result.AddErrorMessage("The server refused the sign in to its repositories.");
+                    result.AddErrorMessage(WinTexts.ChatRoomServer_TheServerRefusedTheSignIn);
                 return result;
             }
 
-            result.AddErrorMessage(string.IsNullOrEmpty(token?.error) ? $"The server refused the sign in ({refused})." : token.error);
+            result.AddErrorMessage(string.IsNullOrEmpty(token?.error) ? string.Format(WinTexts.ChatRoomServer_TheServerRefusedTheSignIn2, refused) : token.error);
         }
         catch (Exception ex)
         {
-            result.AddErrorMessage($"The server could not be reached: {ex.Message}");
+            result.AddErrorMessage(string.Format(WinTexts.ChatRoomServer_TheServerCouldNotBeReached, ex.Message));
         }
 
         return result;
@@ -224,7 +225,7 @@ public static class ChatRoomServer
 
     /// <summary>The reason a connection failed, telling apart the sign-in refused by the Server.</summary>
     public static string ConnectionErrorMessage(Exception ex) => IsNotAuthorized(ex)
-        ? "The chat room server refused your sign in (it expired, or your user is not Staff there). Sign in again from Options."
+        ? WinTexts.ChatRoomServer_TheChatRoomServerRefusedYour
         : ex.Message;
 
     public static bool IsNotAuthorized(Exception ex) =>

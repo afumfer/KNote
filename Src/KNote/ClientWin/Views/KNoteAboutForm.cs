@@ -2,6 +2,7 @@
 using KNote.ClientWin.Core;
 using KNote.Model;
 using KNote.ClientWin.Utils;
+using KNote.ClientWin.Resources;
 
 namespace KNote.ClientWin.Views;
 
@@ -18,6 +19,7 @@ public partial class KNoteAboutForm : KntForm, IViewBase
     public KNoteAboutForm(KNoteManagementCtrl ctrl)
     {
         InitializeComponent();
+        ApplyTexts();
         AppIcon.ShowIn(iconoANotas);
         Text = KntConst.AppName;
         labelAppName.Text = KntConst.AppName;
@@ -41,7 +43,7 @@ public partial class KNoteAboutForm : KntForm, IViewBase
     private void KNoteAboutForm_Load(object sender, EventArgs e)
     {
         labelRepository.Text = KntConst.GithubProject;
-        labelVersion.Text = $"Version: {_ctrl.Store.AppVersion}";
+        labelVersion.Text = string.Format(WinTexts.About_Version, _ctrl.Store.AppVersion);
         labelInfo.Text = KntConst.License;
     }
 

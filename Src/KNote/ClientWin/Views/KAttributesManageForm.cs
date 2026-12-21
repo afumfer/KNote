@@ -4,6 +4,7 @@ using KNote.ClientWin.Utils;
 using KntIcons;
 using KNote.Model;
 using KNote.Model.Dto;
+using KNote.ClientWin.Resources;
 
 namespace KNote.ClientWin.Views;
 
@@ -36,6 +37,7 @@ public partial class KAttributesManageForm : KntForm, IViewManageList<KAttribute
     public KAttributesManageForm(KAttributesManageCtrl ctrl)
     {
         InitializeComponent();
+        ApplyTexts();
 
         buttonAdd.SetKntIcon(KntIcon.Add);
         buttonDelete.SetKntIcon(KntIcon.Remove);
@@ -50,7 +52,7 @@ public partial class KAttributesManageForm : KntForm, IViewManageList<KAttribute
         _sorter = ListViewSortHelper.Attach(listViewAttributes);
 
         _systemAttributes = new SystemItemsSection(SystemTypes.ShowAttributes, PrimaryColumnIndex, add: null,
-            ("Note type", 150), ("Order", 50), ("Name", 150), ("Data type", 100), ("Required", 70));
+            (WinTexts.KAttributesManage_NoteType, 150), (WinTexts.AttributeEditor_Order, 50), (WinTexts.AttributeEditor_Name, 150), (WinTexts.KAttributesManage_DataType, 100), (WinTexts.KAttributesManage_Required, 70));
         _systemAttributes.AttachUnder(listViewAttributes);
     }
 
@@ -107,7 +109,7 @@ public partial class KAttributesManageForm : KntForm, IViewManageList<KAttribute
         var item = SelectedItem();
         if (item == null)
         {
-            KntMessageBox.Show("There is no attribute selected.", KntConst.AppName);
+            KntMessageBox.Show(WinTexts.KAttributesManage_ThereIsNoAttributeSelected, KntConst.AppName);
             return;
         }
         await _ctrl.DeleteItemAsync(item);
@@ -137,7 +139,7 @@ public partial class KAttributesManageForm : KntForm, IViewManageList<KAttribute
         var item = SelectedItem();
         if (item == null)
         {
-            KntMessageBox.Show("There is no attribute selected.", KntConst.AppName);
+            KntMessageBox.Show(WinTexts.KAttributesManage_ThereIsNoAttributeSelected, KntConst.AppName);
             return;
         }
         await _ctrl.EditItemAsync(item);
@@ -160,11 +162,11 @@ public partial class KAttributesManageForm : KntForm, IViewManageList<KAttribute
         // column needs a real, fixed pixel width here: a "-2" (native auto-size) width on a column
         // nothing else manages is what used to leave "Required" collapsed and the other columns
         // shrunk, with empty space left over on the right.
-        listViewAttributes.Columns.Add("Note type", LogicalToDeviceUnits(150), HorizontalAlignment.Left);
-        listViewAttributes.Columns.Add("Order", LogicalToDeviceUnits(50), HorizontalAlignment.Left);
-        listViewAttributes.Columns.Add("Name", LogicalToDeviceUnits(150), HorizontalAlignment.Left);
-        listViewAttributes.Columns.Add("Data type", LogicalToDeviceUnits(100), HorizontalAlignment.Left);
-        listViewAttributes.Columns.Add("Required", LogicalToDeviceUnits(70), HorizontalAlignment.Left);
+        listViewAttributes.Columns.Add(WinTexts.KAttributesManage_NoteType, LogicalToDeviceUnits(150), HorizontalAlignment.Left);
+        listViewAttributes.Columns.Add(WinTexts.AttributeEditor_Order, LogicalToDeviceUnits(50), HorizontalAlignment.Left);
+        listViewAttributes.Columns.Add(WinTexts.AttributeEditor_Name, LogicalToDeviceUnits(150), HorizontalAlignment.Left);
+        listViewAttributes.Columns.Add(WinTexts.KAttributesManage_DataType, LogicalToDeviceUnits(100), HorizontalAlignment.Left);
+        listViewAttributes.Columns.Add(WinTexts.KAttributesManage_Required, LogicalToDeviceUnits(70), HorizontalAlignment.Left);
 
         if (_ctrl.ListEntities != null)
         {

@@ -4,6 +4,7 @@ using KNote.ClientWin.Utils;
 using KNote.Model;
 using KNote.Model.Core;
 using KNote.Model.Dto;
+using KNote.ClientWin.Resources;
 
 namespace KNote.ClientWin.Views;
 
@@ -83,7 +84,7 @@ public class RepositoryKnowledgeForm : KntForm, IViewKnowledge
         _scroll = new Panel { Dock = DockStyle.Fill, AutoScroll = true, Padding = Pad(12, 8, 16, 16) };
         _scroll.Controls.Add(_table);
 
-        AddHeader("Knowledge base", KnowledgeSectionRules.Help);
+        AddHeader(WinTexts.Atlas_KnowledgeBase, KnowledgeSectionRules.Help);
         _jobLine = Line("");
         AddSpanRow(_jobLine);
         _summary = Line("");
@@ -102,11 +103,11 @@ public class RepositoryKnowledgeForm : KntForm, IViewKnowledge
         _cards = new KntListView { Dock = DockStyle.Fill, Height = Px(240), MultiSelect = false, HideSelection = false, FullRowSelect = true,
             ShowItemToolTips = true, Margin = Pad(3, 4, 3, 4) };
         ListViewStyle.ApplyStandard(_cards);
-        _cards.Columns.Add("Class", Px(130), HorizontalAlignment.Left);
-        _cards.Columns.Add("Card", Px(240), HorizontalAlignment.Left);
-        _cards.Columns.Add("Sources", Px(70), HorizontalAlignment.Right);
-        _cards.Columns.Add("Written", Px(120), HorizontalAlignment.Left);
-        _cards.Columns.Add("Model", Px(140), HorizontalAlignment.Left);
+        _cards.Columns.Add(WinTexts.RepositoryKnowledge_Class, Px(130), HorizontalAlignment.Left);
+        _cards.Columns.Add(WinTexts.RepositoryKnowledge_Card, Px(240), HorizontalAlignment.Left);
+        _cards.Columns.Add(WinTexts.RepositoryExtraction_Sources, Px(70), HorizontalAlignment.Right);
+        _cards.Columns.Add(WinTexts.RepositoryKnowledge_Written, Px(120), HorizontalAlignment.Left);
+        _cards.Columns.Add(WinTexts.LongDocumentSummaryForm_LabelModel, Px(140), HorizontalAlignment.Left);
         _cards.Columns.Add("", Px(120), HorizontalAlignment.Left);
         _cards.Resize += (s, e) => ListViewColumnResizer.FitToContent(_cards, 1);
         _cards.SelectedIndexChanged += (s, e) =>
@@ -121,8 +122,8 @@ public class RepositoryKnowledgeForm : KntForm, IViewKnowledge
 
         _model = new ComboBox { DropDownStyle = ComboBoxStyle.DropDownList, Width = Px(360) };
         _model.SelectedIndexChanged += (s, e) => { if (!_filling) _ctrl.Provider = (_model.SelectedItem as ModelItem)?.Provider; };
-        AddRow("Model", _model);
-        AddHelpRow("The one «Write now», «Update now» and «Rewrite» use.");
+        AddRow(WinTexts.LongDocumentSummaryForm_LabelModel, _model);
+        AddHelpRow(WinTexts.RepositoryKnowledge_TheOneWriteNowUpdateNow);
 
         _notice = Line("");
         _notice.Margin = Pad(3, 10, 3, 4);
@@ -153,11 +154,11 @@ public class RepositoryKnowledgeForm : KntForm, IViewKnowledge
         _candidates = new KntListView { Dock = DockStyle.Fill, Height = Px(200), MultiSelect = false, HideSelection = false, FullRowSelect = true,
             ShowItemToolTips = true, Margin = Pad(3, 4, 3, 4) };
         ListViewStyle.ApplyStandard(_candidates);
-        _candidates.Columns.Add("Name", Px(180), HorizontalAlignment.Left);
-        _candidates.Columns.Add("From", Px(130), HorizontalAlignment.Left);
-        _candidates.Columns.Add("Notes", Px(60), HorizontalAlignment.Right);
-        _candidates.Columns.Add("Folders", Px(70), HorizontalAlignment.Right);
-        _candidates.Columns.Add("Examples", Px(300), HorizontalAlignment.Left);
+        _candidates.Columns.Add(WinTexts.AttributeEditor_Name, Px(180), HorizontalAlignment.Left);
+        _candidates.Columns.Add(WinTexts.Common_Origin, Px(130), HorizontalAlignment.Left);
+        _candidates.Columns.Add(WinTexts.RepositoryKnowledge_Notes, Px(60), HorizontalAlignment.Right);
+        _candidates.Columns.Add(WinTexts.RepositoryKnowledge_Folders, Px(70), HorizontalAlignment.Right);
+        _candidates.Columns.Add(WinTexts.RepositoryKnowledge_Examples, Px(300), HorizontalAlignment.Left);
         _candidates.Resize += (s, e) => ListViewColumnResizer.FitToContent(_candidates, 4);
         _candidates.SelectedIndexChanged += (s, e) =>
         {
@@ -186,9 +187,9 @@ public class RepositoryKnowledgeForm : KntForm, IViewKnowledge
         _review = new KntListView { Dock = DockStyle.Fill, Height = Px(160), MultiSelect = false, HideSelection = false, FullRowSelect = true,
             ShowItemToolTips = true, Margin = Pad(3, 4, 3, 4) };
         ListViewStyle.ApplyStandard(_review);
-        _review.Columns.Add("Card", Px(180), HorizontalAlignment.Left);
-        _review.Columns.Add("What", Px(130), HorizontalAlignment.Left);
-        _review.Columns.Add("Detail", Px(400), HorizontalAlignment.Left);
+        _review.Columns.Add(WinTexts.RepositoryKnowledge_Card, Px(180), HorizontalAlignment.Left);
+        _review.Columns.Add(WinTexts.RepositoryChanges_What, Px(130), HorizontalAlignment.Left);
+        _review.Columns.Add(WinTexts.RepositoryKnowledge_Detail, Px(400), HorizontalAlignment.Left);
         _review.Resize += (s, e) => ListViewColumnResizer.FitToContent(_review, 2);
         _review.SelectedIndexChanged += (s, e) =>
         {
@@ -200,21 +201,21 @@ public class RepositoryKnowledgeForm : KntForm, IViewKnowledge
         _review.DoubleClick += async (s, e) => await _ctrl.OpenReviewCardAsync();
         AddSpanRow(_review);
 
-        AddHeader("Settings", KnowledgeSectionRules.SettingsHelp);
+        AddHeader(WinTexts.RepositoryKnowledge_Settings, KnowledgeSectionRules.SettingsHelp);
         _language = new ComboBox { DropDownStyle = ComboBoxStyle.DropDown, Width = Px(180) };
         _language.Items.AddRange(SummaryTexts.Languages.ToArray<object>());
         _language.TextChanged += (s, e) => { if (!_filling && _ctrl.Settings != null) _ctrl.Settings.Language = _language.Text; };
-        AddRow("Language", _language);
+        AddRow(WinTexts.LongDocumentSummaryForm_LabelLanguage, _language);
         _words = new NumericUpDown { Minimum = KnowledgeSettingsDto.MinWords, Maximum = KnowledgeSettingsDto.MaxWords, Increment = 50, Width = Px(90) };
         _words.ValueChanged += (s, e) => { if (!_filling && _ctrl.Settings != null) _ctrl.Settings.Words = (int)_words.Value; };
-        AddRow("Words", _words);
-        AddHelpRow($"From {KnowledgeSettingsDto.MinWords} to {KnowledgeSettingsDto.MaxWords:N0}.");
+        AddRow(WinTexts.NotesSearchParamForm_RadioSearchWords, _words);
+        AddHelpRow(string.Format(WinTexts.RepositoryExtraction_FromTo, KnowledgeSettingsDto.MinWords, KnowledgeSettingsDto.MaxWords));
         _sources = new NumericUpDown { Minimum = KnowledgeSettingsDto.MinSources, Maximum = KnowledgeSettingsDto.MaxSourcesLimit, Width = Px(90) };
         _sources.ValueChanged += (s, e) => { if (!_filling && _ctrl.Settings != null) _ctrl.Settings.MaxSources = (int)_sources.Value; };
-        AddRow("Sources", _sources);
-        AddHelpRow($"The most notes a card reads, from {KnowledgeSettingsDto.MinSources} to {KnowledgeSettingsDto.MaxSourcesLimit}.");
+        AddRow(WinTexts.RepositoryExtraction_Sources, _sources);
+        AddHelpRow(string.Format(WinTexts.RepositoryKnowledge_TheMostNotesACardReads, KnowledgeSettingsDto.MinSources, KnowledgeSettingsDto.MaxSourcesLimit));
         _settingsButtons = Buttons();
-        AddButton(_settingsButtons, "Save", async () => await _ctrl.SaveSettingsAsync());
+        AddButton(_settingsButtons, WinTexts.Common_Save, async () => await _ctrl.SaveSettingsAsync());
         AddRow(null, _settingsButtons);
 
         Controls.Add(_scroll);
@@ -306,7 +307,7 @@ public class RepositoryKnowledgeForm : KntForm, IViewKnowledge
         var running = _ctrl.IsRunning;
         _jobLine.Text = _ctrl.JobLine;
         _jobLine.Visible = _jobLine.Text.Length > 0;
-        _summary.Text = _ctrl.LoadError ?? (_ctrl.Base == null ? "Reading the knowledge base…" : _ctrl.Summary);
+        _summary.Text = _ctrl.LoadError ?? (_ctrl.Base == null ? WinTexts.RepositoryKnowledge_ReadingTheKnowledgeBase : _ctrl.Summary);
         _summary.ForeColor = _ctrl.LoadError != null ? Color.Firebrick : SystemColors.ControlText;
 
         _newCard.Enabled = _ctrl.CanNewCard;

@@ -2,6 +2,7 @@ using KNote.ClientWin.Core;
 using KNote.Model;
 using KNote.Model.Dto;
 using KNote.Service.Core;
+using KNote.ClientWin.Resources;
 
 namespace KNote.ClientWin.Controllers;
 
@@ -16,7 +17,7 @@ public class TraceNoteTypeEditorCtrl : CtrlEditorBase<IViewEditor<TraceNoteTypeD
 
     public TraceNoteTypeEditorCtrl(Store store) : base(store)
     {
-        ControllerName = "Trace note type editor";
+        ControllerName = WinTexts.TraceNoteTypeEditorForm_Text;
     }
 
     #endregion
@@ -109,7 +110,7 @@ public class TraceNoteTypeEditorCtrl : CtrlEditorBase<IViewEditor<TraceNoteTypeD
 
     public async override Task<bool> DeleteModel(IKntService service, Guid id)
     {
-        var result = View.ShowInfo("Are you sure you want to delete this trace note type?", "Delete trace note type", MessageBoxButtons.YesNo);
+        var result = View.ShowInfo(WinTexts.TraceNoteTypeEditor_AreYouSureYouWantTo, WinTexts.TraceNoteTypeEditor_DeleteTraceNoteType, MessageBoxButtons.YesNo);
         if (result == DialogResult.Yes)
         {
             try

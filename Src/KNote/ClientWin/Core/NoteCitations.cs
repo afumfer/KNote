@@ -1,6 +1,7 @@
 using KNote.ClientWin.Controllers;
 using KNote.Model;
 using KNote.Service.Core;
+using KNote.ClientWin.Resources;
 
 namespace KNote.ClientWin.Core;
 
@@ -27,7 +28,7 @@ public static class NoteCitations
             if (!note.IsValid)
                 showMessage(note.ErrorMessage);
             else if (note.Entity == null)
-                showMessage($"Note #{noteNumber} not found.");
+                showMessage(string.Format(WinTexts.RepositoryKnowledge_NoteNotFound, noteNumber));
             else
             {
                 var noteEditor = new NoteEditorCtrl(store);

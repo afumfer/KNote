@@ -1,6 +1,7 @@
 using KNote.Model;
 using KNote.Model.Dto;
 using KNote.ClientWin.Utils;
+using KNote.ClientWin.Resources;
 
 namespace KNote.ClientWin.Views;
 
@@ -27,6 +28,7 @@ public partial class NoteAttributeFilterSelectorForm : KntForm
         Func<KAttributeInfoDto, Task<List<string>>> listValues = null)
     {
         InitializeComponent();
+        ApplyTexts();
 
         _listValues = listValues;
         comboValue.DropDownStyle = ComboBoxStyle.DropDown;
@@ -55,7 +57,7 @@ public partial class NoteAttributeFilterSelectorForm : KntForm
         var selected = comboAttribute.SelectedItem as KAttributeInfoDto;
         if (selected == null || string.IsNullOrWhiteSpace(comboValue.Text))
         {
-            KntMessageBox.Show(this, "Select an attribute and enter a value.", "KNote", MessageBoxButtons.OK, MessageBoxIcon.Warning);
+            KntMessageBox.Show(this, WinTexts.NoteAttributeFilterSelector_SelectAnAttributeAndEnterA, "KNote", MessageBoxButtons.OK, MessageBoxIcon.Warning);
             return;
         }
 

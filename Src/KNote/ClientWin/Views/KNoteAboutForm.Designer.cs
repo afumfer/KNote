@@ -50,7 +50,7 @@ namespace KNote.ClientWin.Views
             labelVersion.Name = "labelVersion";
             labelVersion.Size = new Size(300, 17);
             labelVersion.TabIndex = 17;
-            labelVersion.Text = "Versión: ";
+            labelVersion.Text = "Version: ";
             labelVersion.TextAlign = ContentAlignment.MiddleLeft;
             // 
             // labelAppName

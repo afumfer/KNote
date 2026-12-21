@@ -1,5 +1,6 @@
 ﻿using KNote.ClientWin.Core;
 using System;
+using KNote.ClientWin.Resources;
 
 namespace KNote.ClientWin.Controllers;
 
@@ -109,7 +110,7 @@ public class HeavyProcessCtrl : CtrlBase
     {
         if (_processInExecution)
         {
-            HeavyProcessView.ShowInfo("Cannot run this process, there is another heavy process running.");
+            HeavyProcessView.ShowInfo(WinTexts.HeavyProcess_CannotRunThisProcessThereIs);
             return await Task.FromResult<bool>(false);
         }
         _processInExecution = true;

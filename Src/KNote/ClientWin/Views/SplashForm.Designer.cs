@@ -45,7 +45,7 @@
             labelVersion.Name = "labelVersion";
             labelVersion.Size = new Size(188, 17);
             labelVersion.TabIndex = 14;
-            labelVersion.Text = "Versión: ";
+            labelVersion.Text = "Version: ";
             labelVersion.TextAlign = ContentAlignment.MiddleLeft;
             // 
             // labelMessage

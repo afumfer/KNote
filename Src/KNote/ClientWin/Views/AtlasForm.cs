@@ -4,6 +4,7 @@ using KNote.Model;
 using KNote.Model.Core;
 using KNote.Model.Dto;
 using KNote.Service.Core;
+using KNote.ClientWin.Resources;
 
 namespace KNote.ClientWin.Views;
 
@@ -30,6 +31,7 @@ public partial class AtlasForm : KntForm, IViewAtlas
     public AtlasForm()
     {
         InitializeComponent();
+        ApplyTexts();
     }
 
     public AtlasForm(AtlasCtrl ctrl) : this()
@@ -70,7 +72,7 @@ public partial class AtlasForm : KntForm, IViewAtlas
 
     protected override void ModelToControls()
     {
-        Text = $"KNote Atlas · {_ctrl.RepositoryName}{(_ctrl.IsReading ? " · Loading…" : "")}";
+        Text = _ctrl.IsReading ? string.Format(WinTexts.Atlas_TitleLoading, _ctrl.RepositoryName) : $"KNote Atlas · {_ctrl.RepositoryName}";
         ShowRepositories();
         ShowSections();
         ShowProfile();
@@ -105,11 +107,11 @@ public partial class AtlasForm : KntForm, IViewAtlas
         if (info == null)
             labelProfile.Text = "";
         else if (note == null)
-            labelProfile.Text = "This repository has no profile yet.";
+            labelProfile.Text = WinTexts.Atlas_ThisRepositoryHasNoProfileYet;
         else
-            labelProfile.Text = $"Note:  #{note.NoteNumber} {note.Topic}\r\n" +
-                $"Length:  {info.Words} words (recommended: up to {info.MaxWords}){(info.Words > info.MaxWords ? "" : "  ✔")}\r\n" +
-                $"Modified:  {note.ModificationDateTime:g}" +
+            labelProfile.Text = string.Format(WinTexts.Atlas_ProfileNote, note.NoteNumber, note.Topic) + "\r\n" +
+                string.Format(WinTexts.Atlas_ProfileLength, info.Words, info.MaxWords) + (info.Words > info.MaxWords ? "" : "  ✔") + "\r\n" +
+                string.Format(WinTexts.Atlas_ProfileModified, $"{note.ModificationDateTime:g}") +
                 (info.Notices.Count > 0 ? "\r\n\r\n" + string.Join("\r\n", info.Notices) : "");
 
         buttonCreateProfile.Visible = info != null && note == null;
@@ -125,14 +127,12 @@ public partial class AtlasForm : KntForm, IViewAtlas
         if (info == null)
             labelGlossary.Text = "";
         else if (note == null)
-            labelGlossary.Text = "This repository has no glossary yet.";
+            labelGlossary.Text = WinTexts.Atlas_ThisRepositoryHasNoGlossaryYet;
         else
         {
             var problems = info.Issues.Concat(info.Notices).ToList();
-            labelGlossary.Text = $"Note:  #{note.NoteNumber} {note.Topic}\r\n" +
-                $"Terms:  {info.Terms}\r\n" +
-                $"Modified:  {note.ModificationDateTime:g}" +
-                (problems.Count > 0 ? "\r\n\r\n" + string.Join("\r\n", problems.Take(8)) + (problems.Count > 8 ? $"\r\n… and {problems.Count - 8} more." : "") : "");
+            labelGlossary.Text = string.Format(WinTexts.Atlas_NoteTermsModified, note.NoteNumber, note.Topic, info.Terms, note.ModificationDateTime) +
+                (problems.Count > 0 ? "\r\n\r\n" + string.Join("\r\n", problems.Take(8)) + (problems.Count > 8 ? string.Format(WinTexts.Atlas_AndMore, problems.Count - 8) : "") : "");
         }
 
         buttonCreateGlossary.Visible = info != null && note == null;
@@ -170,9 +170,9 @@ public partial class AtlasForm : KntForm, IViewAtlas
 
     private static string State(AtlasTaskPromptStatusDto task) => task.State switch
     {
-        EnumAtlasTaskPromptState.Added => $"Added (#{task.Note?.NoteNumber})",
-        EnumAtlasTaskPromptState.Replaced => $"Replaced (#{task.Note?.NoteNumber})",
-        _ => "KNote's"
+        EnumAtlasTaskPromptState.Added => string.Format(WinTexts.Atlas_Added, task.Note?.NoteNumber),
+        EnumAtlasTaskPromptState.Replaced => string.Format(WinTexts.Atlas_Replaced, task.Note?.NoteNumber),
+        _ => WinTexts.Atlas_KNoteS
     };
 
     private void ShowComposed()
@@ -181,7 +181,7 @@ public partial class AtlasForm : KntForm, IViewAtlas
         textTest.Enabled = _ctrl.CanCompose;
         buttonTry.Enabled = _ctrl.CanCompose;
         labelSummary.Text = composed != null ? AiPromptComposer.Summary(composed)
-            : _ctrl.CanCompose ? "" : "Seeing what the AI receives needs the role Staff or higher.";
+            : _ctrl.CanCompose ? "" : WinTexts.Atlas_SeeingWhatTheAIReceivesNeeds;
         textPrompt.Text = (composed?.Text ?? "").ReplaceLineEndings("\r\n");
     }
 
@@ -320,7 +320,7 @@ public partial class AtlasForm : KntForm, IViewAtlas
     {
         var task = SelectedTask;
         if (task != null)
-            new AiPromptViewForm($"KNote's instructions · {task.TaskName}", AtlasCtrl.KNoteInstructions(task.TaskKey)).ShowDialog(this);
+            new AiPromptViewForm(string.Format(WinTexts.Atlas_KNoteSInstructions, task.TaskName), AtlasCtrl.KNoteInstructions(task.TaskKey)).ShowDialog(this);
     }
 
     private async void buttonCustomize_Click(object sender, EventArgs e)

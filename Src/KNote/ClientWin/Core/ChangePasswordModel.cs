@@ -1,5 +1,6 @@
 using System.ComponentModel.DataAnnotations;
 using KNote.Model;
+using KNote.ClientWin.Resources;
 
 namespace KNote.ClientWin.Core;
 
@@ -57,9 +58,9 @@ public class ChangePasswordModel : SmartModelDtoBase
         var results = new List<ValidationResult>();
 
         if (string.IsNullOrWhiteSpace(NewPassword))
-            results.Add(new ValidationResult("The new password is required.", new[] { "NewPassword" }));
+            results.Add(new ValidationResult(WinTexts.ChangePasswordModel_TheNewPasswordIsRequired, new[] { "NewPassword" }));
         else if (NewPassword != ConfirmPassword)
-            results.Add(new ValidationResult("The new password and its confirmation are not the same.", new[] { "ConfirmPassword" }));
+            results.Add(new ValidationResult(WinTexts.ChangePasswordModel_TheNewPasswordAndItsConfirmation, new[] { "ConfirmPassword" }));
 
         return results;
     }

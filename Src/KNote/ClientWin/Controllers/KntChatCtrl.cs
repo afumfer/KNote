@@ -1,6 +1,7 @@
 ﻿using KNote.ClientWin.Core;
 using KNote.Model;
 using KNote.Model.Dto;
+using KNote.ClientWin.Resources;
 
 namespace KNote.ClientWin.Controllers;
 
@@ -78,7 +79,7 @@ public class KntChatCtrl : CtrlBase, IDisposable
     public Guid? CurrentThreadId { get; private set; }
 
     // ChatRoomImageDto.SupportedContentTypes, by the extensions of their files (for a file dialog).
-    public const string ImageFilesFilter = "Images (*.png;*.jpg;*.jpeg;*.gif;*.webp)|*.png;*.jpg;*.jpeg;*.gif;*.webp";
+    public static string ImageFilesFilter => WinTexts.Chat_ImagesPngJpgJpegGifWebp;
 
     public ChatRoomThreadDto CurrentThread =>
         CurrentThreadId != null && _followed.TryGetValue(CurrentThreadId.Value, out var thread) ? thread : null;
@@ -94,7 +95,7 @@ public class KntChatCtrl : CtrlBase, IDisposable
 
     public KntChatCtrl(Store store) : base(store)
     {
-        ControllerName = "KntChat controller";
+        ControllerName = WinTexts.Chat_KntChatController;
         SaveSettings = () => Store.SaveConfig();
         ThreadsFilter = new ConversationFilter(FindThreadsAsync);
     }
@@ -116,9 +117,9 @@ public class KntChatCtrl : CtrlBase, IDisposable
         {
             var chatHub = Store.Settings.Connectivity.ChatHub;
             if (string.IsNullOrEmpty(chatHub.Url))
-                return InitializationError("Chat hub url is not defined. Set the chat hub url in the Options menu.", notifyAtStartup: false);
+                return InitializationError(WinTexts.Chat_ChatHubUrlIsNotDefined, notifyAtStartup: false);
             if (string.IsNullOrEmpty(chatHub.Token))
-                return InitializationError("You are not signed in to the chat room server. Sign in from Options (Chat room tab).", notifyAtStartup: true);
+                return InitializationError(WinTexts.Chat_YouAreNotSignedInTo, notifyAtStartup: true);
 
             UiContext = SynchronizationContext.Current;
 
@@ -133,7 +134,7 @@ public class KntChatCtrl : CtrlBase, IDisposable
         catch (Exception ex)
         {
             var res = new Result<EControllerResult>(EControllerResult.Error);
-            res.AddErrorMessage($"KntChat controller. The connection could not be started. Error: {ex.Message}.");
+            res.AddErrorMessage(string.Format(WinTexts.Chat_KntChatControllerTheConnectionCouldNot, ex.Message));
             HandleConnectionFailure(ex);
             return res;
         }
@@ -155,7 +156,7 @@ public class KntChatCtrl : CtrlBase, IDisposable
         await _connecting;
         if (_connection == null || !_connection.IsConnected)
         {
-            ShowError("You are not connected to the chat room.");
+            ShowError(WinTexts.Chat_YouAreNotConnectedToThe);
             return false;
         }
 
@@ -198,17 +199,17 @@ public class KntChatCtrl : CtrlBase, IDisposable
         var contentType = ChatRoomImageDto.ContentTypeOf(fileName);
         if (contentType == null)
         {
-            ShowError($"{Path.GetFileName(fileName)}: only images (png, jpg, gif, webp) can be sent to the chat room.");
+            ShowError(string.Format(WinTexts.Chat_OnlyImagesPngJpgGifWebp, Path.GetFileName(fileName)));
             return false;
         }
         if (content == null || content.Length == 0 || content.Length > KntConst.MaxLenResourceFile)
         {
-            ShowError($"{Path.GetFileName(fileName)}: the image is empty or too big ({KntConst.MaxLenResourceFile / 1_000_000.0:0.#} MB at most).");
+            ShowError(string.Format(WinTexts.Chat_TheImageIsEmptyOrToo, Path.GetFileName(fileName), KntConst.MaxLenResourceFile / 1_000_000.0));
             return false;
         }
         if (CurrentThreadId is not Guid threadId || ConnectionState != ChatRoomConnectionState.Connected)
         {
-            ShowError("Choose a thread first: the image is sent to the thread shown.");
+            ShowError(WinTexts.Chat_ChooseAThreadFirstTheImage);
             return false;
         }
 
@@ -223,7 +224,7 @@ public class KntChatCtrl : CtrlBase, IDisposable
         var res = await uploader(image);
         if (!res.IsValid)
         {
-            ShowError($"The image could not be sent. {res.ErrorMessage}");
+            ShowError(string.Format(WinTexts.Chat_TheImageCouldNotBeSent, res.ErrorMessage));
             return false;
         }
 
@@ -490,7 +491,7 @@ public class KntChatCtrl : CtrlBase, IDisposable
         ConnectionError = ChatRoomServer.ConnectionErrorMessage(ex);
         SetConnectionState(ChatRoomServer.IsNotAuthorized(ex) ? ChatRoomConnectionState.NotAuthorized : ChatRoomConnectionState.Disconnected);
 
-        var resMessage = $"KntChat controller. The connection could not be started. Error: {ConnectionError}";
+        var resMessage = string.Format(WinTexts.Chat_KntChatControllerTheConnectionCouldNot2, ConnectionError);
 
         if (ShowErrorMessagesOnInitialize)
         {
@@ -501,7 +502,7 @@ public class KntChatCtrl : CtrlBase, IDisposable
             Store.State.Session.ChatHubAutoConnectDisabled = true;
             Store.SaveConfig();
 
-            NotifyMessage($"{resMessage} Chat auto-connect has been disabled; fix the chat hub settings in Options to re-enable it.");
+            NotifyMessage(string.Format(WinTexts.Chat_ChatAutoConnectHasBeenDisabled, resMessage));
         }
     }
 
@@ -606,7 +607,7 @@ public class KntChatCtrl : CtrlBase, IDisposable
             if (_connection == null || !_connection.IsConnected)
             {
                 var notConnected = new TResult();
-                notConnected.AddErrorMessage("You are not connected to the chat room.");
+                notConnected.AddErrorMessage(WinTexts.Chat_YouAreNotConnectedToThe);
                 return notConnected;
             }
             return await _connection.InvokeAsync<TResult>(method, args) ?? new TResult();
@@ -668,7 +669,7 @@ public class KntChatCtrl : CtrlBase, IDisposable
         }
         else
         {
-            ChatView.ShowInfo("KntChat controller is no started.");
+            ChatView.ShowInfo(WinTexts.Chat_KntChatControllerIsNoStarted);
         }
     }
 

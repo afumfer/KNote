@@ -14,6 +14,7 @@ using System.Text;
 using System.Globalization;
 using System.Runtime.InteropServices;
 using KntIcons;
+using MSDN.Html.Editor.Resources;
 
 using mshtmlDocument = mshtml.HTMLDocument;
 using mshtmlBody = mshtml.HTMLBody;
@@ -296,6 +297,7 @@ namespace MSDN.Html.Editor
 		{
 			// This call is required by the Windows.Forms Form Designer.
 			InitializeComponent();
+			ApplyTexts();
             SetIcons();
 
 			// define the default values
@@ -938,7 +940,7 @@ namespace MSDN.Html.Editor
 				}
 				catch (Exception ex)
 				{
-					throw new HtmlEditorException("Inner Text for the body cannot be set.", "SetInnerText", ex);
+					throw new HtmlEditorException(HtmlEditorTexts.HtmlEditor_InnerTextBodyCannotBeSet, "SetInnerText", ex);
 				}
 
 			}
@@ -977,7 +979,7 @@ namespace MSDN.Html.Editor
 				}
 				catch (Exception ex)
 				{
-					throw new HtmlEditorException("Inner Html for the body cannot be set.", "SetInnerHtml", ex);
+					throw new HtmlEditorException(HtmlEditorTexts.HtmlEditor_InnerHtmlBodyCannotBeSet, "SetInnerHtml", ex);
 				}
 			}
 
@@ -1125,7 +1127,7 @@ namespace MSDN.Html.Editor
 				}
 				catch (Exception ex)
 				{
-					throw new HtmlEditorException("Inner Text for the selection cannot be set.", "SetSelectedText", ex);
+					throw new HtmlEditorException(HtmlEditorTexts.HtmlEditor_InnerTextSelectionCannotBeSet, "SetSelectedText", ex);
 				}
 			}
 
@@ -1165,7 +1167,7 @@ namespace MSDN.Html.Editor
 				}
 				catch (Exception ex)
 				{
-					throw new HtmlEditorException("Inner Html for the selection cannot be set.", "SetSelectedHtml", ex);
+					throw new HtmlEditorException(HtmlEditorTexts.HtmlEditor_InnerHtmlSelectionCannotBeSet, "SetSelectedHtml", ex);
 				}
 			}
 
@@ -1523,7 +1525,7 @@ namespace MSDN.Html.Editor
 				else
 				{
 					// navigated to a none Html document so throw exception
-					throw new HtmlEditorException(string.Format("Not a Html Document: {0}", url), "LoadFromUrl");
+					throw new HtmlEditorException(string.Format(HtmlEditorTexts.HtmlEditor_NotAHtmlDocument, url), "LoadFromUrl");
 				}    
 			}
 			catch (HtmlEditorException)
@@ -1534,12 +1536,12 @@ namespace MSDN.Html.Editor
 			catch (WebException ex)
 			{
 				// cannot load so throw an exception
-				throw new HtmlEditorException(string.Format("Cannot load Url: {0}", url), "LoadFromUrl", ex);
+				throw new HtmlEditorException(string.Format(HtmlEditorTexts.HtmlEditor_CannotLoadUrl, url), "LoadFromUrl", ex);
 			}
 			catch (Exception ex)
 			{
 				// cannot load so throw an exception
-				throw new HtmlEditorException(string.Format("Cannot load Document: {0}", url), "LoadFromUrl", ex);
+				throw new HtmlEditorException(string.Format(HtmlEditorTexts.HtmlEditor_CannotLoadDocument, url), "LoadFromUrl", ex);
 			}
 			finally
 			{
@@ -1564,7 +1566,7 @@ namespace MSDN.Html.Editor
 			// check to see if the file exists
 			if (!File.Exists(filename)) 
 			{
-				throw new HtmlEditorException("Not a valid file name.", "LoadFromFile");
+				throw new HtmlEditorException(HtmlEditorTexts.HtmlEditor_NotAValidFileName, "LoadFromFile");
 			}
 
 			// read the file contents
@@ -2008,7 +2010,7 @@ namespace MSDN.Html.Editor
 			// ensure the command is acceptable
 			if (Math.Abs(change) > 6)
 			{
-				throw new HtmlEditorException("Value can only be in the range [1,6].", "FontIncreaseDecrease");
+				throw new HtmlEditorException(HtmlEditorTexts.HtmlEditor_ValueRange1To6, "FontIncreaseDecrease");
 			}
 			else
 			{
@@ -2111,7 +2113,7 @@ namespace MSDN.Html.Editor
 			}
 			else
 			{
-				throw new HtmlEditorException("Invalid Selection for Line insertion.", "InsertLine");
+				throw new HtmlEditorException(HtmlEditorTexts.HtmlEditor_InvalidSelectionForLine, "InsertLine");
 			}
 
 		} //InsertLine
@@ -2152,7 +2154,7 @@ namespace MSDN.Html.Editor
 				}
 				else
 				{
-					throw new HtmlEditorException("Can only Insert an Image over a previous Image.", "InsertImage");
+					throw new HtmlEditorException(HtmlEditorTexts.HtmlEditor_ImageOnlyOverImage, "InsertImage");
 				}
 			}
 
@@ -2284,7 +2286,7 @@ namespace MSDN.Html.Editor
 			}
 			else
 			{
-				throw new HtmlEditorException("Must Select Text from which to create a Link.", "InsertLink");
+				throw new HtmlEditorException(HtmlEditorTexts.HtmlEditor_SelectTextForLink, "InsertLink");
 			}
 
 		} //InsertLinkPrompt
@@ -2397,7 +2399,7 @@ namespace MSDN.Html.Editor
 			// ensure the command is acceptable
 			if (Array.BinarySearch(formatCommands, command) < 0)
 			{
-				throw new HtmlEditorException("Invalid Format Block selection.", "InsertFormatBlock");
+				throw new HtmlEditorException(HtmlEditorTexts.HtmlEditor_InvalidFormatBlockSelection, "InsertFormatBlock");
 			}
 			else
 			{
@@ -2509,7 +2511,7 @@ namespace MSDN.Html.Editor
 			else
 			{
 				// do not have text selected or a valid font class
-				throw new HtmlEditorException("Invalid Text selection made or Invalid Font selection.", "FormatFont");
+				throw new HtmlEditorException(HtmlEditorTexts.HtmlEditor_InvalidFontSelection, "FormatFont");
 			}
 
 		} //FormatFontAttributes
@@ -3069,12 +3071,12 @@ namespace MSDN.Html.Editor
 				}
 				catch (Exception ex)
 				{
-					throw new HtmlEditorException("Unable to insert a new Row", "TableinsertRow", ex);
+					throw new HtmlEditorException(HtmlEditorTexts.HtmlEditor_UnableToInsertRow, "TableinsertRow", ex);
 				}
 			}
 			else
 			{
-				throw new HtmlEditorException("Row not currently selected within the table", "TableInsertRow");
+				throw new HtmlEditorException(HtmlEditorTexts.HtmlEditor_RowNotSelected, "TableInsertRow");
 			}
 
 		} //TableInsertRow
@@ -3102,12 +3104,12 @@ namespace MSDN.Html.Editor
 				}
 				catch (Exception ex)
 				{
-					throw new HtmlEditorException("Unable to delete the selected Row", "TableDeleteRow", ex);
+					throw new HtmlEditorException(HtmlEditorTexts.HtmlEditor_UnableToDeleteRow, "TableDeleteRow", ex);
 				}
 			}
 			else
 			{
-				throw new HtmlEditorException("Row not currently selected within the table", "TableDeleteRow");
+				throw new HtmlEditorException(HtmlEditorTexts.HtmlEditor_RowNotSelected, "TableDeleteRow");
 			}
 
 		} //TableDeleteRow
@@ -3292,7 +3294,7 @@ namespace MSDN.Html.Editor
 						}
 						catch (Exception ex)
 						{
-							throw new HtmlEditorException("Invalid Text selection for the Insertion of a Table.", "ProcessTable", ex);
+							throw new HtmlEditorException(HtmlEditorTexts.HtmlEditor_InvalidSelectionForTable, "ProcessTable", ex);
 						}
 					}
 					else
@@ -3315,7 +3317,7 @@ namespace MSDN.Html.Editor
 							}
 							catch (Exception ex)
 							{
-								throw new HtmlEditorException("Cannot Delete all previously Controls selected.", "ProcessTable", ex);
+								throw new HtmlEditorException(HtmlEditorTexts.HtmlEditor_CannotDeleteControls, "ProcessTable", ex);
 							}
 						}
 						else
@@ -3344,7 +3346,7 @@ namespace MSDN.Html.Editor
 			catch (Exception ex)
 			{
 				// throw an exception indicating table structure change error
-				throw new HtmlEditorException("Unable to modify Html Table properties.", "ProcessTable", ex);
+				throw new HtmlEditorException(HtmlEditorTexts.HtmlEditor_UnableToModifyTable, "ProcessTable", ex);
 			}
 
 		} //ProcessTable
@@ -3475,7 +3477,7 @@ namespace MSDN.Html.Editor
 				catch (Exception ex)
 				{
 					// throw an exception indicating table structure change be determined
-					throw new HtmlEditorException("Unable to determine Html Table properties.", "GetTableProperties", ex);
+					throw new HtmlEditorException(HtmlEditorTexts.HtmlEditor_UnableToReadTable, "GetTableProperties", ex);
 				}
 			}
 
@@ -4288,11 +4290,11 @@ namespace MSDN.Html.Editor
                 string title;
                 if (operation == null || operation == string.Empty)
                 {
-                    title = "Unknown Error";
+                    title = HtmlEditorTexts.HtmlEditor_UnknownError;
                 }
                 else
                 {
-                    title = operation + " Error";
+                    title = string.Format(HtmlEditorTexts.HtmlEditor_OperationError, operation);
                 }
                 // display the error message box
                 MessageBox.Show(this, message, title, MessageBoxButtons.OK, MessageBoxIcon.Error);

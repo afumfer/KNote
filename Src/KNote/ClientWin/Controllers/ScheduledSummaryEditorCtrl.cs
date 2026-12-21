@@ -3,6 +3,7 @@ using KNote.Model;
 using KNote.Model.Core;
 using KNote.Model.Dto;
 using KNote.Service.Core;
+using KNote.ClientWin.Resources;
 
 namespace KNote.ClientWin.Controllers;
 
@@ -26,7 +27,7 @@ public class ScheduledSummaryEditorCtrl : CtrlViewBase<IViewScheduledSummaryEdit
         MeaningAvailable = meaningAvailable;
         ConceptChoices = conceptChoices ?? new();
         AddressesText = ScheduledSummaryRules.AddressesText(Schedule.EmailAddresses);
-        ControllerName = IsNew ? "New scheduled summary" : "Edit scheduled summary";
+        ControllerName = IsNew ? WinTexts.ScheduledSummaryEditor_NewScheduledSummary : WinTexts.ScheduledSummaryEditor_EditScheduledSummary;
     }
 
     #endregion

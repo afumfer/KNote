@@ -1,6 +1,7 @@
 using KNote.ClientWin.Core;
 using KNote.Model;
 using KNote.Service.Core;
+using KNote.ClientWin.Resources;
 
 namespace KNote.ClientWin.Controllers;
 
@@ -19,7 +20,7 @@ public class AiProvidersManageCtrl : CtrlManageListBase<IViewManageList<AiProvid
 
     public AiProvidersManageCtrl(Store store) : base(store)
     {
-        ControllerName = "AI providers management";
+        ControllerName = WinTexts.AiProvidersManage_AIProvidersManagement;
     }
 
     #endregion

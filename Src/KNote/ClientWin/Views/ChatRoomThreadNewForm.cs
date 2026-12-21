@@ -1,4 +1,5 @@
 using KNote.Model.Dto;
+using KNote.ClientWin.Resources;
 
 namespace KNote.ClientWin.Views;
 
@@ -8,6 +9,7 @@ public partial class ChatRoomThreadNewForm : KntForm
     public ChatRoomThreadNewForm()
     {
         InitializeComponent();
+        ApplyTexts();
         textTopic.MaxLength = ChatRoomThreadInfoDto.MaxTopicLength;
     }
 
@@ -17,7 +19,7 @@ public partial class ChatRoomThreadNewForm : KntForm
     {
         if (string.IsNullOrWhiteSpace(textTopic.Text))
         {
-            ShowInfo("The topic of the thread is required.");
+            ShowInfo(WinTexts.ChatRoomThreadNew_TheTopicOfTheThreadIs);
             textTopic.Focus();
             return;
         }

@@ -4,6 +4,7 @@ using KNote.ClientWin.Utils;
 using KNote.Model;
 using KNote.Model.Core;
 using KNote.Model.Dto;
+using KNote.ClientWin.Resources;
 
 namespace KNote.ClientWin.Views;
 
@@ -54,19 +55,19 @@ public class ScheduledSummaryEditorForm : KntForm, IViewScheduledSummaryEditor
         _scroll.Controls.Add(_table);
 
         // When.
-        AddHeader("When");
+        AddHeader(WinTexts.BackgroundJobs_When);
         var name = new TextBox { Text = schedule.Name ?? "", MaxLength = ScheduledSummaryRules.MaxNameLength, Dock = DockStyle.Fill };
         name.TextChanged += (s, e) => { schedule.Name = name.Text; _subject.PlaceholderText = _ctrl.SubjectPlaceholder; };
-        AddRow("Name", name);
-        var enabled = new CheckBox { Text = "Enabled", AutoSize = true, Checked = schedule.Enabled };
+        AddRow(WinTexts.AttributeEditor_Name, name);
+        var enabled = new CheckBox { Text = WinTexts.JobSettings_Enabled, AutoSize = true, Checked = schedule.Enabled };
         enabled.CheckedChanged += (s, e) => schedule.Enabled = enabled.Checked;
         AddRow(null, enabled);
 
-        var weekly = new RadioButton { Text = "Weekly", AutoSize = true, Checked = schedule.Frequency == EnumScheduleFrequency.Weekly };
-        var monthly = new RadioButton { Text = "Monthly", AutoSize = true, Checked = schedule.Frequency == EnumScheduleFrequency.Monthly };
+        var weekly = new RadioButton { Text = WinTexts.ScheduledSummaryEditor_Weekly, AutoSize = true, Checked = schedule.Frequency == EnumScheduleFrequency.Weekly };
+        var monthly = new RadioButton { Text = WinTexts.ScheduledSummaryEditor_Monthly, AutoSize = true, Checked = schedule.Frequency == EnumScheduleFrequency.Monthly };
         weekly.CheckedChanged += (s, e) => { if (weekly.Checked) SetFrequency(EnumScheduleFrequency.Weekly); };
         monthly.CheckedChanged += (s, e) => { if (monthly.Checked) SetFrequency(EnumScheduleFrequency.Monthly); };
-        AddRow("Frequency", Flow(weekly, monthly));
+        AddRow(WinTexts.ScheduledSummaryEditor_Frequency, Flow(weekly, monthly));
 
         _dayOfWeek = new ComboBox { DropDownStyle = ComboBoxStyle.DropDownList, Width = 140 };
         foreach (var day in ScheduledSummaryEditorCtrl.Days)
@@ -77,7 +78,7 @@ public class ScheduledSummaryEditorForm : KntForm, IViewScheduledSummaryEditor
             Value = Math.Clamp(schedule.DayOfMonth, ScheduledSummaryRules.MinDayOfMonth, ScheduledSummaryRules.MaxDayOfMonth) };
         _dayOfMonth.ValueChanged += (s, e) => schedule.DayOfMonth = (int)_dayOfMonth.Value;
         _dayHelp = Help("");
-        AddRow("Day", Flow(_dayOfWeek, _dayOfMonth, _dayHelp));
+        AddRow(WinTexts.ScheduledSummaryEditor_Day, Flow(_dayOfWeek, _dayOfMonth, _dayHelp));
 
         var time = new ComboBox { DropDownStyle = ComboBoxStyle.DropDownList, Width = 90 };
         var times = _ctrl.Times;
@@ -85,48 +86,48 @@ public class ScheduledSummaryEditorForm : KntForm, IViewScheduledSummaryEditor
             time.Items.Add(ScheduledSummaryRules.TimeText(minutes));
         time.SelectedIndex = times.IndexOf(schedule.TimeOfDayMinutes);
         time.SelectedIndexChanged += (s, e) => { if (time.SelectedIndex >= 0) schedule.TimeOfDayMinutes = times[time.SelectedIndex]; };
-        AddRow("Time", Flow(time, Help("Of the installation that makes it.")));
+        AddRow(WinTexts.ScheduledSummaryEditor_Time, Flow(time, Help(WinTexts.ScheduledSummaryEditor_OfTheInstallationThatMakesIt)));
 
         // The notes.
-        AddHeader("Notes", "The notes of the period, as in «Period summary».");
+        AddHeader(WinTexts.RepositoryKnowledge_Notes, WinTexts.ScheduledSummaryEditor_TheNotesOfThePeriodAs);
         _folder = new Label { AutoSize = true, Margin = new Padding(3, 7, 9, 3) };
-        var changeFolder = new Button { Text = "Change…", AutoSize = true, UseVisualStyleBackColor = true };
+        var changeFolder = new Button { Text = WinTexts.RepositoryExtraction_Change, AutoSize = true, UseVisualStyleBackColor = true };
         changeFolder.Click += async (s, e) => await _ctrl.ChooseFolderAsync();
         _allFolders = new Button { Text = ScheduledSummaryRules.AllFolders, AutoSize = true, UseVisualStyleBackColor = true };
         _allFolders.Click += (s, e) => _ctrl.ClearFolder();
-        AddRow("Folder", Flow(_folder, changeFolder, _allFolders));
-        AddHelpRow("The folder and its subfolders.");
+        AddRow(WinTexts.DeletedNotes_Folder, Flow(_folder, changeFolder, _allFolders));
+        AddHelpRow(WinTexts.ScheduledSummaryEditor_TheFolderAndItsSubfolders);
         var keywords = new TextBox { Text = schedule.Keywords ?? "", Dock = DockStyle.Fill };
         keywords.TextChanged += (s, e) => schedule.Keywords = keywords.Text;
-        AddRow("Keywords", keywords);
-        AddHelpRow("As in the search: ! to leave a word out, phrases in quotes.");
+        AddRow(WinTexts.ScheduledSummaryEditor_Keywords, keywords);
+        AddHelpRow(WinTexts.ScheduledSummaryEditor_AsInTheSearchToLeave);
         if (_ctrl.ShowMeaning)
         {
             var meaning = new TextBox { Text = schedule.MeaningText ?? "", Dock = DockStyle.Fill };
             meaning.TextChanged += (s, e) => schedule.MeaningText = meaning.Text;
-            AddRow("Talks about…", meaning);
-            AddHelpRow("By meaning, among the notes of the period.");
+            AddRow(WinTexts.ScheduledSummaryEditor_TalksAbout, meaning);
+            AddHelpRow(WinTexts.ScheduledSummaryEditor_ByMeaningAmongTheNotesOf);
         }
 
         // The summary.
-        AddHeader("Summary");
+        AddHeader(WinTexts.RepositoryPeriodSummaryForm_LabelSummary);
         _subject = new TextBox { Text = schedule.Subject ?? "", Dock = DockStyle.Fill, PlaceholderText = _ctrl.SubjectPlaceholder };
         _subject.TextChanged += (s, e) => schedule.Subject = _subject.Text;
-        AddRow("Subject", _subject);
-        AddHelpRow("Empty: the name and the dates of the period.");
+        AddRow(WinTexts.ScheduledSummaryEditor_Subject, _subject);
+        AddHelpRow(WinTexts.ScheduledSummaryEditor_EmptyTheNameAndTheDates);
         var words = new NumericUpDown { Minimum = PeriodSummaryRules.MinWords, Maximum = PeriodSummaryRules.MaxWords, Increment = 100, Width = 90,
             Value = PeriodSummaryRules.ClampWords(schedule.Words) };
         words.ValueChanged += (s, e) => schedule.Words = (int)words.Value;
-        AddRow("Words", words);
+        AddRow(WinTexts.NotesSearchParamForm_RadioSearchWords, words);
         AddHelpRow(SummaryTexts.WordsHelp);
         var language = new ComboBox { DropDownStyle = ComboBoxStyle.DropDown, Width = 180, Text = schedule.Language ?? "" };
         language.Items.AddRange(SummaryTexts.Languages.ToArray<object>());
         language.Text = schedule.Language ?? "";
         language.TextChanged += (s, e) => schedule.Language = language.Text;
-        AddRow("Language", language);
+        AddRow(WinTexts.LongDocumentSummaryForm_LabelLanguage, language);
         AddHelpRow(SummaryTexts.PeriodLanguageHelp);
         if (_ctrl.ConceptChoices.Count == 0)
-            AddRow(SummaryTexts.ConceptAttributesLabel, Help("The repository has no attributes that group the notes."));
+            AddRow(SummaryTexts.ConceptAttributesLabel, Help(WinTexts.ScheduledSummaryEditor_TheRepositoryHasNoAttributesThat));
         else
         {
             var concepts = new CheckedListBox { CheckOnClick = true, Dock = DockStyle.Fill, Height = 80, IntegralHeight = false };
@@ -139,16 +140,16 @@ public class ScheduledSummaryEditorForm : KntForm, IViewScheduledSummaryEditor
         }
 
         // The email.
-        AddHeader("Email");
+        AddHeader(WinTexts.Management_Email);
         var addresses = new TextBox { Text = _ctrl.AddressesText ?? "", Multiline = true, ScrollBars = ScrollBars.Vertical, Height = 48, Dock = DockStyle.Fill };
         addresses.TextChanged += (s, e) => _ctrl.AddressesText = addresses.Text;
-        AddRow("Email addresses", addresses);
+        AddRow(WinTexts.ScheduledSummaryEditor_EmailAddresses, addresses);
         AddHelpRow(ScheduledSummaryRules.AddressesHelp);
 
         _buttons = new FlowLayoutPanel { Dock = DockStyle.Bottom, FlowDirection = FlowDirection.RightToLeft, AutoSize = true, Padding = new Padding(6) };
-        var cancel = FooterButtons.Create("Cancel");
+        var cancel = FooterButtons.Create(WinTexts.LongDocumentSummaryForm_ButtonCancelRun);
         cancel.DialogResult = DialogResult.Cancel;
-        var accept = FooterButtons.Create("Accept");
+        var accept = FooterButtons.Create(WinTexts.ReviewSources_Accept);
         accept.Click += (s, e) => Accept();
         _buttons.Controls.Add(cancel);
         _buttons.Controls.Add(accept);
@@ -172,7 +173,7 @@ public class ScheduledSummaryEditorForm : KntForm, IViewScheduledSummaryEditor
         var weekly = _ctrl.Schedule.Frequency == EnumScheduleFrequency.Weekly;
         _dayOfWeek.Visible = weekly;
         _dayOfMonth.Visible = !weekly;
-        _dayHelp.Text = weekly ? "It summarizes the previous week, Monday to Sunday." : "From 1 to 28. It summarizes the previous month.";
+        _dayHelp.Text = weekly ? WinTexts.ScheduledSummaryEditor_ItSummarizesThePreviousWeekMonday : WinTexts.ScheduledSummaryEditor_From1To28ItSummarizes;
         _folder.Text = _ctrl.FolderText;
         _allFolders.Enabled = _ctrl.Schedule.FolderId != null;
         _subject.PlaceholderText = _ctrl.SubjectPlaceholder;

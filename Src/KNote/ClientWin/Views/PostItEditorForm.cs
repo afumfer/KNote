@@ -4,6 +4,7 @@ using KNote.Model;
 using KNote.Model.Dto;
 using KNote.ClientWin.Utils;
 using KntIcons;
+using KNote.ClientWin.Resources;
 using static System.Windows.Forms.VisualStyles.VisualStyleElement;
 
 namespace KNote.ClientWin.Views;
@@ -37,6 +38,7 @@ public partial class PostItEditorForm : KntForm, IViewPostItEditor<NoteDto>
     public PostItEditorForm(PostItEditorCtrl ctrl)
     {
         InitializeComponent();
+        ApplyTexts();
 
         // Room for the caption, a few lines of text and the status bar with its resize grip. Also applies to
         // a saved size smaller than this, which grows when the PostIt is opened.
@@ -136,7 +138,7 @@ public partial class PostItEditorForm : KntForm, IViewPostItEditor<NoteDto>
                 savedOk = await _ctrl.SaveAndHideAndFinalize();
 
             if (!savedOk)
-                ShowInfo("The note could not be saved");
+                ShowInfo(WinTexts.PostItEditor_TheNoteCouldNotBeSaved);
 
             _ctrl.Finalize();
         }
@@ -360,7 +362,7 @@ public partial class PostItEditorForm : KntForm, IViewPostItEditor<NoteDto>
 
         if (ct.ForDescription == "html")
         {
-            Text = KntConst.AppName + " Html editor";
+            Text = KntConst.AppName + WinTexts.PostItEditor_HtmlEditor;
             // The HTML editor (Internet Explorer's engine) gets the description made safe.
             kntEditView.ShowHtmlContent(_ctrl.Service.Notes.UtilSanitizeHtml(kntEditView.MarkdownText));
             kntEditView.BorderStyle = BorderStyle.None;
@@ -370,7 +372,7 @@ public partial class PostItEditorForm : KntForm, IViewPostItEditor<NoteDto>
         }
         else if (ct.ForDescription == "navigation")
         {
-            Text = KntConst.AppName + " Web View";
+            Text = KntConst.AppName + WinTexts.PostItEditor_WebView;
             if (!string.IsNullOrEmpty(kntEditView.MarkdownText))
             {
                 if (!string.IsNullOrEmpty(_url))
@@ -392,7 +394,7 @@ public partial class PostItEditorForm : KntForm, IViewPostItEditor<NoteDto>
         }
         else
         {
-            Text = KntConst.AppName + " markdown editor";
+            Text = KntConst.AppName + WinTexts.PostItEditor_MarkdownEditor;
             kntEditView.ShowMarkdownContent();
             kntEditView.BorderStyle = BorderStyle.None;
             kntEditView.MarkdownContentControl.BorderStyle = BorderStyle.None;
@@ -507,7 +509,7 @@ public partial class PostItEditorForm : KntForm, IViewPostItEditor<NoteDto>
 
         if (ct.DescriptionBlocked)
         {
-            ShowInfo("This note is locked and cannot be edited.", KntConst.AppName);
+            ShowInfo(WinTexts.NoteEditor_ThisNoteIsLockedAndCannot, KntConst.AppName);
             return;
         }
 
@@ -516,7 +518,7 @@ public partial class PostItEditorForm : KntForm, IViewPostItEditor<NoteDto>
         // resource would be effectively invisible to the user.
         if (ct.ForDescription == "navigation")
         {
-            ShowInfo("Switch this post-it to edit mode before dropping a file onto it.", KntConst.AppName);
+            ShowInfo(WinTexts.PostItEditor_SwitchThisPostItToEdit, KntConst.AppName);
             return;
         }
 
