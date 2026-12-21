@@ -2,7 +2,7 @@
 
 La interfaz de las dos apps y los mensajes que llegan a la persona, en su idioma, con la infraestructura de .NET: `.resx`, ensamblados
 satélite y `ResourceManager`, por `CultureInfo.CurrentUICulture`. El plan por fases y las decisiones están fuera del repositorio, en
-`C:\Dev\KNote-Int`. Lo que aún no se ha migrado sigue en inglés.
+`C:\Dev\KNote-Int`. Un texto que falta en una traducción se muestra en inglés (el neutro).
 
 ## Idiomas
 
@@ -22,7 +22,7 @@ satélite y `ResourceManager`, por `CultureInfo.CurrentUICulture`. El plan por f
   los hilos del pool, donde corren los trabajos) y `CurrentUICulture`. `SystemUICulture` es el del sistema (o del navegador) tal como
   arrancó el proceso. **Cambiar de idioma exige reiniciar** (las listas estáticas de textos se calculan una vez).
 - **ClientWin**: `GeneralConfig.UiLanguage` en `KNoteData.config` (vacío: el del sistema). `Program.Main` lo lee con
-  `AppConfigStorage.ReadUiLanguage` **antes del splash**, sin cargar la configuración. Se elige en Opciones › General; al cambiarlo,
+  `AppConfigStorage.ReadUiLanguage` **antes del splash**, sin cargar la configuración. Se elige en Opciones › Global options; al cambiarlo,
   `KNoteManagementCtrl.Options` ofrece reiniciar (como el modo de color).
 - **Web**: la cookie `KNoteLanguage` (`KntLanguages.CookieName`; sin ella, el del navegador), con `js/knt-language.js`. `Program.cs` la
   aplica antes de `RunAsync` y pone `<html lang>`. Se elige en el panel de Apariencia (`KntThemeSelector`), que vuelve a abrir la app.
@@ -46,15 +46,17 @@ satélite y `ResourceManager`, por `CultureInfo.CurrentUICulture`. El plan por f
   `dotnet build` y VS Code, y un texto que no existe no compila. Las traducciones no siguen el patrón: solo son satélites.
 - **Un `.resx` por área, no por clase**. `Model/Resources/KntTexts.resx`: lo que comparten las dos apps (enumerados, roles, estados,
   validaciones de los DTO); cada proyecto, los suyos: `ServiceTexts`, `AiTexts`, `ServerTexts`, `ReportTexts`,
-  `WebTexts` (Client), `WinTexts` (ClientWin), `LauncherTexts`. Los repositorios usan `KntTexts`.
+  `WebTexts` y `RadzenTexts` (Client), `WinTexts` (ClientWin), `HtmlEditorTexts`, `EditViewTexts`, `LauncherTexts`. Los repositorios
+  usan `KntTexts`.
 - **Claves semánticas** (`Area_Que`, p. ej. `Language_System`), con un `comment` que diga dónde sale y qué es cada `{n}`.
 - **Parámetros con formato compuesto** (`string.Format(XxxTexts.Clave, a, b)`), nunca frases a trozos ni concatenadas: cada idioma
   ordena la frase a su manera. Singular y plural, dos claves.
 - **Un texto traducido no es una constante**: nada compara mensajes para decidir. Para saber qué falló, un código, no su texto:
   `Result.AddError(KntErrorCodes.X, mensaje)` y `HasError(KntErrorCodes.X)`; `AddErrors(otro)` copia los mensajes y los códigos de otro
   `Result` (también por JSON: `ErrorCodes`).
-- **Ni `const` ni `static readonly`**: el `Server` atiende cada petición en su idioma, así que un texto se lee cada vez
-  (`static string X => XxxTexts.Clave;`). Una lista de textos (`KntConst.AlarmType`…), una propiedad que la construye cada vez.
+- **Ni `const` ni `static readonly`** en `Model`, `Service`, `Ai`, `Reports` y `Server`: el `Server` atiende cada petición en su
+  idioma, así que un texto se lee cada vez (`static string X => XxxTexts.Clave;`). Una lista de textos (`KntConst.AlarmType`…), una
+  propiedad que la construye cada vez. En `Client` y `ClientWin` sí valen (`KntSections`, `KntThemes`): cambiar de idioma reinicia la app.
 - **Validaciones de los DTO**: `[KntRequired]` (`Model/Core`, un `RequiredAttribute` con su mensaje en `KntTexts`), o
   `ErrorMessageResourceType` en los demás atributos; nunca `ErrorMessage = "..."`.
 - **Textos que se juntan** (`" · {0} failed"`): sus espacios de los extremos son los mismos en todas las traducciones (lo comprueba
@@ -71,6 +73,25 @@ satélite y `ResourceManager`, por `CultureInfo.CurrentUICulture`. El plan por f
   que Radzen junta con espacios (`DataGrid_FilterOperatorAriaLabel`…) se quedan en inglés.
 - **Las traducciones** a los idiomas que no son el español se hicieron a máquina (fase 6 del plan): conviene que las revise quien hable
   cada idioma. Términos de KNote que se mantienen: KNote, KNote Atlas, los roles, «People's notes».
+
+## En cada app
+
+- **ClientWin, textos del diseñador**: cada formulario con textos tiene su `Form.Texts.cs` (anidado con `DependentUpon`) con
+  `ApplyTexts()`, que pone los de `WinTexts` y se llama **justo después de `InitializeComponent()`**. El diseñador conserva el inglés.
+  Claves `{Clase}_{Miembro}` (+`_ToolTipText`, `_PlaceholderText`, `_ToolTip`; el título, `{Clase}_Text`). **Un texto nuevo o cambiado en
+  el diseñador** va también a `ApplyTexts` y a `WinTexts` (con sus traducciones): `ClientWin.Tests/FormTextsTests` falla si no dicen lo
+  mismo (con una lista corta de textos que no se traducen: KNote, Markdown…). Los espacios del final (relleno junto a un icono) se
+  conservan. Igual en `HtmlEditorControl` (`HtmlEditorTexts`).
+- **ClientWin, textos del código** (mensajes, columnas de las listas, menús que se construyen): `WinTexts`. **Los literales que son
+  nombres no se traducen**: `DisplayMember`, `ValueMember`, `DataPropertyName`, el `Name` de una columna, la carpeta `Resources`.
+- **Web**: `WebTexts` en las páginas y componentes (`@WebTexts.Clave`), y en los `XxxWebApiService` (el título del aviso de un error).
+  `[Required]` con `ErrorMessageResourceType = typeof(WebTexts)`. Una frase con un valor en negrita, `KntMarkup.Format/Bold` (todo
+  codificado salvo el `<b>`). Los textos de `index.html` antes de que arranque la app («Loading...», el error y «Reload») los traduce
+  `js/knt-language.js` con su tabla de los 14 idiomas: un idioma nuevo va también ahí. `manifest.webmanifest` y `<title>`, sin traducir.
+- **Launcher** (`LauncherTexts`): en el idioma del sistema, sin ajuste propio; sus logs, en inglés. **KntEditViewControl**: `EditViewTexts`.
+- **Herramientas** de la migración (fuera del repositorio, en `C:\Dev\KNote-Int\tools`): `KntRes.cs` (añadir, quitar, listar lo que
+  falta y traducir con un TSV), `KntLit.cs` (literales del código) y `KntWinForms.cs` (los `Form.Texts.cs`). Útiles para un idioma
+  nuevo: `kntres untranslated <cultura>` da los textos sin traducir y `kntres translate` los aplica.
 
 ## Qué se queda en inglés
 
@@ -96,3 +117,8 @@ satélite y `ResourceManager`, por `CultureInfo.CurrentUICulture`. El plan por f
   `KntLanguages`; y las de `Model`, `Service`, `Ai` y `Server` se leen de sus ensamblados satélite. Un `{n}` de más o una llave fuera de
   sitio solo fallarían al mostrarse.
 - `Tests/KntLanguagesTests`: la resolución del idioma y que `Directory.Build.props` conserve todos los satélites.
+- `ClientWin.Tests/FormTextsTests`: los textos del diseñador de `ClientWin` y `HtmlEditorControl` y los de su `ApplyTexts` (ver «En cada
+  app»).
+- `ResourceTextsTests` lee los satélites de `Tests/bin`: tras cambiar un `.resx`, compila `KNoteTest.slnx` (compilar solo `KNote.slnx`
+  deja viejos los de los tests).
+- **Un idioma nuevo**: en `KntLanguages`, `Directory.Build.props`, `js/knt-language.js` y, si Radzen no lo trae, `RadzenTexts`.

@@ -52,6 +52,8 @@ Código de salida: 0 bien, 1 problema (ya avisado), 2 argumentos no válidos.
 - Busca el servidor (`FindServer`): `--server`, `server/KNote.Server.dll` junto al lanzador (instalado) o, ejecutado desde
   su carpeta de compilación (`Launcher/bin/<Configuración>/net10.0`), la compilación del `Server` de la misma
   configuración.
+- **Textos** que ve la persona en `Resources/LauncherTexts.resx`, con sus traducciones, en el idioma del sistema (no tiene ajuste
+  propio); los logs, en inglés (ver `Docs/Dev/Localizacion.md`).
 
 ## Compilar, ejecutar, depurar y probar
 

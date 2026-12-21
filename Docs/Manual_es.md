@@ -17,7 +17,7 @@ La aplicación de escritorio de Windows guarda su configuración en la carpeta `
 
 | Fichero | Qué contiene | Cuándo cambia |
 |---|---|---|
-| `KNoteData.config` | Lo que tú configuras: cómo entras, repositorios (sus nombres se guardan en sus bases de datos, ver *Repositorios*), proveedores de IA, cuenta de correo (SMTP), opciones de alarmas y autoguardado, chat room (su servidor y tu token de acceso) y ajustes de ServerCOM. | Solo cuando cambias un ajuste. |
+| `KNoteData.config` | Lo que tú configuras: el idioma de la interfaz, cómo entras, repositorios (sus nombres se guardan en sus bases de datos, ver *Repositorios*), proveedores de IA, cuenta de correo (SMTP), opciones de alarmas y autoguardado, chat room (su servidor y tu token de acceso) y ajustes de ServerCOM. | Solo cuando cambias un ajuste. |
 | `KNoteState.config` | Lo que KNote recuerda por sí mismo: último usuario con el que entraste (nunca la contraseña), última carpeta activa, posición y tamaño de las ventanas, disposición de las listas, paneles visibles, las filas del panel de alarmas, y el último proveedor de IA y las opciones de vista del asistente de IA. | Mientras usas la aplicación. |
 
 Borrar `KNoteState.config` solo restablece la disposición de las ventanas. Borrar `KNoteData.config` hace que KNote arranque como si fuera la primera vez: tus bases de datos no se borran, pero se pierde la lista de repositorios y de proveedores de IA.
@@ -29,6 +29,16 @@ Borrar `KNoteState.config` solo restablece la disposición de las ventanas. Borr
 **Actualización desde una versión anterior.** Las versiones anteriores guardaban todo en un único `KNoteData.config`. La primera vez que arranca esta versión, convierte ese fichero automáticamente en los dos anteriores, conservando todos tus valores (las contraseñas y API keys se conservan, ahora cifradas). Se guarda una copia del fichero antiguo, **sin** contraseñas ni API keys, como `KNoteData.config.v1.bak`.
 
 **Volver a una versión anterior.** Las versiones anteriores no pueden leer los ficheros nuevos y fallarán al arrancar. Para volver: cierra KNote, guarda en otro sitio una copia del `KNoteData.config` actual, renombra `KNoteData.config.v1.bak` a `KNoteData.config`, borra `KNoteState.config`, arranca la versión anterior y vuelve a introducir tus contraseñas y API keys.
+
+### Idioma de la interfaz
+
+KNote muestra sus menús, ventanas y mensajes en alemán, checo, chino (simplificado y tradicional), coreano, español, francés, inglés, italiano, japonés, polaco, portugués (Brasil), ruso y turco. Por defecto usa el idioma del sistema (en la aplicación Web, el del navegador); si KNote no lo tiene, otra variante del mismo idioma (el portugués de Portugal muestra el de Brasil) o, si no, el inglés. Solo cambia el idioma: las fechas, los números y el separador de los ficheros CSV siguen la configuración regional de Windows o del navegador.
+
+- **Aplicación de escritorio**: **Tools > Options ...** (Herramientas > Opciones), pestaña **Global options**, **Language** (idioma). *System language* sigue a Windows. KNote ofrece reiniciar para aplicarlo. Se guarda en `KNoteData.config`.
+- **Aplicación Web**: el panel **Appearance** (el botón de la paleta de la barra superior), **Language**. *System language* sigue al navegador. La app vuelve a abrirse en el idioma elegido. El navegador lo recuerda (en una cookie), así que cada navegador conserva el suyo; el servidor también escribe en él los mensajes y los informes que te prepara.
+- **El lanzador de KNote Local** sigue el idioma de Windows.
+
+Lo que KNote envía a la IA y lo que recibe de ella va en inglés, igual que los registros (logs). Los textos que KNote escribe en las notas (resúmenes, extracciones, fichas de conocimiento) se quedan en el idioma en que se escribieron. Este manual cita las opciones por su nombre en inglés: con la interfaz en español aparecen traducidas. Las traducciones a los idiomas que no son el inglés ni el español se hicieron a máquina y pueden tener errores.
 
 ### Acceso, usuarios y roles (aplicación de escritorio)
 
@@ -762,7 +772,7 @@ Pulsa una tarea para verla a la derecha: su columna, tema y nota, por qué sus d
 
 ### Apariencia (aplicación Web)
 
-El botón de la paleta de la barra superior de la aplicación Web abre el panel **Appearance**, donde eliges el **tema** (Software, Standard, Material, Humanistic o Default), el **modo** (claro u oscuro), el estilo de la **cabecera de Home** (*Soft*, un tinte suave del color del tema, o *Ink*, oscura) y el **alto contraste (WCAG)**, que hace más fáciles de distinguir los textos y los bordes. Los cambios se aplican al momento. El botón del sol / la luna, a su lado, cambia directamente entre claro y oscuro. Tu navegador recuerda la elección (en cookies), así que cada navegador conserva la suya.
+El botón de la paleta de la barra superior de la aplicación Web abre el panel **Appearance**, donde eliges el **tema** (Software, Standard, Material, Humanistic o Default), el **modo** (claro u oscuro), el estilo de la **cabecera de Home** (*Soft*, un tinte suave del color del tema, o *Ink*, oscura) y el **alto contraste (WCAG)**, que hace más fáciles de distinguir los textos y los bordes. Los cambios se aplican al momento. Ahí eliges también el **idioma** (ver *Idioma de la interfaz*). El botón del sol / la luna, a su lado, cambia directamente entre claro y oscuro. Tu navegador recuerda la elección (en cookies), así que cada navegador conserva la suya.
 
 El botón de las tres rayas, a la izquierda de la barra superior, cambia el menú lateral entre sus iconos con sus nombres y solo los iconos, una barra estrecha que deja más sitio a la página; con solo los iconos, cada uno muestra su nombre al pasar el ratón por encima. El navegador recuerda la elección; mientras no la hagas, en un móvil se ven solo los iconos.
 

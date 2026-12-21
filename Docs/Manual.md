@@ -17,7 +17,7 @@ The Windows desktop application keeps its configuration in the folder `%LocalApp
 
 | File | What it holds | When it changes |
 |---|---|---|
-| `KNoteData.config` | What you configure: how you sign in, repositories (their names are kept in their databases, see *Repositories*), AI providers, e-mail (SMTP) account, alarm and auto-save options, chat room (its server and your sign-in token) and ServerCOM settings. | Only when you change a setting. |
+| `KNoteData.config` | What you configure: the language of the interface, how you sign in, repositories (their names are kept in their databases, see *Repositories*), AI providers, e-mail (SMTP) account, alarm and auto-save options, chat room (its server and your sign-in token) and ServerCOM settings. | Only when you change a setting. |
 | `KNoteState.config` | What KNote remembers by itself: last user name you signed in with (never the password), last active folder, window positions and sizes, list layout, visible panels, the rows of the alarms panel, and the last AI provider and view options of the AI assistant. | As you use the application. |
 
 Deleting `KNoteState.config` only resets the window layout. Deleting `KNoteData.config` makes KNote start as if it were the first run: your databases are not deleted, but the list of repositories and AI providers is lost.
@@ -29,6 +29,16 @@ Deleting `KNoteState.config` only resets the window layout. Deleting `KNoteData.
 **Upgrading from a previous version.** Older versions kept everything in a single `KNoteData.config`. The first time this version starts, it converts that file automatically into the two files above, keeping all your values (passwords and API keys are kept, now encrypted). A copy of the old file, **without** passwords and API keys, is kept as `KNoteData.config.v1.bak`.
 
 **Going back to an older version.** Older versions cannot read the new files and will fail at startup. To go back: close KNote, keep a copy of the current `KNoteData.config` somewhere else, rename `KNoteData.config.v1.bak` to `KNoteData.config`, delete `KNoteState.config`, start the older version and enter your passwords and API keys again.
+
+### Language of the interface
+
+KNote shows its menus, windows and messages in Chinese (simplified and traditional), Czech, English, French, German, Italian, Japanese, Korean, Polish, Portuguese (Brazil), Russian, Spanish and Turkish. By default it uses the language of the system (in the web app, the browser's); if KNote doesn't have it, another variant of the same language (Portuguese of Portugal shows the Brazilian one), or else English. Only the language changes: dates, numbers and the separator of the CSV files keep following the regional settings of Windows or of the browser.
+
+- **Desktop app**: **Tools > Options ...**, tab **Global options**, **Language**. *System language* follows Windows. KNote offers to restart to apply it. It is saved in `KNoteData.config`.
+- **Web app**: the **Appearance** panel (the palette button of the top bar), **Language**. *System language* follows the browser. The app starts again in the language chosen. The browser remembers it (in a cookie), so each browser keeps its own; the server also writes in it the messages and reports it makes for you.
+- **The launcher of KNote Local** follows the language of Windows.
+
+What KNote sends to the AI and gets from it is in English, as are the logs. The texts KNote writes in the notes (summaries, extractions, knowledge cards) keep the language they were written in. The translations other than English and Spanish were made by machine and may have mistakes.
 
 ### Signing in, users and roles (desktop app)
 
@@ -762,7 +772,7 @@ Click a task to see it at the right: its column, topic and note, why its data is
 
 ### Appearance (web app)
 
-The palette button in the top bar of the web app opens the **Appearance** panel, where you choose the **theme** (Software, Standard, Material, Humanistic or Default), the **mode** (light or dark), the style of the **Home header** (*Soft*, a light tint of the theme's color, or *Ink*, dark) and **high contrast (WCAG)**, which makes text and borders easier to tell apart. Changes apply at once. The sun / moon button next to it switches between light and dark directly. Your browser remembers the choice (in cookies), so each browser keeps its own.
+The palette button in the top bar of the web app opens the **Appearance** panel, where you choose the **theme** (Software, Standard, Material, Humanistic or Default), the **mode** (light or dark), the style of the **Home header** (*Soft*, a light tint of the theme's color, or *Ink*, dark) and **high contrast (WCAG)**, which makes text and borders easier to tell apart. Changes apply at once. There you also choose the **language** (see *Language of the interface*). The sun / moon button next to it switches between light and dark directly. Your browser remembers the choice (in cookies), so each browser keeps its own.
 
 The button with three lines at the left of the top bar switches the side menu between its icons with their names and only the icons, a narrow bar that leaves more room for the page; with only the icons, each one shows its name when the mouse is over it. The browser remembers the choice; until you make one, a phone shows only the icons.
 
