@@ -1113,12 +1113,6 @@
   <data name="NotesFilterParamForm_LabelSavedFilters" xml:space="preserve">
     <value>已保存的筛选器:</value>
   </data>
-  <data name="NotesFilterParamForm_ButtonSaveFilter" xml:space="preserve">
-    <value>保存</value>
-  </data>
-  <data name="NotesFilterParamForm_ButtonSaveAsNewFilter" xml:space="preserve">
-    <value>另存为新的 ...</value>
-  </data>
   <data name="NotesFilterParamForm_LabelRepository" xml:space="preserve">
     <value>存储库:</value>
   </data>
@@ -4502,5 +4496,107 @@
   </data>
   <data name="NotesFilterParamForm_LabelHelp" xml:space="preserve">
     <value>搜索符合以下所有条件的笔记(空白字段将被忽略)。</value>
+  </data>
+  <data name="KntScriptConsoleForm_Text" xml:space="preserve">
+    <value>KntScript - 控制台</value>
+  </data>
+  <data name="KntScriptConsoleForm_ToolStripConsole" xml:space="preserve">
+    <value>KntScript 控制台</value>
+  </data>
+  <data name="KntScriptConsoleForm_ButtonNew" xml:space="preserve">
+    <value>新建</value>
+  </data>
+  <data name="KntScriptConsoleForm_ButtonOpen" xml:space="preserve">
+    <value>打开</value>
+  </data>
+  <data name="KntScriptConsoleForm_ButtonSave" xml:space="preserve">
+    <value>保存</value>
+  </data>
+  <data name="KntScriptConsoleForm_ButtonInsertCode" xml:space="preserve">
+    <value>插入代码片段 ...</value>
+  </data>
+  <data name="KntScriptConsoleForm_LabelLanguage" xml:space="preserve">
+    <value>语言：</value>
+  </data>
+  <data name="KntScriptConsoleForm_ButtonRun" xml:space="preserve">
+    <value>运行</value>
+  </data>
+  <data name="KntScriptConsoleForm_ButtonRunIntegrated" xml:space="preserve">
+    <value>在集成输出控制台中运行</value>
+  </data>
+  <data name="KntScriptConsoleForm_ButtonRunStdOut" xml:space="preserve">
+    <value>在标准输出 (stdout) 中运行</value>
+  </data>
+  <data name="KntScriptConsoleForm_LabelInput" xml:space="preserve">
+    <value>输入:</value>
+  </data>
+  <data name="KntScriptConsoleForm_ButtonCloseInput" xml:space="preserve">
+    <value>关闭 stdin</value>
+  </data>
+  <data name="KntScriptConsole_Title" xml:space="preserve">
+    <value>KntScript - 控制台 ({0})</value>
+  </data>
+  <data name="KntScriptConsole_ScriptFiles" xml:space="preserve">
+    <value>脚本文件</value>
+  </data>
+  <data name="KntScriptConsole_File" xml:space="preserve">
+    <value>{0} 文件</value>
+  </data>
+  <data name="KntScriptConsole_NaturalLanguagePrompt" xml:space="preserve">
+    <value>自然语言提示词</value>
+  </data>
+  <data name="KntScriptConsole_OpenScriptFile" xml:space="preserve">
+    <value>打开脚本文件</value>
+  </data>
+  <data name="KntScriptConsole_SaveScriptFile" xml:space="preserve">
+    <value>保存脚本文件</value>
+  </data>
+  <data name="KntScriptConsole_NoCodeToRun" xml:space="preserve">
+    <value>没有可运行的代码。</value>
+  </data>
+  <data name="KntScriptConsole_DiscardChanges" xml:space="preserve">
+    <value>代码有未保存的更改。要放弃这些更改吗？</value>
+  </data>
+  <data name="KntScriptConsole_FileNotFound" xml:space="preserve">
+    <value>源代码文件不存在。</value>
+  </data>
+  <data name="KntScriptConsole_RunningCode" xml:space="preserve">
+    <value>正在运行代码 ...</value>
+  </data>
+  <data name="KntScriptConsole_AScriptIsAlreadyRunning" xml:space="preserve">
+    <value>已有脚本正在运行：请使用“{0}”或等它结束后再启动另一个。</value>
+  </data>
+  <data name="KntScriptConsole_CodeExecuted" xml:space="preserve">
+    <value>已执行 {0} 代码。</value>
+  </data>
+  <data name="KntScriptConsole_ProcessExited" xml:space="preserve">
+    <value>进程已退出（代码 {0}）。</value>
+  </data>
+  <data name="KntScriptConsole_PromptSent" xml:space="preserve">
+    <value>自然语言提示词已发送给 KNote AI 助手：请在其窗口中查看回复。</value>
+  </data>
+  <data name="KntScriptConsole_NoRepositoryForSnippets" xml:space="preserve">
+    <value>没有可用于查找代码片段的存储库。</value>
+  </data>
+  <data name="InOutDevice_CannotClose" xml:space="preserve">
+    <value>脚本结束之前无法关闭此窗口。</value>
+  </data>
+  <data name="InOutDeviceForm_Text" xml:space="preserve">
+    <value>KntScript 输出控制台</value>
+  </data>
+  <data name="ReadVarForm_Text" xml:space="preserve">
+    <value>KntScript：输入值</value>
+  </data>
+  <data name="ReadVarForm_ButtonCancel" xml:space="preserve">
+    <value>取消(&amp;C)</value>
+  </data>
+  <data name="ReadVarForm_ButtonAcept" xml:space="preserve">
+    <value>接受(&amp;A)</value>
+  </data>
+  <data name="AIAssistant_Stop" xml:space="preserve">
+    <value>停止(&amp;S)</value>
+  </data>
+  <data name="NotesFilterParam_SavedFiltersMenu" xml:space="preserve">
+    <value>保存、重命名或删除筛选器</value>
   </data>
 </root>

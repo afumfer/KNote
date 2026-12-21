@@ -56,5 +56,5 @@ else
     // with Retry, which asks the page to read it again.
     [Parameter] public bool LoadFailed { get; set; }
     [Parameter] public EventCallback Retry { get; set; }
-    [Parameter] public string FailedText { get; set; } = "The list could not be loaded.";
+    [Parameter] public string FailedText { get; set; } = WebTexts.EntityList_CouldNotBeLoaded;
 }

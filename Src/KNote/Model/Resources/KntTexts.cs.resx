@@ -2817,4 +2817,37 @@
   <data name="NoteRelevance_ChangesMany" xml:space="preserve">
     <value>Změny k uložení: {0:N0}.</value>
   </data>
+  <data name="ResourceKind_All" xml:space="preserve">
+    <value>Vše</value>
+  </data>
+  <data name="ResourceKind_Photos" xml:space="preserve">
+    <value>Fotografie</value>
+  </data>
+  <data name="ResourceKind_Documents" xml:space="preserve">
+    <value>Dokumenty</value>
+  </data>
+  <data name="ExtractionFormat_Synthesis" xml:space="preserve">
+    <value>Syntéza</value>
+  </data>
+  <data name="ExtractionFormat_StudyGuide" xml:space="preserve">
+    <value>Studijní průvodce</value>
+  </data>
+  <data name="ExtractionFormat_Catalog" xml:space="preserve">
+    <value>Katalog</value>
+  </data>
+  <data name="ExtractionFormat_Report" xml:space="preserve">
+    <value>Zpráva</value>
+  </data>
+  <data name="ExtractionFormat_Timeline" xml:space="preserve">
+    <value>Časová osa</value>
+  </data>
+  <data name="ExtractionFormat_StoryWithPhotos" xml:space="preserve">
+    <value>Příběh s fotografiemi</value>
+  </data>
+  <data name="ExtractionSection_Edited" xml:space="preserve">
+    <value>upraveno</value>
+  </data>
+  <data name="RelationGraph_More" xml:space="preserve">
+    <value>+{0} dalších</value>
+  </data>
 </root>

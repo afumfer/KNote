@@ -978,7 +978,7 @@ public partial class KNoteAIAssistantForm : KntForm, IViewBase
     {
         if (!_processing)
             return;
-        toolStripStatusLabelProcessing.Text = $" {activity ?? "Processing ..."}";
+        toolStripStatusLabelProcessing.Text = activity == null ? WinTexts.AIAssistant_Processing : $" {activity}";
         if (ChatView)
             _chatView.ShowActivity(activity);
     }
@@ -996,7 +996,7 @@ public partial class KNoteAIAssistantForm : KntForm, IViewBase
             comboRepositories.Enabled = false;
             menuOptions.Enabled = false;
             // Send becomes Stop; its menu item (and Ctrl+Enter) is off.
-            buttonSend.Text = "&Stop";
+            buttonSend.Text = WinTexts.AIAssistant_Stop;
             buttonSend.SetKntIcon(KntIcon.Stop);
             buttonSend.Enabled = true;
             menuSend.Enabled = false;
@@ -1016,7 +1016,7 @@ public partial class KNoteAIAssistantForm : KntForm, IViewBase
             comboProviders.Enabled = _ctrl.AiProviderRefs.Count > 0;
             comboRepositories.Enabled = comboRepositories.Items.Count > 1;
             menuOptions.Enabled = true;
-            buttonSend.Text = "&Send";
+            buttonSend.Text = WinTexts.KNoteAIAssistantForm_ButtonSend;
             buttonSend.SetKntIcon(KntIcon.Send);
             buttonSend.Enabled = _ctrl.CurrentProviderRef != null;
             menuSend.Enabled = buttonSend.Enabled;

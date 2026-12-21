@@ -2,7 +2,7 @@
 
 KNote Local es la aplicación Web de KNote funcionando entera dentro de tu equipo, sin internet, en **Windows, macOS y
 Linux**. Esta carpeta es su paquete de instalación. La guía completa (qué es, cómo funciona, la pantalla
-**This computer**...) está en la documentación de KNote: `Docs/KNoteLocal_es.md`.
+**Este equipo**...) está en la documentación de KNote: `Docs/KNoteLocal_es.md`.
 
 ## 1. Antes de instalar (una sola vez)
 
@@ -55,7 +55,7 @@ Los programas se instalan en tu perfil de usuario (no hace falta ser administrad
 
 1. Abre **KNote**. Se abre el navegador en `http://127.0.0.1:5280/KNote/` (u otro puerto, si ese estaba ocupado).
 2. **Regístrate**: la primera persona que se registra queda como **administradora**.
-3. Desde **Admin panel → This computer** puedes crear o vincular repositorios (por ejemplo, la base de datos de la
+3. Desde **Panel de administración → Este equipo** puedes crear o vincular repositorios (por ejemplo, la base de datos de la
    aplicación de escritorio), configurar los proveedores de inteligencia artificial y la cuenta de correo de las alarmas.
 4. Si quieres, instálalo como aplicación desde el navegador (el icono de instalar de la barra de direcciones de Chrome o
    Edge, o **Archivo → Añadir al Dock** en Safari).
@@ -87,7 +87,7 @@ no la quieres.
 | Aviso de que falta el .NET Runtime 10 o el ASP.NET Core Runtime 10, o Windows dice que hay que instalar .NET para ejecutar la aplicación | Instala lo que indica el paso 1 (en Windows, el Hosting Bundle) y vuelve a abrir KNote |
 | Aviso de que otro programa usa el puerto | Abre KNote una vez con otro puerto: en Windows `& "$env:LOCALAPPDATA\Programs\KNote\KNote.Launcher.exe" --port 5300`; en Mac y Linux, `dotnet KNote.Launcher.dll --port 5300` desde la carpeta de los programas. KNote lo recuerda |
 | No se abre nada | Mira `Logs\launcher.log` y los registros del servidor en tu carpeta de datos |
-| Quieres apagar el servidor local | **Admin panel → This computer → Stop local server**, o el lanzador con `--stop` |
+| Quieres apagar el servidor local | **Panel de administración → Este equipo → Parar el servidor local**, o el lanzador con `--stop` |
 
 ---
 

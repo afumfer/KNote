@@ -62,9 +62,9 @@
                 <RadzenSelectBar @bind-Value="resourceKind" TValue="EnumResourceKind" Size="ButtonSize.Medium"
                                  MouseEnter="@(args => tooltipService.Open(args, WebTexts.NotesSearch_AllTheNotesPhotosOrDocuments))">
                     <Items>
-                        <RadzenSelectBarItem Text="@WebTexts.NotesAlarmsCalendar_All" Value="EnumResourceKind.All" />
-                        <RadzenSelectBarItem Text="Photos" Value="EnumResourceKind.Photos" />
-                        <RadzenSelectBarItem Text="Documents" Value="EnumResourceKind.Documents" />
+                        <RadzenSelectBarItem Text="@KntConst.ResourceKind[EnumResourceKind.All]" Value="EnumResourceKind.All" />
+                        <RadzenSelectBarItem Text="@KntConst.ResourceKind[EnumResourceKind.Photos]" Value="EnumResourceKind.Photos" />
+                        <RadzenSelectBarItem Text="@KntConst.ResourceKind[EnumResourceKind.Documents]" Value="EnumResourceKind.Documents" />
                     </Items>
                 </RadzenSelectBar>
             }

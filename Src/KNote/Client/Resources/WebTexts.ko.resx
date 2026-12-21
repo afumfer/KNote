@@ -4221,4 +4221,34 @@
   <data name="FolderDialogs_No" xml:space="preserve">
     <value>아니요</value>
   </data>
+  <data name="Schedule_TimeOfDay" xml:space="preserve">
+    <value>시각</value>
+  </data>
+  <data name="ChatRoom_NoMessagesYet" xml:space="preserve">
+    <value>아직 메시지가 없습니다. 첫 메시지를 작성하세요.</value>
+  </data>
+  <data name="NotesFilter_FilteredNotes" xml:space="preserve">
+    <value>필터링된 노트</value>
+  </data>
+  <data name="NotesList_NoNotesYet" xml:space="preserve">
+    <value>아직 여기에 노트가 없습니다</value>
+  </data>
+  <data name="NoteTraceNotes_EditRelation" xml:space="preserve">
+    <value>연결 편집</value>
+  </data>
+  <data name="NoteTraceNotes_RemoveRelation" xml:space="preserve">
+    <value>연결 제거</value>
+  </data>
+  <data name="EntityList_CouldNotBeLoaded" xml:space="preserve">
+    <value>목록을 불러올 수 없습니다.</value>
+  </data>
+  <data name="KntActionsMenu_Actions" xml:space="preserve">
+    <value>작업 ...</value>
+  </data>
+  <data name="KntFolderPicker_ResetFolder" xml:space="preserve">
+    <value>폴더 초기화</value>
+  </data>
+  <data name="KntReportPreview_Generating" xml:space="preserve">
+    <value>보고서 생성 중 ...</value>
+  </data>
 </root>

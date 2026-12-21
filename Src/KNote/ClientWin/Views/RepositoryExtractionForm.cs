@@ -82,7 +82,7 @@ public class RepositoryExtractionForm : KntForm, IViewExtraction
         AddHelpRow(ExtractionSectionRules.RequestHelp);
 
         _format = new ComboBox { DropDownStyle = ComboBoxStyle.DropDownList, Width = Px(180), FormattingEnabled = true };
-        _format.Format += (s, e) => { if (e.ListItem is EnumExtractionFormat format) e.Value = ExtractionDocument.FormatName(format); };
+        _format.Format += (s, e) => { if (e.ListItem is EnumExtractionFormat format) e.Value = KntConst.ExtractionFormat[format]; };
         foreach (var format in ExtractionSectionRules.Formats)
             _format.Items.Add(format);
         _format.SelectedIndexChanged += (s, e) => FieldToCtrl(() => { if (_format.SelectedItem is EnumExtractionFormat format) _ctrl.Format = format; });

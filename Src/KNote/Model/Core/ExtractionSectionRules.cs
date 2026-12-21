@@ -103,7 +103,7 @@ public static class ExtractionSectionRules
     public static string SavedTitle => KntTexts.ExtractionSection_SavedExtractions;
     public static string SavedHelp => KntTexts.ExtractionSection_UpdateSearchesTheNotesAgainAnd;
     public static string NoSaved => KntTexts.ExtractionSection_NoExtractionWasSavedInThis;
-    public const string Edited = "edited";
+    public static string Edited => KntTexts.ExtractionSection_Edited;
     public static string NoHeader => KntTexts.ExtractionSection_ItsHeaderWasRemovedItCan;
     public static string HeaderRemoved => KntTexts.ExtractionSection_HeaderRemoved;
     public static string Open => KntTexts.ExtractionSection_Open;

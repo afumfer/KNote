@@ -183,4 +183,13 @@
   <data name="Program_TheSessionIsClosedThePassword" xml:space="preserve">
     <value>工作階段已關閉: 使用者的密碼已變更。</value>
   </data>
+  <data name="Users_TheNewPasswordIsSetIn" xml:space="preserve">
+    <value>新密碼已在以下存放庫中設定：{0}。未能在以下存放庫中設定：{1}。</value>
+  </data>
+  <data name="Users_ThePasswordChangedIn" xml:space="preserve">
+    <value>密碼已在以下存放庫中變更：{0}。</value>
+  </data>
+  <data name="Users_ThePasswordChangedInNotIn" xml:space="preserve">
+    <value>密碼已在以下存放庫中變更：{0}。未能在以下存放庫中變更：{1}。</value>
+  </data>
 </root>

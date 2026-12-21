@@ -4,7 +4,7 @@ namespace KNote.ClientWin.Utils;
 /// Room for the texts of a form of the Designer in the languages that need more than English (Docs/Dev/Localizacion.md): a label that
 /// would go under its field moves the column of fields, a button grows with its text, and the window grows with them. It is called
 /// after ApplyTexts, once the form is scaled. What already fits, as the English texts do, stays where the Designer put it; only the texts
-/// beside a field of one line are centered on it.
+/// beside a field of one line (or a label beside its radio buttons or its check box) are centered on it.
 /// </summary>
 public static class TextsLayout
 {
@@ -139,7 +139,7 @@ public static class TextsLayout
         {
             var found = (from text in movable.Where(c => IsText(c) || c is Button)
                          from field in movable
-                         where field.Left > text.Left && SameRow(text, field) && RightOf(text) - field.Left > Tolerance(text)
+                         where field.Left > text.Left && SameRow(text, field) && RightOf(text) - field.Left > ToleranceOver(field)
                          orderby field.Left
                          select (Field: field, Move: RightOf(text) + Gap(text) - field.Left)).FirstOrDefault();
             if (found.Field == null)
@@ -153,17 +153,22 @@ public static class TextsLayout
         }
     }
 
-    // Each text beside a field of one line, on its center (of the fields of its row, the nearest one).
+    // Each text beside a field of one line, on its center (of the fields of its row, the nearest one). A label without a field, on the
+    // radio button or the check box it goes with: at some scales of Windows their heights don't grow the same.
     private static void CenterTexts(List<Control> controls)
     {
         var fields = controls.Where(c => c is TextBox { Multiline: false } or ComboBox or UpDownBase or DateTimePicker).ToList();
+        var choices = controls.Where(c => c is RadioButton or CheckBox && IsText(c)).ToList();
         foreach (var text in controls.Where(IsText).ToList())
         {
-            var field = fields.Where(f => Math.Min(f.Bottom, text.Bottom) - Math.Max(f.Top, text.Top) > text.Height / 2)
-                .MinBy(f => f.Left > text.Left ? f.Left - text.Left : text.Left - f.Left);
+            var field = Nearest(fields, text) ?? (text is Label ? Nearest(choices, text) : null);
             if (field != null)
                 text.CenterOnField(field);
         }
+
+        static Control Nearest(List<Control> controls, Control text) => controls
+            .Where(c => Math.Min(c.Bottom, text.Bottom) - Math.Max(c.Top, text.Top) > text.Height / 2)
+            .MinBy(c => Math.Abs(c.Left - text.Left));
     }
 
     private static HashSet<Control> WithItsColumn(List<Control> controls, Control first)
@@ -194,6 +199,9 @@ public static class TextsLayout
 
     // The margin a label has after its text can go under its field.
     private static int Tolerance(Control control) => control.LogicalToDeviceUnits(3);
+
+    // Nothing can go under a radio button or a check box: its circle or its box is on its left edge.
+    private static int ToleranceOver(Control field) => field is RadioButton or CheckBox ? 0 : Tolerance(field);
 
     private static int Gap(Control control) => control.LogicalToDeviceUnits(4);
 }

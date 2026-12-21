@@ -1558,7 +1558,7 @@
   </data>
   <data name="NoteKTasks_Time" xml:space="preserve">
     <value>Time</value>
-  </data>
+  <comment>The estimated and the spent time of a task: a duration (not Schedule_TimeOfDay).</comment></data>
   <data name="NoteKTasks_NoDescription" xml:space="preserve">
     <value>No description.</value>
   </data>
@@ -4280,5 +4280,37 @@
   </data>
   <data name="FolderDialogs_No" xml:space="preserve">
     <value>No</value>
+  </data>
+  <data name="Schedule_TimeOfDay" xml:space="preserve">
+    <value>Time</value>
+    <comment>The time of the day when something runs (not a duration: NoteKTasks_Time).</comment>
+  </data>
+  <data name="ChatRoom_NoMessagesYet" xml:space="preserve">
+    <value>No messages yet: write the first one.</value>
+  </data>
+  <data name="NotesFilter_FilteredNotes" xml:space="preserve">
+    <value>Filtered notes</value>
+    <comment>Title of the report of the notes of the filter.</comment>
+  </data>
+  <data name="NotesList_NoNotesYet" xml:space="preserve">
+    <value>No notes here yet</value>
+  </data>
+  <data name="NoteTraceNotes_EditRelation" xml:space="preserve">
+    <value>Edit relation</value>
+  </data>
+  <data name="NoteTraceNotes_RemoveRelation" xml:space="preserve">
+    <value>Remove relation</value>
+  </data>
+  <data name="EntityList_CouldNotBeLoaded" xml:space="preserve">
+    <value>The list could not be loaded.</value>
+  </data>
+  <data name="KntActionsMenu_Actions" xml:space="preserve">
+    <value>Actions ...</value>
+  </data>
+  <data name="KntFolderPicker_ResetFolder" xml:space="preserve">
+    <value>Reset folder</value>
+  </data>
+  <data name="KntReportPreview_Generating" xml:space="preserve">
+    <value>Generating the report ...</value>
   </data>
 </root>

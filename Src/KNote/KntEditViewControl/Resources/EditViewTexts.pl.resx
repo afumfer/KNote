@@ -18,4 +18,7 @@
   <data name="EditView_CannotNavigate" xml:space="preserve">
     <value>Nie można przejść do wskazanego ciągu. ({0})</value>
   </data>
+  <data name="EditView_Initializing" xml:space="preserve">
+    <value>(Inicjowanie ...)</value>
+  </data>
 </root>

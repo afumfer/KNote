@@ -53,7 +53,7 @@
             Controls.Add(textOut);
             Name = "InOutDeviceForm";
             ShowInTaskbar = false;
-            Text = "KntScript out console";
+            Text = "KntScript output console";
             ResumeLayout(false);
             PerformLayout();
         }

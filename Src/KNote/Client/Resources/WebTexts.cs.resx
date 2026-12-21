@@ -4221,4 +4221,34 @@
   <data name="FolderDialogs_No" xml:space="preserve">
     <value>Ne</value>
   </data>
+  <data name="Schedule_TimeOfDay" xml:space="preserve">
+    <value>Čas</value>
+  </data>
+  <data name="ChatRoom_NoMessagesYet" xml:space="preserve">
+    <value>Zatím žádné zprávy: napište první.</value>
+  </data>
+  <data name="NotesFilter_FilteredNotes" xml:space="preserve">
+    <value>Filtrované poznámky</value>
+  </data>
+  <data name="NotesList_NoNotesYet" xml:space="preserve">
+    <value>Zatím tu nejsou žádné poznámky</value>
+  </data>
+  <data name="NoteTraceNotes_EditRelation" xml:space="preserve">
+    <value>Upravit vazbu</value>
+  </data>
+  <data name="NoteTraceNotes_RemoveRelation" xml:space="preserve">
+    <value>Odebrat vazbu</value>
+  </data>
+  <data name="EntityList_CouldNotBeLoaded" xml:space="preserve">
+    <value>Seznam se nepodařilo načíst.</value>
+  </data>
+  <data name="KntActionsMenu_Actions" xml:space="preserve">
+    <value>Akce ...</value>
+  </data>
+  <data name="KntFolderPicker_ResetFolder" xml:space="preserve">
+    <value>Vymazat složku</value>
+  </data>
+  <data name="KntReportPreview_Generating" xml:space="preserve">
+    <value>Vytváří se sestava ...</value>
+  </data>
 </root>

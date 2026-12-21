@@ -126,7 +126,7 @@ public class KntSignIn
     {
         if (result == null || !result.success)
         {
-            await dialogService.Alert(result?.error ?? WebTexts.SignIn_TheUserCouldNotBeSigned, WebTexts.SignIn_Error, new AlertOptions { OkButtonText = "OK" });
+            await dialogService.Alert(result?.error ?? WebTexts.SignIn_TheUserCouldNotBeSigned, WebTexts.SignIn_Error, new AlertOptions { OkButtonText = WebTexts.NoteTaskEditor_Ok });
             return;
         }
 

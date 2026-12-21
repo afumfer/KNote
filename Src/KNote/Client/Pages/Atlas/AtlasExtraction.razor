@@ -216,7 +216,7 @@
     private sealed record Option<T>(string Text, T Value);
 
     private static readonly List<Option<EnumExtractionFormat>> formats =
-        ExtractionSectionRules.Formats.Select(f => new Option<EnumExtractionFormat>(ExtractionDocument.FormatName(f), f)).ToList();
+        ExtractionSectionRules.Formats.Select(f => new Option<EnumExtractionFormat>(KntConst.ExtractionFormat[f], f)).ToList();
 
     private static string WordsHelp => string.Format(WebTexts.AtlasExtraction_FromTo, ExtractionDocument.MinWords, ExtractionDocument.MaxWords);
 

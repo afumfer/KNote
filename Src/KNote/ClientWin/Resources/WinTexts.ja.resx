@@ -1113,12 +1113,6 @@
   <data name="NotesFilterParamForm_LabelSavedFilters" xml:space="preserve">
     <value>保存済みフィルター:</value>
   </data>
-  <data name="NotesFilterParamForm_ButtonSaveFilter" xml:space="preserve">
-    <value>保存</value>
-  </data>
-  <data name="NotesFilterParamForm_ButtonSaveAsNewFilter" xml:space="preserve">
-    <value>新規として保存 ...</value>
-  </data>
   <data name="NotesFilterParamForm_LabelRepository" xml:space="preserve">
     <value>リポジトリ:</value>
   </data>
@@ -4502,5 +4496,107 @@
   </data>
   <data name="NotesFilterParamForm_LabelHelp" xml:space="preserve">
     <value>以下の条件をすべて満たすノートを検索します (空欄の項目は無視されます)。</value>
+  </data>
+  <data name="KntScriptConsoleForm_Text" xml:space="preserve">
+    <value>KntScript - コンソール</value>
+  </data>
+  <data name="KntScriptConsoleForm_ToolStripConsole" xml:space="preserve">
+    <value>KntScript コンソール</value>
+  </data>
+  <data name="KntScriptConsoleForm_ButtonNew" xml:space="preserve">
+    <value>新規</value>
+  </data>
+  <data name="KntScriptConsoleForm_ButtonOpen" xml:space="preserve">
+    <value>開く</value>
+  </data>
+  <data name="KntScriptConsoleForm_ButtonSave" xml:space="preserve">
+    <value>保存</value>
+  </data>
+  <data name="KntScriptConsoleForm_ButtonInsertCode" xml:space="preserve">
+    <value>コード スニペットを挿入 ...</value>
+  </data>
+  <data name="KntScriptConsoleForm_LabelLanguage" xml:space="preserve">
+    <value>言語:</value>
+  </data>
+  <data name="KntScriptConsoleForm_ButtonRun" xml:space="preserve">
+    <value>実行</value>
+  </data>
+  <data name="KntScriptConsoleForm_ButtonRunIntegrated" xml:space="preserve">
+    <value>統合出力コンソールで実行</value>
+  </data>
+  <data name="KntScriptConsoleForm_ButtonRunStdOut" xml:space="preserve">
+    <value>標準出力 (stdout) で実行</value>
+  </data>
+  <data name="KntScriptConsoleForm_LabelInput" xml:space="preserve">
+    <value>入力:</value>
+  </data>
+  <data name="KntScriptConsoleForm_ButtonCloseInput" xml:space="preserve">
+    <value>stdin を閉じる</value>
+  </data>
+  <data name="KntScriptConsole_Title" xml:space="preserve">
+    <value>KntScript - コンソール ({0})</value>
+  </data>
+  <data name="KntScriptConsole_ScriptFiles" xml:space="preserve">
+    <value>スクリプト ファイル</value>
+  </data>
+  <data name="KntScriptConsole_File" xml:space="preserve">
+    <value>{0} ファイル</value>
+  </data>
+  <data name="KntScriptConsole_NaturalLanguagePrompt" xml:space="preserve">
+    <value>自然言語のプロンプト</value>
+  </data>
+  <data name="KntScriptConsole_OpenScriptFile" xml:space="preserve">
+    <value>スクリプト ファイルを開く</value>
+  </data>
+  <data name="KntScriptConsole_SaveScriptFile" xml:space="preserve">
+    <value>スクリプト ファイルを保存</value>
+  </data>
+  <data name="KntScriptConsole_NoCodeToRun" xml:space="preserve">
+    <value>実行するコードがありません。</value>
+  </data>
+  <data name="KntScriptConsole_DiscardChanges" xml:space="preserve">
+    <value>コードに保存されていない変更があります。破棄しますか?</value>
+  </data>
+  <data name="KntScriptConsole_FileNotFound" xml:space="preserve">
+    <value>ソース コード ファイルが存在しません。</value>
+  </data>
+  <data name="KntScriptConsole_RunningCode" xml:space="preserve">
+    <value>コードを実行中 ...</value>
+  </data>
+  <data name="KntScriptConsole_AScriptIsAlreadyRunning" xml:space="preserve">
+    <value>スクリプトが既に実行中です。「{0}」を使うか、終了を待ってから別のスクリプトを開始してください。</value>
+  </data>
+  <data name="KntScriptConsole_CodeExecuted" xml:space="preserve">
+    <value>{0} コードを実行しました。</value>
+  </data>
+  <data name="KntScriptConsole_ProcessExited" xml:space="preserve">
+    <value>プロセスが終了しました (コード {0})。</value>
+  </data>
+  <data name="KntScriptConsole_PromptSent" xml:space="preserve">
+    <value>自然言語のプロンプトを KNote AI アシスタントに送信しました。回答はそのウィンドウを見てください。</value>
+  </data>
+  <data name="KntScriptConsole_NoRepositoryForSnippets" xml:space="preserve">
+    <value>コード スニペットを探せるリポジトリがありません。</value>
+  </data>
+  <data name="InOutDevice_CannotClose" xml:space="preserve">
+    <value>スクリプトが終了するまで、このウィンドウを閉じることはできません。</value>
+  </data>
+  <data name="InOutDeviceForm_Text" xml:space="preserve">
+    <value>KntScript 出力コンソール</value>
+  </data>
+  <data name="ReadVarForm_Text" xml:space="preserve">
+    <value>KntScript: 値の入力</value>
+  </data>
+  <data name="ReadVarForm_ButtonCancel" xml:space="preserve">
+    <value>キャンセル(&amp;C)</value>
+  </data>
+  <data name="ReadVarForm_ButtonAcept" xml:space="preserve">
+    <value>承認(&amp;A)</value>
+  </data>
+  <data name="AIAssistant_Stop" xml:space="preserve">
+    <value>停止(&amp;S)</value>
+  </data>
+  <data name="NotesFilterParam_SavedFiltersMenu" xml:space="preserve">
+    <value>フィルターを保存、名前変更、削除</value>
   </data>
 </root>

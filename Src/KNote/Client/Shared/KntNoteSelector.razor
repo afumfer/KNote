@@ -79,7 +79,7 @@
 </KntDialogFrame>
 
 @code {
-    [Parameter] public string Title { get; set; } = "Select note";
+    [Parameter] public string Title { get; set; } = WebTexts.NotePicker_SelectNote;
     // Notes that can't be chosen (shown dimmed).
     [Parameter] public IEnumerable<Guid>? ExcludedNoteIds { get; set; }
 

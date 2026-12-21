@@ -50,6 +50,19 @@ public class TextsLayoutTests
     }
 
     [TestMethod]
+    public void ARadioButtonBesideAnother_IsNotCovered_NotEvenByAPixel()
+    {
+        var words = new RadioButton { Text = "Palabras", AutoSize = true, Location = new Point(100, 90) };
+        var meaning = new RadioButton { Text = "Significado", AutoSize = true, Location = new Point(100 + words.PreferredSize.Width - 2, 90) };
+        using var panel = Container(words, meaning);
+
+        TextsLayout.Fit(panel);
+
+        Assert.AreEqual(100, words.Left);
+        Assert.IsTrue(meaning.Left >= words.Left + words.PreferredSize.Width, "The circle of the second one is still covered.");
+    }
+
+    [TestMethod]
     public void AFieldThatFollowsTheWindow_KeepsItsWidth_AndItsRightMargin()
     {
         _label.Text = "Enviar un correo electrónico de prueba a esta dirección:";
@@ -95,6 +108,19 @@ public class TextsLayoutTests
 
         _field.Top += 6;
         Assert.AreEqual(_field.Top + (_field.Height - _label.Height) / 2, _label.Top);
+    }
+
+    [TestMethod]
+    public void ALabelBesideItsRadioButtons_IsCenteredOnThem()
+    {
+        var label = new Label { Text = "Search by:", AutoSize = true, Location = new Point(10, 95) };
+        var words = new RadioButton { Text = "Words", AutoSize = true, Location = new Point(100, 90) };
+        using var panel = Container(label, words);
+
+        TextsLayout.Fit(panel);
+
+        Assert.AreEqual(90, words.Top);
+        Assert.AreEqual(words.Top + (words.Height - label.Height) / 2, label.Top);
     }
 
     [TestMethod]

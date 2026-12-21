@@ -2305,9 +2305,9 @@ public partial class NoteEditorForm : KntForm, IViewNoteEditorEmbeddable<NoteExt
         itemList.Name = message.KMessageId.ToString();
         itemList.SubItems.Add(message.UserFullName);
         itemList.SubItems.Add(message.AlarmActivated.ToString());
-        itemList.SubItems.Add(message.AlarmType.ToString());
+        itemList.SubItems.Add(KntConst.AlarmType[message.AlarmType]);
         itemList.SubItems.Add(message.AlarmMinutes.ToString());
-        itemList.SubItems.Add(message.NotificationType.ToString());
+        itemList.SubItems.Add(KntConst.NotificationType[message.NotificationType]);
         itemList.SubItems.Add(message.Comment.ToString());
         return itemList;
     }
@@ -2443,9 +2443,9 @@ public partial class NoteEditorForm : KntForm, IViewNoteEditorEmbeddable<NoteExt
         // here (not editable via the message/alarm editor).
         item.Text = message.AlarmDateTime.ToString();
         item.SubItems[2].Text = message.AlarmActivated.ToString();
-        item.SubItems[3].Text = message.AlarmType.ToString();
+        item.SubItems[3].Text = KntConst.AlarmType[message.AlarmType];
         item.SubItems[4].Text = message.AlarmMinutes.ToString();
-        item.SubItems[5].Text = message.NotificationType.ToString();
+        item.SubItems[5].Text = KntConst.NotificationType[message.NotificationType];
         item.SubItems[6].Text = message.Comment.ToString();
     }
 

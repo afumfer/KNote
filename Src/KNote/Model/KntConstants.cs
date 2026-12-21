@@ -2,6 +2,7 @@
 using System.Collections.Generic;
 using System.Linq;
 using System.Text;
+using KNote.Model.Dto;
 using KNote.Model.Resources;
 using static System.Net.WebRequestMethods;
 
@@ -51,6 +52,24 @@ public static class KntConst
         { EnumNotificationType.Email, KntTexts.NotificationType_Email },
         { EnumNotificationType.AppInfo, KntTexts.NotificationType_AppInfo },
         { EnumNotificationType.ExecuteKntScript, KntTexts.NotificationType_ExecuteKntScript }
+    };
+
+    public static Dictionary<EnumResourceKind, string> ResourceKind => new()
+    {
+        { EnumResourceKind.All, KntTexts.ResourceKind_All },
+        { EnumResourceKind.Photos, KntTexts.ResourceKind_Photos },
+        { EnumResourceKind.Documents, KntTexts.ResourceKind_Documents }
+    };
+
+    // As the screens say them; the notes of the extractions say them in English (ExtractionDocument.FormatName).
+    public static Dictionary<EnumExtractionFormat, string> ExtractionFormat => new()
+    {
+        { EnumExtractionFormat.Synthesis, KntTexts.ExtractionFormat_Synthesis },
+        { EnumExtractionFormat.StudyGuide, KntTexts.ExtractionFormat_StudyGuide },
+        { EnumExtractionFormat.Catalog, KntTexts.ExtractionFormat_Catalog },
+        { EnumExtractionFormat.Report, KntTexts.ExtractionFormat_Report },
+        { EnumExtractionFormat.Timeline, KntTexts.ExtractionFormat_Timeline },
+        { EnumExtractionFormat.StoryWithPhotos, KntTexts.ExtractionFormat_StoryWithPhotos }
     };
 
     public static Dictionary<EnumActionType, string> ActionType => new()

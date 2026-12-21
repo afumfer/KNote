@@ -61,8 +61,6 @@ namespace KNote.ClientWin.Views
             this.comboRepositories = new System.Windows.Forms.ComboBox();
             this.labelRepository = new System.Windows.Forms.Label();
             this.labelSavedFilters = new System.Windows.Forms.Label();
-            this.buttonSaveFilter = new System.Windows.Forms.Button();
-            this.buttonSaveAsNewFilter = new System.Windows.Forms.Button();
             this.buttonMoreFilter = new System.Windows.Forms.Button();
             this.comboSavedFilters = new System.Windows.Forms.ComboBox();
             this.labelHelp = new System.Windows.Forms.Label();
@@ -107,8 +105,6 @@ namespace KNote.ClientWin.Views
             this.panelForm.Controls.Add(this.labelTopic);
             this.panelForm.Controls.Add(this.comboSavedFilters);
             this.panelForm.Controls.Add(this.buttonMoreFilter);
-            this.panelForm.Controls.Add(this.buttonSaveAsNewFilter);
-            this.panelForm.Controls.Add(this.buttonSaveFilter);
             this.panelForm.Controls.Add(this.labelSavedFilters);
             this.panelForm.Controls.Add(this.comboRepositories);
             this.panelForm.Controls.Add(this.labelRepository);
@@ -403,42 +399,20 @@ namespace KNote.ClientWin.Views
             // labelSavedFilters
             //
             this.labelSavedFilters.AutoSize = true;
-            this.labelSavedFilters.Location = new System.Drawing.Point(7, 140);
+            this.labelSavedFilters.Location = new System.Drawing.Point(7, 143);
             this.labelSavedFilters.Name = "labelSavedFilters";
             this.labelSavedFilters.Size = new System.Drawing.Size(74, 15);
             this.labelSavedFilters.TabIndex = 6;
             this.labelSavedFilters.Text = "Saved filters:";
             //
-            // buttonSaveFilter
-            //
-            this.buttonSaveFilter.Anchor = ((System.Windows.Forms.AnchorStyles)((System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Right)));
-            this.buttonSaveFilter.Location = new System.Drawing.Point(226, 133);
-            this.buttonSaveFilter.Name = "buttonSaveFilter";
-            this.buttonSaveFilter.Size = new System.Drawing.Size(56, 25);
-            this.buttonSaveFilter.TabIndex = 8;
-            this.buttonSaveFilter.Text = "Save";
-            this.buttonSaveFilter.UseVisualStyleBackColor = true;
-            this.buttonSaveFilter.Click += new System.EventHandler(this.buttonSaveFilter_Click);
-            //
-            // buttonSaveAsNewFilter
-            //
-            this.buttonSaveAsNewFilter.Anchor = ((System.Windows.Forms.AnchorStyles)((System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Right)));
-            this.buttonSaveAsNewFilter.Location = new System.Drawing.Point(286, 133);
-            this.buttonSaveAsNewFilter.Name = "buttonSaveAsNewFilter";
-            this.buttonSaveAsNewFilter.Size = new System.Drawing.Size(112, 25);
-            this.buttonSaveAsNewFilter.TabIndex = 9;
-            this.buttonSaveAsNewFilter.Text = "Save as new ...";
-            this.buttonSaveAsNewFilter.UseVisualStyleBackColor = true;
-            this.buttonSaveAsNewFilter.Click += new System.EventHandler(this.buttonSaveAsNewFilter_Click);
-            //
             // buttonMoreFilter
             //
             this.buttonMoreFilter.Anchor = ((System.Windows.Forms.AnchorStyles)((System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Right)));
-            this.buttonMoreFilter.Location = new System.Drawing.Point(402, 133);
+            this.buttonMoreFilter.Location = new System.Drawing.Point(401, 161);
             this.buttonMoreFilter.Name = "buttonMoreFilter";
-            this.buttonMoreFilter.Size = new System.Drawing.Size(27, 25);
+            this.buttonMoreFilter.Size = new System.Drawing.Size(27, 23);
             this.buttonMoreFilter.TabIndex = 10;
-            this.buttonMoreFilter.Text = "";
+            this.buttonMoreFilter.Text = "...";
             this.buttonMoreFilter.UseVisualStyleBackColor = true;
             this.buttonMoreFilter.Click += new System.EventHandler(this.buttonMoreFilter_Click);
             //
@@ -450,7 +424,7 @@ namespace KNote.ClientWin.Views
             this.comboSavedFilters.FormattingEnabled = true;
             this.comboSavedFilters.Location = new System.Drawing.Point(5, 161);
             this.comboSavedFilters.Name = "comboSavedFilters";
-            this.comboSavedFilters.Size = new System.Drawing.Size(424, 23);
+            this.comboSavedFilters.Size = new System.Drawing.Size(391, 23);
             this.comboSavedFilters.TabIndex = 7;
             this.comboSavedFilters.SelectionChangeCommitted += new System.EventHandler(this.comboSavedFilters_SelectionChangeCommitted);
             //
@@ -575,8 +549,6 @@ namespace KNote.ClientWin.Views
         private System.Windows.Forms.Label labelRepository;
         private System.Windows.Forms.Label labelSavedFilters;
         private System.Windows.Forms.ComboBox comboSavedFilters;
-        private System.Windows.Forms.Button buttonSaveFilter;
-        private System.Windows.Forms.Button buttonSaveAsNewFilter;
         private System.Windows.Forms.Button buttonMoreFilter;
         private System.Windows.Forms.ComboBox comboRepositories;
         private System.Windows.Forms.Label labelTopic;

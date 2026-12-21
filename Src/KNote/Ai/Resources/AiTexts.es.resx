@@ -76,7 +76,7 @@
     <value>{0}, página {1}</value>
   </data>
   <data name="AiSummaryEngine_TheContextOfTheModelTokens" xml:space="preserve">
-    <value>El contexto del modelo ({0} tokens) es demasiado pequeño para este resumen: pide uno más corto, o dale a su proveedor un «Context size» mayor.</value>
+    <value>El contexto del modelo ({0} tokens) es demasiado pequeño para este resumen: pide uno más corto, o dale a su proveedor un «Tamaño del contexto» mayor.</value>
   </data>
   <data name="IKNoteAiToolsHost_ThisApplicationCanTRunThis" xml:space="preserve">
     <value>Esta aplicación no puede hacer esto desde el asistente.</value>

@@ -2817,4 +2817,37 @@
   <data name="NoteRelevance_ChangesMany" xml:space="preserve">
     <value>{0:N0} 項變更待保留。</value>
   </data>
+  <data name="ResourceKind_All" xml:space="preserve">
+    <value>全部</value>
+  </data>
+  <data name="ResourceKind_Photos" xml:space="preserve">
+    <value>相片</value>
+  </data>
+  <data name="ResourceKind_Documents" xml:space="preserve">
+    <value>文件</value>
+  </data>
+  <data name="ExtractionFormat_Synthesis" xml:space="preserve">
+    <value>綜述</value>
+  </data>
+  <data name="ExtractionFormat_StudyGuide" xml:space="preserve">
+    <value>學習指南</value>
+  </data>
+  <data name="ExtractionFormat_Catalog" xml:space="preserve">
+    <value>目錄</value>
+  </data>
+  <data name="ExtractionFormat_Report" xml:space="preserve">
+    <value>報告</value>
+  </data>
+  <data name="ExtractionFormat_Timeline" xml:space="preserve">
+    <value>時間軸</value>
+  </data>
+  <data name="ExtractionFormat_StoryWithPhotos" xml:space="preserve">
+    <value>圖文故事</value>
+  </data>
+  <data name="ExtractionSection_Edited" xml:space="preserve">
+    <value>已編輯</value>
+  </data>
+  <data name="RelationGraph_More" xml:space="preserve">
+    <value>還有 {0} 則</value>
+  </data>
 </root>

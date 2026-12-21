@@ -183,4 +183,13 @@
   <data name="Program_TheSessionIsClosedThePassword" xml:space="preserve">
     <value>会话已关闭: 用户的密码已更改。</value>
   </data>
+  <data name="Users_TheNewPasswordIsSetIn" xml:space="preserve">
+    <value>新密码已在以下存储库中设置：{0}。未能在以下存储库中设置：{1}。</value>
+  </data>
+  <data name="Users_ThePasswordChangedIn" xml:space="preserve">
+    <value>密码已在以下存储库中更改：{0}。</value>
+  </data>
+  <data name="Users_ThePasswordChangedInNotIn" xml:space="preserve">
+    <value>密码已在以下存储库中更改：{0}。未能在以下存储库中更改：{1}。</value>
+  </data>
 </root>

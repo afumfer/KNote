@@ -40,7 +40,7 @@
 @code {
     [Parameter][EditorRequired] public string Title { get; set; } = "";
     [Parameter] public string? Subtitle { get; set; }
-    [Parameter] public string LoadingText { get; set; } = "Generating the report ...";
+    [Parameter] public string LoadingText { get; set; } = WebTexts.KntReportPreview_Generating;
     // Generates the report (a call to IStore.Reports); its errors are already notified.
     [Parameter][EditorRequired] public Func<CancellationToken, Task<Result<ReportDto>>> Load { get; set; } = null!;
 

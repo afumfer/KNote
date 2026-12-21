@@ -24,7 +24,7 @@
 
 @code {
     [Parameter] public string? FolderName { get; set; }
-    [Parameter] public string ResetTitle { get; set; } = "Reset folder";
+    [Parameter] public string ResetTitle { get; set; } = WebTexts.KntFolderPicker_ResetFolder;
     [Parameter] public EventCallback<FolderDto> FolderSelected { get; set; }
     [Parameter] public EventCallback FolderReset { get; set; }
 

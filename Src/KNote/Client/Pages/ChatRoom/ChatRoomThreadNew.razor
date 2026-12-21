@@ -35,7 +35,7 @@
     private class ThreadModel
     {
         [Required(ErrorMessageResourceType = typeof(WebTexts), ErrorMessageResourceName = nameof(WebTexts.ChatRoomThreadNew_TopicRequired))]
-        [RegularExpression(@".*\S.*", ErrorMessage = "The topic is required.")]
+        [RegularExpression(@".*\S.*", ErrorMessageResourceType = typeof(WebTexts), ErrorMessageResourceName = nameof(WebTexts.ChatRoomThreadNew_TopicRequired))]
         [MaxLength(ChatRoomThreadInfoDto.MaxTopicLength)]
         public string? Topic { get; set; }
     }

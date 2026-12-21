@@ -20,4 +20,8 @@
     <value>You can not navigate to the indicated string. ({0})</value>
     <comment>{0}: the error.</comment>
   </data>
+  <data name="EditView_Initializing" xml:space="preserve">
+    <value>(Initializing ...)</value>
+    <comment>State of the navigation view while the browser starts.</comment>
+  </data>
 </root>

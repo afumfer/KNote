@@ -218,7 +218,7 @@ else
             }
             if (result.Entity.Notices.Count > 0)
                 await dialogService.Alert(string.Join(" ", result.Entity.Notices), restored ? WebTexts.NoteEdit_VersionRestored : WebTexts.NoteEdit_Restore,
-                    new AlertOptions { OkButtonText = "Ok" });
+                    new AlertOptions { OkButtonText = WebTexts.NoteTaskEditor_Ok });
         });
         return restored;
     }

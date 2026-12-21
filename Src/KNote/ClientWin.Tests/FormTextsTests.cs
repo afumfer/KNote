@@ -27,7 +27,7 @@ public class FormTextsTests
     // Texts of the designer that are not translated: names, and placeholders the code replaces before they are seen.
     private static readonly HashSet<string> NotTranslated =
     [
-        "KNote", "KNote Atlas", "KNote ServerCOM", "Markdown", "Microsoft SQL Server", "SqLite", "H", "S", "X", "checkAtribute", "toolStripDropDownTools"
+        "KNote", "KNote Atlas", "KNote ServerCOM", "KntScript", "Markdown", "Microsoft SQL Server", "SqLite", "H", "S", "X", "checkAtribute", "toolStripDropDownTools"
     ];
 
     // The projects with forms whose texts are resources, and the resources of their texts.

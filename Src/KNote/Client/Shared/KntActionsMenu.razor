@@ -17,7 +17,7 @@
 
 @code {
     [Parameter][EditorRequired] public IEnumerable<KntAction> Actions { get; set; } = null!;
-    [Parameter] public string Tooltip { get; set; } = "Actions ...";
+    [Parameter] public string Tooltip { get; set; } = WebTexts.KntActionsMenu_Actions;
     [Parameter] public ButtonSize Size { get; set; } = ButtonSize.Small;
     [Parameter] public int TabIndex { get; set; }
 

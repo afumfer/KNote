@@ -116,7 +116,7 @@
         notificationService.Notify(new NotificationMessage
         {
             Severity = NotificationSeverity.Info,
-            Summary = "Print/Export",
+            Summary = WebTexts.NotesPrintExportMenu_PrintExport,
             Detail = string.Format(WebTexts.NotesPrintExportMenu_ThereAreNoNotesInThe, action)
         });
         return false;

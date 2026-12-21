@@ -183,4 +183,13 @@
   <data name="Program_TheSessionIsClosedThePassword" xml:space="preserve">
     <value>セッションは閉じられました: ユーザーのパスワードが変更されました。</value>
   </data>
+  <data name="Users_TheNewPasswordIsSetIn" xml:space="preserve">
+    <value>新しいパスワードを設定したリポジトリ: {0}。設定できなかったリポジトリ: {1}。</value>
+  </data>
+  <data name="Users_ThePasswordChangedIn" xml:space="preserve">
+    <value>パスワードを変更したリポジトリ: {0}。</value>
+  </data>
+  <data name="Users_ThePasswordChangedInNotIn" xml:space="preserve">
+    <value>パスワードを変更したリポジトリ: {0}。変更できなかったリポジトリ: {1}。</value>
+  </data>
 </root>

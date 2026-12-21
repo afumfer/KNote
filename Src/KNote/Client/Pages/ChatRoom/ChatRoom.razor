@@ -74,7 +74,7 @@
                             MessageSent="OnMessageSent" Disabled="@(!Connected)" ShowUsers="true" MaxVisibleUsers="8"
                             ShowUserNames="true" ShowDateSeparator="true" ShowClearButton="false" TimestampFormat="HH:mm"
                             Placeholder="@WebTexts.ChatRoom_WriteAMessageMarkdownOrPaste"
-                            EmptyMessage="No messages yet: write the first one." class="chat-room-chat">
+                            EmptyMessage="@WebTexts.ChatRoom_NoMessagesYet" class="chat-room-chat">
                     <TitleContent>
                         <span class="chat-room-title">
                             <span class="chat-room-topic">@thread.Topic</span>

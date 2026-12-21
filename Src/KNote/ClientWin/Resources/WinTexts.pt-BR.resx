@@ -1113,12 +1113,6 @@
   <data name="NotesFilterParamForm_LabelSavedFilters" xml:space="preserve">
     <value>Filtros salvos:</value>
   </data>
-  <data name="NotesFilterParamForm_ButtonSaveFilter" xml:space="preserve">
-    <value>Salvar</value>
-  </data>
-  <data name="NotesFilterParamForm_ButtonSaveAsNewFilter" xml:space="preserve">
-    <value>Salvar como novo ...</value>
-  </data>
   <data name="NotesFilterParamForm_LabelRepository" xml:space="preserve">
     <value>Repositório:</value>
   </data>
@@ -4502,5 +4496,107 @@
   </data>
   <data name="NotesFilterParamForm_LabelHelp" xml:space="preserve">
     <value>Pesquisa as notas que atendem a todos os critérios abaixo (um campo em branco é ignorado).</value>
+  </data>
+  <data name="KntScriptConsoleForm_Text" xml:space="preserve">
+    <value>KntScript - Console</value>
+  </data>
+  <data name="KntScriptConsoleForm_ToolStripConsole" xml:space="preserve">
+    <value>Console do KntScript</value>
+  </data>
+  <data name="KntScriptConsoleForm_ButtonNew" xml:space="preserve">
+    <value>Novo</value>
+  </data>
+  <data name="KntScriptConsoleForm_ButtonOpen" xml:space="preserve">
+    <value>Abrir</value>
+  </data>
+  <data name="KntScriptConsoleForm_ButtonSave" xml:space="preserve">
+    <value>Salvar</value>
+  </data>
+  <data name="KntScriptConsoleForm_ButtonInsertCode" xml:space="preserve">
+    <value>Inserir trecho de código ...</value>
+  </data>
+  <data name="KntScriptConsoleForm_LabelLanguage" xml:space="preserve">
+    <value>Linguagem:</value>
+  </data>
+  <data name="KntScriptConsoleForm_ButtonRun" xml:space="preserve">
+    <value>Executar</value>
+  </data>
+  <data name="KntScriptConsoleForm_ButtonRunIntegrated" xml:space="preserve">
+    <value>Executar no console de saída integrado</value>
+  </data>
+  <data name="KntScriptConsoleForm_ButtonRunStdOut" xml:space="preserve">
+    <value>Executar na saída padrão (stdout)</value>
+  </data>
+  <data name="KntScriptConsoleForm_LabelInput" xml:space="preserve">
+    <value>Entrada:</value>
+  </data>
+  <data name="KntScriptConsoleForm_ButtonCloseInput" xml:space="preserve">
+    <value>Fechar stdin</value>
+  </data>
+  <data name="KntScriptConsole_Title" xml:space="preserve">
+    <value>KntScript - Console ({0})</value>
+  </data>
+  <data name="KntScriptConsole_ScriptFiles" xml:space="preserve">
+    <value>Arquivos de script</value>
+  </data>
+  <data name="KntScriptConsole_File" xml:space="preserve">
+    <value>Arquivo {0}</value>
+  </data>
+  <data name="KntScriptConsole_NaturalLanguagePrompt" xml:space="preserve">
+    <value>Prompt em linguagem natural</value>
+  </data>
+  <data name="KntScriptConsole_OpenScriptFile" xml:space="preserve">
+    <value>Abrir arquivo de script</value>
+  </data>
+  <data name="KntScriptConsole_SaveScriptFile" xml:space="preserve">
+    <value>Salvar arquivo de script</value>
+  </data>
+  <data name="KntScriptConsole_NoCodeToRun" xml:space="preserve">
+    <value>Não há código para executar.</value>
+  </data>
+  <data name="KntScriptConsole_DiscardChanges" xml:space="preserve">
+    <value>O código tem alterações não salvas. Você quer descartá-las?</value>
+  </data>
+  <data name="KntScriptConsole_FileNotFound" xml:space="preserve">
+    <value>O arquivo de código-fonte não existe.</value>
+  </data>
+  <data name="KntScriptConsole_RunningCode" xml:space="preserve">
+    <value>Executando o código ...</value>
+  </data>
+  <data name="KntScriptConsole_AScriptIsAlreadyRunning" xml:space="preserve">
+    <value>Já há um script em execução: use «{0}» ou espere que ele termine antes de iniciar outro.</value>
+  </data>
+  <data name="KntScriptConsole_CodeExecuted" xml:space="preserve">
+    <value>Código {0} executado.</value>
+  </data>
+  <data name="KntScriptConsole_ProcessExited" xml:space="preserve">
+    <value>Processo encerrado (código {0}).</value>
+  </data>
+  <data name="KntScriptConsole_PromptSent" xml:space="preserve">
+    <value>Prompt em linguagem natural enviado ao assistente de IA do KNote: veja a resposta na janela dele.</value>
+  </data>
+  <data name="KntScriptConsole_NoRepositoryForSnippets" xml:space="preserve">
+    <value>Não há nenhum repositório disponível para procurar trechos de código.</value>
+  </data>
+  <data name="InOutDevice_CannotClose" xml:space="preserve">
+    <value>Você não pode fechar esta janela até que o script termine.</value>
+  </data>
+  <data name="InOutDeviceForm_Text" xml:space="preserve">
+    <value>Console de saída do KntScript</value>
+  </data>
+  <data name="ReadVarForm_Text" xml:space="preserve">
+    <value>KntScript: informar valores</value>
+  </data>
+  <data name="ReadVarForm_ButtonCancel" xml:space="preserve">
+    <value>&amp;Cancelar</value>
+  </data>
+  <data name="ReadVarForm_ButtonAcept" xml:space="preserve">
+    <value>&amp;Aceitar</value>
+  </data>
+  <data name="AIAssistant_Stop" xml:space="preserve">
+    <value>&amp;Parar</value>
+  </data>
+  <data name="NotesFilterParam_SavedFiltersMenu" xml:space="preserve">
+    <value>Salvar, renomear ou excluir filtros</value>
   </data>
 </root>

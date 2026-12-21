@@ -80,7 +80,7 @@ La base de datos nueva trae un usuario administrador de ejemplo, `adminKNote`, c
 
 Un **repositorio** es una base de datos de notas completa, como una libreta independiente: puedes tener uno para el trabajo y otro personal. Al iniciar sesión eliges con cuál trabajar, y puedes cambiar cuando quieras.
 
-La persona administradora gestiona sus repositorios desde la pantalla **This computer** (ver más abajo):
+La persona administradora gestiona sus repositorios desde la pantalla **Este equipo** (ver más abajo):
 
 - **Crear** uno nuevo, vacío.
 - **Vincular** uno que ya exista, indicando dónde está el fichero; por ejemplo, el que usas en la aplicación de escritorio. Los dos programas pueden usarlo a la vez sin estropearlo: la base de datos está preparada para que la lean y escriban varios programas al mismo tiempo. Al vincularlo indicas también la carpeta de sus recursos (imágenes y adjuntos).
@@ -90,16 +90,16 @@ La persona administradora gestiona sus repositorios desde la pantalla **This com
 
 Los cambios se aplican al momento, sin reiniciar nada.
 
-**Si vinculas la base de datos de la aplicación de escritorio**: en la aplicación Web siempre se entra con usuario y contraseña. Si en la aplicación de escritorio entras con tu cuenta de Windows, sin contraseña, primero ponte una desde allí (**My account → Change password**); después podrás entrar con ella en KNote Local.
+**Si vinculas la base de datos de la aplicación de escritorio**: en la aplicación Web siempre se entra con usuario y contraseña. Si en la aplicación de escritorio entras con tu cuenta de Windows, sin contraseña, primero ponte una desde allí (**Herramientas → Usuario → Cambiar la contraseña...**); después podrás entrar con ella en KNote Local.
 
-## La pantalla "This computer"
+## La pantalla "Este equipo"
 
-En el panel de administración hay una pestaña, **This computer** ("Este equipo"), que solo aparece cuando KNote funciona en modo local y solo para quien es administrador. En la versión Web de un servidor normal no aparece, porque allí no tiene sentido configurar "el equipo".
+En el **Panel de administración** hay una pestaña, **Este equipo**, que solo aparece cuando KNote funciona en modo local y solo para quien es administrador. En la versión Web de un servidor normal no aparece, porque allí no tiene sentido configurar "el equipo".
 
 Desde ella se gestionan:
 
 - **Los repositorios**, como se explica arriba.
-- **Los proveedores de inteligencia artificial**: los servicios (OpenAI, Anthropic u Ollama) que usa el asistente de KNote y, con el tipo **Embeddings**, la búsqueda por significado (ver *Búsqueda por significado (KNote Atlas)* en el [manual](Manual_es.md)), con sus **claves de acceso** y un botón **Test** que comprueba cada uno. Una clave de acceso es como la contraseña que te da uno de esos servicios para que puedas usarlo (y, a menudo, para cobrarte). Una vez guardada, la clave nunca se vuelve a mostrar.
+- **Los proveedores de inteligencia artificial**: los servicios (OpenAI, Anthropic u Ollama) que usa el asistente de KNote y, con el tipo **Embeddings**, la búsqueda por significado (ver *Búsqueda por significado (KNote Atlas)* en el [manual](Manual_es.md)), con sus **claves de acceso** y un botón **Probar** que comprueba cada uno. Una clave de acceso es como la contraseña que te da uno de esos servicios para que puedas usarlo (y, a menudo, para cobrarte). Una vez guardada, la clave nunca se vuelve a mostrar.
 - **La cuenta de correo** (el servidor de envío, llamado **SMTP**) para que KNote pueda enviar las alarmas por correo (el envío se enciende en el repositorio, ver *Las alarmas, también en local*).
 - **El puerto**, por si necesitas cambiarlo (se aplica la próxima vez que arranque el servidor).
 - Un botón para **detener el servidor local** si quieres apagarlo del todo.
@@ -119,9 +119,9 @@ Hay una diferencia entre sistemas que conviene saber:
 
 ## Las alarmas, también en local
 
-Las alarmas funcionan igual que en la aplicación Web. Las de aviso en la aplicación (*Application info*) aparecen en la campana de la parte superior y, como la conexión con tu propio ordenador se considera segura, el navegador permite las notificaciones del sistema: las ves aunque KNote no esté en primer plano.
+Las alarmas funcionan igual que en la aplicación Web. Las de aviso en la aplicación (*Información de la aplicación*) aparecen en la campana de la parte superior y, como la conexión con tu propio ordenador se considera segura, el navegador permite las notificaciones del sistema: las ves aunque KNote no esté en primer plano.
 
-Las alarmas por correo (*Email*) las envía el propio servidor local si configuras tu cuenta de correo (**This computer → E-mail**) y las activas en el repositorio, en **Background jobs → Scheduled → Settings ...** (como Admin). Vienen **apagadas de serie**, porque la aplicación de escritorio también puede enviarlas; si las activas, desmarca **Process Email alarms** en las opciones de la aplicación de escritorio para que salgan todas desde un mismo sitio.
+Las alarmas por correo (*Correo electrónico*) las envía el propio servidor local si configuras tu cuenta de correo (**Este equipo → Correo electrónico**) y las activas en el repositorio, en **Trabajos en segundo plano → Programados → Configuración...** (como Admin). Vienen **apagadas de serie**, porque la aplicación de escritorio también puede enviarlas; si las activas, desmarca **Procesar las alarmas por correo electrónico** en las opciones de la aplicación de escritorio para que salgan todas desde un mismo sitio.
 
 ## Seguridad sin complicaciones
 
@@ -157,7 +157,7 @@ Para que el servidor arranque al iniciar sesión, añade `-StartAtSignIn` (Windo
 
 - **Otro programa usa el puerto de KNote**: el lanzador te lo dice. Abre KNote una vez con otro puerto, `KNote.Launcher --port 5300` (en Mac y Linux, `dotnet KNote.Launcher.dll --port 5300` desde la carpeta donde está instalado); KNote lo recuerda para las próximas veces.
 - **Falta el .NET Runtime 10 o el ASP.NET Core Runtime 10**: el lanzador te lo dice (o, si falta el .NET Runtime, Windows dice que hay que instalar .NET para ejecutar la aplicación); instala lo que se indica arriba (en Windows, el Hosting Bundle) y vuelve a abrir KNote.
-- **Detener el servidor local**: **panel de administración → This computer → Stop local server**, o `KNote.Launcher --stop`.
+- **Detener el servidor local**: **Panel de administración → Este equipo → Parar el servidor local**, o `KNote.Launcher --stop`.
 - **Para averiguar qué pasó**: los registros del lanzador (`launcher.log`) y del servidor están en la carpeta `Logs` de tu carpeta de datos.
 
 ## Convivencia con lo que ya existe

@@ -2817,4 +2817,37 @@
   <data name="NoteRelevance_ChangesMany" xml:space="preserve">
     <value>Изменений для сохранения: {0:N0}.</value>
   </data>
+  <data name="ResourceKind_All" xml:space="preserve">
+    <value>Все</value>
+  </data>
+  <data name="ResourceKind_Photos" xml:space="preserve">
+    <value>Фото</value>
+  </data>
+  <data name="ResourceKind_Documents" xml:space="preserve">
+    <value>Документы</value>
+  </data>
+  <data name="ExtractionFormat_Synthesis" xml:space="preserve">
+    <value>Обобщение</value>
+  </data>
+  <data name="ExtractionFormat_StudyGuide" xml:space="preserve">
+    <value>Учебное пособие</value>
+  </data>
+  <data name="ExtractionFormat_Catalog" xml:space="preserve">
+    <value>Каталог</value>
+  </data>
+  <data name="ExtractionFormat_Report" xml:space="preserve">
+    <value>Отчёт</value>
+  </data>
+  <data name="ExtractionFormat_Timeline" xml:space="preserve">
+    <value>Хронология</value>
+  </data>
+  <data name="ExtractionFormat_StoryWithPhotos" xml:space="preserve">
+    <value>История с фотографиями</value>
+  </data>
+  <data name="ExtractionSection_Edited" xml:space="preserve">
+    <value>изменено</value>
+  </data>
+  <data name="RelationGraph_More" xml:space="preserve">
+    <value>ещё {0}</value>
+  </data>
 </root>

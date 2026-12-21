@@ -18,4 +18,7 @@
   <data name="EditView_CannotNavigate" xml:space="preserve">
     <value>No se puede mostrar el contenido indicado. ({0})</value>
   </data>
+  <data name="EditView_Initializing" xml:space="preserve">
+    <value>(Iniciando...)</value>
+  </data>
 </root>

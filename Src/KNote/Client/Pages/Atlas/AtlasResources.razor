@@ -171,7 +171,7 @@
         var options = Options;
         if (options.NeedsImages ? !describer.Entity.Available : !describer.Entity.CanSummarize)
         {
-            await dialogService.Alert(describer.Entity.Message, ResourceProcessingTexts.Title, new AlertOptions { OkButtonText = "OK" });
+            await dialogService.Alert(describer.Entity.Message, ResourceProcessingTexts.Title, new AlertOptions { OkButtonText = WebTexts.NoteTaskEditor_Ok });
             return;
         }
         var confirmed = await dialogService.Confirm(ResourceProcessingTexts.RunConfirmation(status, options, describer.Entity), ResourceProcessingTexts.Title,

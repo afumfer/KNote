@@ -4221,4 +4221,34 @@
   <data name="FolderDialogs_No" xml:space="preserve">
     <value>Nie</value>
   </data>
+  <data name="Schedule_TimeOfDay" xml:space="preserve">
+    <value>Godzina</value>
+  </data>
+  <data name="ChatRoom_NoMessagesYet" xml:space="preserve">
+    <value>Nie ma jeszcze wiadomości: napisz pierwszą.</value>
+  </data>
+  <data name="NotesFilter_FilteredNotes" xml:space="preserve">
+    <value>Przefiltrowane notatki</value>
+  </data>
+  <data name="NotesList_NoNotesYet" xml:space="preserve">
+    <value>Nie ma tu jeszcze notatek</value>
+  </data>
+  <data name="NoteTraceNotes_EditRelation" xml:space="preserve">
+    <value>Edytuj powiązanie</value>
+  </data>
+  <data name="NoteTraceNotes_RemoveRelation" xml:space="preserve">
+    <value>Usuń powiązanie</value>
+  </data>
+  <data name="EntityList_CouldNotBeLoaded" xml:space="preserve">
+    <value>Nie udało się wczytać listy.</value>
+  </data>
+  <data name="KntActionsMenu_Actions" xml:space="preserve">
+    <value>Akcje ...</value>
+  </data>
+  <data name="KntFolderPicker_ResetFolder" xml:space="preserve">
+    <value>Wyczyść folder</value>
+  </data>
+  <data name="KntReportPreview_Generating" xml:space="preserve">
+    <value>Tworzenie raportu ...</value>
+  </data>
 </root>

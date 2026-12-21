@@ -183,4 +183,16 @@
   <data name="Program_TheSessionIsClosedThePassword" xml:space="preserve">
     <value>The session is closed: the password of the user has changed.</value>
   </data>
+  <data name="Users_TheNewPasswordIsSetIn" xml:space="preserve">
+    <value>The new password is set in: {0}. It couldn't be set in: {1}.</value>
+    <comment>{0}: repositories; {1}: repositories with their error.</comment>
+  </data>
+  <data name="Users_ThePasswordChangedIn" xml:space="preserve">
+    <value>The password changed in: {0}.</value>
+    <comment>{0}: repositories.</comment>
+  </data>
+  <data name="Users_ThePasswordChangedInNotIn" xml:space="preserve">
+    <value>The password changed in: {0}. It couldn't be changed in: {1}.</value>
+    <comment>{0}: repositories; {1}: repositories with their error.</comment>
+  </data>
 </root>

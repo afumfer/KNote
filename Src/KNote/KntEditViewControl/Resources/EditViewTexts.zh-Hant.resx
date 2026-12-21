@@ -18,4 +18,7 @@
   <data name="EditView_CannotNavigate" xml:space="preserve">
     <value>無法瀏覽至指定的字串。({0})</value>
   </data>
+  <data name="EditView_Initializing" xml:space="preserve">
+    <value>(正在初始化 ...)</value>
+  </data>
 </root>

@@ -183,4 +183,13 @@
   <data name="Program_TheSessionIsClosedThePassword" xml:space="preserve">
     <value>Oturum kapatıldı: kullanıcının parolası değişti.</value>
   </data>
+  <data name="Users_TheNewPasswordIsSetIn" xml:space="preserve">
+    <value>Yeni parola şuralarda ayarlandı: {0}. Şuralarda ayarlanamadı: {1}.</value>
+  </data>
+  <data name="Users_ThePasswordChangedIn" xml:space="preserve">
+    <value>Parola şuralarda değiştirildi: {0}.</value>
+  </data>
+  <data name="Users_ThePasswordChangedInNotIn" xml:space="preserve">
+    <value>Parola şuralarda değiştirildi: {0}. Şuralarda değiştirilemedi: {1}.</value>
+  </data>
 </root>

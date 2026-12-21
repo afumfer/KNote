@@ -50,7 +50,7 @@
                         <RadzenColumn Size="12" SizeSM="4">
                             @if (job.Daily)
                             {
-                                <KntField Label="@WebTexts.NoteKTasks_Time" Help="@JobTexts.TimeHelp">
+                                <KntField Label="@WebTexts.Schedule_TimeOfDay" Help="@JobTexts.TimeHelp">
                                     <RadzenTextBox @bind-Value="@job.At" MaxLength="5" Disabled="@saving.IsBusy" />
                                 </KntField>
                             }

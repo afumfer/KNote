@@ -2886,4 +2886,48 @@
     <value>{0:N0} changes to keep.</value>
     <comment>What «Review selection» would keep</comment>
   </data>
+  <data name="ResourceKind_All" xml:space="preserve">
+    <value>All</value>
+    <comment>What the search by meaning looks for: the notes, not only the photos or the documents.</comment>
+  </data>
+  <data name="ResourceKind_Photos" xml:space="preserve">
+    <value>Photos</value>
+    <comment>What the search by meaning looks for.</comment>
+  </data>
+  <data name="ResourceKind_Documents" xml:space="preserve">
+    <value>Documents</value>
+    <comment>What the search by meaning looks for.</comment>
+  </data>
+  <data name="ExtractionFormat_Synthesis" xml:space="preserve">
+    <value>Synthesis</value>
+    <comment>Format of «Extract knowledge» (the document of the note says it in English).</comment>
+  </data>
+  <data name="ExtractionFormat_StudyGuide" xml:space="preserve">
+    <value>Study guide</value>
+    <comment>Format of «Extract knowledge».</comment>
+  </data>
+  <data name="ExtractionFormat_Catalog" xml:space="preserve">
+    <value>Catalog</value>
+    <comment>Format of «Extract knowledge».</comment>
+  </data>
+  <data name="ExtractionFormat_Report" xml:space="preserve">
+    <value>Report</value>
+    <comment>Format of «Extract knowledge».</comment>
+  </data>
+  <data name="ExtractionFormat_Timeline" xml:space="preserve">
+    <value>Timeline</value>
+    <comment>Format of «Extract knowledge».</comment>
+  </data>
+  <data name="ExtractionFormat_StoryWithPhotos" xml:space="preserve">
+    <value>Story with photos</value>
+    <comment>Format of «Extract knowledge».</comment>
+  </data>
+  <data name="ExtractionSection_Edited" xml:space="preserve">
+    <value>edited</value>
+    <comment>State of a saved extraction: a person changed its text.</comment>
+  </data>
+  <data name="RelationGraph_More" xml:space="preserve">
+    <value>+{0} more</value>
+    <comment>The graph of the relations: a note with more relations than the ones drawn.</comment>
+  </data>
 </root>

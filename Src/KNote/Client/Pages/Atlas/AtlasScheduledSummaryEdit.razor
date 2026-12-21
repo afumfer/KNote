@@ -51,7 +51,7 @@
                     }
                 </RadzenColumn>
                 <RadzenColumn Size="12" SizeSM="4">
-                    <KntField Label="@WebTexts.NoteKTasks_Time" Component="ScheduleTime" Help="@WebTexts.AtlasScheduledSummaryEdit_OfTheInstallationThatMakesIt">
+                    <KntField Label="@WebTexts.Schedule_TimeOfDay" Component="ScheduleTime" Help="@WebTexts.AtlasScheduledSummaryEdit_OfTheInstallationThatMakesIt">
                         <RadzenDropDown Name="ScheduleTime" TValue="int" @bind-Value="@schedule.TimeOfDayMinutes" Data="@times"
                                         TextProperty="Text" ValueProperty="Minutes" />
                     </KntField>

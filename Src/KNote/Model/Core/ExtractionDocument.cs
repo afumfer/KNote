@@ -51,7 +51,7 @@ public static class ExtractionDocument
 
     public static int ClampWords(int words) => Math.Clamp(words <= 0 ? DefaultWords : words, MinWords, MaxWords);
 
-    /// <summary>The name of a format, as the screens and the document say it.</summary>
+    /// <summary>The name of a format, as the document (the note) and the cards of the assistant say it; the screens: KntConst.ExtractionFormat.</summary>
     public static string FormatName(EnumExtractionFormat format) => format switch
     {
         EnumExtractionFormat.StudyGuide => "Study guide",

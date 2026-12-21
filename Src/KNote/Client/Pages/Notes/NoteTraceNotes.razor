@@ -40,7 +40,7 @@
     {
         var list = Ordered(outgoing ? TraceNotes.TraceNotesTo : TraceNotes.TraceNotesFrom);
 
-        <section class="knt-trace-panel" aria-label="@(outgoing ? "Trace notes to" : "Trace notes from")">
+        <section class="knt-trace-panel" aria-label="@(outgoing ? WebTexts.NoteTraceNotes_TraceNotesTo : WebTexts.NoteTraceNotes_TraceNotesFrom)">
             <div class="knt-trace-panel-head">
                 <span class="knt-trace-panel-icon"><RadzenIcon Icon="@(outgoing ? "call_made" : "call_received")" /></span>
                 <div class="knt-trace-panel-caption">
@@ -91,11 +91,11 @@
                             </div>
                             <div class="knt-trace-actions">
                                 <RadzenButton Icon="open_in_new" Variant="Variant.Text" ButtonStyle="ButtonStyle.Base" Size="ButtonSize.Small"
-                                              Click="() => OnOpenNote.InvokeAsync(traceNote)" MouseEnter="@(args => tooltipService.Open(args, "Open note"))" />
+                                              Click="() => OnOpenNote.InvokeAsync(traceNote)" MouseEnter="@(args => tooltipService.Open(args, WebTexts.NoteSuggestedRelations_OpenNote))" />
                                 <RadzenButton Icon="edit" Variant="Variant.Text" ButtonStyle="ButtonStyle.Base" Size="ButtonSize.Small"
-                                              Click="() => OnEdit.InvokeAsync(traceNote)" Disabled="@Busy" MouseEnter="@(args => tooltipService.Open(args, "Edit relation"))" />
+                                              Click="() => OnEdit.InvokeAsync(traceNote)" Disabled="@Busy" MouseEnter="@(args => tooltipService.Open(args, WebTexts.NoteTraceNotes_EditRelation))" />
                                 <RadzenButton Icon="link_off" Variant="Variant.Text" ButtonStyle="ButtonStyle.Danger" Size="ButtonSize.Small"
-                                              Click="() => OnDelete.InvokeAsync(traceNote)" Disabled="@Busy" MouseEnter="@(args => tooltipService.Open(args, "Remove relation"))" />
+                                              Click="() => OnDelete.InvokeAsync(traceNote)" Disabled="@Busy" MouseEnter="@(args => tooltipService.Open(args, WebTexts.NoteTraceNotes_RemoveRelation))" />
                             </div>
                         </div>
                     }

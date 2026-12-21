@@ -1480,14 +1480,6 @@
     <value>Saved filters:</value>
     <comment>labelSavedFilters of NotesFilterParamForm.</comment>
   </data>
-  <data name="NotesFilterParamForm_ButtonSaveFilter" xml:space="preserve">
-    <value>Save</value>
-    <comment>buttonSaveFilter of NotesFilterParamForm.</comment>
-  </data>
-  <data name="NotesFilterParamForm_ButtonSaveAsNewFilter" xml:space="preserve">
-    <value>Save as new ...</value>
-    <comment>buttonSaveAsNewFilter of NotesFilterParamForm.</comment>
-  </data>
   <data name="NotesFilterParamForm_LabelRepository" xml:space="preserve">
     <value>Repository:</value>
     <comment>labelRepository of NotesFilterParamForm.</comment>
@@ -4782,7 +4774,7 @@
   </data>
   <data name="ScheduledSummaryEditor_Time" xml:space="preserve">
     <value>Time</value>
-  </data>
+  <comment>The time of the day (not a duration).</comment></data>
   <data name="ScheduledSummaryEditor_OfTheInstallationThatMakesIt" xml:space="preserve">
     <value>Of the installation that makes it.</value>
   </data>
@@ -5169,5 +5161,133 @@
   </data>
   <data name="NotesFilterParamForm_LabelHelp" xml:space="preserve">
     <value>Search notes matching all the criteria below (leave a field blank to ignore it).</value>
+  </data>
+  <data name="KntScriptConsoleForm_Text" xml:space="preserve">
+    <value>KntScript - Console</value>
+    <comment>Title of KntScriptConsoleForm.</comment>
+  </data>
+  <data name="KntScriptConsoleForm_ToolStripConsole" xml:space="preserve">
+    <value>KntScript console</value>
+    <comment>toolStripConsole of KntScriptConsoleForm.</comment>
+  </data>
+  <data name="KntScriptConsoleForm_ButtonNew" xml:space="preserve">
+    <value>New</value>
+    <comment>buttonNew of KntScriptConsoleForm: empty code.</comment>
+  </data>
+  <data name="KntScriptConsoleForm_ButtonOpen" xml:space="preserve">
+    <value>Open</value>
+    <comment>buttonOpen of KntScriptConsoleForm.</comment>
+  </data>
+  <data name="KntScriptConsoleForm_ButtonSave" xml:space="preserve">
+    <value>Save</value>
+    <comment>buttonSave of KntScriptConsoleForm.</comment>
+  </data>
+  <data name="KntScriptConsoleForm_ButtonInsertCode" xml:space="preserve">
+    <value>Insert code snippet ...</value>
+    <comment>buttonInsertCode of KntScriptConsoleForm.</comment>
+  </data>
+  <data name="KntScriptConsoleForm_LabelLanguage" xml:space="preserve">
+    <value>Language:</value>
+    <comment>labelLanguage of KntScriptConsoleForm (the language of the script).</comment>
+  </data>
+  <data name="KntScriptConsoleForm_ButtonRun" xml:space="preserve">
+    <value>Run</value>
+    <comment>buttonRun of KntScriptConsoleForm.</comment>
+  </data>
+  <data name="KntScriptConsoleForm_ButtonRunIntegrated" xml:space="preserve">
+    <value>Run in integrated output console</value>
+    <comment>buttonRunIntegrated of KntScriptConsoleForm.</comment>
+  </data>
+  <data name="KntScriptConsoleForm_ButtonRunStdOut" xml:space="preserve">
+    <value>Run in standard output (stdout)</value>
+    <comment>buttonRunStdOut of KntScriptConsoleForm.</comment>
+  </data>
+  <data name="KntScriptConsoleForm_LabelInput" xml:space="preserve">
+    <value>Input:</value>
+    <comment>labelInput of KntScriptConsoleForm: what is sent to the script that runs.</comment>
+  </data>
+  <data name="KntScriptConsoleForm_ButtonCloseInput" xml:space="preserve">
+    <value>Close stdin</value>
+    <comment>buttonCloseInput of KntScriptConsoleForm (KntScriptConsole_AScriptIsAlreadyRunning says its name).</comment>
+  </data>
+  <data name="KntScriptConsole_Title" xml:space="preserve">
+    <value>KntScript - Console ({0})</value>
+    <comment>Title of the console that runs the script of a note: {0} its language (cs, py, js).</comment>
+  </data>
+  <data name="KntScriptConsole_ScriptFiles" xml:space="preserve">
+    <value>Script files</value>
+    <comment>Filter of the dialog to open a file.</comment>
+  </data>
+  <data name="KntScriptConsole_File" xml:space="preserve">
+    <value>{0} file</value>
+    <comment>Filter of the dialogs to open and save a file: {0} a script language (KntScript, C#, Python, JavaScript).</comment>
+  </data>
+  <data name="KntScriptConsole_NaturalLanguagePrompt" xml:space="preserve">
+    <value>Natural language prompt</value>
+    <comment>Filter of the dialogs to open and save a file.</comment>
+  </data>
+  <data name="KntScriptConsole_OpenScriptFile" xml:space="preserve">
+    <value>Open script file</value>
+  </data>
+  <data name="KntScriptConsole_SaveScriptFile" xml:space="preserve">
+    <value>Save script file</value>
+  </data>
+  <data name="KntScriptConsole_NoCodeToRun" xml:space="preserve">
+    <value>There is no code to run.</value>
+  </data>
+  <data name="KntScriptConsole_DiscardChanges" xml:space="preserve">
+    <value>The code has unsaved changes. Do you want to discard them?</value>
+  </data>
+  <data name="KntScriptConsole_FileNotFound" xml:space="preserve">
+    <value>The source code file does not exist.</value>
+  </data>
+  <data name="KntScriptConsole_RunningCode" xml:space="preserve">
+    <value>Running code ...</value>
+  </data>
+  <data name="KntScriptConsole_AScriptIsAlreadyRunning" xml:space="preserve">
+    <value>A script is already running: use «{0}» or wait for it to finish before starting another one.</value>
+    <comment>{0}: the button KntScriptConsoleForm_ButtonCloseInput.</comment>
+  </data>
+  <data name="KntScriptConsole_CodeExecuted" xml:space="preserve">
+    <value>{0} code executed.</value>
+    <comment>Written in the output of the console when the code ends: {0} a script language (KntScript, C#, Python, JavaScript).</comment>
+  </data>
+  <data name="KntScriptConsole_ProcessExited" xml:space="preserve">
+    <value>Process exited (code {0}).</value>
+    <comment>Written in the output of the console when the script ends: {0} the exit code of its process.</comment>
+  </data>
+  <data name="KntScriptConsole_PromptSent" xml:space="preserve">
+    <value>Natural language prompt sent to the KNote AI Assistant: see its window for the response.</value>
+    <comment>Written in the output of the console.</comment>
+  </data>
+  <data name="KntScriptConsole_NoRepositoryForSnippets" xml:space="preserve">
+    <value>There is no repository available to look for code snippets.</value>
+  </data>
+  <data name="InOutDevice_CannotClose" xml:space="preserve">
+    <value>You cannot close this window until the script finishes.</value>
+  </data>
+  <data name="InOutDeviceForm_Text" xml:space="preserve">
+    <value>KntScript output console</value>
+    <comment>Title of InOutDeviceForm.</comment>
+  </data>
+  <data name="ReadVarForm_Text" xml:space="preserve">
+    <value>KntScript read vars</value>
+    <comment>Title of ReadVarForm: the values that a script asks for.</comment>
+  </data>
+  <data name="ReadVarForm_ButtonCancel" xml:space="preserve">
+    <value>&amp;Cancel</value>
+    <comment>buttonCancel of ReadVarForm.</comment>
+  </data>
+  <data name="ReadVarForm_ButtonAcept" xml:space="preserve">
+    <value>&amp;Accept</value>
+    <comment>buttonAcept of ReadVarForm.</comment>
+  </data>
+  <data name="AIAssistant_Stop" xml:space="preserve">
+    <value>&amp;Stop</value>
+    <comment>The button that stops the answer (Send while it doesn't answer).</comment>
+  </data>
+  <data name="NotesFilterParam_SavedFiltersMenu" xml:space="preserve">
+    <value>Save, rename or delete filters</value>
+    <comment>Tooltip of the menu of the saved filters.</comment>
   </data>
 </root>

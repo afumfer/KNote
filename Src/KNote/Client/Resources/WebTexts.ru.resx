@@ -4221,4 +4221,34 @@
   <data name="FolderDialogs_No" xml:space="preserve">
     <value>Нет</value>
   </data>
+  <data name="Schedule_TimeOfDay" xml:space="preserve">
+    <value>Время</value>
+  </data>
+  <data name="ChatRoom_NoMessagesYet" xml:space="preserve">
+    <value>Сообщений пока нет: напишите первое.</value>
+  </data>
+  <data name="NotesFilter_FilteredNotes" xml:space="preserve">
+    <value>Отфильтрованные заметки</value>
+  </data>
+  <data name="NotesList_NoNotesYet" xml:space="preserve">
+    <value>Здесь пока нет заметок</value>
+  </data>
+  <data name="NoteTraceNotes_EditRelation" xml:space="preserve">
+    <value>Изменить связь</value>
+  </data>
+  <data name="NoteTraceNotes_RemoveRelation" xml:space="preserve">
+    <value>Удалить связь</value>
+  </data>
+  <data name="EntityList_CouldNotBeLoaded" xml:space="preserve">
+    <value>Не удалось загрузить список.</value>
+  </data>
+  <data name="KntActionsMenu_Actions" xml:space="preserve">
+    <value>Действия ...</value>
+  </data>
+  <data name="KntFolderPicker_ResetFolder" xml:space="preserve">
+    <value>Сбросить папку</value>
+  </data>
+  <data name="KntReportPreview_Generating" xml:space="preserve">
+    <value>Создаётся отчёт ...</value>
+  </data>
 </root>

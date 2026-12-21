@@ -1555,7 +1555,7 @@
     <value>Bitti</value>
   </data>
   <data name="NoteKTasks_Time" xml:space="preserve">
-    <value>Saat</value>
+    <value>Süre</value>
   </data>
   <data name="NoteKTasks_NoDescription" xml:space="preserve">
     <value>Açıklama yok.</value>
@@ -4220,5 +4220,35 @@
   </data>
   <data name="FolderDialogs_No" xml:space="preserve">
     <value>Hayır</value>
+  </data>
+  <data name="Schedule_TimeOfDay" xml:space="preserve">
+    <value>Saat</value>
+  </data>
+  <data name="ChatRoom_NoMessagesYet" xml:space="preserve">
+    <value>Henüz mesaj yok: ilkini yazın.</value>
+  </data>
+  <data name="NotesFilter_FilteredNotes" xml:space="preserve">
+    <value>Filtrelenen notlar</value>
+  </data>
+  <data name="NotesList_NoNotesYet" xml:space="preserve">
+    <value>Burada henüz not yok</value>
+  </data>
+  <data name="NoteTraceNotes_EditRelation" xml:space="preserve">
+    <value>Bağlantıyı düzenle</value>
+  </data>
+  <data name="NoteTraceNotes_RemoveRelation" xml:space="preserve">
+    <value>Bağlantıyı kaldır</value>
+  </data>
+  <data name="EntityList_CouldNotBeLoaded" xml:space="preserve">
+    <value>Liste yüklenemedi.</value>
+  </data>
+  <data name="KntActionsMenu_Actions" xml:space="preserve">
+    <value>İşlemler ...</value>
+  </data>
+  <data name="KntFolderPicker_ResetFolder" xml:space="preserve">
+    <value>Klasörü sıfırla</value>
+  </data>
+  <data name="KntReportPreview_Generating" xml:space="preserve">
+    <value>Rapor oluşturuluyor ...</value>
   </data>
 </root>

@@ -23,7 +23,7 @@
             <RadzenMenuItem Text="@WebTexts.NotesFilter_DeleteNote" Icon="delete" Disabled="@(!(notesGrid?.HasCurrent ?? false) || deleting.IsBusy)" Click="@(() => notesGrid!.DeleteCurrentAsync())"></RadzenMenuItem>
             <NotesUtilsMenu Changed="OnNotesRecovered" />
             <NotesViewOptionsMenu Grid="notesGrid" Changed="StateHasChanged" />
-            <NotesPrintExportMenu Grid="notesGrid" Request="ReportRequest" ListName="Filtered notes" />
+            <NotesPrintExportMenu Grid="notesGrid" Request="ReportRequest" ListName="@WebTexts.NotesFilter_FilteredNotes" />
         </RadzenMenu>
     </IndexMenu>
 </KntIndexHeader>

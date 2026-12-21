@@ -3,6 +3,7 @@ using System.Collections.Generic;
 using System.Linq;
 using System.Text;
 using KNote.Model.Dto;
+using KNote.Model.Resources;
 
 namespace KNote.Model.Core;
 
@@ -137,7 +138,7 @@ public static class RelationGraphRules
             var label = $"#{node.NoteNumber} · {Shorten(node.Topic)}";
             text.Append("    ").Append(node.Key).Append("[\"").Append(Escape(label));
             if (node.More > 0)
-                text.Append("<br/>").Append(Escape($"+{node.More} more"));
+                text.Append("<br/>").Append(Escape(string.Format(KntTexts.RelationGraph_More, node.More)));
             text.Append("\"]\n");
         }
 

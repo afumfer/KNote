@@ -183,4 +183,13 @@
   <data name="Program_TheSessionIsClosedThePassword" xml:space="preserve">
     <value>Relace je uzavřena: heslo uživatele se změnilo.</value>
   </data>
+  <data name="Users_TheNewPasswordIsSetIn" xml:space="preserve">
+    <value>Nové heslo je nastaveno v: {0}. Nepodařilo se ho nastavit v: {1}.</value>
+  </data>
+  <data name="Users_ThePasswordChangedIn" xml:space="preserve">
+    <value>Heslo se změnilo v: {0}.</value>
+  </data>
+  <data name="Users_ThePasswordChangedInNotIn" xml:space="preserve">
+    <value>Heslo se změnilo v: {0}. Nepodařilo se ho změnit v: {1}.</value>
+  </data>
 </root>

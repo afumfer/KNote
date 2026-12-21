@@ -524,7 +524,7 @@ namespace KntWebView
         // WebView2ErrorOccurred and leaves CoreWebView2 null, which every caller already checks.
         private async Task InitializeAsync()
         {
-            statusLabel.Text = "(Initializing ......)";
+            statusLabel.Text = KntEditViewControl.Resources.EditViewTexts.EditView_Initializing;
 
             try
             {

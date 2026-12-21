@@ -18,4 +18,7 @@
   <data name="EditView_CannotNavigate" xml:space="preserve">
     <value>Die angegebene Zeichenfolge kann nicht aufgerufen werden. ({0})</value>
   </data>
+  <data name="EditView_Initializing" xml:space="preserve">
+    <value>(Wird initialisiert ...)</value>
+  </data>
 </root>

@@ -1555,7 +1555,7 @@
     <value>Fatto</value>
   </data>
   <data name="NoteKTasks_Time" xml:space="preserve">
-    <value>Ora</value>
+    <value>Tempo</value>
   </data>
   <data name="NoteKTasks_NoDescription" xml:space="preserve">
     <value>Nessuna descrizione.</value>
@@ -4220,5 +4220,35 @@
   </data>
   <data name="FolderDialogs_No" xml:space="preserve">
     <value>No</value>
+  </data>
+  <data name="Schedule_TimeOfDay" xml:space="preserve">
+    <value>Ora</value>
+  </data>
+  <data name="ChatRoom_NoMessagesYet" xml:space="preserve">
+    <value>Ancora nessun messaggio: scrivi il primo.</value>
+  </data>
+  <data name="NotesFilter_FilteredNotes" xml:space="preserve">
+    <value>Note filtrate</value>
+  </data>
+  <data name="NotesList_NoNotesYet" xml:space="preserve">
+    <value>Ancora nessuna nota qui</value>
+  </data>
+  <data name="NoteTraceNotes_EditRelation" xml:space="preserve">
+    <value>Modifica collegamento</value>
+  </data>
+  <data name="NoteTraceNotes_RemoveRelation" xml:space="preserve">
+    <value>Rimuovi collegamento</value>
+  </data>
+  <data name="EntityList_CouldNotBeLoaded" xml:space="preserve">
+    <value>Non è stato possibile caricare l'elenco.</value>
+  </data>
+  <data name="KntActionsMenu_Actions" xml:space="preserve">
+    <value>Azioni ...</value>
+  </data>
+  <data name="KntFolderPicker_ResetFolder" xml:space="preserve">
+    <value>Reimposta cartella</value>
+  </data>
+  <data name="KntReportPreview_Generating" xml:space="preserve">
+    <value>Generazione del report ...</value>
   </data>
 </root>

@@ -1555,7 +1555,7 @@
     <value>完成</value>
   </data>
   <data name="NoteKTasks_Time" xml:space="preserve">
-    <value>时间</value>
+    <value>用时</value>
   </data>
   <data name="NoteKTasks_NoDescription" xml:space="preserve">
     <value>无描述。</value>
@@ -4220,5 +4220,35 @@
   </data>
   <data name="FolderDialogs_No" xml:space="preserve">
     <value>否</value>
+  </data>
+  <data name="Schedule_TimeOfDay" xml:space="preserve">
+    <value>时间</value>
+  </data>
+  <data name="ChatRoom_NoMessagesYet" xml:space="preserve">
+    <value>还没有消息：来写第一条吧。</value>
+  </data>
+  <data name="NotesFilter_FilteredNotes" xml:space="preserve">
+    <value>筛选的笔记</value>
+  </data>
+  <data name="NotesList_NoNotesYet" xml:space="preserve">
+    <value>这里还没有笔记</value>
+  </data>
+  <data name="NoteTraceNotes_EditRelation" xml:space="preserve">
+    <value>编辑链接</value>
+  </data>
+  <data name="NoteTraceNotes_RemoveRelation" xml:space="preserve">
+    <value>移除链接</value>
+  </data>
+  <data name="EntityList_CouldNotBeLoaded" xml:space="preserve">
+    <value>无法加载列表。</value>
+  </data>
+  <data name="KntActionsMenu_Actions" xml:space="preserve">
+    <value>操作 ...</value>
+  </data>
+  <data name="KntFolderPicker_ResetFolder" xml:space="preserve">
+    <value>重置文件夹</value>
+  </data>
+  <data name="KntReportPreview_Generating" xml:space="preserve">
+    <value>正在生成报告 ...</value>
   </data>
 </root>

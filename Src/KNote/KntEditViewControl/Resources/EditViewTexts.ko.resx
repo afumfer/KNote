@@ -18,4 +18,7 @@
   <data name="EditView_CannotNavigate" xml:space="preserve">
     <value>지정한 문자열로 이동할 수 없습니다. ({0})</value>
   </data>
+  <data name="EditView_Initializing" xml:space="preserve">
+    <value>(초기화 중 ...)</value>
+  </data>
 </root>

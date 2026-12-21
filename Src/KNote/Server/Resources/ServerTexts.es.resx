@@ -183,4 +183,13 @@
   <data name="Program_TheSessionIsClosedThePassword" xml:space="preserve">
     <value>La sesión está cerrada: la contraseña del usuario ha cambiado.</value>
   </data>
+  <data name="Users_TheNewPasswordIsSetIn" xml:space="preserve">
+    <value>La contraseña nueva se ha establecido en: {0}. No se ha podido establecer en: {1}.</value>
+  </data>
+  <data name="Users_ThePasswordChangedIn" xml:space="preserve">
+    <value>La contraseña se ha cambiado en: {0}.</value>
+  </data>
+  <data name="Users_ThePasswordChangedInNotIn" xml:space="preserve">
+    <value>La contraseña se ha cambiado en: {0}. No se ha podido cambiar en: {1}.</value>
+  </data>
 </root>

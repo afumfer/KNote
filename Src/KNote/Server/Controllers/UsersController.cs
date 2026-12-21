@@ -362,8 +362,8 @@ public class UsersController : ControllerBase
                     Repositories = changed.Select(c => new RepositoryInfoDto { RepositoryId = c.Repository.RepositoryId, Name = c.Name }).ToList()
                 };
             if (failed.Count > 0)
-                kresApi.Entity.Notice = $"The new password is set in: {string.Join(", ", changed.Select(c => c.Name))}. " +
-                    $"It couldn't be set in: {string.Join("; ", failed.Select(f => $"{f.Name}: {f.Result.ErrorMessage}"))}.";
+                kresApi.Entity.Notice = string.Format(ServerTexts.Users_TheNewPasswordIsSetIn, string.Join(", ", changed.Select(c => c.Name)),
+                    string.Join("; ", failed.Select(f => $"{f.Name}: {f.Result.ErrorMessage}")));
             return Ok(kresApi);
         }
         catch (Exception ex)
@@ -455,8 +455,9 @@ public class UsersController : ControllerBase
 
             kresApi.Entity = await BuildTokenAsync(kresService.Entity);
             if (changed.Count > 1 || failed.Count > 0)
-                kresApi.Entity.Notice = $"The password changed in: {string.Join(", ", changed)}."
-                    + (failed.Count > 0 ? $" It couldn't be changed in: {string.Join("; ", failed)}." : "");
+                kresApi.Entity.Notice = failed.Count > 0
+                    ? string.Format(ServerTexts.Users_ThePasswordChangedInNotIn, string.Join(", ", changed), string.Join("; ", failed))
+                    : string.Format(ServerTexts.Users_ThePasswordChangedIn, string.Join(", ", changed));
             return Ok(kresApi);
         }
         catch (Exception ex)

@@ -50,6 +50,6 @@
     [Parameter] public bool LoadFailed { get; set; }
     [Parameter] public EventCallback Retry { get; set; }
     // Without notes: what the empty state says (e.g. which folder they come from).
-    [Parameter] public string EmptyTitle { get; set; } = "No notes here yet";
+    [Parameter] public string EmptyTitle { get; set; } = WebTexts.NotesList_NoNotesYet;
     [Parameter] public string? EmptyText { get; set; }
 }

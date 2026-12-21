@@ -70,7 +70,7 @@
             toolStripConsole.Name = "toolStripConsole";
             toolStripConsole.Size = new Size(1111, 25);
             toolStripConsole.TabIndex = 9;
-            toolStripConsole.Text = "KntSctipt console";
+            toolStripConsole.Text = "KntScript console";
             // 
             // buttonNew
             // 

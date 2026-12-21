@@ -18,4 +18,7 @@
   <data name="EditView_CannotNavigate" xml:space="preserve">
     <value>指定した文字列に移動できません。({0})</value>
   </data>
+  <data name="EditView_Initializing" xml:space="preserve">
+    <value>(初期化中 ...)</value>
+  </data>
 </root>

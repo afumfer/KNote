@@ -1555,7 +1555,7 @@
     <value>完了</value>
   </data>
   <data name="NoteKTasks_Time" xml:space="preserve">
-    <value>時刻</value>
+    <value>時間</value>
   </data>
   <data name="NoteKTasks_NoDescription" xml:space="preserve">
     <value>説明はありません。</value>
@@ -4220,5 +4220,35 @@
   </data>
   <data name="FolderDialogs_No" xml:space="preserve">
     <value>いいえ</value>
+  </data>
+  <data name="Schedule_TimeOfDay" xml:space="preserve">
+    <value>時刻</value>
+  </data>
+  <data name="ChatRoom_NoMessagesYet" xml:space="preserve">
+    <value>まだメッセージがありません。最初の1件を書いてください。</value>
+  </data>
+  <data name="NotesFilter_FilteredNotes" xml:space="preserve">
+    <value>絞り込んだノート</value>
+  </data>
+  <data name="NotesList_NoNotesYet" xml:space="preserve">
+    <value>ここにはまだノートがありません</value>
+  </data>
+  <data name="NoteTraceNotes_EditRelation" xml:space="preserve">
+    <value>リンクを編集</value>
+  </data>
+  <data name="NoteTraceNotes_RemoveRelation" xml:space="preserve">
+    <value>リンクを削除</value>
+  </data>
+  <data name="EntityList_CouldNotBeLoaded" xml:space="preserve">
+    <value>リストを読み込めませんでした。</value>
+  </data>
+  <data name="KntActionsMenu_Actions" xml:space="preserve">
+    <value>操作 ...</value>
+  </data>
+  <data name="KntFolderPicker_ResetFolder" xml:space="preserve">
+    <value>フォルダーをリセット</value>
+  </data>
+  <data name="KntReportPreview_Generating" xml:space="preserve">
+    <value>レポートを作成中 ...</value>
   </data>
 </root>

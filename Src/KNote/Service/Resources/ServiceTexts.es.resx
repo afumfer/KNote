@@ -391,16 +391,16 @@
     <value>Ninguna nota habla del tema de la ficha: cambia su nombre, o dale notas de las que partir.</value>
   </data>
   <data name="Knowledge_WasEditedByHandKNoteDoesn" xml:space="preserve">
-    <value>«{0}» se editó a mano: KNote no la vuelve a escribir por sí mismo. «Rewrite» sí lo hace (su versión anterior queda en su historial), o escribe en «People's notes», que KNote nunca cambia.</value>
+    <value>«{0}» se editó a mano: KNote no la vuelve a escribir por sí mismo. «Reescribir» sí lo hace (su versión anterior queda en su historial), o escribe en «People's notes», que KNote nunca cambia.</value>
   </data>
   <data name="Knowledge_IsArchivedItIsNotWritten" xml:space="preserve">
     <value>«{0}» está archivada: no se vuelve a escribir.</value>
   </data>
   <data name="Knowledge_TheMaintenanceOfTheKnowledgeBase" xml:space="preserve">
-    <value>El mantenimiento de la base de conocimiento nunca reescribe una ficha: solo una persona pide «Rewrite».</value>
+    <value>El mantenimiento de la base de conocimiento nunca reescribe una ficha: solo una persona pide «Reescribir».</value>
   </data>
   <data name="Knowledge_NothingChangedSinceIsUpTo" xml:space="preserve">
-    <value>Nada ha cambiado desde {0:yyyy-MM-dd HH:mm}: «{1}» está al día. «Rewrite» la vuelve a escribir a partir de todas sus notas.</value>
+    <value>Nada ha cambiado desde {0:yyyy-MM-dd HH:mm}: «{1}» está al día. «Reescribir» la vuelve a escribir a partir de todas sus notas.</value>
   </data>
   <data name="Knowledge_ThereIsNoNoteToStart" xml:space="preserve">
     <value>No hay ninguna nota #{0} de la que partir (o es una nota de KNote).</value>
@@ -412,7 +412,7 @@
     <value>«{0}» se volvió a escribir mientras tanto: vuelve a ponerla al día.</value>
   </data>
   <data name="Knowledge_LostTheHiddenDataKNoteKeeps" xml:space="preserve">
-    <value>«{0}» ha perdido los datos ocultos que KNote guarda al principio (una persona la editó): «Rewrite» la vuelve a escribir con ellos.</value>
+    <value>«{0}» ha perdido los datos ocultos que KNote guarda al principio (una persona la editó): «Reescribir» la vuelve a escribir con ellos.</value>
   </data>
   <data name="Knowledge_ChooseACandidateOrASaved" xml:space="preserve">
     <value>Elige una candidata o una extracción guardada para añadir sus notas.</value>

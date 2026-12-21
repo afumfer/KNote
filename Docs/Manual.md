@@ -459,10 +459,10 @@ Ask for it to keep a file in a note ("Attach this photo to #340"): it shows a ca
 
 **Saved filters.** The notes filter of both apps remembers the filters you use often. Each user has their own in each repository, the same ones in the two apps:
 
-- **Save as new ...** asks for a name and saves everything the panel has now (texts, tags, note type, folder, dates, attributes, «Talks about…»), except the repository in the desktop app. You can't have two filters with the same name.
+- **Save as new ...** (in the desktop app, in the menu of the button **...** beside the list **Saved filters**) asks for a name and saves everything the panel has now (texts, tags, note type, folder, dates, attributes, «Talks about…»), except the repository in the desktop app. You can't have two filters with the same name.
 - The list **Saved filters** has them in alphabetical order: choosing one fills the panel and applies it.
-- If you change something afterwards, its name has a mark (`*`) and **Save** saves the changes in it. Without saving them, they are lost, without asking, when you choose another filter; choosing the same one again goes back to what is saved. Saving doesn't apply the filter: that is done with **Apply filter** (**Apply** in the web app), as always.
-- The menu next to them (**⋯**, or **⋮** in the web app) renames or deletes the filter chosen. Deleting it doesn't change any note nor what the panel has. **Clean** empties the panel and leaves no filter chosen, but doesn't delete it.
+- If you change something afterwards, its name has a mark (`*`) and **Save** (in the same place as **Save as new ...**) saves the changes in it. Without saving them, they are lost, without asking, when you choose another filter; choosing the same one again goes back to what is saved. Saving doesn't apply the filter: that is done with **Apply filter** (**Apply** in the web app), as always.
+- The menu of the button **...** (**⋮** in the web app) also renames or deletes the filter chosen. Deleting it doesn't change any note nor what the panel has. **Clean** empties the panel and leaves no filter chosen, but doesn't delete it.
 
 If a folder, a note type or an attribute of a saved filter no longer exists, KNote tells you, fills the panel with the rest and doesn't apply it, because it would find more notes than you expect: apply it as it is, or save it to stop seeing the notice. If the repository can't search by meaning at that moment, the filter is applied without its «Talks about…», which isn't lost when you save it.
 
@@ -823,7 +823,7 @@ In KNote Local the **Admin panel** has one more tab, **This computer**, for an A
 - **E-mail**: the SMTP account the *Email* alarms are sent from. The alarms themselves are turned on in each repository, in **Background jobs → Scheduled → Settings ...** (off by default; if you turn them on, uncheck **Process Email alarms** in the desktop app's options).
 - **Local server**: its address, data folder and version, its **Port** (applies the next time it starts), **Background work on this computer** (on by default, see *Background jobs*) and **Stop local server**.
 
-To sign in to a desktop app's database you need a password: if you sign in to the desktop app with your Windows account, set one there first (**My account → Change password**).
+To sign in to a desktop app's database you need a password: if you sign in to the desktop app with your Windows account, set one there first (**Tools → User → Change password ...**).
 
 ### Repositories of the web server (server configuration)
 
