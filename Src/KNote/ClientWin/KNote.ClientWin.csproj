@@ -20,7 +20,7 @@
     <None Remove="Temp\**" />
   </ItemGroup>
   <ItemGroup>
-    <PackageReference Include="Markdig" Version="1.7.1" />
+    <PackageReference Include="Markdig" Version="1.8.0" />
     <PackageReference Include="Microsoft.AspNetCore.SignalR.Client" Version="10.0.16" />
     <PackageReference Include="NLog" Version="6.2.2" />
     <PackageReference Include="NLog.Extensions.Logging" Version="6.3.0" />
