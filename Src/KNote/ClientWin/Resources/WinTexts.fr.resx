@@ -1117,7 +1117,7 @@
     <value>Enregistrer</value>
   </data>
   <data name="NotesFilterParamForm_ButtonSaveAsNewFilter" xml:space="preserve">
-    <value>Enregistrer comme nouveau ...</value>
+    <value>Nouveau filtre ...</value>
   </data>
   <data name="NotesFilterParamForm_LabelRepository" xml:space="preserve">
     <value>Dépôt :</value>
@@ -4324,7 +4324,7 @@
     <value>vers</value>
   </data>
   <data name="Common_Origin" xml:space="preserve">
-    <value>De</value>
+    <value>Origine</value>
   </data>
   <data name="ReviewSelection_In" xml:space="preserve">
     <value>Dans</value>
@@ -4373,5 +4373,134 @@
   </data>
   <data name="AIAssistant_UserAssistant2" xml:space="preserve">
     <value>**Utilisateur :** &#xA;{0}&#xA;&#xA;**Assistant :** &#xA;{1}&#xA;&#xA;</value>
+  </data>
+  <data name="NoteTypesManage_No" xml:space="preserve">
+    <value>Non</value>
+  </data>
+  <data name="RepositoryChanges_FilterTo" xml:space="preserve">
+    <value>au :</value>
+  </data>
+  <data name="RepositoryChanges_FilterWhat" xml:space="preserve">
+    <value>Quoi :</value>
+  </data>
+  <data name="RepositoryChanges_FilterAction" xml:space="preserve">
+    <value>Action :</value>
+  </data>
+  <data name="RepositoryChanges_FilterWho" xml:space="preserve">
+    <value>Qui :</value>
+  </data>
+  <data name="RepositoryChanges_FilterOrigin" xml:space="preserve">
+    <value>Origine :</value>
+  </data>
+  <data name="KntServerCOMForm_ButtonStart" xml:space="preserve">
+    <value>&amp;Démarrer</value>
+  </data>
+  <data name="KntServerCOMForm_ButtonStop" xml:space="preserve">
+    <value>A&amp;rrêter</value>
+  </data>
+  <data name="KntServerCOMForm_ButtonSend" xml:space="preserve">
+    <value>Envoyer le &amp;texte au client</value>
+  </data>
+  <data name="KntServerCOMForm_Label1" xml:space="preserve">
+    <value>Écho du client :</value>
+  </data>
+  <data name="KntServerCOMForm_Label2" xml:space="preserve">
+    <value>Texte pour le client :</value>
+  </data>
+  <data name="KntServerCOMForm_TabPageService" xml:space="preserve">
+    <value>Service</value>
+  </data>
+  <data name="KntServerCOMForm_TabPageSettings" xml:space="preserve">
+    <value>Paramètres</value>
+  </data>
+  <data name="KntServerCOMForm_LabelPortName" xml:space="preserve">
+    <value>Nom du port :</value>
+  </data>
+  <data name="KntServerCOMForm_ButtonRefreshPorts" xml:space="preserve">
+    <value>Actualiser les ports</value>
+  </data>
+  <data name="KntServerCOMForm_LabelBaudRate" xml:space="preserve">
+    <value>Débit (bauds) :</value>
+  </data>
+  <data name="KntServerCOMForm_LabelHandshake" xml:space="preserve">
+    <value>Contrôle de flux :</value>
+  </data>
+  <data name="KntServerCOMForm_LabelRetroDelay" xml:space="preserve">
+    <value>Délai :</value>
+  </data>
+  <data name="KntServerCOMForm_LabelRetroDelayUnit" xml:space="preserve">
+    <value>ms entre les paquets RS-232</value>
+  </data>
+  <data name="KntServerCOMForm_GroupBoxFrame" xml:space="preserve">
+    <value>Paramètres de trame</value>
+  </data>
+  <data name="KntServerCOMForm_LabelParity" xml:space="preserve">
+    <value>Parité :</value>
+  </data>
+  <data name="KntServerCOMForm_LabelDataBits" xml:space="preserve">
+    <value>Bits de données :</value>
+  </data>
+  <data name="KntServerCOMForm_LabelStopBits" xml:space="preserve">
+    <value>Bits d'arrêt :</value>
+  </data>
+  <data name="KntServerCOMForm_ButtonRestoreDefaults" xml:space="preserve">
+    <value>Valeurs par défaut</value>
+  </data>
+  <data name="KntServerCOMForm_ButtonSaveSettings" xml:space="preserve">
+    <value>Enregistrer</value>
+  </data>
+  <data name="KntServerCOMForm_LabelAiProvider" xml:space="preserve">
+    <value>Modèle d'IA :</value>
+  </data>
+  <data name="KntServerCOMForm_ButtonManageProviders" xml:space="preserve">
+    <value>&amp;Gérer...</value>
+  </data>
+  <data name="KntServerCOM_Status" xml:space="preserve">
+    <value>Service en cours d'exécution : {0} · Envoi d'un message : {1}</value>
+  </data>
+  <data name="KntServerCOM_NotRunning" xml:space="preserve">
+    <value>Le service n'est pas en cours d'exécution. Cliquez sur «Démarrer».</value>
+  </data>
+  <data name="KntServerCOM_SendingNow" xml:space="preserve">
+    <value>Un message est en cours d'envoi. Réessayez plus tard.</value>
+  </data>
+  <data name="KntServerCOM_SettingsSaved" xml:space="preserve">
+    <value>Paramètres enregistrés.</value>
+  </data>
+  <data name="KntServerCOM_Received" xml:space="preserve">
+    <value>Reçu : {0}</value>
+  </data>
+  <data name="KntServerCOM_SettingsInfo" xml:space="preserve">
+    <value>Les paramètres ne peuvent être modifiés que lorsque le service est arrêté.</value>
+  </data>
+  <data name="KntServerCOM_NoPorts" xml:space="preserve">
+    <value>Aucun port COM n'a été détecté sur cet ordinateur.</value>
+  </data>
+  <data name="KntServerCOM_BaudRateNumber" xml:space="preserve">
+    <value>Le débit en bauds doit être un nombre.</value>
+  </data>
+  <data name="KntServerCOM_AiRequestInProgress" xml:space="preserve">
+    <value>Une demande à l'IA est en cours de traitement. Réessayez quand elle sera terminée.</value>
+  </data>
+  <data name="KntServerCOM_ProviderNotSelected" xml:space="preserve">
+    <value>Le fournisseur d'IA '{0}' n'a pas pu être sélectionné : {1}</value>
+  </data>
+  <data name="KntServerCOM_AlreadyStopped" xml:space="preserve">
+    <value>Le service est déjà arrêté.</value>
+  </data>
+  <data name="KntServerCOM_AlreadyRunning" xml:space="preserve">
+    <value>Le service est déjà en cours d'exécution.</value>
+  </data>
+  <data name="KntServerCOM_PortNotAvailable" xml:space="preserve">
+    <value>Le port '{0}' n'est pas disponible sur cet ordinateur.</value>
+  </data>
+  <data name="KntServerCOM_PortNotOpened" xml:space="preserve">
+    <value>Le port '{0}' n'a pas pu être ouvert : {1}</value>
+  </data>
+  <data name="KntServerCOM_NotStarted" xml:space="preserve">
+    <value>Le service KNote ServerCOM n'est pas démarré.</value>
+  </data>
+  <data name="NotesFilterParamForm_LabelHelp" xml:space="preserve">
+    <value>Recherche les notes qui remplissent tous les critères ci-dessous (un champ vide est ignoré).</value>
   </data>
 </root>

@@ -4166,4 +4166,119 @@
     <value>Your new password is set in: {0}.</value>
     <comment>{0} the repositories.</comment>
   </data>
+  <data name="NoteKResources_CountOne" xml:space="preserve">
+    <value>{0} resource</value>
+    <comment>Number of resources of the note</comment>
+  </data>
+  <data name="NoteKResources_CountMany" xml:space="preserve">
+    <value>{0} resources</value>
+    <comment>Number of resources of the note</comment>
+  </data>
+  <data name="NoteKTasks_CountOne" xml:space="preserve">
+    <value>{0} task</value>
+    <comment>Number of tasks of the note</comment>
+  </data>
+  <data name="NoteKTasks_CountMany" xml:space="preserve">
+    <value>{0} tasks</value>
+    <comment>Number of tasks of the note</comment>
+  </data>
+  <data name="NoteKMessages_CountOne" xml:space="preserve">
+    <value>{0} alarm</value>
+    <comment>Number of alarms of the note or of the calendar</comment>
+  </data>
+  <data name="NoteKMessages_CountMany" xml:space="preserve">
+    <value>{0} alarms</value>
+    <comment>Number of alarms of the note or of the calendar</comment>
+  </data>
+  <data name="NoteTraceNotes_CountOne" xml:space="preserve">
+    <value>{0} relation</value>
+    <comment>Number of relations of the note (trace notes)</comment>
+  </data>
+  <data name="NoteTraceNotes_CountMany" xml:space="preserve">
+    <value>{0} relations</value>
+    <comment>Number of relations of the note (trace notes)</comment>
+  </data>
+  <data name="NotesAlarmsCalendar_ActivationsOne" xml:space="preserve">
+    <value>{0} activation</value>
+    <comment>Number of activations of the alarms in the period</comment>
+  </data>
+  <data name="NotesAlarmsCalendar_ActivationsMany" xml:space="preserve">
+    <value>{0} activations</value>
+    <comment>Number of activations of the alarms in the period</comment>
+  </data>
+  <data name="AlarmNoticesPanel_CountOne" xml:space="preserve">
+    <value>{0} notice</value>
+    <comment>Number of notices in the alarms panel</comment>
+  </data>
+  <data name="AlarmNoticesPanel_CountMany" xml:space="preserve">
+    <value>{0} notices</value>
+    <comment>Number of notices in the alarms panel</comment>
+  </data>
+  <data name="Attribute_ValuesCountOne" xml:space="preserve">
+    <value>{0} value</value>
+    <comment>Number of values of a tabulated attribute</comment>
+  </data>
+  <data name="Attribute_ValuesCountMany" xml:space="preserve">
+    <value>{0} values</value>
+    <comment>Number of values of a tabulated attribute</comment>
+  </data>
+  <data name="SearchEvaluation_QueriesOne" xml:space="preserve">
+    <value>{0} query</value>
+    <comment>Number of test queries</comment>
+  </data>
+  <data name="SearchEvaluation_QueriesMany" xml:space="preserve">
+    <value>{0} queries</value>
+    <comment>Number of test queries</comment>
+  </data>
+  <data name="NotesTasksPanel_DaysOne" xml:space="preserve">
+    <value>{0} day</value>
+    <comment>Length of the period</comment>
+  </data>
+  <data name="NotesTasksPanel_DaysMany" xml:space="preserve">
+    <value>{0} days</value>
+    <comment>Length of the period</comment>
+  </data>
+  <data name="NotesTasksPanel_WeeksOne" xml:space="preserve">
+    <value>{0} week</value>
+    <comment>Length of the period</comment>
+  </data>
+  <data name="NotesTasksPanel_WeeksMany" xml:space="preserve">
+    <value>{0} weeks</value>
+    <comment>Length of the period</comment>
+  </data>
+  <data name="NotesTasksPanel_MonthsOne" xml:space="preserve">
+    <value>{0} month</value>
+    <comment>Length of the period</comment>
+  </data>
+  <data name="NotesTasksPanel_MonthsMany" xml:space="preserve">
+    <value>{0} months</value>
+    <comment>Length of the period</comment>
+  </data>
+  <data name="NotesTasksPanel_Back" xml:space="preserve">
+    <value>Back {0}</value>
+    <comment>Button that moves the period. {0}: «2 weeks»</comment>
+  </data>
+  <data name="NotesTasksPanel_Forward" xml:space="preserve">
+    <value>Forward {0}</value>
+    <comment>Button that moves the period. {0}: «2 weeks»</comment>
+  </data>
+  <data name="FolderNotesOrderEditor_DirectionAscending" xml:space="preserve">
+    <value>ascending</value>
+    <comment>Inside a sentence: ordered by Topic (ascending)</comment>
+  </data>
+  <data name="FolderNotesOrderEditor_DirectionDescending" xml:space="preserve">
+    <value>descending</value>
+    <comment>Inside a sentence: ordered by Topic (descending)</comment>
+  </data>
+  <data name="NoteKTasks_ResolvedOne" xml:space="preserve">
+    <value> · {0} resolved</value>
+    <comment>After the number of tasks, when one is resolved</comment>
+  </data>
+  <data name="NoteKMessages_ActivatedOne" xml:space="preserve">
+    <value> · {0} activated</value>
+    <comment>After the number of alarms, when one is activated</comment>
+  </data>
+  <data name="FolderDialogs_No" xml:space="preserve">
+    <value>No</value>
+  </data>
 </root>

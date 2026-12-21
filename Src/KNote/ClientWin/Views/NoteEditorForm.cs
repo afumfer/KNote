@@ -91,6 +91,9 @@ public partial class NoteEditorForm : KntForm, IViewNoteEditorEmbeddable<NoteExt
     {
         InitializeComponent();
         ApplyTexts();
+        TextsLayout.Fit(panelHeaderData);
+        TextsLayout.Fit(tabAttributes);
+        TextsLayout.Fit(tabCode);
         KntEditView.UseMonospaceFont(textScriptCode);
 
         _ctrl = ctrl;
@@ -208,6 +211,7 @@ public partial class NoteEditorForm : KntForm, IViewNoteEditorEmbeddable<NoteExt
         buttonEditMarkdown.SetKntIcon(KntIcon.Markdown);
         buttonNavigate.SetKntIcon(KntIcon.Navigate);
         buttonViewHtml.SetKntIcon(KntIcon.Html);
+        TextsLayout.FitButtons(buttonViewHtml, buttonDescribePhotos);
 
         // Add / remove / edit buttons of the tabs' lists.
         buttonAttributeEdit.SetKntIcon(KntIcon.Edit);

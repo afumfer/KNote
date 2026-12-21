@@ -4,7 +4,7 @@
    whether it is activated and its comment, by date. Double click (or Enter) edits an alarm. *@
 
 <div class="knt-list-header">
-    <span>@Alarms.Count @(Alarms.Count == 1 ? "alarm" : "alarms")@(Alarms.Count > 0 ? string.Format(WebTexts.NoteKMessages_Activated, Alarms.Count(a => a.AlarmActivated == true)) : "")</span>
+    <span>@Summary</span>
     <RadzenButton Text="@WebTexts.NoteKMessages_AddAlarm" Icon="alarm_add" Click="() => OnNew.InvokeAsync(null)" ButtonStyle="ButtonStyle.Primary" Size="ButtonSize.Small" Disabled="@Busy" />
 </div>
 
@@ -57,6 +57,16 @@ else
     [Parameter] public EventCallback<KMessageDto> OnDelete { get; set; }
     // A change being saved (NoteForm): adding, editing and deleting wait for it.
     [Parameter] public bool Busy { get; set; }
+
+    private string Summary
+    {
+        get
+        {
+            var text = string.Format(Alarms.Count == 1 ? WebTexts.NoteKMessages_CountOne : WebTexts.NoteKMessages_CountMany, Alarms.Count);
+            var activated = Alarms.Count(a => a.AlarmActivated == true);
+            return Alarms.Count == 0 ? text : text + string.Format(activated == 1 ? WebTexts.NoteKMessages_ActivatedOne : WebTexts.NoteKMessages_Activated, activated);
+        }
+    }
 
     // As ClientWin lists them: by date.
     private IEnumerable<KMessageDto> Ordered => Alarms.OrderBy(a => a.AlarmDateTime);

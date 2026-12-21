@@ -1,3 +1,4 @@
+using KNote.ClientWin.Utils;
 using KNote.ClientWin.Controllers;
 using KNote.ClientWin.Core;
 using KNote.Service.Core;
@@ -45,6 +46,8 @@ public partial class OptionsEditorForm : KntEditorForm, IViewEditor<OptionsModel
     {
         InitializeComponent();
         ApplyTexts();
+        TextsLayout.FitWindow(this, this, tabGlobalOptions, tabEmailOptions, tabChatRoomOptions);
+        buttonTestSmtp.CenterOnField(textTestEmailTo);
         this.Text = string.Format(WinTexts.OptionsEditor_Options, KntConst.AppName);
         comboColorMode.Items.AddRange(ColorModes.Select(c => (object)c.Text).ToArray());
         comboAuthenticationMode.Items.AddRange(AuthenticationModes.Select(a => (object)a.Text).ToArray());

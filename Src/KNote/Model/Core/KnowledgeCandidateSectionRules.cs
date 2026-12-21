@@ -36,7 +36,7 @@ public static class KnowledgeCandidateSectionRules
             ? string.Format(KntTexts.KnowledgeCandidateSection_LastSearchNotesRead, date, candidates.NotesRead) : null;
         if (count == 0)
             return detected == null ? NeverDetected : $"{None} ({detected})";
-        return $"{(count == 1 ? "1 candidate" : $"{count:N0} candidates")} · {detected ?? NeverDetected}";
+        return $"{(count == 1 ? KntTexts.KnowledgeCandidateSection_CountOne : string.Format(KntTexts.KnowledgeCandidateSection_CountMany, count))} · {detected ?? NeverDetected}";
     }
 
     /// <summary>Where a candidate comes from, in words: an extraction, with its note and who proposed it.</summary>

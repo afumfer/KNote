@@ -50,7 +50,7 @@ public static class NoteComparer
             if (!SameName(wasType.ForDescription, nowType.ForDescription))
                 Add(KntTexts.NoteComparer_DescriptionFormat, wasType.ForDescription, nowType.ForDescription);
             if (wasType.DescriptionBlocked != nowType.DescriptionBlocked)
-                Add(KntTexts.NoteComparer_DescriptionBlocked, wasType.DescriptionBlocked ? KntTexts.NoteComparer_Yes : "No", nowType.DescriptionBlocked ? KntTexts.NoteComparer_Yes : "No");
+                Add(KntTexts.NoteComparer_DescriptionBlocked, wasType.DescriptionBlocked ? KntTexts.NoteComparer_Yes : KntTexts.NoteComparer_No, nowType.DescriptionBlocked ? KntTexts.NoteComparer_Yes : KntTexts.NoteComparer_No);
             if (!SameName(wasType.ForScript, nowType.ForScript))
                 Add(KntTexts.NoteComparer_ScriptFormat, wasType.ForScript, nowType.ForScript);
         }

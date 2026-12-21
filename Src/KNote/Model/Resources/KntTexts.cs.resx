@@ -2616,4 +2616,205 @@
   <data name="NoteClassification_Continue" xml:space="preserve">
     <value>&#xA;&#xA;Pokračovat?</value>
   </data>
+  <data name="SystemTypes_ShowNoteTypes" xml:space="preserve">
+    <value>Zobrazit systémové typy poznámek</value>
+  </data>
+  <data name="SystemTypes_ShowTraceNoteTypes" xml:space="preserve">
+    <value>Zobrazit systémové typy vazeb</value>
+  </data>
+  <data name="SystemTypes_ShowAttributes" xml:space="preserve">
+    <value>Zobrazit atributy systémových typů poznámek</value>
+  </data>
+  <data name="SystemTypes_AddToRepository" xml:space="preserve">
+    <value>Přidat do tohoto repozitáře</value>
+  </data>
+  <data name="SystemTypes_InRepository" xml:space="preserve">
+    <value>V tomto repozitáři</value>
+  </data>
+  <data name="SystemTypes_Help" xml:space="preserve">
+    <value>KNote tyto typy používá, proto je nelze změnit. Můžete přidat ty, které jsou určeny pro vaše vlastní poznámky.</value>
+  </data>
+  <data name="NoteComparer_No" xml:space="preserve">
+    <value>Ne</value>
+  </data>
+  <data name="SystemTypes_ReservedName" xml:space="preserve">
+    <value>Názvy začínající na '@' jsou vyhrazeny pro systémové typy.</value>
+  </data>
+  <data name="SystemTypes_ProtectedType" xml:space="preserve">
+    <value>Tento typ je systémový: nelze ho vytvořit, změnit ani odstranit.</value>
+  </data>
+  <data name="SystemTypes_ProtectedAttribute" xml:space="preserve">
+    <value>Atributy systémových typů nelze vytvářet, měnit ani odstraňovat.</value>
+  </data>
+  <data name="SystemTypes_NotForPeople" xml:space="preserve">
+    <value>Tento typ nelze přidat: KNote ho vytvoří, až ho bude potřebovat.</value>
+  </data>
+  <data name="SystemTypes_RenameIt" xml:space="preserve">
+    <value>Vyhrazený název: přejmenujte ho bez '@'. {0}</value>
+  </data>
+  <data name="SystemTypes_Template" xml:space="preserve">
+    <value>Textové šablony k vložení do jiných poznámek.</value>
+  </data>
+  <data name="SystemTypes_Code" xml:space="preserve">
+    <value>Úryvky kódu a skripty k opětovnému použití v jiných poznámkách.</value>
+  </data>
+  <data name="SystemTypes_Prompt" xml:space="preserve">
+    <value>Pokyny k opětovnému použití s AI asistentem.</value>
+  </data>
+  <data name="SystemTypes_Assistant" xml:space="preserve">
+    <value>Připravené požadavky na AI ke spuštění z poznámky.</value>
+  </data>
+  <data name="SystemTypes_ChatSessions" xml:space="preserve">
+    <value>Uložené konverzace s AI asistentem.</value>
+  </data>
+  <data name="SystemTypes_ChatRoom" xml:space="preserve">
+    <value>Konverzace chatovací místnosti.</value>
+  </data>
+  <data name="SystemTypes_SavedFilter" xml:space="preserve">
+    <value>Filtry poznámek uložené uživateli.</value>
+  </data>
+  <data name="SystemTypes_Summary" xml:space="preserve">
+    <value>Shrnutí napsaná aplikací KNote.</value>
+  </data>
+  <data name="SystemTypes_Translation" xml:space="preserve">
+    <value>Překlady napsané aplikací KNote.</value>
+  </data>
+  <data name="SystemTypes_Extraction" xml:space="preserve">
+    <value>Dokumenty, které KNote píše z toho, co vaše poznámky říkají o tématu.</value>
+  </data>
+  <data name="SystemTypes_KnowledgeCard" xml:space="preserve">
+    <value>Karty znalostní báze, jedna pro každé téma.</value>
+  </data>
+  <data name="SystemTypes_KnowledgeCatalog" xml:space="preserve">
+    <value>Rejstřík znalostní báze.</value>
+  </data>
+  <data name="SystemTypes_Profile" xml:space="preserve">
+    <value>O čem je tento repozitář, jako vodítko pro AI.</value>
+  </data>
+  <data name="SystemTypes_Glossary" xml:space="preserve">
+    <value>Pojmy tohoto repozitáře a jejich význam.</value>
+  </data>
+  <data name="SystemTypes_TaskPrompt" xml:space="preserve">
+    <value>Vaše vlastní pokyny pro úkoly AI.</value>
+  </data>
+  <data name="SystemTypes_Relevance" xml:space="preserve">
+    <value>Vaše opravy výběru poznámek pro shrnutí.</value>
+  </data>
+  <data name="SystemTypes_TestQueries" xml:space="preserve">
+    <value>Zkušební hledání sloužící k měření kvality hledání.</value>
+  </data>
+  <data name="SystemTypes_SearchEvaluation" xml:space="preserve">
+    <value>Zprávy o kvalitě hledání.</value>
+  </data>
+  <data name="SystemTypes_IncludeCode" xml:space="preserve">
+    <value>Skript poznámky zahrnuje kód druhé poznámky.</value>
+  </data>
+  <data name="SystemTypes_DerivedFrom" xml:space="preserve">
+    <value>Poznámku napsala aplikace KNote z druhé poznámky.</value>
+  </data>
+  <data name="SystemTypes_Mentions" xml:space="preserve">
+    <value>Poznámka cituje druhou poznámku. Nalezeno aplikací KNote.</value>
+  </data>
+  <data name="SystemTypes_Similar" xml:space="preserve">
+    <value>Obě poznámky mají podobný obsah. Nalezeno aplikací KNote.</value>
+  </data>
+  <data name="SystemTypes_Dismissed" xml:space="preserve">
+    <value>Návrh aplikace KNote, který jste odmítli.</value>
+  </data>
+  <data name="KnowledgeCandidateSection_CountOne" xml:space="preserve">
+    <value>1 kandidát</value>
+  </data>
+  <data name="KnowledgeCandidateSection_CountMany" xml:space="preserve">
+    <value>Kandidáti: {0:N0}</value>
+  </data>
+  <data name="KnowledgeCandidate_NewOne" xml:space="preserve">
+    <value>1 nový kandidát</value>
+  </data>
+  <data name="KnowledgeCandidate_NewMany" xml:space="preserve">
+    <value>noví kandidáti: {0:N0}</value>
+  </data>
+  <data name="KnowledgeMaintenance_WrittenOne" xml:space="preserve">
+    <value>1 karta napsána</value>
+  </data>
+  <data name="KnowledgeMaintenance_WrittenMany" xml:space="preserve">
+    <value>napsané karty: {0:N0}</value>
+  </data>
+  <data name="KnowledgeMaintenance_UpdatedOne" xml:space="preserve">
+    <value>1 karta aktualizována</value>
+  </data>
+  <data name="KnowledgeMaintenance_UpdatedMany" xml:space="preserve">
+    <value>aktualizované karty: {0:N0}</value>
+  </data>
+  <data name="KnowledgeMaintenance_ArchivedOne" xml:space="preserve">
+    <value>1 karta archivována</value>
+  </data>
+  <data name="KnowledgeMaintenance_ArchivedMany" xml:space="preserve">
+    <value>archivované karty: {0:N0}</value>
+  </data>
+  <data name="KnowledgeMaintenance_FailedOne" xml:space="preserve">
+    <value>1 karta selhala</value>
+  </data>
+  <data name="KnowledgeMaintenance_FailedMany" xml:space="preserve">
+    <value>neúspěšné karty: {0:N0}</value>
+  </data>
+  <data name="KnowledgeMaintenance_Updated" xml:space="preserve">
+    <value>aktualizované: {0:N0}</value>
+  </data>
+  <data name="KnowledgeMaintenance_Archived" xml:space="preserve">
+    <value>archivované: {0:N0}</value>
+  </data>
+  <data name="KnowledgeMaintenance_Failed" xml:space="preserve">
+    <value>neúspěšné: {0:N0}</value>
+  </data>
+  <data name="KnowledgeReview_ContradictionOne" xml:space="preserve">
+    <value>rozpor</value>
+  </data>
+  <data name="KnowledgeReview_ContradictionMany" xml:space="preserve">
+    <value>rozpory</value>
+  </data>
+  <data name="RelationSuggestion_NotesOne" xml:space="preserve">
+    <value>1 poznámka</value>
+  </data>
+  <data name="RelationSuggestion_NotesMany" xml:space="preserve">
+    <value>Poznámky: {0}</value>
+  </data>
+  <data name="RelationSuggestion_SimilarChanges" xml:space="preserve">
+    <value>Podobné +{0} −{1}</value>
+  </data>
+  <data name="RelationSuggestion_MentionsChanges" xml:space="preserve">
+    <value>Zmínky +{0} −{1}</value>
+  </data>
+  <data name="RelationSuggestion_IndexChanged" xml:space="preserve">
+    <value>podobné poznámky znovu vytvořeny (jiný sémantický index)</value>
+  </data>
+  <data name="RelationSuggestion_WithoutIndex" xml:space="preserve">
+    <value>jen zmínky (bez sémantického indexu)</value>
+  </data>
+  <data name="RelationSuggestion_FailedOne" xml:space="preserve">
+    <value>1 selhala: {0}</value>
+  </data>
+  <data name="RelationSuggestion_FailedMany" xml:space="preserve">
+    <value>neúspěšné: {0}, poslední: {1}</value>
+  </data>
+  <data name="RelationSuggestion_Mentions" xml:space="preserve">
+    <value>Zmínky</value>
+  </data>
+  <data name="RelationSuggestion_MentionsTimes" xml:space="preserve">
+    <value>Zmínky ×{0}</value>
+  </data>
+  <data name="RelationSuggestion_Similar" xml:space="preserve">
+    <value>Podobná {0}</value>
+  </data>
+  <data name="NoteRelevance_KNoteNotesOne" xml:space="preserve">
+    <value>1 vlastní poznámka KNote, vždy mimo, není v seznamu.</value>
+  </data>
+  <data name="NoteRelevance_KNoteNotesMany" xml:space="preserve">
+    <value>Vlastní poznámky KNote ({0:N0}), vždy mimo, nejsou v seznamu.</value>
+  </data>
+  <data name="NoteRelevance_ChangesOne" xml:space="preserve">
+    <value>1 změna k uložení.</value>
+  </data>
+  <data name="NoteRelevance_ChangesMany" xml:space="preserve">
+    <value>Změny k uložení: {0:N0}.</value>
+  </data>
 </root>

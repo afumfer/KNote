@@ -43,11 +43,11 @@ public class DeletedNotesForm : KntForm, IViewDeletedNotes
 
         _list = new ListView { Dock = DockStyle.Fill, MultiSelect = false, HideSelection = false, FullRowSelect = true };
         ListViewStyle.ApplyStandard(_list);
-        _list.Columns.Add("#", 60, HorizontalAlignment.Right);
-        _list.Columns.Add(WinTexts.DeletedNotes_Topic, 320, HorizontalAlignment.Left);
-        _list.Columns.Add(WinTexts.DeletedNotes_Folder, 180, HorizontalAlignment.Left);
-        _list.Columns.Add(WinTexts.DeletedNotes_Deleted, 130, HorizontalAlignment.Left);
-        _list.Columns.Add(WinTexts.DeletedNotes_By, 100, HorizontalAlignment.Left);
+        _list.Columns.Add("#", LogicalToDeviceUnits(60), HorizontalAlignment.Right);
+        _list.Columns.Add(WinTexts.DeletedNotes_Topic, LogicalToDeviceUnits(320), HorizontalAlignment.Left);
+        _list.Columns.Add(WinTexts.DeletedNotes_Folder, LogicalToDeviceUnits(180), HorizontalAlignment.Left);
+        _list.Columns.Add(WinTexts.DeletedNotes_Deleted, LogicalToDeviceUnits(130), HorizontalAlignment.Left);
+        _list.Columns.Add(WinTexts.DeletedNotes_By, LogicalToDeviceUnits(100), HorizontalAlignment.Left);
         _list.Resize += (s, e) => ListViewColumnResizer.Resize(_list, TopicColumnIndex);
         _list.SelectedIndexChanged += (s, e) => UpdateButtons();
         _list.DoubleClick += async (s, e) => await _ctrl.ShowVersionAsync(Selected());
@@ -70,7 +70,10 @@ public class DeletedNotesForm : KntForm, IViewDeletedNotes
         buttons.Controls.Add(_status);
         CancelButton = close;
 
-        Controls.Add(_list);
+        // The list doesn't touch the sides of the window.
+        var listPanel = new Panel { Dock = DockStyle.Fill, Padding = new Padding(4, 0, 4, 0) };
+        listPanel.Controls.Add(_list);
+        Controls.Add(listPanel);
         Controls.Add(buttons);
         Controls.Add(_subtitle);
         ResumeLayout(true);

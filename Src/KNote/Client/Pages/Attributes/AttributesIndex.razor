@@ -135,7 +135,7 @@
         var resultDialog = await dialogService.Confirm(
             string.Format(WebTexts.AttributesIndex_AreYouSureYouWantDelete, @item.Name), 
             WebTexts.KAttributeWebApi_DeleteAttribute, 
-            new ConfirmOptions() { OkButtonText = WebTexts.FolderDialogs_Yes, CancelButtonText = "No" });
+            new ConfirmOptions() { OkButtonText = WebTexts.FolderDialogs_Yes, CancelButtonText = WebTexts.FolderDialogs_No });
 
         if (resultDialog == true)
         {

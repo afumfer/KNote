@@ -44,6 +44,7 @@ public partial class NotesFilterParamForm : KntForm, IViewEmbeddable
     {
         InitializeComponent();
         ApplyTexts();
+        FitTexts();
 
         buttonFolderClear.AlignToTextBox(textFolder);
         buttonFolderSelect.AlignToTextBox(textFolder);
@@ -365,6 +366,42 @@ public partial class NotesFilterParamForm : KntForm, IViewEmbeddable
 
     // Down to the attributes, with room for a few, and «Talks about…».
     private int MinPanelHeight() => listViewAttributes.Top + LogicalToDeviceUnits(60 + 8) + (textMeaningText.Bottom - labelMeaningText.Top) + LogicalToDeviceUnits(12);
+
+    #endregion
+
+    #region Widths of the texts
+
+    // The texts of some languages are longer than the ones of the designer: what they would cover makes room for them.
+    private void FitTexts()
+    {
+        // Anchored to the right: wider to the left.
+        var gap = LogicalToDeviceUnits(4);
+        FitToTheLeft(buttonSaveAsNewFilter, buttonMoreFilter.Left - gap);
+        FitToTheLeft(buttonSaveFilter, buttonSaveAsNewFilter.Left - gap);
+
+        var covered = labelModified.Left + labelModified.PreferredWidth - textModifiedFrom.Left;
+        if (covered > 0)
+        {
+            textModifiedFrom.Left += covered;
+            textModifiedFrom.Width -= covered;
+        }
+
+        // The two boxes, in two lines if they don't fit in one: everything below goes down.
+        if (checkDescriptionInTasks.Left + checkDescriptionInTasks.PreferredSize.Width <= checkDescriptionInResources.Left)
+            return;
+        var below = panelForm.Controls.Cast<Control>().Where(c => c.Top > checkDescriptionInTasks.Bottom && c.Anchor.HasFlag(AnchorStyles.Top)).ToList();
+        var line = checkDescriptionInTasks.PreferredSize.Height + LogicalToDeviceUnits(2);
+        checkDescriptionInResources.Location = new Point(checkDescriptionInTasks.Left, checkDescriptionInTasks.Top + line);
+        foreach (var control in below)
+            control.Top += line;
+        listViewAttributes.Height -= line;
+    }
+
+    private static void FitToTheLeft(Button button, int right)
+    {
+        FooterButtons.FitText(button);
+        button.Left = right - button.Width;
+    }
 
     #endregion
 

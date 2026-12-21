@@ -1,3 +1,4 @@
+using KNote.ClientWin.Utils;
 using KNote.ClientWin.Controllers;
 using KNote.ClientWin.Core;
 using KNote.Model.Dto;
@@ -23,6 +24,7 @@ public partial class RepositoryAiModelsForm : KntForm, IViewEditorEmbeddable<Rep
     {
         InitializeComponent();
         ApplyTexts();
+        TextsLayout.Fit(panelForm);
 
         _ctrl = ctrl;
     }

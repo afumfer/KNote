@@ -4134,4 +4134,91 @@
   <data name="ResetPassword_SetIn" xml:space="preserve">
     <value>Yeni parolanız şurada ayarlandı: {0}.</value>
   </data>
+  <data name="NoteKResources_CountOne" xml:space="preserve">
+    <value>{0} kaynak</value>
+  </data>
+  <data name="NoteKResources_CountMany" xml:space="preserve">
+    <value>{0} kaynak</value>
+  </data>
+  <data name="NoteKTasks_CountOne" xml:space="preserve">
+    <value>{0} görev</value>
+  </data>
+  <data name="NoteKTasks_CountMany" xml:space="preserve">
+    <value>{0} görev</value>
+  </data>
+  <data name="NoteKMessages_CountOne" xml:space="preserve">
+    <value>{0} alarm</value>
+  </data>
+  <data name="NoteKMessages_CountMany" xml:space="preserve">
+    <value>{0} alarm</value>
+  </data>
+  <data name="NoteTraceNotes_CountOne" xml:space="preserve">
+    <value>{0} bağlantı</value>
+  </data>
+  <data name="NoteTraceNotes_CountMany" xml:space="preserve">
+    <value>{0} bağlantı</value>
+  </data>
+  <data name="NotesAlarmsCalendar_ActivationsOne" xml:space="preserve">
+    <value>{0} etkinleşme</value>
+  </data>
+  <data name="NotesAlarmsCalendar_ActivationsMany" xml:space="preserve">
+    <value>{0} etkinleşme</value>
+  </data>
+  <data name="AlarmNoticesPanel_CountOne" xml:space="preserve">
+    <value>{0} bildirim</value>
+  </data>
+  <data name="AlarmNoticesPanel_CountMany" xml:space="preserve">
+    <value>{0} bildirim</value>
+  </data>
+  <data name="Attribute_ValuesCountOne" xml:space="preserve">
+    <value>{0} değer</value>
+  </data>
+  <data name="Attribute_ValuesCountMany" xml:space="preserve">
+    <value>{0} değer</value>
+  </data>
+  <data name="SearchEvaluation_QueriesOne" xml:space="preserve">
+    <value>{0} sorgu</value>
+  </data>
+  <data name="SearchEvaluation_QueriesMany" xml:space="preserve">
+    <value>{0} sorgu</value>
+  </data>
+  <data name="NotesTasksPanel_DaysOne" xml:space="preserve">
+    <value>{0} gün</value>
+  </data>
+  <data name="NotesTasksPanel_DaysMany" xml:space="preserve">
+    <value>{0} gün</value>
+  </data>
+  <data name="NotesTasksPanel_WeeksOne" xml:space="preserve">
+    <value>{0} hafta</value>
+  </data>
+  <data name="NotesTasksPanel_WeeksMany" xml:space="preserve">
+    <value>{0} hafta</value>
+  </data>
+  <data name="NotesTasksPanel_MonthsOne" xml:space="preserve">
+    <value>{0} ay</value>
+  </data>
+  <data name="NotesTasksPanel_MonthsMany" xml:space="preserve">
+    <value>{0} ay</value>
+  </data>
+  <data name="NotesTasksPanel_Back" xml:space="preserve">
+    <value>{0} geri</value>
+  </data>
+  <data name="NotesTasksPanel_Forward" xml:space="preserve">
+    <value>{0} ileri</value>
+  </data>
+  <data name="FolderNotesOrderEditor_DirectionAscending" xml:space="preserve">
+    <value>artan</value>
+  </data>
+  <data name="FolderNotesOrderEditor_DirectionDescending" xml:space="preserve">
+    <value>azalan</value>
+  </data>
+  <data name="NoteKTasks_ResolvedOne" xml:space="preserve">
+    <value> · {0} çözüldü</value>
+  </data>
+  <data name="NoteKMessages_ActivatedOne" xml:space="preserve">
+    <value> · {0} etkinleştirildi</value>
+  </data>
+  <data name="FolderDialogs_No" xml:space="preserve">
+    <value>Hayır</value>
+  </data>
 </root>

@@ -75,7 +75,7 @@ internal static class KntSystemNotes
                     resSave = await service.NoteTypes.SaveAsync(new NoteTypeDto
                     {
                         Name = name,
-                        Description = SystemTypes.FindNoteType(name)?.Description
+                        Description = SystemTypes.FindNoteType(name)?.StoredDescription
                     });
                 }
                 if (!resSave.IsValid)
@@ -104,7 +104,7 @@ internal static class KntSystemNotes
                     resSave = await service.TraceNoteTypes.SaveAsync(new TraceNoteTypeDto
                     {
                         Name = name,
-                        Description = SystemTypes.FindTraceNoteType(name)?.Description
+                        Description = SystemTypes.FindTraceNoteType(name)?.StoredDescription
                     });
                 }
                 if (!resSave.IsValid)

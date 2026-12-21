@@ -167,7 +167,7 @@
         var resultDialog = await dialogService.Confirm(
             string.Format(WebTexts.Index_AreYouSureYouWantDelete, @item.Topic, @item.NoteNumber),
             WebTexts.NoteWebApi_DeleteNote,
-            new ConfirmOptions() { OkButtonText = WebTexts.FolderDialogs_Yes, CancelButtonText = "No" });
+            new ConfirmOptions() { OkButtonText = WebTexts.FolderDialogs_Yes, CancelButtonText = WebTexts.FolderDialogs_No });
 
         if (resultDialog == true)
         {

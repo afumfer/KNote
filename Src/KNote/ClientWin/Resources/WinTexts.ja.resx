@@ -4324,7 +4324,7 @@
     <value>先</value>
   </data>
   <data name="Common_Origin" xml:space="preserve">
-    <value>開始</value>
+    <value>変更元</value>
   </data>
   <data name="ReviewSelection_In" xml:space="preserve">
     <value>内部</value>
@@ -4373,5 +4373,134 @@
   </data>
   <data name="AIAssistant_UserAssistant2" xml:space="preserve">
     <value>**ユーザー:** &#xA;{0}&#xA;&#xA;**アシスタント:** &#xA;{1}&#xA;&#xA;</value>
+  </data>
+  <data name="NoteTypesManage_No" xml:space="preserve">
+    <value>いいえ</value>
+  </data>
+  <data name="RepositoryChanges_FilterTo" xml:space="preserve">
+    <value>終了:</value>
+  </data>
+  <data name="RepositoryChanges_FilterWhat" xml:space="preserve">
+    <value>内容:</value>
+  </data>
+  <data name="RepositoryChanges_FilterAction" xml:space="preserve">
+    <value>操作:</value>
+  </data>
+  <data name="RepositoryChanges_FilterWho" xml:space="preserve">
+    <value>ユーザー:</value>
+  </data>
+  <data name="RepositoryChanges_FilterOrigin" xml:space="preserve">
+    <value>変更元:</value>
+  </data>
+  <data name="KntServerCOMForm_ButtonStart" xml:space="preserve">
+    <value>開始(&amp;S)</value>
+  </data>
+  <data name="KntServerCOMForm_ButtonStop" xml:space="preserve">
+    <value>停止(&amp;P)</value>
+  </data>
+  <data name="KntServerCOMForm_ButtonSend" xml:space="preserve">
+    <value>クライアントに送信(&amp;T)</value>
+  </data>
+  <data name="KntServerCOMForm_Label1" xml:space="preserve">
+    <value>クライアントからのエコー:</value>
+  </data>
+  <data name="KntServerCOMForm_Label2" xml:space="preserve">
+    <value>クライアントへのテキスト:</value>
+  </data>
+  <data name="KntServerCOMForm_TabPageService" xml:space="preserve">
+    <value>サービス</value>
+  </data>
+  <data name="KntServerCOMForm_TabPageSettings" xml:space="preserve">
+    <value>設定</value>
+  </data>
+  <data name="KntServerCOMForm_LabelPortName" xml:space="preserve">
+    <value>ポート名:</value>
+  </data>
+  <data name="KntServerCOMForm_ButtonRefreshPorts" xml:space="preserve">
+    <value>ポートを更新</value>
+  </data>
+  <data name="KntServerCOMForm_LabelBaudRate" xml:space="preserve">
+    <value>ボー レート:</value>
+  </data>
+  <data name="KntServerCOMForm_LabelHandshake" xml:space="preserve">
+    <value>ハンドシェイク:</value>
+  </data>
+  <data name="KntServerCOMForm_LabelRetroDelay" xml:space="preserve">
+    <value>遅延:</value>
+  </data>
+  <data name="KntServerCOMForm_LabelRetroDelayUnit" xml:space="preserve">
+    <value>ミリ秒 (RS-232 パケット間)</value>
+  </data>
+  <data name="KntServerCOMForm_GroupBoxFrame" xml:space="preserve">
+    <value>フレーム パラメーター</value>
+  </data>
+  <data name="KntServerCOMForm_LabelParity" xml:space="preserve">
+    <value>パリティ:</value>
+  </data>
+  <data name="KntServerCOMForm_LabelDataBits" xml:space="preserve">
+    <value>データ ビット:</value>
+  </data>
+  <data name="KntServerCOMForm_LabelStopBits" xml:space="preserve">
+    <value>ストップ ビット:</value>
+  </data>
+  <data name="KntServerCOMForm_ButtonRestoreDefaults" xml:space="preserve">
+    <value>既定値に戻す</value>
+  </data>
+  <data name="KntServerCOMForm_ButtonSaveSettings" xml:space="preserve">
+    <value>設定を保存</value>
+  </data>
+  <data name="KntServerCOMForm_LabelAiProvider" xml:space="preserve">
+    <value>AI モデル:</value>
+  </data>
+  <data name="KntServerCOMForm_ButtonManageProviders" xml:space="preserve">
+    <value>管理(&amp;M)...</value>
+  </data>
+  <data name="KntServerCOM_Status" xml:space="preserve">
+    <value>サービス実行中: {0} · メッセージ送信中: {1}</value>
+  </data>
+  <data name="KntServerCOM_NotRunning" xml:space="preserve">
+    <value>サービスは実行されていません。「開始」を押してください。</value>
+  </data>
+  <data name="KntServerCOM_SendingNow" xml:space="preserve">
+    <value>メッセージを送信中です。後でもう一度お試しください。</value>
+  </data>
+  <data name="KntServerCOM_SettingsSaved" xml:space="preserve">
+    <value>設定を保存しました。</value>
+  </data>
+  <data name="KntServerCOM_Received" xml:space="preserve">
+    <value>受信: {0}</value>
+  </data>
+  <data name="KntServerCOM_SettingsInfo" xml:space="preserve">
+    <value>設定はサービスの停止中にのみ変更できます。</value>
+  </data>
+  <data name="KntServerCOM_NoPorts" xml:space="preserve">
+    <value>このコンピューターで COM ポートが検出されませんでした。</value>
+  </data>
+  <data name="KntServerCOM_BaudRateNumber" xml:space="preserve">
+    <value>ボー レートは数値で指定してください。</value>
+  </data>
+  <data name="KntServerCOM_AiRequestInProgress" xml:space="preserve">
+    <value>AI への依頼に応答中です。終了後にもう一度お試しください。</value>
+  </data>
+  <data name="KntServerCOM_ProviderNotSelected" xml:space="preserve">
+    <value>AI プロバイダー '{0}' を選択できませんでした: {1}</value>
+  </data>
+  <data name="KntServerCOM_AlreadyStopped" xml:space="preserve">
+    <value>サービスは既に停止しています。</value>
+  </data>
+  <data name="KntServerCOM_AlreadyRunning" xml:space="preserve">
+    <value>サービスは既に実行中です。</value>
+  </data>
+  <data name="KntServerCOM_PortNotAvailable" xml:space="preserve">
+    <value>ポート '{0}' はこのコンピューターで利用できません。</value>
+  </data>
+  <data name="KntServerCOM_PortNotOpened" xml:space="preserve">
+    <value>ポート '{0}' を開けませんでした: {1}</value>
+  </data>
+  <data name="KntServerCOM_NotStarted" xml:space="preserve">
+    <value>KNote ServerCOM サービスは開始されていません。</value>
+  </data>
+  <data name="NotesFilterParamForm_LabelHelp" xml:space="preserve">
+    <value>以下の条件をすべて満たすノートを検索します (空欄の項目は無視されます)。</value>
   </data>
 </root>

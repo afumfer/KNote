@@ -110,7 +110,7 @@ else
         if (profile != null && profile.IsDirty())
         {
             var leave = await dialogService.Confirm(WebTexts.UserProfile_DoYouWantToLeaveAnd, KntConst.AppName,
-                new ConfirmOptions() { OkButtonText = WebTexts.FolderDialogs_Yes, CancelButtonText = "No" });
+                new ConfirmOptions() { OkButtonText = WebTexts.FolderDialogs_Yes, CancelButtonText = WebTexts.FolderDialogs_No });
             if (leave != true)
                 return;
         }

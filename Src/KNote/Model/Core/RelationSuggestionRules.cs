@@ -247,7 +247,15 @@ public static class RelationSuggestionRules
     public static bool ConfirmOutgoing(SuggestedRelationDto line) => line == null || line.Cites || !line.CitedBy;
 
     /// <summary>B10: the kinds of a line: «Mentions ×2 · Similar 0.91».</summary>
-    public static string KindText(SuggestedRelationDto line) => line == null ? "" : SuggestedText(line.Cites || line.CitedBy, line.Similarity, line.Times);
+    public static string KindText(SuggestedRelationDto line)
+    {
+        var parts = new List<string>();
+        if (line?.Cites == true || line?.CitedBy == true)
+            parts.Add(line.Times > 1 ? string.Format(KntTexts.RelationSuggestion_MentionsTimes, line.Times) : KntTexts.RelationSuggestion_Mentions);
+        if (line?.Similarity is double value)
+            parts.Add(string.Format(KntTexts.RelationSuggestion_Similar, value.ToString("0.00", CultureInfo.InvariantCulture)));
+        return string.Join(" · ", parts);
+    }
 
     /// <summary>B10: the direction of the mentions of a line (nothing for a similar one: it is so both ways).</summary>
     public static string DirectionText(SuggestedRelationDto line) => line switch
@@ -274,17 +282,18 @@ public static class RelationSuggestionRules
     {
         if (progress == null)
             return "";
-        var parts = new List<string> { progress.NotesDone == 1 ? "1 note" : $"{progress.NotesDone} notes" };
+        var parts = new List<string> { progress.NotesDone == 1 ? KntTexts.RelationSuggestion_NotesOne : string.Format(KntTexts.RelationSuggestion_NotesMany, progress.NotesDone) };
         if (progress.SimilarAdded > 0 || progress.SimilarRemoved > 0)
-            parts.Add($"Similar +{progress.SimilarAdded} −{progress.SimilarRemoved}");
+            parts.Add(string.Format(KntTexts.RelationSuggestion_SimilarChanges, progress.SimilarAdded, progress.SimilarRemoved));
         if (progress.MentionsAdded > 0 || progress.MentionsRemoved > 0)
-            parts.Add($"Mentions +{progress.MentionsAdded} −{progress.MentionsRemoved}");
+            parts.Add(string.Format(KntTexts.RelationSuggestion_MentionsChanges, progress.MentionsAdded, progress.MentionsRemoved));
         if (progress.IndexChanged)
-            parts.Add("the similar notes made again (another semantic index)");
+            parts.Add(KntTexts.RelationSuggestion_IndexChanged);
         if (progress.WithoutIndex)
-            parts.Add("only mentions (no semantic index)");
+            parts.Add(KntTexts.RelationSuggestion_WithoutIndex);
         if (progress.Errors > 0)
-            parts.Add(progress.Errors == 1 ? $"1 failed: {progress.LastError}" : $"{progress.Errors} failed, last: {progress.LastError}");
+            parts.Add(progress.Errors == 1 ? string.Format(KntTexts.RelationSuggestion_FailedOne, progress.LastError)
+                : string.Format(KntTexts.RelationSuggestion_FailedMany, progress.Errors, progress.LastError));
         return string.Join(" · ", parts);
     }
 }

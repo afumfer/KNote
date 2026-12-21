@@ -343,10 +343,10 @@
     <value>&amp;Opciones</value>
   </data>
   <data name="KNoteAIAssistantForm_MenuGetStream" xml:space="preserve">
-    <value>Obtener el &amp;stream</value>
+    <value>Obtener en &amp;stream</value>
   </data>
   <data name="KNoteAIAssistantForm_MenuGetCompletion" xml:space="preserve">
-    <value>Obtener la c&amp;ompletion</value>
+    <value>Obtener en c&amp;ompletion</value>
   </data>
   <data name="KNoteAIAssistantForm_MenuCatalogPrompts" xml:space="preserve">
     <value>Obtener el prompt del &amp;catálogo...</value>
@@ -382,7 +382,7 @@
     <value>Acerca de KNote</value>
   </data>
   <data name="KNoteManagementForm_MenuManagement" xml:space="preserve">
-    <value>Menú de la gestión de KNote</value>
+    <value>Menú del Gestor de KNote</value>
   </data>
   <data name="KNoteManagementForm_MenuFile" xml:space="preserve">
     <value>&amp;Archivo</value>
@@ -436,7 +436,7 @@
     <value>&amp;Detalle de la nota seleccionada...</value>
   </data>
   <data name="KNoteManagementForm_MenuHide" xml:space="preserve">
-    <value>&amp;Ocultar la gestión de KNote</value>
+    <value>&amp;Ocultar Gestor de KNote</value>
   </data>
   <data name="KNoteManagementForm_MenuExit" xml:space="preserve">
     <value>&amp;Salir</value>
@@ -445,19 +445,19 @@
     <value>&amp;Editar</value>
   </data>
   <data name="KNoteManagementForm_MenuNewNote" xml:space="preserve">
-    <value>&amp;Nota nueva</value>
+    <value>&amp;Nueva nota</value>
   </data>
   <data name="KNoteManagementForm_MenuNewNoteAsPostIt" xml:space="preserve">
-    <value>Nota nueva como &amp;Post-It</value>
+    <value>Nueva nota como &amp;Post-It</value>
   </data>
   <data name="KNoteManagementForm_MenuEditNote" xml:space="preserve">
-    <value>&amp;Editar la nota</value>
+    <value>&amp;Editar nota</value>
   </data>
   <data name="KNoteManagementForm_MenuEditNoteAsPostIt" xml:space="preserve">
-    <value>Editar la nota como Post-I&amp;t</value>
+    <value>Editar nota como Post-I&amp;t</value>
   </data>
   <data name="KNoteManagementForm_MenuDeleteNote" xml:space="preserve">
-    <value>&amp;Borrar la nota</value>
+    <value>&amp;Borrar nota</value>
   </data>
   <data name="KNoteManagementForm_MenuMoveSelectedNotes" xml:space="preserve">
     <value>&amp;Mover las notas seleccionadas...</value>
@@ -481,7 +481,7 @@
     <value>Más opciones de la nota</value>
   </data>
   <data name="KNoteManagementForm_MenuExecuteCode" xml:space="preserve">
-    <value>Ejecutar código para las notas seleccionadas</value>
+    <value>Ejecutar código de las notas seleccionadas</value>
   </data>
   <data name="KNoteManagementForm_MenuView" xml:space="preserve">
     <value>&amp;Ver</value>
@@ -562,19 +562,19 @@
     <value>Nuevo  </value>
   </data>
   <data name="KNoteManagementForm_ToolNewNote_ToolTipText" xml:space="preserve">
-    <value>Nota nueva</value>
+    <value>Nueva nota</value>
   </data>
   <data name="KNoteManagementForm_ToolEditNote" xml:space="preserve">
     <value>Editar  </value>
   </data>
   <data name="KNoteManagementForm_ToolEditNote_ToolTipText" xml:space="preserve">
-    <value>Editar la nota</value>
+    <value>Editar nota</value>
   </data>
   <data name="KNoteManagementForm_ToolDeleteNote" xml:space="preserve">
     <value>Borrar  </value>
   </data>
   <data name="KNoteManagementForm_ToolDeleteNote_ToolTipText" xml:space="preserve">
-    <value>Borrar la nota</value>
+    <value>Borrar nota</value>
   </data>
   <data name="KNoteManagementForm_ToolPrintNotesList" xml:space="preserve">
     <value>Imprimir  </value>
@@ -622,13 +622,13 @@
     <value>Filtro</value>
   </data>
   <data name="KNoteManagementForm_MenuExecuteCodeInNewTask" xml:space="preserve">
-    <value>Ejecutar código para las notas seleccionadas en una tarea nueva</value>
+    <value>Ejecutar código de las notas seleccionadas en un nuevo hilo</value>
   </data>
   <data name="KNoteManagementForm_MenuExecuteCodeStdOutConsole" xml:space="preserve">
-    <value>Ejecutar código para las notas seleccionadas en la consola stdout</value>
+    <value>Ejecutar código de las notas seleccionadas en la consola stdout</value>
   </data>
   <data name="KNoteManagementForm_Text" xml:space="preserve">
-    <value>Gestión de KNote</value>
+    <value>Gestor de KNote</value>
   </data>
   <data name="KntChatForm_ToolStripStatusConnection" xml:space="preserve">
     <value>Desconectado</value>
@@ -1099,10 +1099,10 @@
     <value>Etiquetas:</value>
   </data>
   <data name="NotesFilterParamForm_CheckDescriptionInTasks" xml:space="preserve">
-    <value>También en las tareas de la nota</value>
+    <value>Buscar también en las tareas de la nota</value>
   </data>
   <data name="NotesFilterParamForm_CheckDescriptionInResources" xml:space="preserve">
-    <value>También en los recursos</value>
+    <value>Buscar también en los recursos</value>
   </data>
   <data name="NotesFilterParamForm_LabelDescription" xml:space="preserve">
     <value>Descripción:</value>
@@ -1195,10 +1195,10 @@
     <value>Selector de notas</value>
   </data>
   <data name="NotifyForm_MenuNewNote" xml:space="preserve">
-    <value>Nota nueva</value>
+    <value>Nueva nota</value>
   </data>
   <data name="NotifyForm_MenuShowKNoteManagement" xml:space="preserve">
-    <value>Mostrar la gestión de KNote...</value>
+    <value>Mostrar Gestor de KNote...</value>
   </data>
   <data name="NotifyForm_MenuPostItsVisibles" xml:space="preserve">
     <value>Post-Its visibles</value>
@@ -1483,7 +1483,7 @@
     <value>Tipos de nota</value>
   </data>
   <data name="RepositoryEditorForm_TabPageTraceNoteTypes" xml:space="preserve">
-    <value>Tipos de nota trazada</value>
+    <value>Tipos de trazas entre notas</value>
   </data>
   <data name="RepositoryEditorForm_TabPageAttributes" xml:space="preserve">
     <value>Atributos</value>
@@ -1795,10 +1795,10 @@
     <value>&amp;Aceptar</value>
   </data>
   <data name="TraceNoteTypeEditorForm_Text" xml:space="preserve">
-    <value>Editor de tipos de nota trazada</value>
+    <value>Editor de tipos de trazas entre notas</value>
   </data>
   <data name="TraceNoteTypesManageForm_Text" xml:space="preserve">
-    <value>Tipos de nota trazada</value>
+    <value>Tipos de trazas entre notas</value>
   </data>
   <data name="UserEditorForm_ButtonResetPassword" xml:space="preserve">
     <value>Restablecer la contraseña</value>
@@ -2125,7 +2125,7 @@
     <value>(sin criterios)</value>
   </data>
   <data name="Management_Management" xml:space="preserve">
-    <value>Gestión de {0}</value>
+    <value>Gestor de {0}</value>
   </data>
   <data name="Management_ChatAutoConnectIsDisabledBecause" xml:space="preserve">
     <value>La conexión automática al chat está desactivada porque falló la última conexión a '{0}'. Corrige los ajustes del chat room y vuelve a iniciar sesión desde Opciones para activarla.</value>
@@ -2137,19 +2137,19 @@
     <value>Editar la carpeta...</value>
   </data>
   <data name="Management_NewNote" xml:space="preserve">
-    <value>Nota nueva...</value>
+    <value>Nueva nota...</value>
   </data>
   <data name="Management_NewNoteAsPostIt" xml:space="preserve">
-    <value>Nota nueva como Post-It...</value>
+    <value>Nueva nota como Post-It...</value>
   </data>
   <data name="Management_EditNote" xml:space="preserve">
-    <value>Editar la nota...</value>
+    <value>Editar nota...</value>
   </data>
   <data name="Management_EditNoteAsPostIt" xml:space="preserve">
-    <value>Editar la nota como Post-It...</value>
+    <value>Editar nota como Post-It...</value>
   </data>
   <data name="Management_DeleteNote" xml:space="preserve">
-    <value>Borrar la nota...</value>
+    <value>Borrar nota...</value>
   </data>
   <data name="Management_MoveSelectedNotes" xml:space="preserve">
     <value>Mover las notas seleccionadas...</value>
@@ -2776,13 +2776,13 @@
     <value>Borrar la nota trazada</value>
   </data>
   <data name="TraceNoteTypeEditor_AreYouSureYouWantTo" xml:space="preserve">
-    <value>¿Seguro que quieres borrar este tipo de nota trazada?</value>
+    <value>¿Seguro que quieres borrar este tipo de traza entre notas?</value>
   </data>
   <data name="TraceNoteTypeEditor_DeleteTraceNoteType" xml:space="preserve">
-    <value>Borrar el tipo de nota trazada</value>
+    <value>Borrar el tipo de traza entre notas</value>
   </data>
   <data name="TraceNoteTypesManage_TraceNoteTypesManagement" xml:space="preserve">
-    <value>Gestión de tipos de nota trazada</value>
+    <value>Gestión de tipos de trazas entre notas</value>
   </data>
   <data name="UserEditor_PasswordIsRequired" xml:space="preserve">
     <value>La contraseña es obligatoria.&#xA;</value>
@@ -3379,10 +3379,10 @@
     <value>Versión: {0}</value>
   </data>
   <data name="Management_MenuManagement" xml:space="preserve">
-    <value>Menú de la gestión de {0}</value>
+    <value>Menú del Gestor de {0}</value>
   </data>
   <data name="Management_HideManagement" xml:space="preserve">
-    <value>&amp;Ocultar la gestión de {0}</value>
+    <value>&amp;Ocultar Gestor de {0}</value>
   </data>
   <data name="Management_Lab" xml:space="preserve">
     <value>{0} &amp;lab...</value>
@@ -3826,7 +3826,7 @@
     <value>Abrir el recurso</value>
   </data>
   <data name="Notify_ShowManagement" xml:space="preserve">
-    <value>Mostrar la gestión de {0}...</value>
+    <value>Mostrar Gestor de {0}...</value>
   </data>
   <data name="OptionsEditor_Light" xml:space="preserve">
     <value>Claro</value>
@@ -4195,7 +4195,7 @@
     <value>De 1 a 28. Resume el mes anterior.</value>
   </data>
   <data name="TraceNoteTypesManage_ThereIsNoTraceNoteType" xml:space="preserve">
-    <value>No hay ningún tipo de nota trazada seleccionado.</value>
+    <value>No hay ningún tipo de traza entre notas seleccionado.</value>
   </data>
   <data name="UserProfile_YourAccountAsItIsIn" xml:space="preserve">
     <value>Tu cuenta tal como está en el repositorio '{0}'. Solo un administrador puede cambiar tu nombre de usuario.</value>
@@ -4373,5 +4373,134 @@
   </data>
   <data name="Management_Searching" xml:space="preserve">
     <value>Buscar</value>
+  </data>
+  <data name="NoteTypesManage_No" xml:space="preserve">
+    <value>No</value>
+  </data>
+  <data name="RepositoryChanges_FilterTo" xml:space="preserve">
+    <value>hasta:</value>
+  </data>
+  <data name="RepositoryChanges_FilterWhat" xml:space="preserve">
+    <value>Qué:</value>
+  </data>
+  <data name="RepositoryChanges_FilterAction" xml:space="preserve">
+    <value>Acción:</value>
+  </data>
+  <data name="RepositoryChanges_FilterWho" xml:space="preserve">
+    <value>Quién:</value>
+  </data>
+  <data name="RepositoryChanges_FilterOrigin" xml:space="preserve">
+    <value>Origen:</value>
+  </data>
+  <data name="KntServerCOMForm_ButtonStart" xml:space="preserve">
+    <value>&amp;Iniciar</value>
+  </data>
+  <data name="KntServerCOMForm_ButtonStop" xml:space="preserve">
+    <value>&amp;Detener</value>
+  </data>
+  <data name="KntServerCOMForm_ButtonSend" xml:space="preserve">
+    <value>Enviar &amp;texto al cliente</value>
+  </data>
+  <data name="KntServerCOMForm_Label1" xml:space="preserve">
+    <value>Eco del cliente:</value>
+  </data>
+  <data name="KntServerCOMForm_Label2" xml:space="preserve">
+    <value>Texto para el cliente:</value>
+  </data>
+  <data name="KntServerCOMForm_TabPageService" xml:space="preserve">
+    <value>Servicio</value>
+  </data>
+  <data name="KntServerCOMForm_TabPageSettings" xml:space="preserve">
+    <value>Ajustes</value>
+  </data>
+  <data name="KntServerCOMForm_LabelPortName" xml:space="preserve">
+    <value>Puerto:</value>
+  </data>
+  <data name="KntServerCOMForm_ButtonRefreshPorts" xml:space="preserve">
+    <value>Actualizar puertos</value>
+  </data>
+  <data name="KntServerCOMForm_LabelBaudRate" xml:space="preserve">
+    <value>Baudios:</value>
+  </data>
+  <data name="KntServerCOMForm_LabelHandshake" xml:space="preserve">
+    <value>Control de flujo:</value>
+  </data>
+  <data name="KntServerCOMForm_LabelRetroDelay" xml:space="preserve">
+    <value>Retardo:</value>
+  </data>
+  <data name="KntServerCOMForm_LabelRetroDelayUnit" xml:space="preserve">
+    <value>ms entre paquetes RS-232</value>
+  </data>
+  <data name="KntServerCOMForm_GroupBoxFrame" xml:space="preserve">
+    <value>Parámetros de la trama</value>
+  </data>
+  <data name="KntServerCOMForm_LabelParity" xml:space="preserve">
+    <value>Paridad:</value>
+  </data>
+  <data name="KntServerCOMForm_LabelDataBits" xml:space="preserve">
+    <value>Bits de datos:</value>
+  </data>
+  <data name="KntServerCOMForm_LabelStopBits" xml:space="preserve">
+    <value>Bits de parada:</value>
+  </data>
+  <data name="KntServerCOMForm_ButtonRestoreDefaults" xml:space="preserve">
+    <value>Valores por defecto</value>
+  </data>
+  <data name="KntServerCOMForm_ButtonSaveSettings" xml:space="preserve">
+    <value>Guardar ajustes</value>
+  </data>
+  <data name="KntServerCOMForm_LabelAiProvider" xml:space="preserve">
+    <value>Modelo de IA:</value>
+  </data>
+  <data name="KntServerCOMForm_ButtonManageProviders" xml:space="preserve">
+    <value>&amp;Gestionar...</value>
+  </data>
+  <data name="KntServerCOM_Status" xml:space="preserve">
+    <value>Servicio en marcha: {0} · Enviando mensaje: {1}</value>
+  </data>
+  <data name="KntServerCOM_NotRunning" xml:space="preserve">
+    <value>El servicio no está en marcha. Pulsa «Iniciar».</value>
+  </data>
+  <data name="KntServerCOM_SendingNow" xml:space="preserve">
+    <value>Ahora se está enviando un mensaje. Inténtalo más tarde.</value>
+  </data>
+  <data name="KntServerCOM_SettingsSaved" xml:space="preserve">
+    <value>Ajustes guardados.</value>
+  </data>
+  <data name="KntServerCOM_Received" xml:space="preserve">
+    <value>Recibido: {0}</value>
+  </data>
+  <data name="KntServerCOM_SettingsInfo" xml:space="preserve">
+    <value>Los ajustes solo se pueden cambiar con el servicio detenido.</value>
+  </data>
+  <data name="KntServerCOM_NoPorts" xml:space="preserve">
+    <value>No se han detectado puertos COM en este equipo.</value>
+  </data>
+  <data name="KntServerCOM_BaudRateNumber" xml:space="preserve">
+    <value>Los baudios tienen que ser un número.</value>
+  </data>
+  <data name="KntServerCOM_AiRequestInProgress" xml:space="preserve">
+    <value>Ahora se está respondiendo una petición a la IA. Inténtalo de nuevo cuando termine.</value>
+  </data>
+  <data name="KntServerCOM_ProviderNotSelected" xml:space="preserve">
+    <value>No se ha podido seleccionar el proveedor de IA '{0}': {1}</value>
+  </data>
+  <data name="KntServerCOM_AlreadyStopped" xml:space="preserve">
+    <value>El servicio ya está detenido.</value>
+  </data>
+  <data name="KntServerCOM_AlreadyRunning" xml:space="preserve">
+    <value>El servicio ya está en marcha.</value>
+  </data>
+  <data name="KntServerCOM_PortNotAvailable" xml:space="preserve">
+    <value>El puerto '{0}' no está disponible en este equipo.</value>
+  </data>
+  <data name="KntServerCOM_PortNotOpened" xml:space="preserve">
+    <value>No se ha podido abrir el puerto '{0}': {1}</value>
+  </data>
+  <data name="KntServerCOM_NotStarted" xml:space="preserve">
+    <value>El servicio KNote ServerCOM no está iniciado.</value>
+  </data>
+  <data name="NotesFilterParamForm_LabelHelp" xml:space="preserve">
+    <value>Busca las notas que cumplen todos los criterios siguientes (un campo en blanco no se tiene en cuenta).</value>
   </data>
 </root>

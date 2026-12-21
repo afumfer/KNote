@@ -177,7 +177,7 @@ public partial class NotesSelectorForm : KntForm, IViewNotesSelector
         panelBottom.Visible = true;
         StartPosition = FormStartPosition.CenterScreen;
         panelDataGridNotes.Dock = DockStyle.Fill;
-        panelDataGridNotes.Padding = new Padding(3); // independent/modal selector only
+        panelDataGridNotes.Padding = new Padding(LogicalToDeviceUnits(4), LogicalToDeviceUnits(3), LogicalToDeviceUnits(4), LogicalToDeviceUnits(3)); // independent/modal selector only
         dataGridNotes.Dock = DockStyle.Fill;
     }
 

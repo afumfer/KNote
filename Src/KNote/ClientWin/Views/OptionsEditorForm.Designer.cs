@@ -87,6 +87,7 @@ namespace KNote.ClientWin.Views
             // 
             // buttonCancel
             // 
+            this.buttonCancel.Anchor = ((System.Windows.Forms.AnchorStyles)((System.Windows.Forms.AnchorStyles.Bottom | System.Windows.Forms.AnchorStyles.Right)));
             this.buttonCancel.Location = new System.Drawing.Point(407, 287);
             this.buttonCancel.Name = "buttonCancel";
             this.buttonCancel.Size = new System.Drawing.Size(78, 29);
@@ -97,6 +98,7 @@ namespace KNote.ClientWin.Views
             // 
             // buttonAccept
             // 
+            this.buttonAccept.Anchor = ((System.Windows.Forms.AnchorStyles)((System.Windows.Forms.AnchorStyles.Bottom | System.Windows.Forms.AnchorStyles.Right)));
             this.buttonAccept.Location = new System.Drawing.Point(325, 287);
             this.buttonAccept.Name = "buttonAccept";
             this.buttonAccept.Size = new System.Drawing.Size(76, 29);
@@ -119,6 +121,8 @@ namespace KNote.ClientWin.Views
             this.tabOptions.Controls.Add(this.tabGlobalOptions);
             this.tabOptions.Controls.Add(this.tabEmailOptions);
             this.tabOptions.Controls.Add(this.tabChatRoomOptions);
+            this.tabOptions.Anchor = ((System.Windows.Forms.AnchorStyles)(((System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Left)
+            | System.Windows.Forms.AnchorStyles.Right)));
             this.tabOptions.Location = new System.Drawing.Point(6, 6);
             this.tabOptions.Name = "tabOptions";
             this.tabOptions.SelectedIndex = 0;
@@ -186,15 +190,18 @@ namespace KNote.ClientWin.Views
             //
             // textSmtpHost
             //
+            this.textSmtpHost.Anchor = ((System.Windows.Forms.AnchorStyles)(((System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Left)
+            | System.Windows.Forms.AnchorStyles.Right)));
             this.textSmtpHost.Location = new System.Drawing.Point(127, 12);
             this.textSmtpHost.Name = "textSmtpHost";
-            this.textSmtpHost.Size = new System.Drawing.Size(220, 23);
+            this.textSmtpHost.Size = new System.Drawing.Size(244, 23);
             this.textSmtpHost.TabIndex = 1;
             //
             // labelSmtpPort
             //
             this.labelSmtpPort.AutoSize = true;
-            this.labelSmtpPort.Location = new System.Drawing.Point(355, 16);
+            this.labelSmtpPort.Anchor = ((System.Windows.Forms.AnchorStyles)((System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Right)));
+            this.labelSmtpPort.Location = new System.Drawing.Point(379, 16);
             this.labelSmtpPort.Name = "labelSmtpPort";
             this.labelSmtpPort.Size = new System.Drawing.Size(32, 15);
             this.labelSmtpPort.TabIndex = 2;
@@ -202,7 +209,8 @@ namespace KNote.ClientWin.Views
             //
             // textSmtpPort
             //
-            this.textSmtpPort.Location = new System.Drawing.Point(390, 12);
+            this.textSmtpPort.Anchor = ((System.Windows.Forms.AnchorStyles)((System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Right)));
+            this.textSmtpPort.Location = new System.Drawing.Point(414, 12);
             this.textSmtpPort.Name = "textSmtpPort";
             this.textSmtpPort.Size = new System.Drawing.Size(50, 23);
             this.textSmtpPort.TabIndex = 3;
@@ -238,9 +246,11 @@ namespace KNote.ClientWin.Views
             //
             // textSmtpFromAddress
             //
+            this.textSmtpFromAddress.Anchor = ((System.Windows.Forms.AnchorStyles)(((System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Left)
+            | System.Windows.Forms.AnchorStyles.Right)));
             this.textSmtpFromAddress.Location = new System.Drawing.Point(127, 76);
             this.textSmtpFromAddress.Name = "textSmtpFromAddress";
-            this.textSmtpFromAddress.Size = new System.Drawing.Size(313, 23);
+            this.textSmtpFromAddress.Size = new System.Drawing.Size(337, 23);
             this.textSmtpFromAddress.TabIndex = 6;
             //
             // labelSmtpFromDisplayName
@@ -254,9 +264,11 @@ namespace KNote.ClientWin.Views
             //
             // textSmtpFromDisplayName
             //
+            this.textSmtpFromDisplayName.Anchor = ((System.Windows.Forms.AnchorStyles)(((System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Left)
+            | System.Windows.Forms.AnchorStyles.Right)));
             this.textSmtpFromDisplayName.Location = new System.Drawing.Point(127, 105);
             this.textSmtpFromDisplayName.Name = "textSmtpFromDisplayName";
-            this.textSmtpFromDisplayName.Size = new System.Drawing.Size(313, 23);
+            this.textSmtpFromDisplayName.Size = new System.Drawing.Size(337, 23);
             this.textSmtpFromDisplayName.TabIndex = 8;
             //
             // labelSmtpUsername
@@ -270,9 +282,11 @@ namespace KNote.ClientWin.Views
             //
             // textSmtpUsername
             //
+            this.textSmtpUsername.Anchor = ((System.Windows.Forms.AnchorStyles)(((System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Left)
+            | System.Windows.Forms.AnchorStyles.Right)));
             this.textSmtpUsername.Location = new System.Drawing.Point(127, 134);
             this.textSmtpUsername.Name = "textSmtpUsername";
-            this.textSmtpUsername.Size = new System.Drawing.Size(313, 23);
+            this.textSmtpUsername.Size = new System.Drawing.Size(337, 23);
             this.textSmtpUsername.TabIndex = 10;
             //
             // labelSmtpPassword
@@ -286,9 +300,11 @@ namespace KNote.ClientWin.Views
             //
             // textSmtpPassword
             //
+            this.textSmtpPassword.Anchor = ((System.Windows.Forms.AnchorStyles)(((System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Left)
+            | System.Windows.Forms.AnchorStyles.Right)));
             this.textSmtpPassword.Location = new System.Drawing.Point(127, 163);
             this.textSmtpPassword.Name = "textSmtpPassword";
-            this.textSmtpPassword.Size = new System.Drawing.Size(313, 23);
+            this.textSmtpPassword.Size = new System.Drawing.Size(337, 23);
             this.textSmtpPassword.TabIndex = 12;
             this.textSmtpPassword.UseSystemPasswordChar = true;
             //
@@ -303,14 +319,17 @@ namespace KNote.ClientWin.Views
             //
             // textTestEmailTo
             //
+            this.textTestEmailTo.Anchor = ((System.Windows.Forms.AnchorStyles)(((System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Left)
+            | System.Windows.Forms.AnchorStyles.Right)));
             this.textTestEmailTo.Location = new System.Drawing.Point(127, 197);
             this.textTestEmailTo.Name = "textTestEmailTo";
-            this.textTestEmailTo.Size = new System.Drawing.Size(220, 23);
+            this.textTestEmailTo.Size = new System.Drawing.Size(244, 23);
             this.textTestEmailTo.TabIndex = 14;
             //
             // buttonTestSmtp
             //
-            this.buttonTestSmtp.Location = new System.Drawing.Point(355, 196);
+            this.buttonTestSmtp.Anchor = ((System.Windows.Forms.AnchorStyles)((System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Right)));
+            this.buttonTestSmtp.Location = new System.Drawing.Point(379, 196);
             this.buttonTestSmtp.Name = "buttonTestSmtp";
             this.buttonTestSmtp.Size = new System.Drawing.Size(85, 25);
             this.buttonTestSmtp.TabIndex = 15;
@@ -320,16 +339,20 @@ namespace KNote.ClientWin.Views
             // 
             // textAutosaveSeconds
             // 
-            this.textAutosaveSeconds.Location = new System.Drawing.Point(309, 47);
+            this.textAutosaveSeconds.Anchor = ((System.Windows.Forms.AnchorStyles)(((System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Left)
+            | System.Windows.Forms.AnchorStyles.Right)));
+            this.textAutosaveSeconds.Location = new System.Drawing.Point(313, 47);
             this.textAutosaveSeconds.Name = "textAutosaveSeconds";
-            this.textAutosaveSeconds.Size = new System.Drawing.Size(58, 23);
+            this.textAutosaveSeconds.Size = new System.Drawing.Size(151, 23);
             this.textAutosaveSeconds.TabIndex = 5;
             // 
             // textAlarmSeconds
             // 
-            this.textAlarmSeconds.Location = new System.Drawing.Point(309, 12);
+            this.textAlarmSeconds.Anchor = ((System.Windows.Forms.AnchorStyles)(((System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Left)
+            | System.Windows.Forms.AnchorStyles.Right)));
+            this.textAlarmSeconds.Location = new System.Drawing.Point(313, 12);
             this.textAlarmSeconds.Name = "textAlarmSeconds";
-            this.textAlarmSeconds.Size = new System.Drawing.Size(58, 23);
+            this.textAlarmSeconds.Size = new System.Drawing.Size(151, 23);
             this.textAlarmSeconds.TabIndex = 2;
             // 
             // label2
@@ -394,9 +417,11 @@ namespace KNote.ClientWin.Views
             // comboColorMode
             //
             this.comboColorMode.DropDownStyle = System.Windows.Forms.ComboBoxStyle.DropDownList;
+            this.comboColorMode.Anchor = ((System.Windows.Forms.AnchorStyles)(((System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Left)
+            | System.Windows.Forms.AnchorStyles.Right)));
             this.comboColorMode.Location = new System.Drawing.Point(95, 85);
             this.comboColorMode.Name = "comboColorMode";
-            this.comboColorMode.Size = new System.Drawing.Size(180, 23);
+            this.comboColorMode.Size = new System.Drawing.Size(369, 23);
             this.comboColorMode.TabIndex = 11;
             //
             // labelAuthenticationMode
@@ -412,9 +437,11 @@ namespace KNote.ClientWin.Views
             // comboAuthenticationMode
             //
             this.comboAuthenticationMode.DropDownStyle = System.Windows.Forms.ComboBoxStyle.DropDownList;
+            this.comboAuthenticationMode.Anchor = ((System.Windows.Forms.AnchorStyles)(((System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Left)
+            | System.Windows.Forms.AnchorStyles.Right)));
             this.comboAuthenticationMode.Location = new System.Drawing.Point(95, 124);
             this.comboAuthenticationMode.Name = "comboAuthenticationMode";
-            this.comboAuthenticationMode.Size = new System.Drawing.Size(295, 23);
+            this.comboAuthenticationMode.Size = new System.Drawing.Size(369, 23);
             this.comboAuthenticationMode.TabIndex = 13;
             //
             // labelUiLanguage
@@ -430,9 +457,11 @@ namespace KNote.ClientWin.Views
             // comboUiLanguage
             //
             this.comboUiLanguage.DropDownStyle = System.Windows.Forms.ComboBoxStyle.DropDownList;
+            this.comboUiLanguage.Anchor = ((System.Windows.Forms.AnchorStyles)(((System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Left)
+            | System.Windows.Forms.AnchorStyles.Right)));
             this.comboUiLanguage.Location = new System.Drawing.Point(95, 200);
             this.comboUiLanguage.Name = "comboUiLanguage";
-            this.comboUiLanguage.Size = new System.Drawing.Size(295, 23);
+            this.comboUiLanguage.Size = new System.Drawing.Size(369, 23);
             this.comboUiLanguage.TabIndex = 16;
             //
             // tabChatRoomOptions
@@ -466,9 +495,11 @@ namespace KNote.ClientWin.Views
             //
             // textChatHubUrl
             //
+            this.textChatHubUrl.Anchor = ((System.Windows.Forms.AnchorStyles)(((System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Left)
+            | System.Windows.Forms.AnchorStyles.Right)));
             this.textChatHubUrl.Location = new System.Drawing.Point(127, 12);
             this.textChatHubUrl.Name = "textChatHubUrl";
-            this.textChatHubUrl.Size = new System.Drawing.Size(313, 23);
+            this.textChatHubUrl.Size = new System.Drawing.Size(337, 23);
             this.textChatHubUrl.TabIndex = 1;
             //
             // labelChatHubUrlHelp
@@ -492,9 +523,11 @@ namespace KNote.ClientWin.Views
             //
             // textChatUserName
             //
+            this.textChatUserName.Anchor = ((System.Windows.Forms.AnchorStyles)(((System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Left)
+            | System.Windows.Forms.AnchorStyles.Right)));
             this.textChatUserName.Location = new System.Drawing.Point(127, 66);
             this.textChatUserName.Name = "textChatUserName";
-            this.textChatUserName.Size = new System.Drawing.Size(313, 23);
+            this.textChatUserName.Size = new System.Drawing.Size(337, 23);
             this.textChatUserName.TabIndex = 4;
             //
             // labelChatPassword
@@ -508,9 +541,11 @@ namespace KNote.ClientWin.Views
             //
             // textChatPassword
             //
+            this.textChatPassword.Anchor = ((System.Windows.Forms.AnchorStyles)(((System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Left)
+            | System.Windows.Forms.AnchorStyles.Right)));
             this.textChatPassword.Location = new System.Drawing.Point(127, 95);
             this.textChatPassword.Name = "textChatPassword";
-            this.textChatPassword.Size = new System.Drawing.Size(313, 23);
+            this.textChatPassword.Size = new System.Drawing.Size(337, 23);
             this.textChatPassword.TabIndex = 6;
             this.textChatPassword.UseSystemPasswordChar = true;
             //
@@ -536,9 +571,11 @@ namespace KNote.ClientWin.Views
             //
             // labelChatStatus
             //
+            this.labelChatStatus.Anchor = ((System.Windows.Forms.AnchorStyles)(((System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Left)
+            | System.Windows.Forms.AnchorStyles.Right)));
             this.labelChatStatus.Location = new System.Drawing.Point(9, 166);
             this.labelChatStatus.Name = "labelChatStatus";
-            this.labelChatStatus.Size = new System.Drawing.Size(431, 60);
+            this.labelChatStatus.Size = new System.Drawing.Size(455, 60);
             this.labelChatStatus.TabIndex = 9;
             this.labelChatStatus.Text = "Not signed in.";
             //

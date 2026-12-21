@@ -58,7 +58,7 @@
         if (LargeNotesBook.Is(notesCount))
         {
             var confirmed = await dialogService.Confirm(string.Format(WebTexts.NotesPrintExportMenu_DoYouWantToContinue, LargeNotesBook.Warning(notesCount)), WebTexts.NotesPrintExportMenu_NotesBook,
-                new ConfirmOptions { OkButtonText = WebTexts.FolderDialogs_Yes, CancelButtonText = "No" });
+                new ConfirmOptions { OkButtonText = WebTexts.FolderDialogs_Yes, CancelButtonText = WebTexts.FolderDialogs_No });
             if (confirmed != true)
                 return;
         }

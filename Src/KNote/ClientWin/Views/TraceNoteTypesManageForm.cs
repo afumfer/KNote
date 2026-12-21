@@ -50,7 +50,7 @@ public partial class TraceNoteTypesManageForm : KntForm, IViewManageList<TraceNo
         ListViewStyle.ApplyStandard(listViewTraceNoteTypes);
         _sorter = ListViewSortHelper.Attach(listViewTraceNoteTypes);
 
-        _systemTypes = new SystemItemsSection(SystemTypes.ShowTypes, primaryColumn: 1, async name => await _ctrl.AddSystemTypeAsync(name),
+        _systemTypes = new SystemItemsSection(SystemTypes.ShowTraceNoteTypes, primaryColumn: 1, async name => await _ctrl.AddSystemTypeAsync(name),
             (WinTexts.AttributeEditor_Name, 110), (WinTexts.NoteAttributeEditorForm_LabelDescription, 200), (SystemTypes.InRepositoryColumn, 110));
         _systemTypes.AttachUnder(listViewTraceNoteTypes);
     }
@@ -83,7 +83,7 @@ public partial class TraceNoteTypesManageForm : KntForm, IViewManageList<TraceNo
         // time the panel becomes visible, so size the primary column explicitly right after populating.
         ListViewColumnResizer.Resize(listViewTraceNoteTypes, PrimaryColumnIndex);
 
-        _systemTypes.SetItems(_ctrl.SystemTypeRows.Select(t => (t.Name, t.CanAdd, new[] { t.Name, t.Description, t.InRepository ? WinTexts.NoteTypesManage_Yes : "No" })));
+        _systemTypes.SetItems(_ctrl.SystemTypeRows.Select(t => (t.Name, t.CanAdd, new[] { t.Name, t.Description, t.InRepository ? WinTexts.NoteTypesManage_Yes : WinTexts.NoteTypesManage_No })));
     }
 
     public void AddItem(TraceNoteTypeDto item)

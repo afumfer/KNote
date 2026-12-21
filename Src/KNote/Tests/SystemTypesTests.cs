@@ -1,3 +1,4 @@
+using System.Globalization;
 using System.Reflection;
 using KNote.Model;
 using KNote.Model.Dto;
@@ -48,15 +49,32 @@ public class SystemTypesTests
     [TestMethod]
     [DataRow(null, "Computer", null)]
     [DataRow("Computer", "Laptop", null)]
-    [DataRow(null, "@Mine", SystemTypes.ReservedNameMessage)]
-    [DataRow("Computer", "@Mine", SystemTypes.ReservedNameMessage)]
-    [DataRow(null, "@Template", SystemTypes.ProtectedTypeMessage)]
-    [DataRow("@Template", "Template", SystemTypes.ProtectedTypeMessage)]
-    [DataRow("@Template", "@Template", SystemTypes.ProtectedTypeMessage)]
-    [DataRow("@Mine", "@Mine", SystemTypes.ReservedNameMessage)]
+    [DataRow(null, "@Mine", nameof(SystemTypes.ReservedNameMessage))]
+    [DataRow("Computer", "@Mine", nameof(SystemTypes.ReservedNameMessage))]
+    [DataRow(null, "@Template", nameof(SystemTypes.ProtectedTypeMessage))]
+    [DataRow("@Template", "Template", nameof(SystemTypes.ProtectedTypeMessage))]
+    [DataRow("@Template", "@Template", nameof(SystemTypes.ProtectedTypeMessage))]
+    [DataRow("@Mine", "@Mine", nameof(SystemTypes.ReservedNameMessage))]
     [DataRow("@Mine", "Mine", null)]
     public void WhatPeopleCanSave(string before, string name, string reason) =>
-        Assert.AreEqual(reason, SystemTypes.ReasonNotToSave(before, name, SystemTypes.FindNoteType));
+        Assert.AreEqual(reason == null ? null : typeof(SystemTypes).GetProperty(reason)!.GetValue(null), SystemTypes.ReasonNotToSave(before, name, SystemTypes.FindNoteType));
+
+    [TestMethod]
+    public void TheDescriptions_InTheLanguageOfTheInterface_TheOneKept_InEnglish()
+    {
+        var before = CultureInfo.CurrentUICulture;
+        try
+        {
+            CultureInfo.CurrentUICulture = CultureInfo.GetCultureInfo("es");
+            var template = SystemTypes.FindNoteType(KntConst.TemplateTag);
+            Assert.AreEqual("Plantillas de texto para insertar en otras notas.", template.Description);
+            Assert.AreEqual("Text templates to insert in other notes.", template.StoredDescription);
+        }
+        finally
+        {
+            CultureInfo.CurrentUICulture = before;
+        }
+    }
 
     private static List<NoteTypeDto> Types(params string[] names) =>
         names.Select(n => new NoteTypeDto { NoteTypeId = Guid.NewGuid(), Name = n }).ToList();

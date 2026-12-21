@@ -53,6 +53,7 @@ public partial class KNoteAIAssistantForm : KntForm, IViewBase
 
         buttonSend.SetKntIcon(KntIcon.Send);
         buttonNewSession.SetKntIcon(KntIcon.Restart);
+        TextsLayout.FitButtons(buttonSend, buttonNewSession);
         buttonAttach.SetKntIcon(KntIcon.Attach);
         buttonMarkDown.SetKntIcon(KntIcon.Markdown);
         buttonNavigate.SetKntIcon(KntIcon.Navigate);

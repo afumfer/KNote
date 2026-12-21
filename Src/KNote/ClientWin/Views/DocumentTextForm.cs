@@ -1,3 +1,4 @@
+using KNote.ClientWin.Utils;
 using KNote.ClientWin.Controllers;
 using KNote.Model;
 using KNote.Model.Dto;
@@ -34,6 +35,7 @@ public partial class DocumentTextForm : KntForm
     {
         InitializeComponent();
         ApplyTexts();
+        TextsLayout.FitWindow(this, this);
     }
 
     // transcribe: «Transcribe the scanned pages of the selected document» of the note's editor, which starts it when shown.

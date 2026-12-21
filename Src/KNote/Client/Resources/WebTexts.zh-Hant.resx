@@ -4134,4 +4134,91 @@
   <data name="ResetPassword_SetIn" xml:space="preserve">
     <value>你的新密碼已設定於：{0}。</value>
   </data>
+  <data name="NoteKResources_CountOne" xml:space="preserve">
+    <value>{0} 項資源</value>
+  </data>
+  <data name="NoteKResources_CountMany" xml:space="preserve">
+    <value>{0} 項資源</value>
+  </data>
+  <data name="NoteKTasks_CountOne" xml:space="preserve">
+    <value>{0} 項工作</value>
+  </data>
+  <data name="NoteKTasks_CountMany" xml:space="preserve">
+    <value>{0} 項工作</value>
+  </data>
+  <data name="NoteKMessages_CountOne" xml:space="preserve">
+    <value>{0} 個提醒</value>
+  </data>
+  <data name="NoteKMessages_CountMany" xml:space="preserve">
+    <value>{0} 個提醒</value>
+  </data>
+  <data name="NoteTraceNotes_CountOne" xml:space="preserve">
+    <value>{0} 個連結</value>
+  </data>
+  <data name="NoteTraceNotes_CountMany" xml:space="preserve">
+    <value>{0} 個連結</value>
+  </data>
+  <data name="NotesAlarmsCalendar_ActivationsOne" xml:space="preserve">
+    <value>觸發 {0} 次</value>
+  </data>
+  <data name="NotesAlarmsCalendar_ActivationsMany" xml:space="preserve">
+    <value>觸發 {0} 次</value>
+  </data>
+  <data name="AlarmNoticesPanel_CountOne" xml:space="preserve">
+    <value>{0} 則通知</value>
+  </data>
+  <data name="AlarmNoticesPanel_CountMany" xml:space="preserve">
+    <value>{0} 則通知</value>
+  </data>
+  <data name="Attribute_ValuesCountOne" xml:space="preserve">
+    <value>{0} 個值</value>
+  </data>
+  <data name="Attribute_ValuesCountMany" xml:space="preserve">
+    <value>{0} 個值</value>
+  </data>
+  <data name="SearchEvaluation_QueriesOne" xml:space="preserve">
+    <value>{0} 個查詢</value>
+  </data>
+  <data name="SearchEvaluation_QueriesMany" xml:space="preserve">
+    <value>{0} 個查詢</value>
+  </data>
+  <data name="NotesTasksPanel_DaysOne" xml:space="preserve">
+    <value>{0} 天</value>
+  </data>
+  <data name="NotesTasksPanel_DaysMany" xml:space="preserve">
+    <value>{0} 天</value>
+  </data>
+  <data name="NotesTasksPanel_WeeksOne" xml:space="preserve">
+    <value>{0} 週</value>
+  </data>
+  <data name="NotesTasksPanel_WeeksMany" xml:space="preserve">
+    <value>{0} 週</value>
+  </data>
+  <data name="NotesTasksPanel_MonthsOne" xml:space="preserve">
+    <value>{0} 個月</value>
+  </data>
+  <data name="NotesTasksPanel_MonthsMany" xml:space="preserve">
+    <value>{0} 個月</value>
+  </data>
+  <data name="NotesTasksPanel_Back" xml:space="preserve">
+    <value>後退 {0}</value>
+  </data>
+  <data name="NotesTasksPanel_Forward" xml:space="preserve">
+    <value>前進 {0}</value>
+  </data>
+  <data name="FolderNotesOrderEditor_DirectionAscending" xml:space="preserve">
+    <value>遞增</value>
+  </data>
+  <data name="FolderNotesOrderEditor_DirectionDescending" xml:space="preserve">
+    <value>遞減</value>
+  </data>
+  <data name="NoteKTasks_ResolvedOne" xml:space="preserve">
+    <value> · {0} 個已解決</value>
+  </data>
+  <data name="NoteKMessages_ActivatedOne" xml:space="preserve">
+    <value> · {0} 個已啟用</value>
+  </data>
+  <data name="FolderDialogs_No" xml:space="preserve">
+    <value>否</value>
+  </data>
 </root>

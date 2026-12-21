@@ -2616,4 +2616,205 @@
   <data name="NoteClassification_Continue" xml:space="preserve">
     <value>&#xA;&#xA;続行しますか?</value>
   </data>
+  <data name="SystemTypes_ShowNoteTypes" xml:space="preserve">
+    <value>システムのノートの種類を表示</value>
+  </data>
+  <data name="SystemTypes_ShowTraceNoteTypes" xml:space="preserve">
+    <value>システムのリンクの種類を表示</value>
+  </data>
+  <data name="SystemTypes_ShowAttributes" xml:space="preserve">
+    <value>システムのノートの種類の属性を表示</value>
+  </data>
+  <data name="SystemTypes_AddToRepository" xml:space="preserve">
+    <value>このリポジトリに追加</value>
+  </data>
+  <data name="SystemTypes_InRepository" xml:space="preserve">
+    <value>このリポジトリ内</value>
+  </data>
+  <data name="SystemTypes_Help" xml:space="preserve">
+    <value>KNote が使用する種類のため変更できません。自分のノート用のものは追加できます。</value>
+  </data>
+  <data name="NoteComparer_No" xml:space="preserve">
+    <value>いいえ</value>
+  </data>
+  <data name="SystemTypes_ReservedName" xml:space="preserve">
+    <value>「@」で始まる名前はシステムの種類用に予約されています。</value>
+  </data>
+  <data name="SystemTypes_ProtectedType" xml:space="preserve">
+    <value>この種類はシステムのものです。作成、変更、削除はできません。</value>
+  </data>
+  <data name="SystemTypes_ProtectedAttribute" xml:space="preserve">
+    <value>システムの種類の属性は作成、変更、削除できません。</value>
+  </data>
+  <data name="SystemTypes_NotForPeople" xml:space="preserve">
+    <value>この種類は追加できません。必要になったときに KNote が作成します。</value>
+  </data>
+  <data name="SystemTypes_RenameIt" xml:space="preserve">
+    <value>予約済みの名前: 「@」なしの名前に変更してください。{0}</value>
+  </data>
+  <data name="SystemTypes_Template" xml:space="preserve">
+    <value>他のノートに挿入するテキスト テンプレート。</value>
+  </data>
+  <data name="SystemTypes_Code" xml:space="preserve">
+    <value>他のノートで再利用するコード スニペットとスクリプト。</value>
+  </data>
+  <data name="SystemTypes_Prompt" xml:space="preserve">
+    <value>AI アシスタントで再利用する指示。</value>
+  </data>
+  <data name="SystemTypes_Assistant" xml:space="preserve">
+    <value>ノートから実行する、用意済みの AI への依頼。</value>
+  </data>
+  <data name="SystemTypes_ChatSessions" xml:space="preserve">
+    <value>AI アシスタントとの保存済みの会話。</value>
+  </data>
+  <data name="SystemTypes_ChatRoom" xml:space="preserve">
+    <value>チャット ルームの会話。</value>
+  </data>
+  <data name="SystemTypes_SavedFilter" xml:space="preserve">
+    <value>ユーザーが保存したノートのフィルター。</value>
+  </data>
+  <data name="SystemTypes_Summary" xml:space="preserve">
+    <value>KNote が作成した要約。</value>
+  </data>
+  <data name="SystemTypes_Translation" xml:space="preserve">
+    <value>KNote が作成した翻訳。</value>
+  </data>
+  <data name="SystemTypes_Extraction" xml:space="preserve">
+    <value>あるテーマについてノートに書かれていることを KNote がまとめた文書。</value>
+  </data>
+  <data name="SystemTypes_KnowledgeCard" xml:space="preserve">
+    <value>ナレッジ ベースのカード (テーマごとに 1 枚)。</value>
+  </data>
+  <data name="SystemTypes_KnowledgeCatalog" xml:space="preserve">
+    <value>ナレッジ ベースの索引。</value>
+  </data>
+  <data name="SystemTypes_Profile" xml:space="preserve">
+    <value>AI を導くための、このリポジトリの内容の説明。</value>
+  </data>
+  <data name="SystemTypes_Glossary" xml:space="preserve">
+    <value>このリポジトリの用語とその意味。</value>
+  </data>
+  <data name="SystemTypes_TaskPrompt" xml:space="preserve">
+    <value>AI タスク用の独自の指示。</value>
+  </data>
+  <data name="SystemTypes_Relevance" xml:space="preserve">
+    <value>要約用に選ばれたノートに対する修正。</value>
+  </data>
+  <data name="SystemTypes_TestQueries" xml:space="preserve">
+    <value>検索の品質を測るためのテスト検索。</value>
+  </data>
+  <data name="SystemTypes_SearchEvaluation" xml:space="preserve">
+    <value>検索の品質に関するレポート。</value>
+  </data>
+  <data name="SystemTypes_IncludeCode" xml:space="preserve">
+    <value>ノートのスクリプトがもう一方のノートのコードを含みます。</value>
+  </data>
+  <data name="SystemTypes_DerivedFrom" xml:space="preserve">
+    <value>ノートはもう一方のノートを基に KNote が作成しました。</value>
+  </data>
+  <data name="SystemTypes_Mentions" xml:space="preserve">
+    <value>ノートがもう一方のノートを引用しています。KNote が検出しました。</value>
+  </data>
+  <data name="SystemTypes_Similar" xml:space="preserve">
+    <value>2 つのノートの内容が似ています。KNote が検出しました。</value>
+  </data>
+  <data name="SystemTypes_Dismissed" xml:space="preserve">
+    <value>却下した KNote の提案。</value>
+  </data>
+  <data name="KnowledgeCandidateSection_CountOne" xml:space="preserve">
+    <value>候補 1 件</value>
+  </data>
+  <data name="KnowledgeCandidateSection_CountMany" xml:space="preserve">
+    <value>候補 {0:N0} 件</value>
+  </data>
+  <data name="KnowledgeCandidate_NewOne" xml:space="preserve">
+    <value>新しい候補 1 件</value>
+  </data>
+  <data name="KnowledgeCandidate_NewMany" xml:space="preserve">
+    <value>新しい候補 {0:N0} 件</value>
+  </data>
+  <data name="KnowledgeMaintenance_WrittenOne" xml:space="preserve">
+    <value>1 枚のカードを作成</value>
+  </data>
+  <data name="KnowledgeMaintenance_WrittenMany" xml:space="preserve">
+    <value>{0:N0} 枚のカードを作成</value>
+  </data>
+  <data name="KnowledgeMaintenance_UpdatedOne" xml:space="preserve">
+    <value>1 枚のカードを更新</value>
+  </data>
+  <data name="KnowledgeMaintenance_UpdatedMany" xml:space="preserve">
+    <value>{0:N0} 枚のカードを更新</value>
+  </data>
+  <data name="KnowledgeMaintenance_ArchivedOne" xml:space="preserve">
+    <value>1 枚のカードをアーカイブ</value>
+  </data>
+  <data name="KnowledgeMaintenance_ArchivedMany" xml:space="preserve">
+    <value>{0:N0} 枚のカードをアーカイブ</value>
+  </data>
+  <data name="KnowledgeMaintenance_FailedOne" xml:space="preserve">
+    <value>1 枚のカードが失敗</value>
+  </data>
+  <data name="KnowledgeMaintenance_FailedMany" xml:space="preserve">
+    <value>{0:N0} 枚のカードが失敗</value>
+  </data>
+  <data name="KnowledgeMaintenance_Updated" xml:space="preserve">
+    <value>更新 {0:N0} 枚</value>
+  </data>
+  <data name="KnowledgeMaintenance_Archived" xml:space="preserve">
+    <value>アーカイブ {0:N0} 枚</value>
+  </data>
+  <data name="KnowledgeMaintenance_Failed" xml:space="preserve">
+    <value>失敗 {0:N0} 枚</value>
+  </data>
+  <data name="KnowledgeReview_ContradictionOne" xml:space="preserve">
+    <value>件の矛盾</value>
+  </data>
+  <data name="KnowledgeReview_ContradictionMany" xml:space="preserve">
+    <value>件の矛盾</value>
+  </data>
+  <data name="RelationSuggestion_NotesOne" xml:space="preserve">
+    <value>ノート 1 件</value>
+  </data>
+  <data name="RelationSuggestion_NotesMany" xml:space="preserve">
+    <value>ノート {0} 件</value>
+  </data>
+  <data name="RelationSuggestion_SimilarChanges" xml:space="preserve">
+    <value>類似 +{0} −{1}</value>
+  </data>
+  <data name="RelationSuggestion_MentionsChanges" xml:space="preserve">
+    <value>言及 +{0} −{1}</value>
+  </data>
+  <data name="RelationSuggestion_IndexChanged" xml:space="preserve">
+    <value>類似ノートを再計算 (別のセマンティック インデックス)</value>
+  </data>
+  <data name="RelationSuggestion_WithoutIndex" xml:space="preserve">
+    <value>言及のみ (セマンティック インデックスなし)</value>
+  </data>
+  <data name="RelationSuggestion_FailedOne" xml:space="preserve">
+    <value>1 件失敗: {0}</value>
+  </data>
+  <data name="RelationSuggestion_FailedMany" xml:space="preserve">
+    <value>{0} 件失敗、最後: {1}</value>
+  </data>
+  <data name="RelationSuggestion_Mentions" xml:space="preserve">
+    <value>言及</value>
+  </data>
+  <data name="RelationSuggestion_MentionsTimes" xml:space="preserve">
+    <value>言及 ×{0}</value>
+  </data>
+  <data name="RelationSuggestion_Similar" xml:space="preserve">
+    <value>類似 {0}</value>
+  </data>
+  <data name="NoteRelevance_KNoteNotesOne" xml:space="preserve">
+    <value>常に除外される KNote 自身のノート 1 件は一覧に表示されません。</value>
+  </data>
+  <data name="NoteRelevance_KNoteNotesMany" xml:space="preserve">
+    <value>常に除外される KNote 自身のノート {0:N0} 件は一覧に表示されません。</value>
+  </data>
+  <data name="NoteRelevance_ChangesOne" xml:space="preserve">
+    <value>保存する変更 1 件。</value>
+  </data>
+  <data name="NoteRelevance_ChangesMany" xml:space="preserve">
+    <value>保存する変更 {0:N0} 件。</value>
+  </data>
 </root>

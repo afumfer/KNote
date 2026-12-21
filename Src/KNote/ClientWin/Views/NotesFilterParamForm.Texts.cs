@@ -24,6 +24,7 @@ partial class NotesFilterParamForm
         labelSavedFilters.Text = WinTexts.NotesFilterParamForm_LabelSavedFilters;
         buttonSaveFilter.Text = WinTexts.NotesFilterParamForm_ButtonSaveFilter;
         buttonSaveAsNewFilter.Text = WinTexts.NotesFilterParamForm_ButtonSaveAsNewFilter;
+        labelHelp.Text = WinTexts.NotesFilterParamForm_LabelHelp;
         labelRepository.Text = WinTexts.NotesFilterParamForm_LabelRepository;
         buttonClean.Text = WinTexts.NotesFilterParamForm_ButtonClean;
         buttonFilter.Text = WinTexts.NotesFilterParamForm_ButtonFilter;

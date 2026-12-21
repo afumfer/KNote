@@ -2616,4 +2616,205 @@
   <data name="NoteClassification_Continue" xml:space="preserve">
     <value>&#xA;&#xA;Продолжить?</value>
   </data>
+  <data name="SystemTypes_ShowNoteTypes" xml:space="preserve">
+    <value>Показать системные типы заметок</value>
+  </data>
+  <data name="SystemTypes_ShowTraceNoteTypes" xml:space="preserve">
+    <value>Показать системные типы связей</value>
+  </data>
+  <data name="SystemTypes_ShowAttributes" xml:space="preserve">
+    <value>Показать атрибуты системных типов заметок</value>
+  </data>
+  <data name="SystemTypes_AddToRepository" xml:space="preserve">
+    <value>Добавить в этот репозиторий</value>
+  </data>
+  <data name="SystemTypes_InRepository" xml:space="preserve">
+    <value>В этом репозитории</value>
+  </data>
+  <data name="SystemTypes_Help" xml:space="preserve">
+    <value>KNote использует эти типы, поэтому их нельзя изменить. Вы можете добавить те, что предназначены для ваших заметок.</value>
+  </data>
+  <data name="NoteComparer_No" xml:space="preserve">
+    <value>Нет</value>
+  </data>
+  <data name="SystemTypes_ReservedName" xml:space="preserve">
+    <value>Имена, начинающиеся с '@', зарезервированы для системных типов.</value>
+  </data>
+  <data name="SystemTypes_ProtectedType" xml:space="preserve">
+    <value>Это системный тип: его нельзя создать, изменить или удалить.</value>
+  </data>
+  <data name="SystemTypes_ProtectedAttribute" xml:space="preserve">
+    <value>Атрибуты системных типов нельзя создавать, изменять или удалять.</value>
+  </data>
+  <data name="SystemTypes_NotForPeople" xml:space="preserve">
+    <value>Этот тип нельзя добавить: KNote создаёт его, когда он нужен.</value>
+  </data>
+  <data name="SystemTypes_RenameIt" xml:space="preserve">
+    <value>Зарезервированное имя: переименуйте без '@'. {0}</value>
+  </data>
+  <data name="SystemTypes_Template" xml:space="preserve">
+    <value>Текстовые шаблоны для вставки в другие заметки.</value>
+  </data>
+  <data name="SystemTypes_Code" xml:space="preserve">
+    <value>Фрагменты кода и скрипты для повторного использования в других заметках.</value>
+  </data>
+  <data name="SystemTypes_Prompt" xml:space="preserve">
+    <value>Инструкции для повторного использования с ИИ-помощником.</value>
+  </data>
+  <data name="SystemTypes_Assistant" xml:space="preserve">
+    <value>Готовые запросы к ИИ для запуска из заметки.</value>
+  </data>
+  <data name="SystemTypes_ChatSessions" xml:space="preserve">
+    <value>Сохранённые беседы с ИИ-помощником.</value>
+  </data>
+  <data name="SystemTypes_ChatRoom" xml:space="preserve">
+    <value>Беседы чат-комнаты.</value>
+  </data>
+  <data name="SystemTypes_SavedFilter" xml:space="preserve">
+    <value>Фильтры заметок, сохранённые пользователями.</value>
+  </data>
+  <data name="SystemTypes_Summary" xml:space="preserve">
+    <value>Сводки, написанные KNote.</value>
+  </data>
+  <data name="SystemTypes_Translation" xml:space="preserve">
+    <value>Переводы, написанные KNote.</value>
+  </data>
+  <data name="SystemTypes_Extraction" xml:space="preserve">
+    <value>Документы, которые KNote пишет из того, что ваши заметки говорят о теме.</value>
+  </data>
+  <data name="SystemTypes_KnowledgeCard" xml:space="preserve">
+    <value>Карточки базы знаний, по одной на тему.</value>
+  </data>
+  <data name="SystemTypes_KnowledgeCatalog" xml:space="preserve">
+    <value>Указатель базы знаний.</value>
+  </data>
+  <data name="SystemTypes_Profile" xml:space="preserve">
+    <value>О чём этот репозиторий, чтобы направлять ИИ.</value>
+  </data>
+  <data name="SystemTypes_Glossary" xml:space="preserve">
+    <value>Термины этого репозитория и их значение.</value>
+  </data>
+  <data name="SystemTypes_TaskPrompt" xml:space="preserve">
+    <value>Ваши собственные инструкции для задач ИИ.</value>
+  </data>
+  <data name="SystemTypes_Relevance" xml:space="preserve">
+    <value>Ваши исправления к заметкам, выбранным для сводок.</value>
+  </data>
+  <data name="SystemTypes_TestQueries" xml:space="preserve">
+    <value>Тестовые запросы для измерения качества поиска.</value>
+  </data>
+  <data name="SystemTypes_SearchEvaluation" xml:space="preserve">
+    <value>Отчёты о качестве поиска.</value>
+  </data>
+  <data name="SystemTypes_IncludeCode" xml:space="preserve">
+    <value>Скрипт заметки включает код другой заметки.</value>
+  </data>
+  <data name="SystemTypes_DerivedFrom" xml:space="preserve">
+    <value>Заметку написал KNote на основе другой заметки.</value>
+  </data>
+  <data name="SystemTypes_Mentions" xml:space="preserve">
+    <value>Заметка цитирует другую заметку. Найдено KNote.</value>
+  </data>
+  <data name="SystemTypes_Similar" xml:space="preserve">
+    <value>Содержание двух заметок похоже. Найдено KNote.</value>
+  </data>
+  <data name="SystemTypes_Dismissed" xml:space="preserve">
+    <value>Предложение KNote, которое вы отклонили.</value>
+  </data>
+  <data name="KnowledgeCandidateSection_CountOne" xml:space="preserve">
+    <value>1 кандидат</value>
+  </data>
+  <data name="KnowledgeCandidateSection_CountMany" xml:space="preserve">
+    <value>Кандидатов: {0:N0}</value>
+  </data>
+  <data name="KnowledgeCandidate_NewOne" xml:space="preserve">
+    <value>1 новый кандидат</value>
+  </data>
+  <data name="KnowledgeCandidate_NewMany" xml:space="preserve">
+    <value>новых кандидатов: {0:N0}</value>
+  </data>
+  <data name="KnowledgeMaintenance_WrittenOne" xml:space="preserve">
+    <value>написана 1 карточка</value>
+  </data>
+  <data name="KnowledgeMaintenance_WrittenMany" xml:space="preserve">
+    <value>написано карточек: {0:N0}</value>
+  </data>
+  <data name="KnowledgeMaintenance_UpdatedOne" xml:space="preserve">
+    <value>обновлена 1 карточка</value>
+  </data>
+  <data name="KnowledgeMaintenance_UpdatedMany" xml:space="preserve">
+    <value>обновлено карточек: {0:N0}</value>
+  </data>
+  <data name="KnowledgeMaintenance_ArchivedOne" xml:space="preserve">
+    <value>архивирована 1 карточка</value>
+  </data>
+  <data name="KnowledgeMaintenance_ArchivedMany" xml:space="preserve">
+    <value>архивировано карточек: {0:N0}</value>
+  </data>
+  <data name="KnowledgeMaintenance_FailedOne" xml:space="preserve">
+    <value>ошибка в 1 карточке</value>
+  </data>
+  <data name="KnowledgeMaintenance_FailedMany" xml:space="preserve">
+    <value>карточек с ошибкой: {0:N0}</value>
+  </data>
+  <data name="KnowledgeMaintenance_Updated" xml:space="preserve">
+    <value>обновлено: {0:N0}</value>
+  </data>
+  <data name="KnowledgeMaintenance_Archived" xml:space="preserve">
+    <value>архивировано: {0:N0}</value>
+  </data>
+  <data name="KnowledgeMaintenance_Failed" xml:space="preserve">
+    <value>с ошибкой: {0:N0}</value>
+  </data>
+  <data name="KnowledgeReview_ContradictionOne" xml:space="preserve">
+    <value>противоречие</value>
+  </data>
+  <data name="KnowledgeReview_ContradictionMany" xml:space="preserve">
+    <value>противоречия</value>
+  </data>
+  <data name="RelationSuggestion_NotesOne" xml:space="preserve">
+    <value>1 заметка</value>
+  </data>
+  <data name="RelationSuggestion_NotesMany" xml:space="preserve">
+    <value>Заметок: {0}</value>
+  </data>
+  <data name="RelationSuggestion_SimilarChanges" xml:space="preserve">
+    <value>Похожие +{0} −{1}</value>
+  </data>
+  <data name="RelationSuggestion_MentionsChanges" xml:space="preserve">
+    <value>Упоминания +{0} −{1}</value>
+  </data>
+  <data name="RelationSuggestion_IndexChanged" xml:space="preserve">
+    <value>похожие заметки определены заново (другой семантический индекс)</value>
+  </data>
+  <data name="RelationSuggestion_WithoutIndex" xml:space="preserve">
+    <value>только упоминания (нет семантического индекса)</value>
+  </data>
+  <data name="RelationSuggestion_FailedOne" xml:space="preserve">
+    <value>1 с ошибкой: {0}</value>
+  </data>
+  <data name="RelationSuggestion_FailedMany" xml:space="preserve">
+    <value>с ошибкой: {0}, последняя: {1}</value>
+  </data>
+  <data name="RelationSuggestion_Mentions" xml:space="preserve">
+    <value>Упоминания</value>
+  </data>
+  <data name="RelationSuggestion_MentionsTimes" xml:space="preserve">
+    <value>Упоминания ×{0}</value>
+  </data>
+  <data name="RelationSuggestion_Similar" xml:space="preserve">
+    <value>Похожа {0}</value>
+  </data>
+  <data name="NoteRelevance_KNoteNotesOne" xml:space="preserve">
+    <value>1 собственная заметка KNote, всегда вне выборки, не показана.</value>
+  </data>
+  <data name="NoteRelevance_KNoteNotesMany" xml:space="preserve">
+    <value>Собственные заметки KNote ({0:N0}), всегда вне выборки, не показаны.</value>
+  </data>
+  <data name="NoteRelevance_ChangesOne" xml:space="preserve">
+    <value>1 изменение для сохранения.</value>
+  </data>
+  <data name="NoteRelevance_ChangesMany" xml:space="preserve">
+    <value>Изменений для сохранения: {0:N0}.</value>
+  </data>
 </root>

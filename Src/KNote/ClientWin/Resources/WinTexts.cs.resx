@@ -4324,7 +4324,7 @@
     <value>do</value>
   </data>
   <data name="Common_Origin" xml:space="preserve">
-    <value>Od</value>
+    <value>Původ</value>
   </data>
   <data name="ReviewSelection_In" xml:space="preserve">
     <value>V</value>
@@ -4373,5 +4373,134 @@
   </data>
   <data name="AIAssistant_UserAssistant2" xml:space="preserve">
     <value>**Uživatel:** &#xA;{0}&#xA;&#xA;**Asistent:** &#xA;{1}&#xA;&#xA;</value>
+  </data>
+  <data name="NoteTypesManage_No" xml:space="preserve">
+    <value>Ne</value>
+  </data>
+  <data name="RepositoryChanges_FilterTo" xml:space="preserve">
+    <value>do:</value>
+  </data>
+  <data name="RepositoryChanges_FilterWhat" xml:space="preserve">
+    <value>Co:</value>
+  </data>
+  <data name="RepositoryChanges_FilterAction" xml:space="preserve">
+    <value>Akce:</value>
+  </data>
+  <data name="RepositoryChanges_FilterWho" xml:space="preserve">
+    <value>Kdo:</value>
+  </data>
+  <data name="RepositoryChanges_FilterOrigin" xml:space="preserve">
+    <value>Původ:</value>
+  </data>
+  <data name="KntServerCOMForm_ButtonStart" xml:space="preserve">
+    <value>&amp;Spustit</value>
+  </data>
+  <data name="KntServerCOMForm_ButtonStop" xml:space="preserve">
+    <value>&amp;Zastavit</value>
+  </data>
+  <data name="KntServerCOMForm_ButtonSend" xml:space="preserve">
+    <value>Odeslat &amp;text klientovi</value>
+  </data>
+  <data name="KntServerCOMForm_Label1" xml:space="preserve">
+    <value>Odezva od klienta:</value>
+  </data>
+  <data name="KntServerCOMForm_Label2" xml:space="preserve">
+    <value>Text pro klienta:</value>
+  </data>
+  <data name="KntServerCOMForm_TabPageService" xml:space="preserve">
+    <value>Služba</value>
+  </data>
+  <data name="KntServerCOMForm_TabPageSettings" xml:space="preserve">
+    <value>Nastavení</value>
+  </data>
+  <data name="KntServerCOMForm_LabelPortName" xml:space="preserve">
+    <value>Název portu:</value>
+  </data>
+  <data name="KntServerCOMForm_ButtonRefreshPorts" xml:space="preserve">
+    <value>Aktualizovat porty</value>
+  </data>
+  <data name="KntServerCOMForm_LabelBaudRate" xml:space="preserve">
+    <value>Rychlost (Bd):</value>
+  </data>
+  <data name="KntServerCOMForm_LabelHandshake" xml:space="preserve">
+    <value>Řízení toku:</value>
+  </data>
+  <data name="KntServerCOMForm_LabelRetroDelay" xml:space="preserve">
+    <value>Prodleva:</value>
+  </data>
+  <data name="KntServerCOMForm_LabelRetroDelayUnit" xml:space="preserve">
+    <value>ms mezi pakety RS-232</value>
+  </data>
+  <data name="KntServerCOMForm_GroupBoxFrame" xml:space="preserve">
+    <value>Parametry rámce</value>
+  </data>
+  <data name="KntServerCOMForm_LabelParity" xml:space="preserve">
+    <value>Parita:</value>
+  </data>
+  <data name="KntServerCOMForm_LabelDataBits" xml:space="preserve">
+    <value>Datové bity:</value>
+  </data>
+  <data name="KntServerCOMForm_LabelStopBits" xml:space="preserve">
+    <value>Stop bity:</value>
+  </data>
+  <data name="KntServerCOMForm_ButtonRestoreDefaults" xml:space="preserve">
+    <value>Výchozí hodnoty</value>
+  </data>
+  <data name="KntServerCOMForm_ButtonSaveSettings" xml:space="preserve">
+    <value>Uložit nastavení</value>
+  </data>
+  <data name="KntServerCOMForm_LabelAiProvider" xml:space="preserve">
+    <value>Model AI:</value>
+  </data>
+  <data name="KntServerCOMForm_ButtonManageProviders" xml:space="preserve">
+    <value>S&amp;pravovat...</value>
+  </data>
+  <data name="KntServerCOM_Status" xml:space="preserve">
+    <value>Služba běží: {0} · Odesílá se zpráva: {1}</value>
+  </data>
+  <data name="KntServerCOM_NotRunning" xml:space="preserve">
+    <value>Služba neběží. Stiskněte tlačítko pro spuštění.</value>
+  </data>
+  <data name="KntServerCOM_SendingNow" xml:space="preserve">
+    <value>Právě se odesílá zpráva. Zkuste to později.</value>
+  </data>
+  <data name="KntServerCOM_SettingsSaved" xml:space="preserve">
+    <value>Nastavení uloženo.</value>
+  </data>
+  <data name="KntServerCOM_Received" xml:space="preserve">
+    <value>Přijato: {0}</value>
+  </data>
+  <data name="KntServerCOM_SettingsInfo" xml:space="preserve">
+    <value>Nastavení lze měnit, jen když je služba zastavena.</value>
+  </data>
+  <data name="KntServerCOM_NoPorts" xml:space="preserve">
+    <value>V tomto počítači nebyly zjištěny žádné porty COM.</value>
+  </data>
+  <data name="KntServerCOM_BaudRateNumber" xml:space="preserve">
+    <value>Přenosová rychlost musí být číslo.</value>
+  </data>
+  <data name="KntServerCOM_AiRequestInProgress" xml:space="preserve">
+    <value>Právě se odpovídá na požadavek AI. Zkuste to znovu, až skončí.</value>
+  </data>
+  <data name="KntServerCOM_ProviderNotSelected" xml:space="preserve">
+    <value>Poskytovatele AI '{0}' nelze vybrat: {1}</value>
+  </data>
+  <data name="KntServerCOM_AlreadyStopped" xml:space="preserve">
+    <value>Služba je již zastavena.</value>
+  </data>
+  <data name="KntServerCOM_AlreadyRunning" xml:space="preserve">
+    <value>Služba již běží.</value>
+  </data>
+  <data name="KntServerCOM_PortNotAvailable" xml:space="preserve">
+    <value>Port '{0}' není v tomto počítači k dispozici.</value>
+  </data>
+  <data name="KntServerCOM_PortNotOpened" xml:space="preserve">
+    <value>Port '{0}' nelze otevřít: {1}</value>
+  </data>
+  <data name="KntServerCOM_NotStarted" xml:space="preserve">
+    <value>Služba KNote ServerCOM není spuštěna.</value>
+  </data>
+  <data name="NotesFilterParamForm_LabelHelp" xml:space="preserve">
+    <value>Hledá poznámky, které splňují všechna níže uvedená kritéria (prázdné pole se ignoruje).</value>
   </data>
 </root>

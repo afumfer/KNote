@@ -28,6 +28,7 @@ public partial class RepositoryPeriodSummaryForm : KntForm, IViewPeriodSummary
     {
         InitializeComponent();
         ApplyTexts();
+        TextsLayout.Fit(panelForm);
 
         _ctrl = ctrl;
         labelDescription.Text = NoteRelevanceRules.SelectionHelp;

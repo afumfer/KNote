@@ -2616,4 +2616,205 @@
   <data name="NoteClassification_Continue" xml:space="preserve">
     <value>&#xA;&#xA;是否繼續？</value>
   </data>
+  <data name="SystemTypes_ShowNoteTypes" xml:space="preserve">
+    <value>顯示系統筆記類型</value>
+  </data>
+  <data name="SystemTypes_ShowTraceNoteTypes" xml:space="preserve">
+    <value>顯示系統連結類型</value>
+  </data>
+  <data name="SystemTypes_ShowAttributes" xml:space="preserve">
+    <value>顯示系統筆記類型的屬性</value>
+  </data>
+  <data name="SystemTypes_AddToRepository" xml:space="preserve">
+    <value>新增至此存放庫</value>
+  </data>
+  <data name="SystemTypes_InRepository" xml:space="preserve">
+    <value>在此存放庫中</value>
+  </data>
+  <data name="SystemTypes_Help" xml:space="preserve">
+    <value>KNote 使用這些類型，因此無法變更。您可以新增供自己筆記使用的類型。</value>
+  </data>
+  <data name="NoteComparer_No" xml:space="preserve">
+    <value>否</value>
+  </data>
+  <data name="SystemTypes_ReservedName" xml:space="preserve">
+    <value>以「@」開頭的名稱保留給系統類型。</value>
+  </data>
+  <data name="SystemTypes_ProtectedType" xml:space="preserve">
+    <value>此類型屬於系統: 無法建立、變更或刪除。</value>
+  </data>
+  <data name="SystemTypes_ProtectedAttribute" xml:space="preserve">
+    <value>無法建立、變更或刪除系統類型的屬性。</value>
+  </data>
+  <data name="SystemTypes_NotForPeople" xml:space="preserve">
+    <value>無法新增此類型: KNote 會在需要時建立它。</value>
+  </data>
+  <data name="SystemTypes_RenameIt" xml:space="preserve">
+    <value>保留名稱: 請改為不含「@」的名稱。{0}</value>
+  </data>
+  <data name="SystemTypes_Template" xml:space="preserve">
+    <value>用於插入其他筆記的文字範本。</value>
+  </data>
+  <data name="SystemTypes_Code" xml:space="preserve">
+    <value>可在其他筆記中重複使用的程式碼片段和指令碼。</value>
+  </data>
+  <data name="SystemTypes_Prompt" xml:space="preserve">
+    <value>可與 AI 助理重複使用的指示。</value>
+  </data>
+  <data name="SystemTypes_Assistant" xml:space="preserve">
+    <value>可從筆記執行的現成 AI 要求。</value>
+  </data>
+  <data name="SystemTypes_ChatSessions" xml:space="preserve">
+    <value>已儲存的與 AI 助理的對話。</value>
+  </data>
+  <data name="SystemTypes_ChatRoom" xml:space="preserve">
+    <value>聊天室的對話。</value>
+  </data>
+  <data name="SystemTypes_SavedFilter" xml:space="preserve">
+    <value>使用者儲存的筆記篩選。</value>
+  </data>
+  <data name="SystemTypes_Summary" xml:space="preserve">
+    <value>KNote 撰寫的摘要。</value>
+  </data>
+  <data name="SystemTypes_Translation" xml:space="preserve">
+    <value>KNote 撰寫的翻譯。</value>
+  </data>
+  <data name="SystemTypes_Extraction" xml:space="preserve">
+    <value>KNote 根據您的筆記中有關某一主題的內容撰寫的文件。</value>
+  </data>
+  <data name="SystemTypes_KnowledgeCard" xml:space="preserve">
+    <value>知識庫卡片，每個主題一張。</value>
+  </data>
+  <data name="SystemTypes_KnowledgeCatalog" xml:space="preserve">
+    <value>知識庫的索引。</value>
+  </data>
+  <data name="SystemTypes_Profile" xml:space="preserve">
+    <value>此存放庫的內容說明，用於引導 AI。</value>
+  </data>
+  <data name="SystemTypes_Glossary" xml:space="preserve">
+    <value>此存放庫的詞彙及其意義。</value>
+  </data>
+  <data name="SystemTypes_TaskPrompt" xml:space="preserve">
+    <value>您為 AI 工作撰寫的指示。</value>
+  </data>
+  <data name="SystemTypes_Relevance" xml:space="preserve">
+    <value>您對為摘要所選筆記的更正。</value>
+  </data>
+  <data name="SystemTypes_TestQueries" xml:space="preserve">
+    <value>用於衡量搜尋品質的測試搜尋。</value>
+  </data>
+  <data name="SystemTypes_SearchEvaluation" xml:space="preserve">
+    <value>有關搜尋品質的報告。</value>
+  </data>
+  <data name="SystemTypes_IncludeCode" xml:space="preserve">
+    <value>一則筆記的指令碼包含另一則筆記的程式碼。</value>
+  </data>
+  <data name="SystemTypes_DerivedFrom" xml:space="preserve">
+    <value>該筆記由 KNote 根據另一則筆記撰寫。</value>
+  </data>
+  <data name="SystemTypes_Mentions" xml:space="preserve">
+    <value>該筆記引用了另一則筆記。由 KNote 發現。</value>
+  </data>
+  <data name="SystemTypes_Similar" xml:space="preserve">
+    <value>兩則筆記內容相似。由 KNote 發現。</value>
+  </data>
+  <data name="SystemTypes_Dismissed" xml:space="preserve">
+    <value>您已略過的 KNote 建議。</value>
+  </data>
+  <data name="KnowledgeCandidateSection_CountOne" xml:space="preserve">
+    <value>1 個候選項</value>
+  </data>
+  <data name="KnowledgeCandidateSection_CountMany" xml:space="preserve">
+    <value>{0:N0} 個候選項</value>
+  </data>
+  <data name="KnowledgeCandidate_NewOne" xml:space="preserve">
+    <value>1 個新候選項</value>
+  </data>
+  <data name="KnowledgeCandidate_NewMany" xml:space="preserve">
+    <value>{0:N0} 個新候選項</value>
+  </data>
+  <data name="KnowledgeMaintenance_WrittenOne" xml:space="preserve">
+    <value>已撰寫 1 張卡片</value>
+  </data>
+  <data name="KnowledgeMaintenance_WrittenMany" xml:space="preserve">
+    <value>已撰寫 {0:N0} 張卡片</value>
+  </data>
+  <data name="KnowledgeMaintenance_UpdatedOne" xml:space="preserve">
+    <value>已更新 1 張卡片</value>
+  </data>
+  <data name="KnowledgeMaintenance_UpdatedMany" xml:space="preserve">
+    <value>已更新 {0:N0} 張卡片</value>
+  </data>
+  <data name="KnowledgeMaintenance_ArchivedOne" xml:space="preserve">
+    <value>已封存 1 張卡片</value>
+  </data>
+  <data name="KnowledgeMaintenance_ArchivedMany" xml:space="preserve">
+    <value>已封存 {0:N0} 張卡片</value>
+  </data>
+  <data name="KnowledgeMaintenance_FailedOne" xml:space="preserve">
+    <value>1 張卡片失敗</value>
+  </data>
+  <data name="KnowledgeMaintenance_FailedMany" xml:space="preserve">
+    <value>{0:N0} 張卡片失敗</value>
+  </data>
+  <data name="KnowledgeMaintenance_Updated" xml:space="preserve">
+    <value>更新 {0:N0} 張</value>
+  </data>
+  <data name="KnowledgeMaintenance_Archived" xml:space="preserve">
+    <value>封存 {0:N0} 張</value>
+  </data>
+  <data name="KnowledgeMaintenance_Failed" xml:space="preserve">
+    <value>失敗 {0:N0} 張</value>
+  </data>
+  <data name="KnowledgeReview_ContradictionOne" xml:space="preserve">
+    <value>個矛盾</value>
+  </data>
+  <data name="KnowledgeReview_ContradictionMany" xml:space="preserve">
+    <value>個矛盾</value>
+  </data>
+  <data name="RelationSuggestion_NotesOne" xml:space="preserve">
+    <value>1 則筆記</value>
+  </data>
+  <data name="RelationSuggestion_NotesMany" xml:space="preserve">
+    <value>{0} 則筆記</value>
+  </data>
+  <data name="RelationSuggestion_SimilarChanges" xml:space="preserve">
+    <value>相似 +{0} −{1}</value>
+  </data>
+  <data name="RelationSuggestion_MentionsChanges" xml:space="preserve">
+    <value>提及 +{0} −{1}</value>
+  </data>
+  <data name="RelationSuggestion_IndexChanged" xml:space="preserve">
+    <value>已重新計算相似筆記（另一個語意索引）</value>
+  </data>
+  <data name="RelationSuggestion_WithoutIndex" xml:space="preserve">
+    <value>僅提及（無語意索引）</value>
+  </data>
+  <data name="RelationSuggestion_FailedOne" xml:space="preserve">
+    <value>1 個失敗: {0}</value>
+  </data>
+  <data name="RelationSuggestion_FailedMany" xml:space="preserve">
+    <value>{0} 個失敗，最後一個: {1}</value>
+  </data>
+  <data name="RelationSuggestion_Mentions" xml:space="preserve">
+    <value>提及</value>
+  </data>
+  <data name="RelationSuggestion_MentionsTimes" xml:space="preserve">
+    <value>提及 ×{0}</value>
+  </data>
+  <data name="RelationSuggestion_Similar" xml:space="preserve">
+    <value>相似 {0}</value>
+  </data>
+  <data name="NoteRelevance_KNoteNotesOne" xml:space="preserve">
+    <value>1 則 KNote 自己的筆記一律排除，未列出。</value>
+  </data>
+  <data name="NoteRelevance_KNoteNotesMany" xml:space="preserve">
+    <value>{0:N0} 則 KNote 自己的筆記一律排除，未列出。</value>
+  </data>
+  <data name="NoteRelevance_ChangesOne" xml:space="preserve">
+    <value>1 項變更待保留。</value>
+  </data>
+  <data name="NoteRelevance_ChangesMany" xml:space="preserve">
+    <value>{0:N0} 項變更待保留。</value>
+  </data>
 </root>

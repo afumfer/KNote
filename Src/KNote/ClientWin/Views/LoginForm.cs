@@ -1,3 +1,4 @@
+using KNote.ClientWin.Utils;
 using KNote.ClientWin.Controllers;
 using KNote.ClientWin.Core;
 using KNote.Model;
@@ -20,6 +21,7 @@ public partial class LoginForm : KntForm, IViewEditor<LoginModel>
     {
         InitializeComponent();
         ApplyTexts();
+        TextsLayout.FitWindow(this, this);
         this.Text = string.Format(WinTexts.Login_SignIn, KntConst.AppName);
         // A dark band like the management window's header, with a light icon over it.
         pictureBoxSignIn.SetKntIcon(KntIcon.SignIn, 56, Color.WhiteSmoke);

@@ -1,3 +1,4 @@
+using KNote.ClientWin.Utils;
 using KNote.ClientWin.Controllers;
 using KNote.ClientWin.Core;
 using KNote.Model;
@@ -22,6 +23,7 @@ public partial class RepositoryResourcesForm : KntForm, IViewResourceProcessing
     {
         InitializeComponent();
         ApplyTexts();
+        TextsLayout.Fit(panelForm);
 
         _ctrl = ctrl;
         labelDescription.Text = ResourceProcessingTexts.Description;

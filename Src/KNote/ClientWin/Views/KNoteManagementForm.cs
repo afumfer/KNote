@@ -40,7 +40,6 @@ public partial class KNoteManagementForm : KntForm, IViewKNoteManagement
         menuManagement.Text = string.Format(WinTexts.Management_MenuManagement, KntConst.AppName);
         menuHide.Text = string.Format(WinTexts.Management_HideManagement, KntConst.AppName);
         menuKNoteLab.Text = string.Format(WinTexts.Management_Lab, KntConst.AppName);
-        Text = $"{KntConst.AppName} Management";
 
         _ctrl = ctrl;
 
@@ -340,7 +339,7 @@ public partial class KNoteManagementForm : KntForm, IViewKNoteManagement
         }
         else if (menuSel == menuRefreshTreeFolders)
         {
-            Text = $"{KntConst.AppName} Management";
+            Text = WinTexts.KNoteManagementForm_Text;
             _ctrl.RefreshRepositoryAndFolderTree();
         }
         else if (menuSel == menuEditNote)
@@ -469,7 +468,7 @@ public partial class KNoteManagementForm : KntForm, IViewKNoteManagement
         else if (menuSel == menuHeaderPanelVisible)
         {
             if (!panelSupManagement.Visible)
-                Text = $"{KntConst.AppName} Management";
+                Text = WinTexts.KNoteManagementForm_Text;
             panelSupManagement.Visible = !panelSupManagement.Visible;
             _ctrl.Store.State.ManagementWindow.Panels.Header = panelSupManagement.Visible;
         }

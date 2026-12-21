@@ -1,3 +1,4 @@
+using KNote.ClientWin.Utils;
 using KNote.Model.Dto;
 using KNote.ClientWin.Resources;
 
@@ -10,6 +11,7 @@ public partial class ChatRoomThreadNewForm : KntForm
     {
         InitializeComponent();
         ApplyTexts();
+        TextsLayout.FitWindow(this, this);
         textTopic.MaxLength = ChatRoomThreadInfoDto.MaxTopicLength;
     }
 

@@ -34,6 +34,8 @@ public partial class LongDocumentSummaryForm : KntForm, IViewLongDocumentSummary
         buttonCancelRun.Text = SummaryTexts.Cancel;
         buttonOpenNote.Text = SummaryTexts.OpenNote;
         buttonTranscribeFirst.Text = SummaryTexts.TranscribeFirst;
+        TextsLayout.FitWindow(this, this);
+        TextsLayout.FitWindowHeight(this, labelIntro);
         comboLanguage.Items.AddRange(SummaryTexts.Languages.Cast<object>().ToArray());
         comboLength.Items.AddRange(SummaryTexts.Lengths.Select(SummaryTexts.LengthText).Cast<object>().ToArray());
         comboLanguage.TextChanged += (_, _) => { if (!_loading) _ctrl.Language = comboLanguage.Text; };

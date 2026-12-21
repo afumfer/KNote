@@ -1,3 +1,4 @@
+using KNote.ClientWin.Utils;
 using KNote.ClientWin.Controllers;
 using KNote.ClientWin.Core;
 using KNote.Model.Dto;
@@ -25,6 +26,7 @@ public partial class NotesSearchParamForm : KntForm, IViewEmbeddable
         _ctrl = ctrl;
 
         buttonSearch.SetKntIcon(KntIcon.Search);
+        TextsLayout.Fit(panelForm);
         comboRepositories.SelectedIndexChanged += async (s, e) => await RefreshSearchModeAsync();
     }
 

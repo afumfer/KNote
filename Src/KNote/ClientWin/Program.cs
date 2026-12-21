@@ -1,3 +1,4 @@
+using System.Globalization;
 using System.Runtime.InteropServices;
 using System.Runtime.ExceptionServices;
 using System.Diagnostics;
@@ -490,7 +491,12 @@ static class Program
 
     public static void BringToFront()
     {
-        IntPtr handle = FindWindow(null, $"{KntConst.AppName} Management");
+        // By its title, which is in the language of the instance that is running.
+        IntPtr handle = KntLanguages.All
+            .Select(l => WinTexts.ResourceManager.GetString(nameof(WinTexts.KNoteManagementForm_Text), CultureInfo.GetCultureInfo(l.Code)))
+            .Distinct()
+            .Select(title => FindWindow(null, title))
+            .FirstOrDefault(h => h != IntPtr.Zero);
 
         if (handle == IntPtr.Zero)
             return;

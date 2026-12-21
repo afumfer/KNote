@@ -2619,4 +2619,271 @@
   <data name="ConversationFilter_Searching" xml:space="preserve">
     <value>Searching...</value>
   </data>
+  <data name="SystemTypes_ShowNoteTypes" xml:space="preserve">
+    <value>Show system types</value>
+    <comment>Check box under the list of the note types</comment>
+  </data>
+  <data name="SystemTypes_ShowTraceNoteTypes" xml:space="preserve">
+    <value>Show system types</value>
+    <comment>Check box under the list of the trace note types</comment>
+  </data>
+  <data name="SystemTypes_ShowAttributes" xml:space="preserve">
+    <value>Show the attributes of the system types</value>
+    <comment>Check box under the list of the attributes</comment>
+  </data>
+  <data name="SystemTypes_AddToRepository" xml:space="preserve">
+    <value>Add to this repository</value>
+    <comment>Button: adds the chosen system type to the repository</comment>
+  </data>
+  <data name="SystemTypes_InRepository" xml:space="preserve">
+    <value>In this repository</value>
+    <comment>Column (Yes/No) of the list of the system types</comment>
+  </data>
+  <data name="SystemTypes_Help" xml:space="preserve">
+    <value>KNote uses these types, so they cannot be changed. You can add the ones for your own notes.</value>
+    <comment>Over the list of the system types</comment>
+  </data>
+  <data name="NoteComparer_No" xml:space="preserve">
+    <value>No</value>
+  </data>
+  <data name="SystemTypes_ReservedName" xml:space="preserve">
+    <value>The names that start with '@' are reserved for the types of the system.</value>
+    <comment>Error saving a type</comment>
+  </data>
+  <data name="SystemTypes_ProtectedType" xml:space="preserve">
+    <value>This type is of the system: it cannot be created, changed or deleted.</value>
+    <comment>Error saving or deleting a type</comment>
+  </data>
+  <data name="SystemTypes_ProtectedAttribute" xml:space="preserve">
+    <value>The attributes of the types of the system cannot be created, changed or deleted.</value>
+    <comment>Error saving or deleting an attribute</comment>
+  </data>
+  <data name="SystemTypes_NotForPeople" xml:space="preserve">
+    <value>This type cannot be added: KNote creates it when it needs it.</value>
+    <comment>Error adding a system type</comment>
+  </data>
+  <data name="SystemTypes_RenameIt" xml:space="preserve">
+    <value>Reserved name: rename it without '@'. {0}</value>
+    <comment>A type of the people whose name is now reserved. {0}: its description</comment>
+  </data>
+  <data name="SystemTypes_Template" xml:space="preserve">
+    <value>Text templates to insert in other notes.</value>
+    <comment>Description of a system type</comment>
+  </data>
+  <data name="SystemTypes_Code" xml:space="preserve">
+    <value>Code snippets and scripts to reuse in other notes.</value>
+    <comment>Description of a system type</comment>
+  </data>
+  <data name="SystemTypes_Prompt" xml:space="preserve">
+    <value>Instructions to reuse with the AI assistant.</value>
+    <comment>Description of a system type</comment>
+  </data>
+  <data name="SystemTypes_Assistant" xml:space="preserve">
+    <value>Ready-made AI requests to run from a note.</value>
+    <comment>Description of a system type</comment>
+  </data>
+  <data name="SystemTypes_ChatSessions" xml:space="preserve">
+    <value>Saved conversations with the AI assistant.</value>
+    <comment>Description of a system type</comment>
+  </data>
+  <data name="SystemTypes_ChatRoom" xml:space="preserve">
+    <value>Conversations of the chat room.</value>
+    <comment>Description of a system type</comment>
+  </data>
+  <data name="SystemTypes_SavedFilter" xml:space="preserve">
+    <value>Filters of the notes saved by their users.</value>
+    <comment>Description of a system type</comment>
+  </data>
+  <data name="SystemTypes_Summary" xml:space="preserve">
+    <value>Summaries written by KNote.</value>
+    <comment>Description of a system type</comment>
+  </data>
+  <data name="SystemTypes_Translation" xml:space="preserve">
+    <value>Translations written by KNote.</value>
+    <comment>Description of a system type</comment>
+  </data>
+  <data name="SystemTypes_Extraction" xml:space="preserve">
+    <value>Documents KNote writes with what your notes say about a subject.</value>
+    <comment>Description of a system type</comment>
+  </data>
+  <data name="SystemTypes_KnowledgeCard" xml:space="preserve">
+    <value>Knowledge base cards, one for each subject.</value>
+    <comment>Description of a system type</comment>
+  </data>
+  <data name="SystemTypes_KnowledgeCatalog" xml:space="preserve">
+    <value>The index of the knowledge base.</value>
+    <comment>Description of a system type</comment>
+  </data>
+  <data name="SystemTypes_Profile" xml:space="preserve">
+    <value>What this repository is about, to guide the AI.</value>
+    <comment>Description of a system type</comment>
+  </data>
+  <data name="SystemTypes_Glossary" xml:space="preserve">
+    <value>The terms of this repository and their meaning.</value>
+    <comment>Description of a system type</comment>
+  </data>
+  <data name="SystemTypes_TaskPrompt" xml:space="preserve">
+    <value>Your own instructions for the AI tasks.</value>
+    <comment>Description of a system type</comment>
+  </data>
+  <data name="SystemTypes_Relevance" xml:space="preserve">
+    <value>Your corrections to the notes chosen for the summaries.</value>
+    <comment>Description of a system type</comment>
+  </data>
+  <data name="SystemTypes_TestQueries" xml:space="preserve">
+    <value>Test searches used to measure the search quality.</value>
+    <comment>Description of a system type</comment>
+  </data>
+  <data name="SystemTypes_SearchEvaluation" xml:space="preserve">
+    <value>Reports on the search quality.</value>
+    <comment>Description of a system type</comment>
+  </data>
+  <data name="SystemTypes_IncludeCode" xml:space="preserve">
+    <value>The script of a note includes the code of the other note.</value>
+    <comment>Description of a system type</comment>
+  </data>
+  <data name="SystemTypes_DerivedFrom" xml:space="preserve">
+    <value>The note was written by KNote from the other note.</value>
+    <comment>Description of a system type</comment>
+  </data>
+  <data name="SystemTypes_Mentions" xml:space="preserve">
+    <value>The note cites the other note. Found by KNote.</value>
+    <comment>Description of a system type</comment>
+  </data>
+  <data name="SystemTypes_Similar" xml:space="preserve">
+    <value>The two notes have similar content. Found by KNote.</value>
+    <comment>Description of a system type</comment>
+  </data>
+  <data name="SystemTypes_Dismissed" xml:space="preserve">
+    <value>A suggestion of KNote that you dismissed.</value>
+    <comment>Description of a system type</comment>
+  </data>
+  <data name="KnowledgeCandidateSection_CountOne" xml:space="preserve">
+    <value>1 candidate</value>
+    <comment>Number of candidates of the knowledge base</comment>
+  </data>
+  <data name="KnowledgeCandidateSection_CountMany" xml:space="preserve">
+    <value>{0:N0} candidates</value>
+    <comment>Number of candidates of the knowledge base</comment>
+  </data>
+  <data name="KnowledgeCandidate_NewOne" xml:space="preserve">
+    <value>1 new candidate</value>
+    <comment>Outcome of the knowledge base job</comment>
+  </data>
+  <data name="KnowledgeCandidate_NewMany" xml:space="preserve">
+    <value>{0:N0} new candidates</value>
+    <comment>Outcome of the knowledge base job</comment>
+  </data>
+  <data name="KnowledgeMaintenance_WrittenOne" xml:space="preserve">
+    <value>1 card written</value>
+    <comment>Outcome of the knowledge base job</comment>
+  </data>
+  <data name="KnowledgeMaintenance_WrittenMany" xml:space="preserve">
+    <value>{0:N0} cards written</value>
+    <comment>Outcome of the knowledge base job</comment>
+  </data>
+  <data name="KnowledgeMaintenance_UpdatedOne" xml:space="preserve">
+    <value>1 card updated</value>
+    <comment>Outcome of the knowledge base job</comment>
+  </data>
+  <data name="KnowledgeMaintenance_UpdatedMany" xml:space="preserve">
+    <value>{0:N0} cards updated</value>
+    <comment>Outcome of the knowledge base job</comment>
+  </data>
+  <data name="KnowledgeMaintenance_ArchivedOne" xml:space="preserve">
+    <value>1 card archived</value>
+    <comment>Outcome of the knowledge base job</comment>
+  </data>
+  <data name="KnowledgeMaintenance_ArchivedMany" xml:space="preserve">
+    <value>{0:N0} cards archived</value>
+    <comment>Outcome of the knowledge base job</comment>
+  </data>
+  <data name="KnowledgeMaintenance_FailedOne" xml:space="preserve">
+    <value>1 card failed</value>
+    <comment>Outcome of the knowledge base job</comment>
+  </data>
+  <data name="KnowledgeMaintenance_FailedMany" xml:space="preserve">
+    <value>{0:N0} cards failed</value>
+    <comment>Outcome of the knowledge base job</comment>
+  </data>
+  <data name="KnowledgeMaintenance_Updated" xml:space="preserve">
+    <value>{0:N0} updated</value>
+    <comment>After «2 cards written»</comment>
+  </data>
+  <data name="KnowledgeMaintenance_Archived" xml:space="preserve">
+    <value>{0:N0} archived</value>
+    <comment>After «2 cards written»</comment>
+  </data>
+  <data name="KnowledgeMaintenance_Failed" xml:space="preserve">
+    <value>{0:N0} failed</value>
+    <comment>After «2 cards written»</comment>
+  </data>
+  <data name="KnowledgeReview_ContradictionOne" xml:space="preserve">
+    <value>contradiction</value>
+    <comment>After its number: «1 contradiction»</comment>
+  </data>
+  <data name="KnowledgeReview_ContradictionMany" xml:space="preserve">
+    <value>contradictions</value>
+    <comment>After their number: «2 contradictions»</comment>
+  </data>
+  <data name="RelationSuggestion_NotesOne" xml:space="preserve">
+    <value>1 note</value>
+    <comment>Progress of the job of the relations</comment>
+  </data>
+  <data name="RelationSuggestion_NotesMany" xml:space="preserve">
+    <value>{0} notes</value>
+    <comment>Progress of the job of the relations</comment>
+  </data>
+  <data name="RelationSuggestion_SimilarChanges" xml:space="preserve">
+    <value>Similar +{0} −{1}</value>
+    <comment>Similar notes added and removed by the job</comment>
+  </data>
+  <data name="RelationSuggestion_MentionsChanges" xml:space="preserve">
+    <value>Mentions +{0} −{1}</value>
+    <comment>Citations added and removed by the job</comment>
+  </data>
+  <data name="RelationSuggestion_IndexChanged" xml:space="preserve">
+    <value>the similar notes made again (another semantic index)</value>
+    <comment>Progress of the job of the relations</comment>
+  </data>
+  <data name="RelationSuggestion_WithoutIndex" xml:space="preserve">
+    <value>only mentions (no semantic index)</value>
+    <comment>Progress of the job of the relations</comment>
+  </data>
+  <data name="RelationSuggestion_FailedOne" xml:space="preserve">
+    <value>1 failed: {0}</value>
+    <comment>Progress of the job of the relations. {0}: the error</comment>
+  </data>
+  <data name="RelationSuggestion_FailedMany" xml:space="preserve">
+    <value>{0} failed, last: {1}</value>
+    <comment>Progress of the job of the relations. {1}: the last error</comment>
+  </data>
+  <data name="RelationSuggestion_Mentions" xml:space="preserve">
+    <value>Mentions</value>
+    <comment>Kind of a suggested relation: a note cites the other</comment>
+  </data>
+  <data name="RelationSuggestion_MentionsTimes" xml:space="preserve">
+    <value>Mentions ×{0}</value>
+    <comment>Kind of a suggested relation, with how many times</comment>
+  </data>
+  <data name="RelationSuggestion_Similar" xml:space="preserve">
+    <value>Similar {0}</value>
+    <comment>Kind of a suggested relation. {0}: the similarity, «0.91»</comment>
+  </data>
+  <data name="NoteRelevance_KNoteNotesOne" xml:space="preserve">
+    <value>1 note of KNote's own, always out, is not listed.</value>
+    <comment>After the counts of a selection</comment>
+  </data>
+  <data name="NoteRelevance_KNoteNotesMany" xml:space="preserve">
+    <value>{0:N0} notes of KNote's own, always out, are not listed.</value>
+    <comment>After the counts of a selection</comment>
+  </data>
+  <data name="NoteRelevance_ChangesOne" xml:space="preserve">
+    <value>1 change to keep.</value>
+    <comment>What «Review selection» would keep</comment>
+  </data>
+  <data name="NoteRelevance_ChangesMany" xml:space="preserve">
+    <value>{0:N0} changes to keep.</value>
+    <comment>What «Review selection» would keep</comment>
+  </data>
 </root>

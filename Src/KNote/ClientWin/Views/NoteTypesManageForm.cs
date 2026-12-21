@@ -50,7 +50,7 @@ public partial class NoteTypesManageForm : KntForm, IViewManageList<NoteTypeDto>
         ListViewStyle.ApplyStandard(listViewNoteTypes);
         _sorter = ListViewSortHelper.Attach(listViewNoteTypes);
 
-        _systemTypes = new SystemItemsSection(SystemTypes.ShowTypes, primaryColumn: 1, async name => await _ctrl.AddSystemTypeAsync(name),
+        _systemTypes = new SystemItemsSection(SystemTypes.ShowNoteTypes, primaryColumn: 1, async name => await _ctrl.AddSystemTypeAsync(name),
             (WinTexts.AttributeEditor_Name, 170), (WinTexts.NoteAttributeEditorForm_LabelDescription, 200), (SystemTypes.InRepositoryColumn, 110));
         _systemTypes.AttachUnder(listViewNoteTypes);
     }
@@ -83,7 +83,7 @@ public partial class NoteTypesManageForm : KntForm, IViewManageList<NoteTypeDto>
         // time the panel becomes visible, so size the primary column explicitly right after populating.
         ListViewColumnResizer.Resize(listViewNoteTypes, PrimaryColumnIndex);
 
-        _systemTypes.SetItems(_ctrl.SystemTypeRows.Select(t => (t.Name, t.CanAdd, new[] { t.Name, t.Description, t.InRepository ? WinTexts.NoteTypesManage_Yes : "No" })));
+        _systemTypes.SetItems(_ctrl.SystemTypeRows.Select(t => (t.Name, t.CanAdd, new[] { t.Name, t.Description, t.InRepository ? WinTexts.NoteTypesManage_Yes : WinTexts.NoteTypesManage_No })));
     }
 
     public void AddItem(NoteTypeDto item)

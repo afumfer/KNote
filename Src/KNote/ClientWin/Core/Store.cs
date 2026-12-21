@@ -735,7 +735,7 @@ public class Store
         if (noteType == null)
         {
             KntMessageBox.Show(
-                string.Format(WinTexts.Store_TheRepositoryDoesNotHaveThe, serviceRef.Name, item, SystemTypes.ShowTypes, SystemTypes.AddToRepository),
+                string.Format(WinTexts.Store_TheRepositoryDoesNotHaveThe, serviceRef.Name, item, SystemTypes.ShowNoteTypes, SystemTypes.AddToRepository),
                 "KNote", MessageBoxButtons.OK, MessageBoxIcon.Warning);
             return null;
         }

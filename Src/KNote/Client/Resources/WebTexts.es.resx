@@ -556,19 +556,19 @@
     <value>Guardar la marca de las citas de notas</value>
   </data>
   <data name="TraceNoteTypeWebApi_GetTraceNoteTypes" xml:space="preserve">
-    <value>Obtener los tipos de nota trazada</value>
+    <value>Obtener los tipos de trazas entre notas</value>
   </data>
   <data name="TraceNoteTypeWebApi_GetTraceNoteType" xml:space="preserve">
-    <value>Obtener el tipo de nota trazada</value>
+    <value>Obtener el tipo de traza entre notas</value>
   </data>
   <data name="TraceNoteTypeWebApi_SaveTraceNoteType" xml:space="preserve">
-    <value>Guardar el tipo de nota trazada</value>
+    <value>Guardar el tipo de traza entre notas</value>
   </data>
   <data name="TraceNoteTypeWebApi_DeleteTraceNoteType" xml:space="preserve">
-    <value>Borrar el tipo de nota trazada</value>
+    <value>Borrar el tipo de traza entre notas</value>
   </data>
   <data name="TraceNoteTypeWebApi_AddTraceNoteType" xml:space="preserve">
-    <value>Añadir un tipo de nota trazada</value>
+    <value>Añadir un tipo de traza entre notas</value>
   </data>
   <data name="UserWebApi_GetUsers" xml:space="preserve">
     <value>Obtener los usuarios</value>
@@ -1114,7 +1114,7 @@
     <value>Tipo</value>
   </data>
   <data name="NoteConfirmSuggestionDialog_ARelationOfYoursKNoteNo" xml:space="preserve">
-    <value>Una relación tuya: KNote ya no la toca. Los tipos se gestionan en el panel de administración (Tipos de nota trazada).</value>
+    <value>Una relación tuya: KNote ya no la toca. Los tipos se gestionan en el panel de administración (Tipos de trazas entre notas).</value>
   </data>
   <data name="NoteConfirmSuggestionDialog_NoType" xml:space="preserve">
     <value>Sin tipo</value>
@@ -1723,10 +1723,10 @@
     <value>Crear notas</value>
   </data>
   <data name="NotesFilterCriteria_AlsoInTheNoteTasks" xml:space="preserve">
-    <value>También en las tareas de la nota</value>
+    <value>Buscar también en las tareas de la nota</value>
   </data>
   <data name="NotesFilterCriteria_AlsoInTheResources" xml:space="preserve">
-    <value>También en los recursos</value>
+    <value>Buscar también en los recursos</value>
   </data>
   <data name="NotesFilterCriteria_TheDescriptionsOfThePhotosAnd" xml:space="preserve">
     <value>Las descripciones de las fotos y los documentos, y el texto de los documentos (también las transcripciones de las páginas escaneadas).</value>
@@ -2128,7 +2128,7 @@
     <value>Qué significa la relación y dónde va entre las demás.</value>
   </data>
   <data name="NoteTraceNoteEditor_TheTypesAreKeptInThe" xml:space="preserve">
-    <value>Los tipos se mantienen en el panel de administración (Tipos de nota trazada).</value>
+    <value>Los tipos se mantienen en el panel de administración (Tipos de trazas entre notas).</value>
   </data>
   <data name="NoteTraceNoteEditor_ThisNote" xml:space="preserve">
     <value> · esta nota</value>
@@ -2620,7 +2620,7 @@
     <value>Búsqueda rápida</value>
   </data>
   <data name="Sections_TreePanel" xml:space="preserve">
-    <value>Panel de árbol</value>
+    <value>Árbol de carpetas</value>
   </data>
   <data name="Sections_NotesFilter" xml:space="preserve">
     <value>Filtro de notas</value>
@@ -2644,7 +2644,7 @@
     <value>Tipos de nota</value>
   </data>
   <data name="Sections_TraceNoteTypes" xml:space="preserve">
-    <value>Tipos de nota trazada</value>
+    <value>Tipos de trazas entre notas</value>
   </data>
   <data name="Sections_AttributesManagement" xml:space="preserve">
     <value>Gestión de atributos</value>
@@ -4024,13 +4024,13 @@
     <value>Ajustes de KNote Local en este equipo</value>
   </data>
   <data name="TraceNoteTypeEdit_EditTraceNoteType" xml:space="preserve">
-    <value>Editar el tipo de nota trazada</value>
+    <value>Editar el tipo de traza entre notas</value>
   </data>
   <data name="TraceNoteTypeEdit_LoadingTraceNoteType" xml:space="preserve">
-    <value>Cargando el tipo de nota trazada...</value>
+    <value>Cargando el tipo de traza entre notas...</value>
   </data>
   <data name="TraceNoteTypeEdit_InvalidTraceNoteTypeIdentifier" xml:space="preserve">
-    <value>Identificador de tipo de nota trazada no válido.</value>
+    <value>Identificador de tipo de traza entre notas no válido.</value>
   </data>
   <data name="TraceNoteType_ATypeSaysWhatATrace" xml:space="preserve">
     <value>Un tipo dice qué significa una traza entre dos notas (depende de, sigue a, duplica...).</value>
@@ -4039,10 +4039,10 @@
     <value>Un tipo nuevo de traza entre notas.</value>
   </data>
   <data name="TraceNoteType_SaveTraceNoteType" xml:space="preserve">
-    <value>Guardar el tipo de nota trazada.</value>
+    <value>Guardar el tipo de traza entre notas.</value>
   </data>
   <data name="TraceNoteTypeNew_NewTraceNoteType" xml:space="preserve">
-    <value>Tipo de nota trazada nuevo</value>
+    <value>Nuevo tipo de traza entre notas</value>
   </data>
   <data name="TraceNoteTypesIndex_NewType" xml:space="preserve">
     <value>Tipo nuevo...</value>
@@ -4054,7 +4054,7 @@
     <value>Borrar el tipo...</value>
   </data>
   <data name="TraceNoteTypesIndex_AreYouSureYouWantDelete" xml:space="preserve">
-    <value>¿Seguro que quieres borrar el tipo de nota trazada - {0} -?</value>
+    <value>¿Seguro que quieres borrar el tipo de traza entre notas - {0} -?</value>
   </data>
   <data name="TypeEdit_EditNoteType" xml:space="preserve">
     <value>Editar el tipo de nota</value>
@@ -4133,5 +4133,92 @@
   </data>
   <data name="ResetPassword_SetIn" xml:space="preserve">
     <value>Tu contraseña nueva está puesta en: {0}.</value>
+  </data>
+  <data name="NoteKResources_CountOne" xml:space="preserve">
+    <value>{0} recurso</value>
+  </data>
+  <data name="NoteKResources_CountMany" xml:space="preserve">
+    <value>{0} recursos</value>
+  </data>
+  <data name="NoteKTasks_CountOne" xml:space="preserve">
+    <value>{0} tarea</value>
+  </data>
+  <data name="NoteKTasks_CountMany" xml:space="preserve">
+    <value>{0} tareas</value>
+  </data>
+  <data name="NoteKMessages_CountOne" xml:space="preserve">
+    <value>{0} alarma</value>
+  </data>
+  <data name="NoteKMessages_CountMany" xml:space="preserve">
+    <value>{0} alarmas</value>
+  </data>
+  <data name="NoteTraceNotes_CountOne" xml:space="preserve">
+    <value>{0} relación</value>
+  </data>
+  <data name="NoteTraceNotes_CountMany" xml:space="preserve">
+    <value>{0} relaciones</value>
+  </data>
+  <data name="NotesAlarmsCalendar_ActivationsOne" xml:space="preserve">
+    <value>{0} activación</value>
+  </data>
+  <data name="NotesAlarmsCalendar_ActivationsMany" xml:space="preserve">
+    <value>{0} activaciones</value>
+  </data>
+  <data name="AlarmNoticesPanel_CountOne" xml:space="preserve">
+    <value>{0} aviso</value>
+  </data>
+  <data name="AlarmNoticesPanel_CountMany" xml:space="preserve">
+    <value>{0} avisos</value>
+  </data>
+  <data name="Attribute_ValuesCountOne" xml:space="preserve">
+    <value>{0} valor</value>
+  </data>
+  <data name="Attribute_ValuesCountMany" xml:space="preserve">
+    <value>{0} valores</value>
+  </data>
+  <data name="SearchEvaluation_QueriesOne" xml:space="preserve">
+    <value>{0} consulta</value>
+  </data>
+  <data name="SearchEvaluation_QueriesMany" xml:space="preserve">
+    <value>{0} consultas</value>
+  </data>
+  <data name="NotesTasksPanel_DaysOne" xml:space="preserve">
+    <value>{0} día</value>
+  </data>
+  <data name="NotesTasksPanel_DaysMany" xml:space="preserve">
+    <value>{0} días</value>
+  </data>
+  <data name="NotesTasksPanel_WeeksOne" xml:space="preserve">
+    <value>{0} semana</value>
+  </data>
+  <data name="NotesTasksPanel_WeeksMany" xml:space="preserve">
+    <value>{0} semanas</value>
+  </data>
+  <data name="NotesTasksPanel_MonthsOne" xml:space="preserve">
+    <value>{0} mes</value>
+  </data>
+  <data name="NotesTasksPanel_MonthsMany" xml:space="preserve">
+    <value>{0} meses</value>
+  </data>
+  <data name="NotesTasksPanel_Back" xml:space="preserve">
+    <value>Retroceder {0}</value>
+  </data>
+  <data name="NotesTasksPanel_Forward" xml:space="preserve">
+    <value>Avanzar {0}</value>
+  </data>
+  <data name="FolderNotesOrderEditor_DirectionAscending" xml:space="preserve">
+    <value>ascendente</value>
+  </data>
+  <data name="FolderNotesOrderEditor_DirectionDescending" xml:space="preserve">
+    <value>descendente</value>
+  </data>
+  <data name="NoteKTasks_ResolvedOne" xml:space="preserve">
+    <value> · {0} resuelta</value>
+  </data>
+  <data name="NoteKMessages_ActivatedOne" xml:space="preserve">
+    <value> · {0} activada</value>
+  </data>
+  <data name="FolderDialogs_No" xml:space="preserve">
+    <value>No</value>
   </data>
 </root>

@@ -26,6 +26,7 @@ public partial class RepositoryEditorForm : KntEditorForm, IViewEditor<Repositor
     {
         InitializeComponent();
         ApplyTexts();
+        TextsLayout.FitWindow(this, this, panelForm);
 
         buttonSelectDirectory.AlignToTextBox(textSqLiteDirectory);
         buttonSelectFile.AlignToTextBox(textSqLiteDataBase);

@@ -50,7 +50,7 @@
             var resultDialog = await dialogService.Confirm(
                 WebTexts.FolderEdit_DoYouWantToLeaveThe,
                 $"{KntConst.AppName}",
-                new ConfirmOptions() { OkButtonText = WebTexts.FolderDialogs_Yes, CancelButtonText = "No" });
+                new ConfirmOptions() { OkButtonText = WebTexts.FolderDialogs_Yes, CancelButtonText = WebTexts.FolderDialogs_No });
 
             if (resultDialog == true)
             {

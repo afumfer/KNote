@@ -646,7 +646,7 @@
     <value>Тема не выбрана</value>
   </data>
   <data name="KntChatForm_LabelMessage" xml:space="preserve">
-    <value>Сообщение (Markdown; Enter отправляет, Shift+Enter — новая строка; вставьте или перетащите изображение):</value>
+    <value>Сообщение (Markdown; Enter отправляет, Shift+Enter — новая строка):</value>
   </data>
   <data name="KntChatForm_ButtonSend" xml:space="preserve">
     <value>&amp;Отправить</value>
@@ -1117,7 +1117,7 @@
     <value>Сохранить</value>
   </data>
   <data name="NotesFilterParamForm_ButtonSaveAsNewFilter" xml:space="preserve">
-    <value>Сохранить как новый ...</value>
+    <value>Новый фильтр ...</value>
   </data>
   <data name="NotesFilterParamForm_LabelRepository" xml:space="preserve">
     <value>Репозиторий:</value>
@@ -4324,7 +4324,7 @@
     <value>к</value>
   </data>
   <data name="Common_Origin" xml:space="preserve">
-    <value>С</value>
+    <value>Источник</value>
   </data>
   <data name="ReviewSelection_In" xml:space="preserve">
     <value>В</value>
@@ -4373,5 +4373,134 @@
   </data>
   <data name="AIAssistant_UserAssistant2" xml:space="preserve">
     <value>**Пользователь:** &#xA;{0}&#xA;&#xA;**Ассистент:** &#xA;{1}&#xA;&#xA;</value>
+  </data>
+  <data name="NoteTypesManage_No" xml:space="preserve">
+    <value>Нет</value>
+  </data>
+  <data name="RepositoryChanges_FilterTo" xml:space="preserve">
+    <value>по:</value>
+  </data>
+  <data name="RepositoryChanges_FilterWhat" xml:space="preserve">
+    <value>Что:</value>
+  </data>
+  <data name="RepositoryChanges_FilterAction" xml:space="preserve">
+    <value>Действие:</value>
+  </data>
+  <data name="RepositoryChanges_FilterWho" xml:space="preserve">
+    <value>Кто:</value>
+  </data>
+  <data name="RepositoryChanges_FilterOrigin" xml:space="preserve">
+    <value>Источник:</value>
+  </data>
+  <data name="KntServerCOMForm_ButtonStart" xml:space="preserve">
+    <value>&amp;Запустить</value>
+  </data>
+  <data name="KntServerCOMForm_ButtonStop" xml:space="preserve">
+    <value>&amp;Остановить</value>
+  </data>
+  <data name="KntServerCOMForm_ButtonSend" xml:space="preserve">
+    <value>Отправить &amp;текст клиенту</value>
+  </data>
+  <data name="KntServerCOMForm_Label1" xml:space="preserve">
+    <value>Эхо от клиента:</value>
+  </data>
+  <data name="KntServerCOMForm_Label2" xml:space="preserve">
+    <value>Текст для клиента:</value>
+  </data>
+  <data name="KntServerCOMForm_TabPageService" xml:space="preserve">
+    <value>Служба</value>
+  </data>
+  <data name="KntServerCOMForm_TabPageSettings" xml:space="preserve">
+    <value>Параметры</value>
+  </data>
+  <data name="KntServerCOMForm_LabelPortName" xml:space="preserve">
+    <value>Имя порта:</value>
+  </data>
+  <data name="KntServerCOMForm_ButtonRefreshPorts" xml:space="preserve">
+    <value>Обновить порты</value>
+  </data>
+  <data name="KntServerCOMForm_LabelBaudRate" xml:space="preserve">
+    <value>Скорость (бод):</value>
+  </data>
+  <data name="KntServerCOMForm_LabelHandshake" xml:space="preserve">
+    <value>Квитирование:</value>
+  </data>
+  <data name="KntServerCOMForm_LabelRetroDelay" xml:space="preserve">
+    <value>Задержка:</value>
+  </data>
+  <data name="KntServerCOMForm_LabelRetroDelayUnit" xml:space="preserve">
+    <value>мс между пакетами RS-232</value>
+  </data>
+  <data name="KntServerCOMForm_GroupBoxFrame" xml:space="preserve">
+    <value>Параметры кадра</value>
+  </data>
+  <data name="KntServerCOMForm_LabelParity" xml:space="preserve">
+    <value>Чётность:</value>
+  </data>
+  <data name="KntServerCOMForm_LabelDataBits" xml:space="preserve">
+    <value>Биты данных:</value>
+  </data>
+  <data name="KntServerCOMForm_LabelStopBits" xml:space="preserve">
+    <value>Стоповые биты:</value>
+  </data>
+  <data name="KntServerCOMForm_ButtonRestoreDefaults" xml:space="preserve">
+    <value>По умолчанию</value>
+  </data>
+  <data name="KntServerCOMForm_ButtonSaveSettings" xml:space="preserve">
+    <value>Сохранить</value>
+  </data>
+  <data name="KntServerCOMForm_LabelAiProvider" xml:space="preserve">
+    <value>Модель ИИ:</value>
+  </data>
+  <data name="KntServerCOMForm_ButtonManageProviders" xml:space="preserve">
+    <value>&amp;Управление...</value>
+  </data>
+  <data name="KntServerCOM_Status" xml:space="preserve">
+    <value>Служба запущена: {0} · Отправка сообщения: {1}</value>
+  </data>
+  <data name="KntServerCOM_NotRunning" xml:space="preserve">
+    <value>Служба не запущена. Нажмите «Запустить».</value>
+  </data>
+  <data name="KntServerCOM_SendingNow" xml:space="preserve">
+    <value>Сейчас отправляется сообщение. Повторите попытку позже.</value>
+  </data>
+  <data name="KntServerCOM_SettingsSaved" xml:space="preserve">
+    <value>Параметры сохранены.</value>
+  </data>
+  <data name="KntServerCOM_Received" xml:space="preserve">
+    <value>Получено: {0}</value>
+  </data>
+  <data name="KntServerCOM_SettingsInfo" xml:space="preserve">
+    <value>Параметры можно изменить, только когда служба остановлена.</value>
+  </data>
+  <data name="KntServerCOM_NoPorts" xml:space="preserve">
+    <value>На этом компьютере не обнаружены COM-порты.</value>
+  </data>
+  <data name="KntServerCOM_BaudRateNumber" xml:space="preserve">
+    <value>Скорость передачи должна быть числом.</value>
+  </data>
+  <data name="KntServerCOM_AiRequestInProgress" xml:space="preserve">
+    <value>Сейчас выполняется запрос к ИИ. Повторите попытку, когда он завершится.</value>
+  </data>
+  <data name="KntServerCOM_ProviderNotSelected" xml:space="preserve">
+    <value>Не удалось выбрать поставщика ИИ '{0}': {1}</value>
+  </data>
+  <data name="KntServerCOM_AlreadyStopped" xml:space="preserve">
+    <value>Служба уже остановлена.</value>
+  </data>
+  <data name="KntServerCOM_AlreadyRunning" xml:space="preserve">
+    <value>Служба уже запущена.</value>
+  </data>
+  <data name="KntServerCOM_PortNotAvailable" xml:space="preserve">
+    <value>Порт '{0}' недоступен на этом компьютере.</value>
+  </data>
+  <data name="KntServerCOM_PortNotOpened" xml:space="preserve">
+    <value>Не удалось открыть порт '{0}': {1}</value>
+  </data>
+  <data name="KntServerCOM_NotStarted" xml:space="preserve">
+    <value>Служба KNote ServerCOM не запущена.</value>
+  </data>
+  <data name="NotesFilterParamForm_LabelHelp" xml:space="preserve">
+    <value>Поиск заметок, отвечающих всем условиям ниже (пустое поле не учитывается).</value>
   </data>
 </root>

@@ -38,7 +38,7 @@
 
     @if (systemTypes != null)
     {
-        <KntSystemTypes Name="ShowSystemTraceNoteTypes" Rows="systemTypes" Add="AddSystemTypeAsync" />
+        <KntSystemTypes Name="ShowSystemTraceNoteTypes" Text="@SystemTypes.ShowTraceNoteTypes" Rows="systemTypes" Add="AddSystemTypeAsync" />
     }
 </div>
 
@@ -132,7 +132,7 @@
         var resultDialog = await dialogService.Confirm(
             string.Format(WebTexts.TraceNoteTypesIndex_AreYouSureYouWantDelete, item.Name),
             WebTexts.TraceNoteTypeWebApi_DeleteTraceNoteType,
-            new ConfirmOptions() { OkButtonText = WebTexts.FolderDialogs_Yes, CancelButtonText = "No" });
+            new ConfirmOptions() { OkButtonText = WebTexts.FolderDialogs_Yes, CancelButtonText = WebTexts.FolderDialogs_No });
 
         if (resultDialog == true)
         {

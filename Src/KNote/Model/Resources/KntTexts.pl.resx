@@ -2616,4 +2616,205 @@
   <data name="NoteClassification_Continue" xml:space="preserve">
     <value>&#xA;&#xA;Kontynuować?</value>
   </data>
+  <data name="SystemTypes_ShowNoteTypes" xml:space="preserve">
+    <value>Pokaż systemowe typy notatek</value>
+  </data>
+  <data name="SystemTypes_ShowTraceNoteTypes" xml:space="preserve">
+    <value>Pokaż systemowe typy powiązań</value>
+  </data>
+  <data name="SystemTypes_ShowAttributes" xml:space="preserve">
+    <value>Pokaż atrybuty systemowych typów notatek</value>
+  </data>
+  <data name="SystemTypes_AddToRepository" xml:space="preserve">
+    <value>Dodaj do tego repozytorium</value>
+  </data>
+  <data name="SystemTypes_InRepository" xml:space="preserve">
+    <value>W tym repozytorium</value>
+  </data>
+  <data name="SystemTypes_Help" xml:space="preserve">
+    <value>KNote używa tych typów, więc nie można ich zmienić. Możesz dodać te przeznaczone dla własnych notatek.</value>
+  </data>
+  <data name="NoteComparer_No" xml:space="preserve">
+    <value>Nie</value>
+  </data>
+  <data name="SystemTypes_ReservedName" xml:space="preserve">
+    <value>Nazwy zaczynające się od '@' są zarezerwowane dla typów systemowych.</value>
+  </data>
+  <data name="SystemTypes_ProtectedType" xml:space="preserve">
+    <value>Ten typ jest systemowy: nie można go utworzyć, zmienić ani usunąć.</value>
+  </data>
+  <data name="SystemTypes_ProtectedAttribute" xml:space="preserve">
+    <value>Atrybutów typów systemowych nie można tworzyć, zmieniać ani usuwać.</value>
+  </data>
+  <data name="SystemTypes_NotForPeople" xml:space="preserve">
+    <value>Tego typu nie można dodać: KNote tworzy go, gdy go potrzebuje.</value>
+  </data>
+  <data name="SystemTypes_RenameIt" xml:space="preserve">
+    <value>Nazwa zastrzeżona: zmień ją na nazwę bez '@'. {0}</value>
+  </data>
+  <data name="SystemTypes_Template" xml:space="preserve">
+    <value>Szablony tekstu do wstawiania w innych notatkach.</value>
+  </data>
+  <data name="SystemTypes_Code" xml:space="preserve">
+    <value>Fragmenty kodu i skrypty do ponownego użycia w innych notatkach.</value>
+  </data>
+  <data name="SystemTypes_Prompt" xml:space="preserve">
+    <value>Instrukcje do ponownego użycia z asystentem AI.</value>
+  </data>
+  <data name="SystemTypes_Assistant" xml:space="preserve">
+    <value>Gotowe polecenia dla AI do uruchamiania z notatki.</value>
+  </data>
+  <data name="SystemTypes_ChatSessions" xml:space="preserve">
+    <value>Zapisane rozmowy z asystentem AI.</value>
+  </data>
+  <data name="SystemTypes_ChatRoom" xml:space="preserve">
+    <value>Rozmowy z pokoju czatu.</value>
+  </data>
+  <data name="SystemTypes_SavedFilter" xml:space="preserve">
+    <value>Filtry notatek zapisane przez użytkowników.</value>
+  </data>
+  <data name="SystemTypes_Summary" xml:space="preserve">
+    <value>Podsumowania napisane przez KNote.</value>
+  </data>
+  <data name="SystemTypes_Translation" xml:space="preserve">
+    <value>Tłumaczenia napisane przez KNote.</value>
+  </data>
+  <data name="SystemTypes_Extraction" xml:space="preserve">
+    <value>Dokumenty, które KNote pisze na podstawie tego, co notatki mówią o danym temacie.</value>
+  </data>
+  <data name="SystemTypes_KnowledgeCard" xml:space="preserve">
+    <value>Karty bazy wiedzy, po jednej na temat.</value>
+  </data>
+  <data name="SystemTypes_KnowledgeCatalog" xml:space="preserve">
+    <value>Indeks bazy wiedzy.</value>
+  </data>
+  <data name="SystemTypes_Profile" xml:space="preserve">
+    <value>O czym jest to repozytorium, jako wskazówka dla AI.</value>
+  </data>
+  <data name="SystemTypes_Glossary" xml:space="preserve">
+    <value>Terminy tego repozytorium i ich znaczenie.</value>
+  </data>
+  <data name="SystemTypes_TaskPrompt" xml:space="preserve">
+    <value>Własne instrukcje do zadań AI.</value>
+  </data>
+  <data name="SystemTypes_Relevance" xml:space="preserve">
+    <value>Poprawki do notatek wybranych do podsumowań.</value>
+  </data>
+  <data name="SystemTypes_TestQueries" xml:space="preserve">
+    <value>Wyszukiwania testowe do mierzenia jakości wyszukiwania.</value>
+  </data>
+  <data name="SystemTypes_SearchEvaluation" xml:space="preserve">
+    <value>Raporty o jakości wyszukiwania.</value>
+  </data>
+  <data name="SystemTypes_IncludeCode" xml:space="preserve">
+    <value>Skrypt notatki dołącza kod drugiej notatki.</value>
+  </data>
+  <data name="SystemTypes_DerivedFrom" xml:space="preserve">
+    <value>Notatkę napisał KNote na podstawie drugiej notatki.</value>
+  </data>
+  <data name="SystemTypes_Mentions" xml:space="preserve">
+    <value>Notatka cytuje drugą notatkę. Znalezione przez KNote.</value>
+  </data>
+  <data name="SystemTypes_Similar" xml:space="preserve">
+    <value>Obie notatki mają podobną treść. Znalezione przez KNote.</value>
+  </data>
+  <data name="SystemTypes_Dismissed" xml:space="preserve">
+    <value>Sugestia KNote, którą odrzucono.</value>
+  </data>
+  <data name="KnowledgeCandidateSection_CountOne" xml:space="preserve">
+    <value>1 kandydat</value>
+  </data>
+  <data name="KnowledgeCandidateSection_CountMany" xml:space="preserve">
+    <value>Kandydaci: {0:N0}</value>
+  </data>
+  <data name="KnowledgeCandidate_NewOne" xml:space="preserve">
+    <value>1 nowy kandydat</value>
+  </data>
+  <data name="KnowledgeCandidate_NewMany" xml:space="preserve">
+    <value>nowi kandydaci: {0:N0}</value>
+  </data>
+  <data name="KnowledgeMaintenance_WrittenOne" xml:space="preserve">
+    <value>1 karta napisana</value>
+  </data>
+  <data name="KnowledgeMaintenance_WrittenMany" xml:space="preserve">
+    <value>napisane karty: {0:N0}</value>
+  </data>
+  <data name="KnowledgeMaintenance_UpdatedOne" xml:space="preserve">
+    <value>1 karta zaktualizowana</value>
+  </data>
+  <data name="KnowledgeMaintenance_UpdatedMany" xml:space="preserve">
+    <value>zaktualizowane karty: {0:N0}</value>
+  </data>
+  <data name="KnowledgeMaintenance_ArchivedOne" xml:space="preserve">
+    <value>1 karta zarchiwizowana</value>
+  </data>
+  <data name="KnowledgeMaintenance_ArchivedMany" xml:space="preserve">
+    <value>zarchiwizowane karty: {0:N0}</value>
+  </data>
+  <data name="KnowledgeMaintenance_FailedOne" xml:space="preserve">
+    <value>1 karta nieudana</value>
+  </data>
+  <data name="KnowledgeMaintenance_FailedMany" xml:space="preserve">
+    <value>nieudane karty: {0:N0}</value>
+  </data>
+  <data name="KnowledgeMaintenance_Updated" xml:space="preserve">
+    <value>zaktualizowane: {0:N0}</value>
+  </data>
+  <data name="KnowledgeMaintenance_Archived" xml:space="preserve">
+    <value>zarchiwizowane: {0:N0}</value>
+  </data>
+  <data name="KnowledgeMaintenance_Failed" xml:space="preserve">
+    <value>nieudane: {0:N0}</value>
+  </data>
+  <data name="KnowledgeReview_ContradictionOne" xml:space="preserve">
+    <value>sprzeczność</value>
+  </data>
+  <data name="KnowledgeReview_ContradictionMany" xml:space="preserve">
+    <value>sprzeczności</value>
+  </data>
+  <data name="RelationSuggestion_NotesOne" xml:space="preserve">
+    <value>1 notatka</value>
+  </data>
+  <data name="RelationSuggestion_NotesMany" xml:space="preserve">
+    <value>Notatki: {0}</value>
+  </data>
+  <data name="RelationSuggestion_SimilarChanges" xml:space="preserve">
+    <value>Podobne +{0} −{1}</value>
+  </data>
+  <data name="RelationSuggestion_MentionsChanges" xml:space="preserve">
+    <value>Wzmianki +{0} −{1}</value>
+  </data>
+  <data name="RelationSuggestion_IndexChanged" xml:space="preserve">
+    <value>podobne notatki wyznaczone od nowa (inny indeks semantyczny)</value>
+  </data>
+  <data name="RelationSuggestion_WithoutIndex" xml:space="preserve">
+    <value>tylko wzmianki (brak indeksu semantycznego)</value>
+  </data>
+  <data name="RelationSuggestion_FailedOne" xml:space="preserve">
+    <value>1 nieudana: {0}</value>
+  </data>
+  <data name="RelationSuggestion_FailedMany" xml:space="preserve">
+    <value>nieudane: {0}, ostatnia: {1}</value>
+  </data>
+  <data name="RelationSuggestion_Mentions" xml:space="preserve">
+    <value>Wzmianki</value>
+  </data>
+  <data name="RelationSuggestion_MentionsTimes" xml:space="preserve">
+    <value>Wzmianki ×{0}</value>
+  </data>
+  <data name="RelationSuggestion_Similar" xml:space="preserve">
+    <value>Podobna {0}</value>
+  </data>
+  <data name="NoteRelevance_KNoteNotesOne" xml:space="preserve">
+    <value>1 własna notatka KNote, zawsze poza, nie jest na liście.</value>
+  </data>
+  <data name="NoteRelevance_KNoteNotesMany" xml:space="preserve">
+    <value>Własne notatki KNote ({0:N0}), zawsze poza, nie są na liście.</value>
+  </data>
+  <data name="NoteRelevance_ChangesOne" xml:space="preserve">
+    <value>1 zmiana do zachowania.</value>
+  </data>
+  <data name="NoteRelevance_ChangesMany" xml:space="preserve">
+    <value>Zmiany do zachowania: {0:N0}.</value>
+  </data>
 </root>

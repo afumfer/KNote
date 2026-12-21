@@ -136,7 +136,7 @@ public static class NoteRelevanceRules
             ? KntTexts.NoteRelevance_NoNoteWasModifiedOrHad
             : string.Format(KntTexts.NoteRelevance_InDoubtfulOut, selection.In, selection.Doubtful, selection.Out);
         if (selection.KNoteNotes > 0)
-            text += $" {Count(selection.KNoteNotes, "note")} of KNote's own, always out, are not listed.";
+            text += " " + Count(selection.KNoteNotes, KntTexts.NoteRelevance_KNoteNotesOne, KntTexts.NoteRelevance_KNoteNotesMany);
         // J6, T5: «Talks about…» asked for the update of the semantic index in the background.
         if (selection.IndexBeingUpdated)
             text += " " + SemanticIndexTexts.SelectionBeingUpdated;
@@ -147,7 +147,8 @@ public static class NoteRelevanceRules
 
     /// <summary>What «Review selection» would keep (both apps).</summary>
     public static string ChangesText(int included, int total, int changes) =>
-        string.Format(KntTexts.NoteRelevance_OfNotesWouldGoIntoThe, included, total) + (changes == 0 ? "." : $" · {Count(changes, "change")} to keep.");
+        string.Format(KntTexts.NoteRelevance_OfNotesWouldGoIntoThe, included, total) + (changes == 0 ? "."
+            : " · " + Count(changes, KntTexts.NoteRelevance_ChangesOne, KntTexts.NoteRelevance_ChangesMany));
 
     // The signals and, for a doubtful note, the answer of the AI (2.4), if it is still valid (the caller checks its fingerprint).
     private static (EnumSelectionDecision, string, EnumSelectionSource) Signal(Signals signals, RelevanceAiAnswerDto aiAnswer)
@@ -171,5 +172,8 @@ public static class NoteRelevanceRules
         return Convert.ToHexString(hash, 0, 8).ToLowerInvariant();
     }
 
+    // In the reasons, which are kept in English.
     private static string Count(int count, string noun) => count == 1 ? $"1 {noun}" : $"{count:N0} {noun}s";
+
+    private static string Count(int count, string one, string many) => count == 1 ? one : string.Format(many, count);
 }

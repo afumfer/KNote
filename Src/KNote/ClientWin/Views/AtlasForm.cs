@@ -1,3 +1,4 @@
+using KNote.ClientWin.Utils;
 using KNote.ClientWin.Controllers;
 using KNote.ClientWin.Core;
 using KNote.Model;
@@ -32,6 +33,9 @@ public partial class AtlasForm : KntForm, IViewAtlas
     {
         InitializeComponent();
         ApplyTexts();
+        TextsLayout.Fit(this);
+        TextsLayout.Fit(tabProfile);
+        TextsLayout.Fit(tabPrompt);
     }
 
     public AtlasForm(AtlasCtrl ctrl) : this()

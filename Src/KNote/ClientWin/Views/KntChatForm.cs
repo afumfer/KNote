@@ -45,6 +45,7 @@ public partial class KntChatForm : KntForm, IViewChatRoom
         buttonSendImage.SetKntIcon(KntIcon.Image);
         buttonNewThread.SetKntIcon(KntIcon.Add);
         buttonUnfollow.SetKntIcon(KntIcon.Close);
+        TextsLayout.FitButtons(buttonSend, buttonSendImage, buttonNewThread, buttonUnfollow);
 
         _ctrl = ctrl;
 

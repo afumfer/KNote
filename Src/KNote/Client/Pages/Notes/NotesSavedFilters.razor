@@ -134,7 +134,7 @@
         if (Chosen == null || !await CanSaveAsync())
             return;
         var confirmed = await dialogService.Confirm(SavedNotesFilterRules.DeleteQuestion(Chosen.Name), WebTexts.SavedFilterWebApi_DeleteFilter,
-            new ConfirmOptions { OkButtonText = WebTexts.FolderDialogs_Yes, CancelButtonText = "No" });
+            new ConfirmOptions { OkButtonText = WebTexts.FolderDialogs_Yes, CancelButtonText = WebTexts.FolderDialogs_No });
         if (confirmed != true)
             return;
         var result = await store.SavedFilters.DeleteAsync(Chosen.NoteId);

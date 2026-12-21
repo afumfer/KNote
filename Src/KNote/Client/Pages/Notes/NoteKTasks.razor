@@ -6,7 +6,7 @@
    narrow window the task goes below the list. Double click (or Enter) edits a task. *@
 
 <div class="knt-list-header">
-    <span>@Tasks.Count @(Tasks.Count == 1 ? "task" : "tasks")@(Tasks.Count > 0 ? string.Format(WebTexts.NoteKTasks_Resolved, Tasks.Count(t => t.Resolved)) : "")</span>
+    <span>@Summary</span>
     <RadzenButton Text="@WebTexts.NoteKTasks_AddTask" Icon="add_task" Click="() => OnNew.InvokeAsync(null)" ButtonStyle="ButtonStyle.Primary" Size="ButtonSize.Small" Disabled="@Busy" />
 </div>
 
@@ -109,6 +109,16 @@ else
 
     private KntPaneSizes paneSizes = null!;
     private NoteTaskDto? selected;
+
+    private string Summary
+    {
+        get
+        {
+            var text = string.Format(Tasks.Count == 1 ? WebTexts.NoteKTasks_CountOne : WebTexts.NoteKTasks_CountMany, Tasks.Count);
+            var resolved = Tasks.Count(t => t.Resolved);
+            return Tasks.Count == 0 ? text : text + string.Format(resolved == 1 ? WebTexts.NoteKTasks_ResolvedOne : WebTexts.NoteKTasks_Resolved, resolved);
+        }
+    }
 
     // As ClientWin lists them: by priority, then by topic.
     private IEnumerable<NoteTaskDto> Ordered => Tasks.OrderBy(t => t.Priority).ThenBy(t => Title(t));

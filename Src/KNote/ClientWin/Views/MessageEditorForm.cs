@@ -21,6 +21,7 @@ public partial class MessageEditorForm : KntEditorForm, IViewEditor<KMessageDto>
     {
         InitializeComponent();
         ApplyTexts();
+        TextsLayout.FitWindow(this, panelForm);
 
         buttonSelectDate.AlignToTextBox(textAlarmDateTime);
         buttonSelectUser.AlignToTextBox(textUserFullName);

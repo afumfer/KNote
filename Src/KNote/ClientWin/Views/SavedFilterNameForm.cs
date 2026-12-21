@@ -1,3 +1,4 @@
+using KNote.ClientWin.Utils;
 using KNote.Model;
 
 namespace KNote.ClientWin.Views;
@@ -12,6 +13,7 @@ public partial class SavedFilterNameForm : KntForm
     {
         InitializeComponent();
         ApplyTexts();
+        TextsLayout.FitWindow(this, this);
         _nameError = nameError;
         Text = title;
         labelHelp.Text = SavedNotesFilterRules.NewHelp;

@@ -38,11 +38,11 @@ public class ReviewSourcesForm : KntForm, IViewReviewSources
         Text = ctrl.ControllerName;
 
         _list = new ListView { Dock = DockStyle.Fill, View = View.Details, HideSelection = false, MultiSelect = false, ShowItemToolTips = true };
-        _list.Columns.Add("#", 60, HorizontalAlignment.Right);
-        _list.Columns.Add(WinTexts.DeletedNotes_Topic, 240);
-        _list.Columns.Add(WinTexts.DeletedNotes_Folder, 120);
-        _list.Columns.Add(WinTexts.ReviewSources_Concept, 140);
-        _list.Columns.Add(WinTexts.ReviewSources_Why, 320);
+        _list.Columns.Add("#", LogicalToDeviceUnits(60), HorizontalAlignment.Right);
+        _list.Columns.Add(WinTexts.DeletedNotes_Topic, LogicalToDeviceUnits(240));
+        _list.Columns.Add(WinTexts.DeletedNotes_Folder, LogicalToDeviceUnits(120));
+        _list.Columns.Add(WinTexts.ReviewSources_Concept, LogicalToDeviceUnits(140));
+        _list.Columns.Add(WinTexts.ReviewSources_Why, LogicalToDeviceUnits(320));
         // It sets the boxes (and the full row): without checkBoxes, it would take them away.
         ListViewStyle.ApplyStandard(_list, checkBoxes: true);
         _list.ItemChecked += list_ItemChecked;

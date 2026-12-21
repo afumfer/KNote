@@ -91,7 +91,7 @@ public class KAttributeInfoDto : SmartModelDtoBase
             if (_requiredValue)
                 return KntTexts.NoteComparer_Yes;
             else
-                return "No";                
+                return KntTexts.NoteComparer_No;
         }
     }
 

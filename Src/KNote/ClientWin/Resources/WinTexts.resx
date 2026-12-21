@@ -4992,8 +4992,8 @@
   </data>
   <data name="Common_Origin" xml:space="preserve">
     <value>From</value>
-    <comment>Column: where a change came from.</comment>
-  </data>
+    
+  <comment>Column: from where it was changed (desktop, web, assistant...)</comment></data>
   <data name="ReviewSelection_In" xml:space="preserve">
     <value>In</value>
     <comment>List of the notes in the selection.</comment>
@@ -5030,5 +5030,144 @@
   <data name="Management_Searching" xml:space="preserve">
     <value>Search</value>
     <comment>Title of the work in progress of a search.</comment>
+  </data>
+  <data name="NoteTypesManage_No" xml:space="preserve">
+    <value>No</value>
+  </data>
+  <data name="RepositoryChanges_FilterTo" xml:space="preserve">
+    <value>to:</value>
+    <comment>After «Period from:» and its date</comment>
+  </data>
+  <data name="RepositoryChanges_FilterWhat" xml:space="preserve">
+    <value>What:</value>
+    <comment>Filter: what changed (note, folder...)</comment>
+  </data>
+  <data name="RepositoryChanges_FilterAction" xml:space="preserve">
+    <value>Action:</value>
+    <comment>Filter: created, updated, deleted...</comment>
+  </data>
+  <data name="RepositoryChanges_FilterWho" xml:space="preserve">
+    <value>Who:</value>
+    <comment>Filter: the user</comment>
+  </data>
+  <data name="RepositoryChanges_FilterOrigin" xml:space="preserve">
+    <value>From:</value>
+    <comment>Filter: from where it was changed (desktop, web, assistant...)</comment>
+  </data>
+  <data name="KntServerCOMForm_ButtonStart" xml:space="preserve">
+    <value>&amp;Start service</value>
+  </data>
+  <data name="KntServerCOMForm_ButtonStop" xml:space="preserve">
+    <value>Sto&amp;p service</value>
+  </data>
+  <data name="KntServerCOMForm_ButtonSend" xml:space="preserve">
+    <value>Send text &amp;to client</value>
+  </data>
+  <data name="KntServerCOMForm_Label1" xml:space="preserve">
+    <value>Echo from client:</value>
+  </data>
+  <data name="KntServerCOMForm_Label2" xml:space="preserve">
+    <value>Text for client:</value>
+  </data>
+  <data name="KntServerCOMForm_TabPageService" xml:space="preserve">
+    <value>Service</value>
+  </data>
+  <data name="KntServerCOMForm_TabPageSettings" xml:space="preserve">
+    <value>Settings</value>
+  </data>
+  <data name="KntServerCOMForm_LabelPortName" xml:space="preserve">
+    <value>Port name:</value>
+  </data>
+  <data name="KntServerCOMForm_ButtonRefreshPorts" xml:space="preserve">
+    <value>Refresh ports</value>
+  </data>
+  <data name="KntServerCOMForm_LabelBaudRate" xml:space="preserve">
+    <value>Baud rate:</value>
+  </data>
+  <data name="KntServerCOMForm_LabelHandshake" xml:space="preserve">
+    <value>Handshake:</value>
+  </data>
+  <data name="KntServerCOMForm_LabelRetroDelay" xml:space="preserve">
+    <value>Retro delay:</value>
+    <comment>Wait between packets, for old computers</comment>
+  </data>
+  <data name="KntServerCOMForm_LabelRetroDelayUnit" xml:space="preserve">
+    <value>ms between RS-232 packets</value>
+  </data>
+  <data name="KntServerCOMForm_GroupBoxFrame" xml:space="preserve">
+    <value>Frame parameters</value>
+  </data>
+  <data name="KntServerCOMForm_LabelParity" xml:space="preserve">
+    <value>Parity:</value>
+  </data>
+  <data name="KntServerCOMForm_LabelDataBits" xml:space="preserve">
+    <value>Data bits:</value>
+  </data>
+  <data name="KntServerCOMForm_LabelStopBits" xml:space="preserve">
+    <value>Stop bits:</value>
+  </data>
+  <data name="KntServerCOMForm_ButtonRestoreDefaults" xml:space="preserve">
+    <value>Restore defaults</value>
+  </data>
+  <data name="KntServerCOMForm_ButtonSaveSettings" xml:space="preserve">
+    <value>Save settings</value>
+  </data>
+  <data name="KntServerCOMForm_LabelAiProvider" xml:space="preserve">
+    <value>AI model:</value>
+  </data>
+  <data name="KntServerCOMForm_ButtonManageProviders" xml:space="preserve">
+    <value>&amp;Manage...</value>
+  </data>
+  <data name="KntServerCOM_Status" xml:space="preserve">
+    <value>Service running: {0} · Sending message: {1}</value>
+    <comment>Status bar. {0} and {1}: Yes or No</comment>
+  </data>
+  <data name="KntServerCOM_NotRunning" xml:space="preserve">
+    <value>The service is not running. Press the Start button.</value>
+  </data>
+  <data name="KntServerCOM_SendingNow" xml:space="preserve">
+    <value>A message is being sent now. Try again later.</value>
+  </data>
+  <data name="KntServerCOM_SettingsSaved" xml:space="preserve">
+    <value>Settings saved.</value>
+  </data>
+  <data name="KntServerCOM_Received" xml:space="preserve">
+    <value>Received: {0}</value>
+    <comment>Line of the echo list</comment>
+  </data>
+  <data name="KntServerCOM_SettingsInfo" xml:space="preserve">
+    <value>The settings can only be changed while the service is stopped.</value>
+  </data>
+  <data name="KntServerCOM_NoPorts" xml:space="preserve">
+    <value>No COM ports were detected on this computer.</value>
+  </data>
+  <data name="KntServerCOM_BaudRateNumber" xml:space="preserve">
+    <value>The baud rate must be a number.</value>
+  </data>
+  <data name="KntServerCOM_AiRequestInProgress" xml:space="preserve">
+    <value>An AI request is being answered now. Try again when it finishes.</value>
+  </data>
+  <data name="KntServerCOM_ProviderNotSelected" xml:space="preserve">
+    <value>The AI provider '{0}' could not be selected: {1}</value>
+    <comment>{0}: its name; {1}: the error</comment>
+  </data>
+  <data name="KntServerCOM_AlreadyStopped" xml:space="preserve">
+    <value>The service is already stopped.</value>
+  </data>
+  <data name="KntServerCOM_AlreadyRunning" xml:space="preserve">
+    <value>The service is already running.</value>
+  </data>
+  <data name="KntServerCOM_PortNotAvailable" xml:space="preserve">
+    <value>The port '{0}' is not available on this computer.</value>
+  </data>
+  <data name="KntServerCOM_PortNotOpened" xml:space="preserve">
+    <value>The port '{0}' could not be opened: {1}</value>
+    <comment>{1}: the error</comment>
+  </data>
+  <data name="KntServerCOM_NotStarted" xml:space="preserve">
+    <value>The KNote ServerCOM service is not started.</value>
+  </data>
+  <data name="NotesFilterParamForm_LabelHelp" xml:space="preserve">
+    <value>Search notes matching all the criteria below (leave a field blank to ignore it).</value>
   </data>
 </root>

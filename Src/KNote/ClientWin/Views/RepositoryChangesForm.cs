@@ -53,7 +53,7 @@ public class RepositoryChangesForm : KntForm, IViewRepositoryChanges
         AutoScaleDimensions = new SizeF(7F, 15F);
         AutoScaleMode = AutoScaleMode.Font;
         StartPosition = FormStartPosition.CenterParent;
-        ClientSize = new Size(1000, 600);
+        ClientSize = new Size(1100, 600);
         MinimumSize = new Size(640, 360);
         ShowInTaskbar = false;
         MinimizeBox = false;
@@ -74,16 +74,20 @@ public class RepositoryChangesForm : KntForm, IViewRepositoryChanges
         var filters = new FlowLayoutPanel { Dock = DockStyle.Top, AutoSize = true, Padding = new Padding(8, 8, 8, 4), WrapContents = true };
         void AddFilter(string label, Control control)
         {
-            filters.Controls.Add(new Label { Text = label, AutoSize = true, Margin = new Padding(6, 7, 3, 3) });
+            // Both in a panel, so that a narrow window doesn't leave the label in one line and its box in the next one.
+            var filter = new FlowLayoutPanel { AutoSize = true, WrapContents = false, Margin = new Padding(0) };
+            // Centered in the line (Anchor without Top nor Bottom), as its box.
+            filter.Controls.Add(new Label { Text = label, AutoSize = true, Anchor = AnchorStyles.Left, Margin = new Padding(6, 3, 3, 3) });
             control.Margin = new Padding(0, 3, 6, 3);
-            filters.Controls.Add(control);
+            filter.Controls.Add(control);
+            filters.Controls.Add(filter);
         }
         AddFilter(WinTexts.RepositoryChanges_PeriodFrom, _from);
-        AddFilter("to:", _to);
-        AddFilter("What:", _what);
-        AddFilter("Action:", _action);
-        AddFilter("Who:", _who);
-        AddFilter("From:", _origin);
+        AddFilter(WinTexts.RepositoryChanges_FilterTo, _to);
+        AddFilter(WinTexts.RepositoryChanges_FilterWhat, _what);
+        AddFilter(WinTexts.RepositoryChanges_FilterAction, _action);
+        AddFilter(WinTexts.RepositoryChanges_FilterWho, _who);
+        AddFilter(WinTexts.RepositoryChanges_FilterOrigin, _origin);
         _from.ValueChanged += async (s, e) => await FilterChangedAsync();
         _to.ValueChanged += async (s, e) => await FilterChangedAsync();
         foreach (var combo in new[] { _what, _action, _who, _origin })
@@ -91,12 +95,12 @@ public class RepositoryChangesForm : KntForm, IViewRepositoryChanges
 
         _list = new ListView { Dock = DockStyle.Fill, MultiSelect = false, HideSelection = false, FullRowSelect = true, ShowItemToolTips = true };
         ListViewStyle.ApplyStandard(_list);
-        _list.Columns.Add(WinTexts.BackgroundJobs_When, 150, HorizontalAlignment.Left);
-        _list.Columns.Add(WinTexts.NoteEditor_Who, 100, HorizontalAlignment.Left);
-        _list.Columns.Add(WinTexts.Common_Origin, 80, HorizontalAlignment.Left);
-        _list.Columns.Add(WinTexts.RepositoryChanges_What, 230, HorizontalAlignment.Left);
-        _list.Columns.Add(WinTexts.NoteEditor_Change, 400, HorizontalAlignment.Left);
-        _list.Columns.Add(WinTexts.AtlasForm_ColumnState, 170, HorizontalAlignment.Left);
+        _list.Columns.Add(WinTexts.BackgroundJobs_When, LogicalToDeviceUnits(150), HorizontalAlignment.Left);
+        _list.Columns.Add(WinTexts.NoteEditor_Who, LogicalToDeviceUnits(100), HorizontalAlignment.Left);
+        _list.Columns.Add(WinTexts.Common_Origin, LogicalToDeviceUnits(80), HorizontalAlignment.Left);
+        _list.Columns.Add(WinTexts.RepositoryChanges_What, LogicalToDeviceUnits(230), HorizontalAlignment.Left);
+        _list.Columns.Add(WinTexts.NoteEditor_Change, LogicalToDeviceUnits(400), HorizontalAlignment.Left);
+        _list.Columns.Add(WinTexts.AtlasForm_ColumnState, LogicalToDeviceUnits(170), HorizontalAlignment.Left);
         _list.Resize += (s, e) => ListViewColumnResizer.Resize(_list, ChangeColumnIndex);
         _list.SelectedIndexChanged += (s, e) => UpdateButtons();
         _list.DoubleClick += async (s, e) => await _ctrl.OpenNoteAsync(Selected());
@@ -129,7 +133,10 @@ public class RepositoryChangesForm : KntForm, IViewRepositoryChanges
         // What the states of the rows mean (the tones of their rows), between the list and the buttons.
         _legend = new HistoryStatesLegend { Dock = DockStyle.Bottom, Padding = new Padding(10, 2, 8, 2) };
 
-        Controls.Add(_list);
+        // The list doesn't touch the sides of the window.
+        var listPanel = new Panel { Dock = DockStyle.Fill, Padding = new Padding(4, 0, 4, 0) };
+        listPanel.Controls.Add(_list);
+        Controls.Add(listPanel);
         Controls.Add(_legend);
         Controls.Add(buttons);
         Controls.Add(filters);

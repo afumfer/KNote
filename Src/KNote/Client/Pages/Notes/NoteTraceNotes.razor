@@ -50,7 +50,7 @@
             </div>
 
             <div class="knt-list-header">
-                <span>@list.Count @(list.Count == 1 ? "relation" : "relations")</span>
+                <span>@string.Format(list.Count == 1 ? WebTexts.NoteTraceNotes_CountOne : WebTexts.NoteTraceNotes_CountMany, list.Count)</span>
                 <RadzenButton Text=WebTexts.NoteResourceEditor_Add Icon="add_link" Click="() => OnNew.InvokeAsync(outgoing)" ButtonStyle="ButtonStyle.Primary" Size="ButtonSize.Small" Disabled="@Busy" />
             </div>
 

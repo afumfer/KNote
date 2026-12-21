@@ -37,7 +37,7 @@
     else
     {
         <div class="knt-list-header">
-            <span>@alarmNotices.Notices.Count @(alarmNotices.Notices.Count == 1 ? "notice" : "notices")</span>
+            <span>@string.Format(alarmNotices.Notices.Count == 1 ? WebTexts.AlarmNoticesPanel_CountOne : WebTexts.AlarmNoticesPanel_CountMany, alarmNotices.Notices.Count)</span>
             <RadzenButton Text="@WebTexts.AlarmNoticesPanel_RemoveAll" Icon="clear_all" Size="ButtonSize.Small" Variant="Variant.Text" Click="RemoveAll" />
         </div>
 

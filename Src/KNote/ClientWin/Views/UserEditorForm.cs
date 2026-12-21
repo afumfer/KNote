@@ -1,3 +1,4 @@
+using KNote.ClientWin.Utils;
 using KNote.ClientWin.Controllers;
 using KNote.ClientWin.Core;
 using KNote.Model;
@@ -20,6 +21,7 @@ public partial class UserEditorForm : KntEditorForm, IViewEditor<UserDto>
     {
         InitializeComponent();
         ApplyTexts();
+        TextsLayout.FitWindow(this, panelForm);
 
         _ctrl = ctrl;
     }

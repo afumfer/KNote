@@ -72,7 +72,7 @@
                 <KntFormSection Icon="list" Title="@WebTexts.Attribute_Values" Description="@(KAttribute.KAttributeDataType == EnumKAttributeDataType.TagsValue ? WebTexts.Attribute_TheTagsANoteCanChoose : WebTexts.Attribute_TheValuesANoteCanChoose)">
                     <div class="knt-values">
                         <div class="knt-values-header">
-                            <span>@atributeValues!.Count @(atributeValues.Count == 1 ? "value" : "values")</span>
+                            <span>@string.Format(atributeValues!.Count == 1 ? WebTexts.Attribute_ValuesCountOne : WebTexts.Attribute_ValuesCountMany, atributeValues.Count)</span>
                             <RadzenButton Text="@WebTexts.Attribute_AddValue" Icon="add" Size="ButtonSize.Small" ButtonStyle="ButtonStyle.Primary"
                                           Click="@(() => OnAtrValueNew())" />
                         </div>
@@ -161,7 +161,7 @@
         var resultDialog = await dialogService.Confirm(
             WebTexts.Attribute_AreYouSureYouWantDelete, 
             WebTexts.Attribute_DeleteValue, 
-            new ConfirmOptions() { OkButtonText = WebTexts.FolderDialogs_Yes, CancelButtonText = "No" });
+            new ConfirmOptions() { OkButtonText = WebTexts.FolderDialogs_Yes, CancelButtonText = WebTexts.FolderDialogs_No });
 
         if (resultDialog == true)
         {

@@ -31,6 +31,24 @@ public static class ControlLayout
     }
 
     /// <summary>
+    /// Centers a text (a label, or the text of a check box) on the field of one line it goes with: the real height of the field comes
+    /// from its font at run time, lower than the Designer's at some scales of Windows. It keeps following the field, as AlignToTextBox.
+    /// </summary>
+    public static void CenterOnField(this Control text, Control field)
+    {
+        void Center()
+        {
+            // A label with the size of the Designer writes its text at its top.
+            var height = text is Label { AutoSize: false, TextAlign: ContentAlignment.TopLeft } ? text.Font.Height : text.Height;
+            text.Top = field.Top + (field.Height - height) / 2;
+        }
+
+        Center();
+        field.LocationChanged += (s, e) => Center();
+        field.SizeChanged += (s, e) => Center();
+    }
+
+    /// <summary>
     /// Moves a label left by the padding GDI draws before its text, so its text (not its edge) starts at <paramref name="left"/>
     /// (in the label's parent coordinates): over a box, a list or a combo, the text lines up with its border.
     /// </summary>

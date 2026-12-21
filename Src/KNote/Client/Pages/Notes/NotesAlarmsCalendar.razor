@@ -162,7 +162,10 @@
                 return " ";
             if (calendar.Alarms.Count == 0)
                 return WebTexts.NotesAlarmsCalendar_NoAlarmsInThisPeriod;
-            var text = $"{calendar.Alarms.Count} {(calendar.Alarms.Count == 1 ? "alarm" : "alarms")} · {calendar.Occurrences.Count} {(calendar.Occurrences.Count == 1 ? "activation" : "activations")}";
+            var alarms = calendar.Alarms.Count;
+            var activations = calendar.Occurrences.Count;
+            var text = string.Format(alarms == 1 ? WebTexts.NoteKMessages_CountOne : WebTexts.NoteKMessages_CountMany, alarms) + " · " +
+                string.Format(activations == 1 ? WebTexts.NotesAlarmsCalendar_ActivationsOne : WebTexts.NotesAlarmsCalendar_ActivationsMany, activations);
             return calendar.Truncated ? text + WebTexts.NotesAlarmsCalendar_TooManyOnlyTheFirstOnes : text;
         }
     }

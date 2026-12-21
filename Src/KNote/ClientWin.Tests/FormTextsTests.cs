@@ -12,8 +12,9 @@ namespace KNote.ClientWin.Tests;
 [TestClass]
 public class FormTextsTests
 {
+    // The designer splits a long text in several literals («"..." + "..."»).
     private static readonly Regex DesignerText = new(
-        @"^\s*(?:this\.)?(?:(?<member>[A-Za-z_]\w*)\.)?(?<prop>Text|ToolTipText|PlaceholderText)\s*=\s*(?<lit>@?""(?:[^""\\]|\\.)*"")\s*;",
+        @"^\s*(?:this\.)?(?:(?<member>[A-Za-z_]\w*)\.)?(?<prop>Text|ToolTipText|PlaceholderText)\s*=\s*(?<lit>@?""(?:[^""\\]|\\.)*"")(?:\s*\+\s*(?<lit>@?""(?:[^""\\]|\\.)*""))*\s*;",
         RegexOptions.Multiline);
 
     private static readonly Regex DesignerToolTip = new(
@@ -26,7 +27,7 @@ public class FormTextsTests
     // Texts of the designer that are not translated: names, and placeholders the code replaces before they are seen.
     private static readonly HashSet<string> NotTranslated =
     [
-        "KNote", "KNote Atlas", "Markdown", "Microsoft SQL Server", "SqLite", "H", "S", "X", "checkAtribute", "toolStripDropDownTools"
+        "KNote", "KNote Atlas", "KNote ServerCOM", "Markdown", "Microsoft SQL Server", "SqLite", "H", "S", "X", "checkAtribute", "toolStripDropDownTools"
     ];
 
     // The projects with forms whose texts are resources, and the resources of their texts.
@@ -76,7 +77,7 @@ public class FormTextsTests
         var src = File.ReadAllText(designer);
         var english = new Dictionary<string, string>();
         foreach (Match m in DesignerText.Matches(src))
-            AddText(english, Target(m.Groups["member"].Value, m.Groups["prop"].Value), Unquote(m.Groups["lit"].Value));
+            AddText(english, Target(m.Groups["member"].Value, m.Groups["prop"].Value), string.Concat(m.Groups["lit"].Captures.Select(c => Unquote(c.Value))));
         foreach (Match m in DesignerToolTip.Matches(src))
             AddText(english, "ToolTip:" + m.Groups["member"].Value, Unquote(m.Groups["lit"].Value));
 

@@ -1,14 +1,23 @@
 using System;
 using System.Collections.Generic;
+using System.Globalization;
 using System.Linq;
 using KNote.Model.Dto;
+using KNote.Model.Resources;
 
 namespace KNote.Model;
 
 /// <summary>A note type or a relation type of the system, as the people see it.</summary>
+/// <param name="DescriptionKey">Its description, in KntTexts.</param>
 /// <param name="ForPeople">People use it in their own notes (@Template, @IncludeCode...), so they can add it to a repository and choose
 /// it; the others are only written by KNote.</param>
-public sealed record SystemTypeInfo(string Name, string Description, bool ForPeople = false);
+public sealed record SystemTypeInfo(string Name, string DescriptionKey, bool ForPeople = false)
+{
+    public string Description => KntTexts.ResourceManager.GetString(DescriptionKey);
+
+    /// <summary>In English: the one the database keeps, which people never read.</summary>
+    public string StoredDescription => KntTexts.ResourceManager.GetString(DescriptionKey, CultureInfo.InvariantCulture);
+}
 
 /// <summary>A type of the system in the list of a repository: one it has, or one people can add to it (InRepository false).</summary>
 public sealed record SystemTypeRow(string Name, string Description, bool InRepository)
@@ -27,40 +36,40 @@ public static class SystemTypes
 {
     public const char Mark = '@';
 
-    public const string ReservedNameMessage = "The names that start with '@' are reserved for the types of the system.";
-    public const string ProtectedTypeMessage = "This type is of the system: it cannot be created, changed or deleted.";
-    public const string ProtectedAttributeMessage = "The attributes of the types of the system cannot be created, changed or deleted.";
-    public const string NotForPeopleMessage = "This type cannot be added: KNote creates it when it needs it.";
+    public static string ReservedNameMessage => KntTexts.SystemTypes_ReservedName;
+    public static string ProtectedTypeMessage => KntTexts.SystemTypes_ProtectedType;
+    public static string ProtectedAttributeMessage => KntTexts.SystemTypes_ProtectedAttribute;
+    public static string NotForPeopleMessage => KntTexts.SystemTypes_NotForPeople;
 
     public static IReadOnlyList<SystemTypeInfo> NoteTypes { get; } = new SystemTypeInfo[]
     {
-        new(KntConst.TemplateTag, "Text templates to insert in other notes.", ForPeople: true),
-        new(KntConst.CodeTag, "Code snippets and scripts to reuse in other notes.", ForPeople: true),
-        new(KntConst.PromptTag, "Instructions to reuse with the AI assistant.", ForPeople: true),
-        new(KntConst.AssistantTag, "Ready-made AI requests to run from a note.", ForPeople: true),
-        new(KntConst.ChatSessionsTag, "Saved conversations with the AI assistant."),
-        new(KntConst.ChatRoomTag, "Conversations of the chat room."),
-        new(KntConst.SavedFilterTag, "Filters of the notes saved by their users."),
-        new(KntConst.SummaryTag, "Summaries written by KNote."),
-        new(KntConst.TranslationTag, "Translations written by KNote."),
-        new(KntConst.ExtractionTag, "Documents KNote writes with what your notes say about a subject."),
-        new(KntConst.KnowledgeCardTag, "Knowledge base cards, one for each subject."),
-        new(KntConst.KnowledgeCatalogTag, "The index of the knowledge base."),
-        new(KntConst.ProfileTag, "What this repository is about, to guide the AI."),
-        new(KntConst.GlossaryTag, "The terms of this repository and their meaning."),
-        new(KntConst.TaskPromptTag, "Your own instructions for the AI tasks."),
-        new(KntConst.RelevanceTag, "Your corrections to the notes chosen for the summaries."),
-        new(KntConst.TestQueriesTag, "Test searches used to measure the search quality."),
-        new(KntConst.SearchEvaluationTag, "Reports on the search quality.")
+        new(KntConst.TemplateTag, nameof(KntTexts.SystemTypes_Template), ForPeople: true),
+        new(KntConst.CodeTag, nameof(KntTexts.SystemTypes_Code), ForPeople: true),
+        new(KntConst.PromptTag, nameof(KntTexts.SystemTypes_Prompt), ForPeople: true),
+        new(KntConst.AssistantTag, nameof(KntTexts.SystemTypes_Assistant), ForPeople: true),
+        new(KntConst.ChatSessionsTag, nameof(KntTexts.SystemTypes_ChatSessions)),
+        new(KntConst.ChatRoomTag, nameof(KntTexts.SystemTypes_ChatRoom)),
+        new(KntConst.SavedFilterTag, nameof(KntTexts.SystemTypes_SavedFilter)),
+        new(KntConst.SummaryTag, nameof(KntTexts.SystemTypes_Summary)),
+        new(KntConst.TranslationTag, nameof(KntTexts.SystemTypes_Translation)),
+        new(KntConst.ExtractionTag, nameof(KntTexts.SystemTypes_Extraction)),
+        new(KntConst.KnowledgeCardTag, nameof(KntTexts.SystemTypes_KnowledgeCard)),
+        new(KntConst.KnowledgeCatalogTag, nameof(KntTexts.SystemTypes_KnowledgeCatalog)),
+        new(KntConst.ProfileTag, nameof(KntTexts.SystemTypes_Profile)),
+        new(KntConst.GlossaryTag, nameof(KntTexts.SystemTypes_Glossary)),
+        new(KntConst.TaskPromptTag, nameof(KntTexts.SystemTypes_TaskPrompt)),
+        new(KntConst.RelevanceTag, nameof(KntTexts.SystemTypes_Relevance)),
+        new(KntConst.TestQueriesTag, nameof(KntTexts.SystemTypes_TestQueries)),
+        new(KntConst.SearchEvaluationTag, nameof(KntTexts.SystemTypes_SearchEvaluation))
     };
 
     public static IReadOnlyList<SystemTypeInfo> TraceNoteTypes { get; } = new SystemTypeInfo[]
     {
-        new(KntConst.IncludeCode, "The script of a note includes the code of the other note.", ForPeople: true),
-        new(KntConst.DerivedFromTraceNoteType, "The note was written by KNote from the other note."),
-        new(KntConst.MentionsTraceNoteType, "The note cites the other note. Found by KNote."),
-        new(KntConst.SimilarTraceNoteType, "The two notes have similar content. Found by KNote."),
-        new(KntConst.DismissedTraceNoteType, "A suggestion of KNote that you dismissed.")
+        new(KntConst.IncludeCode, nameof(KntTexts.SystemTypes_IncludeCode), ForPeople: true),
+        new(KntConst.DerivedFromTraceNoteType, nameof(KntTexts.SystemTypes_DerivedFrom)),
+        new(KntConst.MentionsTraceNoteType, nameof(KntTexts.SystemTypes_Mentions)),
+        new(KntConst.SimilarTraceNoteType, nameof(KntTexts.SystemTypes_Similar)),
+        new(KntConst.DismissedTraceNoteType, nameof(KntTexts.SystemTypes_Dismissed))
     };
 
     /// <summary>A name people cannot give to a type of their own.</summary>
@@ -88,11 +97,12 @@ public static class SystemTypes
     #region The lists of the two apps
 
     // Texts of the part of the types of the system, under the list of the people's.
-    public const string ShowTypes = "Show system types";
-    public const string ShowAttributes = "Show the attributes of the system types";
-    public const string AddToRepository = "Add to this repository";
-    public const string InRepositoryColumn = "In this repository";
-    public const string TypesHelp = "KNote uses these types, so they cannot be changed. You can add the ones for your own notes.";
+    public static string ShowNoteTypes => KntTexts.SystemTypes_ShowNoteTypes;
+    public static string ShowTraceNoteTypes => KntTexts.SystemTypes_ShowTraceNoteTypes;
+    public static string ShowAttributes => KntTexts.SystemTypes_ShowAttributes;
+    public static string AddToRepository => KntTexts.SystemTypes_AddToRepository;
+    public static string InRepositoryColumn => KntTexts.SystemTypes_InRepository;
+    public static string TypesHelp => KntTexts.SystemTypes_Help;
 
     /// <summary>The types people manage: all but the ones of the catalog.</summary>
     public static List<NoteTypeDto> OfPeople(IEnumerable<NoteTypeDto> types) => types.Where(t => FindNoteType(t.Name) == null).ToList();
@@ -130,7 +140,7 @@ public static class SystemTypes
 
     /// <summary>The description of a type of the people in their list: one whose name is now reserved says what to do with it.</summary>
     public static string ListDescription(string name, string description) =>
-        IsReservedName(name) ? $"Reserved name: rename it without '@'. {description}".TrimEnd() : description;
+        IsReservedName(name) ? string.Format(KntTexts.SystemTypes_RenameIt, description).TrimEnd() : description;
 
     #endregion
 }

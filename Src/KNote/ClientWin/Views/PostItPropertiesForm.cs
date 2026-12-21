@@ -23,6 +23,7 @@ public partial class PostItPropertiesForm : KntForm, IViewPostIt<WindowDto>
     {
         InitializeComponent();
         ApplyTexts();
+        TextsLayout.FitWindow(this, panelForm);
 
         _ctrl = ctrl;
     }

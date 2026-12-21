@@ -6,7 +6,7 @@
    file, its description and name, and its actions (view, edit, open, insert in the description, delete). *@
 
 <div class="knt-list-header">
-    <span>@Resources.Count @(Resources.Count == 1 ? "resource" : "resources")</span>
+    <span>@string.Format(Resources.Count == 1 ? WebTexts.NoteKResources_CountOne : WebTexts.NoteKResources_CountMany, Resources.Count)</span>
     <RadzenStack Orientation="Orientation.Horizontal" AlignItems="AlignItems.Center" Gap="0.5rem">
         @if (Describing != null)
         {

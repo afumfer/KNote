@@ -39,7 +39,7 @@ public static class KnowledgeReviewRules
             if (count > 0)
                 parts.Add(count == 1 ? $"1 {one}" : $"{count:N0} {many}");
         }
-        Add(EnumKnowledgeReviewKind.Contradiction, "contradiction", "contradictions");
+        Add(EnumKnowledgeReviewKind.Contradiction, KntTexts.KnowledgeReview_ContradictionOne, KntTexts.KnowledgeReview_ContradictionMany);
         Add(EnumKnowledgeReviewKind.EditedByHand, KntTexts.KnowledgeReview_CardEditedByHand, KntTexts.KnowledgeReview_CardsEditedByHand);
         Add(EnumKnowledgeReviewKind.ArchiveProposal, KntTexts.KnowledgeReview_ProposalToArchive, KntTexts.KnowledgeReview_ProposalsToArchive);
         return string.Join(" · ", parts);

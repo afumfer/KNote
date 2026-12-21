@@ -2616,4 +2616,205 @@
   <data name="NoteClassification_Continue" xml:space="preserve">
     <value>&#xA;&#xA;Devam edilsin mi?</value>
   </data>
+  <data name="SystemTypes_ShowNoteTypes" xml:space="preserve">
+    <value>Sistem not türlerini göster</value>
+  </data>
+  <data name="SystemTypes_ShowTraceNoteTypes" xml:space="preserve">
+    <value>Sistem bağlantı türlerini göster</value>
+  </data>
+  <data name="SystemTypes_ShowAttributes" xml:space="preserve">
+    <value>Sistem not türlerinin özniteliklerini göster</value>
+  </data>
+  <data name="SystemTypes_AddToRepository" xml:space="preserve">
+    <value>Bu depoya ekle</value>
+  </data>
+  <data name="SystemTypes_InRepository" xml:space="preserve">
+    <value>Bu depoda</value>
+  </data>
+  <data name="SystemTypes_Help" xml:space="preserve">
+    <value>KNote bu türleri kullanır, bu nedenle değiştirilemezler. Kendi notlarınız için olanları ekleyebilirsiniz.</value>
+  </data>
+  <data name="NoteComparer_No" xml:space="preserve">
+    <value>Hayır</value>
+  </data>
+  <data name="SystemTypes_ReservedName" xml:space="preserve">
+    <value>'@' ile başlayan adlar sistem türleri için ayrılmıştır.</value>
+  </data>
+  <data name="SystemTypes_ProtectedType" xml:space="preserve">
+    <value>Bu tür sisteme aittir: oluşturulamaz, değiştirilemez veya silinemez.</value>
+  </data>
+  <data name="SystemTypes_ProtectedAttribute" xml:space="preserve">
+    <value>Sistem türlerinin öznitelikleri oluşturulamaz, değiştirilemez veya silinemez.</value>
+  </data>
+  <data name="SystemTypes_NotForPeople" xml:space="preserve">
+    <value>Bu tür eklenemez: KNote gerektiğinde onu oluşturur.</value>
+  </data>
+  <data name="SystemTypes_RenameIt" xml:space="preserve">
+    <value>Ayrılmış ad: '@' olmadan yeniden adlandırın. {0}</value>
+  </data>
+  <data name="SystemTypes_Template" xml:space="preserve">
+    <value>Diğer notlara eklenecek metin şablonları.</value>
+  </data>
+  <data name="SystemTypes_Code" xml:space="preserve">
+    <value>Diğer notlarda yeniden kullanılacak kod parçacıkları ve betikler.</value>
+  </data>
+  <data name="SystemTypes_Prompt" xml:space="preserve">
+    <value>Yapay zekâ asistanıyla yeniden kullanılacak yönergeler.</value>
+  </data>
+  <data name="SystemTypes_Assistant" xml:space="preserve">
+    <value>Bir nottan çalıştırılacak hazır yapay zekâ istekleri.</value>
+  </data>
+  <data name="SystemTypes_ChatSessions" xml:space="preserve">
+    <value>Yapay zekâ asistanıyla kaydedilmiş konuşmalar.</value>
+  </data>
+  <data name="SystemTypes_ChatRoom" xml:space="preserve">
+    <value>Sohbet odasının konuşmaları.</value>
+  </data>
+  <data name="SystemTypes_SavedFilter" xml:space="preserve">
+    <value>Kullanıcıların kaydettiği not filtreleri.</value>
+  </data>
+  <data name="SystemTypes_Summary" xml:space="preserve">
+    <value>KNote'un yazdığı özetler.</value>
+  </data>
+  <data name="SystemTypes_Translation" xml:space="preserve">
+    <value>KNote'un yazdığı çeviriler.</value>
+  </data>
+  <data name="SystemTypes_Extraction" xml:space="preserve">
+    <value>KNote'un, notlarınızın bir konu hakkında söyledikleriyle yazdığı belgeler.</value>
+  </data>
+  <data name="SystemTypes_KnowledgeCard" xml:space="preserve">
+    <value>Her konu için bir tane olmak üzere bilgi bankası kartları.</value>
+  </data>
+  <data name="SystemTypes_KnowledgeCatalog" xml:space="preserve">
+    <value>Bilgi bankasının dizini.</value>
+  </data>
+  <data name="SystemTypes_Profile" xml:space="preserve">
+    <value>Yapay zekâya yol göstermek için bu deponun ne hakkında olduğu.</value>
+  </data>
+  <data name="SystemTypes_Glossary" xml:space="preserve">
+    <value>Bu deponun terimleri ve anlamları.</value>
+  </data>
+  <data name="SystemTypes_TaskPrompt" xml:space="preserve">
+    <value>Yapay zekâ görevleri için kendi yönergeleriniz.</value>
+  </data>
+  <data name="SystemTypes_Relevance" xml:space="preserve">
+    <value>Özetler için seçilen notlara yaptığınız düzeltmeler.</value>
+  </data>
+  <data name="SystemTypes_TestQueries" xml:space="preserve">
+    <value>Arama kalitesini ölçmek için kullanılan test aramaları.</value>
+  </data>
+  <data name="SystemTypes_SearchEvaluation" xml:space="preserve">
+    <value>Arama kalitesi raporları.</value>
+  </data>
+  <data name="SystemTypes_IncludeCode" xml:space="preserve">
+    <value>Bir notun betiği diğer notun kodunu içerir.</value>
+  </data>
+  <data name="SystemTypes_DerivedFrom" xml:space="preserve">
+    <value>Not, KNote tarafından diğer nottan yazıldı.</value>
+  </data>
+  <data name="SystemTypes_Mentions" xml:space="preserve">
+    <value>Not diğer notu alıntılıyor. KNote tarafından bulundu.</value>
+  </data>
+  <data name="SystemTypes_Similar" xml:space="preserve">
+    <value>İki notun içeriği benzer. KNote tarafından bulundu.</value>
+  </data>
+  <data name="SystemTypes_Dismissed" xml:space="preserve">
+    <value>Reddettiğiniz bir KNote önerisi.</value>
+  </data>
+  <data name="KnowledgeCandidateSection_CountOne" xml:space="preserve">
+    <value>1 aday</value>
+  </data>
+  <data name="KnowledgeCandidateSection_CountMany" xml:space="preserve">
+    <value>{0:N0} aday</value>
+  </data>
+  <data name="KnowledgeCandidate_NewOne" xml:space="preserve">
+    <value>1 yeni aday</value>
+  </data>
+  <data name="KnowledgeCandidate_NewMany" xml:space="preserve">
+    <value>{0:N0} yeni aday</value>
+  </data>
+  <data name="KnowledgeMaintenance_WrittenOne" xml:space="preserve">
+    <value>1 kart yazıldı</value>
+  </data>
+  <data name="KnowledgeMaintenance_WrittenMany" xml:space="preserve">
+    <value>{0:N0} kart yazıldı</value>
+  </data>
+  <data name="KnowledgeMaintenance_UpdatedOne" xml:space="preserve">
+    <value>1 kart güncellendi</value>
+  </data>
+  <data name="KnowledgeMaintenance_UpdatedMany" xml:space="preserve">
+    <value>{0:N0} kart güncellendi</value>
+  </data>
+  <data name="KnowledgeMaintenance_ArchivedOne" xml:space="preserve">
+    <value>1 kart arşivlendi</value>
+  </data>
+  <data name="KnowledgeMaintenance_ArchivedMany" xml:space="preserve">
+    <value>{0:N0} kart arşivlendi</value>
+  </data>
+  <data name="KnowledgeMaintenance_FailedOne" xml:space="preserve">
+    <value>1 kart başarısız</value>
+  </data>
+  <data name="KnowledgeMaintenance_FailedMany" xml:space="preserve">
+    <value>{0:N0} kart başarısız</value>
+  </data>
+  <data name="KnowledgeMaintenance_Updated" xml:space="preserve">
+    <value>{0:N0} güncellendi</value>
+  </data>
+  <data name="KnowledgeMaintenance_Archived" xml:space="preserve">
+    <value>{0:N0} arşivlendi</value>
+  </data>
+  <data name="KnowledgeMaintenance_Failed" xml:space="preserve">
+    <value>{0:N0} başarısız</value>
+  </data>
+  <data name="KnowledgeReview_ContradictionOne" xml:space="preserve">
+    <value>çelişki</value>
+  </data>
+  <data name="KnowledgeReview_ContradictionMany" xml:space="preserve">
+    <value>çelişki</value>
+  </data>
+  <data name="RelationSuggestion_NotesOne" xml:space="preserve">
+    <value>1 not</value>
+  </data>
+  <data name="RelationSuggestion_NotesMany" xml:space="preserve">
+    <value>{0} not</value>
+  </data>
+  <data name="RelationSuggestion_SimilarChanges" xml:space="preserve">
+    <value>Benzer +{0} −{1}</value>
+  </data>
+  <data name="RelationSuggestion_MentionsChanges" xml:space="preserve">
+    <value>Bahsetmeler +{0} −{1}</value>
+  </data>
+  <data name="RelationSuggestion_IndexChanged" xml:space="preserve">
+    <value>benzer notlar yeniden hesaplandı (başka bir anlamsal dizin)</value>
+  </data>
+  <data name="RelationSuggestion_WithoutIndex" xml:space="preserve">
+    <value>yalnızca bahsetmeler (anlamsal dizin yok)</value>
+  </data>
+  <data name="RelationSuggestion_FailedOne" xml:space="preserve">
+    <value>1 başarısız: {0}</value>
+  </data>
+  <data name="RelationSuggestion_FailedMany" xml:space="preserve">
+    <value>{0} başarısız, sonuncusu: {1}</value>
+  </data>
+  <data name="RelationSuggestion_Mentions" xml:space="preserve">
+    <value>Bahsetmeler</value>
+  </data>
+  <data name="RelationSuggestion_MentionsTimes" xml:space="preserve">
+    <value>Bahsetmeler ×{0}</value>
+  </data>
+  <data name="RelationSuggestion_Similar" xml:space="preserve">
+    <value>Benzer {0}</value>
+  </data>
+  <data name="NoteRelevance_KNoteNotesOne" xml:space="preserve">
+    <value>KNote'un her zaman dışarıda kalan 1 notu listelenmez.</value>
+  </data>
+  <data name="NoteRelevance_KNoteNotesMany" xml:space="preserve">
+    <value>KNote'un her zaman dışarıda kalan {0:N0} notu listelenmez.</value>
+  </data>
+  <data name="NoteRelevance_ChangesOne" xml:space="preserve">
+    <value>Saklanacak 1 değişiklik.</value>
+  </data>
+  <data name="NoteRelevance_ChangesMany" xml:space="preserve">
+    <value>Saklanacak {0:N0} değişiklik.</value>
+  </data>
 </root>

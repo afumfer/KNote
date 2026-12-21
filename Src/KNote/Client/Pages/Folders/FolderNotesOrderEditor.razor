@@ -101,7 +101,7 @@
 
     private static string ColumnText(string? value) => columns.FirstOrDefault(c => c.Value == value)?.Text ?? value ?? "";
 
-    private static string DirectionText(bool value) => value ? "ascending" : "descending";
+    private static string DirectionText(bool value) => value ? WebTexts.FolderNotesOrderEditor_DirectionAscending : WebTexts.FolderNotesOrderEditor_DirectionDescending;
 
     private string Description() => mode switch
     {

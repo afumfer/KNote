@@ -1,3 +1,4 @@
+using KNote.ClientWin.Utils;
 using KNote.ClientWin.Controllers;
 using KNote.ClientWin.Core;
 using KNote.Model.Core;
@@ -25,6 +26,7 @@ public partial class RepositoryNoisePolicyForm : KntForm, IViewNoisePolicy
     {
         InitializeComponent();
         ApplyTexts();
+        TextsLayout.Fit(panelForm);
 
         _ctrl = ctrl;
         labelDescription.Text = NoiseRules.Help;

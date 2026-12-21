@@ -142,7 +142,7 @@
         var resultDialog = await dialogService.Confirm(
             string.Format(WebTexts.UsersIndex_AreYouSureYouWantDelete, @item.UserName, @item.FullName), 
             WebTexts.UserWebApi_DeleteUser, 
-            new ConfirmOptions() { OkButtonText = WebTexts.FolderDialogs_Yes, CancelButtonText = "No" });
+            new ConfirmOptions() { OkButtonText = WebTexts.FolderDialogs_Yes, CancelButtonText = WebTexts.FolderDialogs_No });
 
         if (resultDialog == true)
         {

@@ -1,3 +1,4 @@
+using KNote.ClientWin.Utils;
 using KNote.ClientWin.Controllers;
 using KNote.ClientWin.Core;
 using KNote.ClientWin.Resources;
@@ -18,6 +19,7 @@ public partial class ChangePasswordForm : KntForm, IViewEditor<ChangePasswordMod
     {
         InitializeComponent();
         ApplyTexts();
+        TextsLayout.FitWindow(this, this);
 
         _ctrl = ctrl;
     }

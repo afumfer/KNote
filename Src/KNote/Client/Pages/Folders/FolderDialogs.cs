@@ -33,7 +33,7 @@ public static class FolderDialogs
         var confirmed = await dialogService.Confirm(
             string.Format(WebTexts.FolderDialogs_AreYouSureYouWantDelete, folder.Name),
             WebTexts.FolderWebApi_DeleteFolder,
-            new ConfirmOptions { OkButtonText = WebTexts.FolderDialogs_Yes, CancelButtonText = "No" });
+            new ConfirmOptions { OkButtonText = WebTexts.FolderDialogs_Yes, CancelButtonText = WebTexts.FolderDialogs_No });
         if (confirmed != true)
             return false;
 

@@ -577,7 +577,7 @@
     {
         var confirmed = await dialogService.Confirm(
             string.Format(WebTexts.Note_AreYouSureYouWantTo, resource.GetTitle()), WebTexts.NoteWebApi_DeleteResource,
-            new ConfirmOptions() { OkButtonText = WebTexts.FolderDialogs_Yes, CancelButtonText = "No" });
+            new ConfirmOptions() { OkButtonText = WebTexts.FolderDialogs_Yes, CancelButtonText = WebTexts.FolderDialogs_No });
         if (confirmed != true)
             return;
 
@@ -817,7 +817,7 @@
     {
         var confirmed = await dialogService.Confirm(
             string.Format(WebTexts.Note_AreYouSureYouWantTo2, task.Description), WebTexts.Note_DeleteTask,
-            new ConfirmOptions() { OkButtonText = WebTexts.FolderDialogs_Yes, CancelButtonText = "No" });
+            new ConfirmOptions() { OkButtonText = WebTexts.FolderDialogs_Yes, CancelButtonText = WebTexts.FolderDialogs_No });
         if (confirmed != true)
             return;
 
@@ -879,7 +879,7 @@
     {
         var confirmed = await dialogService.Confirm(
             string.Format(WebTexts.Note_AreYouSureYouWantTo3, alarm.AlarmDateTime), WebTexts.NoteWebApi_DeleteAlarm,
-            new ConfirmOptions() { OkButtonText = WebTexts.FolderDialogs_Yes, CancelButtonText = "No" });
+            new ConfirmOptions() { OkButtonText = WebTexts.FolderDialogs_Yes, CancelButtonText = WebTexts.FolderDialogs_No });
         if (confirmed != true)
             return;
 
@@ -1019,7 +1019,7 @@
         var confirmed = await dialogService.Confirm(
             string.Format(WebTexts.Note_AreYouSureYouWantTo4, traceNote.RelatedNoteNumber, traceNote.RelatedNoteTopic),
             WebTexts.Note_RemoveTraceNote,
-            new ConfirmOptions() { OkButtonText = WebTexts.FolderDialogs_Yes, CancelButtonText = "No" });
+            new ConfirmOptions() { OkButtonText = WebTexts.FolderDialogs_Yes, CancelButtonText = WebTexts.FolderDialogs_No });
         if (confirmed != true)
             return;
 

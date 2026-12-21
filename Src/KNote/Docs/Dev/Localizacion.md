@@ -105,6 +105,8 @@ satélite y `ResourceManager`, por `CultureInfo.CurrentUICulture`. El plan por f
   `SearchEvaluationReport`), los valores tabulados (`Add`/`Replace`) y `Status`. Los roles son nombres propios.
 - Lo que se guarda en el idioma del momento: el resultado de un trabajo en su historial y el texto de una tarjeta de acción del asistente.
 - KntScript y su biblioteca, KntLab, KntRedmineApi.
+- **Descripciones de los tipos del sistema** (`SystemTypes`): se ven en el idioma de la interfaz (`Description`), pero la base de datos guarda
+  la inglesa (`StoredDescription`): un repositorio lo abren personas con idiomas distintos.
 - **Marcadores que el código busca**: `KnowledgeCard.PeopleNotesHeading`, los nombres `@` de `SystemTypes`, `KntConst.SystemFolderNames` y
   las etiquetas del sistema.
 

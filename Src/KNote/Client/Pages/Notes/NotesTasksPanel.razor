@@ -239,21 +239,22 @@
             if (panel == null)
                 return "";
             var days = (panel.WindowEnd - panel.WindowStart).Days + 1;
-            return $"{size} {UnitName(size)} · {days} {(days == 1 ? "day" : "days")}";
+            return $"{PeriodText(unit, size)} · {PeriodText(EnumTasksWindowUnit.Days, days)}";
         }
     }
 
-    private string UnitName(int count) => (unit, count == 1) switch
+    private static string PeriodText(EnumTasksWindowUnit unit, int count) => string.Format((unit, count == 1) switch
     {
-        (EnumTasksWindowUnit.Days, true) => "day",
-        (EnumTasksWindowUnit.Days, false) => "days",
-        (EnumTasksWindowUnit.Weeks, true) => "week",
-        (EnumTasksWindowUnit.Weeks, false) => "weeks",
-        (_, true) => "month",
-        _ => "months"
-    };
+        (EnumTasksWindowUnit.Days, true) => WebTexts.NotesTasksPanel_DaysOne,
+        (EnumTasksWindowUnit.Days, false) => WebTexts.NotesTasksPanel_DaysMany,
+        (EnumTasksWindowUnit.Weeks, true) => WebTexts.NotesTasksPanel_WeeksOne,
+        (EnumTasksWindowUnit.Weeks, false) => WebTexts.NotesTasksPanel_WeeksMany,
+        (_, true) => WebTexts.NotesTasksPanel_MonthsOne,
+        _ => WebTexts.NotesTasksPanel_MonthsMany
+    }, count);
 
-    private string MoveText(int units) => $"{(units < 0 ? "Back" : "Forward")} {Math.Abs(units)} {UnitName(Math.Abs(units))}";
+    private string MoveText(int units) =>
+        string.Format(units < 0 ? WebTexts.NotesTasksPanel_Back : WebTexts.NotesTasksPanel_Forward, PeriodText(unit, Math.Abs(units)));
 
     private TasksPanelColumnDto? ColumnOf(EnumTaskPanelColumn column) => panel?.Columns.FirstOrDefault(c => c.Column == column);
 
