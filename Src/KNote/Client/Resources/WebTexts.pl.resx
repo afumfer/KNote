@@ -1,0 +1,4137 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <resheader name="resmimetype">
+    <value>text/microsoft-resx</value>
+  </resheader>
+  <resheader name="version">
+    <value>2.0</value>
+  </resheader>
+  <resheader name="reader">
+    <value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <resheader name="writer">
+    <value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <data name="Appearance_Title" xml:space="preserve">
+    <value>Wygląd</value>
+  </data>
+  <data name="Appearance_LanguageHelp" xml:space="preserve">
+    <value>Aplikacja uruchomi się ponownie w wybranym języku.</value>
+  </data>
+  <data name="ChatRoomHub_TheChatRoomIsForStaff" xml:space="preserve">
+    <value>Czat jest dla użytkowników Staff.</value>
+  </data>
+  <data name="ChatRoomHub_ChatRoom" xml:space="preserve">
+    <value>Pokój czatu</value>
+  </data>
+  <data name="ChatRoomHub_TheImageCouldNotBeSent" xml:space="preserve">
+    <value>Nie udało się wysłać obrazu ({0} {1}).</value>
+  </data>
+  <data name="ChatRoomHub_TheImageCouldNotBeSent2" xml:space="preserve">
+    <value>Nie udało się wysłać obrazu: {0}</value>
+  </data>
+  <data name="ChatRoomHub_TheImageCouldNotBeSent3" xml:space="preserve">
+    <value>Nie udało się wysłać obrazu.</value>
+  </data>
+  <data name="ChatRoomHub_ChatRoom2" xml:space="preserve">
+    <value>Pokój czatu - {0}</value>
+  </data>
+  <data name="ChatRoomHub_NotConnectedToTheChatRoom" xml:space="preserve">
+    <value>Brak połączenia z pokojem czatu.</value>
+  </data>
+  <data name="Base_ErrorTheWebServerDidNot" xml:space="preserve">
+    <value>Błąd. Serwer WWW nie odpowiedział w ciągu {0:0} sekund.</value>
+  </data>
+  <data name="Base_ErrorTheWebServerCouldNot" xml:space="preserve">
+    <value>Błąd. Nie można połączyć się z serwerem WWW: {0}</value>
+  </data>
+  <data name="Base_TheSessionHasEndedSignIn" xml:space="preserve">
+    <value>Sesja się zakończyła. Zaloguj się ponownie.</value>
+  </data>
+  <data name="Base_ErrorTheWebServerHasResponded" xml:space="preserve">
+    <value>Błąd. Serwer WWW odpowiedział następującym komunikatem: StatusCode - {0}. Reason Phrase - {1}</value>
+  </data>
+  <data name="Base_TheActionHasBeenExecuted" xml:space="preserve">
+    <value>Akcja '{0}' została wykonana.</value>
+  </data>
+  <data name="Base_TheRequestWasCancelled" xml:space="preserve">
+    <value>Żądanie zostało anulowane.</value>
+  </data>
+  <data name="AiAssistantWebApi_AIAssistant" xml:space="preserve">
+    <value>Asystent AI</value>
+  </data>
+  <data name="AiAssistantWebApi_RunTheActionsOfTheAI" xml:space="preserve">
+    <value>Wykonaj akcje asystenta AI</value>
+  </data>
+  <data name="AiAssistantWebApi_GetWhatTheAIModelCan" xml:space="preserve">
+    <value>Pobierz to, co potrafi model AI</value>
+  </data>
+  <data name="AiAssistantWebApi_AttachTheFile" xml:space="preserve">
+    <value>Załącz plik</value>
+  </data>
+  <data name="AiAssistantWebApi_GetTheImageOfTheConversation" xml:space="preserve">
+    <value>Pobierz obraz rozmowy</value>
+  </data>
+  <data name="AiAssistantWebApi_GetAIProviders" xml:space="preserve">
+    <value>Pobierz dostawców AI</value>
+  </data>
+  <data name="AiAssistantWebApi_GetAISessions" xml:space="preserve">
+    <value>Pobierz sesje AI</value>
+  </data>
+  <data name="AiAssistantWebApi_FindAISessions" xml:space="preserve">
+    <value>Znajdź sesje AI</value>
+  </data>
+  <data name="AiAssistantWebApi_GetAISession" xml:space="preserve">
+    <value>Pobierz sesję AI</value>
+  </data>
+  <data name="AiAssistantWebApi_SaveAISession" xml:space="preserve">
+    <value>Zapisz sesję AI</value>
+  </data>
+  <data name="AiAssistantWebApi_ErrorTheAnswerWasInterrupted" xml:space="preserve">
+    <value>Błąd. Odpowiedź została przerwana: {0}</value>
+  </data>
+  <data name="AlarmWebApi_CheckAlarms" xml:space="preserve">
+    <value>Sprawdź alarmy</value>
+  </data>
+  <data name="AlarmWebApi_AlarmNotices" xml:space="preserve">
+    <value>Powiadomienia alarmów</value>
+  </data>
+  <data name="AtlasWebApi_RepositoryProfile" xml:space="preserve">
+    <value>Profil repozytorium</value>
+  </data>
+  <data name="AtlasWebApi_CreateTheProfile" xml:space="preserve">
+    <value>Utwórz profil</value>
+  </data>
+  <data name="AtlasWebApi_FillInFoldersAndTypes" xml:space="preserve">
+    <value>Uzupełnij foldery i typy</value>
+  </data>
+  <data name="AtlasWebApi_Glossary" xml:space="preserve">
+    <value>Słownik</value>
+  </data>
+  <data name="AtlasWebApi_CreateTheGlossary" xml:space="preserve">
+    <value>Utwórz słownik</value>
+  </data>
+  <data name="AtlasWebApi_ProposedTerms" xml:space="preserve">
+    <value>Proponowane terminy</value>
+  </data>
+  <data name="AtlasWebApi_AcceptTheTerm" xml:space="preserve">
+    <value>Zaakceptuj termin</value>
+  </data>
+  <data name="AtlasWebApi_DismissTheTerm" xml:space="preserve">
+    <value>Odrzuć termin</value>
+  </data>
+  <data name="AtlasWebApi_TaskInstructions" xml:space="preserve">
+    <value>Instrukcje zadania</value>
+  </data>
+  <data name="AtlasWebApi_CustomizeTheTask" xml:space="preserve">
+    <value>Dostosuj zadanie</value>
+  </data>
+  <data name="AtlasWebApi_WhatTheAIReceives" xml:space="preserve">
+    <value>Co otrzymuje AI</value>
+  </data>
+  <data name="FolderWebApi_GetFolders" xml:space="preserve">
+    <value>Pobierz foldery</value>
+  </data>
+  <data name="FolderWebApi_GetHomeFolders" xml:space="preserve">
+    <value>Pobierz foldery startowe</value>
+  </data>
+  <data name="FolderWebApi_GetFolder" xml:space="preserve">
+    <value>Pobierz folder</value>
+  </data>
+  <data name="FolderWebApi_GetFolderPath" xml:space="preserve">
+    <value>Pobierz ścieżkę folderu</value>
+  </data>
+  <data name="FolderWebApi_SaveFolder" xml:space="preserve">
+    <value>Zapisz folder</value>
+  </data>
+  <data name="FolderWebApi_DeleteFolder" xml:space="preserve">
+    <value>Usuń folder</value>
+  </data>
+  <data name="FolderWebApi_SaveOrderOfNotes" xml:space="preserve">
+    <value>Zapisz kolejność notatek</value>
+  </data>
+  <data name="HistoryWebApi_GetTheHistoryOfTheNote" xml:space="preserve">
+    <value>Pobierz historię notatki</value>
+  </data>
+  <data name="HistoryWebApi_GetAVersionOfTheNote" xml:space="preserve">
+    <value>Pobierz wersję notatki</value>
+  </data>
+  <data name="HistoryWebApi_CompareTheVersionsOfTheNote" xml:space="preserve">
+    <value>Porównaj wersje notatki</value>
+  </data>
+  <data name="HistoryWebApi_GetTheDeletedNotes" xml:space="preserve">
+    <value>Pobierz usunięte notatki</value>
+  </data>
+  <data name="HistoryWebApi_RecoverTheDeletedNote" xml:space="preserve">
+    <value>Odzyskaj usuniętą notatkę</value>
+  </data>
+  <data name="HistoryWebApi_RemoveTheDeletedNotePermanently" xml:space="preserve">
+    <value>Trwale usuń usuniętą notatkę</value>
+  </data>
+  <data name="HistoryWebApi_GetTheChangesOfTheRepository" xml:space="preserve">
+    <value>Pobierz zmiany repozytorium</value>
+  </data>
+  <data name="HistoryWebApi_GetTheUsersOfTheChanges" xml:space="preserve">
+    <value>Pobierz użytkowników zmian</value>
+  </data>
+  <data name="HistoryWebApi_GetTheRetentionOfTheHistory" xml:space="preserve">
+    <value>Pobierz okres przechowywania historii</value>
+  </data>
+  <data name="HistoryWebApi_SaveTheRetentionOfTheHistory" xml:space="preserve">
+    <value>Zapisz przechowywanie historii</value>
+  </data>
+  <data name="HistoryWebApi_RestoreAVersionOfTheNote" xml:space="preserve">
+    <value>Przywróć wersję notatki</value>
+  </data>
+  <data name="JobWebApi_GetTheBackgroundJobs" xml:space="preserve">
+    <value>Pobierz zadania w tle</value>
+  </data>
+  <data name="JobWebApi_CancelTheBackgroundJob" xml:space="preserve">
+    <value>Anuluj zadanie w tle</value>
+  </data>
+  <data name="JobWebApi_GetTheScheduledJobs" xml:space="preserve">
+    <value>Pobierz zaplanowane zadania</value>
+  </data>
+  <data name="JobWebApi_RunTheJobNow" xml:space="preserve">
+    <value>Uruchom zadanie teraz</value>
+  </data>
+  <data name="JobWebApi_GetTheJobsSettings" xml:space="preserve">
+    <value>Pobierz ustawienia zadań</value>
+  </data>
+  <data name="JobWebApi_SaveTheJobsSettings" xml:space="preserve">
+    <value>Zapisz ustawienia zadań</value>
+  </data>
+  <data name="KAttributeWebApi_GetAttributes" xml:space="preserve">
+    <value>Pobierz atrybuty</value>
+  </data>
+  <data name="KAttributeWebApi_GetAttributesForNoteType" xml:space="preserve">
+    <value>Pobierz atrybuty typu notatki</value>
+  </data>
+  <data name="KAttributeWebApi_GetAttribute" xml:space="preserve">
+    <value>Pobierz atrybut</value>
+  </data>
+  <data name="KAttributeWebApi_SaveAttribute" xml:space="preserve">
+    <value>Zapisz atrybut</value>
+  </data>
+  <data name="KAttributeWebApi_DeleteAttribute" xml:space="preserve">
+    <value>Usuń atrybut</value>
+  </data>
+  <data name="KAttributeWebApi_GetAttributesTabulatedValues" xml:space="preserve">
+    <value>Pobierz wartości tabelaryczne atrybutów</value>
+  </data>
+  <data name="KnowledgeWebApi_GetTheKnowledgeBase" xml:space="preserve">
+    <value>Pobierz bazę wiedzy</value>
+  </data>
+  <data name="KnowledgeWebApi_SaveTheSettingsOfTheKnowledge" xml:space="preserve">
+    <value>Zapisz ustawienia bazy wiedzy</value>
+  </data>
+  <data name="KnowledgeWebApi_CreateTheCard" xml:space="preserve">
+    <value>Utwórz kartę</value>
+  </data>
+  <data name="KnowledgeWebApi_ArchiveTheCard" xml:space="preserve">
+    <value>Zarchiwizuj kartę</value>
+  </data>
+  <data name="KnowledgeWebApi_ReactivateTheCard" xml:space="preserve">
+    <value>Aktywuj ponownie kartę</value>
+  </data>
+  <data name="KnowledgeWebApi_KeepTheCard" xml:space="preserve">
+    <value>Zachowaj kartę</value>
+  </data>
+  <data name="KnowledgeWebApi_KeepTheCardAsEdited" xml:space="preserve">
+    <value>Zachowaj kartę jako edytowaną</value>
+  </data>
+  <data name="KnowledgeWebApi_MarkTheContradictionAsReviewed" xml:space="preserve">
+    <value>Oznacz sprzeczność jako przejrzaną</value>
+  </data>
+  <data name="KnowledgeWebApi_GetWhatIsToReviewIn" xml:space="preserve">
+    <value>Pobierz to, co jest do przejrzenia w bazie wiedzy</value>
+  </data>
+  <data name="KnowledgeWebApi_GetTheCandidatesOfTheKnowledge" xml:space="preserve">
+    <value>Pobierz kandydatki bazy wiedzy</value>
+  </data>
+  <data name="KnowledgeWebApi_AcceptTheCandidate" xml:space="preserve">
+    <value>Zaakceptuj kandydata</value>
+  </data>
+  <data name="KnowledgeWebApi_AddToTheCard" xml:space="preserve">
+    <value>Dodaj do karty</value>
+  </data>
+  <data name="KnowledgeWebApi_DismissTheCandidate" xml:space="preserve">
+    <value>Odrzuć kandydata</value>
+  </data>
+  <data name="KnowledgeWebApi_ProposeTheCard" xml:space="preserve">
+    <value>Zaproponuj kartę</value>
+  </data>
+  <data name="LocalWebApi_GetRepositories" xml:space="preserve">
+    <value>Pobierz repozytoria</value>
+  </data>
+  <data name="LocalWebApi_AddRepository" xml:space="preserve">
+    <value>Dodaj repozytorium</value>
+  </data>
+  <data name="LocalWebApi_DefaultRepository" xml:space="preserve">
+    <value>Domyślne repozytorium</value>
+  </data>
+  <data name="LocalWebApi_RenameRepository" xml:space="preserve">
+    <value>Zmień nazwę repozytorium</value>
+  </data>
+  <data name="LocalWebApi_UnlinkRepository" xml:space="preserve">
+    <value>Odłącz repozytorium</value>
+  </data>
+  <data name="LocalWebApi_SaveAIProviders" xml:space="preserve">
+    <value>Zapisz dostawców AI</value>
+  </data>
+  <data name="LocalWebApi_TestAIProvider" xml:space="preserve">
+    <value>Testuj dostawcę AI</value>
+  </data>
+  <data name="LocalWebApi_GetEMailSettings" xml:space="preserve">
+    <value>Pobierz ustawienia e-mail</value>
+  </data>
+  <data name="LocalWebApi_SaveEMailSettings" xml:space="preserve">
+    <value>Zapisz ustawienia e-mail</value>
+  </data>
+  <data name="LocalWebApi_GetServerSettings" xml:space="preserve">
+    <value>Pobierz ustawienia serwera</value>
+  </data>
+  <data name="LocalWebApi_SavePort" xml:space="preserve">
+    <value>Zapisz port</value>
+  </data>
+  <data name="LocalWebApi_SaveBackgroundWork" xml:space="preserve">
+    <value>Zapisz pracę w tle</value>
+  </data>
+  <data name="LocalWebApi_StopLocalServer" xml:space="preserve">
+    <value>Zatrzymaj serwer lokalny</value>
+  </data>
+  <data name="NoteTypeWebApi_GetNoteTypes" xml:space="preserve">
+    <value>Pobierz typy notatek</value>
+  </data>
+  <data name="NoteTypeWebApi_GetNoteType" xml:space="preserve">
+    <value>Pobierz typ notatki</value>
+  </data>
+  <data name="NoteTypeWebApi_SaveNoteType" xml:space="preserve">
+    <value>Zapisz typ notatki</value>
+  </data>
+  <data name="NoteTypeWebApi_DeleteNoteType" xml:space="preserve">
+    <value>Usuń typ notatki</value>
+  </data>
+  <data name="NoteTypeWebApi_AddNoteType" xml:space="preserve">
+    <value>Dodaj typ notatki</value>
+  </data>
+  <data name="NoteWebApi_GetHomeNotes" xml:space="preserve">
+    <value>Pobierz notatki startowe</value>
+  </data>
+  <data name="NoteWebApi_GetNotesFromSearchString" xml:space="preserve">
+    <value>Pobierz notatki z wyszukiwanego tekstu</value>
+  </data>
+  <data name="NoteWebApi_GetNotesFromFilter" xml:space="preserve">
+    <value>Pobierz notatki z filtru</value>
+  </data>
+  <data name="NoteWebApi_GetNote" xml:space="preserve">
+    <value>Pobierz notatkę</value>
+  </data>
+  <data name="NoteWebApi_ShowNote" xml:space="preserve">
+    <value>Pokaż notatkę</value>
+  </data>
+  <data name="NoteWebApi_NewNote" xml:space="preserve">
+    <value>Nowa notatka</value>
+  </data>
+  <data name="NoteWebApi_SaveNote" xml:space="preserve">
+    <value>Zapisz notatkę</value>
+  </data>
+  <data name="NoteWebApi_DeleteNote" xml:space="preserve">
+    <value>Usuń notatkę</value>
+  </data>
+  <data name="NoteWebApi_GetNoteResources" xml:space="preserve">
+    <value>Pobierz zasoby notatki</value>
+  </data>
+  <data name="NoteWebApi_SaveResouce" xml:space="preserve">
+    <value>Zapisz zasób</value>
+  </data>
+  <data name="NoteWebApi_DeleteResource" xml:space="preserve">
+    <value>Usuń zasób</value>
+  </data>
+  <data name="NoteWebApi_DescribePhotos" xml:space="preserve">
+    <value>Opisz zdjęcia</value>
+  </data>
+  <data name="NoteWebApi_UploadResource" xml:space="preserve">
+    <value>Prześlij zasób</value>
+  </data>
+  <data name="NoteWebApi_TheUploadCouldNotStartPart" xml:space="preserve">
+    <value>Nie udało się rozpocząć przesyłania: część strony nie została załadowana.</value>
+  </data>
+  <data name="NoteWebApi_TheWebServerRefusedTheFile" xml:space="preserve">
+    <value>Serwer WWW odrzucił plik z powodu jego rozmiaru (KNote dopuszcza {0}).</value>
+  </data>
+  <data name="NoteWebApi_TextOfTheDocument" xml:space="preserve">
+    <value>Tekst dokumentu</value>
+  </data>
+  <data name="NoteWebApi_DescribePhoto" xml:space="preserve">
+    <value>Opisz zdjęcie</value>
+  </data>
+  <data name="NoteWebApi_ShortSummaryOfTheDocument" xml:space="preserve">
+    <value>Krótkie podsumowanie dokumentu</value>
+  </data>
+  <data name="NoteWebApi_Thumbnail" xml:space="preserve">
+    <value>Miniatura</value>
+  </data>
+  <data name="NoteWebApi_PendingResources" xml:space="preserve">
+    <value>Oczekujące zasoby</value>
+  </data>
+  <data name="NoteWebApi_ProcessPendingResources" xml:space="preserve">
+    <value>Przetwórz oczekujące zasoby</value>
+  </data>
+  <data name="NoteWebApi_ProcessPendingResourcesProgress" xml:space="preserve">
+    <value>Postęp przetwarzania oczekujących zasobów</value>
+  </data>
+  <data name="NoteWebApi_CancelProcessPendingResources" xml:space="preserve">
+    <value>Anuluj przetwarzanie oczekujących zasobów</value>
+  </data>
+  <data name="NoteWebApi_GetNoteTasks" xml:space="preserve">
+    <value>Pobierz zadania notatki</value>
+  </data>
+  <data name="NoteWebApi_GetTasksPanel" xml:space="preserve">
+    <value>Pobierz panel zadań</value>
+  </data>
+  <data name="NoteWebApi_SaveNoteTask" xml:space="preserve">
+    <value>Zapisz zadanie notatki</value>
+  </data>
+  <data name="NoteWebApi_DeleteNoteTask" xml:space="preserve">
+    <value>Usuń zadanie notatki</value>
+  </data>
+  <data name="NoteWebApi_GetTraceNotes" xml:space="preserve">
+    <value>Pobierz powiązania</value>
+  </data>
+  <data name="NoteWebApi_SaveTraceNote" xml:space="preserve">
+    <value>Zapisz powiązanie</value>
+  </data>
+  <data name="NoteWebApi_DeleteTraceNote" xml:space="preserve">
+    <value>Usuń powiązanie</value>
+  </data>
+  <data name="NoteWebApi_GetNoteAlarms" xml:space="preserve">
+    <value>Pobierz alarmy notatki</value>
+  </data>
+  <data name="NoteWebApi_NewAlarm" xml:space="preserve">
+    <value>Nowy alarm</value>
+  </data>
+  <data name="NoteWebApi_SaveAlarm" xml:space="preserve">
+    <value>Zapisz alarm</value>
+  </data>
+  <data name="NoteWebApi_DeleteAlarm" xml:space="preserve">
+    <value>Usuń alarm</value>
+  </data>
+  <data name="NoteWebApi_GetAlarmsCalendar" xml:space="preserve">
+    <value>Pobierz kalendarz alarmów</value>
+  </data>
+  <data name="RelationsWebApi_SuggestedRelations" xml:space="preserve">
+    <value>Sugerowane relacje</value>
+  </data>
+  <data name="RelationsWebApi_GraphOfTheNote" xml:space="preserve">
+    <value>Graf notatki</value>
+  </data>
+  <data name="RelationsWebApi_ConfirmASuggestedRelation" xml:space="preserve">
+    <value>Potwierdź sugerowane powiązanie</value>
+  </data>
+  <data name="RelationsWebApi_DismissASuggestedRelation" xml:space="preserve">
+    <value>Odrzuć sugerowane powiązanie</value>
+  </data>
+  <data name="ReportWebApi_PrintNotesList" xml:space="preserve">
+    <value>Drukuj listę notatek</value>
+  </data>
+  <data name="ReportWebApi_PrintNotesListAsBook" xml:space="preserve">
+    <value>Drukuj listę notatek jako książkę</value>
+  </data>
+  <data name="ReportWebApi_ExportNotesListToCSV" xml:space="preserve">
+    <value>Eksportuj listę notatek do CSV</value>
+  </data>
+  <data name="ReportWebApi_PrintNoteDetails" xml:space="preserve">
+    <value>Drukuj szczegóły notatki</value>
+  </data>
+  <data name="ReportWebApi_RepositoryHygiene" xml:space="preserve">
+    <value>Higiena repozytorium</value>
+  </data>
+  <data name="SavedFilterWebApi_SavedFilters" xml:space="preserve">
+    <value>Zapisane filtry</value>
+  </data>
+  <data name="SavedFilterWebApi_SaveFilter" xml:space="preserve">
+    <value>Zapisz filtr</value>
+  </data>
+  <data name="SavedFilterWebApi_DeleteFilter" xml:space="preserve">
+    <value>Usuń filtr</value>
+  </data>
+  <data name="SemanticSearchWebApi_GetRepositoryModels" xml:space="preserve">
+    <value>Pobierz modele repozytorium</value>
+  </data>
+  <data name="SemanticSearchWebApi_SaveRepositoryModels" xml:space="preserve">
+    <value>Zapisz modele repozytorium</value>
+  </data>
+  <data name="SemanticSearchWebApi_GetServerModels" xml:space="preserve">
+    <value>Pobierz modele serwera</value>
+  </data>
+  <data name="SemanticSearchWebApi_GetSemanticIndexStatus" xml:space="preserve">
+    <value>Pobierz stan indeksu semantycznego</value>
+  </data>
+  <data name="SemanticSearchWebApi_SemanticIndex" xml:space="preserve">
+    <value>Indeks semantyczny</value>
+  </data>
+  <data name="SemanticSearchWebApi_SemanticIndexProgress" xml:space="preserve">
+    <value>Postęp indeksu semantycznego</value>
+  </data>
+  <data name="SemanticSearchWebApi_CancelTheSemanticIndex" xml:space="preserve">
+    <value>Anuluj indeks semantyczny</value>
+  </data>
+  <data name="SemanticSearchWebApi_RemoveASemanticIndex" xml:space="preserve">
+    <value>Usuń indeks semantyczny</value>
+  </data>
+  <data name="SemanticSearchWebApi_SearchByMeaning" xml:space="preserve">
+    <value>Szukaj według znaczenia</value>
+  </data>
+  <data name="SemanticSearchWebApi_SimilarNotes" xml:space="preserve">
+    <value>Podobne notatki</value>
+  </data>
+  <data name="SemanticSearchWebApi_SearchEvaluation" xml:space="preserve">
+    <value>Ocena wyszukiwania</value>
+  </data>
+  <data name="SemanticSearchWebApi_EvaluateATestQuery" xml:space="preserve">
+    <value>Oceń zapytanie testowe</value>
+  </data>
+  <data name="SemanticSearchWebApi_SaveTheEvaluationReport" xml:space="preserve">
+    <value>Zapisz raport oceny</value>
+  </data>
+  <data name="ServerWebApi_ServerCapabilities" xml:space="preserve">
+    <value>Możliwości serwera</value>
+  </data>
+  <data name="SummaryWebApi_EstimateTheSummary" xml:space="preserve">
+    <value>Oszacuj podsumowanie</value>
+  </data>
+  <data name="SummaryWebApi_SummarizeOrTranslateDocument" xml:space="preserve">
+    <value>Podsumuj lub przetłumacz dokument</value>
+  </data>
+  <data name="SummaryWebApi_ProgressOfTheSummaries" xml:space="preserve">
+    <value>Postęp podsumowań</value>
+  </data>
+  <data name="SummaryWebApi_CancelTheSummary" xml:space="preserve">
+    <value>Anuluj podsumowanie</value>
+  </data>
+  <data name="SummaryWebApi_TranslationsOfTheDocument" xml:space="preserve">
+    <value>Tłumaczenia dokumentu</value>
+  </data>
+  <data name="SummaryWebApi_SavedExtractions" xml:space="preserve">
+    <value>Zapisane ekstrakcje</value>
+  </data>
+  <data name="SummaryWebApi_NoisePolicy" xml:space="preserve">
+    <value>Zasady szumu</value>
+  </data>
+  <data name="SummaryWebApi_SaveTheNoisePolicy" xml:space="preserve">
+    <value>Zapisz zasady szumu</value>
+  </data>
+  <data name="SummaryWebApi_CountTheNoise" xml:space="preserve">
+    <value>Policz szum</value>
+  </data>
+  <data name="SummaryWebApi_ScheduledSummaries" xml:space="preserve">
+    <value>Zaplanowane podsumowania</value>
+  </data>
+  <data name="SummaryWebApi_SaveTheScheduledSummaries" xml:space="preserve">
+    <value>Zapisz zaplanowane podsumowania</value>
+  </data>
+  <data name="SummaryWebApi_RunTheScheduledSummaryNow" xml:space="preserve">
+    <value>Uruchom teraz zaplanowane podsumowanie</value>
+  </data>
+  <data name="SummaryWebApi_PrepareTheSelection" xml:space="preserve">
+    <value>Przygotuj zaznaczenie</value>
+  </data>
+  <data name="SummaryWebApi_ClassifyDoubtfulNotes" xml:space="preserve">
+    <value>Klasyfikuj wątpliwe notatki</value>
+  </data>
+  <data name="SummaryWebApi_SaveTheCorrectionsOfTheSelection" xml:space="preserve">
+    <value>Zapisz poprawki zaznaczenia</value>
+  </data>
+  <data name="SystemValueWebApi_GetRepositoryName" xml:space="preserve">
+    <value>Pobierz nazwę repozytorium</value>
+  </data>
+  <data name="SystemValueWebApi_GetTheMarkOfNoteCitations" xml:space="preserve">
+    <value>Pobierz znacznik cytowań notatek</value>
+  </data>
+  <data name="SystemValueWebApi_TheMarkOfNoteCitationsRead" xml:space="preserve">
+    <value>Odczytane oznaczenie cytatów notatek jest nieprawidłowe.</value>
+  </data>
+  <data name="SystemValueWebApi_SaveTheMarkOfNoteCitations" xml:space="preserve">
+    <value>Zapisz oznaczenie cytatów notatek</value>
+  </data>
+  <data name="TraceNoteTypeWebApi_GetTraceNoteTypes" xml:space="preserve">
+    <value>Pobierz typy powiązań</value>
+  </data>
+  <data name="TraceNoteTypeWebApi_GetTraceNoteType" xml:space="preserve">
+    <value>Pobierz typ powiązania</value>
+  </data>
+  <data name="TraceNoteTypeWebApi_SaveTraceNoteType" xml:space="preserve">
+    <value>Zapisz typ powiązania</value>
+  </data>
+  <data name="TraceNoteTypeWebApi_DeleteTraceNoteType" xml:space="preserve">
+    <value>Usuń typ powiązania</value>
+  </data>
+  <data name="TraceNoteTypeWebApi_AddTraceNoteType" xml:space="preserve">
+    <value>Dodaj typ powiązania</value>
+  </data>
+  <data name="UserWebApi_GetUsers" xml:space="preserve">
+    <value>Pobierz użytkowników</value>
+  </data>
+  <data name="UserWebApi_DeleteUser" xml:space="preserve">
+    <value>Usuń użytkownika</value>
+  </data>
+  <data name="UserWebApi_GetUser" xml:space="preserve">
+    <value>Pobierz użytkownika</value>
+  </data>
+  <data name="UserWebApi_SaveUser" xml:space="preserve">
+    <value>Zapisz użytkownika</value>
+  </data>
+  <data name="UserWebApi_SetPassword" xml:space="preserve">
+    <value>Ustaw hasło</value>
+  </data>
+  <data name="UserWebApi_ForgotYourPassword" xml:space="preserve">
+    <value>Nie pamiętasz hasła?</value>
+  </data>
+  <data name="UserWebApi_SetANewPassword" xml:space="preserve">
+    <value>Ustaw nowe hasło</value>
+  </data>
+  <data name="UserWebApi_GetProfile" xml:space="preserve">
+    <value>Pobierz profil</value>
+  </data>
+  <data name="UserWebApi_SaveProfile" xml:space="preserve">
+    <value>Zapisz profil</value>
+  </data>
+  <data name="UserWebApi_ChangePassword" xml:space="preserve">
+    <value>Zmień hasło</value>
+  </data>
+  <data name="UserWebApi_ErrorTheWebServerSAnswer" xml:space="preserve">
+    <value>Błąd. Nie można odczytać odpowiedzi serwera WWW: {0}</value>
+  </data>
+  <data name="Windows_NoteWindow" xml:space="preserve">
+    <value>Okno notatki</value>
+  </data>
+  <data name="Windows_TheBrowserBlockedTheWindowAllow" xml:space="preserve">
+    <value>Przeglądarka zablokowała okno: zezwól na wyskakujące okienka dla tej witryny.</value>
+  </data>
+  <data name="Windows_Graph" xml:space="preserve">
+    <value>Graf</value>
+  </data>
+  <data name="Windows_AIAssistant" xml:space="preserve">
+    <value>Asystent AI</value>
+  </data>
+  <data name="Windows_Note" xml:space="preserve">
+    <value>Notatka</value>
+  </data>
+  <data name="Windows_Window" xml:space="preserve">
+    <value>Okno {0}</value>
+  </data>
+  <data name="Access_RequiresTheRoleOrAHigher" xml:space="preserve">
+    <value>{0} wymaga roli {1} lub wyższej. Jeśli jej potrzebujesz, poproś administratora.</value>
+  </data>
+  <data name="Access_RequiresSigningInWithAUser" xml:space="preserve">
+    <value>{0} wymaga zalogowania się użytkownikiem z rolą {1} lub wyższą.</value>
+  </data>
+  <data name="Access_AccessDenied" xml:space="preserve">
+    <value>Odmowa dostępu</value>
+  </data>
+  <data name="SignIn_Login" xml:space="preserve">
+    <value>Logowanie do {0}</value>
+  </data>
+  <data name="SignIn_ChangeRepository" xml:space="preserve">
+    <value>Zmień repozytorium</value>
+  </data>
+  <data name="SignIn_YourUserHasNoOtherRepository" xml:space="preserve">
+    <value>Twój użytkownik nie ma innego repozytorium na tym serwerze.</value>
+  </data>
+  <data name="SignIn_YouAreStillInTheSame" xml:space="preserve">
+    <value>Nadal jesteś w tym samym repozytorium.</value>
+  </data>
+  <data name="SignIn_ChooseARepository" xml:space="preserve">
+    <value>Wybierz repozytorium</value>
+  </data>
+  <data name="SignIn_Register" xml:space="preserve">
+    <value>Zarejestruj</value>
+  </data>
+  <data name="SignIn_TheUserCouldNotBeSigned" xml:space="preserve">
+    <value>Nie udało się zalogować użytkownika.</value>
+  </data>
+  <data name="SignIn_Error" xml:space="preserve">
+    <value>Błąd</value>
+  </data>
+  <data name="SignIn_LoginUser" xml:space="preserve">
+    <value>Logowanie użytkownika.</value>
+  </data>
+  <data name="SignIn_AuthenticatedUse" xml:space="preserve">
+    <value>Użycie uwierzytelnione.</value>
+  </data>
+  <data name="IJSRuntimeExtensionMethods_LoadPage" xml:space="preserve">
+    <value>Załaduj stronę</value>
+  </data>
+  <data name="IJSRuntimeExtensionMethods_ErrorPartOfThePageCould" xml:space="preserve">
+    <value>Błąd. Nie udało się załadować części strony ({0}): serwer WWW może być nieosiągalny.</value>
+  </data>
+  <data name="FolderDialogs_NewFolder" xml:space="preserve">
+    <value>Nowy folder</value>
+  </data>
+  <data name="FolderDialogs_EditFolder" xml:space="preserve">
+    <value>Edytuj folder</value>
+  </data>
+  <data name="FolderDialogs_AreYouSureYouWantDelete" xml:space="preserve">
+    <value>Czy na pewno usunąć folder - {0}?</value>
+  </data>
+  <data name="FolderDialogs_Yes" xml:space="preserve">
+    <value>Tak</value>
+  </data>
+  <data name="FolderEdit_Loading" xml:space="preserve">
+    <value>Ładowanie ...</value>
+  </data>
+  <data name="FolderEdit_InvalidFolderIdentifier" xml:space="preserve">
+    <value>Nieprawidłowy identyfikator folderu.</value>
+  </data>
+  <data name="FolderEdit_DoYouWantToLeaveThe" xml:space="preserve">
+    <value>Czy chcesz opuścić stronę i utracić zmiany?</value>
+  </data>
+  <data name="Folder_General" xml:space="preserve">
+    <value>Ogólne</value>
+  </data>
+  <data name="Folder_TheFolderSNameAndHow" xml:space="preserve">
+    <value>Nazwa folderu i sposób jego znalezienia.</value>
+  </data>
+  <data name="Folder_Name" xml:space="preserve">
+    <value>Nazwa</value>
+  </data>
+  <data name="Folder_FolderName" xml:space="preserve">
+    <value>Nazwa folderu</value>
+  </data>
+  <data name="Folder_Tags" xml:space="preserve">
+    <value>Tagi</value>
+  </data>
+  <data name="Folder_WordsToFindOrClassifyThe" xml:space="preserve">
+    <value>Słowa do znalezienia lub sklasyfikowania folderu.</value>
+  </data>
+  <data name="Folder_Order" xml:space="preserve">
+    <value>Kolejność</value>
+  </data>
+  <data name="Folder_AmongItsSiblingFolders" xml:space="preserve">
+    <value>Wśród folderów na tym samym poziomie.</value>
+  </data>
+  <data name="Folder_Location" xml:space="preserve">
+    <value>Lokalizacja</value>
+  </data>
+  <data name="Folder_WhereTheFolderIsInThe" xml:space="preserve">
+    <value>Gdzie folder znajduje się w drzewie folderów.</value>
+  </data>
+  <data name="Folder_ParentFolder" xml:space="preserve">
+    <value>Folder nadrzędny</value>
+  </data>
+  <data name="Folder_LeaveItEmptyForAFolder" xml:space="preserve">
+    <value>Pozostaw puste dla folderu w katalogu głównym drzewa.</value>
+  </data>
+  <data name="Folder_MoveToTheRoot" xml:space="preserve">
+    <value>Przenieś do katalogu głównego</value>
+  </data>
+  <data name="Folder_NotesOrder" xml:space="preserve">
+    <value>Kolejność notatek</value>
+  </data>
+  <data name="Folder_HowTheNotesOfThisFolder" xml:space="preserve">
+    <value>Jak wyświetlane są notatki tego folderu.</value>
+  </data>
+  <data name="Folder_Cancel" xml:space="preserve">
+    <value>Anuluj</value>
+  </data>
+  <data name="Folder_Save" xml:space="preserve">
+    <value>Zapisz</value>
+  </data>
+  <data name="Folder_Root" xml:space="preserve">
+    <value>(katalog główny)</value>
+  </data>
+  <data name="Folder_ANewFolderInTheFolders" xml:space="preserve">
+    <value>Nowy folder w drzewie folderów.</value>
+  </data>
+  <data name="Folder_Folder" xml:space="preserve">
+    <value>Folder #{0}</value>
+  </data>
+  <data name="Folder_SaveFolder" xml:space="preserve">
+    <value>Zapisz folder.</value>
+  </data>
+  <data name="Folder_IncorrectDataCheckTheRequiredAttributes" xml:space="preserve">
+    <value>Nieprawidłowe dane, sprawdź wymagane atrybuty.</value>
+  </data>
+  <data name="Folder_ParentFolderCanTBeNull" xml:space="preserve">
+    <value>Folder nadrzędny nie może mieć wartości null.</value>
+  </data>
+  <data name="FolderNotesOrderEditor_Mode" xml:space="preserve">
+    <value>Tryb</value>
+  </data>
+  <data name="FolderNotesOrderEditor_OrderBy" xml:space="preserve">
+    <value>Sortuj według</value>
+  </data>
+  <data name="FolderNotesOrderEditor_Direction" xml:space="preserve">
+    <value>Kierunek</value>
+  </data>
+  <data name="FolderNotesOrderEditor_NoteNumber" xml:space="preserve">
+    <value>Numer notatki</value>
+  </data>
+  <data name="FolderNotesOrderEditor_FixedOrder" xml:space="preserve">
+    <value>Stała kolejność</value>
+  </data>
+  <data name="FolderNotesOrderEditor_LastOrderUsed" xml:space="preserve">
+    <value>Ostatnio używana kolejność</value>
+  </data>
+  <data name="FolderNotesOrderEditor_Number" xml:space="preserve">
+    <value>Liczba</value>
+  </data>
+  <data name="FolderNotesOrderEditor_Topic" xml:space="preserve">
+    <value>Temat</value>
+  </data>
+  <data name="FolderNotesOrderEditor_Priority" xml:space="preserve">
+    <value>Priorytet</value>
+  </data>
+  <data name="FolderNotesOrderEditor_Status" xml:space="preserve">
+    <value>Status</value>
+  </data>
+  <data name="FolderNotesOrderEditor_ModificationDate" xml:space="preserve">
+    <value>Data modyfikacji</value>
+  </data>
+  <data name="FolderNotesOrderEditor_CreationDate" xml:space="preserve">
+    <value>Data utworzenia</value>
+  </data>
+  <data name="FolderNotesOrderEditor_Ascending" xml:space="preserve">
+    <value>Rosnąco</value>
+  </data>
+  <data name="FolderNotesOrderEditor_Descending" xml:space="preserve">
+    <value>Malejąco</value>
+  </data>
+  <data name="FolderNotesOrderEditor_NotesInThisFolderWillAlways" xml:space="preserve">
+    <value>Notatki w tym folderze będą zawsze sortowane według: {0} ({1}).</value>
+  </data>
+  <data name="FolderNotesOrderEditor_TheCurrentOrderForThisFolder" xml:space="preserve">
+    <value>Bieżąca kolejność tego folderu to: {0} ({1}) - jest aktualizowana automatycznie za każdym razem, gdy sortujesz notatki tego folderu.</value>
+  </data>
+  <data name="FolderNotesOrderEditor_ThisFolderWillFollowTheLast" xml:space="preserve">
+    <value>Ten folder będzie stosował ostatnie sortowanie, jakie zastosujesz do jego notatek. Żadne nie zostało jeszcze ustawione, więc tymczasem używany będzie numer notatki.</value>
+  </data>
+  <data name="FolderNotesOrderEditor_NotesInThisFolderWillBe" xml:space="preserve">
+    <value>Notatki w tym folderze będą sortowane według numeru notatki.</value>
+  </data>
+  <data name="FoldersIndex_NewFolder" xml:space="preserve">
+    <value>Nowy folder ...</value>
+  </data>
+  <data name="FoldersIndex_EditFolder" xml:space="preserve">
+    <value>Edytuj folder ...</value>
+  </data>
+  <data name="FoldersIndex_DeleteFolder" xml:space="preserve">
+    <value>Usuń folder ...</value>
+  </data>
+  <data name="FoldersIndex_RefreshTree" xml:space="preserve">
+    <value>Odśwież drzewo</value>
+  </data>
+  <data name="FoldersIndex_TheFoldersCouldNotBeLoaded" xml:space="preserve">
+    <value>Nie udało się załadować folderów.</value>
+  </data>
+  <data name="FoldersIndex_Retry" xml:space="preserve">
+    <value>Ponów próbę</value>
+  </data>
+  <data name="FoldersIndex_LoadingTreeFolders" xml:space="preserve">
+    <value>Ładowanie drzewa folderów ...</value>
+  </data>
+  <data name="FoldersIndex_Edit" xml:space="preserve">
+    <value>Edytuj</value>
+  </data>
+  <data name="FoldersIndex_Delete" xml:space="preserve">
+    <value>Usuń</value>
+  </data>
+  <data name="Index_NoNotesInYet" xml:space="preserve">
+    <value>Brak notatek w {0}</value>
+  </data>
+  <data name="Index_NoNotesInHomeYet" xml:space="preserve">
+    <value>Brak notatek w Start</value>
+  </data>
+  <data name="Index_TheNotesSavedInTheFolder" xml:space="preserve">
+    <value>Tutaj wyświetlane są notatki zapisane w folderze {0}.</value>
+  </data>
+  <data name="Index_TheNotesSavedInTheHome" xml:space="preserve">
+    <value>Tutaj wyświetlane są notatki zapisane w folderze Home.</value>
+  </data>
+  <data name="Index_AreYouSureYouWantDelete" xml:space="preserve">
+    <value>Czy na pewno usunąć notatkę - {0} - ({1})?</value>
+  </data>
+  <data name="AlarmDetailPane_SelectAnAlarm" xml:space="preserve">
+    <value>Wybierz alarm</value>
+  </data>
+  <data name="AlarmDetailPane_ClickAnAlarmInTheCalendar" xml:space="preserve">
+    <value>Kliknij alarm w kalendarzu, aby zobaczyć go tutaj wraz z notatką, do której należy.</value>
+  </data>
+  <data name="AlarmDetailPane_ViewNote" xml:space="preserve">
+    <value>Pokaż notatkę</value>
+  </data>
+  <data name="AlarmDetailPane_EditNoteItsAlarms" xml:space="preserve">
+    <value>Edytuj notatkę (jej alarmy)</value>
+  </data>
+  <data name="AlarmDetailPane_ThisAlarmDoesnTFireIn" xml:space="preserve">
+    <value>To przypomnienie nie uruchamia się w wyświetlanym teraz okresie.</value>
+  </data>
+  <data name="AlarmDetailPane_Fires" xml:space="preserve">
+    <value>Wyzwolenia</value>
+  </data>
+  <data name="AlarmDetailPane_AndMoreTimesThatDay" xml:space="preserve">
+    <value> (i jeszcze {0} razy tego dnia)</value>
+  </data>
+  <data name="AlarmDetailPane_NextActivation" xml:space="preserve">
+    <value>Następna aktywacja</value>
+  </data>
+  <data name="AlarmDetailPane_NoneDeactivated" xml:space="preserve">
+    <value>Brak (wyłączone)</value>
+  </data>
+  <data name="AlarmDetailPane_Periodicity" xml:space="preserve">
+    <value>Okresowość</value>
+  </data>
+  <data name="AlarmDetailPane_Notification" xml:space="preserve">
+    <value>Powiadomienie</value>
+  </data>
+  <data name="AlarmDetailPane_User" xml:space="preserve">
+    <value>Użytkownik</value>
+  </data>
+  <data name="AlarmDetailPane_NoUser" xml:space="preserve">
+    <value>Brak użytkownika</value>
+  </data>
+  <data name="AlarmDetailPane_RepeatsSince" xml:space="preserve">
+    <value>Powtarza się od</value>
+  </data>
+  <data name="AlarmDetailPane_NoteCreated" xml:space="preserve">
+    <value>(notatka utworzona)</value>
+  </data>
+  <data name="AlarmDetailPane_Deactivated" xml:space="preserve">
+    <value>Wyłączony</value>
+  </data>
+  <data name="AlarmDetailPane_Activated" xml:space="preserve">
+    <value>Aktywowany</value>
+  </data>
+  <data name="AlarmDetailPane_AlreadyFired" xml:space="preserve">
+    <value>Już uruchomiony</value>
+  </data>
+  <data name="AlarmDetailPane_WillFire" xml:space="preserve">
+    <value>Uruchomi się</value>
+  </data>
+  <data name="CitationMarkSettings_HowTheNotesCiteOtherNotes" xml:space="preserve">
+    <value>Jak notatki cytują inne notatki</value>
+  </data>
+  <data name="CitationMarkSettings_MarkOfNoteCitations" xml:space="preserve">
+    <value>Znacznik cytowań notatek</value>
+  </data>
+  <data name="CitationMarkSettings_TheMarkCouldNotBeLoaded" xml:space="preserve">
+    <value>Nie udało się załadować oznaczenia.</value>
+  </data>
+  <data name="CitationMarkSettings_Mark" xml:space="preserve">
+    <value>Znacznik</value>
+  </data>
+  <data name="CitationMarkSettings_DefaultValue" xml:space="preserve">
+    <value>Wartość domyślna</value>
+  </data>
+  <data name="CitationMarkSettings_TheMarkIsOr1To" xml:space="preserve">
+    <value>Oznaczenie to "{0}" lub od 1 do {1} liter, po których następuje "#", np. KN#.</value>
+  </data>
+  <data name="DeletedNotesDialog_RecoverDeletedNotes" xml:space="preserve">
+    <value>Odzyskaj usunięte notatki</value>
+  </data>
+  <data name="DeletedNotesDialog_OpenTheNote" xml:space="preserve">
+    <value>Otwórz notatkę</value>
+  </data>
+  <data name="DeletedNotesDialog_LoadingTheDeletedNotes" xml:space="preserve">
+    <value>Ładowanie usuniętych notatek ...</value>
+  </data>
+  <data name="DeletedNotesDialog_1DeletedNote" xml:space="preserve">
+    <value>1 usunięta notatka</value>
+  </data>
+  <data name="DeletedNotesDialog_DeletedNotes" xml:space="preserve">
+    <value>{0} usuniętych notatek</value>
+  </data>
+  <data name="DeletedNotesDialog_SeeThisVersion" xml:space="preserve">
+    <value>Zobacz tę wersję</value>
+  </data>
+  <data name="DeletedNotesDialog_Recover" xml:space="preserve">
+    <value>Odzyskaj</value>
+  </data>
+  <data name="DeletedNotesDialog_RemovePermanently" xml:space="preserve">
+    <value>Usuń trwale</value>
+  </data>
+  <data name="DeletedNotesDialog_Refresh" xml:space="preserve">
+    <value>Odśwież</value>
+  </data>
+  <data name="DeletedNotesDialog_TheDeletedNotesCouldNotBe" xml:space="preserve">
+    <value>Nie udało się załadować usuniętych notatek.</value>
+  </data>
+  <data name="DeletedNotesDialog_NoDeletedNotesToRecover" xml:space="preserve">
+    <value>Brak usuniętych notatek do odzyskania.</value>
+  </data>
+  <data name="DeletedNotesDialog_Folder" xml:space="preserve">
+    <value>Folder</value>
+  </data>
+  <data name="DeletedNotesDialog_Deleted" xml:space="preserve">
+    <value>Usunięta</value>
+  </data>
+  <data name="DeletedNotesDialog_By" xml:space="preserve">
+    <value>Przez</value>
+  </data>
+  <data name="DeletedNotesDialog_Close" xml:space="preserve">
+    <value>Zamknij</value>
+  </data>
+  <data name="DeletedNotesDialog_DeletedNotesAreKeptDaysTheir" xml:space="preserve">
+    <value>Usunięte notatki są przechowywane przez {0} dni. Ich zadania, zasoby, alarmy i powiązania nie są odzyskiwane.</value>
+  </data>
+  <data name="DeletedNotesDialog_Version" xml:space="preserve">
+    <value>Wersja</value>
+  </data>
+  <data name="DeletedNotesDialog_RemovePermanentlyItsVersionsAreEmptied" xml:space="preserve">
+    <value>Trwale usunąć #{0} {1}? Jej wersje zostaną opróżnione i nie będzie można jej odzyskać.</value>
+  </data>
+  <data name="DeletedNotesDialog_Remove" xml:space="preserve">
+    <value>Usuń</value>
+  </data>
+  <data name="DescribeWithAiDialog_ADocumentNotReadYetIs" xml:space="preserve">
+    <value>Dokument jeszcze nieprzeczytany jest czytany najpierw. Zeskanowany bez tekstu czeka na transkrypcję swoich stron.</value>
+  </data>
+  <data name="DescribeWithAiDialog_ItsDescriptionWasWrittenByA" xml:space="preserve">
+    <value>Jego opis napisał człowiek i nie jest zablokowany: AI użyje go (jego nazw i faktów), aby napisać własny, który go zastąpi. Nie można tego cofnąć.</value>
+  </data>
+  <data name="DescribeWithAiDialog_Summarize" xml:space="preserve">
+    <value>Podsumuj</value>
+  </data>
+  <data name="DescribeWithAiDialog_Describe" xml:space="preserve">
+    <value>Opisz</value>
+  </data>
+  <data name="HistoryRetentionSettings_HowLongTheVersionsOfThe" xml:space="preserve">
+    <value>Jak długo przechowywane są wersje notatek</value>
+  </data>
+  <data name="HistoryRetentionSettings_RetentionOfTheVersions" xml:space="preserve">
+    <value>Przechowywanie wersji</value>
+  </data>
+  <data name="HistoryRetentionSettings_TheRetentionCouldNotBeLoaded" xml:space="preserve">
+    <value>Nie udało się załadować przechowywania.</value>
+  </data>
+  <data name="HistoryRetentionSettings_MonthsWithAllTheVersions" xml:space="preserve">
+    <value>Miesiące ze wszystkimi wersjami</value>
+  </data>
+  <data name="HistoryRetentionSettings_MonthsWithOneVersionADay" xml:space="preserve">
+    <value>Miesiące z jedną wersją dziennie</value>
+  </data>
+  <data name="HistoryRetentionSettings_ThenOneAMonth" xml:space="preserve">
+    <value>Potem jedna na miesiąc.</value>
+  </data>
+  <data name="HistoryRetentionSettings_VersionsPerNote" xml:space="preserve">
+    <value>Wersje na notatkę</value>
+  </data>
+  <data name="HistoryRetentionSettings_TheOldestOnesGoFirst" xml:space="preserve">
+    <value>Najstarsze idą pierwsze.</value>
+  </data>
+  <data name="HistoryRetentionSettings_LargestNoteCopiedMB" xml:space="preserve">
+    <value>Największa kopiowana notatka (MB)</value>
+  </data>
+  <data name="HistoryRetentionSettings_ABiggerNoteIsNotedWithout" xml:space="preserve">
+    <value>Większa notatka jest zapisywana bez kopii.</value>
+  </data>
+  <data name="HistoryRetentionSettings_DaysInTheDeletedNotes" xml:space="preserve">
+    <value>Dni w usuniętych notatkach</value>
+  </data>
+  <data name="HistoryRetentionSettings_ThenADeletedNoteCanNo" xml:space="preserve">
+    <value>Potem usuniętej notatki nie można już odzyskać.</value>
+  </data>
+  <data name="HistoryRetentionSettings_DaysOfTheBackgroundJobsLog" xml:space="preserve">
+    <value>Dni dziennika zadań w tle</value>
+  </data>
+  <data name="HistoryRetentionSettings_0TheBackgroundJobsAreNot" xml:space="preserve">
+    <value>0: zadania w tle nie są zapisywane.</value>
+  </data>
+  <data name="HistoryRetentionSettings_DefaultValues" xml:space="preserve">
+    <value>Wartości domyślne</value>
+  </data>
+  <data name="HistoryRetentionSettings_KNoteKeepsTheHistoryOfThe" xml:space="preserve">
+    <value>KNote przechowuje historię notatek od {0:d}. Skrócenie okresu opróżnia wersje.</value>
+  </data>
+  <data name="HistoryRetentionSettings_ReducingAPeriodEmptiesVersions" xml:space="preserve">
+    <value>Skrócenie okresu opróżnia wersje.</value>
+  </data>
+  <data name="HistoryRetentionSettings_AShorterRetention" xml:space="preserve">
+    <value>Krótsze przechowywanie</value>
+  </data>
+  <data name="LongDocumentSummaryDialog_Language" xml:space="preserve">
+    <value>Język</value>
+  </data>
+  <data name="LongDocumentSummaryDialog_Length" xml:space="preserve">
+    <value>Długość</value>
+  </data>
+  <data name="LongDocumentSummaryDialog_Model" xml:space="preserve">
+    <value>Model</value>
+  </data>
+  <data name="LongDocumentSummaryDialog_Estimating" xml:space="preserve">
+    <value>Szacowanie…</value>
+  </data>
+  <data name="LongDocumentSummaryDialog_TheRepositorySRecommendedModel" xml:space="preserve">
+    <value>Zalecany model repozytorium</value>
+  </data>
+  <data name="LongDocumentSummaryDialog_ContinueIt" xml:space="preserve">
+    <value>Kontynuuj ją</value>
+  </data>
+  <data name="LongDocumentSummaryDialog_StartAnotherOne" xml:space="preserve">
+    <value>Rozpocznij kolejny</value>
+  </data>
+  <data name="NoteCompareDialog_CompareWithTheCurrentNote" xml:space="preserve">
+    <value>Porównaj z bieżącą notatką</value>
+  </data>
+  <data name="NoteCompareDialog_TheComparisonCouldNotBeLoaded" xml:space="preserve">
+    <value>Nie udało się załadować porównania.</value>
+  </data>
+  <data name="NoteCompareDialog_NoDifferences" xml:space="preserve">
+    <value>Brak różnic.</value>
+  </data>
+  <data name="NoteCompareDialog_1UnchangedLine" xml:space="preserve">
+    <value>… 1 niezmieniony wiersz</value>
+  </data>
+  <data name="NoteCompareDialog_UnchangedLines" xml:space="preserve">
+    <value>… {0} niezmienionych wierszy</value>
+  </data>
+  <data name="NoteCompareDialog_TooManyLinesTheRestAre" xml:space="preserve">
+    <value>… zbyt wiele wierszy: reszta nie jest wyświetlana.</value>
+  </data>
+  <data name="NoteCompareDialog_CompareVersionsOfTheNote" xml:space="preserve">
+    <value>Porównaj wersje notatki</value>
+  </data>
+  <data name="NoteCompareDialog_CompareVersionsOf" xml:space="preserve">
+    <value>Porównaj wersje {0}</value>
+  </data>
+  <data name="NoteCompareDialog_TheChangeOf" xml:space="preserve">
+    <value>Zmiana z {0}</value>
+  </data>
+  <data name="NoteCompareDialog_By" xml:space="preserve">
+    <value> przez {0}</value>
+  </data>
+  <data name="NoteConfirmSuggestionDialog_ConfirmASuggestion" xml:space="preserve">
+    <value>Potwierdź sugestię</value>
+  </data>
+  <data name="NoteConfirmSuggestionDialog_KNoteSuggestsIt" xml:space="preserve">
+    <value>KNote ją sugeruje: {0}.</value>
+  </data>
+  <data name="NoteConfirmSuggestionDialog_Relation" xml:space="preserve">
+    <value>Powiązanie</value>
+  </data>
+  <data name="NoteConfirmSuggestionDialog_Type" xml:space="preserve">
+    <value>Typ</value>
+  </data>
+  <data name="NoteConfirmSuggestionDialog_ARelationOfYoursKNoteNo" xml:space="preserve">
+    <value>Twoje powiązanie: KNote już go nie zmienia. Typy są zarządzane w panelu administracyjnym (Typy powiązań).</value>
+  </data>
+  <data name="NoteConfirmSuggestionDialog_NoType" xml:space="preserve">
+    <value>Brak typu</value>
+  </data>
+  <data name="NoteConfirmSuggestionDialog_Weight" xml:space="preserve">
+    <value>Waga</value>
+  </data>
+  <data name="NoteConfirmSuggestionDialog_Confirm" xml:space="preserve">
+    <value>Potwierdź</value>
+  </data>
+  <data name="NoteConfirmSuggestionDialog_FromThisNoteTo" xml:space="preserve">
+    <value>Z tej notatki ({0}) do {1}.</value>
+  </data>
+  <data name="NoteConfirmSuggestionDialog_FromToThisNote" xml:space="preserve">
+    <value>Z {0} do tej notatki ({1}).</value>
+  </data>
+  <data name="NoteEdit_ThisNoteWasChangedElsewhereSaving" xml:space="preserve">
+    <value>Ta notatka została zmieniona gdzie indziej. Zapisanie jej teraz może zastąpić te zmiany: zamknij ją i otwórz ponownie, aby je zobaczyć.</value>
+  </data>
+  <data name="NoteEdit_TheNoteCouldNotBeLoaded" xml:space="preserve">
+    <value>Nie udało się załadować notatki.</value>
+  </data>
+  <data name="NoteEdit_VersionRestored" xml:space="preserve">
+    <value>Przywrócono wersję</value>
+  </data>
+  <data name="NoteEdit_Restore" xml:space="preserve">
+    <value>Przywróć</value>
+  </data>
+  <data name="NoteEdit_DoYouWantToCloseThe" xml:space="preserve">
+    <value>Czy chcesz zamknąć okno i utracić zmiany?</value>
+  </data>
+  <data name="NoteEdit_DoYouWantToLeaveThe" xml:space="preserve">
+    <value>Czy chcesz opuścić notatkę i utracić zmiany?</value>
+  </data>
+  <data name="Note_New" xml:space="preserve">
+    <value>Nowy</value>
+  </data>
+  <data name="Note_UntitledNote" xml:space="preserve">
+    <value>Notatka bez tytułu</value>
+  </data>
+  <data name="Note_NoFolder" xml:space="preserve">
+    <value>Brak folderu</value>
+  </data>
+  <data name="Note_SaveAndNew" xml:space="preserve">
+    <value>Zapisz i nowy</value>
+  </data>
+  <data name="Note_Overview" xml:space="preserve">
+    <value>Przegląd</value>
+  </data>
+  <data name="Note_WhatTheNoteIsAbout" xml:space="preserve">
+    <value>O czym jest notatka</value>
+  </data>
+  <data name="Note_Description" xml:space="preserve">
+    <value>Opis</value>
+  </data>
+  <data name="Note_Details" xml:space="preserve">
+    <value>Szczegóły</value>
+  </data>
+  <data name="Note_WhereTheNoteIsAndHow" xml:space="preserve">
+    <value>Gdzie jest notatka i jak jest sklasyfikowana.</value>
+  </data>
+  <data name="Note_TheTypeGivesTheNoteIts" xml:space="preserve">
+    <value>Typ nadaje notatce jej atrybuty.</value>
+  </data>
+  <data name="Note_Record" xml:space="preserve">
+    <value>Rekord</value>
+  </data>
+  <data name="Note_AssignedByTheAppAndWhether" xml:space="preserve">
+    <value>Przypisane przez aplikację oraz czy treść można edytować.</value>
+  </data>
+  <data name="Note_WhenItIsSaved" xml:space="preserve">
+    <value>Przy zapisie</value>
+  </data>
+  <data name="Note_Created" xml:space="preserve">
+    <value>Utworzono</value>
+  </data>
+  <data name="Note_Modified" xml:space="preserve">
+    <value>Zmodyfikowano</value>
+  </data>
+  <data name="Note_Content" xml:space="preserve">
+    <value>Zawartość</value>
+  </data>
+  <data name="Note_LockedContent" xml:space="preserve">
+    <value>Zablokowana zawartość</value>
+  </data>
+  <data name="Note_EditableContent" xml:space="preserve">
+    <value>Zawartość edytowalna</value>
+  </data>
+  <data name="Note_Attributes" xml:space="preserve">
+    <value>Atrybuty</value>
+  </data>
+  <data name="Note_Resources" xml:space="preserve">
+    <value>Zasoby</value>
+  </data>
+  <data name="Note_LoadingTheResources" xml:space="preserve">
+    <value>Ładowanie zasobów…</value>
+  </data>
+  <data name="Note_Tasks" xml:space="preserve">
+    <value>Zadania</value>
+  </data>
+  <data name="Note_LoadingTasks" xml:space="preserve">
+    <value>Ładowanie zadań ...</value>
+  </data>
+  <data name="Note_Alarms" xml:space="preserve">
+    <value>Alarmy</value>
+  </data>
+  <data name="Note_LoadingAlarms" xml:space="preserve">
+    <value>Ładowanie alarmów ...</value>
+  </data>
+  <data name="Note_TraceNotes" xml:space="preserve">
+    <value>Powiązania</value>
+  </data>
+  <data name="Note_LoadingTraceNotes" xml:space="preserve">
+    <value>Ładowanie powiązań ...</value>
+  </data>
+  <data name="Note_History" xml:space="preserve">
+    <value>Historia</value>
+  </data>
+  <data name="Note_IsRequired" xml:space="preserve">
+    <value> {0} jest wymagane.</value>
+  </data>
+  <data name="Note_IncorrectDataCheckTheRequiredAttributes" xml:space="preserve">
+    <value>Nieprawidłowe dane, sprawdź wymagane atrybuty. </value>
+  </data>
+  <data name="Note_SaveNote" xml:space="preserve">
+    <value>Zapisz notatkę.</value>
+  </data>
+  <data name="Note_NewResourceForThisNote" xml:space="preserve">
+    <value>Nowy zasób dla tej notatki.</value>
+  </data>
+  <data name="Note_YouMustSaveTheNoteBefore" xml:space="preserve">
+    <value>Musisz zapisać notatkę, zanim przypiszesz jej zasoby.</value>
+  </data>
+  <data name="Note_NewResourceAndUploadResourceFile" xml:space="preserve">
+    <value>Nowy zasób i przesłanie pliku zasobu</value>
+  </data>
+  <data name="Note_EditResource" xml:space="preserve">
+    <value>Edytuj zasób</value>
+  </data>
+  <data name="Note_AreYouSureYouWantTo" xml:space="preserve">
+    <value>Czy na pewno usunąć zasób - {0} -?</value>
+  </data>
+  <data name="Note_ThereAreNoPhotosToDescribe" xml:space="preserve">
+    <value>Nie ma zdjęć do opisania ani dokumentów bez krótkiego podsumowania: są zablokowane lub już zrobione przez AI.</value>
+  </data>
+  <data name="Note_DescribingOf" xml:space="preserve">
+    <value>Opisywanie {0} z {1}…</value>
+  </data>
+  <data name="Note_DescribingThePhoto" xml:space="preserve">
+    <value>Opisywanie zdjęcia…</value>
+  </data>
+  <data name="Note_WritingTheShortSummaryOfThe" xml:space="preserve">
+    <value>Pisanie krótkiego podsumowania dokumentu…</value>
+  </data>
+  <data name="Note_OfDone" xml:space="preserve">
+    <value>Wykonano {0} z {1}</value>
+  </data>
+  <data name="Note_Cancelled" xml:space="preserve">
+    <value> (anulowano).</value>
+  </data>
+  <data name="Note_TheContentOfTheNoteIs" xml:space="preserve">
+    <value>Treść notatki jest zablokowana: odblokuj ją w «Rekord», aby ją zmienić.</value>
+  </data>
+  <data name="Note_NewTaskForThisNote" xml:space="preserve">
+    <value>Nowe zadanie dla tej notatki.</value>
+  </data>
+  <data name="Note_YouMustSaveTheNoteBefore2" xml:space="preserve">
+    <value>Musisz zapisać notatkę, zanim przypiszesz jej zadania.</value>
+  </data>
+  <data name="Note_NewTask" xml:space="preserve">
+    <value>Nowe zadanie</value>
+  </data>
+  <data name="Note_EditTask" xml:space="preserve">
+    <value>Edytuj zadanie</value>
+  </data>
+  <data name="Note_AreYouSureYouWantTo2" xml:space="preserve">
+    <value>Czy na pewno usunąć zadanie - {0} -?</value>
+  </data>
+  <data name="Note_DeleteTask" xml:space="preserve">
+    <value>Usuń zadanie</value>
+  </data>
+  <data name="Note_NewAlarmForThisNote" xml:space="preserve">
+    <value>Nowy alarm dla tej notatki.</value>
+  </data>
+  <data name="Note_YouMustSaveTheNoteBefore3" xml:space="preserve">
+    <value>Musisz zapisać notatkę, zanim dodasz do niej przypomnienia.</value>
+  </data>
+  <data name="Note_EditAlarm" xml:space="preserve">
+    <value>Edytuj alarm</value>
+  </data>
+  <data name="Note_AreYouSureYouWantTo3" xml:space="preserve">
+    <value>Czy na pewno usunąć alarm z {0:g}?</value>
+  </data>
+  <data name="Note_NewTraceNoteForThisNote" xml:space="preserve">
+    <value>Nowe powiązanie dla tej notatki.</value>
+  </data>
+  <data name="Note_YouMustSaveTheNoteBefore4" xml:space="preserve">
+    <value>Musisz zapisać notatkę, zanim powiążesz ją z innymi notatkami.</value>
+  </data>
+  <data name="Note_NewTraceNote" xml:space="preserve">
+    <value>Nowe powiązanie</value>
+  </data>
+  <data name="Note_EditTraceNote" xml:space="preserve">
+    <value>Edytuj powiązanie</value>
+  </data>
+  <data name="Note_SuggestionDismissed" xml:space="preserve">
+    <value>Sugestia odrzucona.</value>
+  </data>
+  <data name="Note_KNoteWonTSuggestAgainFor" xml:space="preserve">
+    <value>KNote nie zasugeruje ponownie #{0} dla tej notatki.</value>
+  </data>
+  <data name="Note_GraphOfTheNote" xml:space="preserve">
+    <value>Graf notatki.</value>
+  </data>
+  <data name="Note_SaveTheNoteFirst" xml:space="preserve">
+    <value>Najpierw zapisz notatkę.</value>
+  </data>
+  <data name="Note_AreYouSureYouWantTo4" xml:space="preserve">
+    <value>Czy na pewno usunąć relację z notatką {0} - {1} -? Sama notatka nie zostanie usunięta.</value>
+  </data>
+  <data name="Note_RemoveTraceNote" xml:space="preserve">
+    <value>Usuń powiązanie</value>
+  </data>
+  <data name="NoteGraph_Suggested" xml:space="preserve">
+    <value>Sugerowane</value>
+  </data>
+  <data name="NoteGraph_OneMoreLevel" xml:space="preserve">
+    <value>O poziom więcej</value>
+  </data>
+  <data name="NoteGraph_OneLevel" xml:space="preserve">
+    <value>Jeden poziom</value>
+  </data>
+  <data name="NoteGraph_ZoomOut" xml:space="preserve">
+    <value>Pomniejsz</value>
+  </data>
+  <data name="NoteGraph_FitAsWideAsTheWindow" xml:space="preserve">
+    <value>Dopasuj: szerokość okna (najwyżej dwukrotność własnego rozmiaru)</value>
+  </data>
+  <data name="NoteGraph_ZoomIn" xml:space="preserve">
+    <value>Powiększ</value>
+  </data>
+  <data name="NoteGraph_ClickANoteToOpenIt" xml:space="preserve">
+    <value>Kliknij notatkę, aby ją otworzyć. Ciągła linia: powiązania; przerywana: Pochodzi z i sugestie. Ctrl + kółko: powiększenie.</value>
+  </data>
+  <data name="NoteGraph_GraphOf" xml:space="preserve">
+    <value>Graf #{0} · {1}</value>
+  </data>
+  <data name="NoteHistory_SaveTheNoteToStartIts" xml:space="preserve">
+    <value>Zapisz notatkę, aby rozpocząć jej historię.</value>
+  </data>
+  <data name="NoteHistory_LoadingTheHistory" xml:space="preserve">
+    <value>Ładowanie historii ...</value>
+  </data>
+  <data name="NoteHistory_1Change" xml:space="preserve">
+    <value>1 zmiana</value>
+  </data>
+  <data name="NoteHistory_Changes" xml:space="preserve">
+    <value>{0} zmian</value>
+  </data>
+  <data name="NoteHistory_Compare" xml:space="preserve">
+    <value>Porównaj</value>
+  </data>
+  <data name="NoteHistory_WhatTheSelectedChangeDidOr" xml:space="preserve">
+    <value>Co zrobiła wybrana zmiana albo ta wersja w porównaniu z aktualną notatką</value>
+  </data>
+  <data name="NoteHistory_TheNoteAsItWasAfter" xml:space="preserve">
+    <value>Notatka taka, jaka była po wybranej zmianie</value>
+  </data>
+  <data name="NoteHistory_ReadTheHistoryOfTheNote" xml:space="preserve">
+    <value>Ponownie odczytaj historię notatki</value>
+  </data>
+  <data name="NoteHistory_TheHistoryCouldNotBeLoaded" xml:space="preserve">
+    <value>Nie udało się załadować historii.</value>
+  </data>
+  <data name="NoteHistory_NoChangesNotedYetTheHistory" xml:space="preserve">
+    <value>Nie zarejestrowano jeszcze zmian: historia zaczyna się w dniu instalacji.</value>
+  </data>
+  <data name="NoteHistory_When" xml:space="preserve">
+    <value>Kiedy</value>
+  </data>
+  <data name="NoteHistory_Who" xml:space="preserve">
+    <value>Kto</value>
+  </data>
+  <data name="NoteHistory_From" xml:space="preserve">
+    <value>Od</value>
+  </data>
+  <data name="NoteHistory_Change" xml:space="preserve">
+    <value>Zmień</value>
+  </data>
+  <data name="NoteHistory_State" xml:space="preserve">
+    <value>Stan</value>
+  </data>
+  <data name="NoteHistory_ShowMore" xml:space="preserve">
+    <value>Pokaż więcej</value>
+  </data>
+  <data name="NoteHistory_RestoreTheNoteAsItWas" xml:space="preserve">
+    <value>Przywrócić notatkę do stanu po zmianie z {0}{1}?</value>
+  </data>
+  <data name="NoteHistory_YourUnsavedChangesAreSavedFirst" xml:space="preserve">
+    <value> Twoje niezapisane zmiany zostaną najpierw zapisane.</value>
+  </data>
+  <data name="NoteHistory_TheNoteAsItIsNow" xml:space="preserve">
+    <value> Notatka w obecnym stanie zostaje w historii: przywrócenie można cofnąć.</value>
+  </data>
+  <data name="NoteHistory_RestoreThisVersion" xml:space="preserve">
+    <value>Przywróć tę wersję</value>
+  </data>
+  <data name="NoteItem_View" xml:space="preserve">
+    <value>Widok</value>
+  </data>
+  <data name="NoteItem_EditingNotes" xml:space="preserve">
+    <value>Edytowanie notatek</value>
+  </data>
+  <data name="NoteItem_DeletingNotes" xml:space="preserve">
+    <value>Usuwanie notatek</value>
+  </data>
+  <data name="NoteKAttributeFilterSelector_FilterByAttribute" xml:space="preserve">
+    <value>Filtruj według atrybutu</value>
+  </data>
+  <data name="NoteKAttributeFilterSelector_TheNotesWhoseAttributeHasThis" xml:space="preserve">
+    <value>Notatki, których atrybut ma tę wartość.</value>
+  </data>
+  <data name="NoteKAttributeFilterSelector_Attribute" xml:space="preserve">
+    <value>Atrybut</value>
+  </data>
+  <data name="NoteKAttributeFilterSelector_ChooseAnAttribute" xml:space="preserve">
+    <value>Wybierz atrybut</value>
+  </data>
+  <data name="NoteKAttributeFilterSelector_Value" xml:space="preserve">
+    <value>Wartość</value>
+  </data>
+  <data name="NoteKAttributeFilterSelector_ChooseAValue" xml:space="preserve">
+    <value>Wybierz wartość</value>
+  </data>
+  <data name="NoteKAttributeFilterSelector_AddFilter" xml:space="preserve">
+    <value>Dodaj filtr</value>
+  </data>
+  <data name="NoteKAttributeFilterSelector_LoadingAttributeInfo" xml:space="preserve">
+    <value>Ładowanie informacji o atrybucie.</value>
+  </data>
+  <data name="NoteKAttributes_ThisNoteHasNoAttributes" xml:space="preserve">
+    <value>Ta notatka nie ma atrybutów</value>
+  </data>
+  <data name="NoteKAttributes_ChooseATypeInOverviewThe" xml:space="preserve">
+    <value>Wybierz typ w Przeglądzie: notatka otrzymuje atrybuty swojego typu.</value>
+  </data>
+  <data name="NoteKAttributes_TheFieldsOfTheNoteS" xml:space="preserve">
+    <value>Pola typu notatki oraz pola wszystkich notatek.</value>
+  </data>
+  <data name="NoteKAttributes_ChooseTags" xml:space="preserve">
+    <value>Wybierz tagi</value>
+  </data>
+  <data name="NoteKMessages_Activated" xml:space="preserve">
+    <value> · {0} aktywowanych</value>
+  </data>
+  <data name="NoteKMessages_AddAlarm" xml:space="preserve">
+    <value>Dodaj alarm</value>
+  </data>
+  <data name="NoteKMessages_NoAlarmsYet" xml:space="preserve">
+    <value>Brak alarmów</value>
+  </data>
+  <data name="NoteKMessages_AddAlarmsToBeRemindedOf" xml:space="preserve">
+    <value>Dodaj alarmy, aby przypomnieć o notatce w terminie (nową notatkę trzeba najpierw zapisać).</value>
+  </data>
+  <data name="NoteKMessages_NotActivated" xml:space="preserve">
+    <value>Nieaktywne</value>
+  </data>
+  <data name="NoteKResources_DescribeThePhotosAndWriteThe" xml:space="preserve">
+    <value>Opisz zdjęcia i napisz krótkie podsumowania dokumentów za pomocą AI (tych niezablokowanych)</value>
+  </data>
+  <data name="NoteKResources_AddResource" xml:space="preserve">
+    <value>Dodaj zasób</value>
+  </data>
+  <data name="NoteKResources_NoResourcesYet" xml:space="preserve">
+    <value>Brak zasobów</value>
+  </data>
+  <data name="NoteKResources_AddImagesDocumentsOrAnyFile" xml:space="preserve">
+    <value>Dodaj do notatki obrazy, dokumenty lub dowolne pliki (nową notatkę trzeba najpierw zapisać).</value>
+  </data>
+  <data name="NoteKResources_Open" xml:space="preserve">
+    <value>Otwórz</value>
+  </data>
+  <data name="NoteKResources_DescriptionLockedTheAIWonT" xml:space="preserve">
+    <value>Opis zablokowany: AI go nie zmieni</value>
+  </data>
+  <data name="NoteKResources_DescribePhotoWithTheAI" xml:space="preserve">
+    <value>Opisz zdjęcie za pomocą AI</value>
+  </data>
+  <data name="NoteKResources_ShortSummaryOfTheDocumentWith" xml:space="preserve">
+    <value>Krótkie podsumowanie dokumentu za pomocą AI</value>
+  </data>
+  <data name="NoteKResources_ExtendedSummaryOfTheWholeDocument" xml:space="preserve">
+    <value>Rozszerzone podsumowanie całego dokumentu w nowej notatce</value>
+  </data>
+  <data name="NoteKResources_TranslateTheWholeDocumentIntoA" xml:space="preserve">
+    <value>Przetłumacz cały dokument do nowej notatki</value>
+  </data>
+  <data name="NoteKResources_OpenInANewTab" xml:space="preserve">
+    <value>Otwórz w nowej karcie</value>
+  </data>
+  <data name="NoteKResources_InsertInTheDescription" xml:space="preserve">
+    <value>Wstaw do opisu</value>
+  </data>
+  <data name="NoteKResources_ViewResource" xml:space="preserve">
+    <value>Pokaż zasób</value>
+  </data>
+  <data name="NoteKResources_TranslatingDocuments" xml:space="preserve">
+    <value>Tłumaczenie dokumentów</value>
+  </data>
+  <data name="NoteKResources_SummarizingDocuments" xml:space="preserve">
+    <value>Podsumowywanie dokumentów</value>
+  </data>
+  <data name="NoteKTasks_Resolved" xml:space="preserve">
+    <value> · {0} rozwiązanych</value>
+  </data>
+  <data name="NoteKTasks_AddTask" xml:space="preserve">
+    <value>Dodaj zadanie</value>
+  </data>
+  <data name="NoteKTasks_NoTasksYet" xml:space="preserve">
+    <value>Brak zadań</value>
+  </data>
+  <data name="NoteKTasks_AddTasksToPlanTheWork" xml:space="preserve">
+    <value>Dodaj zadania, aby zaplanować i śledzić pracę nad notatką (nową notatkę trzeba najpierw zapisać).</value>
+  </data>
+  <data name="NoteKTasks_Resolved2" xml:space="preserve">
+    <value>Rozwiązane</value>
+  </data>
+  <data name="NoteKTasks_Pending" xml:space="preserve">
+    <value>Oczekujące</value>
+  </data>
+  <data name="NoteKTasks_Difficulty" xml:space="preserve">
+    <value> · trudność {0}</value>
+  </data>
+  <data name="NoteKTasks_Expected" xml:space="preserve">
+    <value>Oczekiwane</value>
+  </data>
+  <data name="NoteKTasks_Done" xml:space="preserve">
+    <value>Gotowe</value>
+  </data>
+  <data name="NoteKTasks_Time" xml:space="preserve">
+    <value>Czas</value>
+  </data>
+  <data name="NoteKTasks_NoDescription" xml:space="preserve">
+    <value>Brak opisu.</value>
+  </data>
+  <data name="NoteKTasks_NoTopic" xml:space="preserve">
+    <value>(Brak tematu)</value>
+  </data>
+  <data name="NoteKTasks_From" xml:space="preserve">
+    <value>Od {0:d}</value>
+  </data>
+  <data name="NoteKTasks_Until" xml:space="preserve">
+    <value>Do {0:d}</value>
+  </data>
+  <data name="NoteKTasks_From2" xml:space="preserve">
+    <value>Od {0:g}</value>
+  </data>
+  <data name="NoteKTasks_Until2" xml:space="preserve">
+    <value>Do {0:g}</value>
+  </data>
+  <data name="NoteKTasks_HSpent" xml:space="preserve">
+    <value>{0} godz. poświęcone</value>
+  </data>
+  <data name="NoteKTasks_HEstimated" xml:space="preserve">
+    <value>{0} godz. szacowane</value>
+  </data>
+  <data name="NoteMessageEditor_WhenTheAlarmIsDueAnd" xml:space="preserve">
+    <value>Kiedy przypada przypomnienie i jak często się powtarza.</value>
+  </data>
+  <data name="NoteMessageEditor_DateAndTime" xml:space="preserve">
+    <value>Data i godzina</value>
+  </data>
+  <data name="NoteMessageEditor_Repeat" xml:space="preserve">
+    <value>Powtórz</value>
+  </data>
+  <data name="NoteMessageEditor_EveryMinutes" xml:space="preserve">
+    <value>Co (minut)</value>
+  </data>
+  <data name="NoteMessageEditor_ADeactivatedAlarmIsKeptBut" xml:space="preserve">
+    <value>Wyłączony alarm jest zachowywany, ale nigdy nie jest zgłaszany.</value>
+  </data>
+  <data name="NoteMessageEditor_Notice" xml:space="preserve">
+    <value>Uwaga</value>
+  </data>
+  <data name="NoteMessageEditor_HowTheAlarmIsNotifiedTo" xml:space="preserve">
+    <value>Jak alarm jest zgłaszany, komu i z jakim tekstem.</value>
+  </data>
+  <data name="NoteMessageEditor_Comment" xml:space="preserve">
+    <value>Komentarz</value>
+  </data>
+  <data name="NoteMessageEditor_SaveAlarm" xml:space="preserve">
+    <value>Zapisz alarm.</value>
+  </data>
+  <data name="NotePreviewPane_LoadingTheNote" xml:space="preserve">
+    <value>Ładowanie notatki</value>
+  </data>
+  <data name="NotePreviewPane_SelectANoteToPreviewIt" xml:space="preserve">
+    <value>Wybierz notatkę, aby zobaczyć jej podgląd.</value>
+  </data>
+  <data name="NoteResourceEditor_UploadAFileToTheNote" xml:space="preserve">
+    <value>Prześlij plik do notatki.</value>
+  </data>
+  <data name="NoteResourceEditor_AResourceOfTheNote" xml:space="preserve">
+    <value>Zasób notatki.</value>
+  </data>
+  <data name="NoteResourceEditor_File" xml:space="preserve">
+    <value>Plik</value>
+  </data>
+  <data name="NoteResourceEditor_WhatTheResourceShowsOrSays" xml:space="preserve">
+    <value>Co zasób pokazuje lub mówi. Jego pierwsze zdanie jest jego tytułem.</value>
+  </data>
+  <data name="NoteResourceEditor_LockDescriptionAIWonTChange" xml:space="preserve">
+    <value>Zablokuj opis (AI go nie zmieni)</value>
+  </data>
+  <data name="NoteResourceEditor_PositionInTheList" xml:space="preserve">
+    <value>Pozycja na liście.</value>
+  </data>
+  <data name="NoteResourceEditor_Add" xml:space="preserve">
+    <value>Dodaj</value>
+  </data>
+  <data name="NoteResourceEditor_Uploading" xml:space="preserve">
+    <value>Przesyłanie…</value>
+  </data>
+  <data name="NoteResourceEditor_Saving" xml:space="preserve">
+    <value>Zapisywanie…</value>
+  </data>
+  <data name="NoteResourceEditor_UploadingOf" xml:space="preserve">
+    <value>Przesyłanie {0} z {1}…</value>
+  </data>
+  <data name="NoteResourceViewer_Text" xml:space="preserve">
+    <value>Tekst</value>
+  </data>
+  <data name="NoteResourceViewer_Reading" xml:space="preserve">
+    <value>Odczytywanie…</value>
+  </data>
+  <data name="NoteResourceViewer_TheTextCouldNotBeLoaded" xml:space="preserve">
+    <value>Nie udało się załadować tekstu.</value>
+  </data>
+  <data name="NoteResourceViewer_FitToTheWindow" xml:space="preserve">
+    <value>Dopasuj do okna</value>
+  </data>
+  <data name="NoteResourceViewer_ActualSize" xml:space="preserve">
+    <value>Rzeczywisty rozmiar</value>
+  </data>
+  <data name="NoteResourceViewer_ThisFileCanTBeShown" xml:space="preserve">
+    <value>Tego pliku nie można tu wyświetlić</value>
+  </data>
+  <data name="NoteResourceViewer_LoadingTheText" xml:space="preserve">
+    <value>Ładowanie tekstu…</value>
+  </data>
+  <data name="NoteResourceViewer_ReadingDocuments" xml:space="preserve">
+    <value>Odczytywanie dokumentów</value>
+  </data>
+  <data name="NoteResourceViewer_TranscribingScannedPages" xml:space="preserve">
+    <value>Transkrypcja zeskanowanych stron</value>
+  </data>
+  <data name="NotesAlarmsCalendar_CalendarView" xml:space="preserve">
+    <value>Widok kalendarza</value>
+  </data>
+  <data name="NotesAlarmsCalendar_Day" xml:space="preserve">
+    <value>Dzień</value>
+  </data>
+  <data name="NotesAlarmsCalendar_Week" xml:space="preserve">
+    <value>Tydzień</value>
+  </data>
+  <data name="NotesAlarmsCalendar_Month" xml:space="preserve">
+    <value>Miesiąc</value>
+  </data>
+  <data name="NotesAlarmsCalendar_Previous" xml:space="preserve">
+    <value>Poprzednie {0}</value>
+  </data>
+  <data name="NotesAlarmsCalendar_Today" xml:space="preserve">
+    <value>Dzisiaj</value>
+  </data>
+  <data name="NotesAlarmsCalendar_Next" xml:space="preserve">
+    <value>Następne {0}</value>
+  </data>
+  <data name="NotesAlarmsCalendar_TheAlarmsCouldNotBeLoaded" xml:space="preserve">
+    <value>Nie udało się załadować alarmów.</value>
+  </data>
+  <data name="NotesAlarmsCalendar_All" xml:space="preserve">
+    <value>Wszystkie</value>
+  </data>
+  <data name="NotesAlarmsCalendar_IncludeDeactivated" xml:space="preserve">
+    <value>Uwzględnij wyłączone</value>
+  </data>
+  <data name="NotesAlarmsCalendar_AllUsers" xml:space="preserve">
+    <value>Wszyscy użytkownicy</value>
+  </data>
+  <data name="NotesAlarmsCalendar_NoAlarmsInThisPeriod" xml:space="preserve">
+    <value>Brak alarmów w tym okresie</value>
+  </data>
+  <data name="NotesAlarmsCalendar_TooManyOnlyTheFirstOnes" xml:space="preserve">
+    <value> (za dużo: pokazano tylko pierwsze)</value>
+  </data>
+  <data name="NotesAlarmsCalendar_Times" xml:space="preserve">
+    <value> ({0}, {1} razy)</value>
+  </data>
+  <data name="NotesFilter_EditNote" xml:space="preserve">
+    <value>Edytuj notatkę ...</value>
+  </data>
+  <data name="NotesFilter_DeleteNote" xml:space="preserve">
+    <value>Usuń notatkę ...</value>
+  </data>
+  <data name="NotesFilter_CreatingNotes" xml:space="preserve">
+    <value>Tworzenie notatek</value>
+  </data>
+  <data name="NotesFilterCriteria_AlsoInTheNoteTasks" xml:space="preserve">
+    <value>Także w zadaniach notatki</value>
+  </data>
+  <data name="NotesFilterCriteria_AlsoInTheResources" xml:space="preserve">
+    <value>Także w zasobach</value>
+  </data>
+  <data name="NotesFilterCriteria_TheDescriptionsOfThePhotosAnd" xml:space="preserve">
+    <value>Opisy zdjęć i dokumentów oraz tekst dokumentów (także transkrypcje zeskanowanych stron).</value>
+  </data>
+  <data name="NotesFilterCriteria_NoteType" xml:space="preserve">
+    <value>Typ notatki</value>
+  </data>
+  <data name="NotesFilterCriteria_AnyFolder" xml:space="preserve">
+    <value>Dowolny folder</value>
+  </data>
+  <data name="NotesFilterCriteria_SelectFolder" xml:space="preserve">
+    <value>Wybierz folder</value>
+  </data>
+  <data name="NotesFilterCriteria_IncludeSubfolders" xml:space="preserve">
+    <value>Uwzględnij podfoldery</value>
+  </data>
+  <data name="NotesFilterCriteria_ModifiedBetween" xml:space="preserve">
+    <value>Zmodyfikowano między</value>
+  </data>
+  <data name="NotesFilterCriteria_To" xml:space="preserve">
+    <value>Do</value>
+  </data>
+  <data name="NotesFilterCriteria_AddNewAttributeFilter" xml:space="preserve">
+    <value>Dodaj nowy filtr atrybutu</value>
+  </data>
+  <data name="NotesFilterCriteria_NoAttributeFilters" xml:space="preserve">
+    <value>Brak filtrów atrybutów.</value>
+  </data>
+  <data name="NotesFilterCriteria_TalksAbout" xml:space="preserve">
+    <value>Mówi o…</value>
+  </data>
+  <data name="NotesFilterCriteria_The100NotesMostSimilarTo" xml:space="preserve">
+    <value>100 notatek najbardziej podobnych do tego tekstu, spośród spełniających pozostałe kryteria</value>
+  </data>
+  <data name="NotesFilterCriteria_Clean" xml:space="preserve">
+    <value>Wyczyść</value>
+  </data>
+  <data name="NotesFilterCriteria_Apply" xml:space="preserve">
+    <value>Zastosuj</value>
+  </data>
+  <data name="NotesFilterCriteria_ApplyFilter" xml:space="preserve">
+    <value>Zastosuj filtr.</value>
+  </data>
+  <data name="NotesFilterCriteria_SavedFilter" xml:space="preserve">
+    <value>Zapisany filtr</value>
+  </data>
+  <data name="NotesFilterCriteria_FolderSelector" xml:space="preserve">
+    <value>Wybór folderu</value>
+  </data>
+  <data name="NotesFilterCriteria_AttributeFilterSelector" xml:space="preserve">
+    <value>Wybór filtru atrybutu</value>
+  </data>
+  <data name="NotesGrid_Notes" xml:space="preserve">
+    <value>{0} notatek</value>
+  </data>
+  <data name="NotesGrid_SomeNotesCouldNotBeLoaded" xml:space="preserve">
+    <value>Nie udało się załadować niektórych notatek.</value>
+  </data>
+  <data name="NotesGrid_TheNotesCouldNotBeLoaded" xml:space="preserve">
+    <value>Nie udało się załadować notatek.</value>
+  </data>
+  <data name="NotesGrid_NoNotesFound" xml:space="preserve">
+    <value>Nie znaleziono notatek.</value>
+  </data>
+  <data name="NotesGrid_Similarity" xml:space="preserve">
+    <value>Podobieństwo</value>
+  </data>
+  <data name="NotesGrid_Fragment" xml:space="preserve">
+    <value>Fragment</value>
+  </data>
+  <data name="NotesList_LoadingNotes" xml:space="preserve">
+    <value>Ładowanie notatek</value>
+  </data>
+  <data name="NotesListViewToggle_ExtendedList" xml:space="preserve">
+    <value>Lista rozszerzona</value>
+  </data>
+  <data name="NotesListViewToggle_CompactList" xml:space="preserve">
+    <value>Lista kompaktowa</value>
+  </data>
+  <data name="NotesPreviewToggle_HidePreview" xml:space="preserve">
+    <value>Ukryj podgląd</value>
+  </data>
+  <data name="NotesPreviewToggle_ShowPreview" xml:space="preserve">
+    <value>Pokaż podgląd</value>
+  </data>
+  <data name="NotesPrintExportMenu_PrintExport" xml:space="preserve">
+    <value>Drukuj/eksportuj</value>
+  </data>
+  <data name="NotesPrintExportMenu_PrintList" xml:space="preserve">
+    <value>Drukuj listę ...</value>
+  </data>
+  <data name="NotesPrintExportMenu_PrintAsBook" xml:space="preserve">
+    <value>Drukuj jako książkę ...</value>
+  </data>
+  <data name="NotesPrintExportMenu_PrintNoteDetails" xml:space="preserve">
+    <value>Drukuj szczegóły notatki ...</value>
+  </data>
+  <data name="NotesPrintExportMenu_ExportToCSV" xml:space="preserve">
+    <value>Eksportuj do CSV ...</value>
+  </data>
+  <data name="NotesPrintExportMenu_PrintingAndExportingNotes" xml:space="preserve">
+    <value>Drukowanie i eksportowanie notatek</value>
+  </data>
+  <data name="NotesPrintExportMenu_NotesList" xml:space="preserve">
+    <value>Lista notatek</value>
+  </data>
+  <data name="NotesPrintExportMenu_DoYouWantToContinue" xml:space="preserve">
+    <value>{0} Czy chcesz kontynuować?</value>
+  </data>
+  <data name="NotesPrintExportMenu_NotesBook" xml:space="preserve">
+    <value>Książka notatek</value>
+  </data>
+  <data name="NotesPrintExportMenu_NoteDetails" xml:space="preserve">
+    <value>Szczegóły notatki</value>
+  </data>
+  <data name="NotesPrintExportMenu_ExportToCSV2" xml:space="preserve">
+    <value>Eksportuj do CSV</value>
+  </data>
+  <data name="NotesPrintExportMenu_ThereAreNoNotesInThe" xml:space="preserve">
+    <value>Na liście nie ma notatek do {0}.</value>
+  </data>
+  <data name="NotesSavedFilters_NoSavedFilters" xml:space="preserve">
+    <value>Brak zapisanych filtrów</value>
+  </data>
+  <data name="NotesSavedFilters_SavingFilters" xml:space="preserve">
+    <value>Zapisywanie filtrów</value>
+  </data>
+  <data name="NotesSearch_Search" xml:space="preserve">
+    <value>Wyszukiwanie: {0}</value>
+  </data>
+  <data name="NotesSearch_TextSearch" xml:space="preserve">
+    <value>Wyszukiwanie tekstu</value>
+  </data>
+  <data name="NotesSearch_WordsTheNotesWithTheseWords" xml:space="preserve">
+    <value>Słowa: notatki z tymi słowami. Znaczenie: notatki, które o tym mówią (100 najbardziej podobnych).</value>
+  </data>
+  <data name="NotesSearch_Words" xml:space="preserve">
+    <value>Słowa</value>
+  </data>
+  <data name="NotesSearch_Meaning" xml:space="preserve">
+    <value>Znaczenie</value>
+  </data>
+  <data name="NotesSearch_AllTheNotesPhotosOrDocuments" xml:space="preserve">
+    <value>Wszystkie: notatki. Zdjęcia lub Dokumenty: zdjęcia lub dokumenty, które o tym mówią, według ich własnego opisu i tekstu.</value>
+  </data>
+  <data name="NotesSearch_Search2" xml:space="preserve">
+    <value>Szukaj</value>
+  </data>
+  <data name="NotesSearch_SearchInNoteDescription" xml:space="preserve">
+    <value>Szukaj w opisie notatki</value>
+  </data>
+  <data name="NotesSearch_SearchInNoteTasks" xml:space="preserve">
+    <value>Szukaj w zadaniach notatek</value>
+  </data>
+  <data name="NotesSearch_SearchInResources" xml:space="preserve">
+    <value>Szukaj w zasobach</value>
+  </data>
+  <data name="NotesSearch_AlsoInTheDescriptionsOfThe" xml:space="preserve">
+    <value>Także w opisach zdjęć i dokumentów oraz w tekście dokumentów (także w transkrypcjach zeskanowanych stron).</value>
+  </data>
+  <data name="NotesTasksPanel_UnitOfThePeriod" xml:space="preserve">
+    <value>Jednostka okresu</value>
+  </data>
+  <data name="NotesTasksPanel_Days" xml:space="preserve">
+    <value>Dni</value>
+  </data>
+  <data name="NotesTasksPanel_Weeks" xml:space="preserve">
+    <value>Tygodnie</value>
+  </data>
+  <data name="NotesTasksPanel_Months" xml:space="preserve">
+    <value>Miesiące</value>
+  </data>
+  <data name="NotesTasksPanel_Size" xml:space="preserve">
+    <value>Rozmiar</value>
+  </data>
+  <data name="NotesTasksPanel_NotIncludingToday" xml:space="preserve">
+    <value>Bez dzisiaj</value>
+  </data>
+  <data name="NotesTasksPanel_GoTo" xml:space="preserve">
+    <value>Przejdź do</value>
+  </data>
+  <data name="NotesTasksPanel_TheTasksCouldNotBeLoaded" xml:space="preserve">
+    <value>Nie udało się załadować zadań.</value>
+  </data>
+  <data name="NotesTasksPanel_NoteTagsAny" xml:space="preserve">
+    <value>Tagi notatki (dowolne)</value>
+  </data>
+  <data name="NotesTasksPanel_WordsWithSpacesOrCommas" xml:space="preserve">
+    <value>Słowa, ze spacjami lub przecinkami</value>
+  </data>
+  <data name="NotesTasksPanel_TaskNoteTopicOrNumber" xml:space="preserve">
+    <value>Zadanie, temat notatki lub #numer</value>
+  </data>
+  <data name="NotesTasksPanel_AllFolders" xml:space="preserve">
+    <value>Wszystkie foldery</value>
+  </data>
+  <data name="NotesTasksPanel_ClearFilters" xml:space="preserve">
+    <value>Wyczyść filtry</value>
+  </data>
+  <data name="NotesTasksPanel_NoTaskMatchesTheFilters" xml:space="preserve">
+    <value>Żadne zadanie nie pasuje do filtrów.</value>
+  </data>
+  <data name="NotesTasksPanel_ShowEveryUserSTasks" xml:space="preserve">
+    <value>Pokaż zadania wszystkich użytkowników</value>
+  </data>
+  <data name="NotesTasksPanel_NoTasksInThisPeriod" xml:space="preserve">
+    <value>Brak zadań w tym okresie.</value>
+  </data>
+  <data name="NotesTasksPanel_GoToToday" xml:space="preserve">
+    <value>Przejdź do dzisiaj</value>
+  </data>
+  <data name="NotesTasksPanel_GoToTheNearestTask" xml:space="preserve">
+    <value>Przejdź do najbliższego zadania ({0:d})</value>
+  </data>
+  <data name="NotesTasksPanel_ColumnShown" xml:space="preserve">
+    <value>Wyświetlana kolumna</value>
+  </data>
+  <data name="NotesTasksPanel_NoTasksResolvedInThisPeriod" xml:space="preserve">
+    <value>Brak rozwiązanych zadań w tym okresie.</value>
+  </data>
+  <data name="NotesTasksPanel_InProgress" xml:space="preserve">
+    <value>W toku</value>
+  </data>
+  <data name="NotesTasksPanel_NoTasksInProgressInThis" xml:space="preserve">
+    <value>Brak zadań w toku w tym okresie.</value>
+  </data>
+  <data name="NotesTasksPanel_NoTasksPendingInThisPeriod" xml:space="preserve">
+    <value>Brak oczekujących zadań w tym okresie.</value>
+  </data>
+  <data name="NotesTasksPanel_EveryTaskIsInThisPeriod" xml:space="preserve">
+    <value>Każde zadanie jest w tym okresie</value>
+  </data>
+  <data name="NotesTree_NoFolderSelected" xml:space="preserve">
+    <value>( Nie wybrano folderu )</value>
+  </data>
+  <data name="NotesTree_FullPath" xml:space="preserve">
+    <value>Pełna ścieżka: {0}</value>
+  </data>
+  <data name="NotesTree_ManagingFolders" xml:space="preserve">
+    <value>Zarządzanie folderami</value>
+  </data>
+  <data name="NoteSuggestedRelations_SuggestedByKNote" xml:space="preserve">
+    <value>Sugerowane przez KNote</value>
+  </data>
+  <data name="NoteSuggestedRelations_NotSavedYet" xml:space="preserve">
+    <value>Jeszcze nie zapisano</value>
+  </data>
+  <data name="NoteSuggestedRelations_TheNoteChangedCalculatedNowKNote" xml:space="preserve">
+    <value>Notatka się zmieniła: obliczone teraz, KNote wkrótce je zapisze.</value>
+  </data>
+  <data name="NoteSuggestedRelations_TheNotesItCitesOrThat" xml:space="preserve">
+    <value>Notatki, które cytuje lub które ją cytują, oraz te, które mówią o tym samym.</value>
+  </data>
+  <data name="NoteSuggestedRelations_ShowTheSuggestions" xml:space="preserve">
+    <value>Pokaż sugestie</value>
+  </data>
+  <data name="NoteSuggestedRelations_HideTheSuggestions" xml:space="preserve">
+    <value>Ukryj sugestie</value>
+  </data>
+  <data name="NoteSuggestedRelations_LookingForSuggestions" xml:space="preserve">
+    <value>Szukanie sugestii…</value>
+  </data>
+  <data name="NoteSuggestedRelations_NoSuggestions" xml:space="preserve">
+    <value>Brak sugestii</value>
+  </data>
+  <data name="NoteSuggestedRelations_KNoteFindsNoNoteThisOne" xml:space="preserve">
+    <value>KNote nie znajduje żadnej notatki, którą ta cytuje, która ją cytuje lub która jest do niej podobna, a nie jest jeszcze z nią powiązana.</value>
+  </data>
+  <data name="NoteSuggestedRelations_NoOtherNoteNotRelatedTo" xml:space="preserve">
+    <value>Żadna inna notatka niepowiązana z tą nie jest podobna w stopniu {0:0.00} lub wyższym.</value>
+  </data>
+  <data name="NoteSuggestedRelations_PossibleDuplicate" xml:space="preserve">
+    <value>Możliwy duplikat</value>
+  </data>
+  <data name="NoteSuggestedRelations_OpenNote" xml:space="preserve">
+    <value>Otwórz notatkę</value>
+  </data>
+  <data name="NoteSuggestedRelations_Confirm" xml:space="preserve">
+    <value>Potwierdź ...</value>
+  </data>
+  <data name="NoteSuggestedRelations_RelateItToThisNoteWith" xml:space="preserve">
+    <value>Powiąż ją z tą notatką, wybranym typem</value>
+  </data>
+  <data name="NoteSuggestedRelations_Dismiss" xml:space="preserve">
+    <value>Odrzuć</value>
+  </data>
+  <data name="NoteSuggestedRelations_KNoteWillNotSuggestItAgain" xml:space="preserve">
+    <value>KNote nie zasugeruje jej ponownie</value>
+  </data>
+  <data name="NotesUtilsMenu_Utils" xml:space="preserve">
+    <value>Narzędzia</value>
+  </data>
+  <data name="NotesUtilsMenu_RecoverDeletedNotes" xml:space="preserve">
+    <value>Odzyskaj usunięte notatki ...</value>
+  </data>
+  <data name="NotesUtilsMenu_RepositoryChanges" xml:space="preserve">
+    <value>Zmiany repozytorium ...</value>
+  </data>
+  <data name="NotesUtilsMenu_RepositoryHygiene" xml:space="preserve">
+    <value>Higiena repozytorium ...</value>
+  </data>
+  <data name="NotesUtilsMenu_RecoveringDeletedNotes" xml:space="preserve">
+    <value>Odzyskiwanie usuniętych notatek</value>
+  </data>
+  <data name="NotesUtilsMenu_RepositoryChanges2" xml:space="preserve">
+    <value>Zmiany repozytorium</value>
+  </data>
+  <data name="NotesUtilsMenu_TheRepositoryHygiene" xml:space="preserve">
+    <value>Higiena repozytorium</value>
+  </data>
+  <data name="NotesUtilsMenu_WhatCouldBeTidiedUp" xml:space="preserve">
+    <value>Co można by uporządkować</value>
+  </data>
+  <data name="NotesUtilsMenu_CheckingTheRepository" xml:space="preserve">
+    <value>Sprawdzanie repozytorium ...</value>
+  </data>
+  <data name="NotesViewOptionsMenu_ViewOptions" xml:space="preserve">
+    <value>Opcje widoku</value>
+  </data>
+  <data name="NoteTaskEditor_ATaskOfTheNote" xml:space="preserve">
+    <value>Zadanie notatki.</value>
+  </data>
+  <data name="NoteTaskEditor_Assignment" xml:space="preserve">
+    <value>Przypisanie</value>
+  </data>
+  <data name="NoteTaskEditor_WhoTheTaskIsForAnd" xml:space="preserve">
+    <value>Dla kogo jest zadanie i czego dotyczy.</value>
+  </data>
+  <data name="NoteTaskEditor_TopicTags" xml:space="preserve">
+    <value>Temat / Tagi</value>
+  </data>
+  <data name="NoteTaskEditor_AShortTitleOrTheWords" xml:space="preserve">
+    <value>Krótki tytuł lub słowa, po których można znaleźć zadanie.</value>
+  </data>
+  <data name="NoteTaskEditor_ChooseAUser" xml:space="preserve">
+    <value>Wybierz użytkownika</value>
+  </data>
+  <data name="NoteTaskEditor_Planning" xml:space="preserve">
+    <value>Planowanie</value>
+  </data>
+  <data name="NoteTaskEditor_HowImportantAndHardItIs" xml:space="preserve">
+    <value>Jak ważne i trudne jest zadanie oraz kiedy jest oczekiwane.</value>
+  </data>
+  <data name="NoteTaskEditor_Difficulty" xml:space="preserve">
+    <value>Trudność</value>
+  </data>
+  <data name="NoteTaskEditor_EstimatedTimeH" xml:space="preserve">
+    <value>Szacowany czas (h)</value>
+  </data>
+  <data name="NoteTaskEditor_ExpectedStart" xml:space="preserve">
+    <value>Oczekiwany początek</value>
+  </data>
+  <data name="NoteTaskEditor_ExpectedEnd" xml:space="preserve">
+    <value>Oczekiwany koniec</value>
+  </data>
+  <data name="NoteTaskEditor_Progress" xml:space="preserve">
+    <value>Postęp</value>
+  </data>
+  <data name="NoteTaskEditor_WhenTheWorkStartedAndEnded" xml:space="preserve">
+    <value>Kiedy praca się zaczęła i skończyła oraz poświęcony czas.</value>
+  </data>
+  <data name="NoteTaskEditor_Start" xml:space="preserve">
+    <value>Początek</value>
+  </data>
+  <data name="NoteTaskEditor_End" xml:space="preserve">
+    <value>Koniec</value>
+  </data>
+  <data name="NoteTaskEditor_SpentTimeH" xml:space="preserve">
+    <value>Poświęcony czas (h)</value>
+  </data>
+  <data name="NoteTaskEditor_TheTaskIsDoneItsEnd" xml:space="preserve">
+    <value>Zadanie jest wykonane (jego koniec to teraz, jeśli go nie ma).</value>
+  </data>
+  <data name="NoteTaskEditor_Ok" xml:space="preserve">
+    <value>OK</value>
+  </data>
+  <data name="NoteTaskEditor_ValidatingTask" xml:space="preserve">
+    <value>Sprawdzanie zadania.</value>
+  </data>
+  <data name="NoteTraceNoteEditor_ARelationFromThisNoteTo" xml:space="preserve">
+    <value>Powiązanie z tej notatki do innej.</value>
+  </data>
+  <data name="NoteTraceNoteEditor_ARelationFromAnotherNoteTo" xml:space="preserve">
+    <value>Powiązanie z innej notatki do tej.</value>
+  </data>
+  <data name="NoteTraceNoteEditor_DirectionOfTheRelation" xml:space="preserve">
+    <value>Kierunek powiązania</value>
+  </data>
+  <data name="NoteTraceNoteEditor_RelatedNote" xml:space="preserve">
+    <value>Powiązana notatka</value>
+  </data>
+  <data name="NoteTraceNoteEditor_TheNoteThisNoteLeadsTo" xml:space="preserve">
+    <value>Notatka, do której prowadzi ta notatka.</value>
+  </data>
+  <data name="NoteTraceNoteEditor_TheNoteThatLeadsToThis" xml:space="preserve">
+    <value>Notatka, która prowadzi do tej notatki.</value>
+  </data>
+  <data name="NoteTraceNoteEditor_WhatTheRelationMeansAndWhere" xml:space="preserve">
+    <value>Co oznacza relacja i gdzie się znajduje wśród innych.</value>
+  </data>
+  <data name="NoteTraceNoteEditor_TheTypesAreKeptInThe" xml:space="preserve">
+    <value>Typy są utrzymywane w panelu administracyjnym (Typy powiązań).</value>
+  </data>
+  <data name="NoteTraceNoteEditor_ThisNote" xml:space="preserve">
+    <value> · ta notatka</value>
+  </data>
+  <data name="NoteTraceNoteEditor_SelectTheNote" xml:space="preserve">
+    <value>Wybierz notatkę</value>
+  </data>
+  <data name="NoteTraceNoteEditor_SaveTraceNote" xml:space="preserve">
+    <value>Zapisz powiązanie.</value>
+  </data>
+  <data name="NoteTraceNoteEditor_SelectTheRelatedNote" xml:space="preserve">
+    <value>Wybierz powiązaną notatkę.</value>
+  </data>
+  <data name="NoteTraceNotes_Graph" xml:space="preserve">
+    <value>Graf ...</value>
+  </data>
+  <data name="NoteTraceNotes_TheNoteAndItsRelationsDrawn" xml:space="preserve">
+    <value>Notatka i jej relacje, narysowane</value>
+  </data>
+  <data name="NoteTraceNotes_TraceNotesTo" xml:space="preserve">
+    <value>Powiązania do</value>
+  </data>
+  <data name="NoteTraceNotes_TraceNotesFrom" xml:space="preserve">
+    <value>Powiązania od</value>
+  </data>
+  <data name="NoteTraceNotes_OtherNotesThisNoteLeadsTo" xml:space="preserve">
+    <value>Inne notatki, do których prowadzi ta notatka.</value>
+  </data>
+  <data name="NoteTraceNotes_OtherNotesThatLeadToThis" xml:space="preserve">
+    <value>Inne notatki prowadzące do tej notatki.</value>
+  </data>
+  <data name="NoteTraceNotes_NotTracedToOtherNotes" xml:space="preserve">
+    <value>Bez powiązań do innych notatek</value>
+  </data>
+  <data name="NoteTraceNotes_NotTracedFromOtherNotes" xml:space="preserve">
+    <value>Bez powiązań z innych notatek</value>
+  </data>
+  <data name="NoteTraceNotes_AddTheNotesThisOneLeads" xml:space="preserve">
+    <value>Dodaj notatki, do których prowadzi ta (wynika z nich, zależy od nich...).</value>
+  </data>
+  <data name="NoteTraceNotes_AddTheNotesThatLeadTo" xml:space="preserve">
+    <value>Dodaj notatki, które prowadzą do tej.</value>
+  </data>
+  <data name="NoteTraceNotes_NoteNotFound" xml:space="preserve">
+    <value>(nie znaleziono notatki)</value>
+  </data>
+  <data name="NoteVersionDialog_TheVersionCouldNotBeLoaded" xml:space="preserve">
+    <value>Nie udało się załadować wersji.</value>
+  </data>
+  <data name="NoteVersionDialog_VersionOfTheNote" xml:space="preserve">
+    <value>Wersja notatki</value>
+  </data>
+  <data name="NoteVersionDialog_VersionOf" xml:space="preserve">
+    <value>Wersja {0}</value>
+  </data>
+  <data name="NoteVersionDialog_AsItWasAfterTheChange" xml:space="preserve">
+    <value>Tak jak było po zmianie z {0}</value>
+  </data>
+  <data name="NoteView_NoteView" xml:space="preserve">
+    <value>Widok notatki</value>
+  </data>
+  <data name="NoteView_EditNote" xml:space="preserve">
+    <value>Edytuj notatkę</value>
+  </data>
+  <data name="NoteView_NoteNotFound" xml:space="preserve">
+    <value>Nie znaleziono notatki #{0}.</value>
+  </data>
+  <data name="NoteViewer_TheNotesKNoteFindsRelatedTo" xml:space="preserve">
+    <value>Notatki, które KNote uznaje za powiązane z tą: cytowane, cytujące ją lub podobne</value>
+  </data>
+  <data name="RepositoryChangesDialog_WhoChangedWhatAndWhen" xml:space="preserve">
+    <value>Kto co zmienił i kiedy</value>
+  </data>
+  <data name="RepositoryChangesDialog_PeriodFrom" xml:space="preserve">
+    <value>Okres od</value>
+  </data>
+  <data name="RepositoryChangesDialog_What" xml:space="preserve">
+    <value>Co</value>
+  </data>
+  <data name="RepositoryChangesDialog_Action" xml:space="preserve">
+    <value>Akcja</value>
+  </data>
+  <data name="RepositoryChangesDialog_LoadingTheChanges" xml:space="preserve">
+    <value>Ładowanie zmian ...</value>
+  </data>
+  <data name="RepositoryChangesDialog_TheChangesCouldNotBeLoaded" xml:space="preserve">
+    <value>Nie udało się załadować zmian.</value>
+  </data>
+  <data name="RepositoryChangesDialog_NoChangesInThisPeriod" xml:space="preserve">
+    <value>Brak zmian w tym okresie.</value>
+  </data>
+  <data name="RepositoryChangesDialog_Any" xml:space="preserve">
+    <value>Dowolny</value>
+  </data>
+  <data name="RepositoryChangesDialog_Everybody" xml:space="preserve">
+    <value>Wszyscy</value>
+  </data>
+  <data name="RepositoryChangesDialog_OpenNote" xml:space="preserve">
+    <value>Otwórz notatkę ...</value>
+  </data>
+  <data name="RepositoryChangesDialog_ItsCopyIsNoLongerKept" xml:space="preserve">
+    <value>Jego kopia nie jest już przechowywana</value>
+  </data>
+  <data name="ResourceSearchResults_TheSearchCouldNotBeDone" xml:space="preserve">
+    <value>Nie udało się wykonać wyszukiwania.</value>
+  </data>
+  <data name="ResourceSearchResults_Document" xml:space="preserve">
+    <value>Dokument</value>
+  </data>
+  <data name="ResourceSearchResults_Page" xml:space="preserve">
+    <value>Strona</value>
+  </data>
+  <data name="SemanticPendingNotice_QueuedOneRunOfKNoteAtlas" xml:space="preserve">
+    <value>W kolejce: jedno uruchomienie KNote Atlas naraz.</value>
+  </data>
+  <data name="SemanticPendingNotice_UpdatingTheIndexOf" xml:space="preserve">
+    <value>Aktualizowanie indeksu: {0} z {1}…</value>
+  </data>
+  <data name="SemanticPendingNotice_UpdatingTheIndex" xml:space="preserve">
+    <value>Aktualizowanie indeksu…</value>
+  </data>
+  <data name="TasksPanelColumn_Tasks" xml:space="preserve">
+    <value>{0} zadań</value>
+  </data>
+  <data name="TasksPanelColumn_LoadMoreLeft" xml:space="preserve">
+    <value>Załaduj więcej (pozostało {0:N0})</value>
+  </data>
+  <data name="TasksPanelDetail_SelectATask" xml:space="preserve">
+    <value>Wybierz zadanie</value>
+  </data>
+  <data name="TasksPanelDetail_ClickATaskOfAnyOf" xml:space="preserve">
+    <value>Kliknij zadanie w dowolnej z trzech kolumn, aby zobaczyć je tutaj wraz z notatką, do której należy.</value>
+  </data>
+  <data name="TasksPanelDetail_EditNoteItsTasks" xml:space="preserve">
+    <value>Edytuj notatkę (jej zadania)</value>
+  </data>
+  <data name="TasksPanelDetail_NotGiven" xml:space="preserve">
+    <value>Nie podano</value>
+  </data>
+  <data name="TasksPanelDetail_NoteTags" xml:space="preserve">
+    <value>Tagi notatki</value>
+  </data>
+  <data name="TasksPanelDetail_AgainstThePeriodShown" xml:space="preserve">
+    <value>W porównaniu z pokazanym okresem</value>
+  </data>
+  <data name="TasksPanelDetail_ThisTaskIsOutOfThe" xml:space="preserve">
+    <value>To zadanie jest poza wyświetlanym teraz okresem.</value>
+  </data>
+  <data name="TasksPanelDetail_ResolvedLaterOn" xml:space="preserve">
+    <value>Rozwiązane później, dnia {0:d}.</value>
+  </data>
+  <data name="TasksPanelDetail_WithoutExpectedDatesNoDelayOr" xml:space="preserve">
+    <value>Bez oczekiwanych dat: nie oblicza się opóźnienia ani odchylenia.</value>
+  </data>
+  <data name="TasksPanelDetail_StartsIn" xml:space="preserve">
+    <value>Zaczyna się za</value>
+  </data>
+  <data name="TasksPanelDetail_OpenFor" xml:space="preserve">
+    <value>Otwarte od</value>
+  </data>
+  <data name="TasksPanelDetail_Took" xml:space="preserve">
+    <value>Trwało</value>
+  </data>
+  <data name="TasksPanelDetail_NotValid" xml:space="preserve">
+    <value>Nieprawidłowe</value>
+  </data>
+  <data name="TasksPanelDetail_Delay" xml:space="preserve">
+    <value>Opóźnienie</value>
+  </data>
+  <data name="TasksPanelDetail_NoReference" xml:space="preserve">
+    <value>Brak odwołania</value>
+  </data>
+  <data name="TasksPanelDetail_DLate" xml:space="preserve">
+    <value>{0} d opóźnienia</value>
+  </data>
+  <data name="TasksPanelDetail_OnTimeDueInD" xml:space="preserve">
+    <value>Na czas, termin za {0} d</value>
+  </data>
+  <data name="TasksPanelDetail_Deviation" xml:space="preserve">
+    <value>Odchylenie</value>
+  </data>
+  <data name="TasksPanelDetail_DOverPlan" xml:space="preserve">
+    <value>{0} d ponad plan</value>
+  </data>
+  <data name="TasksPanelDetail_DAheadOfPlan" xml:space="preserve">
+    <value>{0} d przed planem</value>
+  </data>
+  <data name="TasksPanelDetail_OnTime" xml:space="preserve">
+    <value>Na czas</value>
+  </data>
+  <data name="TasksPanelDetail_NotYet" xml:space="preserve">
+    <value>Jeszcze nie</value>
+  </data>
+  <data name="TranscribePagesDialog_Transcribe" xml:space="preserve">
+    <value>Transkrybuj</value>
+  </data>
+  <data name="BackgroundJobsDialog_1Job" xml:space="preserve">
+    <value>1 zadanie</value>
+  </data>
+  <data name="BackgroundJobsDialog_Jobs" xml:space="preserve">
+    <value>{0} zadań</value>
+  </data>
+  <data name="BackgroundJobsDialog_TheBackgroundJobsCouldNotBe" xml:space="preserve">
+    <value>Nie udało się odczytać zadań w tle.</value>
+  </data>
+  <data name="BackgroundJobsDialog_Job" xml:space="preserve">
+    <value>Zadanie</value>
+  </data>
+  <data name="BackgroundJobsDialog_AskedForBy" xml:space="preserve">
+    <value>Zlecił</value>
+  </data>
+  <data name="BackgroundJobsDialog_Urgency" xml:space="preserve">
+    <value>Pilność</value>
+  </data>
+  <data name="BackgroundJobsDialog_Lane" xml:space="preserve">
+    <value>Tor</value>
+  </data>
+  <data name="BackgroundJobsDialog_Since" xml:space="preserve">
+    <value>Od</value>
+  </data>
+  <data name="BackgroundJobsDialog_TheScheduledJobsCouldNotBe" xml:space="preserve">
+    <value>Nie udało się odczytać zaplanowanych zadań.</value>
+  </data>
+  <data name="BackgroundJobsDialog_Schedule" xml:space="preserve">
+    <value>Harmonogram</value>
+  </data>
+  <data name="BackgroundJobsDialog_HandledBy" xml:space="preserve">
+    <value>Obsługiwane przez</value>
+  </data>
+  <data name="BackgroundJobsDialog_LastRun" xml:space="preserve">
+    <value>Ostatnie uruchomienie</value>
+  </data>
+  <data name="BackgroundJobsDialog_TheLogOfTheBackgroundJobs" xml:space="preserve">
+    <value>Nie udało się odczytać dziennika zadań w tle.</value>
+  </data>
+  <data name="BackgroundJobsDialog_WhatHappened" xml:space="preserve">
+    <value>Co się stało</value>
+  </data>
+  <data name="BackgroundJobsDialog_RunningAScheduledJobNow" xml:space="preserve">
+    <value>Uruchamianie zaplanowanego zadania teraz</value>
+  </data>
+  <data name="BackgroundJobsDialog_ChangingTheSettingsOfTheScheduled" xml:space="preserve">
+    <value>Zmiana ustawień zaplanowanych zadań</value>
+  </data>
+  <data name="BackgroundJobsDialog_CancelWhatIsDoneIsKept" xml:space="preserve">
+    <value>Anulować «{0}»? To, co zrobione, zostanie zachowane.</value>
+  </data>
+  <data name="BackgroundJobsDialog_KeepIt" xml:space="preserve">
+    <value>Zachowaj ją</value>
+  </data>
+  <data name="CustomNotFound_SorryThereSNothingAtThis" xml:space="preserve">
+    <value>Niestety pod tym adresem nic nie ma.</value>
+  </data>
+  <data name="EntityList_NoRecordsFound" xml:space="preserve">
+    <value>Nie znaleziono rekordów.</value>
+  </data>
+  <data name="InputFileUpload_DropAFileHerePasteIt" xml:space="preserve">
+    <value>Upuść plik tutaj, wklej go lub kliknij, aby go wybrać</value>
+  </data>
+  <data name="InputFileUpload_ClickOrDropAnotherFileTo" xml:space="preserve">
+    <value>· Kliknij lub upuść inny plik, aby go zmienić.</value>
+  </data>
+  <data name="JobSettingsDialog_TheSettingsCouldNotBeRead" xml:space="preserve">
+    <value>Nie udało się odczytać ustawień.</value>
+  </data>
+  <data name="JobSettingsDialog_Enabled" xml:space="preserve">
+    <value>Włączone</value>
+  </data>
+  <data name="JobSettingsDialog_EveryDayAt" xml:space="preserve">
+    <value>Codziennie o</value>
+  </data>
+  <data name="JobSettingsDialog_EveryNMinutes" xml:space="preserve">
+    <value>Co N minut</value>
+  </data>
+  <data name="JobSettingsDialog_Minutes" xml:space="preserve">
+    <value>Minuty</value>
+  </data>
+  <data name="JobSettingsDialog_Window" xml:space="preserve">
+    <value>Okno</value>
+  </data>
+  <data name="JobSettingsDialog_From" xml:space="preserve">
+    <value>od</value>
+  </data>
+  <data name="JobSettingsDialog_WindowFrom" xml:space="preserve">
+    <value>Okno od</value>
+  </data>
+  <data name="JobSettingsDialog_To" xml:space="preserve">
+    <value>do</value>
+  </data>
+  <data name="JobSettingsDialog_WindowTo" xml:space="preserve">
+    <value>Okno do</value>
+  </data>
+  <data name="AccessDenied_YouDonTHaveAccessTo" xml:space="preserve">
+    <value>Nie masz dostępu do tej strony</value>
+  </data>
+  <data name="AccessDenied_YourRoleDoesnTAllowYou" xml:space="preserve">
+    <value>Twoja rola nie pozwala Ci zobaczyć tej strony. Jeśli jej potrzebujesz, poproś administratora.</value>
+  </data>
+  <data name="AccessDenied_CloseWindow" xml:space="preserve">
+    <value>Zamknij okno</value>
+  </data>
+  <data name="AccessDenied_BackToHome" xml:space="preserve">
+    <value>Powrót do strony głównej</value>
+  </data>
+  <data name="AccessDenied_SignInToContinue" xml:space="preserve">
+    <value>Zaloguj się, aby kontynuować</value>
+  </data>
+  <data name="AccessDenied_ThisPageIsOnlyAvailableTo" xml:space="preserve">
+    <value>Ta strona jest dostępna tylko dla zalogowanych użytkowników. Zaloguj się na swoje konto albo zarejestruj się, jeśli jeszcze go nie masz.</value>
+  </data>
+  <data name="AccessDenied_SignIn" xml:space="preserve">
+    <value>Zaloguj się</value>
+  </data>
+  <data name="AlarmNoticesPanel_AllowDesktopNotificationsToSeeThe" xml:space="preserve">
+    <value>Zezwól na powiadomienia pulpitu, aby widzieć alarmy, gdy aplikacji nie ma na ekranie.</value>
+  </data>
+  <data name="AlarmNoticesPanel_Allow" xml:space="preserve">
+    <value>Zezwól</value>
+  </data>
+  <data name="AlarmNoticesPanel_DesktopNotificationsAreBlockedForThis" xml:space="preserve">
+    <value>Powiadomienia na pulpicie są zablokowane dla tej witryny: alarmy są wyświetlane, gdy aplikacja jest na ekranie.</value>
+  </data>
+  <data name="AlarmNoticesPanel_NoAlarmNotices" xml:space="preserve">
+    <value>Brak powiadomień o alarmach</value>
+  </data>
+  <data name="AlarmNoticesPanel_TheApplicationInfoAlarmsOfYour" xml:space="preserve">
+    <value>Alarmy Application info twoich notatek pojawiają się tutaj, gdy nadejdzie ich termin, dopóki ich nie usuniesz.</value>
+  </data>
+  <data name="AlarmNoticesPanel_RemoveAll" xml:space="preserve">
+    <value>Usuń wszystko</value>
+  </data>
+  <data name="AlarmNoticesPanel_RemoveAllTheAlarmNotices" xml:space="preserve">
+    <value>Usunąć wszystkie powiadomienia o alarmach?</value>
+  </data>
+  <data name="Alarm_Once" xml:space="preserve">
+    <value>Raz</value>
+  </data>
+  <data name="Alarm_EveryDay" xml:space="preserve">
+    <value>Codziennie</value>
+  </data>
+  <data name="Alarm_EveryWeek" xml:space="preserve">
+    <value>Co tydzień</value>
+  </data>
+  <data name="Alarm_EveryMonth" xml:space="preserve">
+    <value>Co miesiąc</value>
+  </data>
+  <data name="Alarm_EveryYear" xml:space="preserve">
+    <value>Co rok</value>
+  </data>
+  <data name="Alarm_EveryFewMinutes" xml:space="preserve">
+    <value>Co kilka minut</value>
+  </data>
+  <data name="Alarm_ApplicationInfo" xml:space="preserve">
+    <value>Informacje o aplikacji</value>
+  </data>
+  <data name="Alarm_Email" xml:space="preserve">
+    <value>E-mail</value>
+  </data>
+  <data name="Alarm_PostItDesktopApp" xml:space="preserve">
+    <value>Post-it (aplikacja desktopowa)</value>
+  </data>
+  <data name="Alarm_RunKntScriptDesktopApp" xml:space="preserve">
+    <value>Uruchom KntScript (aplikacja desktopowa)</value>
+  </data>
+  <data name="Alarm_TheWebAppNotifiesApplicationInfo" xml:space="preserve">
+    <value>Aplikacja webowa powiadamia o alarmach Application info (dzwonek w nagłówku). Alarmy e-mail wysyła serwer, gdy są włączone w repozytorium (Zadania w tle › Zaplanowane › Ustawienia), lub aplikacja desktopowa. Alarmy Post-it i KntScript przetwarza tylko aplikacja desktopowa.</value>
+  </data>
+  <data name="Alarm_EveryMinutes" xml:space="preserve">
+    <value>Co {0} min</value>
+  </data>
+  <data name="Collapsible_ShowLess" xml:space="preserve">
+    <value>Pokaż mniej</value>
+  </data>
+  <data name="FileTypes_Bytes" xml:space="preserve">
+    <value>{0} bajtów</value>
+  </data>
+  <data name="FolderSelector_Selected" xml:space="preserve">
+    <value>Wybrano: {0}</value>
+  </data>
+  <data name="FolderSelector_ChooseAFolderInTheFolders" xml:space="preserve">
+    <value>Wybierz folder w drzewie folderów.</value>
+  </data>
+  <data name="FolderSelector_Select" xml:space="preserve">
+    <value>Wybierz</value>
+  </data>
+  <data name="MarkdownEditor_Preview" xml:space="preserve">
+    <value>Podgląd</value>
+  </data>
+  <data name="MarkdownEditor_NoDescriptionYet" xml:space="preserve">
+    <value>Brak opisu.</value>
+  </data>
+  <data name="MarkdownEditor_FormatBlock" xml:space="preserve">
+    <value>Blok formatu</value>
+  </data>
+  <data name="MarkdownEditor_UndoCtrlZ" xml:space="preserve">
+    <value>Cofnij (Ctrl+Z)</value>
+  </data>
+  <data name="MarkdownEditor_RedoCtrlY" xml:space="preserve">
+    <value>Ponów (Ctrl+Y)</value>
+  </data>
+  <data name="MarkdownEditor_BoldCtrlB" xml:space="preserve">
+    <value>Pogrubienie (Ctrl+B)</value>
+  </data>
+  <data name="MarkdownEditor_ItalicCtrlI" xml:space="preserve">
+    <value>Kursywa (Ctrl+I)</value>
+  </data>
+  <data name="MarkdownEditor_Strikethrough" xml:space="preserve">
+    <value>Przekreślenie</value>
+  </data>
+  <data name="MarkdownEditor_Quote" xml:space="preserve">
+    <value>Cytat</value>
+  </data>
+  <data name="MarkdownEditor_Code" xml:space="preserve">
+    <value>Kod</value>
+  </data>
+  <data name="MarkdownEditor_CodeBlock" xml:space="preserve">
+    <value>Blok kodu</value>
+  </data>
+  <data name="MarkdownEditor_BulletedList" xml:space="preserve">
+    <value>Lista punktowana</value>
+  </data>
+  <data name="MarkdownEditor_NumberedList" xml:space="preserve">
+    <value>Lista numerowana</value>
+  </data>
+  <data name="MarkdownEditor_TaskList" xml:space="preserve">
+    <value>Lista zadań</value>
+  </data>
+  <data name="MarkdownEditor_LinkCtrlK" xml:space="preserve">
+    <value>Link (Ctrl+K)</value>
+  </data>
+  <data name="MarkdownEditor_Image" xml:space="preserve">
+    <value>Obraz</value>
+  </data>
+  <data name="MarkdownEditor_HorizontalLine" xml:space="preserve">
+    <value>Linia pozioma</value>
+  </data>
+  <data name="MarkdownEditor_Table" xml:space="preserve">
+    <value>Tabela</value>
+  </data>
+  <data name="MarkdownEditor_Normal" xml:space="preserve">
+    <value>Normalny</value>
+  </data>
+  <data name="MarkdownEditor_Heading" xml:space="preserve">
+    <value>Nagłówek {0}</value>
+  </data>
+  <data name="NotePicker_NoNoteSelected" xml:space="preserve">
+    <value>Nie zaznaczono notatki</value>
+  </data>
+  <data name="NotePicker_SelectNote" xml:space="preserve">
+    <value>Wybierz notatkę</value>
+  </data>
+  <data name="NotePicker_NoteSelector" xml:space="preserve">
+    <value>Wybór notatki</value>
+  </data>
+  <data name="NoteSelector_Folders" xml:space="preserve">
+    <value>Foldery</value>
+  </data>
+  <data name="NoteSelector_TextInTheTopicTheDescription" xml:space="preserve">
+    <value>Tekst w temacie, opisie lub tagach</value>
+  </data>
+  <data name="NoteSelector_FindTheNote" xml:space="preserve">
+    <value>Znajdź notatkę</value>
+  </data>
+  <data name="NoteSelector_WriteATextAndPressEnter" xml:space="preserve">
+    <value>Wpisz tekst i naciśnij Enter albo przeglądaj drzewo folderów.</value>
+  </data>
+  <data name="NoteSelector_ChooseAFolder" xml:space="preserve">
+    <value>Wybierz folder</value>
+  </data>
+  <data name="NoteSelector_ItsNotesAreShownHere" xml:space="preserve">
+    <value>Jego notatki są wyświetlane tutaj.</value>
+  </data>
+  <data name="NoteSelector_Selected" xml:space="preserve">
+    <value>Wybrano: #{0} · {1}</value>
+  </data>
+  <data name="NoteSelector_SearchTheNoteOrBrowseA" xml:space="preserve">
+    <value>Wyszukaj notatkę lub przeglądaj folder.</value>
+  </data>
+  <data name="ReportPreview_TheReportCouldNotBeGenerated" xml:space="preserve">
+    <value>Nie udało się wygenerować raportu</value>
+  </data>
+  <data name="ReportPreview_Print" xml:space="preserve">
+    <value>Drukuj ...</value>
+  </data>
+  <data name="Sections_Home" xml:space="preserve">
+    <value>Start</value>
+  </data>
+  <data name="Sections_QuickSearch" xml:space="preserve">
+    <value>Szybkie wyszukiwanie</value>
+  </data>
+  <data name="Sections_TreePanel" xml:space="preserve">
+    <value>Panel drzewa</value>
+  </data>
+  <data name="Sections_NotesFilter" xml:space="preserve">
+    <value>Filtr notatek</value>
+  </data>
+  <data name="Sections_TasksPanel" xml:space="preserve">
+    <value>Panel zadań</value>
+  </data>
+  <data name="Sections_AlarmsCalendar" xml:space="preserve">
+    <value>Kalendarz alarmów</value>
+  </data>
+  <data name="Sections_AdminPanel" xml:space="preserve">
+    <value>Panel administracyjny</value>
+  </data>
+  <data name="Sections_UsersManagement" xml:space="preserve">
+    <value>Zarządzanie użytkownikami</value>
+  </data>
+  <data name="Sections_FoldersManagement" xml:space="preserve">
+    <value>Zarządzanie folderami</value>
+  </data>
+  <data name="Sections_NotesTypes" xml:space="preserve">
+    <value>Typy notatek</value>
+  </data>
+  <data name="Sections_TraceNoteTypes" xml:space="preserve">
+    <value>Typy powiązań</value>
+  </data>
+  <data name="Sections_AttributesManagement" xml:space="preserve">
+    <value>Zarządzanie atrybutami</value>
+  </data>
+  <data name="Sections_RepositoryModels" xml:space="preserve">
+    <value>Modele repozytorium</value>
+  </data>
+  <data name="Sections_AIPersonalization" xml:space="preserve">
+    <value>Personalizacja AI</value>
+  </data>
+  <data name="Sections_PeriodSummary" xml:space="preserve">
+    <value>Podsumowanie okresu</value>
+  </data>
+  <data name="Sections_ExtractKnowledge" xml:space="preserve">
+    <value>Wyodrębnij wiedzę</value>
+  </data>
+  <data name="Sections_KnowledgeBase" xml:space="preserve">
+    <value>Baza wiedzy</value>
+  </data>
+  <data name="Sections_Citations" xml:space="preserve">
+    <value>Cytowania</value>
+  </data>
+  <data name="Sections_ThisComputer" xml:space="preserve">
+    <value>Ten komputer</value>
+  </data>
+  <data name="Themes_Software" xml:space="preserve">
+    <value>Oprogramowanie</value>
+  </data>
+  <data name="Themes_Standard" xml:space="preserve">
+    <value>Standardowy</value>
+  </data>
+  <data name="Themes_Material" xml:space="preserve">
+    <value>Material</value>
+  </data>
+  <data name="Themes_Humanistic" xml:space="preserve">
+    <value>Humanistyczny</value>
+  </data>
+  <data name="Themes_Default" xml:space="preserve">
+    <value>Domyślne</value>
+  </data>
+  <data name="ThemeSelector_Theme" xml:space="preserve">
+    <value>Motyw</value>
+  </data>
+  <data name="ThemeSelector_Light" xml:space="preserve">
+    <value>Jasny</value>
+  </data>
+  <data name="ThemeSelector_Dark" xml:space="preserve">
+    <value>Ciemny</value>
+  </data>
+  <data name="ThemeSelector_HomeHeader" xml:space="preserve">
+    <value>Nagłówek startowy</value>
+  </data>
+  <data name="ThemeSelector_Soft" xml:space="preserve">
+    <value>Miękki</value>
+  </data>
+  <data name="ThemeSelector_Ink" xml:space="preserve">
+    <value>Atrament</value>
+  </data>
+  <data name="ThemeSelector_Accessibility" xml:space="preserve">
+    <value>Ułatwienia dostępu</value>
+  </data>
+  <data name="ThemeSelector_HighContrastWCAG" xml:space="preserve">
+    <value>Wysoki kontrast (WCAG)</value>
+  </data>
+  <data name="WindowLayout_SessionRenewed" xml:space="preserve">
+    <value>Sesja odnowiona</value>
+  </data>
+  <data name="WindowLayout_YourSessionWasRenewedInAnother" xml:space="preserve">
+    <value>Twoja sesja została odnowiona w innym oknie aplikacji. Spróbuj ponownie.</value>
+  </data>
+  <data name="WindowLayout_SessionEnded" xml:space="preserve">
+    <value>Sesja zakończona</value>
+  </data>
+  <data name="WindowLayout_YourSessionHasEndedItExpired" xml:space="preserve">
+    <value>Twoja sesja się zakończyła: wygasła lub Twoje hasło zostało zmienione. Zaloguj się ponownie.</value>
+  </data>
+  <data name="MainLayout_SessionChanged" xml:space="preserve">
+    <value>Sesja zmieniona</value>
+  </data>
+  <data name="MainLayout_TheSessionWasStartedInAnother" xml:space="preserve">
+    <value>Sesja została rozpoczęta w innym repozytorium na innej karcie aplikacji.</value>
+  </data>
+  <data name="MainLayoutHeader_LightDarkMode" xml:space="preserve">
+    <value>Tryb jasny / ciemny</value>
+  </data>
+  <data name="NoteWebApi_UploadError" xml:space="preserve">
+    <value>Błąd. {0}</value>
+  </data>
+  <data name="NoteWebApi_TheWebServerCouldNotBeReached" xml:space="preserve">
+    <value>Nie można połączyć się z serwerem WWW.</value>
+  </data>
+  <data name="CitationMarkSettings_MarkHelp" xml:space="preserve">
+    <value># (domyślnie) lub litery i #, np. KN#.</value>
+  </data>
+  <data name="CitationMarkSettings_Description" xml:space="preserve">
+    <value>Jak notatki cytują inne notatki tego repozytorium: domyślnie #123. Tam, gdzie #123 już coś oznacza w innym programie (zgłoszenie, issue), wybierz od 1 do 4 liter, po których następuje #, np. KN#: wtedy KN#123 cytuje notatkę 123, a #123 pozostaje tekstem. Nowy znacznik sprawia, że KNote ponownie odczytuje wzmianki między notatkami; AI otrzymuje znacznik repozytorium.</value>
+  </data>
+  <data name="DeletedNotesDialog_Recovered" xml:space="preserve">
+    <value>Odzyskano: #{0} {1}</value>
+  </data>
+  <data name="DescribeWithAiDialog_TheDocumentWillBeSummarizedBy" xml:space="preserve">
+    <value>Dokument podsumuje {0}.</value>
+  </data>
+  <data name="DescribeWithAiDialog_ThePhotoWillBeDescribedBy" xml:space="preserve">
+    <value>Zdjęcie opisze {0}.</value>
+  </data>
+  <data name="DescribeWithAiDialog_WillBeProcessedBy" xml:space="preserve">
+    <value>{0} zostanie przetworzonych przez {1}, jedno po drugim.</value>
+  </data>
+  <data name="DescribeWithAiDialog_TheResourcesChosenBelow" xml:space="preserve">
+    <value>Zasoby wybrane poniżej</value>
+  </data>
+  <data name="DescribeWithAiDialog_PaidPhotosAndDocuments" xml:space="preserve">
+    <value>{0} to model płatny: zdjęcia i dokumenty są wysyłane do {1}.</value>
+  </data>
+  <data name="DescribeWithAiDialog_PaidDocument" xml:space="preserve">
+    <value>{0} to model płatny: dokument jest wysyłany do {1}.</value>
+  </data>
+  <data name="DescribeWithAiDialog_PaidDocuments" xml:space="preserve">
+    <value>{0} to model płatny: dokumenty są wysyłane do {1}.</value>
+  </data>
+  <data name="DescribeWithAiDialog_PaidPhoto" xml:space="preserve">
+    <value>{0} to model płatny: zdjęcie jest wysyłane do {1}.</value>
+  </data>
+  <data name="DescribeWithAiDialog_PaidPhotos" xml:space="preserve">
+    <value>{0} to model płatny: zdjęcia są wysyłane do {1}.</value>
+  </data>
+  <data name="TranscribePagesDialog_PaidPages" xml:space="preserve">
+    <value>{0} to model płatny: strony są wysyłane do {1}.</value>
+  </data>
+  <data name="NoteCompareDialog_Text" xml:space="preserve">
+    <value>Tekst: {0}</value>
+  </data>
+  <data name="NoteCompareDialog_LinesOne" xml:space="preserve">
+    <value>({0} wiersz)</value>
+  </data>
+  <data name="NoteCompareDialog_LinesMany" xml:space="preserve">
+    <value>({0} wierszy)</value>
+  </data>
+  <data name="NoteCompareDialog_ReplacedLinesOne" xml:space="preserve">
+    <value>zastąpiono ({0} wiersz)</value>
+  </data>
+  <data name="NoteCompareDialog_ReplacedLinesMany" xml:space="preserve">
+    <value>zastąpiono ({0} wierszy)</value>
+  </data>
+  <data name="NoteGraph_WithoutTheSuggestions" xml:space="preserve">
+    <value>Bez sugestii: {0}</value>
+  </data>
+  <data name="NoteItem_Info" xml:space="preserve">
+    <value>Ostatnia modyfikacja: {0} - Tagi: {1}</value>
+  </data>
+  <data name="NoteResourceViewer_OpenItInANewTab" xml:space="preserve">
+    <value>Otwórz go w nowej karcie, aby go zobaczyć lub pobrać.</value>
+  </data>
+  <data name="NoteResourceViewer_OpenItInANewTabOrText" xml:space="preserve">
+    <value>Otwórz go w nowej karcie, aby go zobaczyć lub pobrać, albo zobacz jego tekst.</value>
+  </data>
+  <data name="NoteVersionDialog_Priority" xml:space="preserve">
+    <value>Priorytet {0}</value>
+  </data>
+  <data name="NoteViewer_Tags" xml:space="preserve">
+    <value>Tagi: {0}</value>
+  </data>
+  <data name="NoteViewer_Created" xml:space="preserve">
+    <value>Utworzono: {0}</value>
+  </data>
+  <data name="NoteViewer_Modified" xml:space="preserve">
+    <value>Zmodyfikowano: {0}</value>
+  </data>
+  <data name="NotesPrintExportMenu_GeneratingTheBookOne" xml:space="preserve">
+    <value>Generowanie książki (1 notatka) ...</value>
+  </data>
+  <data name="NotesPrintExportMenu_GeneratingTheBookMany" xml:space="preserve">
+    <value>Generowanie książki ({0} notatek) ...</value>
+  </data>
+  <data name="NotesPrintExportMenu_ExportedOne" xml:space="preserve">
+    <value>Wyeksportowano listę notatek (1 notatka): {0}</value>
+  </data>
+  <data name="NotesPrintExportMenu_ExportedMany" xml:space="preserve">
+    <value>Wyeksportowano listę notatek ({0} notatek): {1}</value>
+  </data>
+  <data name="NotesTasksPanel_OutOfThisPeriodOne" xml:space="preserve">
+    <value>{0:N0} zadanie poza tym okresem</value>
+  </data>
+  <data name="NotesTasksPanel_OutOfThisPeriodMany" xml:space="preserve">
+    <value>{0:N0} zadań poza tym okresem</value>
+  </data>
+  <data name="ResourceSearchResults_NoPhotos" xml:space="preserve">
+    <value>Żadne zdjęcia o tym nie mówią.</value>
+  </data>
+  <data name="ResourceSearchResults_NoDocuments" xml:space="preserve">
+    <value>Żadne dokumenty o tym nie mówią.</value>
+  </data>
+  <data name="TasksPanelDetail_EstimatedSpent" xml:space="preserve">
+    <value>{0} szacowane · {1} poświęcone</value>
+  </data>
+  <data name="TasksPanelDetail_Timeline" xml:space="preserve">
+    <value>Zadanie od {0:d} do {1}, w okresie od {2:d} do {3:d}</value>
+  </data>
+  <data name="TasksPanelDetail_TodayLower" xml:space="preserve">
+    <value>dzisiaj</value>
+  </data>
+  <data name="TasksPanelDetail_Real" xml:space="preserve">
+    <value>Rzeczywisty</value>
+  </data>
+  <data name="InputFileUpload_UpTo" xml:space="preserve">
+    <value>Do {0}.</value>
+  </data>
+  <data name="KntAlarmNoticesButton_One" xml:space="preserve">
+    <value>Alarmy: 1 powiadomienie</value>
+  </data>
+  <data name="KntAlarmNoticesButton_Many" xml:space="preserve">
+    <value>Alarmy: {0} powiadomień</value>
+  </data>
+  <data name="KntWindowLayout_OtherRepository" xml:space="preserve">
+    <value>To okno pracuje w repozytorium {0}; sesja została rozpoczęta w innym repozytorium. Zapisz to, co tu robisz, i zamknij okno.</value>
+  </data>
+  <data name="KntWindowLayout_OtherRepositoryNoName" xml:space="preserve">
+    <value>To okno pracuje w swoim repozytorium; sesja została rozpoczęta w innym repozytorium. Zapisz to, co tu robisz, i zamknij okno.</value>
+  </data>
+  <data name="AiActionsCard_TheAssistantWantsToDoThis" xml:space="preserve">
+    <value>Asystent chce zrobić to:</value>
+  </data>
+  <data name="AiActionsCard_Reject" xml:space="preserve">
+    <value>Odrzuć</value>
+  </data>
+  <data name="AiActionsCard_Accept" xml:space="preserve">
+    <value>Akceptuj</value>
+  </data>
+  <data name="AIAssistant_AIModel" xml:space="preserve">
+    <value>Model AI</value>
+  </data>
+  <data name="AIAssistant_NoAIProviders" xml:space="preserve">
+    <value>Brak dostawców AI</value>
+  </data>
+  <data name="AIAssistant_NewConversation" xml:space="preserve">
+    <value>Nowa rozmowa</value>
+  </data>
+  <data name="AIAssistant_OpenInANewWindow" xml:space="preserve">
+    <value>Otwórz w nowym oknie</value>
+  </data>
+  <data name="AIAssistant_AttachFilesYouCanAlsoPaste" xml:space="preserve">
+    <value>Załącz pliki (możesz je też wkleić lub upuścić tutaj)</value>
+  </data>
+  <data name="AIAssistant_AskTheAssistantCtrlEnterTo" xml:space="preserve">
+    <value>Zapytaj asystenta ... (Ctrl+Enter, aby wysłać)</value>
+  </data>
+  <data name="AIAssistant_StopTheAnswer" xml:space="preserve">
+    <value>Zatrzymaj odpowiedź</value>
+  </data>
+  <data name="AIAssistant_SendCtrlEnter" xml:space="preserve">
+    <value>Wyślij (Ctrl+Enter)</value>
+  </data>
+  <data name="AIAssistant_NoAIProvidersAreConfiguredIn" xml:space="preserve">
+    <value>Na serwerze nie skonfigurowano dostawców AI (sekcja "ai" jego konfiguracji).</value>
+  </data>
+  <data name="AIAssistant_TheAssistantIsStillAnsweringDo" xml:space="preserve">
+    <value>Asystent nadal odpowiada. Czy chcesz wyjść i utracić odpowiedź?</value>
+  </data>
+  <data name="AIAssistant_TheConversationCouldNotBeSaved" xml:space="preserve">
+    <value>Nie udało się zapisać rozmowy. Czy chcesz wyjść i utracić jej ostatnie wiadomości?</value>
+  </data>
+  <data name="AIAssistant_TooManyFiles" xml:space="preserve">
+    <value>Zbyt wiele plików</value>
+  </data>
+  <data name="AIAssistant_AMessageCanHaveFilesAt" xml:space="preserve">
+    <value>Wiadomość może mieć najwyżej {0} plików.</value>
+  </data>
+  <data name="AIAssistant_ThisModelDoesNotSeeImages" xml:space="preserve">
+    <value>Ten model nie widzi obrazów</value>
+  </data>
+  <data name="AIAssistant_WillNotReceiveItIsOnly" xml:space="preserve">
+    <value>{0} nie otrzyma {1}: jest to tylko zapisywane z rozmową.</value>
+  </data>
+  <data name="AIAssistant_FileTooBig" xml:space="preserve">
+    <value>Plik za duży</value>
+  </data>
+  <data name="AIAssistant_MBAtMost" xml:space="preserve">
+    <value>{0}: najwyżej {1:0.#} MB.</value>
+  </data>
+  <data name="AIAssistant_NoteCreated" xml:space="preserve">
+    <value>Utworzono notatkę #{0}: {1}</value>
+  </data>
+  <data name="AIAssistant_TheModelOfThisSessionIs" xml:space="preserve">
+    <value>{0} {1}, model tej sesji, nie jest już dostępny: kontynuowane z {2}.</value>
+  </data>
+  <data name="AIAssistant_ChangingTheAIProviderStartsA" xml:space="preserve">
+    <value>Zmiana dostawcy AI rozpoczyna nową rozmowę. Czy chcesz kontynuować?</value>
+  </data>
+  <data name="AIAssistant_TheConversationCouldNotBeSaved2" xml:space="preserve">
+    <value>Nie udało się zapisać rozmowy. Czy chcesz odrzucić jej ostatnie wiadomości?</value>
+  </data>
+  <data name="AiChatView_AskTheAssistantAnythingItCan" xml:space="preserve">
+    <value>Zapytaj asystenta o cokolwiek. Może też przeszukiwać Twoje notatki i tworzyć dla Ciebie zadania.</value>
+  </data>
+  <data name="AiChatView_Writing" xml:space="preserve">
+    <value>Pisanie</value>
+  </data>
+  <data name="AiSessionsList_Sessions" xml:space="preserve">
+    <value>Sesje</value>
+  </data>
+  <data name="AiSessionsList_NoSessionsYet" xml:space="preserve">
+    <value>Brak sesji.</value>
+  </data>
+  <data name="Atlas_TheAIOfThisRepository" xml:space="preserve">
+    <value>AI tego repozytorium</value>
+  </data>
+  <data name="Atlas_OnlyAnAdminChoosesTheAI" xml:space="preserve">
+    <value>Tylko Admin wybiera modele AI repozytorium.</value>
+  </data>
+  <data name="Atlas_OnlyAnAdminCreatesOrUpdates" xml:space="preserve">
+    <value>Tylko Admin tworzy lub aktualizuje indeks semantyczny.</value>
+  </data>
+  <data name="Atlas_OnlyAnAdminProcessesThePending" xml:space="preserve">
+    <value>Tylko Admin przetwarza oczekujące zasoby repozytorium.</value>
+  </data>
+  <data name="Atlas_OnlyAStaffUserOrHigher" xml:space="preserve">
+    <value>Tylko użytkownik Staff lub wyższy prosi o podsumowania.</value>
+  </data>
+  <data name="Atlas_OnlyAProjectManagerOrAnAdmin" xml:space="preserve">
+    <value>Tylko ProjectManager lub Admin planuje podsumowania.</value>
+  </data>
+  <data name="Atlas_OnlyAStaffUserOrHigher2" xml:space="preserve">
+    <value>Tylko użytkownik Staff lub wyższy wyodrębnia wiedzę.</value>
+  </data>
+  <data name="Atlas_OnlyAProjectManagerOrAnAdmin2" xml:space="preserve">
+    <value>Tylko ProjectManager lub Admin ocenia wyszukiwanie.</value>
+  </data>
+  <data name="AtlasExtraction_Request" xml:space="preserve">
+    <value>Żądanie</value>
+  </data>
+  <data name="AtlasExtraction_Format" xml:space="preserve">
+    <value>Format</value>
+  </data>
+  <data name="AtlasExtraction_WhereToSearch" xml:space="preserve">
+    <value>Gdzie szukać</value>
+  </data>
+  <data name="AtlasExtraction_SearchIn" xml:space="preserve">
+    <value>Szukaj w</value>
+  </data>
+  <data name="AtlasExtraction_TheExtraction" xml:space="preserve">
+    <value>Ekstrakcja</value>
+  </data>
+  <data name="AtlasExtraction_TheAIWritesItInA" xml:space="preserve">
+    <value>AI zapisuje je w nowej notatce, cytując przeczytane notatki. Notatki się nie zmieniają.</value>
+  </data>
+  <data name="AtlasExtraction_SaveIn" xml:space="preserve">
+    <value>Zapisz w</value>
+  </data>
+  <data name="AtlasExtraction_EstimatingTheAISplitsTheRequest" xml:space="preserve">
+    <value>Szacowanie: AI dzieli żądanie na pojęcia, a KNote wyszukuje notatki…</value>
+  </data>
+  <data name="AtlasExtraction_TheSavedExtractionsCouldNotBe" xml:space="preserve">
+    <value>Nie udało się odczytać zapisanych ekstrakcji.</value>
+  </data>
+  <data name="AtlasExtraction_Date" xml:space="preserve">
+    <value>Data</value>
+  </data>
+  <data name="AtlasExtraction_Sources" xml:space="preserve">
+    <value>Źródła</value>
+  </data>
+  <data name="AtlasExtraction_FromTo" xml:space="preserve">
+    <value>Od {0} do {1:N0}.</value>
+  </data>
+  <data name="AtlasGlossaryProposals_TheProposedTermsCouldNotBe" xml:space="preserve">
+    <value>Nie udało się odczytać proponowanych terminów.</value>
+  </data>
+  <data name="AtlasGlossarySection_TheTermsAcronymsAndProperNames" xml:space="preserve">
+    <value>Terminy, akronimy i nazwy własne repozytorium. AI otrzymuje tylko terminy, które pojawiają się w rozmowie.</value>
+  </data>
+  <data name="AtlasGlossarySection_TheGlossaryCouldNotBeRead" xml:space="preserve">
+    <value>Nie udało się odczytać słownika.</value>
+  </data>
+  <data name="AtlasGlossarySection_Terms" xml:space="preserve">
+    <value>Terminy</value>
+  </data>
+  <data name="AtlasGlossarySection_OpenInTheEditor" xml:space="preserve">
+    <value>Otwórz w edytorze</value>
+  </data>
+  <data name="AtlasKNoteInstructionsDialog_KNoteSInstructions" xml:space="preserve">
+    <value>Instrukcje KNote · {0}</value>
+  </data>
+  <data name="AtlasKnowledge_TheKnowledgeBaseCouldNotBe" xml:space="preserve">
+    <value>Nie udało się odczytać bazy wiedzy.</value>
+  </data>
+  <data name="AtlasKnowledge_Class" xml:space="preserve">
+    <value>Klasa</value>
+  </data>
+  <data name="AtlasKnowledge_Card" xml:space="preserve">
+    <value>Karta</value>
+  </data>
+  <data name="AtlasKnowledge_Written" xml:space="preserve">
+    <value>Napisano</value>
+  </data>
+  <data name="AtlasKnowledge_TheOneWriteNowUpdateNow" xml:space="preserve">
+    <value>To, którego używają «Napisz teraz», «Aktualizuj teraz» i «Przepisz».</value>
+  </data>
+  <data name="AtlasKnowledge_Notes" xml:space="preserve">
+    <value>Notatki</value>
+  </data>
+  <data name="AtlasKnowledge_Examples" xml:space="preserve">
+    <value>Przykłady</value>
+  </data>
+  <data name="AtlasKnowledge_Detail" xml:space="preserve">
+    <value>Szczegół</value>
+  </data>
+  <data name="AtlasKnowledge_Settings" xml:space="preserve">
+    <value>Ustawienia</value>
+  </data>
+  <data name="AtlasKnowledge_TheMostNotesACardReads" xml:space="preserve">
+    <value>Maksymalna liczba notatek, które czyta karta, od {0} do {1}.</value>
+  </data>
+  <data name="AtlasKnowledge_CreatedWritesIt" xml:space="preserve">
+    <value>Utworzono «{0}»: pisze ją «{1}».</value>
+  </data>
+  <data name="AtlasKnowledgeAddDialog_ChooseACard" xml:space="preserve">
+    <value>Wybierz kartę</value>
+  </data>
+  <data name="AtlasKnowledgeNewCardDialog_NewCard" xml:space="preserve">
+    <value>Nowa karta</value>
+  </data>
+  <data name="AtlasKnowledgeNewCardDialog_ACardOfTheKnowledgeBase" xml:space="preserve">
+    <value>Karta bazy wiedzy: KNote pisze ją na podstawie notatek, które o tym mówią.</value>
+  </data>
+  <data name="AtlasKnowledgeNewCardDialog_TheSubjectOfTheCardA" xml:space="preserve">
+    <value>Temat karty: komputer, osoba, firma…</value>
+  </data>
+  <data name="AtlasKnowledgeNewCardDialog_Classes" xml:space="preserve">
+    <value>Klasy</value>
+  </data>
+  <data name="AtlasKnowledgeNewCardDialog_TheClassesOfTheProfileOf" xml:space="preserve">
+    <value>Klasy profilu repozytorium.</value>
+  </data>
+  <data name="AtlasKnowledgeNewCardDialog_OtherClasses" xml:space="preserve">
+    <value>Inne klasy</value>
+  </data>
+  <data name="AtlasKnowledgeNewCardDialog_SeparatedByCommas" xml:space="preserve">
+    <value>Oddzielone przecinkami.</value>
+  </data>
+  <data name="AtlasKnowledgeNewCardDialog_NotesToStartFrom" xml:space="preserve">
+    <value>Notatki początkowe</value>
+  </data>
+  <data name="AtlasKnowledgeNewCardDialog_OptionalTheNotesItStartsFrom" xml:space="preserve">
+    <value>Opcjonalnie: notatki, od których zaczyna, według numerów (#12, #34).</value>
+  </data>
+  <data name="AtlasKnowledgeNewCardDialog_Create" xml:space="preserve">
+    <value>Utwórz</value>
+  </data>
+  <data name="AtlasKnowledgeProposeDialog_Propose" xml:space="preserve">
+    <value>Zaproponuj</value>
+  </data>
+  <data name="AtlasNoisePolicy_TheNoisePolicyCouldNotBe" xml:space="preserve">
+    <value>Nie udało się odczytać zasad szumu.</value>
+  </data>
+  <data name="AtlasNoisePolicy_OnlyAProjectManagerOrAnAdmin" xml:space="preserve">
+    <value>Tylko ProjectManager lub Admin zmienia zasady szumu.</value>
+  </data>
+  <data name="AtlasNoisePolicy_NoteTypesLeftOut" xml:space="preserve">
+    <value>Pominięte typy notatek</value>
+  </data>
+  <data name="AtlasNoisePolicy_TheRepositoryHasNoNoteTypes" xml:space="preserve">
+    <value>Repozytorium nie ma własnych typów notatek.</value>
+  </data>
+  <data name="AtlasNoisePolicy_AddFolder" xml:space="preserve">
+    <value>Dodaj folder…</value>
+  </data>
+  <data name="AtlasNoisePolicy_NoFolderIsLeftOutEach" xml:space="preserve">
+    <value>Żaden folder nie jest pominięty. Każdy folder jest pomijany osobno: jego podfoldery nie.</value>
+  </data>
+  <data name="AtlasNoisePolicy_RemoveFromTheList" xml:space="preserve">
+    <value>Usuń z listy</value>
+  </data>
+  <data name="AtlasNoisePolicy_CountAgain" xml:space="preserve">
+    <value>Policz ponownie</value>
+  </data>
+  <data name="AtlasNoisePolicy_CountTheNotesAgainWithThe" xml:space="preserve">
+    <value>Policz ponownie notatki, z wprowadzonymi w międzyczasie zmianami</value>
+  </data>
+  <data name="AtlasNoisePolicy_DiscardChanges" xml:space="preserve">
+    <value>Odrzuć zmiany</value>
+  </data>
+  <data name="AtlasNoisePolicy_SavePolicy" xml:space="preserve">
+    <value>Zapisz zasady</value>
+  </data>
+  <data name="AtlasNoisePolicy_KNoteSOwnFoldersAreAlways" xml:space="preserve">
+    <value>Własne foldery KNote są zawsze pomijane.</value>
+  </data>
+  <data name="AtlasPeriodSummary_FromTheBeginning" xml:space="preserve">
+    <value>Od początku</value>
+  </data>
+  <data name="AtlasPeriodSummary_TheFolderAndItsSubfolders" xml:space="preserve">
+    <value>Folder i jego podfoldery.</value>
+  </data>
+  <data name="AtlasPeriodSummary_Keywords" xml:space="preserve">
+    <value>Słowa kluczowe</value>
+  </data>
+  <data name="AtlasPeriodSummary_AsInTheSearchToLeave" xml:space="preserve">
+    <value>Jak w wyszukiwaniu: ! aby pominąć słowo, frazy w cudzysłowie.</value>
+  </data>
+  <data name="AtlasPeriodSummary_ByMeaningAmongTheNotesOf" xml:space="preserve">
+    <value>Według znaczenia, wśród notatek z okresu.</value>
+  </data>
+  <data name="AtlasPeriodSummary_TheSelectionCouldNotBePrepared" xml:space="preserve">
+    <value>Nie udało się przygotować zaznaczenia.</value>
+  </data>
+  <data name="AtlasPeriodSummary_NoteRelevance" xml:space="preserve">
+    <value>Istotność notatek (#{0})</value>
+  </data>
+  <data name="AtlasPeriodSummary_ReviewSelection" xml:space="preserve">
+    <value>Przejrzyj zaznaczenie…</value>
+  </data>
+  <data name="AtlasPeriodSummary_Summary" xml:space="preserve">
+    <value>Podsumowanie</value>
+  </data>
+  <data name="AtlasPeriodSummary_TheAIReadsTheNotesThat" xml:space="preserve">
+    <value>AI czyta uwzględnione notatki partiami i pisze podsumowanie w nowej notatce folderu «KNote Summary», cytując je jako #123. Notatki się nie zmieniają.</value>
+  </data>
+  <data name="AtlasPeriodSummary_Subject" xml:space="preserve">
+    <value>Temat</value>
+  </data>
+  <data name="AtlasPeriodSummary_Classify" xml:space="preserve">
+    <value>Klasyfikuj</value>
+  </data>
+  <data name="AtlasPeriodSummary_ReviewSelection2" xml:space="preserve">
+    <value>Przejrzyj zaznaczenie</value>
+  </data>
+  <data name="AtlasPersonalization_TheContextTheAIReceivesIn" xml:space="preserve">
+    <value>Kontekst, który AI otrzymuje w tym repozytorium</value>
+  </data>
+  <data name="AtlasPersonalization_TheAIReceivesThisContextIn" xml:space="preserve">
+    <value>AI otrzymuje ten kontekst w każdym zadaniu, aby znać twoje repozytorium: do czego służy, jego słownictwo i jak ma pracować. Profil, słownik i instrukcje to notatki folderu «KNote Atlas»: piszesz je w edytorze notatek, a zapisuje je tylko ProjectManager lub Admin.</value>
+  </data>
+  <data name="AtlasProfileSection_ItTellsTheAIWhatThis" xml:space="preserve">
+    <value>Mówi AI, do czego służy to repozytorium. AI otrzymuje je we wszystkich swoich zadaniach.</value>
+  </data>
+  <data name="AtlasProfileSection_TheProfileCouldNotBeRead" xml:space="preserve">
+    <value>Nie udało się odczytać profilu.</value>
+  </data>
+  <data name="AtlasPromptSection_TheTextTheAIGetsAs" xml:space="preserve">
+    <value>Tekst, który otrzymuje AI, w postaci, w jakiej jest wysyłany. Dodawane są terminy ze słownika, które pojawiają się w tekście testowym.</value>
+  </data>
+  <data name="AtlasPromptSection_Task" xml:space="preserve">
+    <value>Zadanie</value>
+  </data>
+  <data name="AtlasPromptSection_TestText" xml:space="preserve">
+    <value>Tekst testowy</value>
+  </data>
+  <data name="AtlasPromptSection_ShowItsTerms" xml:space="preserve">
+    <value>Pokaż jej terminy</value>
+  </data>
+  <data name="AtlasPromptSection_WhatTheAIReceivesCouldNot" xml:space="preserve">
+    <value>Nie udało się złożyć tego, co otrzymuje AI.</value>
+  </data>
+  <data name="AtlasRepositoryModels_TheModelsEveryoneWorkingWithThis" xml:space="preserve">
+    <value>Modele, których używają wszyscy pracujący z tym repozytorium: model embeddingów wyszukiwania według znaczenia (wszystkie jego notatki są nim indeksowane) i LLM zalecany do jego zadań AI. To, gdzie działa każdy model, ustawia się w każdej instalacji (jej dostawcy AI).</value>
+  </data>
+  <data name="AtlasRepositoryModels_TheModelsCouldNotBeRead" xml:space="preserve">
+    <value>Nie udało się odczytać modeli.</value>
+  </data>
+  <data name="AtlasRepositoryModels_EmbeddingModel" xml:space="preserve">
+    <value>Model embeddingów</value>
+  </data>
+  <data name="AtlasRepositoryModels_NoneNoSearchByMeaning" xml:space="preserve">
+    <value>Brak: brak wyszukiwania według znaczenia</value>
+  </data>
+  <data name="AtlasRepositoryModels_Dimensions" xml:space="preserve">
+    <value>Wymiary</value>
+  </data>
+  <data name="AtlasRepositoryModels_EmptyTheModelSOwnFewer" xml:space="preserve">
+    <value>Puste: wartość modelu. Mniej tylko w modelach do tego przystosowanych.</value>
+  </data>
+  <data name="AtlasRepositoryModels_QueryInstruction" xml:space="preserve">
+    <value>Instrukcja zapytania</value>
+  </data>
+  <data name="AtlasRepositoryModels_SentBeforeEachSearchForThe" xml:space="preserve">
+    <value>Wysyłana przed każdym wyszukiwaniem, dla modeli, które jej oczekują (Qwen3-Embedding). Pusta: samo wyszukiwanie.</value>
+  </data>
+  <data name="AtlasRepositoryModels_RecommendedLLM" xml:space="preserve">
+    <value>Zalecany LLM</value>
+  </data>
+  <data name="AtlasRepositoryModels_None" xml:space="preserve">
+    <value>Brak</value>
+  </data>
+  <data name="AtlasRepositoryModels_SaveModels" xml:space="preserve">
+    <value>Zapisz modele</value>
+  </data>
+  <data name="AtlasRepositoryModels_APaidModelBuildingTheIndex" xml:space="preserve">
+    <value>Płatny model: tworzenie indeksu wysyła treść każdej notatki do dostawcy.</value>
+  </data>
+  <data name="AtlasRepositoryModels_ChangingItMeansBuildingTheSemantic" xml:space="preserve">
+    <value>Zmiana oznacza ponowne zbudowanie indeksu semantycznego.</value>
+  </data>
+  <data name="AtlasRepositoryModels_APaidModelTheAITasks" xml:space="preserve">
+    <value>Płatny model: zadania AI wysyłają treść notatek do dostawcy.</value>
+  </data>
+  <data name="AtlasRepositoryModels_OptionalTheModelTheAITasks" xml:space="preserve">
+    <value>Opcjonalnie: model, którego mają używać zadania AI tego repozytorium.</value>
+  </data>
+  <data name="AtlasRepositoryModels_NotAvailableInThisServer" xml:space="preserve">
+    <value>{0} (niedostępne na tym serwerze)</value>
+  </data>
+  <data name="AtlasRepositoryModels_TheRepositoryUsesTheEmbeddingModel" xml:space="preserve">
+    <value>Repozytorium używa modelu embeddingów {0}. Przy innym modelu lub innych wymiarach jego indeks semantyczny trzeba zbudować od nowa. Zmienić go?</value>
+  </data>
+  <data name="AtlasRepositoryModels_ChangeTheEmbeddingModel" xml:space="preserve">
+    <value>Zmień model embeddingów</value>
+  </data>
+  <data name="AtlasResources_WhatIsPendingCouldNotBe" xml:space="preserve">
+    <value>Nie udało się odczytać tego, co oczekuje.</value>
+  </data>
+  <data name="AtlasReviewSelectionDialog_NoNote" xml:space="preserve">
+    <value>Brak notatki.</value>
+  </data>
+  <data name="AtlasReviewSelectionDialog_In" xml:space="preserve">
+    <value>W</value>
+  </data>
+  <data name="AtlasReviewSelectionDialog_Reason" xml:space="preserve">
+    <value>Powód</value>
+  </data>
+  <data name="AtlasReviewSelectionDialog_Doubtful" xml:space="preserve">
+    <value>Wątpliwa</value>
+  </data>
+  <data name="AtlasReviewSelectionDialog_Out" xml:space="preserve">
+    <value>Poza</value>
+  </data>
+  <data name="AtlasReviewSourcesDialog_Read" xml:space="preserve">
+    <value>Przeczytano</value>
+  </data>
+  <data name="AtlasReviewSourcesDialog_Concept" xml:space="preserve">
+    <value>Pojęcie</value>
+  </data>
+  <data name="AtlasReviewSourcesDialog_Why" xml:space="preserve">
+    <value>Dlaczego</value>
+  </data>
+  <data name="AtlasScheduledSummaries_New" xml:space="preserve">
+    <value>Nowy…</value>
+  </data>
+  <data name="AtlasScheduledSummaries_Edit" xml:space="preserve">
+    <value>Edytuj…</value>
+  </data>
+  <data name="AtlasScheduledSummaries_RunNow" xml:space="preserve">
+    <value>Uruchom teraz</value>
+  </data>
+  <data name="AtlasScheduledSummaries_OpenLastSummary" xml:space="preserve">
+    <value>Otwórz ostatnie podsumowanie</value>
+  </data>
+  <data name="AtlasScheduledSummaries_NextTime" xml:space="preserve">
+    <value>Następnym razem</value>
+  </data>
+  <data name="AtlasScheduledSummaries_LastResult" xml:space="preserve">
+    <value>Ostatni wynik</value>
+  </data>
+  <data name="AtlasScheduledSummaries_NotEmailed" xml:space="preserve">
+    <value>Nie wysłano e-mailem</value>
+  </data>
+  <data name="AtlasScheduledSummaries_NewScheduledSummary" xml:space="preserve">
+    <value>Nowe zaplanowane podsumowanie</value>
+  </data>
+  <data name="AtlasScheduledSummaries_EditScheduledSummary" xml:space="preserve">
+    <value>Edytuj zaplanowane podsumowanie</value>
+  </data>
+  <data name="AtlasScheduledSummaries_DeleteScheduledSummary" xml:space="preserve">
+    <value>Usuń zaplanowane podsumowanie</value>
+  </data>
+  <data name="AtlasScheduledSummaryEdit_ScheduledSummary" xml:space="preserve">
+    <value>Zaplanowane podsumowanie</value>
+  </data>
+  <data name="AtlasScheduledSummaryEdit_ANewScheduledSummary" xml:space="preserve">
+    <value>Nowe zaplanowane podsumowanie.</value>
+  </data>
+  <data name="AtlasScheduledSummaryEdit_Frequency" xml:space="preserve">
+    <value>Częstotliwość</value>
+  </data>
+  <data name="AtlasScheduledSummaryEdit_Weekly" xml:space="preserve">
+    <value>Co tydzień</value>
+  </data>
+  <data name="AtlasScheduledSummaryEdit_Monthly" xml:space="preserve">
+    <value>Co miesiąc</value>
+  </data>
+  <data name="AtlasScheduledSummaryEdit_DayOfTheWeek" xml:space="preserve">
+    <value>Dzień tygodnia</value>
+  </data>
+  <data name="AtlasScheduledSummaryEdit_ItSummarizesThePreviousWeekMonday" xml:space="preserve">
+    <value>Podsumowuje poprzedni tydzień, od poniedziałku do niedzieli.</value>
+  </data>
+  <data name="AtlasScheduledSummaryEdit_DayOfTheMonth" xml:space="preserve">
+    <value>Dzień miesiąca</value>
+  </data>
+  <data name="AtlasScheduledSummaryEdit_From1To28ItSummarizes" xml:space="preserve">
+    <value>Od 1 do 28. Podsumowuje poprzedni miesiąc.</value>
+  </data>
+  <data name="AtlasScheduledSummaryEdit_OfTheInstallationThatMakesIt" xml:space="preserve">
+    <value>Instalacji, która je wykonuje.</value>
+  </data>
+  <data name="AtlasScheduledSummaryEdit_TheNotesOfThePeriodAs" xml:space="preserve">
+    <value>Notatki okresu, jak w «Podsumowanie okresu».</value>
+  </data>
+  <data name="AtlasScheduledSummaryEdit_EmptyTheNameAndTheDates" xml:space="preserve">
+    <value>Puste: nazwa i daty okresu.</value>
+  </data>
+  <data name="AtlasScheduledSummaryEdit_EmailAddresses" xml:space="preserve">
+    <value>Adresy e-mail</value>
+  </data>
+  <data name="AtlasSemanticIndex_TheMeaningOfEveryNoteIts" xml:space="preserve">
+    <value>Znaczenie każdej notatki (jej dane, tekst, zadania i opisane zasoby), obliczone modelem embeddingów repozytorium, którego używa wyszukiwanie według znaczenia. Zmienione notatki są aktualizowane przed każdym wyszukiwaniem według znaczenia lub przyciskiem Aktualizuj teraz.</value>
+  </data>
+  <data name="AtlasSemanticIndex_TheStatusOfTheIndexCould" xml:space="preserve">
+    <value>Nie udało się odczytać stanu indeksu.</value>
+  </data>
+  <data name="AtlasSemanticIndex_TheRepositoryHasNoEmbeddingModel" xml:space="preserve">
+    <value>Repozytorium nie ma modelu embeddingów: wybierz jeden powyżej, aby utworzyć jego indeks.</value>
+  </data>
+  <data name="AtlasSemanticIndex_Rebuild" xml:space="preserve">
+    <value>Przebuduj</value>
+  </data>
+  <data name="AtlasSemanticIndex_CreateIndex" xml:space="preserve">
+    <value>Utwórz indeks</value>
+  </data>
+  <data name="AtlasSemanticIndex_UpdateNow" xml:space="preserve">
+    <value>Aktualizuj teraz</value>
+  </data>
+  <data name="AtlasSemanticIndex_RemoveThisIndex" xml:space="preserve">
+    <value>Usuń ten indeks</value>
+  </data>
+  <data name="AtlasSemanticIndex_RemoveTheIndexOfTheModel" xml:space="preserve">
+    <value>Usunąć indeks modelu {0} ({1} fragmentów)?</value>
+  </data>
+  <data name="AtlasSemanticIndex_RemoveAnIndex" xml:space="preserve">
+    <value>Usuń indeks</value>
+  </data>
+  <data name="AtlasTaskPromptsSection_EachTaskOfKNoteAtlasHas" xml:space="preserve">
+    <value>Każde zadanie KNote Atlas ma instrukcje KNote. Notatka z instrukcjami uzupełnia je lub zastępuje w tym repozytorium (stałe reguły KNote zawsze obowiązują).</value>
+  </data>
+  <data name="AtlasTaskPromptsSection_TheTaskInstructionsCouldNotBe" xml:space="preserve">
+    <value>Nie udało się odczytać instrukcji zadania.</value>
+  </data>
+  <data name="AtlasTaskPromptsSection_Customize" xml:space="preserve">
+    <value>Dostosuj</value>
+  </data>
+  <data name="AtlasTaskPromptsSection_SeeKNoteS" xml:space="preserve">
+    <value>Zobacz te od KNote</value>
+  </data>
+  <data name="AtlasTaskPromptsSection_Added" xml:space="preserve">
+    <value>Dodano (#{0})</value>
+  </data>
+  <data name="AtlasTaskPromptsSection_Replaced" xml:space="preserve">
+    <value>Zastąpiono (#{0})</value>
+  </data>
+  <data name="AtlasTaskPromptsSection_KNoteS" xml:space="preserve">
+    <value>Własne KNote</value>
+  </data>
+  <data name="SearchEvaluation_TestQueries" xml:space="preserve">
+    <value>Zapytania testowe</value>
+  </data>
+  <data name="SearchEvaluation_TheSearchesToMeasureWithThe" xml:space="preserve">
+    <value>Wyszukiwania do zmierzenia, z notatkami, które powinny znaleźć, w notatce «Search test queries» folderu «KNote Atlas». Pisz wyszukiwania, które naprawdę wykonujesz, własnymi słowami, bez patrzenia na notatki.</value>
+  </data>
+  <data name="SearchEvaluation_TheTestQueriesCouldNotBe" xml:space="preserve">
+    <value>Nie udało się odczytać zapytań testowych.</value>
+  </data>
+  <data name="SearchEvaluation_ReadAgain" xml:space="preserve">
+    <value>Przeczytaj ponownie</value>
+  </data>
+  <data name="SearchEvaluation_Indexes" xml:space="preserve">
+    <value>Indeksy</value>
+  </data>
+  <data name="SearchEvaluation_TheIndexesOfTheRepositoryTo" xml:space="preserve">
+    <value>Indeksy repozytorium do porównania: bieżący i zachowane z innych modeli (utwórz jeden, zmieniając model embeddingów repozytorium i wracając). Indeks można wybrać, jeśli ten serwer ma jego model.</value>
+  </data>
+  <data name="SearchEvaluation_TheRepositoryHasNoSemanticIndex" xml:space="preserve">
+    <value>Repozytorium nie ma jeszcze indeksu semantycznego (Panel administracyjny › KNote Atlas).</value>
+  </data>
+  <data name="SearchEvaluation_Current" xml:space="preserve">
+    <value> (bieżąca)</value>
+  </data>
+  <data name="SearchEvaluation_ItsModelIsNotInThis" xml:space="preserve">
+    <value>· jego modelu nie ma na tym serwerze</value>
+  </data>
+  <data name="SearchEvaluation_Evaluate" xml:space="preserve">
+    <value>Oceń</value>
+  </data>
+  <data name="SearchEvaluation_SavedAs" xml:space="preserve">
+    <value>Zapisano jako #{0}</value>
+  </data>
+  <data name="SearchEvaluation_SaveAsNote" xml:space="preserve">
+    <value>Zapisz jako notatkę</value>
+  </data>
+  <data name="ChatRoom_ConnectAgain" xml:space="preserve">
+    <value>Połącz ponownie</value>
+  </data>
+  <data name="ChatRoom_StopFollowingThisThread" xml:space="preserve">
+    <value>Przestań obserwować ten wątek</value>
+  </data>
+  <data name="ChatRoom_NewThread" xml:space="preserve">
+    <value>Nowy wątek</value>
+  </data>
+  <data name="ChatRoom_ChooseAThread" xml:space="preserve">
+    <value>Wybierz wątek</value>
+  </data>
+  <data name="ChatRoom_PickAThreadOnTheRight" xml:space="preserve">
+    <value>Wybierz wątek po prawej, aby go czytać i w nim pisać, lub rozpocznij nowy.</value>
+  </data>
+  <data name="ChatRoom_WriteAMessageMarkdownOrPaste" xml:space="preserve">
+    <value>Napisz wiadomość (Markdown) albo wklej lub upuść obraz ... Enter, aby wysłać, Shift+Enter, aby przejść do nowego wiersza</value>
+  </data>
+  <data name="ChatRoom_ChooseAThreadFirst" xml:space="preserve">
+    <value>Najpierw wybierz wątek</value>
+  </data>
+  <data name="ChatRoom_TheImageIsSentToThe" xml:space="preserve">
+    <value>Obraz zostanie wysłany do wyświetlanego wątku.</value>
+  </data>
+  <data name="ChatRoom_ImageTooBig" xml:space="preserve">
+    <value>Obraz za duży</value>
+  </data>
+  <data name="ChatRoom_OnlyImages" xml:space="preserve">
+    <value>Tylko obrazy</value>
+  </data>
+  <data name="ChatRoom_OnlyImagesPngJpgGifWebp" xml:space="preserve">
+    <value>Do pokoju czatu można wysyłać tylko obrazy (png, jpg, gif, webp).</value>
+  </data>
+  <data name="ChatRoom_Connected" xml:space="preserve">
+    <value>Połączono</value>
+  </data>
+  <data name="ChatRoom_Connecting" xml:space="preserve">
+    <value>Łączenie</value>
+  </data>
+  <data name="ChatRoom_Reconnecting" xml:space="preserve">
+    <value>Ponowne łączenie</value>
+  </data>
+  <data name="ChatRoom_NotAllowed" xml:space="preserve">
+    <value>Niedozwolone</value>
+  </data>
+  <data name="ChatRoom_Disconnected" xml:space="preserve">
+    <value>Rozłączono</value>
+  </data>
+  <data name="ChatRoomThreadNew_ANewConversationOfTheChat" xml:space="preserve">
+    <value>Nowa rozmowa czatu, otwarta dla wszystkich użytkowników Staff.</value>
+  </data>
+  <data name="ChatRoomThreadNew_WhatTheThreadIsAboutIt" xml:space="preserve">
+    <value>O czym jest wątek. Nie można tego później zmienić.</value>
+  </data>
+  <data name="ChatRoomThreadsList_Threads" xml:space="preserve">
+    <value>Wątki</value>
+  </data>
+  <data name="ChatRoomThreadsList_NoThreadsYet" xml:space="preserve">
+    <value>Brak wątków.</value>
+  </data>
+  <data name="ChatRoomThreadsList_StartTheFirstOneWithNew" xml:space="preserve">
+    <value>Rozpocznij pierwszy za pomocą Nowy wątek.</value>
+  </data>
+  <data name="ChatRoomThreadsList_FollowedItsNewMessagesAreNotified" xml:space="preserve">
+    <value>Obserwowany: jego nowe wiadomości są zgłaszane</value>
+  </data>
+  <data name="AIAssistant_ImagesAreSentTo" xml:space="preserve">
+    <value>Obrazy są wysyłane do {0}.</value>
+  </data>
+  <data name="AtlasGlossarySection_NoGlossaryYet" xml:space="preserve">
+    <value>To repozytorium nie ma jeszcze słownika.</value>
+  </data>
+  <data name="AtlasNoisePolicy_FoldersLeftOut" xml:space="preserve">
+    <value>Pominięte foldery ({0})</value>
+  </data>
+  <data name="AtlasProfileSection_NoProfileYet" xml:space="preserve">
+    <value>To repozytorium nie ma jeszcze profilu.</value>
+  </data>
+  <data name="AtlasProfileSection_Words" xml:space="preserve">
+    <value>{0} słów (zalecane: do {1})</value>
+  </data>
+  <data name="AtlasRepositoryModels_NoEmbeddingsProvider" xml:space="preserve">
+    <value>Ten serwer nie ma dostawcy embeddingów z modelem {0}: wyszukiwanie według znaczenia nie będzie tu działać.</value>
+  </data>
+  <data name="AtlasRepositoryModels_NoChatProvider" xml:space="preserve">
+    <value>Ten serwer nie ma dostawcy czatu z modelem {0}: zadania AI użyją tu innego.</value>
+  </data>
+  <data name="AtlasScheduledSummaries_NoRecommendedLlm" xml:space="preserve">
+    <value>{0}: nie jest wykonywane żadne zaplanowane podsumowanie, dopóki go nie będzie mieć.</value>
+  </data>
+  <data name="AtlasScheduledSummaries_MadeWith" xml:space="preserve">
+    <value>Wykonano przy użyciu zalecanego LLM repozytorium, {0}.</value>
+  </data>
+  <data name="AtlasScheduledSummaries_NotSent" xml:space="preserve">
+    <value>Nie wysłano: {0}</value>
+  </data>
+  <data name="AtlasSemanticIndex_Model" xml:space="preserve">
+    <value>· model {0}</value>
+  </data>
+  <data name="AtlasSemanticIndex_NoEmbeddingsProvider" xml:space="preserve">
+    <value>Ten serwer nie ma dostawcy embeddingów z modelem {0}: nie można tu utworzyć ani zaktualizować indeksu.</value>
+  </data>
+  <data name="AtlasSemanticIndex_IndexesOfOtherModels" xml:space="preserve">
+    <value>Indeksy innych modeli</value>
+  </data>
+  <data name="AtlasSemanticIndex_KeptToCompare" xml:space="preserve">
+    <value>(zachowane do porównania)</value>
+  </data>
+  <data name="AtlasSemanticIndex_NotesFragments" xml:space="preserve">
+    <value>{0} · {1} notatek · {2} fragmentów</value>
+  </data>
+  <data name="SearchEvaluation_NotesFragments" xml:space="preserve">
+    <value>· {0} notatek · {1} fragmentów</value>
+  </data>
+  <data name="SearchEvaluation_AndMore" xml:space="preserve">
+    <value>… i jeszcze {0}.</value>
+  </data>
+  <data name="SearchEvaluation_AlsoWithoutInstruction" xml:space="preserve">
+    <value>Także bez instrukcji zapytania («{0}»)</value>
+  </data>
+  <data name="SearchEvaluation_QueryOf" xml:space="preserve">
+    <value>Zapytanie {0} z {1}…</value>
+  </data>
+  <data name="AiSessionsList_Tokens" xml:space="preserve">
+    <value>{0} tokenów</value>
+  </data>
+  <data name="ChatRoom_Online" xml:space="preserve">
+    <value>{0} online</value>
+  </data>
+  <data name="ChatRoomThreadNew_TopicRequired" xml:space="preserve">
+    <value>Temat jest wymagany.</value>
+  </data>
+  <data name="AttributeEdit_InvalidAttributeIdentifier" xml:space="preserve">
+    <value>Nieprawidłowy identyfikator atrybutu.</value>
+  </data>
+  <data name="Attribute_AnAttributeIsAFieldThat" xml:space="preserve">
+    <value>Atrybut to pole, które notatki mogą wypełnić.</value>
+  </data>
+  <data name="Attribute_Behavior" xml:space="preserve">
+    <value>Zachowanie</value>
+  </data>
+  <data name="Attribute_WhatTheAttributeHoldsAndWhich" xml:space="preserve">
+    <value>Co zawiera atrybut i które notatki go mają.</value>
+  </data>
+  <data name="Attribute_DataType" xml:space="preserve">
+    <value>Typ danych</value>
+  </data>
+  <data name="Attribute_OnlyTheNotesOfThisType" xml:space="preserve">
+    <value>Mają go tylko notatki tego typu. Puste: wszystkie notatki.</value>
+  </data>
+  <data name="Attribute_AllTheNotes" xml:space="preserve">
+    <value>Wszystkie notatki</value>
+  </data>
+  <data name="Attribute_PositionAmongTheNoteSAttributes" xml:space="preserve">
+    <value>Pozycja wśród atrybutów notatki.</value>
+  </data>
+  <data name="Attribute_RequiredValue" xml:space="preserve">
+    <value>Wymagana wartość</value>
+  </data>
+  <data name="Attribute_ANoteCanTBeSaved" xml:space="preserve">
+    <value>Bez tego notatki nie można zapisać.</value>
+  </data>
+  <data name="Attribute_Values" xml:space="preserve">
+    <value>Wartości</value>
+  </data>
+  <data name="Attribute_TheTagsANoteCanChoose" xml:space="preserve">
+    <value>Tagi, które może wybrać notatka (kilka).</value>
+  </data>
+  <data name="Attribute_TheValuesANoteCanChoose" xml:space="preserve">
+    <value>Wartości, które może wybrać notatka (jedną).</value>
+  </data>
+  <data name="Attribute_AddValue" xml:space="preserve">
+    <value>Dodaj wartość</value>
+  </data>
+  <data name="Attribute_NoValuesYetAddTheFirst" xml:space="preserve">
+    <value>Brak wartości: dodaj pierwszą.</value>
+  </data>
+  <data name="Attribute_EditValue" xml:space="preserve">
+    <value>Edytuj wartość</value>
+  </data>
+  <data name="Attribute_DeleteValue" xml:space="preserve">
+    <value>Usuń wartość</value>
+  </data>
+  <data name="Attribute_NewAttribute" xml:space="preserve">
+    <value>Nowy atrybut</value>
+  </data>
+  <data name="Attribute_EditAttribute" xml:space="preserve">
+    <value>Edytuj atrybut</value>
+  </data>
+  <data name="Attribute_ANewFieldForTheNotes" xml:space="preserve">
+    <value>Nowe pole dla notatek.</value>
+  </data>
+  <data name="Attribute_SaveAttribute" xml:space="preserve">
+    <value>Zapisz atrybut.</value>
+  </data>
+  <data name="Attribute_AreYouSureYouWantDelete" xml:space="preserve">
+    <value>Czy na pewno usunąć tę wartość tabelaryczną atrybutu?</value>
+  </data>
+  <data name="Attribute_EditAttributeTabulatedValue" xml:space="preserve">
+    <value>Edytuj wartość tabelaryczną atrybutu</value>
+  </data>
+  <data name="AttributesIndex_NewAttribute" xml:space="preserve">
+    <value>Nowy atrybut ...</value>
+  </data>
+  <data name="AttributesIndex_EditAttribute" xml:space="preserve">
+    <value>Edytuj atrybut ...</value>
+  </data>
+  <data name="AttributesIndex_DeleteAttribute" xml:space="preserve">
+    <value>Usuń atrybut ...</value>
+  </data>
+  <data name="AttributesIndex_Required" xml:space="preserve">
+    <value>Wymagane</value>
+  </data>
+  <data name="AttributesIndex_AreYouSureYouWantDelete" xml:space="preserve">
+    <value>Czy na pewno usunąć atrybut - {0})?</value>
+  </data>
+  <data name="AttributeValueEditor_NewValue" xml:space="preserve">
+    <value>Nowa wartość</value>
+  </data>
+  <data name="AttributeValueEditor_PositionInTheListOfValues" xml:space="preserve">
+    <value>Pozycja na liście wartości.</value>
+  </data>
+  <data name="AttributeValueEditor_EditAttributeTabulatedValue" xml:space="preserve">
+    <value>Edytuj wartość tabelaryczną atrybutu.</value>
+  </data>
+  <data name="AdminLogin_MyProfile" xml:space="preserve">
+    <value>Mój profil</value>
+  </data>
+  <data name="AdminLogin_SignOut" xml:space="preserve">
+    <value>Wyloguj się</value>
+  </data>
+  <data name="AdminLogin_Login" xml:space="preserve">
+    <value>Zaloguj</value>
+  </data>
+  <data name="ChangePassword_CurrentPassword" xml:space="preserve">
+    <value>Bieżące hasło</value>
+  </data>
+  <data name="ChangePassword_NewPassword" xml:space="preserve">
+    <value>Nowe hasło</value>
+  </data>
+  <data name="ChangePassword_ConfirmTheNewPassword" xml:space="preserve">
+    <value>Potwierdź nowe hasło</value>
+  </data>
+  <data name="ChangePassword_YourSessionsInOtherBrowsersAnd" xml:space="preserve">
+    <value>Twoje sesje w innych przeglądarkach i na innych urządzeniach zostaną zamknięte.</value>
+  </data>
+  <data name="ChangePassword_AtLeastCharactersNotYourUser" xml:space="preserve">
+    <value>Co najmniej {0} znaków, nie Twoja nazwa użytkownika.</value>
+  </data>
+  <data name="ChangePassword_EnterYourCurrentPassword" xml:space="preserve">
+    <value>Wprowadź bieżące hasło.</value>
+  </data>
+  <data name="ChangePassword_TheNewPasswordAndItsConfirmation" xml:space="preserve">
+    <value>Nowe hasło i jego potwierdzenie nie są takie same.</value>
+  </data>
+  <data name="ChooseRepository_YourUserHasAccessToSeveral" xml:space="preserve">
+    <value>Twój użytkownik ma dostęp do kilku repozytoriów.</value>
+  </data>
+  <data name="ChooseRepository_Repository" xml:space="preserve">
+    <value>Repozytorium</value>
+  </data>
+  <data name="ChooseRepository_TheOneYouAreInIs" xml:space="preserve">
+    <value>Zaznaczone jest to, w którym jesteś.</value>
+  </data>
+  <data name="ForgotPassword_WeLlSendYouALink" xml:space="preserve">
+    <value>Wyślemy Ci link do ustawienia nowego.</value>
+  </data>
+  <data name="ForgotPassword_UserNameOrEmail" xml:space="preserve">
+    <value>Nazwa użytkownika lub e-mail</value>
+  </data>
+  <data name="ForgotPassword_TheLinkGoesToTheEmail" xml:space="preserve">
+    <value>Link trafia na e-mail twojego użytkownika.</value>
+  </data>
+  <data name="ForgotPassword_CheckYourInboxAndTheSpam" xml:space="preserve">
+    <value>Sprawdź skrzynkę odbiorczą (i folder spamu): link działa raz i przez krótki czas.</value>
+  </data>
+  <data name="ForgotPassword_SendLink" xml:space="preserve">
+    <value>Wyślij link</value>
+  </data>
+  <data name="ForgotPassword_EnterYourUserNameOrYour" xml:space="preserve">
+    <value>Wprowadź nazwę użytkownika lub e-mail.</value>
+  </data>
+  <data name="Login_SignInAgainToChooseAnother" xml:space="preserve">
+    <value>Zaloguj się ponownie, aby wybrać inne repozytorium.</value>
+  </data>
+  <data name="Login_WelcomeTo" xml:space="preserve">
+    <value>Witaj w {0}.</value>
+  </data>
+  <data name="Login_UserName" xml:space="preserve">
+    <value>Nazwa użytkownika</value>
+  </data>
+  <data name="Login_Password" xml:space="preserve">
+    <value>Hasło</value>
+  </data>
+  <data name="Logout_Logout" xml:space="preserve">
+    <value>Wyloguj ...</value>
+  </data>
+  <data name="Register_CreateAccount" xml:space="preserve">
+    <value>Utwórz konto</value>
+  </data>
+  <data name="Register_RegisterToUse" xml:space="preserve">
+    <value>Zarejestruj się, aby korzystać z {0}.</value>
+  </data>
+  <data name="Register_ToSignIn" xml:space="preserve">
+    <value>Do logowania.</value>
+  </data>
+  <data name="Register_FullName" xml:space="preserve">
+    <value>Imię i nazwisko</value>
+  </data>
+  <data name="Register_RegisterUser" xml:space="preserve">
+    <value>Zarejestruj użytkownika</value>
+  </data>
+  <data name="ResetPassword_ThisLinkIsNotCompleteAsk" xml:space="preserve">
+    <value>Ten link jest niekompletny. Poproś o nowy za pomocą „Nie pamiętasz hasła?” w oknie logowania.</value>
+  </data>
+  <data name="ResetPassword_YourNewPasswordIsSetAnd" xml:space="preserve">
+    <value>Twoje nowe hasło jest ustawione i jesteś zalogowany.</value>
+  </data>
+  <data name="UserProfile_Account" xml:space="preserve">
+    <value>Konto</value>
+  </data>
+  <data name="UserProfile_WhoYouAreAndHowTo" xml:space="preserve">
+    <value>Kim jesteś i jak się z Tobą skontaktować.</value>
+  </data>
+  <data name="UserProfile_ToSignInOnlyAnAdministrator" xml:space="preserve">
+    <value>Do logowania. Zmienić to może tylko administrator.</value>
+  </data>
+  <data name="UserProfile_WhereAForgottenPasswordIsReset" xml:space="preserve">
+    <value>Gdzie resetuje się zapomniane hasło.</value>
+  </data>
+  <data name="UserProfile_NeededToChangeTheEmail" xml:space="preserve">
+    <value>Potrzebne do zmiany e-maila.</value>
+  </data>
+  <data name="UserProfile_EnterYourCurrentPasswordToChange" xml:space="preserve">
+    <value>Wprowadź bieżące hasło, aby zmienić e-mail.</value>
+  </data>
+  <data name="UserProfile_DoYouWantToLeaveAnd" xml:space="preserve">
+    <value>Czy chcesz wyjść i utracić zmiany?</value>
+  </data>
+  <data name="HomeFolders_HomeFolders" xml:space="preserve">
+    <value>Foldery startowe</value>
+  </data>
+  <data name="LocalAiProviderEdit_AIProvider" xml:space="preserve">
+    <value>Dostawca AI</value>
+  </data>
+  <data name="LocalAiProviderEdit_ANewAIProvider" xml:space="preserve">
+    <value>Nowy dostawca AI.</value>
+  </data>
+  <data name="LocalAiProviderEdit_Alias" xml:space="preserve">
+    <value>Alias</value>
+  </data>
+  <data name="LocalAiProviderEdit_TheNameYouChooseItBy" xml:space="preserve">
+    <value>Nazwa, po której go wybierasz.</value>
+  </data>
+  <data name="LocalAiProviderEdit_Kind" xml:space="preserve">
+    <value>Rodzaj</value>
+  </data>
+  <data name="LocalAiProviderEdit_AChatModelTheAIAssistant" xml:space="preserve">
+    <value>Model czatu (asystent AI) lub model embeddingów (wyszukiwanie według znaczenia).</value>
+  </data>
+  <data name="LocalAiProviderEdit_Chat" xml:space="preserve">
+    <value>Czat</value>
+  </data>
+  <data name="LocalAiProviderEdit_Embeddings" xml:space="preserve">
+    <value>Embeddingi</value>
+  </data>
+  <data name="LocalAiProviderEdit_Provider" xml:space="preserve">
+    <value>Dostawca</value>
+  </data>
+  <data name="LocalAiProviderEdit_OnlyOllamaAndOpenAIOfferEmbedding" xml:space="preserve">
+    <value>Tylko Ollama i OpenAI oferują modele embeddingów.</value>
+  </data>
+  <data name="LocalAiProviderEdit_Host" xml:space="preserve">
+    <value>Host</value>
+  </data>
+  <data name="LocalAiProviderEdit_WhereOllamaRunsForExampleHttp" xml:space="preserve">
+    <value>Gdzie działa Ollama, na przykład http://localhost:11434.</value>
+  </data>
+  <data name="LocalAiProviderEdit_ContextSize" xml:space="preserve">
+    <value>Rozmiar kontekstu</value>
+  </data>
+  <data name="LocalAiProviderEdit_WebSearchAPIKey" xml:space="preserve">
+    <value>Klucz API wyszukiwania w sieci</value>
+  </data>
+  <data name="LocalAiProviderEdit_RemoveTheSavedWebSearchKey" xml:space="preserve">
+    <value>Usuń zapisany klucz wyszukiwania internetowego</value>
+  </data>
+  <data name="LocalAiProviderEdit_APIKey" xml:space="preserve">
+    <value>Klucz API</value>
+  </data>
+  <data name="LocalAiProviderEdit_SavedLeaveItEmptyToKeep" xml:space="preserve">
+    <value>Zapisany: pozostaw puste, aby go zachować.</value>
+  </data>
+  <data name="LocalAiProviderEdit_TheKeyTheProviderGivesYou" xml:space="preserve">
+    <value>Klucz, który daje ci dostawca. Jest przechowywany w postaci zaszyfrowanej.</value>
+  </data>
+  <data name="LocalAiProviderEdit_Test" xml:space="preserve">
+    <value>Testuj</value>
+  </data>
+  <data name="LocalAiProviderEdit_Testing" xml:space="preserve">
+    <value>Testowanie...</value>
+  </data>
+  <data name="LocalAiProviderEdit_HowMuchTextTheModelReads" xml:space="preserve">
+    <value>Ile tekstu model czyta naraz, w tokenach (na przykład 131072). Puste: wartość modelu. Każda zmiana powoduje, że Ollama ponownie ładuje model.</value>
+  </data>
+  <data name="LocalAiProviderEdit_OptionalTheKeyOfAnOllama" xml:space="preserve">
+    <value>Opcjonalnie: klucz konta ollama.com, aby asystent mógł wyszukiwać w Internecie (wyszukiwarka internetowa ollama.com). Model nadal działa tam, gdzie wskazuje Host. Jest przechowywany w postaci zaszyfrowanej.</value>
+  </data>
+  <data name="LocalAiProviderEdit_TheEmbeddingModelForExampleQwen3" xml:space="preserve">
+    <value>Model embeddingów, na przykład qwen3-embedding:0.6b lub text-embedding-3-small.</value>
+  </data>
+  <data name="LocalAiProviderEdit_TheModelOfTheProviderFor" xml:space="preserve">
+    <value>Model dostawcy, na przykład gpt-4o-mini, claude-haiku-4-5 lub qwen3.5:9b.</value>
+  </data>
+  <data name="LocalAiProviders_AIProviders" xml:space="preserve">
+    <value>Dostawcy AI</value>
+  </data>
+  <data name="LocalAiProviders_TheAIModelsThisComputerUses" xml:space="preserve">
+    <value>Modele AI, których używa ten komputer (OpenAI, Anthropic lub Ollama): modele czatu dla asystenta AI (pierwszy jest domyślny) i modele embeddingów do wyszukiwania według znaczenia.</value>
+  </data>
+  <data name="LocalAiProviders_AddProvider" xml:space="preserve">
+    <value>Dodaj dostawcę</value>
+  </data>
+  <data name="LocalAiProviders_Paid" xml:space="preserve">
+    <value> (płatny)</value>
+  </data>
+  <data name="LocalAiProviders_WebSearchKeySaved" xml:space="preserve">
+    <value>Zapisano klucz wyszukiwania w sieci</value>
+  </data>
+  <data name="LocalAiProviders_Saved" xml:space="preserve">
+    <value>Zapisano</value>
+  </data>
+  <data name="LocalAiProviders_MakeDefault" xml:space="preserve">
+    <value>Ustaw jako domyślne</value>
+  </data>
+  <data name="LocalAiProviders_NewAIProvider" xml:space="preserve">
+    <value>Nowy dostawca AI</value>
+  </data>
+  <data name="LocalAiProviders_EditAIProvider" xml:space="preserve">
+    <value>Edytuj dostawcę AI</value>
+  </data>
+  <data name="LocalAiProviders_RemoveTheAIProviderAndIts" xml:space="preserve">
+    <value>Usunąć dostawcę AI - {0} - i jego klucz API?</value>
+  </data>
+  <data name="LocalAiProviders_RemoveAIProvider" xml:space="preserve">
+    <value>Usuń dostawcę AI</value>
+  </data>
+  <data name="LocalEmailSettings_EMail" xml:space="preserve">
+    <value>E-mail</value>
+  </data>
+  <data name="LocalEmailSettings_TheAccountTheEmailAlarmsAre" xml:space="preserve">
+    <value>Konto, z którego wysyłane są alarmy e-mail. Włącza się je w każdym repozytorium: Zadania w tle › Zaplanowane › Ustawienia. Gmail wymaga hasła aplikacji (zobacz podręcznik).</value>
+  </data>
+  <data name="LocalEmailSettings_SMTPServer" xml:space="preserve">
+    <value>Serwer SMTP</value>
+  </data>
+  <data name="LocalEmailSettings_Port" xml:space="preserve">
+    <value>Port</value>
+  </data>
+  <data name="LocalEmailSettings_SenderSAddress" xml:space="preserve">
+    <value>Adres nadawcy</value>
+  </data>
+  <data name="LocalEmailSettings_SenderSName" xml:space="preserve">
+    <value>Nazwa nadawcy</value>
+  </data>
+  <data name="LocalEmailSettings_EmptyTheSenderSAddress" xml:space="preserve">
+    <value>Puste: adres nadawcy.</value>
+  </data>
+  <data name="LocalEmailSettings_KeptEncrypted" xml:space="preserve">
+    <value>Przechowywane w postaci zaszyfrowanej.</value>
+  </data>
+  <data name="LocalEmailSettings_SecureConnectionSSLTLS" xml:space="preserve">
+    <value>Bezpieczne połączenie (SSL/TLS)</value>
+  </data>
+  <data name="LocalEmailSettings_SaveEMail" xml:space="preserve">
+    <value>Zapisz e-mail</value>
+  </data>
+  <data name="LocalRepositories_Repositories" xml:space="preserve">
+    <value>Repozytoria</value>
+  </data>
+  <data name="LocalRepositories_TheNotebooksOfThisComputerUnlinking" xml:space="preserve">
+    <value>Notesy tego komputera. Odłączenie notesu usuwa go tylko z listy: jego baza danych nigdy nie jest usuwana.</value>
+  </data>
+  <data name="LocalRepositories_NewRepository" xml:space="preserve">
+    <value>Nowe repozytorium</value>
+  </data>
+  <data name="LocalRepositories_LinkExistingDatabase" xml:space="preserve">
+    <value>Połącz istniejącą bazę danych</value>
+  </data>
+  <data name="LocalRepositories_LinkSQLServer" xml:space="preserve">
+    <value>Połącz SQL Server</value>
+  </data>
+  <data name="LocalRepositories_NotOpen" xml:space="preserve">
+    <value>Nie otwarto</value>
+  </data>
+  <data name="LocalRepositories_Database" xml:space="preserve">
+    <value>Baza danych</value>
+  </data>
+  <data name="LocalRepositories_ResourcesFolder" xml:space="preserve">
+    <value>Folder zasobów</value>
+  </data>
+  <data name="LocalRepositories_Rename" xml:space="preserve">
+    <value>Zmień nazwę</value>
+  </data>
+  <data name="LocalRepositories_Unlink" xml:space="preserve">
+    <value>Odłącz</value>
+  </data>
+  <data name="LocalRepositories_UnlinkTheRepositoryItIsOnly" xml:space="preserve">
+    <value>Odłączyć repozytorium - {0} -? Zostanie tylko usunięte z listy: jego baza danych ({1}) nie zostanie usunięta.</value>
+  </data>
+  <data name="LocalRepositoryAdd_DatabaseFile" xml:space="preserve">
+    <value>Plik bazy danych</value>
+  </data>
+  <data name="LocalRepositoryAdd_TheFullPathOfTheDb" xml:space="preserve">
+    <value>Pełna ścieżka pliku .db na tym komputerze, na przykład baza danych aplikacji desktopowej.</value>
+  </data>
+  <data name="LocalRepositoryAdd_ConnectionString" xml:space="preserve">
+    <value>Parametry połączenia</value>
+  </data>
+  <data name="LocalRepositoryAdd_AsInTheDesktopAppIt" xml:space="preserve">
+    <value>Jak w aplikacji desktopowej. Jest przechowywany w postaci zaszyfrowanej.</value>
+  </data>
+  <data name="LocalRepositoryAdd_AsTheAppShowsIt" xml:space="preserve">
+    <value>Tak, jak pokazuje to aplikacja.</value>
+  </data>
+  <data name="LocalRepositoryAdd_EmptyTheNameKeptInThe" xml:space="preserve">
+    <value>Puste: nazwa zapisana w bazie danych.</value>
+  </data>
+  <data name="LocalRepositoryAdd_ORM" xml:space="preserve">
+    <value>ORM</value>
+  </data>
+  <data name="LocalRepositoryAdd_HowTheDatabaseIsReadEntity" xml:space="preserve">
+    <value>Jak odczytywana jest baza danych. Entity Framework, chyba że wiesz, że potrzebujesz Dappera.</value>
+  </data>
+  <data name="LocalRepositoryAdd_WhereTheImagesAndAttachedFiles" xml:space="preserve">
+    <value>Gdzie są obrazy i załączone pliki jego notatek.</value>
+  </data>
+  <data name="LocalRepositoryAdd_InTheDesktopAppTheResources" xml:space="preserve">
+    <value>W aplikacji desktopowej folder zasobów repozytorium. Puste: nowy folder w folderze danych.</value>
+  </data>
+  <data name="LocalRepositoryAdd_Container" xml:space="preserve">
+    <value>Kontener</value>
+  </data>
+  <data name="LocalRepositoryAdd_TheFolderInsideItTheDesktop" xml:space="preserve">
+    <value>Folder wewnątrz niego (domyślny w aplikacji desktopowej: KntCntResources).</value>
+  </data>
+  <data name="LocalRepositoryAdd_Link" xml:space="preserve">
+    <value>Link</value>
+  </data>
+  <data name="LocalRepositoryAdd_LinkSQLServerDatabase" xml:space="preserve">
+    <value>Połącz bazę danych SQL Server</value>
+  </data>
+  <data name="LocalRepositoryAdd_ASQLiteDatabaseOfThisComputer" xml:space="preserve">
+    <value>Baza danych SQLite tego komputera.</value>
+  </data>
+  <data name="LocalRepositoryAdd_ADatabaseOfASQLServer" xml:space="preserve">
+    <value>Baza danych serwera SQL Server.</value>
+  </data>
+  <data name="LocalRepositoryAdd_AnEmptySQLiteDatabaseInThe" xml:space="preserve">
+    <value>Pusta baza danych SQLite w folderze danych.</value>
+  </data>
+  <data name="LocalRepositoryRename_KeptInTheRepositorySDatabase" xml:space="preserve">
+    <value>Przechowywane w bazie danych repozytorium: aplikacja desktopowa też je pokazuje.</value>
+  </data>
+  <data name="LocalServerSettings_LocalServer" xml:space="preserve">
+    <value>Serwer lokalny</value>
+  </data>
+  <data name="LocalServerSettings_KNoteLocalRunsInThisComputer" xml:space="preserve">
+    <value>KNote Local działa tylko na tym komputerze. Twoje notatki, ustawienia i dzienniki są w jego folderze danych.</value>
+  </data>
+  <data name="LocalServerSettings_TheLocalServerHasStoppedTo" xml:space="preserve">
+    <value>Serwer lokalny został zatrzymany. Aby ponownie używać KNote, otwórz go z jego programu uruchamiającego (ikona KNote).</value>
+  </data>
+  <data name="LocalServerSettings_Address" xml:space="preserve">
+    <value>Adres</value>
+  </data>
+  <data name="LocalServerSettings_DataFolder" xml:space="preserve">
+    <value>Folder danych</value>
+  </data>
+  <data name="LocalServerSettings_AppliesTheNextTimeTheLocal" xml:space="preserve">
+    <value>Obowiązuje przy następnym uruchomieniu lokalnego serwera.</value>
+  </data>
+  <data name="LocalServerSettings_StopTheLocalServerKNoteWon" xml:space="preserve">
+    <value>Zatrzymać serwer lokalny? KNote nie będzie działać, dopóki nie otworzysz go ponownie z jego programu uruchamiającego.</value>
+  </data>
+  <data name="LocalServerSettings_Stop" xml:space="preserve">
+    <value>Zatrzymaj</value>
+  </data>
+  <data name="LocalSettingsIndex_SettingsOfKNoteLocalInThis" xml:space="preserve">
+    <value>Ustawienia KNote Local na tym komputerze</value>
+  </data>
+  <data name="TraceNoteTypeEdit_EditTraceNoteType" xml:space="preserve">
+    <value>Edytuj typ powiązania</value>
+  </data>
+  <data name="TraceNoteTypeEdit_LoadingTraceNoteType" xml:space="preserve">
+    <value>Ładowanie typu powiązania ...</value>
+  </data>
+  <data name="TraceNoteTypeEdit_InvalidTraceNoteTypeIdentifier" xml:space="preserve">
+    <value>Nieprawidłowy identyfikator typu powiązania.</value>
+  </data>
+  <data name="TraceNoteType_ATypeSaysWhatATrace" xml:space="preserve">
+    <value>Typ mówi, co oznacza powiązanie między dwiema notatkami (zależy od, następuje po, duplikuje...).</value>
+  </data>
+  <data name="TraceNoteType_ANewTypeOfTraceBetween" xml:space="preserve">
+    <value>Nowy typ powiązania między notatkami.</value>
+  </data>
+  <data name="TraceNoteType_SaveTraceNoteType" xml:space="preserve">
+    <value>Zapisz typ powiązania.</value>
+  </data>
+  <data name="TraceNoteTypeNew_NewTraceNoteType" xml:space="preserve">
+    <value>Nowy typ powiązania</value>
+  </data>
+  <data name="TraceNoteTypesIndex_NewType" xml:space="preserve">
+    <value>Nowy typ ...</value>
+  </data>
+  <data name="TraceNoteTypesIndex_EditType" xml:space="preserve">
+    <value>Edytuj typ ...</value>
+  </data>
+  <data name="TraceNoteTypesIndex_DeleteType" xml:space="preserve">
+    <value>Usuń typ ...</value>
+  </data>
+  <data name="TraceNoteTypesIndex_AreYouSureYouWantDelete" xml:space="preserve">
+    <value>Czy na pewno usunąć typ powiązania - {0} -?</value>
+  </data>
+  <data name="TypeEdit_EditNoteType" xml:space="preserve">
+    <value>Edytuj typ notatki</value>
+  </data>
+  <data name="TypeEdit_LoadingNoteType" xml:space="preserve">
+    <value>Ładowanie typu notatki ...</value>
+  </data>
+  <data name="TypeEdit_InvalidNoteTypeIdentifier" xml:space="preserve">
+    <value>Nieprawidłowy identyfikator typu notatki.</value>
+  </data>
+  <data name="Type_ATypeGroupsNotesThatShare" xml:space="preserve">
+    <value>Typ grupuje notatki, które mają wspólne atrybuty.</value>
+  </data>
+  <data name="Type_ANewTypeOfNote" xml:space="preserve">
+    <value>Nowy typ notatki.</value>
+  </data>
+  <data name="Type_SaveNoteType" xml:space="preserve">
+    <value>Zapisz typ notatki.</value>
+  </data>
+  <data name="TypeNew_NewNoteType" xml:space="preserve">
+    <value>Nowy typ notatki</value>
+  </data>
+  <data name="TypesIndex_AreYouSureYouWantDelete" xml:space="preserve">
+    <value>Czy na pewno usunąć typ notatki - {0})?</value>
+  </data>
+  <data name="UserEdit_EditUser" xml:space="preserve">
+    <value>Edytuj użytkownika</value>
+  </data>
+  <data name="UserEdit_InvalidUserIdentifier" xml:space="preserve">
+    <value>Nieprawidłowy identyfikator użytkownika.</value>
+  </data>
+  <data name="User_WhoTheUserIsAndHow" xml:space="preserve">
+    <value>Kim jest użytkownik i jak się z nim skontaktować.</value>
+  </data>
+  <data name="User_Roles" xml:space="preserve">
+    <value>Role</value>
+  </data>
+  <data name="User_WhatTheUserCanDoThe" xml:space="preserve">
+    <value>Co użytkownik może robić. Liczy się najwyższa wybrana rola.</value>
+  </data>
+  <data name="User_ANewUserOfTheApp" xml:space="preserve">
+    <value>Nowy użytkownik aplikacji.</value>
+  </data>
+  <data name="User_ReadsTheNotes" xml:space="preserve">
+    <value>Czyta notatki.</value>
+  </data>
+  <data name="User_CreatesAndEditsNotesAndUses" xml:space="preserve">
+    <value>Tworzy i edytuje notatki oraz korzysta z asystenta AI.</value>
+  </data>
+  <data name="User_AlsoManagesFoldersAndNoteTypes" xml:space="preserve">
+    <value>Zarządza też folderami i typami notatek.</value>
+  </data>
+  <data name="User_ManagesEverythingUsersIncluded" xml:space="preserve">
+    <value>Zarządza wszystkim, łącznie z użytkownikami.</value>
+  </data>
+  <data name="User_SaveUser" xml:space="preserve">
+    <value>Zapisz użytkownika.</value>
+  </data>
+  <data name="UserNew_NewUser" xml:space="preserve">
+    <value>Nowy użytkownik</value>
+  </data>
+  <data name="UserSetPassword_TheSessionsTheUserHasOpen" xml:space="preserve">
+    <value>Otwarte sesje użytkownika zostaną zamknięte. Przekaż mu nowe hasło w bezpieczny sposób.</value>
+  </data>
+  <data name="UsersIndex_NewUser" xml:space="preserve">
+    <value>Nowy użytkownik ...</value>
+  </data>
+  <data name="UsersIndex_EditUser" xml:space="preserve">
+    <value>Edytuj użytkownika ...</value>
+  </data>
+  <data name="UsersIndex_DeleteUser" xml:space="preserve">
+    <value>Usuń użytkownika ...</value>
+  </data>
+  <data name="UsersIndex_AreYouSureYouWantDelete" xml:space="preserve">
+    <value>Czy na pewno usunąć użytkownika - {0} - ({1})?</value>
+  </data>
+  <data name="ResetPassword_SetIn" xml:space="preserve">
+    <value>Twoje nowe hasło jest ustawione w: {0}.</value>
+  </data>
+</root>

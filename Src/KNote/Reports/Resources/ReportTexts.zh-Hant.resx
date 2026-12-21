@@ -1,0 +1,348 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <resheader name="resmimetype">
+    <value>text/microsoft-resx</value>
+  </resheader>
+  <resheader name="version">
+    <value>2.0</value>
+  </resheader>
+  <resheader name="reader">
+    <value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <resheader name="writer">
+    <value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <data name="Field_Folder" xml:space="preserve">
+    <value>資料夾</value>
+  </data>
+  <data name="Field_Topic" xml:space="preserve">
+    <value>主題</value>
+  </data>
+  <data name="Field_Tags" xml:space="preserve">
+    <value>標籤</value>
+  </data>
+  <data name="Field_Status" xml:space="preserve">
+    <value>狀態</value>
+  </data>
+  <data name="Field_Created" xml:space="preserve">
+    <value>已建立</value>
+  </data>
+  <data name="Field_Modified" xml:space="preserve">
+    <value>已修改</value>
+  </data>
+  <data name="Field_Priority" xml:space="preserve">
+    <value>優先順序</value>
+  </data>
+  <data name="Field_NoteType" xml:space="preserve">
+    <value>筆記類型</value>
+  </data>
+  <data name="Field_Description" xml:space="preserve">
+    <value>描述</value>
+  </data>
+  <data name="Field_Note" xml:space="preserve">
+    <value>筆記</value>
+  </data>
+  <data name="Field_Similarity" xml:space="preserve">
+    <value>相似度</value>
+  </data>
+  <data name="Field_Repository" xml:space="preserve">
+    <value>存放庫</value>
+  </data>
+  <data name="Field_Generated" xml:space="preserve">
+    <value>已產生</value>
+  </data>
+  <data name="Field_Attribute" xml:space="preserve">
+    <value>屬性</value>
+  </data>
+  <data name="Field_Notes" xml:space="preserve">
+    <value>筆記</value>
+  </data>
+  <data name="Report_PageOfPages" xml:space="preserve">
+    <value>第 {0} 頁，共 {1} 頁</value>
+  </data>
+  <data name="Report_NoTopic" xml:space="preserve">
+    <value>(無主題)</value>
+  </data>
+  <data name="Report_WebPage" xml:space="preserve">
+    <value>網頁：{0}</value>
+  </data>
+  <data name="Report_NoNotesInList" xml:space="preserve">
+    <value>此清單中沒有筆記。</value>
+  </data>
+  <data name="Report_ListTextFilter" xml:space="preserve">
+    <value>清單文字篩選：{0}</value>
+  </data>
+  <data name="Report_FileNameFallback" xml:space="preserve">
+    <value>KNote 報告</value>
+  </data>
+  <data name="Report_NoteNotExists" xml:space="preserve">
+    <value>筆記不存在。</value>
+  </data>
+  <data name="Report_NoFolderSelected" xml:space="preserve">
+    <value>未選取資料夾。</value>
+  </data>
+  <data name="Hygiene_Title" xml:space="preserve">
+    <value>存放庫整理</value>
+  </data>
+  <data name="Hygiene_PossibleDuplicates" xml:space="preserve">
+    <value>可能重複項目</value>
+  </data>
+  <data name="Hygiene_PossibleDuplicatesHelp" xml:space="preserve">
+    <value>內容幾乎相同的筆記組；也可能是兩個版本或一份翻譯。在任一筆記的«連結»索引標籤中按«忽略»，即可將該組從此清單移除。</value>
+  </data>
+  <data name="Hygiene_OtherNote" xml:space="preserve">
+    <value>其他筆記</value>
+  </data>
+  <data name="Hygiene_ShortForgotten" xml:space="preserve">
+    <value>被遺忘的簡短筆記</value>
+  </data>
+  <data name="Hygiene_ShortForgottenHelp" xml:space="preserve">
+    <value>少於 {0} 個字元，沒有作用中的檔案、工作或提醒，且 {1} 個月未修改。</value>
+  </data>
+  <data name="Hygiene_Characters" xml:space="preserve">
+    <value>字元</value>
+  </data>
+  <data name="Hygiene_LonelyFolders" xml:space="preserve">
+    <value>沒有內容或只有一則筆記的資料夾</value>
+  </data>
+  <data name="Hygiene_WithoutSubfolders" xml:space="preserve">
+    <value>不含子資料夾。</value>
+  </data>
+  <data name="Hygiene_ItsOnlyNote" xml:space="preserve">
+    <value>其唯一的筆記</value>
+  </data>
+  <data name="Hygiene_Empty" xml:space="preserve">
+    <value>空白</value>
+  </data>
+  <data name="Hygiene_SystemNote" xml:space="preserve">
+    <value>系統筆記</value>
+  </data>
+  <data name="Hygiene_LostFiles" xml:space="preserve">
+    <value>遺失的檔案</value>
+  </data>
+  <data name="Hygiene_LostFilesHelp" xml:space="preserve">
+    <value>其筆記仍列出但不在資源資料夾中的檔案。請從備份將其複製到該處；若沒有備份，請重新附加或從其筆記中刪除。</value>
+  </data>
+  <data name="Hygiene_File" xml:space="preserve">
+    <value>檔案</value>
+  </data>
+  <data name="Hygiene_NothingFound" xml:space="preserve">
+    <value>找不到任何內容。</value>
+  </data>
+  <data name="Detail_Title" xml:space="preserve">
+    <value>筆記詳細資料</value>
+  </data>
+  <data name="Detail_FileNameNew" xml:space="preserve">
+    <value>筆記 - {0}</value>
+  </data>
+  <data name="Detail_FileName" xml:space="preserve">
+    <value>筆記 {0} - {1}</value>
+  </data>
+  <data name="Detail_NoteNumber" xml:space="preserve">
+    <value>筆記編號</value>
+  </data>
+  <data name="Detail_New" xml:space="preserve">
+    <value>(新)</value>
+  </data>
+  <data name="Detail_FolderNumber" xml:space="preserve">
+    <value>資料夾編號</value>
+  </data>
+  <data name="Detail_NewNote" xml:space="preserve">
+    <value>新增筆記</value>
+  </data>
+  <data name="Detail_NewNoteNotice" xml:space="preserve">
+    <value>尚未儲存：依編輯器中顯示的樣子列印。</value>
+  </data>
+  <data name="Detail_UnsavedChanges" xml:space="preserve">
+    <value>未儲存的變更</value>
+  </data>
+  <data name="Detail_UnsavedChangesNotice" xml:space="preserve">
+    <value>依編輯器中顯示的樣子列印，包括尚未儲存的變更。</value>
+  </data>
+  <data name="Detail_Properties" xml:space="preserve">
+    <value>屬性</value>
+  </data>
+  <data name="Detail_NoDescription" xml:space="preserve">
+    <value>無描述。</value>
+  </data>
+  <data name="Detail_Attributes" xml:space="preserve">
+    <value>屬性</value>
+  </data>
+  <data name="Detail_NoAttributes" xml:space="preserve">
+    <value>沒有屬性。</value>
+  </data>
+  <data name="Detail_Value" xml:space="preserve">
+    <value>數值</value>
+  </data>
+  <data name="Detail_Resources" xml:space="preserve">
+    <value>資源</value>
+  </data>
+  <data name="Detail_NoResources" xml:space="preserve">
+    <value>沒有資源。</value>
+  </data>
+  <data name="Detail_Tasks" xml:space="preserve">
+    <value>工作</value>
+  </data>
+  <data name="Detail_NoTasks" xml:space="preserve">
+    <value>沒有工作。</value>
+  </data>
+  <data name="Detail_Task" xml:space="preserve">
+    <value>工作</value>
+  </data>
+  <data name="Detail_Responsible" xml:space="preserve">
+    <value>負責人</value>
+  </data>
+  <data name="Detail_Dates" xml:space="preserve">
+    <value>日期</value>
+  </data>
+  <data name="Detail_Effort" xml:space="preserve">
+    <value>工作量</value>
+  </data>
+  <data name="Detail_Resolved" xml:space="preserve">
+    <value>已解決</value>
+  </data>
+  <data name="Detail_Pending" xml:space="preserve">
+    <value>待處理</value>
+  </data>
+  <data name="Detail_PriorityN" xml:space="preserve">
+    <value>優先順序 {0}</value>
+  </data>
+  <data name="Detail_Start" xml:space="preserve">
+    <value>開始</value>
+  </data>
+  <data name="Detail_End" xml:space="preserve">
+    <value>結束</value>
+  </data>
+  <data name="Detail_ExpectedStart" xml:space="preserve">
+    <value>預計開始</value>
+  </data>
+  <data name="Detail_ExpectedEnd" xml:space="preserve">
+    <value>預計結束</value>
+  </data>
+  <data name="Detail_Estimated" xml:space="preserve">
+    <value>已預估</value>
+  </data>
+  <data name="Detail_Spent" xml:space="preserve">
+    <value>已花費</value>
+  </data>
+  <data name="Detail_Difficulty" xml:space="preserve">
+    <value>難度</value>
+  </data>
+  <data name="Detail_TraceNotes" xml:space="preserve">
+    <value>連結</value>
+  </data>
+  <data name="Detail_TraceNotesFrom" xml:space="preserve">
+    <value>連結自</value>
+  </data>
+  <data name="Detail_TraceNotesTo" xml:space="preserve">
+    <value>連結到</value>
+  </data>
+  <data name="Detail_None" xml:space="preserve">
+    <value>無。</value>
+  </data>
+  <data name="Detail_Number" xml:space="preserve">
+    <value>數字</value>
+  </data>
+  <data name="Detail_Type" xml:space="preserve">
+    <value>類型</value>
+  </data>
+  <data name="Detail_Order" xml:space="preserve">
+    <value>順序</value>
+  </data>
+  <data name="Detail_Weight" xml:space="preserve">
+    <value>權重</value>
+  </data>
+  <data name="Detail_FileKind" xml:space="preserve">
+    <value>檔案</value>
+  </data>
+  <data name="Book_Title" xml:space="preserve">
+    <value>筆記書</value>
+  </data>
+  <data name="Book_FileNamePrefix" xml:space="preserve">
+    <value>書</value>
+  </data>
+  <data name="Book_OneChapter" xml:space="preserve">
+    <value>1 章</value>
+  </data>
+  <data name="Book_Chapters" xml:space="preserve">
+    <value>{0} 章</value>
+  </data>
+  <data name="Book_Contents" xml:space="preserve">
+    <value>目錄</value>
+  </data>
+  <data name="Book_Chapter" xml:space="preserve">
+    <value>第 {0} 章</value>
+  </data>
+  <data name="Book_NoText" xml:space="preserve">
+    <value>此筆記沒有文字。</value>
+  </data>
+  <data name="List_Title" xml:space="preserve">
+    <value>筆記清單</value>
+  </data>
+  <data name="List_NoFolderSelected" xml:space="preserve">
+    <value>(未選取資料夾)</value>
+  </data>
+  <data name="List_SearchHeading" xml:space="preserve">
+    <value>搜尋: {0}</value>
+  </data>
+  <data name="List_FilterHeading" xml:space="preserve">
+    <value>篩選：{0}</value>
+  </data>
+  <data name="List_FolderNumber" xml:space="preserve">
+    <value>資料夾編號 {0}</value>
+  </data>
+  <data name="List_SearchedByMeaning" xml:space="preserve">
+    <value>已依意義搜尋</value>
+  </data>
+  <data name="List_SearchedIn" xml:space="preserve">
+    <value>已搜尋: {0}</value>
+  </data>
+  <data name="List_FileNamePrefix" xml:space="preserve">
+    <value>筆記</value>
+  </data>
+  <data name="List_FileSearch" xml:space="preserve">
+    <value>搜尋 {0}</value>
+  </data>
+  <data name="List_FileFilter" xml:space="preserve">
+    <value>篩選 {0}</value>
+  </data>
+  <data name="List_DescriptionAlsoTasks" xml:space="preserve">
+    <value>{0}（也在工作中）</value>
+  </data>
+  <data name="List_DescriptionAlsoResources" xml:space="preserve">
+    <value>{0}（也在資源中）</value>
+  </data>
+  <data name="List_DescriptionAlsoBoth" xml:space="preserve">
+    <value>{0}（也在工作和資源中）</value>
+  </data>
+  <data name="List_FolderAndSubfolders" xml:space="preserve">
+    <value>{0}（及子資料夾）</value>
+  </data>
+  <data name="List_TalksAbout" xml:space="preserve">
+    <value>談論</value>
+  </data>
+  <data name="List_NoCriteria" xml:space="preserve">
+    <value>(無條件)</value>
+  </data>
+  <data name="List_ScopeTopic" xml:space="preserve">
+    <value>主題</value>
+  </data>
+  <data name="List_ScopeDescription" xml:space="preserve">
+    <value>說明</value>
+  </data>
+  <data name="List_ScopeTasks" xml:space="preserve">
+    <value>工作</value>
+  </data>
+  <data name="List_ScopeResources" xml:space="preserve">
+    <value>資源</value>
+  </data>
+  <data name="List_NotesOfLoaded" xml:space="preserve">
+    <value>{0}/{1}</value>
+  </data>
+  <data name="List_OneNote" xml:space="preserve">
+    <value>1 則筆記</value>
+  </data>
+  <data name="List_NotesCount" xml:space="preserve">
+    <value>{0} 則筆記</value>
+  </data>
+</root>

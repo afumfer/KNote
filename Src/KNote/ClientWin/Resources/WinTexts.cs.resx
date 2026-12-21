@@ -1,0 +1,4377 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <resheader name="resmimetype">
+    <value>text/microsoft-resx</value>
+  </resheader>
+  <resheader name="version">
+    <value>2.0</value>
+  </resheader>
+  <resheader name="reader">
+    <value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <resheader name="writer">
+    <value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <data name="AiPromptViewForm_LabelSummary" xml:space="preserve">
+    <value>Velikost a vrstvy</value>
+  </data>
+  <data name="AiPromptViewForm_ButtonClose" xml:space="preserve">
+    <value>&amp;Zavřít</value>
+  </data>
+  <data name="AiPromptViewForm_Text" xml:space="preserve">
+    <value>Co dostává AI</value>
+  </data>
+  <data name="AiProviderEditorForm_LabelHost" xml:space="preserve">
+    <value>Hostitel (Ollama):</value>
+  </data>
+  <data name="AiProviderEditorForm_LabelApiKey" xml:space="preserve">
+    <value>Klíč API (volitelný):</value>
+  </data>
+  <data name="AiProviderEditorForm_LabelModelName" xml:space="preserve">
+    <value>Model:</value>
+  </data>
+  <data name="AiProviderEditorForm_LabelProvider" xml:space="preserve">
+    <value>Poskytovatel:</value>
+  </data>
+  <data name="AiProviderEditorForm_LabelAlias" xml:space="preserve">
+    <value>Alias:</value>
+  </data>
+  <data name="AiProviderEditorForm_LabelKind" xml:space="preserve">
+    <value>Druh (chatovací model nebo model embeddingů):</value>
+  </data>
+  <data name="AiProviderEditorForm_LabelContextWindow" xml:space="preserve">
+    <value>Velikost kontextu v tokenech (chat Ollama; prázdné: vlastní velikost modelu):</value>
+  </data>
+  <data name="AiProviderEditorForm_LabelWebSearchApiKey" xml:space="preserve">
+    <value>Klíč API pro vyhledávání na webu (chat Ollama; volitelný, z ollama.com):</value>
+  </data>
+  <data name="AiProviderEditorForm_ButtonCancel" xml:space="preserve">
+    <value>&amp;Zrušit</value>
+  </data>
+  <data name="AiProviderEditorForm_ButtonAccept" xml:space="preserve">
+    <value>&amp;Přijmout</value>
+  </data>
+  <data name="AiProviderEditorForm_ButtonTest" xml:space="preserve">
+    <value>&amp;Otestovat</value>
+  </data>
+  <data name="AiProviderEditorForm_Text" xml:space="preserve">
+    <value>Editor poskytovatele AI</value>
+  </data>
+  <data name="AiProvidersManageForm_Text" xml:space="preserve">
+    <value>Spravovat poskytovatele AI</value>
+  </data>
+  <data name="AppInfoAlarmsForm_MenuRemoveFromList" xml:space="preserve">
+    <value>Odebrat ze seznamu</value>
+  </data>
+  <data name="AppInfoAlarmsForm_Text" xml:space="preserve">
+    <value>Informační alarmy aplikace</value>
+  </data>
+  <data name="AtlasForm_LabelHelp" xml:space="preserve">
+    <value>KNote Atlas dává AI kontext repozitáře: k čemu slouží, jeho slovník a jak chcete, aby pracovala. Profil, glosář a pokyny jsou poznámky složky «KNote Atlas», napsané v editoru poznámek; ukládá je jen ProjectManager nebo Admin.</value>
+  </data>
+  <data name="AtlasForm_LabelRepository" xml:space="preserve">
+    <value>&amp;Repozitář:</value>
+  </data>
+  <data name="AtlasForm_TabProfile" xml:space="preserve">
+    <value>Profil repozitáře</value>
+  </data>
+  <data name="AtlasForm_LabelProfileHelp" xml:space="preserve">
+    <value>Profil říká AI, k čemu tento repozitář slouží. Dostává ho ve všech svých úkolech.</value>
+  </data>
+  <data name="AtlasForm_ButtonCreateProfile" xml:space="preserve">
+    <value>&amp;Vytvořit profil</value>
+  </data>
+  <data name="AtlasForm_ButtonOpenProfile" xml:space="preserve">
+    <value>&amp;Otevřít v editoru</value>
+  </data>
+  <data name="AtlasForm_ButtonFillProfile" xml:space="preserve">
+    <value>&amp;Vyplnit složky a typy</value>
+  </data>
+  <data name="AtlasForm_TabGlossary" xml:space="preserve">
+    <value>Glosář</value>
+  </data>
+  <data name="AtlasForm_LabelGlossaryHelp" xml:space="preserve">
+    <value>Termíny, zkratky a vlastní jména repozitáře. AI dostane jen termíny, které se objeví v konverzaci.</value>
+  </data>
+  <data name="AtlasForm_ButtonCreateGlossary" xml:space="preserve">
+    <value>&amp;Vytvořit glosář</value>
+  </data>
+  <data name="AtlasForm_ButtonOpenGlossary" xml:space="preserve">
+    <value>&amp;Otevřít v editoru</value>
+  </data>
+  <data name="AtlasForm_TabProposals" xml:space="preserve">
+    <value>Navržené termíny</value>
+  </data>
+  <data name="AtlasForm_TabTasks" xml:space="preserve">
+    <value>Pokyny úkolu</value>
+  </data>
+  <data name="AtlasForm_LabelTasksHelp" xml:space="preserve">
+    <value>Každý úkol KNote Atlas má pokyny KNote. Poznámka s pokyny je v tomto repozitáři doplňuje nebo nahrazuje (pevná pravidla KNote platí vždy).</value>
+  </data>
+  <data name="AtlasForm_ColumnTask" xml:space="preserve">
+    <value>Úkol</value>
+  </data>
+  <data name="AtlasForm_ColumnState" xml:space="preserve">
+    <value>Stav</value>
+  </data>
+  <data name="AtlasForm_ButtonKNote" xml:space="preserve">
+    <value>Zobrazit ty od &amp;KNote</value>
+  </data>
+  <data name="AtlasForm_ButtonCustomize" xml:space="preserve">
+    <value>&amp;Přizpůsobit</value>
+  </data>
+  <data name="AtlasForm_TabPrompt" xml:space="preserve">
+    <value>Co dostává AI</value>
+  </data>
+  <data name="AtlasForm_LabelPromptHelp" xml:space="preserve">
+    <value>Text, který AI dostane, tak, jak se posílá. Přidají se termíny glosáře, které se objeví ve zkušebním textu.</value>
+  </data>
+  <data name="AtlasForm_LabelTask" xml:space="preserve">
+    <value>Ú&amp;kol:</value>
+  </data>
+  <data name="AtlasForm_LabelTest" xml:space="preserve">
+    <value>&amp;Testovací text:</value>
+  </data>
+  <data name="AtlasForm_ButtonTry" xml:space="preserve">
+    <value>&amp;Zobrazit jeho termíny</value>
+  </data>
+  <data name="AtlasForm_ButtonClose" xml:space="preserve">
+    <value>&amp;Zavřít</value>
+  </data>
+  <data name="AttributeEditorForm_LabelDataType" xml:space="preserve">
+    <value>Datový typ:</value>
+  </data>
+  <data name="AttributeEditorForm_LabelNoteType" xml:space="preserve">
+    <value>Typ poznámky:</value>
+  </data>
+  <data name="AttributeEditorForm_LabelOrder" xml:space="preserve">
+    <value>Pořadí:</value>
+  </data>
+  <data name="AttributeEditorForm_CheckRequiredValue" xml:space="preserve">
+    <value>Povinná hodnota</value>
+  </data>
+  <data name="AttributeEditorForm_LabelDescription" xml:space="preserve">
+    <value>Popis:</value>
+  </data>
+  <data name="AttributeEditorForm_LabelName" xml:space="preserve">
+    <value>Název:</value>
+  </data>
+  <data name="AttributeEditorForm_LabelTabulatedValues" xml:space="preserve">
+    <value>Tabulkové hodnoty:</value>
+  </data>
+  <data name="AttributeEditorForm_ButtonCancel" xml:space="preserve">
+    <value>&amp;Zrušit</value>
+  </data>
+  <data name="AttributeEditorForm_ButtonAccept" xml:space="preserve">
+    <value>&amp;Přijmout</value>
+  </data>
+  <data name="AttributeEditorForm_Text" xml:space="preserve">
+    <value>Editor atributu</value>
+  </data>
+  <data name="ChangePasswordForm_ButtonCancel" xml:space="preserve">
+    <value>&amp;Zrušit</value>
+  </data>
+  <data name="ChangePasswordForm_ButtonAccept" xml:space="preserve">
+    <value>&amp;Přijmout</value>
+  </data>
+  <data name="ChangePasswordForm_LabelCurrentPassword" xml:space="preserve">
+    <value>Současné heslo:</value>
+  </data>
+  <data name="ChangePasswordForm_LabelNewPassword" xml:space="preserve">
+    <value>Nové heslo:</value>
+  </data>
+  <data name="ChangePasswordForm_LabelConfirmPassword" xml:space="preserve">
+    <value>Potvrďte nové heslo:</value>
+  </data>
+  <data name="ChangePasswordForm_Text" xml:space="preserve">
+    <value>Změnit heslo</value>
+  </data>
+  <data name="ChatRoomThreadNewForm_LabelTopic" xml:space="preserve">
+    <value>Téma:</value>
+  </data>
+  <data name="ChatRoomThreadNewForm_LabelHelp" xml:space="preserve">
+    <value>Nová konverzace, otevřená všem uživatelům Staff na serveru.</value>
+  </data>
+  <data name="ChatRoomThreadNewForm_ButtonAccept" xml:space="preserve">
+    <value>&amp;Vytvořit</value>
+  </data>
+  <data name="ChatRoomThreadNewForm_ButtonCancel" xml:space="preserve">
+    <value>&amp;Zrušit</value>
+  </data>
+  <data name="ChatRoomThreadNewForm_Text" xml:space="preserve">
+    <value>Nové vlákno</value>
+  </data>
+  <data name="DocumentTextForm_LabelFile" xml:space="preserve">
+    <value>Soubor</value>
+  </data>
+  <data name="DocumentTextForm_LabelState" xml:space="preserve">
+    <value>Stav</value>
+  </data>
+  <data name="DocumentTextForm_ButtonRead" xml:space="preserve">
+    <value>Přečíst dokument</value>
+  </data>
+  <data name="DocumentTextForm_ButtonClose" xml:space="preserve">
+    <value>&amp;Zavřít</value>
+  </data>
+  <data name="DocumentTextForm_ButtonTranscribe" xml:space="preserve">
+    <value>Přepsat naskenované stránky</value>
+  </data>
+  <data name="DocumentTextForm_LabelPage" xml:space="preserve">
+    <value>Stránka</value>
+  </data>
+  <data name="DocumentTextForm_ButtonOriginalPage" xml:space="preserve">
+    <value>Zobrazit původní stránku</value>
+  </data>
+  <data name="DocumentTextForm_Text" xml:space="preserve">
+    <value>Text dokumentu</value>
+  </data>
+  <data name="FolderEditorForm_GroupOrderNotes" xml:space="preserve">
+    <value>Pořadí poznámek</value>
+  </data>
+  <data name="FolderEditorForm_LabelOrderNotesInfo" xml:space="preserve">
+    <value>Poznámky v této složce budou řazeny podle čísla poznámky.</value>
+  </data>
+  <data name="FolderEditorForm_Label5" xml:space="preserve">
+    <value>Nadřazená složka:</value>
+  </data>
+  <data name="FolderEditorForm_Label3" xml:space="preserve">
+    <value>Pořadí:</value>
+  </data>
+  <data name="FolderEditorForm_Label2" xml:space="preserve">
+    <value>Štítky:</value>
+  </data>
+  <data name="FolderEditorForm_Label1" xml:space="preserve">
+    <value>Název:</value>
+  </data>
+  <data name="FolderEditorForm_ButtonAccept" xml:space="preserve">
+    <value>&amp;Přijmout</value>
+  </data>
+  <data name="FolderEditorForm_ButtonCancel" xml:space="preserve">
+    <value>&amp;Zrušit</value>
+  </data>
+  <data name="FolderEditorForm_Text" xml:space="preserve">
+    <value>Editor složky</value>
+  </data>
+  <data name="FoldersSelectorForm_ButtonCancel" xml:space="preserve">
+    <value>&amp;Zrušit</value>
+  </data>
+  <data name="FoldersSelectorForm_ButtonAccept" xml:space="preserve">
+    <value>&amp;Přijmout</value>
+  </data>
+  <data name="FoldersSelectorForm_Text" xml:space="preserve">
+    <value>Výběr složek</value>
+  </data>
+  <data name="HeavyProcessForm_ButtonCancel" xml:space="preserve">
+    <value>&amp;Zrušit</value>
+  </data>
+  <data name="HeavyProcessForm_LabelProcess" xml:space="preserve">
+    <value>Označit proces</value>
+  </data>
+  <data name="HeavyProcessForm_Text" xml:space="preserve">
+    <value>Zpracování úkolu</value>
+  </data>
+  <data name="KAttributeTabulatedValueEditorForm_LabelOrder" xml:space="preserve">
+    <value>Pořadí:</value>
+  </data>
+  <data name="KAttributeTabulatedValueEditorForm_LabelDescription" xml:space="preserve">
+    <value>Popis:</value>
+  </data>
+  <data name="KAttributeTabulatedValueEditorForm_LabelValue" xml:space="preserve">
+    <value>Hodnota:</value>
+  </data>
+  <data name="KAttributeTabulatedValueEditorForm_ButtonCancel" xml:space="preserve">
+    <value>&amp;Zrušit</value>
+  </data>
+  <data name="KAttributeTabulatedValueEditorForm_ButtonAccept" xml:space="preserve">
+    <value>&amp;Přijmout</value>
+  </data>
+  <data name="KAttributeTabulatedValueEditorForm_Text" xml:space="preserve">
+    <value>Editor tabulkových hodnot</value>
+  </data>
+  <data name="KAttributesManageForm_Text" xml:space="preserve">
+    <value>Atributy</value>
+  </data>
+  <data name="KNoteAIAssistantForm_ToolStripStatusServiceRef" xml:space="preserve">
+    <value>Služba</value>
+  </data>
+  <data name="KNoteAIAssistantForm_ToolStripStatusLabelTokens" xml:space="preserve">
+    <value>Tokeny: 0</value>
+  </data>
+  <data name="KNoteAIAssistantForm_LabelSessions" xml:space="preserve">
+    <value>Relace v repozitáři:</value>
+  </data>
+  <data name="KNoteAIAssistantForm_ButtonNavigate" xml:space="preserve">
+    <value>Navigovat</value>
+  </data>
+  <data name="KNoteAIAssistantForm_LabelResult" xml:space="preserve">
+    <value>Výsledek:</value>
+  </data>
+  <data name="KNoteAIAssistantForm_ButtonNewSession" xml:space="preserve">
+    <value>N&amp;ová relace</value>
+  </data>
+  <data name="KNoteAIAssistantForm_ButtonAttach" xml:space="preserve">
+    <value>&amp;Připojit</value>
+  </data>
+  <data name="KNoteAIAssistantForm_LabelPrompt" xml:space="preserve">
+    <value>Prompt:</value>
+  </data>
+  <data name="KNoteAIAssistantForm_ButtonSend" xml:space="preserve">
+    <value>&amp;Odeslat</value>
+  </data>
+  <data name="KNoteAIAssistantForm_MenuAssistant" xml:space="preserve">
+    <value>Nabídka asistenta AI KNote</value>
+  </data>
+  <data name="KNoteAIAssistantForm_MenuActions" xml:space="preserve">
+    <value>&amp;Akce</value>
+  </data>
+  <data name="KNoteAIAssistantForm_MenuSend" xml:space="preserve">
+    <value>&amp;Odeslat</value>
+  </data>
+  <data name="KNoteAIAssistantForm_MenuNewSession" xml:space="preserve">
+    <value>N&amp;ová relace</value>
+  </data>
+  <data name="KNoteAIAssistantForm_MenuModel" xml:space="preserve">
+    <value>&amp;Model</value>
+  </data>
+  <data name="KNoteAIAssistantForm_MenuNavigateView" xml:space="preserve">
+    <value>&amp;Navigovat zobrazení</value>
+  </data>
+  <data name="KNoteAIAssistantForm_MenuMarkdownView" xml:space="preserve">
+    <value>Zobrazení Mar&amp;kdown</value>
+  </data>
+  <data name="KNoteAIAssistantForm_MenuOptions" xml:space="preserve">
+    <value>&amp;Možnosti</value>
+  </data>
+  <data name="KNoteAIAssistantForm_MenuGetStream" xml:space="preserve">
+    <value>Získat &amp;stream</value>
+  </data>
+  <data name="KNoteAIAssistantForm_MenuGetCompletion" xml:space="preserve">
+    <value>Získat d&amp;okončení</value>
+  </data>
+  <data name="KNoteAIAssistantForm_MenuCatalogPrompts" xml:space="preserve">
+    <value>Získat prompt z &amp;katalogu ...</value>
+  </data>
+  <data name="KNoteAIAssistantForm_MenuViewSystem" xml:space="preserve">
+    <value>&amp;Co dostává AI ...</value>
+  </data>
+  <data name="KNoteAIAssistantForm_MenuShowModelInfo" xml:space="preserve">
+    <value>Zobrazit &amp;informace o modelu (tokeny, čas)</value>
+  </data>
+  <data name="KNoteAIAssistantForm_MenuManageModels" xml:space="preserve">
+    <value>&amp;Spravovat modely ...</value>
+  </data>
+  <data name="KNoteAIAssistantForm_Text" xml:space="preserve">
+    <value>Asistent AI KNote</value>
+  </data>
+  <data name="KNoteAboutForm_LabelVersion" xml:space="preserve">
+    <value>Verze: </value>
+  </data>
+  <data name="KNoteAboutForm_LabelAppName" xml:space="preserve">
+    <value>Název aplikace ...</value>
+  </data>
+  <data name="KNoteAboutForm_ButtonAccept" xml:space="preserve">
+    <value>&amp;Přijmout</value>
+  </data>
+  <data name="KNoteAboutForm_LabelInfo" xml:space="preserve">
+    <value>Informace ...</value>
+  </data>
+  <data name="KNoteAboutForm_LabelRepository" xml:space="preserve">
+    <value>Repozitář: </value>
+  </data>
+  <data name="KNoteAboutForm_Text" xml:space="preserve">
+    <value>O aplikaci KNote</value>
+  </data>
+  <data name="KNoteManagementForm_MenuManagement" xml:space="preserve">
+    <value>Správa nabídky KNote</value>
+  </data>
+  <data name="KNoteManagementForm_MenuFile" xml:space="preserve">
+    <value>&amp;Soubor</value>
+  </data>
+  <data name="KNoteManagementForm_MenuRepositories" xml:space="preserve">
+    <value>&amp;Repozitáře</value>
+  </data>
+  <data name="KNoteManagementForm_MenuCreateRepository" xml:space="preserve">
+    <value>Vytvořit nový repozitář ...</value>
+  </data>
+  <data name="KNoteManagementForm_MenuManagementRepository" xml:space="preserve">
+    <value>Upravit vlastnosti repozitáře ...</value>
+  </data>
+  <data name="KNoteManagementForm_MenuAddRepositoryLink" xml:space="preserve">
+    <value>Přidat odkaz na existující repozitář ...</value>
+  </data>
+  <data name="KNoteManagementForm_MenuRemoveRepositoryLink" xml:space="preserve">
+    <value>Odebrat odkaz z vybraného repozitáře ...</value>
+  </data>
+  <data name="KNoteManagementForm_MenuRefreshTreeFolders" xml:space="preserve">
+    <value>Aktualizovat repozitáře a strom složek</value>
+  </data>
+  <data name="KNoteManagementForm_MenuImportData" xml:space="preserve">
+    <value>Importovat data ...</value>
+  </data>
+  <data name="KNoteManagementForm_MenuFolders" xml:space="preserve">
+    <value>&amp;Složky</value>
+  </data>
+  <data name="KNoteManagementForm_MenuNewFolder" xml:space="preserve">
+    <value>Vytvořit novou složku ...</value>
+  </data>
+  <data name="KNoteManagementForm_MenuEditFolder" xml:space="preserve">
+    <value>&amp;Upravit složku ...</value>
+  </data>
+  <data name="KNoteManagementForm_MenuDeleteFolder" xml:space="preserve">
+    <value>Odstranit složku ...</value>
+  </data>
+  <data name="KNoteManagementForm_MenuPrint" xml:space="preserve">
+    <value>&amp;Tisk</value>
+  </data>
+  <data name="KNoteManagementForm_MenuPrintNotesList" xml:space="preserve">
+    <value>&amp;Seznam poznámek ...</value>
+  </data>
+  <data name="KNoteManagementForm_MenuPrintNotesBook" xml:space="preserve">
+    <value>Seznam poznámek jako &amp;kniha ...</value>
+  </data>
+  <data name="KNoteManagementForm_MenuExportNotesListCsv" xml:space="preserve">
+    <value>E&amp;xportovat seznam poznámek do CSV ...</value>
+  </data>
+  <data name="KNoteManagementForm_MenuPrintSelectedNote" xml:space="preserve">
+    <value>&amp;Podrobnosti vybrané poznámky ...</value>
+  </data>
+  <data name="KNoteManagementForm_MenuHide" xml:space="preserve">
+    <value>&amp;Skrýt správu KNote</value>
+  </data>
+  <data name="KNoteManagementForm_MenuExit" xml:space="preserve">
+    <value>&amp;Konec</value>
+  </data>
+  <data name="KNoteManagementForm_MenuEdit" xml:space="preserve">
+    <value>&amp;Upravit</value>
+  </data>
+  <data name="KNoteManagementForm_MenuNewNote" xml:space="preserve">
+    <value>&amp;Nová poznámka</value>
+  </data>
+  <data name="KNoteManagementForm_MenuNewNoteAsPostIt" xml:space="preserve">
+    <value>Nová poznámka jako &amp;PostIt</value>
+  </data>
+  <data name="KNoteManagementForm_MenuEditNote" xml:space="preserve">
+    <value>&amp;Upravit poznámku</value>
+  </data>
+  <data name="KNoteManagementForm_MenuEditNoteAsPostIt" xml:space="preserve">
+    <value>Upravit poznámku jako PostI&amp;t</value>
+  </data>
+  <data name="KNoteManagementForm_MenuDeleteNote" xml:space="preserve">
+    <value>&amp;Smazat poznámku</value>
+  </data>
+  <data name="KNoteManagementForm_MenuMoveSelectedNotes" xml:space="preserve">
+    <value>&amp;Přesunout vybrané poznámky ...</value>
+  </data>
+  <data name="KNoteManagementForm_MenuRefreshNotesList" xml:space="preserve">
+    <value>&amp;Obnovit seznam poznámek</value>
+  </data>
+  <data name="KNoteManagementForm_MenuAddTags" xml:space="preserve">
+    <value>Přidat štítky k vybraným poznámkám ...</value>
+  </data>
+  <data name="KNoteManagementForm_MenuRemoveTags" xml:space="preserve">
+    <value>Odebrat štítky z vybraných poznámek ...</value>
+  </data>
+  <data name="KNoteManagementForm_MenuTraceSelectedNotesTo" xml:space="preserve">
+    <value>Propojit vybrané poznámky do ...</value>
+  </data>
+  <data name="KNoteManagementForm_MenuTraceSelectedNotesFrom" xml:space="preserve">
+    <value>Propojit vybrané poznámky z ...</value>
+  </data>
+  <data name="KNoteManagementForm_MenuMoreOptions" xml:space="preserve">
+    <value>Další možnosti poznámky</value>
+  </data>
+  <data name="KNoteManagementForm_MenuExecuteCode" xml:space="preserve">
+    <value>Spustit kód pro vybrané  poznámky</value>
+  </data>
+  <data name="KNoteManagementForm_MenuView" xml:space="preserve">
+    <value>&amp;Zobrazit</value>
+  </data>
+  <data name="KNoteManagementForm_MenuFoldersExplorer" xml:space="preserve">
+    <value>&amp;Průzkumník složek</value>
+  </data>
+  <data name="KNoteManagementForm_MenuSearchPanel" xml:space="preserve">
+    <value>Panel hledání</value>
+  </data>
+  <data name="KNoteManagementForm_MenuVerticalPanelForNotes" xml:space="preserve">
+    <value>Svislý panel pro seznam poznámek</value>
+  </data>
+  <data name="KNoteManagementForm_MenuHeaderPanelVisible" xml:space="preserve">
+    <value>Zobrazit panel záhlaví</value>
+  </data>
+  <data name="KNoteManagementForm_MenuToolbarVisible" xml:space="preserve">
+    <value>Zobrazit panel nástrojů</value>
+  </data>
+  <data name="KNoteManagementForm_MenuMainVisible" xml:space="preserve">
+    <value>Zobrazit hlavní nabídku</value>
+  </data>
+  <data name="KNoteManagementForm_MenuCompactViewNotesList" xml:space="preserve">
+    <value>Kompaktní zobrazení v seznamu poznámek</value>
+  </data>
+  <data name="KNoteManagementForm_MenuListFilterVisible" xml:space="preserve">
+    <value>Zobrazit filtr seznamu</value>
+  </data>
+  <data name="KNoteManagementForm_MenuDarkMode" xml:space="preserve">
+    <value>Tmavý režim</value>
+  </data>
+  <data name="KNoteManagementForm_MenuTools" xml:space="preserve">
+    <value>&amp;Nástroje</value>
+  </data>
+  <data name="KNoteManagementForm_MenuKntScriptConsole" xml:space="preserve">
+    <value>Konzole Knt&amp;Script</value>
+  </data>
+  <data name="KNoteManagementForm_MenuChat" xml:space="preserve">
+    <value>Chatovací místnost ...</value>
+  </data>
+  <data name="KNoteManagementForm_MenuAIAssistant" xml:space="preserve">
+    <value>Asistent AI ...</value>
+  </data>
+  <data name="KNoteManagementForm_MenuAtlas" xml:space="preserve">
+    <value>KNote Atlas ...</value>
+  </data>
+  <data name="KNoteManagementForm_MenuAppInfoAlarms" xml:space="preserve">
+    <value>Informační alarmy aplikace ...</value>
+  </data>
+  <data name="KNoteManagementForm_MenuAIProviders" xml:space="preserve">
+    <value>Spravovat poskytovatele AI ...</value>
+  </data>
+  <data name="KNoteManagementForm_MenuKNoteLab" xml:space="preserve">
+    <value>&amp;Laboratoř KNote ...</value>
+  </data>
+  <data name="KNoteManagementForm_MenuOptions" xml:space="preserve">
+    <value>&amp;Možnosti ...</value>
+  </data>
+  <data name="KNoteManagementForm_MenuUser" xml:space="preserve">
+    <value>&amp;Uživatel</value>
+  </data>
+  <data name="KNoteManagementForm_MenuUserProfile" xml:space="preserve">
+    <value>Můj &amp;profil ...</value>
+  </data>
+  <data name="KNoteManagementForm_MenuChangePassword" xml:space="preserve">
+    <value>Změnit &amp;heslo ...</value>
+  </data>
+  <data name="KNoteManagementForm_MenuHelpDoc" xml:space="preserve">
+    <value>&amp;Nápověda ...</value>
+  </data>
+  <data name="KNoteManagementForm_MenuAbout" xml:space="preserve">
+    <value>&amp;O aplikaci ...</value>
+  </data>
+  <data name="KNoteManagementForm_StatusLabelMenuHint" xml:space="preserve">
+    <value>Stisknutím Shift+F12 zobrazíte nabídku</value>
+  </data>
+  <data name="KNoteManagementForm_ToolNewNote" xml:space="preserve">
+    <value>Nový  </value>
+  </data>
+  <data name="KNoteManagementForm_ToolNewNote_ToolTipText" xml:space="preserve">
+    <value>Nová poznámka</value>
+  </data>
+  <data name="KNoteManagementForm_ToolEditNote" xml:space="preserve">
+    <value>Upravit  </value>
+  </data>
+  <data name="KNoteManagementForm_ToolEditNote_ToolTipText" xml:space="preserve">
+    <value>Upravit poznámku</value>
+  </data>
+  <data name="KNoteManagementForm_ToolDeleteNote" xml:space="preserve">
+    <value>Odstranit  </value>
+  </data>
+  <data name="KNoteManagementForm_ToolDeleteNote_ToolTipText" xml:space="preserve">
+    <value>Odstranit poznámku</value>
+  </data>
+  <data name="KNoteManagementForm_ToolPrintNotesList" xml:space="preserve">
+    <value>Tisk  </value>
+  </data>
+  <data name="KNoteManagementForm_ToolPrintNotesList_ToolTipText" xml:space="preserve">
+    <value>Tisk seznamu poznámek</value>
+  </data>
+  <data name="KNoteManagementForm_ToolAIAssistant" xml:space="preserve">
+    <value>Asistent AI  </value>
+  </data>
+  <data name="KNoteManagementForm_ToolAIAssistant_ToolTipText" xml:space="preserve">
+    <value>Asistent AI (F7)</value>
+  </data>
+  <data name="KNoteManagementForm_ToolAtlas_ToolTipText" xml:space="preserve">
+    <value>KNote Atlas (F8)</value>
+  </data>
+  <data name="KNoteManagementForm_ToolConfiguration" xml:space="preserve">
+    <value>Konfigurace  </value>
+  </data>
+  <data name="KNoteManagementForm_ToolConfiguration_ToolTipText" xml:space="preserve">
+    <value>Konfigurace repozitáře</value>
+  </data>
+  <data name="KNoteManagementForm_LabelFolderDetail" xml:space="preserve">
+    <value>Složka nekatalogizovaných poznámek</value>
+  </data>
+  <data name="KNoteManagementForm_LabelFolder" xml:space="preserve">
+    <value>[ - Nekatalogizováno ]</value>
+  </data>
+  <data name="KNoteManagementForm_TabTreeFolders" xml:space="preserve">
+    <value>Strom složek  </value>
+  </data>
+  <data name="KNoteManagementForm_TabTreeFolders_ToolTipText" xml:space="preserve">
+    <value>Zobrazení stromu složek</value>
+  </data>
+  <data name="KNoteManagementForm_TabSearch" xml:space="preserve">
+    <value>Hledat  </value>
+  </data>
+  <data name="KNoteManagementForm_TabSearch_ToolTipText" xml:space="preserve">
+    <value>Panel hledání</value>
+  </data>
+  <data name="KNoteManagementForm_ButtonQuickSearchMode" xml:space="preserve">
+    <value>Rychlé hledání</value>
+  </data>
+  <data name="KNoteManagementForm_ButtonFilterMode" xml:space="preserve">
+    <value>Filtr</value>
+  </data>
+  <data name="KNoteManagementForm_MenuExecuteCodeInNewTask" xml:space="preserve">
+    <value>Spustit kód pro vybrané poznámky v nové úloze</value>
+  </data>
+  <data name="KNoteManagementForm_MenuExecuteCodeStdOutConsole" xml:space="preserve">
+    <value>Spustit kód pro vybrané poznámky v konzoli stdout</value>
+  </data>
+  <data name="KNoteManagementForm_Text" xml:space="preserve">
+    <value>Správa KNote</value>
+  </data>
+  <data name="KntChatForm_ToolStripStatusConnection" xml:space="preserve">
+    <value>Odpojeno</value>
+  </data>
+  <data name="KntChatForm_ToolStripStatusUser" xml:space="preserve">
+    <value>Uživatel</value>
+  </data>
+  <data name="KntChatForm_ToolStripStatusServer" xml:space="preserve">
+    <value>Server</value>
+  </data>
+  <data name="KntChatForm_ButtonUnfollow" xml:space="preserve">
+    <value>Přestat &amp;sledovat</value>
+  </data>
+  <data name="KntChatForm_LabelThread" xml:space="preserve">
+    <value>Není vybráno žádné vlákno</value>
+  </data>
+  <data name="KntChatForm_LabelMessage" xml:space="preserve">
+    <value>Zpráva (Markdown; Enter odešle, Shift+Enter nový řádek; vložte nebo přetáhněte obrázek):</value>
+  </data>
+  <data name="KntChatForm_ButtonSend" xml:space="preserve">
+    <value>&amp;Odeslat</value>
+  </data>
+  <data name="KntChatForm_ButtonSendImage" xml:space="preserve">
+    <value>&amp;Obrázek ...</value>
+  </data>
+  <data name="KntChatForm_LabelThreads" xml:space="preserve">
+    <value>Vlákna:</value>
+  </data>
+  <data name="KntChatForm_ButtonNewThread" xml:space="preserve">
+    <value>&amp;Nové vlákno</value>
+  </data>
+  <data name="KntChatForm_LabelRepository" xml:space="preserve">
+    <value>Chatovací místnost repozitáře:</value>
+  </data>
+  <data name="KntChatForm_MenuChatRoom" xml:space="preserve">
+    <value>Nabídka chatovací místnosti KNote</value>
+  </data>
+  <data name="KntChatForm_MenuActions" xml:space="preserve">
+    <value>&amp;Akce</value>
+  </data>
+  <data name="KntChatForm_MenuSend" xml:space="preserve">
+    <value>&amp;Odeslat</value>
+  </data>
+  <data name="KntChatForm_MenuSendImage" xml:space="preserve">
+    <value>Odeslat &amp;obrázek ...</value>
+  </data>
+  <data name="KntChatForm_MenuNewThread" xml:space="preserve">
+    <value>&amp;Nové vlákno ...</value>
+  </data>
+  <data name="KntChatForm_MenuUnfollow" xml:space="preserve">
+    <value>Přestat &amp;sledovat vlákno</value>
+  </data>
+  <data name="KntChatForm_MenuReconnect" xml:space="preserve">
+    <value>&amp;Znovu připojit</value>
+  </data>
+  <data name="KntChatForm_Text" xml:space="preserve">
+    <value>Chatovací místnost</value>
+  </data>
+  <data name="LoginForm_ButtonCancel" xml:space="preserve">
+    <value>&amp;Zrušit</value>
+  </data>
+  <data name="LoginForm_ButtonAccept" xml:space="preserve">
+    <value>&amp;Přijmout</value>
+  </data>
+  <data name="LoginForm_LabelInfo" xml:space="preserve">
+    <value>Zadejte své uživatelské jméno a heslo KNote. Budou ověřeny v každém z vašich repozitářů.</value>
+  </data>
+  <data name="LoginForm_LabelUserName" xml:space="preserve">
+    <value>Uživatelské jméno:</value>
+  </data>
+  <data name="LoginForm_LabelPassword" xml:space="preserve">
+    <value>Heslo:</value>
+  </data>
+  <data name="LoginForm_LinkWindowsAccount" xml:space="preserve">
+    <value>Místo toho použít můj účet Windows</value>
+  </data>
+  <data name="LoginForm_LinkForgotPassword" xml:space="preserve">
+    <value>Zapomněli jste heslo?</value>
+  </data>
+  <data name="LoginForm_Text" xml:space="preserve">
+    <value>Přihlásit se</value>
+  </data>
+  <data name="LongDocumentSummaryForm_LabelFile" xml:space="preserve">
+    <value>Soubor</value>
+  </data>
+  <data name="LongDocumentSummaryForm_LabelIntro" xml:space="preserve">
+    <value>Úvod</value>
+  </data>
+  <data name="LongDocumentSummaryForm_LabelLanguage" xml:space="preserve">
+    <value>Jazyk</value>
+  </data>
+  <data name="LongDocumentSummaryForm_LabelLanguageHelp" xml:space="preserve">
+    <value>Nápověda</value>
+  </data>
+  <data name="LongDocumentSummaryForm_LabelLength" xml:space="preserve">
+    <value>Délka</value>
+  </data>
+  <data name="LongDocumentSummaryForm_ButtonContinue" xml:space="preserve">
+    <value>Pokračovat</value>
+  </data>
+  <data name="LongDocumentSummaryForm_LabelModel" xml:space="preserve">
+    <value>Model</value>
+  </data>
+  <data name="LongDocumentSummaryForm_ButtonEstimate" xml:space="preserve">
+    <value>Odhadnout</value>
+  </data>
+  <data name="LongDocumentSummaryForm_ButtonTranscribeFirst" xml:space="preserve">
+    <value>Nejprve je přepište</value>
+  </data>
+  <data name="LongDocumentSummaryForm_ButtonOpenNote" xml:space="preserve">
+    <value>Otevřít poznámku</value>
+  </data>
+  <data name="LongDocumentSummaryForm_ButtonGenerate" xml:space="preserve">
+    <value>Generovat</value>
+  </data>
+  <data name="LongDocumentSummaryForm_ButtonCancelRun" xml:space="preserve">
+    <value>Zrušit</value>
+  </data>
+  <data name="LongDocumentSummaryForm_ButtonClose" xml:space="preserve">
+    <value>&amp;Zavřít</value>
+  </data>
+  <data name="LongDocumentSummaryForm_Text" xml:space="preserve">
+    <value>Rozšířené shrnutí</value>
+  </data>
+  <data name="MessageEditorForm_CheckAlarmActivated" xml:space="preserve">
+    <value>Alarm aktivován</value>
+  </data>
+  <data name="MessageEditorForm_Label5" xml:space="preserve">
+    <value>Typ oznámení:</value>
+  </data>
+  <data name="MessageEditorForm_Label4" xml:space="preserve">
+    <value>Komentář:</value>
+  </data>
+  <data name="MessageEditorForm_Label3" xml:space="preserve">
+    <value>Opakování alarmu:</value>
+  </data>
+  <data name="MessageEditorForm_Label2" xml:space="preserve">
+    <value>Datum a čas alarmu:</value>
+  </data>
+  <data name="MessageEditorForm_Label1" xml:space="preserve">
+    <value>Uživatel:</value>
+  </data>
+  <data name="MessageEditorForm_ButtonCancel" xml:space="preserve">
+    <value>&amp;Zrušit</value>
+  </data>
+  <data name="MessageEditorForm_ButtonAccept" xml:space="preserve">
+    <value>&amp;Přijmout</value>
+  </data>
+  <data name="MessageEditorForm_LabelMinutes" xml:space="preserve">
+    <value>min.:</value>
+  </data>
+  <data name="MessageEditorForm_Text" xml:space="preserve">
+    <value>Editor zprávy</value>
+  </data>
+  <data name="NoteAttributeEditorForm_ButtonCancel" xml:space="preserve">
+    <value>&amp;Zrušit</value>
+  </data>
+  <data name="NoteAttributeEditorForm_ButtonAccept" xml:space="preserve">
+    <value>&amp;Přijmout</value>
+  </data>
+  <data name="NoteAttributeEditorForm_LabelAttribute" xml:space="preserve">
+    <value>Atribut</value>
+  </data>
+  <data name="NoteAttributeEditorForm_LabelDescription" xml:space="preserve">
+    <value>Popis</value>
+  </data>
+  <data name="NoteAttributeEditorForm_Text" xml:space="preserve">
+    <value>Editor atributů poznámky</value>
+  </data>
+  <data name="NoteAttributeFilterSelectorForm_LabelValue" xml:space="preserve">
+    <value>Hodnota:</value>
+  </data>
+  <data name="NoteAttributeFilterSelectorForm_LabelAttribute" xml:space="preserve">
+    <value>Atribut:</value>
+  </data>
+  <data name="NoteAttributeFilterSelectorForm_ButtonCancel" xml:space="preserve">
+    <value>&amp;Zrušit</value>
+  </data>
+  <data name="NoteAttributeFilterSelectorForm_ButtonAccept" xml:space="preserve">
+    <value>&amp;Přijmout</value>
+  </data>
+  <data name="NoteAttributeFilterSelectorForm_Text" xml:space="preserve">
+    <value>Přidat filtr atributu</value>
+  </data>
+  <data name="NoteEditorForm_ToolBarNoteEditor" xml:space="preserve">
+    <value>Panel nástrojů KeyNotes</value>
+  </data>
+  <data name="NoteEditorForm_ButtonSave" xml:space="preserve">
+    <value>Uložit  </value>
+  </data>
+  <data name="NoteEditorForm_ButtonDelete" xml:space="preserve">
+    <value>Odstranit  </value>
+  </data>
+  <data name="NoteEditorForm_ButtonUndo" xml:space="preserve">
+    <value>Zpět  </value>
+  </data>
+  <data name="NoteEditorForm_ButtonUndo_ToolTipText" xml:space="preserve">
+    <value>Zahodit neuložené změny</value>
+  </data>
+  <data name="NoteEditorForm_ButtonPostIt" xml:space="preserve">
+    <value>Zobrazit jako Post-it</value>
+  </data>
+  <data name="NoteEditorForm_ButtonCheck" xml:space="preserve">
+    <value>Zkontrolovat</value>
+  </data>
+  <data name="NoteEditorForm_ButtonPrint" xml:space="preserve">
+    <value>Tisk  </value>
+  </data>
+  <data name="NoteEditorForm_ButtonPrint_ToolTipText" xml:space="preserve">
+    <value>Tisk podrobností poznámky</value>
+  </data>
+  <data name="NoteEditorForm_ButtonTextSearch" xml:space="preserve">
+    <value>Hledání textu v popisu ...</value>
+  </data>
+  <data name="NoteEditorForm_ButtonTextSearchNext" xml:space="preserve">
+    <value>Pokračovat dalším hledáním textu</value>
+  </data>
+  <data name="NoteEditorForm_ButtonAddTaskSelectedText" xml:space="preserve">
+    <value>Přidat úkol s vybraným textem ...</value>
+  </data>
+  <data name="NoteEditorForm_ButtonInsertTemplate" xml:space="preserve">
+    <value>Vložit text šablony ...</value>
+  </data>
+  <data name="NoteEditorForm_ButtonKNoteAssistant" xml:space="preserve">
+    <value>Asistent KNote ...</value>
+  </data>
+  <data name="NoteEditorForm_ButtonExecuteKntScript" xml:space="preserve">
+    <value>Spustit poznámku se skriptem</value>
+  </data>
+  <data name="NoteEditorForm_ButtonExecuteKntScriptInNewTask" xml:space="preserve">
+    <value>Spustit poznámku se skriptem v nové úloze</value>
+  </data>
+  <data name="NoteEditorForm_ButtonExecuteKntScriptStdOutConsole" xml:space="preserve">
+    <value>Spustit poznámku se skriptem v konzoli stdout</value>
+  </data>
+  <data name="NoteEditorForm_ButtonInsertCode" xml:space="preserve">
+    <value>Vložit úryvek kódu ...</value>
+  </data>
+  <data name="NoteEditorForm_ButtonLockFormat" xml:space="preserve">
+    <value>Uzamknout úpravy poznámky</value>
+  </data>
+  <data name="NoteEditorForm_TabBasicData" xml:space="preserve">
+    <value>Základní údaje  </value>
+  </data>
+  <data name="NoteEditorForm_ToolDescription" xml:space="preserve">
+    <value>Editor popisu nástroje</value>
+  </data>
+  <data name="NoteEditorForm_ToolDescriptionHtmlTitle1" xml:space="preserve">
+    <value>Nadpis 1</value>
+  </data>
+  <data name="NoteEditorForm_ToolDescriptionHtmlTitle2" xml:space="preserve">
+    <value>Nadpis 2</value>
+  </data>
+  <data name="NoteEditorForm_ToolDescriptionHtmlTitle3" xml:space="preserve">
+    <value>Nadpis 3</value>
+  </data>
+  <data name="NoteEditorForm_ToolDescriptionHtmlTitle4" xml:space="preserve">
+    <value>Nadpis 4</value>
+  </data>
+  <data name="NoteEditorForm_ToolDescriptionHtmlEdit" xml:space="preserve">
+    <value>Upravit kód html ...</value>
+  </data>
+  <data name="NoteEditorForm_ToolDescriptionMarkdownH1" xml:space="preserve">
+    <value>Nadpis 1</value>
+  </data>
+  <data name="NoteEditorForm_ToolDescriptionMarkdownH2" xml:space="preserve">
+    <value>Nadpis 2</value>
+  </data>
+  <data name="NoteEditorForm_ToolDescriptionMarkdownH3" xml:space="preserve">
+    <value>Nadpis 3</value>
+  </data>
+  <data name="NoteEditorForm_ToolDescriptionMarkdownH4" xml:space="preserve">
+    <value>Nadpis 4</value>
+  </data>
+  <data name="NoteEditorForm_ToolDescriptionMarkdownBold" xml:space="preserve">
+    <value>Tučné</value>
+  </data>
+  <data name="NoteEditorForm_ToolDescriptionMarkdownStrikethrough" xml:space="preserve">
+    <value>Přeškrtnutí</value>
+  </data>
+  <data name="NoteEditorForm_ToolDescriptionMarkdownItalic" xml:space="preserve">
+    <value>Kurzíva</value>
+  </data>
+  <data name="NoteEditorForm_ToolDescriptionMarkdownList" xml:space="preserve">
+    <value>Seznam</value>
+  </data>
+  <data name="NoteEditorForm_ToolDescriptionMarkdownListOrdered" xml:space="preserve">
+    <value>Číslovaný seznam</value>
+  </data>
+  <data name="NoteEditorForm_ToolDescriptionMarkdownLine" xml:space="preserve">
+    <value>Čára</value>
+  </data>
+  <data name="NoteEditorForm_ToolDescriptionMarkdownLink" xml:space="preserve">
+    <value>Odkaz</value>
+  </data>
+  <data name="NoteEditorForm_ToolDescriptionMarkdownImage" xml:space="preserve">
+    <value>Obrázek</value>
+  </data>
+  <data name="NoteEditorForm_ToolDescriptionMarkdownTable" xml:space="preserve">
+    <value>Tabulka</value>
+  </data>
+  <data name="NoteEditorForm_ToolDescriptionMarkdownCode" xml:space="preserve">
+    <value>Kód</value>
+  </data>
+  <data name="NoteEditorForm_ToolDescriptionUploadResource" xml:space="preserve">
+    <value>Nahrát zdroj</value>
+  </data>
+  <data name="NoteEditorForm_ToolDescriptionUploadResourceFromClipboard" xml:space="preserve">
+    <value>Přidat obrázek ze schránky</value>
+  </data>
+  <data name="NoteEditorForm_ButtonNavigate" xml:space="preserve">
+    <value>Navigovat</value>
+  </data>
+  <data name="NoteEditorForm_ButtonViewHtml" xml:space="preserve">
+    <value>Editor html</value>
+  </data>
+  <data name="NoteEditorForm_LabelContent" xml:space="preserve">
+    <value>Obsah:</value>
+  </data>
+  <data name="NoteEditorForm_Label8" xml:space="preserve">
+    <value>Stav:</value>
+  </data>
+  <data name="NoteEditorForm_Label7" xml:space="preserve">
+    <value>Priorita:</value>
+  </data>
+  <data name="NoteEditorForm_Label3" xml:space="preserve">
+    <value>Štítky:</value>
+  </data>
+  <data name="NoteEditorForm_Label2" xml:space="preserve">
+    <value>Složka:</value>
+  </data>
+  <data name="NoteEditorForm_Label1" xml:space="preserve">
+    <value>Téma:</value>
+  </data>
+  <data name="NoteEditorForm_TabAttributes" xml:space="preserve">
+    <value>Atributy  </value>
+  </data>
+  <data name="NoteEditorForm_ButtonDeleteType_ToolTip" xml:space="preserve">
+    <value>Odstranit typ</value>
+  </data>
+  <data name="NoteEditorForm_ButtonNoteType_ToolTip" xml:space="preserve">
+    <value>Vybrat nový typ</value>
+  </data>
+  <data name="NoteEditorForm_Label15" xml:space="preserve">
+    <value>Typ uzlu:</value>
+  </data>
+  <data name="NoteEditorForm_Label10" xml:space="preserve">
+    <value>Atributy:</value>
+  </data>
+  <data name="NoteEditorForm_TabResources" xml:space="preserve">
+    <value>Zdroje  </value>
+  </data>
+  <data name="NoteEditorForm_TabResources_ToolTipText" xml:space="preserve">
+    <value>Uložit soubor zdroje</value>
+  </data>
+  <data name="NoteEditorForm_Label12" xml:space="preserve">
+    <value>Zdroje:</value>
+  </data>
+  <data name="NoteEditorForm_ButtonDescribePhotos" xml:space="preserve">
+    <value>Popsat ▾</value>
+  </data>
+  <data name="NoteEditorForm_ButtonDescribePhotos_ToolTip" xml:space="preserve">
+    <value>Popsat fotky a napsat krátká shrnutí dokumentů pomocí AI</value>
+  </data>
+  <data name="NoteEditorForm_ButtonResourceAdd_ToolTip" xml:space="preserve">
+    <value>Přidat zdroj</value>
+  </data>
+  <data name="NoteEditorForm_ButtonInsertLink_ToolTip" xml:space="preserve">
+    <value>Vložit odkaz na zdroj do popisu poznámky </value>
+  </data>
+  <data name="NoteEditorForm_ButtonSaveResource_ToolTip" xml:space="preserve">
+    <value>Uložit zdroj</value>
+  </data>
+  <data name="NoteEditorForm_LinkViewFile" xml:space="preserve">
+    <value>Zobrazit soubor zdroje ...</value>
+  </data>
+  <data name="NoteEditorForm_LabelPreview" xml:space="preserve">
+    <value>Náhled zdroje:</value>
+  </data>
+  <data name="NoteEditorForm_TabActivities" xml:space="preserve">
+    <value>Aktivity </value>
+  </data>
+  <data name="NoteEditorForm_Label11" xml:space="preserve">
+    <value>Úkoly/činnosti:</value>
+  </data>
+  <data name="NoteEditorForm_Label16" xml:space="preserve">
+    <value>Popis:</value>
+  </data>
+  <data name="NoteEditorForm_TabAlarms" xml:space="preserve">
+    <value>Alarmy  </value>
+  </data>
+  <data name="NoteEditorForm_Label4" xml:space="preserve">
+    <value>Alarmy:</value>
+  </data>
+  <data name="NoteEditorForm_TabCode" xml:space="preserve">
+    <value>Kód   </value>
+  </data>
+  <data name="NoteEditorForm_LabelCodeType" xml:space="preserve">
+    <value>Typ kódu:</value>
+  </data>
+  <data name="NoteEditorForm_LabelScriptCode" xml:space="preserve">
+    <value>Kód skriptu:</value>
+  </data>
+  <data name="NoteEditorForm_TabTraceNotes" xml:space="preserve">
+    <value>Vazby  </value>
+  </data>
+  <data name="NoteEditorForm_Label14" xml:space="preserve">
+    <value>Vazba z:</value>
+  </data>
+  <data name="NoteEditorForm_Label13" xml:space="preserve">
+    <value>Vazba do:</value>
+  </data>
+  <data name="NoteEditorForm_Text" xml:space="preserve">
+    <value>Editor poznámky</value>
+  </data>
+  <data name="NoteTypeEditorForm_LabelDescription" xml:space="preserve">
+    <value>Popis:</value>
+  </data>
+  <data name="NoteTypeEditorForm_LabelName" xml:space="preserve">
+    <value>Název:</value>
+  </data>
+  <data name="NoteTypeEditorForm_ButtonCancel" xml:space="preserve">
+    <value>&amp;Zrušit</value>
+  </data>
+  <data name="NoteTypeEditorForm_ButtonAccept" xml:space="preserve">
+    <value>&amp;Přijmout</value>
+  </data>
+  <data name="NoteTypeEditorForm_Text" xml:space="preserve">
+    <value>Editor typu poznámky</value>
+  </data>
+  <data name="NoteTypesManageForm_Text" xml:space="preserve">
+    <value>Typy poznámek</value>
+  </data>
+  <data name="NoteTypesSelectorForm_ButtonCancel" xml:space="preserve">
+    <value>&amp;Zrušit</value>
+  </data>
+  <data name="NoteTypesSelectorForm_ButtonAccept" xml:space="preserve">
+    <value>&amp;Přijmout</value>
+  </data>
+  <data name="NoteTypesSelectorForm_Text" xml:space="preserve">
+    <value>Výběr typů poznámek</value>
+  </data>
+  <data name="NotesFilterParamForm_LabelModified" xml:space="preserve">
+    <value>Změněno mezi:</value>
+  </data>
+  <data name="NotesFilterParamForm_LabelMeaningText" xml:space="preserve">
+    <value>Mluví o…:</value>
+  </data>
+  <data name="NotesFilterParamForm_ColumnAttribute" xml:space="preserve">
+    <value>Atribut</value>
+  </data>
+  <data name="NotesFilterParamForm_ColumnValue" xml:space="preserve">
+    <value>Hodnota</value>
+  </data>
+  <data name="NotesFilterParamForm_LabelAttributes" xml:space="preserve">
+    <value>Atributy:</value>
+  </data>
+  <data name="NotesFilterParamForm_CheckIncludeChildFolders" xml:space="preserve">
+    <value>Zahrnout podsložky</value>
+  </data>
+  <data name="NotesFilterParamForm_LabelFolder" xml:space="preserve">
+    <value>Složka:</value>
+  </data>
+  <data name="NotesFilterParamForm_LabelNoteType" xml:space="preserve">
+    <value>Typ poznámky:</value>
+  </data>
+  <data name="NotesFilterParamForm_LabelTags" xml:space="preserve">
+    <value>Štítky:</value>
+  </data>
+  <data name="NotesFilterParamForm_CheckDescriptionInTasks" xml:space="preserve">
+    <value>Také v úkolech poznámky</value>
+  </data>
+  <data name="NotesFilterParamForm_CheckDescriptionInResources" xml:space="preserve">
+    <value>Také ve zdrojích</value>
+  </data>
+  <data name="NotesFilterParamForm_LabelDescription" xml:space="preserve">
+    <value>Popis:</value>
+  </data>
+  <data name="NotesFilterParamForm_LabelTopic" xml:space="preserve">
+    <value>Téma:</value>
+  </data>
+  <data name="NotesFilterParamForm_LabelSavedFilters" xml:space="preserve">
+    <value>Uložené filtry:</value>
+  </data>
+  <data name="NotesFilterParamForm_ButtonSaveFilter" xml:space="preserve">
+    <value>Uložit</value>
+  </data>
+  <data name="NotesFilterParamForm_ButtonSaveAsNewFilter" xml:space="preserve">
+    <value>Uložit jako nový ...</value>
+  </data>
+  <data name="NotesFilterParamForm_LabelRepository" xml:space="preserve">
+    <value>Repozitář:</value>
+  </data>
+  <data name="NotesFilterParamForm_ButtonClean" xml:space="preserve">
+    <value>&amp;Vyčistit</value>
+  </data>
+  <data name="NotesFilterParamForm_ButtonFilter" xml:space="preserve">
+    <value>&amp;Použít filtr</value>
+  </data>
+  <data name="NotesFilterParamForm_ButtonCancel" xml:space="preserve">
+    <value>&amp;Zrušit</value>
+  </data>
+  <data name="NotesFilterParamForm_ButtonAccept" xml:space="preserve">
+    <value>&amp;Přijmout</value>
+  </data>
+  <data name="NotesFilterParamForm_Text" xml:space="preserve">
+    <value>Parametry filtru</value>
+  </data>
+  <data name="NotesSearchParamForm_LabelHelp" xml:space="preserve">
+    <value>Fulltextové hledání v tématu poznámky (a v popisu, pokud je níže zaškrtnuto).</value>
+  </data>
+  <data name="NotesSearchParamForm_CheckSearchInDescription" xml:space="preserve">
+    <value>Hledat v popisu poznámky</value>
+  </data>
+  <data name="NotesSearchParamForm_CheckSearchInNoteTasks" xml:space="preserve">
+    <value>Hledat v úkolech poznámek</value>
+  </data>
+  <data name="NotesSearchParamForm_CheckSearchInResources" xml:space="preserve">
+    <value>Hledat ve zdrojích</value>
+  </data>
+  <data name="NotesSearchParamForm_LabelResourceKind" xml:space="preserve">
+    <value>Najít:</value>
+  </data>
+  <data name="NotesSearchParamForm_LabelSearchMode" xml:space="preserve">
+    <value>Hledat podle:</value>
+  </data>
+  <data name="NotesSearchParamForm_RadioSearchWords" xml:space="preserve">
+    <value>Slova</value>
+  </data>
+  <data name="NotesSearchParamForm_RadioSearchMeaning" xml:space="preserve">
+    <value>Význam</value>
+  </data>
+  <data name="NotesSearchParamForm_ButtonClean" xml:space="preserve">
+    <value>&amp;Vyčistit</value>
+  </data>
+  <data name="NotesSearchParamForm_Label2" xml:space="preserve">
+    <value>Repozitář:</value>
+  </data>
+  <data name="NotesSearchParamForm_ButtonSearch" xml:space="preserve">
+    <value>&amp;Použít hledání</value>
+  </data>
+  <data name="NotesSearchParamForm_Label1" xml:space="preserve">
+    <value>Hledání textu:</value>
+  </data>
+  <data name="NotesSearchParamForm_ButtonCancel" xml:space="preserve">
+    <value>&amp;Zrušit</value>
+  </data>
+  <data name="NotesSearchParamForm_ButtonAccept" xml:space="preserve">
+    <value>&amp;Přijmout</value>
+  </data>
+  <data name="NotesSearchParamForm_Text" xml:space="preserve">
+    <value>Parametry hledání</value>
+  </data>
+  <data name="NotesSelectorForm_TextFilter_PlaceholderText" xml:space="preserve">
+    <value>Filtrovat podle #čísla, tématu nebo štítků... (Enter pro použití)</value>
+  </data>
+  <data name="NotesSelectorForm_ButtonCancel" xml:space="preserve">
+    <value>&amp;Zrušit</value>
+  </data>
+  <data name="NotesSelectorForm_ButtonAccept" xml:space="preserve">
+    <value>&amp;Přijmout</value>
+  </data>
+  <data name="NotesSelectorForm_Text" xml:space="preserve">
+    <value>Výběr poznámek</value>
+  </data>
+  <data name="NotifyForm_MenuNewNote" xml:space="preserve">
+    <value>Nová poznámka</value>
+  </data>
+  <data name="NotifyForm_MenuShowKNoteManagement" xml:space="preserve">
+    <value>Zobrazit správu KNote ...</value>
+  </data>
+  <data name="NotifyForm_MenuPostItsVisibles" xml:space="preserve">
+    <value>Viditelné PostIty</value>
+  </data>
+  <data name="NotifyForm_MenuAppInfoAlarms" xml:space="preserve">
+    <value>Informační alarmy aplikace ...</value>
+  </data>
+  <data name="NotifyForm_MenuKNoteOptions" xml:space="preserve">
+    <value>Možnosti</value>
+  </data>
+  <data name="NotifyForm_MenuHelp" xml:space="preserve">
+    <value>Nápověda</value>
+  </data>
+  <data name="NotifyForm_MenuAbout" xml:space="preserve">
+    <value>O aplikaci KNote ...</value>
+  </data>
+  <data name="NotifyForm_MenuExit" xml:space="preserve">
+    <value>Konec</value>
+  </data>
+  <data name="OptionsEditorForm_ButtonCancel" xml:space="preserve">
+    <value>&amp;Zrušit</value>
+  </data>
+  <data name="OptionsEditorForm_ButtonAccept" xml:space="preserve">
+    <value>&amp;Přijmout</value>
+  </data>
+  <data name="OptionsEditorForm_TabGlobalOptions" xml:space="preserve">
+    <value>Globální možnosti</value>
+  </data>
+  <data name="OptionsEditorForm_TabEmailOptions" xml:space="preserve">
+    <value>E-mail (SMTP)</value>
+  </data>
+  <data name="OptionsEditorForm_LabelSmtpHost" xml:space="preserve">
+    <value>Hostitel SMTP:</value>
+  </data>
+  <data name="OptionsEditorForm_LabelSmtpPort" xml:space="preserve">
+    <value>Port:</value>
+  </data>
+  <data name="OptionsEditorForm_CheckSmtpEnableSsl" xml:space="preserve">
+    <value>Povolit SSL</value>
+  </data>
+  <data name="OptionsEditorForm_CheckProcessEmailAlarms" xml:space="preserve">
+    <value>Zpracovat e-mailové alarmy</value>
+  </data>
+  <data name="OptionsEditorForm_LabelSmtpFromAddress" xml:space="preserve">
+    <value>Adresa odesílatele:</value>
+  </data>
+  <data name="OptionsEditorForm_LabelSmtpFromDisplayName" xml:space="preserve">
+    <value>Jméno odesílatele:</value>
+  </data>
+  <data name="OptionsEditorForm_LabelSmtpUsername" xml:space="preserve">
+    <value>Uživatelské jméno:</value>
+  </data>
+  <data name="OptionsEditorForm_LabelSmtpPassword" xml:space="preserve">
+    <value>Heslo:</value>
+  </data>
+  <data name="OptionsEditorForm_LabelTestEmailTo" xml:space="preserve">
+    <value>Odeslat zkušební e-mail na:</value>
+  </data>
+  <data name="OptionsEditorForm_ButtonTestSmtp" xml:space="preserve">
+    <value>&amp;Otestovat</value>
+  </data>
+  <data name="OptionsEditorForm_Label2" xml:space="preserve">
+    <value>Sekundy automatického ukládání:</value>
+  </data>
+  <data name="OptionsEditorForm_LabelAlarmSeconds" xml:space="preserve">
+    <value>Sekundy alarmu:</value>
+  </data>
+  <data name="OptionsEditorForm_CheckBackgroundWork" xml:space="preserve">
+    <value>Práce na pozadí na tomto počítači</value>
+  </data>
+  <data name="OptionsEditorForm_CheckAutoSaveActivated" xml:space="preserve">
+    <value>Automatické ukládání poznámek zapnuto</value>
+  </data>
+  <data name="OptionsEditorForm_CheckAlarmActivated" xml:space="preserve">
+    <value>Alarm aktivován</value>
+  </data>
+  <data name="OptionsEditorForm_LabelColorMode" xml:space="preserve">
+    <value>Barevný režim:</value>
+  </data>
+  <data name="OptionsEditorForm_LabelAuthenticationMode" xml:space="preserve">
+    <value>Přihlášení:</value>
+  </data>
+  <data name="OptionsEditorForm_LabelUiLanguage" xml:space="preserve">
+    <value>Jazyk:</value>
+  </data>
+  <data name="OptionsEditorForm_TabChatRoomOptions" xml:space="preserve">
+    <value>Chatovací místnost</value>
+  </data>
+  <data name="OptionsEditorForm_LabelChatHubUrl" xml:space="preserve">
+    <value>Adresa URL centra chatu:</value>
+  </data>
+  <data name="OptionsEditorForm_LabelChatHubUrlHelp" xml:space="preserve">
+    <value>Server KNote, např. https://server/KNote/chathub</value>
+  </data>
+  <data name="OptionsEditorForm_LabelChatUserName" xml:space="preserve">
+    <value>Uživatelské jméno:</value>
+  </data>
+  <data name="OptionsEditorForm_LabelChatPassword" xml:space="preserve">
+    <value>Heslo:</value>
+  </data>
+  <data name="OptionsEditorForm_ButtonChatSignIn" xml:space="preserve">
+    <value>&amp;Přihlásit se</value>
+  </data>
+  <data name="OptionsEditorForm_ButtonChatSignOut" xml:space="preserve">
+    <value>&amp;Odhlásit se</value>
+  </data>
+  <data name="OptionsEditorForm_LabelChatStatus" xml:space="preserve">
+    <value>Nepřihlášeno.</value>
+  </data>
+  <data name="OptionsEditorForm_Text" xml:space="preserve">
+    <value>Možnosti KNote</value>
+  </data>
+  <data name="PostItEditorForm_MenuHide" xml:space="preserve">
+    <value>Skrýt poznámku</value>
+  </data>
+  <data name="PostItEditorForm_MenuAlwaysFront" xml:space="preserve">
+    <value>Vždy navrchu</value>
+  </data>
+  <data name="PostItEditorForm_MenuSaveNow" xml:space="preserve">
+    <value>Uložit nyní</value>
+  </data>
+  <data name="PostItEditorForm_MenuDelete" xml:space="preserve">
+    <value>Odstranit</value>
+  </data>
+  <data name="PostItEditorForm_MenuExtendedEdition" xml:space="preserve">
+    <value>Rozšířené úpravy ...</value>
+  </data>
+  <data name="PostItEditorForm_MenuPostItProperties" xml:space="preserve">
+    <value>Vlastnosti PostIt ...</value>
+  </data>
+  <data name="PostItEditorForm_MenuWindowsFormView" xml:space="preserve">
+    <value>Zobrazení formuláře Windows </value>
+  </data>
+  <data name="PostItEditorForm_MenuAlarmWithin" xml:space="preserve">
+    <value>Aktivovat &amp;alarm poznámky za</value>
+  </data>
+  <data name="PostItEditorForm_MenuFastAlarm10m" xml:space="preserve">
+    <value>10 minut</value>
+  </data>
+  <data name="PostItEditorForm_MenuFastAlarm30m" xml:space="preserve">
+    <value>30 minut</value>
+  </data>
+  <data name="PostItEditorForm_MenuFastAlarm1h" xml:space="preserve">
+    <value>1 hodina</value>
+  </data>
+  <data name="PostItEditorForm_MenuFastAlarm2h" xml:space="preserve">
+    <value>2 hodiny</value>
+  </data>
+  <data name="PostItEditorForm_MenuFastAlarm4h" xml:space="preserve">
+    <value>4 hodiny</value>
+  </data>
+  <data name="PostItEditorForm_MenuFastAlarm8h" xml:space="preserve">
+    <value>8 hodin</value>
+  </data>
+  <data name="PostItEditorForm_MenuFastAlarm10h" xml:space="preserve">
+    <value>10 hodin</value>
+  </data>
+  <data name="PostItEditorForm_MenuFastAlarm12h" xml:space="preserve">
+    <value>12 hodin</value>
+  </data>
+  <data name="PostItEditorForm_MenuFastAlarm24h" xml:space="preserve">
+    <value>24 hodin</value>
+  </data>
+  <data name="PostItEditorForm_MenuFastAlarm1week" xml:space="preserve">
+    <value>1 týden</value>
+  </data>
+  <data name="PostItEditorForm_MenuFastAlarm1month" xml:space="preserve">
+    <value>1 měsíc</value>
+  </data>
+  <data name="PostItEditorForm_MenuFastAlarm1year" xml:space="preserve">
+    <value>1 rok</value>
+  </data>
+  <data name="PostItEditorForm_MenuMoreActions" xml:space="preserve">
+    <value>Další akce</value>
+  </data>
+  <data name="PostItEditorForm_MenuAddResolvedTask" xml:space="preserve">
+    <value>Přidat rychle vyřešený úkol</value>
+  </data>
+  <data name="PostItEditorForm_Text" xml:space="preserve">
+    <value>Zobrazení PostIt</value>
+  </data>
+  <data name="PostItPropertiesForm_ButtonCancel" xml:space="preserve">
+    <value>&amp;Zrušit</value>
+  </data>
+  <data name="PostItPropertiesForm_ButtonAccept" xml:space="preserve">
+    <value>&amp;Přijmout</value>
+  </data>
+  <data name="PostItPropertiesForm_ButtonCaptionTextColor" xml:space="preserve">
+    <value>Změnit barvu textu titulku ...</value>
+  </data>
+  <data name="PostItPropertiesForm_ButtonNoteFont" xml:space="preserve">
+    <value>Změnit písmo poznámky ...</value>
+  </data>
+  <data name="PostItPropertiesForm_ButtonNoteColor" xml:space="preserve">
+    <value>Změnit barvu poznámky ...</value>
+  </data>
+  <data name="PostItPropertiesForm_ButtonLightGray" xml:space="preserve">
+    <value>Světle šedý styl</value>
+  </data>
+  <data name="PostItPropertiesForm_ButtonDark" xml:space="preserve">
+    <value>Tmavý styl </value>
+  </data>
+  <data name="PostItPropertiesForm_Label2" xml:space="preserve">
+    <value>Přizpůsobit styl:</value>
+  </data>
+  <data name="PostItPropertiesForm_ButtonCaptionColor" xml:space="preserve">
+    <value>Změnit barvu titulku ...</value>
+  </data>
+  <data name="PostItPropertiesForm_LabelCaption" xml:space="preserve">
+    <value>Text titulku ...</value>
+  </data>
+  <data name="PostItPropertiesForm_ButtonYellow" xml:space="preserve">
+    <value>Žlutý styl </value>
+  </data>
+  <data name="PostItPropertiesForm_Label1" xml:space="preserve">
+    <value>Předdefinované styly:</value>
+  </data>
+  <data name="PostItPropertiesForm_Text" xml:space="preserve">
+    <value>Vlastnosti PostIt</value>
+  </data>
+  <data name="ReportPreviewForm_ButtonPrint" xml:space="preserve">
+    <value>Tisk ...</value>
+  </data>
+  <data name="ReportPreviewForm_ButtonPrint_ToolTipText" xml:space="preserve">
+    <value>Vytisknout sestavu (v dialogu tisku lze zvolit i "Uložit jako PDF")</value>
+  </data>
+  <data name="ReportPreviewForm_ButtonSavePdf" xml:space="preserve">
+    <value>Uložit jako PDF ...</value>
+  </data>
+  <data name="ReportPreviewForm_ButtonSavePdf_ToolTipText" xml:space="preserve">
+    <value>Uložit sestavu jako soubor PDF</value>
+  </data>
+  <data name="ReportPreviewForm_ButtonZoomOut" xml:space="preserve">
+    <value>Oddálit</value>
+  </data>
+  <data name="ReportPreviewForm_ButtonZoomIn" xml:space="preserve">
+    <value>Přiblížit</value>
+  </data>
+  <data name="ReportPreviewForm_ButtonClose" xml:space="preserve">
+    <value>Zavřít</value>
+  </data>
+  <data name="ReportPreviewForm_Text" xml:space="preserve">
+    <value>Náhled sestavy</value>
+  </data>
+  <data name="RepositoryAiModelsForm_LabelDescription" xml:space="preserve">
+    <value>Modely, které používají všichni, kdo pracují s tímto repozitářem: model embeddingů hledání podle významu (všechny jeho poznámky jsou jím indexovány) a doporučený LLM pro jeho úkoly AI. Kde každý model běží, se nastavuje v každé instalaci (Nástroje &gt; Spravovat poskytovatele AI).</value>
+  </data>
+  <data name="RepositoryAiModelsForm_LabelEmbeddingModel" xml:space="preserve">
+    <value>Model embeddingů (prázdné: bez hledání podle významu):</value>
+  </data>
+  <data name="RepositoryAiModelsForm_LabelDimensions" xml:space="preserve">
+    <value>Dimenze (prázdné: vlastní hodnota modelu; méně, pokud je na to model určen):</value>
+  </data>
+  <data name="RepositoryAiModelsForm_LabelQueryInstruction" xml:space="preserve">
+    <value>Instrukce dotazu (modely, které ji očekávají, např. Qwen3-Embedding):</value>
+  </data>
+  <data name="RepositoryAiModelsForm_LabelLlmModel" xml:space="preserve">
+    <value>Doporučený LLM (volitelné):</value>
+  </data>
+  <data name="RepositoryAiModelsForm_ButtonSave" xml:space="preserve">
+    <value>&amp;Uložit modely</value>
+  </data>
+  <data name="RepositoryAiModelsForm_ButtonManageProviders" xml:space="preserve">
+    <value>&amp;Spravovat modely ...</value>
+  </data>
+  <data name="RepositoryAiModelsForm_Text" xml:space="preserve">
+    <value>Modely AI repozitáře</value>
+  </data>
+  <data name="RepositoryEditorForm_ButtonCancel" xml:space="preserve">
+    <value>&amp;Zrušit</value>
+  </data>
+  <data name="RepositoryEditorForm_ButtonAccept" xml:space="preserve">
+    <value>&amp;Přijmout</value>
+  </data>
+  <data name="RepositoryEditorForm_TabPageGeneral" xml:space="preserve">
+    <value>Obecné</value>
+  </data>
+  <data name="RepositoryEditorForm_TabPageUsers" xml:space="preserve">
+    <value>Uživatelé</value>
+  </data>
+  <data name="RepositoryEditorForm_TabPageNoteTypes" xml:space="preserve">
+    <value>Typy poznámek</value>
+  </data>
+  <data name="RepositoryEditorForm_TabPageTraceNoteTypes" xml:space="preserve">
+    <value>Typy vazeb</value>
+  </data>
+  <data name="RepositoryEditorForm_TabPageAttributes" xml:space="preserve">
+    <value>Atributy</value>
+  </data>
+  <data name="RepositoryEditorForm_CheckResourceContentInDB" xml:space="preserve">
+    <value>Uložit kopii obsahu zdroje do databáze</value>
+  </data>
+  <data name="RepositoryEditorForm_LabelContainerUrl" xml:space="preserve">
+    <value>Kořenová adresa URL souborů kontejneru zdrojů:</value>
+  </data>
+  <data name="RepositoryEditorForm_LabelContainerRoot" xml:space="preserve">
+    <value>Kořenová složka kontejneru zdrojů:</value>
+  </data>
+  <data name="RepositoryEditorForm_LabelContainer" xml:space="preserve">
+    <value>Název kontejneru zdrojů:</value>
+  </data>
+  <data name="RepositoryEditorForm_Label1" xml:space="preserve">
+    <value>Databáze:</value>
+  </data>
+  <data name="RepositoryEditorForm_Label5" xml:space="preserve">
+    <value>SQL Server\instance:</value>
+  </data>
+  <data name="RepositoryEditorForm_LabelSqLiteDataBase" xml:space="preserve">
+    <value>Soubor databáze:</value>
+  </data>
+  <data name="RepositoryEditorForm_LabelDirectory" xml:space="preserve">
+    <value>Adresář databáze:</value>
+  </data>
+  <data name="RepositoryEditorForm_GroupRepositoryType" xml:space="preserve">
+    <value>Typ databáze repozitáře</value>
+  </data>
+  <data name="RepositoryEditorForm_LabelName" xml:space="preserve">
+    <value>Název:</value>
+  </data>
+  <data name="RepositoryEditorForm_Text" xml:space="preserve">
+    <value>Editor repozitáře</value>
+  </data>
+  <data name="RepositoryNoisePolicyForm_LabelTypes" xml:space="preserve">
+    <value>Vynechané typy poznámek</value>
+  </data>
+  <data name="RepositoryNoisePolicyForm_LabelNoTypes" xml:space="preserve">
+    <value>Repozitář nemá vlastní typy poznámek.</value>
+  </data>
+  <data name="RepositoryNoisePolicyForm_LabelFolders" xml:space="preserve">
+    <value>Vynechané složky (0)</value>
+  </data>
+  <data name="RepositoryNoisePolicyForm_ButtonAddFolder" xml:space="preserve">
+    <value>&amp;Přidat složku...</value>
+  </data>
+  <data name="RepositoryNoisePolicyForm_ButtonRemoveFolder" xml:space="preserve">
+    <value>&amp;Odebrat</value>
+  </data>
+  <data name="RepositoryNoisePolicyForm_ButtonCountAgain" xml:space="preserve">
+    <value>&amp;Spočítat znovu</value>
+  </data>
+  <data name="RepositoryNoisePolicyForm_ButtonDiscard" xml:space="preserve">
+    <value>&amp;Zahodit změny</value>
+  </data>
+  <data name="RepositoryNoisePolicyForm_ButtonSave" xml:space="preserve">
+    <value>&amp;Uložit zásady</value>
+  </data>
+  <data name="RepositoryNoisePolicyForm_Text" xml:space="preserve">
+    <value>Zásada šumu</value>
+  </data>
+  <data name="RepositoryPeriodSummaryForm_LabelFrom" xml:space="preserve">
+    <value>Od</value>
+  </data>
+  <data name="RepositoryPeriodSummaryForm_CheckFromBeginning" xml:space="preserve">
+    <value>Od &amp;začátku</value>
+  </data>
+  <data name="RepositoryPeriodSummaryForm_LabelTo" xml:space="preserve">
+    <value>Komu</value>
+  </data>
+  <data name="RepositoryPeriodSummaryForm_LabelFolder" xml:space="preserve">
+    <value>Složka (a její podsložky)</value>
+  </data>
+  <data name="RepositoryPeriodSummaryForm_LabelKeywords" xml:space="preserve">
+    <value>Klíčová slova (! vynechá slovo, "fráze")</value>
+  </data>
+  <data name="RepositoryPeriodSummaryForm_LabelMeaning" xml:space="preserve">
+    <value>Mluví o... (podle významu)</value>
+  </data>
+  <data name="RepositoryPeriodSummaryForm_ButtonReview" xml:space="preserve">
+    <value>&amp;Zkontrolovat výběr...</value>
+  </data>
+  <data name="RepositoryPeriodSummaryForm_LinkRelevance" xml:space="preserve">
+    <value>Relevance poznámek</value>
+  </data>
+  <data name="RepositoryPeriodSummaryForm_LabelSummary" xml:space="preserve">
+    <value>Shrnutí</value>
+  </data>
+  <data name="RepositoryPeriodSummaryForm_LabelSubject" xml:space="preserve">
+    <value>Předmět (prázdný: období a filtry)</value>
+  </data>
+  <data name="RepositoryPeriodSummaryForm_LabelWords" xml:space="preserve">
+    <value>Slova</value>
+  </data>
+  <data name="RepositoryPeriodSummaryForm_LabelLanguage" xml:space="preserve">
+    <value>Jazyk (prázdné: jazyk poznámek)</value>
+  </data>
+  <data name="RepositoryPeriodSummaryForm_LabelModel" xml:space="preserve">
+    <value>Model</value>
+  </data>
+  <data name="RepositoryPeriodSummaryForm_LabelConcepts" xml:space="preserve">
+    <value>Atributy pojmu</value>
+  </data>
+  <data name="RepositoryPeriodSummaryForm_LinkOpenNote" xml:space="preserve">
+    <value>Otevřít poznámku</value>
+  </data>
+  <data name="RepositoryPeriodSummaryForm_ButtonCancelSummary" xml:space="preserve">
+    <value>Zrušit</value>
+  </data>
+  <data name="RepositoryPeriodSummaryForm_ButtonEstimate" xml:space="preserve">
+    <value>&amp;Odhadnout</value>
+  </data>
+  <data name="RepositoryPeriodSummaryForm_ButtonGenerate" xml:space="preserve">
+    <value>&amp;Generovat</value>
+  </data>
+  <data name="RepositoryPeriodSummaryForm_ButtonClassify" xml:space="preserve">
+    <value>&amp;Klasifikovat sporné poznámky pomocí AI...</value>
+  </data>
+  <data name="RepositoryPeriodSummaryForm_ButtonCancelClassify" xml:space="preserve">
+    <value>Z&amp;rušit</value>
+  </data>
+  <data name="RepositoryPeriodSummaryForm_Text" xml:space="preserve">
+    <value>Shrnutí období</value>
+  </data>
+  <data name="RepositoryResourcesForm_CheckPhotos" xml:space="preserve">
+    <value>Fotky</value>
+  </data>
+  <data name="RepositoryResourcesForm_CheckDocuments" xml:space="preserve">
+    <value>Dokumenty</value>
+  </data>
+  <data name="RepositoryResourcesForm_CheckPages" xml:space="preserve">
+    <value>Naskenované stránky</value>
+  </data>
+  <data name="RepositoryResourcesForm_CheckOcrPages" xml:space="preserve">
+    <value>Také stránky s vrstvou OCR</value>
+  </data>
+  <data name="RepositoryResourcesForm_ButtonCancelRun" xml:space="preserve">
+    <value>Zrušit &amp;spuštění</value>
+  </data>
+  <data name="RepositoryResourcesForm_ButtonRun" xml:space="preserve">
+    <value>&amp;Zpracovat čekající zdroje</value>
+  </data>
+  <data name="RepositoryResourcesForm_Text" xml:space="preserve">
+    <value>Zdroje repozitáře</value>
+  </data>
+  <data name="RepositorySemanticIndexForm_LabelDescription" xml:space="preserve">
+    <value>Význam každé poznámky (její data, text, úkoly a popsané zdroje), vypočtený modelem embeddingů repozitáře, který používá hledání podle významu. Změněné poznámky se aktualizují před každým hledáním podle významu nebo tlačítkem Aktualizovat nyní.</value>
+  </data>
+  <data name="RepositorySemanticIndexForm_LabelOtherIndexes" xml:space="preserve">
+    <value>Indexy jiných modelů (zachované pro porovnání):</value>
+  </data>
+  <data name="RepositorySemanticIndexForm_ButtonDeleteIndex" xml:space="preserve">
+    <value>O&amp;debrat index</value>
+  </data>
+  <data name="RepositorySemanticIndexForm_ButtonCancelRun" xml:space="preserve">
+    <value>Zrušit &amp;spuštění</value>
+  </data>
+  <data name="RepositorySemanticIndexForm_ButtonRebuild" xml:space="preserve">
+    <value>Znovu &amp;sestavit</value>
+  </data>
+  <data name="RepositorySemanticIndexForm_ButtonRun" xml:space="preserve">
+    <value>&amp;Vytvořit index</value>
+  </data>
+  <data name="RepositorySemanticIndexForm_Text" xml:space="preserve">
+    <value>Sémantický index repozitáře</value>
+  </data>
+  <data name="ResourceEditorForm_ButtonCancel" xml:space="preserve">
+    <value>&amp;Zrušit</value>
+  </data>
+  <data name="ResourceEditorForm_ButtonAccept" xml:space="preserve">
+    <value>&amp;Přijmout</value>
+  </data>
+  <data name="ResourceEditorForm_LabelPreview" xml:space="preserve">
+    <value>Náhled:</value>
+  </data>
+  <data name="ResourceEditorForm_CheckLockDescription" xml:space="preserve">
+    <value>Uzamknout popis (AI ho nezmění)</value>
+  </data>
+  <data name="ResourceEditorForm_LabelDescription" xml:space="preserve">
+    <value>Popis:</value>
+  </data>
+  <data name="ResourceEditorForm_LabelOrder" xml:space="preserve">
+    <value>Pořadí:</value>
+  </data>
+  <data name="ResourceEditorForm_ButtonSelectFile" xml:space="preserve">
+    <value>Vybrat soubor</value>
+  </data>
+  <data name="ResourceEditorForm_LabelFileName" xml:space="preserve">
+    <value>Název souboru:</value>
+  </data>
+  <data name="ResourceEditorForm_Text" xml:space="preserve">
+    <value>Editor zdroje</value>
+  </data>
+  <data name="ReviewSelectionForm_ButtonAccept" xml:space="preserve">
+    <value>&amp;Přijmout</value>
+  </data>
+  <data name="ReviewSelectionForm_ButtonCancel" xml:space="preserve">
+    <value>&amp;Zrušit</value>
+  </data>
+  <data name="ReviewSelectionForm_Text" xml:space="preserve">
+    <value>Zkontrolovat výběr</value>
+  </data>
+  <data name="SavedFilterNameForm_LabelName" xml:space="preserve">
+    <value>Název:</value>
+  </data>
+  <data name="SavedFilterNameForm_LabelHelp" xml:space="preserve">
+    <value>Vidíte to jen vy, v obou aplikacích.</value>
+  </data>
+  <data name="SavedFilterNameForm_ButtonAccept" xml:space="preserve">
+    <value>&amp;Uložit</value>
+  </data>
+  <data name="SavedFilterNameForm_ButtonCancel" xml:space="preserve">
+    <value>&amp;Zrušit</value>
+  </data>
+  <data name="SavedFilterNameForm_Text" xml:space="preserve">
+    <value>Nový uložený filtr</value>
+  </data>
+  <data name="SplashForm_LabelVersion" xml:space="preserve">
+    <value>Verze: </value>
+  </data>
+  <data name="SplashForm_LabelMessage" xml:space="preserve">
+    <value>Spouštění ...</value>
+  </data>
+  <data name="TaskEditorForm_ButtonCancel" xml:space="preserve">
+    <value>&amp;Zrušit</value>
+  </data>
+  <data name="TaskEditorForm_ButtonAccept" xml:space="preserve">
+    <value>&amp;Přijmout</value>
+  </data>
+  <data name="TaskEditorForm_TabPageBasicData" xml:space="preserve">
+    <value>Základní údaje úkolu/aktivity</value>
+  </data>
+  <data name="TaskEditorForm_Label3" xml:space="preserve">
+    <value>Priorita:</value>
+  </data>
+  <data name="TaskEditorForm_CheckResolved" xml:space="preserve">
+    <value>&amp;Vyřešeno</value>
+  </data>
+  <data name="TaskEditorForm_Label10" xml:space="preserve">
+    <value>Datum konce:</value>
+  </data>
+  <data name="TaskEditorForm_Label9" xml:space="preserve">
+    <value>Datum začátku:</value>
+  </data>
+  <data name="TaskEditorForm_Label2" xml:space="preserve">
+    <value>Téma / Štítky:</value>
+  </data>
+  <data name="TaskEditorForm_Label11" xml:space="preserve">
+    <value>Popis:</value>
+  </data>
+  <data name="TaskEditorForm_TabPageMoreDetails" xml:space="preserve">
+    <value>Doplňující údaje</value>
+  </data>
+  <data name="TaskEditorForm_Label1" xml:space="preserve">
+    <value>Uživatel:</value>
+  </data>
+  <data name="TaskEditorForm_Label8" xml:space="preserve">
+    <value>Očekávané datum konce:</value>
+  </data>
+  <data name="TaskEditorForm_Label7" xml:space="preserve">
+    <value>Očekávané datum začátku:</value>
+  </data>
+  <data name="TaskEditorForm_Label6" xml:space="preserve">
+    <value>Úroveň obtížnosti:</value>
+  </data>
+  <data name="TaskEditorForm_Label5" xml:space="preserve">
+    <value>Strávený čas:</value>
+  </data>
+  <data name="TaskEditorForm_Label4" xml:space="preserve">
+    <value>Odhadovaný čas:</value>
+  </data>
+  <data name="TaskEditorForm_Text" xml:space="preserve">
+    <value>Editor úkolů</value>
+  </data>
+  <data name="TraceNoteEditorForm_LabelWeight" xml:space="preserve">
+    <value>Váha:</value>
+  </data>
+  <data name="TraceNoteEditorForm_LabelOrder" xml:space="preserve">
+    <value>Pořadí:</value>
+  </data>
+  <data name="TraceNoteEditorForm_LabelTraceNoteType" xml:space="preserve">
+    <value>Typ:</value>
+  </data>
+  <data name="TraceNoteEditorForm_LabelRelatedNote" xml:space="preserve">
+    <value>Související poznámka:</value>
+  </data>
+  <data name="TraceNoteEditorForm_ButtonCancel" xml:space="preserve">
+    <value>&amp;Zrušit</value>
+  </data>
+  <data name="TraceNoteEditorForm_ButtonAccept" xml:space="preserve">
+    <value>&amp;Přijmout</value>
+  </data>
+  <data name="TraceNoteEditorForm_Text" xml:space="preserve">
+    <value>Editor vazby</value>
+  </data>
+  <data name="TraceNoteTypeEditorForm_LabelDescription" xml:space="preserve">
+    <value>Popis:</value>
+  </data>
+  <data name="TraceNoteTypeEditorForm_LabelName" xml:space="preserve">
+    <value>Název:</value>
+  </data>
+  <data name="TraceNoteTypeEditorForm_ButtonCancel" xml:space="preserve">
+    <value>&amp;Zrušit</value>
+  </data>
+  <data name="TraceNoteTypeEditorForm_ButtonAccept" xml:space="preserve">
+    <value>&amp;Přijmout</value>
+  </data>
+  <data name="TraceNoteTypeEditorForm_Text" xml:space="preserve">
+    <value>Editor typu vazby</value>
+  </data>
+  <data name="TraceNoteTypesManageForm_Text" xml:space="preserve">
+    <value>Typy vazeb</value>
+  </data>
+  <data name="UserEditorForm_ButtonResetPassword" xml:space="preserve">
+    <value>Obnovit heslo</value>
+  </data>
+  <data name="UserEditorForm_LabelPassword" xml:space="preserve">
+    <value>Heslo:</value>
+  </data>
+  <data name="UserEditorForm_CheckAdmin" xml:space="preserve">
+    <value>Admin</value>
+  </data>
+  <data name="UserEditorForm_CheckProjectManager" xml:space="preserve">
+    <value>Projektový manažer</value>
+  </data>
+  <data name="UserEditorForm_CheckStaff" xml:space="preserve">
+    <value>Staff</value>
+  </data>
+  <data name="UserEditorForm_CheckGuest" xml:space="preserve">
+    <value>Host</value>
+  </data>
+  <data name="UserEditorForm_LabelRoles" xml:space="preserve">
+    <value>Role:</value>
+  </data>
+  <data name="UserEditorForm_LabelFullName" xml:space="preserve">
+    <value>Celé jméno:</value>
+  </data>
+  <data name="UserEditorForm_LabelEMail" xml:space="preserve">
+    <value>E-mail:</value>
+  </data>
+  <data name="UserEditorForm_LabelUserName" xml:space="preserve">
+    <value>Uživatelské jméno:</value>
+  </data>
+  <data name="UserEditorForm_ButtonCancel" xml:space="preserve">
+    <value>&amp;Zrušit</value>
+  </data>
+  <data name="UserEditorForm_ButtonAccept" xml:space="preserve">
+    <value>&amp;Přijmout</value>
+  </data>
+  <data name="UserEditorForm_Text" xml:space="preserve">
+    <value>Editor uživatele</value>
+  </data>
+  <data name="UserProfileForm_ButtonCancel" xml:space="preserve">
+    <value>&amp;Zrušit</value>
+  </data>
+  <data name="UserProfileForm_ButtonAccept" xml:space="preserve">
+    <value>&amp;Přijmout</value>
+  </data>
+  <data name="UserProfileForm_LabelUserName" xml:space="preserve">
+    <value>Uživatelské jméno:</value>
+  </data>
+  <data name="UserProfileForm_LabelFullName" xml:space="preserve">
+    <value>Celé jméno:</value>
+  </data>
+  <data name="UserProfileForm_LabelEMail" xml:space="preserve">
+    <value>E-mail:</value>
+  </data>
+  <data name="UserProfileForm_LabelCurrentPassword" xml:space="preserve">
+    <value>Současné heslo (pro změnu e-mailu):</value>
+  </data>
+  <data name="UserProfileForm_CheckApplyToAll" xml:space="preserve">
+    <value>Uložit ji v každém propojeném repozitáři</value>
+  </data>
+  <data name="UserProfileForm_Text" xml:space="preserve">
+    <value>Můj profil</value>
+  </data>
+  <data name="UserRegisterForm_ButtonCancel" xml:space="preserve">
+    <value>&amp;Zrušit</value>
+  </data>
+  <data name="UserRegisterForm_ButtonAccept" xml:space="preserve">
+    <value>&amp;Přijmout</value>
+  </data>
+  <data name="UserRegisterForm_LabelUserName" xml:space="preserve">
+    <value>Uživatelské jméno:</value>
+  </data>
+  <data name="UserRegisterForm_LabelFullName" xml:space="preserve">
+    <value>Celé jméno:</value>
+  </data>
+  <data name="UserRegisterForm_LabelEMail" xml:space="preserve">
+    <value>E-mail:</value>
+  </data>
+  <data name="UserRegisterForm_LabelPassword" xml:space="preserve">
+    <value>Heslo:</value>
+  </data>
+  <data name="UserRegisterForm_Text" xml:space="preserve">
+    <value>Registrovat uživatele</value>
+  </data>
+  <data name="UsersManageForm_Text" xml:space="preserve">
+    <value>Uživatelé</value>
+  </data>
+  <data name="UsersSelectorForm_ButtonCancel" xml:space="preserve">
+    <value>&amp;Zrušit</value>
+  </data>
+  <data name="UsersSelectorForm_ButtonAccept" xml:space="preserve">
+    <value>&amp;Přijmout</value>
+  </data>
+  <data name="UsersSelectorForm_Text" xml:space="preserve">
+    <value>Výběr uživatele</value>
+  </data>
+  <data name="AiProviderEditor_AreYouSureYouWantTo" xml:space="preserve">
+    <value>Opravdu chcete smazat poskytovatele AI '{0}'?</value>
+  </data>
+  <data name="AiProviderEditor_DeleteAIProvider" xml:space="preserve">
+    <value>Odstranit poskytovatele AI</value>
+  </data>
+  <data name="AiProvidersManage_AIProvidersManagement" xml:space="preserve">
+    <value>Správa poskytovatelů AI</value>
+  </data>
+  <data name="AppInfoAlarms_TheRepositoryIsNoLongerConfigured" xml:space="preserve">
+    <value>Repozitář "{0}" již není nakonfigurován, proto tuto poznámku odtud nelze otevřít.</value>
+  </data>
+  <data name="Atlas_RepositoryModels" xml:space="preserve">
+    <value>Modely repozitáře</value>
+  </data>
+  <data name="Atlas_AIPersonalization" xml:space="preserve">
+    <value>Přizpůsobení AI</value>
+  </data>
+  <data name="Atlas_SemanticIndex" xml:space="preserve">
+    <value>Sémantický index</value>
+  </data>
+  <data name="Atlas_KnowledgeBase" xml:space="preserve">
+    <value>Znalostní báze</value>
+  </data>
+  <data name="Atlas_OnlyAnAdminChoosesTheAI" xml:space="preserve">
+    <value>Modely AI repozitáře volí jen Admin.</value>
+  </data>
+  <data name="Atlas_OnlyAnAdminCreatesOrUpdates" xml:space="preserve">
+    <value>Sémantický index vytváří nebo aktualizuje jen Admin.</value>
+  </data>
+  <data name="Atlas_OnlyAnAdminProcessesThePending" xml:space="preserve">
+    <value>Čekající zdroje repozitáře zpracovává jen Admin.</value>
+  </data>
+  <data name="Atlas_OnlyAStaffUserOrHigher" xml:space="preserve">
+    <value>O shrnutí žádá jen uživatel s rolí Staff nebo vyšší.</value>
+  </data>
+  <data name="Atlas_OnlyAStaffUserOrHigher2" xml:space="preserve">
+    <value>Znalosti extrahuje jen uživatel s rolí Staff nebo vyšší.</value>
+  </data>
+  <data name="AttributeEditor_AreYouSureYouWantTo" xml:space="preserve">
+    <value>Opravdu chcete smazat tento atribut?</value>
+  </data>
+  <data name="AttributeEditor_DeleteAttribute" xml:space="preserve">
+    <value>Odstranit atribut</value>
+  </data>
+  <data name="BackgroundJobs_ThisComputer" xml:space="preserve">
+    <value>Tento počítač</value>
+  </data>
+  <data name="BackgroundJobs_TheScheduledJobsOfCouldNot" xml:space="preserve">
+    <value>Plánované úlohy {0} se nepodařilo přečíst: {1}</value>
+  </data>
+  <data name="BackgroundJobs_RunningAScheduledJobNowNeeds" xml:space="preserve">
+    <value>Spuštění plánované úlohy nyní vyžaduje roli {0} v repozitáři {1}.</value>
+  </data>
+  <data name="BackgroundJobs_ThereIsNoRepositoryLinked" xml:space="preserve">
+    <value>Není propojen žádný repozitář.</value>
+  </data>
+  <data name="BackgroundJobs_TheLogOfTheBackgroundJobs" xml:space="preserve">
+    <value>Protokol úloh na pozadí se nepodařilo přečíst: {0}</value>
+  </data>
+  <data name="ChangePassword_AtLeastCharactersNotYourUser" xml:space="preserve">
+    <value>Alespoň {0} znaků, ne vaše uživatelské jméno.</value>
+  </data>
+  <data name="ChangePassword_ThereAreNoLinkedRepositoriesYour" xml:space="preserve">
+    <value>Nejsou žádné propojené repozitáře: váš uživatel a jeho heslo patří ke každému repozitáři.</value>
+  </data>
+  <data name="ChangePassword_ThePasswordWasNotChanged" xml:space="preserve">
+    <value>Heslo nebylo změněno:{0}{1}</value>
+  </data>
+  <data name="ChangePassword_ThePasswordWasChangedIn" xml:space="preserve">
+    <value>Heslo bylo změněno v: {0}.</value>
+  </data>
+  <data name="ChangePassword_ItWasNotChangedIn" xml:space="preserve">
+    <value>Nebylo změněno v:{0}{1}</value>
+  </data>
+  <data name="ChangePassword_ThoseRepositoriesKeepTheOldPassword" xml:space="preserve">
+    <value>Tyto repozitáře si ponechávají staré heslo, proto se ve vaší příští relaci neotevřou, dokud nebude stejné (správce každého z nich ho může nastavit u jeho uživatelů).</value>
+  </data>
+  <data name="ChangePassword_ThoseRepositoriesKeepTheOldPassword2" xml:space="preserve">
+    <value>Tyto repozitáře si ponechávají staré heslo.</value>
+  </data>
+  <data name="ChangePassword_IfTheChatRoomSServer" xml:space="preserve">
+    <value>Pokud server chatovací místnosti používá některý z těchto repozitářů, znovu se k němu přihlaste v Možnosti &gt; Chatovací místnost.</value>
+  </data>
+  <data name="DeletedNotes_RecoverDeletedNotes" xml:space="preserve">
+    <value>Obnovit odstraněné poznámky</value>
+  </data>
+  <data name="DeletedNotes_RecoverDeletedNotes2" xml:space="preserve">
+    <value>Obnovit odstraněné poznámky [{0}]</value>
+  </data>
+  <data name="DeletedNotes_DeletedNotesAreKeptDaysTheir" xml:space="preserve">
+    <value>Odstraněné poznámky se uchovávají {0} dní. Jejich úkoly, zdroje, alarmy a vazby se neobnovují.</value>
+  </data>
+  <data name="FolderEditor_AreYouSureYouWantTo" xml:space="preserve">
+    <value>Opravdu chcete smazat tuto složku?</value>
+  </data>
+  <data name="HeavyProcess_CannotRunThisProcessThereIs" xml:space="preserve">
+    <value>Tento proces nelze spustit, běží jiný náročný proces.</value>
+  </data>
+  <data name="JobNotesOpener_OpenNote" xml:space="preserve">
+    <value>Otevřít poznámku ...</value>
+  </data>
+  <data name="JobNotesOpener_OpenNote2" xml:space="preserve">
+    <value>Otevřít poznámku</value>
+  </data>
+  <data name="KAttributeTabulatedValueEditor_AttributeTabulatedValueEditor" xml:space="preserve">
+    <value>Editor tabulkové hodnoty atributu</value>
+  </data>
+  <data name="KAttributesManage_AttributesManagement" xml:space="preserve">
+    <value>Správa atributů</value>
+  </data>
+  <data name="AIAssistant_KNoteAIAssistantController" xml:space="preserve">
+    <value>Řadič KNoteAIAssistant</value>
+  </data>
+  <data name="AIAssistant_NoAIProvidersAreConfiguredYet" xml:space="preserve">
+    <value>Zatím nejsou nakonfigurováni žádní poskytovatelé AI (Settings.Ai.Providers je prázdné). Přidejte alespoň jednu položku do sekce &lt;AiProviderRefs&gt; souboru KNoteData.config (obrazovka pro jejich správu je plánována v pozdější fázi).</value>
+  </data>
+  <data name="AIAssistant_OnInitializedKNoteAIAssistantControllerError" xml:space="preserve">
+    <value>Chyba OnInitialized v KNoteAIAssistantController: {0}</value>
+  </data>
+  <data name="AIAssistant_KNoteAIAssistantControllerIsNoStarted" xml:space="preserve">
+    <value>Řadič KNoteAIAssistant není spuštěn.</value>
+  </data>
+  <data name="AIAssistant_AMessageCanHaveFilesAt" xml:space="preserve">
+    <value>Zpráva může mít nejvýše {0} souborů.</value>
+  </data>
+  <data name="AIAssistant_CouldNotBeAttached" xml:space="preserve">
+    <value>{0} nebylo možné přiložit: {1}</value>
+  </data>
+  <data name="AIAssistant_TheAISessionsCouldNotBe" xml:space="preserve">
+    <value>Relace AI se nepodařilo přečíst: {0}</value>
+  </data>
+  <data name="AIAssistant_TheAISessionCouldNotBe" xml:space="preserve">
+    <value>Relaci AI se nepodařilo uložit: {0}</value>
+  </data>
+  <data name="AIAssistant_TheConversationCouldNotBeSaved" xml:space="preserve">
+    <value>Konverzaci se nepodařilo uložit. Chcete zahodit její poslední zprávy?</value>
+  </data>
+  <data name="AIAssistant_TheAISessionCouldNotBe2" xml:space="preserve">
+    <value>Relaci AI se nepodařilo otevřít: {0}</value>
+  </data>
+  <data name="AIAssistant_TheModelOfThisSessionIs" xml:space="preserve">
+    <value>{0} {1}, model této relace, už není nakonfigurován: pokračuje se s {2}.</value>
+  </data>
+  <data name="AIAssistant_SelectPrompt" xml:space="preserve">
+    <value>Vybrat prompt</value>
+  </data>
+  <data name="AIAssistant_SelectKNoteAssistant" xml:space="preserve">
+    <value>Vybrat asistenta KNote</value>
+  </data>
+  <data name="AIAssistant_TheAssistantCannotBeRunThe" xml:space="preserve">
+    <value>Asistenta nelze spustit, skript asistenta nebyl nalezen (podle identifikačního čísla).</value>
+  </data>
+  <data name="AIAssistant_TheAssistantCannotBeRunThe2" xml:space="preserve">
+    <value>Asistenta nelze spustit, skript asistenta nebyl nalezen (podle identifikačního GUID).</value>
+  </data>
+  <data name="AIAssistant_TheAssistantCannotBeRun" xml:space="preserve">
+    <value>Asistenta nelze spustit, {0}</value>
+  </data>
+  <data name="Management_Application" xml:space="preserve">
+    <value>Aplikace: {0}</value>
+  </data>
+  <data name="Management_SignedInWithTheWindowsAccount" xml:space="preserve">
+    <value>Přihlášen účtem Windows '{0}'.</value>
+  </data>
+  <data name="Management_SignedInAsTheUser" xml:space="preserve">
+    <value>Přihlášen jako uživatel {0} '{1}'.</value>
+  </data>
+  <data name="Management_ApplicationRoleYourHighestRoleAmong" xml:space="preserve">
+    <value>Role v aplikaci: {0} (vaše nejvyšší role mezi vašimi repozitáři, pro možnosti, AI, chat, skripty, vytváření repozitářů...).</value>
+  </data>
+  <data name="Management_RoleInEachRepositoryForIts" xml:space="preserve">
+    <value>Role v každém repozitáři (pro jeho poznámky a složky):</value>
+  </data>
+  <data name="Management_DoubleClickMyProfile" xml:space="preserve">
+    <value>Dvojklik: Můj profil.</value>
+  </data>
+  <data name="Management_LoadingNotesListForFolder" xml:space="preserve">
+    <value>Načítání seznamu poznámek složky {0}</value>
+  </data>
+  <data name="Management_LoadedNotesListForFolder" xml:space="preserve">
+    <value>Načten seznam poznámek složky {0}</value>
+  </data>
+  <data name="Management_YouAreGoingToLoadAll" xml:space="preserve">
+    <value>Chystáte se načíst všechny poznámky repozitáře '{0}'. Pokud databáze obsahuje velký počet poznámek, může to trvat dlouho.{1}{2}Chcete pokračovat?</value>
+  </data>
+  <data name="Management_LoadingAllTheNotesOfThe" xml:space="preserve">
+    <value>Načítání všech poznámek repozitáře zrušeno</value>
+  </data>
+  <data name="Management_LoadingNotesFilter" xml:space="preserve">
+    <value>Načítání filtru poznámek: {0}</value>
+  </data>
+  <data name="Management_FilteringTheNotes" xml:space="preserve">
+    <value>Filtrování poznámek</value>
+  </data>
+  <data name="Management_SearchingTheNotes" xml:space="preserve">
+    <value>Prohledávání poznámek</value>
+  </data>
+  <data name="Management_NotesFilterCanceled" xml:space="preserve">
+    <value>Filtr poznámek zrušen: {0}</value>
+  </data>
+  <data name="Management_NotesFilter" xml:space="preserve">
+    <value>Filtr poznámek: {0}</value>
+  </data>
+  <data name="Management_LoadedNotesFilter" xml:space="preserve">
+    <value>Načten filtr poznámek {0}</value>
+  </data>
+  <data name="Management_NoCriteria" xml:space="preserve">
+    <value>(bez kritérií)</value>
+  </data>
+  <data name="Management_Management" xml:space="preserve">
+    <value>Správa {0}</value>
+  </data>
+  <data name="Management_ChatAutoConnectIsDisabledBecause" xml:space="preserve">
+    <value>Automatické připojení k chatu je vypnuté, protože poslední připojení k '{0}' selhalo. Opravte nastavení chatovací místnosti a znovu se přihlaste v Možnostech, abyste ho znovu zapnuli.</value>
+  </data>
+  <data name="Management_NewFolder" xml:space="preserve">
+    <value>Nová složka ...</value>
+  </data>
+  <data name="Management_EditFolder" xml:space="preserve">
+    <value>Upravit složku ...</value>
+  </data>
+  <data name="Management_NewNote" xml:space="preserve">
+    <value>Nová poznámka ...</value>
+  </data>
+  <data name="Management_NewNoteAsPostIt" xml:space="preserve">
+    <value>Nová poznámka jako PostIt...</value>
+  </data>
+  <data name="Management_EditNote" xml:space="preserve">
+    <value>Upravit poznámku ...</value>
+  </data>
+  <data name="Management_EditNoteAsPostIt" xml:space="preserve">
+    <value>Upravit poznámku jako PostIt ...</value>
+  </data>
+  <data name="Management_DeleteNote" xml:space="preserve">
+    <value>Odstranit poznámku ...</value>
+  </data>
+  <data name="Management_MoveSelectedNotes" xml:space="preserve">
+    <value>Přesunout vybrané poznámky ...</value>
+  </data>
+  <data name="Management_AddTagToSelectedNotes" xml:space="preserve">
+    <value>Přidat štítek k vybraným poznámkám ...</value>
+  </data>
+  <data name="Management_RemoveTagFromSelectedNotes" xml:space="preserve">
+    <value>Odebrat štítek z vybraných poznámek ...</value>
+  </data>
+  <data name="Management_LoadingNoteDetailsForNote" xml:space="preserve">
+    <value>Načítání podrobností poznámky {0}</value>
+  </data>
+  <data name="Management_LoadedNoteDetailsForNote" xml:space="preserve">
+    <value>Načteny podrobnosti poznámky {0}</value>
+  </data>
+  <data name="Management_ThisNoteIsAlreadyActive" xml:space="preserve">
+    <value>Tato poznámka už je aktivní.</value>
+  </data>
+  <data name="Management_ApplicationInfo" xml:space="preserve">
+    <value>Informace o aplikaci</value>
+  </data>
+  <data name="Management_Email" xml:space="preserve">
+    <value>E-mail</value>
+  </data>
+  <data name="Management_TheAssignedUserHasNoValid" xml:space="preserve">
+    <value>Přiřazený uživatel nemá platnou e-mailovou adresu.</value>
+  </data>
+  <data name="Management_PostIt" xml:space="preserve">
+    <value>PostIt</value>
+  </data>
+  <data name="Management_APostItCouldNotBeReopened" xml:space="preserve">
+    <value>PostIt se nepodařilo znovu otevřít: {0}</value>
+  </data>
+  <data name="Management_TheAlarmOfANoteCould" xml:space="preserve">
+    <value>Alarm {0} poznámky se nepodařilo zpracovat: {1}</value>
+  </data>
+  <data name="Management_AreYouSureExit" xml:space="preserve">
+    <value>Opravdu chcete ukončit {0}?</value>
+  </data>
+  <data name="Management_ThereIsNoRepositoryToWork" xml:space="preserve">
+    <value>Není žádný repozitář, ve kterém pracovat.</value>
+  </data>
+  <data name="Management_ThereIsNoNoteSelectedTo" xml:space="preserve">
+    <value>Není vybrána žádná poznámka k úpravě.</value>
+  </data>
+  <data name="Management_ThisNoteIsAlreadyActiveAdd" xml:space="preserve">
+    <value>Tato poznámka už je aktivní. Přidejte úkol pomocí formuláře editoru.</value>
+  </data>
+  <data name="Management_ThereIsNoRecognizedUserTo" xml:space="preserve">
+    <value>Není žádný rozpoznaný uživatel pro vytvoření rychlého úkolu.</value>
+  </data>
+  <data name="Management_ThereIsNoSelectedFolderTo" xml:space="preserve">
+    <value>Není vybrána žádná složka pro vytvoření nové poznámky.</value>
+  </data>
+  <data name="Management_ADefaultFolderHasNotBeen" xml:space="preserve">
+    <value>Pro osobní poznámky nebyla určena výchozí složka.</value>
+  </data>
+  <data name="Management_ThereIsNoNoteSelectedTo2" xml:space="preserve">
+    <value>Není vybrána žádná poznámka k odstranění.</value>
+  </data>
+  <data name="Management_ThereIsNoRepositorySelectedTo" xml:space="preserve">
+    <value>Není vybrán žádný repozitář, ve kterém vytvořit složku.</value>
+  </data>
+  <data name="Management_ThereIsNoFolderSelectedTo" xml:space="preserve">
+    <value>Není vybrána žádná složka k úpravě.</value>
+  </data>
+  <data name="Management_ThereIsNoFolderSelectedTo2" xml:space="preserve">
+    <value>Není vybrána žádná složka k odstranění.</value>
+  </data>
+  <data name="Management_ThereIsNoRepositorySelectedTo2" xml:space="preserve">
+    <value>Není vybrán žádný repozitář k odebrání.</value>
+  </data>
+  <data name="Management_ThereIsNoRepositorySelectedTo3" xml:space="preserve">
+    <value>Není vybrán žádný repozitář ke konfiguraci.</value>
+  </data>
+  <data name="Management_RefreshingTreeFolder" xml:space="preserve">
+    <value>Aktualizace stromu složek ...</value>
+  </data>
+  <data name="Management_RefreshedTreeFolder" xml:space="preserve">
+    <value>Strom složek aktualizován ...</value>
+  </data>
+  <data name="Management_ThereIsNoRepositorySelected" xml:space="preserve">
+    <value>Není vybrán žádný repozitář.</value>
+  </data>
+  <data name="Management_TheRepositoryCouldNotBeChecked" xml:space="preserve">
+    <value>Repozitář se nepodařilo zkontrolovat: {0}</value>
+  </data>
+  <data name="Management_YouHaveNotSelectedNotes" xml:space="preserve">
+    <value>Nevybrali jste žádné poznámky .</value>
+  </data>
+  <data name="Management_MovingNotesToFolder" xml:space="preserve">
+    <value>Přesouvání poznámek do složky '{0}'.</value>
+  </data>
+  <data name="Management_UpdatingNote" xml:space="preserve">
+    <value>Aktualizace poznámky #{0}</value>
+  </data>
+  <data name="Management_YouHaveNotSelectedNotesFor" xml:space="preserve">
+    <value>Nevybrali jste poznámky pro přidání štítků.</value>
+  </data>
+  <data name="Management_YouHaveNotSelectedNotesFor2" xml:space="preserve">
+    <value>Nevybrali jste poznámky pro odebrání štítků.</value>
+  </data>
+  <data name="Management_NewTag" xml:space="preserve">
+    <value>Nový štítek:</value>
+  </data>
+  <data name="Management_TagForRemove" xml:space="preserve">
+    <value>Štítek k odebrání:</value>
+  </data>
+  <data name="Management_NewTagsForSelectedNotes" xml:space="preserve">
+    <value>Nové štítky pro vybrané poznámky</value>
+  </data>
+  <data name="Management_RemoveTagsInSelectedNotes" xml:space="preserve">
+    <value>Odebrat štítky ve vybraných poznámkách</value>
+  </data>
+  <data name="Management_UpdatingTags" xml:space="preserve">
+    <value>Aktualizace štítků. {0} {1} .</value>
+  </data>
+  <data name="Management_YouHaveNotSelectedNotesFor3" xml:space="preserve">
+    <value>Nevybrali jste poznámky k propojení.</value>
+  </data>
+  <data name="Management_TraceSelectedNoteS" xml:space="preserve">
+    <value>Propojit {0} vybraných poznámek {1}</value>
+  </data>
+  <data name="Management_TracingSelectedNotes" xml:space="preserve">
+    <value>Propojování vybraných poznámek {0} {1} .</value>
+  </data>
+  <data name="Management_TracingNote" xml:space="preserve">
+    <value>Propojování poznámky #{0}</value>
+  </data>
+  <data name="Management_YouHaveNotSelectedNotesFor4" xml:space="preserve">
+    <value>Nevybrali jste poznámky pro spuštění skriptů .</value>
+  </data>
+  <data name="Management_AListOfPhotosOrDocuments" xml:space="preserve">
+    <value>Seznam nalezených fotografií nebo dokumentů nelze vytisknout ani exportovat: k tomu prohledejte poznámky («Vše»).</value>
+  </data>
+  <data name="Management_ThereAreNoNotesInThe" xml:space="preserve">
+    <value>V seznamu nejsou žádné poznámky k tisku.</value>
+  </data>
+  <data name="Management_TheNotesListCouldNotBe" xml:space="preserve">
+    <value>Seznam poznámek se nepodařilo vytisknout: {0}</value>
+  </data>
+  <data name="Management_DoYouWantToContinue" xml:space="preserve">
+    <value>{0}&#xA;&#xA;Chcete pokračovat?</value>
+  </data>
+  <data name="Management_TheNotesBookCouldNotBe" xml:space="preserve">
+    <value>Knihu poznámek se nepodařilo vytisknout: {0}</value>
+  </data>
+  <data name="Management_ThereIsNoNoteSelectedTo3" xml:space="preserve">
+    <value>Není vybrána žádná poznámka k tisku.</value>
+  </data>
+  <data name="Management_TheNoteCouldNotBePrinted" xml:space="preserve">
+    <value>Poznámku se nepodařilo vytisknout: {0}</value>
+  </data>
+  <data name="Management_ThereAreNoLinkedRepositoriesYour" xml:space="preserve">
+    <value>Nejsou žádné propojené repozitáře: váš uživatel patří ke každému repozitáři.</value>
+  </data>
+  <data name="Management_ColorMode" xml:space="preserve">
+    <value>barevný režim</value>
+  </data>
+  <data name="Management_WayOfSigningIn" xml:space="preserve">
+    <value>způsob přihlášení</value>
+  </data>
+  <data name="Management_And" xml:space="preserve">
+    <value> a </value>
+  </data>
+  <data name="Management_TheNewWillBeAppliedThe" xml:space="preserve">
+    <value>Změna {0} se použije při příštím spuštění {1}.&#xA;&#xA;Restartovat {2} nyní?</value>
+  </data>
+  <data name="Chat_ImagesPngJpgJpegGifWebp" xml:space="preserve">
+    <value>Obrázky (*.png;*.jpg;*.jpeg;*.gif;*.webp)|*.png;*.jpg;*.jpeg;*.gif;*.webp</value>
+  </data>
+  <data name="Chat_KntChatController" xml:space="preserve">
+    <value>Řadič KntChat</value>
+  </data>
+  <data name="Chat_ChatHubUrlIsNotDefined" xml:space="preserve">
+    <value>Adresa URL centra chatu není definována. Nastavte ji v nabídce Možnosti.</value>
+  </data>
+  <data name="Chat_YouAreNotSignedInTo" xml:space="preserve">
+    <value>Nejste přihlášeni k serveru chatovací místnosti. Přihlaste se v Možnostech (karta Chatovací místnost).</value>
+  </data>
+  <data name="Chat_KntChatControllerTheConnectionCouldNot" xml:space="preserve">
+    <value>Řadič KntChat. Připojení nelze spustit. Chyba: {0}.</value>
+  </data>
+  <data name="Chat_YouAreNotConnectedToThe" xml:space="preserve">
+    <value>Nejste připojeni k chatovací místnosti.</value>
+  </data>
+  <data name="Chat_OnlyImagesPngJpgGifWebp" xml:space="preserve">
+    <value>{0}: do chatovací místnosti lze posílat jen obrázky (png, jpg, gif, webp).</value>
+  </data>
+  <data name="Chat_TheImageIsEmptyOrToo" xml:space="preserve">
+    <value>{0}: obrázek je prázdný nebo příliš velký (nejvýše {1:0.#} MB).</value>
+  </data>
+  <data name="Chat_ChooseAThreadFirstTheImage" xml:space="preserve">
+    <value>Nejprve vyberte vlákno: obrázek se odešle do zobrazeného vlákna.</value>
+  </data>
+  <data name="Chat_TheImageCouldNotBeSent" xml:space="preserve">
+    <value>Obrázek se nepodařilo odeslat. {0}</value>
+  </data>
+  <data name="Chat_KntChatControllerTheConnectionCouldNot2" xml:space="preserve">
+    <value>Řadič KntChat. Připojení nelze spustit. Chyba: {0}</value>
+  </data>
+  <data name="Chat_ChatAutoConnectHasBeenDisabled" xml:space="preserve">
+    <value>{0} Automatické připojení k chatu bylo vypnuto; opravte nastavení chatovacího hubu v Možnostech, abyste ho znovu zapnuli.</value>
+  </data>
+  <data name="Chat_KntChatControllerIsNoStarted" xml:space="preserve">
+    <value>Řadič KntChat není spuštěn.</value>
+  </data>
+  <data name="Login_YourUserAndItsPasswordAre" xml:space="preserve">
+    <value>Váš uživatel a jeho heslo jsou uloženy v každém z vašich repozitářů. Nastavení nového hesla:{0}{1}- Požádejte správce každého repozitáře, aby ho nastavil (Soubor &gt; Repozitáře &gt; Upravit vlastnosti repozitáře &gt; Uživatelé, upravte svého uživatele &gt; Obnovit heslo).{2}- Pokud repozitář používá také webová aplikace {3}, použijte tam „Zapomněli jste heslo?“: pošle odkaz na váš e-mail.{4}- Nebo místo toho použijte svůj účet Windows ({5}), pokud vaše repozitáře tohoto uživatele mají.</value>
+  </data>
+  <data name="LongDocumentSummary_ThereIsNoAIProviderOf" xml:space="preserve">
+    <value>Není nakonfigurován žádný chatovací poskytovatel AI (Nástroje › Spravovat poskytovatele AI).</value>
+  </data>
+  <data name="MessageEditor_MessageAlarmEditor" xml:space="preserve">
+    <value>Editor zprávy / alarmu</value>
+  </data>
+  <data name="MessageEditor_AreYouSureYouWantTo" xml:space="preserve">
+    <value>Opravdu chcete smazat toto upozornění/zprávu?</value>
+  </data>
+  <data name="MessageEditor_DeleteMessage" xml:space="preserve">
+    <value>Odstranit zprávu</value>
+  </data>
+  <data name="MessageEditor_CannotLoadTheListOfUsers" xml:space="preserve">
+    <value>Seznam uživatelů nelze načíst</value>
+  </data>
+  <data name="NoteCompare_CompareNoteVersions" xml:space="preserve">
+    <value>Porovnat verze poznámky</value>
+  </data>
+  <data name="NoteCompare_CompareVersionsOfTheNote" xml:space="preserve">
+    <value>Porovnat verze poznámky</value>
+  </data>
+  <data name="NoteCompare_CompareVersionsOf" xml:space="preserve">
+    <value>Porovnat verze {0}</value>
+  </data>
+  <data name="NoteCompare_TheChangeOf" xml:space="preserve">
+    <value>Změna z {0}</value>
+  </data>
+  <data name="NoteCompare_By" xml:space="preserve">
+    <value> od {0}</value>
+  </data>
+  <data name="NoteCompare_1UnchangedLine" xml:space="preserve">
+    <value>… 1 nezměněný řádek</value>
+  </data>
+  <data name="NoteCompare_UnchangedLines" xml:space="preserve">
+    <value>… {0} nezměněných řádků</value>
+  </data>
+  <data name="NoteEditor_YouCanReadThisNoteBut" xml:space="preserve">
+    <value>Tuto poznámku můžete číst, ale ne měnit: vaše role v repozitáři '{0}' je '{1}'.</value>
+  </data>
+  <data name="NoteEditor_NoteEditor" xml:space="preserve">
+    <value>Editor poznámky</value>
+  </data>
+  <data name="NoteEditor_TheNoteCouldNotBeRead" xml:space="preserve">
+    <value>Poznámku se nepodařilo přečíst.</value>
+  </data>
+  <data name="NoteEditor_NewTopic" xml:space="preserve">
+    <value>Nové téma ...</value>
+  </data>
+  <data name="NoteEditor_DiscardTheChangesNotSavedYet" xml:space="preserve">
+    <value>Zahodit dosud neuložené změny? Poznámka se vrátí do stavu posledního uložení. Dřívější verze najdete na kartě Historie.</value>
+  </data>
+  <data name="NoteEditor_DiscardTheChangesOfThisNew" xml:space="preserve">
+    <value>Zahodit změny této nové poznámky? Bude opět prázdná.</value>
+  </data>
+  <data name="NoteEditor_DiscardChanges" xml:space="preserve">
+    <value>Zahodit změny</value>
+  </data>
+  <data name="NoteEditor_TheChangesCanTBeSaved" xml:space="preserve">
+    <value>{0} Změny nelze uložit.</value>
+  </data>
+  <data name="NoteEditor_AreYouSureYouWantTo" xml:space="preserve">
+    <value>Opravdu chcete smazat tuto poznámku?</value>
+  </data>
+  <data name="NoteEditor_CannotLoadTheListOfNote" xml:space="preserve">
+    <value>Seznam typů poznámek nelze načíst</value>
+  </data>
+  <data name="NoteEditor_AditionalTextForMessage" xml:space="preserve">
+    <value>(Doplňující text pro zprávu)</value>
+  </data>
+  <data name="NoteEditor_ConfirmASuggestionOfKNote" xml:space="preserve">
+    <value>Potvrdit návrh KNote</value>
+  </data>
+  <data name="NoteEditor_SaveTheNoteFirst" xml:space="preserve">
+    <value>Nejprve poznámku uložte.</value>
+  </data>
+  <data name="NoteEditor_TheNoteCanTBeRestored" xml:space="preserve">
+    <value>{0} Poznámku nelze obnovit.</value>
+  </data>
+  <data name="NoteEditor_OpenTheNoteInItsEditor" xml:space="preserve">
+    <value>Chcete-li obnovit verzi, otevřete poznámku v jejím editoru.</value>
+  </data>
+  <data name="NoteEditor_RestoreTheNoteAsItWas" xml:space="preserve">
+    <value>Obnovit poznámku do stavu po změně z {0}{1}?</value>
+  </data>
+  <data name="NoteEditor_YourUnsavedChangesAreSavedFirst" xml:space="preserve">
+    <value> Vaše neuložené změny se nejprve uloží.</value>
+  </data>
+  <data name="NoteEditor_TheNoteAsItIsNow" xml:space="preserve">
+    <value> Poznámka v současném stavu zůstane v historii: obnovení lze vrátit zpět.</value>
+  </data>
+  <data name="NoteEditor_RestoreThisVersion" xml:space="preserve">
+    <value>Obnovit tuto verzi</value>
+  </data>
+  <data name="NoteEditor_Error" xml:space="preserve">
+    <value>Chyba: {0}</value>
+  </data>
+  <data name="NoteEditor_YouDoNotHaveAnyImages" xml:space="preserve">
+    <value>Ve schránce nemáte žádné obrázky, které by šlo vložit do této poznámky.</value>
+  </data>
+  <data name="NoteEditor_TheFileDoesNotExist" xml:space="preserve">
+    <value>Soubor '{0}' neexistuje.</value>
+  </data>
+  <data name="NoteEditor_DescribingOf" xml:space="preserve">
+    <value>Popisuje se {0} z {1}…</value>
+  </data>
+  <data name="NoteEditor_DescribingThePhoto" xml:space="preserve">
+    <value>Popisuje se fotka…</value>
+  </data>
+  <data name="NoteEditor_WritingTheShortSummaryOfThe" xml:space="preserve">
+    <value>Psaní krátkého shrnutí dokumentu…</value>
+  </data>
+  <data name="NoteEditor_ThisNoteSScriptTypeDoes" xml:space="preserve">
+    <value>Typ skriptu této poznámky nepodporuje spuštění v konzoli stdout.</value>
+  </data>
+  <data name="NoteEditor_SelectTemplate" xml:space="preserve">
+    <value>Vybrat šablonu</value>
+  </data>
+  <data name="NoteEditor_SelectCodeSnippet" xml:space="preserve">
+    <value>Vybrat úryvek kódu</value>
+  </data>
+  <data name="NoteGraph_NoteGraph" xml:space="preserve">
+    <value>Graf poznámky</value>
+  </data>
+  <data name="NoteGraph_GraphOfTheNote" xml:space="preserve">
+    <value>Graf poznámky</value>
+  </data>
+  <data name="NoteGraph_GraphOf" xml:space="preserve">
+    <value>Graf {0}</value>
+  </data>
+  <data name="NoteGraph_OneMoreLevel" xml:space="preserve">
+    <value>O úroveň více</value>
+  </data>
+  <data name="NoteGraph_OneLevel" xml:space="preserve">
+    <value>Jedna úroveň</value>
+  </data>
+  <data name="NoteTypeEditor_AreYouSureYouWantTo" xml:space="preserve">
+    <value>Opravdu chcete smazat tento typ poznámky?</value>
+  </data>
+  <data name="NoteTypeEditor_DeleteNoteType" xml:space="preserve">
+    <value>Odstranit typ poznámky</value>
+  </data>
+  <data name="NoteTypesManage_NoteTypesManagement" xml:space="preserve">
+    <value>Správa typů poznámek</value>
+  </data>
+  <data name="NoteTypesSelector_NoteTypeSelector" xml:space="preserve">
+    <value>Výběr typu poznámky</value>
+  </data>
+  <data name="NoteVersion_NoteVersion" xml:space="preserve">
+    <value>Verze poznámky</value>
+  </data>
+  <data name="NoteVersion_VersionOfTheNote" xml:space="preserve">
+    <value>Verze poznámky</value>
+  </data>
+  <data name="NoteVersion_VersionOf" xml:space="preserve">
+    <value>Verze {0}</value>
+  </data>
+  <data name="NoteVersion_AsItWasAfterTheChange" xml:space="preserve">
+    <value>Jak to bylo po změně z {0}</value>
+  </data>
+  <data name="NotesFilterParam_NotesFilterParam" xml:space="preserve">
+    <value>Parametr filtru poznámek</value>
+  </data>
+  <data name="NotesFilterParam_SavingFiltersRequiresTheRoleIn" xml:space="preserve">
+    <value>Ukládání filtrů vyžaduje roli '{0}' v repozitáři '{1}'.</value>
+  </data>
+  <data name="NotesListCsvExport_ExportNotesListToCSV" xml:space="preserve">
+    <value>Exportovat seznam poznámek do CSV</value>
+  </data>
+  <data name="NotesListCsvExport_ThereAreNoNotesInThe" xml:space="preserve">
+    <value>V seznamu nejsou žádné poznámky k exportu.</value>
+  </data>
+  <data name="NotesListCsvExport_CSVFileCsvCsv" xml:space="preserve">
+    <value>Soubor CSV (*.csv)|*.csv</value>
+  </data>
+  <data name="NotesListCsvExport_NotesListExportedToCSV" xml:space="preserve">
+    <value>Seznam poznámek exportován do CSV: {0}</value>
+  </data>
+  <data name="NotesListCsvExport_NotesListExportedToCSVNotes" xml:space="preserve">
+    <value>Seznam poznámek exportován do CSV ({0} poznámek):&#xA;{1}&#xA;&#xA;Chcete ho nyní otevřít?</value>
+  </data>
+  <data name="NotesListCsvExport_TheNotesListCouldNotBe" xml:space="preserve">
+    <value>Seznam poznámek se nepodařilo exportovat: {0}</value>
+  </data>
+  <data name="NotesListCsvExport_TheFileCouldNotBeOpened" xml:space="preserve">
+    <value>Soubor se nepodařilo otevřít: {0}</value>
+  </data>
+  <data name="NotesSearchParam_NotesSearchParam" xml:space="preserve">
+    <value>Parametr hledání poznámek</value>
+  </data>
+  <data name="OptionsEditor_OptionsEditor" xml:space="preserve">
+    <value>Editor možností</value>
+  </data>
+  <data name="OptionsEditor_TheRepositoryCouldNotBeOpened" xml:space="preserve">
+    <value>Repozitář '{0}' se nepodařilo otevřít, proto nemůže být repozitářem katalogu.{1}({2})</value>
+  </data>
+  <data name="PostItEditor_PostItEditor" xml:space="preserve">
+    <value>Editor PostIt</value>
+  </data>
+  <data name="PostItEditor_TheAlarmCouldNotBeSaved" xml:space="preserve">
+    <value>Alarm se nepodařilo uložit.</value>
+  </data>
+  <data name="PostItEditor_ThisNoteCouldNotBeSaved" xml:space="preserve">
+    <value>Tuto poznámku nebylo možné uložit.</value>
+  </data>
+  <data name="PostItEditor_FastAlarm" xml:space="preserve">
+    <value>(Rychlý alarm)</value>
+  </data>
+  <data name="PostItEditor_TaskCouldNotBeSaved" xml:space="preserve">
+    <value>Úkol se nepodařilo uložit.</value>
+  </data>
+  <data name="PostItProperties_PostItPropertiesEditor" xml:space="preserve">
+    <value>Editor vlastností PostIt</value>
+  </data>
+  <data name="ReportPreview_ReportSavedAsPDF" xml:space="preserve">
+    <value>Sestava uložena jako PDF: {0}</value>
+  </data>
+  <data name="ReportPreview_KNoteReport" xml:space="preserve">
+    <value>KNote - Sestava</value>
+  </data>
+  <data name="RepositoryAiModels_TheRepositoryUsesTheEmbeddingModel" xml:space="preserve">
+    <value>Repozitář používá model embeddingů {0}. S jiným modelem nebo jinými rozměry se jeho sémantický index musí znovu sestavit. Změnit ho?</value>
+  </data>
+  <data name="RepositoryAiModels_ChangeTheEmbeddingModel" xml:space="preserve">
+    <value>Změnit model embeddingů</value>
+  </data>
+  <data name="RepositoryAiModels_TheRepositorySAIModelsRepository" xml:space="preserve">
+    <value>Modely AI repozitáře (Modely repozitáře) mají neuložené změny. Uložit je?</value>
+  </data>
+  <data name="RepositoryAiModels_NoEmbeddingModelNoSearchBy" xml:space="preserve">
+    <value>Žádný model embeddingů: v tomto repozitáři nelze hledat podle významu.</value>
+  </data>
+  <data name="RepositoryAiModels_ThisInstallationHasNoEmbeddingsProvider" xml:space="preserve">
+    <value>Tato instalace nemá žádného poskytovatele embeddingů s tímto modelem: hledání podle významu zde nebude fungovat (Nástroje &gt; Spravovat poskytovatele AI).</value>
+  </data>
+  <data name="RepositoryAiModels_APaidModelBuildingTheIndex" xml:space="preserve">
+    <value>Placený model ({0}): vytvoření indexu odešle obsah každé poznámky poskytovateli.</value>
+  </data>
+  <data name="RepositoryAiModels_AvailableInThisInstallation" xml:space="preserve">
+    <value>K dispozici v této instalaci ({0}, {1}).</value>
+  </data>
+  <data name="RepositoryAiModels_NoRecommendedLLMEachAITask" xml:space="preserve">
+    <value>Žádný doporučený LLM: každý úkol AI používá výchozí model instalace.</value>
+  </data>
+  <data name="RepositoryAiModels_ThisInstallationHasNoChatProvider" xml:space="preserve">
+    <value>Tato instalace nemá žádného poskytovatele chatu s tímto modelem: úlohy AI zde použijí jiného (Nástroje &gt; Spravovat poskytovatele AI).</value>
+  </data>
+  <data name="RepositoryAiModels_APaidModelTheAITasks" xml:space="preserve">
+    <value>Placený model ({0}): úlohy AI odesílají obsah poznámek poskytovateli.</value>
+  </data>
+  <data name="RepositoryChanges_RepositoryChanges" xml:space="preserve">
+    <value>Změny repozitáře</value>
+  </data>
+  <data name="RepositoryChanges_RepositoryChanges2" xml:space="preserve">
+    <value>Změny repozitáře [{0}]</value>
+  </data>
+  <data name="RepositoryEditor_SaveTheShorterRetention" xml:space="preserve">
+    <value>Uložit kratší uchovávání?</value>
+  </data>
+  <data name="RepositoryEditor_AShorterRetention" xml:space="preserve">
+    <value>Kratší uchovávání</value>
+  </data>
+  <data name="RepositoryEditor_InvalidDatabase" xml:space="preserve">
+    <value>Neplatná databáze.</value>
+  </data>
+  <data name="RepositoryEditor_TheRepositoryHasBeenCreatedBut" xml:space="preserve">
+    <value>Repozitář byl vytvořen, ale nebyl propojen.{0}{1}</value>
+  </data>
+  <data name="RepositoryEditor_CanTCreateDatabase" xml:space="preserve">
+    <value>Databázi nelze vytvořit.</value>
+  </data>
+  <data name="RepositoryEditor_AreYouSureYouWantRemove" xml:space="preserve">
+    <value>Opravdu chcete odebrat odkaz na repozitář {0}?</value>
+  </data>
+  <data name="RepositoryEditor_TheRepositoryNameIsRequired" xml:space="preserve">
+    <value>Název repozitáře je povinný.</value>
+  </data>
+  <data name="RepositoryEditor_ThereIsAlreadyALinkedRepository" xml:space="preserve">
+    <value>Propojený repozitář s názvem '{0}' již existuje.</value>
+  </data>
+  <data name="RepositoryEditor_ThisDatabaseIsAlreadyLinkedAs" xml:space="preserve">
+    <value>Tato databáze už je připojena jako '{0}' (nebo je její kopií), proto ji nelze připojit znovu.</value>
+  </data>
+  <data name="RepositoryExtraction_Request" xml:space="preserve">
+    <value>Požadavek</value>
+  </data>
+  <data name="RepositoryExtraction_Format" xml:space="preserve">
+    <value>Formát</value>
+  </data>
+  <data name="RepositoryExtraction_Period" xml:space="preserve">
+    <value>Období</value>
+  </data>
+  <data name="RepositoryExtraction_EstimatingTheAISplitsTheRequest" xml:space="preserve">
+    <value>Odhad: AI rozdělí požadavek na pojmy a KNote vyhledá poznámky…</value>
+  </data>
+  <data name="RepositoryExtraction_SearchIn" xml:space="preserve">
+    <value>Hledat v</value>
+  </data>
+  <data name="RepositoryExtraction_SaveIn" xml:space="preserve">
+    <value>Uložit do</value>
+  </data>
+  <data name="RepositoryKnowledge_NoteNotFound" xml:space="preserve">
+    <value>Poznámka #{0} nebyla nalezena.</value>
+  </data>
+  <data name="RepositoryKnowledge_SettingsSaved" xml:space="preserve">
+    <value>Nastavení uloženo.</value>
+  </data>
+  <data name="RepositoryKnowledge_CreatedWritesIt" xml:space="preserve">
+    <value>«{0}» vytvořena: píše ji «{1}».</value>
+  </data>
+  <data name="RepositoryNoisePolicy_Counting" xml:space="preserve">
+    <value>Počítá se…</value>
+  </data>
+  <data name="RepositoryNoisePolicy_OnlyAProjectManagerOrAnAdmin" xml:space="preserve">
+    <value>Zásadu šumu mění jen ProjectManager nebo Admin.</value>
+  </data>
+  <data name="RepositoryNoisePolicy_KNoteSOwnFoldersAreAlways" xml:space="preserve">
+    <value>Vlastní složky KNote jsou vždy vynechány.</value>
+  </data>
+  <data name="RepositoryNoisePolicy_TheNoisePolicyHasChangesNot" xml:space="preserve">
+    <value>Zásada šumu má neuložené změny. Uložit je?</value>
+  </data>
+  <data name="RepositoryPeriodSummary_TheSelectionCouldNotBePrepared" xml:space="preserve">
+    <value>Výběr se nepodařilo připravit.</value>
+  </data>
+  <data name="RepositoryPeriodSummary_PreparingTheSelection" xml:space="preserve">
+    <value>Příprava výběru…</value>
+  </data>
+  <data name="RepositoryPeriodSummary_NoteRelevance" xml:space="preserve">
+    <value>Relevance poznámek (#{0})</value>
+  </data>
+  <data name="RepositoryPeriodSummary_AllFolders" xml:space="preserve">
+    <value>Všechny složky</value>
+  </data>
+  <data name="RepositoryPeriodSummary_TheRepositorySRecommendedModel" xml:space="preserve">
+    <value>Doporučený model repozitáře</value>
+  </data>
+  <data name="RepositoryPeriodSummary_ThereIsNoAIModelTo" xml:space="preserve">
+    <value>Není žádný model AI pro zařazení poznámek.</value>
+  </data>
+  <data name="RepositoryPeriodSummary_ClassifyDoubtfulNotes" xml:space="preserve">
+    <value>Klasifikovat sporné poznámky</value>
+  </data>
+  <data name="RepositoryResources_TheResourcesOfAreBeingProcessed" xml:space="preserve">
+    <value>Zdroje {0} se zpracovávají: vždy jen jeden běh zdrojů.</value>
+  </data>
+  <data name="RepositoryResources_TheSemanticIndexOfIsBeing" xml:space="preserve">
+    <value>Sémantický index {0} se aktualizuje: nyní spuštěný běh čeká ve frontě, dokud neskončí.</value>
+  </data>
+  <data name="RepositoryScheduledSummaries_Reading" xml:space="preserve">
+    <value>Čtení…</value>
+  </data>
+  <data name="RepositoryScheduledSummaries_DeleteScheduledSummary" xml:space="preserve">
+    <value>Odstranit plánované shrnutí</value>
+  </data>
+  <data name="RepositoryScheduledSummaries_BackgroundWorkOnThisComputerIs" xml:space="preserve">
+    <value>«Práce na pozadí na tomto počítači» je vypnutá (Možnosti › Globální možnosti): provádí ji instalace, která vykonává úlohu «Plánovaná shrnutí» (Úlohy na pozadí › Naplánováno), nebo tento počítač, když je zapnutá.</value>
+  </data>
+  <data name="RepositorySemanticIndex_UpdateNow" xml:space="preserve">
+    <value>&amp;Aktualizovat nyní</value>
+  </data>
+  <data name="RepositorySemanticIndex_TheRepositoryHasNoEmbeddingModel" xml:space="preserve">
+    <value>Repozitář nemá model embeddingů: vyberte jeden v «Modely repozitáře», abyste vytvořili jeho index.</value>
+  </data>
+  <data name="RepositorySemanticIndex_Model" xml:space="preserve">
+    <value>{0} · model {1}</value>
+  </data>
+  <data name="RepositorySemanticIndex_ThisInstallationHasNoEmbeddingsProvider" xml:space="preserve">
+    <value>Tato instalace nemá žádného poskytovatele embeddingů s modelem {0}: index zde nelze vytvořit ani aktualizovat (Nástroje &gt; Spravovat poskytovatele AI).</value>
+  </data>
+  <data name="RepositorySemanticIndex_TheIndexOfIsBeingCreated" xml:space="preserve">
+    <value>Index {0} se vytváří: vždy jen jeden index.</value>
+  </data>
+  <data name="RepositorySemanticIndex_TheResourcesOfAreBeingProcessed" xml:space="preserve">
+    <value>Zdroje {0} se zpracovávají: nyní spuštěný běh čeká ve frontě, dokud neskončí.</value>
+  </data>
+  <data name="RepositorySemanticIndex_RemoveTheIndexOfTheModel" xml:space="preserve">
+    <value>Odebrat index modelu {0} ({1} fragmentů)?</value>
+  </data>
+  <data name="RepositorySemanticIndex_RemoveAnIndex" xml:space="preserve">
+    <value>Odebrat index</value>
+  </data>
+  <data name="ResourceEditor_AreYouSureYouWantTo" xml:space="preserve">
+    <value>Opravdu chcete smazat tento zdroj?</value>
+  </data>
+  <data name="ResourceEditor_DeleteResource" xml:space="preserve">
+    <value>Odstranit zdroj</value>
+  </data>
+  <data name="ReviewSelection_Doubtful" xml:space="preserve">
+    <value>Sporná</value>
+  </data>
+  <data name="ReviewSelection_Out" xml:space="preserve">
+    <value>Vynecháno</value>
+  </data>
+  <data name="ScheduledSummaryEditor_NewScheduledSummary" xml:space="preserve">
+    <value>Nové plánované shrnutí</value>
+  </data>
+  <data name="ScheduledSummaryEditor_EditScheduledSummary" xml:space="preserve">
+    <value>Upravit plánované shrnutí</value>
+  </data>
+  <data name="TaskEditor_TaskCommentEditor" xml:space="preserve">
+    <value>Editor úkolů / komentářů</value>
+  </data>
+  <data name="TaskEditor_AreYouSureYouWantTo" xml:space="preserve">
+    <value>Opravdu chcete smazat tento úkol?</value>
+  </data>
+  <data name="TraceNoteEditor_YouMustSelectTheRelatedNote" xml:space="preserve">
+    <value>Musíte vybrat související poznámku.</value>
+  </data>
+  <data name="TraceNoteEditor_AreYouSureYouWantTo" xml:space="preserve">
+    <value>Opravdu chcete smazat tuto vazbu?</value>
+  </data>
+  <data name="TraceNoteEditor_DeleteTraceNote" xml:space="preserve">
+    <value>Odstranit vazbu</value>
+  </data>
+  <data name="TraceNoteTypeEditor_AreYouSureYouWantTo" xml:space="preserve">
+    <value>Opravdu chcete smazat tento typ vazby?</value>
+  </data>
+  <data name="TraceNoteTypeEditor_DeleteTraceNoteType" xml:space="preserve">
+    <value>Odstranit typ vazby</value>
+  </data>
+  <data name="TraceNoteTypesManage_TraceNoteTypesManagement" xml:space="preserve">
+    <value>Správa typů vazeb</value>
+  </data>
+  <data name="UserEditor_PasswordIsRequired" xml:space="preserve">
+    <value>Heslo je povinné.&#xA;</value>
+  </data>
+  <data name="UserEditor_AreYouSureYouWantTo" xml:space="preserve">
+    <value>Opravdu chcete smazat tohoto uživatele?</value>
+  </data>
+  <data name="UserEditor_DeleteUser" xml:space="preserve">
+    <value>Odstranit uživatele</value>
+  </data>
+  <data name="UserEditor_PasswordIsRequired2" xml:space="preserve">
+    <value>Heslo je povinné.</value>
+  </data>
+  <data name="UserEditor_PasswordUpdated" xml:space="preserve">
+    <value>Heslo aktualizováno.</value>
+  </data>
+  <data name="UserProfile_EnterYourCurrentPasswordToChange" xml:space="preserve">
+    <value>Zadejte současné heslo, abyste mohli změnit e-mail.</value>
+  </data>
+  <data name="UserProfile_TheProfileWasNotSaved" xml:space="preserve">
+    <value>Profil nebyl uložen:{0}{1}</value>
+  </data>
+  <data name="UserProfile_TheProfileWasSavedInIt" xml:space="preserve">
+    <value>Profil byl uložen v: {0}.{1}{2}Nebyl uložen v:{3}{4}</value>
+  </data>
+  <data name="UserRegister_UserRegister" xml:space="preserve">
+    <value>Registrace uživatele</value>
+  </data>
+  <data name="UsersManage_UsersManagement" xml:space="preserve">
+    <value>Správa uživatelů</value>
+  </data>
+  <data name="AiChatHtml_Shift" xml:space="preserve">
+    <value>Shift+</value>
+  </data>
+  <data name="AiChatHtml_TheRequestFailedThisAnswerIs" xml:space="preserve">
+    <value>Požadavek selhal: tato odpověď není součástí konverzace.</value>
+  </data>
+  <data name="AiChatHtml_StoppedThisAnswerIsNotPart" xml:space="preserve">
+    <value>Zastaveno: tato odpověď není součástí konverzace.</value>
+  </data>
+  <data name="AiChatHtml_Assistant" xml:space="preserve">
+    <value>Asistent</value>
+  </data>
+  <data name="AiChatHtml_Assistant2" xml:space="preserve">
+    <value>Asistent · {0}</value>
+  </data>
+  <data name="AppConfigStorage_CouldNotBeReadSoIts" xml:space="preserve">
+    <value>Soubor '{0}' nelze přečíst, proto byla načtena jeho poslední záloha.</value>
+  </data>
+  <data name="AppConfigStorage_TheseSecretsCouldNotBeDecrypted" xml:space="preserve">
+    <value>Tato tajemství nebylo možné dešifrovat (uložil je jiný uživatel Windows nebo byla uložena na jiném počítači) a je nutné je zadat znovu:</value>
+  </data>
+  <data name="AppConfigStorage_CouldNotBeReadTheWindow" xml:space="preserve">
+    <value>Soubor '{0}' nelze přečíst; pozice oken a další zapamatované stavy byly obnoveny na výchozí.</value>
+  </data>
+  <data name="AppConfigStorage_TheConfigurationWasUpgradedToThe" xml:space="preserve">
+    <value>Konfigurace byla převedena do nového formátu (KNoteData.config pro nastavení, {0} pro stav oken). Kopie předchozího souboru bez hesel a klíčů API byla uložena jako '{1}'.</value>
+  </data>
+  <data name="AppUserSettingsSecrets_EMailAccountPassword" xml:space="preserve">
+    <value>heslo e-mailového účtu</value>
+  </data>
+  <data name="AppUserSettingsSecrets_ChatRoomSignInTokenOf" xml:space="preserve">
+    <value>přihlašovací token chatovací místnosti pro '{0}'</value>
+  </data>
+  <data name="AppUserSettingsSecrets_APIKeyOfAIProvider" xml:space="preserve">
+    <value>Klíč API poskytovatele AI '{0}'</value>
+  </data>
+  <data name="AppUserSettingsSecrets_WebSearchKeyOfAIProvider" xml:space="preserve">
+    <value>klíč pro vyhledávání na webu poskytovatele AI '{0}'</value>
+  </data>
+  <data name="AppUserSettingsSecrets_ConnectionStringOfRepository" xml:space="preserve">
+    <value>připojovací řetězec repozitáře '{0}'</value>
+  </data>
+  <data name="AppUserSettingsSecrets_ConnectionStringOfTheAssistantRepository" xml:space="preserve">
+    <value>připojovací řetězec repozitáře asistenta</value>
+  </data>
+  <data name="CatalogRepositoryOption_NoneTheRepositoryOfEachNote" xml:space="preserve">
+    <value>Žádný: repozitář každé poznámky</value>
+  </data>
+  <data name="CatalogRepositoryOption_NotLinked" xml:space="preserve">
+    <value>{0} (nepřipojeno)</value>
+  </data>
+  <data name="CatalogRepositoryOption_NotAvailable" xml:space="preserve">
+    <value>{0} (nedostupné)</value>
+  </data>
+  <data name="ChangePasswordModel_TheNewPasswordIsRequired" xml:space="preserve">
+    <value>Nové heslo je povinné.</value>
+  </data>
+  <data name="ChangePasswordModel_TheNewPasswordAndItsConfirmation" xml:space="preserve">
+    <value>Nové heslo a jeho potvrzení se neshodují.</value>
+  </data>
+  <data name="ChatRoomServer_TheChatHubUrlMustBe" xml:space="preserve">
+    <value>Adresa URL chatového hubu musí být adresa serveru KNote končící na {0}.</value>
+  </data>
+  <data name="ChatRoomServer_TheChatRoomServerRefusedYour" xml:space="preserve">
+    <value>Server chatovací místnosti odmítl vaše přihlášení (vypršelo, nebo tam váš uživatel není Staff). Přihlaste se znovu v Možnostech.</value>
+  </data>
+  <data name="ChatRoomServer_TheServerRefusedTheImage" xml:space="preserve">
+    <value>Server odmítl obrázek ({0} {1}).</value>
+  </data>
+  <data name="ChatRoomServer_TheImageCouldNotBeSent" xml:space="preserve">
+    <value>Obrázek se nepodařilo odeslat: {0}</value>
+  </data>
+  <data name="ChatRoomServer_TheChatHubUrlMustBe2" xml:space="preserve">
+    <value>Adresa URL chatového hubu musí být adresa serveru KNote končící na {0} (např. https://server/KNote/chathub).</value>
+  </data>
+  <data name="ChatRoomServer_EnterTheUserNameAndThe" xml:space="preserve">
+    <value>Zadejte uživatelské jméno a heslo svého uživatele na KNote Serveru.</value>
+  </data>
+  <data name="ChatRoomServer_TheServerRefusedTheSignIn" xml:space="preserve">
+    <value>Server odmítl přihlášení do svých repozitářů.</value>
+  </data>
+  <data name="ChatRoomServer_TheServerRefusedTheSignIn2" xml:space="preserve">
+    <value>Server odmítl přihlášení ({0}).</value>
+  </data>
+  <data name="ChatRoomServer_TheServerCouldNotBeReached" xml:space="preserve">
+    <value>Server není dostupný: {0}</value>
+  </data>
+  <data name="CtrlBase_ThisOption" xml:space="preserve">
+    <value>Tato možnost</value>
+  </data>
+  <data name="CtrlBase_RequiresTheRoleInTheRepository" xml:space="preserve">
+    <value>{0} vyžaduje roli '{1}' v repozitáři '{2}'.</value>
+  </data>
+  <data name="CtrlBase_RequiresTheRole" xml:space="preserve">
+    <value>{0} vyžaduje roli '{1}'.</value>
+  </data>
+  <data name="CtrlBase_AccessDenied" xml:space="preserve">
+    <value>Přístup odepřen.</value>
+  </data>
+  <data name="DesktopJobs_TheEmailAccountOfThisComputer" xml:space="preserve">
+    <value>E-mailový účet tohoto počítače není nakonfigurován (Možnosti › E-mail)</value>
+  </data>
+  <data name="DocumentProcessingJob_Queued" xml:space="preserve">
+    <value>{0} (+{1} ve frontě)</value>
+  </data>
+  <data name="DocumentProcessingJob_TranslatingPage" xml:space="preserve">
+    <value>Překlad {0}: stránka {1}/{2}</value>
+  </data>
+  <data name="DocumentProcessingJob_Translating" xml:space="preserve">
+    <value>Překlad {0}: {1}/{2}</value>
+  </data>
+  <data name="DocumentProcessingJob_Translation" xml:space="preserve">
+    <value>Překlad</value>
+  </data>
+  <data name="DocumentProcessingJob_Extraction" xml:space="preserve">
+    <value>Extrakce</value>
+  </data>
+  <data name="DocumentProcessingJob_KnowledgeCard" xml:space="preserve">
+    <value>Znalostní karta</value>
+  </data>
+  <data name="AiToolsHost_TheAssistantHasNoRepository" xml:space="preserve">
+    <value>Asistent nemá repozitář.</value>
+  </data>
+  <data name="SecurityContext_NoRole" xml:space="preserve">
+    <value>bez role</value>
+  </data>
+  <data name="LoginModel_Password" xml:space="preserve">
+    <value>Heslo</value>
+  </data>
+  <data name="LoginModel_TheUserNameIsRequired" xml:space="preserve">
+    <value>Uživatelské jméno je povinné.</value>
+  </data>
+  <data name="LoginModel_ThePasswordIsRequired" xml:space="preserve">
+    <value>Heslo je povinné.</value>
+  </data>
+  <data name="NewRepositoryDefaults_NewRepository" xml:space="preserve">
+    <value>Nový repozitář</value>
+  </data>
+  <data name="NewRepositoryDefaults_Repository" xml:space="preserve">
+    <value>Repozitář</value>
+  </data>
+  <data name="OptionsModel_TheAlarmSecondsMustBeIn" xml:space="preserve">
+    <value>Sekundy alarmu musí být v rozsahu 30 až 300.</value>
+  </data>
+  <data name="OptionsModel_TheAutoSaveSecondsMustBe" xml:space="preserve">
+    <value>Sekundy automatického ukládání musí být v rozsahu 60 až 600.</value>
+  </data>
+  <data name="RepositoriesOperation_Repository" xml:space="preserve">
+    <value>(repozitář)</value>
+  </data>
+  <data name="ResourceProcessingJob_ResourcesOf" xml:space="preserve">
+    <value>Zdroje {0}: {1}</value>
+  </data>
+  <data name="ResourceProcessingJob_ReadingDocuments" xml:space="preserve">
+    <value>Čtení dokumentů</value>
+  </data>
+  <data name="ResourceProcessingJob_TranscribingScannedPages" xml:space="preserve">
+    <value>Přepisování naskenovaných stránek</value>
+  </data>
+  <data name="ResourceProcessingJob_ShortSummariesOfDocuments" xml:space="preserve">
+    <value>Krátká shrnutí dokumentů</value>
+  </data>
+  <data name="ResourceProcessingJob_DescribingPhotos" xml:space="preserve">
+    <value>Popisování fotek</value>
+  </data>
+  <data name="ResourceProcessingJob_Of" xml:space="preserve">
+    <value>{0} z {1}: {2}/{3}</value>
+  </data>
+  <data name="SemanticIndexJob_SemanticIndexOf" xml:space="preserve">
+    <value>Sémantický index {0}: {1}/{2}</value>
+  </data>
+  <data name="SemanticIndexJob_SemanticIndexOf2" xml:space="preserve">
+    <value>Sémantický index {0}: {1}</value>
+  </data>
+  <data name="Store_TheUserIsNotRegisteredIn" xml:space="preserve">
+    <value>Uživatel '{0}' není registrován v repozitáři '{1}', proto není v této relaci k dispozici.</value>
+  </data>
+  <data name="Store_ThePasswordOfTheUserIs" xml:space="preserve">
+    <value>Heslo uživatele '{0}' není v repozitáři '{1}' platné, proto není v této relaci k dispozici. Správce tohoto repozitáře může nastavit nové (Soubor &gt; Repozitáře &gt; Upravit vlastnosti repozitáře &gt; Uživatelé).</value>
+  </data>
+  <data name="Store_TheUserIsDisabledOrHas" xml:space="preserve">
+    <value>Uživatel '{0}' je zakázán nebo nemá v repozitáři '{1}' roli, proto není v této relaci k dispozici.</value>
+  </data>
+  <data name="Store_RunningScriptsRequiresTheRole" xml:space="preserve">
+    <value>Spouštění skriptů vyžaduje roli '{0}'.</value>
+  </data>
+  <data name="Store_TheRepositoryDoesNotHaveThe" xml:space="preserve">
+    <value>Repozitář "{0}" zatím nemá typ poznámky "{1}". Správce ho může přidat: ve vlastnostech repozitáře, karta "Typy poznámek", zaškrtněte "{2}", vyberte ho a stiskněte "{3}".</value>
+  </data>
+  <data name="Store_Running" xml:space="preserve">
+    <value>Spouštění {0}...</value>
+  </data>
+  <data name="Store_NaturalLanguage" xml:space="preserve">
+    <value>Přirozený jazyk</value>
+  </data>
+  <data name="Store_CScript" xml:space="preserve">
+    <value>Skript C#</value>
+  </data>
+  <data name="Store_PythonScript" xml:space="preserve">
+    <value>Skript Python</value>
+  </data>
+  <data name="Store_JavaScriptScript" xml:space="preserve">
+    <value>Skript JavaScript</value>
+  </data>
+  <data name="Store_NaturalLanguagePrompt" xml:space="preserve">
+    <value>prompt v přirozeném jazyce</value>
+  </data>
+  <data name="Store_RunningInStdoutConsole" xml:space="preserve">
+    <value>Spouštění {0} v konzoli stdout...</value>
+  </data>
+  <data name="Store_NotAuthorizedToRunScripts" xml:space="preserve">
+    <value>Nemáte oprávnění spouštět skripty.</value>
+  </data>
+  <data name="Store_NotAuthorizedToRunCommands" xml:space="preserve">
+    <value>Nemáte oprávnění spouštět příkazy.</value>
+  </data>
+  <data name="Store_ExceptionMessage" xml:space="preserve">
+    <value>Zpráva výjimky:</value>
+  </data>
+  <data name="TraceSelectedNotesJob_TraceNotesCreatedSkippedAlreadyTraced" xml:space="preserve">
+    <value>Vytvořené vazby: {0}. Přeskočeno (už propojeno nebo cílová poznámka): {1}. Chyby: {2}.</value>
+  </data>
+  <data name="Program_CouldNotStartAndWillBe" xml:space="preserve">
+    <value>{0} se nepodařilo spustit a bude zavřen. Chyba byla zaznamenána.&#xA;&#xA;{1}</value>
+  </data>
+  <data name="Program_PersonalRepository" xml:space="preserve">
+    <value>Osobní repozitář</value>
+  </data>
+  <data name="Program_TheDatabaseIsTheSameAs" xml:space="preserve">
+    <value>Databáze '{0}' je stejná jako databáze repozitáře '{1}' (nebo její kopie), který je již propojen, proto se v této relaci znovu nepropojuje.</value>
+  </data>
+  <data name="Program_TheUserCouldNotBeChecked" xml:space="preserve">
+    <value>Uživatele '{0}' se nepodařilo v repozitáři '{1}' ověřit, proto není v této relaci k dispozici.{2}({3})</value>
+  </data>
+  <data name="Program_NeedsAtLeastOneRepositoryDo" xml:space="preserve">
+    <value>{0}{1}{2}{3} potřebuje alespoň jeden repozitář. Chcete to zkusit znovu?</value>
+  </data>
+  <data name="Program_WasMissingSoItHasBeen" xml:space="preserve">
+    <value>Soubor '{0}' chyběl, proto byl obnoven z poslední zálohy.</value>
+  </data>
+  <data name="Program_TheRepositoryCouldNotBeOpened" xml:space="preserve">
+    <value>Repozitář '{0}' se nepodařilo otevřít, proto není v této relaci k dispozici. Znovu se to zkusí při příštím spuštění {1}.{2}({3})</value>
+  </data>
+  <data name="Program_AnUnexpectedErrorHasOccurredAnd" xml:space="preserve">
+    <value>Došlo k neočekávané chybě, která byla zaznamenána. {0} poběží dál.&#xA;&#xA;{1}</value>
+  </data>
+  <data name="AiProviderEditor_TestAIProvider" xml:space="preserve">
+    <value>Otestovat poskytovatele AI</value>
+  </data>
+  <data name="AiProvidersManage_Alias" xml:space="preserve">
+    <value>Alias</value>
+  </data>
+  <data name="AiProvidersManage_Kind" xml:space="preserve">
+    <value>Druh</value>
+  </data>
+  <data name="AiProvidersManage_Provider" xml:space="preserve">
+    <value>Poskytovatel</value>
+  </data>
+  <data name="AiProvidersManage_ThereIsNoAIProviderSelected" xml:space="preserve">
+    <value>Není vybrán žádný poskytovatel AI.</value>
+  </data>
+  <data name="AiProvidersManage_Embeddings" xml:space="preserve">
+    <value>Embeddingy</value>
+  </data>
+  <data name="AiProvidersManage_Chat" xml:space="preserve">
+    <value>Chat</value>
+  </data>
+  <data name="AiProvidersManage_Paid" xml:space="preserve">
+    <value>{0} (placené)</value>
+  </data>
+  <data name="AppInfoAlarms_ApplicationInfoAlarms" xml:space="preserve">
+    <value>{0} - Upozornění s informacemi aplikace</value>
+  </data>
+  <data name="AppInfoAlarms_Notified" xml:space="preserve">
+    <value>Oznámeno</value>
+  </data>
+  <data name="AppInfoAlarms_Note" xml:space="preserve">
+    <value>Poznámka</value>
+  </data>
+  <data name="AppInfoAlarms_Comment" xml:space="preserve">
+    <value>Komentář</value>
+  </data>
+  <data name="Atlas_ThisRepositoryHasNoProfileYet" xml:space="preserve">
+    <value>Tento repozitář zatím nemá profil.</value>
+  </data>
+  <data name="Atlas_ThisRepositoryHasNoGlossaryYet" xml:space="preserve">
+    <value>Tento repozitář zatím nemá glosář.</value>
+  </data>
+  <data name="Atlas_NoteTermsModified" xml:space="preserve">
+    <value>Poznámka:  #{0} {1}&#xA;Pojmy:  {2}&#xA;Změněno:  {3:g}</value>
+  </data>
+  <data name="Atlas_AndMore" xml:space="preserve">
+    <value>&#xA;… a dalších {0}.</value>
+  </data>
+  <data name="Atlas_Added" xml:space="preserve">
+    <value>Přidáno (#{0})</value>
+  </data>
+  <data name="Atlas_Replaced" xml:space="preserve">
+    <value>Nahrazeno (#{0})</value>
+  </data>
+  <data name="Atlas_KNoteS" xml:space="preserve">
+    <value>Vlastní KNote</value>
+  </data>
+  <data name="Atlas_SeeingWhatTheAIReceivesNeeds" xml:space="preserve">
+    <value>Zobrazení toho, co AI dostává, vyžaduje roli Staff nebo vyšší.</value>
+  </data>
+  <data name="Atlas_KNoteSInstructions" xml:space="preserve">
+    <value>Pokyny KNote · {0}</value>
+  </data>
+  <data name="AttributeEditor_None" xml:space="preserve">
+    <value>(žádné)</value>
+  </data>
+  <data name="AttributeEditor_ThereIsNoTabulatedValueSelected" xml:space="preserve">
+    <value>Není vybrána žádná tabulková hodnota.</value>
+  </data>
+  <data name="AttributeEditor_Name" xml:space="preserve">
+    <value>Název</value>
+  </data>
+  <data name="AttributeEditor_Order" xml:space="preserve">
+    <value>Pořadí</value>
+  </data>
+  <data name="BackgroundJobs_Job" xml:space="preserve">
+    <value>Úloha</value>
+  </data>
+  <data name="BackgroundJobs_AskedForBy" xml:space="preserve">
+    <value>Požadoval</value>
+  </data>
+  <data name="BackgroundJobs_Urgency" xml:space="preserve">
+    <value>Naléhavost</value>
+  </data>
+  <data name="BackgroundJobs_Lane" xml:space="preserve">
+    <value>Dráha</value>
+  </data>
+  <data name="BackgroundJobs_Progress" xml:space="preserve">
+    <value>Průběh</value>
+  </data>
+  <data name="BackgroundJobs_Since" xml:space="preserve">
+    <value>Od</value>
+  </data>
+  <data name="BackgroundJobs_Schedule" xml:space="preserve">
+    <value>Plán</value>
+  </data>
+  <data name="BackgroundJobs_HandledBy" xml:space="preserve">
+    <value>Zpracovává</value>
+  </data>
+  <data name="BackgroundJobs_LastRun" xml:space="preserve">
+    <value>Poslední spuštění</value>
+  </data>
+  <data name="BackgroundJobs_When" xml:space="preserve">
+    <value>Kdy</value>
+  </data>
+  <data name="BackgroundJobs_WhatHappened" xml:space="preserve">
+    <value>Co se stalo</value>
+  </data>
+  <data name="BackgroundJobs_ShowMore" xml:space="preserve">
+    <value>Zobrazit více</value>
+  </data>
+  <data name="BackgroundJobs_Refresh" xml:space="preserve">
+    <value>Aktualizovat</value>
+  </data>
+  <data name="BackgroundJobs_LoadingTheLog" xml:space="preserve">
+    <value>Načítání protokolu ...</value>
+  </data>
+  <data name="BackgroundJobs_TheScheduledJobsCouldNotBe" xml:space="preserve">
+    <value>Plánované úlohy se nepodařilo přečíst: {0}</value>
+  </data>
+  <data name="BackgroundJobs_CancelWhatIsDoneIsKept" xml:space="preserve">
+    <value>Zrušit «{0}»? Co je hotové, zůstane zachováno.</value>
+  </data>
+  <data name="BackgroundJobs_TheJobIsNoLongerRunning" xml:space="preserve">
+    <value>Úloha už neběží ani není ve frontě.</value>
+  </data>
+  <data name="ChangePassword_YourPasswordChangesInEveryLinked" xml:space="preserve">
+    <value>Vaše heslo se změní v každém připojeném repozitáři: {0}.</value>
+  </data>
+  <data name="ChatRoomThreadNew_TheTopicOfTheThreadIs" xml:space="preserve">
+    <value>Téma vlákna je povinné.</value>
+  </data>
+  <data name="DeletedNotes_Topic" xml:space="preserve">
+    <value>Téma</value>
+  </data>
+  <data name="DeletedNotes_Folder" xml:space="preserve">
+    <value>Složka</value>
+  </data>
+  <data name="DeletedNotes_Deleted" xml:space="preserve">
+    <value>Odstraněno</value>
+  </data>
+  <data name="DeletedNotes_RemovePermanently" xml:space="preserve">
+    <value>Odebrat trvale</value>
+  </data>
+  <data name="DeletedNotes_Recover" xml:space="preserve">
+    <value>Obnovit</value>
+  </data>
+  <data name="DeletedNotes_SeeThisVersion" xml:space="preserve">
+    <value>Zobrazit tuto verzi</value>
+  </data>
+  <data name="DeletedNotes_NoDeletedNotesToRecover" xml:space="preserve">
+    <value>Žádné odstraněné poznámky k obnovení.</value>
+  </data>
+  <data name="DeletedNotes_1DeletedNote" xml:space="preserve">
+    <value>1 smazaná poznámka</value>
+  </data>
+  <data name="DeletedNotes_DeletedNotes" xml:space="preserve">
+    <value>{0} odstraněných poznámek</value>
+  </data>
+  <data name="DeletedNotes_Recovered" xml:space="preserve">
+    <value>Obnoveno: #{0} {1}.</value>
+  </data>
+  <data name="DeletedNotes_OpenTheNote" xml:space="preserve">
+    <value>Otevřít poznámku?</value>
+  </data>
+  <data name="DeletedNotes_RemovePermanentlyItsVersionsAreEmptied" xml:space="preserve">
+    <value>Trvale odebrat #{0} {1}? Její verze se vyprázdní a už ji nebude možné obnovit.</value>
+  </data>
+  <data name="DocumentText_Text" xml:space="preserve">
+    <value>{0} - text</value>
+  </data>
+  <data name="DocumentText_LoadingTheText" xml:space="preserve">
+    <value>Načítání textu…</value>
+  </data>
+  <data name="DocumentText_ReadingTheDocument" xml:space="preserve">
+    <value>Čtení dokumentu…</value>
+  </data>
+  <data name="DocumentText_OfThemHaveAnOCRLayer" xml:space="preserve">
+    <value>{0}{1}{2} z nich má vrstvu OCR: zrušením zaškrtnutí políčka níže se vynechají.</value>
+  </data>
+  <data name="DocumentText_Transcribe" xml:space="preserve">
+    <value>Přepsat</value>
+  </data>
+  <data name="FolderEditor_Number" xml:space="preserve">
+    <value>Číslo</value>
+  </data>
+  <data name="FolderEditor_Priority" xml:space="preserve">
+    <value>Priorita</value>
+  </data>
+  <data name="FolderEditor_Tags" xml:space="preserve">
+    <value>Štítky</value>
+  </data>
+  <data name="FolderEditor_Status" xml:space="preserve">
+    <value>Stav</value>
+  </data>
+  <data name="FolderEditor_ModificationDate" xml:space="preserve">
+    <value>Datum změny</value>
+  </data>
+  <data name="FolderEditor_CreationDate" xml:space="preserve">
+    <value>Datum vytvoření</value>
+  </data>
+  <data name="FolderEditor_ByNoteNumberDefault" xml:space="preserve">
+    <value>Podle čísla poznámky (výchozí)</value>
+  </data>
+  <data name="FolderEditor_FixedOrder" xml:space="preserve">
+    <value>Pevné pořadí</value>
+  </data>
+  <data name="FolderEditor_FollowLastOrderUsedInThe" xml:space="preserve">
+    <value>Použít poslední pořadí použité ve výběru poznámek</value>
+  </data>
+  <data name="FolderEditor_Ascending" xml:space="preserve">
+    <value>Vzestupně</value>
+  </data>
+  <data name="FolderEditor_Descending" xml:space="preserve">
+    <value>Sestupně</value>
+  </data>
+  <data name="FolderEditor_Root" xml:space="preserve">
+    <value>(kořen)</value>
+  </data>
+  <data name="FolderEditor_NotesInThisFolderWillAlways" xml:space="preserve">
+    <value>Poznámky v této složce budou vždy řazeny podle: {0} ({1}).</value>
+  </data>
+  <data name="FolderEditor_TheCurrentOrderForThisFolder" xml:space="preserve">
+    <value>Aktuální pořadí této složky je: {0} ({1}) - bylo automaticky aktualizováno, když jste naposledy seřadili poznámky této složky ve výběru.</value>
+  </data>
+  <data name="FolderEditor_ThisFolderWillFollowTheLast" xml:space="preserve">
+    <value>Tato složka bude používat poslední řazení, které na její poznámky použijete ve výběru. Zatím žádné nebylo nastaveno, proto se mezitím použije číslo poznámky.</value>
+  </data>
+  <data name="FoldersSelector_LoadingFolderesIn" xml:space="preserve">
+    <value>Načítání složek v {0} ...</value>
+  </data>
+  <data name="FoldersSelector_TheParentNodeOfTheNew" xml:space="preserve">
+    <value>Nadřazený uzel nového uzlu není správný.</value>
+  </data>
+  <data name="FoldersSelector_YouHaveNotSelectedAFolder" xml:space="preserve">
+    <value>Nevybrali jste složku. Vyberte složku a klikněte na 'Přijmout', nebo klikněte na 'Zrušit' pro přerušení výběru složky..</value>
+  </data>
+  <data name="JobNotes_OpenNote" xml:space="preserve">
+    <value>Otevřít poznámku · {0}</value>
+  </data>
+  <data name="JobSettings_Enabled" xml:space="preserve">
+    <value>Povoleno</value>
+  </data>
+  <data name="JobSettings_EveryDayAt" xml:space="preserve">
+    <value>Každý den v</value>
+  </data>
+  <data name="JobSettings_EveryNMinutes" xml:space="preserve">
+    <value>Každých N minut</value>
+  </data>
+  <data name="JobSettings_Window" xml:space="preserve">
+    <value>Okno</value>
+  </data>
+  <data name="JobSettings_Days" xml:space="preserve">
+    <value>Dny</value>
+  </data>
+  <data name="KAttributesManage_NoteType" xml:space="preserve">
+    <value>Typ poznámky</value>
+  </data>
+  <data name="KAttributesManage_DataType" xml:space="preserve">
+    <value>Datový typ</value>
+  </data>
+  <data name="KAttributesManage_Required" xml:space="preserve">
+    <value>Povinné</value>
+  </data>
+  <data name="KAttributesManage_ThereIsNoAttributeSelected" xml:space="preserve">
+    <value>Není vybrán žádný atribut.</value>
+  </data>
+  <data name="AIAssistant_Session" xml:space="preserve">
+    <value>Relace</value>
+  </data>
+  <data name="AIAssistant_Modified" xml:space="preserve">
+    <value>Změněno</value>
+  </data>
+  <data name="AIAssistant_Internet" xml:space="preserve">
+    <value>Internet</value>
+  </data>
+  <data name="AIAssistant_AIAssistant" xml:space="preserve">
+    <value>Asistent AI</value>
+  </data>
+  <data name="AIAssistant_AttachFilesToTheMessage" xml:space="preserve">
+    <value>Připojit soubory ke zprávě</value>
+  </data>
+  <data name="AIAssistant_CouldNotBeRead" xml:space="preserve">
+    <value>{0} nebylo možné přečíst: {1}</value>
+  </data>
+  <data name="AIAssistant_DoesNotSeeImagesTheyAre" xml:space="preserve">
+    <value>{0} nevidí obrázky: jsou jen uloženy s konverzací.</value>
+  </data>
+  <data name="AIAssistant_ImagesAreSentTo" xml:space="preserve">
+    <value>Obrázky se odesílají do {0}.</value>
+  </data>
+  <data name="AIAssistant_ChangingTheRepositoryStartsANew" xml:space="preserve">
+    <value>Změna repozitáře zahájí novou konverzaci s relacemi {0}. Pokračovat?</value>
+  </data>
+  <data name="AIAssistant_WhatTheAIReceives" xml:space="preserve">
+    <value>{0} - co dostává AI</value>
+  </data>
+  <data name="AIAssistant_SwitchingTheAIProviderStartsA" xml:space="preserve">
+    <value>Změna poskytovatele AI zahájí novou konverzaci. Pokračovat?</value>
+  </data>
+  <data name="AIAssistant_Repository" xml:space="preserve">
+    <value> Repozitář: {0}</value>
+  </data>
+  <data name="AIAssistant_Tokens" xml:space="preserve">
+    <value>Tokeny: {0} </value>
+  </data>
+  <data name="AIAssistant_ProcessingTime2" xml:space="preserve">
+    <value> | Doba zpracování: --</value>
+  </data>
+  <data name="AIAssistant_ProcessingTime3" xml:space="preserve">
+    <value> | Doba zpracování: {0}</value>
+  </data>
+  <data name="AIAssistant_Processing" xml:space="preserve">
+    <value> Zpracování ...</value>
+  </data>
+  <data name="About_Version" xml:space="preserve">
+    <value>Verze: {0}</value>
+  </data>
+  <data name="Management_MenuManagement" xml:space="preserve">
+    <value>Správa nabídek {0}</value>
+  </data>
+  <data name="Management_HideManagement" xml:space="preserve">
+    <value>&amp;Skrýt správu {0}</value>
+  </data>
+  <data name="Management_Lab" xml:space="preserve">
+    <value>{0} &amp;laboratoř ...</value>
+  </data>
+  <data name="Management_RecoverDeletedNotes" xml:space="preserve">
+    <value>Obnovit odstraněné poznámky ...</value>
+  </data>
+  <data name="Management_RepositoryChanges" xml:space="preserve">
+    <value>Změny repozitáře ...</value>
+  </data>
+  <data name="Management_ItsProgressInTheKNoteAtlas" xml:space="preserve">
+    <value>Jeho průběh v okně KNote Atlas (Nástroje &gt; KNote Atlas).</value>
+  </data>
+  <data name="Management_RepositoryHygiene" xml:space="preserve">
+    <value>Hygiena repozitáře ...</value>
+  </data>
+  <data name="Management_NoFolderSelected" xml:space="preserve">
+    <value>(Není vybrána žádná složka)</value>
+  </data>
+  <data name="Management_FilteredNotes" xml:space="preserve">
+    <value>(Filtrované poznámky)</value>
+  </data>
+  <data name="Management_Notes" xml:space="preserve">
+    <value>{0}  [{1}]  ·  Poznámky: {2}</value>
+  </data>
+  <data name="Management_InConstruction" xml:space="preserve">
+    <value>Ve výstavbě ... </value>
+  </data>
+  <data name="KnowledgeNewCard_TheSubjectOfTheCardA" xml:space="preserve">
+    <value>Téma karty: počítač, osoba, firma…</value>
+  </data>
+  <data name="KnowledgeNewCard_Classes" xml:space="preserve">
+    <value>Třídy</value>
+  </data>
+  <data name="KnowledgeNewCard_TheClassesOfTheProfileOf" xml:space="preserve">
+    <value>Třídy profilu repozitáře.</value>
+  </data>
+  <data name="KnowledgeNewCard_OtherClasses" xml:space="preserve">
+    <value>Jiné třídy</value>
+  </data>
+  <data name="KnowledgeNewCard_SeparatedByCommas" xml:space="preserve">
+    <value>Oddělené čárkami.</value>
+  </data>
+  <data name="KnowledgeNewCard_NotesToStartFrom" xml:space="preserve">
+    <value>Výchozí poznámky</value>
+  </data>
+  <data name="KnowledgeNewCard_OptionalTheNotesItStartsFrom" xml:space="preserve">
+    <value>Volitelné: poznámky, od kterých začíná, podle jejich čísel (#12, #34).</value>
+  </data>
+  <data name="KnowledgeNewCard_Create" xml:space="preserve">
+    <value>Vytvořit</value>
+  </data>
+  <data name="KnowledgePropose_Propose" xml:space="preserve">
+    <value>Navrhnout</value>
+  </data>
+  <data name="Chat_ChooseAThreadOnTheRight" xml:space="preserve">
+    <value>Vyberte vpravo vlákno, abyste ho mohli číst a psát do něj, nebo založte nové pomocí Nové vlákno.</value>
+  </data>
+  <data name="Chat_Thread" xml:space="preserve">
+    <value>Vlákno</value>
+  </data>
+  <data name="Chat_Activity" xml:space="preserve">
+    <value>Aktivita</value>
+  </data>
+  <data name="Chat_Connected" xml:space="preserve">
+    <value> Připojeno</value>
+  </data>
+  <data name="Chat_Connecting" xml:space="preserve">
+    <value> Připojování ...</value>
+  </data>
+  <data name="Chat_Reconnecting" xml:space="preserve">
+    <value> Opětovné připojování ...</value>
+  </data>
+  <data name="Chat_NotAllowedSignInAgainFrom" xml:space="preserve">
+    <value> Nepovoleno: přihlaste se znovu v Možnostech</value>
+  </data>
+  <data name="Chat_Disconnected" xml:space="preserve">
+    <value> Odpojeno</value>
+  </data>
+  <data name="Chat_Disconnected2" xml:space="preserve">
+    <value> Odpojeno: {0}</value>
+  </data>
+  <data name="Chat_NotSignedIn" xml:space="preserve">
+    <value>Nepřihlášeno</value>
+  </data>
+  <data name="Chat_SendAnImageToTheThread" xml:space="preserve">
+    <value>Odeslat obrázek do vlákna</value>
+  </data>
+  <data name="Chat_NoMessagesYetWriteTheFirst" xml:space="preserve">
+    <value>Zatím žádné zprávy: napište první.</value>
+  </data>
+  <data name="Editor_YouHaveModifiedThisEntityAre" xml:space="preserve">
+    <value>Tuto entitu jste upravili. Opravdu chcete skončit bez uložení?</value>
+  </data>
+  <data name="Login_SignIn" xml:space="preserve">
+    <value>{0} - Přihlásit se</value>
+  </data>
+  <data name="Login_UseMyWindowsAccountInstead" xml:space="preserve">
+    <value>Místo toho použít můj účet Windows ({0})</value>
+  </data>
+  <data name="LongDocumentSummary_Estimating" xml:space="preserve">
+    <value>Odhaduje se…</value>
+  </data>
+  <data name="NoteAttributeEditor_CheckOption" xml:space="preserve">
+    <value>Možnost kontroly:</value>
+  </data>
+  <data name="NoteAttributeFilterSelector_SelectAnAttributeAndEnterA" xml:space="preserve">
+    <value>Vyberte atribut a zadejte hodnotu.</value>
+  </data>
+  <data name="NoteCompare_CompareWithTheCurrentNote" xml:space="preserve">
+    <value>Porovnat s aktuální poznámkou</value>
+  </data>
+  <data name="NoteEditor_Graph" xml:space="preserve">
+    <value>Graf ...</value>
+  </data>
+  <data name="NoteEditor_TheNoteAndItsRelationsDrawn" xml:space="preserve">
+    <value>Poznámka a její vztahy, nakreslené</value>
+  </data>
+  <data name="NoteEditor_NoteEditor2" xml:space="preserve">
+    <value>Editor poznámky [{0}]</value>
+  </data>
+  <data name="NoteEditor_DoYoWantExit" xml:space="preserve">
+    <value>Chcete skončit?</value>
+  </data>
+  <data name="NoteEditor_ThisNoteIsLockedAndCannot" xml:space="preserve">
+    <value>Tato poznámka je zamčená a nelze ji upravovat.</value>
+  </data>
+  <data name="NoteEditor_TheFollowingErrorHasOccurred" xml:space="preserve">
+    <value>Došlo k následující chybě: {0}</value>
+  </data>
+  <data name="NoteEditor_YouCanNotNavigateToThe" xml:space="preserve">
+    <value>Na adresu uvedenou v popisu této poznámky nelze přejít. (Došlo k následující chybě: {0})</value>
+  </data>
+  <data name="NoteEditor_ThereIsNoSelectedAlert" xml:space="preserve">
+    <value>Není vybráno žádné upozornění.</value>
+  </data>
+  <data name="NoteEditor_ThereIsNoTaskSelected" xml:space="preserve">
+    <value>Není vybrán žádný úkol.</value>
+  </data>
+  <data name="NoteEditor_DescribeThePhotosAndWriteThe" xml:space="preserve">
+    <value>Popsat fotky a napsat krátká shrnutí dokumentů poznámky...</value>
+  </data>
+  <data name="NoteEditor_ShortSummaryOfTheSelectedDocument" xml:space="preserve">
+    <value>Krátké shrnutí vybraného dokumentu...</value>
+  </data>
+  <data name="NoteEditor_DescribeTheSelectedPhoto" xml:space="preserve">
+    <value>Popsat vybranou fotku...</value>
+  </data>
+  <data name="NoteEditor_TextOfTheSelectedDocument" xml:space="preserve">
+    <value>Text vybraného dokumentu...</value>
+  </data>
+  <data name="NoteEditor_TranscribeTheScannedPagesOfThe" xml:space="preserve">
+    <value>Přepsat naskenované stránky vybraného dokumentu...</value>
+  </data>
+  <data name="NoteEditor_SaveTheNoteFirstTheDocument" xml:space="preserve">
+    <value>Nejprve poznámku uložte: dokument je nový nebo má neuložené změny.</value>
+  </data>
+  <data name="NoteEditor_ThereAreNoPhotosToDescribe" xml:space="preserve">
+    <value>Nejsou žádné fotky k popisu ani dokumenty bez krátkého shrnutí: jsou uzamčené nebo už je zpracovala AI.</value>
+  </data>
+  <data name="NoteEditor_IfYouChangedSomeOfThem" xml:space="preserve">
+    <value> Pokud jste některé z nich změnili, nejprve poznámku uložte.</value>
+  </data>
+  <data name="NoteEditor_SaveTheNoteFirstThePhotos" xml:space="preserve">
+    <value>Nejprve poznámku uložte: fotky a dokumenty jsou nové nebo mají neuložené změny.</value>
+  </data>
+  <data name="NoteEditor_StopAfterTheOneBeingDone" xml:space="preserve">
+    <value>Zastavit po právě probíhající</value>
+  </data>
+  <data name="NoteEditor_NotDoneNewOrWithChanges" xml:space="preserve">
+    <value> {0} neprovedeno: nové nebo s neuloženými změnami.</value>
+  </data>
+  <data name="NoteEditor_ADocumentNotReadYetIs" xml:space="preserve">
+    <value>{0}{1}Dokument, který ještě nebyl přečten, se přečte jako první. Naskenovaný bez textu čeká na přepis svých stránek.</value>
+  </data>
+  <data name="NoteEditor_Summarize" xml:space="preserve">
+    <value>Shrnout</value>
+  </data>
+  <data name="NoteEditor_Describe" xml:space="preserve">
+    <value>Popsat</value>
+  </data>
+  <data name="NoteEditor_ShortSummaryOfTheDocument" xml:space="preserve">
+    <value>Krátké shrnutí dokumentu</value>
+  </data>
+  <data name="NoteEditor_DescribePhoto" xml:space="preserve">
+    <value>Popsat fotku</value>
+  </data>
+  <data name="NoteEditor_ItsDescriptionWasWrittenByA" xml:space="preserve">
+    <value>{0}{1}Jeho popis napsal člověk a není zamčený: AI ho použije (jeho jména a fakta) k napsání vlastního, který ho nahradí. Nelze to vrátit.</value>
+  </data>
+  <data name="NoteEditor_ThereIsNoResourceSelected" xml:space="preserve">
+    <value>Není vybrán žádný zdroj.</value>
+  </data>
+  <data name="NoteEditor_ThereIsNoSelectedResource" xml:space="preserve">
+    <value>Není vybrán žádný zdroj.</value>
+  </data>
+  <data name="NoteEditor_SaveResourceFileAs" xml:space="preserve">
+    <value>Uložit soubor zdroje jako ...</value>
+  </data>
+  <data name="NoteEditor_FileCouldNotBeSavedThe" xml:space="preserve">
+    <value>Soubor nelze uložit, došlo k této chybě: {0}.</value>
+  </data>
+  <data name="NoteEditor_FileType" xml:space="preserve">
+    <value>Typ souboru</value>
+  </data>
+  <data name="NoteEditor_Resolved" xml:space="preserve">
+    <value>Vyřešeno</value>
+  </data>
+  <data name="NoteEditor_Start" xml:space="preserve">
+    <value>Začátek</value>
+  </data>
+  <data name="NoteEditor_End" xml:space="preserve">
+    <value>Konec</value>
+  </data>
+  <data name="NoteEditor_EstTime" xml:space="preserve">
+    <value>Odh. čas</value>
+  </data>
+  <data name="NoteEditor_SpendTime" xml:space="preserve">
+    <value>Strávený čas</value>
+  </data>
+  <data name="NoteEditor_ExStart" xml:space="preserve">
+    <value>Skut. začátek</value>
+  </data>
+  <data name="NoteEditor_ExEnd" xml:space="preserve">
+    <value>Skut. konec</value>
+  </data>
+  <data name="NoteEditor_DateTime" xml:space="preserve">
+    <value>Datum a čas</value>
+  </data>
+  <data name="NoteEditor_Activated" xml:space="preserve">
+    <value>Aktivováno</value>
+  </data>
+  <data name="NoteEditor_AlarmPeriodicity" xml:space="preserve">
+    <value>Opakování alarmu</value>
+  </data>
+  <data name="NoteEditor_Min" xml:space="preserve">
+    <value>Min</value>
+  </data>
+  <data name="NoteEditor_NotificationType" xml:space="preserve">
+    <value>Typ oznámení</value>
+  </data>
+  <data name="NoteEditor_Type" xml:space="preserve">
+    <value>Typ</value>
+  </data>
+  <data name="NoteEditor_Weight" xml:space="preserve">
+    <value>Váha</value>
+  </data>
+  <data name="NoteEditor_Direction" xml:space="preserve">
+    <value>Směr</value>
+  </data>
+  <data name="NoteEditor_SuggestedByKNote" xml:space="preserve">
+    <value>Navrženo KNote:</value>
+  </data>
+  <data name="NoteEditor_Confirm" xml:space="preserve">
+    <value>Potvrdit ...</value>
+  </data>
+  <data name="NoteEditor_Dismiss" xml:space="preserve">
+    <value>Zamítnout</value>
+  </data>
+  <data name="NoteEditor_MakeTheSelectedSuggestionARelation" xml:space="preserve">
+    <value>Učinit vybraný návrh vazbou této poznámky</value>
+  </data>
+  <data name="NoteEditor_KNoteWonTSuggestTheSelected" xml:space="preserve">
+    <value>KNote pro tuto poznámku znovu nenavrhne vybranou poznámku</value>
+  </data>
+  <data name="NoteEditor_Unfold" xml:space="preserve">
+    <value>Rozbalit</value>
+  </data>
+  <data name="NoteEditor_Fold" xml:space="preserve">
+    <value>Sbalit</value>
+  </data>
+  <data name="NoteEditor_LookingForSuggestions" xml:space="preserve">
+    <value>Hledání návrhů…</value>
+  </data>
+  <data name="NoteEditor_PossibleDuplicate" xml:space="preserve">
+    <value>   ⚠ Možný duplikát</value>
+  </data>
+  <data name="NoteEditor_NotSavedYetTheNoteChanged" xml:space="preserve">
+    <value>Zatím neuloženo: poznámka se změnila, vypočítáno teď; KNote je brzy uloží.</value>
+  </data>
+  <data name="NoteEditor_NoSuggestionsNoNoteThisOne" xml:space="preserve">
+    <value>Žádné návrhy: žádná poznámka, kterou tato cituje, která ji cituje nebo která je jí podobná a ještě s ní není spojená.</value>
+  </data>
+  <data name="NoteEditor_NoSuggestionsNoOtherNoteNot" xml:space="preserve">
+    <value>Žádné návrhy: žádná jiná poznámka, která s touto nesouvisí, není podobná na {0:0.00} nebo více.</value>
+  </data>
+  <data name="NoteEditor_SelectTheSuggestionToConfirm" xml:space="preserve">
+    <value>Vyberte návrh k potvrzení.</value>
+  </data>
+  <data name="NoteEditor_SelectTheSuggestionToDismiss" xml:space="preserve">
+    <value>Vyberte návrh k zamítnutí.</value>
+  </data>
+  <data name="NoteEditor_KNoteWonTSuggestAgainFor" xml:space="preserve">
+    <value>KNote pro tuto poznámku znovu nenavrhne #{0}.</value>
+  </data>
+  <data name="NoteEditor_Who" xml:space="preserve">
+    <value>Kdo</value>
+  </data>
+  <data name="NoteEditor_Change" xml:space="preserve">
+    <value>Změnit</value>
+  </data>
+  <data name="NoteEditor_Compare" xml:space="preserve">
+    <value>Porovnat</value>
+  </data>
+  <data name="NoteEditor_Restore" xml:space="preserve">
+    <value>Obnovit</value>
+  </data>
+  <data name="NoteEditor_TheNoteAsItWasAfter" xml:space="preserve">
+    <value>Poznámka, jak vypadala po vybrané změně</value>
+  </data>
+  <data name="NoteEditor_WhatTheSelectedChangeDidOr" xml:space="preserve">
+    <value>Co vybraná změna udělala, nebo tato verze ve srovnání s aktuální poznámkou</value>
+  </data>
+  <data name="NoteEditor_TheNoteAsItWasAfter2" xml:space="preserve">
+    <value>Poznámka, jak vypadala po vybrané změně (ve vlastním okně poznámky)</value>
+  </data>
+  <data name="NoteEditor_TheOlderChanges" xml:space="preserve">
+    <value>Starší změny</value>
+  </data>
+  <data name="NoteEditor_History" xml:space="preserve">
+    <value>Historie  </value>
+  </data>
+  <data name="NoteEditor_LoadingTheHistory" xml:space="preserve">
+    <value>Načítání historie…</value>
+  </data>
+  <data name="NoteEditor_SaveTheNoteToStartIts" xml:space="preserve">
+    <value>Uložte poznámku, aby začala její historie.</value>
+  </data>
+  <data name="NoteEditor_NoChangesNotedYetTheHistory" xml:space="preserve">
+    <value>Zatím nejsou zaznamenány žádné změny: historie začíná dnem instalace.</value>
+  </data>
+  <data name="NoteEditor_1Change" xml:space="preserve">
+    <value>1 změna</value>
+  </data>
+  <data name="NoteEditor_Changes" xml:space="preserve">
+    <value>{0} změn</value>
+  </data>
+  <data name="NoteEditor_SelectTheChangeWhoseVersionYou" xml:space="preserve">
+    <value>Vyberte změnu, jejíž verzi chcete vidět.</value>
+  </data>
+  <data name="NoteEditor_ThereIsNoTraceNoteSelected" xml:space="preserve">
+    <value>Není vybrána žádná vazba.</value>
+  </data>
+  <data name="NoteEditor_ThereIsNoAlertSelected" xml:space="preserve">
+    <value>Není vybráno žádné upozornění.</value>
+  </data>
+  <data name="NoteEditor_ThereIsNoTaskSelected2" xml:space="preserve">
+    <value>Není vybrán žádný úkol.</value>
+  </data>
+  <data name="NoteEditor_CannotInsertAResourceIntoThe" xml:space="preserve">
+    <value>Zdroj nelze vložit do textu, když není aktivní režim úprav (markdown nebo html)</value>
+  </data>
+  <data name="NoteEditor_CannotSearchTextWhenEditingMode" xml:space="preserve">
+    <value>Text nelze hledat, když není aktivní režim úprav ve formátu markdown</value>
+  </data>
+  <data name="NoteEditor_TextForSearch" xml:space="preserve">
+    <value>Text k vyhledání</value>
+  </data>
+  <data name="NoteEditor_SearchForTextInTheNote" xml:space="preserve">
+    <value>Hledat text v popisu poznámky</value>
+  </data>
+  <data name="NoteEditor_PleaseInsertTextForFind" xml:space="preserve">
+    <value>Zadejte text k vyhledání.</value>
+  </data>
+  <data name="NoteEditor_YouHaveNotEnteredTextTo" xml:space="preserve">
+    <value>Nezadali jste text pro pokračování hledání. Zadejte hledaný text pomocí Ctrl+F.</value>
+  </data>
+  <data name="NoteEditor_SearchTextNotFound" xml:space="preserve">
+    <value>Hledaný text nebyl nalezen.</value>
+  </data>
+  <data name="NoteEditor_CannotInsertATemplateIntoThe" xml:space="preserve">
+    <value>Šablonu nelze vložit do textu, když není aktivní režim úprav (markdown nebo html)</value>
+  </data>
+  <data name="NoteEditor_TheNoteIsOpenToRead" xml:space="preserve">
+    <value>Poznámka je otevřena ke čtení: zde ji nelze změnit.</value>
+  </data>
+  <data name="NoteGraph_ClickANoteToOpenIt" xml:space="preserve">
+    <value>Kliknutím na poznámku ji otevřete. Plná čára: vazby; přerušovaná: Odvozeno z a návrhy.</value>
+  </data>
+  <data name="NoteGraph_Suggested" xml:space="preserve">
+    <value>Navrženo</value>
+  </data>
+  <data name="NoteGraph_FitAsWideAsTheWindow" xml:space="preserve">
+    <value>Přizpůsobit: stejně široké jako okno (nejvýše dvojnásobek vlastní velikosti)</value>
+  </data>
+  <data name="NoteGraph_WithoutTheSuggestions" xml:space="preserve">
+    <value>Bez návrhů: {0}</value>
+  </data>
+  <data name="NoteTypesManage_Yes" xml:space="preserve">
+    <value>Ano</value>
+  </data>
+  <data name="NoteTypesManage_ThereIsNoNoteTypeSelected" xml:space="preserve">
+    <value>Není vybrán žádný typ poznámky.</value>
+  </data>
+  <data name="NoteVersion_UntitledNote" xml:space="preserve">
+    <value>Poznámka bez názvu</value>
+  </data>
+  <data name="NoteVersion_Folder" xml:space="preserve">
+    <value>Složka: {0}</value>
+  </data>
+  <data name="NoteVersion_Type" xml:space="preserve">
+    <value>Typ: {0}</value>
+  </data>
+  <data name="NoteVersion_Tags" xml:space="preserve">
+    <value>Štítky: {0}</value>
+  </data>
+  <data name="NoteVersion_Priority" xml:space="preserve">
+    <value>Priorita: {0}</value>
+  </data>
+  <data name="NotesFilterParam_IsNotADate" xml:space="preserve">
+    <value>'{0}' není datum.</value>
+  </data>
+  <data name="NotesSelector_Similarity" xml:space="preserve">
+    <value>Podobnost</value>
+  </data>
+  <data name="NotesSelector_Fragment" xml:space="preserve">
+    <value>Fragment</value>
+  </data>
+  <data name="NotesSelector_Thumbnail" xml:space="preserve">
+    <value>Miniatura</value>
+  </data>
+  <data name="NotesSelector_Resource" xml:space="preserve">
+    <value>Zdroj</value>
+  </data>
+  <data name="NotesSelector_TheIndexIsBeingBroughtUp" xml:space="preserve">
+    <value> Index se aktualizuje: hledání se zopakuje, až skončí.</value>
+  </data>
+  <data name="NotesSelector_Found" xml:space="preserve">
+    <value>Nalezeno: {0}.</value>
+  </data>
+  <data name="NotesSelector_TheSameSearchWithTheIndex" xml:space="preserve">
+    <value>Stejné hledání s aktuálním indexem</value>
+  </data>
+  <data name="NotesSelector_Gallery" xml:space="preserve">
+    <value>Galerie</value>
+  </data>
+  <data name="NotesSelector_ThePhotosFoundWithBigThumbnails" xml:space="preserve">
+    <value>Nalezené fotky s velkými miniaturami v okně</value>
+  </data>
+  <data name="NotesSelector_OpenResource" xml:space="preserve">
+    <value>Otevřít zdroj</value>
+  </data>
+  <data name="Notify_ShowManagement" xml:space="preserve">
+    <value>Zobrazit správu {0} ...</value>
+  </data>
+  <data name="OptionsEditor_Light" xml:space="preserve">
+    <value>Světlý</value>
+  </data>
+  <data name="OptionsEditor_Dark" xml:space="preserve">
+    <value>Tmavý</value>
+  </data>
+  <data name="OptionsEditor_UseTheWindowsSetting" xml:space="preserve">
+    <value>Použít nastavení Windows</value>
+  </data>
+  <data name="OptionsEditor_WithMyWindowsAccount" xml:space="preserve">
+    <value>Mým účtem Windows</value>
+  </data>
+  <data name="OptionsEditor_WithAKNoteUserNameAnd" xml:space="preserve">
+    <value>Uživatelským jménem a heslem KNote</value>
+  </data>
+  <data name="OptionsEditor_Options" xml:space="preserve">
+    <value>Možnosti {0}</value>
+  </data>
+  <data name="OptionsEditor_CatalogRepository" xml:space="preserve">
+    <value>Repozitář katalogu:</value>
+  </data>
+  <data name="OptionsEditor_WhereKNoteLooksForTheTemplates" xml:space="preserve">
+    <value>Kde KNote hledá šablony, úryvky kódu, prompty a asistenty katalogu. Je to jeden z vašich repozitářů: chcete-li použít jiný, nejprve ho připojte nebo vytvořte v nabídce Repozitáře.</value>
+  </data>
+  <data name="OptionsEditor_Advanced" xml:space="preserve">
+    <value>Pokročilé</value>
+  </data>
+  <data name="OptionsEditor_CouldNotSignInToThe" xml:space="preserve">
+    <value>Nelze se přihlásit k serveru chatovací místnosti. {0}</value>
+  </data>
+  <data name="OptionsEditor_SignedInButTheChatRoom" xml:space="preserve">
+    <value>Přihlášen, ale chatovací místnost nebyla dostupná. {0}</value>
+  </data>
+  <data name="OptionsEditor_SignedInToTheChatRoom" xml:space="preserve">
+    <value>Přihlášen do chatovací místnosti jako {0}{1}. Pro zachování přijměte možnosti.</value>
+  </data>
+  <data name="OptionsEditor_SignedInAs" xml:space="preserve">
+    <value>Přihlášen jako {0}{1}</value>
+  </data>
+  <data name="OptionsEditor_ChooseTheChatRoomInIts" xml:space="preserve">
+    <value> (vyberte chatovací místnost v jejím okně)</value>
+  </data>
+  <data name="OptionsEditor_OnlyTheSignInTokensAre" xml:space="preserve">
+    <value>. Ukládají se jen přihlašovací tokeny (šifrované), ne heslo. Přihlaste se znovu, pokud je server odmítne (platnost vyprší po roce).</value>
+  </data>
+  <data name="OptionsEditor_NotSignedInEnterTheUser" xml:space="preserve">
+    <value>Nepřihlášeno. Zadejte uživatelské jméno a heslo svého uživatele na KNote Serveru (Staff nebo vyšší) a přihlaste se. Heslo se neukládá.</value>
+  </data>
+  <data name="OptionsEditor_InTheRepository" xml:space="preserve">
+    <value> v repozitáři {0}</value>
+  </data>
+  <data name="OptionsEditor_EnterARecipientAddressForThe" xml:space="preserve">
+    <value>Nejprve zadejte adresu příjemce testovacího e-mailu.</value>
+  </data>
+  <data name="OptionsEditor_EnterAtLeastTheSMTPHost" xml:space="preserve">
+    <value>Nejprve zadejte alespoň hostitele SMTP a adresu odesílatele.</value>
+  </data>
+  <data name="OptionsEditor_TestEmail" xml:space="preserve">
+    <value>Testovací e-mail {0}</value>
+  </data>
+  <data name="OptionsEditor_ThisIsATestEmailSent" xml:space="preserve">
+    <value>Toto je testovací e-mail odeslaný z dialogu možností KNote.</value>
+  </data>
+  <data name="OptionsEditor_TestEmailSentSuccessfully" xml:space="preserve">
+    <value>Zkušební e-mail byl úspěšně odeslán.</value>
+  </data>
+  <data name="OptionsEditor_TheTestEmailCouldNotBe" xml:space="preserve">
+    <value>Zkušební e-mail se nepodařilo odeslat. Chyba: {0}</value>
+  </data>
+  <data name="PostItEditor_TheNoteCouldNotBeSaved" xml:space="preserve">
+    <value>Poznámku se nepodařilo uložit</value>
+  </data>
+  <data name="PostItEditor_HtmlEditor" xml:space="preserve">
+    <value> Editor html</value>
+  </data>
+  <data name="PostItEditor_WebView" xml:space="preserve">
+    <value> Webové zobrazení</value>
+  </data>
+  <data name="PostItEditor_MarkdownEditor" xml:space="preserve">
+    <value> editor markdown</value>
+  </data>
+  <data name="PostItEditor_SwitchThisPostItToEdit" xml:space="preserve">
+    <value>Než na tento post-it přetáhnete soubor, přepněte ho do režimu úprav.</value>
+  </data>
+  <data name="ReportPreview_A4Landscape" xml:space="preserve">
+    <value>A4 na šířku</value>
+  </data>
+  <data name="ReportPreview_A4Portrait" xml:space="preserve">
+    <value>A4 na výšku</value>
+  </data>
+  <data name="ReportPreview_TheReportPreviewCouldNotBe" xml:space="preserve">
+    <value>Náhled sestavy se nepodařilo inicializovat</value>
+  </data>
+  <data name="ReportPreview_Paginating" xml:space="preserve">
+    <value>Stránkování ...</value>
+  </data>
+  <data name="ReportPreview_TheReportCouldNotBePrinted" xml:space="preserve">
+    <value>Sestavu se nepodařilo vytisknout</value>
+  </data>
+  <data name="ReportPreview_SaveReportAsPDF" xml:space="preserve">
+    <value>Uložit sestavu jako PDF</value>
+  </data>
+  <data name="ReportPreview_PDFDocumentPdfPdf" xml:space="preserve">
+    <value>Dokument PDF (*.pdf)|*.pdf</value>
+  </data>
+  <data name="ReportPreview_ThePDFFileCouldNotBe" xml:space="preserve">
+    <value>Soubor PDF se nepodařilo uložit</value>
+  </data>
+  <data name="ReportPreview_ThePDFFileCouldNotBe2" xml:space="preserve">
+    <value>Soubor PDF se nepodařilo uložit:&#xA;{0}</value>
+  </data>
+  <data name="ReportPreview_ReportSavedAsPDFDoYou" xml:space="preserve">
+    <value>Sestava uložena jako PDF:&#xA;{0}&#xA;&#xA;Chcete ji nyní otevřít?</value>
+  </data>
+  <data name="ReportPreview_CouldNotOpen" xml:space="preserve">
+    <value>{0} nelze otevřít</value>
+  </data>
+  <data name="RepositoryChanges_All" xml:space="preserve">
+    <value>Vše</value>
+  </data>
+  <data name="RepositoryChanges_Any" xml:space="preserve">
+    <value>Libovolný</value>
+  </data>
+  <data name="RepositoryChanges_PeriodFrom" xml:space="preserve">
+    <value>Období od:</value>
+  </data>
+  <data name="RepositoryChanges_What" xml:space="preserve">
+    <value>Co</value>
+  </data>
+  <data name="RepositoryChanges_Everybody" xml:space="preserve">
+    <value>Všichni</value>
+  </data>
+  <data name="RepositoryChanges_LoadingTheChanges" xml:space="preserve">
+    <value>Načítání změn…</value>
+  </data>
+  <data name="RepositoryEditor_EmptyTheOneOfTheFolder" xml:space="preserve">
+    <value>Prázdné: ta ze složky</value>
+  </data>
+  <data name="RepositoryEditor_ForExampleMYSERVERSQLEXPRESS" xml:space="preserve">
+    <value>Například MYSERVER\SQLEXPRESS</value>
+  </data>
+  <data name="RepositoryEditor_MonthsWithAllTheVersions" xml:space="preserve">
+    <value>Měsíce se všemi verzemi:</value>
+  </data>
+  <data name="RepositoryEditor_MonthsWithOneVersionADay" xml:space="preserve">
+    <value>Měsíce s jednou verzí denně:</value>
+  </data>
+  <data name="RepositoryEditor_ThenOneAMonth" xml:space="preserve">
+    <value>Potom jedna za měsíc.</value>
+  </data>
+  <data name="RepositoryEditor_VersionsPerNote" xml:space="preserve">
+    <value>Verzí na poznámku:</value>
+  </data>
+  <data name="RepositoryEditor_TheOldestOnesGoFirst" xml:space="preserve">
+    <value>Nejstarší jdou první.</value>
+  </data>
+  <data name="RepositoryEditor_LargestNoteCopiedMB" xml:space="preserve">
+    <value>Největší kopírovaná poznámka (MB):</value>
+  </data>
+  <data name="RepositoryEditor_ABiggerNoteIsNotedWithout" xml:space="preserve">
+    <value>Větší poznámka se zaznamená bez své kopie.</value>
+  </data>
+  <data name="RepositoryEditor_DaysInTheDeletedNotes" xml:space="preserve">
+    <value>Dny v odstraněných poznámkách:</value>
+  </data>
+  <data name="RepositoryEditor_ThenItCanNoLongerBe" xml:space="preserve">
+    <value>Pak už ji nelze obnovit.</value>
+  </data>
+  <data name="RepositoryEditor_DaysOfTheBackgroundJobsLog" xml:space="preserve">
+    <value>Dny protokolu úloh na pozadí:</value>
+  </data>
+  <data name="RepositoryEditor_0TheBackgroundJobsAreNot" xml:space="preserve">
+    <value>0: úlohy na pozadí se nezaznamenávají.</value>
+  </data>
+  <data name="RepositoryEditor_History" xml:space="preserve">
+    <value>Historie</value>
+  </data>
+  <data name="RepositoryEditor_AvailableOnceTheRepositoryIsLinked" xml:space="preserve">
+    <value>K dispozici po propojení repozitáře.</value>
+  </data>
+  <data name="RepositoryEditor_KNoteKeepsTheHistoryOfThe" xml:space="preserve">
+    <value>KNote uchovává historii poznámek od {0:d}. </value>
+  </data>
+  <data name="RepositoryEditor_HowLongTheVersionsOfThe" xml:space="preserve">
+    <value>Jak dlouho se uchovávají verze poznámek. Zkrácení období vyprázdní verze: řekne se to před uložením.</value>
+  </data>
+  <data name="RepositoryEditor_HowTheNotesCiteOtherNotes" xml:space="preserve">
+    <value>Jak poznámky citují jiné poznámky tohoto repozitáře: ve výchozím stavu #123. Tam, kde #123 již znamená něco v jiném programu (tiket, issue), zvolte 1 až 4 písmena následovaná #, např. KN#: pak KN#123 cituje poznámku 123 a #123 zůstává textem. Nová značka způsobí, že KNote znovu přečte zmínky mezi poznámkami; AI se sdělí značka repozitáře.</value>
+  </data>
+  <data name="RepositoryEditor_MarkOfNoteCitations" xml:space="preserve">
+    <value>Značka citací poznámek:</value>
+  </data>
+  <data name="RepositoryEditor_Citations" xml:space="preserve">
+    <value>Citace</value>
+  </data>
+  <data name="RepositoryEditor_SqliteDatabaseDbDb" xml:space="preserve">
+    <value>Databáze Sqlite (*.db)|*.db</value>
+  </data>
+  <data name="RepositoryEditor_AddLinkToExistingRepository" xml:space="preserve">
+    <value>Přidat odkaz na existující repozitář</value>
+  </data>
+  <data name="RepositoryEditor_CreateNewRepository" xml:space="preserve">
+    <value>Vytvořit nový repozitář</value>
+  </data>
+  <data name="RepositoryEditor_EditRepositoryProperties" xml:space="preserve">
+    <value>Upravit vlastnosti repozitáře</value>
+  </data>
+  <data name="RepositoryExtraction_FromTo" xml:space="preserve">
+    <value>Od {0} do {1:N0}.</value>
+  </data>
+  <data name="RepositoryExtraction_WhereToSearch" xml:space="preserve">
+    <value>Kde hledat</value>
+  </data>
+  <data name="RepositoryExtraction_Change" xml:space="preserve">
+    <value>Změnit…</value>
+  </data>
+  <data name="RepositoryExtraction_TheExtraction" xml:space="preserve">
+    <value>Extrakce</value>
+  </data>
+  <data name="RepositoryExtraction_Date" xml:space="preserve">
+    <value>Datum</value>
+  </data>
+  <data name="RepositoryExtraction_Sources" xml:space="preserve">
+    <value>Zdroje</value>
+  </data>
+  <data name="RepositoryExtraction_ReadingTheSavedExtractions" xml:space="preserve">
+    <value>Čtení uložených extrakcí…</value>
+  </data>
+  <data name="RepositoryKnowledge_Class" xml:space="preserve">
+    <value>Třída</value>
+  </data>
+  <data name="RepositoryKnowledge_Card" xml:space="preserve">
+    <value>Karta</value>
+  </data>
+  <data name="RepositoryKnowledge_Written" xml:space="preserve">
+    <value>Napsáno</value>
+  </data>
+  <data name="RepositoryKnowledge_TheOneWriteNowUpdateNow" xml:space="preserve">
+    <value>Ten, který používají «Napsat nyní», «Aktualizovat nyní» a «Přepsat».</value>
+  </data>
+  <data name="RepositoryKnowledge_Notes" xml:space="preserve">
+    <value>Poznámky</value>
+  </data>
+  <data name="RepositoryKnowledge_Folders" xml:space="preserve">
+    <value>Složky</value>
+  </data>
+  <data name="RepositoryKnowledge_Examples" xml:space="preserve">
+    <value>Příklady</value>
+  </data>
+  <data name="RepositoryKnowledge_Detail" xml:space="preserve">
+    <value>Detail</value>
+  </data>
+  <data name="RepositoryKnowledge_Settings" xml:space="preserve">
+    <value>Nastavení</value>
+  </data>
+  <data name="RepositoryKnowledge_TheMostNotesACardReads" xml:space="preserve">
+    <value>Nejvyšší počet poznámek, které karta čte, od {0} do {1}.</value>
+  </data>
+  <data name="RepositoryKnowledge_ReadingTheKnowledgeBase" xml:space="preserve">
+    <value>Čtení znalostní báze…</value>
+  </data>
+  <data name="RepositoryNoisePolicy_FoldersLeftOut" xml:space="preserve">
+    <value>Vynechané složky ({0})</value>
+  </data>
+  <data name="RepositoryPeriodSummary_TheRepositoryHasNoAttributesThat" xml:space="preserve">
+    <value>{0}: repozitář nemá žádné atributy, které by seskupovaly poznámky</value>
+  </data>
+  <data name="RepositoryScheduledSummaries_New" xml:space="preserve">
+    <value>Nový…</value>
+  </data>
+  <data name="RepositoryScheduledSummaries_Edit" xml:space="preserve">
+    <value>Upravit…</value>
+  </data>
+  <data name="RepositoryScheduledSummaries_RunNow" xml:space="preserve">
+    <value>Spustit nyní</value>
+  </data>
+  <data name="RepositoryScheduledSummaries_OpenLastSummary" xml:space="preserve">
+    <value>Otevřít poslední shrnutí</value>
+  </data>
+  <data name="RepositoryScheduledSummaries_NextTime" xml:space="preserve">
+    <value>Příště</value>
+  </data>
+  <data name="RepositoryScheduledSummaries_LastResult" xml:space="preserve">
+    <value>Poslední výsledek</value>
+  </data>
+  <data name="RepositorySemanticIndex_NotesFragments" xml:space="preserve">
+    <value>{0} · {1} poznámek · {2} fragmentů</value>
+  </data>
+  <data name="ResourceEditor_SelectFileForKeyNoteResource" xml:space="preserve">
+    <value>Vybrat soubor pro zdroj KeyNote</value>
+  </data>
+  <data name="ResourceGallery_PhotosFound" xml:space="preserve">
+    <value>Nalezené fotky</value>
+  </data>
+  <data name="ResourceGallery_OpenPhoto" xml:space="preserve">
+    <value>Otevřít fotku</value>
+  </data>
+  <data name="ReviewSelection_Reason" xml:space="preserve">
+    <value>Důvod</value>
+  </data>
+  <data name="ReviewSelection_ReviewSelection" xml:space="preserve">
+    <value>Zkontrolovat výběr · {0}</value>
+  </data>
+  <data name="ReviewSources_Concept" xml:space="preserve">
+    <value>Pojem</value>
+  </data>
+  <data name="ReviewSources_Why" xml:space="preserve">
+    <value>Proč</value>
+  </data>
+  <data name="ReviewSources_Accept" xml:space="preserve">
+    <value>Přijmout</value>
+  </data>
+  <data name="ScheduledSummaryEditor_Weekly" xml:space="preserve">
+    <value>Týdně</value>
+  </data>
+  <data name="ScheduledSummaryEditor_Monthly" xml:space="preserve">
+    <value>Měsíčně</value>
+  </data>
+  <data name="ScheduledSummaryEditor_Frequency" xml:space="preserve">
+    <value>Frekvence</value>
+  </data>
+  <data name="ScheduledSummaryEditor_Day" xml:space="preserve">
+    <value>Den</value>
+  </data>
+  <data name="ScheduledSummaryEditor_Time" xml:space="preserve">
+    <value>Čas</value>
+  </data>
+  <data name="ScheduledSummaryEditor_OfTheInstallationThatMakesIt" xml:space="preserve">
+    <value>Instalace, která ho provádí.</value>
+  </data>
+  <data name="ScheduledSummaryEditor_TheNotesOfThePeriodAs" xml:space="preserve">
+    <value>Poznámky období, jako v «Shrnutí období».</value>
+  </data>
+  <data name="ScheduledSummaryEditor_TheFolderAndItsSubfolders" xml:space="preserve">
+    <value>Složka a její podsložky.</value>
+  </data>
+  <data name="ScheduledSummaryEditor_Keywords" xml:space="preserve">
+    <value>Klíčová slova</value>
+  </data>
+  <data name="ScheduledSummaryEditor_AsInTheSearchToLeave" xml:space="preserve">
+    <value>Jako při hledání: ! pro vynechání slova, fráze v uvozovkách.</value>
+  </data>
+  <data name="ScheduledSummaryEditor_TalksAbout" xml:space="preserve">
+    <value>Mluví o…</value>
+  </data>
+  <data name="ScheduledSummaryEditor_ByMeaningAmongTheNotesOf" xml:space="preserve">
+    <value>Podle významu, mezi poznámkami období.</value>
+  </data>
+  <data name="ScheduledSummaryEditor_Subject" xml:space="preserve">
+    <value>Předmět</value>
+  </data>
+  <data name="ScheduledSummaryEditor_EmptyTheNameAndTheDates" xml:space="preserve">
+    <value>Prázdné: název a data období.</value>
+  </data>
+  <data name="ScheduledSummaryEditor_TheRepositoryHasNoAttributesThat" xml:space="preserve">
+    <value>Repozitář nemá atributy, které by seskupovaly poznámky.</value>
+  </data>
+  <data name="ScheduledSummaryEditor_EmailAddresses" xml:space="preserve">
+    <value>E-mailové adresy</value>
+  </data>
+  <data name="ScheduledSummaryEditor_ItSummarizesThePreviousWeekMonday" xml:space="preserve">
+    <value>Shrnuje předchozí týden, od pondělí do neděle.</value>
+  </data>
+  <data name="ScheduledSummaryEditor_From1To28ItSummarizes" xml:space="preserve">
+    <value>Od 1 do 28. Shrnuje předchozí měsíc.</value>
+  </data>
+  <data name="TraceNoteTypesManage_ThereIsNoTraceNoteType" xml:space="preserve">
+    <value>Není vybrán žádný typ vazby.</value>
+  </data>
+  <data name="UserProfile_YourAccountAsItIsIn" xml:space="preserve">
+    <value>Váš účet tak, jak je v repozitáři '{0}'. Vaše uživatelské jméno může změnit jen správce.</value>
+  </data>
+  <data name="UserProfile_SaveItInEveryLinkedRepository" xml:space="preserve">
+    <value>Uložit ji v každém propojeném repozitáři ({0})</value>
+  </data>
+  <data name="UserRegister_ThisRepository" xml:space="preserve">
+    <value>tento repozitář</value>
+  </data>
+  <data name="UserRegister_TheUserIsNotRegisteredIn" xml:space="preserve">
+    <value>Uživatel '{0}' není registrován v '{1}'. Zadejte prosím následující údaje k jeho registraci.</value>
+  </data>
+  <data name="UsersManage_UserName" xml:space="preserve">
+    <value>Uživatelské jméno</value>
+  </data>
+  <data name="UsersManage_FullName" xml:space="preserve">
+    <value>Celé jméno</value>
+  </data>
+  <data name="UsersManage_Roles" xml:space="preserve">
+    <value>Role</value>
+  </data>
+  <data name="UsersManage_ThereIsNoUserSelected" xml:space="preserve">
+    <value>Není vybrán žádný uživatel.</value>
+  </data>
+  <data name="WorkProgress_Canceling" xml:space="preserve">
+    <value>Rušení…</value>
+  </data>
+  <data name="Management_RunInNewTaskNotSupported" xml:space="preserve">
+    <value>„Spustit v nové úloze“ není pro typ skriptu následujících poznámek podporováno – byly přeskočeny: {0}.</value>
+  </data>
+  <data name="Management_StdoutConsoleNotSupported" xml:space="preserve">
+    <value>Režim konzole stdout není podporován pro typ skriptu následujících poznámek - byly přeskočeny: {0}.</value>
+  </data>
+  <data name="Management_ByMeaning" xml:space="preserve">
+    <value>{0} (podle významu)</value>
+  </data>
+  <data name="Management_ByMeaningPhotos" xml:space="preserve">
+    <value>{0} (podle významu, fotky)</value>
+  </data>
+  <data name="Management_ByMeaningDocuments" xml:space="preserve">
+    <value>{0} (podle významu, dokumenty)</value>
+  </data>
+  <data name="AIAssistant_TheAssistantWantsToDoThis" xml:space="preserve">
+    <value>Asistent chce udělat toto:</value>
+  </data>
+  <data name="AIAssistant_Reject" xml:space="preserve">
+    <value>Odmítnout</value>
+  </data>
+  <data name="AIAssistant_Accept" xml:space="preserve">
+    <value>Přijmout</value>
+  </data>
+  <data name="AIAssistant_Sessions" xml:space="preserve">
+    <value>Relace</value>
+  </data>
+  <data name="AIAssistant_SessionsInTheRepository" xml:space="preserve">
+    <value>{0} v repozitáři:</value>
+  </data>
+  <data name="Chat_Threads" xml:space="preserve">
+    <value>Vlákna</value>
+  </data>
+  <data name="Chat_ThreadFollowed" xml:space="preserve">
+    <value>#{0} {1} (sledováno: jeho nové zprávy přicházejí sem)</value>
+  </data>
+  <data name="NoteEditor_DocumentSummaryWillBeWrittenBy" xml:space="preserve">
+    <value>Krátké shrnutí dokumentu napíše {0}.</value>
+  </data>
+  <data name="NoteEditor_PhotoWillBeDescribedBy" xml:space="preserve">
+    <value>Fotku popíše {0}.</value>
+  </data>
+  <data name="NoteEditor_WillBeProcessedBy" xml:space="preserve">
+    <value>{0} zpracuje {1}, jeden po druhém.</value>
+  </data>
+  <data name="NoteEditor_ResourcesWillBeProcessedBy" xml:space="preserve">
+    <value>Zdroje zvolené níže zpracuje {0}, jeden po druhém.</value>
+  </data>
+  <data name="NoteEditor_AndJoin" xml:space="preserve">
+    <value>{0} a {1}</value>
+  </data>
+  <data name="NoteEditor_PaidPhotosAndDocuments" xml:space="preserve">
+    <value>{0} je placený model: fotky a dokumenty se odešlou do {1}.</value>
+  </data>
+  <data name="NoteEditor_PaidPhotos" xml:space="preserve">
+    <value>{0} je placený model: fotky se odešlou do {1}.</value>
+  </data>
+  <data name="NoteEditor_PaidDocuments" xml:space="preserve">
+    <value>{0} je placený model: dokumenty se odešlou do {1}.</value>
+  </data>
+  <data name="NoteEditor_DoneSummary" xml:space="preserve">
+    <value>{0} z {1} hotovo.</value>
+  </data>
+  <data name="NoteEditor_DoneSummaryCancelled" xml:space="preserve">
+    <value>{0} z {1} hotovo (zrušeno).</value>
+  </data>
+  <data name="OptionsEditor_InTheRepositories" xml:space="preserve">
+    <value> v repozitářích {0}</value>
+  </data>
+  <data name="NoteCompare_NoDifferences" xml:space="preserve">
+    <value>Žádné rozdíly.</value>
+  </data>
+  <data name="NoteCompare_Text" xml:space="preserve">
+    <value>Text: {0}</value>
+  </data>
+  <data name="NoteCompare_LinesOne" xml:space="preserve">
+    <value>({0} řádek)</value>
+  </data>
+  <data name="NoteCompare_LinesMany" xml:space="preserve">
+    <value>({0} řádků)</value>
+  </data>
+  <data name="NoteCompare_ReplacedLinesOne" xml:space="preserve">
+    <value>nahrazeno ({0} řádek)</value>
+  </data>
+  <data name="NoteCompare_ReplacedLinesMany" xml:space="preserve">
+    <value>nahrazeno ({0} řádků)</value>
+  </data>
+  <data name="NoteCompare_TooManyLines" xml:space="preserve">
+    <value>… příliš mnoho řádků: zbytek se nezobrazuje.</value>
+  </data>
+  <data name="NoteVersion_NoDescription" xml:space="preserve">
+    <value>Bez popisu.</value>
+  </data>
+  <data name="Splash_Loading" xml:space="preserve">
+    <value>Načítání {0}...</value>
+  </data>
+  <data name="Atlas_TitleLoading" xml:space="preserve">
+    <value>KNote Atlas · {0} · Načítání…</value>
+  </data>
+  <data name="Atlas_ProfileNote" xml:space="preserve">
+    <value>Poznámka:  #{0} {1}</value>
+  </data>
+  <data name="Atlas_ProfileLength" xml:space="preserve">
+    <value>Délka:  {0} slov (doporučeno: až {1})</value>
+  </data>
+  <data name="Atlas_ProfileModified" xml:space="preserve">
+    <value>Změněno:  {0}</value>
+  </data>
+  <data name="DocumentProcessingJob_WhatOf" xml:space="preserve">
+    <value>{0} z {1}</value>
+  </data>
+  <data name="DocumentProcessingJob_ADocument" xml:space="preserve">
+    <value>dokument</value>
+  </data>
+  <data name="RepositoryExtraction_To" xml:space="preserve">
+    <value>do</value>
+  </data>
+  <data name="Common_Origin" xml:space="preserve">
+    <value>Od</value>
+  </data>
+  <data name="ReviewSelection_In" xml:space="preserve">
+    <value>V</value>
+  </data>
+  <data name="BackgroundJobs_RepositoryLabel" xml:space="preserve">
+    <value>Repozitář:</value>
+  </data>
+  <data name="DeletedNotes_By" xml:space="preserve">
+    <value>Podle</value>
+  </data>
+  <data name="JobSettings_From" xml:space="preserve">
+    <value>z</value>
+  </data>
+  <data name="JobSettings_To" xml:space="preserve">
+    <value>do</value>
+  </data>
+  <data name="KNoteManagementForm_MenuCOMPortServer" xml:space="preserve">
+    <value>Server portu COM ...</value>
+  </data>
+  <data name="Chat_NewMessages" xml:space="preserve">
+    <value>Nový</value>
+  </data>
+  <data name="Common_Delete" xml:space="preserve">
+    <value>Odstranit</value>
+  </data>
+  <data name="Common_Save" xml:space="preserve">
+    <value>Uložit</value>
+  </data>
+  <data name="Management_Searching" xml:space="preserve">
+    <value>Hledat</value>
+  </data>
+  <data name="AIAssistant_User" xml:space="preserve">
+    <value>**Uživatel:** &#xA;</value>
+  </data>
+  <data name="AIAssistant_Assistant" xml:space="preserve">
+    <value>**Asistent:** &#xA;</value>
+  </data>
+  <data name="AIAssistant_TokensTokens" xml:space="preserve">
+    <value>(Tokeny: {0} tokenů.&#xA;</value>
+  </data>
+  <data name="AIAssistant_ProcessingTime" xml:space="preserve">
+    <value>(Doba zpracování: {0})&#xA;</value>
+  </data>
+  <data name="AIAssistant_UserAssistant" xml:space="preserve">
+    <value>**Uživatel:** &#xA;{0}&#xA;&#xA;**Asistent:** &#xA;</value>
+  </data>
+  <data name="AIAssistant_UserAssistant2" xml:space="preserve">
+    <value>**Uživatel:** &#xA;{0}&#xA;&#xA;**Asistent:** &#xA;{1}&#xA;&#xA;</value>
+  </data>
+</root>

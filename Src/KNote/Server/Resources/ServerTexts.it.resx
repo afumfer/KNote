@@ -1,0 +1,186 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <resheader name="resmimetype">
+    <value>text/microsoft-resx</value>
+  </resheader>
+  <resheader name="version">
+    <value>2.0</value>
+  </resheader>
+  <resheader name="reader">
+    <value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <resheader name="writer">
+    <value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <data name="ServerAiToolsHost_ThisServerCanTRunThis" xml:space="preserve">
+    <value>Questo server non può eseguire questa operazione dall'assistente.</value>
+  </data>
+  <data name="AiAssistant_TheAIProviderIsNotConfigured" xml:space="preserve">
+    <value>Il provider IA '{0}' non è configurato nel server.</value>
+  </data>
+  <data name="AiAssistant_ThePromptIsRequired" xml:space="preserve">
+    <value>Il prompt è obbligatorio.</value>
+  </data>
+  <data name="AiAssistant_NoAIProvidersAreConfiguredIn" xml:space="preserve">
+    <value>Nessun provider IA è configurato nel server.</value>
+  </data>
+  <data name="AiAssistant_AMessageCanHaveFilesAt" xml:space="preserve">
+    <value>Un messaggio può avere al massimo {0} file.</value>
+  </data>
+  <data name="AiAssistant_TheAttachmentIsNotAnImage" xml:space="preserve">
+    <value>L'allegato non è un'immagine visualizzabile.</value>
+  </data>
+  <data name="Jobs_TheJobIsNoLongerRunning" xml:space="preserve">
+    <value>Il processo non è più in esecuzione né in coda.</value>
+  </data>
+  <data name="Jobs_OnlyWhoAskedForThisJob" xml:space="preserve">
+    <value>Solo chi ha richiesto questo processo, o un Admin, può annullarlo.</value>
+  </data>
+  <data name="Notes_TheFileIsRequired" xml:space="preserve">
+    <value>Il file è obbligatorio.</value>
+  </data>
+  <data name="ResourceContent_ThePhotoCouldNotBeRead" xml:space="preserve">
+    <value>Non è stato possibile leggere la foto.</value>
+  </data>
+  <data name="ResourceContent_ChooseWhatToProcess" xml:space="preserve">
+    <value>Scegli cosa elaborare.</value>
+  </data>
+  <data name="Summary_TheDocumentIsRequired" xml:space="preserve">
+    <value>Il documento è obbligatorio.</value>
+  </data>
+  <data name="Summary_ThePeriodOfTheSummaryIs" xml:space="preserve">
+    <value>Il periodo del riepilogo è obbligatorio.</value>
+  </data>
+  <data name="Summary_ThisServerHasNoAIModel" xml:space="preserve">
+    <value>Questo server non ha alcun modello di IA per KNote Atlas: configura un provider di chat.</value>
+  </data>
+  <data name="Summary_TheAIProviderIsNotConfigured" xml:space="preserve">
+    <value>Il provider IA «{0}» non è configurato in questo server.</value>
+  </data>
+  <data name="Users_UserNotAuthenticated" xml:space="preserve">
+    <value>Utente non autenticato</value>
+  </data>
+  <data name="Users_YourUserHasAccessToSeveral" xml:space="preserve">
+    <value>Il tuo utente ha accesso a diversi repository su questo server: scegli quello a cui accedere.</value>
+  </data>
+  <data name="Users_SettingANewPasswordByEmail" xml:space="preserve">
+    <value>L'impostazione di una nuova password tramite e-mail non è disponibile su questo server. Chiedi a un amministratore di impostarla.</value>
+  </data>
+  <data name="Users_IfThereIsAUserWith" xml:space="preserve">
+    <value>Se esiste un utente con quel nome o quell'e-mail, è stato inviato alla sua e-mail un messaggio con un link per impostare una nuova password.</value>
+  </data>
+  <data name="Users_TheLinkToSetANew" xml:space="preserve">
+    <value>Il link per impostare una nuova password non è valido o è scaduto. Richiedine uno nuovo.</value>
+  </data>
+  <data name="CheckUserPermissionsMiddleware_TheUserDoesNotHavePermission" xml:space="preserve">
+    <value>L'utente non ha l'autorizzazione per accedere al percorso alternativo del contenuto</value>
+  </data>
+  <data name="Alarms_TheEmailAccountOfThisComputer" xml:space="preserve">
+    <value>L'account e-mail di questo computer non è configurato (Questo computer › E-mail)</value>
+  </data>
+  <data name="Alarms_TheEmailAccountOfThisServer" xml:space="preserve">
+    <value>L'account e-mail di questo server non è configurato (la sezione "Email": Host, FromAddress)</value>
+  </data>
+  <data name="Alarms_TheAssignedUserHasNoValid" xml:space="preserve">
+    <value>L'utente assegnato non ha un indirizzo e-mail valido.</value>
+  </data>
+  <data name="AtlasJobs_TheRepositoryIsNoLongerIn" xml:space="preserve">
+    <value>Il repository non è più in questo server.</value>
+  </data>
+  <data name="PasswordResetMail_SetANewPassword" xml:space="preserve">
+    <value>{0} - Imposta una nuova password</value>
+  </data>
+  <data name="PasswordResetMail_PSomeoneAskedToSetA" xml:space="preserve">
+    <value>&lt;p&gt;Qualcuno ha chiesto di impostare una nuova password per il tuo utente {0} &lt;b&gt;{1}&lt;/b&gt;. </value>
+  </data>
+  <data name="PasswordResetMail_ToDoItOpenThisLink" xml:space="preserve">
+    <value>Per farlo, apri questo link entro i prossimi {0} minuti:&lt;/p&gt;</value>
+  </data>
+  <data name="PasswordResetMail_PTheNewPasswordIsSet" xml:space="preserve">
+    <value>&lt;p&gt;La nuova password viene impostata nel repository &lt;b&gt;{0}&lt;/b&gt;.&lt;/p&gt;</value>
+  </data>
+  <data name="PasswordResetMail_PTheNewPasswordIsSet2" xml:space="preserve">
+    <value>&lt;p&gt;La nuova password viene impostata in tutti i tuoi repository con questo utente ed email: &lt;b&gt;{0}&lt;/b&gt;.&lt;/p&gt;</value>
+  </data>
+  <data name="PasswordResetMail_PTheLinkWorksOnceIf" xml:space="preserve">
+    <value>&lt;p&gt;Il link funziona una volta. Se non l'hai richiesto, ignora questo messaggio: la tua password non cambia.&lt;/p&gt;</value>
+  </data>
+  <data name="RateLimits_TooManyAttemptsTryAgainLater" xml:space="preserve">
+    <value>Troppi tentativi. Riprova più tardi.</value>
+  </data>
+  <data name="Repositories_NoneOfTheRepositoriesCouldBe" xml:space="preserve">
+    <value>Nessuno dei repository è stato aperto: vengono mantenuti quelli attuali.</value>
+  </data>
+  <data name="Repositories_TheRepositoryCouldNotBeOpened" xml:space="preserve">
+    <value>Non è stato possibile aprire il repository {0}: {1}</value>
+  </data>
+  <data name="Repositories_TheRepositoryIsTheSameDatabase" xml:space="preserve">
+    <value>Il repository {0} è lo stesso database di {1} (o una sua copia).</value>
+  </data>
+  <data name="Repositories_WebRoot" xml:space="preserve">
+    <value>(radice web)</value>
+  </data>
+  <data name="Repositories_GiveEachRepositoryItsOwnResourcesContainerRootPath" xml:space="preserve">
+    <value>Assegna a ogni repository i propri ResourcesContainerRootPath e ResourcesContainerRootUrl.</value>
+  </data>
+  <data name="Repositories_TheResourcesOfTheRepositoryWould" xml:space="preserve">
+    <value>Le risorse del repository {0} ({1}) verrebbero condivise con un altro repository.</value>
+  </data>
+  <data name="LocalSettings_TheDatabaseCouldNotBeOpened" xml:space="preserve">
+    <value>Non è stato possibile aprire il database: {0}</value>
+  </data>
+  <data name="LocalSettings_ThisDatabaseIsAlreadyLinked" xml:space="preserve">
+    <value>Questo database è già collegato.</value>
+  </data>
+  <data name="LocalSettings_TheRepositoryCouldNotBeLinked" xml:space="preserve">
+    <value>Non è stato possibile collegare il repository (vedi il log del server).</value>
+  </data>
+  <data name="LocalSettings_TheLastRepositoryCanTBe" xml:space="preserve">
+    <value>L'ultimo repository non può essere scollegato.</value>
+  </data>
+  <data name="LocalSettings_ThisIsTheRepositoryOfYour" xml:space="preserve">
+    <value>Questo è il repository della tua sessione: accedi a un altro repository prima di scollegarlo.</value>
+  </data>
+  <data name="LocalSettings_TheNameIsRequired" xml:space="preserve">
+    <value>Il nome è obbligatorio.</value>
+  </data>
+  <data name="LocalSettings_TheRepositoryIsNotOpenIt" xml:space="preserve">
+    <value>Il repository non è aperto: non può essere rinominato.</value>
+  </data>
+  <data name="LocalSettings_ThereIsNoSuchRepository" xml:space="preserve">
+    <value>Quel repository non esiste.</value>
+  </data>
+  <data name="LocalSettings_TheNameOfTheNewRepository" xml:space="preserve">
+    <value>Il nome del nuovo repository è obbligatorio.</value>
+  </data>
+  <data name="LocalSettings_ThereIsAlreadyADatabaseCalled" xml:space="preserve">
+    <value>Nella cartella dei dati c'è già un database chiamato {0}: scegli un altro nome.</value>
+  </data>
+  <data name="LocalSettings_ThereIsNoDatabaseFileAt" xml:space="preserve">
+    <value>Non c'è nessun file di database in {0}.</value>
+  </data>
+  <data name="LocalSettings_TheConnectionStringIsRequired" xml:space="preserve">
+    <value>La stringa di connessione è obbligatoria.</value>
+  </data>
+  <data name="LocalSettings_TheDatabaseMustBeOr" xml:space="preserve">
+    <value>Il database deve essere {0} o {1}.</value>
+  </data>
+  <data name="LocalSettings_ThereAreTwoAIProvidersCalled" xml:space="preserve">
+    <value>Ci sono due provider IA chiamati {0}.</value>
+  </data>
+  <data name="LocalSettings_ThereIsNoAIProviderTo" xml:space="preserve">
+    <value>Non c'è nessun provider IA da provare.</value>
+  </data>
+  <data name="LocalSettings_ThePortOfTheSMTPServer" xml:space="preserve">
+    <value>La porta del server SMTP non è valida.</value>
+  </data>
+  <data name="LocalSettings_ThePortMustBeBetween1024" xml:space="preserve">
+    <value>La porta deve essere compresa tra 1024 e 65535.</value>
+  </data>
+  <data name="Program_TheSessionIsNotInA" xml:space="preserve">
+    <value>La sessione non è in un repository di questo server.</value>
+  </data>
+  <data name="Program_TheSessionIsClosedThePassword" xml:space="preserve">
+    <value>La sessione è chiusa: la password dell'utente è cambiata.</value>
+  </data>
+</root>

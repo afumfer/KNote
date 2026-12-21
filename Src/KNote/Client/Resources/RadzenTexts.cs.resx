@@ -1,0 +1,429 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <resheader name="resmimetype">
+    <value>text/microsoft-resx</value>
+  </resheader>
+  <resheader name="version">
+    <value>2.0</value>
+  </resheader>
+  <resheader name="reader">
+    <value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <resheader name="writer">
+    <value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <data name="Alert_CloseAriaLabel" xml:space="preserve">
+    <value>Zavřít</value>
+  </data>
+  <data name="AppearanceToggle_AriaLabel" xml:space="preserve">
+    <value>Tmavý motiv</value>
+  </data>
+  <data name="BreadCrumb_AriaLabel" xml:space="preserve">
+    <value>drobečková navigace</value>
+  </data>
+  <data name="Button_ImageAlternateText" xml:space="preserve">
+    <value>tlačítko</value>
+  </data>
+  <data name="Chat_ClearChatTitle" xml:space="preserve">
+    <value>Vymazat historii chatu</value>
+  </data>
+  <data name="Chat_EmptyMessage" xml:space="preserve">
+    <value>Zatím žádné zprávy. Začněte konverzaci!</value>
+  </data>
+  <data name="Chat_MultipleUsersTypingFormat" xml:space="preserve">
+    <value>{0} a další ({1}) píší...</value>
+  </data>
+  <data name="Chat_NewMessagesText" xml:space="preserve">
+    <value>Nové zprávy</value>
+  </data>
+  <data name="Chat_Placeholder" xml:space="preserve">
+    <value>Napište zprávu...</value>
+  </data>
+  <data name="Chat_SendTitle" xml:space="preserve">
+    <value>Odeslat zprávu</value>
+  </data>
+  <data name="Chat_TwoUsersTypingFormat" xml:space="preserve">
+    <value>{0} a {1} píší...</value>
+  </data>
+  <data name="Chat_TypingFormat" xml:space="preserve">
+    <value>{0} píše...</value>
+  </data>
+  <data name="Chip_RemoveChipTitle" xml:space="preserve">
+    <value>Odebrat</value>
+  </data>
+  <data name="DataGrid_AllColumnsText" xml:space="preserve">
+    <value>Vše</value>
+  </data>
+  <data name="DataGrid_AndOperatorText" xml:space="preserve">
+    <value>A</value>
+  </data>
+  <data name="DataGrid_ApplyFilterText" xml:space="preserve">
+    <value>Použít</value>
+  </data>
+  <data name="DataGrid_ClearFilterText" xml:space="preserve">
+    <value>Vymazat</value>
+  </data>
+  <data name="DataGrid_CollapseAllGroupsTitle" xml:space="preserve">
+    <value>Sbalit všechny skupiny</value>
+  </data>
+  <data name="DataGrid_CollapseAllTitle" xml:space="preserve">
+    <value>Sbalit vše</value>
+  </data>
+  <data name="DataGrid_ColumnsShowingText" xml:space="preserve">
+    <value>zobrazených sloupců</value>
+  </data>
+  <data name="DataGrid_ColumnsText" xml:space="preserve">
+    <value>Sloupce</value>
+  </data>
+  <data name="DataGrid_ContainsText" xml:space="preserve">
+    <value>Obsahuje</value>
+  </data>
+  <data name="DataGrid_CustomText" xml:space="preserve">
+    <value>Vlastní</value>
+  </data>
+  <data name="DataGrid_DoesNotContainText" xml:space="preserve">
+    <value>Neobsahuje</value>
+  </data>
+  <data name="DataGrid_EmptyText" xml:space="preserve">
+    <value>Žádné záznamy k zobrazení.</value>
+  </data>
+  <data name="DataGrid_EndsWithText" xml:space="preserve">
+    <value>Končí na</value>
+  </data>
+  <data name="DataGrid_EnumFilterSelectText" xml:space="preserve">
+    <value>Vybrat...</value>
+  </data>
+  <data name="DataGrid_EnumNullFilterText" xml:space="preserve">
+    <value>Bez hodnoty</value>
+  </data>
+  <data name="DataGrid_EqualsText" xml:space="preserve">
+    <value>Rovná se</value>
+  </data>
+  <data name="DataGrid_ExpandAllGroupsTitle" xml:space="preserve">
+    <value>Rozbalit všechny skupiny</value>
+  </data>
+  <data name="DataGrid_ExpandAllTitle" xml:space="preserve">
+    <value>Rozbalit vše</value>
+  </data>
+  <data name="DataGrid_ExpandChildItemAriaLabel" xml:space="preserve">
+    <value>Rozbalit podřízenou položku</value>
+  </data>
+  <data name="DataGrid_ExpandGroupAriaLabel" xml:space="preserve">
+    <value>Rozbalit skupinu</value>
+  </data>
+  <data name="DataGrid_FilterText" xml:space="preserve">
+    <value>Filtr</value>
+  </data>
+  <data name="DataGrid_FilterToggleAriaLabel" xml:space="preserve">
+    <value>Přepnout</value>
+  </data>
+  <data name="DataGrid_GreaterThanOrEqualsText" xml:space="preserve">
+    <value>Větší nebo rovno</value>
+  </data>
+  <data name="DataGrid_GreaterThanText" xml:space="preserve">
+    <value>Větší než</value>
+  </data>
+  <data name="DataGrid_GroupPanelText" xml:space="preserve">
+    <value>Přetáhněte sem záhlaví sloupce a pusťte ho, chcete-li seskupit podle tohoto sloupce</value>
+  </data>
+  <data name="DataGrid_InText" xml:space="preserve">
+    <value>Je v</value>
+  </data>
+  <data name="DataGrid_IsEmptyText" xml:space="preserve">
+    <value>Je prázdné</value>
+  </data>
+  <data name="DataGrid_IsNotEmptyText" xml:space="preserve">
+    <value>Není prázdné</value>
+  </data>
+  <data name="DataGrid_IsNotNullText" xml:space="preserve">
+    <value>Není null</value>
+  </data>
+  <data name="DataGrid_IsNullText" xml:space="preserve">
+    <value>Je null</value>
+  </data>
+  <data name="DataGrid_LessThanOrEqualsText" xml:space="preserve">
+    <value>Menší nebo rovno</value>
+  </data>
+  <data name="DataGrid_LessThanText" xml:space="preserve">
+    <value>Menší než</value>
+  </data>
+  <data name="DataGrid_NotEqualsText" xml:space="preserve">
+    <value>Nerovná se</value>
+  </data>
+  <data name="DataGrid_NotInText" xml:space="preserve">
+    <value>Není v</value>
+  </data>
+  <data name="DataGrid_OrOperatorText" xml:space="preserve">
+    <value>Nebo</value>
+  </data>
+  <data name="DataGrid_RemoveGroupAriaLabel" xml:space="preserve">
+    <value>Odebrat skupinu</value>
+  </data>
+  <data name="DataGrid_SelectVisibleColumnsAriaLabel" xml:space="preserve">
+    <value>vybrat viditelné sloupce</value>
+  </data>
+  <data name="DataGrid_StartsWithText" xml:space="preserve">
+    <value>Začíná na</value>
+  </data>
+  <data name="DataList_EmptyText" xml:space="preserve">
+    <value>Žádné záznamy k zobrazení.</value>
+  </data>
+  <data name="DatePicker_CalendarWeekTitle" xml:space="preserve">
+    <value>#</value>
+  </data>
+  <data name="DatePicker_ClearAriaLabel" xml:space="preserve">
+    <value>Vymazat</value>
+  </data>
+  <data name="DatePicker_DisabledAriaLabel" xml:space="preserve">
+    <value>zakázáno</value>
+  </data>
+  <data name="DatePicker_HourAriaLabel" xml:space="preserve">
+    <value>Hodina</value>
+  </data>
+  <data name="DatePicker_MinutesAriaLabel" xml:space="preserve">
+    <value>Minuty</value>
+  </data>
+  <data name="DatePicker_NextMonthAriaLabel" xml:space="preserve">
+    <value>Další měsíc</value>
+  </data>
+  <data name="DatePicker_NextYearAriaLabel" xml:space="preserve">
+    <value>Další rok</value>
+  </data>
+  <data name="DatePicker_OkAriaLabel" xml:space="preserve">
+    <value>OK</value>
+  </data>
+  <data name="DatePicker_PopupAriaLabel" xml:space="preserve">
+    <value>Výběr data</value>
+  </data>
+  <data name="DatePicker_PrevMonthAriaLabel" xml:space="preserve">
+    <value>Předchozí měsíc</value>
+  </data>
+  <data name="DatePicker_PrevYearAriaLabel" xml:space="preserve">
+    <value>Předchozí rok</value>
+  </data>
+  <data name="DatePicker_RangeEndAriaLabel" xml:space="preserve">
+    <value>konec rozsahu</value>
+  </data>
+  <data name="DatePicker_RangeStartAriaLabel" xml:space="preserve">
+    <value>začátek rozsahu</value>
+  </data>
+  <data name="DatePicker_SecondsAriaLabel" xml:space="preserve">
+    <value>Sekundy</value>
+  </data>
+  <data name="DatePicker_SelectedAriaLabel" xml:space="preserve">
+    <value>vybráno</value>
+  </data>
+  <data name="DatePicker_TodayAriaLabel" xml:space="preserve">
+    <value>dnes</value>
+  </data>
+  <data name="DatePicker_ToggleAmPmAriaLabel" xml:space="preserve">
+    <value>Přepnout dop./odp.</value>
+  </data>
+  <data name="DatePicker_ToggleAriaLabel" xml:space="preserve">
+    <value>Přepnout</value>
+  </data>
+  <data name="DayView_Text" xml:space="preserve">
+    <value>Den</value>
+  </data>
+  <data name="Dialog_AlertTitle" xml:space="preserve">
+    <value>Zpráva</value>
+  </data>
+  <data name="Dialog_CancelText" xml:space="preserve">
+    <value>Zrušit</value>
+  </data>
+  <data name="Dialog_CloseAriaLabel" xml:space="preserve">
+    <value>Zavřít dialog</value>
+  </data>
+  <data name="Dialog_CloseSideDialogAriaLabel" xml:space="preserve">
+    <value>Zavřít boční dialog</value>
+  </data>
+  <data name="Dialog_ConfirmMessage" xml:space="preserve">
+    <value>Potvrdit?</value>
+  </data>
+  <data name="Dialog_ConfirmTitle" xml:space="preserve">
+    <value>Potvrdit</value>
+  </data>
+  <data name="Dialog_OkText" xml:space="preserve">
+    <value>OK</value>
+  </data>
+  <data name="Dialog_ResizeBarAriaLabel" xml:space="preserve">
+    <value>Změnit velikost bočního dialogu</value>
+  </data>
+  <data name="Dialog_ResizeBarTitle" xml:space="preserve">
+    <value>Tažením změníte velikost</value>
+  </data>
+  <data name="DropDown_ClearAriaLabel" xml:space="preserve">
+    <value>Vymazat</value>
+  </data>
+  <data name="DropDown_EmptyAriaLabel" xml:space="preserve">
+    <value>Prázdné</value>
+  </data>
+  <data name="DropDown_RemoveChipTitle" xml:space="preserve">
+    <value>Odebrat</value>
+  </data>
+  <data name="DropDown_SearchAriaLabel" xml:space="preserve">
+    <value>Hledat</value>
+  </data>
+  <data name="DropDown_SelectedItemsText" xml:space="preserve">
+    <value>vybraných položek</value>
+  </data>
+  <data name="Image_AlternateText" xml:space="preserve">
+    <value>obrázek</value>
+  </data>
+  <data name="Link_ImageAlternateText" xml:space="preserve">
+    <value>obrázek</value>
+  </data>
+  <data name="ListBox_EmptyText" xml:space="preserve">
+    <value>Žádné záznamy k zobrazení.</value>
+  </data>
+  <data name="MenuItem_ImageAlternateText" xml:space="preserve">
+    <value>obrázek</value>
+  </data>
+  <data name="Menu_AriaLabel" xml:space="preserve">
+    <value>Nabídka</value>
+  </data>
+  <data name="Menu_ToggleAriaLabel" xml:space="preserve">
+    <value>Přepnout</value>
+  </data>
+  <data name="MonthView_MoreText" xml:space="preserve">
+    <value>+ {0} další</value>
+  </data>
+  <data name="MonthView_Text" xml:space="preserve">
+    <value>Měsíc</value>
+  </data>
+  <data name="MultiDayView_Text" xml:space="preserve">
+    <value>Více dní</value>
+  </data>
+  <data name="Notification_CloseAriaLabel" xml:space="preserve">
+    <value>Zavřít</value>
+  </data>
+  <data name="Numeric_DownAriaLabel" xml:space="preserve">
+    <value>Dolů</value>
+  </data>
+  <data name="Numeric_UpAriaLabel" xml:space="preserve">
+    <value>Nahoru</value>
+  </data>
+  <data name="Overlay_BusyAriaLabel" xml:space="preserve">
+    <value>Načítání</value>
+  </data>
+  <data name="Pager_FirstPageAriaLabel" xml:space="preserve">
+    <value>Přejít na první stránku.</value>
+  </data>
+  <data name="Pager_FirstPageTitle" xml:space="preserve">
+    <value>První stránka</value>
+  </data>
+  <data name="Pager_LastPageAriaLabel" xml:space="preserve">
+    <value>Přejít na poslední stránku.</value>
+  </data>
+  <data name="Pager_LastPageTitle" xml:space="preserve">
+    <value>Poslední stránka</value>
+  </data>
+  <data name="Pager_NavigationAriaLabel" xml:space="preserve">
+    <value>Stránkování</value>
+  </data>
+  <data name="Pager_NextPageAriaLabel" xml:space="preserve">
+    <value>Přejít na další stránku.</value>
+  </data>
+  <data name="Pager_NextPageTitle" xml:space="preserve">
+    <value>Další stránka</value>
+  </data>
+  <data name="Pager_PageAriaLabelFormat" xml:space="preserve">
+    <value>Přejít na stránku {0}.</value>
+  </data>
+  <data name="Pager_PageSizeText" xml:space="preserve">
+    <value>položek na stránku</value>
+  </data>
+  <data name="Pager_PageTitleFormat" xml:space="preserve">
+    <value>Stránka {0}</value>
+  </data>
+  <data name="Pager_PagingSummaryFormat" xml:space="preserve">
+    <value>Stránka {0} z {1} ({2} položek)</value>
+  </data>
+  <data name="Pager_PrevPageAriaLabel" xml:space="preserve">
+    <value>Přejít na předchozí stránku.</value>
+  </data>
+  <data name="Pager_PrevPageTitle" xml:space="preserve">
+    <value>Předchozí stránka</value>
+  </data>
+  <data name="Pager_ReloadAriaLabel" xml:space="preserve">
+    <value>Znovu načíst aktuální stránku.</value>
+  </data>
+  <data name="Pager_ReloadTitle" xml:space="preserve">
+    <value>Znovu načíst</value>
+  </data>
+  <data name="PanelMenuItem_ImageAlternateText" xml:space="preserve">
+    <value>obrázek</value>
+  </data>
+  <data name="PanelMenu_AriaLabel" xml:space="preserve">
+    <value>Nabídka</value>
+  </data>
+  <data name="Panel_CollapseTitle" xml:space="preserve">
+    <value>Sbalit</value>
+  </data>
+  <data name="Panel_ExpandTitle" xml:space="preserve">
+    <value>Rozbalit</value>
+  </data>
+  <data name="ProfileMenuItem_ImageAlternateText" xml:space="preserve">
+    <value>obrázek</value>
+  </data>
+  <data name="ProfileMenu_ToggleAriaLabel" xml:space="preserve">
+    <value>Nabídka profilu</value>
+  </data>
+  <data name="Scheduler_AllDayText" xml:space="preserve">
+    <value>Celý den</value>
+  </data>
+  <data name="Scheduler_NextText" xml:space="preserve">
+    <value>Další</value>
+  </data>
+  <data name="Scheduler_PrevText" xml:space="preserve">
+    <value>Předchozí</value>
+  </data>
+  <data name="Scheduler_TodayText" xml:space="preserve">
+    <value>Dnes</value>
+  </data>
+  <data name="SelectBarItem_ImageAlternateText" xml:space="preserve">
+    <value>obrázek</value>
+  </data>
+  <data name="SidebarToggle_ToggleAriaLabel" xml:space="preserve">
+    <value>Přepnout</value>
+  </data>
+  <data name="Splitter_CollapseAriaLabel" xml:space="preserve">
+    <value>Sbalit podokno</value>
+  </data>
+  <data name="Splitter_ExpandAriaLabel" xml:space="preserve">
+    <value>Rozbalit podokno</value>
+  </data>
+  <data name="Splitter_ResizeAriaLabel" xml:space="preserve">
+    <value>Změnit velikost {0}</value>
+  </data>
+  <data name="Tabs_CloseTitle" xml:space="preserve">
+    <value>Zavřít kartu</value>
+  </data>
+  <data name="Tabs_MoreAriaLabel" xml:space="preserve">
+    <value>Další karty</value>
+  </data>
+  <data name="Tabs_ScrollBackwardAriaLabel" xml:space="preserve">
+    <value>Posunout karty zpět</value>
+  </data>
+  <data name="Tabs_ScrollForwardAriaLabel" xml:space="preserve">
+    <value>Posunout karty vpřed</value>
+  </data>
+  <data name="Text_AnchorAriaLabel" xml:space="preserve">
+    <value>Odkaz na tuto sekci</value>
+  </data>
+  <data name="Tree_SelectItemAriaLabel" xml:space="preserve">
+    <value>Vybrat položku</value>
+  </data>
+  <data name="Upload_ChooseText" xml:space="preserve">
+    <value>Vybrat</value>
+  </data>
+  <data name="Upload_DeleteText" xml:space="preserve">
+    <value>Odstranit</value>
+  </data>
+  <data name="Upload_ImageAlternateText" xml:space="preserve">
+    <value>obrázek</value>
+  </data>
+  <data name="WeekView_Text" xml:space="preserve">
+    <value>Týden</value>
+  </data>
+</root>

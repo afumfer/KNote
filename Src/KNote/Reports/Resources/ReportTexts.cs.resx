@@ -1,0 +1,348 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <resheader name="resmimetype">
+    <value>text/microsoft-resx</value>
+  </resheader>
+  <resheader name="version">
+    <value>2.0</value>
+  </resheader>
+  <resheader name="reader">
+    <value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <resheader name="writer">
+    <value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <data name="Field_Folder" xml:space="preserve">
+    <value>Složka</value>
+  </data>
+  <data name="Field_Topic" xml:space="preserve">
+    <value>Téma</value>
+  </data>
+  <data name="Field_Tags" xml:space="preserve">
+    <value>Štítky</value>
+  </data>
+  <data name="Field_Status" xml:space="preserve">
+    <value>Stav</value>
+  </data>
+  <data name="Field_Created" xml:space="preserve">
+    <value>Vytvořeno</value>
+  </data>
+  <data name="Field_Modified" xml:space="preserve">
+    <value>Změněno</value>
+  </data>
+  <data name="Field_Priority" xml:space="preserve">
+    <value>Priorita</value>
+  </data>
+  <data name="Field_NoteType" xml:space="preserve">
+    <value>Typ poznámky</value>
+  </data>
+  <data name="Field_Description" xml:space="preserve">
+    <value>Popis</value>
+  </data>
+  <data name="Field_Note" xml:space="preserve">
+    <value>Poznámka</value>
+  </data>
+  <data name="Field_Similarity" xml:space="preserve">
+    <value>Podobnost</value>
+  </data>
+  <data name="Field_Repository" xml:space="preserve">
+    <value>Repozitář</value>
+  </data>
+  <data name="Field_Generated" xml:space="preserve">
+    <value>Vygenerováno</value>
+  </data>
+  <data name="Field_Attribute" xml:space="preserve">
+    <value>Atribut</value>
+  </data>
+  <data name="Field_Notes" xml:space="preserve">
+    <value>Poznámky</value>
+  </data>
+  <data name="Report_PageOfPages" xml:space="preserve">
+    <value>Stránka {0} z {1}</value>
+  </data>
+  <data name="Report_NoTopic" xml:space="preserve">
+    <value>(Bez tématu)</value>
+  </data>
+  <data name="Report_WebPage" xml:space="preserve">
+    <value>Webová stránka: {0}</value>
+  </data>
+  <data name="Report_NoNotesInList" xml:space="preserve">
+    <value>V tomto seznamu nejsou žádné poznámky.</value>
+  </data>
+  <data name="Report_ListTextFilter" xml:space="preserve">
+    <value>Textový filtr seznamu: {0}</value>
+  </data>
+  <data name="Report_FileNameFallback" xml:space="preserve">
+    <value>Sestava KNote</value>
+  </data>
+  <data name="Report_NoteNotExists" xml:space="preserve">
+    <value>Poznámka neexistuje.</value>
+  </data>
+  <data name="Report_NoFolderSelected" xml:space="preserve">
+    <value>Není vybrána žádná složka.</value>
+  </data>
+  <data name="Hygiene_Title" xml:space="preserve">
+    <value>Hygiena repozitáře</value>
+  </data>
+  <data name="Hygiene_PossibleDuplicates" xml:space="preserve">
+    <value>Možné duplikáty</value>
+  </data>
+  <data name="Hygiene_PossibleDuplicatesHelp" xml:space="preserve">
+    <value>Dvojice poznámek, které říkají téměř totéž; mohou to být i dvě verze nebo překlad. «Zamítnout» na kartě «Vazby» kterékoli z nich dvojici z tohoto seznamu odebere.</value>
+  </data>
+  <data name="Hygiene_OtherNote" xml:space="preserve">
+    <value>Jiná poznámka</value>
+  </data>
+  <data name="Hygiene_ShortForgotten" xml:space="preserve">
+    <value>Krátké zapomenuté poznámky</value>
+  </data>
+  <data name="Hygiene_ShortForgottenHelp" xml:space="preserve">
+    <value>Méně než {0} znaků, bez aktivních souborů, úkolů nebo alarmů a bez změny po dobu {1} měsíců.</value>
+  </data>
+  <data name="Hygiene_Characters" xml:space="preserve">
+    <value>Znaky</value>
+  </data>
+  <data name="Hygiene_LonelyFolders" xml:space="preserve">
+    <value>Složky bez obsahu nebo jen s jednou poznámkou</value>
+  </data>
+  <data name="Hygiene_WithoutSubfolders" xml:space="preserve">
+    <value>Bez podsložek.</value>
+  </data>
+  <data name="Hygiene_ItsOnlyNote" xml:space="preserve">
+    <value>Jeho jediná poznámka</value>
+  </data>
+  <data name="Hygiene_Empty" xml:space="preserve">
+    <value>Prázdné</value>
+  </data>
+  <data name="Hygiene_SystemNote" xml:space="preserve">
+    <value>Systémová poznámka</value>
+  </data>
+  <data name="Hygiene_LostFiles" xml:space="preserve">
+    <value>Ztracené soubory</value>
+  </data>
+  <data name="Hygiene_LostFilesHelp" xml:space="preserve">
+    <value>Soubory, které jejich poznámka stále uvádí, ale nejsou ve složce zdrojů. Zkopírujte je tam ze zálohy, nebo pokud žádná není, znovu je připojte či je ze své poznámky odstraňte.</value>
+  </data>
+  <data name="Hygiene_File" xml:space="preserve">
+    <value>Soubor</value>
+  </data>
+  <data name="Hygiene_NothingFound" xml:space="preserve">
+    <value>Nic nenalezeno.</value>
+  </data>
+  <data name="Detail_Title" xml:space="preserve">
+    <value>Podrobnosti poznámky</value>
+  </data>
+  <data name="Detail_FileNameNew" xml:space="preserve">
+    <value>Poznámka - {0}</value>
+  </data>
+  <data name="Detail_FileName" xml:space="preserve">
+    <value>Poznámka {0} - {1}</value>
+  </data>
+  <data name="Detail_NoteNumber" xml:space="preserve">
+    <value>Číslo poznámky</value>
+  </data>
+  <data name="Detail_New" xml:space="preserve">
+    <value>(nové)</value>
+  </data>
+  <data name="Detail_FolderNumber" xml:space="preserve">
+    <value>Číslo složky</value>
+  </data>
+  <data name="Detail_NewNote" xml:space="preserve">
+    <value>Nová poznámka</value>
+  </data>
+  <data name="Detail_NewNoteNotice" xml:space="preserve">
+    <value>Zatím neuloženo: vytištěno tak, jak je zobrazeno v editoru.</value>
+  </data>
+  <data name="Detail_UnsavedChanges" xml:space="preserve">
+    <value>Neuložené změny</value>
+  </data>
+  <data name="Detail_UnsavedChangesNotice" xml:space="preserve">
+    <value>Vytištěno tak, jak je zobrazeno v editoru, včetně dosud neuložených změn.</value>
+  </data>
+  <data name="Detail_Properties" xml:space="preserve">
+    <value>Vlastnosti</value>
+  </data>
+  <data name="Detail_NoDescription" xml:space="preserve">
+    <value>Bez popisu.</value>
+  </data>
+  <data name="Detail_Attributes" xml:space="preserve">
+    <value>Atributy</value>
+  </data>
+  <data name="Detail_NoAttributes" xml:space="preserve">
+    <value>Žádné atributy.</value>
+  </data>
+  <data name="Detail_Value" xml:space="preserve">
+    <value>Hodnota</value>
+  </data>
+  <data name="Detail_Resources" xml:space="preserve">
+    <value>Zdroje</value>
+  </data>
+  <data name="Detail_NoResources" xml:space="preserve">
+    <value>Žádné zdroje.</value>
+  </data>
+  <data name="Detail_Tasks" xml:space="preserve">
+    <value>Úkoly</value>
+  </data>
+  <data name="Detail_NoTasks" xml:space="preserve">
+    <value>Žádné úkoly.</value>
+  </data>
+  <data name="Detail_Task" xml:space="preserve">
+    <value>Úkol</value>
+  </data>
+  <data name="Detail_Responsible" xml:space="preserve">
+    <value>Odpovědná osoba</value>
+  </data>
+  <data name="Detail_Dates" xml:space="preserve">
+    <value>Data</value>
+  </data>
+  <data name="Detail_Effort" xml:space="preserve">
+    <value>Úsilí</value>
+  </data>
+  <data name="Detail_Resolved" xml:space="preserve">
+    <value>Vyřešeno</value>
+  </data>
+  <data name="Detail_Pending" xml:space="preserve">
+    <value>Čeká</value>
+  </data>
+  <data name="Detail_PriorityN" xml:space="preserve">
+    <value>Priorita {0}</value>
+  </data>
+  <data name="Detail_Start" xml:space="preserve">
+    <value>Začátek</value>
+  </data>
+  <data name="Detail_End" xml:space="preserve">
+    <value>Konec</value>
+  </data>
+  <data name="Detail_ExpectedStart" xml:space="preserve">
+    <value>Očekávaný začátek</value>
+  </data>
+  <data name="Detail_ExpectedEnd" xml:space="preserve">
+    <value>Očekávaný konec</value>
+  </data>
+  <data name="Detail_Estimated" xml:space="preserve">
+    <value>Odhadnuto</value>
+  </data>
+  <data name="Detail_Spent" xml:space="preserve">
+    <value>Stráveno</value>
+  </data>
+  <data name="Detail_Difficulty" xml:space="preserve">
+    <value>Obtížnost</value>
+  </data>
+  <data name="Detail_TraceNotes" xml:space="preserve">
+    <value>Vazby</value>
+  </data>
+  <data name="Detail_TraceNotesFrom" xml:space="preserve">
+    <value>Vazby z</value>
+  </data>
+  <data name="Detail_TraceNotesTo" xml:space="preserve">
+    <value>Vazby do</value>
+  </data>
+  <data name="Detail_None" xml:space="preserve">
+    <value>Žádné.</value>
+  </data>
+  <data name="Detail_Number" xml:space="preserve">
+    <value>Číslo</value>
+  </data>
+  <data name="Detail_Type" xml:space="preserve">
+    <value>Typ</value>
+  </data>
+  <data name="Detail_Order" xml:space="preserve">
+    <value>Pořadí</value>
+  </data>
+  <data name="Detail_Weight" xml:space="preserve">
+    <value>Váha</value>
+  </data>
+  <data name="Detail_FileKind" xml:space="preserve">
+    <value>SOUBOR</value>
+  </data>
+  <data name="Book_Title" xml:space="preserve">
+    <value>Kniha poznámek</value>
+  </data>
+  <data name="Book_FileNamePrefix" xml:space="preserve">
+    <value>Kniha</value>
+  </data>
+  <data name="Book_OneChapter" xml:space="preserve">
+    <value>1 kapitola</value>
+  </data>
+  <data name="Book_Chapters" xml:space="preserve">
+    <value>{0} kapitol</value>
+  </data>
+  <data name="Book_Contents" xml:space="preserve">
+    <value>Obsahy</value>
+  </data>
+  <data name="Book_Chapter" xml:space="preserve">
+    <value>Kapitola {0}</value>
+  </data>
+  <data name="Book_NoText" xml:space="preserve">
+    <value>Tato poznámka nemá žádný text.</value>
+  </data>
+  <data name="List_Title" xml:space="preserve">
+    <value>Seznam poznámek</value>
+  </data>
+  <data name="List_NoFolderSelected" xml:space="preserve">
+    <value>(Není vybrána žádná složka)</value>
+  </data>
+  <data name="List_SearchHeading" xml:space="preserve">
+    <value>Hledání: {0}</value>
+  </data>
+  <data name="List_FilterHeading" xml:space="preserve">
+    <value>Filtr: {0}</value>
+  </data>
+  <data name="List_FolderNumber" xml:space="preserve">
+    <value>Složka číslo {0}</value>
+  </data>
+  <data name="List_SearchedByMeaning" xml:space="preserve">
+    <value>Hledáno podle významu</value>
+  </data>
+  <data name="List_SearchedIn" xml:space="preserve">
+    <value>Hledáno v: {0}</value>
+  </data>
+  <data name="List_FileNamePrefix" xml:space="preserve">
+    <value>Poznámky</value>
+  </data>
+  <data name="List_FileSearch" xml:space="preserve">
+    <value>Hledat {0}</value>
+  </data>
+  <data name="List_FileFilter" xml:space="preserve">
+    <value>Filtr {0}</value>
+  </data>
+  <data name="List_DescriptionAlsoTasks" xml:space="preserve">
+    <value>{0} (také v úkolech)</value>
+  </data>
+  <data name="List_DescriptionAlsoResources" xml:space="preserve">
+    <value>{0} (také ve zdrojích)</value>
+  </data>
+  <data name="List_DescriptionAlsoBoth" xml:space="preserve">
+    <value>{0} (také v úkolech a ve zdrojích)</value>
+  </data>
+  <data name="List_FolderAndSubfolders" xml:space="preserve">
+    <value>{0} (a podsložky)</value>
+  </data>
+  <data name="List_TalksAbout" xml:space="preserve">
+    <value>Mluví o</value>
+  </data>
+  <data name="List_NoCriteria" xml:space="preserve">
+    <value>(bez kritérií)</value>
+  </data>
+  <data name="List_ScopeTopic" xml:space="preserve">
+    <value>téma</value>
+  </data>
+  <data name="List_ScopeDescription" xml:space="preserve">
+    <value>popis</value>
+  </data>
+  <data name="List_ScopeTasks" xml:space="preserve">
+    <value>úkoly</value>
+  </data>
+  <data name="List_ScopeResources" xml:space="preserve">
+    <value>zdroje</value>
+  </data>
+  <data name="List_NotesOfLoaded" xml:space="preserve">
+    <value>{0} z {1}</value>
+  </data>
+  <data name="List_OneNote" xml:space="preserve">
+    <value>1 poznámka</value>
+  </data>
+  <data name="List_NotesCount" xml:space="preserve">
+    <value>{0} poznámek</value>
+  </data>
+</root>

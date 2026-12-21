@@ -7,7 +7,7 @@ using KNote.ClientWin.Resources;
 namespace KNote.ClientWin.Controllers;
 
 /// <summary>
-/// Section Â«Repository modelsÂ» of the KNote Atlas window (AtlasCtrl): the AI models a repository
+/// Section «Repository models» of the KNote Atlas window (AtlasCtrl): the AI models a repository
 /// declares (CU-02), its embedding model, which every installation working with it must use, and the recommended LLM.
 /// They are SystemValues of the repository (Service.SystemValues.Get/SaveRepositoryAiModelsAsync, Admin); where each
 /// model runs is this installation's AI providers (Store.Settings.Ai.Providers). Included in the KNote Atlas window

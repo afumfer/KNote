@@ -1,0 +1,186 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <resheader name="resmimetype">
+    <value>text/microsoft-resx</value>
+  </resheader>
+  <resheader name="version">
+    <value>2.0</value>
+  </resheader>
+  <resheader name="reader">
+    <value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <resheader name="writer">
+    <value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <data name="ServerAiToolsHost_ThisServerCanTRunThis" xml:space="preserve">
+    <value>이 서버는 어시스턴트에서 이 작업을 실행할 수 없습니다.</value>
+  </data>
+  <data name="AiAssistant_TheAIProviderIsNotConfigured" xml:space="preserve">
+    <value>AI 공급자 '{0}'이(가) 서버에 구성되어 있지 않습니다.</value>
+  </data>
+  <data name="AiAssistant_ThePromptIsRequired" xml:space="preserve">
+    <value>프롬프트가 필요합니다.</value>
+  </data>
+  <data name="AiAssistant_NoAIProvidersAreConfiguredIn" xml:space="preserve">
+    <value>서버에 구성된 AI 공급자가 없습니다.</value>
+  </data>
+  <data name="AiAssistant_AMessageCanHaveFilesAt" xml:space="preserve">
+    <value>메시지에는 최대 {0}개의 파일을 첨부할 수 있습니다.</value>
+  </data>
+  <data name="AiAssistant_TheAttachmentIsNotAnImage" xml:space="preserve">
+    <value>첨부 파일은 표시할 수 있는 이미지가 아닙니다.</value>
+  </data>
+  <data name="Jobs_TheJobIsNoLongerRunning" xml:space="preserve">
+    <value>작업이 더 이상 실행 중이거나 대기열에 있지 않습니다.</value>
+  </data>
+  <data name="Jobs_OnlyWhoAskedForThisJob" xml:space="preserve">
+    <value>이 작업은 요청한 사람이나 Admin만 취소할 수 있습니다.</value>
+  </data>
+  <data name="Notes_TheFileIsRequired" xml:space="preserve">
+    <value>파일이 필요합니다.</value>
+  </data>
+  <data name="ResourceContent_ThePhotoCouldNotBeRead" xml:space="preserve">
+    <value>사진을 읽을 수 없습니다.</value>
+  </data>
+  <data name="ResourceContent_ChooseWhatToProcess" xml:space="preserve">
+    <value>처리할 대상을 선택하세요.</value>
+  </data>
+  <data name="Summary_TheDocumentIsRequired" xml:space="preserve">
+    <value>문서가 필요합니다.</value>
+  </data>
+  <data name="Summary_ThePeriodOfTheSummaryIs" xml:space="preserve">
+    <value>요약 기간이 필요합니다.</value>
+  </data>
+  <data name="Summary_ThisServerHasNoAIModel" xml:space="preserve">
+    <value>이 서버에는 KNote Atlas용 AI 모델이 없습니다: 채팅 공급자를 구성하세요.</value>
+  </data>
+  <data name="Summary_TheAIProviderIsNotConfigured" xml:space="preserve">
+    <value>AI 공급자 «{0}»이(가) 이 서버에 구성되어 있지 않습니다.</value>
+  </data>
+  <data name="Users_UserNotAuthenticated" xml:space="preserve">
+    <value>인증되지 않은 사용자</value>
+  </data>
+  <data name="Users_YourUserHasAccessToSeveral" xml:space="preserve">
+    <value>사용자가 이 서버의 여러 저장소에 액세스할 수 있습니다: 로그인할 저장소를 선택하세요.</value>
+  </data>
+  <data name="Users_SettingANewPasswordByEmail" xml:space="preserve">
+    <value>이 서버에서는 이메일로 새 암호를 설정할 수 없습니다. 관리자에게 설정을 요청하세요.</value>
+  </data>
+  <data name="Users_IfThereIsAUserWith" xml:space="preserve">
+    <value>해당 이름 또는 이메일을 가진 사용자가 있으면 새 암호를 설정하는 링크가 포함된 메시지가 그 이메일로 전송되었습니다.</value>
+  </data>
+  <data name="Users_TheLinkToSetANew" xml:space="preserve">
+    <value>새 암호를 설정하는 링크가 유효하지 않거나 만료되었습니다. 새 링크를 요청하세요.</value>
+  </data>
+  <data name="CheckUserPermissionsMiddleware_TheUserDoesNotHavePermission" xml:space="preserve">
+    <value>사용자에게 콘텐츠 대체 경로에 대한 액세스 권한이 없습니다</value>
+  </data>
+  <data name="Alarms_TheEmailAccountOfThisComputer" xml:space="preserve">
+    <value>이 컴퓨터의 이메일 계정이 구성되지 않았습니다(이 컴퓨터 › 이메일)</value>
+  </data>
+  <data name="Alarms_TheEmailAccountOfThisServer" xml:space="preserve">
+    <value>이 서버의 이메일 계정이 구성되지 않았습니다("Email" 섹션: Host, FromAddress)</value>
+  </data>
+  <data name="Alarms_TheAssignedUserHasNoValid" xml:space="preserve">
+    <value>할당된 사용자에게 유효한 이메일 주소가 없습니다.</value>
+  </data>
+  <data name="AtlasJobs_TheRepositoryIsNoLongerIn" xml:space="preserve">
+    <value>저장소가 더 이상 이 서버에 없습니다.</value>
+  </data>
+  <data name="PasswordResetMail_SetANewPassword" xml:space="preserve">
+    <value>{0} - 새 암호 설정</value>
+  </data>
+  <data name="PasswordResetMail_PSomeoneAskedToSetA" xml:space="preserve">
+    <value>&lt;p&gt;누군가 {0} 사용자 &lt;b&gt;{1}&lt;/b&gt;의 새 암호 설정을 요청했습니다. </value>
+  </data>
+  <data name="PasswordResetMail_ToDoItOpenThisLink" xml:space="preserve">
+    <value>그러려면 {0}분 이내에 이 링크를 여세요:&lt;/p&gt;</value>
+  </data>
+  <data name="PasswordResetMail_PTheNewPasswordIsSet" xml:space="preserve">
+    <value>&lt;p&gt;새 암호는 저장소 &lt;b&gt;{0}&lt;/b&gt;에 설정됩니다.&lt;/p&gt;</value>
+  </data>
+  <data name="PasswordResetMail_PTheNewPasswordIsSet2" xml:space="preserve">
+    <value>&lt;p&gt;새 암호는 이 사용자와 이메일이 있는 모든 저장소에 설정됩니다: &lt;b&gt;{0}&lt;/b&gt;.&lt;/p&gt;</value>
+  </data>
+  <data name="PasswordResetMail_PTheLinkWorksOnceIf" xml:space="preserve">
+    <value>&lt;p&gt;링크는 한 번만 작동합니다. 요청하지 않았다면 이 메시지를 무시하세요: 암호는 바뀌지 않습니다.&lt;/p&gt;</value>
+  </data>
+  <data name="RateLimits_TooManyAttemptsTryAgainLater" xml:space="preserve">
+    <value>시도 횟수가 너무 많습니다. 나중에 다시 시도하세요.</value>
+  </data>
+  <data name="Repositories_NoneOfTheRepositoriesCouldBe" xml:space="preserve">
+    <value>저장소를 하나도 열 수 없습니다: 현재 저장소를 유지합니다.</value>
+  </data>
+  <data name="Repositories_TheRepositoryCouldNotBeOpened" xml:space="preserve">
+    <value>저장소 {0}을(를) 열 수 없습니다: {1}</value>
+  </data>
+  <data name="Repositories_TheRepositoryIsTheSameDatabase" xml:space="preserve">
+    <value>저장소 {0}은(는) {1}과(와) 같은 데이터베이스(또는 그 사본)입니다.</value>
+  </data>
+  <data name="Repositories_WebRoot" xml:space="preserve">
+    <value>(웹 루트)</value>
+  </data>
+  <data name="Repositories_GiveEachRepositoryItsOwnResourcesContainerRootPath" xml:space="preserve">
+    <value>각 저장소에 고유한 ResourcesContainerRootPath와 ResourcesContainerRootUrl을 지정하세요.</value>
+  </data>
+  <data name="Repositories_TheResourcesOfTheRepositoryWould" xml:space="preserve">
+    <value>저장소 {0}({1})의 리소스가 다른 저장소와 공유됩니다.</value>
+  </data>
+  <data name="LocalSettings_TheDatabaseCouldNotBeOpened" xml:space="preserve">
+    <value>데이터베이스를 열 수 없습니다: {0}</value>
+  </data>
+  <data name="LocalSettings_ThisDatabaseIsAlreadyLinked" xml:space="preserve">
+    <value>이 데이터베이스는 이미 연결되어 있습니다.</value>
+  </data>
+  <data name="LocalSettings_TheRepositoryCouldNotBeLinked" xml:space="preserve">
+    <value>저장소를 연결할 수 없습니다(서버 로그 참조).</value>
+  </data>
+  <data name="LocalSettings_TheLastRepositoryCanTBe" xml:space="preserve">
+    <value>마지막 저장소는 연결 해제할 수 없습니다.</value>
+  </data>
+  <data name="LocalSettings_ThisIsTheRepositoryOfYour" xml:space="preserve">
+    <value>이 저장소는 세션의 저장소입니다: 연결을 해제하기 전에 다른 저장소에 로그인하세요.</value>
+  </data>
+  <data name="LocalSettings_TheNameIsRequired" xml:space="preserve">
+    <value>이름이 필요합니다.</value>
+  </data>
+  <data name="LocalSettings_TheRepositoryIsNotOpenIt" xml:space="preserve">
+    <value>저장소가 열려 있지 않습니다: 이름을 바꿀 수 없습니다.</value>
+  </data>
+  <data name="LocalSettings_ThereIsNoSuchRepository" xml:space="preserve">
+    <value>그런 저장소가 없습니다.</value>
+  </data>
+  <data name="LocalSettings_TheNameOfTheNewRepository" xml:space="preserve">
+    <value>새 저장소 이름이 필요합니다.</value>
+  </data>
+  <data name="LocalSettings_ThereIsAlreadyADatabaseCalled" xml:space="preserve">
+    <value>데이터 폴더에 이미 {0}(이)라는 데이터베이스가 있습니다: 다른 이름을 선택하세요.</value>
+  </data>
+  <data name="LocalSettings_ThereIsNoDatabaseFileAt" xml:space="preserve">
+    <value>{0}에 데이터베이스 파일이 없습니다.</value>
+  </data>
+  <data name="LocalSettings_TheConnectionStringIsRequired" xml:space="preserve">
+    <value>연결 문자열이 필요합니다.</value>
+  </data>
+  <data name="LocalSettings_TheDatabaseMustBeOr" xml:space="preserve">
+    <value>데이터베이스는 {0} 또는 {1}이어야 합니다.</value>
+  </data>
+  <data name="LocalSettings_ThereAreTwoAIProvidersCalled" xml:space="preserve">
+    <value>이름이 {0}인 AI 공급자가 두 개 있습니다.</value>
+  </data>
+  <data name="LocalSettings_ThereIsNoAIProviderTo" xml:space="preserve">
+    <value>테스트할 AI 공급자가 없습니다.</value>
+  </data>
+  <data name="LocalSettings_ThePortOfTheSMTPServer" xml:space="preserve">
+    <value>SMTP 서버의 포트가 올바르지 않습니다.</value>
+  </data>
+  <data name="LocalSettings_ThePortMustBeBetween1024" xml:space="preserve">
+    <value>포트는 1024에서 65535 사이여야 합니다.</value>
+  </data>
+  <data name="Program_TheSessionIsNotInA" xml:space="preserve">
+    <value>세션이 이 서버의 저장소에 있지 않습니다.</value>
+  </data>
+  <data name="Program_TheSessionIsClosedThePassword" xml:space="preserve">
+    <value>세션이 닫혔습니다: 사용자의 암호가 변경되었습니다.</value>
+  </data>
+</root>

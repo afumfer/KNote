@@ -63,6 +63,14 @@ satélite y `ResourceManager`, por `CultureInfo.CurrentUICulture`. El plan por f
 - **Informes** (`Reports`, `ReportTexts`): el HTML lleva `<html lang>` del idioma de la interfaz y el pie «Page {0} of {1}» se pasa a
   CSS con sus contadores (`ReportHtml.PageOfPages`). Las columnas de `NotesGridColumns` se construyen en cada llamada (el `Server`
   atiende cada petición en su idioma). El `lang` de un libro (`NotesBook`) es el de su contenido.
+- **Textos de Radzen** (paginador, filtros de las listas, diálogos, calendario…): Radzen trae los suyos en `de, es, fr, it, ja, pt`. Para
+  los demás idiomas, `Client/Resources/RadzenTexts.resx` (las claves y el inglés de Radzen, `RadzenStrings`, solo las de los componentes
+  que usa la Web) con sus traducciones **solo** a `cs, ko, pl, ru, tr, zh-Hans, zh-Hant`, y `Helpers/RadzenTextsLocalizer`
+  (`Radzen.ILocalizer`, registrado tras `AddRadzenComponents`): responde con la traducción de la cultura o de sus padres, y `null` en
+  cualquier otro caso (Radzen pone el suyo). Un componente de Radzen nuevo en la Web: sus claves en `RadzenTexts`. Las etiquetas ARIA
+  que Radzen junta con espacios (`DataGrid_FilterOperatorAriaLabel`…) se quedan en inglés.
+- **Las traducciones** a los idiomas que no son el español se hicieron a máquina (fase 6 del plan): conviene que las revise quien hable
+  cada idioma. Términos de KNote que se mantienen: KNote, KNote Atlas, los roles, «People's notes».
 
 ## Qué se queda en inglés
 

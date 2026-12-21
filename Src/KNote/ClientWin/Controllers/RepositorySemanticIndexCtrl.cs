@@ -7,7 +7,7 @@ using KNote.ClientWin.Resources;
 namespace KNote.ClientWin.Controllers;
 
 /// <summary>
-/// Section Â«Semantic indexÂ» of the KNote Atlas window (AtlasCtrl, CU-03): the status of the
+/// Section «Semantic index» of the KNote Atlas window (AtlasCtrl, CU-03): the status of the
 /// repository's semantic index and creating, updating or rebuilding it (Service.SemanticSearch), with its progress, its
 /// cancellation and the indexes of other models kept in the repository. The run is the Store's (Store.SemanticIndex,
 /// one at a time in the app): it goes on when the editor is closed, and opening it again shows its progress. Included

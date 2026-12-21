@@ -1,0 +1,186 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <resheader name="resmimetype">
+    <value>text/microsoft-resx</value>
+  </resheader>
+  <resheader name="version">
+    <value>2.0</value>
+  </resheader>
+  <resheader name="reader">
+    <value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <resheader name="writer">
+    <value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <data name="AiDocumentProcessor_TheTranslationIsFinished" xml:space="preserve">
+    <value>Çeviri tamamlandı.</value>
+  </data>
+  <data name="AiDocumentSummarizer_ItsDescriptionWasWrittenByA" xml:space="preserve">
+    <value>Açıklaması bir kişi tarafından yazıldı: sormadan değiştirilmez.</value>
+  </data>
+  <data name="AiDocumentSummarizer_TheModelGaveNoSummary" xml:space="preserve">
+    <value>{0} modeli özet vermedi.</value>
+  </data>
+  <data name="AiEmptyAnswer_TheAIModelEndedWithoutWriting" xml:space="preserve">
+    <value>*Yapay zekâ modeli yanıt yazmadan bitti. Yeniden sorun ya da başka bir model seçin.*</value>
+  </data>
+  <data name="AiKnowledgeExtractor_TheConceptsOfTheRequestAre" xml:space="preserve">
+    <value>İsteğin kavramları yapay zekâya sorulur: bir model gereklidir.</value>
+  </data>
+  <data name="AiPeriodSummarizer_ThePeriodOfTheSummaryIs" xml:space="preserve">
+    <value>Özetin dönemi gereklidir.</value>
+  </data>
+  <data name="AiPhotoDescriber_ThereIsNoAIProviderConfigured" xml:space="preserve">
+    <value>Fotoğrafları açıklamak için yapılandırılmış bir yapay zekâ sağlayıcısı yok.</value>
+  </data>
+  <data name="AiPhotoDescriber_TheModelCanTSeeImages" xml:space="preserve">
+    <value>{0} modeli resimleri göremez: fotoğrafları açıklamak için görebilen bir model gerekir (deponun önerilen LLM'i).</value>
+  </data>
+  <data name="AiPhotoDescriber_ThePhotoCouldNotBeRead" xml:space="preserve">
+    <value>Fotoğraf okunamadı.</value>
+  </data>
+  <data name="AiPhotoDescriber_TheModelGaveNoDescription" xml:space="preserve">
+    <value>{0} modeli açıklama vermedi.</value>
+  </data>
+  <data name="AiProviderTester_ThereIsNoAIProviderTo" xml:space="preserve">
+    <value>Test edilecek yapay zekâ sağlayıcısı yok.</value>
+  </data>
+  <data name="AiProviderTester_TheEmbeddingModelAnsweredInMs" xml:space="preserve">
+    <value>Gömme modeli {0} ms içinde yanıt verdi: {1} boyutlu vektörler.</value>
+  </data>
+  <data name="AiProviderTester_TheModelAnsweredInMs" xml:space="preserve">
+    <value>Model {0} ms içinde yanıt verdi: "{1}".</value>
+  </data>
+  <data name="AiProviderTester_TheWebSearchKeyWorks" xml:space="preserve">
+    <value> Web arama anahtarı çalışıyor.</value>
+  </data>
+  <data name="AiProviderTester_TheProviderDidNotAnswerIn" xml:space="preserve">
+    <value>Sağlayıcı {0:0} saniye içinde yanıt vermedi.</value>
+  </data>
+  <data name="AiProviderTester_OllamaDoesNotAnswerAtCheck" xml:space="preserve">
+    <value>Ollama {0} adresinde yanıt vermiyor: çalıştığını ve adresi denetleyin. ({1})</value>
+  </data>
+  <data name="AiProviderTester_TheProviderCouldNotBeReached" xml:space="preserve">
+    <value>Sağlayıcıya ulaşılamadı: internet bağlantısını denetleyin. ({0})</value>
+  </data>
+  <data name="AiProviderTester_OllamaDoesNotHaveTheModel" xml:space="preserve">
+    <value>Ollama'da {0} modeli yok: "ollama pull {1}" ile indirin. ({2})</value>
+  </data>
+  <data name="AiProviderTester_TheProviderRefusedTheAPIKey" xml:space="preserve">
+    <value>Sağlayıcı API anahtarını reddetti: anahtarı denetleyin. ({0})</value>
+  </data>
+  <data name="AiResourceProcessor_ScannedPages" xml:space="preserve">
+    <value>Taranmış sayfalar</value>
+  </data>
+  <data name="AiResourceProcessor_Page" xml:space="preserve">
+    <value>{0}, sayfa {1}</value>
+  </data>
+  <data name="AiSummaryEngine_TheContextOfTheModelTokens" xml:space="preserve">
+    <value>Modelin bağlamı ({0} token) bu özet için çok küçük: daha kısa bir tane isteyin veya sağlayıcısına daha büyük bir «Bağlam boyutu» verin.</value>
+  </data>
+  <data name="IKNoteAiToolsHost_ThisApplicationCanTRunThis" xml:space="preserve">
+    <value>Bu uygulama bunu asistandan çalıştıramaz.</value>
+  </data>
+  <data name="KnowledgeMaintenanceJob_TheRepositoryIsNoLongerOpen" xml:space="preserve">
+    <value>Depo artık burada açık değil.</value>
+  </data>
+  <data name="ResourcesMaintenanceJob_ThePhotosAndTheDocumentsCould" xml:space="preserve">
+    <value>Fotoğraflar ve belgeler işlenemedi.</value>
+  </data>
+  <data name="ScheduledSummariesJob_ThereIsNoEmailAccountIn" xml:space="preserve">
+    <value>Bu kurulumda e-posta hesabı yok</value>
+  </data>
+  <data name="ScheduledSummariesJob_CanceledItIsMadeAgainIn" xml:space="preserve">
+    <value>{0}: iptal edildi, bir sonraki çalıştırmada yeniden yapılır</value>
+  </data>
+  <data name="ScheduledSummariesJob_TheSummaryCouldNotBeMade" xml:space="preserve">
+    <value>Özet yapılamadı.</value>
+  </data>
+  <data name="ScheduledSummariesJob_AttemptOf" xml:space="preserve">
+    <value> (deneme {0} / {1})</value>
+  </data>
+  <data name="ScheduledSummariesJob_Note" xml:space="preserve">
+    <value>{0}: not {1}{2}</value>
+  </data>
+  <data name="ScheduledSummariesJob_EmailedTo" xml:space="preserve">
+    <value>, {0} adresine e-postayla gönderildi</value>
+  </data>
+  <data name="ScheduledSummariesJob_NotEmailed" xml:space="preserve">
+    <value> · e-postayla gönderilmedi: {0}</value>
+  </data>
+  <data name="ScheduledSummariesJob_TheNoteOfTheSummaryCould" xml:space="preserve">
+    <value>Özetin notu okunamadı: </value>
+  </data>
+  <data name="AiActionTools_SentOnlyIfKNoteSEmail" xml:space="preserve">
+    <value> (yalnızca KNote'un e-posta alarmları açıksa gönderilir)</value>
+  </data>
+  <data name="AiActionTools_TheNoteIsOpenInAn" xml:space="preserve">
+    <value>Not bir düzenleyicide açık: kapatın ve yeniden sorun.</value>
+  </data>
+  <data name="AiActionTools_CreateTheNote" xml:space="preserve">
+    <value>Notu oluştur ({0})</value>
+  </data>
+  <data name="AiActionTools_AddTo" xml:space="preserve">
+    <value>#{0} ({1}) notuna ekle: {2}</value>
+  </data>
+  <data name="AiActionTools_ReplaceTheWholeTextOfCharacters" xml:space="preserve">
+    <value>#{0} ({1}) notunun tüm metnini değiştir, {2} → {3} karakter</value>
+  </data>
+  <data name="AiActionTools_MoveFromTo" xml:space="preserve">
+    <value>#{0} ({1}) notunu {2} klasöründen {3} klasörüne taşı</value>
+  </data>
+  <data name="AiActionTools_AttachTo" xml:space="preserve">
+    <value>{0} dosyasını #{1} ({2}) notuna ekle</value>
+  </data>
+  <data name="AiActionTools_By" xml:space="preserve">
+    <value>, {0} tarafından</value>
+  </data>
+  <data name="AiActionTools_TaskOnFor" xml:space="preserve">
+    <value>#{0} ({1}) üzerinde {2}{3} için görev: {4}</value>
+  </data>
+  <data name="AiActionTools_Alarm" xml:space="preserve">
+    <value>Alarm</value>
+  </data>
+  <data name="AiActionTools_EmailAlarm" xml:space="preserve">
+    <value>E-posta alarmı</value>
+  </data>
+  <data name="AiActionTools_On" xml:space="preserve">
+    <value>#{1} ({2}) üzerinde {0}, {3}{4}: {5}{6}</value>
+  </data>
+  <data name="AiActionTools_Empty" xml:space="preserve">
+    <value>(boş)</value>
+  </data>
+  <data name="AiActionTools_Of" xml:space="preserve">
+    <value>#{1} ({2}) notunun {0}: {3} → {4}</value>
+  </data>
+  <data name="AiActionTools_As" xml:space="preserve">
+    <value>, {0} olarak</value>
+  </data>
+  <data name="AiActionTools_RelateTo" xml:space="preserve">
+    <value>#{0} ({1}) notunu #{2} ({3}) ile ilişkilendir{4}</value>
+  </data>
+  <data name="AiActionTools_CreateTheFolderIn" xml:space="preserve">
+    <value>{0} klasörünü {1} içinde oluştur</value>
+  </data>
+  <data name="AiTools_CreatedTheNote" xml:space="preserve">
+    <value>#{0} ({1}) notu oluşturuldu</value>
+  </data>
+  <data name="Action_TagsAdd" xml:space="preserve">
+    <value>#{0} ({1}) etiketleri: {2} ekle</value>
+  </data>
+  <data name="Action_TagsRemove" xml:space="preserve">
+    <value>#{0} ({1}) etiketleri: {2} kaldır</value>
+  </data>
+  <data name="Action_TagsAddAndRemove" xml:space="preserve">
+    <value>#{0} ({1}) etiketleri: {2} ekle ve {3} kaldır</value>
+  </data>
+  <data name="ProviderTest_WebSearchKeyFails" xml:space="preserve">
+    <value>{0} Ancak web araması anahtarı çalışmıyor: {1}</value>
+  </data>
+  <data name="ProviderTest_NotAnEmbeddingModel" xml:space="preserve">
+    <value>{0} modeli gömme modeli olarak kullanılamaz. ({1})</value>
+  </data>
+  <data name="ProviderTest_NotAChatModel" xml:space="preserve">
+    <value>{0} modeli sohbet modeli olarak kullanılamaz. ({1})</value>
+  </data>
+</root>

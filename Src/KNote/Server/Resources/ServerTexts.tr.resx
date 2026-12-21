@@ -1,0 +1,186 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <resheader name="resmimetype">
+    <value>text/microsoft-resx</value>
+  </resheader>
+  <resheader name="version">
+    <value>2.0</value>
+  </resheader>
+  <resheader name="reader">
+    <value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <resheader name="writer">
+    <value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <data name="ServerAiToolsHost_ThisServerCanTRunThis" xml:space="preserve">
+    <value>Bu sunucu bunu asistandan çalıştıramaz.</value>
+  </data>
+  <data name="AiAssistant_TheAIProviderIsNotConfigured" xml:space="preserve">
+    <value>'{0}' yapay zekâ sağlayıcısı sunucuda yapılandırılmamış.</value>
+  </data>
+  <data name="AiAssistant_ThePromptIsRequired" xml:space="preserve">
+    <value>İstem gereklidir.</value>
+  </data>
+  <data name="AiAssistant_NoAIProvidersAreConfiguredIn" xml:space="preserve">
+    <value>Sunucuda yapılandırılmış yapay zekâ sağlayıcısı yok.</value>
+  </data>
+  <data name="AiAssistant_AMessageCanHaveFilesAt" xml:space="preserve">
+    <value>Bir mesajda en fazla {0} dosya olabilir.</value>
+  </data>
+  <data name="AiAssistant_TheAttachmentIsNotAnImage" xml:space="preserve">
+    <value>Ek, gösterilebilecek bir resim değil.</value>
+  </data>
+  <data name="Jobs_TheJobIsNoLongerRunning" xml:space="preserve">
+    <value>İş artık çalışmıyor ve kuyrukta değil.</value>
+  </data>
+  <data name="Jobs_OnlyWhoAskedForThisJob" xml:space="preserve">
+    <value>Bu işi yalnızca isteyen kişi veya bir Admin iptal edebilir.</value>
+  </data>
+  <data name="Notes_TheFileIsRequired" xml:space="preserve">
+    <value>Dosya gereklidir.</value>
+  </data>
+  <data name="ResourceContent_ThePhotoCouldNotBeRead" xml:space="preserve">
+    <value>Fotoğraf okunamadı.</value>
+  </data>
+  <data name="ResourceContent_ChooseWhatToProcess" xml:space="preserve">
+    <value>Neyin işleneceğini seçin.</value>
+  </data>
+  <data name="Summary_TheDocumentIsRequired" xml:space="preserve">
+    <value>Belge gereklidir.</value>
+  </data>
+  <data name="Summary_ThePeriodOfTheSummaryIs" xml:space="preserve">
+    <value>Özetin dönemi gereklidir.</value>
+  </data>
+  <data name="Summary_ThisServerHasNoAIModel" xml:space="preserve">
+    <value>Bu sunucunun KNote Atlas için yapay zeka modeli yok: bir sohbet sağlayıcısı yapılandırın.</value>
+  </data>
+  <data name="Summary_TheAIProviderIsNotConfigured" xml:space="preserve">
+    <value>«{0}» yapay zekâ sağlayıcısı bu sunucuda yapılandırılmamış.</value>
+  </data>
+  <data name="Users_UserNotAuthenticated" xml:space="preserve">
+    <value>Kullanıcının kimliği doğrulanmadı</value>
+  </data>
+  <data name="Users_YourUserHasAccessToSeveral" xml:space="preserve">
+    <value>Kullanıcınızın bu sunucuda birkaç depoya erişimi var: oturum açılacak olanı seçin.</value>
+  </data>
+  <data name="Users_SettingANewPasswordByEmail" xml:space="preserve">
+    <value>E-postayla yeni parola belirleme bu sunucuda kullanılamıyor. Bir yöneticiden belirlemesini isteyin.</value>
+  </data>
+  <data name="Users_IfThereIsAUserWith" xml:space="preserve">
+    <value>Bu ad veya e-postaya sahip bir kullanıcı varsa, yeni bir parola belirleme bağlantısı içeren bir ileti e-postasına gönderildi.</value>
+  </data>
+  <data name="Users_TheLinkToSetANew" xml:space="preserve">
+    <value>Yeni parola belirleme bağlantısı geçerli değil veya süresi doldu. Yenisini isteyin.</value>
+  </data>
+  <data name="CheckUserPermissionsMiddleware_TheUserDoesNotHavePermission" xml:space="preserve">
+    <value>Kullanıcının içeriğin alternatif yoluna erişim izni yok</value>
+  </data>
+  <data name="Alarms_TheEmailAccountOfThisComputer" xml:space="preserve">
+    <value>Bu bilgisayarın e-posta hesabı yapılandırılmamış (Bu bilgisayar › E-posta)</value>
+  </data>
+  <data name="Alarms_TheEmailAccountOfThisServer" xml:space="preserve">
+    <value>Bu sunucunun e-posta hesabı yapılandırılmamış ("Email" bölümü: Host, FromAddress)</value>
+  </data>
+  <data name="Alarms_TheAssignedUserHasNoValid" xml:space="preserve">
+    <value>Atanan kullanıcının geçerli bir e-posta adresi yok.</value>
+  </data>
+  <data name="AtlasJobs_TheRepositoryIsNoLongerIn" xml:space="preserve">
+    <value>Depo artık bu sunucuda değil.</value>
+  </data>
+  <data name="PasswordResetMail_SetANewPassword" xml:space="preserve">
+    <value>{0} - Yeni parola belirle</value>
+  </data>
+  <data name="PasswordResetMail_PSomeoneAskedToSetA" xml:space="preserve">
+    <value>&lt;p&gt;Birisi {0} kullanıcınız &lt;b&gt;{1}&lt;/b&gt; için yeni bir parola belirlemeyi istedi. </value>
+  </data>
+  <data name="PasswordResetMail_ToDoItOpenThisLink" xml:space="preserve">
+    <value>Bunu yapmak için önümüzdeki {0} dakika içinde bu bağlantıyı açın:&lt;/p&gt;</value>
+  </data>
+  <data name="PasswordResetMail_PTheNewPasswordIsSet" xml:space="preserve">
+    <value>&lt;p&gt;Yeni parola &lt;b&gt;{0}&lt;/b&gt; deposunda belirlenir.&lt;/p&gt;</value>
+  </data>
+  <data name="PasswordResetMail_PTheNewPasswordIsSet2" xml:space="preserve">
+    <value>&lt;p&gt;Yeni parola, bu kullanıcı ve e-postaya sahip tüm depolarınızda belirlenir: &lt;b&gt;{0}&lt;/b&gt;.&lt;/p&gt;</value>
+  </data>
+  <data name="PasswordResetMail_PTheLinkWorksOnceIf" xml:space="preserve">
+    <value>&lt;p&gt;Bağlantı bir kez çalışır. Bunu siz istemediyseniz bu iletiyi yok sayın: parolanız değişmez.&lt;/p&gt;</value>
+  </data>
+  <data name="RateLimits_TooManyAttemptsTryAgainLater" xml:space="preserve">
+    <value>Çok fazla deneme. Daha sonra yeniden deneyin.</value>
+  </data>
+  <data name="Repositories_NoneOfTheRepositoriesCouldBe" xml:space="preserve">
+    <value>Depoların hiçbiri açılamadı: mevcut olanlar korunuyor.</value>
+  </data>
+  <data name="Repositories_TheRepositoryCouldNotBeOpened" xml:space="preserve">
+    <value>{0} deposu açılamadı: {1}</value>
+  </data>
+  <data name="Repositories_TheRepositoryIsTheSameDatabase" xml:space="preserve">
+    <value>{0} deposu, {1} ile aynı veritabanı (veya onun bir kopyası).</value>
+  </data>
+  <data name="Repositories_WebRoot" xml:space="preserve">
+    <value>(web kökü)</value>
+  </data>
+  <data name="Repositories_GiveEachRepositoryItsOwnResourcesContainerRootPath" xml:space="preserve">
+    <value>Her depoya kendi ResourcesContainerRootPath ve ResourcesContainerRootUrl değerlerini verin.</value>
+  </data>
+  <data name="Repositories_TheResourcesOfTheRepositoryWould" xml:space="preserve">
+    <value>{0} ({1}) deposunun kaynakları başka bir depoyla paylaşılacaktı.</value>
+  </data>
+  <data name="LocalSettings_TheDatabaseCouldNotBeOpened" xml:space="preserve">
+    <value>Veritabanı açılamadı: {0}</value>
+  </data>
+  <data name="LocalSettings_ThisDatabaseIsAlreadyLinked" xml:space="preserve">
+    <value>Bu veritabanı zaten bağlı.</value>
+  </data>
+  <data name="LocalSettings_TheRepositoryCouldNotBeLinked" xml:space="preserve">
+    <value>Depo bağlanamadı (sunucunun günlüğüne bakın).</value>
+  </data>
+  <data name="LocalSettings_TheLastRepositoryCanTBe" xml:space="preserve">
+    <value>Son depo bağlantısı kaldırılamaz.</value>
+  </data>
+  <data name="LocalSettings_ThisIsTheRepositoryOfYour" xml:space="preserve">
+    <value>Bu, oturumunuzun deposu: bağlantısını kaldırmadan önce başka bir depoda oturum açın.</value>
+  </data>
+  <data name="LocalSettings_TheNameIsRequired" xml:space="preserve">
+    <value>Ad gereklidir.</value>
+  </data>
+  <data name="LocalSettings_TheRepositoryIsNotOpenIt" xml:space="preserve">
+    <value>Depo açık değil: yeniden adlandırılamaz.</value>
+  </data>
+  <data name="LocalSettings_ThereIsNoSuchRepository" xml:space="preserve">
+    <value>Böyle bir depo yok.</value>
+  </data>
+  <data name="LocalSettings_TheNameOfTheNewRepository" xml:space="preserve">
+    <value>Yeni deponun adı gereklidir.</value>
+  </data>
+  <data name="LocalSettings_ThereIsAlreadyADatabaseCalled" xml:space="preserve">
+    <value>Veri klasöründe zaten {0} adında bir veritabanı var: başka bir ad seçin.</value>
+  </data>
+  <data name="LocalSettings_ThereIsNoDatabaseFileAt" xml:space="preserve">
+    <value>{0} konumunda veritabanı dosyası yok.</value>
+  </data>
+  <data name="LocalSettings_TheConnectionStringIsRequired" xml:space="preserve">
+    <value>Bağlantı dizesi gereklidir.</value>
+  </data>
+  <data name="LocalSettings_TheDatabaseMustBeOr" xml:space="preserve">
+    <value>Veritabanı {0} veya {1} olmalıdır.</value>
+  </data>
+  <data name="LocalSettings_ThereAreTwoAIProvidersCalled" xml:space="preserve">
+    <value>{0} adında iki yapay zekâ sağlayıcısı var.</value>
+  </data>
+  <data name="LocalSettings_ThereIsNoAIProviderTo" xml:space="preserve">
+    <value>Test edilecek yapay zekâ sağlayıcısı yok.</value>
+  </data>
+  <data name="LocalSettings_ThePortOfTheSMTPServer" xml:space="preserve">
+    <value>SMTP sunucusunun bağlantı noktası geçerli değil.</value>
+  </data>
+  <data name="LocalSettings_ThePortMustBeBetween1024" xml:space="preserve">
+    <value>Bağlantı noktası 1024 ile 65535 arasında olmalıdır.</value>
+  </data>
+  <data name="Program_TheSessionIsNotInA" xml:space="preserve">
+    <value>Oturum bu sunucunun bir deposunda değil.</value>
+  </data>
+  <data name="Program_TheSessionIsClosedThePassword" xml:space="preserve">
+    <value>Oturum kapatıldı: kullanıcının parolası değişti.</value>
+  </data>
+</root>

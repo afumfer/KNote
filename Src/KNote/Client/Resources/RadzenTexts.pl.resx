@@ -1,0 +1,429 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <resheader name="resmimetype">
+    <value>text/microsoft-resx</value>
+  </resheader>
+  <resheader name="version">
+    <value>2.0</value>
+  </resheader>
+  <resheader name="reader">
+    <value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <resheader name="writer">
+    <value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <data name="Alert_CloseAriaLabel" xml:space="preserve">
+    <value>Zamknij</value>
+  </data>
+  <data name="AppearanceToggle_AriaLabel" xml:space="preserve">
+    <value>Ciemny motyw</value>
+  </data>
+  <data name="BreadCrumb_AriaLabel" xml:space="preserve">
+    <value>ścieżka nawigacji</value>
+  </data>
+  <data name="Button_ImageAlternateText" xml:space="preserve">
+    <value>przycisk</value>
+  </data>
+  <data name="Chat_ClearChatTitle" xml:space="preserve">
+    <value>Wyczyść historię czatu</value>
+  </data>
+  <data name="Chat_EmptyMessage" xml:space="preserve">
+    <value>Brak wiadomości. Rozpocznij rozmowę!</value>
+  </data>
+  <data name="Chat_MultipleUsersTypingFormat" xml:space="preserve">
+    <value>{0} i inni ({1}) piszą...</value>
+  </data>
+  <data name="Chat_NewMessagesText" xml:space="preserve">
+    <value>Nowe wiadomości</value>
+  </data>
+  <data name="Chat_Placeholder" xml:space="preserve">
+    <value>Wpisz wiadomość...</value>
+  </data>
+  <data name="Chat_SendTitle" xml:space="preserve">
+    <value>Wyślij wiadomość</value>
+  </data>
+  <data name="Chat_TwoUsersTypingFormat" xml:space="preserve">
+    <value>{0} i {1} piszą...</value>
+  </data>
+  <data name="Chat_TypingFormat" xml:space="preserve">
+    <value>{0} pisze...</value>
+  </data>
+  <data name="Chip_RemoveChipTitle" xml:space="preserve">
+    <value>Usuń</value>
+  </data>
+  <data name="DataGrid_AllColumnsText" xml:space="preserve">
+    <value>Wszystkie</value>
+  </data>
+  <data name="DataGrid_AndOperatorText" xml:space="preserve">
+    <value>I</value>
+  </data>
+  <data name="DataGrid_ApplyFilterText" xml:space="preserve">
+    <value>Zastosuj</value>
+  </data>
+  <data name="DataGrid_ClearFilterText" xml:space="preserve">
+    <value>Wyczyść</value>
+  </data>
+  <data name="DataGrid_CollapseAllGroupsTitle" xml:space="preserve">
+    <value>Zwiń wszystkie grupy</value>
+  </data>
+  <data name="DataGrid_CollapseAllTitle" xml:space="preserve">
+    <value>Zwiń wszystko</value>
+  </data>
+  <data name="DataGrid_ColumnsShowingText" xml:space="preserve">
+    <value>widocznych kolumn</value>
+  </data>
+  <data name="DataGrid_ColumnsText" xml:space="preserve">
+    <value>Kolumny</value>
+  </data>
+  <data name="DataGrid_ContainsText" xml:space="preserve">
+    <value>Zawiera</value>
+  </data>
+  <data name="DataGrid_CustomText" xml:space="preserve">
+    <value>Niestandardowy</value>
+  </data>
+  <data name="DataGrid_DoesNotContainText" xml:space="preserve">
+    <value>Nie zawiera</value>
+  </data>
+  <data name="DataGrid_EmptyText" xml:space="preserve">
+    <value>Brak rekordów do wyświetlenia.</value>
+  </data>
+  <data name="DataGrid_EndsWithText" xml:space="preserve">
+    <value>Kończy się na</value>
+  </data>
+  <data name="DataGrid_EnumFilterSelectText" xml:space="preserve">
+    <value>Wybierz...</value>
+  </data>
+  <data name="DataGrid_EnumNullFilterText" xml:space="preserve">
+    <value>Brak wartości</value>
+  </data>
+  <data name="DataGrid_EqualsText" xml:space="preserve">
+    <value>Równa się</value>
+  </data>
+  <data name="DataGrid_ExpandAllGroupsTitle" xml:space="preserve">
+    <value>Rozwiń wszystkie grupy</value>
+  </data>
+  <data name="DataGrid_ExpandAllTitle" xml:space="preserve">
+    <value>Rozwiń wszystko</value>
+  </data>
+  <data name="DataGrid_ExpandChildItemAriaLabel" xml:space="preserve">
+    <value>Rozwiń element podrzędny</value>
+  </data>
+  <data name="DataGrid_ExpandGroupAriaLabel" xml:space="preserve">
+    <value>Rozwiń grupę</value>
+  </data>
+  <data name="DataGrid_FilterText" xml:space="preserve">
+    <value>Filtr</value>
+  </data>
+  <data name="DataGrid_FilterToggleAriaLabel" xml:space="preserve">
+    <value>Przełącz</value>
+  </data>
+  <data name="DataGrid_GreaterThanOrEqualsText" xml:space="preserve">
+    <value>Większe lub równe</value>
+  </data>
+  <data name="DataGrid_GreaterThanText" xml:space="preserve">
+    <value>Większe niż</value>
+  </data>
+  <data name="DataGrid_GroupPanelText" xml:space="preserve">
+    <value>Przeciągnij tutaj nagłówek kolumny i upuść go, aby grupować według tej kolumny</value>
+  </data>
+  <data name="DataGrid_InText" xml:space="preserve">
+    <value>W</value>
+  </data>
+  <data name="DataGrid_IsEmptyText" xml:space="preserve">
+    <value>Jest puste</value>
+  </data>
+  <data name="DataGrid_IsNotEmptyText" xml:space="preserve">
+    <value>Nie jest puste</value>
+  </data>
+  <data name="DataGrid_IsNotNullText" xml:space="preserve">
+    <value>Nie jest null</value>
+  </data>
+  <data name="DataGrid_IsNullText" xml:space="preserve">
+    <value>Jest null</value>
+  </data>
+  <data name="DataGrid_LessThanOrEqualsText" xml:space="preserve">
+    <value>Mniejsze lub równe</value>
+  </data>
+  <data name="DataGrid_LessThanText" xml:space="preserve">
+    <value>Mniejsze niż</value>
+  </data>
+  <data name="DataGrid_NotEqualsText" xml:space="preserve">
+    <value>Nie równa się</value>
+  </data>
+  <data name="DataGrid_NotInText" xml:space="preserve">
+    <value>Nie w</value>
+  </data>
+  <data name="DataGrid_OrOperatorText" xml:space="preserve">
+    <value>Lub</value>
+  </data>
+  <data name="DataGrid_RemoveGroupAriaLabel" xml:space="preserve">
+    <value>Usuń grupę</value>
+  </data>
+  <data name="DataGrid_SelectVisibleColumnsAriaLabel" xml:space="preserve">
+    <value>wybierz widoczne kolumny</value>
+  </data>
+  <data name="DataGrid_StartsWithText" xml:space="preserve">
+    <value>Zaczyna się od</value>
+  </data>
+  <data name="DataList_EmptyText" xml:space="preserve">
+    <value>Brak rekordów do wyświetlenia.</value>
+  </data>
+  <data name="DatePicker_CalendarWeekTitle" xml:space="preserve">
+    <value>#</value>
+  </data>
+  <data name="DatePicker_ClearAriaLabel" xml:space="preserve">
+    <value>Wyczyść</value>
+  </data>
+  <data name="DatePicker_DisabledAriaLabel" xml:space="preserve">
+    <value>wyłączone</value>
+  </data>
+  <data name="DatePicker_HourAriaLabel" xml:space="preserve">
+    <value>Godzina</value>
+  </data>
+  <data name="DatePicker_MinutesAriaLabel" xml:space="preserve">
+    <value>Minuty</value>
+  </data>
+  <data name="DatePicker_NextMonthAriaLabel" xml:space="preserve">
+    <value>Następny miesiąc</value>
+  </data>
+  <data name="DatePicker_NextYearAriaLabel" xml:space="preserve">
+    <value>Następny rok</value>
+  </data>
+  <data name="DatePicker_OkAriaLabel" xml:space="preserve">
+    <value>OK</value>
+  </data>
+  <data name="DatePicker_PopupAriaLabel" xml:space="preserve">
+    <value>Selektor daty</value>
+  </data>
+  <data name="DatePicker_PrevMonthAriaLabel" xml:space="preserve">
+    <value>Poprzedni miesiąc</value>
+  </data>
+  <data name="DatePicker_PrevYearAriaLabel" xml:space="preserve">
+    <value>Poprzedni rok</value>
+  </data>
+  <data name="DatePicker_RangeEndAriaLabel" xml:space="preserve">
+    <value>koniec zakresu</value>
+  </data>
+  <data name="DatePicker_RangeStartAriaLabel" xml:space="preserve">
+    <value>początek zakresu</value>
+  </data>
+  <data name="DatePicker_SecondsAriaLabel" xml:space="preserve">
+    <value>Sekundy</value>
+  </data>
+  <data name="DatePicker_SelectedAriaLabel" xml:space="preserve">
+    <value>wybrane</value>
+  </data>
+  <data name="DatePicker_TodayAriaLabel" xml:space="preserve">
+    <value>dzisiaj</value>
+  </data>
+  <data name="DatePicker_ToggleAmPmAriaLabel" xml:space="preserve">
+    <value>Przełącz AM/PM</value>
+  </data>
+  <data name="DatePicker_ToggleAriaLabel" xml:space="preserve">
+    <value>Przełącz</value>
+  </data>
+  <data name="DayView_Text" xml:space="preserve">
+    <value>Dzień</value>
+  </data>
+  <data name="Dialog_AlertTitle" xml:space="preserve">
+    <value>Wiadomość</value>
+  </data>
+  <data name="Dialog_CancelText" xml:space="preserve">
+    <value>Anuluj</value>
+  </data>
+  <data name="Dialog_CloseAriaLabel" xml:space="preserve">
+    <value>Zamknij okno dialogowe</value>
+  </data>
+  <data name="Dialog_CloseSideDialogAriaLabel" xml:space="preserve">
+    <value>Zamknij boczne okno dialogowe</value>
+  </data>
+  <data name="Dialog_ConfirmMessage" xml:space="preserve">
+    <value>Potwierdzić?</value>
+  </data>
+  <data name="Dialog_ConfirmTitle" xml:space="preserve">
+    <value>Potwierdź</value>
+  </data>
+  <data name="Dialog_OkText" xml:space="preserve">
+    <value>OK</value>
+  </data>
+  <data name="Dialog_ResizeBarAriaLabel" xml:space="preserve">
+    <value>Zmień rozmiar bocznego okna dialogowego</value>
+  </data>
+  <data name="Dialog_ResizeBarTitle" xml:space="preserve">
+    <value>Przeciągnij, aby zmienić rozmiar</value>
+  </data>
+  <data name="DropDown_ClearAriaLabel" xml:space="preserve">
+    <value>Wyczyść</value>
+  </data>
+  <data name="DropDown_EmptyAriaLabel" xml:space="preserve">
+    <value>Puste</value>
+  </data>
+  <data name="DropDown_RemoveChipTitle" xml:space="preserve">
+    <value>Usuń</value>
+  </data>
+  <data name="DropDown_SearchAriaLabel" xml:space="preserve">
+    <value>Szukaj</value>
+  </data>
+  <data name="DropDown_SelectedItemsText" xml:space="preserve">
+    <value>wybranych elementów</value>
+  </data>
+  <data name="Image_AlternateText" xml:space="preserve">
+    <value>obraz</value>
+  </data>
+  <data name="Link_ImageAlternateText" xml:space="preserve">
+    <value>obraz</value>
+  </data>
+  <data name="ListBox_EmptyText" xml:space="preserve">
+    <value>Brak rekordów do wyświetlenia.</value>
+  </data>
+  <data name="MenuItem_ImageAlternateText" xml:space="preserve">
+    <value>obraz</value>
+  </data>
+  <data name="Menu_AriaLabel" xml:space="preserve">
+    <value>Menu</value>
+  </data>
+  <data name="Menu_ToggleAriaLabel" xml:space="preserve">
+    <value>Przełącz</value>
+  </data>
+  <data name="MonthView_MoreText" xml:space="preserve">
+    <value>+ {0} więcej</value>
+  </data>
+  <data name="MonthView_Text" xml:space="preserve">
+    <value>Miesiąc</value>
+  </data>
+  <data name="MultiDayView_Text" xml:space="preserve">
+    <value>Wiele dni</value>
+  </data>
+  <data name="Notification_CloseAriaLabel" xml:space="preserve">
+    <value>Zamknij</value>
+  </data>
+  <data name="Numeric_DownAriaLabel" xml:space="preserve">
+    <value>W dół</value>
+  </data>
+  <data name="Numeric_UpAriaLabel" xml:space="preserve">
+    <value>W górę</value>
+  </data>
+  <data name="Overlay_BusyAriaLabel" xml:space="preserve">
+    <value>Ładowanie</value>
+  </data>
+  <data name="Pager_FirstPageAriaLabel" xml:space="preserve">
+    <value>Przejdź do pierwszej strony.</value>
+  </data>
+  <data name="Pager_FirstPageTitle" xml:space="preserve">
+    <value>Pierwsza strona</value>
+  </data>
+  <data name="Pager_LastPageAriaLabel" xml:space="preserve">
+    <value>Przejdź do ostatniej strony.</value>
+  </data>
+  <data name="Pager_LastPageTitle" xml:space="preserve">
+    <value>Ostatnia strona</value>
+  </data>
+  <data name="Pager_NavigationAriaLabel" xml:space="preserve">
+    <value>Stronicowanie</value>
+  </data>
+  <data name="Pager_NextPageAriaLabel" xml:space="preserve">
+    <value>Przejdź do następnej strony.</value>
+  </data>
+  <data name="Pager_NextPageTitle" xml:space="preserve">
+    <value>Następna strona</value>
+  </data>
+  <data name="Pager_PageAriaLabelFormat" xml:space="preserve">
+    <value>Przejdź do strony {0}.</value>
+  </data>
+  <data name="Pager_PageSizeText" xml:space="preserve">
+    <value>elementów na stronę</value>
+  </data>
+  <data name="Pager_PageTitleFormat" xml:space="preserve">
+    <value>Strona {0}</value>
+  </data>
+  <data name="Pager_PagingSummaryFormat" xml:space="preserve">
+    <value>Strona {0} z {1} ({2} elementów)</value>
+  </data>
+  <data name="Pager_PrevPageAriaLabel" xml:space="preserve">
+    <value>Przejdź do poprzedniej strony.</value>
+  </data>
+  <data name="Pager_PrevPageTitle" xml:space="preserve">
+    <value>Poprzednia strona</value>
+  </data>
+  <data name="Pager_ReloadAriaLabel" xml:space="preserve">
+    <value>Załaduj ponownie bieżącą stronę.</value>
+  </data>
+  <data name="Pager_ReloadTitle" xml:space="preserve">
+    <value>Załaduj ponownie</value>
+  </data>
+  <data name="PanelMenuItem_ImageAlternateText" xml:space="preserve">
+    <value>obraz</value>
+  </data>
+  <data name="PanelMenu_AriaLabel" xml:space="preserve">
+    <value>Menu</value>
+  </data>
+  <data name="Panel_CollapseTitle" xml:space="preserve">
+    <value>Zwiń</value>
+  </data>
+  <data name="Panel_ExpandTitle" xml:space="preserve">
+    <value>Rozwiń</value>
+  </data>
+  <data name="ProfileMenuItem_ImageAlternateText" xml:space="preserve">
+    <value>obraz</value>
+  </data>
+  <data name="ProfileMenu_ToggleAriaLabel" xml:space="preserve">
+    <value>Menu profilu</value>
+  </data>
+  <data name="Scheduler_AllDayText" xml:space="preserve">
+    <value>Cały dzień</value>
+  </data>
+  <data name="Scheduler_NextText" xml:space="preserve">
+    <value>Następny</value>
+  </data>
+  <data name="Scheduler_PrevText" xml:space="preserve">
+    <value>Poprzedni</value>
+  </data>
+  <data name="Scheduler_TodayText" xml:space="preserve">
+    <value>Dzisiaj</value>
+  </data>
+  <data name="SelectBarItem_ImageAlternateText" xml:space="preserve">
+    <value>obraz</value>
+  </data>
+  <data name="SidebarToggle_ToggleAriaLabel" xml:space="preserve">
+    <value>Przełącz</value>
+  </data>
+  <data name="Splitter_CollapseAriaLabel" xml:space="preserve">
+    <value>Zwiń panel</value>
+  </data>
+  <data name="Splitter_ExpandAriaLabel" xml:space="preserve">
+    <value>Rozwiń panel</value>
+  </data>
+  <data name="Splitter_ResizeAriaLabel" xml:space="preserve">
+    <value>Zmień rozmiar {0}</value>
+  </data>
+  <data name="Tabs_CloseTitle" xml:space="preserve">
+    <value>Zamknij kartę</value>
+  </data>
+  <data name="Tabs_MoreAriaLabel" xml:space="preserve">
+    <value>Więcej kart</value>
+  </data>
+  <data name="Tabs_ScrollBackwardAriaLabel" xml:space="preserve">
+    <value>Przewiń karty wstecz</value>
+  </data>
+  <data name="Tabs_ScrollForwardAriaLabel" xml:space="preserve">
+    <value>Przewiń karty do przodu</value>
+  </data>
+  <data name="Text_AnchorAriaLabel" xml:space="preserve">
+    <value>Link do tej sekcji</value>
+  </data>
+  <data name="Tree_SelectItemAriaLabel" xml:space="preserve">
+    <value>Wybierz element</value>
+  </data>
+  <data name="Upload_ChooseText" xml:space="preserve">
+    <value>Wybierz</value>
+  </data>
+  <data name="Upload_DeleteText" xml:space="preserve">
+    <value>Usuń</value>
+  </data>
+  <data name="Upload_ImageAlternateText" xml:space="preserve">
+    <value>obraz</value>
+  </data>
+  <data name="WeekView_Text" xml:space="preserve">
+    <value>Tydzień</value>
+  </data>
+</root>

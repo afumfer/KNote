@@ -1,0 +1,600 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <resheader name="resmimetype">
+    <value>text/microsoft-resx</value>
+  </resheader>
+  <resheader name="version">
+    <value>2.0</value>
+  </resheader>
+  <resheader name="reader">
+    <value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <resheader name="writer">
+    <value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <data name="EditHtmlForm_BOK" xml:space="preserve">
+    <value>&amp;ОК</value>
+  </data>
+  <data name="EditHtmlForm_BCancel" xml:space="preserve">
+    <value>&amp;Отмена</value>
+  </data>
+  <data name="EditHtmlForm_Text" xml:space="preserve">
+    <value>Html</value>
+  </data>
+  <data name="EnterHrefForm_BInsert" xml:space="preserve">
+    <value>Вставить href</value>
+  </data>
+  <data name="EnterHrefForm_BRemove" xml:space="preserve">
+    <value>Удалить href</value>
+  </data>
+  <data name="EnterHrefForm_BCancel" xml:space="preserve">
+    <value>Отмена</value>
+  </data>
+  <data name="EnterHrefForm_LabelText" xml:space="preserve">
+    <value>Текст:</value>
+  </data>
+  <data name="EnterHrefForm_LabelHref" xml:space="preserve">
+    <value>Href:</value>
+  </data>
+  <data name="EnterHrefForm_LabelTarget" xml:space="preserve">
+    <value>Цель:</value>
+  </data>
+  <data name="EnterHrefForm_Text" xml:space="preserve">
+    <value>Введите href</value>
+  </data>
+  <data name="EnterImageForm_BInsert" xml:space="preserve">
+    <value>Вставить изображение</value>
+  </data>
+  <data name="EnterImageForm_BCancel" xml:space="preserve">
+    <value>Отмена</value>
+  </data>
+  <data name="EnterImageForm_LabelText" xml:space="preserve">
+    <value>Текст:</value>
+  </data>
+  <data name="EnterImageForm_LabelHref" xml:space="preserve">
+    <value>Href:</value>
+  </data>
+  <data name="EnterImageForm_LabelAlign" xml:space="preserve">
+    <value>Выравнивание:</value>
+  </data>
+  <data name="EnterImageForm_Text" xml:space="preserve">
+    <value>Введите изображение</value>
+  </data>
+  <data name="FindReplaceForm_TabFind" xml:space="preserve">
+    <value>Найти</value>
+  </data>
+  <data name="FindReplaceForm_TabFind_ToolTipText" xml:space="preserve">
+    <value>Найти текст</value>
+  </data>
+  <data name="FindReplaceForm_TabReplace" xml:space="preserve">
+    <value>Заменить</value>
+  </data>
+  <data name="FindReplaceForm_TabReplace_ToolTipText" xml:space="preserve">
+    <value>Найти и заменить текст</value>
+  </data>
+  <data name="FindReplaceForm_LabelFind" xml:space="preserve">
+    <value>Найти:</value>
+  </data>
+  <data name="FindReplaceForm_BCancel" xml:space="preserve">
+    <value>Отмена</value>
+  </data>
+  <data name="FindReplaceForm_BFindNext" xml:space="preserve">
+    <value>Найти далее</value>
+  </data>
+  <data name="FindReplaceForm_LabelReplace" xml:space="preserve">
+    <value>Заменить  на:</value>
+  </data>
+  <data name="FindReplaceForm_BReplaceAll" xml:space="preserve">
+    <value>Заменить все</value>
+  </data>
+  <data name="FindReplaceForm_BReplace" xml:space="preserve">
+    <value>Заменить</value>
+  </data>
+  <data name="FindReplaceForm_BOptions" xml:space="preserve">
+    <value>Параметры</value>
+  </data>
+  <data name="FindReplaceForm_OptionMatchCase" xml:space="preserve">
+    <value>С учётом регистра</value>
+  </data>
+  <data name="FindReplaceForm_OptionMatchWhole" xml:space="preserve">
+    <value>Только слово целиком</value>
+  </data>
+  <data name="FindReplaceForm_Text" xml:space="preserve">
+    <value>Найти и заменить</value>
+  </data>
+  <data name="FontAttributeForm_BCancel" xml:space="preserve">
+    <value>Отмена</value>
+  </data>
+  <data name="FontAttributeForm_BApply" xml:space="preserve">
+    <value>Применить</value>
+  </data>
+  <data name="FontAttributeForm_CheckBold" xml:space="preserve">
+    <value>Полужирный</value>
+  </data>
+  <data name="FontAttributeForm_CheckUnderline" xml:space="preserve">
+    <value>Подчёркнутый</value>
+  </data>
+  <data name="FontAttributeForm_CheckItalic" xml:space="preserve">
+    <value>Курсив</value>
+  </data>
+  <data name="FontAttributeForm_LabelSize" xml:space="preserve">
+    <value>Размер шрифта</value>
+  </data>
+  <data name="FontAttributeForm_CheckStrikeout" xml:space="preserve">
+    <value>Зачёркнутый</value>
+  </data>
+  <data name="FontAttributeForm_CheckSubscript" xml:space="preserve">
+    <value>Подстрочный</value>
+  </data>
+  <data name="FontAttributeForm_CheckSuperscript" xml:space="preserve">
+    <value>Надстрочный</value>
+  </data>
+  <data name="FontAttributeForm_LabelName" xml:space="preserve">
+    <value>Имя шрифта</value>
+  </data>
+  <data name="FontAttributeForm_LabelSample" xml:space="preserve">
+    <value>Образец AaZa</value>
+  </data>
+  <data name="FontAttributeForm_Text" xml:space="preserve">
+    <value>Атрибуты шрифта</value>
+  </data>
+  <data name="TablePropertyForm_BCancel" xml:space="preserve">
+    <value>Отмена</value>
+  </data>
+  <data name="TablePropertyForm_BInsert" xml:space="preserve">
+    <value>Вставить</value>
+  </data>
+  <data name="TablePropertyForm_GroupCaption" xml:space="preserve">
+    <value>Свойства подписи</value>
+  </data>
+  <data name="TablePropertyForm_LabelLocation" xml:space="preserve">
+    <value>Расположение :</value>
+  </data>
+  <data name="TablePropertyForm_LabelCaptionAlign" xml:space="preserve">
+    <value>Выравнивание:</value>
+  </data>
+  <data name="TablePropertyForm_LabelCaption" xml:space="preserve">
+    <value>Подпись:</value>
+  </data>
+  <data name="TablePropertyForm_GroupLayout" xml:space="preserve">
+    <value>Свойства ячеек</value>
+  </data>
+  <data name="TablePropertyForm_LabelSpacing" xml:space="preserve">
+    <value>Интервал между ячейками:</value>
+  </data>
+  <data name="TablePropertyForm_LabelPadding" xml:space="preserve">
+    <value>Поля ячеек:</value>
+  </data>
+  <data name="TablePropertyForm_LabelRowColumn" xml:space="preserve">
+    <value>Строки и столбцы :</value>
+  </data>
+  <data name="TablePropertyForm_RadioWidthPixel" xml:space="preserve">
+    <value>Пиксели</value>
+  </data>
+  <data name="TablePropertyForm_RadioWidthPercent" xml:space="preserve">
+    <value>Процент</value>
+  </data>
+  <data name="TablePropertyForm_LabelWidth" xml:space="preserve">
+    <value>Ширина :</value>
+  </data>
+  <data name="TablePropertyForm_GroupTable" xml:space="preserve">
+    <value>Свойства таблицы</value>
+  </data>
+  <data name="TablePropertyForm_LabelBorderAlign" xml:space="preserve">
+    <value>Выравнивание:</value>
+  </data>
+  <data name="TablePropertyForm_LabelBorderSize" xml:space="preserve">
+    <value>Граница:</value>
+  </data>
+  <data name="TablePropertyForm_Text" xml:space="preserve">
+    <value>Свойства таблицы</value>
+  </data>
+  <data name="HtmlEditorControl_ToolstripTextCut" xml:space="preserve">
+    <value>Вырезать</value>
+  </data>
+  <data name="HtmlEditorControl_ToolstripTextCut_ToolTipText" xml:space="preserve">
+    <value>Вырезать</value>
+  </data>
+  <data name="HtmlEditorControl_ToolstripTextCopy" xml:space="preserve">
+    <value>Копировать</value>
+  </data>
+  <data name="HtmlEditorControl_ToolstripTextCopy_ToolTipText" xml:space="preserve">
+    <value>Копировать</value>
+  </data>
+  <data name="HtmlEditorControl_ToolstripTextPaste" xml:space="preserve">
+    <value>Вставить</value>
+  </data>
+  <data name="HtmlEditorControl_ToolstripTextPaste_ToolTipText" xml:space="preserve">
+    <value>Вставить</value>
+  </data>
+  <data name="HtmlEditorControl_ToolstripEditUndo" xml:space="preserve">
+    <value>Отменить</value>
+  </data>
+  <data name="HtmlEditorControl_ToolstripEditUndo_ToolTipText" xml:space="preserve">
+    <value>Отменить</value>
+  </data>
+  <data name="HtmlEditorControl_ToolstripEditRedo" xml:space="preserve">
+    <value>Повторить</value>
+  </data>
+  <data name="HtmlEditorControl_ToolstripEditRedo_ToolTipText" xml:space="preserve">
+    <value>Повторить</value>
+  </data>
+  <data name="HtmlEditorControl_ToolstripFormatBold" xml:space="preserve">
+    <value>Полужирный</value>
+  </data>
+  <data name="HtmlEditorControl_ToolstripFormatBold_ToolTipText" xml:space="preserve">
+    <value>Полужирный</value>
+  </data>
+  <data name="HtmlEditorControl_ToolstripFormatUnderline" xml:space="preserve">
+    <value>Подчёркнутый</value>
+  </data>
+  <data name="HtmlEditorControl_ToolstripFormatUnderline_ToolTipText" xml:space="preserve">
+    <value>Подчёркнутый</value>
+  </data>
+  <data name="HtmlEditorControl_ToolstripFormatItalic" xml:space="preserve">
+    <value>Курсив</value>
+  </data>
+  <data name="HtmlEditorControl_ToolstripFormatItalic_ToolTipText" xml:space="preserve">
+    <value>Курсив</value>
+  </data>
+  <data name="HtmlEditorControl_ToolstripFontDialog" xml:space="preserve">
+    <value>Изменить шрифт</value>
+  </data>
+  <data name="HtmlEditorControl_ToolstripFontDialog_ToolTipText" xml:space="preserve">
+    <value>Изменить шрифт</value>
+  </data>
+  <data name="HtmlEditorControl_ToolstripFontNormal" xml:space="preserve">
+    <value>Обычный</value>
+  </data>
+  <data name="HtmlEditorControl_ToolstripColorDialog" xml:space="preserve">
+    <value>Изменить цвет</value>
+  </data>
+  <data name="HtmlEditorControl_ToolstripColorDialog_ToolTipText" xml:space="preserve">
+    <value>Изменить цвет</value>
+  </data>
+  <data name="HtmlEditorControl_ToolstripFontIncrease" xml:space="preserve">
+    <value>Увеличить шрифт</value>
+  </data>
+  <data name="HtmlEditorControl_ToolstripFontIncrease_ToolTipText" xml:space="preserve">
+    <value>Увеличить шрифт</value>
+  </data>
+  <data name="HtmlEditorControl_ToolstripFontDecrease" xml:space="preserve">
+    <value>Уменьшить шрифт</value>
+  </data>
+  <data name="HtmlEditorControl_ToolstripFontDecrease_ToolTipText" xml:space="preserve">
+    <value>Уменьшить шрифт</value>
+  </data>
+  <data name="HtmlEditorControl_ToolstripJustifyLeft" xml:space="preserve">
+    <value>По левому краю</value>
+  </data>
+  <data name="HtmlEditorControl_ToolstripJustifyLeft_ToolTipText" xml:space="preserve">
+    <value>По левому краю</value>
+  </data>
+  <data name="HtmlEditorControl_ToolstripJustifyCenter" xml:space="preserve">
+    <value>По центру</value>
+  </data>
+  <data name="HtmlEditorControl_ToolstripJustifyCenter_ToolTipText" xml:space="preserve">
+    <value>По центру</value>
+  </data>
+  <data name="HtmlEditorControl_ToolstripJustifyRight" xml:space="preserve">
+    <value>По правому краю</value>
+  </data>
+  <data name="HtmlEditorControl_ToolstripJustifyRight_ToolTipText" xml:space="preserve">
+    <value>По правому краю</value>
+  </data>
+  <data name="HtmlEditorControl_ToolstripFontIndent" xml:space="preserve">
+    <value>Отступ</value>
+  </data>
+  <data name="HtmlEditorControl_ToolstripFontIndent_ToolTipText" xml:space="preserve">
+    <value>Отступ</value>
+  </data>
+  <data name="HtmlEditorControl_ToolstripFontOutdent" xml:space="preserve">
+    <value>Уменьшить отступ</value>
+  </data>
+  <data name="HtmlEditorControl_ToolstripFontOutdent_ToolTipText" xml:space="preserve">
+    <value>Уменьшить отступ</value>
+  </data>
+  <data name="HtmlEditorControl_ToolstripListOrdered" xml:space="preserve">
+    <value>Вставить нумерованный список</value>
+  </data>
+  <data name="HtmlEditorControl_ToolstripListOrdered_ToolTipText" xml:space="preserve">
+    <value>Вставить нумерованный список</value>
+  </data>
+  <data name="HtmlEditorControl_ToolstripListUnordered" xml:space="preserve">
+    <value>Вставить маркированный список</value>
+  </data>
+  <data name="HtmlEditorControl_ToolstripListUnordered_ToolTipText" xml:space="preserve">
+    <value>Вставить маркированный список</value>
+  </data>
+  <data name="HtmlEditorControl_ToolstripInsertLine" xml:space="preserve">
+    <value>Вставить линию</value>
+  </data>
+  <data name="HtmlEditorControl_ToolstripInsertLine_ToolTipText" xml:space="preserve">
+    <value>Вставить линию</value>
+  </data>
+  <data name="HtmlEditorControl_ToolstripInsertTable" xml:space="preserve">
+    <value>Вставить таблицу</value>
+  </data>
+  <data name="HtmlEditorControl_ToolstripInsertTable_ToolTipText" xml:space="preserve">
+    <value>Вставить таблицу</value>
+  </data>
+  <data name="HtmlEditorControl_ToolstripInsertImage" xml:space="preserve">
+    <value>Вставить изображение</value>
+  </data>
+  <data name="HtmlEditorControl_ToolstripInsertImage_ToolTipText" xml:space="preserve">
+    <value>Вставить изображение</value>
+  </data>
+  <data name="HtmlEditorControl_ToolstripInsertLink" xml:space="preserve">
+    <value>Вставить ссылку</value>
+  </data>
+  <data name="HtmlEditorControl_ToolstripInsertLink_ToolTipText" xml:space="preserve">
+    <value>Вставить ссылку</value>
+  </data>
+  <data name="HtmlEditorControl_ToolstripFindReplace" xml:space="preserve">
+    <value>Найти и заменить</value>
+  </data>
+  <data name="HtmlEditorControl_ToolstripFindReplace_ToolTipText" xml:space="preserve">
+    <value>Найти и заменить</value>
+  </data>
+  <data name="HtmlEditorControl_ToolstripDocumentPrint" xml:space="preserve">
+    <value>Печать документа</value>
+  </data>
+  <data name="HtmlEditorControl_ToolstripDocumentPrint_ToolTipText" xml:space="preserve">
+    <value>Печать документа</value>
+  </data>
+  <data name="HtmlEditorControl_ContextTable" xml:space="preserve">
+    <value>Таблица</value>
+  </data>
+  <data name="HtmlEditorControl_ContextEdit" xml:space="preserve">
+    <value>Изменить</value>
+  </data>
+  <data name="HtmlEditorControl_ContextDocument" xml:space="preserve">
+    <value>Документ</value>
+  </data>
+  <data name="HtmlEditorControl_ContextFormat" xml:space="preserve">
+    <value>Формат</value>
+  </data>
+  <data name="HtmlEditorControl_ContextJustify" xml:space="preserve">
+    <value>По ширине</value>
+  </data>
+  <data name="HtmlEditorControl_ContextFormatting" xml:space="preserve">
+    <value>Форматирование</value>
+  </data>
+  <data name="HtmlEditorControl_ContextInsert" xml:space="preserve">
+    <value>Вставить</value>
+  </data>
+  <data name="HtmlEditorControl_ContextTableModify" xml:space="preserve">
+    <value>Свойства</value>
+  </data>
+  <data name="HtmlEditorControl_ContextTableInsertRow" xml:space="preserve">
+    <value>Вставить строку</value>
+  </data>
+  <data name="HtmlEditorControl_ContextTableDeleteRow" xml:space="preserve">
+    <value>Удалить строку</value>
+  </data>
+  <data name="HtmlEditorControl_ContextEditUndo" xml:space="preserve">
+    <value>Отменить правку</value>
+  </data>
+  <data name="HtmlEditorControl_ContextEditRedo" xml:space="preserve">
+    <value>Повторить</value>
+  </data>
+  <data name="HtmlEditorControl_ContextEditCut" xml:space="preserve">
+    <value>Вырезать</value>
+  </data>
+  <data name="HtmlEditorControl_ContextEditCopy" xml:space="preserve">
+    <value>Копировать</value>
+  </data>
+  <data name="HtmlEditorControl_ContextEditPaste" xml:space="preserve">
+    <value>Вставить</value>
+  </data>
+  <data name="HtmlEditorControl_ContextEditFindReplace" xml:space="preserve">
+    <value>Найти и заменить</value>
+  </data>
+  <data name="HtmlEditorControl_ContextEditUnselect" xml:space="preserve">
+    <value>Снять выбор</value>
+  </data>
+  <data name="HtmlEditorControl_ContextEditSelectAll" xml:space="preserve">
+    <value>Выбрать все</value>
+  </data>
+  <data name="HtmlEditorControl_ContextEditDelete" xml:space="preserve">
+    <value>Удалить</value>
+  </data>
+  <data name="HtmlEditorControl_ContextDocumentOpen" xml:space="preserve">
+    <value>Открыть</value>
+  </data>
+  <data name="HtmlEditorControl_ContextDocumentSave" xml:space="preserve">
+    <value>Сохранить как</value>
+  </data>
+  <data name="HtmlEditorControl_ContextDocumentPrint" xml:space="preserve">
+    <value>Печать</value>
+  </data>
+  <data name="HtmlEditorControl_ContextDocumentToolbar" xml:space="preserve">
+    <value>Панель инструментов</value>
+  </data>
+  <data name="HtmlEditorControl_ContextDocumentScrollbar" xml:space="preserve">
+    <value>Полоса прокрутки</value>
+  </data>
+  <data name="HtmlEditorControl_ContextDocumentWordwrap" xml:space="preserve">
+    <value>Перенос строк</value>
+  </data>
+  <data name="HtmlEditorControl_ContextDocumentOverwrite" xml:space="preserve">
+    <value>Перезаписать</value>
+  </data>
+  <data name="HtmlEditorControl_ContextFormatFontDialog" xml:space="preserve">
+    <value>Шрифт</value>
+  </data>
+  <data name="HtmlEditorControl_ContextFormatColorDialog" xml:space="preserve">
+    <value>Цвет шрифта</value>
+  </data>
+  <data name="HtmlEditorControl_ContextFormatNormal" xml:space="preserve">
+    <value>Обычный</value>
+  </data>
+  <data name="HtmlEditorControl_ContextFormatBold" xml:space="preserve">
+    <value>Полужирный</value>
+  </data>
+  <data name="HtmlEditorControl_ContextFormatItalic" xml:space="preserve">
+    <value>Курсив</value>
+  </data>
+  <data name="HtmlEditorControl_ContextFormatUnderline" xml:space="preserve">
+    <value>Подчёркнутый</value>
+  </data>
+  <data name="HtmlEditorControl_ContextFormatSuperscript" xml:space="preserve">
+    <value>Надстрочный</value>
+  </data>
+  <data name="HtmlEditorControl_ContextFormatSubscript" xml:space="preserve">
+    <value>Подстрочный</value>
+  </data>
+  <data name="HtmlEditorControl_ContextFormatStrikeout" xml:space="preserve">
+    <value>Зачёркнутый</value>
+  </data>
+  <data name="HtmlEditorControl_ContextFormatIncrease" xml:space="preserve">
+    <value>Увеличить шрифт</value>
+  </data>
+  <data name="HtmlEditorControl_ContextFormatDecrease" xml:space="preserve">
+    <value>Уменьшить шрифт</value>
+  </data>
+  <data name="HtmlEditorControl_ContextFormatIndent" xml:space="preserve">
+    <value>Отступ</value>
+  </data>
+  <data name="HtmlEditorControl_ContextFormatOutdent" xml:space="preserve">
+    <value>Уменьшить отступ</value>
+  </data>
+  <data name="HtmlEditorControl_ContextFormatListOrdered" xml:space="preserve">
+    <value>Нумерованный список</value>
+  </data>
+  <data name="HtmlEditorControl_ContextFormatListUnordered" xml:space="preserve">
+    <value>Список</value>
+  </data>
+  <data name="HtmlEditorControl_ContextJustifyLeft" xml:space="preserve">
+    <value>По левому краю</value>
+  </data>
+  <data name="HtmlEditorControl_ContextJustifyCenter" xml:space="preserve">
+    <value>По центру</value>
+  </data>
+  <data name="HtmlEditorControl_ContextJustifyRight" xml:space="preserve">
+    <value>По правому краю</value>
+  </data>
+  <data name="HtmlEditorControl_ContextFormattingNormal" xml:space="preserve">
+    <value>Обычный</value>
+  </data>
+  <data name="HtmlEditorControl_ContextFormattingHeading1" xml:space="preserve">
+    <value>Заголовок 1</value>
+  </data>
+  <data name="HtmlEditorControl_ContextFormattingHeading2" xml:space="preserve">
+    <value>Заголовок 2</value>
+  </data>
+  <data name="HtmlEditorControl_ContextFormattingHeading3" xml:space="preserve">
+    <value>Заголовок 3</value>
+  </data>
+  <data name="HtmlEditorControl_ContextFormattingHeading4" xml:space="preserve">
+    <value>Заголовок 4</value>
+  </data>
+  <data name="HtmlEditorControl_ContextFormattingHeading5" xml:space="preserve">
+    <value>Заголовок 5</value>
+  </data>
+  <data name="HtmlEditorControl_ContextFormattingFormatted" xml:space="preserve">
+    <value>Отформатировано</value>
+  </data>
+  <data name="HtmlEditorControl_ContextInsertLine" xml:space="preserve">
+    <value>Линия</value>
+  </data>
+  <data name="HtmlEditorControl_ContextInsertLink" xml:space="preserve">
+    <value>Ссылка</value>
+  </data>
+  <data name="HtmlEditorControl_ContextInsertImage" xml:space="preserve">
+    <value>Изображение</value>
+  </data>
+  <data name="HtmlEditorControl_ContextInsertText" xml:space="preserve">
+    <value>Текст</value>
+  </data>
+  <data name="HtmlEditorControl_ContextInsertHtml" xml:space="preserve">
+    <value>Html</value>
+  </data>
+  <data name="HtmlEditorControl_ContextInsertTable" xml:space="preserve">
+    <value>Таблица</value>
+  </data>
+  <data name="HtmlEditor_InnerTextBodyCannotBeSet" xml:space="preserve">
+    <value>Не удалось задать внутренний текст тела.</value>
+  </data>
+  <data name="HtmlEditor_InnerHtmlBodyCannotBeSet" xml:space="preserve">
+    <value>Не удалось задать внутренний HTML тела.</value>
+  </data>
+  <data name="HtmlEditor_InnerTextSelectionCannotBeSet" xml:space="preserve">
+    <value>Не удалось задать внутренний текст выделения.</value>
+  </data>
+  <data name="HtmlEditor_InnerHtmlSelectionCannotBeSet" xml:space="preserve">
+    <value>Не удалось задать внутренний HTML выделения.</value>
+  </data>
+  <data name="HtmlEditor_NotAHtmlDocument" xml:space="preserve">
+    <value>Не HTML-документ: {0}</value>
+  </data>
+  <data name="HtmlEditor_CannotLoadUrl" xml:space="preserve">
+    <value>Не удаётся загрузить URL: {0}</value>
+  </data>
+  <data name="HtmlEditor_CannotLoadDocument" xml:space="preserve">
+    <value>Не удаётся загрузить документ: {0}</value>
+  </data>
+  <data name="HtmlEditor_NotAValidFileName" xml:space="preserve">
+    <value>Недопустимое имя файла.</value>
+  </data>
+  <data name="HtmlEditor_ValueRange1To6" xml:space="preserve">
+    <value>Значение может быть только в диапазоне [1,6].</value>
+  </data>
+  <data name="HtmlEditor_InvalidSelectionForLine" xml:space="preserve">
+    <value>Недопустимое выделение для вставки линии.</value>
+  </data>
+  <data name="HtmlEditor_ImageOnlyOverImage" xml:space="preserve">
+    <value>Изображение можно вставить только поверх существующего изображения.</value>
+  </data>
+  <data name="HtmlEditor_SelectTextForLink" xml:space="preserve">
+    <value>Нужно выделить текст, из которого создаётся ссылка.</value>
+  </data>
+  <data name="HtmlEditor_InvalidFormatBlockSelection" xml:space="preserve">
+    <value>Недопустимое выделение блока формата.</value>
+  </data>
+  <data name="HtmlEditor_InvalidFontSelection" xml:space="preserve">
+    <value>Недопустимое выделение текста или шрифта.</value>
+  </data>
+  <data name="HtmlEditor_UnableToInsertRow" xml:space="preserve">
+    <value>Не удалось вставить новую строку</value>
+  </data>
+  <data name="HtmlEditor_RowNotSelected" xml:space="preserve">
+    <value>Строка в таблице не выбрана</value>
+  </data>
+  <data name="HtmlEditor_UnableToDeleteRow" xml:space="preserve">
+    <value>Не удалось удалить выбранную строку</value>
+  </data>
+  <data name="HtmlEditor_InvalidSelectionForTable" xml:space="preserve">
+    <value>Недопустимое выделение текста для вставки таблицы.</value>
+  </data>
+  <data name="HtmlEditor_CannotDeleteControls" xml:space="preserve">
+    <value>Не удаётся удалить все ранее выбранные элементы управления.</value>
+  </data>
+  <data name="HtmlEditor_UnableToModifyTable" xml:space="preserve">
+    <value>Не удалось изменить свойства таблицы HTML.</value>
+  </data>
+  <data name="HtmlEditor_UnableToReadTable" xml:space="preserve">
+    <value>Не удалось определить свойства таблицы HTML.</value>
+  </data>
+  <data name="HtmlEditor_UnknownError" xml:space="preserve">
+    <value>Неизвестная ошибка</value>
+  </data>
+  <data name="HtmlEditor_OperationError" xml:space="preserve">
+    <value>{0} Ошибка</value>
+  </data>
+  <data name="HtmlEditor_AllOccurrencesReplaced" xml:space="preserve">
+    <value>Все вхождения заменены!</value>
+  </data>
+  <data name="HtmlEditor_OccurrencesReplaced" xml:space="preserve">
+    <value>заменено вхождений: {0}</value>
+  </data>
+  <data name="HtmlEditor_NoMoreOccurrences" xml:space="preserve">
+    <value>Больше совпадений не найдено!</value>
+  </data>
+  <data name="HtmlEditor_LessOptions" xml:space="preserve">
+    <value>Меньше параметров</value>
+  </data>
+  <data name="HtmlEditor_MoreOptions" xml:space="preserve">
+    <value>Больше параметров</value>
+  </data>
+</root>

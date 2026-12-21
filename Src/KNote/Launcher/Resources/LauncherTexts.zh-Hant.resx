@@ -1,0 +1,54 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <resheader name="resmimetype">
+    <value>text/microsoft-resx</value>
+  </resheader>
+  <resheader name="version">
+    <value>2.0</value>
+  </resheader>
+  <resheader name="reader">
+    <value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <resheader name="writer">
+    <value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <data name="Launcher_PortNeedsNumber" xml:space="preserve">
+    <value>--port 需要 1024 到 65535 之間的數字。</value>
+  </data>
+  <data name="Launcher_DataNeedsFolder" xml:space="preserve">
+    <value>--data 需要一個資料夾。</value>
+  </data>
+  <data name="Launcher_ServerNeedsPath" xml:space="preserve">
+    <value>--server 需要 KNote.Server.dll 的路徑。</value>
+  </data>
+  <data name="Launcher_UnknownArgument" xml:space="preserve">
+    <value>未知的引數：{0}。</value>
+  </data>
+  <data name="Launcher_CouldNotBeStarted" xml:space="preserve">
+    <value>無法啟動 KNote：{0}</value>
+  </data>
+  <data name="Launcher_ServerNotFound" xml:space="preserve">
+    <value>在啟動器旁找不到 KNote 伺服器(server/KNote.Server.dll)。請重新安裝 KNote。</value>
+  </data>
+  <data name="Launcher_ServerDidNotStart" xml:space="preserve">
+    <value>KNote 伺服器未啟動。詳細資料在其記錄中: {0}</value>
+  </data>
+  <data name="Launcher_NotStartedYet" xml:space="preserve">
+    <value>KNote 尚未啟動：請在不帶 --port 的情況下開啟一次（它會自行選擇可用的連接埠）。</value>
+  </data>
+  <data name="Launcher_PortAppliesNextTime" xml:space="preserve">
+    <value>連接埠 {0} 將在下次啟動 KNote 時生效: 請先停止它(KNote.Launcher --stop)。</value>
+  </data>
+  <data name="Launcher_PortUsedByOtherKNote" xml:space="preserve">
+    <value>此電腦的連接埠 {0} 被此電腦另一位使用者的 KNote 使用。請使用其他連接埠開啟 KNote，例如: KNote.Launcher --port {1}</value>
+  </data>
+  <data name="Launcher_PortUsedByOtherProgram" xml:space="preserve">
+    <value>此電腦的連接埠 {0} 被另一個程式使用。請使用其他連接埠開啟 KNote，例如: KNote.Launcher --port {1}</value>
+  </data>
+  <data name="Launcher_RuntimesMissing" xml:space="preserve">
+    <value>KNote 需要 .NET Runtime 10 與 ASP.NET Core Runtime 10，這是 Microsoft 的免費元件：在 Windows 上，安裝 ASP.NET Core Hosting Bundle（包含兩者）；在 macOS 上，安裝 .NET 10 SDK；在 Linux 上，安裝套件 aspnetcore-runtime-10.0。請從 https://dotnet.microsoft.com/download/dotnet/10.0 下載，然後重新開啟 KNote。</value>
+  </data>
+  <data name="Launcher_ServerCouldNotBeStarted" xml:space="preserve">
+    <value>無法啟動 KNote 伺服器。</value>
+  </data>
+</root>

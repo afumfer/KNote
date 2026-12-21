@@ -1,0 +1,186 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <resheader name="resmimetype">
+    <value>text/microsoft-resx</value>
+  </resheader>
+  <resheader name="version">
+    <value>2.0</value>
+  </resheader>
+  <resheader name="reader">
+    <value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <resheader name="writer">
+    <value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <data name="AiDocumentProcessor_TheTranslationIsFinished" xml:space="preserve">
+    <value>Překlad je dokončen.</value>
+  </data>
+  <data name="AiDocumentSummarizer_ItsDescriptionWasWrittenByA" xml:space="preserve">
+    <value>Jeho popis napsal člověk: bez dotazu se nenahrazuje.</value>
+  </data>
+  <data name="AiDocumentSummarizer_TheModelGaveNoSummary" xml:space="preserve">
+    <value>Model {0} nedal žádné shrnutí.</value>
+  </data>
+  <data name="AiEmptyAnswer_TheAIModelEndedWithoutWriting" xml:space="preserve">
+    <value>*Model AI skončil, aniž by napsal odpověď. Zeptejte se znovu nebo zvolte jiný model.*</value>
+  </data>
+  <data name="AiKnowledgeExtractor_TheConceptsOfTheRequestAre" xml:space="preserve">
+    <value>Na koncepty požadavku se ptá AI: je potřeba model.</value>
+  </data>
+  <data name="AiPeriodSummarizer_ThePeriodOfTheSummaryIs" xml:space="preserve">
+    <value>Období shrnutí je povinné.</value>
+  </data>
+  <data name="AiPhotoDescriber_ThereIsNoAIProviderConfigured" xml:space="preserve">
+    <value>Není nakonfigurován žádný poskytovatel AI pro popis fotek.</value>
+  </data>
+  <data name="AiPhotoDescriber_TheModelCanTSeeImages" xml:space="preserve">
+    <value>Model {0} nevidí obrázky: k popisu fotek je potřeba model, který to umí (doporučený LLM repozitáře).</value>
+  </data>
+  <data name="AiPhotoDescriber_ThePhotoCouldNotBeRead" xml:space="preserve">
+    <value>Fotku se nepodařilo přečíst.</value>
+  </data>
+  <data name="AiPhotoDescriber_TheModelGaveNoDescription" xml:space="preserve">
+    <value>Model {0} nedal žádný popis.</value>
+  </data>
+  <data name="AiProviderTester_ThereIsNoAIProviderTo" xml:space="preserve">
+    <value>Není žádný poskytovatel AI k otestování.</value>
+  </data>
+  <data name="AiProviderTester_TheEmbeddingModelAnsweredInMs" xml:space="preserve">
+    <value>Model embeddingů odpověděl za {0} ms: vektory s {1} rozměry.</value>
+  </data>
+  <data name="AiProviderTester_TheModelAnsweredInMs" xml:space="preserve">
+    <value>Model odpověděl za {0} ms: "{1}".</value>
+  </data>
+  <data name="AiProviderTester_TheWebSearchKeyWorks" xml:space="preserve">
+    <value> Klíč pro hledání na webu funguje.</value>
+  </data>
+  <data name="AiProviderTester_TheProviderDidNotAnswerIn" xml:space="preserve">
+    <value>Poskytovatel neodpověděl do {0:0} sekund.</value>
+  </data>
+  <data name="AiProviderTester_OllamaDoesNotAnswerAtCheck" xml:space="preserve">
+    <value>Ollama na adrese {0} neodpovídá: zkontrolujte, že běží, a adresu. ({1})</value>
+  </data>
+  <data name="AiProviderTester_TheProviderCouldNotBeReached" xml:space="preserve">
+    <value>Poskytovatel není dostupný: zkontrolujte připojení k internetu. ({0})</value>
+  </data>
+  <data name="AiProviderTester_OllamaDoesNotHaveTheModel" xml:space="preserve">
+    <value>Ollama nemá model {0}: stáhněte ho pomocí "ollama pull {1}". ({2})</value>
+  </data>
+  <data name="AiProviderTester_TheProviderRefusedTheAPIKey" xml:space="preserve">
+    <value>Poskytovatel odmítl klíč API: zkontrolujte ho. ({0})</value>
+  </data>
+  <data name="AiResourceProcessor_ScannedPages" xml:space="preserve">
+    <value>Naskenované stránky</value>
+  </data>
+  <data name="AiResourceProcessor_Page" xml:space="preserve">
+    <value>{0}, stránka {1}</value>
+  </data>
+  <data name="AiSummaryEngine_TheContextOfTheModelTokens" xml:space="preserve">
+    <value>Kontext modelu ({0} tokenů) je pro toto shrnutí příliš malý: požádejte o kratší, nebo dejte jeho poskytovateli větší «Velikost kontextu».</value>
+  </data>
+  <data name="IKNoteAiToolsHost_ThisApplicationCanTRunThis" xml:space="preserve">
+    <value>Tato aplikace to nemůže spustit z asistenta.</value>
+  </data>
+  <data name="KnowledgeMaintenanceJob_TheRepositoryIsNoLongerOpen" xml:space="preserve">
+    <value>Repozitář už zde není otevřen.</value>
+  </data>
+  <data name="ResourcesMaintenanceJob_ThePhotosAndTheDocumentsCould" xml:space="preserve">
+    <value>Fotky a dokumenty se nepodařilo zpracovat.</value>
+  </data>
+  <data name="ScheduledSummariesJob_ThereIsNoEmailAccountIn" xml:space="preserve">
+    <value>V této instalaci není žádný e-mailový účet</value>
+  </data>
+  <data name="ScheduledSummariesJob_CanceledItIsMadeAgainIn" xml:space="preserve">
+    <value>{0}: zrušeno, vytvoří se znovu v dalším běhu</value>
+  </data>
+  <data name="ScheduledSummariesJob_TheSummaryCouldNotBeMade" xml:space="preserve">
+    <value>Shrnutí se nepodařilo vytvořit.</value>
+  </data>
+  <data name="ScheduledSummariesJob_AttemptOf" xml:space="preserve">
+    <value> (pokus {0} z {1})</value>
+  </data>
+  <data name="ScheduledSummariesJob_Note" xml:space="preserve">
+    <value>{0}: poznámka {1}{2}</value>
+  </data>
+  <data name="ScheduledSummariesJob_EmailedTo" xml:space="preserve">
+    <value>, odesláno e-mailem na {0}</value>
+  </data>
+  <data name="ScheduledSummariesJob_NotEmailed" xml:space="preserve">
+    <value> · neodesláno e-mailem: {0}</value>
+  </data>
+  <data name="ScheduledSummariesJob_TheNoteOfTheSummaryCould" xml:space="preserve">
+    <value>Poznámku shrnutí se nepodařilo přečíst: </value>
+  </data>
+  <data name="AiActionTools_SentOnlyIfKNoteSEmail" xml:space="preserve">
+    <value> (odesláno, jen pokud jsou zapnuté e-mailové alarmy KNote)</value>
+  </data>
+  <data name="AiActionTools_TheNoteIsOpenInAn" xml:space="preserve">
+    <value>Poznámka je otevřena v editoru: zavřete ho a zeptejte se znovu.</value>
+  </data>
+  <data name="AiActionTools_CreateTheNote" xml:space="preserve">
+    <value>Vytvořit poznámku ({0})</value>
+  </data>
+  <data name="AiActionTools_AddTo" xml:space="preserve">
+    <value>Přidat k #{0} ({1}): {2}</value>
+  </data>
+  <data name="AiActionTools_ReplaceTheWholeTextOfCharacters" xml:space="preserve">
+    <value>Nahradit celý text #{0} ({1}), {2} → {3} znaků</value>
+  </data>
+  <data name="AiActionTools_MoveFromTo" xml:space="preserve">
+    <value>Přesunout #{0} ({1}) z {2} do {3}</value>
+  </data>
+  <data name="AiActionTools_AttachTo" xml:space="preserve">
+    <value>Připojit {0} k #{1} ({2})</value>
+  </data>
+  <data name="AiActionTools_By" xml:space="preserve">
+    <value>, od {0}</value>
+  </data>
+  <data name="AiActionTools_TaskOnFor" xml:space="preserve">
+    <value>Úkol v #{0} ({1}) pro {2}{3}: {4}</value>
+  </data>
+  <data name="AiActionTools_Alarm" xml:space="preserve">
+    <value>Alarm</value>
+  </data>
+  <data name="AiActionTools_EmailAlarm" xml:space="preserve">
+    <value>E-mailový alarm</value>
+  </data>
+  <data name="AiActionTools_On" xml:space="preserve">
+    <value>{0} u #{1} ({2}), {3}{4}: {5}{6}</value>
+  </data>
+  <data name="AiActionTools_Empty" xml:space="preserve">
+    <value>(prázdné)</value>
+  </data>
+  <data name="AiActionTools_Of" xml:space="preserve">
+    <value>{0} z #{1} ({2}): {3} → {4}</value>
+  </data>
+  <data name="AiActionTools_As" xml:space="preserve">
+    <value>, jako {0}</value>
+  </data>
+  <data name="AiActionTools_RelateTo" xml:space="preserve">
+    <value>Propojit #{0} ({1}) s #{2} ({3}){4}</value>
+  </data>
+  <data name="AiActionTools_CreateTheFolderIn" xml:space="preserve">
+    <value>Vytvořit složku {0} v {1}</value>
+  </data>
+  <data name="AiTools_CreatedTheNote" xml:space="preserve">
+    <value>Vytvořena poznámka #{0} ({1})</value>
+  </data>
+  <data name="Action_TagsAdd" xml:space="preserve">
+    <value>Štítky #{0} ({1}): přidat {2}</value>
+  </data>
+  <data name="Action_TagsRemove" xml:space="preserve">
+    <value>Štítky #{0} ({1}): odebrat {2}</value>
+  </data>
+  <data name="Action_TagsAddAndRemove" xml:space="preserve">
+    <value>Štítky #{0} ({1}): přidat {2} a odebrat {3}</value>
+  </data>
+  <data name="ProviderTest_WebSearchKeyFails" xml:space="preserve">
+    <value>{0} Klíč pro vyhledávání na webu ale nefunguje: {1}</value>
+  </data>
+  <data name="ProviderTest_NotAnEmbeddingModel" xml:space="preserve">
+    <value>Model {0} nelze použít jako model embeddingů. ({1})</value>
+  </data>
+  <data name="ProviderTest_NotAChatModel" xml:space="preserve">
+    <value>Model {0} nelze použít jako chatovací model. ({1})</value>
+  </data>
+</root>

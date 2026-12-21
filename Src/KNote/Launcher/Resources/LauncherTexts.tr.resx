@@ -1,0 +1,54 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <resheader name="resmimetype">
+    <value>text/microsoft-resx</value>
+  </resheader>
+  <resheader name="version">
+    <value>2.0</value>
+  </resheader>
+  <resheader name="reader">
+    <value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <resheader name="writer">
+    <value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <data name="Launcher_PortNeedsNumber" xml:space="preserve">
+    <value>--port 1024 ile 65535 arasında bir sayı gerektirir.</value>
+  </data>
+  <data name="Launcher_DataNeedsFolder" xml:space="preserve">
+    <value>--data bir klasör gerektirir.</value>
+  </data>
+  <data name="Launcher_ServerNeedsPath" xml:space="preserve">
+    <value>--server, KNote.Server.dll yolunu gerektirir.</value>
+  </data>
+  <data name="Launcher_UnknownArgument" xml:space="preserve">
+    <value>Bilinmeyen bağımsız değişken: {0}.</value>
+  </data>
+  <data name="Launcher_CouldNotBeStarted" xml:space="preserve">
+    <value>KNote başlatılamadı: {0}</value>
+  </data>
+  <data name="Launcher_ServerNotFound" xml:space="preserve">
+    <value>KNote sunucusu başlatıcının yanında bulunamadı (server/KNote.Server.dll). KNote'u yeniden yükleyin.</value>
+  </data>
+  <data name="Launcher_ServerDidNotStart" xml:space="preserve">
+    <value>KNote sunucusu başlamadı. Ayrıntılar günlüklerinde: {0}</value>
+  </data>
+  <data name="Launcher_NotStartedYet" xml:space="preserve">
+    <value>KNote henüz başlatılmadı: bir kez --port olmadan açın (boş bir bağlantı noktasını kendisi seçer).</value>
+  </data>
+  <data name="Launcher_PortAppliesNextTime" xml:space="preserve">
+    <value>{0} bağlantı noktası KNote bir sonraki başlatıldığında uygulanır: önce onu durdurun (KNote.Launcher --stop).</value>
+  </data>
+  <data name="Launcher_PortUsedByOtherKNote" xml:space="preserve">
+    <value>Bu bilgisayarın {0} bağlantı noktası bu bilgisayarın başka bir kullanıcısının KNote'u tarafından kullanılıyor. KNote'u başka bir bağlantı noktasıyla açın, örneğin: KNote.Launcher --port {1}</value>
+  </data>
+  <data name="Launcher_PortUsedByOtherProgram" xml:space="preserve">
+    <value>Bu bilgisayarın {0} bağlantı noktası başka bir program tarafından kullanılıyor. KNote'u başka bir bağlantı noktasıyla açın, örneğin: KNote.Launcher --port {1}</value>
+  </data>
+  <data name="Launcher_RuntimesMissing" xml:space="preserve">
+    <value>KNote, Microsoft'un ücretsiz bileşenleri olan .NET Runtime 10 ve ASP.NET Core Runtime 10'u gerektirir: Windows'ta ASP.NET Core Hosting Bundle'ı kurun (ikisini de içerir); macOS'ta .NET 10 SDK'yı; Linux'ta aspnetcore-runtime-10.0 paketini. Bunları https://dotnet.microsoft.com/download/dotnet/10.0 adresinden indirip KNote'u yeniden açın.</value>
+  </data>
+  <data name="Launcher_ServerCouldNotBeStarted" xml:space="preserve">
+    <value>KNote sunucusu başlatılamadı.</value>
+  </data>
+</root>

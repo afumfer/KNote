@@ -1,0 +1,348 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <resheader name="resmimetype">
+    <value>text/microsoft-resx</value>
+  </resheader>
+  <resheader name="version">
+    <value>2.0</value>
+  </resheader>
+  <resheader name="reader">
+    <value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <resheader name="writer">
+    <value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <data name="Field_Folder" xml:space="preserve">
+    <value>Cartella</value>
+  </data>
+  <data name="Field_Topic" xml:space="preserve">
+    <value>Argomento</value>
+  </data>
+  <data name="Field_Tags" xml:space="preserve">
+    <value>Tag</value>
+  </data>
+  <data name="Field_Status" xml:space="preserve">
+    <value>Stato</value>
+  </data>
+  <data name="Field_Created" xml:space="preserve">
+    <value>Creata</value>
+  </data>
+  <data name="Field_Modified" xml:space="preserve">
+    <value>Modificata</value>
+  </data>
+  <data name="Field_Priority" xml:space="preserve">
+    <value>Priorità</value>
+  </data>
+  <data name="Field_NoteType" xml:space="preserve">
+    <value>Tipo di nota</value>
+  </data>
+  <data name="Field_Description" xml:space="preserve">
+    <value>Descrizione</value>
+  </data>
+  <data name="Field_Note" xml:space="preserve">
+    <value>Nota</value>
+  </data>
+  <data name="Field_Similarity" xml:space="preserve">
+    <value>Somiglianza</value>
+  </data>
+  <data name="Field_Repository" xml:space="preserve">
+    <value>Repository</value>
+  </data>
+  <data name="Field_Generated" xml:space="preserve">
+    <value>Generato</value>
+  </data>
+  <data name="Field_Attribute" xml:space="preserve">
+    <value>Attributo</value>
+  </data>
+  <data name="Field_Notes" xml:space="preserve">
+    <value>Note</value>
+  </data>
+  <data name="Report_PageOfPages" xml:space="preserve">
+    <value>Pagina {0} di {1}</value>
+  </data>
+  <data name="Report_NoTopic" xml:space="preserve">
+    <value>(Nessun argomento)</value>
+  </data>
+  <data name="Report_WebPage" xml:space="preserve">
+    <value>Pagina web: {0}</value>
+  </data>
+  <data name="Report_NoNotesInList" xml:space="preserve">
+    <value>Non ci sono note in questo elenco.</value>
+  </data>
+  <data name="Report_ListTextFilter" xml:space="preserve">
+    <value>Filtro di testo dell'elenco: {0}</value>
+  </data>
+  <data name="Report_FileNameFallback" xml:space="preserve">
+    <value>Report di KNote</value>
+  </data>
+  <data name="Report_NoteNotExists" xml:space="preserve">
+    <value>La nota non esiste.</value>
+  </data>
+  <data name="Report_NoFolderSelected" xml:space="preserve">
+    <value>Nessuna cartella selezionata.</value>
+  </data>
+  <data name="Hygiene_Title" xml:space="preserve">
+    <value>Igiene del repository</value>
+  </data>
+  <data name="Hygiene_PossibleDuplicates" xml:space="preserve">
+    <value>Possibili duplicati</value>
+  </data>
+  <data name="Hygiene_PossibleDuplicatesHelp" xml:space="preserve">
+    <value>Coppie di note che dicono quasi la stessa cosa; possono anche essere due versioni o una traduzione. «Scarta», nella scheda «Collegamenti» di una delle due note, toglie una coppia da questo elenco.</value>
+  </data>
+  <data name="Hygiene_OtherNote" xml:space="preserve">
+    <value>Altra nota</value>
+  </data>
+  <data name="Hygiene_ShortForgotten" xml:space="preserve">
+    <value>Note brevi dimenticate</value>
+  </data>
+  <data name="Hygiene_ShortForgottenHelp" xml:space="preserve">
+    <value>Meno di {0} caratteri, senza file, attività o allarmi attivi, e non modificate da {1} mesi.</value>
+  </data>
+  <data name="Hygiene_Characters" xml:space="preserve">
+    <value>Caratteri</value>
+  </data>
+  <data name="Hygiene_LonelyFolders" xml:space="preserve">
+    <value>Cartelle vuote o con una sola nota</value>
+  </data>
+  <data name="Hygiene_WithoutSubfolders" xml:space="preserve">
+    <value>Senza sottocartelle.</value>
+  </data>
+  <data name="Hygiene_ItsOnlyNote" xml:space="preserve">
+    <value>La sua unica nota</value>
+  </data>
+  <data name="Hygiene_Empty" xml:space="preserve">
+    <value>Vuoto</value>
+  </data>
+  <data name="Hygiene_SystemNote" xml:space="preserve">
+    <value>Una nota del sistema</value>
+  </data>
+  <data name="Hygiene_LostFiles" xml:space="preserve">
+    <value>File persi</value>
+  </data>
+  <data name="Hygiene_LostFilesHelp" xml:space="preserve">
+    <value>File che la loro nota elenca ancora ma che non sono nella cartella delle risorse. Copiali lì da un backup oppure, se non c'è, allegali di nuovo o eliminali dalla loro nota.</value>
+  </data>
+  <data name="Hygiene_File" xml:space="preserve">
+    <value>File</value>
+  </data>
+  <data name="Hygiene_NothingFound" xml:space="preserve">
+    <value>Nessun risultato.</value>
+  </data>
+  <data name="Detail_Title" xml:space="preserve">
+    <value>Dettagli della nota</value>
+  </data>
+  <data name="Detail_FileNameNew" xml:space="preserve">
+    <value>Nota - {0}</value>
+  </data>
+  <data name="Detail_FileName" xml:space="preserve">
+    <value>Nota {0} - {1}</value>
+  </data>
+  <data name="Detail_NoteNumber" xml:space="preserve">
+    <value>Numero della nota</value>
+  </data>
+  <data name="Detail_New" xml:space="preserve">
+    <value>(nuovo)</value>
+  </data>
+  <data name="Detail_FolderNumber" xml:space="preserve">
+    <value>Numero della cartella</value>
+  </data>
+  <data name="Detail_NewNote" xml:space="preserve">
+    <value>Nuova nota</value>
+  </data>
+  <data name="Detail_NewNoteNotice" xml:space="preserve">
+    <value>Non ancora salvato: stampato come mostrato nell'editor.</value>
+  </data>
+  <data name="Detail_UnsavedChanges" xml:space="preserve">
+    <value>Modifiche non salvate</value>
+  </data>
+  <data name="Detail_UnsavedChangesNotice" xml:space="preserve">
+    <value>Stampato come mostrato nell'editor, comprese le modifiche non ancora salvate.</value>
+  </data>
+  <data name="Detail_Properties" xml:space="preserve">
+    <value>Proprietà</value>
+  </data>
+  <data name="Detail_NoDescription" xml:space="preserve">
+    <value>Nessuna descrizione.</value>
+  </data>
+  <data name="Detail_Attributes" xml:space="preserve">
+    <value>Attributi</value>
+  </data>
+  <data name="Detail_NoAttributes" xml:space="preserve">
+    <value>Nessun attributo.</value>
+  </data>
+  <data name="Detail_Value" xml:space="preserve">
+    <value>Valore</value>
+  </data>
+  <data name="Detail_Resources" xml:space="preserve">
+    <value>Risorse</value>
+  </data>
+  <data name="Detail_NoResources" xml:space="preserve">
+    <value>Nessuna risorsa.</value>
+  </data>
+  <data name="Detail_Tasks" xml:space="preserve">
+    <value>Attività</value>
+  </data>
+  <data name="Detail_NoTasks" xml:space="preserve">
+    <value>Nessuna attività.</value>
+  </data>
+  <data name="Detail_Task" xml:space="preserve">
+    <value>Attività</value>
+  </data>
+  <data name="Detail_Responsible" xml:space="preserve">
+    <value>Responsabile</value>
+  </data>
+  <data name="Detail_Dates" xml:space="preserve">
+    <value>Date</value>
+  </data>
+  <data name="Detail_Effort" xml:space="preserve">
+    <value>Impegno</value>
+  </data>
+  <data name="Detail_Resolved" xml:space="preserve">
+    <value>Risolta</value>
+  </data>
+  <data name="Detail_Pending" xml:space="preserve">
+    <value>In sospeso</value>
+  </data>
+  <data name="Detail_PriorityN" xml:space="preserve">
+    <value>Priorità {0}</value>
+  </data>
+  <data name="Detail_Start" xml:space="preserve">
+    <value>Inizio</value>
+  </data>
+  <data name="Detail_End" xml:space="preserve">
+    <value>Fine</value>
+  </data>
+  <data name="Detail_ExpectedStart" xml:space="preserve">
+    <value>Inizio previsto</value>
+  </data>
+  <data name="Detail_ExpectedEnd" xml:space="preserve">
+    <value>Fine prevista</value>
+  </data>
+  <data name="Detail_Estimated" xml:space="preserve">
+    <value>Stimato</value>
+  </data>
+  <data name="Detail_Spent" xml:space="preserve">
+    <value>Impiegato</value>
+  </data>
+  <data name="Detail_Difficulty" xml:space="preserve">
+    <value>Difficoltà</value>
+  </data>
+  <data name="Detail_TraceNotes" xml:space="preserve">
+    <value>Collegamenti</value>
+  </data>
+  <data name="Detail_TraceNotesFrom" xml:space="preserve">
+    <value>Collegamenti da</value>
+  </data>
+  <data name="Detail_TraceNotesTo" xml:space="preserve">
+    <value>Collegamenti a</value>
+  </data>
+  <data name="Detail_None" xml:space="preserve">
+    <value>Nessuno.</value>
+  </data>
+  <data name="Detail_Number" xml:space="preserve">
+    <value>Numero</value>
+  </data>
+  <data name="Detail_Type" xml:space="preserve">
+    <value>Tipo</value>
+  </data>
+  <data name="Detail_Order" xml:space="preserve">
+    <value>Ordine</value>
+  </data>
+  <data name="Detail_Weight" xml:space="preserve">
+    <value>Peso</value>
+  </data>
+  <data name="Detail_FileKind" xml:space="preserve">
+    <value>FILE</value>
+  </data>
+  <data name="Book_Title" xml:space="preserve">
+    <value>Libro delle note</value>
+  </data>
+  <data name="Book_FileNamePrefix" xml:space="preserve">
+    <value>Libro</value>
+  </data>
+  <data name="Book_OneChapter" xml:space="preserve">
+    <value>1 capitolo</value>
+  </data>
+  <data name="Book_Chapters" xml:space="preserve">
+    <value>{0} capitoli</value>
+  </data>
+  <data name="Book_Contents" xml:space="preserve">
+    <value>Contenuti</value>
+  </data>
+  <data name="Book_Chapter" xml:space="preserve">
+    <value>Capitolo {0}</value>
+  </data>
+  <data name="Book_NoText" xml:space="preserve">
+    <value>Questa nota non ha testo.</value>
+  </data>
+  <data name="List_Title" xml:space="preserve">
+    <value>Elenco delle note</value>
+  </data>
+  <data name="List_NoFolderSelected" xml:space="preserve">
+    <value>(Nessuna cartella selezionata)</value>
+  </data>
+  <data name="List_SearchHeading" xml:space="preserve">
+    <value>Ricerca: {0}</value>
+  </data>
+  <data name="List_FilterHeading" xml:space="preserve">
+    <value>Filtro: {0}</value>
+  </data>
+  <data name="List_FolderNumber" xml:space="preserve">
+    <value>Cartella numero {0}</value>
+  </data>
+  <data name="List_SearchedByMeaning" xml:space="preserve">
+    <value>Cercato per significato</value>
+  </data>
+  <data name="List_SearchedIn" xml:space="preserve">
+    <value>Cercato in: {0}</value>
+  </data>
+  <data name="List_FileNamePrefix" xml:space="preserve">
+    <value>Note</value>
+  </data>
+  <data name="List_FileSearch" xml:space="preserve">
+    <value>Cerca {0}</value>
+  </data>
+  <data name="List_FileFilter" xml:space="preserve">
+    <value>Filtro {0}</value>
+  </data>
+  <data name="List_DescriptionAlsoTasks" xml:space="preserve">
+    <value>{0} (anche nelle attività)</value>
+  </data>
+  <data name="List_DescriptionAlsoResources" xml:space="preserve">
+    <value>{0} (anche nelle risorse)</value>
+  </data>
+  <data name="List_DescriptionAlsoBoth" xml:space="preserve">
+    <value>{0} (anche nelle attività e nelle risorse)</value>
+  </data>
+  <data name="List_FolderAndSubfolders" xml:space="preserve">
+    <value>{0} (e sottocartelle)</value>
+  </data>
+  <data name="List_TalksAbout" xml:space="preserve">
+    <value>Parla di</value>
+  </data>
+  <data name="List_NoCriteria" xml:space="preserve">
+    <value>(nessun criterio)</value>
+  </data>
+  <data name="List_ScopeTopic" xml:space="preserve">
+    <value>argomento</value>
+  </data>
+  <data name="List_ScopeDescription" xml:space="preserve">
+    <value>descrizione</value>
+  </data>
+  <data name="List_ScopeTasks" xml:space="preserve">
+    <value>attività</value>
+  </data>
+  <data name="List_ScopeResources" xml:space="preserve">
+    <value>risorse</value>
+  </data>
+  <data name="List_NotesOfLoaded" xml:space="preserve">
+    <value>{0} di {1}</value>
+  </data>
+  <data name="List_OneNote" xml:space="preserve">
+    <value>1 nota</value>
+  </data>
+  <data name="List_NotesCount" xml:space="preserve">
+    <value>{0} note</value>
+  </data>
+</root>

@@ -33,6 +33,8 @@ builder.Services.AddScoped<KntSignIn>();
 builder.Services.AddScoped<KntAccess>();
 
 builder.Services.AddRadzenComponents();
+// Radzen's own texts in the languages Radzen doesn't bring (Docs/Dev/Localizacion.md); after AddRadzenComponents, so this one is used.
+builder.Services.AddSingleton<Radzen.ILocalizer, KNote.Client.Helpers.RadzenTextsLocalizer>();
 
 var host = builder.Build();
 

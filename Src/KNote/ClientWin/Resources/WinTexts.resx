@@ -3350,7 +3350,7 @@
     <value>&amp;Update now</value>
   </data>
   <data name="RepositorySemanticIndex_TheRepositoryHasNoEmbeddingModel" xml:space="preserve">
-    <value>The repository has no embedding model: choose one in Â«Repository modelsÂ» to create its index.</value>
+    <value>The repository has no embedding model: choose one in «Repository models» to create its index.</value>
   </data>
   <data name="RepositorySemanticIndex_Model" xml:space="preserve">
     <value>{0} · model {1}</value>

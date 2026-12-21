@@ -1,0 +1,4137 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <resheader name="resmimetype">
+    <value>text/microsoft-resx</value>
+  </resheader>
+  <resheader name="version">
+    <value>2.0</value>
+  </resheader>
+  <resheader name="reader">
+    <value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <resheader name="writer">
+    <value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <data name="Appearance_Title" xml:space="preserve">
+    <value>모양</value>
+  </data>
+  <data name="Appearance_LanguageHelp" xml:space="preserve">
+    <value>선택한 언어로 앱이 다시 시작됩니다.</value>
+  </data>
+  <data name="ChatRoomHub_TheChatRoomIsForStaff" xml:space="preserve">
+    <value>채팅방은 Staff 사용자용입니다.</value>
+  </data>
+  <data name="ChatRoomHub_ChatRoom" xml:space="preserve">
+    <value>채팅방</value>
+  </data>
+  <data name="ChatRoomHub_TheImageCouldNotBeSent" xml:space="preserve">
+    <value>이미지를 보낼 수 없습니다({0} {1}).</value>
+  </data>
+  <data name="ChatRoomHub_TheImageCouldNotBeSent2" xml:space="preserve">
+    <value>이미지를 보낼 수 없습니다: {0}</value>
+  </data>
+  <data name="ChatRoomHub_TheImageCouldNotBeSent3" xml:space="preserve">
+    <value>이미지를 보낼 수 없습니다.</value>
+  </data>
+  <data name="ChatRoomHub_ChatRoom2" xml:space="preserve">
+    <value>채팅방 - {0}</value>
+  </data>
+  <data name="ChatRoomHub_NotConnectedToTheChatRoom" xml:space="preserve">
+    <value>채팅방에 연결되지 않았습니다.</value>
+  </data>
+  <data name="Base_ErrorTheWebServerDidNot" xml:space="preserve">
+    <value>오류. 웹 서버가 {0:0}초 안에 응답하지 않았습니다.</value>
+  </data>
+  <data name="Base_ErrorTheWebServerCouldNot" xml:space="preserve">
+    <value>오류. 웹 서버에 연결할 수 없습니다: {0}</value>
+  </data>
+  <data name="Base_TheSessionHasEndedSignIn" xml:space="preserve">
+    <value>세션이 종료되었습니다. 다시 로그인하세요.</value>
+  </data>
+  <data name="Base_ErrorTheWebServerHasResponded" xml:space="preserve">
+    <value>오류. 웹 서버가 다음 메시지로 응답했습니다: StatusCode - {0}. Reason Phrase - {1}</value>
+  </data>
+  <data name="Base_TheActionHasBeenExecuted" xml:space="preserve">
+    <value>작업 '{0}'을(를) 실행했습니다.</value>
+  </data>
+  <data name="Base_TheRequestWasCancelled" xml:space="preserve">
+    <value>요청이 취소되었습니다.</value>
+  </data>
+  <data name="AiAssistantWebApi_AIAssistant" xml:space="preserve">
+    <value>AI 어시스턴트</value>
+  </data>
+  <data name="AiAssistantWebApi_RunTheActionsOfTheAI" xml:space="preserve">
+    <value>AI 어시스턴트의 작업 실행</value>
+  </data>
+  <data name="AiAssistantWebApi_GetWhatTheAIModelCan" xml:space="preserve">
+    <value>AI 모델이 할 수 있는 것 가져오기</value>
+  </data>
+  <data name="AiAssistantWebApi_AttachTheFile" xml:space="preserve">
+    <value>파일 첨부</value>
+  </data>
+  <data name="AiAssistantWebApi_GetTheImageOfTheConversation" xml:space="preserve">
+    <value>대화 이미지 가져오기</value>
+  </data>
+  <data name="AiAssistantWebApi_GetAIProviders" xml:space="preserve">
+    <value>AI 공급자 가져오기</value>
+  </data>
+  <data name="AiAssistantWebApi_GetAISessions" xml:space="preserve">
+    <value>AI 세션 가져오기</value>
+  </data>
+  <data name="AiAssistantWebApi_FindAISessions" xml:space="preserve">
+    <value>AI 세션 찾기</value>
+  </data>
+  <data name="AiAssistantWebApi_GetAISession" xml:space="preserve">
+    <value>AI 세션 가져오기</value>
+  </data>
+  <data name="AiAssistantWebApi_SaveAISession" xml:space="preserve">
+    <value>AI 세션 저장</value>
+  </data>
+  <data name="AiAssistantWebApi_ErrorTheAnswerWasInterrupted" xml:space="preserve">
+    <value>오류. 응답이 중단되었습니다: {0}</value>
+  </data>
+  <data name="AlarmWebApi_CheckAlarms" xml:space="preserve">
+    <value>알람 확인</value>
+  </data>
+  <data name="AlarmWebApi_AlarmNotices" xml:space="preserve">
+    <value>알람 알림</value>
+  </data>
+  <data name="AtlasWebApi_RepositoryProfile" xml:space="preserve">
+    <value>저장소 프로필</value>
+  </data>
+  <data name="AtlasWebApi_CreateTheProfile" xml:space="preserve">
+    <value>프로필 만들기</value>
+  </data>
+  <data name="AtlasWebApi_FillInFoldersAndTypes" xml:space="preserve">
+    <value>폴더와 유형 채우기</value>
+  </data>
+  <data name="AtlasWebApi_Glossary" xml:space="preserve">
+    <value>용어집</value>
+  </data>
+  <data name="AtlasWebApi_CreateTheGlossary" xml:space="preserve">
+    <value>용어집 만들기</value>
+  </data>
+  <data name="AtlasWebApi_ProposedTerms" xml:space="preserve">
+    <value>제안된 용어</value>
+  </data>
+  <data name="AtlasWebApi_AcceptTheTerm" xml:space="preserve">
+    <value>용어 수락</value>
+  </data>
+  <data name="AtlasWebApi_DismissTheTerm" xml:space="preserve">
+    <value>용어 무시</value>
+  </data>
+  <data name="AtlasWebApi_TaskInstructions" xml:space="preserve">
+    <value>작업 지침</value>
+  </data>
+  <data name="AtlasWebApi_CustomizeTheTask" xml:space="preserve">
+    <value>작업 사용자 지정</value>
+  </data>
+  <data name="AtlasWebApi_WhatTheAIReceives" xml:space="preserve">
+    <value>AI가 받는 내용</value>
+  </data>
+  <data name="FolderWebApi_GetFolders" xml:space="preserve">
+    <value>폴더 가져오기</value>
+  </data>
+  <data name="FolderWebApi_GetHomeFolders" xml:space="preserve">
+    <value>홈 폴더 가져오기</value>
+  </data>
+  <data name="FolderWebApi_GetFolder" xml:space="preserve">
+    <value>폴더 가져오기</value>
+  </data>
+  <data name="FolderWebApi_GetFolderPath" xml:space="preserve">
+    <value>폴더 경로 가져오기</value>
+  </data>
+  <data name="FolderWebApi_SaveFolder" xml:space="preserve">
+    <value>폴더 저장</value>
+  </data>
+  <data name="FolderWebApi_DeleteFolder" xml:space="preserve">
+    <value>폴더 삭제</value>
+  </data>
+  <data name="FolderWebApi_SaveOrderOfNotes" xml:space="preserve">
+    <value>노트 순서 저장</value>
+  </data>
+  <data name="HistoryWebApi_GetTheHistoryOfTheNote" xml:space="preserve">
+    <value>노트 기록 가져오기</value>
+  </data>
+  <data name="HistoryWebApi_GetAVersionOfTheNote" xml:space="preserve">
+    <value>노트 버전 가져오기</value>
+  </data>
+  <data name="HistoryWebApi_CompareTheVersionsOfTheNote" xml:space="preserve">
+    <value>노트의 버전 비교</value>
+  </data>
+  <data name="HistoryWebApi_GetTheDeletedNotes" xml:space="preserve">
+    <value>삭제된 노트 가져오기</value>
+  </data>
+  <data name="HistoryWebApi_RecoverTheDeletedNote" xml:space="preserve">
+    <value>삭제된 노트 복구</value>
+  </data>
+  <data name="HistoryWebApi_RemoveTheDeletedNotePermanently" xml:space="preserve">
+    <value>삭제된 노트를 영구적으로 제거</value>
+  </data>
+  <data name="HistoryWebApi_GetTheChangesOfTheRepository" xml:space="preserve">
+    <value>저장소 변경 내용 가져오기</value>
+  </data>
+  <data name="HistoryWebApi_GetTheUsersOfTheChanges" xml:space="preserve">
+    <value>변경한 사용자 가져오기</value>
+  </data>
+  <data name="HistoryWebApi_GetTheRetentionOfTheHistory" xml:space="preserve">
+    <value>기록 보존 기간 가져오기</value>
+  </data>
+  <data name="HistoryWebApi_SaveTheRetentionOfTheHistory" xml:space="preserve">
+    <value>기록 보존 저장</value>
+  </data>
+  <data name="HistoryWebApi_RestoreAVersionOfTheNote" xml:space="preserve">
+    <value>노트 버전 복원</value>
+  </data>
+  <data name="JobWebApi_GetTheBackgroundJobs" xml:space="preserve">
+    <value>백그라운드 작업 가져오기</value>
+  </data>
+  <data name="JobWebApi_CancelTheBackgroundJob" xml:space="preserve">
+    <value>백그라운드 작업 취소</value>
+  </data>
+  <data name="JobWebApi_GetTheScheduledJobs" xml:space="preserve">
+    <value>예약된 작업 가져오기</value>
+  </data>
+  <data name="JobWebApi_RunTheJobNow" xml:space="preserve">
+    <value>지금 작업 실행</value>
+  </data>
+  <data name="JobWebApi_GetTheJobsSettings" xml:space="preserve">
+    <value>작업 설정 가져오기</value>
+  </data>
+  <data name="JobWebApi_SaveTheJobsSettings" xml:space="preserve">
+    <value>작업 설정 저장</value>
+  </data>
+  <data name="KAttributeWebApi_GetAttributes" xml:space="preserve">
+    <value>특성 가져오기</value>
+  </data>
+  <data name="KAttributeWebApi_GetAttributesForNoteType" xml:space="preserve">
+    <value>노트 유형의 특성 가져오기</value>
+  </data>
+  <data name="KAttributeWebApi_GetAttribute" xml:space="preserve">
+    <value>특성 가져오기</value>
+  </data>
+  <data name="KAttributeWebApi_SaveAttribute" xml:space="preserve">
+    <value>특성 저장</value>
+  </data>
+  <data name="KAttributeWebApi_DeleteAttribute" xml:space="preserve">
+    <value>특성 삭제</value>
+  </data>
+  <data name="KAttributeWebApi_GetAttributesTabulatedValues" xml:space="preserve">
+    <value>특성 표 값 가져오기</value>
+  </data>
+  <data name="KnowledgeWebApi_GetTheKnowledgeBase" xml:space="preserve">
+    <value>지식 베이스 가져오기</value>
+  </data>
+  <data name="KnowledgeWebApi_SaveTheSettingsOfTheKnowledge" xml:space="preserve">
+    <value>지식 베이스 설정 저장</value>
+  </data>
+  <data name="KnowledgeWebApi_CreateTheCard" xml:space="preserve">
+    <value>카드 만들기</value>
+  </data>
+  <data name="KnowledgeWebApi_ArchiveTheCard" xml:space="preserve">
+    <value>카드 보관</value>
+  </data>
+  <data name="KnowledgeWebApi_ReactivateTheCard" xml:space="preserve">
+    <value>카드 다시 활성화</value>
+  </data>
+  <data name="KnowledgeWebApi_KeepTheCard" xml:space="preserve">
+    <value>카드 유지</value>
+  </data>
+  <data name="KnowledgeWebApi_KeepTheCardAsEdited" xml:space="preserve">
+    <value>카드를 편집한 대로 유지</value>
+  </data>
+  <data name="KnowledgeWebApi_MarkTheContradictionAsReviewed" xml:space="preserve">
+    <value>모순을 검토함으로 표시</value>
+  </data>
+  <data name="KnowledgeWebApi_GetWhatIsToReviewIn" xml:space="preserve">
+    <value>지식 베이스에서 검토할 항목 가져오기</value>
+  </data>
+  <data name="KnowledgeWebApi_GetTheCandidatesOfTheKnowledge" xml:space="preserve">
+    <value>지식 베이스 후보 가져오기</value>
+  </data>
+  <data name="KnowledgeWebApi_AcceptTheCandidate" xml:space="preserve">
+    <value>후보 수락</value>
+  </data>
+  <data name="KnowledgeWebApi_AddToTheCard" xml:space="preserve">
+    <value>카드에 추가</value>
+  </data>
+  <data name="KnowledgeWebApi_DismissTheCandidate" xml:space="preserve">
+    <value>후보 무시</value>
+  </data>
+  <data name="KnowledgeWebApi_ProposeTheCard" xml:space="preserve">
+    <value>카드 제안</value>
+  </data>
+  <data name="LocalWebApi_GetRepositories" xml:space="preserve">
+    <value>저장소 가져오기</value>
+  </data>
+  <data name="LocalWebApi_AddRepository" xml:space="preserve">
+    <value>저장소 추가</value>
+  </data>
+  <data name="LocalWebApi_DefaultRepository" xml:space="preserve">
+    <value>기본 저장소</value>
+  </data>
+  <data name="LocalWebApi_RenameRepository" xml:space="preserve">
+    <value>저장소 이름 바꾸기</value>
+  </data>
+  <data name="LocalWebApi_UnlinkRepository" xml:space="preserve">
+    <value>저장소 연결 해제</value>
+  </data>
+  <data name="LocalWebApi_SaveAIProviders" xml:space="preserve">
+    <value>AI 공급자 저장</value>
+  </data>
+  <data name="LocalWebApi_TestAIProvider" xml:space="preserve">
+    <value>AI 공급자 테스트</value>
+  </data>
+  <data name="LocalWebApi_GetEMailSettings" xml:space="preserve">
+    <value>이메일 설정 가져오기</value>
+  </data>
+  <data name="LocalWebApi_SaveEMailSettings" xml:space="preserve">
+    <value>이메일 설정 저장</value>
+  </data>
+  <data name="LocalWebApi_GetServerSettings" xml:space="preserve">
+    <value>서버 설정 가져오기</value>
+  </data>
+  <data name="LocalWebApi_SavePort" xml:space="preserve">
+    <value>포트 저장</value>
+  </data>
+  <data name="LocalWebApi_SaveBackgroundWork" xml:space="preserve">
+    <value>백그라운드 작업 저장</value>
+  </data>
+  <data name="LocalWebApi_StopLocalServer" xml:space="preserve">
+    <value>로컬 서버 중지</value>
+  </data>
+  <data name="NoteTypeWebApi_GetNoteTypes" xml:space="preserve">
+    <value>노트 유형 가져오기</value>
+  </data>
+  <data name="NoteTypeWebApi_GetNoteType" xml:space="preserve">
+    <value>노트 유형 가져오기</value>
+  </data>
+  <data name="NoteTypeWebApi_SaveNoteType" xml:space="preserve">
+    <value>노트 유형 저장</value>
+  </data>
+  <data name="NoteTypeWebApi_DeleteNoteType" xml:space="preserve">
+    <value>노트 유형 삭제</value>
+  </data>
+  <data name="NoteTypeWebApi_AddNoteType" xml:space="preserve">
+    <value>노트 유형 추가</value>
+  </data>
+  <data name="NoteWebApi_GetHomeNotes" xml:space="preserve">
+    <value>홈 노트 가져오기</value>
+  </data>
+  <data name="NoteWebApi_GetNotesFromSearchString" xml:space="preserve">
+    <value>검색 문자열에서 노트 가져오기</value>
+  </data>
+  <data name="NoteWebApi_GetNotesFromFilter" xml:space="preserve">
+    <value>필터에서 노트 가져오기</value>
+  </data>
+  <data name="NoteWebApi_GetNote" xml:space="preserve">
+    <value>노트 가져오기</value>
+  </data>
+  <data name="NoteWebApi_ShowNote" xml:space="preserve">
+    <value>노트 표시</value>
+  </data>
+  <data name="NoteWebApi_NewNote" xml:space="preserve">
+    <value>새 노트</value>
+  </data>
+  <data name="NoteWebApi_SaveNote" xml:space="preserve">
+    <value>노트 저장</value>
+  </data>
+  <data name="NoteWebApi_DeleteNote" xml:space="preserve">
+    <value>노트 삭제</value>
+  </data>
+  <data name="NoteWebApi_GetNoteResources" xml:space="preserve">
+    <value>노트 리소스 가져오기</value>
+  </data>
+  <data name="NoteWebApi_SaveResouce" xml:space="preserve">
+    <value>리소스 저장</value>
+  </data>
+  <data name="NoteWebApi_DeleteResource" xml:space="preserve">
+    <value>리소스 삭제</value>
+  </data>
+  <data name="NoteWebApi_DescribePhotos" xml:space="preserve">
+    <value>사진 설명</value>
+  </data>
+  <data name="NoteWebApi_UploadResource" xml:space="preserve">
+    <value>리소스 업로드</value>
+  </data>
+  <data name="NoteWebApi_TheUploadCouldNotStartPart" xml:space="preserve">
+    <value>업로드를 시작할 수 없습니다: 페이지 일부를 불러올 수 없습니다.</value>
+  </data>
+  <data name="NoteWebApi_TheWebServerRefusedTheFile" xml:space="preserve">
+    <value>웹 서버가 크기 때문에 파일을 거부했습니다(KNote 허용 크기: {0}).</value>
+  </data>
+  <data name="NoteWebApi_TextOfTheDocument" xml:space="preserve">
+    <value>문서의 텍스트</value>
+  </data>
+  <data name="NoteWebApi_DescribePhoto" xml:space="preserve">
+    <value>사진 설명</value>
+  </data>
+  <data name="NoteWebApi_ShortSummaryOfTheDocument" xml:space="preserve">
+    <value>문서의 짧은 요약</value>
+  </data>
+  <data name="NoteWebApi_Thumbnail" xml:space="preserve">
+    <value>미리 보기</value>
+  </data>
+  <data name="NoteWebApi_PendingResources" xml:space="preserve">
+    <value>대기 중인 리소스</value>
+  </data>
+  <data name="NoteWebApi_ProcessPendingResources" xml:space="preserve">
+    <value>대기 중인 리소스 처리</value>
+  </data>
+  <data name="NoteWebApi_ProcessPendingResourcesProgress" xml:space="preserve">
+    <value>대기 중인 리소스 처리 진행률</value>
+  </data>
+  <data name="NoteWebApi_CancelProcessPendingResources" xml:space="preserve">
+    <value>대기 중인 리소스 처리 취소</value>
+  </data>
+  <data name="NoteWebApi_GetNoteTasks" xml:space="preserve">
+    <value>노트 작업 가져오기</value>
+  </data>
+  <data name="NoteWebApi_GetTasksPanel" xml:space="preserve">
+    <value>작업 패널 가져오기</value>
+  </data>
+  <data name="NoteWebApi_SaveNoteTask" xml:space="preserve">
+    <value>노트 작업 저장</value>
+  </data>
+  <data name="NoteWebApi_DeleteNoteTask" xml:space="preserve">
+    <value>노트 작업 삭제</value>
+  </data>
+  <data name="NoteWebApi_GetTraceNotes" xml:space="preserve">
+    <value>연결 가져오기</value>
+  </data>
+  <data name="NoteWebApi_SaveTraceNote" xml:space="preserve">
+    <value>연결 저장</value>
+  </data>
+  <data name="NoteWebApi_DeleteTraceNote" xml:space="preserve">
+    <value>연결 삭제</value>
+  </data>
+  <data name="NoteWebApi_GetNoteAlarms" xml:space="preserve">
+    <value>노트 알람 가져오기</value>
+  </data>
+  <data name="NoteWebApi_NewAlarm" xml:space="preserve">
+    <value>새 알람</value>
+  </data>
+  <data name="NoteWebApi_SaveAlarm" xml:space="preserve">
+    <value>알람 저장</value>
+  </data>
+  <data name="NoteWebApi_DeleteAlarm" xml:space="preserve">
+    <value>알람 삭제</value>
+  </data>
+  <data name="NoteWebApi_GetAlarmsCalendar" xml:space="preserve">
+    <value>알람 달력 가져오기</value>
+  </data>
+  <data name="RelationsWebApi_SuggestedRelations" xml:space="preserve">
+    <value>제안된 관계</value>
+  </data>
+  <data name="RelationsWebApi_GraphOfTheNote" xml:space="preserve">
+    <value>노트의 그래프</value>
+  </data>
+  <data name="RelationsWebApi_ConfirmASuggestedRelation" xml:space="preserve">
+    <value>제안된 관계 확인</value>
+  </data>
+  <data name="RelationsWebApi_DismissASuggestedRelation" xml:space="preserve">
+    <value>제안된 관계 무시</value>
+  </data>
+  <data name="ReportWebApi_PrintNotesList" xml:space="preserve">
+    <value>노트 목록 인쇄</value>
+  </data>
+  <data name="ReportWebApi_PrintNotesListAsBook" xml:space="preserve">
+    <value>노트 목록을 책으로 인쇄</value>
+  </data>
+  <data name="ReportWebApi_ExportNotesListToCSV" xml:space="preserve">
+    <value>노트 목록을 CSV로 내보내기</value>
+  </data>
+  <data name="ReportWebApi_PrintNoteDetails" xml:space="preserve">
+    <value>노트 세부 정보 인쇄</value>
+  </data>
+  <data name="ReportWebApi_RepositoryHygiene" xml:space="preserve">
+    <value>저장소 정리</value>
+  </data>
+  <data name="SavedFilterWebApi_SavedFilters" xml:space="preserve">
+    <value>저장된 필터</value>
+  </data>
+  <data name="SavedFilterWebApi_SaveFilter" xml:space="preserve">
+    <value>필터 저장</value>
+  </data>
+  <data name="SavedFilterWebApi_DeleteFilter" xml:space="preserve">
+    <value>필터 삭제</value>
+  </data>
+  <data name="SemanticSearchWebApi_GetRepositoryModels" xml:space="preserve">
+    <value>저장소 모델 가져오기</value>
+  </data>
+  <data name="SemanticSearchWebApi_SaveRepositoryModels" xml:space="preserve">
+    <value>저장소 모델 저장</value>
+  </data>
+  <data name="SemanticSearchWebApi_GetServerModels" xml:space="preserve">
+    <value>서버 모델 가져오기</value>
+  </data>
+  <data name="SemanticSearchWebApi_GetSemanticIndexStatus" xml:space="preserve">
+    <value>의미 색인 상태 가져오기</value>
+  </data>
+  <data name="SemanticSearchWebApi_SemanticIndex" xml:space="preserve">
+    <value>의미 인덱스</value>
+  </data>
+  <data name="SemanticSearchWebApi_SemanticIndexProgress" xml:space="preserve">
+    <value>의미 인덱스 진행률</value>
+  </data>
+  <data name="SemanticSearchWebApi_CancelTheSemanticIndex" xml:space="preserve">
+    <value>의미 색인 취소</value>
+  </data>
+  <data name="SemanticSearchWebApi_RemoveASemanticIndex" xml:space="preserve">
+    <value>의미 인덱스 제거</value>
+  </data>
+  <data name="SemanticSearchWebApi_SearchByMeaning" xml:space="preserve">
+    <value>의미로 검색</value>
+  </data>
+  <data name="SemanticSearchWebApi_SimilarNotes" xml:space="preserve">
+    <value>비슷한 노트</value>
+  </data>
+  <data name="SemanticSearchWebApi_SearchEvaluation" xml:space="preserve">
+    <value>검색 평가</value>
+  </data>
+  <data name="SemanticSearchWebApi_EvaluateATestQuery" xml:space="preserve">
+    <value>테스트 쿼리 평가</value>
+  </data>
+  <data name="SemanticSearchWebApi_SaveTheEvaluationReport" xml:space="preserve">
+    <value>평가 보고서 저장</value>
+  </data>
+  <data name="ServerWebApi_ServerCapabilities" xml:space="preserve">
+    <value>서버 기능</value>
+  </data>
+  <data name="SummaryWebApi_EstimateTheSummary" xml:space="preserve">
+    <value>요약 예측</value>
+  </data>
+  <data name="SummaryWebApi_SummarizeOrTranslateDocument" xml:space="preserve">
+    <value>문서 요약 또는 번역</value>
+  </data>
+  <data name="SummaryWebApi_ProgressOfTheSummaries" xml:space="preserve">
+    <value>요약 진행률</value>
+  </data>
+  <data name="SummaryWebApi_CancelTheSummary" xml:space="preserve">
+    <value>요약 취소</value>
+  </data>
+  <data name="SummaryWebApi_TranslationsOfTheDocument" xml:space="preserve">
+    <value>문서의 번역</value>
+  </data>
+  <data name="SummaryWebApi_SavedExtractions" xml:space="preserve">
+    <value>저장된 추출</value>
+  </data>
+  <data name="SummaryWebApi_NoisePolicy" xml:space="preserve">
+    <value>노이즈 정책</value>
+  </data>
+  <data name="SummaryWebApi_SaveTheNoisePolicy" xml:space="preserve">
+    <value>노이즈 정책 저장</value>
+  </data>
+  <data name="SummaryWebApi_CountTheNoise" xml:space="preserve">
+    <value>노이즈 세기</value>
+  </data>
+  <data name="SummaryWebApi_ScheduledSummaries" xml:space="preserve">
+    <value>예약된 요약</value>
+  </data>
+  <data name="SummaryWebApi_SaveTheScheduledSummaries" xml:space="preserve">
+    <value>예약된 요약 저장</value>
+  </data>
+  <data name="SummaryWebApi_RunTheScheduledSummaryNow" xml:space="preserve">
+    <value>예약된 요약 지금 실행</value>
+  </data>
+  <data name="SummaryWebApi_PrepareTheSelection" xml:space="preserve">
+    <value>선택 준비</value>
+  </data>
+  <data name="SummaryWebApi_ClassifyDoubtfulNotes" xml:space="preserve">
+    <value>불확실한 노트 분류</value>
+  </data>
+  <data name="SummaryWebApi_SaveTheCorrectionsOfTheSelection" xml:space="preserve">
+    <value>선택 항목의 수정 내용 저장</value>
+  </data>
+  <data name="SystemValueWebApi_GetRepositoryName" xml:space="preserve">
+    <value>저장소 이름 가져오기</value>
+  </data>
+  <data name="SystemValueWebApi_GetTheMarkOfNoteCitations" xml:space="preserve">
+    <value>노트 인용 표시 가져오기</value>
+  </data>
+  <data name="SystemValueWebApi_TheMarkOfNoteCitationsRead" xml:space="preserve">
+    <value>읽은 노트 인용 표시가 올바르지 않습니다.</value>
+  </data>
+  <data name="SystemValueWebApi_SaveTheMarkOfNoteCitations" xml:space="preserve">
+    <value>노트 인용 표시 저장</value>
+  </data>
+  <data name="TraceNoteTypeWebApi_GetTraceNoteTypes" xml:space="preserve">
+    <value>연결 유형 가져오기</value>
+  </data>
+  <data name="TraceNoteTypeWebApi_GetTraceNoteType" xml:space="preserve">
+    <value>연결 유형 가져오기</value>
+  </data>
+  <data name="TraceNoteTypeWebApi_SaveTraceNoteType" xml:space="preserve">
+    <value>연결 유형 저장</value>
+  </data>
+  <data name="TraceNoteTypeWebApi_DeleteTraceNoteType" xml:space="preserve">
+    <value>연결 유형 삭제</value>
+  </data>
+  <data name="TraceNoteTypeWebApi_AddTraceNoteType" xml:space="preserve">
+    <value>연결 유형 추가</value>
+  </data>
+  <data name="UserWebApi_GetUsers" xml:space="preserve">
+    <value>사용자 가져오기</value>
+  </data>
+  <data name="UserWebApi_DeleteUser" xml:space="preserve">
+    <value>사용자 삭제</value>
+  </data>
+  <data name="UserWebApi_GetUser" xml:space="preserve">
+    <value>사용자 가져오기</value>
+  </data>
+  <data name="UserWebApi_SaveUser" xml:space="preserve">
+    <value>사용자 저장</value>
+  </data>
+  <data name="UserWebApi_SetPassword" xml:space="preserve">
+    <value>암호 설정</value>
+  </data>
+  <data name="UserWebApi_ForgotYourPassword" xml:space="preserve">
+    <value>암호를 잊으셨나요?</value>
+  </data>
+  <data name="UserWebApi_SetANewPassword" xml:space="preserve">
+    <value>새 암호 설정</value>
+  </data>
+  <data name="UserWebApi_GetProfile" xml:space="preserve">
+    <value>프로필 가져오기</value>
+  </data>
+  <data name="UserWebApi_SaveProfile" xml:space="preserve">
+    <value>프로필 저장</value>
+  </data>
+  <data name="UserWebApi_ChangePassword" xml:space="preserve">
+    <value>암호 변경</value>
+  </data>
+  <data name="UserWebApi_ErrorTheWebServerSAnswer" xml:space="preserve">
+    <value>오류. 웹 서버의 응답을 읽을 수 없습니다: {0}</value>
+  </data>
+  <data name="Windows_NoteWindow" xml:space="preserve">
+    <value>노트 창</value>
+  </data>
+  <data name="Windows_TheBrowserBlockedTheWindowAllow" xml:space="preserve">
+    <value>브라우저가 창을 차단했습니다: 이 사이트의 팝업을 허용하세요.</value>
+  </data>
+  <data name="Windows_Graph" xml:space="preserve">
+    <value>그래프</value>
+  </data>
+  <data name="Windows_AIAssistant" xml:space="preserve">
+    <value>AI 어시스턴트</value>
+  </data>
+  <data name="Windows_Note" xml:space="preserve">
+    <value>노트</value>
+  </data>
+  <data name="Windows_Window" xml:space="preserve">
+    <value>{0} 창</value>
+  </data>
+  <data name="Access_RequiresTheRoleOrAHigher" xml:space="preserve">
+    <value>{0}에는 {1} 이상의 역할이 필요합니다. 필요하면 관리자에게 요청하세요.</value>
+  </data>
+  <data name="Access_RequiresSigningInWithAUser" xml:space="preserve">
+    <value>{0}에는 {1} 이상의 역할을 가진 사용자로 로그인해야 합니다.</value>
+  </data>
+  <data name="Access_AccessDenied" xml:space="preserve">
+    <value>액세스 거부됨</value>
+  </data>
+  <data name="SignIn_Login" xml:space="preserve">
+    <value>{0} 로그인</value>
+  </data>
+  <data name="SignIn_ChangeRepository" xml:space="preserve">
+    <value>저장소 변경</value>
+  </data>
+  <data name="SignIn_YourUserHasNoOtherRepository" xml:space="preserve">
+    <value>사용자에게 이 서버의 다른 저장소가 없습니다.</value>
+  </data>
+  <data name="SignIn_YouAreStillInTheSame" xml:space="preserve">
+    <value>여전히 같은 저장소에 있습니다.</value>
+  </data>
+  <data name="SignIn_ChooseARepository" xml:space="preserve">
+    <value>저장소 선택</value>
+  </data>
+  <data name="SignIn_Register" xml:space="preserve">
+    <value>등록</value>
+  </data>
+  <data name="SignIn_TheUserCouldNotBeSigned" xml:space="preserve">
+    <value>사용자를 로그인시킬 수 없습니다.</value>
+  </data>
+  <data name="SignIn_Error" xml:space="preserve">
+    <value>오류</value>
+  </data>
+  <data name="SignIn_LoginUser" xml:space="preserve">
+    <value>사용자 로그인.</value>
+  </data>
+  <data name="SignIn_AuthenticatedUse" xml:space="preserve">
+    <value>인증된 사용.</value>
+  </data>
+  <data name="IJSRuntimeExtensionMethods_LoadPage" xml:space="preserve">
+    <value>페이지 불러오기</value>
+  </data>
+  <data name="IJSRuntimeExtensionMethods_ErrorPartOfThePageCould" xml:space="preserve">
+    <value>오류. 페이지의 일부({0})를 불러올 수 없습니다: 웹 서버에 연결할 수 없는 것 같습니다.</value>
+  </data>
+  <data name="FolderDialogs_NewFolder" xml:space="preserve">
+    <value>새 폴더</value>
+  </data>
+  <data name="FolderDialogs_EditFolder" xml:space="preserve">
+    <value>폴더 편집</value>
+  </data>
+  <data name="FolderDialogs_AreYouSureYouWantDelete" xml:space="preserve">
+    <value>폴더 - {0}을(를) 삭제하시겠습니까?</value>
+  </data>
+  <data name="FolderDialogs_Yes" xml:space="preserve">
+    <value>예</value>
+  </data>
+  <data name="FolderEdit_Loading" xml:space="preserve">
+    <value>불러오는 중 ...</value>
+  </data>
+  <data name="FolderEdit_InvalidFolderIdentifier" xml:space="preserve">
+    <value>폴더 식별자가 잘못되었습니다.</value>
+  </data>
+  <data name="FolderEdit_DoYouWantToLeaveThe" xml:space="preserve">
+    <value>페이지를 떠나 변경 내용을 잃으시겠습니까?</value>
+  </data>
+  <data name="Folder_General" xml:space="preserve">
+    <value>일반</value>
+  </data>
+  <data name="Folder_TheFolderSNameAndHow" xml:space="preserve">
+    <value>폴더 이름과 찾는 방법.</value>
+  </data>
+  <data name="Folder_Name" xml:space="preserve">
+    <value>이름</value>
+  </data>
+  <data name="Folder_FolderName" xml:space="preserve">
+    <value>폴더 이름</value>
+  </data>
+  <data name="Folder_Tags" xml:space="preserve">
+    <value>태그</value>
+  </data>
+  <data name="Folder_WordsToFindOrClassifyThe" xml:space="preserve">
+    <value>폴더를 찾거나 분류하는 단어.</value>
+  </data>
+  <data name="Folder_Order" xml:space="preserve">
+    <value>순서</value>
+  </data>
+  <data name="Folder_AmongItsSiblingFolders" xml:space="preserve">
+    <value>형제 폴더 사이에서.</value>
+  </data>
+  <data name="Folder_Location" xml:space="preserve">
+    <value>위치</value>
+  </data>
+  <data name="Folder_WhereTheFolderIsInThe" xml:space="preserve">
+    <value>폴더 트리에서 폴더의 위치.</value>
+  </data>
+  <data name="Folder_ParentFolder" xml:space="preserve">
+    <value>상위 폴더</value>
+  </data>
+  <data name="Folder_LeaveItEmptyForAFolder" xml:space="preserve">
+    <value>트리의 루트에 있는 폴더라면 비워 두세요.</value>
+  </data>
+  <data name="Folder_MoveToTheRoot" xml:space="preserve">
+    <value>루트로 이동</value>
+  </data>
+  <data name="Folder_NotesOrder" xml:space="preserve">
+    <value>노트 순서</value>
+  </data>
+  <data name="Folder_HowTheNotesOfThisFolder" xml:space="preserve">
+    <value>이 폴더의 노트를 나열하는 방법.</value>
+  </data>
+  <data name="Folder_Cancel" xml:space="preserve">
+    <value>취소</value>
+  </data>
+  <data name="Folder_Save" xml:space="preserve">
+    <value>저장</value>
+  </data>
+  <data name="Folder_Root" xml:space="preserve">
+    <value>(루트)</value>
+  </data>
+  <data name="Folder_ANewFolderInTheFolders" xml:space="preserve">
+    <value>폴더 트리의 새 폴더.</value>
+  </data>
+  <data name="Folder_Folder" xml:space="preserve">
+    <value>폴더 #{0}</value>
+  </data>
+  <data name="Folder_SaveFolder" xml:space="preserve">
+    <value>폴더 저장.</value>
+  </data>
+  <data name="Folder_IncorrectDataCheckTheRequiredAttributes" xml:space="preserve">
+    <value>데이터가 잘못되었습니다. 필수 특성을 확인하세요.</value>
+  </data>
+  <data name="Folder_ParentFolderCanTBeNull" xml:space="preserve">
+    <value>상위 폴더는 null일 수 없습니다.</value>
+  </data>
+  <data name="FolderNotesOrderEditor_Mode" xml:space="preserve">
+    <value>모드</value>
+  </data>
+  <data name="FolderNotesOrderEditor_OrderBy" xml:space="preserve">
+    <value>정렬 기준</value>
+  </data>
+  <data name="FolderNotesOrderEditor_Direction" xml:space="preserve">
+    <value>방향</value>
+  </data>
+  <data name="FolderNotesOrderEditor_NoteNumber" xml:space="preserve">
+    <value>노트 번호</value>
+  </data>
+  <data name="FolderNotesOrderEditor_FixedOrder" xml:space="preserve">
+    <value>고정 순서</value>
+  </data>
+  <data name="FolderNotesOrderEditor_LastOrderUsed" xml:space="preserve">
+    <value>마지막으로 사용한 순서</value>
+  </data>
+  <data name="FolderNotesOrderEditor_Number" xml:space="preserve">
+    <value>숫자</value>
+  </data>
+  <data name="FolderNotesOrderEditor_Topic" xml:space="preserve">
+    <value>주제</value>
+  </data>
+  <data name="FolderNotesOrderEditor_Priority" xml:space="preserve">
+    <value>우선순위</value>
+  </data>
+  <data name="FolderNotesOrderEditor_Status" xml:space="preserve">
+    <value>상태</value>
+  </data>
+  <data name="FolderNotesOrderEditor_ModificationDate" xml:space="preserve">
+    <value>수정 날짜</value>
+  </data>
+  <data name="FolderNotesOrderEditor_CreationDate" xml:space="preserve">
+    <value>생성 날짜</value>
+  </data>
+  <data name="FolderNotesOrderEditor_Ascending" xml:space="preserve">
+    <value>오름차순</value>
+  </data>
+  <data name="FolderNotesOrderEditor_Descending" xml:space="preserve">
+    <value>내림차순</value>
+  </data>
+  <data name="FolderNotesOrderEditor_NotesInThisFolderWillAlways" xml:space="preserve">
+    <value>이 폴더의 노트는 항상 다음 순서로 표시됩니다: {0}({1}).</value>
+  </data>
+  <data name="FolderNotesOrderEditor_TheCurrentOrderForThisFolder" xml:space="preserve">
+    <value>이 폴더의 현재 순서: {0}({1}) - 이 폴더의 노트를 정렬할 때마다 자동으로 업데이트됩니다.</value>
+  </data>
+  <data name="FolderNotesOrderEditor_ThisFolderWillFollowTheLast" xml:space="preserve">
+    <value>이 폴더는 노트에 마지막으로 적용한 정렬을 따릅니다. 아직 설정된 정렬이 없으므로 그동안 노트 번호가 사용됩니다.</value>
+  </data>
+  <data name="FolderNotesOrderEditor_NotesInThisFolderWillBe" xml:space="preserve">
+    <value>이 폴더의 노트는 노트 번호 순으로 표시됩니다.</value>
+  </data>
+  <data name="FoldersIndex_NewFolder" xml:space="preserve">
+    <value>새 폴더 ...</value>
+  </data>
+  <data name="FoldersIndex_EditFolder" xml:space="preserve">
+    <value>폴더 편집 ...</value>
+  </data>
+  <data name="FoldersIndex_DeleteFolder" xml:space="preserve">
+    <value>폴더 삭제 ...</value>
+  </data>
+  <data name="FoldersIndex_RefreshTree" xml:space="preserve">
+    <value>트리 새로 고침</value>
+  </data>
+  <data name="FoldersIndex_TheFoldersCouldNotBeLoaded" xml:space="preserve">
+    <value>폴더를 불러올 수 없습니다.</value>
+  </data>
+  <data name="FoldersIndex_Retry" xml:space="preserve">
+    <value>다시 시도</value>
+  </data>
+  <data name="FoldersIndex_LoadingTreeFolders" xml:space="preserve">
+    <value>폴더 트리 불러오는 중 ...</value>
+  </data>
+  <data name="FoldersIndex_Edit" xml:space="preserve">
+    <value>편집</value>
+  </data>
+  <data name="FoldersIndex_Delete" xml:space="preserve">
+    <value>삭제</value>
+  </data>
+  <data name="Index_NoNotesInYet" xml:space="preserve">
+    <value>아직 {0}에 노트가 없습니다</value>
+  </data>
+  <data name="Index_NoNotesInHomeYet" xml:space="preserve">
+    <value>아직 홈에 노트가 없습니다</value>
+  </data>
+  <data name="Index_TheNotesSavedInTheFolder" xml:space="preserve">
+    <value>폴더 {0}에 저장된 노트가 여기에 표시됩니다.</value>
+  </data>
+  <data name="Index_TheNotesSavedInTheHome" xml:space="preserve">
+    <value>Home 폴더에 저장된 노트가 여기에 표시됩니다.</value>
+  </data>
+  <data name="Index_AreYouSureYouWantDelete" xml:space="preserve">
+    <value>노트 - {0} - ({1})을(를) 삭제하시겠습니까?</value>
+  </data>
+  <data name="AlarmDetailPane_SelectAnAlarm" xml:space="preserve">
+    <value>알람 선택</value>
+  </data>
+  <data name="AlarmDetailPane_ClickAnAlarmInTheCalendar" xml:space="preserve">
+    <value>달력의 알람을 클릭하면 해당 노트와 함께 여기에 표시됩니다.</value>
+  </data>
+  <data name="AlarmDetailPane_ViewNote" xml:space="preserve">
+    <value>노트 보기</value>
+  </data>
+  <data name="AlarmDetailPane_EditNoteItsAlarms" xml:space="preserve">
+    <value>노트 편집(알람)</value>
+  </data>
+  <data name="AlarmDetailPane_ThisAlarmDoesnTFireIn" xml:space="preserve">
+    <value>이 알림은 현재 표시된 기간에 울리지 않습니다.</value>
+  </data>
+  <data name="AlarmDetailPane_Fires" xml:space="preserve">
+    <value>발생</value>
+  </data>
+  <data name="AlarmDetailPane_AndMoreTimesThatDay" xml:space="preserve">
+    <value> (그날 {0}번 더)</value>
+  </data>
+  <data name="AlarmDetailPane_NextActivation" xml:space="preserve">
+    <value>다음 활성화</value>
+  </data>
+  <data name="AlarmDetailPane_NoneDeactivated" xml:space="preserve">
+    <value>없음(비활성화됨)</value>
+  </data>
+  <data name="AlarmDetailPane_Periodicity" xml:space="preserve">
+    <value>주기</value>
+  </data>
+  <data name="AlarmDetailPane_Notification" xml:space="preserve">
+    <value>알림</value>
+  </data>
+  <data name="AlarmDetailPane_User" xml:space="preserve">
+    <value>사용자</value>
+  </data>
+  <data name="AlarmDetailPane_NoUser" xml:space="preserve">
+    <value>사용자 없음</value>
+  </data>
+  <data name="AlarmDetailPane_RepeatsSince" xml:space="preserve">
+    <value>반복 시작</value>
+  </data>
+  <data name="AlarmDetailPane_NoteCreated" xml:space="preserve">
+    <value>(노트 만들어짐)</value>
+  </data>
+  <data name="AlarmDetailPane_Deactivated" xml:space="preserve">
+    <value>비활성화됨</value>
+  </data>
+  <data name="AlarmDetailPane_Activated" xml:space="preserve">
+    <value>활성화됨</value>
+  </data>
+  <data name="AlarmDetailPane_AlreadyFired" xml:space="preserve">
+    <value>이미 발생함</value>
+  </data>
+  <data name="AlarmDetailPane_WillFire" xml:space="preserve">
+    <value>울릴 예정</value>
+  </data>
+  <data name="CitationMarkSettings_HowTheNotesCiteOtherNotes" xml:space="preserve">
+    <value>노트가 다른 노트를 인용하는 방법</value>
+  </data>
+  <data name="CitationMarkSettings_MarkOfNoteCitations" xml:space="preserve">
+    <value>노트 인용 표시</value>
+  </data>
+  <data name="CitationMarkSettings_TheMarkCouldNotBeLoaded" xml:space="preserve">
+    <value>표시를 불러올 수 없습니다.</value>
+  </data>
+  <data name="CitationMarkSettings_Mark" xml:space="preserve">
+    <value>표시</value>
+  </data>
+  <data name="CitationMarkSettings_DefaultValue" xml:space="preserve">
+    <value>기본값</value>
+  </data>
+  <data name="CitationMarkSettings_TheMarkIsOr1To" xml:space="preserve">
+    <value>표시는 "{0}" 또는 1~{1}개의 문자 뒤에 "#"를 붙인 것입니다(예: KN#).</value>
+  </data>
+  <data name="DeletedNotesDialog_RecoverDeletedNotes" xml:space="preserve">
+    <value>삭제된 노트 복구</value>
+  </data>
+  <data name="DeletedNotesDialog_OpenTheNote" xml:space="preserve">
+    <value>노트 열기</value>
+  </data>
+  <data name="DeletedNotesDialog_LoadingTheDeletedNotes" xml:space="preserve">
+    <value>삭제된 노트 불러오는 중 ...</value>
+  </data>
+  <data name="DeletedNotesDialog_1DeletedNote" xml:space="preserve">
+    <value>삭제된 노트 1개</value>
+  </data>
+  <data name="DeletedNotesDialog_DeletedNotes" xml:space="preserve">
+    <value>삭제된 노트 {0}개</value>
+  </data>
+  <data name="DeletedNotesDialog_SeeThisVersion" xml:space="preserve">
+    <value>이 버전 보기</value>
+  </data>
+  <data name="DeletedNotesDialog_Recover" xml:space="preserve">
+    <value>복구</value>
+  </data>
+  <data name="DeletedNotesDialog_RemovePermanently" xml:space="preserve">
+    <value>영구적으로 제거</value>
+  </data>
+  <data name="DeletedNotesDialog_Refresh" xml:space="preserve">
+    <value>새로 고침</value>
+  </data>
+  <data name="DeletedNotesDialog_TheDeletedNotesCouldNotBe" xml:space="preserve">
+    <value>삭제된 노트를 불러올 수 없습니다.</value>
+  </data>
+  <data name="DeletedNotesDialog_NoDeletedNotesToRecover" xml:space="preserve">
+    <value>복구할 삭제된 노트가 없습니다.</value>
+  </data>
+  <data name="DeletedNotesDialog_Folder" xml:space="preserve">
+    <value>폴더</value>
+  </data>
+  <data name="DeletedNotesDialog_Deleted" xml:space="preserve">
+    <value>삭제됨</value>
+  </data>
+  <data name="DeletedNotesDialog_By" xml:space="preserve">
+    <value>작성자</value>
+  </data>
+  <data name="DeletedNotesDialog_Close" xml:space="preserve">
+    <value>닫기</value>
+  </data>
+  <data name="DeletedNotesDialog_DeletedNotesAreKeptDaysTheir" xml:space="preserve">
+    <value>삭제된 노트는 {0}일 동안 보관됩니다. 해당 작업, 리소스, 알람, 관계는 복구되지 않습니다.</value>
+  </data>
+  <data name="DeletedNotesDialog_Version" xml:space="preserve">
+    <value>버전</value>
+  </data>
+  <data name="DeletedNotesDialog_RemovePermanentlyItsVersionsAreEmptied" xml:space="preserve">
+    <value>#{0} {1}을(를) 영구적으로 제거하시겠습니까? 버전이 비워지고 더 이상 복구할 수 없습니다.</value>
+  </data>
+  <data name="DeletedNotesDialog_Remove" xml:space="preserve">
+    <value>제거</value>
+  </data>
+  <data name="DescribeWithAiDialog_ADocumentNotReadYetIs" xml:space="preserve">
+    <value>아직 읽지 않은 문서는 먼저 읽습니다. 텍스트가 없는 스캔 문서는 페이지 받아쓰기를 기다립니다.</value>
+  </data>
+  <data name="DescribeWithAiDialog_ItsDescriptionWasWrittenByA" xml:space="preserve">
+    <value>설명은 사람이 작성했고 잠겨 있지 않습니다: AI가 이를(이름과 사실) 사용해 자체 설명을 작성하여 대체합니다. 되돌릴 수 없습니다.</value>
+  </data>
+  <data name="DescribeWithAiDialog_Summarize" xml:space="preserve">
+    <value>요약</value>
+  </data>
+  <data name="DescribeWithAiDialog_Describe" xml:space="preserve">
+    <value>설명</value>
+  </data>
+  <data name="HistoryRetentionSettings_HowLongTheVersionsOfThe" xml:space="preserve">
+    <value>노트 버전 보관 기간</value>
+  </data>
+  <data name="HistoryRetentionSettings_RetentionOfTheVersions" xml:space="preserve">
+    <value>버전 보존</value>
+  </data>
+  <data name="HistoryRetentionSettings_TheRetentionCouldNotBeLoaded" xml:space="preserve">
+    <value>보존을 불러올 수 없습니다.</value>
+  </data>
+  <data name="HistoryRetentionSettings_MonthsWithAllTheVersions" xml:space="preserve">
+    <value>모든 버전을 보관하는 개월 수</value>
+  </data>
+  <data name="HistoryRetentionSettings_MonthsWithOneVersionADay" xml:space="preserve">
+    <value>하루 한 버전을 보관하는 개월 수</value>
+  </data>
+  <data name="HistoryRetentionSettings_ThenOneAMonth" xml:space="preserve">
+    <value>그 후에는 한 달에 하나.</value>
+  </data>
+  <data name="HistoryRetentionSettings_VersionsPerNote" xml:space="preserve">
+    <value>노트당 버전 수</value>
+  </data>
+  <data name="HistoryRetentionSettings_TheOldestOnesGoFirst" xml:space="preserve">
+    <value>가장 오래된 항목이 먼저 표시됩니다.</value>
+  </data>
+  <data name="HistoryRetentionSettings_LargestNoteCopiedMB" xml:space="preserve">
+    <value>복사할 가장 큰 노트(MB)</value>
+  </data>
+  <data name="HistoryRetentionSettings_ABiggerNoteIsNotedWithout" xml:space="preserve">
+    <value>더 큰 노트는 사본 없이 기록됩니다.</value>
+  </data>
+  <data name="HistoryRetentionSettings_DaysInTheDeletedNotes" xml:space="preserve">
+    <value>삭제된 노트 보관 일수</value>
+  </data>
+  <data name="HistoryRetentionSettings_ThenADeletedNoteCanNo" xml:space="preserve">
+    <value>그 후에는 삭제된 노트를 더 이상 복구할 수 없습니다.</value>
+  </data>
+  <data name="HistoryRetentionSettings_DaysOfTheBackgroundJobsLog" xml:space="preserve">
+    <value>백그라운드 작업 로그 보관 일수</value>
+  </data>
+  <data name="HistoryRetentionSettings_0TheBackgroundJobsAreNot" xml:space="preserve">
+    <value>0: 백그라운드 작업이 기록되지 않습니다.</value>
+  </data>
+  <data name="HistoryRetentionSettings_DefaultValues" xml:space="preserve">
+    <value>기본값</value>
+  </data>
+  <data name="HistoryRetentionSettings_KNoteKeepsTheHistoryOfThe" xml:space="preserve">
+    <value>KNote는 {0:d}부터 노트 기록을 보관합니다. 기간을 줄이면 버전이 비워집니다.</value>
+  </data>
+  <data name="HistoryRetentionSettings_ReducingAPeriodEmptiesVersions" xml:space="preserve">
+    <value>기간을 줄이면 버전이 비워집니다.</value>
+  </data>
+  <data name="HistoryRetentionSettings_AShorterRetention" xml:space="preserve">
+    <value>더 짧은 보존 기간</value>
+  </data>
+  <data name="LongDocumentSummaryDialog_Language" xml:space="preserve">
+    <value>언어</value>
+  </data>
+  <data name="LongDocumentSummaryDialog_Length" xml:space="preserve">
+    <value>길이</value>
+  </data>
+  <data name="LongDocumentSummaryDialog_Model" xml:space="preserve">
+    <value>모델</value>
+  </data>
+  <data name="LongDocumentSummaryDialog_Estimating" xml:space="preserve">
+    <value>예측 중…</value>
+  </data>
+  <data name="LongDocumentSummaryDialog_TheRepositorySRecommendedModel" xml:space="preserve">
+    <value>저장소의 권장 모델</value>
+  </data>
+  <data name="LongDocumentSummaryDialog_ContinueIt" xml:space="preserve">
+    <value>계속하기</value>
+  </data>
+  <data name="LongDocumentSummaryDialog_StartAnotherOne" xml:space="preserve">
+    <value>다른 항목 시작</value>
+  </data>
+  <data name="NoteCompareDialog_CompareWithTheCurrentNote" xml:space="preserve">
+    <value>현재 노트와 비교</value>
+  </data>
+  <data name="NoteCompareDialog_TheComparisonCouldNotBeLoaded" xml:space="preserve">
+    <value>비교를 불러올 수 없습니다.</value>
+  </data>
+  <data name="NoteCompareDialog_NoDifferences" xml:space="preserve">
+    <value>차이가 없습니다.</value>
+  </data>
+  <data name="NoteCompareDialog_1UnchangedLine" xml:space="preserve">
+    <value>… 변경되지 않은 줄 1개</value>
+  </data>
+  <data name="NoteCompareDialog_UnchangedLines" xml:space="preserve">
+    <value>… 변경되지 않은 줄 {0}개</value>
+  </data>
+  <data name="NoteCompareDialog_TooManyLinesTheRestAre" xml:space="preserve">
+    <value>… 줄이 너무 많습니다: 나머지는 표시되지 않습니다.</value>
+  </data>
+  <data name="NoteCompareDialog_CompareVersionsOfTheNote" xml:space="preserve">
+    <value>노트의 버전 비교</value>
+  </data>
+  <data name="NoteCompareDialog_CompareVersionsOf" xml:space="preserve">
+    <value>{0}의 버전 비교</value>
+  </data>
+  <data name="NoteCompareDialog_TheChangeOf" xml:space="preserve">
+    <value>{0}의 변경</value>
+  </data>
+  <data name="NoteCompareDialog_By" xml:space="preserve">
+    <value> {0} 작성</value>
+  </data>
+  <data name="NoteConfirmSuggestionDialog_ConfirmASuggestion" xml:space="preserve">
+    <value>제안 확인</value>
+  </data>
+  <data name="NoteConfirmSuggestionDialog_KNoteSuggestsIt" xml:space="preserve">
+    <value>KNote 제안: {0}.</value>
+  </data>
+  <data name="NoteConfirmSuggestionDialog_Relation" xml:space="preserve">
+    <value>관계</value>
+  </data>
+  <data name="NoteConfirmSuggestionDialog_Type" xml:space="preserve">
+    <value>유형</value>
+  </data>
+  <data name="NoteConfirmSuggestionDialog_ARelationOfYoursKNoteNo" xml:space="preserve">
+    <value>사용자가 만든 연결: KNote는 더 이상 건드리지 않습니다. 유형은 관리자 패널(연결 유형)에서 관리합니다.</value>
+  </data>
+  <data name="NoteConfirmSuggestionDialog_NoType" xml:space="preserve">
+    <value>유형 없음</value>
+  </data>
+  <data name="NoteConfirmSuggestionDialog_Weight" xml:space="preserve">
+    <value>가중치</value>
+  </data>
+  <data name="NoteConfirmSuggestionDialog_Confirm" xml:space="preserve">
+    <value>확인</value>
+  </data>
+  <data name="NoteConfirmSuggestionDialog_FromThisNoteTo" xml:space="preserve">
+    <value>이 노트({0})에서 {1}(으)로.</value>
+  </data>
+  <data name="NoteConfirmSuggestionDialog_FromToThisNote" xml:space="preserve">
+    <value>{0}에서 이 노트({1})로.</value>
+  </data>
+  <data name="NoteEdit_ThisNoteWasChangedElsewhereSaving" xml:space="preserve">
+    <value>이 노트는 다른 곳에서 변경되었습니다. 지금 저장하면 그 변경 사항이 대체될 수 있습니다: 변경 사항을 보려면 닫았다가 다시 여세요.</value>
+  </data>
+  <data name="NoteEdit_TheNoteCouldNotBeLoaded" xml:space="preserve">
+    <value>노트를 불러올 수 없습니다.</value>
+  </data>
+  <data name="NoteEdit_VersionRestored" xml:space="preserve">
+    <value>버전 복원됨</value>
+  </data>
+  <data name="NoteEdit_Restore" xml:space="preserve">
+    <value>복원</value>
+  </data>
+  <data name="NoteEdit_DoYouWantToCloseThe" xml:space="preserve">
+    <value>창을 닫고 변경 내용을 잃으시겠습니까?</value>
+  </data>
+  <data name="NoteEdit_DoYouWantToLeaveThe" xml:space="preserve">
+    <value>노트를 떠나 변경 내용을 잃으시겠습니까?</value>
+  </data>
+  <data name="Note_New" xml:space="preserve">
+    <value>새로 만들기</value>
+  </data>
+  <data name="Note_UntitledNote" xml:space="preserve">
+    <value>제목 없는 노트</value>
+  </data>
+  <data name="Note_NoFolder" xml:space="preserve">
+    <value>폴더 없음</value>
+  </data>
+  <data name="Note_SaveAndNew" xml:space="preserve">
+    <value>저장 후 새로 만들기</value>
+  </data>
+  <data name="Note_Overview" xml:space="preserve">
+    <value>개요</value>
+  </data>
+  <data name="Note_WhatTheNoteIsAbout" xml:space="preserve">
+    <value>노트의 주제</value>
+  </data>
+  <data name="Note_Description" xml:space="preserve">
+    <value>설명</value>
+  </data>
+  <data name="Note_Details" xml:space="preserve">
+    <value>세부 정보</value>
+  </data>
+  <data name="Note_WhereTheNoteIsAndHow" xml:space="preserve">
+    <value>노트의 위치와 분류 방식.</value>
+  </data>
+  <data name="Note_TheTypeGivesTheNoteIts" xml:space="preserve">
+    <value>유형이 노트에 특성을 부여합니다.</value>
+  </data>
+  <data name="Note_Record" xml:space="preserve">
+    <value>레코드</value>
+  </data>
+  <data name="Note_AssignedByTheAppAndWhether" xml:space="preserve">
+    <value>앱이 할당하며, 내용을 편집할 수 있는지 여부입니다.</value>
+  </data>
+  <data name="Note_WhenItIsSaved" xml:space="preserve">
+    <value>저장 시</value>
+  </data>
+  <data name="Note_Created" xml:space="preserve">
+    <value>생성됨</value>
+  </data>
+  <data name="Note_Modified" xml:space="preserve">
+    <value>수정됨</value>
+  </data>
+  <data name="Note_Content" xml:space="preserve">
+    <value>내용</value>
+  </data>
+  <data name="Note_LockedContent" xml:space="preserve">
+    <value>잠긴 내용</value>
+  </data>
+  <data name="Note_EditableContent" xml:space="preserve">
+    <value>편집 가능한 내용</value>
+  </data>
+  <data name="Note_Attributes" xml:space="preserve">
+    <value>특성</value>
+  </data>
+  <data name="Note_Resources" xml:space="preserve">
+    <value>리소스</value>
+  </data>
+  <data name="Note_LoadingTheResources" xml:space="preserve">
+    <value>리소스 불러오는 중…</value>
+  </data>
+  <data name="Note_Tasks" xml:space="preserve">
+    <value>작업</value>
+  </data>
+  <data name="Note_LoadingTasks" xml:space="preserve">
+    <value>작업 불러오는 중 ...</value>
+  </data>
+  <data name="Note_Alarms" xml:space="preserve">
+    <value>알람</value>
+  </data>
+  <data name="Note_LoadingAlarms" xml:space="preserve">
+    <value>알람 불러오는 중 ...</value>
+  </data>
+  <data name="Note_TraceNotes" xml:space="preserve">
+    <value>연결</value>
+  </data>
+  <data name="Note_LoadingTraceNotes" xml:space="preserve">
+    <value>연결 불러오는 중 ...</value>
+  </data>
+  <data name="Note_History" xml:space="preserve">
+    <value>기록</value>
+  </data>
+  <data name="Note_IsRequired" xml:space="preserve">
+    <value> {0}은(는) 필수입니다.</value>
+  </data>
+  <data name="Note_IncorrectDataCheckTheRequiredAttributes" xml:space="preserve">
+    <value>데이터가 잘못되었습니다. 필수 특성을 확인하세요. </value>
+  </data>
+  <data name="Note_SaveNote" xml:space="preserve">
+    <value>노트 저장.</value>
+  </data>
+  <data name="Note_NewResourceForThisNote" xml:space="preserve">
+    <value>이 노트의 새 리소스.</value>
+  </data>
+  <data name="Note_YouMustSaveTheNoteBefore" xml:space="preserve">
+    <value>리소스를 할당하기 전에 노트를 저장해야 합니다.</value>
+  </data>
+  <data name="Note_NewResourceAndUploadResourceFile" xml:space="preserve">
+    <value>새 리소스 및 리소스 파일 업로드</value>
+  </data>
+  <data name="Note_EditResource" xml:space="preserve">
+    <value>리소스 편집</value>
+  </data>
+  <data name="Note_AreYouSureYouWantTo" xml:space="preserve">
+    <value>리소스 - {0} -을(를) 삭제하시겠습니까?</value>
+  </data>
+  <data name="Note_ThereAreNoPhotosToDescribe" xml:space="preserve">
+    <value>설명할 사진도, 짧은 요약이 없는 문서도 없습니다: 잠겨 있거나 AI가 이미 처리했습니다.</value>
+  </data>
+  <data name="Note_DescribingOf" xml:space="preserve">
+    <value>{0}/{1} 설명하는 중…</value>
+  </data>
+  <data name="Note_DescribingThePhoto" xml:space="preserve">
+    <value>사진을 설명하는 중…</value>
+  </data>
+  <data name="Note_WritingTheShortSummaryOfThe" xml:space="preserve">
+    <value>문서의 짧은 요약 쓰는 중…</value>
+  </data>
+  <data name="Note_OfDone" xml:space="preserve">
+    <value>{0}/{1} 완료</value>
+  </data>
+  <data name="Note_Cancelled" xml:space="preserve">
+    <value> (취소됨).</value>
+  </data>
+  <data name="Note_TheContentOfTheNoteIs" xml:space="preserve">
+    <value>노트 내용이 잠겨 있습니다: 변경하려면 «레코드»에서 잠금을 해제하세요.</value>
+  </data>
+  <data name="Note_NewTaskForThisNote" xml:space="preserve">
+    <value>이 노트의 새 작업.</value>
+  </data>
+  <data name="Note_YouMustSaveTheNoteBefore2" xml:space="preserve">
+    <value>작업을 할당하기 전에 노트를 저장해야 합니다.</value>
+  </data>
+  <data name="Note_NewTask" xml:space="preserve">
+    <value>새 작업</value>
+  </data>
+  <data name="Note_EditTask" xml:space="preserve">
+    <value>작업 편집</value>
+  </data>
+  <data name="Note_AreYouSureYouWantTo2" xml:space="preserve">
+    <value>작업 - {0} -을(를) 삭제하시겠습니까?</value>
+  </data>
+  <data name="Note_DeleteTask" xml:space="preserve">
+    <value>작업 삭제</value>
+  </data>
+  <data name="Note_NewAlarmForThisNote" xml:space="preserve">
+    <value>이 노트의 새 알람.</value>
+  </data>
+  <data name="Note_YouMustSaveTheNoteBefore3" xml:space="preserve">
+    <value>알림을 추가하기 전에 노트를 저장해야 합니다.</value>
+  </data>
+  <data name="Note_EditAlarm" xml:space="preserve">
+    <value>알람 편집</value>
+  </data>
+  <data name="Note_AreYouSureYouWantTo3" xml:space="preserve">
+    <value>{0:g}의 알람을 삭제하시겠습니까?</value>
+  </data>
+  <data name="Note_NewTraceNoteForThisNote" xml:space="preserve">
+    <value>이 노트의 새 연결.</value>
+  </data>
+  <data name="Note_YouMustSaveTheNoteBefore4" xml:space="preserve">
+    <value>다른 노트에 연결하기 전에 노트를 저장해야 합니다.</value>
+  </data>
+  <data name="Note_NewTraceNote" xml:space="preserve">
+    <value>새 연결</value>
+  </data>
+  <data name="Note_EditTraceNote" xml:space="preserve">
+    <value>연결 편집</value>
+  </data>
+  <data name="Note_SuggestionDismissed" xml:space="preserve">
+    <value>제안을 무시했습니다.</value>
+  </data>
+  <data name="Note_KNoteWonTSuggestAgainFor" xml:space="preserve">
+    <value>KNote가 이 노트에 대해 #{0}을(를) 다시 제안하지 않습니다.</value>
+  </data>
+  <data name="Note_GraphOfTheNote" xml:space="preserve">
+    <value>노트의 그래프.</value>
+  </data>
+  <data name="Note_SaveTheNoteFirst" xml:space="preserve">
+    <value>먼저 노트를 저장하세요.</value>
+  </data>
+  <data name="Note_AreYouSureYouWantTo4" xml:space="preserve">
+    <value>노트 {0} - {1} -과(와)의 관계를 제거하시겠습니까? 노트 자체는 삭제되지 않습니다.</value>
+  </data>
+  <data name="Note_RemoveTraceNote" xml:space="preserve">
+    <value>연결 제거</value>
+  </data>
+  <data name="NoteGraph_Suggested" xml:space="preserve">
+    <value>제안됨</value>
+  </data>
+  <data name="NoteGraph_OneMoreLevel" xml:space="preserve">
+    <value>한 수준 더</value>
+  </data>
+  <data name="NoteGraph_OneLevel" xml:space="preserve">
+    <value>한 수준</value>
+  </data>
+  <data name="NoteGraph_ZoomOut" xml:space="preserve">
+    <value>축소</value>
+  </data>
+  <data name="NoteGraph_FitAsWideAsTheWindow" xml:space="preserve">
+    <value>맞추기: 창 너비만큼(최대 원래 크기의 두 배)</value>
+  </data>
+  <data name="NoteGraph_ZoomIn" xml:space="preserve">
+    <value>확대</value>
+  </data>
+  <data name="NoteGraph_ClickANoteToOpenIt" xml:space="preserve">
+    <value>노트를 클릭하면 열립니다. 실선: 관계, 점선: 파생 원본 및 제안. Ctrl + 휠: 확대/축소.</value>
+  </data>
+  <data name="NoteGraph_GraphOf" xml:space="preserve">
+    <value>#{0}의 그래프 · {1}</value>
+  </data>
+  <data name="NoteHistory_SaveTheNoteToStartIts" xml:space="preserve">
+    <value>기록을 시작하려면 노트를 저장하세요.</value>
+  </data>
+  <data name="NoteHistory_LoadingTheHistory" xml:space="preserve">
+    <value>기록 불러오는 중 ...</value>
+  </data>
+  <data name="NoteHistory_1Change" xml:space="preserve">
+    <value>변경 1개</value>
+  </data>
+  <data name="NoteHistory_Changes" xml:space="preserve">
+    <value>변경 {0}개</value>
+  </data>
+  <data name="NoteHistory_Compare" xml:space="preserve">
+    <value>비교</value>
+  </data>
+  <data name="NoteHistory_WhatTheSelectedChangeDidOr" xml:space="preserve">
+    <value>선택한 변경이 한 일, 또는 해당 버전과 현재 노트의 비교</value>
+  </data>
+  <data name="NoteHistory_TheNoteAsItWasAfter" xml:space="preserve">
+    <value>선택한 변경 후의 노트</value>
+  </data>
+  <data name="NoteHistory_ReadTheHistoryOfTheNote" xml:space="preserve">
+    <value>노트 기록 다시 읽기</value>
+  </data>
+  <data name="NoteHistory_TheHistoryCouldNotBeLoaded" xml:space="preserve">
+    <value>기록을 불러올 수 없습니다.</value>
+  </data>
+  <data name="NoteHistory_NoChangesNotedYetTheHistory" xml:space="preserve">
+    <value>기록된 변경 내용이 아직 없습니다: 기록은 설치한 날부터 시작됩니다.</value>
+  </data>
+  <data name="NoteHistory_When" xml:space="preserve">
+    <value>언제</value>
+  </data>
+  <data name="NoteHistory_Who" xml:space="preserve">
+    <value>누가</value>
+  </data>
+  <data name="NoteHistory_From" xml:space="preserve">
+    <value>시작</value>
+  </data>
+  <data name="NoteHistory_Change" xml:space="preserve">
+    <value>변경</value>
+  </data>
+  <data name="NoteHistory_State" xml:space="preserve">
+    <value>상태</value>
+  </data>
+  <data name="NoteHistory_ShowMore" xml:space="preserve">
+    <value>더 보기</value>
+  </data>
+  <data name="NoteHistory_RestoreTheNoteAsItWas" xml:space="preserve">
+    <value>{0}{1} 변경 후 상태로 노트를 복원하시겠습니까?</value>
+  </data>
+  <data name="NoteHistory_YourUnsavedChangesAreSavedFirst" xml:space="preserve">
+    <value> 저장하지 않은 변경 내용이 먼저 저장됩니다.</value>
+  </data>
+  <data name="NoteHistory_TheNoteAsItIsNow" xml:space="preserve">
+    <value> 현재 노트는 기록에 남습니다: 복원은 취소할 수 있습니다.</value>
+  </data>
+  <data name="NoteHistory_RestoreThisVersion" xml:space="preserve">
+    <value>이 버전 복원</value>
+  </data>
+  <data name="NoteItem_View" xml:space="preserve">
+    <value>보기</value>
+  </data>
+  <data name="NoteItem_EditingNotes" xml:space="preserve">
+    <value>노트 편집 중</value>
+  </data>
+  <data name="NoteItem_DeletingNotes" xml:space="preserve">
+    <value>노트 삭제 중</value>
+  </data>
+  <data name="NoteKAttributeFilterSelector_FilterByAttribute" xml:space="preserve">
+    <value>특성으로 필터</value>
+  </data>
+  <data name="NoteKAttributeFilterSelector_TheNotesWhoseAttributeHasThis" xml:space="preserve">
+    <value>특성이 이 값인 노트.</value>
+  </data>
+  <data name="NoteKAttributeFilterSelector_Attribute" xml:space="preserve">
+    <value>특성</value>
+  </data>
+  <data name="NoteKAttributeFilterSelector_ChooseAnAttribute" xml:space="preserve">
+    <value>특성 선택</value>
+  </data>
+  <data name="NoteKAttributeFilterSelector_Value" xml:space="preserve">
+    <value>값</value>
+  </data>
+  <data name="NoteKAttributeFilterSelector_ChooseAValue" xml:space="preserve">
+    <value>값 선택</value>
+  </data>
+  <data name="NoteKAttributeFilterSelector_AddFilter" xml:space="preserve">
+    <value>필터 추가</value>
+  </data>
+  <data name="NoteKAttributeFilterSelector_LoadingAttributeInfo" xml:space="preserve">
+    <value>특성 정보 불러오는 중.</value>
+  </data>
+  <data name="NoteKAttributes_ThisNoteHasNoAttributes" xml:space="preserve">
+    <value>이 노트에는 특성이 없습니다</value>
+  </data>
+  <data name="NoteKAttributes_ChooseATypeInOverviewThe" xml:space="preserve">
+    <value>개요에서 유형을 선택하세요: 노트는 해당 유형의 특성을 받습니다.</value>
+  </data>
+  <data name="NoteKAttributes_TheFieldsOfTheNoteS" xml:space="preserve">
+    <value>노트 유형의 필드와 모든 노트의 필드.</value>
+  </data>
+  <data name="NoteKAttributes_ChooseTags" xml:space="preserve">
+    <value>태그 선택</value>
+  </data>
+  <data name="NoteKMessages_Activated" xml:space="preserve">
+    <value> · {0}개 활성화됨</value>
+  </data>
+  <data name="NoteKMessages_AddAlarm" xml:space="preserve">
+    <value>알람 추가</value>
+  </data>
+  <data name="NoteKMessages_NoAlarmsYet" xml:space="preserve">
+    <value>아직 알람 없음</value>
+  </data>
+  <data name="NoteKMessages_AddAlarmsToBeRemindedOf" xml:space="preserve">
+    <value>기한이 되면 노트를 알려 주는 알람을 추가합니다(새 노트는 먼저 저장해야 합니다).</value>
+  </data>
+  <data name="NoteKMessages_NotActivated" xml:space="preserve">
+    <value>활성화되지 않음</value>
+  </data>
+  <data name="NoteKResources_DescribeThePhotosAndWriteThe" xml:space="preserve">
+    <value>AI로 사진을 설명하고 문서의 짧은 요약 작성(잠기지 않은 항목)</value>
+  </data>
+  <data name="NoteKResources_AddResource" xml:space="preserve">
+    <value>리소스 추가</value>
+  </data>
+  <data name="NoteKResources_NoResourcesYet" xml:space="preserve">
+    <value>아직 리소스 없음</value>
+  </data>
+  <data name="NoteKResources_AddImagesDocumentsOrAnyFile" xml:space="preserve">
+    <value>노트에 이미지, 문서 또는 파일을 추가합니다(새 노트는 먼저 저장해야 합니다).</value>
+  </data>
+  <data name="NoteKResources_Open" xml:space="preserve">
+    <value>열기</value>
+  </data>
+  <data name="NoteKResources_DescriptionLockedTheAIWonT" xml:space="preserve">
+    <value>설명 잠김: AI가 변경하지 않습니다</value>
+  </data>
+  <data name="NoteKResources_DescribePhotoWithTheAI" xml:space="preserve">
+    <value>AI로 사진 설명</value>
+  </data>
+  <data name="NoteKResources_ShortSummaryOfTheDocumentWith" xml:space="preserve">
+    <value>AI로 문서의 짧은 요약</value>
+  </data>
+  <data name="NoteKResources_ExtendedSummaryOfTheWholeDocument" xml:space="preserve">
+    <value>문서 전체의 확장 요약을 새 노트에</value>
+  </data>
+  <data name="NoteKResources_TranslateTheWholeDocumentIntoA" xml:space="preserve">
+    <value>문서 전체를 새 노트로 번역</value>
+  </data>
+  <data name="NoteKResources_OpenInANewTab" xml:space="preserve">
+    <value>새 탭에서 열기</value>
+  </data>
+  <data name="NoteKResources_InsertInTheDescription" xml:space="preserve">
+    <value>설명에 삽입</value>
+  </data>
+  <data name="NoteKResources_ViewResource" xml:space="preserve">
+    <value>리소스 보기</value>
+  </data>
+  <data name="NoteKResources_TranslatingDocuments" xml:space="preserve">
+    <value>문서 번역 중</value>
+  </data>
+  <data name="NoteKResources_SummarizingDocuments" xml:space="preserve">
+    <value>문서 요약 중</value>
+  </data>
+  <data name="NoteKTasks_Resolved" xml:space="preserve">
+    <value> · {0}개 해결됨</value>
+  </data>
+  <data name="NoteKTasks_AddTask" xml:space="preserve">
+    <value>작업 추가</value>
+  </data>
+  <data name="NoteKTasks_NoTasksYet" xml:space="preserve">
+    <value>아직 작업 없음</value>
+  </data>
+  <data name="NoteKTasks_AddTasksToPlanTheWork" xml:space="preserve">
+    <value>노트의 작업을 계획하고 추적하기 위한 작업을 추가합니다(새 노트는 먼저 저장해야 합니다).</value>
+  </data>
+  <data name="NoteKTasks_Resolved2" xml:space="preserve">
+    <value>해결됨</value>
+  </data>
+  <data name="NoteKTasks_Pending" xml:space="preserve">
+    <value>대기 중</value>
+  </data>
+  <data name="NoteKTasks_Difficulty" xml:space="preserve">
+    <value> · 난이도 {0}</value>
+  </data>
+  <data name="NoteKTasks_Expected" xml:space="preserve">
+    <value>예정</value>
+  </data>
+  <data name="NoteKTasks_Done" xml:space="preserve">
+    <value>완료</value>
+  </data>
+  <data name="NoteKTasks_Time" xml:space="preserve">
+    <value>시간</value>
+  </data>
+  <data name="NoteKTasks_NoDescription" xml:space="preserve">
+    <value>설명이 없습니다.</value>
+  </data>
+  <data name="NoteKTasks_NoTopic" xml:space="preserve">
+    <value>(주제 없음)</value>
+  </data>
+  <data name="NoteKTasks_From" xml:space="preserve">
+    <value>{0:d}부터</value>
+  </data>
+  <data name="NoteKTasks_Until" xml:space="preserve">
+    <value>{0:d}까지</value>
+  </data>
+  <data name="NoteKTasks_From2" xml:space="preserve">
+    <value>{0:g}부터</value>
+  </data>
+  <data name="NoteKTasks_Until2" xml:space="preserve">
+    <value>{0:g}까지</value>
+  </data>
+  <data name="NoteKTasks_HSpent" xml:space="preserve">
+    <value>소요 {0}시간</value>
+  </data>
+  <data name="NoteKTasks_HEstimated" xml:space="preserve">
+    <value>예상 {0}시간</value>
+  </data>
+  <data name="NoteMessageEditor_WhenTheAlarmIsDueAnd" xml:space="preserve">
+    <value>알림 기한과 반복 빈도.</value>
+  </data>
+  <data name="NoteMessageEditor_DateAndTime" xml:space="preserve">
+    <value>날짜 및 시간</value>
+  </data>
+  <data name="NoteMessageEditor_Repeat" xml:space="preserve">
+    <value>반복</value>
+  </data>
+  <data name="NoteMessageEditor_EveryMinutes" xml:space="preserve">
+    <value>간격(분)</value>
+  </data>
+  <data name="NoteMessageEditor_ADeactivatedAlarmIsKeptBut" xml:space="preserve">
+    <value>비활성화된 알람은 보관되지만 알림이 오지 않습니다.</value>
+  </data>
+  <data name="NoteMessageEditor_Notice" xml:space="preserve">
+    <value>알림</value>
+  </data>
+  <data name="NoteMessageEditor_HowTheAlarmIsNotifiedTo" xml:space="preserve">
+    <value>알람을 알리는 방법, 대상, 텍스트.</value>
+  </data>
+  <data name="NoteMessageEditor_Comment" xml:space="preserve">
+    <value>댓글</value>
+  </data>
+  <data name="NoteMessageEditor_SaveAlarm" xml:space="preserve">
+    <value>알람 저장.</value>
+  </data>
+  <data name="NotePreviewPane_LoadingTheNote" xml:space="preserve">
+    <value>노트 불러오는 중</value>
+  </data>
+  <data name="NotePreviewPane_SelectANoteToPreviewIt" xml:space="preserve">
+    <value>미리 볼 노트를 선택하세요.</value>
+  </data>
+  <data name="NoteResourceEditor_UploadAFileToTheNote" xml:space="preserve">
+    <value>노트에 파일을 업로드합니다.</value>
+  </data>
+  <data name="NoteResourceEditor_AResourceOfTheNote" xml:space="preserve">
+    <value>노트의 리소스.</value>
+  </data>
+  <data name="NoteResourceEditor_File" xml:space="preserve">
+    <value>파일</value>
+  </data>
+  <data name="NoteResourceEditor_WhatTheResourceShowsOrSays" xml:space="preserve">
+    <value>리소스가 보여 주거나 말하는 내용. 첫 문장이 제목이 됩니다.</value>
+  </data>
+  <data name="NoteResourceEditor_LockDescriptionAIWonTChange" xml:space="preserve">
+    <value>설명 잠그기(AI가 변경하지 않음)</value>
+  </data>
+  <data name="NoteResourceEditor_PositionInTheList" xml:space="preserve">
+    <value>목록에서의 위치.</value>
+  </data>
+  <data name="NoteResourceEditor_Add" xml:space="preserve">
+    <value>추가</value>
+  </data>
+  <data name="NoteResourceEditor_Uploading" xml:space="preserve">
+    <value>업로드 중…</value>
+  </data>
+  <data name="NoteResourceEditor_Saving" xml:space="preserve">
+    <value>저장 중…</value>
+  </data>
+  <data name="NoteResourceEditor_UploadingOf" xml:space="preserve">
+    <value>{0}/{1} 업로드 중…</value>
+  </data>
+  <data name="NoteResourceViewer_Text" xml:space="preserve">
+    <value>텍스트</value>
+  </data>
+  <data name="NoteResourceViewer_Reading" xml:space="preserve">
+    <value>읽는 중…</value>
+  </data>
+  <data name="NoteResourceViewer_TheTextCouldNotBeLoaded" xml:space="preserve">
+    <value>텍스트를 불러올 수 없습니다.</value>
+  </data>
+  <data name="NoteResourceViewer_FitToTheWindow" xml:space="preserve">
+    <value>창에 맞추기</value>
+  </data>
+  <data name="NoteResourceViewer_ActualSize" xml:space="preserve">
+    <value>실제 크기</value>
+  </data>
+  <data name="NoteResourceViewer_ThisFileCanTBeShown" xml:space="preserve">
+    <value>이 파일은 여기에 표시할 수 없습니다</value>
+  </data>
+  <data name="NoteResourceViewer_LoadingTheText" xml:space="preserve">
+    <value>텍스트 불러오는 중…</value>
+  </data>
+  <data name="NoteResourceViewer_ReadingDocuments" xml:space="preserve">
+    <value>문서 읽는 중</value>
+  </data>
+  <data name="NoteResourceViewer_TranscribingScannedPages" xml:space="preserve">
+    <value>스캔한 페이지 전사 중</value>
+  </data>
+  <data name="NotesAlarmsCalendar_CalendarView" xml:space="preserve">
+    <value>달력 보기</value>
+  </data>
+  <data name="NotesAlarmsCalendar_Day" xml:space="preserve">
+    <value>일</value>
+  </data>
+  <data name="NotesAlarmsCalendar_Week" xml:space="preserve">
+    <value>주</value>
+  </data>
+  <data name="NotesAlarmsCalendar_Month" xml:space="preserve">
+    <value>월</value>
+  </data>
+  <data name="NotesAlarmsCalendar_Previous" xml:space="preserve">
+    <value>이전 {0}</value>
+  </data>
+  <data name="NotesAlarmsCalendar_Today" xml:space="preserve">
+    <value>오늘</value>
+  </data>
+  <data name="NotesAlarmsCalendar_Next" xml:space="preserve">
+    <value>다음 {0}</value>
+  </data>
+  <data name="NotesAlarmsCalendar_TheAlarmsCouldNotBeLoaded" xml:space="preserve">
+    <value>알람을 불러올 수 없습니다.</value>
+  </data>
+  <data name="NotesAlarmsCalendar_All" xml:space="preserve">
+    <value>모두</value>
+  </data>
+  <data name="NotesAlarmsCalendar_IncludeDeactivated" xml:space="preserve">
+    <value>비활성화된 항목 포함</value>
+  </data>
+  <data name="NotesAlarmsCalendar_AllUsers" xml:space="preserve">
+    <value>모든 사용자</value>
+  </data>
+  <data name="NotesAlarmsCalendar_NoAlarmsInThisPeriod" xml:space="preserve">
+    <value>이 기간에 알람 없음</value>
+  </data>
+  <data name="NotesAlarmsCalendar_TooManyOnlyTheFirstOnes" xml:space="preserve">
+    <value> (너무 많음: 처음 것만 표시)</value>
+  </data>
+  <data name="NotesAlarmsCalendar_Times" xml:space="preserve">
+    <value> ({0}, {1}회)</value>
+  </data>
+  <data name="NotesFilter_EditNote" xml:space="preserve">
+    <value>노트 편집 ...</value>
+  </data>
+  <data name="NotesFilter_DeleteNote" xml:space="preserve">
+    <value>노트 삭제 ...</value>
+  </data>
+  <data name="NotesFilter_CreatingNotes" xml:space="preserve">
+    <value>노트 만드는 중</value>
+  </data>
+  <data name="NotesFilterCriteria_AlsoInTheNoteTasks" xml:space="preserve">
+    <value>노트 작업에서도</value>
+  </data>
+  <data name="NotesFilterCriteria_AlsoInTheResources" xml:space="preserve">
+    <value>리소스에서도</value>
+  </data>
+  <data name="NotesFilterCriteria_TheDescriptionsOfThePhotosAnd" xml:space="preserve">
+    <value>사진과 문서의 설명 및 문서의 텍스트(스캔한 페이지의 전사 포함).</value>
+  </data>
+  <data name="NotesFilterCriteria_NoteType" xml:space="preserve">
+    <value>노트 유형</value>
+  </data>
+  <data name="NotesFilterCriteria_AnyFolder" xml:space="preserve">
+    <value>모든 폴더</value>
+  </data>
+  <data name="NotesFilterCriteria_SelectFolder" xml:space="preserve">
+    <value>폴더 선택</value>
+  </data>
+  <data name="NotesFilterCriteria_IncludeSubfolders" xml:space="preserve">
+    <value>하위 폴더 포함</value>
+  </data>
+  <data name="NotesFilterCriteria_ModifiedBetween" xml:space="preserve">
+    <value>수정 기간</value>
+  </data>
+  <data name="NotesFilterCriteria_To" xml:space="preserve">
+    <value>받는 사람</value>
+  </data>
+  <data name="NotesFilterCriteria_AddNewAttributeFilter" xml:space="preserve">
+    <value>새 특성 필터 추가</value>
+  </data>
+  <data name="NotesFilterCriteria_NoAttributeFilters" xml:space="preserve">
+    <value>특성 필터가 없습니다.</value>
+  </data>
+  <data name="NotesFilterCriteria_TalksAbout" xml:space="preserve">
+    <value>관련 내용…</value>
+  </data>
+  <data name="NotesFilterCriteria_The100NotesMostSimilarTo" xml:space="preserve">
+    <value>다른 조건을 충족하는 노트 중 이 텍스트와 가장 비슷한 100개 노트</value>
+  </data>
+  <data name="NotesFilterCriteria_Clean" xml:space="preserve">
+    <value>정리</value>
+  </data>
+  <data name="NotesFilterCriteria_Apply" xml:space="preserve">
+    <value>적용</value>
+  </data>
+  <data name="NotesFilterCriteria_ApplyFilter" xml:space="preserve">
+    <value>필터를 적용합니다.</value>
+  </data>
+  <data name="NotesFilterCriteria_SavedFilter" xml:space="preserve">
+    <value>저장된 필터</value>
+  </data>
+  <data name="NotesFilterCriteria_FolderSelector" xml:space="preserve">
+    <value>폴더 선택기</value>
+  </data>
+  <data name="NotesFilterCriteria_AttributeFilterSelector" xml:space="preserve">
+    <value>특성 필터 선택</value>
+  </data>
+  <data name="NotesGrid_Notes" xml:space="preserve">
+    <value>노트 {0}개</value>
+  </data>
+  <data name="NotesGrid_SomeNotesCouldNotBeLoaded" xml:space="preserve">
+    <value>일부 노트를 불러올 수 없습니다.</value>
+  </data>
+  <data name="NotesGrid_TheNotesCouldNotBeLoaded" xml:space="preserve">
+    <value>노트를 불러올 수 없습니다.</value>
+  </data>
+  <data name="NotesGrid_NoNotesFound" xml:space="preserve">
+    <value>노트를 찾을 수 없습니다.</value>
+  </data>
+  <data name="NotesGrid_Similarity" xml:space="preserve">
+    <value>유사도</value>
+  </data>
+  <data name="NotesGrid_Fragment" xml:space="preserve">
+    <value>조각</value>
+  </data>
+  <data name="NotesList_LoadingNotes" xml:space="preserve">
+    <value>노트 불러오는 중</value>
+  </data>
+  <data name="NotesListViewToggle_ExtendedList" xml:space="preserve">
+    <value>확장 목록</value>
+  </data>
+  <data name="NotesListViewToggle_CompactList" xml:space="preserve">
+    <value>간단한 목록</value>
+  </data>
+  <data name="NotesPreviewToggle_HidePreview" xml:space="preserve">
+    <value>미리 보기 숨기기</value>
+  </data>
+  <data name="NotesPreviewToggle_ShowPreview" xml:space="preserve">
+    <value>미리 보기 표시</value>
+  </data>
+  <data name="NotesPrintExportMenu_PrintExport" xml:space="preserve">
+    <value>인쇄/내보내기</value>
+  </data>
+  <data name="NotesPrintExportMenu_PrintList" xml:space="preserve">
+    <value>목록 인쇄 ...</value>
+  </data>
+  <data name="NotesPrintExportMenu_PrintAsBook" xml:space="preserve">
+    <value>책으로 인쇄 ...</value>
+  </data>
+  <data name="NotesPrintExportMenu_PrintNoteDetails" xml:space="preserve">
+    <value>노트 세부 정보 인쇄 ...</value>
+  </data>
+  <data name="NotesPrintExportMenu_ExportToCSV" xml:space="preserve">
+    <value>CSV로 내보내기 ...</value>
+  </data>
+  <data name="NotesPrintExportMenu_PrintingAndExportingNotes" xml:space="preserve">
+    <value>노트 인쇄 및 내보내기</value>
+  </data>
+  <data name="NotesPrintExportMenu_NotesList" xml:space="preserve">
+    <value>노트 목록</value>
+  </data>
+  <data name="NotesPrintExportMenu_DoYouWantToContinue" xml:space="preserve">
+    <value>{0} 계속하시겠습니까?</value>
+  </data>
+  <data name="NotesPrintExportMenu_NotesBook" xml:space="preserve">
+    <value>노트 책</value>
+  </data>
+  <data name="NotesPrintExportMenu_NoteDetails" xml:space="preserve">
+    <value>노트 세부 정보</value>
+  </data>
+  <data name="NotesPrintExportMenu_ExportToCSV2" xml:space="preserve">
+    <value>CSV로 내보내기</value>
+  </data>
+  <data name="NotesPrintExportMenu_ThereAreNoNotesInThe" xml:space="preserve">
+    <value>목록에 {0}할 노트가 없습니다.</value>
+  </data>
+  <data name="NotesSavedFilters_NoSavedFilters" xml:space="preserve">
+    <value>저장된 필터 없음</value>
+  </data>
+  <data name="NotesSavedFilters_SavingFilters" xml:space="preserve">
+    <value>필터 저장 중</value>
+  </data>
+  <data name="NotesSearch_Search" xml:space="preserve">
+    <value>검색: {0}</value>
+  </data>
+  <data name="NotesSearch_TextSearch" xml:space="preserve">
+    <value>텍스트 검색</value>
+  </data>
+  <data name="NotesSearch_WordsTheNotesWithTheseWords" xml:space="preserve">
+    <value>단어: 이 단어가 있는 노트. 의미: 그것에 대해 말하는 노트(가장 유사한 100개).</value>
+  </data>
+  <data name="NotesSearch_Words" xml:space="preserve">
+    <value>단어</value>
+  </data>
+  <data name="NotesSearch_Meaning" xml:space="preserve">
+    <value>의미</value>
+  </data>
+  <data name="NotesSearch_AllTheNotesPhotosOrDocuments" xml:space="preserve">
+    <value>모두: 노트. 사진 또는 문서: 자체 설명과 텍스트로 볼 때 그것에 관한 사진이나 문서.</value>
+  </data>
+  <data name="NotesSearch_Search2" xml:space="preserve">
+    <value>검색</value>
+  </data>
+  <data name="NotesSearch_SearchInNoteDescription" xml:space="preserve">
+    <value>노트 설명에서 검색</value>
+  </data>
+  <data name="NotesSearch_SearchInNoteTasks" xml:space="preserve">
+    <value>노트 작업에서 검색</value>
+  </data>
+  <data name="NotesSearch_SearchInResources" xml:space="preserve">
+    <value>리소스에서 검색</value>
+  </data>
+  <data name="NotesSearch_AlsoInTheDescriptionsOfThe" xml:space="preserve">
+    <value>사진과 문서의 설명, 문서의 텍스트(스캔한 페이지의 받아쓰기 포함)에서도.</value>
+  </data>
+  <data name="NotesTasksPanel_UnitOfThePeriod" xml:space="preserve">
+    <value>기간 단위</value>
+  </data>
+  <data name="NotesTasksPanel_Days" xml:space="preserve">
+    <value>일</value>
+  </data>
+  <data name="NotesTasksPanel_Weeks" xml:space="preserve">
+    <value>주</value>
+  </data>
+  <data name="NotesTasksPanel_Months" xml:space="preserve">
+    <value>개월</value>
+  </data>
+  <data name="NotesTasksPanel_Size" xml:space="preserve">
+    <value>크기</value>
+  </data>
+  <data name="NotesTasksPanel_NotIncludingToday" xml:space="preserve">
+    <value>오늘 제외</value>
+  </data>
+  <data name="NotesTasksPanel_GoTo" xml:space="preserve">
+    <value>이동</value>
+  </data>
+  <data name="NotesTasksPanel_TheTasksCouldNotBeLoaded" xml:space="preserve">
+    <value>작업을 불러올 수 없습니다.</value>
+  </data>
+  <data name="NotesTasksPanel_NoteTagsAny" xml:space="preserve">
+    <value>노트 태그(아무거나)</value>
+  </data>
+  <data name="NotesTasksPanel_WordsWithSpacesOrCommas" xml:space="preserve">
+    <value>단어(공백 또는 쉼표로 구분)</value>
+  </data>
+  <data name="NotesTasksPanel_TaskNoteTopicOrNumber" xml:space="preserve">
+    <value>작업, 노트 주제 또는 #번호</value>
+  </data>
+  <data name="NotesTasksPanel_AllFolders" xml:space="preserve">
+    <value>모든 폴더</value>
+  </data>
+  <data name="NotesTasksPanel_ClearFilters" xml:space="preserve">
+    <value>필터 지우기</value>
+  </data>
+  <data name="NotesTasksPanel_NoTaskMatchesTheFilters" xml:space="preserve">
+    <value>필터와 일치하는 작업이 없습니다.</value>
+  </data>
+  <data name="NotesTasksPanel_ShowEveryUserSTasks" xml:space="preserve">
+    <value>모든 사용자의 작업 표시</value>
+  </data>
+  <data name="NotesTasksPanel_NoTasksInThisPeriod" xml:space="preserve">
+    <value>이 기간에 작업이 없습니다.</value>
+  </data>
+  <data name="NotesTasksPanel_GoToToday" xml:space="preserve">
+    <value>오늘로 이동</value>
+  </data>
+  <data name="NotesTasksPanel_GoToTheNearestTask" xml:space="preserve">
+    <value>가장 가까운 작업으로 이동({0:d})</value>
+  </data>
+  <data name="NotesTasksPanel_ColumnShown" xml:space="preserve">
+    <value>표시된 열</value>
+  </data>
+  <data name="NotesTasksPanel_NoTasksResolvedInThisPeriod" xml:space="preserve">
+    <value>이 기간에 해결된 작업이 없습니다.</value>
+  </data>
+  <data name="NotesTasksPanel_InProgress" xml:space="preserve">
+    <value>진행 중</value>
+  </data>
+  <data name="NotesTasksPanel_NoTasksInProgressInThis" xml:space="preserve">
+    <value>이 기간에 진행 중인 작업이 없습니다.</value>
+  </data>
+  <data name="NotesTasksPanel_NoTasksPendingInThisPeriod" xml:space="preserve">
+    <value>이 기간에 대기 중인 작업이 없습니다.</value>
+  </data>
+  <data name="NotesTasksPanel_EveryTaskIsInThisPeriod" xml:space="preserve">
+    <value>모든 작업이 이 기간에 있습니다</value>
+  </data>
+  <data name="NotesTree_NoFolderSelected" xml:space="preserve">
+    <value>( 선택한 폴더 없음 )</value>
+  </data>
+  <data name="NotesTree_FullPath" xml:space="preserve">
+    <value>전체 경로: {0}</value>
+  </data>
+  <data name="NotesTree_ManagingFolders" xml:space="preserve">
+    <value>폴더 관리 중</value>
+  </data>
+  <data name="NoteSuggestedRelations_SuggestedByKNote" xml:space="preserve">
+    <value>KNote 제안</value>
+  </data>
+  <data name="NoteSuggestedRelations_NotSavedYet" xml:space="preserve">
+    <value>아직 저장되지 않음</value>
+  </data>
+  <data name="NoteSuggestedRelations_TheNoteChangedCalculatedNowKNote" xml:space="preserve">
+    <value>노트가 변경되었습니다: 지금 계산했으며, KNote가 곧 저장합니다.</value>
+  </data>
+  <data name="NoteSuggestedRelations_TheNotesItCitesOrThat" xml:space="preserve">
+    <value>이 노트가 인용하거나 이 노트를 인용하는 노트와 같은 내용을 다루는 노트.</value>
+  </data>
+  <data name="NoteSuggestedRelations_ShowTheSuggestions" xml:space="preserve">
+    <value>제안 표시</value>
+  </data>
+  <data name="NoteSuggestedRelations_HideTheSuggestions" xml:space="preserve">
+    <value>제안 숨기기</value>
+  </data>
+  <data name="NoteSuggestedRelations_LookingForSuggestions" xml:space="preserve">
+    <value>제안을 찾는 중…</value>
+  </data>
+  <data name="NoteSuggestedRelations_NoSuggestions" xml:space="preserve">
+    <value>제안 없음</value>
+  </data>
+  <data name="NoteSuggestedRelations_KNoteFindsNoNoteThisOne" xml:space="preserve">
+    <value>이 노트가 인용하거나, 이 노트를 인용하거나, 이 노트와 비슷하면서 아직 관계가 없는 노트를 찾지 못했습니다.</value>
+  </data>
+  <data name="NoteSuggestedRelations_NoOtherNoteNotRelatedTo" xml:space="preserve">
+    <value>이 노트와 관계가 없는 다른 노트 중 유사도가 {0:0.00} 이상인 노트가 없습니다.</value>
+  </data>
+  <data name="NoteSuggestedRelations_PossibleDuplicate" xml:space="preserve">
+    <value>중복 가능성</value>
+  </data>
+  <data name="NoteSuggestedRelations_OpenNote" xml:space="preserve">
+    <value>노트 열기</value>
+  </data>
+  <data name="NoteSuggestedRelations_Confirm" xml:space="preserve">
+    <value>확인 ...</value>
+  </data>
+  <data name="NoteSuggestedRelations_RelateItToThisNoteWith" xml:space="preserve">
+    <value>선택한 유형으로 이 노트에 연관</value>
+  </data>
+  <data name="NoteSuggestedRelations_Dismiss" xml:space="preserve">
+    <value>무시</value>
+  </data>
+  <data name="NoteSuggestedRelations_KNoteWillNotSuggestItAgain" xml:space="preserve">
+    <value>KNote가 다시 제안하지 않습니다</value>
+  </data>
+  <data name="NotesUtilsMenu_Utils" xml:space="preserve">
+    <value>유틸리티</value>
+  </data>
+  <data name="NotesUtilsMenu_RecoverDeletedNotes" xml:space="preserve">
+    <value>삭제된 노트 복구 ...</value>
+  </data>
+  <data name="NotesUtilsMenu_RepositoryChanges" xml:space="preserve">
+    <value>저장소 변경 내용 ...</value>
+  </data>
+  <data name="NotesUtilsMenu_RepositoryHygiene" xml:space="preserve">
+    <value>저장소 정리 ...</value>
+  </data>
+  <data name="NotesUtilsMenu_RecoveringDeletedNotes" xml:space="preserve">
+    <value>삭제된 노트 복구 중</value>
+  </data>
+  <data name="NotesUtilsMenu_RepositoryChanges2" xml:space="preserve">
+    <value>저장소 변경 내용</value>
+  </data>
+  <data name="NotesUtilsMenu_TheRepositoryHygiene" xml:space="preserve">
+    <value>저장소 정리</value>
+  </data>
+  <data name="NotesUtilsMenu_WhatCouldBeTidiedUp" xml:space="preserve">
+    <value>정리할 수 있는 항목</value>
+  </data>
+  <data name="NotesUtilsMenu_CheckingTheRepository" xml:space="preserve">
+    <value>저장소를 확인하는 중 ...</value>
+  </data>
+  <data name="NotesViewOptionsMenu_ViewOptions" xml:space="preserve">
+    <value>보기 옵션</value>
+  </data>
+  <data name="NoteTaskEditor_ATaskOfTheNote" xml:space="preserve">
+    <value>노트의 작업.</value>
+  </data>
+  <data name="NoteTaskEditor_Assignment" xml:space="preserve">
+    <value>할당</value>
+  </data>
+  <data name="NoteTaskEditor_WhoTheTaskIsForAnd" xml:space="preserve">
+    <value>작업의 대상자와 작업 내용.</value>
+  </data>
+  <data name="NoteTaskEditor_TopicTags" xml:space="preserve">
+    <value>주제 / 태그</value>
+  </data>
+  <data name="NoteTaskEditor_AShortTitleOrTheWords" xml:space="preserve">
+    <value>짧은 제목 또는 작업을 찾을 단어.</value>
+  </data>
+  <data name="NoteTaskEditor_ChooseAUser" xml:space="preserve">
+    <value>사용자 선택</value>
+  </data>
+  <data name="NoteTaskEditor_Planning" xml:space="preserve">
+    <value>계획</value>
+  </data>
+  <data name="NoteTaskEditor_HowImportantAndHardItIs" xml:space="preserve">
+    <value>얼마나 중요하고 어려운지, 언제 예정되어 있는지.</value>
+  </data>
+  <data name="NoteTaskEditor_Difficulty" xml:space="preserve">
+    <value>난이도</value>
+  </data>
+  <data name="NoteTaskEditor_EstimatedTimeH" xml:space="preserve">
+    <value>예상 시간(h)</value>
+  </data>
+  <data name="NoteTaskEditor_ExpectedStart" xml:space="preserve">
+    <value>예정 시작</value>
+  </data>
+  <data name="NoteTaskEditor_ExpectedEnd" xml:space="preserve">
+    <value>예정 종료</value>
+  </data>
+  <data name="NoteTaskEditor_Progress" xml:space="preserve">
+    <value>진행률</value>
+  </data>
+  <data name="NoteTaskEditor_WhenTheWorkStartedAndEnded" xml:space="preserve">
+    <value>작업 시작과 종료 시각, 그리고 소요 시간.</value>
+  </data>
+  <data name="NoteTaskEditor_Start" xml:space="preserve">
+    <value>시작</value>
+  </data>
+  <data name="NoteTaskEditor_End" xml:space="preserve">
+    <value>종료</value>
+  </data>
+  <data name="NoteTaskEditor_SpentTimeH" xml:space="preserve">
+    <value>소요 시간(h)</value>
+  </data>
+  <data name="NoteTaskEditor_TheTaskIsDoneItsEnd" xml:space="preserve">
+    <value>작업이 완료되었습니다(종료가 없으면 지금이 종료).</value>
+  </data>
+  <data name="NoteTaskEditor_Ok" xml:space="preserve">
+    <value>확인</value>
+  </data>
+  <data name="NoteTaskEditor_ValidatingTask" xml:space="preserve">
+    <value>작업 확인 중.</value>
+  </data>
+  <data name="NoteTraceNoteEditor_ARelationFromThisNoteTo" xml:space="preserve">
+    <value>이 노트에서 다른 노트로의 연결.</value>
+  </data>
+  <data name="NoteTraceNoteEditor_ARelationFromAnotherNoteTo" xml:space="preserve">
+    <value>다른 노트에서 이 노트로의 연결.</value>
+  </data>
+  <data name="NoteTraceNoteEditor_DirectionOfTheRelation" xml:space="preserve">
+    <value>관계의 방향</value>
+  </data>
+  <data name="NoteTraceNoteEditor_RelatedNote" xml:space="preserve">
+    <value>관련 노트</value>
+  </data>
+  <data name="NoteTraceNoteEditor_TheNoteThisNoteLeadsTo" xml:space="preserve">
+    <value>이 노트가 이어지는 노트.</value>
+  </data>
+  <data name="NoteTraceNoteEditor_TheNoteThatLeadsToThis" xml:space="preserve">
+    <value>이 노트로 이어지는 노트.</value>
+  </data>
+  <data name="NoteTraceNoteEditor_WhatTheRelationMeansAndWhere" xml:space="preserve">
+    <value>관계의 의미와 다른 관계 사이에서의 위치.</value>
+  </data>
+  <data name="NoteTraceNoteEditor_TheTypesAreKeptInThe" xml:space="preserve">
+    <value>유형은 관리 패널(연결 유형)에서 관리합니다.</value>
+  </data>
+  <data name="NoteTraceNoteEditor_ThisNote" xml:space="preserve">
+    <value> · 이 노트</value>
+  </data>
+  <data name="NoteTraceNoteEditor_SelectTheNote" xml:space="preserve">
+    <value>노트 선택</value>
+  </data>
+  <data name="NoteTraceNoteEditor_SaveTraceNote" xml:space="preserve">
+    <value>연결 저장.</value>
+  </data>
+  <data name="NoteTraceNoteEditor_SelectTheRelatedNote" xml:space="preserve">
+    <value>관련 노트를 선택하세요.</value>
+  </data>
+  <data name="NoteTraceNotes_Graph" xml:space="preserve">
+    <value>그래프 ...</value>
+  </data>
+  <data name="NoteTraceNotes_TheNoteAndItsRelationsDrawn" xml:space="preserve">
+    <value>노트와 그 관계의 그림</value>
+  </data>
+  <data name="NoteTraceNotes_TraceNotesTo" xml:space="preserve">
+    <value>나가는 연결</value>
+  </data>
+  <data name="NoteTraceNotes_TraceNotesFrom" xml:space="preserve">
+    <value>들어오는 연결</value>
+  </data>
+  <data name="NoteTraceNotes_OtherNotesThisNoteLeadsTo" xml:space="preserve">
+    <value>이 노트가 이어지는 다른 노트.</value>
+  </data>
+  <data name="NoteTraceNotes_OtherNotesThatLeadToThis" xml:space="preserve">
+    <value>이 노트로 이어지는 다른 노트.</value>
+  </data>
+  <data name="NoteTraceNotes_NotTracedToOtherNotes" xml:space="preserve">
+    <value>다른 노트로 연결되지 않음</value>
+  </data>
+  <data name="NoteTraceNotes_NotTracedFromOtherNotes" xml:space="preserve">
+    <value>다른 노트에서 연결되지 않음</value>
+  </data>
+  <data name="NoteTraceNotes_AddTheNotesThisOneLeads" xml:space="preserve">
+    <value>이 노트가 이어지는 노트를 추가합니다(그것에서 나오거나 그것에 의존함...).</value>
+  </data>
+  <data name="NoteTraceNotes_AddTheNotesThatLeadTo" xml:space="preserve">
+    <value>이 노트로 이어지는 노트를 추가합니다.</value>
+  </data>
+  <data name="NoteTraceNotes_NoteNotFound" xml:space="preserve">
+    <value>(노트를 찾을 수 없음)</value>
+  </data>
+  <data name="NoteVersionDialog_TheVersionCouldNotBeLoaded" xml:space="preserve">
+    <value>버전을 불러올 수 없습니다.</value>
+  </data>
+  <data name="NoteVersionDialog_VersionOfTheNote" xml:space="preserve">
+    <value>노트의 버전</value>
+  </data>
+  <data name="NoteVersionDialog_VersionOf" xml:space="preserve">
+    <value>{0}의 버전</value>
+  </data>
+  <data name="NoteVersionDialog_AsItWasAfterTheChange" xml:space="preserve">
+    <value>{0} 변경 후의 모습</value>
+  </data>
+  <data name="NoteView_NoteView" xml:space="preserve">
+    <value>노트 보기</value>
+  </data>
+  <data name="NoteView_EditNote" xml:space="preserve">
+    <value>노트 편집</value>
+  </data>
+  <data name="NoteView_NoteNotFound" xml:space="preserve">
+    <value>노트 #{0}을(를) 찾을 수 없습니다.</value>
+  </data>
+  <data name="NoteViewer_TheNotesKNoteFindsRelatedTo" xml:space="preserve">
+    <value>KNote가 이 노트와 관련 있다고 찾은 노트: 인용된 노트, 이 노트를 인용한 노트 또는 비슷한 노트</value>
+  </data>
+  <data name="RepositoryChangesDialog_WhoChangedWhatAndWhen" xml:space="preserve">
+    <value>누가 언제 무엇을 변경했는지</value>
+  </data>
+  <data name="RepositoryChangesDialog_PeriodFrom" xml:space="preserve">
+    <value>기간 시작</value>
+  </data>
+  <data name="RepositoryChangesDialog_What" xml:space="preserve">
+    <value>무엇</value>
+  </data>
+  <data name="RepositoryChangesDialog_Action" xml:space="preserve">
+    <value>작업</value>
+  </data>
+  <data name="RepositoryChangesDialog_LoadingTheChanges" xml:space="preserve">
+    <value>변경 내용 불러오는 중 ...</value>
+  </data>
+  <data name="RepositoryChangesDialog_TheChangesCouldNotBeLoaded" xml:space="preserve">
+    <value>변경 내용을 불러올 수 없습니다.</value>
+  </data>
+  <data name="RepositoryChangesDialog_NoChangesInThisPeriod" xml:space="preserve">
+    <value>이 기간에 변경 내용이 없습니다.</value>
+  </data>
+  <data name="RepositoryChangesDialog_Any" xml:space="preserve">
+    <value>아무거나</value>
+  </data>
+  <data name="RepositoryChangesDialog_Everybody" xml:space="preserve">
+    <value>모두</value>
+  </data>
+  <data name="RepositoryChangesDialog_OpenNote" xml:space="preserve">
+    <value>노트 열기 ...</value>
+  </data>
+  <data name="RepositoryChangesDialog_ItsCopyIsNoLongerKept" xml:space="preserve">
+    <value>사본이 더 이상 보관되지 않음</value>
+  </data>
+  <data name="ResourceSearchResults_TheSearchCouldNotBeDone" xml:space="preserve">
+    <value>검색을 수행할 수 없습니다.</value>
+  </data>
+  <data name="ResourceSearchResults_Document" xml:space="preserve">
+    <value>문서</value>
+  </data>
+  <data name="ResourceSearchResults_Page" xml:space="preserve">
+    <value>페이지</value>
+  </data>
+  <data name="SemanticPendingNotice_QueuedOneRunOfKNoteAtlas" xml:space="preserve">
+    <value>대기열에 있음: KNote Atlas는 한 번에 하나씩 실행됩니다.</value>
+  </data>
+  <data name="SemanticPendingNotice_UpdatingTheIndexOf" xml:space="preserve">
+    <value>인덱스 업데이트 중: {0}/{1}…</value>
+  </data>
+  <data name="SemanticPendingNotice_UpdatingTheIndex" xml:space="preserve">
+    <value>인덱스 업데이트 중…</value>
+  </data>
+  <data name="TasksPanelColumn_Tasks" xml:space="preserve">
+    <value>작업 {0}개</value>
+  </data>
+  <data name="TasksPanelColumn_LoadMoreLeft" xml:space="preserve">
+    <value>더 불러오기({0:N0}개 남음)</value>
+  </data>
+  <data name="TasksPanelDetail_SelectATask" xml:space="preserve">
+    <value>작업 선택</value>
+  </data>
+  <data name="TasksPanelDetail_ClickATaskOfAnyOf" xml:space="preserve">
+    <value>세 열 중 하나의 작업을 클릭하면 해당 노트와 함께 여기에 표시됩니다.</value>
+  </data>
+  <data name="TasksPanelDetail_EditNoteItsTasks" xml:space="preserve">
+    <value>노트 편집(작업)</value>
+  </data>
+  <data name="TasksPanelDetail_NotGiven" xml:space="preserve">
+    <value>지정 안 됨</value>
+  </data>
+  <data name="TasksPanelDetail_NoteTags" xml:space="preserve">
+    <value>노트 태그</value>
+  </data>
+  <data name="TasksPanelDetail_AgainstThePeriodShown" xml:space="preserve">
+    <value>표시된 기간과 비교</value>
+  </data>
+  <data name="TasksPanelDetail_ThisTaskIsOutOfThe" xml:space="preserve">
+    <value>이 작업은 현재 표시된 기간 밖에 있습니다.</value>
+  </data>
+  <data name="TasksPanelDetail_ResolvedLaterOn" xml:space="preserve">
+    <value>나중에 해결됨({0:d}).</value>
+  </data>
+  <data name="TasksPanelDetail_WithoutExpectedDatesNoDelayOr" xml:space="preserve">
+    <value>예정일 없음: 지연이나 편차를 계산하지 않습니다.</value>
+  </data>
+  <data name="TasksPanelDetail_StartsIn" xml:space="preserve">
+    <value>시작까지</value>
+  </data>
+  <data name="TasksPanelDetail_OpenFor" xml:space="preserve">
+    <value>열린 기간</value>
+  </data>
+  <data name="TasksPanelDetail_Took" xml:space="preserve">
+    <value>소요 시간</value>
+  </data>
+  <data name="TasksPanelDetail_NotValid" xml:space="preserve">
+    <value>유효하지 않음</value>
+  </data>
+  <data name="TasksPanelDetail_Delay" xml:space="preserve">
+    <value>지연</value>
+  </data>
+  <data name="TasksPanelDetail_NoReference" xml:space="preserve">
+    <value>참조 없음</value>
+  </data>
+  <data name="TasksPanelDetail_DLate" xml:space="preserve">
+    <value>{0}일 지연</value>
+  </data>
+  <data name="TasksPanelDetail_OnTimeDueInD" xml:space="preserve">
+    <value>정시, {0}일 후 마감</value>
+  </data>
+  <data name="TasksPanelDetail_Deviation" xml:space="preserve">
+    <value>편차</value>
+  </data>
+  <data name="TasksPanelDetail_DOverPlan" xml:space="preserve">
+    <value>계획보다 {0}일 초과</value>
+  </data>
+  <data name="TasksPanelDetail_DAheadOfPlan" xml:space="preserve">
+    <value>계획보다 {0}일 빠름</value>
+  </data>
+  <data name="TasksPanelDetail_OnTime" xml:space="preserve">
+    <value>정시</value>
+  </data>
+  <data name="TasksPanelDetail_NotYet" xml:space="preserve">
+    <value>아직 아님</value>
+  </data>
+  <data name="TranscribePagesDialog_Transcribe" xml:space="preserve">
+    <value>전사</value>
+  </data>
+  <data name="BackgroundJobsDialog_1Job" xml:space="preserve">
+    <value>작업 1개</value>
+  </data>
+  <data name="BackgroundJobsDialog_Jobs" xml:space="preserve">
+    <value>작업 {0}개</value>
+  </data>
+  <data name="BackgroundJobsDialog_TheBackgroundJobsCouldNotBe" xml:space="preserve">
+    <value>백그라운드 작업을 읽을 수 없습니다.</value>
+  </data>
+  <data name="BackgroundJobsDialog_Job" xml:space="preserve">
+    <value>작업</value>
+  </data>
+  <data name="BackgroundJobsDialog_AskedForBy" xml:space="preserve">
+    <value>요청자</value>
+  </data>
+  <data name="BackgroundJobsDialog_Urgency" xml:space="preserve">
+    <value>긴급도</value>
+  </data>
+  <data name="BackgroundJobsDialog_Lane" xml:space="preserve">
+    <value>레인</value>
+  </data>
+  <data name="BackgroundJobsDialog_Since" xml:space="preserve">
+    <value>부터</value>
+  </data>
+  <data name="BackgroundJobsDialog_TheScheduledJobsCouldNotBe" xml:space="preserve">
+    <value>예약된 작업을 읽을 수 없습니다.</value>
+  </data>
+  <data name="BackgroundJobsDialog_Schedule" xml:space="preserve">
+    <value>일정</value>
+  </data>
+  <data name="BackgroundJobsDialog_HandledBy" xml:space="preserve">
+    <value>처리자</value>
+  </data>
+  <data name="BackgroundJobsDialog_LastRun" xml:space="preserve">
+    <value>마지막 실행</value>
+  </data>
+  <data name="BackgroundJobsDialog_TheLogOfTheBackgroundJobs" xml:space="preserve">
+    <value>백그라운드 작업의 로그를 읽을 수 없습니다.</value>
+  </data>
+  <data name="BackgroundJobsDialog_WhatHappened" xml:space="preserve">
+    <value>발생한 일</value>
+  </data>
+  <data name="BackgroundJobsDialog_RunningAScheduledJobNow" xml:space="preserve">
+    <value>예약된 작업을 지금 실행</value>
+  </data>
+  <data name="BackgroundJobsDialog_ChangingTheSettingsOfTheScheduled" xml:space="preserve">
+    <value>예약된 작업의 설정 변경 중</value>
+  </data>
+  <data name="BackgroundJobsDialog_CancelWhatIsDoneIsKept" xml:space="preserve">
+    <value>«{0}»을(를) 취소하시겠습니까? 완료된 것은 유지됩니다.</value>
+  </data>
+  <data name="BackgroundJobsDialog_KeepIt" xml:space="preserve">
+    <value>유지하기</value>
+  </data>
+  <data name="CustomNotFound_SorryThereSNothingAtThis" xml:space="preserve">
+    <value>죄송합니다. 이 주소에는 아무것도 없습니다.</value>
+  </data>
+  <data name="EntityList_NoRecordsFound" xml:space="preserve">
+    <value>레코드를 찾을 수 없습니다.</value>
+  </data>
+  <data name="InputFileUpload_DropAFileHerePasteIt" xml:space="preserve">
+    <value>여기에 파일을 끌어 놓거나 붙여넣거나 클릭해서 선택</value>
+  </data>
+  <data name="InputFileUpload_ClickOrDropAnotherFileTo" xml:space="preserve">
+    <value>· 변경하려면 클릭하거나 다른 파일을 끌어다 놓으세요.</value>
+  </data>
+  <data name="JobSettingsDialog_TheSettingsCouldNotBeRead" xml:space="preserve">
+    <value>설정을 읽을 수 없습니다.</value>
+  </data>
+  <data name="JobSettingsDialog_Enabled" xml:space="preserve">
+    <value>사용</value>
+  </data>
+  <data name="JobSettingsDialog_EveryDayAt" xml:space="preserve">
+    <value>매일 시각</value>
+  </data>
+  <data name="JobSettingsDialog_EveryNMinutes" xml:space="preserve">
+    <value>N분마다</value>
+  </data>
+  <data name="JobSettingsDialog_Minutes" xml:space="preserve">
+    <value>분</value>
+  </data>
+  <data name="JobSettingsDialog_Window" xml:space="preserve">
+    <value>창</value>
+  </data>
+  <data name="JobSettingsDialog_From" xml:space="preserve">
+    <value>시작</value>
+  </data>
+  <data name="JobSettingsDialog_WindowFrom" xml:space="preserve">
+    <value>창 시작</value>
+  </data>
+  <data name="JobSettingsDialog_To" xml:space="preserve">
+    <value>대상</value>
+  </data>
+  <data name="JobSettingsDialog_WindowTo" xml:space="preserve">
+    <value>창 끝</value>
+  </data>
+  <data name="AccessDenied_YouDonTHaveAccessTo" xml:space="preserve">
+    <value>이 페이지에 대한 액세스 권한이 없습니다</value>
+  </data>
+  <data name="AccessDenied_YourRoleDoesnTAllowYou" xml:space="preserve">
+    <value>역할 때문에 이 페이지를 볼 수 없습니다. 필요하면 관리자에게 요청하세요.</value>
+  </data>
+  <data name="AccessDenied_CloseWindow" xml:space="preserve">
+    <value>창 닫기</value>
+  </data>
+  <data name="AccessDenied_BackToHome" xml:space="preserve">
+    <value>홈으로 돌아가기</value>
+  </data>
+  <data name="AccessDenied_SignInToContinue" xml:space="preserve">
+    <value>계속하려면 로그인하세요</value>
+  </data>
+  <data name="AccessDenied_ThisPageIsOnlyAvailableTo" xml:space="preserve">
+    <value>이 페이지는 로그인한 사용자만 사용할 수 있습니다. 계정으로 로그인하거나 아직 계정이 없으면 등록하세요.</value>
+  </data>
+  <data name="AccessDenied_SignIn" xml:space="preserve">
+    <value>로그인</value>
+  </data>
+  <data name="AlarmNoticesPanel_AllowDesktopNotificationsToSeeThe" xml:space="preserve">
+    <value>앱이 화면에 없을 때도 알람을 볼 수 있도록 데스크톱 알림을 허용하세요.</value>
+  </data>
+  <data name="AlarmNoticesPanel_Allow" xml:space="preserve">
+    <value>허용</value>
+  </data>
+  <data name="AlarmNoticesPanel_DesktopNotificationsAreBlockedForThis" xml:space="preserve">
+    <value>이 사이트에 대한 데스크톱 알림이 차단되었습니다: 알람은 앱이 화면에 있는 동안 표시됩니다.</value>
+  </data>
+  <data name="AlarmNoticesPanel_NoAlarmNotices" xml:space="preserve">
+    <value>알람 알림 없음</value>
+  </data>
+  <data name="AlarmNoticesPanel_TheApplicationInfoAlarmsOfYour" xml:space="preserve">
+    <value>노트의 Application info 알람은 때가 되면 여기에 표시되며, 제거할 때까지 남아 있습니다.</value>
+  </data>
+  <data name="AlarmNoticesPanel_RemoveAll" xml:space="preserve">
+    <value>모두 제거</value>
+  </data>
+  <data name="AlarmNoticesPanel_RemoveAllTheAlarmNotices" xml:space="preserve">
+    <value>모든 알람 알림을 제거하시겠습니까?</value>
+  </data>
+  <data name="Alarm_Once" xml:space="preserve">
+    <value>한 번</value>
+  </data>
+  <data name="Alarm_EveryDay" xml:space="preserve">
+    <value>매일</value>
+  </data>
+  <data name="Alarm_EveryWeek" xml:space="preserve">
+    <value>매주</value>
+  </data>
+  <data name="Alarm_EveryMonth" xml:space="preserve">
+    <value>매월</value>
+  </data>
+  <data name="Alarm_EveryYear" xml:space="preserve">
+    <value>매년</value>
+  </data>
+  <data name="Alarm_EveryFewMinutes" xml:space="preserve">
+    <value>몇 분마다</value>
+  </data>
+  <data name="Alarm_ApplicationInfo" xml:space="preserve">
+    <value>애플리케이션 정보</value>
+  </data>
+  <data name="Alarm_Email" xml:space="preserve">
+    <value>이메일</value>
+  </data>
+  <data name="Alarm_PostItDesktopApp" xml:space="preserve">
+    <value>Post-it(데스크톱 앱)</value>
+  </data>
+  <data name="Alarm_RunKntScriptDesktopApp" xml:space="preserve">
+    <value>KntScript 실행(데스크톱 앱)</value>
+  </data>
+  <data name="Alarm_TheWebAppNotifiesApplicationInfo" xml:space="preserve">
+    <value>웹 앱은 Application info 알람을 알립니다(헤더의 종). 이메일 알람은 저장소에서 켜져 있을 때 서버가 보내거나(백그라운드 작업 › 예약됨 › 설정) 데스크톱 앱이 보냅니다. Post-it 및 KntScript 알람은 데스크톱 앱만 처리합니다.</value>
+  </data>
+  <data name="Alarm_EveryMinutes" xml:space="preserve">
+    <value>{0}분마다</value>
+  </data>
+  <data name="Collapsible_ShowLess" xml:space="preserve">
+    <value>간단히 보기</value>
+  </data>
+  <data name="FileTypes_Bytes" xml:space="preserve">
+    <value>{0}바이트</value>
+  </data>
+  <data name="FolderSelector_Selected" xml:space="preserve">
+    <value>선택됨: {0}</value>
+  </data>
+  <data name="FolderSelector_ChooseAFolderInTheFolders" xml:space="preserve">
+    <value>폴더 트리에서 폴더를 선택하세요.</value>
+  </data>
+  <data name="FolderSelector_Select" xml:space="preserve">
+    <value>선택</value>
+  </data>
+  <data name="MarkdownEditor_Preview" xml:space="preserve">
+    <value>미리 보기</value>
+  </data>
+  <data name="MarkdownEditor_NoDescriptionYet" xml:space="preserve">
+    <value>아직 설명이 없습니다.</value>
+  </data>
+  <data name="MarkdownEditor_FormatBlock" xml:space="preserve">
+    <value>서식 블록</value>
+  </data>
+  <data name="MarkdownEditor_UndoCtrlZ" xml:space="preserve">
+    <value>실행 취소(Ctrl+Z)</value>
+  </data>
+  <data name="MarkdownEditor_RedoCtrlY" xml:space="preserve">
+    <value>다시 실행(Ctrl+Y)</value>
+  </data>
+  <data name="MarkdownEditor_BoldCtrlB" xml:space="preserve">
+    <value>굵게(Ctrl+B)</value>
+  </data>
+  <data name="MarkdownEditor_ItalicCtrlI" xml:space="preserve">
+    <value>기울임꼴(Ctrl+I)</value>
+  </data>
+  <data name="MarkdownEditor_Strikethrough" xml:space="preserve">
+    <value>취소선</value>
+  </data>
+  <data name="MarkdownEditor_Quote" xml:space="preserve">
+    <value>인용</value>
+  </data>
+  <data name="MarkdownEditor_Code" xml:space="preserve">
+    <value>코드</value>
+  </data>
+  <data name="MarkdownEditor_CodeBlock" xml:space="preserve">
+    <value>코드 블록</value>
+  </data>
+  <data name="MarkdownEditor_BulletedList" xml:space="preserve">
+    <value>글머리 기호 목록</value>
+  </data>
+  <data name="MarkdownEditor_NumberedList" xml:space="preserve">
+    <value>번호 매기기 목록</value>
+  </data>
+  <data name="MarkdownEditor_TaskList" xml:space="preserve">
+    <value>작업 목록</value>
+  </data>
+  <data name="MarkdownEditor_LinkCtrlK" xml:space="preserve">
+    <value>링크(Ctrl+K)</value>
+  </data>
+  <data name="MarkdownEditor_Image" xml:space="preserve">
+    <value>이미지</value>
+  </data>
+  <data name="MarkdownEditor_HorizontalLine" xml:space="preserve">
+    <value>가로선</value>
+  </data>
+  <data name="MarkdownEditor_Table" xml:space="preserve">
+    <value>표</value>
+  </data>
+  <data name="MarkdownEditor_Normal" xml:space="preserve">
+    <value>보통</value>
+  </data>
+  <data name="MarkdownEditor_Heading" xml:space="preserve">
+    <value>제목 {0}</value>
+  </data>
+  <data name="NotePicker_NoNoteSelected" xml:space="preserve">
+    <value>선택한 노트 없음</value>
+  </data>
+  <data name="NotePicker_SelectNote" xml:space="preserve">
+    <value>노트 선택</value>
+  </data>
+  <data name="NotePicker_NoteSelector" xml:space="preserve">
+    <value>노트 선택기</value>
+  </data>
+  <data name="NoteSelector_Folders" xml:space="preserve">
+    <value>폴더</value>
+  </data>
+  <data name="NoteSelector_TextInTheTopicTheDescription" xml:space="preserve">
+    <value>주제, 설명 또는 태그의 텍스트</value>
+  </data>
+  <data name="NoteSelector_FindTheNote" xml:space="preserve">
+    <value>노트 찾기</value>
+  </data>
+  <data name="NoteSelector_WriteATextAndPressEnter" xml:space="preserve">
+    <value>텍스트를 입력하고 Enter 키를 누르거나 폴더 트리를 탐색하세요.</value>
+  </data>
+  <data name="NoteSelector_ChooseAFolder" xml:space="preserve">
+    <value>폴더 선택</value>
+  </data>
+  <data name="NoteSelector_ItsNotesAreShownHere" xml:space="preserve">
+    <value>해당 노트가 여기에 표시됩니다.</value>
+  </data>
+  <data name="NoteSelector_Selected" xml:space="preserve">
+    <value>선택됨: #{0} · {1}</value>
+  </data>
+  <data name="NoteSelector_SearchTheNoteOrBrowseA" xml:space="preserve">
+    <value>노트를 검색하거나 폴더를 찾아보세요.</value>
+  </data>
+  <data name="ReportPreview_TheReportCouldNotBeGenerated" xml:space="preserve">
+    <value>보고서를 생성할 수 없습니다</value>
+  </data>
+  <data name="ReportPreview_Print" xml:space="preserve">
+    <value>인쇄 ...</value>
+  </data>
+  <data name="Sections_Home" xml:space="preserve">
+    <value>홈</value>
+  </data>
+  <data name="Sections_QuickSearch" xml:space="preserve">
+    <value>빠른 검색</value>
+  </data>
+  <data name="Sections_TreePanel" xml:space="preserve">
+    <value>트리 패널</value>
+  </data>
+  <data name="Sections_NotesFilter" xml:space="preserve">
+    <value>노트 필터</value>
+  </data>
+  <data name="Sections_TasksPanel" xml:space="preserve">
+    <value>작업 패널</value>
+  </data>
+  <data name="Sections_AlarmsCalendar" xml:space="preserve">
+    <value>알람 달력</value>
+  </data>
+  <data name="Sections_AdminPanel" xml:space="preserve">
+    <value>관리자 패널</value>
+  </data>
+  <data name="Sections_UsersManagement" xml:space="preserve">
+    <value>사용자 관리</value>
+  </data>
+  <data name="Sections_FoldersManagement" xml:space="preserve">
+    <value>폴더 관리</value>
+  </data>
+  <data name="Sections_NotesTypes" xml:space="preserve">
+    <value>노트 유형</value>
+  </data>
+  <data name="Sections_TraceNoteTypes" xml:space="preserve">
+    <value>연결 유형</value>
+  </data>
+  <data name="Sections_AttributesManagement" xml:space="preserve">
+    <value>특성 관리</value>
+  </data>
+  <data name="Sections_RepositoryModels" xml:space="preserve">
+    <value>저장소 모델</value>
+  </data>
+  <data name="Sections_AIPersonalization" xml:space="preserve">
+    <value>AI 개인 설정</value>
+  </data>
+  <data name="Sections_PeriodSummary" xml:space="preserve">
+    <value>기간 요약</value>
+  </data>
+  <data name="Sections_ExtractKnowledge" xml:space="preserve">
+    <value>지식 추출</value>
+  </data>
+  <data name="Sections_KnowledgeBase" xml:space="preserve">
+    <value>지식 베이스</value>
+  </data>
+  <data name="Sections_Citations" xml:space="preserve">
+    <value>인용</value>
+  </data>
+  <data name="Sections_ThisComputer" xml:space="preserve">
+    <value>이 컴퓨터</value>
+  </data>
+  <data name="Themes_Software" xml:space="preserve">
+    <value>소프트웨어</value>
+  </data>
+  <data name="Themes_Standard" xml:space="preserve">
+    <value>표준</value>
+  </data>
+  <data name="Themes_Material" xml:space="preserve">
+    <value>Material</value>
+  </data>
+  <data name="Themes_Humanistic" xml:space="preserve">
+    <value>휴머니스틱</value>
+  </data>
+  <data name="Themes_Default" xml:space="preserve">
+    <value>기본값</value>
+  </data>
+  <data name="ThemeSelector_Theme" xml:space="preserve">
+    <value>테마</value>
+  </data>
+  <data name="ThemeSelector_Light" xml:space="preserve">
+    <value>밝게</value>
+  </data>
+  <data name="ThemeSelector_Dark" xml:space="preserve">
+    <value>어둡게</value>
+  </data>
+  <data name="ThemeSelector_HomeHeader" xml:space="preserve">
+    <value>홈 머리글</value>
+  </data>
+  <data name="ThemeSelector_Soft" xml:space="preserve">
+    <value>부드럽게</value>
+  </data>
+  <data name="ThemeSelector_Ink" xml:space="preserve">
+    <value>잉크</value>
+  </data>
+  <data name="ThemeSelector_Accessibility" xml:space="preserve">
+    <value>접근성</value>
+  </data>
+  <data name="ThemeSelector_HighContrastWCAG" xml:space="preserve">
+    <value>고대비(WCAG)</value>
+  </data>
+  <data name="WindowLayout_SessionRenewed" xml:space="preserve">
+    <value>세션 갱신됨</value>
+  </data>
+  <data name="WindowLayout_YourSessionWasRenewedInAnother" xml:space="preserve">
+    <value>앱의 다른 창에서 세션이 갱신되었습니다. 다시 시도하세요.</value>
+  </data>
+  <data name="WindowLayout_SessionEnded" xml:space="preserve">
+    <value>세션 종료됨</value>
+  </data>
+  <data name="WindowLayout_YourSessionHasEndedItExpired" xml:space="preserve">
+    <value>세션이 끝났습니다: 만료되었거나 암호가 변경되었습니다. 다시 로그인하세요.</value>
+  </data>
+  <data name="MainLayout_SessionChanged" xml:space="preserve">
+    <value>세션 변경됨</value>
+  </data>
+  <data name="MainLayout_TheSessionWasStartedInAnother" xml:space="preserve">
+    <value>앱의 다른 탭에서 다른 저장소로 세션이 시작되었습니다.</value>
+  </data>
+  <data name="MainLayoutHeader_LightDarkMode" xml:space="preserve">
+    <value>밝게 / 어둡게 모드</value>
+  </data>
+  <data name="NoteWebApi_UploadError" xml:space="preserve">
+    <value>오류. {0}</value>
+  </data>
+  <data name="NoteWebApi_TheWebServerCouldNotBeReached" xml:space="preserve">
+    <value>웹 서버에 연결할 수 없습니다.</value>
+  </data>
+  <data name="CitationMarkSettings_MarkHelp" xml:space="preserve">
+    <value>#(기본값) 또는 문자와 #, 예: KN#.</value>
+  </data>
+  <data name="CitationMarkSettings_Description" xml:space="preserve">
+    <value>노트가 이 저장소의 다른 노트를 인용하는 방법: 기본값은 #123. #123이 다른 프로그램에서 이미 의미가 있다면(티켓, 이슈 등) 1~4개의 문자 뒤에 #를 붙인 표시(예: KN#)를 선택하세요: 그러면 KN#123은 노트 123을 인용하고 #123은 텍스트로 남습니다. 새 표시를 사용하면 KNote가 노트 간 언급을 다시 읽습니다. AI에는 저장소의 표시가 전달됩니다.</value>
+  </data>
+  <data name="DeletedNotesDialog_Recovered" xml:space="preserve">
+    <value>복구됨: #{0} {1}</value>
+  </data>
+  <data name="DescribeWithAiDialog_TheDocumentWillBeSummarizedBy" xml:space="preserve">
+    <value>문서는 {0}이(가) 요약합니다.</value>
+  </data>
+  <data name="DescribeWithAiDialog_ThePhotoWillBeDescribedBy" xml:space="preserve">
+    <value>사진은 {0}이(가) 설명합니다.</value>
+  </data>
+  <data name="DescribeWithAiDialog_WillBeProcessedBy" xml:space="preserve">
+    <value>{0}을(를) {1}이(가) 하나씩 처리합니다.</value>
+  </data>
+  <data name="DescribeWithAiDialog_TheResourcesChosenBelow" xml:space="preserve">
+    <value>아래에서 선택한 리소스</value>
+  </data>
+  <data name="DescribeWithAiDialog_PaidPhotosAndDocuments" xml:space="preserve">
+    <value>{0}은(는) 유료 모델입니다: 사진과 문서가 {1}(으)로 전송됩니다.</value>
+  </data>
+  <data name="DescribeWithAiDialog_PaidDocument" xml:space="preserve">
+    <value>{0}은(는) 유료 모델입니다: 문서가 {1}(으)로 전송됩니다.</value>
+  </data>
+  <data name="DescribeWithAiDialog_PaidDocuments" xml:space="preserve">
+    <value>{0}은(는) 유료 모델입니다: 문서가 {1}(으)로 전송됩니다.</value>
+  </data>
+  <data name="DescribeWithAiDialog_PaidPhoto" xml:space="preserve">
+    <value>{0}은(는) 유료 모델입니다: 사진이 {1}(으)로 전송됩니다.</value>
+  </data>
+  <data name="DescribeWithAiDialog_PaidPhotos" xml:space="preserve">
+    <value>{0}은(는) 유료 모델입니다: 사진이 {1}(으)로 전송됩니다.</value>
+  </data>
+  <data name="TranscribePagesDialog_PaidPages" xml:space="preserve">
+    <value>{0}은(는) 유료 모델입니다: 페이지가 {1}(으)로 전송됩니다.</value>
+  </data>
+  <data name="NoteCompareDialog_Text" xml:space="preserve">
+    <value>텍스트: {0}</value>
+  </data>
+  <data name="NoteCompareDialog_LinesOne" xml:space="preserve">
+    <value>({0}줄)</value>
+  </data>
+  <data name="NoteCompareDialog_LinesMany" xml:space="preserve">
+    <value>({0}줄)</value>
+  </data>
+  <data name="NoteCompareDialog_ReplacedLinesOne" xml:space="preserve">
+    <value>바뀜({0}줄)</value>
+  </data>
+  <data name="NoteCompareDialog_ReplacedLinesMany" xml:space="preserve">
+    <value>바뀜({0}줄)</value>
+  </data>
+  <data name="NoteGraph_WithoutTheSuggestions" xml:space="preserve">
+    <value>제안 제외: {0}</value>
+  </data>
+  <data name="NoteItem_Info" xml:space="preserve">
+    <value>마지막 수정: {0} - 태그: {1}</value>
+  </data>
+  <data name="NoteResourceViewer_OpenItInANewTab" xml:space="preserve">
+    <value>새 탭에서 열어 보거나 다운로드하세요.</value>
+  </data>
+  <data name="NoteResourceViewer_OpenItInANewTabOrText" xml:space="preserve">
+    <value>새 탭에서 열어 보거나 다운로드하거나 텍스트를 확인하세요.</value>
+  </data>
+  <data name="NoteVersionDialog_Priority" xml:space="preserve">
+    <value>우선순위 {0}</value>
+  </data>
+  <data name="NoteViewer_Tags" xml:space="preserve">
+    <value>태그: {0}</value>
+  </data>
+  <data name="NoteViewer_Created" xml:space="preserve">
+    <value>생성: {0}</value>
+  </data>
+  <data name="NoteViewer_Modified" xml:space="preserve">
+    <value>수정: {0}</value>
+  </data>
+  <data name="NotesPrintExportMenu_GeneratingTheBookOne" xml:space="preserve">
+    <value>책 생성 중(노트 1개) ...</value>
+  </data>
+  <data name="NotesPrintExportMenu_GeneratingTheBookMany" xml:space="preserve">
+    <value>책 생성 중(노트 {0}개) ...</value>
+  </data>
+  <data name="NotesPrintExportMenu_ExportedOne" xml:space="preserve">
+    <value>노트 목록을 내보냈습니다(노트 1개): {0}</value>
+  </data>
+  <data name="NotesPrintExportMenu_ExportedMany" xml:space="preserve">
+    <value>노트 목록을 내보냈습니다(노트 {0}개): {1}</value>
+  </data>
+  <data name="NotesTasksPanel_OutOfThisPeriodOne" xml:space="preserve">
+    <value>이 기간 밖의 작업 {0:N0}개</value>
+  </data>
+  <data name="NotesTasksPanel_OutOfThisPeriodMany" xml:space="preserve">
+    <value>이 기간 밖의 작업 {0:N0}개</value>
+  </data>
+  <data name="ResourceSearchResults_NoPhotos" xml:space="preserve">
+    <value>이에 관한 사진이 없습니다.</value>
+  </data>
+  <data name="ResourceSearchResults_NoDocuments" xml:space="preserve">
+    <value>이에 관한 문서가 없습니다.</value>
+  </data>
+  <data name="TasksPanelDetail_EstimatedSpent" xml:space="preserve">
+    <value>예상 {0} · 소요 {1}</value>
+  </data>
+  <data name="TasksPanelDetail_Timeline" xml:space="preserve">
+    <value>{0:d}부터 {1}까지의 작업, {2:d}부터 {3:d}까지의 기간 중</value>
+  </data>
+  <data name="TasksPanelDetail_TodayLower" xml:space="preserve">
+    <value>오늘</value>
+  </data>
+  <data name="TasksPanelDetail_Real" xml:space="preserve">
+    <value>실수</value>
+  </data>
+  <data name="InputFileUpload_UpTo" xml:space="preserve">
+    <value>최대 {0}.</value>
+  </data>
+  <data name="KntAlarmNoticesButton_One" xml:space="preserve">
+    <value>알람: 알림 1개</value>
+  </data>
+  <data name="KntAlarmNoticesButton_Many" xml:space="preserve">
+    <value>알람: 알림 {0}개</value>
+  </data>
+  <data name="KntWindowLayout_OtherRepository" xml:space="preserve">
+    <value>이 창은 저장소 {0}에서 작동합니다. 세션은 다른 저장소에서 시작되었습니다. 여기에서 하던 작업을 저장하고 창을 닫으세요.</value>
+  </data>
+  <data name="KntWindowLayout_OtherRepositoryNoName" xml:space="preserve">
+    <value>이 창은 자체 저장소에서 작동합니다. 세션은 다른 저장소에서 시작되었습니다. 여기에서 하던 작업을 저장하고 창을 닫으세요.</value>
+  </data>
+  <data name="AiActionsCard_TheAssistantWantsToDoThis" xml:space="preserve">
+    <value>어시스턴트가 다음을 하려고 합니다:</value>
+  </data>
+  <data name="AiActionsCard_Reject" xml:space="preserve">
+    <value>거부</value>
+  </data>
+  <data name="AiActionsCard_Accept" xml:space="preserve">
+    <value>수락</value>
+  </data>
+  <data name="AIAssistant_AIModel" xml:space="preserve">
+    <value>AI 모델</value>
+  </data>
+  <data name="AIAssistant_NoAIProviders" xml:space="preserve">
+    <value>AI 공급자 없음</value>
+  </data>
+  <data name="AIAssistant_NewConversation" xml:space="preserve">
+    <value>새 대화</value>
+  </data>
+  <data name="AIAssistant_OpenInANewWindow" xml:space="preserve">
+    <value>새 창에서 열기</value>
+  </data>
+  <data name="AIAssistant_AttachFilesYouCanAlsoPaste" xml:space="preserve">
+    <value>파일 첨부(여기에 붙여넣거나 끌어 놓을 수도 있음)</value>
+  </data>
+  <data name="AIAssistant_AskTheAssistantCtrlEnterTo" xml:space="preserve">
+    <value>어시스턴트에게 질문 ...(Ctrl+Enter로 보내기)</value>
+  </data>
+  <data name="AIAssistant_StopTheAnswer" xml:space="preserve">
+    <value>답변 중지</value>
+  </data>
+  <data name="AIAssistant_SendCtrlEnter" xml:space="preserve">
+    <value>보내기(Ctrl+Enter)</value>
+  </data>
+  <data name="AIAssistant_NoAIProvidersAreConfiguredIn" xml:space="preserve">
+    <value>서버에 구성된 AI 공급자가 없습니다(구성의 "ai" 섹션).</value>
+  </data>
+  <data name="AIAssistant_TheAssistantIsStillAnsweringDo" xml:space="preserve">
+    <value>어시스턴트가 아직 답변 중입니다. 나가서 답변을 잃으시겠습니까?</value>
+  </data>
+  <data name="AIAssistant_TheConversationCouldNotBeSaved" xml:space="preserve">
+    <value>대화를 저장할 수 없습니다. 나가서 마지막 메시지를 잃으시겠습니까?</value>
+  </data>
+  <data name="AIAssistant_TooManyFiles" xml:space="preserve">
+    <value>파일이 너무 많습니다</value>
+  </data>
+  <data name="AIAssistant_AMessageCanHaveFilesAt" xml:space="preserve">
+    <value>메시지에는 최대 {0}개의 파일을 첨부할 수 있습니다.</value>
+  </data>
+  <data name="AIAssistant_ThisModelDoesNotSeeImages" xml:space="preserve">
+    <value>이 모델은 이미지를 볼 수 없습니다</value>
+  </data>
+  <data name="AIAssistant_WillNotReceiveItIsOnly" xml:space="preserve">
+    <value>{0}은(는) {1}을(를) 받지 않습니다: 대화와 함께 저장되기만 합니다.</value>
+  </data>
+  <data name="AIAssistant_FileTooBig" xml:space="preserve">
+    <value>파일이 너무 큼</value>
+  </data>
+  <data name="AIAssistant_MBAtMost" xml:space="preserve">
+    <value>{0}: 최대 {1:0.#}MB.</value>
+  </data>
+  <data name="AIAssistant_NoteCreated" xml:space="preserve">
+    <value>노트 #{0}을(를) 만들었습니다: {1}</value>
+  </data>
+  <data name="AIAssistant_TheModelOfThisSessionIs" xml:space="preserve">
+    <value>{0} 이 세션의 모델 {1}을(를) 더 이상 사용할 수 없습니다: {2}(으)로 계속합니다.</value>
+  </data>
+  <data name="AIAssistant_ChangingTheAIProviderStartsA" xml:space="preserve">
+    <value>AI 공급자를 변경하면 새 대화가 시작됩니다. 계속하시겠습니까?</value>
+  </data>
+  <data name="AIAssistant_TheConversationCouldNotBeSaved2" xml:space="preserve">
+    <value>대화를 저장할 수 없습니다. 마지막 메시지를 삭제하시겠습니까?</value>
+  </data>
+  <data name="AiChatView_AskTheAssistantAnythingItCan" xml:space="preserve">
+    <value>어시스턴트에게 무엇이든 물어보세요. 노트를 검색하고 작업을 만들 수도 있습니다.</value>
+  </data>
+  <data name="AiChatView_Writing" xml:space="preserve">
+    <value>쓰는 중</value>
+  </data>
+  <data name="AiSessionsList_Sessions" xml:space="preserve">
+    <value>세션</value>
+  </data>
+  <data name="AiSessionsList_NoSessionsYet" xml:space="preserve">
+    <value>아직 세션이 없습니다.</value>
+  </data>
+  <data name="Atlas_TheAIOfThisRepository" xml:space="preserve">
+    <value>이 저장소의 AI</value>
+  </data>
+  <data name="Atlas_OnlyAnAdminChoosesTheAI" xml:space="preserve">
+    <value>저장소의 AI 모델은 Admin만 선택합니다.</value>
+  </data>
+  <data name="Atlas_OnlyAnAdminCreatesOrUpdates" xml:space="preserve">
+    <value>의미 색인은 Admin만 만들거나 업데이트합니다.</value>
+  </data>
+  <data name="Atlas_OnlyAnAdminProcessesThePending" xml:space="preserve">
+    <value>저장소의 대기 중인 리소스는 Admin만 처리합니다.</value>
+  </data>
+  <data name="Atlas_OnlyAStaffUserOrHigher" xml:space="preserve">
+    <value>요약은 Staff 이상의 사용자만 요청합니다.</value>
+  </data>
+  <data name="Atlas_OnlyAProjectManagerOrAnAdmin" xml:space="preserve">
+    <value>요약 예약은 ProjectManager 또는 Admin만 합니다.</value>
+  </data>
+  <data name="Atlas_OnlyAStaffUserOrHigher2" xml:space="preserve">
+    <value>지식 추출은 Staff 이상의 사용자만 합니다.</value>
+  </data>
+  <data name="Atlas_OnlyAProjectManagerOrAnAdmin2" xml:space="preserve">
+    <value>검색 평가는 ProjectManager 또는 Admin만 합니다.</value>
+  </data>
+  <data name="AtlasExtraction_Request" xml:space="preserve">
+    <value>요청</value>
+  </data>
+  <data name="AtlasExtraction_Format" xml:space="preserve">
+    <value>서식</value>
+  </data>
+  <data name="AtlasExtraction_WhereToSearch" xml:space="preserve">
+    <value>검색 위치</value>
+  </data>
+  <data name="AtlasExtraction_SearchIn" xml:space="preserve">
+    <value>검색 위치</value>
+  </data>
+  <data name="AtlasExtraction_TheExtraction" xml:space="preserve">
+    <value>추출</value>
+  </data>
+  <data name="AtlasExtraction_TheAIWritesItInA" xml:space="preserve">
+    <value>AI는 읽은 노트를 인용하여 새 노트에 씁니다. 노트는 바뀌지 않습니다.</value>
+  </data>
+  <data name="AtlasExtraction_SaveIn" xml:space="preserve">
+    <value>저장 위치</value>
+  </data>
+  <data name="AtlasExtraction_EstimatingTheAISplitsTheRequest" xml:space="preserve">
+    <value>예측 중: AI가 요청을 개념으로 나누고 KNote가 노트를 검색합니다…</value>
+  </data>
+  <data name="AtlasExtraction_TheSavedExtractionsCouldNotBe" xml:space="preserve">
+    <value>저장된 추출을 읽을 수 없습니다.</value>
+  </data>
+  <data name="AtlasExtraction_Date" xml:space="preserve">
+    <value>날짜</value>
+  </data>
+  <data name="AtlasExtraction_Sources" xml:space="preserve">
+    <value>출처</value>
+  </data>
+  <data name="AtlasExtraction_FromTo" xml:space="preserve">
+    <value>{0}부터 {1:N0}까지.</value>
+  </data>
+  <data name="AtlasGlossaryProposals_TheProposedTermsCouldNotBe" xml:space="preserve">
+    <value>제안된 용어를 읽을 수 없습니다.</value>
+  </data>
+  <data name="AtlasGlossarySection_TheTermsAcronymsAndProperNames" xml:space="preserve">
+    <value>저장소의 용어, 약어, 고유 명사. AI는 대화에 나오는 용어만 받습니다.</value>
+  </data>
+  <data name="AtlasGlossarySection_TheGlossaryCouldNotBeRead" xml:space="preserve">
+    <value>용어집을 읽을 수 없습니다.</value>
+  </data>
+  <data name="AtlasGlossarySection_Terms" xml:space="preserve">
+    <value>용어</value>
+  </data>
+  <data name="AtlasGlossarySection_OpenInTheEditor" xml:space="preserve">
+    <value>편집기에서 열기</value>
+  </data>
+  <data name="AtlasKNoteInstructionsDialog_KNoteSInstructions" xml:space="preserve">
+    <value>KNote의 지침 · {0}</value>
+  </data>
+  <data name="AtlasKnowledge_TheKnowledgeBaseCouldNotBe" xml:space="preserve">
+    <value>지식 베이스를 읽을 수 없습니다.</value>
+  </data>
+  <data name="AtlasKnowledge_Class" xml:space="preserve">
+    <value>클래스</value>
+  </data>
+  <data name="AtlasKnowledge_Card" xml:space="preserve">
+    <value>카드</value>
+  </data>
+  <data name="AtlasKnowledge_Written" xml:space="preserve">
+    <value>작성됨</value>
+  </data>
+  <data name="AtlasKnowledge_TheOneWriteNowUpdateNow" xml:space="preserve">
+    <value>«지금 쓰기», «지금 업데이트», «다시 쓰기»가 사용하는 항목.</value>
+  </data>
+  <data name="AtlasKnowledge_Notes" xml:space="preserve">
+    <value>노트</value>
+  </data>
+  <data name="AtlasKnowledge_Examples" xml:space="preserve">
+    <value>예</value>
+  </data>
+  <data name="AtlasKnowledge_Detail" xml:space="preserve">
+    <value>세부 정보</value>
+  </data>
+  <data name="AtlasKnowledge_Settings" xml:space="preserve">
+    <value>설정</value>
+  </data>
+  <data name="AtlasKnowledge_TheMostNotesACardReads" xml:space="preserve">
+    <value>카드가 읽는 최대 노트 수({0}~{1}).</value>
+  </data>
+  <data name="AtlasKnowledge_CreatedWritesIt" xml:space="preserve">
+    <value>«{0}» 만들어짐: «{1}»이(가) 작성합니다.</value>
+  </data>
+  <data name="AtlasKnowledgeAddDialog_ChooseACard" xml:space="preserve">
+    <value>카드 선택</value>
+  </data>
+  <data name="AtlasKnowledgeNewCardDialog_NewCard" xml:space="preserve">
+    <value>새 카드</value>
+  </data>
+  <data name="AtlasKnowledgeNewCardDialog_ACardOfTheKnowledgeBase" xml:space="preserve">
+    <value>지식 베이스의 카드: KNote가 관련 노트로부터 작성합니다.</value>
+  </data>
+  <data name="AtlasKnowledgeNewCardDialog_TheSubjectOfTheCardA" xml:space="preserve">
+    <value>카드의 주제: 컴퓨터, 사람, 회사…</value>
+  </data>
+  <data name="AtlasKnowledgeNewCardDialog_Classes" xml:space="preserve">
+    <value>클래스</value>
+  </data>
+  <data name="AtlasKnowledgeNewCardDialog_TheClassesOfTheProfileOf" xml:space="preserve">
+    <value>저장소 프로필의 클래스.</value>
+  </data>
+  <data name="AtlasKnowledgeNewCardDialog_OtherClasses" xml:space="preserve">
+    <value>기타 클래스</value>
+  </data>
+  <data name="AtlasKnowledgeNewCardDialog_SeparatedByCommas" xml:space="preserve">
+    <value>쉼표로 구분.</value>
+  </data>
+  <data name="AtlasKnowledgeNewCardDialog_NotesToStartFrom" xml:space="preserve">
+    <value>시작할 노트</value>
+  </data>
+  <data name="AtlasKnowledgeNewCardDialog_OptionalTheNotesItStartsFrom" xml:space="preserve">
+    <value>선택 사항: 시작할 노트의 번호(#12, #34).</value>
+  </data>
+  <data name="AtlasKnowledgeNewCardDialog_Create" xml:space="preserve">
+    <value>만들기</value>
+  </data>
+  <data name="AtlasKnowledgeProposeDialog_Propose" xml:space="preserve">
+    <value>제안</value>
+  </data>
+  <data name="AtlasNoisePolicy_TheNoisePolicyCouldNotBe" xml:space="preserve">
+    <value>노이즈 정책을 읽을 수 없습니다.</value>
+  </data>
+  <data name="AtlasNoisePolicy_OnlyAProjectManagerOrAnAdmin" xml:space="preserve">
+    <value>노이즈 정책은 ProjectManager 또는 Admin만 변경합니다.</value>
+  </data>
+  <data name="AtlasNoisePolicy_NoteTypesLeftOut" xml:space="preserve">
+    <value>제외된 노트 유형</value>
+  </data>
+  <data name="AtlasNoisePolicy_TheRepositoryHasNoNoteTypes" xml:space="preserve">
+    <value>저장소에 자체 노트 유형이 없습니다.</value>
+  </data>
+  <data name="AtlasNoisePolicy_AddFolder" xml:space="preserve">
+    <value>폴더 추가…</value>
+  </data>
+  <data name="AtlasNoisePolicy_NoFolderIsLeftOutEach" xml:space="preserve">
+    <value>제외된 폴더가 없습니다. 각 폴더는 개별적으로 제외됩니다: 하위 폴더는 제외되지 않습니다.</value>
+  </data>
+  <data name="AtlasNoisePolicy_RemoveFromTheList" xml:space="preserve">
+    <value>목록에서 제거</value>
+  </data>
+  <data name="AtlasNoisePolicy_CountAgain" xml:space="preserve">
+    <value>다시 세기</value>
+  </data>
+  <data name="AtlasNoisePolicy_CountTheNotesAgainWithThe" xml:space="preserve">
+    <value>그동안의 변경 사항을 반영하여 노트를 다시 세기</value>
+  </data>
+  <data name="AtlasNoisePolicy_DiscardChanges" xml:space="preserve">
+    <value>변경 내용 취소</value>
+  </data>
+  <data name="AtlasNoisePolicy_SavePolicy" xml:space="preserve">
+    <value>정책 저장</value>
+  </data>
+  <data name="AtlasNoisePolicy_KNoteSOwnFoldersAreAlways" xml:space="preserve">
+    <value>KNote 자체 폴더는 항상 제외됩니다.</value>
+  </data>
+  <data name="AtlasPeriodSummary_FromTheBeginning" xml:space="preserve">
+    <value>처음부터</value>
+  </data>
+  <data name="AtlasPeriodSummary_TheFolderAndItsSubfolders" xml:space="preserve">
+    <value>폴더와 그 하위 폴더.</value>
+  </data>
+  <data name="AtlasPeriodSummary_Keywords" xml:space="preserve">
+    <value>키워드</value>
+  </data>
+  <data name="AtlasPeriodSummary_AsInTheSearchToLeave" xml:space="preserve">
+    <value>검색과 같음: 단어를 제외하려면 !, 구문은 따옴표로 묶습니다.</value>
+  </data>
+  <data name="AtlasPeriodSummary_ByMeaningAmongTheNotesOf" xml:space="preserve">
+    <value>의미로, 기간 내 노트 중에서.</value>
+  </data>
+  <data name="AtlasPeriodSummary_TheSelectionCouldNotBePrepared" xml:space="preserve">
+    <value>선택을 준비할 수 없습니다.</value>
+  </data>
+  <data name="AtlasPeriodSummary_NoteRelevance" xml:space="preserve">
+    <value>노트 관련성(#{0})</value>
+  </data>
+  <data name="AtlasPeriodSummary_ReviewSelection" xml:space="preserve">
+    <value>선택 검토…</value>
+  </data>
+  <data name="AtlasPeriodSummary_Summary" xml:space="preserve">
+    <value>요약</value>
+  </data>
+  <data name="AtlasPeriodSummary_TheAIReadsTheNotesThat" xml:space="preserve">
+    <value>AI는 포함된 노트를 일괄로 읽고 #123처럼 인용하며 «KNote Summary» 폴더의 새 노트에 요약을 씁니다. 노트는 바뀌지 않습니다.</value>
+  </data>
+  <data name="AtlasPeriodSummary_Subject" xml:space="preserve">
+    <value>제목</value>
+  </data>
+  <data name="AtlasPeriodSummary_Classify" xml:space="preserve">
+    <value>분류</value>
+  </data>
+  <data name="AtlasPeriodSummary_ReviewSelection2" xml:space="preserve">
+    <value>선택 검토</value>
+  </data>
+  <data name="AtlasPersonalization_TheContextTheAIReceivesIn" xml:space="preserve">
+    <value>이 저장소에서 AI가 받는 컨텍스트</value>
+  </data>
+  <data name="AtlasPersonalization_TheAIReceivesThisContextIn" xml:space="preserve">
+    <value>AI는 저장소를 알 수 있도록 모든 작업에서 이 컨텍스트를 받습니다: 용도, 어휘, 원하는 작업 방식. 프로필, 용어집, 지침은 «KNote Atlas» 폴더의 노트입니다. 노트 편집기에서 작성하며, ProjectManager나 Admin만 저장합니다.</value>
+  </data>
+  <data name="AtlasProfileSection_ItTellsTheAIWhatThis" xml:space="preserve">
+    <value>이 저장소의 용도를 AI에 알려 줍니다. AI는 모든 작업에서 이를 받습니다.</value>
+  </data>
+  <data name="AtlasProfileSection_TheProfileCouldNotBeRead" xml:space="preserve">
+    <value>프로필을 읽을 수 없습니다.</value>
+  </data>
+  <data name="AtlasPromptSection_TheTextTheAIGetsAs" xml:space="preserve">
+    <value>AI가 받는 텍스트로, 보내는 그대로입니다. 테스트 텍스트에 나오는 용어집 용어가 들어갑니다.</value>
+  </data>
+  <data name="AtlasPromptSection_Task" xml:space="preserve">
+    <value>작업</value>
+  </data>
+  <data name="AtlasPromptSection_TestText" xml:space="preserve">
+    <value>테스트 텍스트</value>
+  </data>
+  <data name="AtlasPromptSection_ShowItsTerms" xml:space="preserve">
+    <value>용어 표시</value>
+  </data>
+  <data name="AtlasPromptSection_WhatTheAIReceivesCouldNot" xml:space="preserve">
+    <value>AI가 받는 내용을 구성할 수 없습니다.</value>
+  </data>
+  <data name="AtlasRepositoryModels_TheModelsEveryoneWorkingWithThis" xml:space="preserve">
+    <value>이 저장소로 작업하는 모든 사람이 사용하는 모델: 의미 검색의 임베딩 모델(모든 노트가 이것으로 인덱싱됨)과 AI 작업용 권장 LLM. 각 모델이 실행되는 위치는 설치마다 설정합니다(해당 AI 공급자).</value>
+  </data>
+  <data name="AtlasRepositoryModels_TheModelsCouldNotBeRead" xml:space="preserve">
+    <value>모델을 읽을 수 없습니다.</value>
+  </data>
+  <data name="AtlasRepositoryModels_EmbeddingModel" xml:space="preserve">
+    <value>임베딩 모델</value>
+  </data>
+  <data name="AtlasRepositoryModels_NoneNoSearchByMeaning" xml:space="preserve">
+    <value>없음: 의미 검색 안 함</value>
+  </data>
+  <data name="AtlasRepositoryModels_Dimensions" xml:space="preserve">
+    <value>차원</value>
+  </data>
+  <data name="AtlasRepositoryModels_EmptyTheModelSOwnFewer" xml:space="preserve">
+    <value>비워 두면: 모델 기본값. 더 적게는 이를 지원하는 모델에서만 가능합니다.</value>
+  </data>
+  <data name="AtlasRepositoryModels_QueryInstruction" xml:space="preserve">
+    <value>쿼리 지침</value>
+  </data>
+  <data name="AtlasRepositoryModels_SentBeforeEachSearchForThe" xml:space="preserve">
+    <value>이를 기대하는 모델(Qwen3-Embedding)을 위해 각 검색 전에 보냅니다. 비어 있음: 검색만.</value>
+  </data>
+  <data name="AtlasRepositoryModels_RecommendedLLM" xml:space="preserve">
+    <value>권장 LLM</value>
+  </data>
+  <data name="AtlasRepositoryModels_None" xml:space="preserve">
+    <value>없음</value>
+  </data>
+  <data name="AtlasRepositoryModels_SaveModels" xml:space="preserve">
+    <value>모델 저장</value>
+  </data>
+  <data name="AtlasRepositoryModels_APaidModelBuildingTheIndex" xml:space="preserve">
+    <value>유료 모델: 색인을 만들면 각 노트의 내용이 공급자에게 전송됩니다.</value>
+  </data>
+  <data name="AtlasRepositoryModels_ChangingItMeansBuildingTheSemantic" xml:space="preserve">
+    <value>변경하면 의미 색인을 다시 빌드해야 합니다.</value>
+  </data>
+  <data name="AtlasRepositoryModels_APaidModelTheAITasks" xml:space="preserve">
+    <value>유료 모델: AI 작업이 노트의 내용을 공급자에게 보냅니다.</value>
+  </data>
+  <data name="AtlasRepositoryModels_OptionalTheModelTheAITasks" xml:space="preserve">
+    <value>선택 사항: 이 저장소의 AI 작업에 사용할 모델.</value>
+  </data>
+  <data name="AtlasRepositoryModels_NotAvailableInThisServer" xml:space="preserve">
+    <value>{0}(이 서버에서 사용할 수 없음)</value>
+  </data>
+  <data name="AtlasRepositoryModels_TheRepositoryUsesTheEmbeddingModel" xml:space="preserve">
+    <value>저장소가 임베딩 모델 {0}을(를) 사용합니다. 다른 모델이나 다른 차원을 쓰면 의미 인덱스를 다시 빌드해야 합니다. 변경하시겠습니까?</value>
+  </data>
+  <data name="AtlasRepositoryModels_ChangeTheEmbeddingModel" xml:space="preserve">
+    <value>임베딩 모델 변경</value>
+  </data>
+  <data name="AtlasResources_WhatIsPendingCouldNotBe" xml:space="preserve">
+    <value>대기 중인 항목을 읽을 수 없습니다.</value>
+  </data>
+  <data name="AtlasReviewSelectionDialog_NoNote" xml:space="preserve">
+    <value>노트 없음.</value>
+  </data>
+  <data name="AtlasReviewSelectionDialog_In" xml:space="preserve">
+    <value>안에</value>
+  </data>
+  <data name="AtlasReviewSelectionDialog_Reason" xml:space="preserve">
+    <value>이유</value>
+  </data>
+  <data name="AtlasReviewSelectionDialog_Doubtful" xml:space="preserve">
+    <value>불확실</value>
+  </data>
+  <data name="AtlasReviewSelectionDialog_Out" xml:space="preserve">
+    <value>제외</value>
+  </data>
+  <data name="AtlasReviewSourcesDialog_Read" xml:space="preserve">
+    <value>읽음</value>
+  </data>
+  <data name="AtlasReviewSourcesDialog_Concept" xml:space="preserve">
+    <value>개념</value>
+  </data>
+  <data name="AtlasReviewSourcesDialog_Why" xml:space="preserve">
+    <value>이유</value>
+  </data>
+  <data name="AtlasScheduledSummaries_New" xml:space="preserve">
+    <value>새로 만들기…</value>
+  </data>
+  <data name="AtlasScheduledSummaries_Edit" xml:space="preserve">
+    <value>편집…</value>
+  </data>
+  <data name="AtlasScheduledSummaries_RunNow" xml:space="preserve">
+    <value>지금 실행</value>
+  </data>
+  <data name="AtlasScheduledSummaries_OpenLastSummary" xml:space="preserve">
+    <value>마지막 요약 열기</value>
+  </data>
+  <data name="AtlasScheduledSummaries_NextTime" xml:space="preserve">
+    <value>다음번</value>
+  </data>
+  <data name="AtlasScheduledSummaries_LastResult" xml:space="preserve">
+    <value>마지막 결과</value>
+  </data>
+  <data name="AtlasScheduledSummaries_NotEmailed" xml:space="preserve">
+    <value>이메일로 보내지 않음</value>
+  </data>
+  <data name="AtlasScheduledSummaries_NewScheduledSummary" xml:space="preserve">
+    <value>새 예약 요약</value>
+  </data>
+  <data name="AtlasScheduledSummaries_EditScheduledSummary" xml:space="preserve">
+    <value>예약 요약 편집</value>
+  </data>
+  <data name="AtlasScheduledSummaries_DeleteScheduledSummary" xml:space="preserve">
+    <value>예약 요약 삭제</value>
+  </data>
+  <data name="AtlasScheduledSummaryEdit_ScheduledSummary" xml:space="preserve">
+    <value>예약된 요약</value>
+  </data>
+  <data name="AtlasScheduledSummaryEdit_ANewScheduledSummary" xml:space="preserve">
+    <value>새 예약 요약.</value>
+  </data>
+  <data name="AtlasScheduledSummaryEdit_Frequency" xml:space="preserve">
+    <value>빈도</value>
+  </data>
+  <data name="AtlasScheduledSummaryEdit_Weekly" xml:space="preserve">
+    <value>매주</value>
+  </data>
+  <data name="AtlasScheduledSummaryEdit_Monthly" xml:space="preserve">
+    <value>매월</value>
+  </data>
+  <data name="AtlasScheduledSummaryEdit_DayOfTheWeek" xml:space="preserve">
+    <value>요일</value>
+  </data>
+  <data name="AtlasScheduledSummaryEdit_ItSummarizesThePreviousWeekMonday" xml:space="preserve">
+    <value>지난주(월요일~일요일)를 요약합니다.</value>
+  </data>
+  <data name="AtlasScheduledSummaryEdit_DayOfTheMonth" xml:space="preserve">
+    <value>월의 일</value>
+  </data>
+  <data name="AtlasScheduledSummaryEdit_From1To28ItSummarizes" xml:space="preserve">
+    <value>1~28. 이전 달을 요약합니다.</value>
+  </data>
+  <data name="AtlasScheduledSummaryEdit_OfTheInstallationThatMakesIt" xml:space="preserve">
+    <value>이를 실행하는 설치의 것.</value>
+  </data>
+  <data name="AtlasScheduledSummaryEdit_TheNotesOfThePeriodAs" xml:space="preserve">
+    <value>기간의 노트(«기간 요약»과 같음).</value>
+  </data>
+  <data name="AtlasScheduledSummaryEdit_EmptyTheNameAndTheDates" xml:space="preserve">
+    <value>비워 두면: 기간의 이름과 날짜.</value>
+  </data>
+  <data name="AtlasScheduledSummaryEdit_EmailAddresses" xml:space="preserve">
+    <value>이메일 주소</value>
+  </data>
+  <data name="AtlasSemanticIndex_TheMeaningOfEveryNoteIts" xml:space="preserve">
+    <value>의미 검색이 사용하는, 저장소의 임베딩 모델로 계산한 각 노트의 의미(데이터, 텍스트, 작업, 설명된 리소스). 변경된 노트는 의미 검색 전마다 또는 지금 업데이트로 업데이트됩니다.</value>
+  </data>
+  <data name="AtlasSemanticIndex_TheStatusOfTheIndexCould" xml:space="preserve">
+    <value>인덱스 상태를 읽을 수 없습니다.</value>
+  </data>
+  <data name="AtlasSemanticIndex_TheRepositoryHasNoEmbeddingModel" xml:space="preserve">
+    <value>저장소에 임베딩 모델이 없습니다: 인덱스를 만들려면 위에서 하나를 선택하세요.</value>
+  </data>
+  <data name="AtlasSemanticIndex_Rebuild" xml:space="preserve">
+    <value>다시 빌드</value>
+  </data>
+  <data name="AtlasSemanticIndex_CreateIndex" xml:space="preserve">
+    <value>색인 만들기</value>
+  </data>
+  <data name="AtlasSemanticIndex_UpdateNow" xml:space="preserve">
+    <value>지금 업데이트</value>
+  </data>
+  <data name="AtlasSemanticIndex_RemoveThisIndex" xml:space="preserve">
+    <value>이 인덱스 제거</value>
+  </data>
+  <data name="AtlasSemanticIndex_RemoveTheIndexOfTheModel" xml:space="preserve">
+    <value>모델 {0}의 인덱스(조각 {1}개)를 제거하시겠습니까?</value>
+  </data>
+  <data name="AtlasSemanticIndex_RemoveAnIndex" xml:space="preserve">
+    <value>인덱스 제거</value>
+  </data>
+  <data name="AtlasTaskPromptsSection_EachTaskOfKNoteAtlasHas" xml:space="preserve">
+    <value>KNote Atlas의 각 작업에는 KNote의 지침이 있습니다. 지침 노트는 이 저장소에서 그 지침에 추가하거나 대체합니다(KNote의 고정 규칙은 항상 유지됩니다).</value>
+  </data>
+  <data name="AtlasTaskPromptsSection_TheTaskInstructionsCouldNotBe" xml:space="preserve">
+    <value>작업 지침을 읽을 수 없습니다.</value>
+  </data>
+  <data name="AtlasTaskPromptsSection_Customize" xml:space="preserve">
+    <value>사용자 지정</value>
+  </data>
+  <data name="AtlasTaskPromptsSection_SeeKNoteS" xml:space="preserve">
+    <value>KNote의 항목 보기</value>
+  </data>
+  <data name="AtlasTaskPromptsSection_Added" xml:space="preserve">
+    <value>추가됨(#{0})</value>
+  </data>
+  <data name="AtlasTaskPromptsSection_Replaced" xml:space="preserve">
+    <value>바꿈(#{0})</value>
+  </data>
+  <data name="AtlasTaskPromptsSection_KNoteS" xml:space="preserve">
+    <value>KNote의 것</value>
+  </data>
+  <data name="SearchEvaluation_TestQueries" xml:space="preserve">
+    <value>테스트 쿼리</value>
+  </data>
+  <data name="SearchEvaluation_TheSearchesToMeasureWithThe" xml:space="preserve">
+    <value>측정할 검색과 그 검색이 찾아야 할 노트로, «KNote Atlas» 폴더의 «Search test queries» 노트에 있습니다. 노트를 보지 말고, 실제로 하는 검색을 자신의 말로 쓰세요.</value>
+  </data>
+  <data name="SearchEvaluation_TheTestQueriesCouldNotBe" xml:space="preserve">
+    <value>테스트 쿼리를 읽을 수 없습니다.</value>
+  </data>
+  <data name="SearchEvaluation_ReadAgain" xml:space="preserve">
+    <value>다시 읽기</value>
+  </data>
+  <data name="SearchEvaluation_Indexes" xml:space="preserve">
+    <value>색인</value>
+  </data>
+  <data name="SearchEvaluation_TheIndexesOfTheRepositoryTo" xml:space="preserve">
+    <value>비교할 저장소 인덱스: 현재 인덱스와 다른 모델에서 보관된 인덱스(저장소의 임베딩 모델을 바꿨다가 되돌리면 만들 수 있음). 이 서버에 해당 모델이 있으면 인덱스를 선택할 수 있습니다.</value>
+  </data>
+  <data name="SearchEvaluation_TheRepositoryHasNoSemanticIndex" xml:space="preserve">
+    <value>저장소에 아직 의미 인덱스가 없습니다(관리 패널 › KNote Atlas).</value>
+  </data>
+  <data name="SearchEvaluation_Current" xml:space="preserve">
+    <value> (현재)</value>
+  </data>
+  <data name="SearchEvaluation_ItsModelIsNotInThis" xml:space="preserve">
+    <value>· 해당 모델이 이 서버에 없습니다</value>
+  </data>
+  <data name="SearchEvaluation_Evaluate" xml:space="preserve">
+    <value>평가</value>
+  </data>
+  <data name="SearchEvaluation_SavedAs" xml:space="preserve">
+    <value>#{0}(으)로 저장됨</value>
+  </data>
+  <data name="SearchEvaluation_SaveAsNote" xml:space="preserve">
+    <value>노트로 저장</value>
+  </data>
+  <data name="ChatRoom_ConnectAgain" xml:space="preserve">
+    <value>다시 연결</value>
+  </data>
+  <data name="ChatRoom_StopFollowingThisThread" xml:space="preserve">
+    <value>이 스레드 팔로우 중지</value>
+  </data>
+  <data name="ChatRoom_NewThread" xml:space="preserve">
+    <value>새 스레드</value>
+  </data>
+  <data name="ChatRoom_ChooseAThread" xml:space="preserve">
+    <value>스레드 선택</value>
+  </data>
+  <data name="ChatRoom_PickAThreadOnTheRight" xml:space="preserve">
+    <value>오른쪽에서 스레드를 골라 읽고 쓰거나 새 스레드를 시작하세요.</value>
+  </data>
+  <data name="ChatRoom_WriteAMessageMarkdownOrPaste" xml:space="preserve">
+    <value>메시지를 입력하거나(Markdown) 이미지를 붙여 넣거나 끌어다 놓으세요 ... Enter로 보내기, Shift+Enter로 줄 바꿈</value>
+  </data>
+  <data name="ChatRoom_ChooseAThreadFirst" xml:space="preserve">
+    <value>먼저 스레드를 선택하세요</value>
+  </data>
+  <data name="ChatRoom_TheImageIsSentToThe" xml:space="preserve">
+    <value>이미지는 표시된 스레드로 보내집니다.</value>
+  </data>
+  <data name="ChatRoom_ImageTooBig" xml:space="preserve">
+    <value>이미지가 너무 큼</value>
+  </data>
+  <data name="ChatRoom_OnlyImages" xml:space="preserve">
+    <value>이미지만</value>
+  </data>
+  <data name="ChatRoom_OnlyImagesPngJpgGifWebp" xml:space="preserve">
+    <value>채팅방에는 이미지(png, jpg, gif, webp)만 보낼 수 있습니다.</value>
+  </data>
+  <data name="ChatRoom_Connected" xml:space="preserve">
+    <value>연결됨</value>
+  </data>
+  <data name="ChatRoom_Connecting" xml:space="preserve">
+    <value>연결하는 중</value>
+  </data>
+  <data name="ChatRoom_Reconnecting" xml:space="preserve">
+    <value>다시 연결 중</value>
+  </data>
+  <data name="ChatRoom_NotAllowed" xml:space="preserve">
+    <value>허용되지 않음</value>
+  </data>
+  <data name="ChatRoom_Disconnected" xml:space="preserve">
+    <value>연결 끊김</value>
+  </data>
+  <data name="ChatRoomThreadNew_ANewConversationOfTheChat" xml:space="preserve">
+    <value>모든 Staff 사용자에게 열린 채팅방의 새 대화.</value>
+  </data>
+  <data name="ChatRoomThreadNew_WhatTheThreadIsAboutIt" xml:space="preserve">
+    <value>스레드의 주제. 나중에 변경할 수 없습니다.</value>
+  </data>
+  <data name="ChatRoomThreadsList_Threads" xml:space="preserve">
+    <value>스레드</value>
+  </data>
+  <data name="ChatRoomThreadsList_NoThreadsYet" xml:space="preserve">
+    <value>아직 스레드가 없습니다.</value>
+  </data>
+  <data name="ChatRoomThreadsList_StartTheFirstOneWithNew" xml:space="preserve">
+    <value>새 스레드로 첫 번째 스레드를 시작하세요.</value>
+  </data>
+  <data name="ChatRoomThreadsList_FollowedItsNewMessagesAreNotified" xml:space="preserve">
+    <value>팔로우 중: 새 메시지가 알림으로 표시됩니다</value>
+  </data>
+  <data name="AIAssistant_ImagesAreSentTo" xml:space="preserve">
+    <value>이미지는 {0}(으)로 전송됩니다.</value>
+  </data>
+  <data name="AtlasGlossarySection_NoGlossaryYet" xml:space="preserve">
+    <value>이 저장소에는 아직 용어집이 없습니다.</value>
+  </data>
+  <data name="AtlasNoisePolicy_FoldersLeftOut" xml:space="preserve">
+    <value>제외된 폴더({0})</value>
+  </data>
+  <data name="AtlasProfileSection_NoProfileYet" xml:space="preserve">
+    <value>이 저장소에는 아직 프로필이 없습니다.</value>
+  </data>
+  <data name="AtlasProfileSection_Words" xml:space="preserve">
+    <value>{0}단어(권장: 최대 {1})</value>
+  </data>
+  <data name="AtlasRepositoryModels_NoEmbeddingsProvider" xml:space="preserve">
+    <value>이 서버에는 모델 {0}의 임베딩 공급자가 없습니다: 여기에서는 의미 검색이 작동하지 않습니다.</value>
+  </data>
+  <data name="AtlasRepositoryModels_NoChatProvider" xml:space="preserve">
+    <value>이 서버에는 모델 {0}의 채팅 공급자가 없습니다: AI 작업은 여기에서 다른 공급자를 사용합니다.</value>
+  </data>
+  <data name="AtlasScheduledSummaries_NoRecommendedLlm" xml:space="preserve">
+    <value>{0}: 있을 때까지 예약된 요약은 만들어지지 않습니다.</value>
+  </data>
+  <data name="AtlasScheduledSummaries_MadeWith" xml:space="preserve">
+    <value>저장소의 권장 LLM({0})으로 작성함.</value>
+  </data>
+  <data name="AtlasScheduledSummaries_NotSent" xml:space="preserve">
+    <value>보내지 않음: {0}</value>
+  </data>
+  <data name="AtlasSemanticIndex_Model" xml:space="preserve">
+    <value>· 모델 {0}</value>
+  </data>
+  <data name="AtlasSemanticIndex_NoEmbeddingsProvider" xml:space="preserve">
+    <value>이 서버에는 모델 {0}의 임베딩 공급자가 없습니다: 여기에서는 인덱스를 만들거나 업데이트할 수 없습니다.</value>
+  </data>
+  <data name="AtlasSemanticIndex_IndexesOfOtherModels" xml:space="preserve">
+    <value>다른 모델의 색인</value>
+  </data>
+  <data name="AtlasSemanticIndex_KeptToCompare" xml:space="preserve">
+    <value>(비교를 위해 보관)</value>
+  </data>
+  <data name="AtlasSemanticIndex_NotesFragments" xml:space="preserve">
+    <value>{0} · 노트 {1}개 · 조각 {2}개</value>
+  </data>
+  <data name="SearchEvaluation_NotesFragments" xml:space="preserve">
+    <value>· 노트 {0}개 · 조각 {1}개</value>
+  </data>
+  <data name="SearchEvaluation_AndMore" xml:space="preserve">
+    <value>… 외 {0}개.</value>
+  </data>
+  <data name="SearchEvaluation_AlsoWithoutInstruction" xml:space="preserve">
+    <value>쿼리 지침 없이도(«{0}»)</value>
+  </data>
+  <data name="SearchEvaluation_QueryOf" xml:space="preserve">
+    <value>쿼리 {0}/{1}…</value>
+  </data>
+  <data name="AiSessionsList_Tokens" xml:space="preserve">
+    <value>토큰 {0}개</value>
+  </data>
+  <data name="ChatRoom_Online" xml:space="preserve">
+    <value>{0} 온라인</value>
+  </data>
+  <data name="ChatRoomThreadNew_TopicRequired" xml:space="preserve">
+    <value>주제가 필요합니다.</value>
+  </data>
+  <data name="AttributeEdit_InvalidAttributeIdentifier" xml:space="preserve">
+    <value>특성 식별자가 잘못되었습니다.</value>
+  </data>
+  <data name="Attribute_AnAttributeIsAFieldThat" xml:space="preserve">
+    <value>특성은 노트가 채울 수 있는 필드입니다.</value>
+  </data>
+  <data name="Attribute_Behavior" xml:space="preserve">
+    <value>동작</value>
+  </data>
+  <data name="Attribute_WhatTheAttributeHoldsAndWhich" xml:space="preserve">
+    <value>특성이 담는 내용과 이 특성을 가진 노트.</value>
+  </data>
+  <data name="Attribute_DataType" xml:space="preserve">
+    <value>데이터 형식</value>
+  </data>
+  <data name="Attribute_OnlyTheNotesOfThisType" xml:space="preserve">
+    <value>이 유형의 노트에만 있습니다. 비워 두면: 모든 노트.</value>
+  </data>
+  <data name="Attribute_AllTheNotes" xml:space="preserve">
+    <value>모든 노트</value>
+  </data>
+  <data name="Attribute_PositionAmongTheNoteSAttributes" xml:space="preserve">
+    <value>노트 특성 중 위치.</value>
+  </data>
+  <data name="Attribute_RequiredValue" xml:space="preserve">
+    <value>필수 값</value>
+  </data>
+  <data name="Attribute_ANoteCanTBeSaved" xml:space="preserve">
+    <value>이것이 없으면 노트를 저장할 수 없습니다.</value>
+  </data>
+  <data name="Attribute_Values" xml:space="preserve">
+    <value>값</value>
+  </data>
+  <data name="Attribute_TheTagsANoteCanChoose" xml:space="preserve">
+    <value>노트가 선택할 수 있는 태그(여러 개).</value>
+  </data>
+  <data name="Attribute_TheValuesANoteCanChoose" xml:space="preserve">
+    <value>노트가 선택할 수 있는 값(하나).</value>
+  </data>
+  <data name="Attribute_AddValue" xml:space="preserve">
+    <value>값 추가</value>
+  </data>
+  <data name="Attribute_NoValuesYetAddTheFirst" xml:space="preserve">
+    <value>아직 값이 없습니다: 첫 값을 추가하세요.</value>
+  </data>
+  <data name="Attribute_EditValue" xml:space="preserve">
+    <value>값 편집</value>
+  </data>
+  <data name="Attribute_DeleteValue" xml:space="preserve">
+    <value>값 삭제</value>
+  </data>
+  <data name="Attribute_NewAttribute" xml:space="preserve">
+    <value>새 특성</value>
+  </data>
+  <data name="Attribute_EditAttribute" xml:space="preserve">
+    <value>특성 편집</value>
+  </data>
+  <data name="Attribute_ANewFieldForTheNotes" xml:space="preserve">
+    <value>노트의 새 필드.</value>
+  </data>
+  <data name="Attribute_SaveAttribute" xml:space="preserve">
+    <value>특성 저장.</value>
+  </data>
+  <data name="Attribute_AreYouSureYouWantDelete" xml:space="preserve">
+    <value>이 특성 표 값을 삭제하시겠습니까?</value>
+  </data>
+  <data name="Attribute_EditAttributeTabulatedValue" xml:space="preserve">
+    <value>특성 표 값 편집</value>
+  </data>
+  <data name="AttributesIndex_NewAttribute" xml:space="preserve">
+    <value>새 특성 ...</value>
+  </data>
+  <data name="AttributesIndex_EditAttribute" xml:space="preserve">
+    <value>특성 편집 ...</value>
+  </data>
+  <data name="AttributesIndex_DeleteAttribute" xml:space="preserve">
+    <value>특성 삭제 ...</value>
+  </data>
+  <data name="AttributesIndex_Required" xml:space="preserve">
+    <value>필수</value>
+  </data>
+  <data name="AttributesIndex_AreYouSureYouWantDelete" xml:space="preserve">
+    <value>특성 - {0})을(를) 삭제하시겠습니까?</value>
+  </data>
+  <data name="AttributeValueEditor_NewValue" xml:space="preserve">
+    <value>새 값</value>
+  </data>
+  <data name="AttributeValueEditor_PositionInTheListOfValues" xml:space="preserve">
+    <value>값 목록에서의 위치.</value>
+  </data>
+  <data name="AttributeValueEditor_EditAttributeTabulatedValue" xml:space="preserve">
+    <value>특성 표 값을 편집합니다.</value>
+  </data>
+  <data name="AdminLogin_MyProfile" xml:space="preserve">
+    <value>내 프로필</value>
+  </data>
+  <data name="AdminLogin_SignOut" xml:space="preserve">
+    <value>로그아웃</value>
+  </data>
+  <data name="AdminLogin_Login" xml:space="preserve">
+    <value>로그인</value>
+  </data>
+  <data name="ChangePassword_CurrentPassword" xml:space="preserve">
+    <value>현재 암호</value>
+  </data>
+  <data name="ChangePassword_NewPassword" xml:space="preserve">
+    <value>새 암호</value>
+  </data>
+  <data name="ChangePassword_ConfirmTheNewPassword" xml:space="preserve">
+    <value>새 암호 확인</value>
+  </data>
+  <data name="ChangePassword_YourSessionsInOtherBrowsersAnd" xml:space="preserve">
+    <value>다른 브라우저와 장치의 세션이 닫힙니다.</value>
+  </data>
+  <data name="ChangePassword_AtLeastCharactersNotYourUser" xml:space="preserve">
+    <value>{0}자 이상이며 사용자 이름이 아니어야 합니다.</value>
+  </data>
+  <data name="ChangePassword_EnterYourCurrentPassword" xml:space="preserve">
+    <value>현재 암호를 입력하세요.</value>
+  </data>
+  <data name="ChangePassword_TheNewPasswordAndItsConfirmation" xml:space="preserve">
+    <value>새 암호와 확인 암호가 같지 않습니다.</value>
+  </data>
+  <data name="ChooseRepository_YourUserHasAccessToSeveral" xml:space="preserve">
+    <value>사용자가 여러 저장소에 액세스할 수 있습니다.</value>
+  </data>
+  <data name="ChooseRepository_Repository" xml:space="preserve">
+    <value>저장소</value>
+  </data>
+  <data name="ChooseRepository_TheOneYouAreInIs" xml:space="preserve">
+    <value>현재 있는 항목이 선택되어 있습니다.</value>
+  </data>
+  <data name="ForgotPassword_WeLlSendYouALink" xml:space="preserve">
+    <value>새 암호를 설정할 링크를 보내 드립니다.</value>
+  </data>
+  <data name="ForgotPassword_UserNameOrEmail" xml:space="preserve">
+    <value>사용자 이름 또는 이메일</value>
+  </data>
+  <data name="ForgotPassword_TheLinkGoesToTheEmail" xml:space="preserve">
+    <value>링크는 사용자의 이메일로 전송됩니다.</value>
+  </data>
+  <data name="ForgotPassword_CheckYourInboxAndTheSpam" xml:space="preserve">
+    <value>받은 편지함(및 스팸 폴더)을 확인하세요: 링크는 한 번, 짧은 시간 동안만 작동합니다.</value>
+  </data>
+  <data name="ForgotPassword_SendLink" xml:space="preserve">
+    <value>링크 보내기</value>
+  </data>
+  <data name="ForgotPassword_EnterYourUserNameOrYour" xml:space="preserve">
+    <value>사용자 이름 또는 이메일을 입력하세요.</value>
+  </data>
+  <data name="Login_SignInAgainToChooseAnother" xml:space="preserve">
+    <value>다른 저장소를 선택하려면 다시 로그인하세요.</value>
+  </data>
+  <data name="Login_WelcomeTo" xml:space="preserve">
+    <value>{0}에 오신 것을 환영합니다.</value>
+  </data>
+  <data name="Login_UserName" xml:space="preserve">
+    <value>사용자 이름</value>
+  </data>
+  <data name="Login_Password" xml:space="preserve">
+    <value>암호</value>
+  </data>
+  <data name="Logout_Logout" xml:space="preserve">
+    <value>로그아웃 ...</value>
+  </data>
+  <data name="Register_CreateAccount" xml:space="preserve">
+    <value>계정 만들기</value>
+  </data>
+  <data name="Register_RegisterToUse" xml:space="preserve">
+    <value>{0}을(를) 사용하려면 등록하세요.</value>
+  </data>
+  <data name="Register_ToSignIn" xml:space="preserve">
+    <value>로그인용.</value>
+  </data>
+  <data name="Register_FullName" xml:space="preserve">
+    <value>전체 이름</value>
+  </data>
+  <data name="Register_RegisterUser" xml:space="preserve">
+    <value>사용자 등록</value>
+  </data>
+  <data name="ResetPassword_ThisLinkIsNotCompleteAsk" xml:space="preserve">
+    <value>이 링크는 완전하지 않습니다. 로그인 대화 상자의 "암호를 잊으셨나요?"로 새 링크를 요청하세요.</value>
+  </data>
+  <data name="ResetPassword_YourNewPasswordIsSetAnd" xml:space="preserve">
+    <value>새 암호가 설정되었고 로그인되었습니다.</value>
+  </data>
+  <data name="UserProfile_Account" xml:space="preserve">
+    <value>계정</value>
+  </data>
+  <data name="UserProfile_WhoYouAreAndHowTo" xml:space="preserve">
+    <value>사용자가 누구이며 어떻게 연락하는지.</value>
+  </data>
+  <data name="UserProfile_ToSignInOnlyAnAdministrator" xml:space="preserve">
+    <value>로그인용. 관리자만 변경할 수 있습니다.</value>
+  </data>
+  <data name="UserProfile_WhereAForgottenPasswordIsReset" xml:space="preserve">
+    <value>잊어버린 암호를 재설정하는 곳.</value>
+  </data>
+  <data name="UserProfile_NeededToChangeTheEmail" xml:space="preserve">
+    <value>이메일을 변경하는 데 필요합니다.</value>
+  </data>
+  <data name="UserProfile_EnterYourCurrentPasswordToChange" xml:space="preserve">
+    <value>이메일을 변경하려면 현재 암호를 입력하세요.</value>
+  </data>
+  <data name="UserProfile_DoYouWantToLeaveAnd" xml:space="preserve">
+    <value>나가서 변경 내용을 잃으시겠습니까?</value>
+  </data>
+  <data name="HomeFolders_HomeFolders" xml:space="preserve">
+    <value>홈 폴더</value>
+  </data>
+  <data name="LocalAiProviderEdit_AIProvider" xml:space="preserve">
+    <value>AI 공급자</value>
+  </data>
+  <data name="LocalAiProviderEdit_ANewAIProvider" xml:space="preserve">
+    <value>새 AI 공급자.</value>
+  </data>
+  <data name="LocalAiProviderEdit_Alias" xml:space="preserve">
+    <value>별칭</value>
+  </data>
+  <data name="LocalAiProviderEdit_TheNameYouChooseItBy" xml:space="preserve">
+    <value>선택할 때 사용하는 이름.</value>
+  </data>
+  <data name="LocalAiProviderEdit_Kind" xml:space="preserve">
+    <value>종류</value>
+  </data>
+  <data name="LocalAiProviderEdit_AChatModelTheAIAssistant" xml:space="preserve">
+    <value>채팅 모델(AI 어시스턴트) 또는 임베딩 모델(의미로 검색).</value>
+  </data>
+  <data name="LocalAiProviderEdit_Chat" xml:space="preserve">
+    <value>채팅</value>
+  </data>
+  <data name="LocalAiProviderEdit_Embeddings" xml:space="preserve">
+    <value>임베딩</value>
+  </data>
+  <data name="LocalAiProviderEdit_Provider" xml:space="preserve">
+    <value>공급자</value>
+  </data>
+  <data name="LocalAiProviderEdit_OnlyOllamaAndOpenAIOfferEmbedding" xml:space="preserve">
+    <value>임베딩 모델은 Ollama와 OpenAI만 제공합니다.</value>
+  </data>
+  <data name="LocalAiProviderEdit_Host" xml:space="preserve">
+    <value>호스트</value>
+  </data>
+  <data name="LocalAiProviderEdit_WhereOllamaRunsForExampleHttp" xml:space="preserve">
+    <value>Ollama가 실행되는 곳(예: http://localhost:11434).</value>
+  </data>
+  <data name="LocalAiProviderEdit_ContextSize" xml:space="preserve">
+    <value>컨텍스트 크기</value>
+  </data>
+  <data name="LocalAiProviderEdit_WebSearchAPIKey" xml:space="preserve">
+    <value>웹 검색 API 키</value>
+  </data>
+  <data name="LocalAiProviderEdit_RemoveTheSavedWebSearchKey" xml:space="preserve">
+    <value>저장된 웹 검색 키 제거</value>
+  </data>
+  <data name="LocalAiProviderEdit_APIKey" xml:space="preserve">
+    <value>API 키</value>
+  </data>
+  <data name="LocalAiProviderEdit_SavedLeaveItEmptyToKeep" xml:space="preserve">
+    <value>저장됨: 유지하려면 비워 두세요.</value>
+  </data>
+  <data name="LocalAiProviderEdit_TheKeyTheProviderGivesYou" xml:space="preserve">
+    <value>공급자가 제공하는 키입니다. 암호화되어 보관됩니다.</value>
+  </data>
+  <data name="LocalAiProviderEdit_Test" xml:space="preserve">
+    <value>테스트</value>
+  </data>
+  <data name="LocalAiProviderEdit_Testing" xml:space="preserve">
+    <value>테스트 중...</value>
+  </data>
+  <data name="LocalAiProviderEdit_HowMuchTextTheModelReads" xml:space="preserve">
+    <value>모델이 한 번에 읽는 텍스트 양(토큰 단위, 예: 131072). 비워 두면: 모델 기본값. 변경할 때마다 Ollama가 모델을 다시 불러옵니다.</value>
+  </data>
+  <data name="LocalAiProviderEdit_OptionalTheKeyOfAnOllama" xml:space="preserve">
+    <value>선택 사항: 어시스턴트가 인터넷을 검색할 수 있도록 하는 ollama.com 계정 키(ollama.com 웹 검색). 모델은 여전히 호스트가 가리키는 곳에서 실행됩니다. 암호화되어 보관됩니다.</value>
+  </data>
+  <data name="LocalAiProviderEdit_TheEmbeddingModelForExampleQwen3" xml:space="preserve">
+    <value>임베딩 모델(예: qwen3-embedding:0.6b 또는 text-embedding-3-small).</value>
+  </data>
+  <data name="LocalAiProviderEdit_TheModelOfTheProviderFor" xml:space="preserve">
+    <value>공급자의 모델(예: gpt-4o-mini, claude-haiku-4-5 또는 qwen3.5:9b).</value>
+  </data>
+  <data name="LocalAiProviders_AIProviders" xml:space="preserve">
+    <value>AI 공급자</value>
+  </data>
+  <data name="LocalAiProviders_TheAIModelsThisComputerUses" xml:space="preserve">
+    <value>이 컴퓨터가 사용하는 AI 모델(OpenAI, Anthropic 또는 Ollama): AI 어시스턴트용 채팅 모델(첫 번째가 기본값)과 의미 검색용 임베딩 모델.</value>
+  </data>
+  <data name="LocalAiProviders_AddProvider" xml:space="preserve">
+    <value>공급자 추가</value>
+  </data>
+  <data name="LocalAiProviders_Paid" xml:space="preserve">
+    <value> (유료)</value>
+  </data>
+  <data name="LocalAiProviders_WebSearchKeySaved" xml:space="preserve">
+    <value>웹 검색 키 저장됨</value>
+  </data>
+  <data name="LocalAiProviders_Saved" xml:space="preserve">
+    <value>저장됨</value>
+  </data>
+  <data name="LocalAiProviders_MakeDefault" xml:space="preserve">
+    <value>기본값으로 설정</value>
+  </data>
+  <data name="LocalAiProviders_NewAIProvider" xml:space="preserve">
+    <value>새 AI 공급자</value>
+  </data>
+  <data name="LocalAiProviders_EditAIProvider" xml:space="preserve">
+    <value>AI 공급자 편집</value>
+  </data>
+  <data name="LocalAiProviders_RemoveTheAIProviderAndIts" xml:space="preserve">
+    <value>AI 공급자 - {0} - 및 해당 API 키를 제거하시겠습니까?</value>
+  </data>
+  <data name="LocalAiProviders_RemoveAIProvider" xml:space="preserve">
+    <value>AI 공급자 제거</value>
+  </data>
+  <data name="LocalEmailSettings_EMail" xml:space="preserve">
+    <value>이메일</value>
+  </data>
+  <data name="LocalEmailSettings_TheAccountTheEmailAlarmsAre" xml:space="preserve">
+    <value>이메일 알람을 보내는 계정입니다. 각 저장소에서 켭니다: 백그라운드 작업 › 예약됨 › 설정. Gmail은 앱 암호가 필요합니다(설명서 참조).</value>
+  </data>
+  <data name="LocalEmailSettings_SMTPServer" xml:space="preserve">
+    <value>SMTP 서버</value>
+  </data>
+  <data name="LocalEmailSettings_Port" xml:space="preserve">
+    <value>포트</value>
+  </data>
+  <data name="LocalEmailSettings_SenderSAddress" xml:space="preserve">
+    <value>보낸 사람 주소</value>
+  </data>
+  <data name="LocalEmailSettings_SenderSName" xml:space="preserve">
+    <value>보낸 사람 이름</value>
+  </data>
+  <data name="LocalEmailSettings_EmptyTheSenderSAddress" xml:space="preserve">
+    <value>비워 두면: 보낸 사람의 주소.</value>
+  </data>
+  <data name="LocalEmailSettings_KeptEncrypted" xml:space="preserve">
+    <value>암호화되어 보관됩니다.</value>
+  </data>
+  <data name="LocalEmailSettings_SecureConnectionSSLTLS" xml:space="preserve">
+    <value>보안 연결(SSL/TLS)</value>
+  </data>
+  <data name="LocalEmailSettings_SaveEMail" xml:space="preserve">
+    <value>이메일 저장</value>
+  </data>
+  <data name="LocalRepositories_Repositories" xml:space="preserve">
+    <value>저장소</value>
+  </data>
+  <data name="LocalRepositories_TheNotebooksOfThisComputerUnlinking" xml:space="preserve">
+    <value>이 컴퓨터의 노트북입니다. 연결을 해제하면 목록에서만 제거되며, 데이터베이스는 절대 삭제되지 않습니다.</value>
+  </data>
+  <data name="LocalRepositories_NewRepository" xml:space="preserve">
+    <value>새 저장소</value>
+  </data>
+  <data name="LocalRepositories_LinkExistingDatabase" xml:space="preserve">
+    <value>기존 데이터베이스 연결</value>
+  </data>
+  <data name="LocalRepositories_LinkSQLServer" xml:space="preserve">
+    <value>SQL Server 연결</value>
+  </data>
+  <data name="LocalRepositories_NotOpen" xml:space="preserve">
+    <value>열리지 않음</value>
+  </data>
+  <data name="LocalRepositories_Database" xml:space="preserve">
+    <value>데이터베이스</value>
+  </data>
+  <data name="LocalRepositories_ResourcesFolder" xml:space="preserve">
+    <value>리소스 폴더</value>
+  </data>
+  <data name="LocalRepositories_Rename" xml:space="preserve">
+    <value>이름 바꾸기</value>
+  </data>
+  <data name="LocalRepositories_Unlink" xml:space="preserve">
+    <value>연결 해제</value>
+  </data>
+  <data name="LocalRepositories_UnlinkTheRepositoryItIsOnly" xml:space="preserve">
+    <value>저장소 - {0} -의 연결을 해제할까요? 목록에서만 제거되며 데이터베이스({1})는 삭제되지 않습니다.</value>
+  </data>
+  <data name="LocalRepositoryAdd_DatabaseFile" xml:space="preserve">
+    <value>데이터베이스 파일</value>
+  </data>
+  <data name="LocalRepositoryAdd_TheFullPathOfTheDb" xml:space="preserve">
+    <value>이 컴퓨터에 있는 .db 파일의 전체 경로(예: 데스크톱 앱의 데이터베이스).</value>
+  </data>
+  <data name="LocalRepositoryAdd_ConnectionString" xml:space="preserve">
+    <value>연결 문자열</value>
+  </data>
+  <data name="LocalRepositoryAdd_AsInTheDesktopAppIt" xml:space="preserve">
+    <value>데스크톱 앱과 같습니다. 암호화되어 보관됩니다.</value>
+  </data>
+  <data name="LocalRepositoryAdd_AsTheAppShowsIt" xml:space="preserve">
+    <value>앱에 표시되는 대로.</value>
+  </data>
+  <data name="LocalRepositoryAdd_EmptyTheNameKeptInThe" xml:space="preserve">
+    <value>비워 두면: 데이터베이스에 저장된 이름.</value>
+  </data>
+  <data name="LocalRepositoryAdd_ORM" xml:space="preserve">
+    <value>ORM</value>
+  </data>
+  <data name="LocalRepositoryAdd_HowTheDatabaseIsReadEntity" xml:space="preserve">
+    <value>데이터베이스를 읽는 방법. Dapper가 필요하다는 것을 알지 못한다면 Entity Framework.</value>
+  </data>
+  <data name="LocalRepositoryAdd_WhereTheImagesAndAttachedFiles" xml:space="preserve">
+    <value>노트의 이미지와 첨부 파일이 있는 곳.</value>
+  </data>
+  <data name="LocalRepositoryAdd_InTheDesktopAppTheResources" xml:space="preserve">
+    <value>데스크톱 앱에서는 저장소의 리소스 폴더. 비워 두면: 데이터 폴더의 새 폴더.</value>
+  </data>
+  <data name="LocalRepositoryAdd_Container" xml:space="preserve">
+    <value>컨테이너</value>
+  </data>
+  <data name="LocalRepositoryAdd_TheFolderInsideItTheDesktop" xml:space="preserve">
+    <value>그 안의 폴더(데스크톱 앱의 기본값: KntCntResources).</value>
+  </data>
+  <data name="LocalRepositoryAdd_Link" xml:space="preserve">
+    <value>링크</value>
+  </data>
+  <data name="LocalRepositoryAdd_LinkSQLServerDatabase" xml:space="preserve">
+    <value>SQL Server 데이터베이스 연결</value>
+  </data>
+  <data name="LocalRepositoryAdd_ASQLiteDatabaseOfThisComputer" xml:space="preserve">
+    <value>이 컴퓨터의 SQLite 데이터베이스.</value>
+  </data>
+  <data name="LocalRepositoryAdd_ADatabaseOfASQLServer" xml:space="preserve">
+    <value>SQL Server의 데이터베이스.</value>
+  </data>
+  <data name="LocalRepositoryAdd_AnEmptySQLiteDatabaseInThe" xml:space="preserve">
+    <value>데이터 폴더의 빈 SQLite 데이터베이스.</value>
+  </data>
+  <data name="LocalRepositoryRename_KeptInTheRepositorySDatabase" xml:space="preserve">
+    <value>저장소의 데이터베이스에 보관됩니다: 데스크톱 앱에도 표시됩니다.</value>
+  </data>
+  <data name="LocalServerSettings_LocalServer" xml:space="preserve">
+    <value>로컬 서버</value>
+  </data>
+  <data name="LocalServerSettings_KNoteLocalRunsInThisComputer" xml:space="preserve">
+    <value>KNote Local은 이 컴퓨터에서만 실행됩니다. 노트, 설정, 로그는 데이터 폴더에 있습니다.</value>
+  </data>
+  <data name="LocalServerSettings_TheLocalServerHasStoppedTo" xml:space="preserve">
+    <value>로컬 서버가 중지되었습니다. KNote를 다시 사용하려면 런처(KNote 아이콘)에서 여세요.</value>
+  </data>
+  <data name="LocalServerSettings_Address" xml:space="preserve">
+    <value>주소</value>
+  </data>
+  <data name="LocalServerSettings_DataFolder" xml:space="preserve">
+    <value>데이터 폴더</value>
+  </data>
+  <data name="LocalServerSettings_AppliesTheNextTimeTheLocal" xml:space="preserve">
+    <value>다음에 로컬 서버를 시작할 때 적용됩니다.</value>
+  </data>
+  <data name="LocalServerSettings_StopTheLocalServerKNoteWon" xml:space="preserve">
+    <value>로컬 서버를 중지하시겠습니까? 런처에서 다시 열 때까지 KNote가 작동하지 않습니다.</value>
+  </data>
+  <data name="LocalServerSettings_Stop" xml:space="preserve">
+    <value>중지</value>
+  </data>
+  <data name="LocalSettingsIndex_SettingsOfKNoteLocalInThis" xml:space="preserve">
+    <value>이 컴퓨터의 KNote Local 설정</value>
+  </data>
+  <data name="TraceNoteTypeEdit_EditTraceNoteType" xml:space="preserve">
+    <value>연결 유형 편집</value>
+  </data>
+  <data name="TraceNoteTypeEdit_LoadingTraceNoteType" xml:space="preserve">
+    <value>연결 유형 불러오는 중 ...</value>
+  </data>
+  <data name="TraceNoteTypeEdit_InvalidTraceNoteTypeIdentifier" xml:space="preserve">
+    <value>연결 유형 식별자가 잘못되었습니다.</value>
+  </data>
+  <data name="TraceNoteType_ATypeSaysWhatATrace" xml:space="preserve">
+    <value>유형은 두 노트 간 연결의 의미를 나타냅니다(의존함, 뒤따름, 중복함...).</value>
+  </data>
+  <data name="TraceNoteType_ANewTypeOfTraceBetween" xml:space="preserve">
+    <value>노트 간 새 연결 유형.</value>
+  </data>
+  <data name="TraceNoteType_SaveTraceNoteType" xml:space="preserve">
+    <value>연결 유형 저장.</value>
+  </data>
+  <data name="TraceNoteTypeNew_NewTraceNoteType" xml:space="preserve">
+    <value>새 연결 유형</value>
+  </data>
+  <data name="TraceNoteTypesIndex_NewType" xml:space="preserve">
+    <value>새 유형 ...</value>
+  </data>
+  <data name="TraceNoteTypesIndex_EditType" xml:space="preserve">
+    <value>유형 편집 ...</value>
+  </data>
+  <data name="TraceNoteTypesIndex_DeleteType" xml:space="preserve">
+    <value>유형 삭제 ...</value>
+  </data>
+  <data name="TraceNoteTypesIndex_AreYouSureYouWantDelete" xml:space="preserve">
+    <value>연결 유형 - {0} -을(를) 삭제하시겠습니까?</value>
+  </data>
+  <data name="TypeEdit_EditNoteType" xml:space="preserve">
+    <value>노트 유형 편집</value>
+  </data>
+  <data name="TypeEdit_LoadingNoteType" xml:space="preserve">
+    <value>노트 유형 불러오는 중 ...</value>
+  </data>
+  <data name="TypeEdit_InvalidNoteTypeIdentifier" xml:space="preserve">
+    <value>노트 유형 식별자가 잘못되었습니다.</value>
+  </data>
+  <data name="Type_ATypeGroupsNotesThatShare" xml:space="preserve">
+    <value>유형은 특성을 공유하는 노트를 묶습니다.</value>
+  </data>
+  <data name="Type_ANewTypeOfNote" xml:space="preserve">
+    <value>새 노트 유형.</value>
+  </data>
+  <data name="Type_SaveNoteType" xml:space="preserve">
+    <value>노트 유형 저장.</value>
+  </data>
+  <data name="TypeNew_NewNoteType" xml:space="preserve">
+    <value>새 노트 유형</value>
+  </data>
+  <data name="TypesIndex_AreYouSureYouWantDelete" xml:space="preserve">
+    <value>노트 유형 - {0})을(를) 삭제하시겠습니까?</value>
+  </data>
+  <data name="UserEdit_EditUser" xml:space="preserve">
+    <value>사용자 편집</value>
+  </data>
+  <data name="UserEdit_InvalidUserIdentifier" xml:space="preserve">
+    <value>사용자 식별자가 잘못되었습니다.</value>
+  </data>
+  <data name="User_WhoTheUserIsAndHow" xml:space="preserve">
+    <value>사용자가 누구이며 어떻게 연락하는지.</value>
+  </data>
+  <data name="User_Roles" xml:space="preserve">
+    <value>역할</value>
+  </data>
+  <data name="User_WhatTheUserCanDoThe" xml:space="preserve">
+    <value>사용자가 할 수 있는 일. 선택한 가장 높은 역할이 적용됩니다.</value>
+  </data>
+  <data name="User_ANewUserOfTheApp" xml:space="preserve">
+    <value>앱의 새 사용자.</value>
+  </data>
+  <data name="User_ReadsTheNotes" xml:space="preserve">
+    <value>노트를 읽습니다.</value>
+  </data>
+  <data name="User_CreatesAndEditsNotesAndUses" xml:space="preserve">
+    <value>노트를 만들고 편집하며 AI 어시스턴트를 사용합니다.</value>
+  </data>
+  <data name="User_AlsoManagesFoldersAndNoteTypes" xml:space="preserve">
+    <value>폴더와 노트 유형도 관리합니다.</value>
+  </data>
+  <data name="User_ManagesEverythingUsersIncluded" xml:space="preserve">
+    <value>사용자를 포함해 모든 것을 관리합니다.</value>
+  </data>
+  <data name="User_SaveUser" xml:space="preserve">
+    <value>사용자 저장.</value>
+  </data>
+  <data name="UserNew_NewUser" xml:space="preserve">
+    <value>새 사용자</value>
+  </data>
+  <data name="UserSetPassword_TheSessionsTheUserHasOpen" xml:space="preserve">
+    <value>사용자가 열어 둔 세션이 닫힙니다. 새 암호를 안전한 방법으로 전달하세요.</value>
+  </data>
+  <data name="UsersIndex_NewUser" xml:space="preserve">
+    <value>새 사용자 ...</value>
+  </data>
+  <data name="UsersIndex_EditUser" xml:space="preserve">
+    <value>사용자 편집 ...</value>
+  </data>
+  <data name="UsersIndex_DeleteUser" xml:space="preserve">
+    <value>사용자 삭제 ...</value>
+  </data>
+  <data name="UsersIndex_AreYouSureYouWantDelete" xml:space="preserve">
+    <value>사용자 - {0} - ({1})을(를) 삭제하시겠습니까?</value>
+  </data>
+  <data name="ResetPassword_SetIn" xml:space="preserve">
+    <value>새 암호가 설정되었습니다: {0}.</value>
+  </data>
+</root>

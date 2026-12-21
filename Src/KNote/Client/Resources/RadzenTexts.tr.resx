@@ -1,0 +1,429 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <resheader name="resmimetype">
+    <value>text/microsoft-resx</value>
+  </resheader>
+  <resheader name="version">
+    <value>2.0</value>
+  </resheader>
+  <resheader name="reader">
+    <value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <resheader name="writer">
+    <value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <data name="Alert_CloseAriaLabel" xml:space="preserve">
+    <value>Kapat</value>
+  </data>
+  <data name="AppearanceToggle_AriaLabel" xml:space="preserve">
+    <value>Koyu tema</value>
+  </data>
+  <data name="BreadCrumb_AriaLabel" xml:space="preserve">
+    <value>içerik haritası</value>
+  </data>
+  <data name="Button_ImageAlternateText" xml:space="preserve">
+    <value>düğme</value>
+  </data>
+  <data name="Chat_ClearChatTitle" xml:space="preserve">
+    <value>Sohbet geçmişini temizle</value>
+  </data>
+  <data name="Chat_EmptyMessage" xml:space="preserve">
+    <value>Henüz ileti yok. Bir konuşma başlatın!</value>
+  </data>
+  <data name="Chat_MultipleUsersTypingFormat" xml:space="preserve">
+    <value>{0} ve {1} kişi daha yazıyor...</value>
+  </data>
+  <data name="Chat_NewMessagesText" xml:space="preserve">
+    <value>Yeni iletiler</value>
+  </data>
+  <data name="Chat_Placeholder" xml:space="preserve">
+    <value>İletinizi yazın...</value>
+  </data>
+  <data name="Chat_SendTitle" xml:space="preserve">
+    <value>İleti gönder</value>
+  </data>
+  <data name="Chat_TwoUsersTypingFormat" xml:space="preserve">
+    <value>{0} ve {1} yazıyor...</value>
+  </data>
+  <data name="Chat_TypingFormat" xml:space="preserve">
+    <value>{0} yazıyor...</value>
+  </data>
+  <data name="Chip_RemoveChipTitle" xml:space="preserve">
+    <value>Kaldır</value>
+  </data>
+  <data name="DataGrid_AllColumnsText" xml:space="preserve">
+    <value>Tümü</value>
+  </data>
+  <data name="DataGrid_AndOperatorText" xml:space="preserve">
+    <value>Ve</value>
+  </data>
+  <data name="DataGrid_ApplyFilterText" xml:space="preserve">
+    <value>Uygula</value>
+  </data>
+  <data name="DataGrid_ClearFilterText" xml:space="preserve">
+    <value>Temizle</value>
+  </data>
+  <data name="DataGrid_CollapseAllGroupsTitle" xml:space="preserve">
+    <value>Tüm grupları daralt</value>
+  </data>
+  <data name="DataGrid_CollapseAllTitle" xml:space="preserve">
+    <value>Tümünü daralt</value>
+  </data>
+  <data name="DataGrid_ColumnsShowingText" xml:space="preserve">
+    <value>sütun gösteriliyor</value>
+  </data>
+  <data name="DataGrid_ColumnsText" xml:space="preserve">
+    <value>Sütunlar</value>
+  </data>
+  <data name="DataGrid_ContainsText" xml:space="preserve">
+    <value>İçerir</value>
+  </data>
+  <data name="DataGrid_CustomText" xml:space="preserve">
+    <value>Özel</value>
+  </data>
+  <data name="DataGrid_DoesNotContainText" xml:space="preserve">
+    <value>İçermez</value>
+  </data>
+  <data name="DataGrid_EmptyText" xml:space="preserve">
+    <value>Görüntülenecek kayıt yok.</value>
+  </data>
+  <data name="DataGrid_EndsWithText" xml:space="preserve">
+    <value>Şununla biter</value>
+  </data>
+  <data name="DataGrid_EnumFilterSelectText" xml:space="preserve">
+    <value>Seç...</value>
+  </data>
+  <data name="DataGrid_EnumNullFilterText" xml:space="preserve">
+    <value>Değer yok</value>
+  </data>
+  <data name="DataGrid_EqualsText" xml:space="preserve">
+    <value>Eşittir</value>
+  </data>
+  <data name="DataGrid_ExpandAllGroupsTitle" xml:space="preserve">
+    <value>Tüm grupları genişlet</value>
+  </data>
+  <data name="DataGrid_ExpandAllTitle" xml:space="preserve">
+    <value>Tümünü genişlet</value>
+  </data>
+  <data name="DataGrid_ExpandChildItemAriaLabel" xml:space="preserve">
+    <value>Alt öğeyi genişlet</value>
+  </data>
+  <data name="DataGrid_ExpandGroupAriaLabel" xml:space="preserve">
+    <value>Grubu genişlet</value>
+  </data>
+  <data name="DataGrid_FilterText" xml:space="preserve">
+    <value>Filtre</value>
+  </data>
+  <data name="DataGrid_FilterToggleAriaLabel" xml:space="preserve">
+    <value>Aç/kapat</value>
+  </data>
+  <data name="DataGrid_GreaterThanOrEqualsText" xml:space="preserve">
+    <value>Büyük veya eşit</value>
+  </data>
+  <data name="DataGrid_GreaterThanText" xml:space="preserve">
+    <value>Büyüktür</value>
+  </data>
+  <data name="DataGrid_GroupPanelText" xml:space="preserve">
+    <value>Bir sütun başlığını buraya sürükleyip bırakarak o sütuna göre gruplayın</value>
+  </data>
+  <data name="DataGrid_InText" xml:space="preserve">
+    <value>İçinde</value>
+  </data>
+  <data name="DataGrid_IsEmptyText" xml:space="preserve">
+    <value>Boş</value>
+  </data>
+  <data name="DataGrid_IsNotEmptyText" xml:space="preserve">
+    <value>Boş değil</value>
+  </data>
+  <data name="DataGrid_IsNotNullText" xml:space="preserve">
+    <value>Null değil</value>
+  </data>
+  <data name="DataGrid_IsNullText" xml:space="preserve">
+    <value>Null</value>
+  </data>
+  <data name="DataGrid_LessThanOrEqualsText" xml:space="preserve">
+    <value>Küçük veya eşit</value>
+  </data>
+  <data name="DataGrid_LessThanText" xml:space="preserve">
+    <value>Küçüktür</value>
+  </data>
+  <data name="DataGrid_NotEqualsText" xml:space="preserve">
+    <value>Eşit değil</value>
+  </data>
+  <data name="DataGrid_NotInText" xml:space="preserve">
+    <value>İçinde değil</value>
+  </data>
+  <data name="DataGrid_OrOperatorText" xml:space="preserve">
+    <value>Veya</value>
+  </data>
+  <data name="DataGrid_RemoveGroupAriaLabel" xml:space="preserve">
+    <value>Grubu kaldır</value>
+  </data>
+  <data name="DataGrid_SelectVisibleColumnsAriaLabel" xml:space="preserve">
+    <value>görünür sütunları seç</value>
+  </data>
+  <data name="DataGrid_StartsWithText" xml:space="preserve">
+    <value>Şununla başlar</value>
+  </data>
+  <data name="DataList_EmptyText" xml:space="preserve">
+    <value>Görüntülenecek kayıt yok.</value>
+  </data>
+  <data name="DatePicker_CalendarWeekTitle" xml:space="preserve">
+    <value>#</value>
+  </data>
+  <data name="DatePicker_ClearAriaLabel" xml:space="preserve">
+    <value>Temizle</value>
+  </data>
+  <data name="DatePicker_DisabledAriaLabel" xml:space="preserve">
+    <value>devre dışı</value>
+  </data>
+  <data name="DatePicker_HourAriaLabel" xml:space="preserve">
+    <value>Saat</value>
+  </data>
+  <data name="DatePicker_MinutesAriaLabel" xml:space="preserve">
+    <value>Dakika</value>
+  </data>
+  <data name="DatePicker_NextMonthAriaLabel" xml:space="preserve">
+    <value>Sonraki ay</value>
+  </data>
+  <data name="DatePicker_NextYearAriaLabel" xml:space="preserve">
+    <value>Sonraki yıl</value>
+  </data>
+  <data name="DatePicker_OkAriaLabel" xml:space="preserve">
+    <value>Tamam</value>
+  </data>
+  <data name="DatePicker_PopupAriaLabel" xml:space="preserve">
+    <value>Tarih seçici</value>
+  </data>
+  <data name="DatePicker_PrevMonthAriaLabel" xml:space="preserve">
+    <value>Önceki ay</value>
+  </data>
+  <data name="DatePicker_PrevYearAriaLabel" xml:space="preserve">
+    <value>Önceki yıl</value>
+  </data>
+  <data name="DatePicker_RangeEndAriaLabel" xml:space="preserve">
+    <value>aralık sonu</value>
+  </data>
+  <data name="DatePicker_RangeStartAriaLabel" xml:space="preserve">
+    <value>aralık başlangıcı</value>
+  </data>
+  <data name="DatePicker_SecondsAriaLabel" xml:space="preserve">
+    <value>Saniye</value>
+  </data>
+  <data name="DatePicker_SelectedAriaLabel" xml:space="preserve">
+    <value>seçili</value>
+  </data>
+  <data name="DatePicker_TodayAriaLabel" xml:space="preserve">
+    <value>bugün</value>
+  </data>
+  <data name="DatePicker_ToggleAmPmAriaLabel" xml:space="preserve">
+    <value>ÖÖ/ÖS değiştir</value>
+  </data>
+  <data name="DatePicker_ToggleAriaLabel" xml:space="preserve">
+    <value>Aç/kapat</value>
+  </data>
+  <data name="DayView_Text" xml:space="preserve">
+    <value>Gün</value>
+  </data>
+  <data name="Dialog_AlertTitle" xml:space="preserve">
+    <value>İleti</value>
+  </data>
+  <data name="Dialog_CancelText" xml:space="preserve">
+    <value>İptal</value>
+  </data>
+  <data name="Dialog_CloseAriaLabel" xml:space="preserve">
+    <value>İletişim kutusunu kapat</value>
+  </data>
+  <data name="Dialog_CloseSideDialogAriaLabel" xml:space="preserve">
+    <value>Yan iletişim kutusunu kapat</value>
+  </data>
+  <data name="Dialog_ConfirmMessage" xml:space="preserve">
+    <value>Onaylıyor musunuz?</value>
+  </data>
+  <data name="Dialog_ConfirmTitle" xml:space="preserve">
+    <value>Onayla</value>
+  </data>
+  <data name="Dialog_OkText" xml:space="preserve">
+    <value>Tamam</value>
+  </data>
+  <data name="Dialog_ResizeBarAriaLabel" xml:space="preserve">
+    <value>Yan iletişim kutusunu yeniden boyutlandır</value>
+  </data>
+  <data name="Dialog_ResizeBarTitle" xml:space="preserve">
+    <value>Yeniden boyutlandırmak için sürükleyin</value>
+  </data>
+  <data name="DropDown_ClearAriaLabel" xml:space="preserve">
+    <value>Temizle</value>
+  </data>
+  <data name="DropDown_EmptyAriaLabel" xml:space="preserve">
+    <value>Boş</value>
+  </data>
+  <data name="DropDown_RemoveChipTitle" xml:space="preserve">
+    <value>Kaldır</value>
+  </data>
+  <data name="DropDown_SearchAriaLabel" xml:space="preserve">
+    <value>Ara</value>
+  </data>
+  <data name="DropDown_SelectedItemsText" xml:space="preserve">
+    <value>öğe seçildi</value>
+  </data>
+  <data name="Image_AlternateText" xml:space="preserve">
+    <value>görüntü</value>
+  </data>
+  <data name="Link_ImageAlternateText" xml:space="preserve">
+    <value>görüntü</value>
+  </data>
+  <data name="ListBox_EmptyText" xml:space="preserve">
+    <value>Görüntülenecek kayıt yok.</value>
+  </data>
+  <data name="MenuItem_ImageAlternateText" xml:space="preserve">
+    <value>görüntü</value>
+  </data>
+  <data name="Menu_AriaLabel" xml:space="preserve">
+    <value>Menü</value>
+  </data>
+  <data name="Menu_ToggleAriaLabel" xml:space="preserve">
+    <value>Aç/kapat</value>
+  </data>
+  <data name="MonthView_MoreText" xml:space="preserve">
+    <value>+ {0} daha</value>
+  </data>
+  <data name="MonthView_Text" xml:space="preserve">
+    <value>Ay</value>
+  </data>
+  <data name="MultiDayView_Text" xml:space="preserve">
+    <value>Çok günlü</value>
+  </data>
+  <data name="Notification_CloseAriaLabel" xml:space="preserve">
+    <value>Kapat</value>
+  </data>
+  <data name="Numeric_DownAriaLabel" xml:space="preserve">
+    <value>Aşağı</value>
+  </data>
+  <data name="Numeric_UpAriaLabel" xml:space="preserve">
+    <value>Yukarı</value>
+  </data>
+  <data name="Overlay_BusyAriaLabel" xml:space="preserve">
+    <value>Yükleniyor</value>
+  </data>
+  <data name="Pager_FirstPageAriaLabel" xml:space="preserve">
+    <value>İlk sayfaya git.</value>
+  </data>
+  <data name="Pager_FirstPageTitle" xml:space="preserve">
+    <value>İlk sayfa</value>
+  </data>
+  <data name="Pager_LastPageAriaLabel" xml:space="preserve">
+    <value>Son sayfaya git.</value>
+  </data>
+  <data name="Pager_LastPageTitle" xml:space="preserve">
+    <value>Son sayfa</value>
+  </data>
+  <data name="Pager_NavigationAriaLabel" xml:space="preserve">
+    <value>Sayfalandırma</value>
+  </data>
+  <data name="Pager_NextPageAriaLabel" xml:space="preserve">
+    <value>Sonraki sayfaya git.</value>
+  </data>
+  <data name="Pager_NextPageTitle" xml:space="preserve">
+    <value>Sonraki sayfa</value>
+  </data>
+  <data name="Pager_PageAriaLabelFormat" xml:space="preserve">
+    <value>{0}. sayfaya git.</value>
+  </data>
+  <data name="Pager_PageSizeText" xml:space="preserve">
+    <value>sayfa başına öğe</value>
+  </data>
+  <data name="Pager_PageTitleFormat" xml:space="preserve">
+    <value>Sayfa {0}</value>
+  </data>
+  <data name="Pager_PagingSummaryFormat" xml:space="preserve">
+    <value>Sayfa {0} / {1} ({2} öğe)</value>
+  </data>
+  <data name="Pager_PrevPageAriaLabel" xml:space="preserve">
+    <value>Önceki sayfaya git.</value>
+  </data>
+  <data name="Pager_PrevPageTitle" xml:space="preserve">
+    <value>Önceki sayfa</value>
+  </data>
+  <data name="Pager_ReloadAriaLabel" xml:space="preserve">
+    <value>Geçerli sayfayı yeniden yükle.</value>
+  </data>
+  <data name="Pager_ReloadTitle" xml:space="preserve">
+    <value>Yeniden yükle</value>
+  </data>
+  <data name="PanelMenuItem_ImageAlternateText" xml:space="preserve">
+    <value>görüntü</value>
+  </data>
+  <data name="PanelMenu_AriaLabel" xml:space="preserve">
+    <value>Menü</value>
+  </data>
+  <data name="Panel_CollapseTitle" xml:space="preserve">
+    <value>Daralt</value>
+  </data>
+  <data name="Panel_ExpandTitle" xml:space="preserve">
+    <value>Genişlet</value>
+  </data>
+  <data name="ProfileMenuItem_ImageAlternateText" xml:space="preserve">
+    <value>görüntü</value>
+  </data>
+  <data name="ProfileMenu_ToggleAriaLabel" xml:space="preserve">
+    <value>Profil menüsü</value>
+  </data>
+  <data name="Scheduler_AllDayText" xml:space="preserve">
+    <value>Tüm gün</value>
+  </data>
+  <data name="Scheduler_NextText" xml:space="preserve">
+    <value>Sonraki</value>
+  </data>
+  <data name="Scheduler_PrevText" xml:space="preserve">
+    <value>Önceki</value>
+  </data>
+  <data name="Scheduler_TodayText" xml:space="preserve">
+    <value>Bugün</value>
+  </data>
+  <data name="SelectBarItem_ImageAlternateText" xml:space="preserve">
+    <value>görüntü</value>
+  </data>
+  <data name="SidebarToggle_ToggleAriaLabel" xml:space="preserve">
+    <value>Aç/kapat</value>
+  </data>
+  <data name="Splitter_CollapseAriaLabel" xml:space="preserve">
+    <value>Bölmeyi daralt</value>
+  </data>
+  <data name="Splitter_ExpandAriaLabel" xml:space="preserve">
+    <value>Bölmeyi genişlet</value>
+  </data>
+  <data name="Splitter_ResizeAriaLabel" xml:space="preserve">
+    <value>{0} öğesini yeniden boyutlandır</value>
+  </data>
+  <data name="Tabs_CloseTitle" xml:space="preserve">
+    <value>Sekmeyi kapat</value>
+  </data>
+  <data name="Tabs_MoreAriaLabel" xml:space="preserve">
+    <value>Daha fazla sekme</value>
+  </data>
+  <data name="Tabs_ScrollBackwardAriaLabel" xml:space="preserve">
+    <value>Sekmeleri geri kaydır</value>
+  </data>
+  <data name="Tabs_ScrollForwardAriaLabel" xml:space="preserve">
+    <value>Sekmeleri ileri kaydır</value>
+  </data>
+  <data name="Text_AnchorAriaLabel" xml:space="preserve">
+    <value>Bu bölümün bağlantısı</value>
+  </data>
+  <data name="Tree_SelectItemAriaLabel" xml:space="preserve">
+    <value>Öğe seç</value>
+  </data>
+  <data name="Upload_ChooseText" xml:space="preserve">
+    <value>Seç</value>
+  </data>
+  <data name="Upload_DeleteText" xml:space="preserve">
+    <value>Sil</value>
+  </data>
+  <data name="Upload_ImageAlternateText" xml:space="preserve">
+    <value>görüntü</value>
+  </data>
+  <data name="WeekView_Text" xml:space="preserve">
+    <value>Hafta</value>
+  </data>
+</root>
