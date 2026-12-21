@@ -1,6 +1,7 @@
 using System;
 using System.Collections.Generic;
 using System.ComponentModel.DataAnnotations;
+using KNote.Model.Resources;
 
 namespace KNote.Model;
 
@@ -36,7 +37,7 @@ public static class EnumAiProviderKind
 public class AiProviderRef : SmartModelDtoBase, IAiProviderIdentity
 {
     private string _alias;
-    [Required(ErrorMessage = KMSG)]
+    [KntRequired]
     public string Alias
     {
         get { return _alias; }
@@ -51,7 +52,7 @@ public class AiProviderRef : SmartModelDtoBase, IAiProviderIdentity
     }
 
     private string _provider;
-    [Required(ErrorMessage = KMSG)]
+    [KntRequired]
     public string Provider
     {
         get { return _provider; }
@@ -66,7 +67,7 @@ public class AiProviderRef : SmartModelDtoBase, IAiProviderIdentity
     }
 
     private string _model;
-    [Required(ErrorMessage = KMSG)]
+    [KntRequired]
     public string Model
     {
         get { return _model; }
@@ -129,7 +130,7 @@ public class AiProviderRef : SmartModelDtoBase, IAiProviderIdentity
 
     // A chat model by default, also for the configurations saved before the property existed.
     private string _kind = EnumAiProviderKind.Chat;
-    [Required(ErrorMessage = KMSG)]
+    [KntRequired]
     public string Kind
     {
         get { return _kind; }
@@ -200,34 +201,34 @@ public class AiProviderRef : SmartModelDtoBase, IAiProviderIdentity
         if (Array.IndexOf(EnumAiProvider.All, Provider) < 0)
         {
             results.Add(new ValidationResult
-             ($"Provider is invalid. (Supported providers are {string.Join(", ", EnumAiProvider.All)})."
+             (string.Format(KntTexts.AiProvider_ProviderIsInvalid, string.Join(", ", EnumAiProvider.All))
              , new[] { "Provider" }));
         }
 
         if (Provider == EnumAiProvider.Ollama && string.IsNullOrEmpty(Host))
         {
             results.Add(new ValidationResult
-             ("Host is required for the Ollama provider."
+             (KntTexts.AiProviderRef_HostIsRequiredForTheOllama
              , new[] { "Host" }));
         }
 
         if (Array.IndexOf(EnumAiProviderKind.All, Kind) < 0)
         {
             results.Add(new ValidationResult
-             ($"Kind is invalid. (Supported kinds are {string.Join(", ", EnumAiProviderKind.All)})."
+             (string.Format(KntTexts.AiProvider_KindIsInvalid, string.Join(", ", EnumAiProviderKind.All))
              , new[] { "Kind" }));
         }
         else if (IsEmbeddings && Array.IndexOf(EnumAiProvider.WithEmbeddings, Provider) < 0 && Array.IndexOf(EnumAiProvider.All, Provider) >= 0)
         {
             results.Add(new ValidationResult
-             ($"{Provider} does not offer embedding models. (Providers with embeddings are {string.Join(", ", EnumAiProvider.WithEmbeddings)})."
+             (string.Format(KntTexts.AiProvider_NoEmbeddingModels, Provider, string.Join(", ", EnumAiProvider.WithEmbeddings))
              , new[] { "Kind" }));
         }
 
         if (ContextWindow is int contextWindow && (contextWindow < MinContextWindow || contextWindow > MaxContextWindow))
         {
             results.Add(new ValidationResult
-             ($"The context size must be between {MinContextWindow} and {MaxContextWindow} tokens."
+             (string.Format(KntTexts.AiProviderRef_TheContextSizeMustBeBetween, MinContextWindow, MaxContextWindow)
              , new[] { "ContextWindow" }));
         }
 

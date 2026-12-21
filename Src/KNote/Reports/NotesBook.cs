@@ -1,4 +1,5 @@
 using System.Text;
+using KNote.Reports.Resources;
 using KNote.Service.Core;
 
 namespace KNote.Reports;
@@ -14,7 +15,7 @@ public record BookChapter(int Number, string Title, string ContentHtml, string U
 // the contents' links, without page numbers.
 public static class NotesBook
 {
-    public const string Title = "Notes book";
+    public static string Title => ReportTexts.Book_Title;
 
     public static string ChapterId(int number) => $"knt-ch-{number}";
 
@@ -66,7 +67,7 @@ public static class NotesBook
             Language = string.IsNullOrWhiteSpace(language) ? "en" : language,
             ResolvePageReferences = pageNumbers && chapters.Count > 0,
             GeneratedAt = generatedAt,
-            FileNameBase = context.FileNameBase(generatedAt, prefix: "Book"),
+            FileNameBase = context.FileNameBase(generatedAt, prefix: ReportTexts.Book_FileNamePrefix),
             BodyHtml = body.ToString()
         };
     }
@@ -93,7 +94,7 @@ public static class NotesBook
     }
 
     private static string TextFilterLine(NotesListContext context)
-        => string.IsNullOrWhiteSpace(context.TextFilter) ? null : $"List text filter: {context.TextFilter.Trim()}";
+        => string.IsNullOrWhiteSpace(context.TextFilter) ? null : string.Format(ReportTexts.Report_ListTextFilter, context.TextFilter.Trim());
 
     private static void AppendCover(StringBuilder body, string title, string subtitle, NotesListContext context, int chapters, DateTime generatedAt)
     {
@@ -107,7 +108,7 @@ public static class NotesBook
         body.AppendLine("</div>");
 
         body.AppendLine("<div class=\"knt-cover-meta\">");
-        body.AppendLine($"<div>{(chapters == 1 ? "1 chapter" : $"{chapters} chapters")}</div>");
+        body.AppendLine($"<div>{ReportHtml.Encode(chapters == 1 ? ReportTexts.Book_OneChapter : string.Format(ReportTexts.Book_Chapters, chapters))}</div>");
         if (!string.IsNullOrWhiteSpace(context.Repository))
             body.AppendLine($"<div>{ReportHtml.Encode(context.Repository)}</div>");
         body.AppendLine($"<div>{ReportHtml.Encode(generatedAt.ToString("D"))}</div>");
@@ -118,7 +119,7 @@ public static class NotesBook
     private static void AppendContents(StringBuilder body, IReadOnlyList<BookChapter> chapters, bool pageNumbers)
     {
         body.AppendLine("<nav class=\"knt-contents\">");
-        body.AppendLine("<h2>Contents</h2>");
+        body.AppendLine($"<h2>{ReportHtml.Encode(ReportTexts.Book_Contents)}</h2>");
         foreach (var chapter in chapters)
         {
             var id = ChapterId(chapter.Number);
@@ -129,7 +130,7 @@ public static class NotesBook
                 "</a>");
         }
         if (chapters.Count == 0)
-            body.AppendLine("<p class=\"knt-chapter-empty\">There are no notes in this list.</p>");
+            body.AppendLine($"<p class=\"knt-chapter-empty\">{ReportHtml.Encode(ReportTexts.Report_NoNotesInList)}</p>");
         body.AppendLine("</nav>");
     }
 
@@ -137,21 +138,21 @@ public static class NotesBook
     {
         body.AppendLine($"<section class=\"knt-chapter\" id=\"{ChapterId(chapter.Number)}\">");
         body.AppendLine("<header class=\"knt-chapter-opening\">");
-        body.AppendLine($"<p class=\"knt-chapter-label\">Chapter {chapter.Number}</p>");
+        body.AppendLine($"<p class=\"knt-chapter-label\">{ReportHtml.Encode(string.Format(ReportTexts.Book_Chapter, chapter.Number))}</p>");
         body.AppendLine($"<h1>{ReportHtml.Encode(ChapterTitle(chapter))}</h1>");
         body.AppendLine("<hr class=\"knt-chapter-rule\">");
         body.AppendLine("</header>");
 
         if (!string.IsNullOrEmpty(chapter.Url))
-            body.AppendLine($"<div class=\"knt-text\"><p>Web page: <a href=\"{ReportHtml.Encode(chapter.Url)}\">{ReportHtml.Encode(chapter.Url)}</a></p></div>");
+            body.AppendLine($"<div class=\"knt-text\"><p>{ReportHtml.WebPage(chapter.Url)}</p></div>");
         else if (!string.IsNullOrWhiteSpace(chapter.ContentHtml))
             body.AppendLine($"<div class=\"knt-text\">{chapter.ContentHtml}</div>");
         else
-            body.AppendLine("<p class=\"knt-chapter-empty\">This note has no text.</p>");
+            body.AppendLine($"<p class=\"knt-chapter-empty\">{ReportHtml.Encode(ReportTexts.Book_NoText)}</p>");
 
         body.AppendLine("</section>");
     }
 
     private static string ChapterTitle(BookChapter chapter)
-        => string.IsNullOrWhiteSpace(chapter.Title) ? "(No topic)" : chapter.Title;
+        => string.IsNullOrWhiteSpace(chapter.Title) ? ReportTexts.Report_NoTopic : chapter.Title;
 }

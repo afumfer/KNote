@@ -3,6 +3,7 @@ using System.Reflection;
 using Dapper;
 using KNote.Model;
 using KNote.Model.Dto;
+using KNote.Model.Resources;
 
 namespace KNote.Repository.Dapper;
 
@@ -52,7 +53,7 @@ public class KntTraceNoteTypeRepository : KntRepositoryDapperBase, IKntTraceNote
                     WHERE TraceNoteTypeId = @Id";
             var entity = await db.QueryFirstOrDefaultAsync<TraceNoteTypeDto>(sql.ToString(), new { Id = id });
             if (entity == null)
-                result.AddErrorMessage("Entity not found.");
+                result.AddErrorMessage(KntTexts.FolderRepository_EntityNotFound);
 
             result.Entity = entity;
 
@@ -79,7 +80,7 @@ public class KntTraceNoteTypeRepository : KntRepositoryDapperBase, IKntTraceNote
             var r = await db.ExecuteAsync(sql.ToString(),
                 new { entity.TraceNoteTypeId, entity.Name, entity.Description });
             if (r == 0)
-                result.AddErrorMessage("Entity not inserted");
+                result.AddErrorMessage(KntTexts.FolderRepository_EntityNotInserted);
 
             result.Entity = entity;
 
@@ -108,7 +109,7 @@ public class KntTraceNoteTypeRepository : KntRepositoryDapperBase, IKntTraceNote
             var r = await db.ExecuteAsync(sql.ToString(),
                 new { entity.TraceNoteTypeId, entity.Name, entity.Description });
             if (r == 0)
-                result.AddErrorMessage("Entity not updated");
+                result.AddErrorMessage(KntTexts.FolderRepository_EntityNotUpdated);
             result.Entity = entity;
 
             await CloseIsTempConnection(db);
@@ -132,7 +133,7 @@ public class KntTraceNoteTypeRepository : KntRepositoryDapperBase, IKntTraceNote
             var sql = @"DELETE FROM TraceNoteTypes WHERE TraceNoteTypeId = @Id";
             var r = await db.ExecuteAsync(sql.ToString(), new { Id = id });
             if (r == 0)
-                result.AddErrorMessage("Entity not deleted");
+                result.AddErrorMessage(KntTexts.FolderRepository_EntityNotDeleted);
 
             await CloseIsTempConnection(db);
 

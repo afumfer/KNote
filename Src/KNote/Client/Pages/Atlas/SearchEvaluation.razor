@@ -14,15 +14,15 @@
 
 <RadzenStack Gap="1rem" class="rz-pt-2">
     <RadzenCard>
-        <KntFormSection Icon="checklist" Title="Test queries"
-                        Description="The searches to measure, with the notes they should find, in the note «Search test queries» of the folder «KNote Atlas». Write searches you really do, with your own words, without looking at the notes.">
+        <KntFormSection Icon="checklist" Title="@WebTexts.SearchEvaluation_TestQueries"
+                        Description="@WebTexts.SearchEvaluation_TheSearchesToMeasureWithThe">
             @if (setup == null)
             {
                 @if (loadFailed)
                 {
                     <div class="knt-load-error">
-                        <span class="knt-load-error-text"><RadzenIcon Icon="error" /> The test queries could not be read.</span>
-                        <RadzenButton Text="Retry" Icon="refresh" ButtonStyle="ButtonStyle.Primary" Size="ButtonSize.Small" Click="LoadAsync" />
+                        <span class="knt-load-error-text"><RadzenIcon Icon="error" /> @WebTexts.SearchEvaluation_TheTestQueriesCouldNotBe</span>
+                        <RadzenButton Text="@WebTexts.FoldersIndex_Retry" Icon="refresh" ButtonStyle="ButtonStyle.Primary" Size="ButtonSize.Small" Click="LoadAsync" />
                     </div>
                 }
                 else
@@ -34,11 +34,11 @@
             {
                 <RadzenStack Orientation="Orientation.Horizontal" AlignItems="AlignItems.Center" Gap="0.5rem" Wrap="FlexWrap.Wrap">
                     <RadzenText TextStyle="TextStyle.Body1" class="rz-m-0">
-                        <b>#@setup.TestQueriesNoteNumber @KntConst.TestQueriesTopic</b> · @setup.Queries.Count @(setup.Queries.Count == 1 ? "query" : "queries")
+                        <b>#@setup.TestQueriesNoteNumber @KntConst.TestQueriesTopic</b> · @string.Format(setup.Queries.Count == 1 ? WebTexts.SearchEvaluation_QueriesOne : WebTexts.SearchEvaluation_QueriesMany, setup.Queries.Count)
                     </RadzenText>
-                    <RadzenButton Text="Open in the editor" Icon="edit" Variant="Variant.Text" Size="ButtonSize.Small"
+                    <RadzenButton Text="@WebTexts.AtlasGlossarySection_OpenInTheEditor" Icon="edit" Variant="Variant.Text" Size="ButtonSize.Small"
                                   Click="() => kntWindows.OpenEditAsync(setup.TestQueriesNoteId)" />
-                    <RadzenButton Text="Read again" Icon="refresh" Variant="Variant.Text" Size="ButtonSize.Small" Click="LoadAsync" Disabled="@evaluating.IsBusy" />
+                    <RadzenButton Text="@WebTexts.SearchEvaluation_ReadAgain" Icon="refresh" Variant="Variant.Text" Size="ButtonSize.Small" Click="LoadAsync" Disabled="@evaluating.IsBusy" />
                 </RadzenStack>
                 @if (setup.Issues.Count > 0)
                 {
@@ -49,7 +49,7 @@
                         }
                         @if (setup.Issues.Count > MaxIssues)
                         {
-                            <div>… and @(setup.Issues.Count - MaxIssues) more.</div>
+                            <div>@string.Format(WebTexts.SearchEvaluation_AndMore, setup.Issues.Count - MaxIssues)</div>
                         }
                     </RadzenAlert>
                 }
@@ -58,11 +58,11 @@
 
         @if (setup != null)
         {
-            <KntFormSection Icon="hub" Title="Indexes"
-                            Description="The indexes of the repository to compare: the current one and the ones kept of other models (create one by changing the repository's embedding model and going back). An index can be chosen if this server has its model.">
+            <KntFormSection Icon="hub" Title="@WebTexts.SearchEvaluation_Indexes"
+                            Description="@WebTexts.SearchEvaluation_TheIndexesOfTheRepositoryTo">
                 @if (setup.Indexes.Count == 0)
                 {
-                    <RadzenText TextStyle="TextStyle.Body2">The repository has no semantic index yet (Admin panel › KNote Atlas).</RadzenText>
+                    <RadzenText TextStyle="TextStyle.Body2">@WebTexts.SearchEvaluation_TheRepositoryHasNoSemanticIndex</RadzenText>
                 }
                 @foreach (var index in setup.Indexes)
                 {
@@ -70,10 +70,10 @@
                         <RadzenCheckBox TValue="bool" Value="@selected.Contains(index.IndexKey)" Disabled="@(!index.Available || evaluating.IsBusy)"
                                         ValueChanged="@(on => OnIndexChecked(index.IndexKey, on))" Name="@($"index-{index.IndexKey}")" />
                         <RadzenLabel Component="@($"index-{index.IndexKey}")" class="rz-m-0">
-                            <b>@index.IndexKey</b>@(index.IsCurrent ? " (current)" : "") · @index.Notes notes · @index.Chunks fragments
+                            <b>@index.IndexKey</b>@(index.IsCurrent ? WebTexts.SearchEvaluation_Current : "")@string.Format(WebTexts.SearchEvaluation_NotesFragments, index.Notes, index.Chunks)
                             @if (!index.Available)
                             {
-                                <span class="knt-evaluation-muted"> · its model is not in this server</span>
+                                <span class="knt-evaluation-muted"> @WebTexts.SearchEvaluation_ItsModelIsNotInThis</span>
                             }
                         </RadzenLabel>
                     </RadzenStack>
@@ -82,7 +82,7 @@
                 {
                     <RadzenStack Orientation="Orientation.Horizontal" AlignItems="AlignItems.Center" Gap="0.5rem" class="rz-mt-2">
                         <RadzenCheckBox TValue="bool" @bind-Value="alsoWithoutInstruction" Disabled="@evaluating.IsBusy" Name="without-instruction" />
-                        <RadzenLabel Component="without-instruction" class="rz-m-0">Also without the query instruction («@setup.QueryInstruction»)</RadzenLabel>
+                        <RadzenLabel Component="without-instruction" class="rz-m-0">@string.Format(WebTexts.SearchEvaluation_AlsoWithoutInstruction, setup.QueryInstruction)</RadzenLabel>
                     </RadzenStack>
                 }
             </KntFormSection>
@@ -90,11 +90,11 @@
             <RadzenStack Orientation="Orientation.Horizontal" AlignItems="AlignItems.Center" JustifyContent="JustifyContent.End" Gap="0.5rem" class="rz-mt-2">
                 @if (evaluating.IsBusy)
                 {
-                    <RadzenText TextStyle="TextStyle.Body2" class="rz-m-0">Query @(done + 1) of @total…</RadzenText>
+                    <RadzenText TextStyle="TextStyle.Body2" class="rz-m-0">@string.Format(WebTexts.SearchEvaluation_QueryOf, done + 1, total)</RadzenText>
                     <RadzenProgressBar Value="@done" Max="@total" ShowValue="false" Style="width: 12rem; height: 0.5rem" />
-                    <RadzenButton Text="Cancel" ButtonStyle="ButtonStyle.Base" Variant="Variant.Text" Click="() => evaluation?.Cancel()" />
+                    <RadzenButton Text="@WebTexts.Folder_Cancel" ButtonStyle="ButtonStyle.Base" Variant="Variant.Text" Click="() => evaluation?.Cancel()" />
                 }
-                <RadzenButton Text="Evaluate" Icon="play_arrow" ButtonStyle="ButtonStyle.Primary" IsBusy="@evaluating.IsBusy"
+                <RadzenButton Text="@WebTexts.SearchEvaluation_Evaluate" Icon="play_arrow" ButtonStyle="ButtonStyle.Primary" IsBusy="@evaluating.IsBusy"
                               Disabled="@(setup.Queries.Count == 0 || selected.Count == 0)" Click="OnEvaluate" />
             </RadzenStack>
         }
@@ -106,10 +106,10 @@
             <RadzenStack Orientation="Orientation.Horizontal" AlignItems="AlignItems.Center" JustifyContent="JustifyContent.End" Gap="0.5rem">
                 @if (savedNote != null)
                 {
-                    <RadzenButton Text="@($"Saved as #{savedNote.NoteNumber}")" Icon="open_in_new" Variant="Variant.Text" Size="ButtonSize.Small"
+                    <RadzenButton Text="@(string.Format(WebTexts.SearchEvaluation_SavedAs, savedNote.NoteNumber))" Icon="open_in_new" Variant="Variant.Text" Size="ButtonSize.Small"
                                   Click="() => kntWindows.OpenViewAsync(savedNote.NoteId)" />
                 }
-                <RadzenButton Text="Save as note" Icon="save" ButtonStyle="ButtonStyle.Primary" Size="ButtonSize.Small"
+                <RadzenButton Text="@WebTexts.SearchEvaluation_SaveAsNote" Icon="save" ButtonStyle="ButtonStyle.Primary" Size="ButtonSize.Small"
                               IsBusy="@saving.IsBusy" Disabled="@(savedNote != null)" Click="OnSave" />
             </RadzenStack>
             <ViewMarkdown MarkdownContent="@report" />

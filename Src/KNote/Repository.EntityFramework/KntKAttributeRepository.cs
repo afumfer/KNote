@@ -9,6 +9,7 @@ using System.Reflection;
 using System.Text;
 using System.Threading.Tasks;
 using System.Transactions;
+using KNote.Model.Resources;
 
 namespace KNote.Repository.EntityFramework;
 
@@ -77,7 +78,7 @@ public class KntKAttributeRepository : KntRepositoryEFBase, IKntKAttributeReposi
                 .OrderBy(a => a.Order).ThenBy(a => a.Name)
                 .ToList();
 
-            result.AddListErrorMessage(resRep.ListErrorMessage);
+            result.AddErrors(resRep);
 
             await CloseIsTempConnection(ctx);
         
@@ -107,7 +108,7 @@ public class KntKAttributeRepository : KntRepositoryEFBase, IKntKAttributeReposi
                 .OrderBy(a => a.Order).ThenBy(a => a.Name)
                 .ToList();
 
-            result.AddListErrorMessage(resRep.ListErrorMessage);
+            result.AddErrors(resRep);
 
             await CloseIsTempConnection(ctx);
         
@@ -130,10 +131,10 @@ public class KntKAttributeRepository : KntRepositoryEFBase, IKntKAttributeReposi
 
             var resRep = await kattributes.GetAsync((object)id);
             if (!resRep.IsValid)
-                result.AddListErrorMessage(resRep.ListErrorMessage);
+                result.AddErrors(resRep);
             resRep = kattributes.LoadCollection(resRep.Entity, tv => tv.KAttributeTabulatedValues);
             if (!resRep.IsValid)
-                result.AddListErrorMessage(resRep.ListErrorMessage);
+                result.AddErrors(resRep);
             //
             result.Entity = resRep.Entity?.GetSimpleDto<KAttributeDto>();
             result.Entity.KAttributeValues = resRep.Entity?.KAttributeTabulatedValues?
@@ -169,7 +170,7 @@ public class KntKAttributeRepository : KntRepositoryEFBase, IKntKAttributeReposi
                 var resGenRep = await kattributes.AddAsync(newEntity);
 
                 result.Entity = resGenRep.Entity?.GetSimpleDto<KAttributeDto>();
-                result.AddListErrorMessage(resGenRep.ListErrorMessage);
+                result.AddErrors(resGenRep);
                 await PopulateNoteTypeDtoAsync(ctx, result.Entity);
 
                 if (result.Entity != null)
@@ -219,7 +220,7 @@ public class KntKAttributeRepository : KntRepositoryEFBase, IKntKAttributeReposi
                     if (entity.NoteTypeId != null && resGenRepGet.Entity.NoteTypeId != entity.NoteTypeId
                         && await CountNoteUsagesAsync(ctx, entity.KAttributeId) > 0)
                     {
-                        result.AddErrorMessage("You can not change the note type for this attribute. This attribute is already being used by several notes. ");
+                        result.AddErrorMessage(KntTexts.KAttributeRepository_YouCanNotChangeTheNote);
                         result.Entity = entity;
                     }
 
@@ -245,13 +246,13 @@ public class KntKAttributeRepository : KntRepositoryEFBase, IKntKAttributeReposi
 
                         await DeleteNoContainsTabulateValueAsync(ctx, result.Entity.KAttributeId, guidsUpdated);
 
-                        result.AddListErrorMessage(resGenRep.ListErrorMessage);
+                        result.AddErrors(resGenRep);
                     }                      
                 }
                 else
                 {
                     result.Entity = entity;
-                    result.AddErrorMessage("Can't find entity for update.");
+                    result.AddErrorMessage(KntTexts.FolderRepository_CanTFindEntityForUpdate);
                 }
 
                 if (result.IsValid)
@@ -281,7 +282,7 @@ public class KntKAttributeRepository : KntRepositoryEFBase, IKntKAttributeReposi
 
             var resGenRep = await NotedAsync(ctx, history, () => kattributes.DeleteAsync(id));
             if (!resGenRep.IsValid)
-                result.AddListErrorMessage(resGenRep.ListErrorMessage);
+                result.AddErrors(resGenRep);
 
             await CloseIsTempConnection(ctx);
             
@@ -329,7 +330,7 @@ public class KntKAttributeRepository : KntRepositoryEFBase, IKntKAttributeReposi
                 result.Entity = resRep.Entity.Select(_ => _.GetSimpleDto<KAttributeTabulatedValueDto>()).OrderBy(_ => _.Order).ToList();
             }
             else
-                result.AddListErrorMessage(resRep.ListErrorMessage);
+                result.AddErrors(resRep);
 
             await CloseIsTempConnection(ctx);
         
@@ -415,7 +416,7 @@ public class KntKAttributeRepository : KntRepositoryEFBase, IKntKAttributeReposi
             }             
 
             result.Entity = resRep.Entity?.GetSimpleDto<KAttributeTabulatedValueDto>();
-            result.AddListErrorMessage(resRep.ListErrorMessage);
+            result.AddErrors(resRep);
 
             return result;
         }

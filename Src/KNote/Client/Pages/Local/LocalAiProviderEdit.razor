@@ -6,40 +6,40 @@
 @inject IStore store
 @inject DialogService dialogService
 
-<KntDialogFrame Icon="smart_toy" Title="AI provider" Subtitle="@(string.IsNullOrEmpty(Provider.Alias) ? "A new AI provider." : Provider.Alias)"
+<KntDialogFrame Icon="smart_toy" Title="@WebTexts.LocalAiProviderEdit_AIProvider" Subtitle="@(string.IsNullOrEmpty(Provider.Alias) ? WebTexts.LocalAiProviderEdit_ANewAIProvider : Provider.Alias)"
                 OnClose="() => dialogService.Close(null)">
     <ChildContent>
-        <KntFormSection Icon="badge" Title="General">
-            <KntField Label="Alias" Component="Alias" Required="true" Help="The name you choose it by.">
+        <KntFormSection Icon="badge" Title="@WebTexts.Folder_General">
+            <KntField Label="@WebTexts.LocalAiProviderEdit_Alias" Component="Alias" Required="true" Help="@WebTexts.LocalAiProviderEdit_TheNameYouChooseItBy">
                 <RadzenTextBox Name="Alias" @bind-Value="@provider.Alias" />
             </KntField>
-            <KntField Label="Kind" Component="Kind" Help="A chat model (the AI assistant) or an embedding model (the search by meaning).">
+            <KntField Label="@WebTexts.LocalAiProviderEdit_Kind" Component="Kind" Help="@WebTexts.LocalAiProviderEdit_AChatModelTheAIAssistant">
                 <RadzenSelectBar Name="Kind" TValue="string" Value="@provider.Kind" ValueChanged="OnKindChanged" Size="ButtonSize.Small">
                     <Items>
-                        <RadzenSelectBarItem Text="Chat" Value="@EnumAiProviderKind.Chat" />
-                        <RadzenSelectBarItem Text="Embeddings" Value="@EnumAiProviderKind.Embeddings" />
+                        <RadzenSelectBarItem Text="@WebTexts.LocalAiProviderEdit_Chat" Value="@EnumAiProviderKind.Chat" />
+                        <RadzenSelectBarItem Text="@WebTexts.LocalAiProviderEdit_Embeddings" Value="@EnumAiProviderKind.Embeddings" />
                     </Items>
                 </RadzenSelectBar>
             </KntField>
-            <KntField Label="Provider" Component="ProviderName" Required="true"
-                      Help="@(IsEmbeddings ? "Only Ollama and OpenAI offer embedding models." : null)">
+            <KntField Label="@WebTexts.LocalAiProviderEdit_Provider" Component="ProviderName" Required="true"
+                      Help="@(IsEmbeddings ? WebTexts.LocalAiProviderEdit_OnlyOllamaAndOpenAIOfferEmbedding : null)">
                 <RadzenDropDown Name="ProviderName" @bind-Value="@provider.Provider" Data="@(IsEmbeddings ? EnumAiProvider.WithEmbeddings : EnumAiProvider.All)" />
             </KntField>
-            <KntField Label="Model" Component="Model" Required="true" Help="@ModelHelp">
+            <KntField Label="@WebTexts.LongDocumentSummaryDialog_Model" Component="Model" Required="true" Help="@ModelHelp">
                 <RadzenTextBox Name="Model" @bind-Value="@provider.Model" />
             </KntField>
             @if (provider.Provider == EnumAiProvider.Ollama)
             {
-                <KntField Label="Host" Component="Host" Required="true" Help="Where Ollama runs, for example http://localhost:11434.">
+                <KntField Label="@WebTexts.LocalAiProviderEdit_Host" Component="Host" Required="true" Help="@WebTexts.LocalAiProviderEdit_WhereOllamaRunsForExampleHttp">
                     <RadzenTextBox Name="Host" @bind-Value="@provider.Host" />
                 </KntField>
                 @if (!IsEmbeddings)
                 {
-                    <KntField Label="Context size" Component="ContextWindow" Help="@ContextWindowHelp">
+                    <KntField Label="@WebTexts.LocalAiProviderEdit_ContextSize" Component="ContextWindow" Help="@ContextWindowHelp">
                         <RadzenNumeric Name="ContextWindow" TValue="int?" @bind-Value="@provider.ContextWindow" Min="AiProviderRef.MinContextWindow"
                                        Max="AiProviderRef.MaxContextWindow" Step="1024" ShowUpDown="false" />
                     </KntField>
-                    <KntField Label="Web search API key" Component="WebSearchApiKey" Help="@WebSearchKeyHelp">
+                    <KntField Label="@WebTexts.LocalAiProviderEdit_WebSearchAPIKey" Component="WebSearchApiKey" Help="@WebSearchKeyHelp">
                         <RadzenPassword Name="WebSearchApiKey" @bind-Value="@provider.WebSearchApiKey" AutoCompleteType="AutoCompleteType.Off"
                                         Disabled="@provider.RemoveWebSearchApiKey" />
                     </KntField>
@@ -47,14 +47,14 @@
                     {
                         <RadzenStack Orientation="Orientation.Horizontal" AlignItems="AlignItems.Center" Gap="0.5rem">
                             <RadzenCheckBox Name="RemoveWebSearchApiKey" TValue="bool" @bind-Value="@provider.RemoveWebSearchApiKey" />
-                            <RadzenLabel Text="Remove the saved web search key" Component="RemoveWebSearchApiKey" />
+                            <RadzenLabel Text="@WebTexts.LocalAiProviderEdit_RemoveTheSavedWebSearchKey" Component="RemoveWebSearchApiKey" />
                         </RadzenStack>
                     }
                 }
             }
             else
             {
-                <KntField Label="API key" Component="ApiKey" Help="@(Provider.HasApiKey ? "Saved: leave it empty to keep it." : "The key the provider gives you. It is kept encrypted.")">
+                <KntField Label="@WebTexts.LocalAiProviderEdit_APIKey" Component="ApiKey" Help="@(Provider.HasApiKey ? WebTexts.LocalAiProviderEdit_SavedLeaveItEmptyToKeep : WebTexts.LocalAiProviderEdit_TheKeyTheProviderGivesYou)">
                     <RadzenPassword Name="ApiKey" @bind-Value="@provider.ApiKey" AutoCompleteType="AutoCompleteType.Off" />
                 </KntField>
             }
@@ -68,18 +68,18 @@
         </KntFormSection>
     </ChildContent>
     <Footer>
-        <RadzenButton Text="Test" Icon="network_check" Click="OnTest" IsBusy="@testing.IsBusy" BusyText="Testing..."
+        <RadzenButton Text="@WebTexts.LocalAiProviderEdit_Test" Icon="network_check" Click="OnTest" IsBusy="@testing.IsBusy" BusyText="@WebTexts.LocalAiProviderEdit_Testing"
                       ButtonStyle="ButtonStyle.Base" Variant="Variant.Text" class="knt-footer-start" />
-        <RadzenButton Text="Cancel" Click="() => dialogService.Close(null)" ButtonStyle="ButtonStyle.Base" Variant="Variant.Text" />
-        <RadzenButton Text="Save" Icon="save" Click="OnSave" ButtonStyle="ButtonStyle.Primary" />
+        <RadzenButton Text="@WebTexts.Folder_Cancel" Click="() => dialogService.Close(null)" ButtonStyle="ButtonStyle.Base" Variant="Variant.Text" />
+        <RadzenButton Text="@WebTexts.Folder_Save" Icon="save" Click="OnSave" ButtonStyle="ButtonStyle.Primary" />
     </Footer>
 </KntDialogFrame>
 
 @code {
     [Parameter][EditorRequired] public LocalAiProviderDto Provider { get; set; } = null!;
 
-    private const string ContextWindowHelp =
-        "How much text the model reads at once, in tokens (for example 131072). Empty: the model's own. Each change makes Ollama load the model again.";
+    private static string ContextWindowHelp =>
+        WebTexts.LocalAiProviderEdit_HowMuchTextTheModelReads;
 
     private LocalAiProviderDto provider = new();
     private readonly KntSingleFlight testing = new();
@@ -91,12 +91,12 @@
 
     // Optional: the key of an ollama.com account, only for the Internet search of the assistant.
     private string WebSearchKeyHelp => Provider.HasWebSearchApiKey
-        ? "Saved: leave it empty to keep it."
-        : "Optional: the key of an ollama.com account, so that the assistant can search the Internet (ollama.com's web search). The model still runs where Host says. It is kept encrypted.";
+        ? WebTexts.LocalAiProviderEdit_SavedLeaveItEmptyToKeep
+        : WebTexts.LocalAiProviderEdit_OptionalTheKeyOfAnOllama;
 
     private string ModelHelp => IsEmbeddings
-        ? "The embedding model, for example qwen3-embedding:0.6b or text-embedding-3-small."
-        : "The model of the provider, for example gpt-4o-mini, claude-haiku-4-5 or qwen3.5:9b.";
+        ? WebTexts.LocalAiProviderEdit_TheEmbeddingModelForExampleQwen3
+        : WebTexts.LocalAiProviderEdit_TheModelOfTheProviderFor;
 
     protected override void OnInitialized() => provider = new LocalAiProviderDto
     {

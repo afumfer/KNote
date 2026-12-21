@@ -1,0 +1,186 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <resheader name="resmimetype">
+    <value>text/microsoft-resx</value>
+  </resheader>
+  <resheader name="version">
+    <value>2.0</value>
+  </resheader>
+  <resheader name="reader">
+    <value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <resheader name="writer">
+    <value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <data name="AiDocumentProcessor_TheTranslationIsFinished" xml:space="preserve">
+    <value>Die Übersetzung ist abgeschlossen.</value>
+  </data>
+  <data name="AiDocumentSummarizer_ItsDescriptionWasWrittenByA" xml:space="preserve">
+    <value>Ihre Beschreibung wurde von einer Person geschrieben: Sie wird nicht ohne Nachfrage ersetzt.</value>
+  </data>
+  <data name="AiDocumentSummarizer_TheModelGaveNoSummary" xml:space="preserve">
+    <value>Das Modell {0} hat keine Zusammenfassung geliefert.</value>
+  </data>
+  <data name="AiEmptyAnswer_TheAIModelEndedWithoutWriting" xml:space="preserve">
+    <value>*Das KI-Modell wurde beendet, ohne eine Antwort zu schreiben. Frag erneut oder wähle ein anderes Modell.*</value>
+  </data>
+  <data name="AiKnowledgeExtractor_TheConceptsOfTheRequestAre" xml:space="preserve">
+    <value>Die Konzepte der Anfrage werden die KI gefragt: Ein Modell ist erforderlich.</value>
+  </data>
+  <data name="AiPeriodSummarizer_ThePeriodOfTheSummaryIs" xml:space="preserve">
+    <value>Der Zeitraum der Zusammenfassung ist erforderlich.</value>
+  </data>
+  <data name="AiPhotoDescriber_ThereIsNoAIProviderConfigured" xml:space="preserve">
+    <value>Es ist kein KI-Anbieter konfiguriert, um die Fotos zu beschreiben.</value>
+  </data>
+  <data name="AiPhotoDescriber_TheModelCanTSeeImages" xml:space="preserve">
+    <value>Das Modell {0} kann keine Bilder sehen: Fotos zu beschreiben braucht eines, das es kann (das empfohlene LLM des Repositorys).</value>
+  </data>
+  <data name="AiPhotoDescriber_ThePhotoCouldNotBeRead" xml:space="preserve">
+    <value>Das Foto konnte nicht gelesen werden.</value>
+  </data>
+  <data name="AiPhotoDescriber_TheModelGaveNoDescription" xml:space="preserve">
+    <value>Das Modell {0} hat keine Beschreibung geliefert.</value>
+  </data>
+  <data name="AiProviderTester_ThereIsNoAIProviderTo" xml:space="preserve">
+    <value>Es gibt keinen KI-Anbieter zum Testen.</value>
+  </data>
+  <data name="AiProviderTester_TheEmbeddingModelAnsweredInMs" xml:space="preserve">
+    <value>Das Embedding-Modell hat in {0} ms geantwortet: Vektoren mit {1} Dimensionen.</value>
+  </data>
+  <data name="AiProviderTester_TheModelAnsweredInMs" xml:space="preserve">
+    <value>Das Modell hat in {0} ms geantwortet: "{1}".</value>
+  </data>
+  <data name="AiProviderTester_TheWebSearchKeyWorks" xml:space="preserve">
+    <value> Der Schlüssel für die Websuche funktioniert.</value>
+  </data>
+  <data name="AiProviderTester_TheProviderDidNotAnswerIn" xml:space="preserve">
+    <value>Der Anbieter hat nicht innerhalb von {0:0} Sekunden geantwortet.</value>
+  </data>
+  <data name="AiProviderTester_OllamaDoesNotAnswerAtCheck" xml:space="preserve">
+    <value>Ollama antwortet nicht unter {0}: Prüfen Sie, ob es läuft, und die Adresse. ({1})</value>
+  </data>
+  <data name="AiProviderTester_TheProviderCouldNotBeReached" xml:space="preserve">
+    <value>Der Anbieter war nicht erreichbar: Prüfen Sie die Internetverbindung. ({0})</value>
+  </data>
+  <data name="AiProviderTester_OllamaDoesNotHaveTheModel" xml:space="preserve">
+    <value>Ollama hat das Modell {0} nicht: Laden Sie es mit "ollama pull {1}" herunter. ({2})</value>
+  </data>
+  <data name="AiProviderTester_TheProviderRefusedTheAPIKey" xml:space="preserve">
+    <value>Der Anbieter hat den API-Schlüssel abgelehnt: Prüfen Sie ihn. ({0})</value>
+  </data>
+  <data name="AiResourceProcessor_ScannedPages" xml:space="preserve">
+    <value>Gescannte Seiten</value>
+  </data>
+  <data name="AiResourceProcessor_Page" xml:space="preserve">
+    <value>{0}, Seite {1}</value>
+  </data>
+  <data name="AiSummaryEngine_TheContextOfTheModelTokens" xml:space="preserve">
+    <value>Der Kontext des Modells ({0} Tokens) ist für diese Zusammenfassung zu klein: Fordern Sie eine kürzere an, oder geben Sie seinem Anbieter eine größere «Kontextgröße».</value>
+  </data>
+  <data name="IKNoteAiToolsHost_ThisApplicationCanTRunThis" xml:space="preserve">
+    <value>Diese Anwendung kann dies nicht vom Assistenten aus ausführen.</value>
+  </data>
+  <data name="KnowledgeMaintenanceJob_TheRepositoryIsNoLongerOpen" xml:space="preserve">
+    <value>Das Repository ist hier nicht mehr geöffnet.</value>
+  </data>
+  <data name="ResourcesMaintenanceJob_ThePhotosAndTheDocumentsCould" xml:space="preserve">
+    <value>Die Fotos und Dokumente konnten nicht verarbeitet werden.</value>
+  </data>
+  <data name="ScheduledSummariesJob_ThereIsNoEmailAccountIn" xml:space="preserve">
+    <value>In dieser Installation gibt es kein E-Mail-Konto</value>
+  </data>
+  <data name="ScheduledSummariesJob_CanceledItIsMadeAgainIn" xml:space="preserve">
+    <value>{0}: abgebrochen, es wird im nächsten Durchgang erneut erstellt</value>
+  </data>
+  <data name="ScheduledSummariesJob_TheSummaryCouldNotBeMade" xml:space="preserve">
+    <value>Die Zusammenfassung konnte nicht erstellt werden.</value>
+  </data>
+  <data name="ScheduledSummariesJob_AttemptOf" xml:space="preserve">
+    <value> (Versuch {0} von {1})</value>
+  </data>
+  <data name="ScheduledSummariesJob_Note" xml:space="preserve">
+    <value>{0}: Notiz {1}{2}</value>
+  </data>
+  <data name="ScheduledSummariesJob_EmailedTo" xml:space="preserve">
+    <value>, per E-Mail an {0}</value>
+  </data>
+  <data name="ScheduledSummariesJob_NotEmailed" xml:space="preserve">
+    <value> · nicht per E-Mail gesendet: {0}</value>
+  </data>
+  <data name="ScheduledSummariesJob_TheNoteOfTheSummaryCould" xml:space="preserve">
+    <value>Die Notiz der Zusammenfassung konnte nicht gelesen werden: </value>
+  </data>
+  <data name="AiActionTools_SentOnlyIfKNoteSEmail" xml:space="preserve">
+    <value> (nur gesendet, wenn die E-Mail-Alarme von KNote aktiviert sind)</value>
+  </data>
+  <data name="AiActionTools_TheNoteIsOpenInAn" xml:space="preserve">
+    <value>Die Notiz ist in einem Editor geöffnet: Schließen Sie ihn und fragen Sie erneut.</value>
+  </data>
+  <data name="AiActionTools_CreateTheNote" xml:space="preserve">
+    <value>Die Notiz erstellen ({0})</value>
+  </data>
+  <data name="AiActionTools_AddTo" xml:space="preserve">
+    <value>Zu #{0} ({1}) hinzufügen: {2}</value>
+  </data>
+  <data name="AiActionTools_ReplaceTheWholeTextOfCharacters" xml:space="preserve">
+    <value>Den gesamten Text von #{0} ({1}) ersetzen, {2} → {3} Zeichen</value>
+  </data>
+  <data name="AiActionTools_MoveFromTo" xml:space="preserve">
+    <value>#{0} ({1}) von {2} nach {3} verschieben</value>
+  </data>
+  <data name="AiActionTools_AttachTo" xml:space="preserve">
+    <value>{0} an #{1} ({2}) anhängen</value>
+  </data>
+  <data name="AiActionTools_By" xml:space="preserve">
+    <value>, von {0}</value>
+  </data>
+  <data name="AiActionTools_TaskOnFor" xml:space="preserve">
+    <value>Aufgabe in #{0} ({1}) für {2}{3}: {4}</value>
+  </data>
+  <data name="AiActionTools_Alarm" xml:space="preserve">
+    <value>Alarm</value>
+  </data>
+  <data name="AiActionTools_EmailAlarm" xml:space="preserve">
+    <value>E-Mail-Alarm</value>
+  </data>
+  <data name="AiActionTools_On" xml:space="preserve">
+    <value>{0} an #{1} ({2}), {3}{4}: {5}{6}</value>
+  </data>
+  <data name="AiActionTools_Empty" xml:space="preserve">
+    <value>(leer)</value>
+  </data>
+  <data name="AiActionTools_Of" xml:space="preserve">
+    <value>{0} von #{1} ({2}): {3} → {4}</value>
+  </data>
+  <data name="AiActionTools_As" xml:space="preserve">
+    <value>, als {0}</value>
+  </data>
+  <data name="AiActionTools_RelateTo" xml:space="preserve">
+    <value>#{0} ({1}) mit #{2} ({3}) in Beziehung setzen{4}</value>
+  </data>
+  <data name="AiActionTools_CreateTheFolderIn" xml:space="preserve">
+    <value>Den Ordner {0} in {1} erstellen</value>
+  </data>
+  <data name="AiTools_CreatedTheNote" xml:space="preserve">
+    <value>Die Notiz #{0} ({1}) wurde erstellt</value>
+  </data>
+  <data name="Action_TagsAdd" xml:space="preserve">
+    <value>Tags von #{0} ({1}): {2} hinzufügen</value>
+  </data>
+  <data name="Action_TagsRemove" xml:space="preserve">
+    <value>Tags von #{0} ({1}): {2} entfernen</value>
+  </data>
+  <data name="Action_TagsAddAndRemove" xml:space="preserve">
+    <value>Tags von #{0} ({1}): {2} hinzufügen und {3} entfernen</value>
+  </data>
+  <data name="ProviderTest_WebSearchKeyFails" xml:space="preserve">
+    <value>{0} Aber der Websuchschlüssel funktioniert nicht: {1}</value>
+  </data>
+  <data name="ProviderTest_NotAnEmbeddingModel" xml:space="preserve">
+    <value>Das Modell {0} kann nicht als Embedding-Modell verwendet werden. ({1})</value>
+  </data>
+  <data name="ProviderTest_NotAChatModel" xml:space="preserve">
+    <value>Das Modell {0} kann nicht als Chatmodell verwendet werden. ({1})</value>
+  </data>
+</root>

@@ -5,6 +5,7 @@ using System.Threading.Tasks;
 using KNote.Model;
 using KNote.Model.Dto;
 using KNote.Service.Core;
+using KNote.Service.Resources;
 
 namespace KNote.Service.ServicesCommands;
 
@@ -48,7 +49,7 @@ public class KntSavedFiltersSaveAsyncCommand : KntCommandServiceBase<SavedNotesF
     {
         var result = new Result();
         if (Param == null || (Param.NoteId == Guid.Empty && Param.Filter == null))
-            result.AddErrorMessage("The filter to save is required.");
+            result.AddErrorMessage(ServiceTexts.SavedFilter_TheFilterToSaveIsRequired);
         else if (SavedNotesFilterRules.NameError(Param.Name) is { } error)
             result.AddErrorMessage(error);
         return result;
@@ -95,7 +96,7 @@ public class KntSavedFiltersSaveAsyncCommand : KntCommandServiceBase<SavedNotesF
         var resNew = await Service.Notes.NewExtendedAsync(new NoteInfoDto { NoteTypeId = noteTypeId });
         if (!resNew.IsValid)
         {
-            result.AddListErrorMessage(resNew.ListErrorMessage);
+            result.AddErrors(resNew);
             return null;
         }
 
@@ -123,7 +124,7 @@ public class KntSavedFiltersSaveAsyncCommand : KntCommandServiceBase<SavedNotesF
 
         var resSave = await Service.Notes.SaveExtendedAsync(note);
         if (!resSave.IsValid)
-            result.AddListErrorMessage(resSave.ListErrorMessage);
+            result.AddErrors(resSave);
         return resSave.Entity;
     }
 
@@ -139,7 +140,7 @@ public class KntSavedFiltersSaveAsyncCommand : KntCommandServiceBase<SavedNotesF
         var resNote = await Service.Notes.GetAsync(Param.NoteId);
         if (!resNote.IsValid)
         {
-            result.AddListErrorMessage(resNote.ListErrorMessage);
+            result.AddErrors(resNote);
             return null;
         }
 
@@ -148,7 +149,7 @@ public class KntSavedFiltersSaveAsyncCommand : KntCommandServiceBase<SavedNotesF
         note.Description = description ?? note.Description;
         var resSave = await Service.Notes.SaveAsync(note);
         if (!resSave.IsValid)
-            result.AddListErrorMessage(resSave.ListErrorMessage);
+            result.AddErrors(resSave);
         return resSave.Entity;
     }
 }
@@ -177,7 +178,7 @@ public class KntSavedFiltersDeleteAsyncCommand : KntCommandServiceBase<Guid, Res
 
         var resDelete = await Service.Notes.DeleteExtendedAsync(Param);
         if (!resDelete.IsValid)
-            result.AddListErrorMessage(resDelete.ListErrorMessage);
+            result.AddErrors(resDelete);
         return result;
     }
 }
@@ -193,7 +194,7 @@ internal static class SavedFilters
         var resTypes = await service.NoteTypes.GetAllAsync();
         if (!resTypes.IsValid)
         {
-            result.AddListErrorMessage(resTypes.ListErrorMessage);
+            result.AddErrors(resTypes);
             return null;
         }
         var noteTypeId = resTypes.Entity?.FirstOrDefault(t => t.Name == KntConst.SavedFilterTag)?.NoteTypeId;
@@ -203,7 +204,7 @@ internal static class SavedFilters
         var resNotes = await service.Notes.GetFilterAsync(new NotesFilterDto { NoteTypeId = noteTypeId, TaskUserId = user.UserId });
         if (!resNotes.IsValid)
         {
-            result.AddListErrorMessage(resNotes.ListErrorMessage);
+            result.AddErrors(resNotes);
             return null;
         }
         return resNotes.Entity;
@@ -220,21 +221,21 @@ internal static class SavedFilters
         if (stored.Any(n => n.Filter.FolderId != null))
         {
             var resFolders = await service.Folders.GetAllAsync();
-            result.AddListErrorMessage(resFolders.ListErrorMessage);
+            result.AddErrors(resFolders);
             folders = resFolders.Entity?.ToDictionary(f => f.FolderId, f => f.Name) ?? folders;
         }
         var noteTypes = new Dictionary<Guid, string>();
         if (stored.Any(n => n.Filter.NoteTypeId != null))
         {
             var resTypes = await service.NoteTypes.GetAllAsync();
-            result.AddListErrorMessage(resTypes.ListErrorMessage);
+            result.AddErrors(resTypes);
             noteTypes = resTypes.Entity?.ToDictionary(t => t.NoteTypeId, t => t.Name) ?? noteTypes;
         }
         var attributes = new Dictionary<Guid, string>();
         if (stored.Any(n => n.Filter.Attributes?.Count > 0))
         {
             var resAttributes = await service.KAttributes.GetAllAsync();
-            result.AddListErrorMessage(resAttributes.ListErrorMessage);
+            result.AddErrors(resAttributes);
             attributes = resAttributes.Entity?.ToDictionary(a => a.KAttributeId, a => a.Name) ?? attributes;
         }
         // Without one of them, everything would seem deleted.

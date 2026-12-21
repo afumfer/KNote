@@ -16,8 +16,8 @@
     @if (loadFailed)
     {
         <div class="knt-load-error">
-            <span class="knt-load-error-text">The search could not be done.</span>
-            <RadzenButton Text="Retry" Icon="refresh" Size="ButtonSize.Small" Click="SearchAsync" />
+            <span class="knt-load-error-text">@WebTexts.ResourceSearchResults_TheSearchCouldNotBeDone</span>
+            <RadzenButton Text="@WebTexts.FoldersIndex_Retry" Icon="refresh" Size="ButtonSize.Small" Click="SearchAsync" />
         </div>
     }
     else
@@ -29,7 +29,7 @@ else if (found.Resources.Count == 0)
 {
     <div class="knt-empty-state">
         <RadzenIcon Icon="@(Kind == EnumResourceKind.Photos ? "image" : "description")" />
-        <div class="knt-empty-state-text">No @(Kind == EnumResourceKind.Photos ? "photos" : "documents") talk about it.</div>
+        <div class="knt-empty-state-text">@(Kind == EnumResourceKind.Photos ? WebTexts.ResourceSearchResults_NoPhotos : WebTexts.ResourceSearchResults_NoDocuments)</div>
     </div>
 }
 else if (Kind == EnumResourceKind.Photos)
@@ -52,7 +52,7 @@ else if (Kind == EnumResourceKind.Photos)
                     <div class="knt-found-photo-title" title="@hit.Resource.Description">@hit.Resource.GetTitle()</div>
                     <div class="knt-found-photo-meta">
                         <span class="knt-found-similarity">@hit.Similarity.ToString("0.00")</span>
-                        <span class="knt-found-note" title="Open note" @onclick="() => OpenNote.InvokeAsync(hit)" @onclick:stopPropagation="true">@($"#{hit.NoteNumber} {hit.Topic}")</span>
+                        <span class="knt-found-note" title="@WebTexts.NoteSuggestedRelations_OpenNote" @onclick="() => OpenNote.InvokeAsync(hit)" @onclick:stopPropagation="true">@($"#{hit.NoteNumber} {hit.Topic}")</span>
                     </div>
                 </div>
             </div>
@@ -66,25 +66,25 @@ else
                     RowClick="@(args => SelectAsync(args.Data!))" RowDoubleClick="@(args => OpenAsync(args.Data!))"
                     CellContextMenu="OnCellContextMenu" Style="height: 100%">
         <Columns>
-            <RadzenDataGridColumn TItem="ResourceSearchHitDto" Title="Similarity" Width="90px">
+            <RadzenDataGridColumn TItem="ResourceSearchHitDto" Title="@WebTexts.NotesGrid_Similarity" Width="90px">
                 <Template Context="hit"><span class="knt-found-similarity">@hit.Similarity.ToString("0.00")</span></Template>
             </RadzenDataGridColumn>
-            <RadzenDataGridColumn TItem="ResourceSearchHitDto" Title="Document" MinWidth="180px">
+            <RadzenDataGridColumn TItem="ResourceSearchHitDto" Title="@WebTexts.ResourceSearchResults_Document" MinWidth="180px">
                 <Template Context="hit">
                     <RadzenIcon Icon="@KntFileTypes.Icon(hit.Resource.FileType, hit.Resource.Name)" class="knt-found-icon" />
                     <span title="@hit.Resource.NameOut">@hit.Resource.GetTitle()</span>
                 </Template>
             </RadzenDataGridColumn>
-            <RadzenDataGridColumn TItem="ResourceSearchHitDto" Title="Page" Width="70px">
+            <RadzenDataGridColumn TItem="ResourceSearchHitDto" Title="@WebTexts.ResourceSearchResults_Page" Width="70px">
                 <Template Context="hit">@hit.FragmentPage</Template>
             </RadzenDataGridColumn>
-            <RadzenDataGridColumn TItem="ResourceSearchHitDto" Title="Fragment" MinWidth="240px">
+            <RadzenDataGridColumn TItem="ResourceSearchHitDto" Title="@WebTexts.NotesGrid_Fragment" MinWidth="240px">
                 <Template Context="hit">
                     <RadzenText TagName="TagName.Span" class="knt-found-fragment"
                                 MouseEnter="@(args => tooltipService.Open(args, hit.Fragment, new TooltipOptions { Duration = null, Style = "max-width: 40rem" }))">@hit.Fragment</RadzenText>
                 </Template>
             </RadzenDataGridColumn>
-            <RadzenDataGridColumn TItem="ResourceSearchHitDto" Title="Note" MinWidth="180px">
+            <RadzenDataGridColumn TItem="ResourceSearchHitDto" Title="@WebTexts.Windows_Note" MinWidth="180px">
                 <Template Context="hit">@($"#{hit.NoteNumber} {hit.Topic}")</Template>
             </RadzenDataGridColumn>
         </Columns>
@@ -159,7 +159,7 @@ else
     private async Task OpenAsync(ResourceSearchHitDto hit)
     {
         await SelectAsync(hit);
-        await dialogService.OpenAsync<NoteResourceViewer>("View resource",
+        await dialogService.OpenAsync<NoteResourceViewer>(WebTexts.NoteKResources_ViewResource,
             new Dictionary<string, object?> { { "Resource", hit.Resource }, { "Page", hit.FragmentPage } }, NoteResourceViewer.Options());
     }
 
@@ -169,8 +169,8 @@ else
         await SelectAsync(hit);
         KntActionsMenu.Open(contextMenuService, args, new List<KntAction>
         {
-            new("Open", "open_in_new", () => OpenAsync(hit)),
-            new("Open note", "edit_note", () => OpenNote.InvokeAsync(hit))
+            new(WebTexts.NoteKResources_Open, "open_in_new", () => OpenAsync(hit)),
+            new(WebTexts.NoteSuggestedRelations_OpenNote, "edit_note", () => OpenNote.InvokeAsync(hit))
         });
     }
 

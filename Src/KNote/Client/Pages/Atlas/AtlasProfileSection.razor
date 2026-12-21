@@ -8,12 +8,12 @@
    creates or saves it. *@
 
 <RadzenCard Style="height: 100%">
-    <KntFormSection Icon="badge" Title="Repository profile" Description="It tells the AI what this repository is for. The AI receives it in all its tasks.">
+    <KntFormSection Icon="badge" Title="@WebTexts.AtlasWebApi_RepositoryProfile" Description="@WebTexts.AtlasProfileSection_ItTellsTheAIWhatThis">
         @if (info == null)
         {
             @if (loadFailed)
             {
-                <AtlasLoadError Text="The profile could not be read." Retry="RefreshAsync" />
+                <AtlasLoadError Text="@WebTexts.AtlasProfileSection_TheProfileCouldNotBeRead" Retry="RefreshAsync" />
             }
             else
             {
@@ -24,15 +24,15 @@
         {
             @if (info.Note == null)
             {
-                <p><strong>This repository has no profile yet.</strong></p>
+                <p><strong>@WebTexts.AtlasProfileSection_NoProfileYet</strong></p>
             }
             else
             {
-                <KntField Label="Note"><span>#@info.Note.NoteNumber @info.Note.Topic</span></KntField>
-                <KntField Label="Length">
-                    <span>@info.Words words (recommended: up to @info.MaxWords) @(info.Words > info.MaxWords ? "" : "✔")</span>
+                <KntField Label="@WebTexts.Windows_Note"><span>#@info.Note.NoteNumber @info.Note.Topic</span></KntField>
+                <KntField Label="@WebTexts.LongDocumentSummaryDialog_Length">
+                    <span>@string.Format(WebTexts.AtlasProfileSection_Words, info.Words, info.MaxWords) @(info.Words > info.MaxWords ? "" : "✔")</span>
                 </KntField>
-                <KntField Label="Modified"><span>@info.Note.ModificationDateTime.ToString("g")</span></KntField>
+                <KntField Label="@WebTexts.Note_Modified"><span>@info.Note.ModificationDateTime.ToString("g")</span></KntField>
             }
             @foreach (var notice in info.Notices)
             {
@@ -42,15 +42,15 @@
                 @if (info.Note == null)
                 {
                     <AuthorizeView Roles="ProjectManager, Admin">
-                        <RadzenButton Text="Create the profile" Icon="add" IsBusy="saving.IsBusy" Click="CreateAsync" />
+                        <RadzenButton Text="@WebTexts.AtlasWebApi_CreateTheProfile" Icon="add" IsBusy="saving.IsBusy" Click="CreateAsync" />
                     </AuthorizeView>
                 }
                 else
                 {
-                    <RadzenButton Text="Open in the editor" Icon="edit" Click="() => kntWindows.OpenEditAsync(info.Note.NoteId)" />
+                    <RadzenButton Text="@WebTexts.AtlasGlossarySection_OpenInTheEditor" Icon="edit" Click="() => kntWindows.OpenEditAsync(info.Note.NoteId)" />
                 }
                 <AuthorizeView Roles="ProjectManager, Admin">
-                    <RadzenButton Text="Fill in folders and types" Icon="playlist_add" ButtonStyle="ButtonStyle.Secondary"
+                    <RadzenButton Text="@WebTexts.AtlasWebApi_FillInFoldersAndTypes" Icon="playlist_add" ButtonStyle="ButtonStyle.Secondary"
                                   Disabled="saving.IsBusy" Click="FillAsync" />
                 </AuthorizeView>
             </RadzenStack>

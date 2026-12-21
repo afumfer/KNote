@@ -4,6 +4,7 @@ using System.Linq;
 using System.Text;
 using System.Text.RegularExpressions;
 using KNote.Model.Dto;
+using KNote.Model.Resources;
 
 namespace KNote.Model.Core;
 
@@ -98,32 +99,31 @@ public static class NoteClassificationRules
 
     #region The texts of both apps
 
-    public const string ButtonText = "Classify doubtful notes with AI…";
+    public static string ButtonText => KntTexts.NoteClassification_ClassifyDoubtfulNotesWithAI;
 
     public static string PendingText(NoteSelectionResultDto selection)
     {
         var pending = PendingCount(selection);
-        var notes = pending == 1 ? "1 doubtful note" : $"{pending:N0} doubtful notes";
+        var notes = pending == 1 ? KntTexts.NoteClassification_1DoubtfulNote : string.Format(KntTexts.NoteClassification_DoubtfulNotes, pending);
         return pending == 0 ? "" : pending <= MaxPerRun
-            ? $"{notes} can be asked to the AI."
-            : $"{notes} can be asked to the AI: the first {MaxPerRun} now, the rest in another run.";
+            ? string.Format(KntTexts.NoteClassification_CanBeAskedToTheAI, notes)
+            : string.Format(KntTexts.NoteClassification_CanBeAskedToTheAI2, notes, MaxPerRun);
     }
 
     public static string Confirmation(int notes, string model, bool paid)
     {
         var batches = (notes + BatchSize - 1) / BatchSize;
-        var text = $"The AI will classify {Notes(notes)} in {batches} {(batches == 1 ? "call" : "calls")} to the model {model}. " +
-            "It reads the topic, the folder, the type, the tags and the beginning of the text of each note. Its answers are remembered " +
-            "while the notes don't change.";
+        var text = (batches == 1 ? string.Format(KntTexts.NoteClassification_TheAIWillClassifyIn1, Notes(notes), model) : string.Format(KntTexts.NoteClassification_TheAIWillClassifyInCalls, Notes(notes), batches, model)) +
+            KntTexts.NoteClassification_ItReadsTheTopicTheFolder;
         if (paid)
-            text += $"\n\n{model} is a paid model: the beginning of these notes is sent to its provider.";
-        return text + "\n\nContinue?";
+            text += string.Format(KntTexts.NoteClassification_IsAPaidModelTheBeginning, model);
+        return text + KntTexts.NoteClassification_Continue;
     }
 
-    public static string Progress(int batch, int batches) => $"Asking the AI: batch {batch} of {batches}…";
+    public static string Progress(int batch, int batches) => string.Format(KntTexts.NoteClassification_AskingTheAIBatchOf, batch, batches);
 
     public static string Done(int answered, int asked, int failedBatches) =>
-        $"The AI classified {answered} of {Notes(asked)}." + (failedBatches == 0 ? "" : $" {failedBatches} {(failedBatches == 1 ? "batch" : "batches")} failed: those notes stay doubtful.");
+        string.Format(KntTexts.NoteClassification_TheAIClassifiedOf, answered, Notes(asked)) + (failedBatches == 0 ? "" : failedBatches == 1 ? KntTexts.NoteClassification_1BatchFailedThoseNotesStay : string.Format(KntTexts.NoteClassification_BatchesFailedThoseNotesStayDoubtful, failedBatches));
 
     #endregion
 
@@ -132,5 +132,5 @@ public static class NoteClassificationRules
     // A note can't close its own tag.
     private static string Escape(string text) => (text ?? "").Replace("</note>", "</ note>", StringComparison.OrdinalIgnoreCase);
 
-    private static string Notes(int count) => count == 1 ? "1 note" : $"{count:N0} notes";
+    private static string Notes(int count) => count == 1 ? KntTexts.Summary_1Note : string.Format(KntTexts.Summary_Notes, count);
 }

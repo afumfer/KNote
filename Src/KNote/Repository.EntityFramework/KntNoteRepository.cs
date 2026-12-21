@@ -11,6 +11,7 @@ using KNote.Model.Dto;
 using KNote.Repository.EntityFramework.Entities;
 using System.Transactions;
 using System.Reflection;
+using KNote.Model.Resources;
 
 namespace KNote.Repository.EntityFramework;
 
@@ -194,7 +195,7 @@ public class KntNoteRepository: KntRepositoryEFBase, IKntNoteRepository
                     await transaction.CommitAsync();
 
                     result.Entity = entity;
-                    result.AddListErrorMessage(resRep.ListErrorMessage);
+                    result.AddErrors(resRep);
 
                     return result;
                 }
@@ -257,7 +258,7 @@ public class KntNoteRepository: KntRepositoryEFBase, IKntNoteRepository
                 else
                 {
                     resRep.Entity = null;
-                    resRep.AddErrorMessage("Can't find entity for update.");
+                    resRep.AddErrorMessage(KntTexts.FolderRepository_CanTFindEntityForUpdate);
                 }
                             
                 // TODO: Limiar lo siguiente está sucio ...
@@ -279,7 +280,7 @@ public class KntNoteRepository: KntRepositoryEFBase, IKntNoteRepository
             {
                 await CloseIsTempConnection(ctx);
             }
-            result.AddListErrorMessage(resRep.ListErrorMessage);
+            result.AddErrors(resRep);
             return result;
         }
         catch (Exception ex)
@@ -309,7 +310,7 @@ public class KntNoteRepository: KntRepositoryEFBase, IKntNoteRepository
 
                 var resGenRep = await notes.DeleteAsync(id);
                 if (!resGenRep.IsValid)
-                    result.AddListErrorMessage(resGenRep.ListErrorMessage);
+                    result.AddErrors(resGenRep);
                 else
                 {
                     await KntHistoryWriter.WriteAsync(ctx, history);
@@ -378,7 +379,7 @@ public class KntNoteRepository: KntRepositoryEFBase, IKntNoteRepository
 
             var resRep = await resources.GetAllAsync(r => r.NoteId == idNote);
             result.Entity = resRep.Entity?.Select(u => u.GetSimpleDto<ResourceDto>()).OrderBy( r => r.Order).ThenBy( r => r.Name).ToList();
-            result.AddListErrorMessage(resRep.ListErrorMessage);
+            result.AddErrors(resRep);
 
             await CloseIsTempConnection(ctx);
             
@@ -401,7 +402,7 @@ public class KntNoteRepository: KntRepositoryEFBase, IKntNoteRepository
 
             var resRep = await resources.GetAsync(r => r.ResourceId == idNoteResource);
             result.Entity = resRep.Entity.GetSimpleDto<ResourceDto>(); 
-            result.AddListErrorMessage(resRep.ListErrorMessage);
+            result.AddErrors(resRep);
 
             await CloseIsTempConnection(ctx);
             
@@ -435,7 +436,7 @@ public class KntNoteRepository: KntRepositoryEFBase, IKntNoteRepository
             if (result.Entity != null)
                 result.Entity.ContentBase64 = entity.ContentBase64;
 
-            result.AddListErrorMessage(resGenRep.ListErrorMessage);
+            result.AddErrors(resGenRep);
             
             await CloseIsTempConnection(ctx);
             
@@ -476,14 +477,14 @@ public class KntNoteRepository: KntRepositoryEFBase, IKntNoteRepository
             else
             {
                 resGenRep.Entity = null;
-                resGenRep.AddErrorMessage("Can't find entity for update.");
+                resGenRep.AddErrorMessage(KntTexts.FolderRepository_CanTFindEntityForUpdate);
             }
 
             result.Entity = resGenRep.Entity?.GetSimpleDto<ResourceDto>();
             if (result.Entity != null)
                 result.Entity.ContentBase64 = entity.ContentBase64;
 
-            result.AddListErrorMessage(resGenRep.ListErrorMessage);
+            result.AddErrors(resGenRep);
 
             await CloseIsTempConnection(ctx);
             
@@ -708,7 +709,7 @@ public class KntNoteRepository: KntRepositoryEFBase, IKntNoteRepository
 
             var resGenRep = await NotedAsync(ctx, history, () => resources.DeleteAsync(id));
             if (!resGenRep.IsValid)
-                result.AddListErrorMessage(resGenRep.ListErrorMessage);
+                result.AddErrors(resGenRep);
 
             await CloseIsTempConnection(ctx);
             
@@ -969,7 +970,7 @@ public class KntNoteRepository: KntRepositoryEFBase, IKntNoteRepository
             if (entiy != null)
                 result.Entity.UserFullName = entiy.User?.FullName;
             else                
-                result.AddErrorMessage("Task not found.");
+                result.AddErrorMessage(KntTexts.NoteRepository_TaskNotFound);
             
             await CloseIsTempConnection(ctx);
             
@@ -1001,7 +1002,7 @@ public class KntNoteRepository: KntRepositoryEFBase, IKntNoteRepository
             if (result.Entity != null)
                 result.Entity.UserFullName = entity.UserFullName;
 
-            result.AddListErrorMessage(resGenRep.ListErrorMessage);
+            result.AddErrors(resGenRep);
 
             await CloseIsTempConnection(ctx);
     
@@ -1035,13 +1036,13 @@ public class KntNoteRepository: KntRepositoryEFBase, IKntNoteRepository
             else
             {
                 resGenRep.Entity = null;
-                resGenRep.AddErrorMessage("Can't find entity for update.");
+                resGenRep.AddErrorMessage(KntTexts.FolderRepository_CanTFindEntityForUpdate);
             }
 
             result.Entity = resGenRep.Entity?.GetSimpleDto<NoteTaskDto>();
             if (result.Entity != null)
                 result.Entity.UserFullName = entity.UserFullName;
-            result.AddListErrorMessage(resGenRep.ListErrorMessage);
+            result.AddErrors(resGenRep);
 
             await CloseIsTempConnection(ctx);
         
@@ -1064,7 +1065,7 @@ public class KntNoteRepository: KntRepositoryEFBase, IKntNoteRepository
 
             var resGenRep = await NotedAsync(ctx, history, () => noteTasks.DeleteAsync(id));
             if (!resGenRep.IsValid)
-                result.AddListErrorMessage(resGenRep.ListErrorMessage);
+                result.AddErrors(resGenRep);
 
             await CloseIsTempConnection(ctx);
             
@@ -1120,7 +1121,7 @@ public class KntNoteRepository: KntRepositoryEFBase, IKntNoteRepository
             // With its user's name, as GetMessagesAsync (and the Dapper repository).
             var message = await kmessages.DbSet.Include(m => m.User).FirstOrDefaultAsync(m => m.KMessageId == messageId);
             if (message == null)
-                result.AddErrorMessage("Entity not found.");
+                result.AddErrorMessage(KntTexts.FolderRepository_EntityNotFound);
             else
             {
                 result.Entity = message.GetSimpleDto<KMessageDto>();
@@ -1152,7 +1153,7 @@ public class KntNoteRepository: KntRepositoryEFBase, IKntNoteRepository
             var resGenRep = await NotedAsync(ctx, history, () => kmessages.AddAsync(newEntity));
 
             result.Entity = resGenRep.Entity?.GetSimpleDto<KMessageDto>();
-            result.AddListErrorMessage(resGenRep.ListErrorMessage);
+            result.AddErrors(resGenRep);
 
             await CloseIsTempConnection(ctx);
             
@@ -1186,11 +1187,11 @@ public class KntNoteRepository: KntRepositoryEFBase, IKntNoteRepository
             else
             {
                 resGenRep.Entity = null;
-                resGenRep.AddErrorMessage("Can't find entity for update.");
+                resGenRep.AddErrorMessage(KntTexts.FolderRepository_CanTFindEntityForUpdate);
             }
 
             result.Entity = resGenRep.Entity?.GetSimpleDto<KMessageDto>();
-            result.AddListErrorMessage(resGenRep.ListErrorMessage);
+            result.AddErrors(resGenRep);
 
             await CloseIsTempConnection(ctx);
             
@@ -1214,7 +1215,7 @@ public class KntNoteRepository: KntRepositoryEFBase, IKntNoteRepository
 
             var resGenRep = await NotedAsync(ctx, history, () => kmessages.DeleteAsync(messageId));
             if (!resGenRep.IsValid)
-                result.AddListErrorMessage(resGenRep.ListErrorMessage);
+                result.AddErrors(resGenRep);
 
             await CloseIsTempConnection(ctx);
             
@@ -1238,7 +1239,7 @@ public class KntNoteRepository: KntRepositoryEFBase, IKntNoteRepository
             var resGenRep = await windows.GetAsync(_ => _.NoteId == noteId && _.UserId == userId);
 
             result.Entity = resGenRep.Entity?.GetSimpleDto<WindowDto>();
-            result.AddListErrorMessage(resGenRep.ListErrorMessage);
+            result.AddErrors(resGenRep);
 
             await CloseIsTempConnection(ctx);
     
@@ -1265,7 +1266,7 @@ public class KntNoteRepository: KntRepositoryEFBase, IKntNoteRepository
             var resGenRep = await windows.AddAsync(newEntity);
 
             result.Entity = resGenRep.Entity?.GetSimpleDto<WindowDto>();
-            result.AddListErrorMessage(resGenRep.ListErrorMessage);
+            result.AddErrors(resGenRep);
 
             await CloseIsTempConnection(ctx);
     
@@ -1299,11 +1300,11 @@ public class KntNoteRepository: KntRepositoryEFBase, IKntNoteRepository
             else
             {
                 resGenRep.Entity = null;
-                resGenRep.AddErrorMessage("Can't find entity for update.");
+                resGenRep.AddErrorMessage(KntTexts.FolderRepository_CanTFindEntityForUpdate);
             }
 
             result.Entity = resGenRep.Entity?.GetSimpleDto<WindowDto>();
-            result.AddListErrorMessage(resGenRep.ListErrorMessage);
+            result.AddErrors(resGenRep);
 
             await CloseIsTempConnection(ctx);
             return result;
@@ -1585,7 +1586,7 @@ public class KntNoteRepository: KntRepositoryEFBase, IKntNoteRepository
 
             var resRep = await notes.GetAllAsync(w => w.UserId == userId && w.Visible == true);
             result.Entity = resRep.Entity?.Select(w => w.NoteId).ToList();
-            result.AddListErrorMessage(resRep.ListErrorMessage);
+            result.AddErrors(resRep);
 
             await CloseIsTempConnection(ctx);
         
@@ -1622,7 +1623,7 @@ public class KntNoteRepository: KntRepositoryEFBase, IKntNoteRepository
             }
 
             result.Entity = resRep.Entity?.Select(w => (Guid)w.NoteId).ToList();
-            result.AddListErrorMessage(resRep.ListErrorMessage);
+            result.AddErrors(resRep);
 
             await CloseIsTempConnection(ctx);
         
@@ -1748,14 +1749,14 @@ public class KntNoteRepository: KntRepositoryEFBase, IKntNoteRepository
                 else
                 {
                     result.Entity = false;
-                    result.AddErrorMessage("Can't find entity for update.");
+                    result.AddErrorMessage(KntTexts.FolderRepository_CanTFindEntityForUpdate);
                 }
             }
 
             await CloseIsTempConnection(ctx);
 
             if (resRep != null)
-                result.AddListErrorMessage(resRep.ListErrorMessage);
+                result.AddErrors(resRep);
             return result;
         }
         catch (Exception ex)
@@ -1772,7 +1773,7 @@ public class KntNoteRepository: KntRepositoryEFBase, IKntNoteRepository
 
             if (string.IsNullOrEmpty(oldTag) && string.IsNullOrEmpty(newTag))
             {
-                result.AddErrorMessage("Invalid tags parameters.");
+                result.AddErrorMessage(KntTexts.NoteRepository_InvalidTagsParameters);
                 return result;
             }
 
@@ -1802,14 +1803,14 @@ public class KntNoteRepository: KntRepositoryEFBase, IKntNoteRepository
                 else
                 {
                     result.Entity = false;
-                    result.AddErrorMessage("Can't find entity for update.");
+                    result.AddErrorMessage(KntTexts.FolderRepository_CanTFindEntityForUpdate);
                 }
             }
 
             await CloseIsTempConnection(ctx);
 
             if (resRep != null)
-                result.AddListErrorMessage(resRep.ListErrorMessage);
+                result.AddErrors(resRep);
             return result;
         }
         catch (Exception ex)
@@ -1912,7 +1913,7 @@ public class KntNoteRepository: KntRepositoryEFBase, IKntNoteRepository
             }
             else
             {
-                result.AddErrorMessage("Entity not found.");
+                result.AddErrorMessage(KntTexts.FolderRepository_EntityNotFound);
             }
 
             await CloseIsTempConnection(ctx);
@@ -1981,7 +1982,7 @@ public class KntNoteRepository: KntRepositoryEFBase, IKntNoteRepository
             result.Entity = entity;
             Model.ModelExtensions.UtilCopyProperties(result.Entity, resRep.Entity);
 
-            result.AddListErrorMessage(resRep.ListErrorMessage);
+            result.AddErrors(resRep);
 
             return result;
         }
@@ -2005,7 +2006,7 @@ public class KntNoteRepository: KntRepositoryEFBase, IKntNoteRepository
                 .Select(_ => _.GetSimpleDto<T>())
                 .OrderBy(_ => _.Priority).ThenBy(_ => _.Topic)
                 .ToList();
-            result.AddListErrorMessage(resRep.ListErrorMessage);
+            result.AddErrors(resRep);
 
             await CloseIsTempConnection(ctx);
 
@@ -2028,7 +2029,7 @@ public class KntNoteRepository: KntRepositoryEFBase, IKntNoteRepository
 
             var resRep = await notes.GetAllAsync(n => n.FolderId == folderId);
             result.Entity = resRep.Entity?.Select(n => n.GetSimpleDto<T>()).OrderBy(n => n.NoteNumber).ToList();
-            result.AddListErrorMessage(resRep.ListErrorMessage);
+            result.AddErrors(resRep);
 
             await CloseIsTempConnection(ctx);
 

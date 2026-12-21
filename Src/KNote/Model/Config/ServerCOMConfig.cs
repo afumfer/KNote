@@ -1,4 +1,5 @@
 using System;
+using KNote.Model.Resources;
 
 namespace KNote.Model;
 
@@ -43,19 +44,19 @@ public class ServerCOMConfig
     public string Validate()
     {
         if (string.IsNullOrWhiteSpace(PortName))
-            return "The port name is required.";
+            return KntTexts.ServerCOMConfig_ThePortNameIsRequired;
         if (BaudRate <= 0)
-            return "The baud rate must be greater than zero.";
+            return KntTexts.ServerCOMConfig_TheBaudRateMustBeGreater;
         if (HandShake < 0 || HandShake > 3)
-            return "The handshake must be between 0 (None) and 3 (RequestToSendXOnXOff).";
+            return KntTexts.ServerCOMConfig_TheHandshakeMustBeBetween0;
         if (Parity < 0 || Parity > 4)
-            return "The parity must be between 0 (None) and 4 (Space).";
+            return KntTexts.ServerCOMConfig_TheParityMustBeBetween0;
         if (DataBits < 5 || DataBits > 8)
-            return "The data bits must be between 5 and 8.";
+            return KntTexts.ServerCOMConfig_TheDataBitsMustBeBetween;
         if (StopBits < 1 || StopBits > 3)
-            return "The stop bits must be between 1 (One) and 3 (OnePointFive).";
+            return KntTexts.ServerCOMConfig_TheStopBitsMustBeBetween;
         if (RetroDelay < 0 || RetroDelay > 5000)
-            return "The retro delay must be between 0 and 5000 milliseconds.";
+            return KntTexts.ServerCOMConfig_TheRetroDelayMustBeBetween;
         return null;
     }
 }

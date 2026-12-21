@@ -5,6 +5,7 @@ using System.Threading.Tasks;
 using KNote.Model;
 using KNote.Model.Dto;
 using KNote.Service.Core;
+using KNote.Service.Resources;
 
 namespace KNote.Service.ServicesCommands;
 
@@ -38,7 +39,7 @@ public class KntAiSessionsGetUserSessionsAsyncCommand : KntCommandServiceBase<Re
         });
         if (!resNotes.IsValid)
         {
-            result.AddListErrorMessage(resNotes.ListErrorMessage);
+            result.AddErrors(resNotes);
             return result;
         }
 
@@ -132,13 +133,13 @@ public class KntAiSessionsSaveAsyncCommand : KntCommandServiceBase<AiChatSession
     {
         var result = new Result();
         if (Param == null)
-            result.AddErrorMessage("The AI session is required.");
+            result.AddErrorMessage(ServiceTexts.AiSession_TheAISessionIsRequired);
         else
         {
             if (Param.Turns == null || Param.Turns.Count == 0)
-                result.AddErrorMessage("An AI session needs at least one message.");
+                result.AddErrorMessage(ServiceTexts.AiSession_AnAISessionNeedsAtLeast);
             if (string.IsNullOrWhiteSpace(Param.Provider) || string.IsNullOrWhiteSpace(Param.Model))
-                result.AddErrorMessage("The AI provider and model of the session are required.");
+                result.AddErrorMessage(ServiceTexts.AiSession_TheAIProviderAndModelOf);
         }
         return result;
     }
@@ -192,7 +193,7 @@ public class KntAiSessionsSaveAsyncCommand : KntCommandServiceBase<AiChatSession
         var resSave = await Service.Notes.SaveAsync(note);
         if (!resSave.IsValid)
         {
-            result.AddListErrorMessage(resSave.ListErrorMessage);
+            result.AddErrors(resSave);
             return null;
         }
         return resSave.Entity;
@@ -216,7 +217,7 @@ public class KntAiSessionsAddAttachmentAsyncCommand : KntCommandServiceBase<AiCh
         var result = new Result();
         if (Param == null)
         {
-            result.AddErrorMessage("The file is required.");
+            result.AddErrorMessage(ServiceTexts.AiSession_TheFileIsRequired);
             return result;
         }
 
@@ -224,7 +225,7 @@ public class KntAiSessionsAddAttachmentAsyncCommand : KntCommandServiceBase<AiCh
         if (sizeError != null)
             result.AddErrorMessage(sizeError);
         if (Param.SessionNoteId == Guid.Empty && (string.IsNullOrWhiteSpace(Param.Provider) || string.IsNullOrWhiteSpace(Param.Model)))
-            result.AddErrorMessage("The AI provider and model of the session are required.");
+            result.AddErrorMessage(ServiceTexts.AiSession_TheAIProviderAndModelOf);
         return result;
     }
 
@@ -256,7 +257,7 @@ public class KntAiSessionsAddAttachmentAsyncCommand : KntCommandServiceBase<AiCh
         });
         if (!saved.IsValid)
         {
-            result.AddListErrorMessage(saved.ListErrorMessage);
+            result.AddErrors(saved);
             return result;
         }
 
@@ -313,7 +314,7 @@ public class KntAiSessionsGetAttachmentAsyncCommand : KntCommandServiceBase<AiCh
         var resource = await Service.Notes.GetResourceAsync(Param.ResourceId);
         if (!resource.IsValid || resource.Entity == null || resource.Entity.NoteId != note.NoteId)
         {
-            result.AddErrorMessage("The attachment does not exist.");
+            result.AddErrorMessage(ServiceTexts.AiSession_TheAttachmentDoesNotExist);
             return result;
         }
 
@@ -321,7 +322,7 @@ public class KntAiSessionsGetAttachmentAsyncCommand : KntCommandServiceBase<AiCh
         var content = resource.Entity.ContentArrayBytes;
         if (content == null || content.Length == 0)
         {
-            result.AddErrorMessage("The file of the attachment is not available here.");
+            result.AddErrorMessage(ServiceTexts.AiSession_TheFileOfTheAttachmentIs);
             return result;
         }
 
@@ -373,7 +374,7 @@ internal static class AiSessions
         var resNew = await service.Notes.NewExtendedAsync(new NoteInfoDto { NoteTypeId = infrastructure.NoteTypeId });
         if (!resNew.IsValid)
         {
-            result.AddListErrorMessage(resNew.ListErrorMessage);
+            result.AddErrors(resNew);
             return null;
         }
 
@@ -402,7 +403,7 @@ internal static class AiSessions
         var resSave = await service.Notes.SaveExtendedAsync(note);
         if (!resSave.IsValid)
         {
-            result.AddListErrorMessage(resSave.ListErrorMessage);
+            result.AddErrors(resSave);
             return null;
         }
         return resSave.Entity;
@@ -434,19 +435,19 @@ internal static class AiSessions
         AiSessionsInfrastructure infrastructure, UserDto user, ResultBase result)
     {
         var note = await KntSystemNotes.GetNoteOfTypeAsync(service, noteId, infrastructure.NoteTypeId,
-            "The AI session does not exist.", result);
+            ServiceTexts.AiSession_TheAISessionDoesNotExist, result);
         if (note == null)
             return null;
 
         var resTasks = await service.Notes.GetNoteTasksAsync(noteId);
         if (!resTasks.IsValid)
         {
-            result.AddListErrorMessage(resTasks.ListErrorMessage);
+            result.AddErrors(resTasks);
             return null;
         }
         if (resTasks.Entity == null || !resTasks.Entity.Any(t => t.UserId == user.UserId))
         {
-            result.AddErrorMessage("The AI session belongs to another user.");
+            result.AddErrorMessage(ServiceTexts.AiSession_TheAISessionBelongsToAnother);
             return null;
         }
 

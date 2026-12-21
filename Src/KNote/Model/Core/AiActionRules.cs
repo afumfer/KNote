@@ -3,6 +3,7 @@ using System.Collections.Generic;
 using System.Globalization;
 using System.Linq;
 using KNote.Model.Dto;
+using KNote.Model.Resources;
 
 namespace KNote.Model;
 
@@ -118,27 +119,27 @@ public static class AiActionRules
     public static string DontAskAgainText(IEnumerable<AiActionDto> actions)
     {
         var kinds = actions.Select(a => a.Kind).Where(CanBeApproved).Distinct().ToList();
-        var what = kinds.Count == 1 ? KindName(kinds[0]) : "these kinds of change";
-        return $"Don't ask again for {what} in this conversation";
+        var what = kinds.Count == 1 ? KindName(kinds[0]) : KntTexts.AiAction_TheseKindsOfChange;
+        return string.Format(KntTexts.AiAction_DonTAskAgainForIn, what);
     }
 
     private static string KindName(string kind) => kind switch
     {
-        SetTags => "tags",
-        AppendToNote => "text added to notes",
-        ReplaceNoteText => "replacing the text of notes",
-        MoveNote => "moving notes",
-        AttachFile => "files attached to notes",
-        AddTask => "tasks",
-        AddAlarm => "alarms",
-        AddEmailAlarm => "email alarms",
-        SetAttribute => "attributes",
-        RelateNotes => "note relations",
-        CreateFolder => "new folders",
-        ProcessDocument => "summaries and translations of documents",
-        ExtractKnowledge => "extractions of knowledge",
-        ProposeCard => "knowledge cards proposed",
-        _ => "this kind of change"
+        SetTags => KntTexts.AiAction_Tags,
+        AppendToNote => KntTexts.AiAction_TextAddedToNotes,
+        ReplaceNoteText => KntTexts.AiAction_ReplacingTheTextOfNotes,
+        MoveNote => KntTexts.AiAction_MovingNotes,
+        AttachFile => KntTexts.AiAction_FilesAttachedToNotes,
+        AddTask => KntTexts.AiAction_Tasks,
+        AddAlarm => KntTexts.AiAction_Alarms,
+        AddEmailAlarm => KntTexts.AiAction_EmailAlarms,
+        SetAttribute => KntTexts.AiAction_Attributes,
+        RelateNotes => KntTexts.AiAction_NoteRelations,
+        CreateFolder => KntTexts.AiAction_NewFolders,
+        ProcessDocument => KntTexts.AiAction_SummariesAndTranslationsOfDocuments,
+        ExtractKnowledge => KntTexts.AiAction_ExtractionsOfKnowledge,
+        ProposeCard => KntTexts.AiAction_KnowledgeCardsProposed,
+        _ => KntTexts.AiAction_ThisKindOfChange
     };
 
     /// <summary>
@@ -154,8 +155,8 @@ public static class AiActionRules
             return action.Text;
 
         var content = action.Content ?? "";
-        var shown = content.Length > MaxCardNewText ? $"{content[..MaxCardNewText]}… ({content.Length - MaxCardNewText} more characters)" : content;
-        return $"{action.Text}. **What it has now is replaced**: you can bring it back from the tab «History» of the note, while that version is kept. The new text:\n\n{shown}";
+        var shown = content.Length > MaxCardNewText ? string.Format(KntTexts.AiAction_MoreCharacters, content[..MaxCardNewText], content.Length - MaxCardNewText) : content;
+        return string.Format(KntTexts.AiAction_WhatItHasNowIsReplaced, action.Text, shown);
     }
 
     /// <summary>
@@ -172,11 +173,11 @@ public static class AiActionRules
     {
         // Result: where it waits, if it was queued behind other jobs (T.3a, T24).
         EnumAiActionStatus.Done when StartsRun(action.Kind) => string.IsNullOrEmpty(action.Result)
-            ? $"▶ Started: {action.Text}" : $"▶ Started ({action.Result}): {action.Text}",
+            ? string.Format(KntTexts.AiAction_Started, action.Text) : string.Format(KntTexts.AiAction_Started2, action.Result, action.Text),
         EnumAiActionStatus.Done => $"✔ {action.Text}",
         EnumAiActionStatus.Failed => $"✖ {action.Text}: {action.Result}",
-        EnumAiActionStatus.Rejected => $"✖ Rejected: {action.Text}",
-        EnumAiActionStatus.NotConfirmed => $"✖ Not confirmed: {action.Text}",
+        EnumAiActionStatus.Rejected => string.Format(KntTexts.AiAction_Rejected, action.Text),
+        EnumAiActionStatus.NotConfirmed => string.Format(KntTexts.AiAction_NotConfirmed, action.Text),
         _ => action.Text
     };
 

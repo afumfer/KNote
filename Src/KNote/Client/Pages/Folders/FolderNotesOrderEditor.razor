@@ -5,7 +5,7 @@
    changes something (a value in another format is kept otherwise). *@
 
 <RadzenStack Gap="1rem">
-    <KntField Label="Mode" Component="@Name" Help="@Description()">
+    <KntField Label="@WebTexts.FolderNotesOrderEditor_Mode" Component="@Name" Help="@Description()">
         <RadzenSelectBar Name="@Name" Data="@modes" TextProperty="Text" ValueProperty="Value" TValue="NoteOrderMode"
                          Value="@mode" ValueChanged="@((NoteOrderMode m) => OnModeChanged(m))" Size="ButtonSize.Small" />
     </KntField>
@@ -13,13 +13,13 @@
     {
         <RadzenRow Gap="1rem">
             <RadzenColumn Size="12" SizeSM="7">
-                <KntField Label="Order by">
+                <KntField Label="@WebTexts.FolderNotesOrderEditor_OrderBy">
                     <RadzenDropDown Data="@columns" TextProperty="Text" ValueProperty="Value" TValue="string"
                                     Value="@column" ValueChanged="@((string c) => OnColumnChanged(c))" />
                 </KntField>
             </RadzenColumn>
             <RadzenColumn Size="12" SizeSM="5">
-                <KntField Label="Direction">
+                <KntField Label="@WebTexts.FolderNotesOrderEditor_Direction">
                     <RadzenSelectBar Data="@directions" TextProperty="Text" ValueProperty="Value" TValue="bool"
                                      Value="@ascending" ValueChanged="@((bool a) => OnDirectionChanged(a))" Size="ButtonSize.Small" />
                 </KntField>
@@ -37,24 +37,24 @@
 
     private static readonly Option<NoteOrderMode>[] modes =
     [
-        new(NoteOrderMode.Default, "Note number"),
-        new(NoteOrderMode.Fixed, "Fixed order"),
-        new(NoteOrderMode.Auto, "Last order used")
+        new(NoteOrderMode.Default, WebTexts.FolderNotesOrderEditor_NoteNumber),
+        new(NoteOrderMode.Fixed, WebTexts.FolderNotesOrderEditor_FixedOrder),
+        new(NoteOrderMode.Auto, WebTexts.FolderNotesOrderEditor_LastOrderUsed)
     ];
 
     // Same columns and labels as ClientWin's folder editor (NoteOrderCriteria.SortableColumns).
     private static readonly Option<string>[] columns =
     [
-        new("NoteNumber", "Number"),
-        new("Topic", "Topic"),
-        new("Priority", "Priority"),
-        new("Tags", "Tags"),
-        new("InternalTags", "Status"),
-        new("ModificationDateTime", "Modification date"),
-        new("CreationDateTime", "Creation date")
+        new("NoteNumber", WebTexts.FolderNotesOrderEditor_Number),
+        new("Topic", WebTexts.FolderNotesOrderEditor_Topic),
+        new("Priority", WebTexts.FolderNotesOrderEditor_Priority),
+        new("Tags", WebTexts.Folder_Tags),
+        new("InternalTags", WebTexts.FolderNotesOrderEditor_Status),
+        new("ModificationDateTime", WebTexts.FolderNotesOrderEditor_ModificationDate),
+        new("CreationDateTime", WebTexts.FolderNotesOrderEditor_CreationDate)
     ];
 
-    private static readonly Option<bool>[] directions = [new(true, "Ascending"), new(false, "Descending")];
+    private static readonly Option<bool>[] directions = [new(true, WebTexts.FolderNotesOrderEditor_Ascending), new(false, WebTexts.FolderNotesOrderEditor_Descending)];
 
     // What was loaded: in Auto mode it keeps the last order used, which the column/direction don't edit.
     private NoteOrderCriteria loaded = NoteOrderCriteria.Parse(null);
@@ -101,14 +101,14 @@
 
     private static string ColumnText(string? value) => columns.FirstOrDefault(c => c.Value == value)?.Text ?? value ?? "";
 
-    private static string DirectionText(bool value) => value ? "ascending" : "descending";
+    private static string DirectionText(bool value) => value ? WebTexts.FolderNotesOrderEditor_DirectionAscending : WebTexts.FolderNotesOrderEditor_DirectionDescending;
 
     private string Description() => mode switch
     {
-        NoteOrderMode.Fixed => $"Notes in this folder will always be shown ordered by: {ColumnText(column)} ({DirectionText(ascending)}).",
+        NoteOrderMode.Fixed => string.Format(WebTexts.FolderNotesOrderEditor_NotesInThisFolderWillAlways, ColumnText(column), DirectionText(ascending)),
         NoteOrderMode.Auto when loaded.Mode == NoteOrderMode.Auto && loaded.Column != null =>
-            $"The current order for this folder is: {ColumnText(loaded.Column)} ({DirectionText(loaded.Ascending)}) - it is updated automatically each time you sort this folder's notes.",
-        NoteOrderMode.Auto => "This folder will follow the last order you apply to its notes. None has been set yet, so note number will be used meanwhile.",
-        _ => "Notes in this folder will be shown ordered by note number."
+            string.Format(WebTexts.FolderNotesOrderEditor_TheCurrentOrderForThisFolder, ColumnText(loaded.Column), DirectionText(loaded.Ascending)),
+        NoteOrderMode.Auto => WebTexts.FolderNotesOrderEditor_ThisFolderWillFollowTheLast,
+        _ => WebTexts.FolderNotesOrderEditor_NotesInThisFolderWillBe
     };
 }

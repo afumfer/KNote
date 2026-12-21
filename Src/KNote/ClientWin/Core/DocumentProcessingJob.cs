@@ -5,6 +5,7 @@ using KNote.Model.Dto;
 using KNote.Model.Jobs;
 using KNote.Service.Core;
 using KNote.Service.Jobs;
+using KNote.ClientWin.Resources;
 
 namespace KNote.ClientWin.Core;
 
@@ -62,7 +63,7 @@ public class DocumentProcessingJob
                 return null;
             var shown = live.FirstOrDefault(r => r.Progress?.Phase != EnumDocumentProcessPhase.Queued) ?? live[0];
             var text = StatusBarTextOf(shown.Progress);
-            return live.Count > 1 ? $"{text} (+{live.Count - 1} queued)" : text;
+            return live.Count > 1 ? string.Format(WinTexts.DocumentProcessingJob_Queued, text, live.Count - 1) : text;
         }
     }
 
@@ -262,19 +263,20 @@ public class DocumentProcessingJob
             return null;
         if (progress.Phase == EnumDocumentProcessPhase.Translating)
             return progress.Page is int page
-                ? $"Translating {progress.FileName}: page {page}/{progress.PagesCount}"
-                : $"Translating {progress.FileName}: {progress.CallsDone}/{progress.CallsTotal}";
+                ? string.Format(WinTexts.DocumentProcessingJob_TranslatingPage, progress.FileName, page, progress.PagesCount)
+                : string.Format(WinTexts.DocumentProcessingJob_Translating, progress.FileName, progress.CallsDone, progress.CallsTotal);
         var what = progress.Kind switch
         {
-            EnumDocumentProcessKind.Translate => "Translation",
-            EnumDocumentProcessKind.PeriodSummary => "Period summary",
-            EnumDocumentProcessKind.Extraction => "Extraction",
-            EnumDocumentProcessKind.KnowledgeCard => "Knowledge card",
-            _ => "Extended summary"
+            EnumDocumentProcessKind.Translate => WinTexts.DocumentProcessingJob_Translation,
+            EnumDocumentProcessKind.PeriodSummary => WinTexts.RepositoryPeriodSummaryForm_Text,
+            EnumDocumentProcessKind.Extraction => WinTexts.DocumentProcessingJob_Extraction,
+            EnumDocumentProcessKind.KnowledgeCard => WinTexts.DocumentProcessingJob_KnowledgeCard,
+            _ => WinTexts.LongDocumentSummaryForm_Text
         };
         // An extraction (stage 5): its request, cut, between quotes.
         var of = progress.Kind is EnumDocumentProcessKind.Extraction or EnumDocumentProcessKind.KnowledgeCard
-            ? (string.IsNullOrWhiteSpace(progress.FileName) ? what : $"{what} «{progress.FileName}»") : $"{what} of {progress.FileName ?? "a document"}";
+            ? (string.IsNullOrWhiteSpace(progress.FileName) ? what : $"{what} «{progress.FileName}»")
+            : string.Format(WinTexts.DocumentProcessingJob_WhatOf, what, progress.FileName ?? WinTexts.DocumentProcessingJob_ADocument);
         return progress.Phase is EnumDocumentProcessPhase.Reading or EnumDocumentProcessPhase.Joining or EnumDocumentProcessPhase.Writing
             ? $"{of}: {progress.CallsDone}/{progress.CallsTotal}"
             : $"{of}: {(progress.Phase == EnumDocumentProcessPhase.FindingSources ? "finding the notes" : progress.Phase.ToString().ToLowerInvariant())}";

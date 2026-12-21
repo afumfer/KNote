@@ -2,6 +2,7 @@ using System;
 using System.Collections.Generic;
 using System.Linq;
 using KNote.Model.Dto;
+using KNote.Model.Resources;
 
 namespace KNote.Model.Core;
 
@@ -103,16 +104,21 @@ public static class KnowledgeMaintenanceRules
     {
         var parts = new List<string>();
         if (written > 0)
-            parts.Add(written == 1 ? "1 card written" : $"{written:N0} cards written");
+            parts.Add(Count(written, KntTexts.KnowledgeMaintenance_WrittenOne, KntTexts.KnowledgeMaintenance_WrittenMany));
         if (updated > 0)
-            parts.Add(parts.Count == 0 ? (updated == 1 ? "1 card updated" : $"{updated:N0} cards updated") : $"{updated:N0} updated");
+            parts.Add(parts.Count > 0 ? string.Format(KntTexts.KnowledgeMaintenance_Updated, updated)
+                : Count(updated, KntTexts.KnowledgeMaintenance_UpdatedOne, KntTexts.KnowledgeMaintenance_UpdatedMany));
         if (archived > 0)
-            parts.Add(parts.Count == 0 ? (archived == 1 ? "1 card archived" : $"{archived:N0} cards archived") : $"{archived:N0} archived");
+            parts.Add(parts.Count > 0 ? string.Format(KntTexts.KnowledgeMaintenance_Archived, archived)
+                : Count(archived, KntTexts.KnowledgeMaintenance_ArchivedOne, KntTexts.KnowledgeMaintenance_ArchivedMany));
         if (failed > 0)
-            parts.Add(parts.Count == 0 ? (failed == 1 ? "1 card failed" : $"{failed:N0} cards failed") : $"{failed:N0} failed");
+            parts.Add(parts.Count > 0 ? string.Format(KntTexts.KnowledgeMaintenance_Failed, failed)
+                : Count(failed, KntTexts.KnowledgeMaintenance_FailedOne, KntTexts.KnowledgeMaintenance_FailedMany));
         if (KnowledgeCandidateRules.Outcome(newCandidates) is string candidates)
             parts.Add(candidates);
         return string.Join(" · ", parts);
+
+        static string Count(int count, string one, string many) => count == 1 ? one : string.Format(many, count);
     }
 
     /// <summary>Why a card was taken, for the log and the history.</summary>

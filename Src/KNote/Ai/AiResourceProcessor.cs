@@ -5,6 +5,7 @@ using KNote.Model.Dto;
 using KNote.Service.Core;
 using Microsoft.Extensions.AI;
 using Microsoft.Extensions.Logging;
+using KNote.Ai.Resources;
 
 namespace KNote.Ai;
 
@@ -74,7 +75,7 @@ public static class AiResourceProcessor
         {
             run.Phase = EnumResourceProcessingPhase.Failed;
             run.Message = plan.ErrorMessage;
-            result.AddListErrorMessage(plan.ListErrorMessage);
+            result.AddErrors(plan);
             result.Entity = run;
             return result;
         }
@@ -109,7 +110,7 @@ public static class AiResourceProcessor
                     run.PhotosDescribed++;
                     run.AddNote(photo.NoteId);
                 }
-                else if (described.ListErrorMessage.Contains(AiPhotoRules.FileNotAvailableMessage))
+                else if (described.HasError(KntErrorCodes.FileNotAvailable))
                     run.NotAvailable++;
                 else
                     return described.ErrorMessage;
@@ -138,7 +139,7 @@ public static class AiResourceProcessor
                     run.DocumentsUnreadable++;
                     skip.Add(document.ResourceId);
                 }
-                else if (!read.IsValid && read.ListErrorMessage.Contains(AiDocumentRules.FileNotAvailableMessage))
+                else if (!read.IsValid && read.HasError(KntErrorCodes.FileNotAvailable))
                 {
                     run.NotAvailable++;
                     skip.Add(document.ResourceId);
@@ -163,7 +164,7 @@ public static class AiResourceProcessor
         {
             var scanned = await service.ResourceContent.GetScannedDocumentsAsync();
             if (!scanned.IsValid)
-                Fail(run, (Guid.Empty, 0), "Scanned pages", scanned.ErrorMessage);
+                Fail(run, (Guid.Empty, 0), AiTexts.AiResourceProcessor_ScannedPages, scanned.ErrorMessage);
             var pages = (scanned.Entity ?? new())
                 .Where(d => !skip.Contains(d.ResourceId))
                 .SelectMany(d => d.PagesToTranscribe(options.OcrPages).Where(p => CanTry(d.ResourceId, p)).Select(p => (Document: d, Page: p)))
@@ -181,24 +182,23 @@ public static class AiResourceProcessor
                 {
                     used++;
                     var idle = Idle();
-                    await TryAsync(run, $"{ResourceInfoDto.FileNameOf(document.Name)}, page {page}", (document.ResourceId, page), logger,
+                    await TryAsync(run, string.Format(AiTexts.AiResourceProcessor_Page, ResourceInfoDto.FileNameOf(document.Name), page), (document.ResourceId, page), logger,
                         cancellationToken, async () =>
                         {
                             var transcribed = await AiPageTranscriber.TranscribeAsync(service, chatClient, provider, document.ResourceId, page,
                                 logger, cancellationToken);
-                            var errors = transcribed.ListErrorMessage;
                             if (transcribed.IsValid)
                             {
                                 run.PagesTranscribed++;
                                 run.AddNote(document.NoteId);
                             }
-                            else if (errors.Contains(AiDocumentRules.FileNotAvailableMessage))
+                            else if (transcribed.HasError(KntErrorCodes.FileNotAvailable))
                             {
                                 // Nor its other pages: counted once for the document.
                                 run.NotAvailable++;
                                 skip.Add(document.ResourceId);
                             }
-                            else if (!errors.Contains(AiTranscriptionRules.NotPendingMessage))
+                            else if (!transcribed.HasError(KntErrorCodes.NotPendingTranscription))
                                 return transcribed.ErrorMessage;
                             return null;
                         });
@@ -225,17 +225,16 @@ public static class AiResourceProcessor
                 {
                     var summarized = await AiDocumentSummarizer.SummarizeAsync(service, chatClient, provider, document.ResourceId,
                         plan.Entity.ReplacePersonDescriptions, logger, cancellationToken);
-                    var errors = summarized.ListErrorMessage;
                     if (summarized.IsValid)
                     {
                         run.DocumentsSummarized++;
                         run.AddNote(document.NoteId);
                     }
-                    else if (errors.Contains(AiDocumentRules.FileNotAvailableMessage))
+                    else if (summarized.HasError(KntErrorCodes.FileNotAvailable))
                         run.NotAvailable++;
-                    else if (errors.Contains(AiDocumentRules.NeedsTranscriptionMessage))
+                    else if (summarized.HasError(KntErrorCodes.NeedsTranscription))
                         run.DocumentsWaiting++;
-                    else if (errors.Contains(AiDocumentRules.UnreadableMessage))
+                    else if (summarized.HasError(KntErrorCodes.Unreadable))
                         run.DocumentsUnreadable++;
                     else
                         return summarized.ErrorMessage;

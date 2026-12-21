@@ -1,4 +1,5 @@
 ﻿using KNote.ClientWin.Core;
+using KNote.ClientWin.Resources;
 using KNote.Model;
 using System.Collections.Concurrent;
 using System.IO.Ports;
@@ -213,7 +214,7 @@ public class KntServerCOMCtrl : CtrlBase, IDisposable
 
         if (AiRequestInProgress)
         {
-            _error = "An AI request is being answered now. Try again when it finishes.";
+            _error = WinTexts.KntServerCOM_AiRequestInProgress;
             return false;
         }
 
@@ -225,7 +226,7 @@ public class KntServerCOMCtrl : CtrlBase, IDisposable
         }
         catch (Exception ex)
         {
-            _error = $"The AI provider '{providerRef.Alias}' could not be selected: {ex.Message}";
+            _error = string.Format(WinTexts.KntServerCOM_ProviderNotSelected, providerRef.Alias, ex.Message);
             return false;
         }
     }
@@ -253,7 +254,7 @@ public class KntServerCOMCtrl : CtrlBase, IDisposable
         {
             if (_serverCOMView != null)
                 if(_showViewMessage)
-                    _serverCOMView.ShowInfo("The service is already stopped.");
+                    _serverCOMView.ShowInfo(WinTexts.KntServerCOM_AlreadyStopped);
             return;
         }
 
@@ -281,7 +282,7 @@ public class KntServerCOMCtrl : CtrlBase, IDisposable
         if(RunningService == true)
         {
             if (_serverCOMView != null)
-                _serverCOMView.ShowInfo("Service is already running.");
+                _serverCOMView.ShowInfo(WinTexts.KntServerCOM_AlreadyRunning);
             return true;
         }
 
@@ -290,7 +291,7 @@ public class KntServerCOMCtrl : CtrlBase, IDisposable
         try
         {
             if (!SerialPort.GetPortNames().Contains(PortName, StringComparer.OrdinalIgnoreCase))
-                return FailStart($"The port '{PortName}' is not available on this computer.");
+                return FailStart(string.Format(WinTexts.KntServerCOM_PortNotAvailable, PortName));
 
             _serialPort = new SerialPort(PortName, BaudRate, (System.IO.Ports.Parity)Parity, DataBits,
                 (System.IO.Ports.StopBits)StopBits);
@@ -303,7 +304,7 @@ public class KntServerCOMCtrl : CtrlBase, IDisposable
         catch (Exception ex)
         {
             _serialPort?.Dispose();
-            return FailStart($"The port '{PortName}' could not be opened: {ex.Message}");
+            return FailStart(string.Format(WinTexts.KntServerCOM_PortNotOpened, PortName, ex.Message));
         }
 
         _cancellationTokenSource = new CancellationTokenSource();
@@ -831,7 +832,7 @@ public class KntServerCOMCtrl : CtrlBase, IDisposable
         }
         else
         {
-            ServerCOMView.ShowInfo("KntChat controller is no started.");
+            ServerCOMView.ShowInfo(WinTexts.KntServerCOM_NotStarted);
         }
     }
 

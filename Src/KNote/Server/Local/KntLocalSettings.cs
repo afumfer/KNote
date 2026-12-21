@@ -15,6 +15,7 @@ using KNote.Server.Helpers;
 using Microsoft.Extensions.Configuration;
 using Microsoft.Extensions.Logging;
 using Microsoft.Extensions.Options;
+using KNote.Server.Resources;
 
 namespace KNote.Server.Local;
 
@@ -111,10 +112,10 @@ public class KntLocalSettings
             }
             catch (Exception ex)
             {
-                return Failed(result, $"The database could not be opened: {ex.Message}");
+                return Failed(result, string.Format(ServerTexts.LocalSettings_TheDatabaseCouldNotBeOpened, ex.Message));
             }
             if (_repositories.Find(repositoryId) != null)
-                return Failed(result, "This database is already linked.");
+                return Failed(result, ServerTexts.LocalSettings_ThisDatabaseIsAlreadyLinked);
 
             var file = _localData.ReadConfig();
             var items = Array(file, "Repositories");
@@ -127,7 +128,7 @@ public class KntLocalSettings
                 items.RemoveAt(items.Count - 1);
                 _localData.WriteConfig(file);
                 await ApplyAsync();
-                return Failed(result, problems.Count > 0 ? string.Join(" ", problems) : "The repository could not be linked (see the server's log).");
+                return Failed(result, problems.Count > 0 ? string.Join(" ", problems) : ServerTexts.LocalSettings_TheRepositoryCouldNotBeLinked);
             }
         }
         finally
@@ -152,9 +153,9 @@ public class KntLocalSettings
         ChangeRepositoriesAsync(index, (items, entry) =>
         {
             if (items.Count == 1)
-                return "The last repository can't be unlinked.";
+                return ServerTexts.LocalSettings_TheLastRepositoryCanTBe;
             if (entry != null && entry.RepositoryId == sessionRepositoryId)
-                return "This is the repository of your session: sign in to another repository before unlinking it.";
+                return ServerTexts.LocalSettings_ThisIsTheRepositoryOfYour;
 
             var wasDefault = items[index]?["IsDefault"]?.GetValue<bool>() == true;
             items.RemoveAt(index);
@@ -168,11 +169,11 @@ public class KntLocalSettings
     {
         var result = new Result<List<LocalRepositoryDto>>();
         if (string.IsNullOrWhiteSpace(name))
-            return Failed(result, "The name is required.");
+            return Failed(result, ServerTexts.LocalSettings_TheNameIsRequired);
 
         var entry = (await GetRepositoriesAsync()).ElementAtOrDefault(index) is { RepositoryId: Guid id } ? _repositories.Find(id) : null;
         if (entry == null)
-            return Failed(result, "The repository is not open: it can't be renamed.");
+            return Failed(result, ServerTexts.LocalSettings_TheRepositoryIsNotOpenIt);
 
         using (var service = _repositories.CreateService(entry, null, null))
         {
@@ -198,7 +199,7 @@ public class KntLocalSettings
             var file = _localData.ReadConfig();
             var items = Array(file, "Repositories");
             if (index < 0 || index >= items.Count)
-                return Failed(result, "There is no such repository.");
+                return Failed(result, ServerTexts.LocalSettings_ThereIsNoSuchRepository);
 
             var connectionString = TryUnprotect(Text(items[index]!.AsObject(), "ConnectionString"));
             var entry = _repositories.All.FirstOrDefault(e => e.RepositoryRef.ConnectionString == connectionString);
@@ -232,13 +233,13 @@ public class KntLocalSettings
             if (string.IsNullOrEmpty(path))
             {
                 if (string.IsNullOrEmpty(name))
-                    return (null, "The name of the new repository is required.");
+                    return (null, ServerTexts.LocalSettings_TheNameOfTheNewRepository);
                 path = Path.Combine(_localData.DataFolder, FileNameOf(name) + ".db");
                 if (File.Exists(path))
-                    return (null, $"There is already a database called {Path.GetFileName(path)} in the data folder: choose another name.");
+                    return (null, string.Format(ServerTexts.LocalSettings_ThereIsAlreadyADatabaseCalled, Path.GetFileName(path)));
             }
             else if (!File.Exists(path))
-                return (null, $"There is no database file at {path}.");
+                return (null, string.Format(ServerTexts.LocalSettings_ThereIsNoDatabaseFileAt, path));
 
             connectionString = $"Data Source={Path.GetFullPath(path)}";
             defaultFolderName = FileNameOf(string.IsNullOrEmpty(name) ? Path.GetFileNameWithoutExtension(path) : name);
@@ -247,11 +248,11 @@ public class KntLocalSettings
         {
             connectionString = add.ConnectionString?.Trim();
             if (string.IsNullOrEmpty(connectionString))
-                return (null, "The connection string is required.");
+                return (null, ServerTexts.LocalSettings_TheConnectionStringIsRequired);
             defaultFolderName = FileNameOf(string.IsNullOrEmpty(name) ? DescribeDatabase(SqlServer, connectionString) : name);
         }
         else
-            return (null, $"The database must be {Sqlite} or {SqlServer}.");
+            return (null, string.Format(ServerTexts.LocalSettings_TheDatabaseMustBeOr, Sqlite, SqlServer));
 
         return (new KntRepositoryConfig
         {
@@ -339,7 +340,7 @@ public class KntLocalSettings
         }
         var repeated = providers.GroupBy(p => p.Alias.Trim(), StringComparer.OrdinalIgnoreCase).FirstOrDefault(g => g.Count() > 1);
         if (repeated != null)
-            return Failed(result, $"There are two AI providers called {repeated.Key}.");
+            return Failed(result, string.Format(ServerTexts.LocalSettings_ThereAreTwoAIProvidersCalled, repeated.Key));
 
         await _writing.WaitAsync();
         try
@@ -388,7 +389,7 @@ public class KntLocalSettings
     public async Task<Result<string>> TestAiProviderAsync(LocalAiProviderDto provider, CancellationToken cancellationToken)
     {
         if (provider == null)
-            return Failed(new Result<string>(), "There is no AI provider to test.");
+            return Failed(new Result<string>(), ServerTexts.LocalSettings_ThereIsNoAIProviderTo);
 
         var current = AiProvidersOf(_localData.ReadConfig());
         string Stored(string name)
@@ -462,7 +463,7 @@ public class KntLocalSettings
     {
         var result = new Result<LocalEmailSettingsDto>();
         if (settings.Port < 1 || settings.Port > 65535)
-            return Failed(result, "The port of the SMTP server is not valid.");
+            return Failed(result, ServerTexts.LocalSettings_ThePortOfTheSMTPServer);
 
         await _writing.WaitAsync();
         try
@@ -537,7 +538,7 @@ public class KntLocalSettings
     {
         var result = new Result<LocalServerSettingsDto>();
         if (port < 1024 || port > 65535)
-            return Failed(result, "The port must be between 1024 and 65535.");
+            return Failed(result, ServerTexts.LocalSettings_ThePortMustBeBetween1024);
 
         await _writing.WaitAsync();
         try

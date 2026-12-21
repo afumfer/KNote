@@ -4,6 +4,7 @@ using System.ComponentModel.DataAnnotations;
 using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
+using KNote.Model.Resources;
 
 namespace KNote.Model.Dto;
 
@@ -24,7 +25,7 @@ public class ResourceInfoDto : SmartModelDtoBase
     }
 
     private string _name;
-    [Required(ErrorMessage = KMSG)]
+    [KntRequired]
     [MaxLength(1024)]
     public string Name
     {
@@ -247,7 +248,7 @@ public class ResourceInfoDto : SmartModelDtoBase
         if (_contentBase64 == null && ResourceId == Guid.Empty)
         {
             results.Add(new ValidationResult
-             ("If the content is in the database, you must enter its content in base 64  "
+             (KntTexts.ResourceInfo_IfTheContentIsInThe
              , new[] { "ContentBase64" }));
         }
 

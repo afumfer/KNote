@@ -1,6 +1,7 @@
 using KNote.ClientWin.Core;
 using KNote.Model;
 using KNote.Service.Core;
+using KNote.ClientWin.Resources;
 
 namespace KNote.ClientWin.Controllers;
 
@@ -17,7 +18,7 @@ public class LoginCtrl : CtrlEditorBase<IViewEditor<LoginModel>, LoginModel>
 
     public LoginCtrl(Store store) : base(store)
     {
-        ControllerName = "Sign in";
+        ControllerName = WinTexts.LoginForm_Text;
     }
 
     #endregion
@@ -30,12 +31,7 @@ public class LoginCtrl : CtrlEditorBase<IViewEditor<LoginModel>, LoginModel>
     // "Forgot your password?": the user and its password are in each repository, opened here directly, so there is
     // no email to send a link from: only who can set a new one.
     public string ForgotPasswordHelp =>
-        $"Your user and its password are kept in each of your repositories. To set a new password:{Environment.NewLine}{Environment.NewLine}" +
-        $"- Ask an administrator of each repository to set it (File > Repositories > Edit repository properties > Users, " +
-        $"edit your user > Reset password).{Environment.NewLine}" +
-        $"- If a repository is also used by the {KntConst.AppName} web app, use \"Forgot your password?\" there: it sends a link " +
-        $"to your email.{Environment.NewLine}" +
-        $"- Or use your Windows account ({WindowsUserName}) instead, if your repositories have that user.";
+        string.Format(WinTexts.Login_YourUserAndItsPasswordAre, Environment.NewLine, Environment.NewLine, Environment.NewLine, KntConst.AppName, Environment.NewLine, WindowsUserName);
 
     #endregion
 

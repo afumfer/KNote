@@ -26,7 +26,7 @@ public class KLogDto : SmartModelDtoBase
     }
 
     private Guid _entityId;
-    [Required(ErrorMessage = KMSG)]
+    [KntRequired]
     public Guid EntityId
     {
         get { return _entityId; }
@@ -41,7 +41,7 @@ public class KLogDto : SmartModelDtoBase
     }
 
     private string _entityName;
-    [Required(ErrorMessage = KMSG)]
+    [KntRequired]
     [MaxLength(64)]
     public string EntityName
     {
@@ -57,7 +57,7 @@ public class KLogDto : SmartModelDtoBase
     }
 
     private DateTime _registryDateTime;
-    [Required(ErrorMessage = KMSG)]
+    [KntRequired]
     public DateTime RegistryDateTime
     {
         get { return _registryDateTime; }
@@ -72,7 +72,7 @@ public class KLogDto : SmartModelDtoBase
     }
 
     private string _registryMessage;
-    [Required(ErrorMessage = KMSG)]
+    [KntRequired]
     public string RegistryMessage
     {
         get { return _registryMessage; }

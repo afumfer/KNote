@@ -1,5 +1,6 @@
 using System;
 using System.Text.RegularExpressions;
+using KNote.Model.Resources;
 
 namespace KNote.Model;
 
@@ -17,8 +18,8 @@ public static class AiTranscriptionRules
     // What the model answers for a page without text (TranscribePage's rules).
     public const string NoText = "(no text)";
 
-    public const string NoTextMessage = "The page could not be transcribed: the model gave no text.";
-    public const string NotPendingMessage = "The page is not pending of a transcription: it was transcribed or the document was read again.";
+    public static string NoTextMessage => KntTexts.AiTranscription_ThePageCouldNotBeTranscribed;
+    public static string NotPendingMessage => KntTexts.AiTranscription_ThePageIsNotPendingOf;
 
     private static readonly Regex Image = new(@"!\[[^\]\n]*\]\([^)\n]*\)", RegexOptions.Compiled);
     private static readonly Regex Fence = new(@"^```[a-zA-Z]*\s*\n(?<body>[\s\S]*?)\n```\s*$", RegexOptions.Compiled);

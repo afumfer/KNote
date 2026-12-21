@@ -10,21 +10,21 @@
             <div>
                 @if (Single)
                 {
-                    <text>The @(AnyDocument ? "document" : "photo") will be @(AnyDocument ? "summarized" : "described") by <b>@Describer.Model</b>.</text>
+                    @KntMarkup.Format(AnyDocument ? WebTexts.DescribeWithAiDialog_TheDocumentWillBeSummarizedBy : WebTexts.DescribeWithAiDialog_ThePhotoWillBeDescribedBy, KntMarkup.Bold(Describer.Model))
                 }
                 else
                 {
-                    <text>@What will be processed by <b>@Describer.Model</b>, one after another.</text>
+                    @KntMarkup.Format(WebTexts.DescribeWithAiDialog_WillBeProcessedBy, What, KntMarkup.Bold(Describer.Model))
                 }
             </div>
             @if (AnyDocument)
             {
-                <RadzenText TextStyle="TextStyle.Caption">A document not read yet is read first. A scanned one without text waits for the transcription of its pages.</RadzenText>
+                <RadzenText TextStyle="TextStyle.Caption">@WebTexts.DescribeWithAiDialog_ADocumentNotReadYetIs</RadzenText>
             }
             @if (Describer.IsPaid)
             {
                 <RadzenAlert AlertStyle="AlertStyle.Warning" Variant="Variant.Flat" Shade="Shade.Lighter" AllowClose="false">
-                    @Describer.Model is a paid model: @SentWhat sent to @Describer.Provider.
+                    @string.Format(PaidText, Describer.Model, Describer.Provider)
                 </RadzenAlert>
             }
             @if (PersonPhotos + PersonDocuments > 0)
@@ -32,7 +32,7 @@
                 @if (Single)
                 {
                     <RadzenAlert AlertStyle="AlertStyle.Warning" Variant="Variant.Flat" Shade="Shade.Lighter" AllowClose="false">
-                        Its description was written by a person and is not locked: the AI will use it (its names and facts) to write its own, which replaces it. It can't be undone.
+                        @WebTexts.DescribeWithAiDialog_ItsDescriptionWasWrittenByA
                     </RadzenAlert>
                 }
                 else
@@ -50,8 +50,8 @@
         </RadzenStack>
     </ChildContent>
     <Footer>
-        <RadzenButton Text="Cancel" Click="() => dialogService.Close(null)" ButtonStyle="ButtonStyle.Base" Variant="Variant.Text" />
-        <RadzenButton Text="@(Single && AnyDocument ? "Summarize" : "Describe")" Icon="auto_awesome" ButtonStyle="ButtonStyle.Primary"
+        <RadzenButton Text="@WebTexts.Folder_Cancel" Click="() => dialogService.Close(null)" ButtonStyle="ButtonStyle.Base" Variant="Variant.Text" />
+        <RadzenButton Text="@(Single && AnyDocument ? WebTexts.DescribeWithAiDialog_Summarize : WebTexts.DescribeWithAiDialog_Describe)" Icon="auto_awesome" ButtonStyle="ButtonStyle.Primary"
                       Click="() => dialogService.Close(Single ? EnumPersonDescriptions.Replace : choice)" />
     </Footer>
 </KntDialogFrame>
@@ -71,7 +71,7 @@
 
     private bool AnyDocument => Documents + PersonDocuments > 0;
 
-    private string Title => !Single ? ResourceProcessingTexts.DescribeWithAi : AnyDocument ? "Short summary of the document" : "Describe photo";
+    private string Title => !Single ? ResourceProcessingTexts.DescribeWithAi : AnyDocument ? WebTexts.NoteWebApi_ShortSummaryOfTheDocument : WebTexts.NoteWebApi_DescribePhoto;
 
     private string What
     {
@@ -83,12 +83,13 @@
                 parts.Add(ResourceProcessingTexts.Photos(Photos));
             if (Documents > 0)
                 parts.Add(ResourceProcessingTexts.Documents(Documents));
-            return parts.Count > 0 ? string.Join(" and ", parts) : "The resources chosen below";
+            return parts.Count == 2 ? string.Format(KntTexts.ResourceProcessing_And, parts[0], parts[1])
+                : parts.Count == 1 ? parts[0] : WebTexts.DescribeWithAiDialog_TheResourcesChosenBelow;
         }
     }
 
-    private string SentWhat =>
-        Photos + PersonPhotos > 0 && Documents + PersonDocuments > 0 ? "the photos and the documents are"
-        : Documents + PersonDocuments > 0 ? (Single ? "the document is" : "the documents are")
-        : Single ? "the photo is" : "the photos are";
+    private string PaidText =>
+        Photos + PersonPhotos > 0 && Documents + PersonDocuments > 0 ? WebTexts.DescribeWithAiDialog_PaidPhotosAndDocuments
+        : Documents + PersonDocuments > 0 ? (Single ? WebTexts.DescribeWithAiDialog_PaidDocument : WebTexts.DescribeWithAiDialog_PaidDocuments)
+        : Single ? WebTexts.DescribeWithAiDialog_PaidPhoto : WebTexts.DescribeWithAiDialog_PaidPhotos;
 }

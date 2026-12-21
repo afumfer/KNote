@@ -4,6 +4,7 @@ using KNote.ClientWin.Utils;
 using KNote.Model;
 using KNote.Model.Core;
 using KNote.Model.Dto;
+using KNote.ClientWin.Resources;
 
 namespace KNote.ClientWin.Views;
 
@@ -52,7 +53,7 @@ public class RepositoryChangesForm : KntForm, IViewRepositoryChanges
         AutoScaleDimensions = new SizeF(7F, 15F);
         AutoScaleMode = AutoScaleMode.Font;
         StartPosition = FormStartPosition.CenterParent;
-        ClientSize = new Size(1000, 600);
+        ClientSize = new Size(1100, 600);
         MinimumSize = new Size(640, 360);
         ShowInTaskbar = false;
         MinimizeBox = false;
@@ -63,26 +64,30 @@ public class RepositoryChangesForm : KntForm, IViewRepositoryChanges
         _action = new ComboBox { DropDownStyle = ComboBoxStyle.DropDownList, Width = 100 };
         _who = new ComboBox { DropDownStyle = ComboBoxStyle.DropDownList, Width = 130 };
         _origin = new ComboBox { DropDownStyle = ComboBoxStyle.DropDownList, Width = 100 };
-        _action.Items.Add(new Choice("", "All"));
+        _action.Items.Add(new Choice("", WinTexts.RepositoryChanges_All));
         foreach (var action in HistoryRules.ChangeActions)
             _action.Items.Add(new Choice(action.ActionType, action.Text));
-        _origin.Items.Add(new Choice("", "Any"));
+        _origin.Items.Add(new Choice("", WinTexts.RepositoryChanges_Any));
         foreach (var origin in Enum.GetNames<EnumHistoryOrigin>())
             _origin.Items.Add(new Choice(origin, origin));
 
         var filters = new FlowLayoutPanel { Dock = DockStyle.Top, AutoSize = true, Padding = new Padding(8, 8, 8, 4), WrapContents = true };
         void AddFilter(string label, Control control)
         {
-            filters.Controls.Add(new Label { Text = label, AutoSize = true, Margin = new Padding(6, 7, 3, 3) });
+            // Both in a panel, so that a narrow window doesn't leave the label in one line and its box in the next one.
+            var filter = new FlowLayoutPanel { AutoSize = true, WrapContents = false, Margin = new Padding(0) };
+            // Centered in the line (Anchor without Top nor Bottom), as its box.
+            filter.Controls.Add(new Label { Text = label, AutoSize = true, Anchor = AnchorStyles.Left, Margin = new Padding(6, 3, 3, 3) });
             control.Margin = new Padding(0, 3, 6, 3);
-            filters.Controls.Add(control);
+            filter.Controls.Add(control);
+            filters.Controls.Add(filter);
         }
-        AddFilter("Period from:", _from);
-        AddFilter("to:", _to);
-        AddFilter("What:", _what);
-        AddFilter("Action:", _action);
-        AddFilter("Who:", _who);
-        AddFilter("From:", _origin);
+        AddFilter(WinTexts.RepositoryChanges_PeriodFrom, _from);
+        AddFilter(WinTexts.RepositoryChanges_FilterTo, _to);
+        AddFilter(WinTexts.RepositoryChanges_FilterWhat, _what);
+        AddFilter(WinTexts.RepositoryChanges_FilterAction, _action);
+        AddFilter(WinTexts.RepositoryChanges_FilterWho, _who);
+        AddFilter(WinTexts.RepositoryChanges_FilterOrigin, _origin);
         _from.ValueChanged += async (s, e) => await FilterChangedAsync();
         _to.ValueChanged += async (s, e) => await FilterChangedAsync();
         foreach (var combo in new[] { _what, _action, _who, _origin })
@@ -90,25 +95,25 @@ public class RepositoryChangesForm : KntForm, IViewRepositoryChanges
 
         _list = new ListView { Dock = DockStyle.Fill, MultiSelect = false, HideSelection = false, FullRowSelect = true, ShowItemToolTips = true };
         ListViewStyle.ApplyStandard(_list);
-        _list.Columns.Add("When", 150, HorizontalAlignment.Left);
-        _list.Columns.Add("Who", 100, HorizontalAlignment.Left);
-        _list.Columns.Add("From", 80, HorizontalAlignment.Left);
-        _list.Columns.Add("What", 230, HorizontalAlignment.Left);
-        _list.Columns.Add("Change", 400, HorizontalAlignment.Left);
-        _list.Columns.Add("State", 170, HorizontalAlignment.Left);
+        _list.Columns.Add(WinTexts.BackgroundJobs_When, LogicalToDeviceUnits(150), HorizontalAlignment.Left);
+        _list.Columns.Add(WinTexts.NoteEditor_Who, LogicalToDeviceUnits(100), HorizontalAlignment.Left);
+        _list.Columns.Add(WinTexts.Common_Origin, LogicalToDeviceUnits(80), HorizontalAlignment.Left);
+        _list.Columns.Add(WinTexts.RepositoryChanges_What, LogicalToDeviceUnits(230), HorizontalAlignment.Left);
+        _list.Columns.Add(WinTexts.NoteEditor_Change, LogicalToDeviceUnits(400), HorizontalAlignment.Left);
+        _list.Columns.Add(WinTexts.AtlasForm_ColumnState, LogicalToDeviceUnits(170), HorizontalAlignment.Left);
         _list.Resize += (s, e) => ListViewColumnResizer.Resize(_list, ChangeColumnIndex);
         _list.SelectedIndexChanged += (s, e) => UpdateButtons();
         _list.DoubleClick += async (s, e) => await _ctrl.OpenNoteAsync(Selected());
 
         var buttons = new FlowLayoutPanel { Dock = DockStyle.Bottom, FlowDirection = FlowDirection.RightToLeft, AutoSize = true, Padding = new Padding(6) };
-        var close = FooterButtons.Create("Close");
+        var close = FooterButtons.Create(WinTexts.ReportPreviewForm_ButtonClose);
         close.DialogResult = DialogResult.OK;
-        _deletedNotes = FooterButtons.Create("Recover deleted notes ...");
-        var refresh = FooterButtons.Create("Refresh");
-        _more = FooterButtons.Create("Show more");
-        _seeVersion = FooterButtons.Create("See this version");
+        _deletedNotes = FooterButtons.Create(WinTexts.Management_RecoverDeletedNotes);
+        var refresh = FooterButtons.Create(WinTexts.BackgroundJobs_Refresh);
+        _more = FooterButtons.Create(WinTexts.BackgroundJobs_ShowMore);
+        _seeVersion = FooterButtons.Create(WinTexts.DeletedNotes_SeeThisVersion);
         // Measured with the longest of its texts (FitTexts): a row of a background job can say «Open note ...».
-        _open = FooterButtons.Create("Open note ...");
+        _open = FooterButtons.Create(WinTexts.JobNotesOpener_OpenNote);
         _status = new Label { AutoSize = true, Anchor = AnchorStyles.Left, Margin = new Padding(3, 8, 12, 3), ForeColor = SystemColors.GrayText };
         _open.Click += async (s, e) => await _ctrl.OpenNoteAsync(Selected());
         _seeVersion.Click += async (s, e) => await _ctrl.ShowVersionAsync(Selected());
@@ -128,7 +133,10 @@ public class RepositoryChangesForm : KntForm, IViewRepositoryChanges
         // What the states of the rows mean (the tones of their rows), between the list and the buttons.
         _legend = new HistoryStatesLegend { Dock = DockStyle.Bottom, Padding = new Padding(10, 2, 8, 2) };
 
-        Controls.Add(_list);
+        // The list doesn't touch the sides of the window.
+        var listPanel = new Panel { Dock = DockStyle.Fill, Padding = new Padding(4, 0, 4, 0) };
+        listPanel.Controls.Add(_list);
+        Controls.Add(listPanel);
         Controls.Add(_legend);
         Controls.Add(buttons);
         Controls.Add(filters);
@@ -147,9 +155,9 @@ public class RepositoryChangesForm : KntForm, IViewRepositoryChanges
         {
             _from.Value = _ctrl.Query.From.Date;
             _to.Value = _ctrl.Query.To.Date;
-            FillChoices(_what, new[] { new Choice("", "All") }
+            FillChoices(_what, new[] { new Choice("", WinTexts.RepositoryChanges_All) }
                 .Concat(HistoryRules.ChangeKinds(_ctrl.StructureIncluded).Select(k => new Choice(k.EntityName, k.Text))), _ctrl.Query.EntityName);
-            FillChoices(_who, new[] { new Choice("", "Everybody") }.Concat(_ctrl.Users.Select(u => new Choice(u, u))), _ctrl.Query.UserName);
+            FillChoices(_who, new[] { new Choice("", WinTexts.RepositoryChanges_Everybody) }.Concat(_ctrl.Users.Select(u => new Choice(u, u))), _ctrl.Query.UserName);
             SelectChoice(_action, _ctrl.Query.ActionType);
             SelectChoice(_origin, _ctrl.Query.Origin);
         }
@@ -244,7 +252,7 @@ public class RepositoryChangesForm : KntForm, IViewRepositoryChanges
     private async Task ReloadAsync()
     {
         var version = ++_version;
-        _status.Text = "Loading the changes…";
+        _status.Text = WinTexts.RepositoryChanges_LoadingTheChanges;
         // What it showed, greyed out until the new list arrives: the filter was heard.
         _list.Enabled = false;
         var loaded = await _ctrl.LoadAsync();

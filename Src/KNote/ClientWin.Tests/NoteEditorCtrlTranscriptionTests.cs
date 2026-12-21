@@ -27,7 +27,7 @@ public class NoteEditorCtrlTranscriptionTests
         public int ModelCalls { get; set; }
     }
 
-    private static async Task<(NoteEditorCtrl Ctrl, Calls Calls)> CreateCtrlAsync(string? pendingError = null)
+    private static async Task<(NoteEditorCtrl Ctrl, Calls Calls)> CreateCtrlAsync(bool notPending = false)
     {
         var factoryViews = new TestFactoryViews();
         factoryViews.Registry.Register<NoteEditorCtrl, IViewNoteEditorEmbeddable<NoteExtendedDto>>(c => new FakeNoteEditorView());
@@ -40,8 +40,8 @@ public class NoteEditorCtrlTranscriptionTests
         content.GetPageContextAsyncImpl = (id, page) =>
         {
             var result = new Result<PageTranscriptionContextDto>();
-            if (page == 3 && pendingError != null)
-                result.AddErrorMessage(pendingError);
+            if (page == 3 && notPending)
+                result.AddError(KntErrorCodes.NotPendingTranscription, AiTranscriptionRules.NotPendingMessage);
             else
                 result.Entity = new PageTranscriptionContextDto
                 {
@@ -95,7 +95,7 @@ public class NoteEditorCtrlTranscriptionTests
     [TestMethod]
     public async Task ThePages_AreTranscribed_AndADocumentThatWaited_IsSummarized()
     {
-        var (ctrl, calls) = await CreateCtrlAsync(pendingError: AiTranscriptionRules.NotPendingMessage);
+        var (ctrl, calls) = await CreateCtrlAsync(notPending: true);
         var document = Document();
         var steps = new List<string>();
 

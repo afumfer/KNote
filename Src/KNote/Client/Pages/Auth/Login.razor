@@ -12,27 +12,27 @@
 
     <DataAnnotationsValidator />
 
-    <KntDialogFrame Icon="login" Title="@(ChangingRepository ? "Change repository" : "Sign in")"
-                    Subtitle="@(ChangingRepository ? "Sign in again to choose another repository." : $"Welcome to {KntConst.AppName}.")">
+    <KntDialogFrame Icon="login" Title="@(ChangingRepository ? WebTexts.SignIn_ChangeRepository : WebTexts.AccessDenied_SignIn)"
+                    Subtitle="@(ChangingRepository ? WebTexts.Login_SignInAgainToChooseAnother : string.Format(WebTexts.Login_WelcomeTo, KntConst.AppName))">
         <ChildContent>
             <RadzenStack Gap="1rem">
-                <KntField Label="User name" Component="UserName" Required="true">
+                <KntField Label="@WebTexts.Login_UserName" Component="UserName" Required="true">
                     <RadzenTextBox Name="UserName" @bind-Value="@user.UserName" AutoCompleteType="AutoCompleteType.Username" />
                     <ValidationMessage For="@(() => user.UserName)" />
                 </KntField>
-                <KntField Label="Password" Component="Password" Required="true">
+                <KntField Label="@WebTexts.Login_Password" Component="Password" Required="true">
                     <RadzenPassword Name="Password" @bind-Value="@user.Password" AutoCompleteType="AutoCompleteType.CurrentPassword" />
                     <ValidationMessage For="@(() => user.Password)" />
                 </KntField>
                 <RadzenStack Orientation="Orientation.Horizontal">
-                    <RadzenButton Text="Forgot your password?" Click="OnForgotPassword" ButtonStyle="ButtonStyle.Primary" Variant="Variant.Text"
+                    <RadzenButton Text="@WebTexts.UserWebApi_ForgotYourPassword" Click="OnForgotPassword" ButtonStyle="ButtonStyle.Primary" Variant="Variant.Text"
                                   Size="ButtonSize.Small" />
                 </RadzenStack>
             </RadzenStack>
         </ChildContent>
         <Footer>
-            <RadzenButton Text="Cancel" Click="() => OnCancel()" ButtonStyle="ButtonStyle.Base" Variant="Variant.Text" />
-            <RadzenButton Text="Sign in" Icon="login" ButtonType="ButtonType.Submit" ButtonStyle="ButtonStyle.Primary" />
+            <RadzenButton Text="@WebTexts.Folder_Cancel" Click="() => OnCancel()" ButtonStyle="ButtonStyle.Base" Variant="Variant.Text" />
+            <RadzenButton Text="@WebTexts.AccessDenied_SignIn" Icon="login" ButtonType="ButtonType.Submit" ButtonStyle="ButtonStyle.Primary" />
         </Footer>
     </KntDialogFrame>
 
@@ -54,7 +54,7 @@
         bool formIsValid = formContext.Validate();
         if (formIsValid == false)
         {
-            notificationService.Notify(new NotificationMessage { Severity = NotificationSeverity.Error, Summary = "Login user.", Detail =  "Incorrect data, check the required attributes.", Duration = 12000 });
+            notificationService.Notify(new NotificationMessage { Severity = NotificationSeverity.Error, Summary = WebTexts.SignIn_LoginUser, Detail =  WebTexts.Folder_IncorrectDataCheckTheRequiredAttributes, Duration = 12000 });
             return;
         }
 
@@ -68,7 +68,7 @@
 
     // On top of this dialog, which stays open to sign in afterwards.
     private async Task OnForgotPassword() =>
-        await dialogService.OpenAsync<ForgotPassword>("Forgot your password?",
+        await dialogService.OpenAsync<ForgotPassword>(WebTexts.UserWebApi_ForgotYourPassword,
             new Dictionary<string, object?>() { { "UserName", user.UserName } },
             KntDialogs.Framed(KntDialogs.Small()));
 

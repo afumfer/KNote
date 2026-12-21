@@ -1,4 +1,5 @@
 using KNote.Model.Dto;
+using KNote.Reports.Resources;
 using KNote.Service.Core;
 using Microsoft.Extensions.Logging;
 
@@ -51,9 +52,9 @@ public class NotesListContext
 
     public string Heading => Source switch
     {
-        NotesListSource.Folder => string.IsNullOrWhiteSpace(FolderPath) ? "(No folder selected)" : FolderPath,
-        NotesListSource.Search => $"Search: {SearchText}",
-        _ => $"Filter: {FilterCriteriaText(" · ")}"
+        NotesListSource.Folder => string.IsNullOrWhiteSpace(FolderPath) ? ReportTexts.List_NoFolderSelected : FolderPath,
+        NotesListSource.Search => string.Format(ReportTexts.List_SearchHeading, SearchText),
+        _ => string.Format(ReportTexts.List_FilterHeading, FilterCriteriaText(" · "))
     };
 
     public string Subheading
@@ -63,25 +64,26 @@ public class NotesListContext
             var parts = new List<string>();
 
             if (Source == NotesListSource.Folder && FolderNumber != null)
-                parts.Add($"Folder number {FolderNumber}");
+                parts.Add(string.Format(ReportTexts.List_FolderNumber, FolderNumber));
             else if (Source == NotesListSource.Search)
-                parts.Add(SearchByMeaning ? "Searched by meaning" : $"Searched in: {SearchScope}");
+                parts.Add(SearchByMeaning ? ReportTexts.List_SearchedByMeaning : string.Format(ReportTexts.List_SearchedIn, SearchScope));
 
             if (!string.IsNullOrWhiteSpace(TextFilter))
-                parts.Add($"List text filter: {TextFilter.Trim()}");
+                parts.Add(string.Format(ReportTexts.Report_ListTextFilter, TextFilter.Trim()));
 
             return parts.Count > 0 ? string.Join(" · ", parts) : null;
         }
     }
 
     // Base of the proposed file name (without extension, not yet sanitized - see ReportFileName).
-    public string FileNameBase(DateTime date, string prefix = "Notes")
+    public string FileNameBase(DateTime date, string prefix = null)
     {
+        prefix ??= ReportTexts.List_FileNamePrefix;
         var what = Source switch
         {
             NotesListSource.Folder => FolderPath,
-            NotesListSource.Search => $"Search {SearchText}",
-            _ => $"Filter {FilterCriteriaText(" ")}"
+            NotesListSource.Search => string.Format(ReportTexts.List_FileSearch, SearchText),
+            _ => string.Format(ReportTexts.List_FileFilter, FilterCriteriaText(" "))
         };
 
         if (!string.IsNullOrWhiteSpace(TextFilter))
@@ -97,20 +99,21 @@ public class NotesListContext
         var criteria = new List<ReportMetaItem>();
 
         if (!string.IsNullOrWhiteSpace(notesFilter.Topic))
-            criteria.Add(new ReportMetaItem("Topic", notesFilter.Topic.Trim()));
+            criteria.Add(new ReportMetaItem(ReportTexts.Field_Topic, notesFilter.Topic.Trim()));
         if (!string.IsNullOrWhiteSpace(notesFilter.Description))
         {
             // 4.6a: where else it was looked for.
-            var also = new List<string>();
-            if (notesFilter.SearchInNoteTasks)
-                also.Add("the tasks");
-            if (notesFilter.SearchInResources)
-                also.Add("the resources");
-            criteria.Add(new ReportMetaItem("Description",
-                notesFilter.Description.Trim() + (also.Count > 0 ? $" (also in {string.Join(" and ", also)})" : "")));
+            var description = notesFilter.Description.Trim();
+            criteria.Add(new ReportMetaItem(ReportTexts.Field_Description, (notesFilter.SearchInNoteTasks, notesFilter.SearchInResources) switch
+            {
+                (true, true) => string.Format(ReportTexts.List_DescriptionAlsoBoth, description),
+                (true, false) => string.Format(ReportTexts.List_DescriptionAlsoTasks, description),
+                (false, true) => string.Format(ReportTexts.List_DescriptionAlsoResources, description),
+                _ => description
+            }));
         }
         if (!string.IsNullOrWhiteSpace(notesFilter.Tags))
-            criteria.Add(new ReportMetaItem("Tags", notesFilter.Tags.Trim()));
+            criteria.Add(new ReportMetaItem(ReportTexts.Field_Tags, notesFilter.Tags.Trim()));
 
         if (notesFilter.NoteTypeId != null)
         {
@@ -123,7 +126,7 @@ public class NotesListContext
             {
                 logger?.LogError(ex, "DescribeFilterCriteriaAsync, note type: {message}", ex.Message);
             }
-            criteria.Add(new ReportMetaItem("Note type", noteType ?? "?"));
+            criteria.Add(new ReportMetaItem(ReportTexts.Field_NoteType, noteType ?? "?"));
         }
 
         if (notesFilter.FolderId != null)
@@ -131,14 +134,14 @@ public class NotesListContext
             var folderPath = service == null ? "" : await NoteDetailReportData.GetFolderPathAsync(service, notesFilter.FolderId.Value, logger);
             if (string.IsNullOrEmpty(folderPath))
                 folderPath = "?";
-            criteria.Add(new ReportMetaItem("Folder", notesFilter.IncludeChildFolders ? $"{folderPath} (and subfolders)" : folderPath));
+            criteria.Add(new ReportMetaItem(ReportTexts.Field_Folder, notesFilter.IncludeChildFolders ? string.Format(ReportTexts.List_FolderAndSubfolders, folderPath) : folderPath));
         }
 
         foreach (var atr in notesFilter.AttributesFilter ?? new List<AtrFilterDto>())
-            criteria.Add(new ReportMetaItem(string.IsNullOrWhiteSpace(atr.AtrName) ? "Attribute" : atr.AtrName, atr.Value ?? ""));
+            criteria.Add(new ReportMetaItem(string.IsNullOrWhiteSpace(atr.AtrName) ? ReportTexts.Field_Attribute : atr.AtrName, atr.Value ?? ""));
 
         if (notesFilter.HasMeaningText)
-            criteria.Add(new ReportMetaItem("Talks about", notesFilter.MeaningText.Trim()));
+            criteria.Add(new ReportMetaItem(ReportTexts.List_TalksAbout, notesFilter.MeaningText.Trim()));
 
         return criteria;
     }
@@ -147,19 +150,19 @@ public class NotesListContext
     {
         get
         {
-            var scope = new List<string> { "topic" };
+            var scope = new List<string> { ReportTexts.List_ScopeTopic };
             if (SearchInDescription)
-                scope.Add("description");
+                scope.Add(ReportTexts.List_ScopeDescription);
             if (SearchInNoteTasks)
-                scope.Add("tasks");
+                scope.Add(ReportTexts.List_ScopeTasks);
             if (SearchInResources)
-                scope.Add("resources");
+                scope.Add(ReportTexts.List_ScopeResources);
             return string.Join(", ", scope);
         }
     }
 
     private string FilterCriteriaText(string separator)
         => FilterCriteria.Count == 0
-            ? "(no criteria)"
+            ? ReportTexts.List_NoCriteria
             : string.Join(separator, FilterCriteria.Select(c => $"{c.Label} = {c.Value}"));
 }

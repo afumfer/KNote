@@ -3,6 +3,7 @@ using System.Linq;
 using System.Threading.Tasks;
 using KNote.Model;
 using KNote.Model.Dto;
+using KNote.Service.Resources;
 
 namespace KNote.Service.Core;
 
@@ -30,7 +31,7 @@ internal static class KntSearchEvaluationNotes
                 var resNotes = await service.Notes.GetFilterMinimalAsync(new NotesFilterDto { NoteTypeId = noteTypeId });
                 if (!resNotes.IsValid)
                 {
-                    result.AddListErrorMessage(resNotes.ListErrorMessage);
+                    result.AddErrors(resNotes);
                     return Guid.Empty;
                 }
                 // With several (copies), always the oldest one.
@@ -42,7 +43,7 @@ internal static class KntSearchEvaluationNotes
 
         var resNote = await service.Notes.GetAsync(noteId);
         if (resNote.Entity == null)
-            result.AddErrorMessage("The note of the search test queries could not be read.");
+            result.AddErrorMessage(ServiceTexts.SearchEvaluationNotes_TheNoteOfTheSearchTest);
         return resNote.Entity;
     }
 
@@ -67,7 +68,7 @@ internal static class KntSearchEvaluationNotes
         var resNew = await service.Notes.NewAsync();
         if (!resNew.IsValid)
         {
-            result.AddListErrorMessage(resNew.ListErrorMessage);
+            result.AddErrors(resNew);
             return Guid.Empty;
         }
         var note = resNew.Entity;
@@ -79,7 +80,7 @@ internal static class KntSearchEvaluationNotes
         var resSave = await service.Notes.SaveAsync(note);
         if (!resSave.IsValid)
         {
-            result.AddListErrorMessage(resSave.ListErrorMessage);
+            result.AddErrors(resSave);
             return Guid.Empty;
         }
         return resSave.Entity.NoteId;

@@ -2,6 +2,7 @@ using System.Security.Claims;
 using KNote.Model;
 using Microsoft.AspNetCore.Components.Authorization;
 using Radzen;
+using KNote.Client.Resources;
 
 namespace KNote.Client.Auth;
 
@@ -32,12 +33,12 @@ public class KntAccess
             return true;
 
         var detail = user.Identity?.IsAuthenticated == true
-            ? $"{action} requires the {minimumRole} role or a higher one. If you need it, ask an administrator."
-            : $"{action} requires signing in with a user with the {minimumRole} role or a higher one.";
+            ? string.Format(WebTexts.Access_RequiresTheRoleOrAHigher, action, minimumRole)
+            : string.Format(WebTexts.Access_RequiresSigningInWithAUser, action, minimumRole);
         notificationService.Notify(new NotificationMessage
         {
             Severity = NotificationSeverity.Warning,
-            Summary = "Access denied",
+            Summary = WebTexts.Access_AccessDenied,
             Detail = detail,
             Duration = 6000
         });

@@ -19,18 +19,18 @@
                 </RadzenStack>
             </Template>
             <ChildContent>
-                <RadzenProfileMenuItem Text="My profile" Icon="person" Value="profile" />
-                <RadzenProfileMenuItem Text="Change password" Icon="key" Value="password" />
-                <RadzenProfileMenuItem Text="Change repository" Icon="storage" Value="repository" />
-                <RadzenProfileMenuItem Text="Sign out" Icon="logout" Value="logout" />
+                <RadzenProfileMenuItem Text="@WebTexts.AdminLogin_MyProfile" Icon="person" Value="profile" />
+                <RadzenProfileMenuItem Text="@WebTexts.UserWebApi_ChangePassword" Icon="key" Value="password" />
+                <RadzenProfileMenuItem Text="@WebTexts.SignIn_ChangeRepository" Icon="storage" Value="repository" />
+                <RadzenProfileMenuItem Text="@WebTexts.AdminLogin_SignOut" Icon="logout" Value="logout" />
             </ChildContent>
         </RadzenProfileMenu>
     </Authorized>
     <NotAuthorized>        
         <RadzenIcon Icon="how_to_reg" @onclick="@(() => GoRegister())" class="rz-mx-1" 
-            MouseEnter="@(args => tooltipService.Open(args, "Register", new TooltipOptions(){ Position = TooltipPosition.Bottom }) )" />            
+            MouseEnter="@(args => tooltipService.Open(args, WebTexts.SignIn_Register, new TooltipOptions(){ Position = TooltipPosition.Bottom }) )" />            
         <RadzenIcon Icon="login" @onclick="@(() => GoLogin())" class="rz-mx-1" 
-            MouseEnter="@(args => tooltipService.Open(args, "Login", new TooltipOptions(){ Position = TooltipPosition.Bottom }) )"/>            
+            MouseEnter="@(args => tooltipService.Open(args, WebTexts.AdminLogin_Login, new TooltipOptions(){ Position = TooltipPosition.Bottom }) )"/>            
     </NotAuthorized>
 </AuthorizeView>
 
@@ -46,10 +46,10 @@
         switch (item.Value)
         {
             case "profile":
-                await dialogService.OpenAsync<UserProfile>("My profile", new Dictionary<string, object?>(), KntDialogs.Framed(KntDialogs.Small()));
+                await dialogService.OpenAsync<UserProfile>(WebTexts.AdminLogin_MyProfile, new Dictionary<string, object?>(), KntDialogs.Framed(KntDialogs.Small()));
                 break;
             case "password":
-                await dialogService.OpenAsync<ChangePassword>("Change password", new Dictionary<string, object?>(), KntDialogs.Framed(KntDialogs.Small()));
+                await dialogService.OpenAsync<ChangePassword>(WebTexts.UserWebApi_ChangePassword, new Dictionary<string, object?>(), KntDialogs.Framed(KntDialogs.Small()));
                 break;
             case "repository":
                 await signIn.ChangeRepositoryAsync();

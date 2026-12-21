@@ -12,6 +12,7 @@ public abstract class ResultBase
 
 
     private List<string> _listErrorMessage;
+    private List<string> _errorCodes = new();
     public List<string> ListErrorMessage
     {
         get { return  _listErrorMessage.Select( err => err).ToList(); }
@@ -24,6 +25,13 @@ public abstract class ResultBase
         set { _listErrorMessage = value ?? new List<string>(); }
     }
     
+    /// <summary>The codes (KntErrorCodes) of the errors that the code tells apart; with a setter, so that they go through System.Text.Json too.</summary>
+    public List<string> ErrorCodes
+    {
+        get { return _errorCodes.ToList(); }
+        set { _errorCodes = value ?? new List<string>(); }
+    }
+
     public string ErrorMessage {
         get { return string.Join(" ", _listErrorMessage); }            
     }
@@ -63,6 +71,24 @@ public abstract class ResultBase
         foreach(var errMsg in listErrorMessage)
             _listErrorMessage.Add(errMsg);
     }
+
+    /// <summary>An error that the code tells apart: its code (KntErrorCodes) and its message, in the language of the interface.</summary>
+    public void AddError(string code, string errorMessage)
+    {
+        _errorCodes.Add(code);
+        _listErrorMessage.Add(errorMessage);
+    }
+
+    /// <summary>The errors of another result: its messages and its codes.</summary>
+    public void AddErrors(ResultBase other)
+    {
+        if (other == null)
+            return;
+        _listErrorMessage.AddRange(other._listErrorMessage);
+        _errorCodes.AddRange(other._errorCodes);
+    }
+
+    public bool HasError(string code) => _errorCodes.Contains(code);
 
     #endregion
 }

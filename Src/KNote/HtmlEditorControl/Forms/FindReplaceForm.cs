@@ -6,6 +6,7 @@ using System.ComponentModel;
 using System.Windows.Forms;
 using System.Runtime.Versioning;
 using KntIcons;
+using MSDN.Html.Editor.Resources;
 
 #endregion
 
@@ -50,6 +51,7 @@ namespace MSDN.Html.Editor
 			// Required for Windows Form Designer support
 			//
 			InitializeComponent();
+			ApplyTexts();
 			this.Icon = KntIconProvider.CreateIcon(KntIcon.Search, this.DeviceDpi);
 
 			// Define the initial state of the form assuming a Find command to be displayed first
@@ -98,7 +100,7 @@ namespace MSDN.Html.Editor
 			if (options)
 			{
 				// Form displayed with the options shown
-				this.bOptions.Text = "Less Options";
+				this.bOptions.Text = HtmlEditorTexts.HtmlEditor_LessOptions;
 				this.panelOptions.Visible = true;
                 this.tabControl.Height = TAB_HEIGHT_WITH_OPTION;
                 this.Height = FORM_HEIGHT_WITH_OPTION;
@@ -107,7 +109,7 @@ namespace MSDN.Html.Editor
 			else
 			{
 				// Form displayed without the options shown
-				this.bOptions.Text = "More Options";
+				this.bOptions.Text = HtmlEditorTexts.HtmlEditor_MoreOptions;
 				this.panelOptions.Visible = false;
                 this.tabControl.Height = TAB_HEIGHT_WITHOUT_OPTION;
                 this.Height = FORM_HEIGHT_WITHOUT_OPTION;
@@ -160,7 +162,7 @@ namespace MSDN.Html.Editor
 			// find and replace the given text
 			if (!this.FindReplaceOne(findText, replaceText, this.optionMatchWhole.Checked, this.optionMatchCase.Checked)) 
 			{
-				MessageBox.Show("All occurrences have been replaced!", "Find and Replace");
+				MessageBox.Show(HtmlEditorTexts.HtmlEditor_AllOccurrencesReplaced, HtmlEditorTexts.FindReplaceForm_Text);
 			}
 		
 		} //ReplaceClick
@@ -176,7 +178,7 @@ namespace MSDN.Html.Editor
 			int found = this.FindReplaceAll(findText, replaceText, this.optionMatchWhole.Checked, this.optionMatchCase.Checked);
 
 			// indicate the number of replaces found
-			MessageBox.Show(string.Format("{0} occurrences replaced", found), "Find and Replace");
+			MessageBox.Show(string.Format(HtmlEditorTexts.HtmlEditor_OccurrencesReplaced, found), HtmlEditorTexts.FindReplaceForm_Text);
 		
 		} // ReplaceAllClick
 
@@ -191,7 +193,7 @@ namespace MSDN.Html.Editor
 			// once find has completed indicate to the user success or failure
 			if (!this.FindNext(findText, this.optionMatchWhole.Checked, this.optionMatchCase.Checked))
 			{
-				MessageBox.Show("No more occurrences found!", "Find and Replace");
+				MessageBox.Show(HtmlEditorTexts.HtmlEditor_NoMoreOccurrences, HtmlEditorTexts.FindReplaceForm_Text);
 			}
 		
 		} //FindNextClick

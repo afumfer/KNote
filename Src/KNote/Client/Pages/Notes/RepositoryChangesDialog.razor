@@ -17,64 +17,64 @@
    (the page reads its list again). The dialog takes the window's height (Fill): the filters and the buttons stay in view and only
    the list scrolls. *@
 
-<KntDialogFrame Icon="manage_history" Title="Repository changes" Subtitle="Who changed what, and when" OnClose="Close" Fill="true">
+<KntDialogFrame Icon="manage_history" Title="@WebTexts.NotesUtilsMenu_RepositoryChanges2" Subtitle="@WebTexts.RepositoryChangesDialog_WhoChangedWhatAndWhen" OnClose="Close" Fill="true">
     <ChildContent>
         @* The filters, the notice and the buttons always in view; only the list scrolls, as in the notes pages. *@
         <div class="knt-changes-layout">
             <div class="knt-changes-filters">
-                <KntField Label="Period from" Component="ChangesFrom">
+                <KntField Label="@WebTexts.RepositoryChangesDialog_PeriodFrom" Component="ChangesFrom">
                     <RadzenDatePicker TValue="DateTime" Name="ChangesFrom" Value="@query.From" ValueChanged="@(v => SetFilter(() => query.From = v.Date))"
                                       DateFormat="d" ShowTime="false" />
                 </KntField>
-                <KntField Label="To" Component="ChangesTo">
+                <KntField Label="@WebTexts.NotesFilterCriteria_To" Component="ChangesTo">
                     <RadzenDatePicker TValue="DateTime" Name="ChangesTo" Value="@query.To" ValueChanged="@(v => SetFilter(() => query.To = v.Date))"
                                       DateFormat="d" ShowTime="false" />
                 </KntField>
-                <KntField Label="What" Component="ChangesWhat">
+                <KntField Label="@WebTexts.RepositoryChangesDialog_What" Component="ChangesWhat">
                     <RadzenDropDown TValue="string" Name="ChangesWhat" Data="@kinds" TextProperty="Text" ValueProperty="Value"
                                     Value="@(query.EntityName ?? "")" ValueChanged="@(v => SetFilter(() => query.EntityName = Empty(v)))" />
                 </KntField>
-                <KntField Label="Action" Component="ChangesAction">
+                <KntField Label="@WebTexts.RepositoryChangesDialog_Action" Component="ChangesAction">
                     <RadzenDropDown TValue="string" Name="ChangesAction" Data="@Actions" TextProperty="Text" ValueProperty="Value"
                                     Value="@(query.ActionType ?? "")" ValueChanged="@(v => SetFilter(() => query.ActionType = Empty(v)))" />
                 </KntField>
-                <KntField Label="Who" Component="ChangesWho">
+                <KntField Label="@WebTexts.NoteHistory_Who" Component="ChangesWho">
                     <RadzenDropDown TValue="string" Name="ChangesWho" Data="@users" TextProperty="Text" ValueProperty="Value"
                                     Value="@(query.UserName ?? "")" ValueChanged="@(v => SetFilter(() => query.UserName = Empty(v)))" />
                 </KntField>
-                <KntField Label="From" Component="ChangesOrigin">
+                <KntField Label="@WebTexts.NoteHistory_From" Component="ChangesOrigin">
                     <RadzenDropDown TValue="string" Name="ChangesOrigin" Data="@Origins" TextProperty="Text" ValueProperty="Value"
                                     Value="@(query.Origin ?? "")" ValueChanged="@(v => SetFilter(() => query.Origin = Empty(v)))" />
                 </KntField>
             </div>
 
             <div class="knt-list-header">
-                <span>@(page == null || loading ? "Loading the changes ..." : HistoryRules.ChangesSummary(page.Total, query.From, query.To, since))</span>
+                <span>@(page == null || loading ? WebTexts.RepositoryChangesDialog_LoadingTheChanges : HistoryRules.ChangesSummary(page.Total, query.From, query.To, since))</span>
                 <RadzenStack Orientation="Orientation.Horizontal" Gap="0.5rem" Wrap="FlexWrap.Wrap">
                     <RadzenButton Text="@OpenText(Selected)" Icon="open_in_new" ButtonStyle="ButtonStyle.Primary" Size="ButtonSize.Small"
                                   Disabled="@(!CanOpen(Selected))" Click="() => OpenAsync(Selected)" />
-                    <RadzenButton Text="See this version" Icon="history" ButtonStyle="ButtonStyle.Base" Size="ButtonSize.Small"
+                    <RadzenButton Text="@WebTexts.DeletedNotesDialog_SeeThisVersion" Icon="history" ButtonStyle="ButtonStyle.Base" Size="ButtonSize.Small"
                                   Disabled="@(!CanSeeVersion(Selected))" Click="SeeVersionAsync"
                                   MouseEnter="@(args => tooltipService.Open(args, VersionTip(Selected)))" />
                     @if (page?.CanRecover != false)
                     {
-                        <RadzenButton Text="Recover deleted notes ..." Icon="restore_from_trash" ButtonStyle="ButtonStyle.Base"
+                        <RadzenButton Text="@WebTexts.NotesUtilsMenu_RecoverDeletedNotes" Icon="restore_from_trash" ButtonStyle="ButtonStyle.Base"
                                   Size="ButtonSize.Small" Click="DeletedNotesAsync" />
                     }
-                    <RadzenButton Text="Refresh" Icon="refresh" Variant="Variant.Text" ButtonStyle="ButtonStyle.Base" Size="ButtonSize.Small" Click="ReloadAsync" />
+                    <RadzenButton Text="@WebTexts.DeletedNotesDialog_Refresh" Icon="refresh" Variant="Variant.Text" ButtonStyle="ButtonStyle.Base" Size="ButtonSize.Small" Click="ReloadAsync" />
                 </RadzenStack>
             </div>
 
             @if (loadFailed)
             {
                 <div class="knt-load-error">
-                    <span class="knt-load-error-text">The changes could not be loaded.</span>
-                    <RadzenButton Text="Retry" Icon="refresh" ButtonStyle="ButtonStyle.Base" Click="ReloadAsync" />
+                    <span class="knt-load-error-text">@WebTexts.RepositoryChangesDialog_TheChangesCouldNotBeLoaded</span>
+                    <RadzenButton Text="@WebTexts.FoldersIndex_Retry" Icon="refresh" ButtonStyle="ButtonStyle.Base" Click="ReloadAsync" />
                 </div>
             }
             else if (page != null && rows.Count == 0 && !loading)
             {
-                <div class="knt-empty-state">No changes in this period.</div>
+                <div class="knt-empty-state">@WebTexts.RepositoryChangesDialog_NoChangesInThisPeriod</div>
             }
             else if (page != null)
             {
@@ -87,18 +87,18 @@
                                 SelectionMode="DataGridSelectionMode.Single" @bind-Value="@selected" RowDoubleClick="args => OpenAsync(args.Data)"
                                 CellRender="@(args => KntHistoryStates.PaintCell(args, StateOf))">
                     <Columns>
-                        <RadzenDataGridColumn TItem="KLogDto" Title="When" Width="170px">
+                        <RadzenDataGridColumn TItem="KLogDto" Title="@WebTexts.NoteHistory_When" Width="170px">
                             <Template Context="row">@HistoryRules.WhenText(row)</Template>
                         </RadzenDataGridColumn>
-                        <RadzenDataGridColumn TItem="KLogDto" Property="UserName" Title="Who" Width="110px" />
-                        <RadzenDataGridColumn TItem="KLogDto" Property="Origin" Title="From" Width="90px" />
-                        <RadzenDataGridColumn TItem="KLogDto" Title="What" Width="220px">
+                        <RadzenDataGridColumn TItem="KLogDto" Property="UserName" Title="@WebTexts.NoteHistory_Who" Width="110px" />
+                        <RadzenDataGridColumn TItem="KLogDto" Property="Origin" Title="@WebTexts.NoteHistory_From" Width="90px" />
+                        <RadzenDataGridColumn TItem="KLogDto" Title="@WebTexts.RepositoryChangesDialog_What" Width="220px">
                             <Template Context="row"><span class="knt-changes-text">@HistoryRules.WhatText(row)</span></Template>
                         </RadzenDataGridColumn>
-                        <RadzenDataGridColumn TItem="KLogDto" Property="RegistryMessage" Title="Change">
+                        <RadzenDataGridColumn TItem="KLogDto" Property="RegistryMessage" Title="@WebTexts.NoteHistory_Change">
                             <Template Context="row"><span class="knt-changes-text">@row.RegistryMessage</span></Template>
                         </RadzenDataGridColumn>
-                        <RadzenDataGridColumn TItem="KLogDto" Title="State" Width="170px">
+                        <RadzenDataGridColumn TItem="KLogDto" Title="@WebTexts.NoteHistory_State" Width="170px">
                             <Template Context="row"><KntHistoryState State="@StateOf(row)" Until="@UntilOf(row)" /></Template>
                         </RadzenDataGridColumn>
                     </Columns>
@@ -108,7 +108,7 @@
                 @if (page.HasMore)
                 {
                     <RadzenStack Orientation="Orientation.Horizontal" JustifyContent="JustifyContent.Center" Style="flex: none">
-                        <RadzenButton Text="Show more" Icon="expand_more" Variant="Variant.Text" ButtonStyle="ButtonStyle.Base"
+                        <RadzenButton Text="@WebTexts.NoteHistory_ShowMore" Icon="expand_more" Variant="Variant.Text" ButtonStyle="ButtonStyle.Base"
                                       IsBusy="@loadingMore" Click="ShowMoreAsync" />
                     </RadzenStack>
                 }
@@ -119,7 +119,7 @@
     </ChildContent>
     <Footer>
         <RadzenStack Orientation="Orientation.Horizontal" JustifyContent="JustifyContent.End" Gap="0.5rem">
-            <RadzenButton Text="Close" ButtonStyle="ButtonStyle.Base" Variant="Variant.Text" Click="Close" />
+            <RadzenButton Text="@WebTexts.DeletedNotesDialog_Close" ButtonStyle="ButtonStyle.Base" Variant="Variant.Text" Click="Close" />
         </RadzenStack>
     </Footer>
 </KntDialogFrame>
@@ -128,14 +128,14 @@
     private record Choice(string Value, string Text);
 
     private static readonly List<Choice> Actions =
-        new[] { new Choice("", "All") }.Concat(HistoryRules.ChangeActions.Select(a => new Choice(a.ActionType, a.Text))).ToList();
+        new[] { new Choice("", WebTexts.NotesAlarmsCalendar_All) }.Concat(HistoryRules.ChangeActions.Select(a => new Choice(a.ActionType, a.Text))).ToList();
 
-    private static readonly List<Choice> Origins = new[] { new Choice("", "Any") }
+    private static readonly List<Choice> Origins = new[] { new Choice("", WebTexts.RepositoryChangesDialog_Any) }
         .Concat(Enum.GetNames<EnumHistoryOrigin>().Select(o => new Choice(o, o))).ToList();
 
     private readonly RepositoryChangesQueryDto query = new();
     private List<Choice> kinds = Kinds(false);
-    private List<Choice> users = new() { new("", "Everybody") };
+    private List<Choice> users = new() { new("", WebTexts.RepositoryChangesDialog_Everybody) };
 
     private RepositoryChangesPageDto? page;
     // Always a new list when it changes: RadzenDataGrid only reads its Data again when it is another instance (the same list,
@@ -174,7 +174,7 @@
     }
 
     private static List<Choice> Kinds(bool structure) =>
-        new[] { new Choice("", "All") }.Concat(HistoryRules.ChangeKinds(structure).Select(k => new Choice(k.EntityName, k.Text))).ToList();
+        new[] { new Choice("", WebTexts.NotesAlarmsCalendar_All) }.Concat(HistoryRules.ChangeKinds(structure).Select(k => new Choice(k.EntityName, k.Text))).ToList();
 
     private static string? Empty(string? value) => string.IsNullOrEmpty(value) ? null : value;
 
@@ -214,7 +214,7 @@
         var result = await webApiService.History.GetRepositoryChangesUsersAsync(asked, disposal.Token);
         if (!result.IsValid || result.Entity == null)
             return;
-        users = new[] { new Choice("", "Everybody") }.Concat(result.Entity.Select(u => new Choice(u, u))).ToList();
+        users = new[] { new Choice("", WebTexts.RepositoryChangesDialog_Everybody) }.Concat(result.Entity.Select(u => new Choice(u, u))).ToList();
         // The user chosen still appears in the list, though it changed nothing in this period.
         if (!string.IsNullOrEmpty(query.UserName) && users.All(u => u.Value != query.UserName))
             users.Add(new Choice(query.UserName, query.UserName));
@@ -267,14 +267,14 @@
         : row?.EntityName == HistoryEntities.Note && existingNotes.Contains(row.EntityId);
 
     private string OpenText(KLogDto? row) => row?.EntityName == HistoryEntities.Job && JobLogRules.NotesToOpen(row, existingNotes).Count > 1
-        ? "Open note ..." : "Open note";
+        ? WebTexts.RepositoryChangesDialog_OpenNote : WebTexts.NoteSuggestedRelations_OpenNote;
 
     // Any change of a note: the note as it was after it (H18), also of a note deleted or recovered since; not a deletion whose copy
     // is gone when the note doesn't exist (the trash emptied it, or «Remove permanently»), nor that removal.
     private bool CanSeeVersion(KLogDto? row) => row != null && HistoryRules.CanSeeVersion(row, CanOpen(row));
 
     private string VersionTip(KLogDto? row) =>
-        row?.EntityName == HistoryEntities.Note && !CanSeeVersion(row) ? "Its copy is no longer kept" : "The note as it was after the selected change";
+        row?.EntityName == HistoryEntities.Note && !CanSeeVersion(row) ? WebTexts.RepositoryChangesDialog_ItsCopyIsNoLongerKept : WebTexts.NoteHistory_TheNoteAsItWasAfter;
 
     private async Task OpenAsync(KLogDto? row)
     {
@@ -291,7 +291,7 @@
         var row = Selected;
         if (!CanSeeVersion(row))
             return;
-        await dialogService.OpenAsync<NoteVersionDialog>("Version",
+        await dialogService.OpenAsync<NoteVersionDialog>(WebTexts.DeletedNotesDialog_Version,
             new Dictionary<string, object?> { { "NoteId", row!.EntityId }, { "Row", row }, { "NoteTitle", row.EntityTitle } },
             KntDialogs.Framed(KntDialogs.Large()));
     }
@@ -302,7 +302,7 @@
     {
         var row = Selected;
         var noteId = row?.EntityName == HistoryEntities.Note && row.ActionType == nameof(EnumHistoryAction.Deleted) ? row.EntityId : (Guid?)null;
-        if (await dialogService.OpenAsync<DeletedNotesDialog>("Recover deleted notes", new Dictionary<string, object?> { { "SelectedNoteId", noteId } },
+        if (await dialogService.OpenAsync<DeletedNotesDialog>(WebTexts.DeletedNotesDialog_RecoverDeletedNotes, new Dictionary<string, object?> { { "SelectedNoteId", noteId } },
                 KntDialogs.Framed(KntDialogs.Large())) is true)
         {
             anyRecovered = true;

@@ -1,0 +1,186 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <resheader name="resmimetype">
+    <value>text/microsoft-resx</value>
+  </resheader>
+  <resheader name="version">
+    <value>2.0</value>
+  </resheader>
+  <resheader name="reader">
+    <value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <resheader name="writer">
+    <value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <data name="AiDocumentProcessor_TheTranslationIsFinished" xml:space="preserve">
+    <value>Tłumaczenie zostało zakończone.</value>
+  </data>
+  <data name="AiDocumentSummarizer_ItsDescriptionWasWrittenByA" xml:space="preserve">
+    <value>Jego opis napisał człowiek: nie jest zastępowany bez pytania.</value>
+  </data>
+  <data name="AiDocumentSummarizer_TheModelGaveNoSummary" xml:space="preserve">
+    <value>Model {0} nie podał żadnego podsumowania.</value>
+  </data>
+  <data name="AiEmptyAnswer_TheAIModelEndedWithoutWriting" xml:space="preserve">
+    <value>*Model AI zakończył bez napisania odpowiedzi. Zapytaj ponownie lub wybierz inny model.*</value>
+  </data>
+  <data name="AiKnowledgeExtractor_TheConceptsOfTheRequestAre" xml:space="preserve">
+    <value>O pojęcia żądania pyta się AI: wymagany jest model.</value>
+  </data>
+  <data name="AiPeriodSummarizer_ThePeriodOfTheSummaryIs" xml:space="preserve">
+    <value>Okres podsumowania jest wymagany.</value>
+  </data>
+  <data name="AiPhotoDescriber_ThereIsNoAIProviderConfigured" xml:space="preserve">
+    <value>Nie skonfigurowano dostawcy AI do opisywania zdjęć.</value>
+  </data>
+  <data name="AiPhotoDescriber_TheModelCanTSeeImages" xml:space="preserve">
+    <value>Model {0} nie widzi obrazów: opisywanie zdjęć wymaga modelu, który to potrafi (zalecany LLM repozytorium).</value>
+  </data>
+  <data name="AiPhotoDescriber_ThePhotoCouldNotBeRead" xml:space="preserve">
+    <value>Nie udało się odczytać zdjęcia.</value>
+  </data>
+  <data name="AiPhotoDescriber_TheModelGaveNoDescription" xml:space="preserve">
+    <value>Model {0} nie podał żadnego opisu.</value>
+  </data>
+  <data name="AiProviderTester_ThereIsNoAIProviderTo" xml:space="preserve">
+    <value>Nie ma dostawcy AI do przetestowania.</value>
+  </data>
+  <data name="AiProviderTester_TheEmbeddingModelAnsweredInMs" xml:space="preserve">
+    <value>Model embeddingów odpowiedział w {0} ms: wektory o {1} wymiarach.</value>
+  </data>
+  <data name="AiProviderTester_TheModelAnsweredInMs" xml:space="preserve">
+    <value>Model odpowiedział w {0} ms: "{1}".</value>
+  </data>
+  <data name="AiProviderTester_TheWebSearchKeyWorks" xml:space="preserve">
+    <value> Klucz wyszukiwania w sieci działa.</value>
+  </data>
+  <data name="AiProviderTester_TheProviderDidNotAnswerIn" xml:space="preserve">
+    <value>Dostawca nie odpowiedział w ciągu {0:0} sekund.</value>
+  </data>
+  <data name="AiProviderTester_OllamaDoesNotAnswerAtCheck" xml:space="preserve">
+    <value>Ollama nie odpowiada pod {0}: sprawdź, czy działa, i adres. ({1})</value>
+  </data>
+  <data name="AiProviderTester_TheProviderCouldNotBeReached" xml:space="preserve">
+    <value>Nie można połączyć się z dostawcą: sprawdź połączenie z Internetem. ({0})</value>
+  </data>
+  <data name="AiProviderTester_OllamaDoesNotHaveTheModel" xml:space="preserve">
+    <value>Ollama nie ma modelu {0}: pobierz go poleceniem "ollama pull {1}". ({2})</value>
+  </data>
+  <data name="AiProviderTester_TheProviderRefusedTheAPIKey" xml:space="preserve">
+    <value>Dostawca odrzucił klucz API: sprawdź go. ({0})</value>
+  </data>
+  <data name="AiResourceProcessor_ScannedPages" xml:space="preserve">
+    <value>Zeskanowane strony</value>
+  </data>
+  <data name="AiResourceProcessor_Page" xml:space="preserve">
+    <value>{0}, strona {1}</value>
+  </data>
+  <data name="AiSummaryEngine_TheContextOfTheModelTokens" xml:space="preserve">
+    <value>Kontekst modelu ({0} tokenów) jest za mały na to podsumowanie: poproś o krótsze lub daj jego dostawcy większy «Rozmiar kontekstu».</value>
+  </data>
+  <data name="IKNoteAiToolsHost_ThisApplicationCanTRunThis" xml:space="preserve">
+    <value>Ta aplikacja nie może uruchomić tego z asystenta.</value>
+  </data>
+  <data name="KnowledgeMaintenanceJob_TheRepositoryIsNoLongerOpen" xml:space="preserve">
+    <value>Repozytorium nie jest już tu otwarte.</value>
+  </data>
+  <data name="ResourcesMaintenanceJob_ThePhotosAndTheDocumentsCould" xml:space="preserve">
+    <value>Nie udało się przetworzyć zdjęć i dokumentów.</value>
+  </data>
+  <data name="ScheduledSummariesJob_ThereIsNoEmailAccountIn" xml:space="preserve">
+    <value>W tej instalacji nie ma konta e-mail</value>
+  </data>
+  <data name="ScheduledSummariesJob_CanceledItIsMadeAgainIn" xml:space="preserve">
+    <value>{0}: anulowano, zostanie wykonane ponownie w następnym uruchomieniu</value>
+  </data>
+  <data name="ScheduledSummariesJob_TheSummaryCouldNotBeMade" xml:space="preserve">
+    <value>Nie udało się wykonać podsumowania.</value>
+  </data>
+  <data name="ScheduledSummariesJob_AttemptOf" xml:space="preserve">
+    <value> (próba {0} z {1})</value>
+  </data>
+  <data name="ScheduledSummariesJob_Note" xml:space="preserve">
+    <value>{0}: notatka {1}{2}</value>
+  </data>
+  <data name="ScheduledSummariesJob_EmailedTo" xml:space="preserve">
+    <value>, wysłano e-mailem do {0}</value>
+  </data>
+  <data name="ScheduledSummariesJob_NotEmailed" xml:space="preserve">
+    <value> · nie wysłano e-mailem: {0}</value>
+  </data>
+  <data name="ScheduledSummariesJob_TheNoteOfTheSummaryCould" xml:space="preserve">
+    <value>Nie udało się odczytać notatki podsumowania: </value>
+  </data>
+  <data name="AiActionTools_SentOnlyIfKNoteSEmail" xml:space="preserve">
+    <value> (wysyłane tylko, gdy alarmy e-mail KNote są włączone)</value>
+  </data>
+  <data name="AiActionTools_TheNoteIsOpenInAn" xml:space="preserve">
+    <value>Notatka jest otwarta w edytorze: zamknij go i zapytaj ponownie.</value>
+  </data>
+  <data name="AiActionTools_CreateTheNote" xml:space="preserve">
+    <value>Utwórz notatkę ({0})</value>
+  </data>
+  <data name="AiActionTools_AddTo" xml:space="preserve">
+    <value>Dodaj do #{0} ({1}): {2}</value>
+  </data>
+  <data name="AiActionTools_ReplaceTheWholeTextOfCharacters" xml:space="preserve">
+    <value>Zamień cały tekst #{0} ({1}), {2} → {3} znaków</value>
+  </data>
+  <data name="AiActionTools_MoveFromTo" xml:space="preserve">
+    <value>Przenieś #{0} ({1}) z {2} do {3}</value>
+  </data>
+  <data name="AiActionTools_AttachTo" xml:space="preserve">
+    <value>Załącz {0} do #{1} ({2})</value>
+  </data>
+  <data name="AiActionTools_By" xml:space="preserve">
+    <value>, przez {0}</value>
+  </data>
+  <data name="AiActionTools_TaskOnFor" xml:space="preserve">
+    <value>Zadanie w #{0} ({1}) dla {2}{3}: {4}</value>
+  </data>
+  <data name="AiActionTools_Alarm" xml:space="preserve">
+    <value>Alarm</value>
+  </data>
+  <data name="AiActionTools_EmailAlarm" xml:space="preserve">
+    <value>Alarm e-mail</value>
+  </data>
+  <data name="AiActionTools_On" xml:space="preserve">
+    <value>{0} w #{1} ({2}), {3}{4}: {5}{6}</value>
+  </data>
+  <data name="AiActionTools_Empty" xml:space="preserve">
+    <value>(puste)</value>
+  </data>
+  <data name="AiActionTools_Of" xml:space="preserve">
+    <value>{0} z #{1} ({2}): {3} → {4}</value>
+  </data>
+  <data name="AiActionTools_As" xml:space="preserve">
+    <value>, jako {0}</value>
+  </data>
+  <data name="AiActionTools_RelateTo" xml:space="preserve">
+    <value>Powiąż #{0} ({1}) z #{2} ({3}){4}</value>
+  </data>
+  <data name="AiActionTools_CreateTheFolderIn" xml:space="preserve">
+    <value>Utwórz folder {0} w {1}</value>
+  </data>
+  <data name="AiTools_CreatedTheNote" xml:space="preserve">
+    <value>Utworzono notatkę #{0} ({1})</value>
+  </data>
+  <data name="Action_TagsAdd" xml:space="preserve">
+    <value>Tagi #{0} ({1}): dodaj {2}</value>
+  </data>
+  <data name="Action_TagsRemove" xml:space="preserve">
+    <value>Tagi #{0} ({1}): usuń {2}</value>
+  </data>
+  <data name="Action_TagsAddAndRemove" xml:space="preserve">
+    <value>Tagi #{0} ({1}): dodaj {2} i usuń {3}</value>
+  </data>
+  <data name="ProviderTest_WebSearchKeyFails" xml:space="preserve">
+    <value>{0} Ale klucz wyszukiwania w sieci nie działa: {1}</value>
+  </data>
+  <data name="ProviderTest_NotAnEmbeddingModel" xml:space="preserve">
+    <value>Modelu {0} nie można użyć jako modelu embeddingów. ({1})</value>
+  </data>
+  <data name="ProviderTest_NotAChatModel" xml:space="preserve">
+    <value>Modelu {0} nie można użyć jako modelu czatu. ({1})</value>
+  </data>
+</root>

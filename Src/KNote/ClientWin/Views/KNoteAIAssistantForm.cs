@@ -6,6 +6,7 @@ using KNote.Model.Dto;
 using KNote.ClientWin.Utils;
 using KNote.Service.Core;
 using KntIcons;
+using KNote.ClientWin.Resources;
 
 namespace KNote.ClientWin.Views;
 
@@ -26,7 +27,7 @@ public partial class KNoteAIAssistantForm : KntForm, IViewBase
     private readonly Dictionary<string, ToolStripMenuItem> _menuShortcuts;
     private int _countNRres;
     private StringBuilder _sbResult = new StringBuilder();
-    private const string ViewCaptionText = "KNote AI Assistant";
+    private static string ViewCaptionText => WinTexts.KNoteAIAssistantForm_Text;
     // Designer widths of the window and of the sessions panel (logical units): without sessions the window
     // keeps the width it had before the panel existed.
     private const int DesignerClientWidth = 1100;
@@ -48,9 +49,11 @@ public partial class KNoteAIAssistantForm : KntForm, IViewBase
     public KNoteAIAssistantForm(KNoteAIAssistantCtrl ctrl)
     {
         InitializeComponent();
+        ApplyTexts();
 
         buttonSend.SetKntIcon(KntIcon.Send);
         buttonNewSession.SetKntIcon(KntIcon.Restart);
+        TextsLayout.FitButtons(buttonSend, buttonNewSession);
         buttonAttach.SetKntIcon(KntIcon.Attach);
         buttonMarkDown.SetKntIcon(KntIcon.Markdown);
         buttonNavigate.SetKntIcon(KntIcon.Navigate);
@@ -60,8 +63,8 @@ public partial class KNoteAIAssistantForm : KntForm, IViewBase
         ListViewStyle.ApplyStandard(listViewSessions);
         listViewSessions.HeaderStyle = ColumnHeaderStyle.Nonclickable;
         listViewSessions.ShowItemToolTips = true;
-        listViewSessions.Columns.Add("Session", LogicalToDeviceUnits(140), HorizontalAlignment.Left);
-        listViewSessions.Columns.Add("Modified", LogicalToDeviceUnits(100), HorizontalAlignment.Left);
+        listViewSessions.Columns.Add(WinTexts.AIAssistant_Session, LogicalToDeviceUnits(140), HorizontalAlignment.Left);
+        listViewSessions.Columns.Add(WinTexts.AIAssistant_Modified, LogicalToDeviceUnits(100), HorizontalAlignment.Left);
         ListViewColumnResizer.Attach(listViewSessions, 0);
         _sessionsFilter = new ConversationFilterPanel(_ctrl.SessionsFilter);
         _sessionsFilter.AttachOver(listViewSessions);
@@ -95,7 +98,7 @@ public partial class KNoteAIAssistantForm : KntForm, IViewBase
         // A button, not a CheckBox with the look of one: in dark mode WinForms paints that one white, with no image or color.
         _buttonWebSearch = new Button
         {
-            Text = "Internet", Font = buttonAttach.Font, Size = buttonAttach.Size, Top = buttonAttach.Top,
+            Text = WinTexts.AIAssistant_Internet, Font = buttonAttach.Font, Size = buttonAttach.Size, Top = buttonAttach.Top,
             TextImageRelation = TextImageRelation.ImageBeforeText, UseVisualStyleBackColor = true,
             TabIndex = buttonAttach.TabIndex + 1, Visible = false, AccessibleRole = AccessibleRole.CheckButton
         };
@@ -337,7 +340,7 @@ public partial class KNoteAIAssistantForm : KntForm, IViewBase
         if (!ChatView && _ctrl.PendingActions.Count > 0)
         {
             var actions = _ctrl.PendingActions;
-            var answer = ShowInfo($"The assistant wants to do this:\n\n{string.Join("\n\n", actions.Select(AiActionRules.PlainCardText))}", "AI assistant", MessageBoxButtons.YesNo);
+            var answer = ShowInfo($"{WinTexts.AIAssistant_TheAssistantWantsToDoThis}\n\n{string.Join("\n\n", actions.Select(AiActionRules.PlainCardText))}", WinTexts.AIAssistant_AIAssistant, MessageBoxButtons.YesNo);
             await AnswerActionsAsync(answer == DialogResult.Yes ? actions.Select(a => a.ActionId).ToList() : new List<Guid>(), false);
         }
     }
@@ -348,7 +351,7 @@ public partial class KNoteAIAssistantForm : KntForm, IViewBase
 
     private async void buttonAttach_Click(object sender, EventArgs e)
     {
-        using var dialog = new OpenFileDialog { Title = "Attach files to the message", Multiselect = true };
+        using var dialog = new OpenFileDialog { Title = WinTexts.AIAssistant_AttachFilesToTheMessage, Multiselect = true };
         if (dialog.ShowDialog(this) != DialogResult.OK)
             return;
         await AddFilesAsync(dialog.FileNames.Select(f => (Path.GetFileName(f), (Func<byte[]>)(() => File.ReadAllBytes(f)))).ToList());
@@ -391,13 +394,13 @@ public partial class KNoteAIAssistantForm : KntForm, IViewBase
             }
             catch (Exception ex) when (ex is IOException or UnauthorizedAccessException)
             {
-                ShowInfo($"{name} could not be read: {ex.Message}");
+                ShowInfo(string.Format(WinTexts.AIAssistant_CouldNotBeRead, name, ex.Message));
             }
         }
         ShowAttachments();
 
         if (files.Any(f => AiAttachmentRules.IsImage(AiAttachmentRules.ContentTypeOf(f.Name))) && !await _ctrl.SupportsImagesAsync())
-            ShowInfo($"{_ctrl.CurrentProviderRef?.Alias} does not see images: they are only saved with the conversation.");
+            ShowInfo(string.Format(WinTexts.AIAssistant_DoesNotSeeImagesTheyAre, _ctrl.CurrentProviderRef?.Alias));
     }
 
     private void ShowAttachments()
@@ -418,7 +421,7 @@ public partial class KNoteAIAssistantForm : KntForm, IViewBase
         }
 
         if (_ctrl.ImagesSentTo is { } provider)
-            _attachmentsBar.Controls.Add(new Label { Text = $"Images are sent to {provider}.", AutoSize = true, Margin = new Padding(LogicalToDeviceUnits(3), LogicalToDeviceUnits(8), LogicalToDeviceUnits(3), LogicalToDeviceUnits(3)) });
+            _attachmentsBar.Controls.Add(new Label { Text = string.Format(WinTexts.AIAssistant_ImagesAreSentTo, provider), AutoSize = true, Margin = new Padding(LogicalToDeviceUnits(3), LogicalToDeviceUnits(8), LogicalToDeviceUnits(3), LogicalToDeviceUnits(3)) });
 
         _attachmentsBar.Visible = _ctrl.PendingAttachments.Count > 0;
         _attachmentsBar.ResumeLayout();
@@ -491,7 +494,7 @@ public partial class KNoteAIAssistantForm : KntForm, IViewBase
         {
             if (_ctrl.ChatTurns.Count > 0)
             {
-                var result = ShowInfo($"Changing the repository starts a new conversation, with the sessions of {repository.Name}. Continue?",
+                var result = ShowInfo(string.Format(WinTexts.AIAssistant_ChangingTheRepositoryStartsANew, repository.Name),
                     "KNote", MessageBoxButtons.YesNo, MessageBoxIcon.Warning);
                 if (result != DialogResult.Yes || !await _ctrl.LeaveSessionAsync())
                 {
@@ -591,7 +594,7 @@ public partial class KNoteAIAssistantForm : KntForm, IViewBase
     private async void menuViewSystem_Click(object sender, EventArgs e)
     {
         var composed = await _ctrl.GetSystemPromptAsync();
-        new AiPromptViewForm($"{KntConst.AppName} - what the AI receives", composed).ShowDialog(this);
+        new AiPromptViewForm(string.Format(WinTexts.AIAssistant_WhatTheAIReceives, KntConst.AppName), composed).ShowDialog(this);
     }
 
     private void menuShowModelInfo_Click(object sender, EventArgs e)
@@ -623,7 +626,7 @@ public partial class KNoteAIAssistantForm : KntForm, IViewBase
         {
             if (_ctrl.ChatTurns.Count > 0)
             {
-                var result = ShowInfo("Switching the AI provider starts a new conversation. Continue?",
+                var result = ShowInfo(WinTexts.AIAssistant_SwitchingTheAIProviderStartsA,
                     "KNote", MessageBoxButtons.YesNo, MessageBoxIcon.Warning);
                 if (result != DialogResult.Yes || !await _ctrl.LeaveSessionAsync())
                 {
@@ -773,7 +776,7 @@ public partial class KNoteAIAssistantForm : KntForm, IViewBase
     // Where the assistant works: in the title, the status bar and the sessions panel.
     private void UpdateRepositoryDisplay()
     {
-        toolStripStatusServiceRef.Text = $" Repository: {_ctrl.ServiceRef.Name}";
+        toolStripStatusServiceRef.Text = string.Format(WinTexts.AIAssistant_Repository, _ctrl.ServiceRef.Name);
         SetCaption();
     }
 
@@ -822,7 +825,8 @@ public partial class KNoteAIAssistantForm : KntForm, IViewBase
             _syncingSessions = false;
         }
 
-        labelSessions.Text = $"{ConversationFilterRules.Title("Sessions", sessions.Count, _ctrl.Sessions.Count, _ctrl.SessionsFilter.Text)} in the repository:";
+        labelSessions.Text = string.Format(WinTexts.AIAssistant_SessionsInTheRepository,
+            ConversationFilterRules.Title(WinTexts.AIAssistant_Sessions, sessions.Count, _ctrl.Sessions.Count, _ctrl.SessionsFilter.Text));
         _sessionsFilter.ShowState(sessions.Count, _ctrl.Sessions.Count);
 
         SelectCurrentSession();
@@ -849,8 +853,8 @@ public partial class KNoteAIAssistantForm : KntForm, IViewBase
 
     private void RestartAIAssistantView()
     {
-        toolStripStatusLabelTokens.Text = $"Tokens: {_ctrl.TotalTokens} ";
-        toolStripStatusLabelProcessingTime.Text = $" | Processing time: --";
+        toolStripStatusLabelTokens.Text = string.Format(WinTexts.AIAssistant_Tokens, _ctrl.TotalTokens);
+        toolStripStatusLabelProcessingTime.Text = WinTexts.AIAssistant_ProcessingTime2;
         _sbResult.Clear();
         textPrompt.Text = "";
         textPrompt.Focus();
@@ -895,8 +899,8 @@ public partial class KNoteAIAssistantForm : KntForm, IViewBase
 
     private void UpdateStatusInfo()
     {
-        toolStripStatusLabelTokens.Text = $"Tokens: {_ctrl.TotalTokens} ";
-        toolStripStatusLabelProcessingTime.Text = $" | Processing time: {_ctrl.TotalProcessingTime}";
+        toolStripStatusLabelTokens.Text = string.Format(WinTexts.AIAssistant_Tokens, _ctrl.TotalTokens);
+        toolStripStatusLabelProcessingTime.Text = string.Format(WinTexts.AIAssistant_ProcessingTime3, _ctrl.TotalProcessingTime);
     }
 
     private bool ChatView => !_ctrl.MarkdownResultView;
@@ -974,7 +978,7 @@ public partial class KNoteAIAssistantForm : KntForm, IViewBase
     {
         if (!_processing)
             return;
-        toolStripStatusLabelProcessing.Text = $" {activity ?? "Processing ..."}";
+        toolStripStatusLabelProcessing.Text = activity == null ? WinTexts.AIAssistant_Processing : $" {activity}";
         if (ChatView)
             _chatView.ShowActivity(activity);
     }
@@ -983,7 +987,7 @@ public partial class KNoteAIAssistantForm : KntForm, IViewBase
     {
         if (processing)
         {
-            toolStripStatusLabelProcessing.Text = " Processing ...";
+            toolStripStatusLabelProcessing.Text = WinTexts.AIAssistant_Processing;
             // Without this, disabling the box passes the focus on to the chat. At the end of the turn it would go into the page,
             // to its first control (the reasoning of the first answer), and the browser would scroll up to show it.
             ActiveControl = null;
@@ -992,7 +996,7 @@ public partial class KNoteAIAssistantForm : KntForm, IViewBase
             comboRepositories.Enabled = false;
             menuOptions.Enabled = false;
             // Send becomes Stop; its menu item (and Ctrl+Enter) is off.
-            buttonSend.Text = "&Stop";
+            buttonSend.Text = WinTexts.AIAssistant_Stop;
             buttonSend.SetKntIcon(KntIcon.Stop);
             buttonSend.Enabled = true;
             menuSend.Enabled = false;
@@ -1012,7 +1016,7 @@ public partial class KNoteAIAssistantForm : KntForm, IViewBase
             comboProviders.Enabled = _ctrl.AiProviderRefs.Count > 0;
             comboRepositories.Enabled = comboRepositories.Items.Count > 1;
             menuOptions.Enabled = true;
-            buttonSend.Text = "&Send";
+            buttonSend.Text = WinTexts.KNoteAIAssistantForm_ButtonSend;
             buttonSend.SetKntIcon(KntIcon.Send);
             buttonSend.Enabled = _ctrl.CurrentProviderRef != null;
             menuSend.Enabled = buttonSend.Enabled;

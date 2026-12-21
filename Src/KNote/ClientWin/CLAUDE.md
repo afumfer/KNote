@@ -116,6 +116,11 @@ CtrlBase
 - **Listas y pestañas**: `Utils/KntListView` si la lista se rellena mientras se puede pulsar. `AutoGenerateColumns = false` después de
   configurar las columnas. `SelectedIndex`, no `SelectTab`. Cursor de espera con `Core/WaitCursor`.
 - **Maquetado en código**: lo visible lo decide el estado del `Ctrl`, no `Visible`.
+- **Textos** (ver `Docs/Dev/Localizacion.md`): en `Resources/WinTexts.resx`, con sus traducciones. Los del diseñador se ponen en el
+  `ApplyTexts()` del `Form.Texts.cs` del formulario, tras `InitializeComponent()`; el diseñador sigue en inglés y
+  `ClientWin.Tests/FormTextsTests` comprueba que dicen lo mismo. Los literales que son nombres (`DisplayMember`, `DataPropertyName`, el
+  `Name` de una columna) no se traducen. El idioma (`GeneralConfig.UiLanguage`) se aplica en `Program.Main` antes del splash; cambiarlo
+  reinicia la app.
 
 ## Autorización (detalle en `Docs/Dev/Autorizacion-y-cuentas.md`)
 

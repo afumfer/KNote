@@ -10,6 +10,7 @@ using KNote.Model;
 using KNote.Model.Jobs;
 using KNote.Server.Helpers;
 using KNote.Service.Core;
+using KNote.Server.Resources;
 
 namespace KNote.Server.Controllers;
 
@@ -68,8 +69,8 @@ public class JobsController : ControllerBase
             var resApi = new Result<List<JobScheduledDto>>();
             if (!settings.IsValid || !states.IsValid)
             {
-                resApi.AddListErrorMessage(settings.ListErrorMessage);
-                resApi.AddListErrorMessage(states.ListErrorMessage);
+                resApi.AddErrors(settings);
+                resApi.AddErrors(states);
                 return BadRequest(resApi);
             }
             var engine = _jobs.Engine;
@@ -122,7 +123,7 @@ public class JobsController : ControllerBase
             var saved = await _service.Jobs.GetSettingsAsync();
             if (!saved.IsValid)
             {
-                resApi.AddListErrorMessage(saved.ListErrorMessage);
+                resApi.AddErrors(saved);
                 return BadRequest(resApi);
             }
             resApi.Entity = _jobs.Engine.PeriodicKinds().Select(p => saved.Entity.For(p.Kind, p.Defaults)).ToList();
@@ -154,13 +155,13 @@ public class JobsController : ControllerBase
             var saved = await _service.Jobs.GetSettingsAsync();
             if (!saved.IsValid)
             {
-                resApi.AddListErrorMessage(saved.ListErrorMessage);
+                resApi.AddErrors(saved);
                 return BadRequest(resApi);
             }
             var result = await _service.Jobs.SaveSettingsAsync(JobScheduledRules.Merge(saved.Entity, edited, periodic));
             if (!result.IsValid)
             {
-                resApi.AddListErrorMessage(result.ListErrorMessage);
+                resApi.AddErrors(result);
                 return BadRequest(resApi);
             }
             await _jobs.Engine.RefreshAsync(RepositoryId);
@@ -184,11 +185,11 @@ public class JobsController : ControllerBase
         {
             var job = _jobs.Engine.Get(jobId);
             if (job == null || job.RepositoryId != RepositoryId || !JobPanelRules.IsNow(job))
-                resApi.AddErrorMessage("The job is no longer running nor queued.");
+                resApi.AddErrorMessage(ServerTexts.Jobs_TheJobIsNoLongerRunning);
             else if (!JobPanelRules.CanCancel(job, _service.UserIdentityName, User.IsInRole(nameof(EnumRoles.Admin))))
-                resApi.AddErrorMessage("Only who asked for this job, or an Admin, can cancel it.");
+                resApi.AddErrorMessage(ServerTexts.Jobs_OnlyWhoAskedForThisJob);
             else if (!_jobs.Engine.Cancel(jobId))
-                resApi.AddErrorMessage("The job is no longer running nor queued.");
+                resApi.AddErrorMessage(ServerTexts.Jobs_TheJobIsNoLongerRunning);
             return resApi.IsValid ? Ok(resApi) : BadRequest(resApi);
         }
         catch (Exception ex)

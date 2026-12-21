@@ -7,6 +7,7 @@ using KNote.Model;
 using KNote.Model.Core;
 using KNote.Repository;
 using KNote.Service.Core;
+using KNote.Service.Resources;
 
 namespace KNote.Service.ServicesCommands;
 
@@ -111,7 +112,7 @@ public class KntUsersDeleteAsyncCommand : KntCommandServiceBase<Guid, Result<Use
 
         if (!resGetEntity.IsValid)
         {
-            result.AddListErrorMessage(resGetEntity.ListErrorMessage);
+            result.AddErrors(resGetEntity);
             return result;
         }
 
@@ -127,15 +128,15 @@ public class KntUsersDeleteAsyncCommand : KntCommandServiceBase<Guid, Result<Use
 
         var inUseReasons = new List<string>();
         if (messagesCount.IsValid && messagesCount.Entity > 0)
-            inUseReasons.Add($"{messagesCount.Entity} alarm/message(s)");
+            inUseReasons.Add(string.Format(ServiceTexts.User_InUseMessages, messagesCount.Entity));
         if (windowsCount.IsValid && windowsCount.Entity > 0)
-            inUseReasons.Add($"{windowsCount.Entity} open note window(s)");
+            inUseReasons.Add(string.Format(ServiceTexts.User_InUseWindows, windowsCount.Entity));
         if (tasksCount.IsValid && tasksCount.Entity > 0)
-            inUseReasons.Add($"{tasksCount.Entity} task(s)");
+            inUseReasons.Add(string.Format(ServiceTexts.User_InUseTasks, tasksCount.Entity));
 
         if (inUseReasons.Count > 0)
         {
-            result.AddErrorMessage($"Can't delete this user: still referenced by {string.Join(", ", inUseReasons)}.");
+            result.AddErrorMessage(string.Format(ServiceTexts.User_CannotDeleteInUse, string.Join(", ", inUseReasons)));
             return result;
         }
 
@@ -147,7 +148,7 @@ public class KntUsersDeleteAsyncCommand : KntCommandServiceBase<Guid, Result<Use
                 StructureChangeDescriber.User(resGetEntity.Entity, null));
         }
         else
-            result.AddListErrorMessage(resDelEntity.ListErrorMessage);
+            result.AddErrors(resDelEntity);
 
         // The deleted user may be the current one.
         Service.ResetCurrentUser();
@@ -171,7 +172,7 @@ public class KntUsersAuthenticateAsyncCommand : KntCommandServiceBase<UserCreden
 
         if (string.IsNullOrEmpty(Param.UserName) || string.IsNullOrEmpty(Param.Password))
         {
-            resService.AddErrorMessage("User not authenticated");
+            resService.AddErrorMessage(ServiceTexts.User_UserNotAuthenticated);
             resService.Entity = null;
             return resService;
         }
@@ -180,14 +181,14 @@ public class KntUsersAuthenticateAsyncCommand : KntCommandServiceBase<UserCreden
 
         if (!resRep.IsValid)
         {
-            resService.AddErrorMessage("User not authenticated");
+            resService.AddErrorMessage(ServiceTexts.User_UserNotAuthenticated);
             resService.Entity = null;
             return resService;
         }
 
         if (!KntPasswordHasher.Verify(Param.Password, resRep.Entity.PasswordHash, resRep.Entity.PasswordSalt))
         {
-            resService.AddErrorMessage("User not authenticated");
+            resService.AddErrorMessage(ServiceTexts.User_UserNotAuthenticated);
             resService.Entity = null;
             return resService;
         }
@@ -234,7 +235,7 @@ public class KntUsersCreateAsyncCommand : KntCommandSaveServiceBase<UserRegister
             var resRep = await Repository.Users.AddInternalAsync(newEntity);
             resService.Entity = resRep.Entity?.GetSimpleDto<UserDto>();
             if (!resRep.IsValid)
-                resService.AddListErrorMessage(resRep.ListErrorMessage);
+                resService.AddErrors(resRep);
             else
                 // Who registers has no user yet: the row is of the new one. Never its password (UserDto has none).
                 await KntHistory.NoteStructureAsync(Service, HistoryEntities.User, newEntity.UserId, newEntity.UserName,
@@ -268,7 +269,7 @@ public class KntUsersRegisterAsyncCommand : KntUsersCreateAsyncCommand
         if (!resUsers.IsValid)
         {
             var resService = new Result<UserDto>();
-            resService.AddListErrorMessage(resUsers.ListErrorMessage);
+            resService.AddErrors(resUsers);
             return resService;
         }
 
@@ -309,7 +310,7 @@ public class KntUsersSetPasswordAsyncCommand : KntCommandServiceBase<KntSetPassw
         var resGetEntity = await Repository.Users.GetAsync(Param.UserId);
         if (!resGetEntity.IsValid)
         {
-            result.AddListErrorMessage(resGetEntity.ListErrorMessage);
+            result.AddErrors(resGetEntity);
             return result;
         }
 
@@ -330,7 +331,7 @@ public class KntUsersSetPasswordAsyncCommand : KntCommandServiceBase<KntSetPassw
                 StructureChangeDescriber.Password(HistoryPasswordChanges.Set));
         }
         else
-            result.AddListErrorMessage(resRep.ListErrorMessage);
+            result.AddErrors(resRep);
 
         return result;
     }
@@ -355,7 +356,7 @@ public class KntUsersGetPasswordStampAsyncCommand : KntCommandServiceBase<string
 
         var resUser = string.IsNullOrWhiteSpace(Param) ? null : await Repository.Users.GetInternalAsync(Param);
         if (resUser?.Entity == null)
-            result.AddErrorMessage($"The user '{Param}' is not registered.");
+            result.AddErrorMessage(string.Format(ServiceTexts.User_TheUserIsNotRegistered, Param));
         else
             result.Entity = KntPasswordHasher.Stamp(resUser.Entity.PasswordHash);
 
@@ -419,14 +420,14 @@ public class KntUsersCreatePasswordResetAsyncCommand : KntCommandServiceBase<Knt
         var user = await FindAsync(Param.UserNameOrEMail?.Trim());
         if (user == null || user.Disabled || string.IsNullOrWhiteSpace(user.EMail))
         {
-            result.AddErrorMessage("There is no user to send a link to.");
+            result.AddErrorMessage(ServiceTexts.User_ThereIsNoUserToSend);
             return result;
         }
 
         var repository = await Service.SystemValues.GetRepositoryInfoAsync();
         if (!repository.IsValid)
         {
-            result.AddListErrorMessage(repository.ListErrorMessage);
+            result.AddErrors(repository);
             return result;
         }
 
@@ -464,7 +465,7 @@ public class KntUsersCreatePasswordResetAsyncCommand : KntCommandServiceBase<Knt
 [KntAllowAnonymous]
 public class KntUsersResetPasswordAsyncCommand : KntCommandServiceBase<KntPasswordResetParam, Result<UserDto>>
 {
-    private const string InvalidLink = "The link to set a new password is not valid or has expired. Ask for a new one.";
+    private static string InvalidLink => ServiceTexts.User_TheLinkToSetANew;
 
     public KntUsersResetPasswordAsyncCommand(IKntService service, UserResetPasswordDto reset, string signingKey)
         : base(service, new KntPasswordResetParam { Reset = reset, SigningKey = signingKey })
@@ -516,7 +517,7 @@ public class KntUsersResetPasswordAsyncCommand : KntCommandServiceBase<KntPasswo
                 StructureChangeDescriber.Password(HistoryPasswordChanges.Reset), userName: user.UserName);
         }
         else
-            result.AddListErrorMessage(resRep.ListErrorMessage);
+            result.AddErrors(resRep);
 
         return result;
     }
@@ -545,14 +546,14 @@ internal static class KntUserUniqueness
         {
             var byName = (await repository.Users.GetInternalAsync(userName)).Entity;
             if (byName != null && byName.UserId != userId)
-                return $"Username \"{userName}\" is already taken.";
+                return string.Format(ServiceTexts.User_UsernameIsAlreadyTaken, userName);
         }
 
         if (!string.IsNullOrEmpty(eMail))
         {
             var byEMail = (await repository.Users.GetByEMailAsync(eMail)).Entity;
             if (byEMail != null && byEMail.UserId != userId)
-                return $"Email \"{eMail}\" is already in use.";
+                return string.Format(ServiceTexts.User_EmailIsAlreadyInUse, eMail);
         }
 
         return null;
@@ -565,13 +566,13 @@ internal static class KntCurrentUserAccount
     {
         var userName = service.UserIdentityName;
         if (string.IsNullOrWhiteSpace(userName))
-            return (null, "There is no user signed in.");
+            return (null, ServiceTexts.User_ThereIsNoUserSignedIn);
 
         var resUser = await service.Repository.Users.GetInternalAsync(userName);
         if (resUser.Entity == null)
-            return (null, $"The user '{userName}' is not registered in the repository '{service.RepositoryRef?.Name}'.");
+            return (null, string.Format(ServiceTexts.CommandServiceBase_TheUserIsNotRegisteredIn, userName, service.RepositoryRef?.Name));
         if (resUser.Entity.Disabled)
-            return (null, $"The user '{userName}' is disabled in the repository '{service.RepositoryRef?.Name}'.");
+            return (null, string.Format(ServiceTexts.User_TheUserIsDisabledInThe, userName, service.RepositoryRef?.Name));
 
         return (resUser.Entity, null);
     }
@@ -630,7 +631,7 @@ public class KntUsersSaveProfileAsyncCommand : KntCommandSaveServiceBase<UserPro
         {
             if (!KntPasswordHasher.IsCurrentPassword(user, Param.CurrentPassword))
             {
-                result.AddErrorMessage("The current password is not correct. It is needed to change the email.");
+                result.AddErrorMessage(ServiceTexts.User_TheCurrentPasswordIsNotCorrect);
                 return result;
             }
 
@@ -655,7 +656,7 @@ public class KntUsersSaveProfileAsyncCommand : KntCommandSaveServiceBase<UserPro
                 StructureChangeDescriber.User(user.GetSimpleDto<UserDto>(), userDto));
         }
         else
-            result.AddListErrorMessage(resRep.ListErrorMessage);
+            result.AddErrors(resRep);
 
         Service.ResetCurrentUser();
         return result;
@@ -678,7 +679,7 @@ public class KntUsersChangePasswordAsyncCommand : KntCommandServiceBase<UserChan
     {
         var result = new Result();
         if (Param == null)
-            result.AddErrorMessage("The passwords are required.");
+            result.AddErrorMessage(ServiceTexts.User_ThePasswordsAreRequired);
         return result;
     }
 
@@ -695,7 +696,7 @@ public class KntUsersChangePasswordAsyncCommand : KntCommandServiceBase<UserChan
 
         if (!KntPasswordHasher.IsCurrentPassword(user, Param.CurrentPassword))
         {
-            result.AddErrorMessage("The current password is not correct.");
+            result.AddErrorMessage(ServiceTexts.User_TheCurrentPasswordIsNotCorrect2);
             return result;
         }
 
@@ -708,7 +709,7 @@ public class KntUsersChangePasswordAsyncCommand : KntCommandServiceBase<UserChan
 
         if (Param.NewPassword == Param.CurrentPassword)
         {
-            result.AddErrorMessage("The new password must be different from the current one.");
+            result.AddErrorMessage(ServiceTexts.User_TheNewPasswordMustBeDifferent);
             return result;
         }
 
@@ -722,7 +723,7 @@ public class KntUsersChangePasswordAsyncCommand : KntCommandServiceBase<UserChan
                 StructureChangeDescriber.Password(HistoryPasswordChanges.Changed));
         }
         else
-            result.AddListErrorMessage(resRep.ListErrorMessage);
+            result.AddErrors(resRep);
 
         return result;
     }

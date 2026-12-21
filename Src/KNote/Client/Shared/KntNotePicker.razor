@@ -9,13 +9,13 @@
         <RadzenIcon Icon="description" />
     </Start>
     <ChildContent>
-        <RadzenTextBox Value="@NoteDisplay" ReadOnly="true" Placeholder="No note selected" />
+        <RadzenTextBox Value="@NoteDisplay" ReadOnly="true" Placeholder="@WebTexts.NotePicker_NoNoteSelected" />
     </ChildContent>
     <End>
         @if (!ReadOnly)
         {
-            <RadzenButton Text="@(string.IsNullOrEmpty(NoteDisplay) ? "Select" : "Change")" Icon="note_stack" Variant="Variant.Text" ButtonStyle="ButtonStyle.Base" Size="ButtonSize.Small"
-                          MouseEnter="@(args => tooltipService.Open(args, "Select note"))" Click="SelectNote" />
+            <RadzenButton Text="@(string.IsNullOrEmpty(NoteDisplay) ? WebTexts.FolderSelector_Select : WebTexts.NoteHistory_Change)" Icon="note_stack" Variant="Variant.Text" ButtonStyle="ButtonStyle.Base" Size="ButtonSize.Small"
+                          MouseEnter="@(args => tooltipService.Open(args, WebTexts.NotePicker_SelectNote))" Click="SelectNote" />
         }
     </End>
 </RadzenFormField>
@@ -33,7 +33,7 @@
     private async Task SelectNote()
     {
         tooltipService.Close();
-        var res = await dialogService.OpenAsync<KntNoteSelector>("Note selector",
+        var res = await dialogService.OpenAsync<KntNoteSelector>(WebTexts.NotePicker_NoteSelector,
                new Dictionary<string, object?>() { { "ExcludedNoteIds", ExcludedNoteIds } },
                KntDialogs.Framed(KntDialogs.Large()));
 

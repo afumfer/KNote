@@ -7,6 +7,7 @@ using KNote.Service.Core;
 using KNote.Service.ServicesCommands;
 using Microsoft.Extensions.AI;
 using Microsoft.Extensions.Logging;
+using KNote.Ai.Resources;
 
 namespace KNote.Ai;
 
@@ -56,7 +57,7 @@ public static class AiDocumentProcessor
         var prepared = await service.Summaries.PrepareDocumentAsync(request.ResourceId);
         if (!prepared.IsValid)
         {
-            result.AddListErrorMessage(prepared.ListErrorMessage);
+            result.AddErrors(prepared);
             return result;
         }
         var document = prepared.Entity;
@@ -203,7 +204,7 @@ public static class AiDocumentProcessor
         var prepared = await service.Summaries.PrepareDocumentAsync(request.ResourceId);
         if (!prepared.IsValid)
         {
-            error.AddListErrorMessage(prepared.ListErrorMessage);
+            error.AddErrors(prepared);
             if (prepared.NotAuthorized)
                 error.NotAuthorized = true;
             return (null, error);
@@ -220,7 +221,7 @@ public static class AiDocumentProcessor
             if (continued == null || continued.ResourceName != document.ResourceName || continued.Parts != parts.Count)
                 error.AddErrorMessage(KntSummaryTexts.TranslationChanged);
             else if (continued.Finished)
-                error.AddErrorMessage("The translation is finished.");
+                error.AddErrorMessage(AiTexts.AiDocumentProcessor_TheTranslationIsFinished);
             else
                 language = continued.Language;
         }
@@ -252,7 +253,7 @@ public static class AiDocumentProcessor
         var (plan, error) = await PlanTranslationAsync(service, provider, request, logger, cancellationToken);
         if (error != null)
         {
-            result.AddListErrorMessage(error.ListErrorMessage);
+            result.AddErrors(error);
             result.NotAuthorized = error.NotAuthorized;
             return result;
         }

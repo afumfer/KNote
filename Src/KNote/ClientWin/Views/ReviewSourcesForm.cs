@@ -3,6 +3,7 @@ using KNote.ClientWin.Core;
 using KNote.ClientWin.Utils;
 using KNote.Model.Core;
 using KNote.Model.Dto;
+using KNote.ClientWin.Resources;
 
 namespace KNote.ClientWin.Views;
 
@@ -37,11 +38,11 @@ public class ReviewSourcesForm : KntForm, IViewReviewSources
         Text = ctrl.ControllerName;
 
         _list = new ListView { Dock = DockStyle.Fill, View = View.Details, HideSelection = false, MultiSelect = false, ShowItemToolTips = true };
-        _list.Columns.Add("#", 60, HorizontalAlignment.Right);
-        _list.Columns.Add("Topic", 240);
-        _list.Columns.Add("Folder", 120);
-        _list.Columns.Add("Concept", 140);
-        _list.Columns.Add("Why", 320);
+        _list.Columns.Add("#", LogicalToDeviceUnits(60), HorizontalAlignment.Right);
+        _list.Columns.Add(WinTexts.DeletedNotes_Topic, LogicalToDeviceUnits(240));
+        _list.Columns.Add(WinTexts.DeletedNotes_Folder, LogicalToDeviceUnits(120));
+        _list.Columns.Add(WinTexts.ReviewSources_Concept, LogicalToDeviceUnits(140));
+        _list.Columns.Add(WinTexts.ReviewSources_Why, LogicalToDeviceUnits(320));
         // It sets the boxes (and the full row): without checkBoxes, it would take them away.
         ListViewStyle.ApplyStandard(_list, checkBoxes: true);
         _list.ItemChecked += list_ItemChecked;
@@ -52,14 +53,14 @@ public class ReviewSourcesForm : KntForm, IViewReviewSources
         footer.ColumnStyles.Add(new ColumnStyle(SizeType.AutoSize));
         footer.ColumnStyles.Add(new ColumnStyle(SizeType.AutoSize));
         _count = new Label { AutoSize = true, Anchor = AnchorStyles.Left | AnchorStyles.Right };
-        var accept = FooterButtons.Create("Accept");
+        var accept = FooterButtons.Create(WinTexts.ReviewSources_Accept);
         accept.Click += (s, e) =>
         {
             _ctrl.Accept();
             DialogResult = DialogResult.OK;
             Close();
         };
-        var cancel = FooterButtons.Create("Cancel");
+        var cancel = FooterButtons.Create(WinTexts.LongDocumentSummaryForm_ButtonCancelRun);
         cancel.DialogResult = DialogResult.Cancel;
         footer.Controls.Add(_count, 0, 0);
         footer.Controls.Add(accept, 1, 0);

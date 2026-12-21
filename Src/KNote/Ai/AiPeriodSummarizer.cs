@@ -5,6 +5,7 @@ using KNote.Model.Dto;
 using KNote.Service.Core;
 using Microsoft.Extensions.AI;
 using Microsoft.Extensions.Logging;
+using KNote.Ai.Resources;
 
 namespace KNote.Ai;
 
@@ -30,7 +31,7 @@ public static class AiPeriodSummarizer
         var prepared = await service.Summaries.PreparePeriodAsync(period, cancellationToken);
         if (!prepared.IsValid)
         {
-            result.AddListErrorMessage(prepared.ListErrorMessage);
+            result.AddErrors(prepared);
             return result;
         }
         if (prepared.Entity.Notes.Count == 0)
@@ -253,7 +254,7 @@ public static class AiPeriodSummarizer
     {
         if (request?.Period?.Selection == null)
         {
-            result.AddErrorMessage("The period of the summary is required.");
+            result.AddErrorMessage(AiTexts.AiPeriodSummarizer_ThePeriodOfTheSummaryIs);
             return null;
         }
         request.Period.Words = PeriodSummaryRules.ClampWords(request.Period.Words);

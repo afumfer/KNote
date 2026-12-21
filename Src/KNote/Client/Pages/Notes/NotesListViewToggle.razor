@@ -5,7 +5,7 @@
 @inject IStore store
 @inject IJSRuntime js
 
-<RadzenMenuItem Text="@(Compact ? "Extended list" : "Compact list")" Icon="@(Compact ? "view_week" : "view_agenda")" Click="ToggleAsync" />
+<RadzenMenuItem Text="@(Compact ? WebTexts.NotesListViewToggle_ExtendedList : WebTexts.NotesListViewToggle_CompactList)" Icon="@(Compact ? "view_week" : "view_agenda")" Click="ToggleAsync" />
 
 @code {
     // The page shows the list again with the view chosen.

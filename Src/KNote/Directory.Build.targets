@@ -20,4 +20,21 @@
     </ItemGroup>
   </Target>
 
+  <!--
+    The texts of the interface (Docs/Dev/Localizacion.md): every Resources\XxxTexts.resx of a project (the neutral one, in English)
+    gets its class with a property per text, written by the build itself and not by a Visual Studio custom tool, so that it is the
+    same in Visual Studio, in VS Code and with dotnet build, and never out of date. Its translations (XxxTexts.es.resx...) don't
+    match the pattern: they only become the satellite assemblies.
+  -->
+  <ItemGroup>
+    <EmbeddedResource Update="Resources\*Texts.resx">
+      <StronglyTypedLanguage>CSharp</StronglyTypedLanguage>
+      <StronglyTypedClassName>%(Filename)</StronglyTypedClassName>
+      <StronglyTypedNamespace>$(RootNamespace).Resources</StronglyTypedNamespace>
+      <StronglyTypedManifestPrefix>$(RootNamespace).Resources</StronglyTypedManifestPrefix>
+      <StronglyTypedFileName>$(IntermediateOutputPath)%(Filename).g.cs</StronglyTypedFileName>
+      <PublicClass>true</PublicClass>
+    </EmbeddedResource>
+  </ItemGroup>
+
 </Project>

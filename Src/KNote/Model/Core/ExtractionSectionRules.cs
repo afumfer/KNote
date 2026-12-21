@@ -2,6 +2,7 @@ using System;
 using System.Collections.Generic;
 using System.Linq;
 using KNote.Model.Dto;
+using KNote.Model.Resources;
 
 namespace KNote.Model.Core;
 
@@ -12,21 +13,18 @@ namespace KNote.Model.Core;
 /// </summary>
 public static class ExtractionSectionRules
 {
-    public const string Help =
-        "Ask for what you want to know: the AI splits it in concepts, KNote finds the notes that talk about them (by meaning, by words " +
-        "and one step out, the ones related to or cited by them) and the AI writes what they say in a new note, citing them. The notes " +
-        "don't change.";
-    public const string RequestHelp = "What you want to know, as you would ask a person who has read your notes.";
-    public const string SearchInHelp = "The folder and its subfolders.";
-    public const string PeriodHelp = "Optional: only the notes modified from, until or between these dates.";
-    public const string SaveInHelp = "Empty: the folder «KNote Summary».";
-    public const string LanguageHelp = "Empty: the language of the request.";
-    public const string AllFolders = "All folders";
-    public const string RecommendedModel = "The repository's recommended model";
-    public const string Extract = "Extract";
-    public const string ReviewSources = "Review sources…";
-    public const string ReviewTitle = "Review sources";
-    public const string EstimateFirst = "Estimate it to see and review the notes it will read.";
+    public static string Help => KntTexts.ExtractionSection_AskForWhatYouWantTo;
+    public static string RequestHelp => KntTexts.ExtractionSection_WhatYouWantToKnowAs;
+    public static string SearchInHelp => KntTexts.ExtractionSection_TheFolderAndItsSubfolders;
+    public static string PeriodHelp => KntTexts.ExtractionSection_OptionalOnlyTheNotesModifiedFrom;
+    public static string SaveInHelp => KntTexts.ExtractionSection_EmptyTheFolderKNoteSummary;
+    public static string LanguageHelp => KntTexts.ExtractionSection_EmptyTheLanguageOfTheRequest;
+    public static string AllFolders => KntTexts.ScheduledSummary_AllFolders;
+    public static string RecommendedModel => KntTexts.ExtractionSection_TheRepositorySRecommendedModel;
+    public static string Extract => KntTexts.ExtractionSection_Extract;
+    public static string ReviewSources => KntTexts.ExtractionSection_ReviewSources;
+    public static string ReviewTitle => KntTexts.ExtractionSection_ReviewSources2;
+    public static string EstimateFirst => KntTexts.ExtractionSection_EstimateItToSeeAndReview;
 
     public static string DefaultSaveFolder => KntConst.SummaryFolderName;
 
@@ -52,7 +50,7 @@ public static class ExtractionSectionRules
 
     /// <summary>Why the period can't be searched, or null.</summary>
     public static string PeriodError(DateTime? from, DateTime? to) =>
-        from != null && to != null && from.Value.Date > to.Value.Date ? "The period ends before it starts." : null;
+        from != null && to != null && from.Value.Date > to.Value.Date ? KntTexts.ExtractionSection_ThePeriodEndsBeforeItStarts : null;
 
     /// <summary>Why the fields can't be estimated or extracted, or null.</summary>
     public static string Error(string request, DateTime? from, DateTime? to) =>
@@ -63,9 +61,9 @@ public static class ExtractionSectionRules
     {
         var reason = ExtractionSourceRules.ReasonText(source, mark);
         if (source.Decision == EnumSelectionDecision.Out)
-            return $"{reason}. Left out: {source.SelectionReason}";
+            return string.Format(KntTexts.ExtractionSection_LeftOut, reason, source.SelectionReason);
         if (!source.Included)
-            return $"{reason}. Left out by the limit of {ExtractionSourceRules.MaxSources}";
+            return string.Format(KntTexts.ExtractionSection_LeftOutByTheLimitOf, reason, ExtractionSourceRules.MaxSources);
         return reason;
     }
 
@@ -85,34 +83,32 @@ public static class ExtractionSectionRules
     public static string ReviewCountText(int checkedCount, int found, int kNoteNotes)
     {
         var read = Math.Min(checkedCount, ExtractionSourceRules.MaxSources);
-        var text = $"{read:N0} of {found:N0} notes found will be read";
+        var text = string.Format(KntTexts.ExtractionSection_OfNotesFoundWillBeRead, read, found);
         if (checkedCount > ExtractionSourceRules.MaxSources)
-            text += $" (at most {ExtractionSourceRules.MaxSources}: the first ones of the list)";
+            text += string.Format(KntTexts.ExtractionSection_AtMostTheFirstOnesOf, ExtractionSourceRules.MaxSources);
         if (kNoteNotes > 0)
-            text += $"; KNote's own notes found, never read: {kNoteNotes:N0}";
+            text += string.Format(KntTexts.ExtractionSection_KNoteSOwnNotesFoundNever, kNoteNotes);
         return text + ".";
     }
 
     /// <summary>The line under the estimate once the sources were reviewed.</summary>
     public static string ReviewedText(int chosen) =>
-        $"Sources reviewed: {Math.Min(chosen, ExtractionSourceRules.MaxSources):N0} notes will be read, as you chose.";
+        string.Format(KntTexts.ExtractionSection_SourcesReviewedNotesWillBeRead, Math.Min(chosen, ExtractionSourceRules.MaxSources));
 
     /// <summary>Why the estimate is gone: a field changed after it (an estimate is of the fields as they were). field: its label.</summary>
     public static string DiscardedText(string field) =>
-        $"The estimate was discarded: «{field}» changed. Estimate it again to see the notes it will read.";
+        string.Format(KntTexts.ExtractionSection_TheEstimateWasDiscardedChangedEstimate, field);
 
     // «Saved extractions» (K31, K35, 5.2b).
-    public const string SavedTitle = "Saved extractions";
-    public const string SavedHelp =
-        "«Update» searches the notes again and writes the extraction with the model chosen above (the other fields are the extraction's " +
-        "own). If nobody changed its text, it is replaced and the previous one stays in its History; else a new note is created.";
-    public const string NoSaved = "No extraction was saved in this repository yet.";
-    public const string Edited = "edited";
-    public const string NoHeader = "Its header was removed: it can't be updated.";
-    public const string HeaderRemoved = "header removed";
-    public const string Open = "Open";
-    public const string Update = "Update";
-    public const string Refresh = "Refresh";
+    public static string SavedTitle => KntTexts.ExtractionSection_SavedExtractions;
+    public static string SavedHelp => KntTexts.ExtractionSection_UpdateSearchesTheNotesAgainAnd;
+    public static string NoSaved => KntTexts.ExtractionSection_NoExtractionWasSavedInThis;
+    public static string Edited => KntTexts.ExtractionSection_Edited;
+    public static string NoHeader => KntTexts.ExtractionSection_ItsHeaderWasRemovedItCan;
+    public static string HeaderRemoved => KntTexts.ExtractionSection_HeaderRemoved;
+    public static string Open => KntTexts.ExtractionSection_Open;
+    public static string Update => KntTexts.ExtractionSection_Update;
+    public static string Refresh => KntTexts.ExtractionSection_Refresh;
 
     /// <summary>What the list says of a saved extraction: nothing, «edited» (a person changed its text) or that it can't be updated.
     /// (its header removed: NoHeader says why, under the list).</summary>
@@ -152,7 +148,7 @@ public static class ExtractionSectionRules
         };
     }
 
-    public const string CheckingUpdate = "Searching the notes again to see what changed…";
+    public static string CheckingUpdate => KntTexts.ExtractionSection_SearchingTheNotesAgainToSee;
 
     /// <summary>
     /// Whether nothing changed in the notes an update would read (its estimate, UpdateRequest without the concepts of an estimate): then
@@ -174,24 +170,25 @@ public static class ExtractionSectionRules
         {
             var parts = new List<string>();
             if (changes.Added.Count > 0)
-                parts.Add(changes.Added.Count == 1 ? "1 new source" : $"{changes.Added.Count} new sources");
+                parts.Add(changes.Added.Count == 1 ? KntTexts.ExtractionSection_1NewSource : string.Format(KntTexts.ExtractionSection_NewSources, changes.Added.Count));
             if (changes.Changed.Count > 0)
-                parts.Add($"{changes.Changed.Count} changed");
+                parts.Add(string.Format(KntTexts.ExtractionSection_Changed, changes.Changed.Count));
             if (changes.Gone.Count > 0)
-                parts.Add($"{changes.Gone.Count} no longer read");
-            lines.Add($"Since{since}: {string.Join(", ", parts)}.");
+                parts.Add(string.Format(KntTexts.ExtractionSection_NoLongerRead, changes.Gone.Count));
+            var changed = string.Join(", ", parts);
+            lines.Add(string.Format(KntTexts.ExtractionSection_Since, since, changed));
         }
         else
-            lines.Add($"No source changed since{since}.");
+            lines.Add(string.Format(KntTexts.ExtractionSection_NoSourceChangedSince, since));
         if (changes.ConceptsAskedAgain)
             lines.Add(ExtractionDocument.ConceptsAskedAgain);
         var calls = estimate?.Calls ?? 0;
-        var time = estimate?.Seconds is double seconds ? $", about {SummaryTexts.Duration(seconds)}" : "";
-        lines.Add($"Writing it takes {(calls == 1 ? "1 call" : $"{calls:N0} calls")} to {model}{time}.");
+        var time = estimate?.Seconds is double seconds ? string.Format(KntTexts.ExtractionSection_About, SummaryTexts.Duration(seconds)) : "";
+        lines.Add(calls == 1 ? string.Format(KntTexts.ExtractionSection_WritingItTakes1CallTo, model, time) : string.Format(KntTexts.ExtractionSection_WritingItTakesCallsTo, calls, model, time));
         lines.Add(saved.IsAsWritten
-            ? $"Its text is replaced in #{saved.NoteNumber}; the current one stays in its History."
-            : $"#{saved.NoteNumber} was edited after KNote wrote it: it is not changed, the update goes to a new note related to it.");
-        lines.Add(changes.Any ? "Update it?" : "Write it again anyway?");
+            ? string.Format(KntTexts.ExtractionSection_ItsTextIsReplacedInThe, saved.NoteNumber)
+            : string.Format(KntTexts.ExtractionSection_WasEditedAfterKNoteWroteIt, saved.NoteNumber));
+        lines.Add(changes.Any ? KntTexts.ExtractionSection_UpdateIt : KntTexts.ExtractionSection_WriteItAgainAnyway);
         return string.Join("\n\n", lines);
     }
 }

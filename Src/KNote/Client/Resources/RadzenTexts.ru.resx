@@ -1,0 +1,429 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <resheader name="resmimetype">
+    <value>text/microsoft-resx</value>
+  </resheader>
+  <resheader name="version">
+    <value>2.0</value>
+  </resheader>
+  <resheader name="reader">
+    <value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <resheader name="writer">
+    <value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <data name="Alert_CloseAriaLabel" xml:space="preserve">
+    <value>Закрыть</value>
+  </data>
+  <data name="AppearanceToggle_AriaLabel" xml:space="preserve">
+    <value>Тёмная тема</value>
+  </data>
+  <data name="BreadCrumb_AriaLabel" xml:space="preserve">
+    <value>навигационная цепочка</value>
+  </data>
+  <data name="Button_ImageAlternateText" xml:space="preserve">
+    <value>кнопка</value>
+  </data>
+  <data name="Chat_ClearChatTitle" xml:space="preserve">
+    <value>Очистить историю чата</value>
+  </data>
+  <data name="Chat_EmptyMessage" xml:space="preserve">
+    <value>Сообщений пока нет. Начните разговор!</value>
+  </data>
+  <data name="Chat_MultipleUsersTypingFormat" xml:space="preserve">
+    <value>{0} и ещё {1} печатают...</value>
+  </data>
+  <data name="Chat_NewMessagesText" xml:space="preserve">
+    <value>Новые сообщения</value>
+  </data>
+  <data name="Chat_Placeholder" xml:space="preserve">
+    <value>Введите сообщение...</value>
+  </data>
+  <data name="Chat_SendTitle" xml:space="preserve">
+    <value>Отправить сообщение</value>
+  </data>
+  <data name="Chat_TwoUsersTypingFormat" xml:space="preserve">
+    <value>{0} и {1} печатают...</value>
+  </data>
+  <data name="Chat_TypingFormat" xml:space="preserve">
+    <value>{0} печатает...</value>
+  </data>
+  <data name="Chip_RemoveChipTitle" xml:space="preserve">
+    <value>Удалить</value>
+  </data>
+  <data name="DataGrid_AllColumnsText" xml:space="preserve">
+    <value>Все</value>
+  </data>
+  <data name="DataGrid_AndOperatorText" xml:space="preserve">
+    <value>И</value>
+  </data>
+  <data name="DataGrid_ApplyFilterText" xml:space="preserve">
+    <value>Применить</value>
+  </data>
+  <data name="DataGrid_ClearFilterText" xml:space="preserve">
+    <value>Очистить</value>
+  </data>
+  <data name="DataGrid_CollapseAllGroupsTitle" xml:space="preserve">
+    <value>Свернуть все группы</value>
+  </data>
+  <data name="DataGrid_CollapseAllTitle" xml:space="preserve">
+    <value>Свернуть все</value>
+  </data>
+  <data name="DataGrid_ColumnsShowingText" xml:space="preserve">
+    <value>столбцов показано</value>
+  </data>
+  <data name="DataGrid_ColumnsText" xml:space="preserve">
+    <value>Столбцы</value>
+  </data>
+  <data name="DataGrid_ContainsText" xml:space="preserve">
+    <value>Содержит</value>
+  </data>
+  <data name="DataGrid_CustomText" xml:space="preserve">
+    <value>Настраиваемый</value>
+  </data>
+  <data name="DataGrid_DoesNotContainText" xml:space="preserve">
+    <value>Не содержит</value>
+  </data>
+  <data name="DataGrid_EmptyText" xml:space="preserve">
+    <value>Нет записей для отображения.</value>
+  </data>
+  <data name="DataGrid_EndsWithText" xml:space="preserve">
+    <value>Заканчивается на</value>
+  </data>
+  <data name="DataGrid_EnumFilterSelectText" xml:space="preserve">
+    <value>Выбрать...</value>
+  </data>
+  <data name="DataGrid_EnumNullFilterText" xml:space="preserve">
+    <value>Нет значения</value>
+  </data>
+  <data name="DataGrid_EqualsText" xml:space="preserve">
+    <value>Равно</value>
+  </data>
+  <data name="DataGrid_ExpandAllGroupsTitle" xml:space="preserve">
+    <value>Развернуть все группы</value>
+  </data>
+  <data name="DataGrid_ExpandAllTitle" xml:space="preserve">
+    <value>Развернуть все</value>
+  </data>
+  <data name="DataGrid_ExpandChildItemAriaLabel" xml:space="preserve">
+    <value>Развернуть дочерний элемент</value>
+  </data>
+  <data name="DataGrid_ExpandGroupAriaLabel" xml:space="preserve">
+    <value>Развернуть группу</value>
+  </data>
+  <data name="DataGrid_FilterText" xml:space="preserve">
+    <value>Фильтр</value>
+  </data>
+  <data name="DataGrid_FilterToggleAriaLabel" xml:space="preserve">
+    <value>Переключить</value>
+  </data>
+  <data name="DataGrid_GreaterThanOrEqualsText" xml:space="preserve">
+    <value>Больше или равно</value>
+  </data>
+  <data name="DataGrid_GreaterThanText" xml:space="preserve">
+    <value>Больше</value>
+  </data>
+  <data name="DataGrid_GroupPanelText" xml:space="preserve">
+    <value>Перетащите сюда заголовок столбца, чтобы сгруппировать по этому столбцу</value>
+  </data>
+  <data name="DataGrid_InText" xml:space="preserve">
+    <value>В</value>
+  </data>
+  <data name="DataGrid_IsEmptyText" xml:space="preserve">
+    <value>Пусто</value>
+  </data>
+  <data name="DataGrid_IsNotEmptyText" xml:space="preserve">
+    <value>Не пусто</value>
+  </data>
+  <data name="DataGrid_IsNotNullText" xml:space="preserve">
+    <value>Не null</value>
+  </data>
+  <data name="DataGrid_IsNullText" xml:space="preserve">
+    <value>Null</value>
+  </data>
+  <data name="DataGrid_LessThanOrEqualsText" xml:space="preserve">
+    <value>Меньше или равно</value>
+  </data>
+  <data name="DataGrid_LessThanText" xml:space="preserve">
+    <value>Меньше</value>
+  </data>
+  <data name="DataGrid_NotEqualsText" xml:space="preserve">
+    <value>Не равно</value>
+  </data>
+  <data name="DataGrid_NotInText" xml:space="preserve">
+    <value>Не в</value>
+  </data>
+  <data name="DataGrid_OrOperatorText" xml:space="preserve">
+    <value>Или</value>
+  </data>
+  <data name="DataGrid_RemoveGroupAriaLabel" xml:space="preserve">
+    <value>Удалить группу</value>
+  </data>
+  <data name="DataGrid_SelectVisibleColumnsAriaLabel" xml:space="preserve">
+    <value>выбрать видимые столбцы</value>
+  </data>
+  <data name="DataGrid_StartsWithText" xml:space="preserve">
+    <value>Начинается с</value>
+  </data>
+  <data name="DataList_EmptyText" xml:space="preserve">
+    <value>Нет записей для отображения.</value>
+  </data>
+  <data name="DatePicker_CalendarWeekTitle" xml:space="preserve">
+    <value>#</value>
+  </data>
+  <data name="DatePicker_ClearAriaLabel" xml:space="preserve">
+    <value>Очистить</value>
+  </data>
+  <data name="DatePicker_DisabledAriaLabel" xml:space="preserve">
+    <value>отключено</value>
+  </data>
+  <data name="DatePicker_HourAriaLabel" xml:space="preserve">
+    <value>Час</value>
+  </data>
+  <data name="DatePicker_MinutesAriaLabel" xml:space="preserve">
+    <value>Минуты</value>
+  </data>
+  <data name="DatePicker_NextMonthAriaLabel" xml:space="preserve">
+    <value>Следующий месяц</value>
+  </data>
+  <data name="DatePicker_NextYearAriaLabel" xml:space="preserve">
+    <value>Следующий год</value>
+  </data>
+  <data name="DatePicker_OkAriaLabel" xml:space="preserve">
+    <value>ОК</value>
+  </data>
+  <data name="DatePicker_PopupAriaLabel" xml:space="preserve">
+    <value>Выбор даты</value>
+  </data>
+  <data name="DatePicker_PrevMonthAriaLabel" xml:space="preserve">
+    <value>Предыдущий месяц</value>
+  </data>
+  <data name="DatePicker_PrevYearAriaLabel" xml:space="preserve">
+    <value>Предыдущий год</value>
+  </data>
+  <data name="DatePicker_RangeEndAriaLabel" xml:space="preserve">
+    <value>конец диапазона</value>
+  </data>
+  <data name="DatePicker_RangeStartAriaLabel" xml:space="preserve">
+    <value>начало диапазона</value>
+  </data>
+  <data name="DatePicker_SecondsAriaLabel" xml:space="preserve">
+    <value>Секунды</value>
+  </data>
+  <data name="DatePicker_SelectedAriaLabel" xml:space="preserve">
+    <value>выбрано</value>
+  </data>
+  <data name="DatePicker_TodayAriaLabel" xml:space="preserve">
+    <value>сегодня</value>
+  </data>
+  <data name="DatePicker_ToggleAmPmAriaLabel" xml:space="preserve">
+    <value>Переключить AM/PM</value>
+  </data>
+  <data name="DatePicker_ToggleAriaLabel" xml:space="preserve">
+    <value>Переключить</value>
+  </data>
+  <data name="DayView_Text" xml:space="preserve">
+    <value>День</value>
+  </data>
+  <data name="Dialog_AlertTitle" xml:space="preserve">
+    <value>Сообщение</value>
+  </data>
+  <data name="Dialog_CancelText" xml:space="preserve">
+    <value>Отмена</value>
+  </data>
+  <data name="Dialog_CloseAriaLabel" xml:space="preserve">
+    <value>Закрыть диалог</value>
+  </data>
+  <data name="Dialog_CloseSideDialogAriaLabel" xml:space="preserve">
+    <value>Закрыть боковой диалог</value>
+  </data>
+  <data name="Dialog_ConfirmMessage" xml:space="preserve">
+    <value>Подтвердить?</value>
+  </data>
+  <data name="Dialog_ConfirmTitle" xml:space="preserve">
+    <value>Подтверждение</value>
+  </data>
+  <data name="Dialog_OkText" xml:space="preserve">
+    <value>ОК</value>
+  </data>
+  <data name="Dialog_ResizeBarAriaLabel" xml:space="preserve">
+    <value>Изменить размер бокового диалога</value>
+  </data>
+  <data name="Dialog_ResizeBarTitle" xml:space="preserve">
+    <value>Перетащите, чтобы изменить размер</value>
+  </data>
+  <data name="DropDown_ClearAriaLabel" xml:space="preserve">
+    <value>Очистить</value>
+  </data>
+  <data name="DropDown_EmptyAriaLabel" xml:space="preserve">
+    <value>Пусто</value>
+  </data>
+  <data name="DropDown_RemoveChipTitle" xml:space="preserve">
+    <value>Удалить</value>
+  </data>
+  <data name="DropDown_SearchAriaLabel" xml:space="preserve">
+    <value>Поиск</value>
+  </data>
+  <data name="DropDown_SelectedItemsText" xml:space="preserve">
+    <value>элементов выбрано</value>
+  </data>
+  <data name="Image_AlternateText" xml:space="preserve">
+    <value>изображение</value>
+  </data>
+  <data name="Link_ImageAlternateText" xml:space="preserve">
+    <value>изображение</value>
+  </data>
+  <data name="ListBox_EmptyText" xml:space="preserve">
+    <value>Нет записей для отображения.</value>
+  </data>
+  <data name="MenuItem_ImageAlternateText" xml:space="preserve">
+    <value>изображение</value>
+  </data>
+  <data name="Menu_AriaLabel" xml:space="preserve">
+    <value>Меню</value>
+  </data>
+  <data name="Menu_ToggleAriaLabel" xml:space="preserve">
+    <value>Переключить</value>
+  </data>
+  <data name="MonthView_MoreText" xml:space="preserve">
+    <value>+ ещё {0}</value>
+  </data>
+  <data name="MonthView_Text" xml:space="preserve">
+    <value>Месяц</value>
+  </data>
+  <data name="MultiDayView_Text" xml:space="preserve">
+    <value>Несколько дней</value>
+  </data>
+  <data name="Notification_CloseAriaLabel" xml:space="preserve">
+    <value>Закрыть</value>
+  </data>
+  <data name="Numeric_DownAriaLabel" xml:space="preserve">
+    <value>Вниз</value>
+  </data>
+  <data name="Numeric_UpAriaLabel" xml:space="preserve">
+    <value>Вверх</value>
+  </data>
+  <data name="Overlay_BusyAriaLabel" xml:space="preserve">
+    <value>Загрузка</value>
+  </data>
+  <data name="Pager_FirstPageAriaLabel" xml:space="preserve">
+    <value>Перейти на первую страницу.</value>
+  </data>
+  <data name="Pager_FirstPageTitle" xml:space="preserve">
+    <value>Первая страница</value>
+  </data>
+  <data name="Pager_LastPageAriaLabel" xml:space="preserve">
+    <value>Перейти на последнюю страницу.</value>
+  </data>
+  <data name="Pager_LastPageTitle" xml:space="preserve">
+    <value>Последняя страница</value>
+  </data>
+  <data name="Pager_NavigationAriaLabel" xml:space="preserve">
+    <value>Разбивка на страницы</value>
+  </data>
+  <data name="Pager_NextPageAriaLabel" xml:space="preserve">
+    <value>Перейти на следующую страницу.</value>
+  </data>
+  <data name="Pager_NextPageTitle" xml:space="preserve">
+    <value>Следующая страница</value>
+  </data>
+  <data name="Pager_PageAriaLabelFormat" xml:space="preserve">
+    <value>Перейти на страницу {0}.</value>
+  </data>
+  <data name="Pager_PageSizeText" xml:space="preserve">
+    <value>элементов на странице</value>
+  </data>
+  <data name="Pager_PageTitleFormat" xml:space="preserve">
+    <value>Страница {0}</value>
+  </data>
+  <data name="Pager_PagingSummaryFormat" xml:space="preserve">
+    <value>Страница {0} из {1} (элементов: {2})</value>
+  </data>
+  <data name="Pager_PrevPageAriaLabel" xml:space="preserve">
+    <value>Перейти на предыдущую страницу.</value>
+  </data>
+  <data name="Pager_PrevPageTitle" xml:space="preserve">
+    <value>Предыдущая страница</value>
+  </data>
+  <data name="Pager_ReloadAriaLabel" xml:space="preserve">
+    <value>Перезагрузить текущую страницу.</value>
+  </data>
+  <data name="Pager_ReloadTitle" xml:space="preserve">
+    <value>Перезагрузить</value>
+  </data>
+  <data name="PanelMenuItem_ImageAlternateText" xml:space="preserve">
+    <value>изображение</value>
+  </data>
+  <data name="PanelMenu_AriaLabel" xml:space="preserve">
+    <value>Меню</value>
+  </data>
+  <data name="Panel_CollapseTitle" xml:space="preserve">
+    <value>Свернуть</value>
+  </data>
+  <data name="Panel_ExpandTitle" xml:space="preserve">
+    <value>Развернуть</value>
+  </data>
+  <data name="ProfileMenuItem_ImageAlternateText" xml:space="preserve">
+    <value>изображение</value>
+  </data>
+  <data name="ProfileMenu_ToggleAriaLabel" xml:space="preserve">
+    <value>Меню профиля</value>
+  </data>
+  <data name="Scheduler_AllDayText" xml:space="preserve">
+    <value>Весь день</value>
+  </data>
+  <data name="Scheduler_NextText" xml:space="preserve">
+    <value>Далее</value>
+  </data>
+  <data name="Scheduler_PrevText" xml:space="preserve">
+    <value>Назад</value>
+  </data>
+  <data name="Scheduler_TodayText" xml:space="preserve">
+    <value>Сегодня</value>
+  </data>
+  <data name="SelectBarItem_ImageAlternateText" xml:space="preserve">
+    <value>изображение</value>
+  </data>
+  <data name="SidebarToggle_ToggleAriaLabel" xml:space="preserve">
+    <value>Переключить</value>
+  </data>
+  <data name="Splitter_CollapseAriaLabel" xml:space="preserve">
+    <value>Свернуть панель</value>
+  </data>
+  <data name="Splitter_ExpandAriaLabel" xml:space="preserve">
+    <value>Развернуть панель</value>
+  </data>
+  <data name="Splitter_ResizeAriaLabel" xml:space="preserve">
+    <value>Изменить размер {0}</value>
+  </data>
+  <data name="Tabs_CloseTitle" xml:space="preserve">
+    <value>Закрыть вкладку</value>
+  </data>
+  <data name="Tabs_MoreAriaLabel" xml:space="preserve">
+    <value>Другие вкладки</value>
+  </data>
+  <data name="Tabs_ScrollBackwardAriaLabel" xml:space="preserve">
+    <value>Прокрутить вкладки назад</value>
+  </data>
+  <data name="Tabs_ScrollForwardAriaLabel" xml:space="preserve">
+    <value>Прокрутить вкладки вперёд</value>
+  </data>
+  <data name="Text_AnchorAriaLabel" xml:space="preserve">
+    <value>Ссылка на этот раздел</value>
+  </data>
+  <data name="Tree_SelectItemAriaLabel" xml:space="preserve">
+    <value>Выбрать элемент</value>
+  </data>
+  <data name="Upload_ChooseText" xml:space="preserve">
+    <value>Выбрать</value>
+  </data>
+  <data name="Upload_DeleteText" xml:space="preserve">
+    <value>Удалить</value>
+  </data>
+  <data name="Upload_ImageAlternateText" xml:space="preserve">
+    <value>изображение</value>
+  </data>
+  <data name="WeekView_Text" xml:space="preserve">
+    <value>Неделя</value>
+  </data>
+</root>

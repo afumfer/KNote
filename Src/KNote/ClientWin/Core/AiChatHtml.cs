@@ -5,6 +5,7 @@ using System.Text.Json;
 using KNote.Model;
 using KNote.Model.Dto;
 using Markdig;
+using KNote.ClientWin.Resources;
 
 namespace KNote.ClientWin.Core;
 
@@ -136,7 +137,7 @@ public static class AiChatHtml
         if (keys.HasFlag(Keys.Alt))
             text = "Alt+" + text;
         if (keys.HasFlag(Keys.Shift))
-            text = "Shift+" + text;
+            text = WinTexts.AiChatHtml_Shift + text;
         if (keys.HasFlag(Keys.Control))
             text = "Ctrl+" + text;
         return text;
@@ -189,12 +190,13 @@ public static class AiChatHtml
         if (proposed.Count == 0)
             return html.ToString();
 
-        html.Append("<div class=\"actions-card\"><div class=\"card-title\">The assistant wants to do this:</div>");
+        html.Append("<div class=\"actions-card\"><div class=\"card-title\">").Append(WebUtility.HtmlEncode(WinTexts.AIAssistant_TheAssistantWantsToDoThis)).Append("</div>");
         foreach (var action in proposed)
             html.Append($"<div class=\"action\"><input type=\"checkbox\" checked data-action=\"{action.ActionId}\"><div>{MarkdownToHtml(AiActionRules.CardText(action), citationMark)}</div></div>");
         if (AiActionRules.CanDontAskAgain(proposed))
             html.Append($"<label class=\"action\"><input type=\"checkbox\" class=\"dont-ask\"><span>{AiActionRules.DontAskAgainText(proposed)}</span></label>");
-        html.Append("<div class=\"card-buttons\"><button data-answer=\"reject\">Reject</button><button data-answer=\"accept\" class=\"primary\">Accept</button></div></div>");
+        html.Append("<div class=\"card-buttons\"><button data-answer=\"reject\">").Append(WebUtility.HtmlEncode(WinTexts.AIAssistant_Reject))
+            .Append("</button><button data-answer=\"accept\" class=\"primary\">").Append(WebUtility.HtmlEncode(WinTexts.AIAssistant_Accept)).Append("</button></div></div>");
         return html.ToString();
     }
 
@@ -229,13 +231,13 @@ public static class AiChatHtml
 
     // An answer cut by an error: whatever arrived of it, marked as not part of the conversation.
     public static string FailedAnswer(string providerAlias, string answerSoFar, string citationMark = NoteCitationLinker.DefaultMark)
-        => Assistant("failed", providerAlias, MarkdownToHtml(answerSoFar, citationMark), "The request failed: this answer is not part of the conversation.");
+        => Assistant("failed", providerAlias, MarkdownToHtml(answerSoFar, citationMark), WinTexts.AiChatHtml_TheRequestFailedThisAnswerIs);
 
     // An answer stopped by the user (Stop): the same, with its reason.
     public static string StoppedAnswer(string providerAlias, string answerSoFar, string citationMark = NoteCitationLinker.DefaultMark)
         => Assistant("failed", providerAlias, MarkdownToHtml(answerSoFar, citationMark), StoppedText);
 
-    public const string StoppedText = "Stopped: this answer is not part of the conversation.";
+    public static string StoppedText => WinTexts.AiChatHtml_StoppedThisAnswerIsNotPart;
 
     public static string MarkdownToHtml(string markdown, string citationMark = NoteCitationLinker.DefaultMark)
         => string.IsNullOrEmpty(markdown) ? "" : NoteCitationLinker.LinkForDesktop(Markdown.ToHtml(markdown, Pipeline), citationMark);
@@ -247,7 +249,7 @@ public static class AiChatHtml
 
     private static string Assistant(string state, string providerAlias, string contentHtml, string footer, string notice = null)
     {
-        var author = string.IsNullOrEmpty(providerAlias) ? "Assistant" : $"Assistant · {WebUtility.HtmlEncode(providerAlias)}";
+        var author = string.IsNullOrEmpty(providerAlias) ? WinTexts.AiChatHtml_Assistant : string.Format(WinTexts.AiChatHtml_Assistant2, WebUtility.HtmlEncode(providerAlias));
         var noticeHtml = string.IsNullOrEmpty(notice) ? "" : $"<div class=\"notice\">{WebUtility.HtmlEncode(notice)}</div>";
         var meta = string.IsNullOrEmpty(footer) ? "" : $"<div class=\"meta\">{WebUtility.HtmlEncode(footer)}</div>";
         var classes = string.IsNullOrEmpty(state) ? "msg assistant" : $"msg assistant {state}";

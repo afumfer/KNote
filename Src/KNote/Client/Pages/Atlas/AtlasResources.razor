@@ -13,8 +13,8 @@
         @if (loadFailed)
         {
             <div class="knt-load-error">
-                <span class="knt-load-error-text">What is pending could not be read.</span>
-                <RadzenButton Text="Retry" Icon="refresh" Size="ButtonSize.Small" Click="RefreshAsync" />
+                <span class="knt-load-error-text">@WebTexts.AtlasResources_WhatIsPendingCouldNotBe</span>
+                <RadzenButton Text="@WebTexts.FoldersIndex_Retry" Icon="refresh" Size="ButtonSize.Small" Click="RefreshAsync" />
             </div>
         }
         else
@@ -98,7 +98,7 @@
         <RadzenStack Orientation="Orientation.Horizontal" JustifyContent="JustifyContent.End" Gap="0.5rem" class="rz-mt-2">
             @if (Running)
             {
-                <RadzenButton Text="Cancel" Icon="stop" Size="ButtonSize.Small" ButtonStyle="ButtonStyle.Secondary" Click="OnCancel" IsBusy="@acting.IsBusy" />
+                <RadzenButton Text="@WebTexts.Folder_Cancel" Icon="stop" Size="ButtonSize.Small" ButtonStyle="ButtonStyle.Secondary" Click="OnCancel" IsBusy="@acting.IsBusy" />
             }
             else
             {
@@ -171,11 +171,11 @@
         var options = Options;
         if (options.NeedsImages ? !describer.Entity.Available : !describer.Entity.CanSummarize)
         {
-            await dialogService.Alert(describer.Entity.Message, ResourceProcessingTexts.Title, new AlertOptions { OkButtonText = "OK" });
+            await dialogService.Alert(describer.Entity.Message, ResourceProcessingTexts.Title, new AlertOptions { OkButtonText = WebTexts.NoteTaskEditor_Ok });
             return;
         }
         var confirmed = await dialogService.Confirm(ResourceProcessingTexts.RunConfirmation(status, options, describer.Entity), ResourceProcessingTexts.Title,
-            new ConfirmOptions { OkButtonText = "Start", CancelButtonText = "Cancel" });
+            new ConfirmOptions { OkButtonText = WebTexts.NoteTaskEditor_Start, CancelButtonText = WebTexts.Folder_Cancel });
         if (confirmed != true)
             return;
 

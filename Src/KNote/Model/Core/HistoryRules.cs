@@ -3,6 +3,7 @@ using System.Collections.Generic;
 using System.Linq;
 using System.Text;
 using KNote.Model.Dto;
+using KNote.Model.Resources;
 
 namespace KNote.Model.Core;
 
@@ -98,10 +99,12 @@ public static class HistoryRules
     public static string ChangesSummary(int total, DateTime from, DateTime to, DateTime? since, IFormatProvider culture = null)
     {
         culture ??= System.Globalization.CultureInfo.CurrentCulture;
-        var count = total == 0 ? "No changes" : total == 1 ? "1 change" : $"{total} changes";
-        var text = $"{count} from {from.ToString("d", culture)} to {to.ToString("d", culture)}";
+        var count = total == 0 ? KntTexts.History_NoChanges : total == 1 ? KntTexts.History_1Change : string.Format(KntTexts.History_Changes, total);
+        var fromText = from.ToString("d", culture);
+        var toText = to.ToString("d", culture);
+        var text = string.Format(KntTexts.History_FromTo, count, fromText, toText);
         return since is DateTime start && from.Date < start.Date
-            ? $"{text} (the history starts on {start.ToString("d", culture)})"
+            ? string.Format(culture, KntTexts.History_ChangesSinceStart, text, start)
             : text;
     }
 
@@ -109,29 +112,28 @@ public static class HistoryRules
     /// ProjectManager and up (H29).</summary>
     public static IReadOnlyList<(string EntityName, string Text)> ChangeKinds(bool structure)
     {
-        var kinds = new List<(string, string)> { (HistoryEntities.Note, "Notes") };
+        var kinds = new List<(string, string)> { (HistoryEntities.Note, KntTexts.History_Notes) };
         if (structure)
             kinds.AddRange(new[]
             {
-                (HistoryEntities.Folder, "Folders"), (HistoryEntities.NoteType, "Note types"), (HistoryEntities.KAttribute, "Attributes"),
-                (HistoryEntities.TraceNoteType, "Relation types"), (HistoryEntities.User, "Users"), (HistoryEntities.SystemValue, "Settings")
+                (HistoryEntities.Folder, KntTexts.History_Folders), (HistoryEntities.NoteType, KntTexts.History_NoteTypes), (HistoryEntities.KAttribute, KntTexts.History_Attributes),
+                (HistoryEntities.TraceNoteType, KntTexts.History_RelationTypes), (HistoryEntities.User, KntTexts.History_Users), (HistoryEntities.SystemValue, KntTexts.History_Settings)
             });
         // The background jobs, for everybody (T47): their rows say what KNote did, with no private data.
-        kinds.Add((HistoryEntities.Job, "Background jobs"));
+        kinds.Add((HistoryEntities.Job, KntTexts.Job_BackgroundJobs));
         return kinds;
     }
 
     /// <summary>The kinds of «Action» in «Repository changes»: those of the notes and the structure, and those of the background jobs (T47).</summary>
     public static IReadOnlyList<(string ActionType, string Text)> ChangeActions { get; } = new[]
     {
-        (nameof(EnumHistoryAction.Created), "Created"), (nameof(EnumHistoryAction.Updated), "Updated"),
-        (nameof(EnumHistoryAction.Deleted), "Deleted"), (nameof(EnumHistoryAction.Restored), "Restored"),
-        (nameof(EnumHistoryAction.Removed), "Removed"), (nameof(EnumHistoryAction.Ran), "Ran"), (nameof(EnumHistoryAction.Failed), "Failed")
+        (nameof(EnumHistoryAction.Created), KntTexts.History_Created), (nameof(EnumHistoryAction.Updated), KntTexts.History_Updated),
+        (nameof(EnumHistoryAction.Deleted), KntTexts.History_Deleted), (nameof(EnumHistoryAction.Restored), KntTexts.History_Restored),
+        (nameof(EnumHistoryAction.Removed), KntTexts.History_Removed), (nameof(EnumHistoryAction.Ran), KntTexts.History_Ran), (nameof(EnumHistoryAction.Failed), KntTexts.Job_Failed)
     };
 
     /// <summary>When the retention empties versions (H9): said under the warning of a shorter retention.</summary>
-    public const string RetentionApplies = "The versions are emptied in each note the next time it is saved, and those of the deleted notes "
-        + "when another note is deleted or the repository is opened. An emptied version can't be brought back.";
+    public static string RetentionApplies => KntTexts.History_TheVersionsAreEmptiedInEach;
 
     /// <summary>
     /// What a new retention shortens (H25), said before it is saved: one line for each value lower than before. Nothing if it keeps
@@ -143,25 +145,25 @@ public static class HistoryRules
         after = (after ?? new HistoryRetentionDto()).Normalized();
         var lines = new List<string>();
         if (after.KeepAllMonths < before.KeepAllMonths)
-            lines.Add($"All the versions: {before.KeepAllMonths} → {after.KeepAllMonths} months. Older ones keep one a day.");
+            lines.Add(string.Format(KntTexts.History_AllTheVersionsMonthsOlderOnes, before.KeepAllMonths, after.KeepAllMonths));
         if (after.DailyUntilMonths < before.DailyUntilMonths)
-            lines.Add($"One version a day: {before.DailyUntilMonths} → {after.DailyUntilMonths} months. Older ones keep one a month.");
+            lines.Add(string.Format(KntTexts.History_OneVersionADayMonthsOlder, before.DailyUntilMonths, after.DailyUntilMonths));
         if (after.MaxCopiesPerNote < before.MaxCopiesPerNote)
-            lines.Add($"Versions per note: {before.MaxCopiesPerNote} → {after.MaxCopiesPerNote}. The oldest ones above it are emptied.");
+            lines.Add(string.Format(KntTexts.History_VersionsPerNoteTheOldestOnes, before.MaxCopiesPerNote, after.MaxCopiesPerNote));
         if (after.DeletedNotesDays < before.DeletedNotesDays)
-            lines.Add($"Days in the deleted notes: {before.DeletedNotesDays} → {after.DeletedNotesDays}. Notes deleted before can no longer be recovered.");
+            lines.Add(string.Format(KntTexts.History_DaysInTheDeletedNotesNotes, before.DeletedNotesDays, after.DeletedNotesDays));
         if (after.JobLogDays < before.JobLogDays)
             lines.Add(after.JobLogDays == 0
-                ? $"Days of the background jobs log: {before.JobLogDays} → 0. The jobs are no longer noted, and their rows are deleted."
-                : $"Days of the background jobs log: {before.JobLogDays} → {after.JobLogDays}. Older rows of the jobs are deleted.");
+                ? string.Format(KntTexts.History_DaysOfTheBackgroundJobsLog, before.JobLogDays)
+                : string.Format(KntTexts.History_DaysOfTheBackgroundJobsLog2, before.JobLogDays, after.JobLogDays));
         if (after.MaxContentSizeMB < before.MaxContentSizeMB)
-            lines.Add($"Largest note copied: {before.MaxContentSizeMB} → {after.MaxContentSizeMB} MB. Bigger notes will be noted without their copy.");
+            lines.Add(string.Format(KntTexts.History_LargestNoteCopiedMBBiggerNotes, before.MaxContentSizeMB, after.MaxContentSizeMB));
         return lines;
     }
 
     /// <summary>Why a version can't be shown, said by the Service and read by the apps (a reason for good: no «Retry»).</summary>
-    public const string VersionNotInHistory = "This change is not in the history of the note.";
-    public const string VersionCopyNotKept = "The copy of this version is no longer kept.";
+    public static string VersionNotInHistory => KntTexts.History_ThisChangeIsNotInThe;
+    public static string VersionCopyNotKept => KntTexts.History_TheCopyOfThisVersionIs;
 
     /// <summary>Whether the error of a version is for good (it is not kept, it is not there), not a failure to read it.</summary>
     public static bool IsPermanentVersionError(string message) =>
@@ -297,7 +299,7 @@ public static class HistoryRules
 
     /// <summary>What the window of a version says when it is not exact (H18).</summary>
     public static string VersionNotice(DateTime? includesUntil) => includesUntil is not DateTime until ? null
-        : $"Includes later changes, up to {MomentText(until)}: the copies in between were not kept.";
+        : string.Format(KntTexts.History_IncludesLaterChangesUpToThe, MomentText(until));
 
     /// <summary>The size of a version in bytes (UTF-8), as kept in PreviousContentSize.</summary>
     public static int ContentSize(string json) => json == null ? 0 : Encoding.UTF8.GetByteCount(json);

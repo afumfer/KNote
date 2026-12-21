@@ -5,6 +5,7 @@ using KNote.Model.Dto;
 using System.Transactions;
 using static Dapper.SqlMapper;
 using System.Reflection;
+using KNote.Model.Resources;
 
 namespace KNote.Repository.Dapper;
 
@@ -128,11 +129,11 @@ public class KntKAttributeRepository : KntRepositoryDapperBase, IKntKAttributeRe
                     new { entity.KAttributeId, entity.Name, entity.Description, entity.KAttributeDataType, entity.RequiredValue, entity.Order, entity.Script, entity.Disabled, entity.NoteTypeId },
                     transaction);
                 if (r == 0)
-                    result.AddErrorMessage("Entity not inserted");
+                    result.AddErrorMessage(KntTexts.FolderRepository_EntityNotInserted);
 
                 var resTabValues = await SaveTabulateValueAsync(db, transaction, entity.KAttributeId, entity.KAttributeValues);
                 if (!resTabValues.IsValid)
-                    result.AddListErrorMessage(resTabValues.ListErrorMessage);
+                    result.AddErrors(resTabValues);
 
                 result.Entity = entity;
 
@@ -176,7 +177,7 @@ public class KntKAttributeRepository : KntRepositoryDapperBase, IKntKAttributeRe
 
                     if (noteTypeOld != entity.NoteTypeId && await CountNoteUsagesAsync(db, entity.KAttributeId, transaction) > 0)
                     {
-                        result.AddErrorMessage("You can not change the note type for this attribute. This attribute is already being used by several notes. ");
+                        result.AddErrorMessage(KntTexts.KAttributeRepository_YouCanNotChangeTheNote);
                         result.Entity = entity;
                         return result;
                     }
@@ -197,11 +198,11 @@ public class KntKAttributeRepository : KntRepositoryDapperBase, IKntKAttributeRe
                     new { entity.KAttributeId, entity.Name, entity.Description, entity.KAttributeDataType, entity.RequiredValue, entity.Order, entity.Script, entity.Disabled, entity.NoteTypeId },
                     transaction);
                 if (r == 0)
-                    result.AddErrorMessage("Entity not updated");
+                    result.AddErrorMessage(KntTexts.FolderRepository_EntityNotUpdated);
 
                 var resTabValues = await SaveTabulateValueAsync(db, transaction, entity.KAttributeId, entity.KAttributeValues);
                 if (!resTabValues.IsValid)
-                    result.AddListErrorMessage(resTabValues.ListErrorMessage);
+                    result.AddErrors(resTabValues);
 
                 result.Entity = entity;
 
@@ -237,7 +238,7 @@ public class KntKAttributeRepository : KntRepositoryDapperBase, IKntKAttributeRe
             var sql = @"DELETE FROM KAttributes WHERE KAttributeId = @Id";
             var r = await ExecuteNotedAsync(db, sql.ToString(), new { Id = id }, history);
             if (r == 0)
-                result.AddErrorMessage("Entity not deleted");
+                result.AddErrorMessage(KntTexts.FolderRepository_EntityNotDeleted);
 
             await CloseIsTempConnection(db);
             
@@ -405,7 +406,7 @@ public class KntKAttributeRepository : KntRepositoryDapperBase, IKntKAttributeRe
                         new { tv.KAttributeTabulatedValueId, tv.KAttributeId, tv.Value, tv.Description, tv.Order }, transaction);
 
                     if (r == 0)
-                        result.AddErrorMessage($"Entity tabulated value - {tv.KAttributeTabulatedValueId} - not updated.");
+                        result.AddErrorMessage(string.Format(KntTexts.KAttributeRepository_EntityTabulatedValueNotUpdated, tv.KAttributeTabulatedValueId));
 
                     idsTabValues.Add(tv.KAttributeTabulatedValueId);
                 }

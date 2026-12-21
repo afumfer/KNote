@@ -12,6 +12,7 @@ using Microsoft.Extensions.Configuration;
 using Microsoft.Extensions.DependencyInjection;
 using Microsoft.Extensions.Logging;
 using Microsoft.Extensions.Options;
+using KNote.Server.Resources;
 
 namespace KNote.Server.Helpers;
 
@@ -87,8 +88,8 @@ public class EmailAlarmsJob : IKntJob, IKntJobCondition
         var email = _email.Value;
         if (!string.IsNullOrWhiteSpace(email.Host) && !string.IsNullOrWhiteSpace(email.FromAddress))
             return null;
-        return _local ? "The email account of this computer is not configured (This computer › Email)"
-            : "The email account of this Server is not configured (the \"Email\" section: Host, FromAddress)";
+        return _local ? ServerTexts.Alarms_TheEmailAccountOfThisComputer
+            : ServerTexts.Alarms_TheEmailAccountOfThisServer;
     }
 
     public async Task<KntJobOutcome> RunAsync(KntJobContext context)
@@ -175,7 +176,7 @@ public class EmailAlarmsJob : IKntJob, IKntJobCondition
             return false;
         if (string.IsNullOrWhiteSpace(recipient?.EMail))
         {
-            await WriteFailureAsync(service, message, "The assigned user has no valid email address.");
+            await WriteFailureAsync(service, message, ServerTexts.Alarms_TheAssignedUserHasNoValid);
             return false;
         }
 

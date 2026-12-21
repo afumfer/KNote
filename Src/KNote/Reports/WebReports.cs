@@ -2,6 +2,7 @@ using System.Globalization;
 using KNote.Model;
 using KNote.Model.Core;
 using KNote.Model.Dto;
+using KNote.Reports.Resources;
 using KNote.Service.Core;
 using Microsoft.Extensions.Logging;
 
@@ -81,7 +82,7 @@ public class WebReports
         if (exists.Entity == null)
         {
             var notFound = new Result<ReportDto>();
-            notFound.AddErrorMessage("The note doesn't exist.");
+            notFound.AddErrorMessage(ReportTexts.Report_NoteNotExists);
             return notFound;
         }
 
@@ -113,7 +114,7 @@ public class WebReports
                 if (request.FolderId == null)
                 {
                     var noFolder = new Result<List<NoteMinimalDto>>();
-                    noFolder.AddErrorMessage("No folder selected.");
+                    noFolder.AddErrorMessage(ReportTexts.Report_NoFolderSelected);
                     return noFolder;
                 }
                 return await _service.Notes.GetFilterMinimalAsync(new NotesFilterDto
@@ -156,7 +157,7 @@ public class WebReports
         var found = await _service.SemanticSearch.SearchAsync(search);
         if (!found.IsValid)
         {
-            result.AddListErrorMessage(found.ListErrorMessage);
+            result.AddErrors(found);
             return result;
         }
         result.Entity = NoteListSorter.Sort(found.Entity.Notes, request.OrderColumn, request.OrderAscending).Cast<NoteMinimalDto>().ToList();
@@ -217,7 +218,7 @@ public class WebReports
     private static Result<T> Failed<T>(ResultBase failed)
     {
         var result = new Result<T>();
-        result.AddListErrorMessage(failed.ListErrorMessage);
+        result.AddErrors(failed);
         result.NotAuthorized = failed.NotAuthorized;
         return result;
     }

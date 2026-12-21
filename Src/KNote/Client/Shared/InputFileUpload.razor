@@ -16,8 +16,8 @@
     @if (fileSelected == null)
     {
         <RadzenIcon Icon="cloud_upload" class="knt-dropzone-icon" />
-        <div class="knt-dropzone-title">Drop a file here, paste it, or click to choose it</div>
-        <div class="knt-dropzone-text">Up to @ResourceFileRules.MaxSizeText.</div>
+        <div class="knt-dropzone-title">@WebTexts.InputFileUpload_DropAFileHerePasteIt</div>
+        <div class="knt-dropzone-text">@string.Format(WebTexts.InputFileUpload_UpTo, ResourceFileRules.MaxSizeText)</div>
         @if (error != null)
         {
             <div class="knt-dropzone-error">@error</div>
@@ -36,7 +36,7 @@
             }
             <div class="knt-dropzone-file-text">
                 <div class="knt-dropzone-title">@fileSelected.Name</div>
-                <div class="knt-dropzone-text">@KntFileTypes.Size(fileSelected.Size) · Click or drop another file to change it.</div>
+                <div class="knt-dropzone-text">@KntFileTypes.Size(fileSelected.Size) @WebTexts.InputFileUpload_ClickOrDropAnotherFileTo</div>
             </div>
         </div>
     }

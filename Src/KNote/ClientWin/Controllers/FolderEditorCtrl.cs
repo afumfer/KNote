@@ -2,6 +2,7 @@
 using KNote.Model;
 using KNote.Model.Dto;
 using KNote.Service.Core;
+using KNote.ClientWin.Resources;
 
 namespace KNote.ClientWin.Controllers;
 
@@ -12,7 +13,7 @@ public class FolderEditorCtrl : CtrlNoteEditorBase<IViewEditor<FolderDto>, Folde
 
     public FolderEditorCtrl(Store store): base(store)
     {
-        ControllerName = "Folder editor";
+        ControllerName = WinTexts.FolderEditorForm_Text;
     }
 
     #endregion
@@ -114,7 +115,7 @@ public class FolderEditorCtrl : CtrlNoteEditorBase<IViewEditor<FolderDto>, Folde
 
     public async override Task<bool> DeleteModel(IKntService service, Guid id)
     {
-        var result = View.ShowInfo("Are you sure you want to delete this folder?", "Delete note", MessageBoxButtons.YesNo);
+        var result = View.ShowInfo(WinTexts.FolderEditor_AreYouSureYouWantTo, WinTexts.KNoteManagementForm_ToolDeleteNote_ToolTipText, MessageBoxButtons.YesNo);
         if (result == DialogResult.Yes || result == DialogResult.Yes)
         {
             try

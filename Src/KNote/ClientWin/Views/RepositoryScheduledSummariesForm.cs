@@ -3,6 +3,7 @@ using KNote.ClientWin.Core;
 using KNote.ClientWin.Utils;
 using KNote.Model.Core;
 using KNote.Model.Dto;
+using KNote.ClientWin.Resources;
 
 namespace KNote.ClientWin.Views;
 
@@ -52,21 +53,21 @@ public class RepositoryScheduledSummariesForm : KntForm, IViewScheduledSummaries
         _status = new Label { AutoSize = true, Anchor = AnchorStyles.Left | AnchorStyles.Right, Margin = Pad(3, 0, 3, 8) };
 
         var buttons = new FlowLayoutPanel { AutoSize = true, WrapContents = true, Dock = DockStyle.Fill, Margin = Pad(0, 0, 0, 8) };
-        _new = AddButton(buttons, "New…", async () => await _ctrl.NewAsync());
-        _edit = AddButton(buttons, "Edit…", async () => await _ctrl.EditAsync(Selected));
-        _delete = AddButton(buttons, "Delete", async () => await _ctrl.DeleteAsync(Selected));
-        _runNow = AddButton(buttons, "Run now", async () => await _ctrl.RunNowAsync(Selected));
-        _openNote = AddButton(buttons, "Open last summary", async () => await _ctrl.OpenLastSummaryAsync(Selected));
-        _refresh = AddButton(buttons, "Refresh", async () => await _ctrl.ReadAsync());
+        _new = AddButton(buttons, WinTexts.RepositoryScheduledSummaries_New, async () => await _ctrl.NewAsync());
+        _edit = AddButton(buttons, WinTexts.RepositoryScheduledSummaries_Edit, async () => await _ctrl.EditAsync(Selected));
+        _delete = AddButton(buttons, WinTexts.Common_Delete, async () => await _ctrl.DeleteAsync(Selected));
+        _runNow = AddButton(buttons, WinTexts.RepositoryScheduledSummaries_RunNow, async () => await _ctrl.RunNowAsync(Selected));
+        _openNote = AddButton(buttons, WinTexts.RepositoryScheduledSummaries_OpenLastSummary, async () => await _ctrl.OpenLastSummaryAsync(Selected));
+        _refresh = AddButton(buttons, WinTexts.BackgroundJobs_Refresh, async () => await _ctrl.ReadAsync());
 
         _list = new KntListView { Dock = DockStyle.Fill, MultiSelect = false, HideSelection = false, FullRowSelect = true, ShowItemToolTips = true };
         ListViewStyle.ApplyStandard(_list);
-        _list.Columns.Add("Name", 150, HorizontalAlignment.Left);
-        _list.Columns.Add("When", 170, HorizontalAlignment.Left);
-        _list.Columns.Add("Next time", 120, HorizontalAlignment.Left);
-        _list.Columns.Add("Folder", 140, HorizontalAlignment.Left);
-        _list.Columns.Add("Last result", 300, HorizontalAlignment.Left);
-        _list.Columns.Add("Email", 200, HorizontalAlignment.Left);
+        _list.Columns.Add(WinTexts.AttributeEditor_Name, 150, HorizontalAlignment.Left);
+        _list.Columns.Add(WinTexts.BackgroundJobs_When, 170, HorizontalAlignment.Left);
+        _list.Columns.Add(WinTexts.RepositoryScheduledSummaries_NextTime, 120, HorizontalAlignment.Left);
+        _list.Columns.Add(WinTexts.DeletedNotes_Folder, 140, HorizontalAlignment.Left);
+        _list.Columns.Add(WinTexts.RepositoryScheduledSummaries_LastResult, 300, HorizontalAlignment.Left);
+        _list.Columns.Add(WinTexts.Management_Email, 200, HorizontalAlignment.Left);
         _list.Resize += (s, e) => ListViewColumnResizer.FitToContent(_list, ResultColumnIndex, maxShare: 0.2);
         _list.SelectedIndexChanged += (s, e) => UpdateButtons();
         _list.DoubleClick += async (s, e) => await _ctrl.EditAsync(Selected);
@@ -160,12 +161,12 @@ public class RepositoryScheduledSummariesForm : KntForm, IViewScheduledSummaries
         var selected = Selected;
         if (selected == null)
             return;
-        _menu.Items.Add("Edit…", null, async (s, e) => await _ctrl.EditAsync(selected));
-        _menu.Items.Add("Run now", null, async (s, e) => await _ctrl.RunNowAsync(selected));
+        _menu.Items.Add(WinTexts.RepositoryScheduledSummaries_Edit, null, async (s, e) => await _ctrl.EditAsync(selected));
+        _menu.Items.Add(WinTexts.RepositoryScheduledSummaries_RunNow, null, async (s, e) => await _ctrl.RunNowAsync(selected));
         if (_ctrl.LastNote(selected) != null)
-            _menu.Items.Add("Open last summary", null, async (s, e) => await _ctrl.OpenLastSummaryAsync(selected));
+            _menu.Items.Add(WinTexts.RepositoryScheduledSummaries_OpenLastSummary, null, async (s, e) => await _ctrl.OpenLastSummaryAsync(selected));
         _menu.Items.Add(new ToolStripSeparator());
-        _menu.Items.Add("Delete", null, async (s, e) => await _ctrl.DeleteAsync(selected));
+        _menu.Items.Add(WinTexts.Common_Delete, null, async (s, e) => await _ctrl.DeleteAsync(selected));
     }
 
     private Button AddButton(FlowLayoutPanel buttons, string text, Func<Task> click)

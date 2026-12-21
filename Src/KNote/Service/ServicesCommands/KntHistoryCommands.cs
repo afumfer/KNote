@@ -8,6 +8,7 @@ using KNote.Model.Dto;
 using KNote.Model.Jobs;
 using KNote.Service.Core;
 using Microsoft.Extensions.Logging;
+using KNote.Service.Resources;
 
 namespace KNote.Service.ServicesCommands;
 
@@ -26,7 +27,7 @@ public class KntHistoryGetNoteHistoryAsyncCommand : KntCommandServiceBase<(Guid 
         var rows = await Repository.History.GetEntityHistoryAsync(HistoryEntities.Note, Param.NoteId);
         if (!rows.IsValid)
         {
-            result.AddListErrorMessage(rows.ListErrorMessage);
+            result.AddErrors(rows);
             return result;
         }
 
@@ -60,8 +61,8 @@ public class KntHistoryGetNoteHistoryAsyncCommand : KntCommandServiceBase<(Guid 
 [KntAuthorize(EnumRoles.Guest)]
 public class KntHistoryGetNoteVersionAsyncCommand : KntCommandServiceBase<(Guid NoteId, Guid KLogId), Result<NoteVersionViewDto>>
 {
-    public const string NotInHistory = HistoryRules.VersionNotInHistory;
-    public const string CopyNotKept = HistoryRules.VersionCopyNotKept;
+    public static string NotInHistory => HistoryRules.VersionNotInHistory;
+    public static string CopyNotKept => HistoryRules.VersionCopyNotKept;
 
     public KntHistoryGetNoteVersionAsyncCommand(IKntService service, Guid noteId, Guid klogId) : base(service, (noteId, klogId))
     {
@@ -99,8 +100,8 @@ public class KntHistoryGetNoteVersionAsyncCommand : KntCommandServiceBase<(Guid 
             IncludesUntil = source.IncludesUntil,
             Notice = HistoryRules.VersionNotice(source.IncludesUntil),
             Topic = version.Topic,
-            FolderPath = await KntHistory.FolderPathAsync(Service, version.FolderId) ?? "(unknown folder)",
-            NoteTypeName = version.NoteTypeId is Guid typeId ? (await Repository.NoteTypes.GetAsync(typeId)).Entity?.Name ?? "(deleted type)" : null,
+            FolderPath = await KntHistory.FolderPathAsync(Service, version.FolderId) ?? ServiceTexts.History_UnknownFolder,
+            NoteTypeName = version.NoteTypeId is Guid typeId ? (await Repository.NoteTypes.GetAsync(typeId)).Entity?.Name ?? ServiceTexts.History_DeletedType : null,
             Tags = version.Tags,
             Priority = version.Priority,
             DescriptionFormat = ContentTypeExtJsonHelper.Read(version.ContentType).ForDescription,
@@ -111,7 +112,7 @@ public class KntHistoryGetNoteVersionAsyncCommand : KntCommandServiceBase<(Guid 
             var stored = await Repository.KAttributes.GetAsync(attribute.Id);
             view.Attributes.Add(new NoteVersionAttributeViewDto
             {
-                Name = stored.IsValid && stored.Entity != null ? stored.Entity.Name : "(deleted attribute)",
+                Name = stored.IsValid && stored.Entity != null ? stored.Entity.Name : ServiceTexts.History_DeletedAttribute,
                 Value = attribute.Value
             });
         }
@@ -132,9 +133,9 @@ public class KntHistoryGetNoteVersionAsyncCommand : KntCommandServiceBase<(Guid 
 [KntAuthorize(EnumRoles.Guest)]
 public class KntHistoryGetNoteComparisonAsyncCommand : KntCommandServiceBase<(Guid NoteId, Guid KLogId, bool WithCurrentNote), Result<NoteComparisonDto>>
 {
-    public const string NothingToCompare = "This change didn't touch the note's own data: there is nothing to compare.";
-    public const string NoteGone = "The note no longer exists: it can't be compared with the note now.";
-    public const string BeforeNotKept = "The copy of the note before this change is no longer kept: it is compared with the note now.";
+    public static string NothingToCompare => ServiceTexts.History_ThisChangeDidnTTouchThe;
+    public static string NoteGone => ServiceTexts.History_TheNoteNoLongerExistsIt;
+    public static string BeforeNotKept => ServiceTexts.History_TheCopyOfTheNoteBefore;
 
     public KntHistoryGetNoteComparisonAsyncCommand(IKntService service, Guid noteId, Guid klogId, bool withCurrentNote)
         : base(service, (noteId, klogId, withCurrentNote))
@@ -195,8 +196,8 @@ public class KntHistoryGetNoteComparisonAsyncCommand : KntCommandServiceBase<(Gu
         comparison.NoteNumber = note?.NoteNumber ?? KntHistoryGetNoteVersionAsyncCommand.NumberOf(row.EntityTitle);
         comparison.WithCurrentNote = withCurrent;
         comparison.CanCompareChange = canCompareChange;
-        comparison.BeforeLabel = withCurrent ? "This version" : "Before the change";
-        comparison.AfterLabel = withCurrent ? "The note now" : "After the change";
+        comparison.BeforeLabel = withCurrent ? ServiceTexts.History_ThisVersion : ServiceTexts.History_BeforeTheChange;
+        comparison.AfterLabel = withCurrent ? ServiceTexts.History_TheNoteNow : ServiceTexts.History_AfterTheChange;
         comparison.Notice = notices.Count == 0 ? null : string.Join(" ", notices);
         result.Entity = comparison;
         return result;
@@ -211,9 +212,9 @@ public class KntHistoryGetNoteComparisonAsyncCommand : KntCommandServiceBase<(Gu
 [KntAuthorize(EnumRoles.Staff)]
 public class KntHistoryRestoreNoteVersionAsyncCommand : KntCommandServiceBase<(Guid NoteId, Guid KLogId), Result<NoteRestoreResultDto>>
 {
-    public const string NoteDeleted = "The note was deleted: it is recovered from «Deleted notes».";
-    public const string NothingToRestore = "This is how the note is now: there is nothing to restore.";
-    public const string AlreadySo = "The note was already as in that version.";
+    public static string NoteDeleted => ServiceTexts.History_TheNoteWasDeletedItIs;
+    public static string NothingToRestore => ServiceTexts.History_ThisIsHowTheNoteIs;
+    public static string AlreadySo => ServiceTexts.History_TheNoteWasAlreadyAsIn;
 
     public KntHistoryRestoreNoteVersionAsyncCommand(IKntService service, Guid noteId, Guid klogId) : base(service, (noteId, klogId))
     {
@@ -271,7 +272,10 @@ public class KntHistoryRestoreNoteVersionAsyncCommand : KntCommandServiceBase<(G
                 note.FolderDto = folder.Entity;
             }
             else
-                restore.Notices.Add($"The folder of that version no longer exists: the note stays in {await KntHistory.FolderPathAsync(Service, note.FolderId) ?? "its folder"}.");
+            {
+                var path = await KntHistory.FolderPathAsync(Service, note.FolderId);
+                restore.Notices.Add(path == null ? ServiceTexts.History_FolderGoneStaysInItsFolder : string.Format(ServiceTexts.History_FolderGoneStaysIn, path));
+            }
         }
 
         if (version.NoteTypeId != note.NoteTypeId)
@@ -290,7 +294,7 @@ public class KntHistoryRestoreNoteVersionAsyncCommand : KntCommandServiceBase<(G
                 note.KAttributesDto.RemoveAll(a => a.KAttributeNoteTypeId != null);
             }
             else
-                restore.Notices.Add("The type of that version no longer exists: the note keeps its type.");
+                restore.Notices.Add(ServiceTexts.History_TheTypeOfThatVersionNo);
         }
 
         note.KAttributesDto = await Service.Notes.UtilCompleteNoteAttributesAsync(note.KAttributesDto ?? new(), note.NoteId, note.NoteTypeId)
@@ -300,8 +304,8 @@ public class KntHistoryRestoreNoteVersionAsyncCommand : KntCommandServiceBase<(G
         var lost = version.Attributes.Count(v => note.KAttributesDto.All(a => a.KAttributeId != v.Id));
         if (lost > 0)
             restore.Notices.Add(lost == 1
-                ? "1 attribute of that version no longer exists or isn't of the note's type: it was not restored."
-                : $"{lost} attributes of that version no longer exist or aren't of the note's type: they were not restored.");
+                ? ServiceTexts.History_1AttributeOfThatVersionNo
+                : string.Format(ServiceTexts.History_AttributesOfThatVersionNoLonger, lost));
 
         if (NoteChangeRules.ChangedField(stored, note) == null)
         {
@@ -315,7 +319,7 @@ public class KntHistoryRestoreNoteVersionAsyncCommand : KntCommandServiceBase<(G
             saved = await Service.Notes.SaveAsync(note);
         if (!saved.IsValid)
         {
-            result.AddListErrorMessage(saved.ListErrorMessage);
+            result.AddErrors(saved);
             return result;
         }
 
@@ -343,7 +347,7 @@ public class KntHistoryGetDeletedNotesAsyncCommand : KntCommandServiceBase<Resul
         var rows = await Repository.History.GetDeletedAsync(HistoryEntities.Note);
         if (!rows.IsValid)
         {
-            result.AddListErrorMessage(rows.ListErrorMessage);
+            result.AddErrors(rows);
             return result;
         }
         result.Entity = (rows.Entity ?? new()).Select(row => new DeletedNoteDto
@@ -371,8 +375,8 @@ public class KntHistoryGetDeletedNotesAsyncCommand : KntCommandServiceBase<Resul
 [KntAuthorize(EnumRoles.Staff)]
 public class KntHistoryRecoverNoteAsyncCommand : KntCommandServiceBase<Guid, Result<NoteRecoverResultDto>>
 {
-    public const string NotDeleted = "This note is not among the deleted notes that can be recovered.";
-    public const string PartsNotRecovered = "Its tasks, resources, alarms and relations are not recovered.";
+    public static string NotDeleted => ServiceTexts.History_ThisNoteIsNotAmongThe;
+    public static string PartsNotRecovered => ServiceTexts.History_ItsTasksResourcesAlarmsAndRelations;
 
     public KntHistoryRecoverNoteAsyncCommand(IKntService service, Guid noteId) : base(service, noteId)
     {
@@ -408,10 +412,10 @@ public class KntHistoryRecoverNoteAsyncCommand : KntCommandServiceBase<Guid, Res
             folder = (await Repository.Folders.GetAsync(KntConst.DefaultFolderNumber)).Entity;
             if (folder == null)
             {
-                result.AddErrorMessage("The folder of the note no longer exists, nor the Home folder.");
+                result.AddErrorMessage(ServiceTexts.History_TheFolderOfTheNoteNo);
                 return result;
             }
-            notices.Add($"Its folder no longer exists: it is in {await KntHistory.FolderPathAsync(Service, folder.FolderId) ?? folder.Name}.");
+            notices.Add(string.Format(ServiceTexts.History_ItsFolderNoLongerExistsIt, await KntHistory.FolderPathAsync(Service, folder.FolderId) ?? folder.Name));
         }
 
         NoteTypeDto type = null;
@@ -420,7 +424,7 @@ public class KntHistoryRecoverNoteAsyncCommand : KntCommandServiceBase<Guid, Res
             var found = await Repository.NoteTypes.GetAsync(typeId);
             type = found.IsValid && found.Entity?.NoteTypeId == typeId ? found.Entity : null;
             if (type == null)
-                notices.Add("Its type no longer exists: it has no type.");
+                notices.Add(ServiceTexts.History_ItsTypeNoLongerExistsIt);
         }
 
         var now = DateTime.Now;
@@ -451,21 +455,21 @@ public class KntHistoryRecoverNoteAsyncCommand : KntCommandServiceBase<Guid, Res
         var lost = version.Attributes.Count(v => note.KAttributesDto.All(a => a.KAttributeId != v.Id));
         if (lost > 0)
             notices.Add(lost == 1
-                ? "1 attribute of it no longer exists or isn't of its type: it was not recovered."
-                : $"{lost} attributes of it no longer exist or aren't of its type: they were not recovered.");
+                ? ServiceTexts.History_1AttributeOfItNoLonger
+                : string.Format(ServiceTexts.History_AttributesOfItNoLongerExist, lost));
 
         Result<NoteDto> saved;
         using (KntHistory.Restoring(new HistoryRestoredDto { Recovered = true, KLogId = deleted.KLogId, VersionOf = deleted.LastDateTime }))
             saved = await Service.Notes.SaveAsync(note);
         if (!saved.IsValid)
         {
-            result.AddListErrorMessage(saved.ListErrorMessage);
+            result.AddErrors(saved);
             return result;
         }
 
         var wanted = HistoryRules.NoteNumberOf(deleted.EntityTitle);
         if (wanted > 0 && saved.Entity.NoteNumber != wanted)
-            notices.Insert(0, $"Its number #{wanted} is now another note's: it is #{saved.Entity.NoteNumber}.");
+            notices.Insert(0, string.Format(ServiceTexts.History_ItsNumberIsNowAnotherNote, wanted, saved.Entity.NoteNumber));
         notices.Add(PartsNotRecovered);
         result.Entity = new NoteRecoverResultDto
         {
@@ -572,7 +576,7 @@ public class KntHistorySaveRetentionAsyncCommand : KntCommandServiceBase<History
     {
         var result = new Result();
         if (Param == null)
-            result.AddErrorMessage("The retention of the history is required.");
+            result.AddErrorMessage(ServiceTexts.History_TheRetentionOfTheHistoryIs);
         else if (Param.GetErrorMessage() is string error && !string.IsNullOrEmpty(error))
             result.AddErrorMessage(error);
         return result;
@@ -596,7 +600,7 @@ public class KntHistorySaveRetentionAsyncCommand : KntCommandServiceBase<History
             });
         if (!saved.IsValid)
         {
-            result.AddListErrorMessage(saved.ListErrorMessage);
+            result.AddErrors(saved);
             return result;
         }
 
@@ -642,7 +646,7 @@ public class KntHistoryGetRepositoryChangesAsyncCommand : KntCommandServiceBase<
             Clean(query.Origin), page.Skip, take);
         if (!rows.IsValid)
         {
-            result.AddListErrorMessage(rows.ListErrorMessage);
+            result.AddErrors(rows);
             return result;
         }
         page.Rows = rows.Entity.Rows;
@@ -764,12 +768,12 @@ internal static class KntHistoryVersions
             if (version.NoteTypeId is Guid typeId && !names.NoteTypes.ContainsKey(typeId))
             {
                 var type = await service.Repository.NoteTypes.GetAsync(typeId);
-                names.NoteTypes[typeId] = type.IsValid && type.Entity?.NoteTypeId == typeId ? type.Entity.Name : "(deleted type)";
+                names.NoteTypes[typeId] = type.IsValid && type.Entity?.NoteTypeId == typeId ? type.Entity.Name : ServiceTexts.History_DeletedType;
             }
             foreach (var attribute in version.Attributes.Where(a => !names.Attributes.ContainsKey(a.Id)))
             {
                 var stored = await service.Repository.KAttributes.GetAsync(attribute.Id);
-                names.Attributes[attribute.Id] = stored.IsValid && stored.Entity?.KAttributeId == attribute.Id ? stored.Entity.Name : "(deleted attribute)";
+                names.Attributes[attribute.Id] = stored.IsValid && stored.Entity?.KAttributeId == attribute.Id ? stored.Entity.Name : ServiceTexts.History_DeletedAttribute;
             }
         }
         return names;

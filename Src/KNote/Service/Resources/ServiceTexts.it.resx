@@ -1,0 +1,822 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <resheader name="resmimetype">
+    <value>text/microsoft-resx</value>
+  </resheader>
+  <resheader name="version">
+    <value>2.0</value>
+  </resheader>
+  <resheader name="reader">
+    <value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <resheader name="writer">
+    <value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <data name="AiActionExecutor_NoteNotFound" xml:space="preserve">
+    <value>Nota non trovata.</value>
+  </data>
+  <data name="AiActionExecutor_TheNoteIsLockedAndCannot" xml:space="preserve">
+    <value>La nota è bloccata e non può essere modificata.</value>
+  </data>
+  <data name="AiActionExecutor_TheNoteHasChangedSinceThis" xml:space="preserve">
+    <value>La nota è cambiata da quando è stato proposto, quindi non è stato sostituito nulla. Chiedi di nuovo.</value>
+  </data>
+  <data name="AiActionExecutor_UnknownAction" xml:space="preserve">
+    <value>Azione sconosciuta: {0}.</value>
+  </data>
+  <data name="AiActionExecutor_TheNameOfTheFolderIs" xml:space="preserve">
+    <value>Il nome della cartella è obbligatorio.</value>
+  </data>
+  <data name="AiActionExecutor_TheParentFolderWasNotFound" xml:space="preserve">
+    <value>La cartella padre non è stata trovata.</value>
+  </data>
+  <data name="AiActionExecutor_ThereIsAlreadyAFolderThere" xml:space="preserve">
+    <value>Lì c'è già una cartella {0}.</value>
+  </data>
+  <data name="AiActionExecutor_TheFolderOfTheNoteWas" xml:space="preserve">
+    <value>La cartella della nota non è stata trovata.</value>
+  </data>
+  <data name="AiActionExecutor_CreatedTheNote" xml:space="preserve">
+    <value>Creata la nota #{0} ({1})</value>
+  </data>
+  <data name="AiActionExecutor_TheNewTextOfTheNote" xml:space="preserve">
+    <value>Il nuovo testo della nota è obbligatorio.</value>
+  </data>
+  <data name="AiActionExecutor_TheFolderWasNotFound" xml:space="preserve">
+    <value>La cartella non è stata trovata.</value>
+  </data>
+  <data name="AiActionExecutor_TheUserOfTheTaskWas" xml:space="preserve">
+    <value>L'utente dell'attività non è stato trovato.</value>
+  </data>
+  <data name="AiActionExecutor_TheNoteDoesNotHaveThat" xml:space="preserve">
+    <value>La nota non ha quell'attributo.</value>
+  </data>
+  <data name="AtlasNotes_OnlyAProjectManagerOrAnAdmin" xml:space="preserve">
+    <value>Solo un ProjectManager o un Admin può modificare le note di KNote Atlas (profilo, glossario, istruzioni delle attività, query di prova e rilevanza delle note).</value>
+  </data>
+  <data name="CommandServiceBase_TheOperationDoesNotDeclareThe" xml:space="preserve">
+    <value>L'operazione {0} non dichiara il ruolo che richiede.</value>
+  </data>
+  <data name="CommandServiceBase_TheUserIsNotRegisteredIn" xml:space="preserve">
+    <value>L'utente '{0}' non è registrato nel repository '{1}'.</value>
+  </data>
+  <data name="CommandServiceBase_TheUserNeedsTheRoleIn" xml:space="preserve">
+    <value>L'utente '{0}' ha bisogno del ruolo '{1}' nel repository '{2}' per questa operazione (ruolo attuale: '{3}').</value>
+  </data>
+  <data name="ConversationSearch_TheTextToFindIsRequired" xml:space="preserve">
+    <value>Il testo da cercare è obbligatorio.</value>
+  </data>
+  <data name="ConversationSearch_TheTextToFindCanT" xml:space="preserve">
+    <value>Il testo da cercare non può superare {0} caratteri.</value>
+  </data>
+  <data name="ExtractionSources_TheModelCouldNotCalculateThe" xml:space="preserve">
+    <value>Il modello {0} non è riuscito a calcolare il vettore di «{1}»: {2}</value>
+  </data>
+  <data name="GlossaryProposals_TheProposedTermIsRequired" xml:space="preserve">
+    <value>Il termine proposto è obbligatorio.</value>
+  </data>
+  <data name="GlossaryProposals_ThatTermIsNoLongerIn" xml:space="preserve">
+    <value>Quel termine non è più nell'elenco: qualcuno l'ha accettato o scartato, oppure ora è nel glossario.</value>
+  </data>
+  <data name="GlossaryProposals_TheProposedTermsAreBeingChanged" xml:space="preserve">
+    <value>I termini proposti vengono modificati da qualcun altro: riprova.</value>
+  </data>
+  <data name="GlossaryProposals_IsAlreadyInTheGlossaryNothing" xml:space="preserve">
+    <value>«{0}» è già nel glossario: non è stato aggiunto nulla.</value>
+  </data>
+  <data name="GlossaryProposals_TheGlossaryTheNoteIsWritten" xml:space="preserve">
+    <value>Il glossario, la nota #{0}, è scritto in HTML: KNote aggiunge termini solo a uno in Markdown. Aggiungi il termine nell'editor delle note.</value>
+  </data>
+  <data name="Hygiene_TheRepositoryCouldNotBeRead" xml:space="preserve">
+    <value>Non è stato possibile leggere il repository.</value>
+  </data>
+  <data name="KnowledgeCandidates_TheNotesOfTheRepositoryCould" xml:space="preserve">
+    <value>Non è stato possibile leggere le note del repository.</value>
+  </data>
+  <data name="KnowledgeCandidates_TheCandidateIsRequired" xml:space="preserve">
+    <value>Il candidato è obbligatorio.</value>
+  </data>
+  <data name="KnowledgeCandidates_ThatCandidateIsNoLongerIn" xml:space="preserve">
+    <value>Quel candidato non è più nell'elenco: qualcuno l'ha accettato o scartato, oppure ora ha una scheda.</value>
+  </data>
+  <data name="KnowledgeCandidates_TheCandidatesAreBeingChangedBy" xml:space="preserve">
+    <value>I candidati vengono modificati da qualcun altro: riprova.</value>
+  </data>
+  <data name="KnowledgeCandidates_NoneOfThoseNotesCanBe" xml:space="preserve">
+    <value>Nessuna di queste note può essere usata per una scheda: sono state eliminate o le ha scritte KNote.</value>
+  </data>
+  <data name="KnowledgeCandidates_OnlyASavedExtractionOfKnowledge" xml:space="preserve">
+    <value>Solo un'estrazione di conoscenza salvata può essere proposta come scheda.</value>
+  </data>
+  <data name="KnowledgeCandidates_IsProposedAlready" xml:space="preserve">
+    <value>«{0}» è già proposto.</value>
+  </data>
+  <data name="NoteSelection_TheEndOfThePeriodIs" xml:space="preserve">
+    <value>La fine del periodo è precedente al suo inizio.</value>
+  </data>
+  <data name="RelationGraph_DerivedFrom" xml:space="preserve">
+    <value>Derivata da</value>
+  </data>
+  <data name="RelationGraph_TheNoteDoesNotExistOr" xml:space="preserve">
+    <value>La nota non esiste, oppure è una nota di sistema di KNote.</value>
+  </data>
+  <data name="RelationsMaintainer_TheTypesOfTheSuggestedRelations" xml:space="preserve">
+    <value>Non è stato possibile creare i tipi delle relazioni suggerite.</value>
+  </data>
+  <data name="SearchEvaluationNotes_TheNoteOfTheSearchTest" xml:space="preserve">
+    <value>Non è stato possibile leggere la nota delle query di prova della ricerca.</value>
+  </data>
+  <data name="SemanticIndexer_TheSemanticIndexIsBeingUpdated" xml:space="preserve">
+    <value>L'indice semantico è in aggiornamento da parte di un'altra esecuzione.</value>
+  </data>
+  <data name="SemanticIndexer_TheRepositoryHasNoEmbeddingModel" xml:space="preserve">
+    <value>Il repository non ha un modello di embedding (KNote Atlas, modelli IA del repository).</value>
+  </data>
+  <data name="SemanticIndexer_ThisInstallationHasNoEmbeddingsProvider" xml:space="preserve">
+    <value>Questa installazione non ha alcun provider di embedding con il modello {0} (provider di IA).</value>
+  </data>
+  <data name="SemanticSearcher_TheRepositoryHasNoSemanticIndex" xml:space="preserve">
+    <value>Il repository non ha ancora un indice semantico (KNote Atlas, indice semantico).</value>
+  </data>
+  <data name="ServiceBase_InvalidParam" xml:space="preserve">
+    <value>Parametro non valido. </value>
+  </data>
+  <data name="ServiceBase_NotAuthorized" xml:space="preserve">
+    <value>Non autorizzato. </value>
+  </data>
+  <data name="SuggestedRelations_TheNoteDoesNotExist" xml:space="preserve">
+    <value>La nota non esiste.</value>
+  </data>
+  <data name="SuggestedRelations_ThisTypeOfRelationIsKNote" xml:space="preserve">
+    <value>Questo tipo di relazione è di KNote: scegline un altro.</value>
+  </data>
+  <data name="SuggestedRelations_TheTypeOfRelationDoesNot" xml:space="preserve">
+    <value>Il tipo di relazione non esiste.</value>
+  </data>
+  <data name="SuggestedRelations_TheTypeOfTheDismissedSuggestions" xml:space="preserve">
+    <value>Non è stato possibile creare il tipo dei suggerimenti scartati.</value>
+  </data>
+  <data name="SuggestedRelations_TwoDifferentNotesAreRequired" xml:space="preserve">
+    <value>Sono necessarie due note diverse.</value>
+  </data>
+  <data name="SuggestedRelations_TheNoteDoesNotExistOr" xml:space="preserve">
+    <value>La nota non esiste, oppure KNote non suggerisce relazioni per essa.</value>
+  </data>
+  <data name="SuggestedRelations_TheseNotesAreAlreadyRelatedOr" xml:space="preserve">
+    <value>Queste note sono già correlate, oppure il suggerimento è stato scartato.</value>
+  </data>
+  <data name="HistoryPurgeJob_TheRepositoryIsNoLongerOpen" xml:space="preserve">
+    <value>Il repository non è più aperto qui.</value>
+  </data>
+  <data name="HistoryPurgeJob_EmptyingTheDeletedNotes" xml:space="preserve">
+    <value>Svuotamento delle note eliminate</value>
+  </data>
+  <data name="HistoryPurgeJob_ApplyingTheRetention" xml:space="preserve">
+    <value>Applicazione della conservazione</value>
+  </data>
+  <data name="HistoryPurgeJob_DeletingTheOldRowsOfThe" xml:space="preserve">
+    <value>Eliminazione delle vecchie righe dei processi</value>
+  </data>
+  <data name="IndexMaintenanceJob_TheSemanticIndexCouldNotBe" xml:space="preserve">
+    <value>Non è stato possibile eseguire la manutenzione dell'indice semantico.</value>
+  </data>
+  <data name="IndexRefreshJob_BringingThePendingNotesUpTo" xml:space="preserve">
+    <value>Aggiornamento delle note in sospeso</value>
+  </data>
+  <data name="IndexRefreshJob_TheSemanticIndexCouldNotBe" xml:space="preserve">
+    <value>Non è stato possibile aggiornare l'indice semantico.</value>
+  </data>
+  <data name="JobEngine_ItCouldNotBeLookedAt" xml:space="preserve">
+    <value>Non è stato possibile esaminarlo: {0}</value>
+  </data>
+  <data name="JobEngine_ItsLeaseCouldNotBeWritten" xml:space="preserve">
+    <value>Non è stato possibile scrivere il suo lease: si riprova</value>
+  </data>
+  <data name="RelationsMaintenanceJob_TheSuggestedRelationsCouldNotBe" xml:space="preserve">
+    <value>Non è stato possibile calcolare le relazioni suggerite.</value>
+  </data>
+  <data name="AiSession_TheAISessionIsRequired" xml:space="preserve">
+    <value>La sessione IA è obbligatoria.</value>
+  </data>
+  <data name="AiSession_AnAISessionNeedsAtLeast" xml:space="preserve">
+    <value>Una sessione di IA richiede almeno un messaggio.</value>
+  </data>
+  <data name="AiSession_TheAIProviderAndModelOf" xml:space="preserve">
+    <value>Il provider IA e il modello della sessione sono obbligatori.</value>
+  </data>
+  <data name="AiSession_TheFileIsRequired" xml:space="preserve">
+    <value>Il file è obbligatorio.</value>
+  </data>
+  <data name="AiSession_TheAttachmentDoesNotExist" xml:space="preserve">
+    <value>L'allegato non esiste.</value>
+  </data>
+  <data name="AiSession_TheFileOfTheAttachmentIs" xml:space="preserve">
+    <value>Il file dell'allegato non è disponibile qui.</value>
+  </data>
+  <data name="AiSession_TheAISessionDoesNotExist" xml:space="preserve">
+    <value>La sessione IA non esiste.</value>
+  </data>
+  <data name="AiSession_TheAISessionBelongsToAnother" xml:space="preserve">
+    <value>La sessione IA appartiene a un altro utente.</value>
+  </data>
+  <data name="AtlasContext_TheProfileHasWordsTheAI" xml:space="preserve">
+    <value>Il profilo ha {0} parole: l'IA riceve solo le prime {1}.</value>
+  </data>
+  <data name="AtlasContext_ThereAreProfilesKNoteUsesThe" xml:space="preserve">
+    <value>Ci sono {0} profili: KNote usa il più vecchio, #{1}.</value>
+  </data>
+  <data name="AtlasContext_TheProfileIsWrittenInHTML" xml:space="preserve">
+    <value>Il profilo è scritto in HTML: cartelle e tipi possono essere compilati solo in un profilo in Markdown.</value>
+  </data>
+  <data name="AtlasContext_ThereAreGlossariesKNoteUsesThe" xml:space="preserve">
+    <value>Ci sono {0} glossari: KNote usa il più vecchio, #{1}.</value>
+  </data>
+  <data name="AtlasContext_TheTaskHasActiveNotesKNote" xml:space="preserve">
+    <value>L'attività «{0}» ha {1} note attive: KNote usa la più vecchia, #{2}.</value>
+  </data>
+  <data name="AtlasContext_IsNotATaskOfKNote" xml:space="preserve">
+    <value>«{0}» non è un'attività di KNote Atlas.</value>
+  </data>
+  <data name="ChatRoom_TheTopicOfTheThreadIs" xml:space="preserve">
+    <value>L'argomento della discussione è obbligatorio.</value>
+  </data>
+  <data name="ChatRoom_TheTopicOfTheThreadCan" xml:space="preserve">
+    <value>L'argomento della discussione non può superare {0} caratteri.</value>
+  </data>
+  <data name="ChatRoom_TheMessageIsRequired" xml:space="preserve">
+    <value>Il messaggio è obbligatorio.</value>
+  </data>
+  <data name="ChatRoom_TheThreadOfTheMessageIs" xml:space="preserve">
+    <value>La discussione del messaggio è obbligatoria.</value>
+  </data>
+  <data name="ChatRoom_TheMessageIsEmpty" xml:space="preserve">
+    <value>Il messaggio è vuoto.</value>
+  </data>
+  <data name="ChatRoom_TheMessageCanTBeLonger" xml:space="preserve">
+    <value>Il messaggio non può superare {0} caratteri.</value>
+  </data>
+  <data name="ChatRoom_TheImageIsRequired" xml:space="preserve">
+    <value>L'immagine è obbligatoria.</value>
+  </data>
+  <data name="ChatRoom_TheThreadOfTheImageIs" xml:space="preserve">
+    <value>La discussione dell'immagine è obbligatoria.</value>
+  </data>
+  <data name="ChatRoom_TheImageIsEmpty" xml:space="preserve">
+    <value>L'immagine è vuota.</value>
+  </data>
+  <data name="ChatRoom_TheImageIsTooBigMB" xml:space="preserve">
+    <value>L'immagine è troppo grande: al massimo {0:0.#} MB.</value>
+  </data>
+  <data name="ChatRoom_TheChatRoomThreadDoesNot" xml:space="preserve">
+    <value>La discussione della chat room non esiste.</value>
+  </data>
+  <data name="Folder_TheFoldersOfHomeCouldNot" xml:space="preserve">
+    <value>Non è stato possibile leggere le cartelle di Home.</value>
+  </data>
+  <data name="Folder_UnrecognizedNotesOrder" xml:space="preserve">
+    <value>Ordinamento delle note non riconosciuto: '{0}'.</value>
+  </data>
+  <data name="Folder_IsTheDefaultFolderItCannot" xml:space="preserve">
+    <value>{0} è la cartella predefinita. Non può essere eliminata.</value>
+  </data>
+  <data name="Folder_ThisFolderHasChildFoldersDelete" xml:space="preserve">
+    <value>Questa cartella ha sottocartelle. Non è possibile eliminarla.</value>
+  </data>
+  <data name="Folder_ThisFolderHasNotesDeleteIs" xml:space="preserve">
+    <value>Questa cartella contiene note. Non è possibile eliminarla.</value>
+  </data>
+  <data name="History_UnknownFolder" xml:space="preserve">
+    <value>(cartella sconosciuta)</value>
+  </data>
+  <data name="History_DeletedType" xml:space="preserve">
+    <value>(tipo eliminato)</value>
+  </data>
+  <data name="History_DeletedAttribute" xml:space="preserve">
+    <value>(attributo eliminato)</value>
+  </data>
+  <data name="History_ThisChangeDidnTTouchThe" xml:space="preserve">
+    <value>Questa modifica non ha toccato i dati propri della nota: non c'è nulla da confrontare.</value>
+  </data>
+  <data name="History_TheNoteNoLongerExistsIt" xml:space="preserve">
+    <value>La nota non esiste più: non può essere confrontata con la nota attuale.</value>
+  </data>
+  <data name="History_TheCopyOfTheNoteBefore" xml:space="preserve">
+    <value>La copia della nota prima di questa modifica non è più conservata: viene confrontata con la nota attuale.</value>
+  </data>
+  <data name="History_ThisVersion" xml:space="preserve">
+    <value>Questa versione</value>
+  </data>
+  <data name="History_BeforeTheChange" xml:space="preserve">
+    <value>Prima della modifica</value>
+  </data>
+  <data name="History_TheNoteNow" xml:space="preserve">
+    <value>La nota ora</value>
+  </data>
+  <data name="History_AfterTheChange" xml:space="preserve">
+    <value>Dopo la modifica</value>
+  </data>
+  <data name="History_TheNoteWasDeletedItIs" xml:space="preserve">
+    <value>La nota è stata eliminata: si recupera da «Note eliminate».</value>
+  </data>
+  <data name="History_ThisIsHowTheNoteIs" xml:space="preserve">
+    <value>Così è la nota ora: non c'è nulla da ripristinare.</value>
+  </data>
+  <data name="History_TheNoteWasAlreadyAsIn" xml:space="preserve">
+    <value>La nota era già come in quella versione.</value>
+  </data>
+  <data name="History_TheTypeOfThatVersionNo" xml:space="preserve">
+    <value>Il tipo di quella versione non esiste più: la nota mantiene il suo tipo.</value>
+  </data>
+  <data name="History_1AttributeOfThatVersionNo" xml:space="preserve">
+    <value>1 attributo di quella versione non esiste più o non è del tipo della nota: non è stato ripristinato.</value>
+  </data>
+  <data name="History_AttributesOfThatVersionNoLonger" xml:space="preserve">
+    <value>{0} attributi di quella versione non esistono più o non sono del tipo della nota: non sono stati ripristinati.</value>
+  </data>
+  <data name="History_ThisNoteIsNotAmongThe" xml:space="preserve">
+    <value>Questa nota non è tra le note eliminate che possono essere recuperate.</value>
+  </data>
+  <data name="History_ItsTasksResourcesAlarmsAndRelations" xml:space="preserve">
+    <value>Le sue attività, risorse, allarmi e relazioni non vengono recuperati.</value>
+  </data>
+  <data name="History_TheFolderOfTheNoteNo" xml:space="preserve">
+    <value>La cartella della nota non esiste più, né la cartella Home.</value>
+  </data>
+  <data name="History_ItsFolderNoLongerExistsIt" xml:space="preserve">
+    <value>La sua cartella non esiste più: è in {0}.</value>
+  </data>
+  <data name="History_ItsTypeNoLongerExistsIt" xml:space="preserve">
+    <value>Il suo tipo non esiste più: non ha tipo.</value>
+  </data>
+  <data name="History_1AttributeOfItNoLonger" xml:space="preserve">
+    <value>1 suo attributo non esiste più o non è del suo tipo: non è stato recuperato.</value>
+  </data>
+  <data name="History_AttributesOfItNoLongerExist" xml:space="preserve">
+    <value>{0} dei suoi attributi non esistono più o non sono del suo tipo: non sono stati recuperati.</value>
+  </data>
+  <data name="History_ItsNumberIsNowAnotherNote" xml:space="preserve">
+    <value>Il suo numero #{0} ora è di un'altra nota: è #{1}.</value>
+  </data>
+  <data name="History_TheRetentionOfTheHistoryIs" xml:space="preserve">
+    <value>La conservazione della cronologia è obbligatoria.</value>
+  </data>
+  <data name="Jobs_TheSettingsOfTheBackgroundJobs" xml:space="preserve">
+    <value>Le impostazioni dei processi in background sono obbligatorie.</value>
+  </data>
+  <data name="KAttribute_AnAttributeNamedAlreadyExists" xml:space="preserve">
+    <value>Esiste già un attributo chiamato "{0}".</value>
+  </data>
+  <data name="KAttribute_CanTDeleteThisAttributeNote" xml:space="preserve">
+    <value>Impossibile eliminare questo attributo: {0} note lo usano ancora.</value>
+  </data>
+  <data name="Knowledge_TheCardToWriteIsRequired" xml:space="preserve">
+    <value>La scheda da scrivere è obbligatoria.</value>
+  </data>
+  <data name="Knowledge_TheAIWroteNothing" xml:space="preserve">
+    <value>L'IA non ha scritto nulla.</value>
+  </data>
+  <data name="Knowledge_TheModelThatWroteTheCard" xml:space="preserve">
+    <value>Il modello che ha scritto la scheda è obbligatorio.</value>
+  </data>
+  <data name="Knowledge_TheContradictionToMarkIsRequired" xml:space="preserve">
+    <value>La contraddizione da segnare è obbligatoria.</value>
+  </data>
+  <data name="Knowledge_TheCommentIsTooLongAt" xml:space="preserve">
+    <value>Il commento è troppo lungo: al massimo {0} caratteri.</value>
+  </data>
+  <data name="Knowledge_ItIsNotACardOf" xml:space="preserve">
+    <value>Non è una scheda della base di conoscenza.</value>
+  </data>
+  <data name="Knowledge_NoNoteTalksAboutTheSubject" xml:space="preserve">
+    <value>Nessuna nota parla dell'argomento della scheda: cambiane il nome o dalle delle note da cui partire.</value>
+  </data>
+  <data name="Knowledge_WasEditedByHandKNoteDoesn" xml:space="preserve">
+    <value>«{0}» è stata modificata a mano: KNote non la riscrive più da solo. «Riscrivi» lo fa (la sua versione precedente resta nella cronologia), oppure scrivi in «People's notes», che KNote non modifica mai.</value>
+  </data>
+  <data name="Knowledge_IsArchivedItIsNotWritten" xml:space="preserve">
+    <value>«{0}» è archiviata: non viene riscritta.</value>
+  </data>
+  <data name="Knowledge_TheMaintenanceOfTheKnowledgeBase" xml:space="preserve">
+    <value>La manutenzione della base di conoscenza non riscrive mai una scheda: solo una persona chiede «Riscrivi».</value>
+  </data>
+  <data name="Knowledge_NothingChangedSinceIsUpTo" xml:space="preserve">
+    <value>Nulla è cambiato dal {0:yyyy-MM-dd HH:mm}: «{1}» è aggiornata. «Riscrivi» la scrive di nuovo da tutte le sue note.</value>
+  </data>
+  <data name="Knowledge_ThereIsNoNoteToStart" xml:space="preserve">
+    <value>Non c'è nessuna nota #{0} da cui partire (oppure è una nota di KNote).</value>
+  </data>
+  <data name="Knowledge_TheCardNoLongerHasThat" xml:space="preserve">
+    <value>La scheda non ha più quella contraddizione: è stata riscritta nel frattempo.</value>
+  </data>
+  <data name="Knowledge_WasWrittenAgainMeanwhileBringIt" xml:space="preserve">
+    <value>«{0}» è stata riscritta nel frattempo: aggiornala di nuovo.</value>
+  </data>
+  <data name="Knowledge_LostTheHiddenDataKNoteKeeps" xml:space="preserve">
+    <value>«{0}» ha perso i dati nascosti che KNote conserva al suo inizio (una persona l'ha modificata): «Riscrivi» la scrive di nuovo con essi.</value>
+  </data>
+  <data name="Knowledge_ChooseACandidateOrASaved" xml:space="preserve">
+    <value>Scegli un candidato o un'estrazione salvata per aggiungere le sue note.</value>
+  </data>
+  <data name="Knowledge_HasAllThoseNotesAlready" xml:space="preserve">
+    <value>«{0}» ha già tutte quelle note.</value>
+  </data>
+  <data name="Knowledge_HasNotesChosenByPeopleAlready" xml:space="preserve">
+    <value>«{0}» ha già {1} note scelte da persone, il massimo che una scheda legge: non se ne possono aggiungere altre.</value>
+  </data>
+  <data name="Knowledge_IsAsKNoteWroteItThere" xml:space="preserve">
+    <value>«{0}» è come l'ha scritta KNote: non c'è nessuna modifica da conservare.</value>
+  </data>
+  <data name="Note_TheFolderIsNotOneOf" xml:space="preserve">
+    <value>La cartella non è una delle cartelle di Home.</value>
+  </data>
+  <data name="Note_TheResourceFileCouldnTBe" xml:space="preserve">
+    <value>Non è stato possibile salvare il file della risorsa sul server (vedi il log del server: alla cartella delle risorse potrebbero mancare i permessi).</value>
+  </data>
+  <data name="Note_TheResourceAndItsFileAre" xml:space="preserve">
+    <value>La risorsa e il suo file sono obbligatori.</value>
+  </data>
+  <data name="Note_TheNoteOfTheResourceIs" xml:space="preserve">
+    <value>La nota della risorsa è obbligatoria.</value>
+  </data>
+  <data name="Note_TheNameOfTheFileIs" xml:space="preserve">
+    <value>Il nome del file è obbligatorio.</value>
+  </data>
+  <data name="Note_TheNoteOfTheResourceDoes" xml:space="preserve">
+    <value>La nota della risorsa non esiste.</value>
+  </data>
+  <data name="Note_TheFolderOfTheResourcesIs" xml:space="preserve">
+    <value>La cartella delle risorse non è configurata sul server.</value>
+  </data>
+  <data name="Note_TheFileIsTooBigAt" xml:space="preserve">
+    <value>Il file è troppo grande: al massimo {0}.</value>
+  </data>
+  <data name="Note_TheFileIsEmpty" xml:space="preserve">
+    <value>Il file è vuoto.</value>
+  </data>
+  <data name="Note_AdditionalTextForTheAlarm" xml:space="preserve">
+    <value>(Testo aggiuntivo per l'allarme)</value>
+  </data>
+  <data name="Note_ThisTypeOfRelationIsKNote" xml:space="preserve">
+    <value>Questo tipo di relazione è di KNote (i suoi suggerimenti): scegline un altro.</value>
+  </data>
+  <data name="Note_TheseNotesAreAlreadyTracedWith" xml:space="preserve">
+    <value>Queste note sono già collegate con lo stesso tipo (una relazione può essere aggiunta una sola volta).</value>
+  </data>
+  <data name="Note_TheRangeOfDatesOfThe" xml:space="preserve">
+    <value>L'intervallo di date del calendario non è valido.</value>
+  </data>
+  <data name="NoteType_CanTDeleteThisNoteType" xml:space="preserve">
+    <value>Impossibile eliminare questo tipo di nota: {0} note lo usano ancora.</value>
+  </data>
+  <data name="Relations_TheLimitOfTheSuggestedRelations" xml:space="preserve">
+    <value>Il limite delle relazioni suggerite è obbligatorio.</value>
+  </data>
+  <data name="Relations_TheNoteIsRequired" xml:space="preserve">
+    <value>La nota è obbligatoria.</value>
+  </data>
+  <data name="Relations_TheSuggestionToConfirmIsRequired" xml:space="preserve">
+    <value>Il suggerimento da confermare è obbligatorio.</value>
+  </data>
+  <data name="Relations_TheSuggestionToDismissIsRequired" xml:space="preserve">
+    <value>Il suggerimento da scartare è obbligatorio.</value>
+  </data>
+  <data name="ResourceContent_ItIsNotAPhotoKNote" xml:space="preserve">
+    <value>Non è una foto che KNote può descrivere (PNG, JPEG, GIF o WEBP).</value>
+  </data>
+  <data name="ResourceContent_ItsDescriptionIsLockedTheAI" xml:space="preserve">
+    <value>La sua descrizione è bloccata: l'IA non la modifica.</value>
+  </data>
+  <data name="ResourceContent_TheResourceIsRequired" xml:space="preserve">
+    <value>La risorsa è obbligatoria.</value>
+  </data>
+  <data name="ResourceContent_TheModelThatWroteTheDescription" xml:space="preserve">
+    <value>Il modello che ha scritto la descrizione è obbligatorio.</value>
+  </data>
+  <data name="ResourceContent_TheAIGaveNoDescription" xml:space="preserve">
+    <value>L'IA non ha fornito alcuna descrizione.</value>
+  </data>
+  <data name="ResourceContent_ItsDescriptionChangedOrWasLocked" xml:space="preserve">
+    <value>La sua descrizione è cambiata o è stata bloccata mentre l'IA la scriveva: non è stata scritta.</value>
+  </data>
+  <data name="ResourceContent_ChooseWhatToProcess" xml:space="preserve">
+    <value>Scegli cosa elaborare.</value>
+  </data>
+  <data name="ResourceContent_TheRunIsNotValid" xml:space="preserve">
+    <value>L'esecuzione non è valida.</value>
+  </data>
+  <data name="ResourceContent_ItIsNotADocumentKNote" xml:space="preserve">
+    <value>Non è un documento che KNote legge (PDF, DOCX, ODT, TXT o MD).</value>
+  </data>
+  <data name="ResourceContent_ThisInstallationCanTReadDocuments" xml:space="preserve">
+    <value>Questa installazione non può leggere documenti.</value>
+  </data>
+  <data name="ResourceContent_TheResourceAndThePageAre" xml:space="preserve">
+    <value>La risorsa e la pagina sono obbligatorie.</value>
+  </data>
+  <data name="ResourceContent_OnlyThePagesOfAPDF" xml:space="preserve">
+    <value>Si possono esaminare solo le pagine di un PDF.</value>
+  </data>
+  <data name="ResourceContent_TheResourcesOfKNoteSOwn" xml:space="preserve">
+    <value>Le risorse delle note proprie di KNote non vengono descritte.</value>
+  </data>
+  <data name="ResourceContent_ItIsNotAPhotoPNG" xml:space="preserve">
+    <value>Non è una foto (PNG, JPEG, GIF o WEBP).</value>
+  </data>
+  <data name="ResourceContent_OnlyThePagesOfAPDF2" xml:space="preserve">
+    <value>Vengono trascritte solo le pagine di un PDF.</value>
+  </data>
+  <data name="ResourceContent_TheTranscriptionIsRequiredEmptyFor" xml:space="preserve">
+    <value>La trascrizione è obbligatoria (vuota per una pagina senza testo).</value>
+  </data>
+  <data name="ResourceContent_ItsFileWasReplacedWhileThe" xml:space="preserve">
+    <value>Il suo file è stato sostituito mentre la pagina veniva trascritta: non è stata conservata.</value>
+  </data>
+  <data name="ResourceContent_ItsFileWasReplacedWhileIt" xml:space="preserve">
+    <value>Il suo file è stato sostituito mentre veniva letto: leggilo di nuovo.</value>
+  </data>
+  <data name="ResourceContent_ItsFileWasReplacedWhileIt2" xml:space="preserve">
+    <value>Il suo file è stato sostituito mentre veniva letto: riprova.</value>
+  </data>
+  <data name="ResourceContent_TheResourceDoesNotExist" xml:space="preserve">
+    <value>La risorsa non esiste.</value>
+  </data>
+  <data name="SavedFilter_TheFilterToSaveIsRequired" xml:space="preserve">
+    <value>Il filtro da salvare è obbligatorio.</value>
+  </data>
+  <data name="SemanticSearch_TheRunOfTheSemanticIndex" xml:space="preserve">
+    <value>L'esecuzione dell'indice semantico è obbligatoria.</value>
+  </data>
+  <data name="SemanticSearch_TheLimitsOfTheUpdateOf" xml:space="preserve">
+    <value>I limiti dell'aggiornamento dell'indice semantico sono obbligatori.</value>
+  </data>
+  <data name="SemanticSearch_TheLimitOfTheMaintenanceOf" xml:space="preserve">
+    <value>Il limite della manutenzione dell'indice semantico è obbligatorio.</value>
+  </data>
+  <data name="SemanticSearch_TheIndexToRemoveIsRequired" xml:space="preserve">
+    <value>L'indice da rimuovere è obbligatorio.</value>
+  </data>
+  <data name="SemanticSearch_TheIndexIsTheOneOf" xml:space="preserve">
+    <value>L'indice {0} è quello del modello di embedding del repository: viene ricostruito, non rimosso.</value>
+  </data>
+  <data name="SemanticSearch_TheTextToSearchIsRequired" xml:space="preserve">
+    <value>Il testo da cercare è obbligatorio.</value>
+  </data>
+  <data name="SemanticSearch_TheTextToSearchIsLonger" xml:space="preserve">
+    <value>Il testo da cercare supera {0} caratteri.</value>
+  </data>
+  <data name="SemanticSearch_TheModelCouldNotCalculateThe" xml:space="preserve">
+    <value>Il modello {0} non è riuscito a calcolare il vettore della ricerca: {1}</value>
+  </data>
+  <data name="SemanticSearchEvaluation_RowTheNoteDoesNotExist" xml:space="preserve">
+    <value>Riga {0}: la nota #{1} non esiste.</value>
+  </data>
+  <data name="SemanticSearchEvaluation_TheTestQueryIsRequired" xml:space="preserve">
+    <value>La query di prova è obbligatoria.</value>
+  </data>
+  <data name="SemanticSearchEvaluation_TheTestQueryHasNoExpected" xml:space="preserve">
+    <value>La query di prova non ha note attese.</value>
+  </data>
+  <data name="SemanticSearchEvaluation_TheReportIsRequired" xml:space="preserve">
+    <value>Il report è obbligatorio.</value>
+  </data>
+  <data name="Summary_TheDocumentIsRequired" xml:space="preserve">
+    <value>Il documento è obbligatorio.</value>
+  </data>
+  <data name="Summary_TheAIGaveNoSummary" xml:space="preserve">
+    <value>L'IA non ha fornito alcun riepilogo.</value>
+  </data>
+  <data name="Summary_TheModelThatWroteTheSummary" xml:space="preserve">
+    <value>Il modello che ha scritto il riepilogo è obbligatorio.</value>
+  </data>
+  <data name="Summary_TheModelThatTranslatedIsRequired" xml:space="preserve">
+    <value>Il modello che ha tradotto è obbligatorio.</value>
+  </data>
+  <data name="Summary_ThePartOfTheTranslationIs" xml:space="preserve">
+    <value>La parte della traduzione non è valida.</value>
+  </data>
+  <data name="Summary_ThePeriodOfTheSelectionIs" xml:space="preserve">
+    <value>Il periodo della selezione è obbligatorio.</value>
+  </data>
+  <data name="Summary_ThePeriodOfTheSummaryIs" xml:space="preserve">
+    <value>Il periodo del riepilogo è obbligatorio.</value>
+  </data>
+  <data name="Summary_TheRequestOfTheExtractionIs" xml:space="preserve">
+    <value>La richiesta dell'estrazione è obbligatoria.</value>
+  </data>
+  <data name="Summary_TheConceptsOfTheExtractionAre" xml:space="preserve">
+    <value>I concetti dell'estrazione sono obbligatori.</value>
+  </data>
+  <data name="Summary_TheModelThatWroteTheExtraction" xml:space="preserve">
+    <value>Il modello che ha scritto l'estrazione è obbligatorio.</value>
+  </data>
+  <data name="Summary_TheDocumentHasNoTextTo" xml:space="preserve">
+    <value>Il documento non ha testo da riepilogare: se è scansionato, trascrivi prima le sue pagine.</value>
+  </data>
+  <data name="Summary_TheDocumentWasReplacedWhileIt" xml:space="preserve">
+    <value>Il documento è stato sostituito mentre veniva elaborato: non è stato salvato nulla.</value>
+  </data>
+  <data name="Summary_TheLanguageOfTheTranslationIs" xml:space="preserve">
+    <value>La lingua della traduzione è obbligatoria.</value>
+  </data>
+  <data name="Summary_TheTranslationIsNotWhereIt" xml:space="preserve">
+    <value>La traduzione non è dove era stata lasciata (la sua nota o il suo documento sono cambiati): ricominciala.</value>
+  </data>
+  <data name="Summary_ItIsNotAnExtractionOf" xml:space="preserve">
+    <value>Non è un'estrazione di conoscenza con la sua intestazione: non può essere aggiornata.</value>
+  </data>
+  <data name="Summary_TheSchedulesAreNotValid" xml:space="preserve">
+    <value>Le pianificazioni non sono valide.</value>
+  </data>
+  <data name="Summary_ItsFolderNoLongerExists" xml:space="preserve">
+    <value>«{0}»: la sua cartella non esiste più.</value>
+  </data>
+  <data name="Summary_TheScheduleNoLongerExists" xml:space="preserve">
+    <value>La pianificazione non esiste più.</value>
+  </data>
+  <data name="Summary_TheScheduleCouldNotBeMarked" xml:space="preserve">
+    <value>Non è stato possibile contrassegnare la pianificazione per l'esecuzione immediata: riprova.</value>
+  </data>
+  <data name="Summary_TheJobIsTurnedOffIn" xml:space="preserve">
+    <value>Il processo «{0}» è disattivato in questo repository (Processi in background › Pianificati): viene eseguito quando il processo viene attivato.</value>
+  </data>
+  <data name="Summary_ItIsMadeWhenItHas" xml:space="preserve">
+    <value>{0}: viene fatto quando ne ha uno.</value>
+  </data>
+  <data name="Summary_ItIsMadeByAtIts" xml:space="preserve">
+    <value>Viene realizzato da {0} alla sua prossima esecuzione, entro {1} minuti.</value>
+  </data>
+  <data name="Summary_TheResultOfTheScheduledSummary" xml:space="preserve">
+    <value>Non è stato possibile conservare il risultato del riepilogo pianificato.</value>
+  </data>
+  <data name="SystemValues_TheRepositoryHasNoValid" xml:space="preserve">
+    <value>Il repository non ha un {0} valido.</value>
+  </data>
+  <data name="SystemValues_TheRepositoryHasNo" xml:space="preserve">
+    <value>Il repository non ha {0}.</value>
+  </data>
+  <data name="SystemValues_TheMarkOfTheCitationsIs" xml:space="preserve">
+    <value>Il segno delle citazioni è "{0}" o da 1 a {1} lettere seguite da "#", ad es. KN#.</value>
+  </data>
+  <data name="SystemValues_TheRepositoryNameIsRequired" xml:space="preserve">
+    <value>Il nome del repository è obbligatorio.</value>
+  </data>
+  <data name="SystemValues_TheRepositoryNameCannotBeLonger" xml:space="preserve">
+    <value>Il nome del repository non può superare {0} caratteri.</value>
+  </data>
+  <data name="SystemValues_TheRepositorySAIModelsAre" xml:space="preserve">
+    <value>I modelli IA del repository sono obbligatori.</value>
+  </data>
+  <data name="SystemValues_TheSystemValueIsManagedBy" xml:space="preserve">
+    <value>Il valore di sistema {0}/{1} è gestito da {2} e non può essere modificato o eliminato in questo modo.</value>
+  </data>
+  <data name="User_UserNotAuthenticated" xml:space="preserve">
+    <value>Utente non autenticato</value>
+  </data>
+  <data name="User_TheUserIsNotRegistered" xml:space="preserve">
+    <value>L'utente '{0}' non è registrato.</value>
+  </data>
+  <data name="User_ThereIsNoUserToSend" xml:space="preserve">
+    <value>Non c'è nessun utente a cui inviare un link.</value>
+  </data>
+  <data name="User_TheLinkToSetANew" xml:space="preserve">
+    <value>Il link per impostare una nuova password non è valido o è scaduto. Richiedine uno nuovo.</value>
+  </data>
+  <data name="User_UsernameIsAlreadyTaken" xml:space="preserve">
+    <value>Il nome utente "{0}" è già in uso.</value>
+  </data>
+  <data name="User_EmailIsAlreadyInUse" xml:space="preserve">
+    <value>L'e-mail "{0}" è già in uso.</value>
+  </data>
+  <data name="User_ThereIsNoUserSignedIn" xml:space="preserve">
+    <value>Nessun utente ha effettuato l'accesso.</value>
+  </data>
+  <data name="User_TheUserIsDisabledInThe" xml:space="preserve">
+    <value>L'utente '{0}' è disattivato nel repository '{1}'.</value>
+  </data>
+  <data name="User_TheCurrentPasswordIsNotCorrect" xml:space="preserve">
+    <value>La password attuale non è corretta. È necessaria per cambiare l'e-mail.</value>
+  </data>
+  <data name="User_ThePasswordsAreRequired" xml:space="preserve">
+    <value>Le password sono obbligatorie.</value>
+  </data>
+  <data name="User_TheCurrentPasswordIsNotCorrect2" xml:space="preserve">
+    <value>La password attuale non è corretta.</value>
+  </data>
+  <data name="User_TheNewPasswordMustBeDifferent" xml:space="preserve">
+    <value>La nuova password deve essere diversa da quella attuale.</value>
+  </data>
+  <data name="HistoryPurge_EmptiedOneCopy" xml:space="preserve">
+    <value>Svuotata 1 copia di 1 nota</value>
+  </data>
+  <data name="HistoryPurge_EmptiedCopiesOfOneNote" xml:space="preserve">
+    <value>Svuotate {0} copie di 1 nota</value>
+  </data>
+  <data name="HistoryPurge_EmptiedCopiesOfNotes" xml:space="preserve">
+    <value>Svuotate {0} copie di {1} note</value>
+  </data>
+  <data name="HistoryPurge_OneDeletedNoteEmptied" xml:space="preserve">
+    <value>1 nota eliminata svuotata</value>
+  </data>
+  <data name="HistoryPurge_DeletedNotesEmptied" xml:space="preserve">
+    <value>{0} note eliminate svuotate</value>
+  </data>
+  <data name="HistoryPurge_OneJobRowRemoved" xml:space="preserve">
+    <value>1 riga di attività rimossa</value>
+  </data>
+  <data name="HistoryPurge_JobRowsRemoved" xml:space="preserve">
+    <value>{0} righe di processi rimosse</value>
+  </data>
+  <data name="IndexRefresh_OneNoteUpToDate" xml:space="preserve">
+    <value>1 nota aggiornata</value>
+  </data>
+  <data name="IndexRefresh_NotesUpToDate" xml:space="preserve">
+    <value>{0} note aggiornate</value>
+  </data>
+  <data name="Outcome_Failed" xml:space="preserve">
+    <value>{0} non riusciti</value>
+  </data>
+  <data name="Outcome_FailedNoMessage" xml:space="preserve">
+    <value>Non riuscito</value>
+  </data>
+  <data name="Outcome_OneNoteIndexed" xml:space="preserve">
+    <value>1 nota indicizzata</value>
+  </data>
+  <data name="Outcome_NotesIndexed" xml:space="preserve">
+    <value>{0} note indicizzate</value>
+  </data>
+  <data name="Outcome_OneNoteIndexedAgain" xml:space="preserve">
+    <value>1 nota reindicizzata</value>
+  </data>
+  <data name="Outcome_NotesIndexedAgain" xml:space="preserve">
+    <value>{0} note indicizzate di nuovo</value>
+  </data>
+  <data name="Outcome_OnePhotoDescribed" xml:space="preserve">
+    <value>1 foto descritta</value>
+  </data>
+  <data name="Outcome_PhotosDescribed" xml:space="preserve">
+    <value>{0} foto descritte</value>
+  </data>
+  <data name="Outcome_OneDocumentRead" xml:space="preserve">
+    <value>1 documento letto</value>
+  </data>
+  <data name="Outcome_DocumentsRead" xml:space="preserve">
+    <value>{0} documenti letti</value>
+  </data>
+  <data name="Outcome_OnePageTranscribed" xml:space="preserve">
+    <value>1 pagina trascritta</value>
+  </data>
+  <data name="Outcome_PagesTranscribed" xml:space="preserve">
+    <value>{0} pagine trascritte</value>
+  </data>
+  <data name="Outcome_OneDocumentSummarized" xml:space="preserve">
+    <value>1 documento riepilogato</value>
+  </data>
+  <data name="Outcome_DocumentsSummarized" xml:space="preserve">
+    <value>{0} documenti riepilogati</value>
+  </data>
+  <data name="Outcome_Translation" xml:space="preserve">
+    <value>Traduzione</value>
+  </data>
+  <data name="Outcome_PeriodSummary" xml:space="preserve">
+    <value>Riepilogo di periodo</value>
+  </data>
+  <data name="Outcome_Extraction" xml:space="preserve">
+    <value>Estrazione</value>
+  </data>
+  <data name="Outcome_KnowledgeCard" xml:space="preserve">
+    <value>Scheda di conoscenza</value>
+  </data>
+  <data name="Outcome_ExtendedSummary" xml:space="preserve">
+    <value>Riepilogo esteso</value>
+  </data>
+  <data name="Outcome_WhatOfFile" xml:space="preserve">
+    <value>{0} di {1}</value>
+  </data>
+  <data name="Outcome_WhatNote" xml:space="preserve">
+    <value>{0}: nota #{1}</value>
+  </data>
+  <data name="Outcome_WhatNoteCanceled" xml:space="preserve">
+    <value>{0}: nota #{1} (annullato)</value>
+  </data>
+  <data name="History_FolderGoneStaysIn" xml:space="preserve">
+    <value>La cartella di quella versione non esiste più: la nota resta in {0}.</value>
+  </data>
+  <data name="History_FolderGoneStaysInItsFolder" xml:space="preserve">
+    <value>La cartella di quella versione non esiste più: la nota resta nella sua cartella.</value>
+  </data>
+  <data name="ChatRoom_OnlyImages" xml:space="preserve">
+    <value>Si possono inviare solo immagini ({0}).</value>
+  </data>
+  <data name="User_InUseMessages" xml:space="preserve">
+    <value>{0} avviso/i/messaggio/i</value>
+  </data>
+  <data name="User_InUseWindows" xml:space="preserve">
+    <value>{0} finestra/e di nota aperta/e</value>
+  </data>
+  <data name="User_InUseTasks" xml:space="preserve">
+    <value>{0} attività</value>
+  </data>
+  <data name="User_CannotDeleteInUse" xml:space="preserve">
+    <value>Impossibile eliminare questo utente: è ancora referenziato da {0}.</value>
+  </data>
+</root>

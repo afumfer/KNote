@@ -6,6 +6,7 @@ using KNote.Model;
 using KNote.Model.Dto;
 using KNote.Service.Core;
 using KNote.Service.Jobs;
+using KNote.Service.Resources;
 
 namespace KNote.Service.ServicesCommands;
 
@@ -26,12 +27,12 @@ public class KntResourceContentGetPhotoContextAsyncCommand : KntCommandServiceBa
             return result;
         if (!AiPhotoRules.IsPhoto(resource))
         {
-            result.AddErrorMessage("It is not a photo KNote can describe (PNG, JPEG, GIF or WEBP).");
+            result.AddErrorMessage(ServiceTexts.ResourceContent_ItIsNotAPhotoKNote);
             return result;
         }
         if (resource.DescriptionByUser)
         {
-            result.AddErrorMessage("Its description is locked: the AI doesn't change it.");
+            result.AddErrorMessage(ServiceTexts.ResourceContent_ItsDescriptionIsLockedTheAI);
             return result;
         }
 
@@ -39,7 +40,7 @@ public class KntResourceContentGetPhotoContextAsyncCommand : KntCommandServiceBa
         Service.Notes.UtilManageResourceContent(resource);
         if (resource.ContentArrayBytes == null || resource.ContentArrayBytes.Length == 0)
         {
-            result.AddErrorMessage(AiPhotoRules.FileNotAvailableMessage);
+            result.AddError(KntErrorCodes.FileNotAvailable, AiPhotoRules.FileNotAvailableMessage);
             return result;
         }
         resource.LoadedDescription = resource.Description;
@@ -73,11 +74,11 @@ public class KntResourceContentSaveAiDescriptionAsyncCommand : KntCommandService
     {
         var result = new Result();
         if (Param == null || Param.ResourceId == Guid.Empty)
-            result.AddErrorMessage("The resource is required.");
+            result.AddErrorMessage(ServiceTexts.ResourceContent_TheResourceIsRequired);
         else if (string.IsNullOrWhiteSpace(Param.Model))
-            result.AddErrorMessage("The model that wrote the description is required.");
+            result.AddErrorMessage(ServiceTexts.ResourceContent_TheModelThatWroteTheDescription);
         else if (string.IsNullOrEmpty(AiPhotoRules.CleanDescription(Param.Description)))
-            result.AddErrorMessage("The AI gave no description.");
+            result.AddErrorMessage(ServiceTexts.ResourceContent_TheAIGaveNoDescription);
         return result;
     }
 
@@ -93,12 +94,12 @@ public class KntResourceContentSaveAiDescriptionAsyncCommand : KntCommandService
             AiPhotoRules.CleanDescription(Param.Description), Param.Model.Trim(), Param.ExpectedDescription, Param.ExpectedName);
         if (!written.IsValid)
         {
-            result.AddListErrorMessage(written.ListErrorMessage);
+            result.AddErrors(written);
             return result;
         }
         if (!written.Entity)
         {
-            result.AddErrorMessage("Its description changed or was locked while the AI was writing it: it was not written.");
+            result.AddErrorMessage(ServiceTexts.ResourceContent_ItsDescriptionChangedOrWasLocked);
             return result;
         }
 
@@ -172,7 +173,7 @@ public class KntResourceContentPrepareProcessingAsyncCommand : KntCommandService
     {
         var result = new Result();
         if (Param == null || !Param.Any)
-            result.AddErrorMessage("Choose what to process.");
+            result.AddErrorMessage(ServiceTexts.ResourceContent_ChooseWhatToProcess);
         return result;
     }
 
@@ -223,7 +224,7 @@ public class KntResourceContentSaveProcessingRunAsyncCommand : KntCommandService
         var result = new Result();
         if (Param == null || Param.PhotosDescribed < 0 || Param.PhotoSeconds < 0 || Param.DocumentsSummarized < 0 || Param.DocumentSeconds < 0
             || Param.PagesTranscribed < 0 || Param.PageSeconds < 0)
-            result.AddErrorMessage("The run is not valid.");
+            result.AddErrorMessage(ServiceTexts.ResourceContent_TheRunIsNotValid);
         return result;
     }
 
@@ -255,7 +256,7 @@ public class KntResourceContentPrepareMaintenanceAsyncCommand : KntCommandServic
     {
         var result = new Result();
         if (Param == null || !Param.Any)
-            result.AddErrorMessage("Choose what to process.");
+            result.AddErrorMessage(ServiceTexts.ResourceContent_ChooseWhatToProcess);
         return result;
     }
 
@@ -286,7 +287,7 @@ public class KntResourceContentSaveMaintenanceRunAsyncCommand : KntCommandServic
     {
         var result = new Result();
         if (Param == null)
-            result.AddErrorMessage("The run is not valid.");
+            result.AddErrorMessage(ServiceTexts.ResourceContent_TheRunIsNotValid);
         return result;
     }
 
@@ -326,7 +327,7 @@ public class KntResourceContentGetScannedDocumentsAsyncCommand : KntCommandServi
             var text = await Repository.Notes.GetResourceTextAsync(resourceId);
             if (!text.IsValid)
             {
-                result.AddListErrorMessage(text.ListErrorMessage);
+                result.AddErrors(text);
                 return result;
             }
             states = text.Entity == null ? new() : [text.Entity];
@@ -363,14 +364,14 @@ public class KntResourceContentGetDocumentToReadAsyncCommand : KntCommandService
         var format = DocumentTextRules.FormatOf(resource.FileType, resource.Name);
         if (format == EnumDocumentFormat.None)
         {
-            result.AddErrorMessage("It is not a document KNote reads (PDF, DOCX, ODT, TXT or MD).");
+            result.AddErrorMessage(ServiceTexts.ResourceContent_ItIsNotADocumentKNote);
             return result;
         }
 
         var kept = await Repository.Notes.GetResourceTextAsync(Param);
         if (!kept.IsValid)
         {
-            result.AddListErrorMessage(kept.ListErrorMessage);
+            result.AddErrors(kept);
             return result;
         }
         var text = kept.Entity;
@@ -378,13 +379,13 @@ public class KntResourceContentGetDocumentToReadAsyncCommand : KntCommandService
         {
             if (Service.DocumentReader == null)
             {
-                result.AddErrorMessage("This installation can't read documents.");
+                result.AddErrorMessage(ServiceTexts.ResourceContent_ThisInstallationCanTReadDocuments);
                 return result;
             }
             using var content = KntDocuments.OpenContent(Service, resource);
             if (content == null)
             {
-                result.AddErrorMessage(AiDocumentRules.FileNotAvailableMessage);
+                result.AddError(KntErrorCodes.FileNotAvailable, AiDocumentRules.FileNotAvailableMessage);
                 return result;
             }
             try
@@ -398,13 +399,13 @@ public class KntResourceContentGetDocumentToReadAsyncCommand : KntCommandService
             }
             catch (KntDocumentUnreadableException)
             {
-                result.AddErrorMessage(AiDocumentRules.UnreadableMessage);
+                result.AddError(KntErrorCodes.Unreadable, AiDocumentRules.UnreadableMessage);
                 return result;
             }
         }
         if (text.State == EnumExtractedState.Unreadable)
         {
-            result.AddErrorMessage(AiDocumentRules.UnreadableMessage);
+            result.AddError(KntErrorCodes.Unreadable, AiDocumentRules.UnreadableMessage);
             return result;
         }
 
@@ -426,7 +427,7 @@ public class KntResourceContentDrawDocumentPageAsyncCommand : KntCommandServiceB
     {
         var result = new Result();
         if (Param == null || Param.ResourceId == Guid.Empty || Param.Page < 1)
-            result.AddErrorMessage("The resource and the page are required.");
+            result.AddErrorMessage(ServiceTexts.ResourceContent_TheResourceAndThePageAre);
         return result;
     }
 
@@ -439,18 +440,18 @@ public class KntResourceContentDrawDocumentPageAsyncCommand : KntCommandServiceB
             return result;
         if (DocumentTextRules.FormatOf(resource.FileType, resource.Name) != EnumDocumentFormat.Pdf)
         {
-            result.AddErrorMessage("Only the pages of a PDF can be looked at.");
+            result.AddErrorMessage(ServiceTexts.ResourceContent_OnlyThePagesOfAPDF);
             return result;
         }
         if (Service.DocumentReader == null)
         {
-            result.AddErrorMessage("This installation can't read documents.");
+            result.AddErrorMessage(ServiceTexts.ResourceContent_ThisInstallationCanTReadDocuments);
             return result;
         }
         using var content = KntDocuments.OpenContent(Service, resource);
         if (content == null)
         {
-            result.AddErrorMessage(AiDocumentRules.FileNotAvailableMessage);
+            result.AddError(KntErrorCodes.FileNotAvailable, AiDocumentRules.FileNotAvailableMessage);
             return result;
         }
         try
@@ -483,12 +484,12 @@ public class KntResourceContentGetNoteDocumentsAsyncCommand : KntCommandServiceB
         var note = await Service.Notes.GetAsync(Param);
         if (!note.IsValid || note.Entity == null)
         {
-            result.AddErrorMessage("The note does not exist.");
+            result.AddErrorMessage(ServiceTexts.SuggestedRelations_TheNoteDoesNotExist);
             return result;
         }
         if (KntConst.IsSystemNoteType(note.Entity.NoteTypeDto?.Name))
         {
-            result.AddErrorMessage("The resources of KNote's own notes are not described.");
+            result.AddErrorMessage(ServiceTexts.ResourceContent_TheResourcesOfKNoteSOwn);
             return result;
         }
 
@@ -522,14 +523,14 @@ public class KntResourceContentGetPhotoFileAsyncCommand : KntCommandServiceBase<
             return result;
         if (!AiPhotoRules.IsPhoto(resource))
         {
-            result.AddErrorMessage("It is not a photo (PNG, JPEG, GIF or WEBP).");
+            result.AddErrorMessage(ServiceTexts.ResourceContent_ItIsNotAPhotoPNG);
             return result;
         }
 
         Service.Notes.UtilManageResourceContent(resource);
         if (resource.ContentArrayBytes == null || resource.ContentArrayBytes.Length == 0)
         {
-            result.AddErrorMessage(AiPhotoRules.FileNotAvailableMessage);
+            result.AddError(KntErrorCodes.FileNotAvailable, AiPhotoRules.FileNotAvailableMessage);
             return result;
         }
         result.Entity = resource;
@@ -554,7 +555,7 @@ public class KntResourceContentGetPageContextAsyncCommand : KntCommandServiceBas
     {
         var result = new Result();
         if (Param == null || Param.ResourceId == Guid.Empty || Param.Page < 1)
-            result.AddErrorMessage("The resource and the page are required.");
+            result.AddErrorMessage(ServiceTexts.ResourceContent_TheResourceAndThePageAre);
         return result;
     }
 
@@ -567,33 +568,33 @@ public class KntResourceContentGetPageContextAsyncCommand : KntCommandServiceBas
             return result;
         if (DocumentTextRules.FormatOf(resource.FileType, resource.Name) != EnumDocumentFormat.Pdf)
         {
-            result.AddErrorMessage("Only the pages of a PDF are transcribed.");
+            result.AddErrorMessage(ServiceTexts.ResourceContent_OnlyThePagesOfAPDF2);
             return result;
         }
         var reader = Service.DocumentReader;
         if (reader == null)
         {
-            result.AddErrorMessage("This installation can't read documents.");
+            result.AddErrorMessage(ServiceTexts.ResourceContent_ThisInstallationCanTReadDocuments);
             return result;
         }
 
         var text = await Repository.Notes.GetResourceTextAsync(Param.ResourceId);
         if (!text.IsValid)
         {
-            result.AddListErrorMessage(text.ListErrorMessage);
+            result.AddErrors(text);
             return result;
         }
         var pages = DocumentTextRules.Pages(text.Entity?.Text);
         if (pages.FirstOrDefault(p => p.Number == Param.Page) is not { NeedsTranscription: true })
         {
-            result.AddErrorMessage(AiTranscriptionRules.NotPendingMessage);
+            result.AddError(KntErrorCodes.NotPendingTranscription, AiTranscriptionRules.NotPendingMessage);
             return result;
         }
 
         using var content = KntDocuments.OpenContent(Service, resource);
         if (content == null)
         {
-            result.AddErrorMessage(AiDocumentRules.FileNotAvailableMessage);
+            result.AddError(KntErrorCodes.FileNotAvailable, AiDocumentRules.FileNotAvailableMessage);
             return result;
         }
         byte[] image;
@@ -636,9 +637,9 @@ public class KntResourceContentSaveTranscriptionAsyncCommand : KntCommandService
     {
         var result = new Result();
         if (Param == null || Param.ResourceId == Guid.Empty || Param.Page < 1)
-            result.AddErrorMessage("The resource and the page are required.");
+            result.AddErrorMessage(ServiceTexts.ResourceContent_TheResourceAndThePageAre);
         else if (Param.Text == null)
-            result.AddErrorMessage("The transcription is required (empty for a page without text).");
+            result.AddErrorMessage(ServiceTexts.ResourceContent_TheTranscriptionIsRequiredEmptyFor);
         return result;
     }
 
@@ -655,10 +656,10 @@ public class KntResourceContentSaveTranscriptionAsyncCommand : KntCommandService
         switch (outcome)
         {
             case EnumTranscriptionSaveOutcome.NotPending:
-                result.AddErrorMessage(AiTranscriptionRules.NotPendingMessage);
+                result.AddError(KntErrorCodes.NotPendingTranscription, AiTranscriptionRules.NotPendingMessage);
                 return result;
             case EnumTranscriptionSaveOutcome.Changed:
-                result.AddErrorMessage("Its file was replaced while the page was being transcribed: it was not kept.");
+                result.AddErrorMessage(ServiceTexts.ResourceContent_ItsFileWasReplacedWhileThe);
                 return result;
         }
 
@@ -694,7 +695,7 @@ public class KntResourceContentReadDocumentAsyncCommand : KntCommandServiceBase<
             return result;
         if (!DocumentTextRules.IsDocument(resource))
         {
-            result.AddErrorMessage("It is not a document KNote reads (PDF, DOCX, ODT, TXT or MD).");
+            result.AddErrorMessage(ServiceTexts.ResourceContent_ItIsNotADocumentKNote);
             return result;
         }
 
@@ -702,16 +703,16 @@ public class KntResourceContentReadDocumentAsyncCommand : KntCommandServiceBase<
         switch (outcome)
         {
             case EnumDocumentReadOutcome.NoReader:
-                result.AddErrorMessage("This installation can't read documents.");
+                result.AddErrorMessage(ServiceTexts.ResourceContent_ThisInstallationCanTReadDocuments);
                 return result;
             case EnumDocumentReadOutcome.NotAvailable:
-                result.AddErrorMessage(AiDocumentRules.FileNotAvailableMessage);
+                result.AddError(KntErrorCodes.FileNotAvailable, AiDocumentRules.FileNotAvailableMessage);
                 return result;
             case EnumDocumentReadOutcome.Changed:
-                result.AddErrorMessage("Its file was replaced while it was being read: read it again.");
+                result.AddErrorMessage(ServiceTexts.ResourceContent_ItsFileWasReplacedWhileIt);
                 return result;
             case EnumDocumentReadOutcome.NotADocument:
-                result.AddErrorMessage("It is not a document KNote reads (PDF, DOCX, ODT, TXT or MD).");
+                result.AddErrorMessage(ServiceTexts.ResourceContent_ItIsNotADocumentKNote);
                 return result;
         }
 
@@ -750,19 +751,19 @@ public class KntResourceContentGetDocumentContextAsyncCommand : KntCommandServic
             return result;
         if (!DocumentTextRules.IsDocument(resource))
         {
-            result.AddErrorMessage("It is not a document KNote reads (PDF, DOCX, ODT, TXT or MD).");
+            result.AddErrorMessage(ServiceTexts.ResourceContent_ItIsNotADocumentKNote);
             return result;
         }
         if (resource.DescriptionByUser)
         {
-            result.AddErrorMessage("Its description is locked: the AI doesn't change it.");
+            result.AddErrorMessage(ServiceTexts.ResourceContent_ItsDescriptionIsLockedTheAI);
             return result;
         }
 
         var resText = await Repository.Notes.GetResourceTextAsync(Param);
         if (!resText.IsValid)
         {
-            result.AddListErrorMessage(resText.ListErrorMessage);
+            result.AddErrors(resText);
             return result;
         }
         var text = resText.Entity;
@@ -772,16 +773,16 @@ public class KntResourceContentGetDocumentContextAsyncCommand : KntCommandServic
             switch (outcome)
             {
                 case EnumDocumentReadOutcome.NotAvailable:
-                    result.AddErrorMessage(AiDocumentRules.FileNotAvailableMessage);
+                    result.AddError(KntErrorCodes.FileNotAvailable, AiDocumentRules.FileNotAvailableMessage);
                     return result;
                 case EnumDocumentReadOutcome.NoReader:
-                    result.AddErrorMessage("This installation can't read documents.");
+                    result.AddErrorMessage(ServiceTexts.ResourceContent_ThisInstallationCanTReadDocuments);
                     return result;
                 case EnumDocumentReadOutcome.Changed:
-                    result.AddErrorMessage("Its file was replaced while it was being read: try again.");
+                    result.AddErrorMessage(ServiceTexts.ResourceContent_ItsFileWasReplacedWhileIt2);
                     return result;
                 case EnumDocumentReadOutcome.NotADocument:
-                    result.AddErrorMessage("It is not a document KNote reads (PDF, DOCX, ODT, TXT or MD).");
+                    result.AddErrorMessage(ServiceTexts.ResourceContent_ItIsNotADocumentKNote);
                     return result;
             }
             text = read;
@@ -790,7 +791,7 @@ public class KntResourceContentGetDocumentContextAsyncCommand : KntCommandServic
         }
         if (text.State == EnumExtractedState.Unreadable)
         {
-            result.AddErrorMessage(AiDocumentRules.UnreadableMessage);
+            result.AddError(KntErrorCodes.Unreadable, AiDocumentRules.UnreadableMessage);
             return result;
         }
 
@@ -798,7 +799,10 @@ public class KntResourceContentGetDocumentContextAsyncCommand : KntCommandServic
         var documentText = AiDocumentRules.DocumentText(text.Text, paged);
         if (documentText.Length == 0)
         {
-            result.AddErrorMessage(text.State == EnumExtractedState.Partial ? AiDocumentRules.NeedsTranscriptionMessage : DocumentTexts.NothingRead);
+            if (text.State == EnumExtractedState.Partial)
+                result.AddError(KntErrorCodes.NeedsTranscription, AiDocumentRules.NeedsTranscriptionMessage);
+            else
+                result.AddErrorMessage(DocumentTexts.NothingRead);
             return result;
         }
 
@@ -846,7 +850,7 @@ public class KntResourceContentGetDocumentTextAsyncCommand : KntCommandServiceBa
         var text = await Repository.Notes.GetResourceTextAsync(Param.ResourceId);
         if (!text.IsValid)
         {
-            result.AddListErrorMessage(text.ListErrorMessage);
+            result.AddErrors(text);
             return result;
         }
 
@@ -868,7 +872,7 @@ internal static class KntResourceContent
         var excluded = await KntSystemNotes.GetSystemNoteTypeIdsAsync(service.Repository);
         var resources = await service.Repository.Notes.GetResourcesToDescribeAsync(excluded);
         if (!resources.IsValid)
-            result.AddListErrorMessage(resources.ListErrorMessage);
+            result.AddErrors(resources);
         return resources.Entity ?? new List<ResourceInfoDto>();
     }
 
@@ -878,7 +882,7 @@ internal static class KntResourceContent
         var excluded = await KntSystemNotes.GetSystemNoteTypeIdsAsync(service.Repository);
         var states = await service.Repository.Notes.GetResourceTextStatesAsync(excluded);
         if (!states.IsValid)
-            result.AddListErrorMessage(states.ListErrorMessage);
+            result.AddErrors(states);
         return states.Entity ?? new List<ResourceTextDto>();
     }
 
@@ -892,7 +896,7 @@ internal static class KntResourceContent
             var text = state.Text != null ? new Result<ResourceTextDto> { Entity = state } : await service.Repository.Notes.GetResourceTextAsync(state.ResourceId);
             if (!text.IsValid)
             {
-                result.AddListErrorMessage(text.ListErrorMessage);
+                result.AddErrors(text);
                 return new List<ScannedDocumentDto>();
             }
             if (text.Entity != null)
@@ -906,19 +910,19 @@ internal static class KntResourceContent
         var resource = await service.Repository.Notes.GetResourceAsync(resourceId);
         if (!resource.IsValid || resource.Entity == null)
         {
-            result.AddErrorMessage("The resource does not exist.");
+            result.AddErrorMessage(ServiceTexts.ResourceContent_TheResourceDoesNotExist);
             return (null, null);
         }
 
         var note = await service.Notes.GetAsync(resource.Entity.NoteId);
         if (!note.IsValid || note.Entity == null)
         {
-            result.AddErrorMessage("The note of the resource does not exist.");
+            result.AddErrorMessage(ServiceTexts.Note_TheNoteOfTheResourceDoes);
             return (null, null);
         }
         if (KntConst.IsSystemNoteType(note.Entity.NoteTypeDto?.Name))
         {
-            result.AddErrorMessage("The resources of KNote's own notes are not described.");
+            result.AddErrorMessage(ServiceTexts.ResourceContent_TheResourcesOfKNoteSOwn);
             return (null, null);
         }
 

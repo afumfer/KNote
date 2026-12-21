@@ -12,7 +12,7 @@
     var count = alarmNotices.Notices.Count;
     <span class="knt-alarm-notices-button">
         <RadzenButton Icon="@(count > 0 ? "notifications_active" : "notifications")" Variant="Variant.Text" ButtonStyle="ButtonStyle.Base"
-                      Click="OpenPanel" MouseEnter="@(args => ShowTooltip(args, count == 0 ? "Alarms" : $"Alarms: {count} {(count == 1 ? "notice" : "notices")}"))" />
+                      Click="OpenPanel" MouseEnter="@(args => ShowTooltip(args, count == 0 ? WebTexts.Note_Alarms : (count == 1 ? WebTexts.KntAlarmNoticesButton_One : string.Format(WebTexts.KntAlarmNoticesButton_Many, count))))" />
         @if (count > 0)
         {
             <RadzenBadge BadgeStyle="BadgeStyle.Danger" IsPill="true" Text="@(count > 99 ? "99+" : count.ToString())" class="knt-alarm-notices-badge" />
@@ -32,6 +32,6 @@
 
     // Side panel without mask, like Appearance: a note opened from it goes to its own window.
     private async Task OpenPanel() =>
-        await dialogService.OpenSideAsync<KntAlarmNoticesPanel>("Alarms",
+        await dialogService.OpenSideAsync<KntAlarmNoticesPanel>(WebTexts.Note_Alarms,
             options: new SideDialogOptions { Position = DialogPosition.Right, Width = "360px", ShowMask = false });
 }

@@ -13,23 +13,23 @@
     <ChildContent>
         @if (Prepared.Sources.Count == 0)
         {
-            <div class="knt-empty-state-text">No note.</div>
+            <div class="knt-empty-state-text">@WebTexts.AtlasReviewSelectionDialog_NoNote</div>
         }
         else
         {
             <RadzenDataGrid TItem="ExtractionSourceDto" Data="@Prepared.Sources" Density="Density.Compact" AllowColumnResize="true" AllowSorting="true"
                             AllowAlternatingRows="false" class="knt-list" Style="max-height: 55vh" RowDoubleClick="OnRowDoubleClick">
                 <Columns>
-                    <RadzenDataGridColumn TItem="ExtractionSourceDto" Title="Read" Width="64px" Sortable="false" TextAlign="TextAlign.Center">
+                    <RadzenDataGridColumn TItem="ExtractionSourceDto" Title="@WebTexts.AtlasReviewSourcesDialog_Read" Width="64px" Sortable="false" TextAlign="TextAlign.Center">
                         <Template Context="source">
                             <RadzenCheckBox TValue="bool" Value="@IsChecked(source)" ValueChanged="@(value => SetChecked(source, value))" />
                         </Template>
                     </RadzenDataGridColumn>
                     <RadzenDataGridColumn TItem="ExtractionSourceDto" Property="@nameof(ExtractionSourceDto.NoteNumber)" Title="#" Width="70px" />
-                    <RadzenDataGridColumn TItem="ExtractionSourceDto" Property="@nameof(ExtractionSourceDto.Topic)" Title="Topic" MinWidth="180px" />
-                    <RadzenDataGridColumn TItem="ExtractionSourceDto" Property="@nameof(ExtractionSourceDto.FolderName)" Title="Folder" Width="130px" />
-                    <RadzenDataGridColumn TItem="ExtractionSourceDto" Property="@nameof(ExtractionSourceDto.Concept)" Title="Concept" Width="140px" />
-                    <RadzenDataGridColumn TItem="ExtractionSourceDto" Title="Why" MinWidth="240px" Sortable="false">
+                    <RadzenDataGridColumn TItem="ExtractionSourceDto" Property="@nameof(ExtractionSourceDto.Topic)" Title="@WebTexts.FolderNotesOrderEditor_Topic" MinWidth="180px" />
+                    <RadzenDataGridColumn TItem="ExtractionSourceDto" Property="@nameof(ExtractionSourceDto.FolderName)" Title="@WebTexts.DeletedNotesDialog_Folder" Width="130px" />
+                    <RadzenDataGridColumn TItem="ExtractionSourceDto" Property="@nameof(ExtractionSourceDto.Concept)" Title="@WebTexts.AtlasReviewSourcesDialog_Concept" Width="140px" />
+                    <RadzenDataGridColumn TItem="ExtractionSourceDto" Title="@WebTexts.AtlasReviewSourcesDialog_Why" MinWidth="240px" Sortable="false">
                         <Template Context="source">
                             <span style="white-space: normal;@(source.Included ? "" : " color: var(--rz-text-secondary-color)")">
                                 @ExtractionSectionRules.ReviewReason(source, Prepared.CitationMark)
@@ -43,8 +43,8 @@
     <Footer>
         <RadzenStack Orientation="Orientation.Horizontal" AlignItems="AlignItems.Center" JustifyContent="JustifyContent.End" Gap="0.5rem">
             <RadzenText TextStyle="TextStyle.Body2" class="rz-my-0" style="flex: 1">@CountText</RadzenText>
-            <RadzenButton Text="Cancel" ButtonStyle="ButtonStyle.Base" Variant="Variant.Text" Click="OnCancel" />
-            <RadzenButton Text="Accept" Icon="check" ButtonStyle="ButtonStyle.Primary" Click="OnAccept" />
+            <RadzenButton Text="@WebTexts.Folder_Cancel" ButtonStyle="ButtonStyle.Base" Variant="Variant.Text" Click="OnCancel" />
+            <RadzenButton Text="@WebTexts.AiActionsCard_Accept" Icon="check" ButtonStyle="ButtonStyle.Primary" Click="OnAccept" />
         </RadzenStack>
     </Footer>
 </KntDialogFrame>

@@ -10,7 +10,7 @@
         <div class="ai-empty">
             <RadzenIcon Icon="smart_toy" />
             <RadzenText TextStyle="TextStyle.Body1" class="rz-my-0">
-                Ask the assistant anything. It can also search your notes and create tasks for you.
+                @WebTexts.AiChatView_AskTheAssistantAnythingItCan
             </RadzenText>
         </div>
     }
@@ -61,7 +61,7 @@
                 {
                     <ViewMarkdown MarkdownContent="@PendingAnswer" DisableHtml="true" />
                 }
-                <div class="ai-usage ai-thinking" role="status" aria-label="@(Activity ?? "Writing")">
+                <div class="ai-usage ai-thinking" role="status" aria-label="@(Activity ?? WebTexts.AiChatView_Writing)">
                     <span class="ai-dots"><span></span><span></span><span></span></span>
                     @if (Activity != null)
                     {

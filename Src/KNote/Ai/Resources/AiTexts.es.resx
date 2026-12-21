@@ -1,0 +1,186 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <resheader name="resmimetype">
+    <value>text/microsoft-resx</value>
+  </resheader>
+  <resheader name="version">
+    <value>2.0</value>
+  </resheader>
+  <resheader name="reader">
+    <value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <resheader name="writer">
+    <value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <data name="AiDocumentProcessor_TheTranslationIsFinished" xml:space="preserve">
+    <value>La traducción ya está terminada.</value>
+  </data>
+  <data name="AiDocumentSummarizer_ItsDescriptionWasWrittenByA" xml:space="preserve">
+    <value>Su descripción la escribió una persona: no se reemplaza sin preguntar.</value>
+  </data>
+  <data name="AiDocumentSummarizer_TheModelGaveNoSummary" xml:space="preserve">
+    <value>El modelo {0} no ha dado ningún resumen.</value>
+  </data>
+  <data name="AiEmptyAnswer_TheAIModelEndedWithoutWriting" xml:space="preserve">
+    <value>*El modelo de IA ha terminado sin escribir una respuesta. Vuelve a preguntar, o elige otro modelo.*</value>
+  </data>
+  <data name="AiKnowledgeExtractor_TheConceptsOfTheRequestAre" xml:space="preserve">
+    <value>Los conceptos de la petición se le piden a la IA: hace falta un modelo.</value>
+  </data>
+  <data name="AiPeriodSummarizer_ThePeriodOfTheSummaryIs" xml:space="preserve">
+    <value>El periodo del resumen es obligatorio.</value>
+  </data>
+  <data name="AiPhotoDescriber_ThereIsNoAIProviderConfigured" xml:space="preserve">
+    <value>No hay ningún proveedor de IA configurado para describir las fotos.</value>
+  </data>
+  <data name="AiPhotoDescriber_TheModelCanTSeeImages" xml:space="preserve">
+    <value>El modelo {0} no ve imágenes: para describir fotos hace falta uno que las vea (el LLM recomendado del repositorio).</value>
+  </data>
+  <data name="AiPhotoDescriber_ThePhotoCouldNotBeRead" xml:space="preserve">
+    <value>No se ha podido leer la foto.</value>
+  </data>
+  <data name="AiPhotoDescriber_TheModelGaveNoDescription" xml:space="preserve">
+    <value>El modelo {0} no ha dado ninguna descripción.</value>
+  </data>
+  <data name="AiProviderTester_ThereIsNoAIProviderTo" xml:space="preserve">
+    <value>No hay ningún proveedor de IA que probar.</value>
+  </data>
+  <data name="AiProviderTester_TheEmbeddingModelAnsweredInMs" xml:space="preserve">
+    <value>El modelo de embeddings ha respondido en {0} ms: vectores de {1} dimensiones.</value>
+  </data>
+  <data name="AiProviderTester_TheModelAnsweredInMs" xml:space="preserve">
+    <value>El modelo ha respondido en {0} ms: "{1}".</value>
+  </data>
+  <data name="AiProviderTester_TheWebSearchKeyWorks" xml:space="preserve">
+    <value> La clave de búsqueda web funciona.</value>
+  </data>
+  <data name="AiProviderTester_TheProviderDidNotAnswerIn" xml:space="preserve">
+    <value>El proveedor no ha respondido en {0:0} segundos.</value>
+  </data>
+  <data name="AiProviderTester_OllamaDoesNotAnswerAtCheck" xml:space="preserve">
+    <value>Ollama no responde en {0}: comprueba que está en marcha y la dirección. ({1})</value>
+  </data>
+  <data name="AiProviderTester_TheProviderCouldNotBeReached" xml:space="preserve">
+    <value>No se ha podido llegar al proveedor: comprueba la conexión a Internet. ({0})</value>
+  </data>
+  <data name="AiProviderTester_OllamaDoesNotHaveTheModel" xml:space="preserve">
+    <value>Ollama no tiene el modelo {0}: descárgalo con "ollama pull {1}". ({2})</value>
+  </data>
+  <data name="AiProviderTester_TheProviderRefusedTheAPIKey" xml:space="preserve">
+    <value>El proveedor ha rechazado la clave de API: compruébala. ({0})</value>
+  </data>
+  <data name="AiResourceProcessor_ScannedPages" xml:space="preserve">
+    <value>Páginas escaneadas</value>
+  </data>
+  <data name="AiResourceProcessor_Page" xml:space="preserve">
+    <value>{0}, página {1}</value>
+  </data>
+  <data name="AiSummaryEngine_TheContextOfTheModelTokens" xml:space="preserve">
+    <value>El contexto del modelo ({0} tokens) es demasiado pequeño para este resumen: pide uno más corto, o dale a su proveedor un «Tamaño del contexto» mayor.</value>
+  </data>
+  <data name="IKNoteAiToolsHost_ThisApplicationCanTRunThis" xml:space="preserve">
+    <value>Esta aplicación no puede hacer esto desde el asistente.</value>
+  </data>
+  <data name="KnowledgeMaintenanceJob_TheRepositoryIsNoLongerOpen" xml:space="preserve">
+    <value>El repositorio ya no está abierto aquí.</value>
+  </data>
+  <data name="ResourcesMaintenanceJob_ThePhotosAndTheDocumentsCould" xml:space="preserve">
+    <value>No se han podido procesar las fotos y los documentos.</value>
+  </data>
+  <data name="ScheduledSummariesJob_ThereIsNoEmailAccountIn" xml:space="preserve">
+    <value>No hay ninguna cuenta de email en esta instalación</value>
+  </data>
+  <data name="ScheduledSummariesJob_CanceledItIsMadeAgainIn" xml:space="preserve">
+    <value>{0}: cancelado, se hace de nuevo en la próxima ejecución</value>
+  </data>
+  <data name="ScheduledSummariesJob_TheSummaryCouldNotBeMade" xml:space="preserve">
+    <value>No se ha podido hacer el resumen.</value>
+  </data>
+  <data name="ScheduledSummariesJob_AttemptOf" xml:space="preserve">
+    <value> (intento {0} de {1})</value>
+  </data>
+  <data name="ScheduledSummariesJob_Note" xml:space="preserve">
+    <value>{0}: nota {1}{2}</value>
+  </data>
+  <data name="ScheduledSummariesJob_EmailedTo" xml:space="preserve">
+    <value>, enviada por email a {0}</value>
+  </data>
+  <data name="ScheduledSummariesJob_NotEmailed" xml:space="preserve">
+    <value> · no enviada por email: {0}</value>
+  </data>
+  <data name="ScheduledSummariesJob_TheNoteOfTheSummaryCould" xml:space="preserve">
+    <value>No se ha podido leer la nota del resumen: </value>
+  </data>
+  <data name="AiActionTools_SentOnlyIfKNoteSEmail" xml:space="preserve">
+    <value> (se envía solo si las alarmas por email de KNote están activas)</value>
+  </data>
+  <data name="AiActionTools_TheNoteIsOpenInAn" xml:space="preserve">
+    <value>La nota está abierta en un editor: ciérrala y vuelve a pedirlo.</value>
+  </data>
+  <data name="AiActionTools_CreateTheNote" xml:space="preserve">
+    <value>Crear la nota ({0})</value>
+  </data>
+  <data name="AiActionTools_AddTo" xml:space="preserve">
+    <value>Añadir a #{0} ({1}): {2}</value>
+  </data>
+  <data name="AiActionTools_ReplaceTheWholeTextOfCharacters" xml:space="preserve">
+    <value>Reemplazar todo el texto de #{0} ({1}), {2} → {3} caracteres</value>
+  </data>
+  <data name="AiActionTools_MoveFromTo" xml:space="preserve">
+    <value>Mover #{0} ({1}) de {2} a {3}</value>
+  </data>
+  <data name="AiActionTools_AttachTo" xml:space="preserve">
+    <value>Adjuntar {0} a #{1} ({2})</value>
+  </data>
+  <data name="AiActionTools_By" xml:space="preserve">
+    <value>, para el {0}</value>
+  </data>
+  <data name="AiActionTools_TaskOnFor" xml:space="preserve">
+    <value>Tarea en #{0} ({1}) para {2}{3}: {4}</value>
+  </data>
+  <data name="AiActionTools_Alarm" xml:space="preserve">
+    <value>Alarma</value>
+  </data>
+  <data name="AiActionTools_EmailAlarm" xml:space="preserve">
+    <value>Alarma por email</value>
+  </data>
+  <data name="AiActionTools_On" xml:space="preserve">
+    <value>{0} en #{1} ({2}), {3}{4}: {5}{6}</value>
+  </data>
+  <data name="AiActionTools_Empty" xml:space="preserve">
+    <value>(vacío)</value>
+  </data>
+  <data name="AiActionTools_Of" xml:space="preserve">
+    <value>{0} de #{1} ({2}): {3} → {4}</value>
+  </data>
+  <data name="AiActionTools_As" xml:space="preserve">
+    <value>, como {0}</value>
+  </data>
+  <data name="AiActionTools_RelateTo" xml:space="preserve">
+    <value>Relacionar #{0} ({1}) con #{2} ({3}){4}</value>
+  </data>
+  <data name="AiActionTools_CreateTheFolderIn" xml:space="preserve">
+    <value>Crear la carpeta {0} en {1}</value>
+  </data>
+  <data name="AiTools_CreatedTheNote" xml:space="preserve">
+    <value>Creada la nota #{0} ({1})</value>
+  </data>
+  <data name="Action_TagsAdd" xml:space="preserve">
+    <value>Etiquetas de #{0} ({1}): añadir {2}</value>
+  </data>
+  <data name="Action_TagsRemove" xml:space="preserve">
+    <value>Etiquetas de #{0} ({1}): quitar {2}</value>
+  </data>
+  <data name="Action_TagsAddAndRemove" xml:space="preserve">
+    <value>Etiquetas de #{0} ({1}): añadir {2} y quitar {3}</value>
+  </data>
+  <data name="ProviderTest_WebSearchKeyFails" xml:space="preserve">
+    <value>{0} Pero la clave de búsqueda web no funciona: {1}</value>
+  </data>
+  <data name="ProviderTest_NotAnEmbeddingModel" xml:space="preserve">
+    <value>El modelo {0} no se puede usar como modelo de embeddings. ({1})</value>
+  </data>
+  <data name="ProviderTest_NotAChatModel" xml:space="preserve">
+    <value>El modelo {0} no se puede usar como modelo de chat. ({1})</value>
+  </data>
+</root>

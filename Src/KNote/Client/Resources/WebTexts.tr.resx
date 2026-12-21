@@ -1,0 +1,4254 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <resheader name="resmimetype">
+    <value>text/microsoft-resx</value>
+  </resheader>
+  <resheader name="version">
+    <value>2.0</value>
+  </resheader>
+  <resheader name="reader">
+    <value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <resheader name="writer">
+    <value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <data name="Appearance_Title" xml:space="preserve">
+    <value>Görünüm</value>
+  </data>
+  <data name="Appearance_LanguageHelp" xml:space="preserve">
+    <value>Uygulama seçilen dilde yeniden başlar.</value>
+  </data>
+  <data name="ChatRoomHub_TheChatRoomIsForStaff" xml:space="preserve">
+    <value>Sohbet odası Staff kullanıcıları içindir.</value>
+  </data>
+  <data name="ChatRoomHub_ChatRoom" xml:space="preserve">
+    <value>Sohbet odası</value>
+  </data>
+  <data name="ChatRoomHub_TheImageCouldNotBeSent" xml:space="preserve">
+    <value>Resim gönderilemedi ({0} {1}).</value>
+  </data>
+  <data name="ChatRoomHub_TheImageCouldNotBeSent2" xml:space="preserve">
+    <value>Resim gönderilemedi: {0}</value>
+  </data>
+  <data name="ChatRoomHub_TheImageCouldNotBeSent3" xml:space="preserve">
+    <value>Resim gönderilemedi.</value>
+  </data>
+  <data name="ChatRoomHub_ChatRoom2" xml:space="preserve">
+    <value>Sohbet odası - {0}</value>
+  </data>
+  <data name="ChatRoomHub_NotConnectedToTheChatRoom" xml:space="preserve">
+    <value>Sohbet odasına bağlı değil.</value>
+  </data>
+  <data name="Base_ErrorTheWebServerDidNot" xml:space="preserve">
+    <value>Hata. Web sunucusu {0:0} saniye içinde yanıt vermedi.</value>
+  </data>
+  <data name="Base_ErrorTheWebServerCouldNot" xml:space="preserve">
+    <value>Hata. Web sunucusuna erişilemedi: {0}</value>
+  </data>
+  <data name="Base_TheSessionHasEndedSignIn" xml:space="preserve">
+    <value>Oturum sona erdi. Yeniden oturum açın.</value>
+  </data>
+  <data name="Base_ErrorTheWebServerHasResponded" xml:space="preserve">
+    <value>Hata. Web sunucusu şu iletiyle yanıt verdi: StatusCode - {0}. Reason Phrase - {1}</value>
+  </data>
+  <data name="Base_TheActionHasBeenExecuted" xml:space="preserve">
+    <value>'{0}' eylemi yürütüldü.</value>
+  </data>
+  <data name="Base_TheRequestWasCancelled" xml:space="preserve">
+    <value>İstek iptal edildi.</value>
+  </data>
+  <data name="AiAssistantWebApi_AIAssistant" xml:space="preserve">
+    <value>Yapay zekâ asistanı</value>
+  </data>
+  <data name="AiAssistantWebApi_RunTheActionsOfTheAI" xml:space="preserve">
+    <value>Yapay zekâ asistanının eylemlerini çalıştır</value>
+  </data>
+  <data name="AiAssistantWebApi_GetWhatTheAIModelCan" xml:space="preserve">
+    <value>Yapay zekâ modelinin neler yapabildiğini al</value>
+  </data>
+  <data name="AiAssistantWebApi_AttachTheFile" xml:space="preserve">
+    <value>Dosyayı ekle</value>
+  </data>
+  <data name="AiAssistantWebApi_GetTheImageOfTheConversation" xml:space="preserve">
+    <value>Konuşmanın resmini al</value>
+  </data>
+  <data name="AiAssistantWebApi_GetAIProviders" xml:space="preserve">
+    <value>Yapay zekâ sağlayıcılarını al</value>
+  </data>
+  <data name="AiAssistantWebApi_GetAISessions" xml:space="preserve">
+    <value>Yapay zekâ oturumlarını al</value>
+  </data>
+  <data name="AiAssistantWebApi_FindAISessions" xml:space="preserve">
+    <value>Yapay zekâ oturumlarını bul</value>
+  </data>
+  <data name="AiAssistantWebApi_GetAISession" xml:space="preserve">
+    <value>Yapay zekâ oturumunu al</value>
+  </data>
+  <data name="AiAssistantWebApi_SaveAISession" xml:space="preserve">
+    <value>Yapay zekâ oturumunu kaydet</value>
+  </data>
+  <data name="AiAssistantWebApi_ErrorTheAnswerWasInterrupted" xml:space="preserve">
+    <value>Hata. Yanıt kesildi: {0}</value>
+  </data>
+  <data name="AlarmWebApi_CheckAlarms" xml:space="preserve">
+    <value>Alarmları denetle</value>
+  </data>
+  <data name="AlarmWebApi_AlarmNotices" xml:space="preserve">
+    <value>Alarm bildirimleri</value>
+  </data>
+  <data name="AtlasWebApi_RepositoryProfile" xml:space="preserve">
+    <value>Depo profili</value>
+  </data>
+  <data name="AtlasWebApi_CreateTheProfile" xml:space="preserve">
+    <value>Profili oluştur</value>
+  </data>
+  <data name="AtlasWebApi_FillInFoldersAndTypes" xml:space="preserve">
+    <value>Klasörleri ve türleri doldur</value>
+  </data>
+  <data name="AtlasWebApi_Glossary" xml:space="preserve">
+    <value>Sözlük</value>
+  </data>
+  <data name="AtlasWebApi_CreateTheGlossary" xml:space="preserve">
+    <value>Sözlüğü oluştur</value>
+  </data>
+  <data name="AtlasWebApi_ProposedTerms" xml:space="preserve">
+    <value>Önerilen terimler</value>
+  </data>
+  <data name="AtlasWebApi_AcceptTheTerm" xml:space="preserve">
+    <value>Terimi kabul et</value>
+  </data>
+  <data name="AtlasWebApi_DismissTheTerm" xml:space="preserve">
+    <value>Terimi reddet</value>
+  </data>
+  <data name="AtlasWebApi_TaskInstructions" xml:space="preserve">
+    <value>Görev talimatları</value>
+  </data>
+  <data name="AtlasWebApi_CustomizeTheTask" xml:space="preserve">
+    <value>Görevi özelleştir</value>
+  </data>
+  <data name="AtlasWebApi_WhatTheAIReceives" xml:space="preserve">
+    <value>Yapay zekanın aldıkları</value>
+  </data>
+  <data name="FolderWebApi_GetFolders" xml:space="preserve">
+    <value>Klasörleri al</value>
+  </data>
+  <data name="FolderWebApi_GetHomeFolders" xml:space="preserve">
+    <value>Ana klasörleri al</value>
+  </data>
+  <data name="FolderWebApi_GetFolder" xml:space="preserve">
+    <value>Klasörü al</value>
+  </data>
+  <data name="FolderWebApi_GetFolderPath" xml:space="preserve">
+    <value>Klasör yolunu al</value>
+  </data>
+  <data name="FolderWebApi_SaveFolder" xml:space="preserve">
+    <value>Klasörü kaydet</value>
+  </data>
+  <data name="FolderWebApi_DeleteFolder" xml:space="preserve">
+    <value>Klasörü sil</value>
+  </data>
+  <data name="FolderWebApi_SaveOrderOfNotes" xml:space="preserve">
+    <value>Notların sırasını kaydet</value>
+  </data>
+  <data name="HistoryWebApi_GetTheHistoryOfTheNote" xml:space="preserve">
+    <value>Notun geçmişini al</value>
+  </data>
+  <data name="HistoryWebApi_GetAVersionOfTheNote" xml:space="preserve">
+    <value>Notun bir sürümünü al</value>
+  </data>
+  <data name="HistoryWebApi_CompareTheVersionsOfTheNote" xml:space="preserve">
+    <value>Notun sürümlerini karşılaştır</value>
+  </data>
+  <data name="HistoryWebApi_GetTheDeletedNotes" xml:space="preserve">
+    <value>Silinen notları al</value>
+  </data>
+  <data name="HistoryWebApi_RecoverTheDeletedNote" xml:space="preserve">
+    <value>Silinen notu kurtar</value>
+  </data>
+  <data name="HistoryWebApi_RemoveTheDeletedNotePermanently" xml:space="preserve">
+    <value>Silinen notu kalıcı olarak kaldır</value>
+  </data>
+  <data name="HistoryWebApi_GetTheChangesOfTheRepository" xml:space="preserve">
+    <value>Deponun değişikliklerini al</value>
+  </data>
+  <data name="HistoryWebApi_GetTheUsersOfTheChanges" xml:space="preserve">
+    <value>Değişikliklerin kullanıcılarını al</value>
+  </data>
+  <data name="HistoryWebApi_GetTheRetentionOfTheHistory" xml:space="preserve">
+    <value>Geçmişin saklama süresini al</value>
+  </data>
+  <data name="HistoryWebApi_SaveTheRetentionOfTheHistory" xml:space="preserve">
+    <value>Geçmişin saklanmasını kaydet</value>
+  </data>
+  <data name="HistoryWebApi_RestoreAVersionOfTheNote" xml:space="preserve">
+    <value>Notun bir sürümünü geri yükle</value>
+  </data>
+  <data name="JobWebApi_GetTheBackgroundJobs" xml:space="preserve">
+    <value>Arka plan işlerini al</value>
+  </data>
+  <data name="JobWebApi_CancelTheBackgroundJob" xml:space="preserve">
+    <value>Arka plan işini iptal et</value>
+  </data>
+  <data name="JobWebApi_GetTheScheduledJobs" xml:space="preserve">
+    <value>Zamanlanmış işleri al</value>
+  </data>
+  <data name="JobWebApi_RunTheJobNow" xml:space="preserve">
+    <value>İşi şimdi çalıştır</value>
+  </data>
+  <data name="JobWebApi_GetTheJobsSettings" xml:space="preserve">
+    <value>İş ayarlarını al</value>
+  </data>
+  <data name="JobWebApi_SaveTheJobsSettings" xml:space="preserve">
+    <value>İş ayarlarını kaydet</value>
+  </data>
+  <data name="KAttributeWebApi_GetAttributes" xml:space="preserve">
+    <value>Öznitelikleri al</value>
+  </data>
+  <data name="KAttributeWebApi_GetAttributesForNoteType" xml:space="preserve">
+    <value>Not türünün özniteliklerini al</value>
+  </data>
+  <data name="KAttributeWebApi_GetAttribute" xml:space="preserve">
+    <value>Özniteliği al</value>
+  </data>
+  <data name="KAttributeWebApi_SaveAttribute" xml:space="preserve">
+    <value>Özniteliği kaydet</value>
+  </data>
+  <data name="KAttributeWebApi_DeleteAttribute" xml:space="preserve">
+    <value>Özniteliği sil</value>
+  </data>
+  <data name="KAttributeWebApi_GetAttributesTabulatedValues" xml:space="preserve">
+    <value>Özniteliklerin tablo değerlerini al</value>
+  </data>
+  <data name="KnowledgeWebApi_GetTheKnowledgeBase" xml:space="preserve">
+    <value>Bilgi bankasını al</value>
+  </data>
+  <data name="KnowledgeWebApi_SaveTheSettingsOfTheKnowledge" xml:space="preserve">
+    <value>Bilgi bankası ayarlarını kaydet</value>
+  </data>
+  <data name="KnowledgeWebApi_CreateTheCard" xml:space="preserve">
+    <value>Kartı oluştur</value>
+  </data>
+  <data name="KnowledgeWebApi_ArchiveTheCard" xml:space="preserve">
+    <value>Kartı arşivle</value>
+  </data>
+  <data name="KnowledgeWebApi_ReactivateTheCard" xml:space="preserve">
+    <value>Kartı yeniden etkinleştir</value>
+  </data>
+  <data name="KnowledgeWebApi_KeepTheCard" xml:space="preserve">
+    <value>Kartı tut</value>
+  </data>
+  <data name="KnowledgeWebApi_KeepTheCardAsEdited" xml:space="preserve">
+    <value>Kartı düzenlendiği gibi tut</value>
+  </data>
+  <data name="KnowledgeWebApi_MarkTheContradictionAsReviewed" xml:space="preserve">
+    <value>Çelişkiyi gözden geçirildi olarak işaretle</value>
+  </data>
+  <data name="KnowledgeWebApi_GetWhatIsToReviewIn" xml:space="preserve">
+    <value>Bilgi bankasında gözden geçirilecekleri al</value>
+  </data>
+  <data name="KnowledgeWebApi_GetTheCandidatesOfTheKnowledge" xml:space="preserve">
+    <value>Bilgi bankasının adaylarını al</value>
+  </data>
+  <data name="KnowledgeWebApi_AcceptTheCandidate" xml:space="preserve">
+    <value>Adayı kabul et</value>
+  </data>
+  <data name="KnowledgeWebApi_AddToTheCard" xml:space="preserve">
+    <value>Karta ekle</value>
+  </data>
+  <data name="KnowledgeWebApi_DismissTheCandidate" xml:space="preserve">
+    <value>Adayı reddet</value>
+  </data>
+  <data name="KnowledgeWebApi_ProposeTheCard" xml:space="preserve">
+    <value>Kartı öner</value>
+  </data>
+  <data name="LocalWebApi_GetRepositories" xml:space="preserve">
+    <value>Depoları al</value>
+  </data>
+  <data name="LocalWebApi_AddRepository" xml:space="preserve">
+    <value>Depo ekle</value>
+  </data>
+  <data name="LocalWebApi_DefaultRepository" xml:space="preserve">
+    <value>Varsayılan depo</value>
+  </data>
+  <data name="LocalWebApi_RenameRepository" xml:space="preserve">
+    <value>Depoyu yeniden adlandır</value>
+  </data>
+  <data name="LocalWebApi_UnlinkRepository" xml:space="preserve">
+    <value>Depo bağlantısını kaldır</value>
+  </data>
+  <data name="LocalWebApi_SaveAIProviders" xml:space="preserve">
+    <value>Yapay zekâ sağlayıcılarını kaydet</value>
+  </data>
+  <data name="LocalWebApi_TestAIProvider" xml:space="preserve">
+    <value>Yapay zekâ sağlayıcısını test et</value>
+  </data>
+  <data name="LocalWebApi_GetEMailSettings" xml:space="preserve">
+    <value>E-posta ayarlarını al</value>
+  </data>
+  <data name="LocalWebApi_SaveEMailSettings" xml:space="preserve">
+    <value>E-posta ayarlarını kaydet</value>
+  </data>
+  <data name="LocalWebApi_GetServerSettings" xml:space="preserve">
+    <value>Sunucu ayarlarını al</value>
+  </data>
+  <data name="LocalWebApi_SavePort" xml:space="preserve">
+    <value>Bağlantı noktasını kaydet</value>
+  </data>
+  <data name="LocalWebApi_SaveBackgroundWork" xml:space="preserve">
+    <value>Arka plan işini kaydet</value>
+  </data>
+  <data name="LocalWebApi_StopLocalServer" xml:space="preserve">
+    <value>Yerel sunucuyu durdur</value>
+  </data>
+  <data name="NoteTypeWebApi_GetNoteTypes" xml:space="preserve">
+    <value>Not türlerini al</value>
+  </data>
+  <data name="NoteTypeWebApi_GetNoteType" xml:space="preserve">
+    <value>Not türünü al</value>
+  </data>
+  <data name="NoteTypeWebApi_SaveNoteType" xml:space="preserve">
+    <value>Not türünü kaydet</value>
+  </data>
+  <data name="NoteTypeWebApi_DeleteNoteType" xml:space="preserve">
+    <value>Not türünü sil</value>
+  </data>
+  <data name="NoteTypeWebApi_AddNoteType" xml:space="preserve">
+    <value>Not türü ekle</value>
+  </data>
+  <data name="NoteWebApi_GetHomeNotes" xml:space="preserve">
+    <value>Ana notları al</value>
+  </data>
+  <data name="NoteWebApi_GetNotesFromSearchString" xml:space="preserve">
+    <value>Arama metninden notları al</value>
+  </data>
+  <data name="NoteWebApi_GetNotesFromFilter" xml:space="preserve">
+    <value>Filtreden notları al</value>
+  </data>
+  <data name="NoteWebApi_GetNote" xml:space="preserve">
+    <value>Notu al</value>
+  </data>
+  <data name="NoteWebApi_ShowNote" xml:space="preserve">
+    <value>Notu göster</value>
+  </data>
+  <data name="NoteWebApi_NewNote" xml:space="preserve">
+    <value>Yeni not</value>
+  </data>
+  <data name="NoteWebApi_SaveNote" xml:space="preserve">
+    <value>Notu kaydet</value>
+  </data>
+  <data name="NoteWebApi_DeleteNote" xml:space="preserve">
+    <value>Notu sil</value>
+  </data>
+  <data name="NoteWebApi_GetNoteResources" xml:space="preserve">
+    <value>Notun kaynaklarını al</value>
+  </data>
+  <data name="NoteWebApi_SaveResouce" xml:space="preserve">
+    <value>Kaynağı kaydet</value>
+  </data>
+  <data name="NoteWebApi_DeleteResource" xml:space="preserve">
+    <value>Kaynağı sil</value>
+  </data>
+  <data name="NoteWebApi_DescribePhotos" xml:space="preserve">
+    <value>Fotoğrafları açıkla</value>
+  </data>
+  <data name="NoteWebApi_UploadResource" xml:space="preserve">
+    <value>Kaynak yükle</value>
+  </data>
+  <data name="NoteWebApi_TheUploadCouldNotStartPart" xml:space="preserve">
+    <value>Karşıya yükleme başlatılamadı: sayfanın bir kısmı yüklenemedi.</value>
+  </data>
+  <data name="NoteWebApi_TheWebServerRefusedTheFile" xml:space="preserve">
+    <value>Web sunucusu dosyayı boyutu nedeniyle reddetti (KNote {0} kabul eder).</value>
+  </data>
+  <data name="NoteWebApi_TextOfTheDocument" xml:space="preserve">
+    <value>Belgenin metni</value>
+  </data>
+  <data name="NoteWebApi_DescribePhoto" xml:space="preserve">
+    <value>Fotoğrafı açıkla</value>
+  </data>
+  <data name="NoteWebApi_ShortSummaryOfTheDocument" xml:space="preserve">
+    <value>Belgenin kısa özeti</value>
+  </data>
+  <data name="NoteWebApi_Thumbnail" xml:space="preserve">
+    <value>Küçük resim</value>
+  </data>
+  <data name="NoteWebApi_PendingResources" xml:space="preserve">
+    <value>Bekleyen kaynaklar</value>
+  </data>
+  <data name="NoteWebApi_ProcessPendingResources" xml:space="preserve">
+    <value>Bekleyen kaynakları işle</value>
+  </data>
+  <data name="NoteWebApi_ProcessPendingResourcesProgress" xml:space="preserve">
+    <value>Bekleyen kaynakların işlenme ilerlemesi</value>
+  </data>
+  <data name="NoteWebApi_CancelProcessPendingResources" xml:space="preserve">
+    <value>Bekleyen kaynakların işlenmesini iptal et</value>
+  </data>
+  <data name="NoteWebApi_GetNoteTasks" xml:space="preserve">
+    <value>Notun görevlerini al</value>
+  </data>
+  <data name="NoteWebApi_GetTasksPanel" xml:space="preserve">
+    <value>Görev panelini al</value>
+  </data>
+  <data name="NoteWebApi_SaveNoteTask" xml:space="preserve">
+    <value>Not görevini kaydet</value>
+  </data>
+  <data name="NoteWebApi_DeleteNoteTask" xml:space="preserve">
+    <value>Not görevini sil</value>
+  </data>
+  <data name="NoteWebApi_GetTraceNotes" xml:space="preserve">
+    <value>Bağlantıları al</value>
+  </data>
+  <data name="NoteWebApi_SaveTraceNote" xml:space="preserve">
+    <value>Bağlantıyı kaydet</value>
+  </data>
+  <data name="NoteWebApi_DeleteTraceNote" xml:space="preserve">
+    <value>Bağlantıyı sil</value>
+  </data>
+  <data name="NoteWebApi_GetNoteAlarms" xml:space="preserve">
+    <value>Notun alarmlarını al</value>
+  </data>
+  <data name="NoteWebApi_NewAlarm" xml:space="preserve">
+    <value>Yeni alarm</value>
+  </data>
+  <data name="NoteWebApi_SaveAlarm" xml:space="preserve">
+    <value>Alarmı kaydet</value>
+  </data>
+  <data name="NoteWebApi_DeleteAlarm" xml:space="preserve">
+    <value>Alarmı sil</value>
+  </data>
+  <data name="NoteWebApi_GetAlarmsCalendar" xml:space="preserve">
+    <value>Alarm takvimini al</value>
+  </data>
+  <data name="RelationsWebApi_SuggestedRelations" xml:space="preserve">
+    <value>Önerilen ilişkiler</value>
+  </data>
+  <data name="RelationsWebApi_GraphOfTheNote" xml:space="preserve">
+    <value>Notun grafiği</value>
+  </data>
+  <data name="RelationsWebApi_ConfirmASuggestedRelation" xml:space="preserve">
+    <value>Önerilen bir ilişkiyi onayla</value>
+  </data>
+  <data name="RelationsWebApi_DismissASuggestedRelation" xml:space="preserve">
+    <value>Önerilen bir ilişkiyi reddet</value>
+  </data>
+  <data name="ReportWebApi_PrintNotesList" xml:space="preserve">
+    <value>Not listesini yazdır</value>
+  </data>
+  <data name="ReportWebApi_PrintNotesListAsBook" xml:space="preserve">
+    <value>Not listesini kitap olarak yazdır</value>
+  </data>
+  <data name="ReportWebApi_ExportNotesListToCSV" xml:space="preserve">
+    <value>Not listesini CSV'ye aktar</value>
+  </data>
+  <data name="ReportWebApi_PrintNoteDetails" xml:space="preserve">
+    <value>Not ayrıntılarını yazdır</value>
+  </data>
+  <data name="ReportWebApi_RepositoryHygiene" xml:space="preserve">
+    <value>Depo hijyeni</value>
+  </data>
+  <data name="SavedFilterWebApi_SavedFilters" xml:space="preserve">
+    <value>Kayıtlı filtreler</value>
+  </data>
+  <data name="SavedFilterWebApi_SaveFilter" xml:space="preserve">
+    <value>Filtreyi kaydet</value>
+  </data>
+  <data name="SavedFilterWebApi_DeleteFilter" xml:space="preserve">
+    <value>Filtreyi sil</value>
+  </data>
+  <data name="SemanticSearchWebApi_GetRepositoryModels" xml:space="preserve">
+    <value>Deponun modellerini al</value>
+  </data>
+  <data name="SemanticSearchWebApi_SaveRepositoryModels" xml:space="preserve">
+    <value>Depo modellerini kaydet</value>
+  </data>
+  <data name="SemanticSearchWebApi_GetServerModels" xml:space="preserve">
+    <value>Sunucunun modellerini al</value>
+  </data>
+  <data name="SemanticSearchWebApi_GetSemanticIndexStatus" xml:space="preserve">
+    <value>Anlamsal dizin durumunu al</value>
+  </data>
+  <data name="SemanticSearchWebApi_SemanticIndex" xml:space="preserve">
+    <value>Anlamsal dizin</value>
+  </data>
+  <data name="SemanticSearchWebApi_SemanticIndexProgress" xml:space="preserve">
+    <value>Anlamsal dizin ilerlemesi</value>
+  </data>
+  <data name="SemanticSearchWebApi_CancelTheSemanticIndex" xml:space="preserve">
+    <value>Anlamsal dizini iptal et</value>
+  </data>
+  <data name="SemanticSearchWebApi_RemoveASemanticIndex" xml:space="preserve">
+    <value>Bir anlamsal dizini kaldır</value>
+  </data>
+  <data name="SemanticSearchWebApi_SearchByMeaning" xml:space="preserve">
+    <value>Anlamına göre ara</value>
+  </data>
+  <data name="SemanticSearchWebApi_SimilarNotes" xml:space="preserve">
+    <value>Benzer notlar</value>
+  </data>
+  <data name="SemanticSearchWebApi_SearchEvaluation" xml:space="preserve">
+    <value>Arama değerlendirmesi</value>
+  </data>
+  <data name="SemanticSearchWebApi_EvaluateATestQuery" xml:space="preserve">
+    <value>Bir test sorgusunu değerlendir</value>
+  </data>
+  <data name="SemanticSearchWebApi_SaveTheEvaluationReport" xml:space="preserve">
+    <value>Değerlendirme raporunu kaydet</value>
+  </data>
+  <data name="ServerWebApi_ServerCapabilities" xml:space="preserve">
+    <value>Sunucu yetenekleri</value>
+  </data>
+  <data name="SummaryWebApi_EstimateTheSummary" xml:space="preserve">
+    <value>Özeti tahmin et</value>
+  </data>
+  <data name="SummaryWebApi_SummarizeOrTranslateDocument" xml:space="preserve">
+    <value>Belgeyi özetle veya çevir</value>
+  </data>
+  <data name="SummaryWebApi_ProgressOfTheSummaries" xml:space="preserve">
+    <value>Özetlerin ilerlemesi</value>
+  </data>
+  <data name="SummaryWebApi_CancelTheSummary" xml:space="preserve">
+    <value>Özeti iptal et</value>
+  </data>
+  <data name="SummaryWebApi_TranslationsOfTheDocument" xml:space="preserve">
+    <value>Belgenin çevirileri</value>
+  </data>
+  <data name="SummaryWebApi_SavedExtractions" xml:space="preserve">
+    <value>Kayıtlı çıkarımlar</value>
+  </data>
+  <data name="SummaryWebApi_NoisePolicy" xml:space="preserve">
+    <value>Gürültü politikası</value>
+  </data>
+  <data name="SummaryWebApi_SaveTheNoisePolicy" xml:space="preserve">
+    <value>Gürültü ilkesini kaydet</value>
+  </data>
+  <data name="SummaryWebApi_CountTheNoise" xml:space="preserve">
+    <value>Gürültüyü say</value>
+  </data>
+  <data name="SummaryWebApi_ScheduledSummaries" xml:space="preserve">
+    <value>Zamanlanmış özetler</value>
+  </data>
+  <data name="SummaryWebApi_SaveTheScheduledSummaries" xml:space="preserve">
+    <value>Zamanlanmış özetleri kaydet</value>
+  </data>
+  <data name="SummaryWebApi_RunTheScheduledSummaryNow" xml:space="preserve">
+    <value>Zamanlanmış özeti şimdi çalıştır</value>
+  </data>
+  <data name="SummaryWebApi_PrepareTheSelection" xml:space="preserve">
+    <value>Seçimi hazırla</value>
+  </data>
+  <data name="SummaryWebApi_ClassifyDoubtfulNotes" xml:space="preserve">
+    <value>Şüpheli notları sınıflandır</value>
+  </data>
+  <data name="SummaryWebApi_SaveTheCorrectionsOfTheSelection" xml:space="preserve">
+    <value>Seçimin düzeltmelerini kaydet</value>
+  </data>
+  <data name="SystemValueWebApi_GetRepositoryName" xml:space="preserve">
+    <value>Depo adını al</value>
+  </data>
+  <data name="SystemValueWebApi_GetTheMarkOfNoteCitations" xml:space="preserve">
+    <value>Not alıntılarının işaretini al</value>
+  </data>
+  <data name="SystemValueWebApi_TheMarkOfNoteCitationsRead" xml:space="preserve">
+    <value>Okunan not alıntıları işareti geçerli değil.</value>
+  </data>
+  <data name="SystemValueWebApi_SaveTheMarkOfNoteCitations" xml:space="preserve">
+    <value>Not alıntılarının işaretini kaydet</value>
+  </data>
+  <data name="TraceNoteTypeWebApi_GetTraceNoteTypes" xml:space="preserve">
+    <value>Bağlantı türlerini al</value>
+  </data>
+  <data name="TraceNoteTypeWebApi_GetTraceNoteType" xml:space="preserve">
+    <value>Bağlantı türünü al</value>
+  </data>
+  <data name="TraceNoteTypeWebApi_SaveTraceNoteType" xml:space="preserve">
+    <value>Bağlantı türünü kaydet</value>
+  </data>
+  <data name="TraceNoteTypeWebApi_DeleteTraceNoteType" xml:space="preserve">
+    <value>Bağlantı türünü sil</value>
+  </data>
+  <data name="TraceNoteTypeWebApi_AddTraceNoteType" xml:space="preserve">
+    <value>Bağlantı türü ekle</value>
+  </data>
+  <data name="UserWebApi_GetUsers" xml:space="preserve">
+    <value>Kullanıcıları al</value>
+  </data>
+  <data name="UserWebApi_DeleteUser" xml:space="preserve">
+    <value>Kullanıcıyı sil</value>
+  </data>
+  <data name="UserWebApi_GetUser" xml:space="preserve">
+    <value>Kullanıcıyı al</value>
+  </data>
+  <data name="UserWebApi_SaveUser" xml:space="preserve">
+    <value>Kullanıcıyı kaydet</value>
+  </data>
+  <data name="UserWebApi_SetPassword" xml:space="preserve">
+    <value>Parola belirle</value>
+  </data>
+  <data name="UserWebApi_ForgotYourPassword" xml:space="preserve">
+    <value>Parolanızı mı unuttunuz?</value>
+  </data>
+  <data name="UserWebApi_SetANewPassword" xml:space="preserve">
+    <value>Yeni parola belirle</value>
+  </data>
+  <data name="UserWebApi_GetProfile" xml:space="preserve">
+    <value>Profili al</value>
+  </data>
+  <data name="UserWebApi_SaveProfile" xml:space="preserve">
+    <value>Profili kaydet</value>
+  </data>
+  <data name="UserWebApi_ChangePassword" xml:space="preserve">
+    <value>Parolayı değiştir</value>
+  </data>
+  <data name="UserWebApi_ErrorTheWebServerSAnswer" xml:space="preserve">
+    <value>Hata. Web sunucusunun yanıtı okunamadı: {0}</value>
+  </data>
+  <data name="Windows_NoteWindow" xml:space="preserve">
+    <value>Not penceresi</value>
+  </data>
+  <data name="Windows_TheBrowserBlockedTheWindowAllow" xml:space="preserve">
+    <value>Tarayıcı pencereyi engelledi: bu site için açılır pencerelere izin verin.</value>
+  </data>
+  <data name="Windows_Graph" xml:space="preserve">
+    <value>Grafik</value>
+  </data>
+  <data name="Windows_AIAssistant" xml:space="preserve">
+    <value>Yapay Zekâ Asistanı</value>
+  </data>
+  <data name="Windows_Note" xml:space="preserve">
+    <value>Not</value>
+  </data>
+  <data name="Windows_Window" xml:space="preserve">
+    <value>{0} penceresi</value>
+  </data>
+  <data name="Access_RequiresTheRoleOrAHigher" xml:space="preserve">
+    <value>{0}, {1} veya daha yüksek bir rol gerektirir. Gerekirse bir yöneticiye başvurun.</value>
+  </data>
+  <data name="Access_RequiresSigningInWithAUser" xml:space="preserve">
+    <value>{0}, {1} veya daha yüksek role sahip bir kullanıcıyla oturum açmayı gerektirir.</value>
+  </data>
+  <data name="Access_AccessDenied" xml:space="preserve">
+    <value>Erişim reddedildi</value>
+  </data>
+  <data name="SignIn_Login" xml:space="preserve">
+    <value>{0} oturum açma</value>
+  </data>
+  <data name="SignIn_ChangeRepository" xml:space="preserve">
+    <value>Depoyu değiştir</value>
+  </data>
+  <data name="SignIn_YourUserHasNoOtherRepository" xml:space="preserve">
+    <value>Kullanıcınızın bu sunucuda başka deposu yok.</value>
+  </data>
+  <data name="SignIn_YouAreStillInTheSame" xml:space="preserve">
+    <value>Hâlâ aynı depodasınız.</value>
+  </data>
+  <data name="SignIn_ChooseARepository" xml:space="preserve">
+    <value>Bir depo seçin</value>
+  </data>
+  <data name="SignIn_Register" xml:space="preserve">
+    <value>Kaydol</value>
+  </data>
+  <data name="SignIn_TheUserCouldNotBeSigned" xml:space="preserve">
+    <value>Kullanıcı oturum açamadı.</value>
+  </data>
+  <data name="SignIn_Error" xml:space="preserve">
+    <value>Hata</value>
+  </data>
+  <data name="SignIn_LoginUser" xml:space="preserve">
+    <value>Kullanıcı oturumu aç.</value>
+  </data>
+  <data name="SignIn_AuthenticatedUse" xml:space="preserve">
+    <value>Kimliği doğrulanmış kullanım.</value>
+  </data>
+  <data name="IJSRuntimeExtensionMethods_LoadPage" xml:space="preserve">
+    <value>Sayfayı yükle</value>
+  </data>
+  <data name="IJSRuntimeExtensionMethods_ErrorPartOfThePageCould" xml:space="preserve">
+    <value>Hata. Sayfanın bir kısmı ({0}) yüklenemedi: web sunucusuna erişilemiyor olabilir.</value>
+  </data>
+  <data name="FolderDialogs_NewFolder" xml:space="preserve">
+    <value>Yeni klasör</value>
+  </data>
+  <data name="FolderDialogs_EditFolder" xml:space="preserve">
+    <value>Klasörü düzenle</value>
+  </data>
+  <data name="FolderDialogs_AreYouSureYouWantDelete" xml:space="preserve">
+    <value>Klasör - {0} silinsin mi, emin misiniz?</value>
+  </data>
+  <data name="FolderDialogs_Yes" xml:space="preserve">
+    <value>Evet</value>
+  </data>
+  <data name="FolderEdit_Loading" xml:space="preserve">
+    <value>Yükleniyor ...</value>
+  </data>
+  <data name="FolderEdit_InvalidFolderIdentifier" xml:space="preserve">
+    <value>Geçersiz klasör tanımlayıcısı.</value>
+  </data>
+  <data name="FolderEdit_DoYouWantToLeaveThe" xml:space="preserve">
+    <value>Sayfadan ayrılıp değişikliklerinizi kaybetmek istiyor musunuz?</value>
+  </data>
+  <data name="Folder_General" xml:space="preserve">
+    <value>Genel</value>
+  </data>
+  <data name="Folder_TheFolderSNameAndHow" xml:space="preserve">
+    <value>Klasörün adı ve nasıl bulunduğu.</value>
+  </data>
+  <data name="Folder_Name" xml:space="preserve">
+    <value>Ad</value>
+  </data>
+  <data name="Folder_FolderName" xml:space="preserve">
+    <value>Klasör adı</value>
+  </data>
+  <data name="Folder_Tags" xml:space="preserve">
+    <value>Etiketler</value>
+  </data>
+  <data name="Folder_WordsToFindOrClassifyThe" xml:space="preserve">
+    <value>Klasörü bulmak veya sınıflandırmak için sözcükler.</value>
+  </data>
+  <data name="Folder_Order" xml:space="preserve">
+    <value>Sıra</value>
+  </data>
+  <data name="Folder_AmongItsSiblingFolders" xml:space="preserve">
+    <value>Kardeş klasörleri arasında.</value>
+  </data>
+  <data name="Folder_Location" xml:space="preserve">
+    <value>Konum</value>
+  </data>
+  <data name="Folder_WhereTheFolderIsInThe" xml:space="preserve">
+    <value>Klasörün klasör ağacındaki yeri.</value>
+  </data>
+  <data name="Folder_ParentFolder" xml:space="preserve">
+    <value>Üst klasör</value>
+  </data>
+  <data name="Folder_LeaveItEmptyForAFolder" xml:space="preserve">
+    <value>Ağacın kökündeki bir klasör için boş bırakın.</value>
+  </data>
+  <data name="Folder_MoveToTheRoot" xml:space="preserve">
+    <value>Köke taşı</value>
+  </data>
+  <data name="Folder_NotesOrder" xml:space="preserve">
+    <value>Not sırası</value>
+  </data>
+  <data name="Folder_HowTheNotesOfThisFolder" xml:space="preserve">
+    <value>Bu klasörün notlarının nasıl listeleneceği.</value>
+  </data>
+  <data name="Folder_Cancel" xml:space="preserve">
+    <value>İptal</value>
+  </data>
+  <data name="Folder_Save" xml:space="preserve">
+    <value>Kaydet</value>
+  </data>
+  <data name="Folder_Root" xml:space="preserve">
+    <value>(kök)</value>
+  </data>
+  <data name="Folder_ANewFolderInTheFolders" xml:space="preserve">
+    <value>Klasör ağacında yeni bir klasör.</value>
+  </data>
+  <data name="Folder_Folder" xml:space="preserve">
+    <value>Klasör #{0}</value>
+  </data>
+  <data name="Folder_SaveFolder" xml:space="preserve">
+    <value>Klasörü kaydet.</value>
+  </data>
+  <data name="Folder_IncorrectDataCheckTheRequiredAttributes" xml:space="preserve">
+    <value>Hatalı veri, gerekli öznitelikleri denetleyin.</value>
+  </data>
+  <data name="Folder_ParentFolderCanTBeNull" xml:space="preserve">
+    <value>Üst klasör boş olamaz.</value>
+  </data>
+  <data name="FolderNotesOrderEditor_Mode" xml:space="preserve">
+    <value>Mod</value>
+  </data>
+  <data name="FolderNotesOrderEditor_OrderBy" xml:space="preserve">
+    <value>Sırala</value>
+  </data>
+  <data name="FolderNotesOrderEditor_Direction" xml:space="preserve">
+    <value>Yön</value>
+  </data>
+  <data name="FolderNotesOrderEditor_NoteNumber" xml:space="preserve">
+    <value>Not numarası</value>
+  </data>
+  <data name="FolderNotesOrderEditor_FixedOrder" xml:space="preserve">
+    <value>Sabit sıra</value>
+  </data>
+  <data name="FolderNotesOrderEditor_LastOrderUsed" xml:space="preserve">
+    <value>Son kullanılan sıra</value>
+  </data>
+  <data name="FolderNotesOrderEditor_Number" xml:space="preserve">
+    <value>Sayı</value>
+  </data>
+  <data name="FolderNotesOrderEditor_Topic" xml:space="preserve">
+    <value>Konu</value>
+  </data>
+  <data name="FolderNotesOrderEditor_Priority" xml:space="preserve">
+    <value>Öncelik</value>
+  </data>
+  <data name="FolderNotesOrderEditor_Status" xml:space="preserve">
+    <value>Durum</value>
+  </data>
+  <data name="FolderNotesOrderEditor_ModificationDate" xml:space="preserve">
+    <value>Değişiklik tarihi</value>
+  </data>
+  <data name="FolderNotesOrderEditor_CreationDate" xml:space="preserve">
+    <value>Oluşturma tarihi</value>
+  </data>
+  <data name="FolderNotesOrderEditor_Ascending" xml:space="preserve">
+    <value>Artan</value>
+  </data>
+  <data name="FolderNotesOrderEditor_Descending" xml:space="preserve">
+    <value>Azalan</value>
+  </data>
+  <data name="FolderNotesOrderEditor_NotesInThisFolderWillAlways" xml:space="preserve">
+    <value>Bu klasördeki notlar her zaman şuna göre sıralanır: {0} ({1}).</value>
+  </data>
+  <data name="FolderNotesOrderEditor_TheCurrentOrderForThisFolder" xml:space="preserve">
+    <value>Bu klasörün geçerli sırası: {0} ({1}) - bu klasörün notlarını her sıraladığınızda otomatik olarak güncellenir.</value>
+  </data>
+  <data name="FolderNotesOrderEditor_ThisFolderWillFollowTheLast" xml:space="preserve">
+    <value>Bu klasör, notlarına uyguladığınız son sıralamayı izleyecek. Henüz hiçbiri ayarlanmadı, bu yüzden bu arada not numarası kullanılacak.</value>
+  </data>
+  <data name="FolderNotesOrderEditor_NotesInThisFolderWillBe" xml:space="preserve">
+    <value>Bu klasördeki notlar not numarasına göre sıralanır.</value>
+  </data>
+  <data name="FoldersIndex_NewFolder" xml:space="preserve">
+    <value>Yeni klasör ...</value>
+  </data>
+  <data name="FoldersIndex_EditFolder" xml:space="preserve">
+    <value>Klasörü düzenle ...</value>
+  </data>
+  <data name="FoldersIndex_DeleteFolder" xml:space="preserve">
+    <value>Klasörü sil ...</value>
+  </data>
+  <data name="FoldersIndex_RefreshTree" xml:space="preserve">
+    <value>Ağacı yenile</value>
+  </data>
+  <data name="FoldersIndex_TheFoldersCouldNotBeLoaded" xml:space="preserve">
+    <value>Klasörler yüklenemedi.</value>
+  </data>
+  <data name="FoldersIndex_Retry" xml:space="preserve">
+    <value>Yeniden dene</value>
+  </data>
+  <data name="FoldersIndex_LoadingTreeFolders" xml:space="preserve">
+    <value>Klasör ağacı yükleniyor ...</value>
+  </data>
+  <data name="FoldersIndex_Edit" xml:space="preserve">
+    <value>Düzenle</value>
+  </data>
+  <data name="FoldersIndex_Delete" xml:space="preserve">
+    <value>Sil</value>
+  </data>
+  <data name="Index_NoNotesInYet" xml:space="preserve">
+    <value>{0} içinde henüz not yok</value>
+  </data>
+  <data name="Index_NoNotesInHomeYet" xml:space="preserve">
+    <value>Ana sayfada henüz not yok</value>
+  </data>
+  <data name="Index_TheNotesSavedInTheFolder" xml:space="preserve">
+    <value>{0} klasörüne kaydedilen notlar burada gösterilir.</value>
+  </data>
+  <data name="Index_TheNotesSavedInTheHome" xml:space="preserve">
+    <value>Home klasörüne kaydedilen notlar burada gösterilir.</value>
+  </data>
+  <data name="Index_AreYouSureYouWantDelete" xml:space="preserve">
+    <value>Not - {0} - ({1}) silinsin mi, emin misiniz?</value>
+  </data>
+  <data name="AlarmDetailPane_SelectAnAlarm" xml:space="preserve">
+    <value>Bir alarm seç</value>
+  </data>
+  <data name="AlarmDetailPane_ClickAnAlarmInTheCalendar" xml:space="preserve">
+    <value>Ait olduğu notla birlikte burada görmek için takvimdeki bir alarma tıklayın.</value>
+  </data>
+  <data name="AlarmDetailPane_ViewNote" xml:space="preserve">
+    <value>Notu göster</value>
+  </data>
+  <data name="AlarmDetailPane_EditNoteItsAlarms" xml:space="preserve">
+    <value>Notu düzenle (alarmları)</value>
+  </data>
+  <data name="AlarmDetailPane_ThisAlarmDoesnTFireIn" xml:space="preserve">
+    <value>Bu alarm şu anda gösterilen dönemde tetiklenmiyor.</value>
+  </data>
+  <data name="AlarmDetailPane_Fires" xml:space="preserve">
+    <value>Tetiklenmeler</value>
+  </data>
+  <data name="AlarmDetailPane_AndMoreTimesThatDay" xml:space="preserve">
+    <value> (ve o gün {0} kez daha)</value>
+  </data>
+  <data name="AlarmDetailPane_NextActivation" xml:space="preserve">
+    <value>Sonraki etkinleştirme</value>
+  </data>
+  <data name="AlarmDetailPane_NoneDeactivated" xml:space="preserve">
+    <value>Hiçbiri (devre dışı)</value>
+  </data>
+  <data name="AlarmDetailPane_Periodicity" xml:space="preserve">
+    <value>Periyodiklik</value>
+  </data>
+  <data name="AlarmDetailPane_Notification" xml:space="preserve">
+    <value>Bildirim</value>
+  </data>
+  <data name="AlarmDetailPane_User" xml:space="preserve">
+    <value>Kullanıcı</value>
+  </data>
+  <data name="AlarmDetailPane_NoUser" xml:space="preserve">
+    <value>Kullanıcı yok</value>
+  </data>
+  <data name="AlarmDetailPane_RepeatsSince" xml:space="preserve">
+    <value>Şu tarihten beri yineleniyor</value>
+  </data>
+  <data name="AlarmDetailPane_NoteCreated" xml:space="preserve">
+    <value>(not oluşturuldu)</value>
+  </data>
+  <data name="AlarmDetailPane_Deactivated" xml:space="preserve">
+    <value>Devre dışı</value>
+  </data>
+  <data name="AlarmDetailPane_Activated" xml:space="preserve">
+    <value>Etkinleştirildi</value>
+  </data>
+  <data name="AlarmDetailPane_AlreadyFired" xml:space="preserve">
+    <value>Zaten tetiklendi</value>
+  </data>
+  <data name="AlarmDetailPane_WillFire" xml:space="preserve">
+    <value>Tetiklenecek</value>
+  </data>
+  <data name="CitationMarkSettings_HowTheNotesCiteOtherNotes" xml:space="preserve">
+    <value>Notların diğer notları nasıl alıntıladığı</value>
+  </data>
+  <data name="CitationMarkSettings_MarkOfNoteCitations" xml:space="preserve">
+    <value>Not alıntılarının işareti</value>
+  </data>
+  <data name="CitationMarkSettings_TheMarkCouldNotBeLoaded" xml:space="preserve">
+    <value>İşaret yüklenemedi.</value>
+  </data>
+  <data name="CitationMarkSettings_Mark" xml:space="preserve">
+    <value>İşaret</value>
+  </data>
+  <data name="CitationMarkSettings_DefaultValue" xml:space="preserve">
+    <value>Varsayılan değer</value>
+  </data>
+  <data name="CitationMarkSettings_TheMarkIsOr1To" xml:space="preserve">
+    <value>İşaret "{0}" veya ardından "#" gelen 1 ile {1} arası harftir, ör. KN#.</value>
+  </data>
+  <data name="DeletedNotesDialog_RecoverDeletedNotes" xml:space="preserve">
+    <value>Silinen notları kurtar</value>
+  </data>
+  <data name="DeletedNotesDialog_OpenTheNote" xml:space="preserve">
+    <value>Notu aç</value>
+  </data>
+  <data name="DeletedNotesDialog_LoadingTheDeletedNotes" xml:space="preserve">
+    <value>Silinen notlar yükleniyor ...</value>
+  </data>
+  <data name="DeletedNotesDialog_1DeletedNote" xml:space="preserve">
+    <value>1 silinmiş not</value>
+  </data>
+  <data name="DeletedNotesDialog_DeletedNotes" xml:space="preserve">
+    <value>{0} silinmiş not</value>
+  </data>
+  <data name="DeletedNotesDialog_SeeThisVersion" xml:space="preserve">
+    <value>Bu sürümü gör</value>
+  </data>
+  <data name="DeletedNotesDialog_Recover" xml:space="preserve">
+    <value>Kurtar</value>
+  </data>
+  <data name="DeletedNotesDialog_RemovePermanently" xml:space="preserve">
+    <value>Kalıcı olarak kaldır</value>
+  </data>
+  <data name="DeletedNotesDialog_Refresh" xml:space="preserve">
+    <value>Yenile</value>
+  </data>
+  <data name="DeletedNotesDialog_TheDeletedNotesCouldNotBe" xml:space="preserve">
+    <value>Silinen notlar yüklenemedi.</value>
+  </data>
+  <data name="DeletedNotesDialog_NoDeletedNotesToRecover" xml:space="preserve">
+    <value>Kurtarılacak silinmiş not yok.</value>
+  </data>
+  <data name="DeletedNotesDialog_Folder" xml:space="preserve">
+    <value>Klasör</value>
+  </data>
+  <data name="DeletedNotesDialog_Deleted" xml:space="preserve">
+    <value>Silindi</value>
+  </data>
+  <data name="DeletedNotesDialog_By" xml:space="preserve">
+    <value>Kişi</value>
+  </data>
+  <data name="DeletedNotesDialog_Close" xml:space="preserve">
+    <value>Kapat</value>
+  </data>
+  <data name="DeletedNotesDialog_DeletedNotesAreKeptDaysTheir" xml:space="preserve">
+    <value>Silinen notlar {0} gün tutulur. Görevleri, kaynakları, alarmları ve ilişkileri kurtarılmaz.</value>
+  </data>
+  <data name="DeletedNotesDialog_Version" xml:space="preserve">
+    <value>Sürüm</value>
+  </data>
+  <data name="DeletedNotesDialog_RemovePermanentlyItsVersionsAreEmptied" xml:space="preserve">
+    <value>#{0} {1} kalıcı olarak kaldırılsın mı? Sürümleri boşaltılır ve artık kurtarılamaz.</value>
+  </data>
+  <data name="DeletedNotesDialog_Remove" xml:space="preserve">
+    <value>Kaldır</value>
+  </data>
+  <data name="DescribeWithAiDialog_ADocumentNotReadYetIs" xml:space="preserve">
+    <value>Henüz okunmamış bir belge önce okunur. Metinsiz taranmış bir belge, sayfalarının yazıya dökülmesini bekler.</value>
+  </data>
+  <data name="DescribeWithAiDialog_ItsDescriptionWasWrittenByA" xml:space="preserve">
+    <value>Açıklaması bir kişi tarafından yazıldı ve kilitli değil: yapay zekâ onu (adlarını ve olgularını) kendi açıklamasını yazmak için kullanır ve bu onun yerini alır. Geri alınamaz.</value>
+  </data>
+  <data name="DescribeWithAiDialog_Summarize" xml:space="preserve">
+    <value>Özetle</value>
+  </data>
+  <data name="DescribeWithAiDialog_Describe" xml:space="preserve">
+    <value>Açıkla</value>
+  </data>
+  <data name="HistoryRetentionSettings_HowLongTheVersionsOfThe" xml:space="preserve">
+    <value>Notların sürümlerinin ne kadar süre tutulacağı</value>
+  </data>
+  <data name="HistoryRetentionSettings_RetentionOfTheVersions" xml:space="preserve">
+    <value>Sürümlerin saklanması</value>
+  </data>
+  <data name="HistoryRetentionSettings_TheRetentionCouldNotBeLoaded" xml:space="preserve">
+    <value>Saklama yüklenemedi.</value>
+  </data>
+  <data name="HistoryRetentionSettings_MonthsWithAllTheVersions" xml:space="preserve">
+    <value>Tüm sürümlerin tutulduğu aylar</value>
+  </data>
+  <data name="HistoryRetentionSettings_MonthsWithOneVersionADay" xml:space="preserve">
+    <value>Günde bir sürümün tutulduğu aylar</value>
+  </data>
+  <data name="HistoryRetentionSettings_ThenOneAMonth" xml:space="preserve">
+    <value>Ardından ayda bir.</value>
+  </data>
+  <data name="HistoryRetentionSettings_VersionsPerNote" xml:space="preserve">
+    <value>Not başına sürüm</value>
+  </data>
+  <data name="HistoryRetentionSettings_TheOldestOnesGoFirst" xml:space="preserve">
+    <value>En eskiler önce gelir.</value>
+  </data>
+  <data name="HistoryRetentionSettings_LargestNoteCopiedMB" xml:space="preserve">
+    <value>Kopyalanan en büyük not (MB)</value>
+  </data>
+  <data name="HistoryRetentionSettings_ABiggerNoteIsNotedWithout" xml:space="preserve">
+    <value>Daha büyük bir not, kopyası olmadan kaydedilir.</value>
+  </data>
+  <data name="HistoryRetentionSettings_DaysInTheDeletedNotes" xml:space="preserve">
+    <value>Silinen notlarda gün</value>
+  </data>
+  <data name="HistoryRetentionSettings_ThenADeletedNoteCanNo" xml:space="preserve">
+    <value>Bundan sonra silinen bir not artık kurtarılamaz.</value>
+  </data>
+  <data name="HistoryRetentionSettings_DaysOfTheBackgroundJobsLog" xml:space="preserve">
+    <value>Arka plan işleri günlüğünün günleri</value>
+  </data>
+  <data name="HistoryRetentionSettings_0TheBackgroundJobsAreNot" xml:space="preserve">
+    <value>0: arka plan işleri kaydedilmez.</value>
+  </data>
+  <data name="HistoryRetentionSettings_DefaultValues" xml:space="preserve">
+    <value>Varsayılan değerler</value>
+  </data>
+  <data name="HistoryRetentionSettings_KNoteKeepsTheHistoryOfThe" xml:space="preserve">
+    <value>KNote, notların geçmişini {0:d} tarihinden beri tutar. Bir süreyi kısaltmak sürümleri boşaltır.</value>
+  </data>
+  <data name="HistoryRetentionSettings_ReducingAPeriodEmptiesVersions" xml:space="preserve">
+    <value>Bir süreyi kısaltmak sürümleri boşaltır.</value>
+  </data>
+  <data name="HistoryRetentionSettings_AShorterRetention" xml:space="preserve">
+    <value>Daha kısa bir saklama süresi</value>
+  </data>
+  <data name="LongDocumentSummaryDialog_Language" xml:space="preserve">
+    <value>Dil</value>
+  </data>
+  <data name="LongDocumentSummaryDialog_Length" xml:space="preserve">
+    <value>Uzunluk</value>
+  </data>
+  <data name="LongDocumentSummaryDialog_Model" xml:space="preserve">
+    <value>Model</value>
+  </data>
+  <data name="LongDocumentSummaryDialog_Estimating" xml:space="preserve">
+    <value>Tahmin ediliyor…</value>
+  </data>
+  <data name="LongDocumentSummaryDialog_TheRepositorySRecommendedModel" xml:space="preserve">
+    <value>Deponun önerilen modeli</value>
+  </data>
+  <data name="LongDocumentSummaryDialog_ContinueIt" xml:space="preserve">
+    <value>Devam ettir</value>
+  </data>
+  <data name="LongDocumentSummaryDialog_StartAnotherOne" xml:space="preserve">
+    <value>Bir tane daha başlat</value>
+  </data>
+  <data name="NoteCompareDialog_CompareWithTheCurrentNote" xml:space="preserve">
+    <value>Geçerli notla karşılaştır</value>
+  </data>
+  <data name="NoteCompareDialog_TheComparisonCouldNotBeLoaded" xml:space="preserve">
+    <value>Karşılaştırma yüklenemedi.</value>
+  </data>
+  <data name="NoteCompareDialog_NoDifferences" xml:space="preserve">
+    <value>Fark yok.</value>
+  </data>
+  <data name="NoteCompareDialog_1UnchangedLine" xml:space="preserve">
+    <value>… 1 değişmemiş satır</value>
+  </data>
+  <data name="NoteCompareDialog_UnchangedLines" xml:space="preserve">
+    <value>… {0} değişmemiş satır</value>
+  </data>
+  <data name="NoteCompareDialog_TooManyLinesTheRestAre" xml:space="preserve">
+    <value>… çok fazla satır: geri kalanı gösterilmiyor.</value>
+  </data>
+  <data name="NoteCompareDialog_CompareVersionsOfTheNote" xml:space="preserve">
+    <value>Notun sürümlerini karşılaştır</value>
+  </data>
+  <data name="NoteCompareDialog_CompareVersionsOf" xml:space="preserve">
+    <value>{0} sürümlerini karşılaştır</value>
+  </data>
+  <data name="NoteCompareDialog_TheChangeOf" xml:space="preserve">
+    <value>{0} tarihli değişiklik</value>
+  </data>
+  <data name="NoteCompareDialog_By" xml:space="preserve">
+    <value> {0} tarafından</value>
+  </data>
+  <data name="NoteConfirmSuggestionDialog_ConfirmASuggestion" xml:space="preserve">
+    <value>Bir öneriyi onayla</value>
+  </data>
+  <data name="NoteConfirmSuggestionDialog_KNoteSuggestsIt" xml:space="preserve">
+    <value>KNote bunu öneriyor: {0}.</value>
+  </data>
+  <data name="NoteConfirmSuggestionDialog_Relation" xml:space="preserve">
+    <value>İlişki</value>
+  </data>
+  <data name="NoteConfirmSuggestionDialog_Type" xml:space="preserve">
+    <value>Tür</value>
+  </data>
+  <data name="NoteConfirmSuggestionDialog_ARelationOfYoursKNoteNo" xml:space="preserve">
+    <value>Sizin bir bağlantınız: KNote artık ona dokunmaz. Türler yönetim panelinde tutulur (Bağlantı türleri).</value>
+  </data>
+  <data name="NoteConfirmSuggestionDialog_NoType" xml:space="preserve">
+    <value>Tür yok</value>
+  </data>
+  <data name="NoteConfirmSuggestionDialog_Weight" xml:space="preserve">
+    <value>Ağırlık</value>
+  </data>
+  <data name="NoteConfirmSuggestionDialog_Confirm" xml:space="preserve">
+    <value>Onayla</value>
+  </data>
+  <data name="NoteConfirmSuggestionDialog_FromThisNoteTo" xml:space="preserve">
+    <value>Bu nottan ({0}) {1} notuna.</value>
+  </data>
+  <data name="NoteConfirmSuggestionDialog_FromToThisNote" xml:space="preserve">
+    <value>{0} notundan bu nota ({1}).</value>
+  </data>
+  <data name="NoteEdit_ThisNoteWasChangedElsewhereSaving" xml:space="preserve">
+    <value>Bu not başka bir yerde değiştirildi. Şimdi kaydetmek bu değişikliklerin yerine geçebilir: görmek için kapatıp yeniden açın.</value>
+  </data>
+  <data name="NoteEdit_TheNoteCouldNotBeLoaded" xml:space="preserve">
+    <value>Not yüklenemedi.</value>
+  </data>
+  <data name="NoteEdit_VersionRestored" xml:space="preserve">
+    <value>Sürüm geri yüklendi</value>
+  </data>
+  <data name="NoteEdit_Restore" xml:space="preserve">
+    <value>Geri yükle</value>
+  </data>
+  <data name="NoteEdit_DoYouWantToCloseThe" xml:space="preserve">
+    <value>Pencereyi kapatıp değişikliklerinizi kaybetmek istiyor musunuz?</value>
+  </data>
+  <data name="NoteEdit_DoYouWantToLeaveThe" xml:space="preserve">
+    <value>Nottan ayrılıp değişikliklerinizi kaybetmek istiyor musunuz?</value>
+  </data>
+  <data name="Note_New" xml:space="preserve">
+    <value>Yeni</value>
+  </data>
+  <data name="Note_UntitledNote" xml:space="preserve">
+    <value>Başlıksız not</value>
+  </data>
+  <data name="Note_NoFolder" xml:space="preserve">
+    <value>Klasör yok</value>
+  </data>
+  <data name="Note_SaveAndNew" xml:space="preserve">
+    <value>Kaydet ve yeni</value>
+  </data>
+  <data name="Note_Overview" xml:space="preserve">
+    <value>Genel bakış</value>
+  </data>
+  <data name="Note_WhatTheNoteIsAbout" xml:space="preserve">
+    <value>Notun konusu</value>
+  </data>
+  <data name="Note_Description" xml:space="preserve">
+    <value>Açıklama</value>
+  </data>
+  <data name="Note_Details" xml:space="preserve">
+    <value>Ayrıntılar</value>
+  </data>
+  <data name="Note_WhereTheNoteIsAndHow" xml:space="preserve">
+    <value>Notun bulunduğu yer ve nasıl sınıflandırıldığı.</value>
+  </data>
+  <data name="Note_TheTypeGivesTheNoteIts" xml:space="preserve">
+    <value>Tür, nota özniteliklerini verir.</value>
+  </data>
+  <data name="Note_Record" xml:space="preserve">
+    <value>Kayıt</value>
+  </data>
+  <data name="Note_AssignedByTheAppAndWhether" xml:space="preserve">
+    <value>Uygulama tarafından atanır ve içeriğin düzenlenip düzenlenemeyeceğini belirtir.</value>
+  </data>
+  <data name="Note_WhenItIsSaved" xml:space="preserve">
+    <value>Kaydedildiğinde</value>
+  </data>
+  <data name="Note_Created" xml:space="preserve">
+    <value>Oluşturuldu</value>
+  </data>
+  <data name="Note_Modified" xml:space="preserve">
+    <value>Değiştirildi</value>
+  </data>
+  <data name="Note_Content" xml:space="preserve">
+    <value>İçerik</value>
+  </data>
+  <data name="Note_LockedContent" xml:space="preserve">
+    <value>Kilitli içerik</value>
+  </data>
+  <data name="Note_EditableContent" xml:space="preserve">
+    <value>Düzenlenebilir içerik</value>
+  </data>
+  <data name="Note_Attributes" xml:space="preserve">
+    <value>Öznitelikler</value>
+  </data>
+  <data name="Note_Resources" xml:space="preserve">
+    <value>Kaynaklar</value>
+  </data>
+  <data name="Note_LoadingTheResources" xml:space="preserve">
+    <value>Kaynaklar yükleniyor…</value>
+  </data>
+  <data name="Note_Tasks" xml:space="preserve">
+    <value>Görevler</value>
+  </data>
+  <data name="Note_LoadingTasks" xml:space="preserve">
+    <value>Görevler yükleniyor ...</value>
+  </data>
+  <data name="Note_Alarms" xml:space="preserve">
+    <value>Alarmlar</value>
+  </data>
+  <data name="Note_LoadingAlarms" xml:space="preserve">
+    <value>Alarmlar yükleniyor ...</value>
+  </data>
+  <data name="Note_TraceNotes" xml:space="preserve">
+    <value>Bağlantılar</value>
+  </data>
+  <data name="Note_LoadingTraceNotes" xml:space="preserve">
+    <value>Bağlantılar yükleniyor ...</value>
+  </data>
+  <data name="Note_History" xml:space="preserve">
+    <value>Geçmiş</value>
+  </data>
+  <data name="Note_IsRequired" xml:space="preserve">
+    <value> {0} gereklidir.</value>
+  </data>
+  <data name="Note_IncorrectDataCheckTheRequiredAttributes" xml:space="preserve">
+    <value>Hatalı veri, gerekli öznitelikleri denetleyin. </value>
+  </data>
+  <data name="Note_SaveNote" xml:space="preserve">
+    <value>Notu kaydet.</value>
+  </data>
+  <data name="Note_NewResourceForThisNote" xml:space="preserve">
+    <value>Bu not için yeni kaynak.</value>
+  </data>
+  <data name="Note_YouMustSaveTheNoteBefore" xml:space="preserve">
+    <value>Nota kaynak atamadan önce notu kaydetmelisiniz.</value>
+  </data>
+  <data name="Note_NewResourceAndUploadResourceFile" xml:space="preserve">
+    <value>Yeni kaynak ve kaynak dosyası yükleme</value>
+  </data>
+  <data name="Note_EditResource" xml:space="preserve">
+    <value>Kaynağı düzenle</value>
+  </data>
+  <data name="Note_AreYouSureYouWantTo" xml:space="preserve">
+    <value>Kaynak - {0} - silinsin mi, emin misiniz?</value>
+  </data>
+  <data name="Note_ThereAreNoPhotosToDescribe" xml:space="preserve">
+    <value>Açıklanacak fotoğraf veya kısa özeti olmayan belge yok: kilitliler veya yapay zekâ tarafından zaten yapıldılar.</value>
+  </data>
+  <data name="Note_DescribingOf" xml:space="preserve">
+    <value>{0} / {1} açıklanıyor…</value>
+  </data>
+  <data name="Note_DescribingThePhoto" xml:space="preserve">
+    <value>Fotoğraf açıklanıyor…</value>
+  </data>
+  <data name="Note_WritingTheShortSummaryOfThe" xml:space="preserve">
+    <value>Belgenin kısa özeti yazılıyor…</value>
+  </data>
+  <data name="Note_OfDone" xml:space="preserve">
+    <value>{0} / {1} tamamlandı</value>
+  </data>
+  <data name="Note_Cancelled" xml:space="preserve">
+    <value> (iptal edildi).</value>
+  </data>
+  <data name="Note_TheContentOfTheNoteIs" xml:space="preserve">
+    <value>Notun içeriği kilitli: değiştirmek için «Kayıt» bölümünde kilidini açın.</value>
+  </data>
+  <data name="Note_NewTaskForThisNote" xml:space="preserve">
+    <value>Bu not için yeni görev.</value>
+  </data>
+  <data name="Note_YouMustSaveTheNoteBefore2" xml:space="preserve">
+    <value>Nota görev atamadan önce notu kaydetmelisiniz.</value>
+  </data>
+  <data name="Note_NewTask" xml:space="preserve">
+    <value>Yeni görev</value>
+  </data>
+  <data name="Note_EditTask" xml:space="preserve">
+    <value>Görevi düzenle</value>
+  </data>
+  <data name="Note_AreYouSureYouWantTo2" xml:space="preserve">
+    <value>Görev - {0} - silinsin mi, emin misiniz?</value>
+  </data>
+  <data name="Note_DeleteTask" xml:space="preserve">
+    <value>Görevi sil</value>
+  </data>
+  <data name="Note_NewAlarmForThisNote" xml:space="preserve">
+    <value>Bu not için yeni alarm.</value>
+  </data>
+  <data name="Note_YouMustSaveTheNoteBefore3" xml:space="preserve">
+    <value>Nota alarm eklemeden önce notu kaydetmelisiniz.</value>
+  </data>
+  <data name="Note_EditAlarm" xml:space="preserve">
+    <value>Alarmı düzenle</value>
+  </data>
+  <data name="Note_AreYouSureYouWantTo3" xml:space="preserve">
+    <value>{0:g} tarihli alarm silinsin mi, emin misiniz?</value>
+  </data>
+  <data name="Note_NewTraceNoteForThisNote" xml:space="preserve">
+    <value>Bu not için yeni bağlantı.</value>
+  </data>
+  <data name="Note_YouMustSaveTheNoteBefore4" xml:space="preserve">
+    <value>Notu diğer notlara bağlamadan önce kaydetmelisiniz.</value>
+  </data>
+  <data name="Note_NewTraceNote" xml:space="preserve">
+    <value>Yeni bağlantı</value>
+  </data>
+  <data name="Note_EditTraceNote" xml:space="preserve">
+    <value>Bağlantıyı düzenle</value>
+  </data>
+  <data name="Note_SuggestionDismissed" xml:space="preserve">
+    <value>Öneri reddedildi.</value>
+  </data>
+  <data name="Note_KNoteWonTSuggestAgainFor" xml:space="preserve">
+    <value>KNote bu not için #{0} notunu bir daha önermeyecek.</value>
+  </data>
+  <data name="Note_GraphOfTheNote" xml:space="preserve">
+    <value>Notun grafiği.</value>
+  </data>
+  <data name="Note_SaveTheNoteFirst" xml:space="preserve">
+    <value>Önce notu kaydedin.</value>
+  </data>
+  <data name="Note_AreYouSureYouWantTo4" xml:space="preserve">
+    <value>{0} - {1} - notuyla ilişki kaldırılsın mı, emin misiniz? Notun kendisi silinmez.</value>
+  </data>
+  <data name="Note_RemoveTraceNote" xml:space="preserve">
+    <value>Bağlantıyı kaldır</value>
+  </data>
+  <data name="NoteGraph_Suggested" xml:space="preserve">
+    <value>Önerilen</value>
+  </data>
+  <data name="NoteGraph_OneMoreLevel" xml:space="preserve">
+    <value>Bir düzey daha</value>
+  </data>
+  <data name="NoteGraph_OneLevel" xml:space="preserve">
+    <value>Bir düzey</value>
+  </data>
+  <data name="NoteGraph_ZoomOut" xml:space="preserve">
+    <value>Uzaklaştır</value>
+  </data>
+  <data name="NoteGraph_FitAsWideAsTheWindow" xml:space="preserve">
+    <value>Sığdır: pencere kadar geniş (en fazla kendi boyutunun iki katı)</value>
+  </data>
+  <data name="NoteGraph_ZoomIn" xml:space="preserve">
+    <value>Yakınlaştır</value>
+  </data>
+  <data name="NoteGraph_ClickANoteToOpenIt" xml:space="preserve">
+    <value>Açmak için bir nota tıklayın. Düz: ilişkiler; kesikli: Türetildiği not ve öneriler. Ctrl + tekerlek: yakınlaştırma.</value>
+  </data>
+  <data name="NoteGraph_GraphOf" xml:space="preserve">
+    <value>#{0} grafiği · {1}</value>
+  </data>
+  <data name="NoteHistory_SaveTheNoteToStartIts" xml:space="preserve">
+    <value>Geçmişini başlatmak için notu kaydedin.</value>
+  </data>
+  <data name="NoteHistory_LoadingTheHistory" xml:space="preserve">
+    <value>Geçmiş yükleniyor ...</value>
+  </data>
+  <data name="NoteHistory_1Change" xml:space="preserve">
+    <value>1 değişiklik</value>
+  </data>
+  <data name="NoteHistory_Changes" xml:space="preserve">
+    <value>{0} değişiklik</value>
+  </data>
+  <data name="NoteHistory_Compare" xml:space="preserve">
+    <value>Karşılaştır</value>
+  </data>
+  <data name="NoteHistory_WhatTheSelectedChangeDidOr" xml:space="preserve">
+    <value>Seçili değişikliğin yaptığı veya o sürümün şu anki notla karşılaştırması</value>
+  </data>
+  <data name="NoteHistory_TheNoteAsItWasAfter" xml:space="preserve">
+    <value>Seçilen değişiklikten sonraki hâliyle not</value>
+  </data>
+  <data name="NoteHistory_ReadTheHistoryOfTheNote" xml:space="preserve">
+    <value>Notun geçmişini yeniden oku</value>
+  </data>
+  <data name="NoteHistory_TheHistoryCouldNotBeLoaded" xml:space="preserve">
+    <value>Geçmiş yüklenemedi.</value>
+  </data>
+  <data name="NoteHistory_NoChangesNotedYetTheHistory" xml:space="preserve">
+    <value>Henüz kaydedilmiş değişiklik yok: geçmiş, kurulduğu gün başlar.</value>
+  </data>
+  <data name="NoteHistory_When" xml:space="preserve">
+    <value>Ne zaman</value>
+  </data>
+  <data name="NoteHistory_Who" xml:space="preserve">
+    <value>Kim</value>
+  </data>
+  <data name="NoteHistory_From" xml:space="preserve">
+    <value>Başlangıç</value>
+  </data>
+  <data name="NoteHistory_Change" xml:space="preserve">
+    <value>Değiştir</value>
+  </data>
+  <data name="NoteHistory_State" xml:space="preserve">
+    <value>Durum</value>
+  </data>
+  <data name="NoteHistory_ShowMore" xml:space="preserve">
+    <value>Daha fazla göster</value>
+  </data>
+  <data name="NoteHistory_RestoreTheNoteAsItWas" xml:space="preserve">
+    <value>Not, {0}{1} tarihindeki değişiklikten sonraki hâline geri yüklensin mi?</value>
+  </data>
+  <data name="NoteHistory_YourUnsavedChangesAreSavedFirst" xml:space="preserve">
+    <value> Kaydedilmemiş değişiklikleriniz önce kaydedilir.</value>
+  </data>
+  <data name="NoteHistory_TheNoteAsItIsNow" xml:space="preserve">
+    <value> Notun şimdiki hâli geçmişinde kalır: geri yükleme geri alınabilir.</value>
+  </data>
+  <data name="NoteHistory_RestoreThisVersion" xml:space="preserve">
+    <value>Bu sürümü geri yükle</value>
+  </data>
+  <data name="NoteItem_View" xml:space="preserve">
+    <value>Görünüm</value>
+  </data>
+  <data name="NoteItem_EditingNotes" xml:space="preserve">
+    <value>Notlar düzenleniyor</value>
+  </data>
+  <data name="NoteItem_DeletingNotes" xml:space="preserve">
+    <value>Notlar siliniyor</value>
+  </data>
+  <data name="NoteKAttributeFilterSelector_FilterByAttribute" xml:space="preserve">
+    <value>Özniteliğe göre filtrele</value>
+  </data>
+  <data name="NoteKAttributeFilterSelector_TheNotesWhoseAttributeHasThis" xml:space="preserve">
+    <value>Özniteliği bu değere sahip notlar.</value>
+  </data>
+  <data name="NoteKAttributeFilterSelector_Attribute" xml:space="preserve">
+    <value>Öznitelik</value>
+  </data>
+  <data name="NoteKAttributeFilterSelector_ChooseAnAttribute" xml:space="preserve">
+    <value>Bir öznitelik seçin</value>
+  </data>
+  <data name="NoteKAttributeFilterSelector_Value" xml:space="preserve">
+    <value>Değer</value>
+  </data>
+  <data name="NoteKAttributeFilterSelector_ChooseAValue" xml:space="preserve">
+    <value>Bir değer seçin</value>
+  </data>
+  <data name="NoteKAttributeFilterSelector_AddFilter" xml:space="preserve">
+    <value>Filtre ekle</value>
+  </data>
+  <data name="NoteKAttributeFilterSelector_LoadingAttributeInfo" xml:space="preserve">
+    <value>Öznitelik bilgisi yükleniyor.</value>
+  </data>
+  <data name="NoteKAttributes_ThisNoteHasNoAttributes" xml:space="preserve">
+    <value>Bu notun öznitelikleri yok</value>
+  </data>
+  <data name="NoteKAttributes_ChooseATypeInOverviewThe" xml:space="preserve">
+    <value>Genel bakış'ta bir tür seçin: not, türünün özniteliklerini alır.</value>
+  </data>
+  <data name="NoteKAttributes_TheFieldsOfTheNoteS" xml:space="preserve">
+    <value>Notun türünün alanları ve tüm notların alanları.</value>
+  </data>
+  <data name="NoteKAttributes_ChooseTags" xml:space="preserve">
+    <value>Etiketleri seçin</value>
+  </data>
+  <data name="NoteKMessages_Activated" xml:space="preserve">
+    <value> · {0} etkinleştirildi</value>
+  </data>
+  <data name="NoteKMessages_AddAlarm" xml:space="preserve">
+    <value>Alarm ekle</value>
+  </data>
+  <data name="NoteKMessages_NoAlarmsYet" xml:space="preserve">
+    <value>Henüz alarm yok</value>
+  </data>
+  <data name="NoteKMessages_AddAlarmsToBeRemindedOf" xml:space="preserve">
+    <value>Notun zamanı geldiğinde hatırlatılmak için alarm ekleyin (yeni bir not önce kaydedilmelidir).</value>
+  </data>
+  <data name="NoteKMessages_NotActivated" xml:space="preserve">
+    <value>Etkin değil</value>
+  </data>
+  <data name="NoteKResources_DescribeThePhotosAndWriteThe" xml:space="preserve">
+    <value>Fotoğrafları açıkla ve belgelerin kısa özetlerini yapay zekâ ile yaz (kilitli olmayanlar)</value>
+  </data>
+  <data name="NoteKResources_AddResource" xml:space="preserve">
+    <value>Kaynak ekle</value>
+  </data>
+  <data name="NoteKResources_NoResourcesYet" xml:space="preserve">
+    <value>Henüz kaynak yok</value>
+  </data>
+  <data name="NoteKResources_AddImagesDocumentsOrAnyFile" xml:space="preserve">
+    <value>Nota resim, belge ya da herhangi bir dosya ekleyin (yeni bir not önce kaydedilmelidir).</value>
+  </data>
+  <data name="NoteKResources_Open" xml:space="preserve">
+    <value>Aç</value>
+  </data>
+  <data name="NoteKResources_DescriptionLockedTheAIWonT" xml:space="preserve">
+    <value>Açıklama kilitli: yapay zekâ onu değiştirmez</value>
+  </data>
+  <data name="NoteKResources_DescribePhotoWithTheAI" xml:space="preserve">
+    <value>Fotoğrafı yapay zekâ ile açıkla</value>
+  </data>
+  <data name="NoteKResources_ShortSummaryOfTheDocumentWith" xml:space="preserve">
+    <value>Yapay zekâ ile belgenin kısa özeti</value>
+  </data>
+  <data name="NoteKResources_ExtendedSummaryOfTheWholeDocument" xml:space="preserve">
+    <value>Tüm belgenin genişletilmiş özeti yeni bir notta</value>
+  </data>
+  <data name="NoteKResources_TranslateTheWholeDocumentIntoA" xml:space="preserve">
+    <value>Belgenin tamamını yeni bir nota çevir</value>
+  </data>
+  <data name="NoteKResources_OpenInANewTab" xml:space="preserve">
+    <value>Yeni sekmede aç</value>
+  </data>
+  <data name="NoteKResources_InsertInTheDescription" xml:space="preserve">
+    <value>Açıklamaya ekle</value>
+  </data>
+  <data name="NoteKResources_ViewResource" xml:space="preserve">
+    <value>Kaynağı göster</value>
+  </data>
+  <data name="NoteKResources_TranslatingDocuments" xml:space="preserve">
+    <value>Belgeler çevriliyor</value>
+  </data>
+  <data name="NoteKResources_SummarizingDocuments" xml:space="preserve">
+    <value>Belgeler özetleniyor</value>
+  </data>
+  <data name="NoteKTasks_Resolved" xml:space="preserve">
+    <value> · {0} çözüldü</value>
+  </data>
+  <data name="NoteKTasks_AddTask" xml:space="preserve">
+    <value>Görev ekle</value>
+  </data>
+  <data name="NoteKTasks_NoTasksYet" xml:space="preserve">
+    <value>Henüz görev yok</value>
+  </data>
+  <data name="NoteKTasks_AddTasksToPlanTheWork" xml:space="preserve">
+    <value>Notun işini planlamak ve izlemek için görevler ekleyin (yeni bir not önce kaydedilmelidir).</value>
+  </data>
+  <data name="NoteKTasks_Resolved2" xml:space="preserve">
+    <value>Çözüldü</value>
+  </data>
+  <data name="NoteKTasks_Pending" xml:space="preserve">
+    <value>Bekliyor</value>
+  </data>
+  <data name="NoteKTasks_Difficulty" xml:space="preserve">
+    <value> · zorluk {0}</value>
+  </data>
+  <data name="NoteKTasks_Expected" xml:space="preserve">
+    <value>Beklenen</value>
+  </data>
+  <data name="NoteKTasks_Done" xml:space="preserve">
+    <value>Bitti</value>
+  </data>
+  <data name="NoteKTasks_Time" xml:space="preserve">
+    <value>Süre</value>
+  </data>
+  <data name="NoteKTasks_NoDescription" xml:space="preserve">
+    <value>Açıklama yok.</value>
+  </data>
+  <data name="NoteKTasks_NoTopic" xml:space="preserve">
+    <value>(Konu yok)</value>
+  </data>
+  <data name="NoteKTasks_From" xml:space="preserve">
+    <value>{0:d} tarihinden itibaren</value>
+  </data>
+  <data name="NoteKTasks_Until" xml:space="preserve">
+    <value>{0:d} tarihine kadar</value>
+  </data>
+  <data name="NoteKTasks_From2" xml:space="preserve">
+    <value>{0:g} tarihinden itibaren</value>
+  </data>
+  <data name="NoteKTasks_Until2" xml:space="preserve">
+    <value>{0:g} tarihine kadar</value>
+  </data>
+  <data name="NoteKTasks_HSpent" xml:space="preserve">
+    <value>{0} sa harcandı</value>
+  </data>
+  <data name="NoteKTasks_HEstimated" xml:space="preserve">
+    <value>{0} sa tahmini</value>
+  </data>
+  <data name="NoteMessageEditor_WhenTheAlarmIsDueAnd" xml:space="preserve">
+    <value>Alarmın ne zaman geldiği ve ne sıklıkla tekrarlandığı.</value>
+  </data>
+  <data name="NoteMessageEditor_DateAndTime" xml:space="preserve">
+    <value>Tarih ve saat</value>
+  </data>
+  <data name="NoteMessageEditor_Repeat" xml:space="preserve">
+    <value>Yinele</value>
+  </data>
+  <data name="NoteMessageEditor_EveryMinutes" xml:space="preserve">
+    <value>Her (dakika)</value>
+  </data>
+  <data name="NoteMessageEditor_ADeactivatedAlarmIsKeptBut" xml:space="preserve">
+    <value>Devre dışı bırakılan bir alarm saklanır ama asla bildirilmez.</value>
+  </data>
+  <data name="NoteMessageEditor_Notice" xml:space="preserve">
+    <value>Uyarı</value>
+  </data>
+  <data name="NoteMessageEditor_HowTheAlarmIsNotifiedTo" xml:space="preserve">
+    <value>Alarmın nasıl, kime ve hangi metinle bildirileceği.</value>
+  </data>
+  <data name="NoteMessageEditor_Comment" xml:space="preserve">
+    <value>Yorum</value>
+  </data>
+  <data name="NoteMessageEditor_SaveAlarm" xml:space="preserve">
+    <value>Alarmı kaydet.</value>
+  </data>
+  <data name="NotePreviewPane_LoadingTheNote" xml:space="preserve">
+    <value>Not yükleniyor</value>
+  </data>
+  <data name="NotePreviewPane_SelectANoteToPreviewIt" xml:space="preserve">
+    <value>Önizlemek için bir not seçin.</value>
+  </data>
+  <data name="NoteResourceEditor_UploadAFileToTheNote" xml:space="preserve">
+    <value>Nota bir dosya yükle.</value>
+  </data>
+  <data name="NoteResourceEditor_AResourceOfTheNote" xml:space="preserve">
+    <value>Notun bir kaynağı.</value>
+  </data>
+  <data name="NoteResourceEditor_File" xml:space="preserve">
+    <value>Dosya</value>
+  </data>
+  <data name="NoteResourceEditor_WhatTheResourceShowsOrSays" xml:space="preserve">
+    <value>Kaynağın gösterdiği veya söylediği. İlk cümlesi başlığıdır.</value>
+  </data>
+  <data name="NoteResourceEditor_LockDescriptionAIWonTChange" xml:space="preserve">
+    <value>Açıklamayı kilitle (yapay zekâ onu değiştirmez)</value>
+  </data>
+  <data name="NoteResourceEditor_PositionInTheList" xml:space="preserve">
+    <value>Listedeki konum.</value>
+  </data>
+  <data name="NoteResourceEditor_Add" xml:space="preserve">
+    <value>Ekle</value>
+  </data>
+  <data name="NoteResourceEditor_Uploading" xml:space="preserve">
+    <value>Yükleniyor…</value>
+  </data>
+  <data name="NoteResourceEditor_Saving" xml:space="preserve">
+    <value>Kaydediliyor…</value>
+  </data>
+  <data name="NoteResourceEditor_UploadingOf" xml:space="preserve">
+    <value>{0} / {1} yükleniyor…</value>
+  </data>
+  <data name="NoteResourceViewer_Text" xml:space="preserve">
+    <value>Metin</value>
+  </data>
+  <data name="NoteResourceViewer_Reading" xml:space="preserve">
+    <value>Okunuyor…</value>
+  </data>
+  <data name="NoteResourceViewer_TheTextCouldNotBeLoaded" xml:space="preserve">
+    <value>Metin yüklenemedi.</value>
+  </data>
+  <data name="NoteResourceViewer_FitToTheWindow" xml:space="preserve">
+    <value>Pencereye sığdır</value>
+  </data>
+  <data name="NoteResourceViewer_ActualSize" xml:space="preserve">
+    <value>Gerçek boyut</value>
+  </data>
+  <data name="NoteResourceViewer_ThisFileCanTBeShown" xml:space="preserve">
+    <value>Bu dosya burada gösterilemiyor</value>
+  </data>
+  <data name="NoteResourceViewer_LoadingTheText" xml:space="preserve">
+    <value>Metin yükleniyor…</value>
+  </data>
+  <data name="NoteResourceViewer_ReadingDocuments" xml:space="preserve">
+    <value>Belgeler okunuyor</value>
+  </data>
+  <data name="NoteResourceViewer_TranscribingScannedPages" xml:space="preserve">
+    <value>Taranmış sayfalar metne dökülüyor</value>
+  </data>
+  <data name="NotesAlarmsCalendar_CalendarView" xml:space="preserve">
+    <value>Takvim görünümü</value>
+  </data>
+  <data name="NotesAlarmsCalendar_Day" xml:space="preserve">
+    <value>Gün</value>
+  </data>
+  <data name="NotesAlarmsCalendar_Week" xml:space="preserve">
+    <value>Hafta</value>
+  </data>
+  <data name="NotesAlarmsCalendar_Month" xml:space="preserve">
+    <value>Ay</value>
+  </data>
+  <data name="NotesAlarmsCalendar_Previous" xml:space="preserve">
+    <value>Önceki {0}</value>
+  </data>
+  <data name="NotesAlarmsCalendar_Today" xml:space="preserve">
+    <value>Bugün</value>
+  </data>
+  <data name="NotesAlarmsCalendar_Next" xml:space="preserve">
+    <value>Sonraki {0}</value>
+  </data>
+  <data name="NotesAlarmsCalendar_TheAlarmsCouldNotBeLoaded" xml:space="preserve">
+    <value>Alarmlar yüklenemedi.</value>
+  </data>
+  <data name="NotesAlarmsCalendar_All" xml:space="preserve">
+    <value>Tümü</value>
+  </data>
+  <data name="NotesAlarmsCalendar_IncludeDeactivated" xml:space="preserve">
+    <value>Devre dışı olanları dahil et</value>
+  </data>
+  <data name="NotesAlarmsCalendar_AllUsers" xml:space="preserve">
+    <value>Tüm kullanıcılar</value>
+  </data>
+  <data name="NotesAlarmsCalendar_NoAlarmsInThisPeriod" xml:space="preserve">
+    <value>Bu dönemde alarm yok</value>
+  </data>
+  <data name="NotesAlarmsCalendar_TooManyOnlyTheFirstOnes" xml:space="preserve">
+    <value> (çok fazla: yalnızca ilkleri gösteriliyor)</value>
+  </data>
+  <data name="NotesAlarmsCalendar_Times" xml:space="preserve">
+    <value> ({0}, {1} kez)</value>
+  </data>
+  <data name="NotesFilter_EditNote" xml:space="preserve">
+    <value>Notu düzenle ...</value>
+  </data>
+  <data name="NotesFilter_DeleteNote" xml:space="preserve">
+    <value>Notu sil ...</value>
+  </data>
+  <data name="NotesFilter_CreatingNotes" xml:space="preserve">
+    <value>Notlar oluşturuluyor</value>
+  </data>
+  <data name="NotesFilterCriteria_AlsoInTheNoteTasks" xml:space="preserve">
+    <value>Notun görevlerinde de</value>
+  </data>
+  <data name="NotesFilterCriteria_AlsoInTheResources" xml:space="preserve">
+    <value>Kaynaklarda da</value>
+  </data>
+  <data name="NotesFilterCriteria_TheDescriptionsOfThePhotosAnd" xml:space="preserve">
+    <value>Fotoğrafların ve belgelerin açıklamaları ve belgelerin metni (taranmış sayfaların dökümleri dahil).</value>
+  </data>
+  <data name="NotesFilterCriteria_NoteType" xml:space="preserve">
+    <value>Not türü</value>
+  </data>
+  <data name="NotesFilterCriteria_AnyFolder" xml:space="preserve">
+    <value>Herhangi bir klasör</value>
+  </data>
+  <data name="NotesFilterCriteria_SelectFolder" xml:space="preserve">
+    <value>Klasör seç</value>
+  </data>
+  <data name="NotesFilterCriteria_IncludeSubfolders" xml:space="preserve">
+    <value>Alt klasörleri dahil et</value>
+  </data>
+  <data name="NotesFilterCriteria_ModifiedBetween" xml:space="preserve">
+    <value>Şu tarihler arasında değiştirildi</value>
+  </data>
+  <data name="NotesFilterCriteria_To" xml:space="preserve">
+    <value>Kime</value>
+  </data>
+  <data name="NotesFilterCriteria_AddNewAttributeFilter" xml:space="preserve">
+    <value>Yeni öznitelik filtresi ekle</value>
+  </data>
+  <data name="NotesFilterCriteria_NoAttributeFilters" xml:space="preserve">
+    <value>Öznitelik filtresi yok.</value>
+  </data>
+  <data name="NotesFilterCriteria_TalksAbout" xml:space="preserve">
+    <value>Şundan bahseder…</value>
+  </data>
+  <data name="NotesFilterCriteria_The100NotesMostSimilarTo" xml:space="preserve">
+    <value>Diğer ölçütleri karşılayanlar arasından bu metne en çok benzeyen 100 not</value>
+  </data>
+  <data name="NotesFilterCriteria_Clean" xml:space="preserve">
+    <value>Temizle</value>
+  </data>
+  <data name="NotesFilterCriteria_Apply" xml:space="preserve">
+    <value>Uygula</value>
+  </data>
+  <data name="NotesFilterCriteria_ApplyFilter" xml:space="preserve">
+    <value>Filtreyi uygula.</value>
+  </data>
+  <data name="NotesFilterCriteria_SavedFilter" xml:space="preserve">
+    <value>Kayıtlı filtre</value>
+  </data>
+  <data name="NotesFilterCriteria_FolderSelector" xml:space="preserve">
+    <value>Klasör seçici</value>
+  </data>
+  <data name="NotesFilterCriteria_AttributeFilterSelector" xml:space="preserve">
+    <value>Öznitelik filtresi seçici</value>
+  </data>
+  <data name="NotesGrid_Notes" xml:space="preserve">
+    <value>{0} not</value>
+  </data>
+  <data name="NotesGrid_SomeNotesCouldNotBeLoaded" xml:space="preserve">
+    <value>Bazı notlar yüklenemedi.</value>
+  </data>
+  <data name="NotesGrid_TheNotesCouldNotBeLoaded" xml:space="preserve">
+    <value>Notlar yüklenemedi.</value>
+  </data>
+  <data name="NotesGrid_NoNotesFound" xml:space="preserve">
+    <value>Not bulunamadı.</value>
+  </data>
+  <data name="NotesGrid_Similarity" xml:space="preserve">
+    <value>Benzerlik</value>
+  </data>
+  <data name="NotesGrid_Fragment" xml:space="preserve">
+    <value>Parça</value>
+  </data>
+  <data name="NotesList_LoadingNotes" xml:space="preserve">
+    <value>Notlar yükleniyor</value>
+  </data>
+  <data name="NotesListViewToggle_ExtendedList" xml:space="preserve">
+    <value>Genişletilmiş liste</value>
+  </data>
+  <data name="NotesListViewToggle_CompactList" xml:space="preserve">
+    <value>Sıkışık liste</value>
+  </data>
+  <data name="NotesPreviewToggle_HidePreview" xml:space="preserve">
+    <value>Önizlemeyi gizle</value>
+  </data>
+  <data name="NotesPreviewToggle_ShowPreview" xml:space="preserve">
+    <value>Önizlemeyi göster</value>
+  </data>
+  <data name="NotesPrintExportMenu_PrintExport" xml:space="preserve">
+    <value>Yazdır/Dışa aktar</value>
+  </data>
+  <data name="NotesPrintExportMenu_PrintList" xml:space="preserve">
+    <value>Listeyi yazdır ...</value>
+  </data>
+  <data name="NotesPrintExportMenu_PrintAsBook" xml:space="preserve">
+    <value>Kitap olarak yazdır ...</value>
+  </data>
+  <data name="NotesPrintExportMenu_PrintNoteDetails" xml:space="preserve">
+    <value>Not ayrıntılarını yazdır ...</value>
+  </data>
+  <data name="NotesPrintExportMenu_ExportToCSV" xml:space="preserve">
+    <value>CSV'ye aktar ...</value>
+  </data>
+  <data name="NotesPrintExportMenu_PrintingAndExportingNotes" xml:space="preserve">
+    <value>Notları yazdırma ve dışa aktarma</value>
+  </data>
+  <data name="NotesPrintExportMenu_NotesList" xml:space="preserve">
+    <value>Not listesi</value>
+  </data>
+  <data name="NotesPrintExportMenu_DoYouWantToContinue" xml:space="preserve">
+    <value>{0} Devam etmek istiyor musunuz?</value>
+  </data>
+  <data name="NotesPrintExportMenu_NotesBook" xml:space="preserve">
+    <value>Not kitabı</value>
+  </data>
+  <data name="NotesPrintExportMenu_NoteDetails" xml:space="preserve">
+    <value>Not ayrıntıları</value>
+  </data>
+  <data name="NotesPrintExportMenu_ExportToCSV2" xml:space="preserve">
+    <value>CSV'ye aktar</value>
+  </data>
+  <data name="NotesPrintExportMenu_ThereAreNoNotesInThe" xml:space="preserve">
+    <value>Listede {0} için not yok.</value>
+  </data>
+  <data name="NotesSavedFilters_NoSavedFilters" xml:space="preserve">
+    <value>Kayıtlı filtre yok</value>
+  </data>
+  <data name="NotesSavedFilters_SavingFilters" xml:space="preserve">
+    <value>Filtreler kaydediliyor</value>
+  </data>
+  <data name="NotesSearch_Search" xml:space="preserve">
+    <value>Arama: {0}</value>
+  </data>
+  <data name="NotesSearch_TextSearch" xml:space="preserve">
+    <value>Metin araması</value>
+  </data>
+  <data name="NotesSearch_WordsTheNotesWithTheseWords" xml:space="preserve">
+    <value>Sözcükler: bu sözcükleri içeren notlar. Anlam: bundan bahseden notlar (en benzer 100 not).</value>
+  </data>
+  <data name="NotesSearch_Words" xml:space="preserve">
+    <value>Sözcükler</value>
+  </data>
+  <data name="NotesSearch_Meaning" xml:space="preserve">
+    <value>Anlam</value>
+  </data>
+  <data name="NotesSearch_AllTheNotesPhotosOrDocuments" xml:space="preserve">
+    <value>Tümü: notlar. Fotoğraflar veya Belgeler: konudan bahseden fotoğraflar veya belgeler, kendi açıklamalarına ve metinlerine göre.</value>
+  </data>
+  <data name="NotesSearch_Search2" xml:space="preserve">
+    <value>Ara</value>
+  </data>
+  <data name="NotesSearch_SearchInNoteDescription" xml:space="preserve">
+    <value>Not açıklamasında ara</value>
+  </data>
+  <data name="NotesSearch_SearchInNoteTasks" xml:space="preserve">
+    <value>Not görevlerinde ara</value>
+  </data>
+  <data name="NotesSearch_SearchInResources" xml:space="preserve">
+    <value>Kaynaklarda ara</value>
+  </data>
+  <data name="NotesSearch_AlsoInTheDescriptionsOfThe" xml:space="preserve">
+    <value>Fotoğraf ve belgelerin açıklamalarında ve belgelerin metninde de (taranmış sayfaların dökümleri dahil).</value>
+  </data>
+  <data name="NotesTasksPanel_UnitOfThePeriod" xml:space="preserve">
+    <value>Dönemin birimi</value>
+  </data>
+  <data name="NotesTasksPanel_Days" xml:space="preserve">
+    <value>Günler</value>
+  </data>
+  <data name="NotesTasksPanel_Weeks" xml:space="preserve">
+    <value>Haftalar</value>
+  </data>
+  <data name="NotesTasksPanel_Months" xml:space="preserve">
+    <value>Aylar</value>
+  </data>
+  <data name="NotesTasksPanel_Size" xml:space="preserve">
+    <value>Boyut</value>
+  </data>
+  <data name="NotesTasksPanel_NotIncludingToday" xml:space="preserve">
+    <value>Bugün hariç</value>
+  </data>
+  <data name="NotesTasksPanel_GoTo" xml:space="preserve">
+    <value>Git</value>
+  </data>
+  <data name="NotesTasksPanel_TheTasksCouldNotBeLoaded" xml:space="preserve">
+    <value>Görevler yüklenemedi.</value>
+  </data>
+  <data name="NotesTasksPanel_NoteTagsAny" xml:space="preserve">
+    <value>Not etiketleri (herhangi biri)</value>
+  </data>
+  <data name="NotesTasksPanel_WordsWithSpacesOrCommas" xml:space="preserve">
+    <value>Boşluk veya virgülle ayrılmış sözcükler</value>
+  </data>
+  <data name="NotesTasksPanel_TaskNoteTopicOrNumber" xml:space="preserve">
+    <value>Görev, not konusu veya #numara</value>
+  </data>
+  <data name="NotesTasksPanel_AllFolders" xml:space="preserve">
+    <value>Tüm klasörler</value>
+  </data>
+  <data name="NotesTasksPanel_ClearFilters" xml:space="preserve">
+    <value>Filtreleri temizle</value>
+  </data>
+  <data name="NotesTasksPanel_NoTaskMatchesTheFilters" xml:space="preserve">
+    <value>Filtrelere uyan görev yok.</value>
+  </data>
+  <data name="NotesTasksPanel_ShowEveryUserSTasks" xml:space="preserve">
+    <value>Tüm kullanıcıların görevlerini göster</value>
+  </data>
+  <data name="NotesTasksPanel_NoTasksInThisPeriod" xml:space="preserve">
+    <value>Bu dönemde görev yok.</value>
+  </data>
+  <data name="NotesTasksPanel_GoToToday" xml:space="preserve">
+    <value>Bugüne git</value>
+  </data>
+  <data name="NotesTasksPanel_GoToTheNearestTask" xml:space="preserve">
+    <value>En yakın göreve git ({0:d})</value>
+  </data>
+  <data name="NotesTasksPanel_ColumnShown" xml:space="preserve">
+    <value>Gösterilen sütun</value>
+  </data>
+  <data name="NotesTasksPanel_NoTasksResolvedInThisPeriod" xml:space="preserve">
+    <value>Bu dönemde çözülmüş görev yok.</value>
+  </data>
+  <data name="NotesTasksPanel_InProgress" xml:space="preserve">
+    <value>Devam ediyor</value>
+  </data>
+  <data name="NotesTasksPanel_NoTasksInProgressInThis" xml:space="preserve">
+    <value>Bu dönemde devam eden görev yok.</value>
+  </data>
+  <data name="NotesTasksPanel_NoTasksPendingInThisPeriod" xml:space="preserve">
+    <value>Bu dönemde bekleyen görev yok.</value>
+  </data>
+  <data name="NotesTasksPanel_EveryTaskIsInThisPeriod" xml:space="preserve">
+    <value>Her görev bu dönemde</value>
+  </data>
+  <data name="NotesTree_NoFolderSelected" xml:space="preserve">
+    <value>( Klasör seçilmedi )</value>
+  </data>
+  <data name="NotesTree_FullPath" xml:space="preserve">
+    <value>Tam yol: {0}</value>
+  </data>
+  <data name="NotesTree_ManagingFolders" xml:space="preserve">
+    <value>Klasörler yönetiliyor</value>
+  </data>
+  <data name="NoteSuggestedRelations_SuggestedByKNote" xml:space="preserve">
+    <value>KNote tarafından önerilen</value>
+  </data>
+  <data name="NoteSuggestedRelations_NotSavedYet" xml:space="preserve">
+    <value>Henüz kaydedilmedi</value>
+  </data>
+  <data name="NoteSuggestedRelations_TheNoteChangedCalculatedNowKNote" xml:space="preserve">
+    <value>Not değişti: şimdi hesaplandı, KNote bunları yakında kaydedecek.</value>
+  </data>
+  <data name="NoteSuggestedRelations_TheNotesItCitesOrThat" xml:space="preserve">
+    <value>Atıf yaptığı veya ona atıf yapan notlar ve aynı şeyden bahsedenler.</value>
+  </data>
+  <data name="NoteSuggestedRelations_ShowTheSuggestions" xml:space="preserve">
+    <value>Önerileri göster</value>
+  </data>
+  <data name="NoteSuggestedRelations_HideTheSuggestions" xml:space="preserve">
+    <value>Önerileri gizle</value>
+  </data>
+  <data name="NoteSuggestedRelations_LookingForSuggestions" xml:space="preserve">
+    <value>Öneriler aranıyor…</value>
+  </data>
+  <data name="NoteSuggestedRelations_NoSuggestions" xml:space="preserve">
+    <value>Öneri yok</value>
+  </data>
+  <data name="NoteSuggestedRelations_KNoteFindsNoNoteThisOne" xml:space="preserve">
+    <value>KNote, bunun alıntıladığı, bunu alıntılayan veya buna benzeyen ve henüz onunla ilişkili olmayan hiçbir not bulamıyor.</value>
+  </data>
+  <data name="NoteSuggestedRelations_NoOtherNoteNotRelatedTo" xml:space="preserve">
+    <value>Bununla ilişkili olmayan başka hiçbir not {0:0.00} veya daha fazla benzer değil.</value>
+  </data>
+  <data name="NoteSuggestedRelations_PossibleDuplicate" xml:space="preserve">
+    <value>Olası yinelenen</value>
+  </data>
+  <data name="NoteSuggestedRelations_OpenNote" xml:space="preserve">
+    <value>Notu aç</value>
+  </data>
+  <data name="NoteSuggestedRelations_Confirm" xml:space="preserve">
+    <value>Onayla ...</value>
+  </data>
+  <data name="NoteSuggestedRelations_RelateItToThisNoteWith" xml:space="preserve">
+    <value>Seçtiğiniz türle bu notla ilişkilendir</value>
+  </data>
+  <data name="NoteSuggestedRelations_Dismiss" xml:space="preserve">
+    <value>Reddet</value>
+  </data>
+  <data name="NoteSuggestedRelations_KNoteWillNotSuggestItAgain" xml:space="preserve">
+    <value>KNote bunu bir daha önermeyecek</value>
+  </data>
+  <data name="NotesUtilsMenu_Utils" xml:space="preserve">
+    <value>Yardımcı programlar</value>
+  </data>
+  <data name="NotesUtilsMenu_RecoverDeletedNotes" xml:space="preserve">
+    <value>Silinen notları kurtar ...</value>
+  </data>
+  <data name="NotesUtilsMenu_RepositoryChanges" xml:space="preserve">
+    <value>Depo değişiklikleri ...</value>
+  </data>
+  <data name="NotesUtilsMenu_RepositoryHygiene" xml:space="preserve">
+    <value>Depo hijyeni ...</value>
+  </data>
+  <data name="NotesUtilsMenu_RecoveringDeletedNotes" xml:space="preserve">
+    <value>Silinen notlar kurtarılıyor</value>
+  </data>
+  <data name="NotesUtilsMenu_RepositoryChanges2" xml:space="preserve">
+    <value>Depo değişiklikleri</value>
+  </data>
+  <data name="NotesUtilsMenu_TheRepositoryHygiene" xml:space="preserve">
+    <value>Depo hijyeni</value>
+  </data>
+  <data name="NotesUtilsMenu_WhatCouldBeTidiedUp" xml:space="preserve">
+    <value>Neler düzenlenebilir</value>
+  </data>
+  <data name="NotesUtilsMenu_CheckingTheRepository" xml:space="preserve">
+    <value>Depo denetleniyor ...</value>
+  </data>
+  <data name="NotesViewOptionsMenu_ViewOptions" xml:space="preserve">
+    <value>Görünüm seçenekleri</value>
+  </data>
+  <data name="NoteTaskEditor_ATaskOfTheNote" xml:space="preserve">
+    <value>Notun bir görevi.</value>
+  </data>
+  <data name="NoteTaskEditor_Assignment" xml:space="preserve">
+    <value>Atama</value>
+  </data>
+  <data name="NoteTaskEditor_WhoTheTaskIsForAnd" xml:space="preserve">
+    <value>Görevin kimin için olduğu ve ne olduğu.</value>
+  </data>
+  <data name="NoteTaskEditor_TopicTags" xml:space="preserve">
+    <value>Konu / Etiketler</value>
+  </data>
+  <data name="NoteTaskEditor_AShortTitleOrTheWords" xml:space="preserve">
+    <value>Kısa bir başlık ya da görevi bulmak için sözcükler.</value>
+  </data>
+  <data name="NoteTaskEditor_ChooseAUser" xml:space="preserve">
+    <value>Bir kullanıcı seçin</value>
+  </data>
+  <data name="NoteTaskEditor_Planning" xml:space="preserve">
+    <value>Planlama</value>
+  </data>
+  <data name="NoteTaskEditor_HowImportantAndHardItIs" xml:space="preserve">
+    <value>Ne kadar önemli ve zor olduğu ve ne zaman beklendiği.</value>
+  </data>
+  <data name="NoteTaskEditor_Difficulty" xml:space="preserve">
+    <value>Zorluk</value>
+  </data>
+  <data name="NoteTaskEditor_EstimatedTimeH" xml:space="preserve">
+    <value>Tahmini süre (sa)</value>
+  </data>
+  <data name="NoteTaskEditor_ExpectedStart" xml:space="preserve">
+    <value>Beklenen başlangıç</value>
+  </data>
+  <data name="NoteTaskEditor_ExpectedEnd" xml:space="preserve">
+    <value>Beklenen bitiş</value>
+  </data>
+  <data name="NoteTaskEditor_Progress" xml:space="preserve">
+    <value>İlerleme</value>
+  </data>
+  <data name="NoteTaskEditor_WhenTheWorkStartedAndEnded" xml:space="preserve">
+    <value>İşin ne zaman başlayıp bittiği ve harcanan süre.</value>
+  </data>
+  <data name="NoteTaskEditor_Start" xml:space="preserve">
+    <value>Başlangıç</value>
+  </data>
+  <data name="NoteTaskEditor_End" xml:space="preserve">
+    <value>Bitiş</value>
+  </data>
+  <data name="NoteTaskEditor_SpentTimeH" xml:space="preserve">
+    <value>Harcanan süre (sa)</value>
+  </data>
+  <data name="NoteTaskEditor_TheTaskIsDoneItsEnd" xml:space="preserve">
+    <value>Görev tamamlandı (bitişi yoksa bitişi şimdidir).</value>
+  </data>
+  <data name="NoteTaskEditor_Ok" xml:space="preserve">
+    <value>Tamam</value>
+  </data>
+  <data name="NoteTaskEditor_ValidatingTask" xml:space="preserve">
+    <value>Görev doğrulanıyor.</value>
+  </data>
+  <data name="NoteTraceNoteEditor_ARelationFromThisNoteTo" xml:space="preserve">
+    <value>Bu nottan başka bir nota bir bağlantı.</value>
+  </data>
+  <data name="NoteTraceNoteEditor_ARelationFromAnotherNoteTo" xml:space="preserve">
+    <value>Başka bir nottan bu nota bir bağlantı.</value>
+  </data>
+  <data name="NoteTraceNoteEditor_DirectionOfTheRelation" xml:space="preserve">
+    <value>İlişkinin yönü</value>
+  </data>
+  <data name="NoteTraceNoteEditor_RelatedNote" xml:space="preserve">
+    <value>İlişkili not</value>
+  </data>
+  <data name="NoteTraceNoteEditor_TheNoteThisNoteLeadsTo" xml:space="preserve">
+    <value>Bu notun götürdüğü not.</value>
+  </data>
+  <data name="NoteTraceNoteEditor_TheNoteThatLeadsToThis" xml:space="preserve">
+    <value>Bu nota götüren not.</value>
+  </data>
+  <data name="NoteTraceNoteEditor_WhatTheRelationMeansAndWhere" xml:space="preserve">
+    <value>İlişkinin anlamı ve diğerleri arasındaki yeri.</value>
+  </data>
+  <data name="NoteTraceNoteEditor_TheTypesAreKeptInThe" xml:space="preserve">
+    <value>Türler yönetim panelinde tutulur (Bağlantı türleri).</value>
+  </data>
+  <data name="NoteTraceNoteEditor_ThisNote" xml:space="preserve">
+    <value> · bu not</value>
+  </data>
+  <data name="NoteTraceNoteEditor_SelectTheNote" xml:space="preserve">
+    <value>Notu seç</value>
+  </data>
+  <data name="NoteTraceNoteEditor_SaveTraceNote" xml:space="preserve">
+    <value>Bağlantıyı kaydet.</value>
+  </data>
+  <data name="NoteTraceNoteEditor_SelectTheRelatedNote" xml:space="preserve">
+    <value>İlişkili notu seçin.</value>
+  </data>
+  <data name="NoteTraceNotes_Graph" xml:space="preserve">
+    <value>Grafik ...</value>
+  </data>
+  <data name="NoteTraceNotes_TheNoteAndItsRelationsDrawn" xml:space="preserve">
+    <value>Not ve ilişkileri, çizilmiş</value>
+  </data>
+  <data name="NoteTraceNotes_TraceNotesTo" xml:space="preserve">
+    <value>Giden bağlantılar</value>
+  </data>
+  <data name="NoteTraceNotes_TraceNotesFrom" xml:space="preserve">
+    <value>Gelen bağlantılar</value>
+  </data>
+  <data name="NoteTraceNotes_OtherNotesThisNoteLeadsTo" xml:space="preserve">
+    <value>Bu notun götürdüğü diğer notlar.</value>
+  </data>
+  <data name="NoteTraceNotes_OtherNotesThatLeadToThis" xml:space="preserve">
+    <value>Bu nota götüren diğer notlar.</value>
+  </data>
+  <data name="NoteTraceNotes_NotTracedToOtherNotes" xml:space="preserve">
+    <value>Diğer notlara bağlantı yok</value>
+  </data>
+  <data name="NoteTraceNotes_NotTracedFromOtherNotes" xml:space="preserve">
+    <value>Diğer notlardan bağlantı yok</value>
+  </data>
+  <data name="NoteTraceNotes_AddTheNotesThisOneLeads" xml:space="preserve">
+    <value>Bu notun götürdüğü notları ekleyin (onlardan çıkar, onlara bağlıdır...).</value>
+  </data>
+  <data name="NoteTraceNotes_AddTheNotesThatLeadTo" xml:space="preserve">
+    <value>Bu nota götüren notları ekleyin.</value>
+  </data>
+  <data name="NoteTraceNotes_NoteNotFound" xml:space="preserve">
+    <value>(not bulunamadı)</value>
+  </data>
+  <data name="NoteVersionDialog_TheVersionCouldNotBeLoaded" xml:space="preserve">
+    <value>Sürüm yüklenemedi.</value>
+  </data>
+  <data name="NoteVersionDialog_VersionOfTheNote" xml:space="preserve">
+    <value>Notun sürümü</value>
+  </data>
+  <data name="NoteVersionDialog_VersionOf" xml:space="preserve">
+    <value>{0} sürümü</value>
+  </data>
+  <data name="NoteVersionDialog_AsItWasAfterTheChange" xml:space="preserve">
+    <value>{0} tarihindeki değişiklikten sonraki hâli</value>
+  </data>
+  <data name="NoteView_NoteView" xml:space="preserve">
+    <value>Not görünümü</value>
+  </data>
+  <data name="NoteView_EditNote" xml:space="preserve">
+    <value>Notu düzenle</value>
+  </data>
+  <data name="NoteView_NoteNotFound" xml:space="preserve">
+    <value>#{0} notu bulunamadı.</value>
+  </data>
+  <data name="NoteViewer_TheNotesKNoteFindsRelatedTo" xml:space="preserve">
+    <value>KNote'un bununla ilişkili bulduğu notlar: alıntılananlar, ona atıf yapanlar veya benzerleri</value>
+  </data>
+  <data name="RepositoryChangesDialog_WhoChangedWhatAndWhen" xml:space="preserve">
+    <value>Kim neyi ne zaman değiştirdi</value>
+  </data>
+  <data name="RepositoryChangesDialog_PeriodFrom" xml:space="preserve">
+    <value>Dönem başlangıcı</value>
+  </data>
+  <data name="RepositoryChangesDialog_What" xml:space="preserve">
+    <value>Ne</value>
+  </data>
+  <data name="RepositoryChangesDialog_Action" xml:space="preserve">
+    <value>Eylem</value>
+  </data>
+  <data name="RepositoryChangesDialog_LoadingTheChanges" xml:space="preserve">
+    <value>Değişiklikler yükleniyor ...</value>
+  </data>
+  <data name="RepositoryChangesDialog_TheChangesCouldNotBeLoaded" xml:space="preserve">
+    <value>Değişiklikler yüklenemedi.</value>
+  </data>
+  <data name="RepositoryChangesDialog_NoChangesInThisPeriod" xml:space="preserve">
+    <value>Bu dönemde değişiklik yok.</value>
+  </data>
+  <data name="RepositoryChangesDialog_Any" xml:space="preserve">
+    <value>Herhangi</value>
+  </data>
+  <data name="RepositoryChangesDialog_Everybody" xml:space="preserve">
+    <value>Herkes</value>
+  </data>
+  <data name="RepositoryChangesDialog_OpenNote" xml:space="preserve">
+    <value>Notu aç ...</value>
+  </data>
+  <data name="RepositoryChangesDialog_ItsCopyIsNoLongerKept" xml:space="preserve">
+    <value>Kopyası artık tutulmuyor</value>
+  </data>
+  <data name="ResourceSearchResults_TheSearchCouldNotBeDone" xml:space="preserve">
+    <value>Arama yapılamadı.</value>
+  </data>
+  <data name="ResourceSearchResults_Document" xml:space="preserve">
+    <value>Belge</value>
+  </data>
+  <data name="ResourceSearchResults_Page" xml:space="preserve">
+    <value>Sayfa</value>
+  </data>
+  <data name="SemanticPendingNotice_QueuedOneRunOfKNoteAtlas" xml:space="preserve">
+    <value>Kuyrukta: KNote Atlas'ın bir seferde bir çalıştırması.</value>
+  </data>
+  <data name="SemanticPendingNotice_UpdatingTheIndexOf" xml:space="preserve">
+    <value>Dizin güncelleniyor: {0} / {1}…</value>
+  </data>
+  <data name="SemanticPendingNotice_UpdatingTheIndex" xml:space="preserve">
+    <value>Dizin güncelleniyor…</value>
+  </data>
+  <data name="TasksPanelColumn_Tasks" xml:space="preserve">
+    <value>{0} görev</value>
+  </data>
+  <data name="TasksPanelColumn_LoadMoreLeft" xml:space="preserve">
+    <value>Daha fazla yükle ({0:N0} kaldı)</value>
+  </data>
+  <data name="TasksPanelDetail_SelectATask" xml:space="preserve">
+    <value>Bir görev seç</value>
+  </data>
+  <data name="TasksPanelDetail_ClickATaskOfAnyOf" xml:space="preserve">
+    <value>Ait olduğu notla birlikte burada görmek için üç sütundan herhangi birindeki bir göreve tıklayın.</value>
+  </data>
+  <data name="TasksPanelDetail_EditNoteItsTasks" xml:space="preserve">
+    <value>Notu düzenle (görevleri)</value>
+  </data>
+  <data name="TasksPanelDetail_NotGiven" xml:space="preserve">
+    <value>Belirtilmedi</value>
+  </data>
+  <data name="TasksPanelDetail_NoteTags" xml:space="preserve">
+    <value>Not etiketleri</value>
+  </data>
+  <data name="TasksPanelDetail_AgainstThePeriodShown" xml:space="preserve">
+    <value>Gösterilen döneme göre</value>
+  </data>
+  <data name="TasksPanelDetail_ThisTaskIsOutOfThe" xml:space="preserve">
+    <value>Bu görev şu anda gösterilen dönemin dışında.</value>
+  </data>
+  <data name="TasksPanelDetail_ResolvedLaterOn" xml:space="preserve">
+    <value>Daha sonra, {0:d} tarihinde çözüldü.</value>
+  </data>
+  <data name="TasksPanelDetail_WithoutExpectedDatesNoDelayOr" xml:space="preserve">
+    <value>Beklenen tarihler olmadan: gecikme veya sapma hesaplanmaz.</value>
+  </data>
+  <data name="TasksPanelDetail_StartsIn" xml:space="preserve">
+    <value>Şu sürede başlar</value>
+  </data>
+  <data name="TasksPanelDetail_OpenFor" xml:space="preserve">
+    <value>Açık kalma süresi</value>
+  </data>
+  <data name="TasksPanelDetail_Took" xml:space="preserve">
+    <value>Süre</value>
+  </data>
+  <data name="TasksPanelDetail_NotValid" xml:space="preserve">
+    <value>Geçerli değil</value>
+  </data>
+  <data name="TasksPanelDetail_Delay" xml:space="preserve">
+    <value>Gecikme</value>
+  </data>
+  <data name="TasksPanelDetail_NoReference" xml:space="preserve">
+    <value>Başvuru yok</value>
+  </data>
+  <data name="TasksPanelDetail_DLate" xml:space="preserve">
+    <value>{0} gün gecikmeli</value>
+  </data>
+  <data name="TasksPanelDetail_OnTimeDueInD" xml:space="preserve">
+    <value>Zamanında, {0} gün içinde</value>
+  </data>
+  <data name="TasksPanelDetail_Deviation" xml:space="preserve">
+    <value>Sapma</value>
+  </data>
+  <data name="TasksPanelDetail_DOverPlan" xml:space="preserve">
+    <value>plandan {0} gün fazla</value>
+  </data>
+  <data name="TasksPanelDetail_DAheadOfPlan" xml:space="preserve">
+    <value>plandan {0} gün önde</value>
+  </data>
+  <data name="TasksPanelDetail_OnTime" xml:space="preserve">
+    <value>Zamanında</value>
+  </data>
+  <data name="TasksPanelDetail_NotYet" xml:space="preserve">
+    <value>Henüz değil</value>
+  </data>
+  <data name="TranscribePagesDialog_Transcribe" xml:space="preserve">
+    <value>Metne dök</value>
+  </data>
+  <data name="BackgroundJobsDialog_1Job" xml:space="preserve">
+    <value>1 iş</value>
+  </data>
+  <data name="BackgroundJobsDialog_Jobs" xml:space="preserve">
+    <value>{0} iş</value>
+  </data>
+  <data name="BackgroundJobsDialog_TheBackgroundJobsCouldNotBe" xml:space="preserve">
+    <value>Arka plan işleri okunamadı.</value>
+  </data>
+  <data name="BackgroundJobsDialog_Job" xml:space="preserve">
+    <value>İş</value>
+  </data>
+  <data name="BackgroundJobsDialog_AskedForBy" xml:space="preserve">
+    <value>İsteyen</value>
+  </data>
+  <data name="BackgroundJobsDialog_Urgency" xml:space="preserve">
+    <value>Aciliyet</value>
+  </data>
+  <data name="BackgroundJobsDialog_Lane" xml:space="preserve">
+    <value>Kulvar</value>
+  </data>
+  <data name="BackgroundJobsDialog_Since" xml:space="preserve">
+    <value>Başlangıç</value>
+  </data>
+  <data name="BackgroundJobsDialog_TheScheduledJobsCouldNotBe" xml:space="preserve">
+    <value>Zamanlanmış işler okunamadı.</value>
+  </data>
+  <data name="BackgroundJobsDialog_Schedule" xml:space="preserve">
+    <value>Zamanlama</value>
+  </data>
+  <data name="BackgroundJobsDialog_HandledBy" xml:space="preserve">
+    <value>İşleyen</value>
+  </data>
+  <data name="BackgroundJobsDialog_LastRun" xml:space="preserve">
+    <value>Son çalıştırma</value>
+  </data>
+  <data name="BackgroundJobsDialog_TheLogOfTheBackgroundJobs" xml:space="preserve">
+    <value>Arka plan işlerinin günlüğü okunamadı.</value>
+  </data>
+  <data name="BackgroundJobsDialog_WhatHappened" xml:space="preserve">
+    <value>Ne oldu</value>
+  </data>
+  <data name="BackgroundJobsDialog_RunningAScheduledJobNow" xml:space="preserve">
+    <value>Zamanlanmış bir işi şimdi çalıştırma</value>
+  </data>
+  <data name="BackgroundJobsDialog_ChangingTheSettingsOfTheScheduled" xml:space="preserve">
+    <value>Zamanlanmış işlerin ayarları değiştiriliyor</value>
+  </data>
+  <data name="BackgroundJobsDialog_CancelWhatIsDoneIsKept" xml:space="preserve">
+    <value>«{0}» iptal edilsin mi? Yapılanlar korunur.</value>
+  </data>
+  <data name="BackgroundJobsDialog_KeepIt" xml:space="preserve">
+    <value>Tut</value>
+  </data>
+  <data name="CustomNotFound_SorryThereSNothingAtThis" xml:space="preserve">
+    <value>Üzgünüz, bu adreste bir şey yok.</value>
+  </data>
+  <data name="EntityList_NoRecordsFound" xml:space="preserve">
+    <value>Kayıt bulunamadı.</value>
+  </data>
+  <data name="InputFileUpload_DropAFileHerePasteIt" xml:space="preserve">
+    <value>Bir dosyayı buraya bırakın, yapıştırın ya da seçmek için tıklayın</value>
+  </data>
+  <data name="InputFileUpload_ClickOrDropAnotherFileTo" xml:space="preserve">
+    <value>· Değiştirmek için tıklayın veya başka bir dosya bırakın.</value>
+  </data>
+  <data name="JobSettingsDialog_TheSettingsCouldNotBeRead" xml:space="preserve">
+    <value>Ayarlar okunamadı.</value>
+  </data>
+  <data name="JobSettingsDialog_Enabled" xml:space="preserve">
+    <value>Etkin</value>
+  </data>
+  <data name="JobSettingsDialog_EveryDayAt" xml:space="preserve">
+    <value>Her gün saat</value>
+  </data>
+  <data name="JobSettingsDialog_EveryNMinutes" xml:space="preserve">
+    <value>Her N dakikada</value>
+  </data>
+  <data name="JobSettingsDialog_Minutes" xml:space="preserve">
+    <value>Dakika</value>
+  </data>
+  <data name="JobSettingsDialog_Window" xml:space="preserve">
+    <value>Pencere</value>
+  </data>
+  <data name="JobSettingsDialog_From" xml:space="preserve">
+    <value>kaynak</value>
+  </data>
+  <data name="JobSettingsDialog_WindowFrom" xml:space="preserve">
+    <value>Pencere başlangıcı</value>
+  </data>
+  <data name="JobSettingsDialog_To" xml:space="preserve">
+    <value>hedef</value>
+  </data>
+  <data name="JobSettingsDialog_WindowTo" xml:space="preserve">
+    <value>Pencere bitişi</value>
+  </data>
+  <data name="AccessDenied_YouDonTHaveAccessTo" xml:space="preserve">
+    <value>Bu sayfaya erişiminiz yok</value>
+  </data>
+  <data name="AccessDenied_YourRoleDoesnTAllowYou" xml:space="preserve">
+    <value>Rolünüz bu sayfayı görmenize izin vermiyor. Gerekirse bir yöneticiye başvurun.</value>
+  </data>
+  <data name="AccessDenied_CloseWindow" xml:space="preserve">
+    <value>Pencereyi kapat</value>
+  </data>
+  <data name="AccessDenied_BackToHome" xml:space="preserve">
+    <value>Ana sayfaya dön</value>
+  </data>
+  <data name="AccessDenied_SignInToContinue" xml:space="preserve">
+    <value>Devam etmek için oturum açın</value>
+  </data>
+  <data name="AccessDenied_ThisPageIsOnlyAvailableTo" xml:space="preserve">
+    <value>Bu sayfa yalnızca oturum açmış kullanıcılar için kullanılabilir. Hesabınızla oturum açın veya henüz yoksa kaydolun.</value>
+  </data>
+  <data name="AccessDenied_SignIn" xml:space="preserve">
+    <value>Oturum aç</value>
+  </data>
+  <data name="AlarmNoticesPanel_AllowDesktopNotificationsToSeeThe" xml:space="preserve">
+    <value>Uygulama ekranda değilken alarmları görmek için masaüstü bildirimlerine izin verin.</value>
+  </data>
+  <data name="AlarmNoticesPanel_Allow" xml:space="preserve">
+    <value>İzin ver</value>
+  </data>
+  <data name="AlarmNoticesPanel_DesktopNotificationsAreBlockedForThis" xml:space="preserve">
+    <value>Bu site için masaüstü bildirimleri engellendi: alarmlar uygulama ekrandayken gösterilir.</value>
+  </data>
+  <data name="AlarmNoticesPanel_NoAlarmNotices" xml:space="preserve">
+    <value>Alarm bildirimi yok</value>
+  </data>
+  <data name="AlarmNoticesPanel_TheApplicationInfoAlarmsOfYour" xml:space="preserve">
+    <value>Notlarınızın Application info alarmları zamanı geldiğinde, siz onları kaldırana kadar burada görünür.</value>
+  </data>
+  <data name="AlarmNoticesPanel_RemoveAll" xml:space="preserve">
+    <value>Tümünü kaldır</value>
+  </data>
+  <data name="AlarmNoticesPanel_RemoveAllTheAlarmNotices" xml:space="preserve">
+    <value>Tüm alarm bildirimleri kaldırılsın mı?</value>
+  </data>
+  <data name="Alarm_Once" xml:space="preserve">
+    <value>Bir kez</value>
+  </data>
+  <data name="Alarm_EveryDay" xml:space="preserve">
+    <value>Her gün</value>
+  </data>
+  <data name="Alarm_EveryWeek" xml:space="preserve">
+    <value>Her hafta</value>
+  </data>
+  <data name="Alarm_EveryMonth" xml:space="preserve">
+    <value>Her ay</value>
+  </data>
+  <data name="Alarm_EveryYear" xml:space="preserve">
+    <value>Her yıl</value>
+  </data>
+  <data name="Alarm_EveryFewMinutes" xml:space="preserve">
+    <value>Birkaç dakikada bir</value>
+  </data>
+  <data name="Alarm_ApplicationInfo" xml:space="preserve">
+    <value>Uygulama bilgisi</value>
+  </data>
+  <data name="Alarm_Email" xml:space="preserve">
+    <value>E-posta</value>
+  </data>
+  <data name="Alarm_PostItDesktopApp" xml:space="preserve">
+    <value>Post-it (masaüstü uygulaması)</value>
+  </data>
+  <data name="Alarm_RunKntScriptDesktopApp" xml:space="preserve">
+    <value>KntScript çalıştır (masaüstü uygulaması)</value>
+  </data>
+  <data name="Alarm_TheWebAppNotifiesApplicationInfo" xml:space="preserve">
+    <value>Web uygulaması Application info alarmlarını bildirir (başlıktaki zil). E-posta alarmları, depoda açık olduklarında (Arka plan işleri › Zamanlanmış › Ayarlar) sunucu tarafından veya masaüstü uygulaması tarafından gönderilir. Post-it ve KntScript alarmları yalnızca masaüstü uygulaması tarafından işlenir.</value>
+  </data>
+  <data name="Alarm_EveryMinutes" xml:space="preserve">
+    <value>Her {0} dakikada</value>
+  </data>
+  <data name="Collapsible_ShowLess" xml:space="preserve">
+    <value>Daha az göster</value>
+  </data>
+  <data name="FileTypes_Bytes" xml:space="preserve">
+    <value>{0} bayt</value>
+  </data>
+  <data name="FolderSelector_Selected" xml:space="preserve">
+    <value>Seçili: {0}</value>
+  </data>
+  <data name="FolderSelector_ChooseAFolderInTheFolders" xml:space="preserve">
+    <value>Klasör ağacında bir klasör seçin.</value>
+  </data>
+  <data name="FolderSelector_Select" xml:space="preserve">
+    <value>Seç</value>
+  </data>
+  <data name="MarkdownEditor_Preview" xml:space="preserve">
+    <value>Önizleme</value>
+  </data>
+  <data name="MarkdownEditor_NoDescriptionYet" xml:space="preserve">
+    <value>Henüz açıklama yok.</value>
+  </data>
+  <data name="MarkdownEditor_FormatBlock" xml:space="preserve">
+    <value>Biçim bloğu</value>
+  </data>
+  <data name="MarkdownEditor_UndoCtrlZ" xml:space="preserve">
+    <value>Geri al (Ctrl+Z)</value>
+  </data>
+  <data name="MarkdownEditor_RedoCtrlY" xml:space="preserve">
+    <value>Yinele (Ctrl+Y)</value>
+  </data>
+  <data name="MarkdownEditor_BoldCtrlB" xml:space="preserve">
+    <value>Kalın (Ctrl+B)</value>
+  </data>
+  <data name="MarkdownEditor_ItalicCtrlI" xml:space="preserve">
+    <value>İtalik (Ctrl+I)</value>
+  </data>
+  <data name="MarkdownEditor_Strikethrough" xml:space="preserve">
+    <value>Üstü çizili</value>
+  </data>
+  <data name="MarkdownEditor_Quote" xml:space="preserve">
+    <value>Alıntı</value>
+  </data>
+  <data name="MarkdownEditor_Code" xml:space="preserve">
+    <value>Kod</value>
+  </data>
+  <data name="MarkdownEditor_CodeBlock" xml:space="preserve">
+    <value>Kod bloğu</value>
+  </data>
+  <data name="MarkdownEditor_BulletedList" xml:space="preserve">
+    <value>Madde işaretli liste</value>
+  </data>
+  <data name="MarkdownEditor_NumberedList" xml:space="preserve">
+    <value>Numaralı liste</value>
+  </data>
+  <data name="MarkdownEditor_TaskList" xml:space="preserve">
+    <value>Görev listesi</value>
+  </data>
+  <data name="MarkdownEditor_LinkCtrlK" xml:space="preserve">
+    <value>Bağlantı (Ctrl+K)</value>
+  </data>
+  <data name="MarkdownEditor_Image" xml:space="preserve">
+    <value>Resim</value>
+  </data>
+  <data name="MarkdownEditor_HorizontalLine" xml:space="preserve">
+    <value>Yatay çizgi</value>
+  </data>
+  <data name="MarkdownEditor_Table" xml:space="preserve">
+    <value>Tablo</value>
+  </data>
+  <data name="MarkdownEditor_Normal" xml:space="preserve">
+    <value>Normal</value>
+  </data>
+  <data name="MarkdownEditor_Heading" xml:space="preserve">
+    <value>Başlık {0}</value>
+  </data>
+  <data name="NotePicker_NoNoteSelected" xml:space="preserve">
+    <value>Not seçilmedi</value>
+  </data>
+  <data name="NotePicker_SelectNote" xml:space="preserve">
+    <value>Not seç</value>
+  </data>
+  <data name="NotePicker_NoteSelector" xml:space="preserve">
+    <value>Not seçici</value>
+  </data>
+  <data name="NoteSelector_Folders" xml:space="preserve">
+    <value>Klasörler</value>
+  </data>
+  <data name="NoteSelector_TextInTheTopicTheDescription" xml:space="preserve">
+    <value>Konu, açıklama veya etiketlerdeki metin</value>
+  </data>
+  <data name="NoteSelector_FindTheNote" xml:space="preserve">
+    <value>Notu bul</value>
+  </data>
+  <data name="NoteSelector_WriteATextAndPressEnter" xml:space="preserve">
+    <value>Bir metin yazıp Enter'a basın veya klasör ağacına göz atın.</value>
+  </data>
+  <data name="NoteSelector_ChooseAFolder" xml:space="preserve">
+    <value>Bir klasör seçin</value>
+  </data>
+  <data name="NoteSelector_ItsNotesAreShownHere" xml:space="preserve">
+    <value>Notları burada gösterilir.</value>
+  </data>
+  <data name="NoteSelector_Selected" xml:space="preserve">
+    <value>Seçili: #{0} · {1}</value>
+  </data>
+  <data name="NoteSelector_SearchTheNoteOrBrowseA" xml:space="preserve">
+    <value>Notu arayın veya bir klasöre göz atın.</value>
+  </data>
+  <data name="ReportPreview_TheReportCouldNotBeGenerated" xml:space="preserve">
+    <value>Rapor oluşturulamadı</value>
+  </data>
+  <data name="ReportPreview_Print" xml:space="preserve">
+    <value>Yazdır ...</value>
+  </data>
+  <data name="Sections_Home" xml:space="preserve">
+    <value>Ana sayfa</value>
+  </data>
+  <data name="Sections_QuickSearch" xml:space="preserve">
+    <value>Hızlı arama</value>
+  </data>
+  <data name="Sections_TreePanel" xml:space="preserve">
+    <value>Ağaç paneli</value>
+  </data>
+  <data name="Sections_NotesFilter" xml:space="preserve">
+    <value>Not filtresi</value>
+  </data>
+  <data name="Sections_TasksPanel" xml:space="preserve">
+    <value>Görevler paneli</value>
+  </data>
+  <data name="Sections_AlarmsCalendar" xml:space="preserve">
+    <value>Alarm takvimi</value>
+  </data>
+  <data name="Sections_AdminPanel" xml:space="preserve">
+    <value>Yönetim paneli</value>
+  </data>
+  <data name="Sections_UsersManagement" xml:space="preserve">
+    <value>Kullanıcı yönetimi</value>
+  </data>
+  <data name="Sections_FoldersManagement" xml:space="preserve">
+    <value>Klasör yönetimi</value>
+  </data>
+  <data name="Sections_NotesTypes" xml:space="preserve">
+    <value>Not türleri</value>
+  </data>
+  <data name="Sections_TraceNoteTypes" xml:space="preserve">
+    <value>Bağlantı türleri</value>
+  </data>
+  <data name="Sections_AttributesManagement" xml:space="preserve">
+    <value>Öznitelik yönetimi</value>
+  </data>
+  <data name="Sections_RepositoryModels" xml:space="preserve">
+    <value>Depo modelleri</value>
+  </data>
+  <data name="Sections_AIPersonalization" xml:space="preserve">
+    <value>Yapay zekâ kişiselleştirme</value>
+  </data>
+  <data name="Sections_PeriodSummary" xml:space="preserve">
+    <value>Dönem özeti</value>
+  </data>
+  <data name="Sections_ExtractKnowledge" xml:space="preserve">
+    <value>Bilgi çıkar</value>
+  </data>
+  <data name="Sections_KnowledgeBase" xml:space="preserve">
+    <value>Bilgi bankası</value>
+  </data>
+  <data name="Sections_Citations" xml:space="preserve">
+    <value>Alıntılar</value>
+  </data>
+  <data name="Sections_ThisComputer" xml:space="preserve">
+    <value>Bu bilgisayar</value>
+  </data>
+  <data name="Themes_Software" xml:space="preserve">
+    <value>Yazılım</value>
+  </data>
+  <data name="Themes_Standard" xml:space="preserve">
+    <value>Standart</value>
+  </data>
+  <data name="Themes_Material" xml:space="preserve">
+    <value>Material</value>
+  </data>
+  <data name="Themes_Humanistic" xml:space="preserve">
+    <value>Hümanist</value>
+  </data>
+  <data name="Themes_Default" xml:space="preserve">
+    <value>Varsayılan</value>
+  </data>
+  <data name="ThemeSelector_Theme" xml:space="preserve">
+    <value>Tema</value>
+  </data>
+  <data name="ThemeSelector_Light" xml:space="preserve">
+    <value>Açık</value>
+  </data>
+  <data name="ThemeSelector_Dark" xml:space="preserve">
+    <value>Koyu</value>
+  </data>
+  <data name="ThemeSelector_HomeHeader" xml:space="preserve">
+    <value>Ana sayfa başlığı</value>
+  </data>
+  <data name="ThemeSelector_Soft" xml:space="preserve">
+    <value>Yumuşak</value>
+  </data>
+  <data name="ThemeSelector_Ink" xml:space="preserve">
+    <value>Mürekkep</value>
+  </data>
+  <data name="ThemeSelector_Accessibility" xml:space="preserve">
+    <value>Erişilebilirlik</value>
+  </data>
+  <data name="ThemeSelector_HighContrastWCAG" xml:space="preserve">
+    <value>Yüksek karşıtlık (WCAG)</value>
+  </data>
+  <data name="WindowLayout_SessionRenewed" xml:space="preserve">
+    <value>Oturum yenilendi</value>
+  </data>
+  <data name="WindowLayout_YourSessionWasRenewedInAnother" xml:space="preserve">
+    <value>Oturumunuz uygulamanın başka bir penceresinde yenilendi. Yeniden deneyin.</value>
+  </data>
+  <data name="WindowLayout_SessionEnded" xml:space="preserve">
+    <value>Oturum sona erdi</value>
+  </data>
+  <data name="WindowLayout_YourSessionHasEndedItExpired" xml:space="preserve">
+    <value>Oturumunuz sona erdi: süresi doldu veya parolanız değiştirildi. Yeniden oturum açın.</value>
+  </data>
+  <data name="MainLayout_SessionChanged" xml:space="preserve">
+    <value>Oturum değişti</value>
+  </data>
+  <data name="MainLayout_TheSessionWasStartedInAnother" xml:space="preserve">
+    <value>Oturum, uygulamanın başka bir sekmesinde başka bir depoda başlatıldı.</value>
+  </data>
+  <data name="MainLayoutHeader_LightDarkMode" xml:space="preserve">
+    <value>Açık / koyu mod</value>
+  </data>
+  <data name="NoteWebApi_UploadError" xml:space="preserve">
+    <value>Hata. {0}</value>
+  </data>
+  <data name="NoteWebApi_TheWebServerCouldNotBeReached" xml:space="preserve">
+    <value>Web sunucusuna ulaşılamadı.</value>
+  </data>
+  <data name="CitationMarkSettings_MarkHelp" xml:space="preserve">
+    <value># (varsayılan) ya da harfler ve #, ör. KN#.</value>
+  </data>
+  <data name="CitationMarkSettings_Description" xml:space="preserve">
+    <value>Notların bu deponun diğer notlarını nasıl alıntıladığı: varsayılan olarak #123. #123'ün başka bir programda zaten bir anlamı varsa (bir bilet, bir sorun), ardından # gelen 1 ile 4 harf seçin, ör. KN#: o zaman KN#123 123 numaralı notu alıntılar ve #123 metin olarak kalır. Yeni bir işaret, KNote'un notlar arasındaki bahsetmeleri yeniden okumasını sağlar; yapay zekâya deponun işareti bildirilir.</value>
+  </data>
+  <data name="DeletedNotesDialog_Recovered" xml:space="preserve">
+    <value>Kurtarıldı: #{0} {1}</value>
+  </data>
+  <data name="DescribeWithAiDialog_TheDocumentWillBeSummarizedBy" xml:space="preserve">
+    <value>Belgeyi {0} özetleyecek.</value>
+  </data>
+  <data name="DescribeWithAiDialog_ThePhotoWillBeDescribedBy" xml:space="preserve">
+    <value>Fotoğrafı {0} açıklayacak.</value>
+  </data>
+  <data name="DescribeWithAiDialog_WillBeProcessedBy" xml:space="preserve">
+    <value>{0}, {1} tarafından birbiri ardına işlenecek.</value>
+  </data>
+  <data name="DescribeWithAiDialog_TheResourcesChosenBelow" xml:space="preserve">
+    <value>Aşağıda seçilen kaynaklar</value>
+  </data>
+  <data name="DescribeWithAiDialog_PaidPhotosAndDocuments" xml:space="preserve">
+    <value>{0} ücretli bir model: fotoğraflar ve belgeler {1} hizmetine gönderilir.</value>
+  </data>
+  <data name="DescribeWithAiDialog_PaidDocument" xml:space="preserve">
+    <value>{0} ücretli bir model: belge {1} hizmetine gönderilir.</value>
+  </data>
+  <data name="DescribeWithAiDialog_PaidDocuments" xml:space="preserve">
+    <value>{0} ücretli bir model: belgeler {1} hizmetine gönderilir.</value>
+  </data>
+  <data name="DescribeWithAiDialog_PaidPhoto" xml:space="preserve">
+    <value>{0} ücretli bir model: fotoğraf {1} hizmetine gönderilir.</value>
+  </data>
+  <data name="DescribeWithAiDialog_PaidPhotos" xml:space="preserve">
+    <value>{0} ücretli bir model: fotoğraflar {1} hizmetine gönderilir.</value>
+  </data>
+  <data name="TranscribePagesDialog_PaidPages" xml:space="preserve">
+    <value>{0} ücretli bir model: sayfalar {1} hizmetine gönderilir.</value>
+  </data>
+  <data name="NoteCompareDialog_Text" xml:space="preserve">
+    <value>Metin: {0}</value>
+  </data>
+  <data name="NoteCompareDialog_LinesOne" xml:space="preserve">
+    <value>({0} satır)</value>
+  </data>
+  <data name="NoteCompareDialog_LinesMany" xml:space="preserve">
+    <value>({0} satır)</value>
+  </data>
+  <data name="NoteCompareDialog_ReplacedLinesOne" xml:space="preserve">
+    <value>değiştirildi ({0} satır)</value>
+  </data>
+  <data name="NoteCompareDialog_ReplacedLinesMany" xml:space="preserve">
+    <value>değiştirildi ({0} satır)</value>
+  </data>
+  <data name="NoteGraph_WithoutTheSuggestions" xml:space="preserve">
+    <value>Öneriler olmadan: {0}</value>
+  </data>
+  <data name="NoteItem_Info" xml:space="preserve">
+    <value>Son değişiklik: {0} - Etiketler: {1}</value>
+  </data>
+  <data name="NoteResourceViewer_OpenItInANewTab" xml:space="preserve">
+    <value>Görmek veya indirmek için yeni bir sekmede açın.</value>
+  </data>
+  <data name="NoteResourceViewer_OpenItInANewTabOrText" xml:space="preserve">
+    <value>Görmek veya indirmek için yeni bir sekmede açın ya da metnini görün.</value>
+  </data>
+  <data name="NoteVersionDialog_Priority" xml:space="preserve">
+    <value>Öncelik {0}</value>
+  </data>
+  <data name="NoteViewer_Tags" xml:space="preserve">
+    <value>Etiketler: {0}</value>
+  </data>
+  <data name="NoteViewer_Created" xml:space="preserve">
+    <value>Oluşturuldu: {0}</value>
+  </data>
+  <data name="NoteViewer_Modified" xml:space="preserve">
+    <value>Değiştirildi: {0}</value>
+  </data>
+  <data name="NotesPrintExportMenu_GeneratingTheBookOne" xml:space="preserve">
+    <value>Kitap oluşturuluyor (1 not) ...</value>
+  </data>
+  <data name="NotesPrintExportMenu_GeneratingTheBookMany" xml:space="preserve">
+    <value>Kitap oluşturuluyor ({0} not) ...</value>
+  </data>
+  <data name="NotesPrintExportMenu_ExportedOne" xml:space="preserve">
+    <value>Not listesi aktarıldı (1 not): {0}</value>
+  </data>
+  <data name="NotesPrintExportMenu_ExportedMany" xml:space="preserve">
+    <value>Not listesi aktarıldı ({0} not): {1}</value>
+  </data>
+  <data name="NotesTasksPanel_OutOfThisPeriodOne" xml:space="preserve">
+    <value>Bu dönemin dışında {0:N0} görev</value>
+  </data>
+  <data name="NotesTasksPanel_OutOfThisPeriodMany" xml:space="preserve">
+    <value>Bu dönemin dışında {0:N0} görev</value>
+  </data>
+  <data name="ResourceSearchResults_NoPhotos" xml:space="preserve">
+    <value>Bundan bahseden fotoğraf yok.</value>
+  </data>
+  <data name="ResourceSearchResults_NoDocuments" xml:space="preserve">
+    <value>Bundan bahseden belge yok.</value>
+  </data>
+  <data name="TasksPanelDetail_EstimatedSpent" xml:space="preserve">
+    <value>{0} tahmini · {1} harcanan</value>
+  </data>
+  <data name="TasksPanelDetail_Timeline" xml:space="preserve">
+    <value>{0:d} ile {1} arasındaki görev, {2:d} ile {3:d} dönemi içinde</value>
+  </data>
+  <data name="TasksPanelDetail_TodayLower" xml:space="preserve">
+    <value>bugün</value>
+  </data>
+  <data name="TasksPanelDetail_Real" xml:space="preserve">
+    <value>Ondalık</value>
+  </data>
+  <data name="InputFileUpload_UpTo" xml:space="preserve">
+    <value>En fazla {0}.</value>
+  </data>
+  <data name="KntAlarmNoticesButton_One" xml:space="preserve">
+    <value>Alarmlar: 1 bildirim</value>
+  </data>
+  <data name="KntAlarmNoticesButton_Many" xml:space="preserve">
+    <value>Alarmlar: {0} bildirim</value>
+  </data>
+  <data name="KntWindowLayout_OtherRepository" xml:space="preserve">
+    <value>Bu pencere {0} deposunda çalışıyor; oturum başka bir depoda başlatıldı. Burada yaptığınızı kaydedin ve pencereyi kapatın.</value>
+  </data>
+  <data name="KntWindowLayout_OtherRepositoryNoName" xml:space="preserve">
+    <value>Bu pencere kendi deposunda çalışıyor; oturum başka bir depoda başlatıldı. Burada yaptığınızı kaydedin ve pencereyi kapatın.</value>
+  </data>
+  <data name="AiActionsCard_TheAssistantWantsToDoThis" xml:space="preserve">
+    <value>Asistan şunu yapmak istiyor:</value>
+  </data>
+  <data name="AiActionsCard_Reject" xml:space="preserve">
+    <value>Reddet</value>
+  </data>
+  <data name="AiActionsCard_Accept" xml:space="preserve">
+    <value>Kabul et</value>
+  </data>
+  <data name="AIAssistant_AIModel" xml:space="preserve">
+    <value>Yapay zekâ modeli</value>
+  </data>
+  <data name="AIAssistant_NoAIProviders" xml:space="preserve">
+    <value>Yapay zekâ sağlayıcısı yok</value>
+  </data>
+  <data name="AIAssistant_NewConversation" xml:space="preserve">
+    <value>Yeni konuşma</value>
+  </data>
+  <data name="AIAssistant_OpenInANewWindow" xml:space="preserve">
+    <value>Yeni pencerede aç</value>
+  </data>
+  <data name="AIAssistant_AttachFilesYouCanAlsoPaste" xml:space="preserve">
+    <value>Dosya ekle (buraya yapıştırabilir ya da bırakabilirsiniz)</value>
+  </data>
+  <data name="AIAssistant_AskTheAssistantCtrlEnterTo" xml:space="preserve">
+    <value>Asistana sorun ... (göndermek için Ctrl+Enter)</value>
+  </data>
+  <data name="AIAssistant_StopTheAnswer" xml:space="preserve">
+    <value>Yanıtı durdur</value>
+  </data>
+  <data name="AIAssistant_SendCtrlEnter" xml:space="preserve">
+    <value>Gönder (Ctrl+Enter)</value>
+  </data>
+  <data name="AIAssistant_NoAIProvidersAreConfiguredIn" xml:space="preserve">
+    <value>Sunucuda yapılandırılmış yapay zekâ sağlayıcısı yok (yapılandırmasının "ai" bölümü).</value>
+  </data>
+  <data name="AIAssistant_TheAssistantIsStillAnsweringDo" xml:space="preserve">
+    <value>Asistan hâlâ yanıtlıyor. Çıkıp yanıtı kaybetmek istiyor musunuz?</value>
+  </data>
+  <data name="AIAssistant_TheConversationCouldNotBeSaved" xml:space="preserve">
+    <value>Konuşma kaydedilemedi. Çıkıp son iletilerini kaybetmek istiyor musunuz?</value>
+  </data>
+  <data name="AIAssistant_TooManyFiles" xml:space="preserve">
+    <value>Çok fazla dosya</value>
+  </data>
+  <data name="AIAssistant_AMessageCanHaveFilesAt" xml:space="preserve">
+    <value>Bir mesajda en fazla {0} dosya olabilir.</value>
+  </data>
+  <data name="AIAssistant_ThisModelDoesNotSeeImages" xml:space="preserve">
+    <value>Bu model görüntüleri göremiyor</value>
+  </data>
+  <data name="AIAssistant_WillNotReceiveItIsOnly" xml:space="preserve">
+    <value>{0}, {1} almayacak: yalnızca konuşmayla birlikte kaydedilir.</value>
+  </data>
+  <data name="AIAssistant_FileTooBig" xml:space="preserve">
+    <value>Dosya çok büyük</value>
+  </data>
+  <data name="AIAssistant_MBAtMost" xml:space="preserve">
+    <value>{0}: en fazla {1:0.#} MB.</value>
+  </data>
+  <data name="AIAssistant_NoteCreated" xml:space="preserve">
+    <value>#{0} notu oluşturuldu: {1}</value>
+  </data>
+  <data name="AIAssistant_TheModelOfThisSessionIs" xml:space="preserve">
+    <value>{0} {1}, bu oturumun modeli, artık kullanılamıyor: {2} ile devam ediliyor.</value>
+  </data>
+  <data name="AIAssistant_ChangingTheAIProviderStartsA" xml:space="preserve">
+    <value>Yapay zekâ sağlayıcısını değiştirmek yeni bir konuşma başlatır. Devam etmek istiyor musunuz?</value>
+  </data>
+  <data name="AIAssistant_TheConversationCouldNotBeSaved2" xml:space="preserve">
+    <value>Konuşma kaydedilemedi. Son iletilerini atmak istiyor musunuz?</value>
+  </data>
+  <data name="AiChatView_AskTheAssistantAnythingItCan" xml:space="preserve">
+    <value>Asistana her şeyi sorun. Notlarınızda arama yapıp sizin için görevler de oluşturabilir.</value>
+  </data>
+  <data name="AiChatView_Writing" xml:space="preserve">
+    <value>Yazılıyor</value>
+  </data>
+  <data name="AiSessionsList_Sessions" xml:space="preserve">
+    <value>Oturumlar</value>
+  </data>
+  <data name="AiSessionsList_NoSessionsYet" xml:space="preserve">
+    <value>Henüz oturum yok.</value>
+  </data>
+  <data name="Atlas_TheAIOfThisRepository" xml:space="preserve">
+    <value>Bu deponun yapay zekâsı</value>
+  </data>
+  <data name="Atlas_OnlyAnAdminChoosesTheAI" xml:space="preserve">
+    <value>Deponun yapay zekâ modellerini yalnızca bir Admin seçer.</value>
+  </data>
+  <data name="Atlas_OnlyAnAdminCreatesOrUpdates" xml:space="preserve">
+    <value>Anlamsal dizini yalnızca bir Admin oluşturur veya günceller.</value>
+  </data>
+  <data name="Atlas_OnlyAnAdminProcessesThePending" xml:space="preserve">
+    <value>Deponun bekleyen kaynaklarını yalnızca bir Admin işler.</value>
+  </data>
+  <data name="Atlas_OnlyAStaffUserOrHigher" xml:space="preserve">
+    <value>Özetleri yalnızca Staff veya üstü bir kullanıcı ister.</value>
+  </data>
+  <data name="Atlas_OnlyAProjectManagerOrAnAdmin" xml:space="preserve">
+    <value>Özetleri yalnızca bir ProjectManager veya Admin zamanlar.</value>
+  </data>
+  <data name="Atlas_OnlyAStaffUserOrHigher2" xml:space="preserve">
+    <value>Bilgiyi yalnızca Staff veya üstü bir kullanıcı çıkarır.</value>
+  </data>
+  <data name="Atlas_OnlyAProjectManagerOrAnAdmin2" xml:space="preserve">
+    <value>Aramayı yalnızca bir ProjectManager veya Admin değerlendirir.</value>
+  </data>
+  <data name="AtlasExtraction_Request" xml:space="preserve">
+    <value>İstek</value>
+  </data>
+  <data name="AtlasExtraction_Format" xml:space="preserve">
+    <value>Biçim</value>
+  </data>
+  <data name="AtlasExtraction_WhereToSearch" xml:space="preserve">
+    <value>Nerede aranacak</value>
+  </data>
+  <data name="AtlasExtraction_SearchIn" xml:space="preserve">
+    <value>Şurada ara</value>
+  </data>
+  <data name="AtlasExtraction_TheExtraction" xml:space="preserve">
+    <value>Çıkarım</value>
+  </data>
+  <data name="AtlasExtraction_TheAIWritesItInA" xml:space="preserve">
+    <value>Yapay zekâ bunu, okuduğu notlara atıf yaparak yeni bir nota yazar. Notlar değişmez.</value>
+  </data>
+  <data name="AtlasExtraction_SaveIn" xml:space="preserve">
+    <value>Şuraya kaydet</value>
+  </data>
+  <data name="AtlasExtraction_EstimatingTheAISplitsTheRequest" xml:space="preserve">
+    <value>Tahmin ediliyor: yapay zekâ isteği kavramlara ayırır ve KNote notları arar…</value>
+  </data>
+  <data name="AtlasExtraction_TheSavedExtractionsCouldNotBe" xml:space="preserve">
+    <value>Kayıtlı çıkarımlar okunamadı.</value>
+  </data>
+  <data name="AtlasExtraction_Date" xml:space="preserve">
+    <value>Tarih</value>
+  </data>
+  <data name="AtlasExtraction_Sources" xml:space="preserve">
+    <value>Kaynaklar</value>
+  </data>
+  <data name="AtlasExtraction_FromTo" xml:space="preserve">
+    <value>{0} ile {1:N0} arası.</value>
+  </data>
+  <data name="AtlasGlossaryProposals_TheProposedTermsCouldNotBe" xml:space="preserve">
+    <value>Önerilen terimler okunamadı.</value>
+  </data>
+  <data name="AtlasGlossarySection_TheTermsAcronymsAndProperNames" xml:space="preserve">
+    <value>Deponun terimleri, kısaltmaları ve özel adları. Yapay zekâ yalnızca konuşmada geçen terimleri alır.</value>
+  </data>
+  <data name="AtlasGlossarySection_TheGlossaryCouldNotBeRead" xml:space="preserve">
+    <value>Sözlük okunamadı.</value>
+  </data>
+  <data name="AtlasGlossarySection_Terms" xml:space="preserve">
+    <value>Terimler</value>
+  </data>
+  <data name="AtlasGlossarySection_OpenInTheEditor" xml:space="preserve">
+    <value>Düzenleyicide aç</value>
+  </data>
+  <data name="AtlasKNoteInstructionsDialog_KNoteSInstructions" xml:space="preserve">
+    <value>KNote'un talimatları · {0}</value>
+  </data>
+  <data name="AtlasKnowledge_TheKnowledgeBaseCouldNotBe" xml:space="preserve">
+    <value>Bilgi bankası okunamadı.</value>
+  </data>
+  <data name="AtlasKnowledge_Class" xml:space="preserve">
+    <value>Sınıf</value>
+  </data>
+  <data name="AtlasKnowledge_Card" xml:space="preserve">
+    <value>Kart</value>
+  </data>
+  <data name="AtlasKnowledge_Written" xml:space="preserve">
+    <value>Yazıldı</value>
+  </data>
+  <data name="AtlasKnowledge_TheOneWriteNowUpdateNow" xml:space="preserve">
+    <value>«Şimdi yaz», «Şimdi güncelle» ve «Yeniden yaz» komutlarının kullandığı.</value>
+  </data>
+  <data name="AtlasKnowledge_Notes" xml:space="preserve">
+    <value>Notlar</value>
+  </data>
+  <data name="AtlasKnowledge_Examples" xml:space="preserve">
+    <value>Örnekler</value>
+  </data>
+  <data name="AtlasKnowledge_Detail" xml:space="preserve">
+    <value>Ayrıntı</value>
+  </data>
+  <data name="AtlasKnowledge_Settings" xml:space="preserve">
+    <value>Ayarlar</value>
+  </data>
+  <data name="AtlasKnowledge_TheMostNotesACardReads" xml:space="preserve">
+    <value>Bir kartın okuduğu en fazla not sayısı, {0} ile {1} arası.</value>
+  </data>
+  <data name="AtlasKnowledge_CreatedWritesIt" xml:space="preserve">
+    <value>«{0}» oluşturuldu: onu «{1}» yazar.</value>
+  </data>
+  <data name="AtlasKnowledgeAddDialog_ChooseACard" xml:space="preserve">
+    <value>Bir kart seçin</value>
+  </data>
+  <data name="AtlasKnowledgeNewCardDialog_NewCard" xml:space="preserve">
+    <value>Yeni kart</value>
+  </data>
+  <data name="AtlasKnowledgeNewCardDialog_ACardOfTheKnowledgeBase" xml:space="preserve">
+    <value>Bilgi tabanının bir kartı: KNote onu, konudan bahseden notlardan yazar.</value>
+  </data>
+  <data name="AtlasKnowledgeNewCardDialog_TheSubjectOfTheCardA" xml:space="preserve">
+    <value>Kartın konusu: bir bilgisayar, bir kişi, bir şirket…</value>
+  </data>
+  <data name="AtlasKnowledgeNewCardDialog_Classes" xml:space="preserve">
+    <value>Sınıflar</value>
+  </data>
+  <data name="AtlasKnowledgeNewCardDialog_TheClassesOfTheProfileOf" xml:space="preserve">
+    <value>Deponun profilinin sınıfları.</value>
+  </data>
+  <data name="AtlasKnowledgeNewCardDialog_OtherClasses" xml:space="preserve">
+    <value>Diğer sınıflar</value>
+  </data>
+  <data name="AtlasKnowledgeNewCardDialog_SeparatedByCommas" xml:space="preserve">
+    <value>Virgülle ayrılmış.</value>
+  </data>
+  <data name="AtlasKnowledgeNewCardDialog_NotesToStartFrom" xml:space="preserve">
+    <value>Başlangıç notları</value>
+  </data>
+  <data name="AtlasKnowledgeNewCardDialog_OptionalTheNotesItStartsFrom" xml:space="preserve">
+    <value>İsteğe bağlı: başladığı notlar, numaralarıyla (#12, #34).</value>
+  </data>
+  <data name="AtlasKnowledgeNewCardDialog_Create" xml:space="preserve">
+    <value>Oluştur</value>
+  </data>
+  <data name="AtlasKnowledgeProposeDialog_Propose" xml:space="preserve">
+    <value>Öner</value>
+  </data>
+  <data name="AtlasNoisePolicy_TheNoisePolicyCouldNotBe" xml:space="preserve">
+    <value>Gürültü ilkesi okunamadı.</value>
+  </data>
+  <data name="AtlasNoisePolicy_OnlyAProjectManagerOrAnAdmin" xml:space="preserve">
+    <value>Gürültü politikasını yalnızca bir ProjectManager veya Admin değiştirir.</value>
+  </data>
+  <data name="AtlasNoisePolicy_NoteTypesLeftOut" xml:space="preserve">
+    <value>Dışarıda bırakılan not türleri</value>
+  </data>
+  <data name="AtlasNoisePolicy_TheRepositoryHasNoNoteTypes" xml:space="preserve">
+    <value>Deponun kendi not türleri yok.</value>
+  </data>
+  <data name="AtlasNoisePolicy_AddFolder" xml:space="preserve">
+    <value>Klasör ekle…</value>
+  </data>
+  <data name="AtlasNoisePolicy_NoFolderIsLeftOutEach" xml:space="preserve">
+    <value>Hiçbir klasör dışarıda bırakılmadı. Her klasör tek başına dışarıda bırakılır: alt klasörleri bırakılmaz.</value>
+  </data>
+  <data name="AtlasNoisePolicy_RemoveFromTheList" xml:space="preserve">
+    <value>Listeden kaldır</value>
+  </data>
+  <data name="AtlasNoisePolicy_CountAgain" xml:space="preserve">
+    <value>Yeniden say</value>
+  </data>
+  <data name="AtlasNoisePolicy_CountTheNotesAgainWithThe" xml:space="preserve">
+    <value>Notları, bu arada yapılan değişikliklerle yeniden say</value>
+  </data>
+  <data name="AtlasNoisePolicy_DiscardChanges" xml:space="preserve">
+    <value>Değişiklikleri at</value>
+  </data>
+  <data name="AtlasNoisePolicy_SavePolicy" xml:space="preserve">
+    <value>İlkeyi kaydet</value>
+  </data>
+  <data name="AtlasNoisePolicy_KNoteSOwnFoldersAreAlways" xml:space="preserve">
+    <value>KNote'un kendi klasörleri her zaman dışarıda bırakılır.</value>
+  </data>
+  <data name="AtlasPeriodSummary_FromTheBeginning" xml:space="preserve">
+    <value>Baştan</value>
+  </data>
+  <data name="AtlasPeriodSummary_TheFolderAndItsSubfolders" xml:space="preserve">
+    <value>Klasör ve alt klasörleri.</value>
+  </data>
+  <data name="AtlasPeriodSummary_Keywords" xml:space="preserve">
+    <value>Anahtar sözcükler</value>
+  </data>
+  <data name="AtlasPeriodSummary_AsInTheSearchToLeave" xml:space="preserve">
+    <value>Aramadaki gibi: bir sözcüğü dışarıda bırakmak için !, tırnak içinde ifadeler.</value>
+  </data>
+  <data name="AtlasPeriodSummary_ByMeaningAmongTheNotesOf" xml:space="preserve">
+    <value>Anlama göre, dönemin notları arasında.</value>
+  </data>
+  <data name="AtlasPeriodSummary_TheSelectionCouldNotBePrepared" xml:space="preserve">
+    <value>Seçim hazırlanamadı.</value>
+  </data>
+  <data name="AtlasPeriodSummary_NoteRelevance" xml:space="preserve">
+    <value>Not önemi (#{0})</value>
+  </data>
+  <data name="AtlasPeriodSummary_ReviewSelection" xml:space="preserve">
+    <value>Seçimi gözden geçir…</value>
+  </data>
+  <data name="AtlasPeriodSummary_Summary" xml:space="preserve">
+    <value>Özet</value>
+  </data>
+  <data name="AtlasPeriodSummary_TheAIReadsTheNotesThat" xml:space="preserve">
+    <value>Yapay zekâ dahil edilen notları gruplar hâlinde okur ve özeti «KNote Summary» klasöründe yeni bir nota yazar, onlara #123 olarak atıf yapar. Notlar değişmez.</value>
+  </data>
+  <data name="AtlasPeriodSummary_Subject" xml:space="preserve">
+    <value>Konu</value>
+  </data>
+  <data name="AtlasPeriodSummary_Classify" xml:space="preserve">
+    <value>Sınıflandır</value>
+  </data>
+  <data name="AtlasPeriodSummary_ReviewSelection2" xml:space="preserve">
+    <value>Seçimi gözden geçir</value>
+  </data>
+  <data name="AtlasPersonalization_TheContextTheAIReceivesIn" xml:space="preserve">
+    <value>Yapay zekânın bu depoda aldığı bağlam</value>
+  </data>
+  <data name="AtlasPersonalization_TheAIReceivesThisContextIn" xml:space="preserve">
+    <value>Yapay zekâ deponuzu tanıması için bu bağlamı her görevde alır: ne için olduğu, sözcük dağarcığı ve nasıl çalışmasını istediğiniz. Profil, sözlük ve talimatlar «KNote Atlas» klasörünün notlarıdır: onları not düzenleyicide yazarsınız ve yalnızca bir ProjectManager veya Admin kaydeder.</value>
+  </data>
+  <data name="AtlasProfileSection_ItTellsTheAIWhatThis" xml:space="preserve">
+    <value>Yapay zekâya bu deponun ne için olduğunu söyler. Yapay zekâ bunu tüm görevlerinde alır.</value>
+  </data>
+  <data name="AtlasProfileSection_TheProfileCouldNotBeRead" xml:space="preserve">
+    <value>Profil okunamadı.</value>
+  </data>
+  <data name="AtlasPromptSection_TheTextTheAIGetsAs" xml:space="preserve">
+    <value>Yapay zekânın aldığı metin, gönderildiği hâliyle. Test metninde geçen sözlük terimleri de eklenir.</value>
+  </data>
+  <data name="AtlasPromptSection_Task" xml:space="preserve">
+    <value>Görev</value>
+  </data>
+  <data name="AtlasPromptSection_TestText" xml:space="preserve">
+    <value>Test metni</value>
+  </data>
+  <data name="AtlasPromptSection_ShowItsTerms" xml:space="preserve">
+    <value>Terimlerini göster</value>
+  </data>
+  <data name="AtlasPromptSection_WhatTheAIReceivesCouldNot" xml:space="preserve">
+    <value>Yapay zekanın aldıkları bir araya getirilemedi.</value>
+  </data>
+  <data name="AtlasRepositoryModels_TheModelsEveryoneWorkingWithThis" xml:space="preserve">
+    <value>Bu depoyla çalışan herkesin kullandığı modeller: anlamına göre aramanın gömme modeli (tüm notları onunla dizinlenir) ve yapay zekâ görevleri için önerilen LLM. Her modelin nerede çalıştığı her kurulumda ayarlanır (yapay zekâ sağlayıcıları).</value>
+  </data>
+  <data name="AtlasRepositoryModels_TheModelsCouldNotBeRead" xml:space="preserve">
+    <value>Modeller okunamadı.</value>
+  </data>
+  <data name="AtlasRepositoryModels_EmbeddingModel" xml:space="preserve">
+    <value>Gömme modeli</value>
+  </data>
+  <data name="AtlasRepositoryModels_NoneNoSearchByMeaning" xml:space="preserve">
+    <value>Hiçbiri: anlama göre arama yok</value>
+  </data>
+  <data name="AtlasRepositoryModels_Dimensions" xml:space="preserve">
+    <value>Boyutlar</value>
+  </data>
+  <data name="AtlasRepositoryModels_EmptyTheModelSOwnFewer" xml:space="preserve">
+    <value>Boş: modelinki. Daha azı yalnızca bunun için yapılmış modellerde.</value>
+  </data>
+  <data name="AtlasRepositoryModels_QueryInstruction" xml:space="preserve">
+    <value>Sorgu talimatı</value>
+  </data>
+  <data name="AtlasRepositoryModels_SentBeforeEachSearchForThe" xml:space="preserve">
+    <value>Her aramadan önce, bunu bekleyen modeller için gönderilir (Qwen3-Embedding). Boş: yalnızca arama.</value>
+  </data>
+  <data name="AtlasRepositoryModels_RecommendedLLM" xml:space="preserve">
+    <value>Önerilen LLM</value>
+  </data>
+  <data name="AtlasRepositoryModels_None" xml:space="preserve">
+    <value>Hiçbiri</value>
+  </data>
+  <data name="AtlasRepositoryModels_SaveModels" xml:space="preserve">
+    <value>Modelleri kaydet</value>
+  </data>
+  <data name="AtlasRepositoryModels_APaidModelBuildingTheIndex" xml:space="preserve">
+    <value>Ücretli bir model: dizini oluşturmak her notun içeriğini sağlayıcıya gönderir.</value>
+  </data>
+  <data name="AtlasRepositoryModels_ChangingItMeansBuildingTheSemantic" xml:space="preserve">
+    <value>Değiştirmek, anlamsal dizini yeniden oluşturmak demektir.</value>
+  </data>
+  <data name="AtlasRepositoryModels_APaidModelTheAITasks" xml:space="preserve">
+    <value>Ücretli bir model: yapay zekâ görevleri notların içeriğini sağlayıcıya gönderir.</value>
+  </data>
+  <data name="AtlasRepositoryModels_OptionalTheModelTheAITasks" xml:space="preserve">
+    <value>İsteğe bağlı: bu deponun yapay zekâ görevlerinin kullanması gereken model.</value>
+  </data>
+  <data name="AtlasRepositoryModels_NotAvailableInThisServer" xml:space="preserve">
+    <value>{0} (bu sunucuda kullanılamaz)</value>
+  </data>
+  <data name="AtlasRepositoryModels_TheRepositoryUsesTheEmbeddingModel" xml:space="preserve">
+    <value>Depo {0} gömme modelini kullanıyor. Başka bir model veya başka boyutlarla anlamsal dizini yeniden oluşturulmalıdır. Değiştirilsin mi?</value>
+  </data>
+  <data name="AtlasRepositoryModels_ChangeTheEmbeddingModel" xml:space="preserve">
+    <value>Gömme modelini değiştir</value>
+  </data>
+  <data name="AtlasResources_WhatIsPendingCouldNotBe" xml:space="preserve">
+    <value>Bekleyenler okunamadı.</value>
+  </data>
+  <data name="AtlasReviewSelectionDialog_NoNote" xml:space="preserve">
+    <value>Not yok.</value>
+  </data>
+  <data name="AtlasReviewSelectionDialog_In" xml:space="preserve">
+    <value>İçinde</value>
+  </data>
+  <data name="AtlasReviewSelectionDialog_Reason" xml:space="preserve">
+    <value>Neden</value>
+  </data>
+  <data name="AtlasReviewSelectionDialog_Doubtful" xml:space="preserve">
+    <value>Şüpheli</value>
+  </data>
+  <data name="AtlasReviewSelectionDialog_Out" xml:space="preserve">
+    <value>Dışarıda</value>
+  </data>
+  <data name="AtlasReviewSourcesDialog_Read" xml:space="preserve">
+    <value>Okundu</value>
+  </data>
+  <data name="AtlasReviewSourcesDialog_Concept" xml:space="preserve">
+    <value>Kavram</value>
+  </data>
+  <data name="AtlasReviewSourcesDialog_Why" xml:space="preserve">
+    <value>Neden</value>
+  </data>
+  <data name="AtlasScheduledSummaries_New" xml:space="preserve">
+    <value>Yeni…</value>
+  </data>
+  <data name="AtlasScheduledSummaries_Edit" xml:space="preserve">
+    <value>Düzenle…</value>
+  </data>
+  <data name="AtlasScheduledSummaries_RunNow" xml:space="preserve">
+    <value>Şimdi çalıştır</value>
+  </data>
+  <data name="AtlasScheduledSummaries_OpenLastSummary" xml:space="preserve">
+    <value>Son özeti aç</value>
+  </data>
+  <data name="AtlasScheduledSummaries_NextTime" xml:space="preserve">
+    <value>Gelecek sefer</value>
+  </data>
+  <data name="AtlasScheduledSummaries_LastResult" xml:space="preserve">
+    <value>Son sonuç</value>
+  </data>
+  <data name="AtlasScheduledSummaries_NotEmailed" xml:space="preserve">
+    <value>E-postayla gönderilmedi</value>
+  </data>
+  <data name="AtlasScheduledSummaries_NewScheduledSummary" xml:space="preserve">
+    <value>Yeni zamanlanmış özet</value>
+  </data>
+  <data name="AtlasScheduledSummaries_EditScheduledSummary" xml:space="preserve">
+    <value>Zamanlanmış özeti düzenle</value>
+  </data>
+  <data name="AtlasScheduledSummaries_DeleteScheduledSummary" xml:space="preserve">
+    <value>Zamanlanmış özeti sil</value>
+  </data>
+  <data name="AtlasScheduledSummaryEdit_ScheduledSummary" xml:space="preserve">
+    <value>Zamanlanmış özet</value>
+  </data>
+  <data name="AtlasScheduledSummaryEdit_ANewScheduledSummary" xml:space="preserve">
+    <value>Yeni bir zamanlanmış özet.</value>
+  </data>
+  <data name="AtlasScheduledSummaryEdit_Frequency" xml:space="preserve">
+    <value>Sıklık</value>
+  </data>
+  <data name="AtlasScheduledSummaryEdit_Weekly" xml:space="preserve">
+    <value>Haftalık</value>
+  </data>
+  <data name="AtlasScheduledSummaryEdit_Monthly" xml:space="preserve">
+    <value>Aylık</value>
+  </data>
+  <data name="AtlasScheduledSummaryEdit_DayOfTheWeek" xml:space="preserve">
+    <value>Haftanın günü</value>
+  </data>
+  <data name="AtlasScheduledSummaryEdit_ItSummarizesThePreviousWeekMonday" xml:space="preserve">
+    <value>Önceki haftayı, pazartesiden pazara özetler.</value>
+  </data>
+  <data name="AtlasScheduledSummaryEdit_DayOfTheMonth" xml:space="preserve">
+    <value>Ayın günü</value>
+  </data>
+  <data name="AtlasScheduledSummaryEdit_From1To28ItSummarizes" xml:space="preserve">
+    <value>1 ile 28 arası. Önceki ayı özetler.</value>
+  </data>
+  <data name="AtlasScheduledSummaryEdit_OfTheInstallationThatMakesIt" xml:space="preserve">
+    <value>Onu yapan kurulumun.</value>
+  </data>
+  <data name="AtlasScheduledSummaryEdit_TheNotesOfThePeriodAs" xml:space="preserve">
+    <value>Dönemin notları, «Dönem özeti»ndeki gibi.</value>
+  </data>
+  <data name="AtlasScheduledSummaryEdit_EmptyTheNameAndTheDates" xml:space="preserve">
+    <value>Boş: dönemin adı ve tarihleri.</value>
+  </data>
+  <data name="AtlasScheduledSummaryEdit_EmailAddresses" xml:space="preserve">
+    <value>E-posta adresleri</value>
+  </data>
+  <data name="AtlasSemanticIndex_TheMeaningOfEveryNoteIts" xml:space="preserve">
+    <value>Anlamına göre aramanın kullandığı, deponun gömme modeliyle hesaplanan her notun anlamı (verileri, metni, görevleri ve açıklanan kaynakları). Değişen notlar her anlamına göre aramadan önce veya Şimdi güncelle ile güncellenir.</value>
+  </data>
+  <data name="AtlasSemanticIndex_TheStatusOfTheIndexCould" xml:space="preserve">
+    <value>Dizinin durumu okunamadı.</value>
+  </data>
+  <data name="AtlasSemanticIndex_TheRepositoryHasNoEmbeddingModel" xml:space="preserve">
+    <value>Deponun gömme modeli yok: dizinini oluşturmak için yukarıdan bir tane seçin.</value>
+  </data>
+  <data name="AtlasSemanticIndex_Rebuild" xml:space="preserve">
+    <value>Yeniden oluştur</value>
+  </data>
+  <data name="AtlasSemanticIndex_CreateIndex" xml:space="preserve">
+    <value>Dizin oluştur</value>
+  </data>
+  <data name="AtlasSemanticIndex_UpdateNow" xml:space="preserve">
+    <value>Şimdi güncelle</value>
+  </data>
+  <data name="AtlasSemanticIndex_RemoveThisIndex" xml:space="preserve">
+    <value>Bu dizini kaldır</value>
+  </data>
+  <data name="AtlasSemanticIndex_RemoveTheIndexOfTheModel" xml:space="preserve">
+    <value>{0} modelinin dizini ({1} parça) kaldırılsın mı?</value>
+  </data>
+  <data name="AtlasSemanticIndex_RemoveAnIndex" xml:space="preserve">
+    <value>Bir dizini kaldır</value>
+  </data>
+  <data name="AtlasTaskPromptsSection_EachTaskOfKNoteAtlasHas" xml:space="preserve">
+    <value>KNote Atlas'ın her görevinin KNote talimatları vardır. Bir talimat notu bu depoda onlara ekleme yapar ya da onların yerini alır (KNote'un sabit kuralları her zaman geçerlidir).</value>
+  </data>
+  <data name="AtlasTaskPromptsSection_TheTaskInstructionsCouldNotBe" xml:space="preserve">
+    <value>Görev talimatları okunamadı.</value>
+  </data>
+  <data name="AtlasTaskPromptsSection_Customize" xml:space="preserve">
+    <value>Özelleştir</value>
+  </data>
+  <data name="AtlasTaskPromptsSection_SeeKNoteS" xml:space="preserve">
+    <value>KNote'unkileri gör</value>
+  </data>
+  <data name="AtlasTaskPromptsSection_Added" xml:space="preserve">
+    <value>Eklendi (#{0})</value>
+  </data>
+  <data name="AtlasTaskPromptsSection_Replaced" xml:space="preserve">
+    <value>Değiştirildi (#{0})</value>
+  </data>
+  <data name="AtlasTaskPromptsSection_KNoteS" xml:space="preserve">
+    <value>KNote'unkiler</value>
+  </data>
+  <data name="SearchEvaluation_TestQueries" xml:space="preserve">
+    <value>Test sorguları</value>
+  </data>
+  <data name="SearchEvaluation_TheSearchesToMeasureWithThe" xml:space="preserve">
+    <value>Ölçülecek aramalar, bulmaları gereken notlarla birlikte, «KNote Atlas» klasörünün «Search test queries» notunda. Gerçekten yaptığınız aramaları, notlara bakmadan kendi kelimelerinizle yazın.</value>
+  </data>
+  <data name="SearchEvaluation_TheTestQueriesCouldNotBe" xml:space="preserve">
+    <value>Test sorguları okunamadı.</value>
+  </data>
+  <data name="SearchEvaluation_ReadAgain" xml:space="preserve">
+    <value>Yeniden oku</value>
+  </data>
+  <data name="SearchEvaluation_Indexes" xml:space="preserve">
+    <value>Dizinler</value>
+  </data>
+  <data name="SearchEvaluation_TheIndexesOfTheRepositoryTo" xml:space="preserve">
+    <value>Karşılaştırılacak depo dizinleri: geçerli olan ve diğer modellerden tutulanlar (deponun gömme modelini değiştirip geri dönerek bir tane oluşturun). Bu sunucuda modeli varsa bir dizin seçilebilir.</value>
+  </data>
+  <data name="SearchEvaluation_TheRepositoryHasNoSemanticIndex" xml:space="preserve">
+    <value>Deponun henüz anlamsal dizini yok (Yönetim paneli › KNote Atlas).</value>
+  </data>
+  <data name="SearchEvaluation_Current" xml:space="preserve">
+    <value> (geçerli)</value>
+  </data>
+  <data name="SearchEvaluation_ItsModelIsNotInThis" xml:space="preserve">
+    <value>· modeli bu sunucuda değil</value>
+  </data>
+  <data name="SearchEvaluation_Evaluate" xml:space="preserve">
+    <value>Değerlendir</value>
+  </data>
+  <data name="SearchEvaluation_SavedAs" xml:space="preserve">
+    <value>#{0} olarak kaydedildi</value>
+  </data>
+  <data name="SearchEvaluation_SaveAsNote" xml:space="preserve">
+    <value>Not olarak kaydet</value>
+  </data>
+  <data name="ChatRoom_ConnectAgain" xml:space="preserve">
+    <value>Yeniden bağlan</value>
+  </data>
+  <data name="ChatRoom_StopFollowingThisThread" xml:space="preserve">
+    <value>Bu konunun takibini bırak</value>
+  </data>
+  <data name="ChatRoom_NewThread" xml:space="preserve">
+    <value>Yeni konu</value>
+  </data>
+  <data name="ChatRoom_ChooseAThread" xml:space="preserve">
+    <value>Bir konu seçin</value>
+  </data>
+  <data name="ChatRoom_PickAThreadOnTheRight" xml:space="preserve">
+    <value>Okumak ve yazmak için sağdan bir konu seçin ya da yenisini başlatın.</value>
+  </data>
+  <data name="ChatRoom_WriteAMessageMarkdownOrPaste" xml:space="preserve">
+    <value>Bir ileti yazın (Markdown) veya bir görüntü yapıştırın ya da bırakın ... Göndermek için Enter, yeni satır için Shift+Enter</value>
+  </data>
+  <data name="ChatRoom_ChooseAThreadFirst" xml:space="preserve">
+    <value>Önce bir konu seçin</value>
+  </data>
+  <data name="ChatRoom_TheImageIsSentToThe" xml:space="preserve">
+    <value>Resim, gösterilen konuya gönderilir.</value>
+  </data>
+  <data name="ChatRoom_ImageTooBig" xml:space="preserve">
+    <value>Resim çok büyük</value>
+  </data>
+  <data name="ChatRoom_OnlyImages" xml:space="preserve">
+    <value>Yalnızca resimler</value>
+  </data>
+  <data name="ChatRoom_OnlyImagesPngJpgGifWebp" xml:space="preserve">
+    <value>Sohbet odasına yalnızca resimler (png, jpg, gif, webp) gönderilebilir.</value>
+  </data>
+  <data name="ChatRoom_Connected" xml:space="preserve">
+    <value>Bağlı</value>
+  </data>
+  <data name="ChatRoom_Connecting" xml:space="preserve">
+    <value>Bağlanıyor</value>
+  </data>
+  <data name="ChatRoom_Reconnecting" xml:space="preserve">
+    <value>Yeniden bağlanıyor</value>
+  </data>
+  <data name="ChatRoom_NotAllowed" xml:space="preserve">
+    <value>İzin verilmiyor</value>
+  </data>
+  <data name="ChatRoom_Disconnected" xml:space="preserve">
+    <value>Bağlantı kesildi</value>
+  </data>
+  <data name="ChatRoomThreadNew_ANewConversationOfTheChat" xml:space="preserve">
+    <value>Sohbet odasında, tüm Staff kullanıcılarına açık yeni bir konuşma.</value>
+  </data>
+  <data name="ChatRoomThreadNew_WhatTheThreadIsAboutIt" xml:space="preserve">
+    <value>Konunun ne hakkında olduğu. Daha sonra değiştirilemez.</value>
+  </data>
+  <data name="ChatRoomThreadsList_Threads" xml:space="preserve">
+    <value>Konular</value>
+  </data>
+  <data name="ChatRoomThreadsList_NoThreadsYet" xml:space="preserve">
+    <value>Henüz konu yok.</value>
+  </data>
+  <data name="ChatRoomThreadsList_StartTheFirstOneWithNew" xml:space="preserve">
+    <value>İlkini Yeni konu ile başlatın.</value>
+  </data>
+  <data name="ChatRoomThreadsList_FollowedItsNewMessagesAreNotified" xml:space="preserve">
+    <value>Takip ediliyor: yeni mesajları bildirilir</value>
+  </data>
+  <data name="AIAssistant_ImagesAreSentTo" xml:space="preserve">
+    <value>Resimler {0} adresine gönderilir.</value>
+  </data>
+  <data name="AtlasGlossarySection_NoGlossaryYet" xml:space="preserve">
+    <value>Bu deponun henüz bir sözlüğü yok.</value>
+  </data>
+  <data name="AtlasNoisePolicy_FoldersLeftOut" xml:space="preserve">
+    <value>Dışarıda bırakılan klasörler ({0})</value>
+  </data>
+  <data name="AtlasProfileSection_NoProfileYet" xml:space="preserve">
+    <value>Bu deponun henüz bir profili yok.</value>
+  </data>
+  <data name="AtlasProfileSection_Words" xml:space="preserve">
+    <value>{0} sözcük (önerilen: en fazla {1})</value>
+  </data>
+  <data name="AtlasRepositoryModels_NoEmbeddingsProvider" xml:space="preserve">
+    <value>Bu sunucuda {0} modeliyle bir embedding sağlayıcısı yok: anlama göre arama burada çalışmayacak.</value>
+  </data>
+  <data name="AtlasRepositoryModels_NoChatProvider" xml:space="preserve">
+    <value>Bu sunucuda {0} modeliyle bir sohbet sağlayıcısı yok: yapay zeka görevleri burada başka birini kullanacak.</value>
+  </data>
+  <data name="AtlasScheduledSummaries_NoRecommendedLlm" xml:space="preserve">
+    <value>{0}: bir tane olana kadar zamanlanmış özet yapılmaz.</value>
+  </data>
+  <data name="AtlasScheduledSummaries_MadeWith" xml:space="preserve">
+    <value>Deponun önerilen LLM'siyle yapıldı, {0}.</value>
+  </data>
+  <data name="AtlasScheduledSummaries_NotSent" xml:space="preserve">
+    <value>Gönderilmedi: {0}</value>
+  </data>
+  <data name="AtlasSemanticIndex_Model" xml:space="preserve">
+    <value>· model {0}</value>
+  </data>
+  <data name="AtlasSemanticIndex_NoEmbeddingsProvider" xml:space="preserve">
+    <value>Bu sunucuda {0} modeliyle bir embedding sağlayıcısı yok: dizin burada oluşturulamaz veya güncellenemez.</value>
+  </data>
+  <data name="AtlasSemanticIndex_IndexesOfOtherModels" xml:space="preserve">
+    <value>Diğer modellerin dizinleri</value>
+  </data>
+  <data name="AtlasSemanticIndex_KeptToCompare" xml:space="preserve">
+    <value>(karşılaştırmak için saklandı)</value>
+  </data>
+  <data name="AtlasSemanticIndex_NotesFragments" xml:space="preserve">
+    <value>{0} · {1} not · {2} parça</value>
+  </data>
+  <data name="SearchEvaluation_NotesFragments" xml:space="preserve">
+    <value>· {0} not · {1} parça</value>
+  </data>
+  <data name="SearchEvaluation_AndMore" xml:space="preserve">
+    <value>… ve {0} tane daha.</value>
+  </data>
+  <data name="SearchEvaluation_AlsoWithoutInstruction" xml:space="preserve">
+    <value>Sorgu talimatı olmadan da («{0}»)</value>
+  </data>
+  <data name="SearchEvaluation_QueryOf" xml:space="preserve">
+    <value>Sorgu {0} / {1}…</value>
+  </data>
+  <data name="AiSessionsList_Tokens" xml:space="preserve">
+    <value>{0} belirteç</value>
+  </data>
+  <data name="ChatRoom_Online" xml:space="preserve">
+    <value>{0} çevrimiçi</value>
+  </data>
+  <data name="ChatRoomThreadNew_TopicRequired" xml:space="preserve">
+    <value>Konu gereklidir.</value>
+  </data>
+  <data name="AttributeEdit_InvalidAttributeIdentifier" xml:space="preserve">
+    <value>Geçersiz öznitelik tanımlayıcısı.</value>
+  </data>
+  <data name="Attribute_AnAttributeIsAFieldThat" xml:space="preserve">
+    <value>Öznitelik, notların doldurabileceği bir alandır.</value>
+  </data>
+  <data name="Attribute_Behavior" xml:space="preserve">
+    <value>Davranış</value>
+  </data>
+  <data name="Attribute_WhatTheAttributeHoldsAndWhich" xml:space="preserve">
+    <value>Özniteliğin içerdiği ve hangi notlarda olduğu.</value>
+  </data>
+  <data name="Attribute_DataType" xml:space="preserve">
+    <value>Veri türü</value>
+  </data>
+  <data name="Attribute_OnlyTheNotesOfThisType" xml:space="preserve">
+    <value>Bunu yalnızca bu türdeki notlar içerir. Boş: tüm notlar.</value>
+  </data>
+  <data name="Attribute_AllTheNotes" xml:space="preserve">
+    <value>Tüm notlar</value>
+  </data>
+  <data name="Attribute_PositionAmongTheNoteSAttributes" xml:space="preserve">
+    <value>Notun öznitelikleri arasındaki konum.</value>
+  </data>
+  <data name="Attribute_RequiredValue" xml:space="preserve">
+    <value>Gerekli değer</value>
+  </data>
+  <data name="Attribute_ANoteCanTBeSaved" xml:space="preserve">
+    <value>O olmadan bir not kaydedilemez.</value>
+  </data>
+  <data name="Attribute_Values" xml:space="preserve">
+    <value>Değerler</value>
+  </data>
+  <data name="Attribute_TheTagsANoteCanChoose" xml:space="preserve">
+    <value>Bir notun seçebileceği etiketler (birden fazla).</value>
+  </data>
+  <data name="Attribute_TheValuesANoteCanChoose" xml:space="preserve">
+    <value>Bir notun seçebileceği değerler (bir tane).</value>
+  </data>
+  <data name="Attribute_AddValue" xml:space="preserve">
+    <value>Değer ekle</value>
+  </data>
+  <data name="Attribute_NoValuesYetAddTheFirst" xml:space="preserve">
+    <value>Henüz değer yok: ilkini ekleyin.</value>
+  </data>
+  <data name="Attribute_EditValue" xml:space="preserve">
+    <value>Değeri düzenle</value>
+  </data>
+  <data name="Attribute_DeleteValue" xml:space="preserve">
+    <value>Değeri sil</value>
+  </data>
+  <data name="Attribute_NewAttribute" xml:space="preserve">
+    <value>Yeni öznitelik</value>
+  </data>
+  <data name="Attribute_EditAttribute" xml:space="preserve">
+    <value>Özniteliği düzenle</value>
+  </data>
+  <data name="Attribute_ANewFieldForTheNotes" xml:space="preserve">
+    <value>Notlar için yeni bir alan.</value>
+  </data>
+  <data name="Attribute_SaveAttribute" xml:space="preserve">
+    <value>Özniteliği kaydet.</value>
+  </data>
+  <data name="Attribute_AreYouSureYouWantDelete" xml:space="preserve">
+    <value>Bu öznitelik tablo değeri silinsin mi, emin misiniz?</value>
+  </data>
+  <data name="Attribute_EditAttributeTabulatedValue" xml:space="preserve">
+    <value>Öznitelik tablo değerini düzenle</value>
+  </data>
+  <data name="AttributesIndex_NewAttribute" xml:space="preserve">
+    <value>Yeni öznitelik ...</value>
+  </data>
+  <data name="AttributesIndex_EditAttribute" xml:space="preserve">
+    <value>Özniteliği düzenle ...</value>
+  </data>
+  <data name="AttributesIndex_DeleteAttribute" xml:space="preserve">
+    <value>Özniteliği sil ...</value>
+  </data>
+  <data name="AttributesIndex_Required" xml:space="preserve">
+    <value>Gerekli</value>
+  </data>
+  <data name="AttributesIndex_AreYouSureYouWantDelete" xml:space="preserve">
+    <value>Öznitelik - {0}) silinsin mi, emin misiniz?</value>
+  </data>
+  <data name="AttributeValueEditor_NewValue" xml:space="preserve">
+    <value>Yeni değer</value>
+  </data>
+  <data name="AttributeValueEditor_PositionInTheListOfValues" xml:space="preserve">
+    <value>Değer listesindeki konum.</value>
+  </data>
+  <data name="AttributeValueEditor_EditAttributeTabulatedValue" xml:space="preserve">
+    <value>Öznitelik tablo değerini düzenle.</value>
+  </data>
+  <data name="AdminLogin_MyProfile" xml:space="preserve">
+    <value>Profilim</value>
+  </data>
+  <data name="AdminLogin_SignOut" xml:space="preserve">
+    <value>Oturumu kapat</value>
+  </data>
+  <data name="AdminLogin_Login" xml:space="preserve">
+    <value>Oturum aç</value>
+  </data>
+  <data name="ChangePassword_CurrentPassword" xml:space="preserve">
+    <value>Geçerli parola</value>
+  </data>
+  <data name="ChangePassword_NewPassword" xml:space="preserve">
+    <value>Yeni parola</value>
+  </data>
+  <data name="ChangePassword_ConfirmTheNewPassword" xml:space="preserve">
+    <value>Yeni parolayı onaylayın</value>
+  </data>
+  <data name="ChangePassword_YourSessionsInOtherBrowsersAnd" xml:space="preserve">
+    <value>Diğer tarayıcılardaki ve cihazlardaki oturumlarınız kapatılacak.</value>
+  </data>
+  <data name="ChangePassword_AtLeastCharactersNotYourUser" xml:space="preserve">
+    <value>En az {0} karakter, kullanıcı adınız olmamalı.</value>
+  </data>
+  <data name="ChangePassword_EnterYourCurrentPassword" xml:space="preserve">
+    <value>Geçerli parolanızı girin.</value>
+  </data>
+  <data name="ChangePassword_TheNewPasswordAndItsConfirmation" xml:space="preserve">
+    <value>Yeni parola ve onayı aynı değil.</value>
+  </data>
+  <data name="ChooseRepository_YourUserHasAccessToSeveral" xml:space="preserve">
+    <value>Kullanıcınızın birkaç depoya erişimi var.</value>
+  </data>
+  <data name="ChooseRepository_Repository" xml:space="preserve">
+    <value>Depo</value>
+  </data>
+  <data name="ChooseRepository_TheOneYouAreInIs" xml:space="preserve">
+    <value>İçinde bulunduğunuz seçilidir.</value>
+  </data>
+  <data name="ForgotPassword_WeLlSendYouALink" xml:space="preserve">
+    <value>Yenisini belirlemeniz için size bir bağlantı göndereceğiz.</value>
+  </data>
+  <data name="ForgotPassword_UserNameOrEmail" xml:space="preserve">
+    <value>Kullanıcı adı veya e-posta</value>
+  </data>
+  <data name="ForgotPassword_TheLinkGoesToTheEmail" xml:space="preserve">
+    <value>Bağlantı kullanıcınızın e-postasına gider.</value>
+  </data>
+  <data name="ForgotPassword_CheckYourInboxAndTheSpam" xml:space="preserve">
+    <value>Gelen kutunuzu (ve istenmeyen klasörünü) kontrol edin: bağlantı bir kez ve kısa bir süre çalışır.</value>
+  </data>
+  <data name="ForgotPassword_SendLink" xml:space="preserve">
+    <value>Bağlantı gönder</value>
+  </data>
+  <data name="ForgotPassword_EnterYourUserNameOrYour" xml:space="preserve">
+    <value>Kullanıcı adınızı veya e-postanızı girin.</value>
+  </data>
+  <data name="Login_SignInAgainToChooseAnother" xml:space="preserve">
+    <value>Başka bir depo seçmek için yeniden oturum açın.</value>
+  </data>
+  <data name="Login_WelcomeTo" xml:space="preserve">
+    <value>{0} uygulamasına hoş geldiniz.</value>
+  </data>
+  <data name="Login_UserName" xml:space="preserve">
+    <value>Kullanıcı adı</value>
+  </data>
+  <data name="Login_Password" xml:space="preserve">
+    <value>Parola</value>
+  </data>
+  <data name="Logout_Logout" xml:space="preserve">
+    <value>Oturumu kapat ...</value>
+  </data>
+  <data name="Register_CreateAccount" xml:space="preserve">
+    <value>Hesap oluştur</value>
+  </data>
+  <data name="Register_RegisterToUse" xml:space="preserve">
+    <value>{0} uygulamasını kullanmak için kaydolun.</value>
+  </data>
+  <data name="Register_ToSignIn" xml:space="preserve">
+    <value>Oturum açmak için.</value>
+  </data>
+  <data name="Register_FullName" xml:space="preserve">
+    <value>Tam ad</value>
+  </data>
+  <data name="Register_RegisterUser" xml:space="preserve">
+    <value>Kullanıcı kaydet</value>
+  </data>
+  <data name="ResetPassword_ThisLinkIsNotCompleteAsk" xml:space="preserve">
+    <value>Bu bağlantı eksik. Oturum açma penceresindeki "Parolanızı mı unuttunuz?" ile yeni bir tane isteyin.</value>
+  </data>
+  <data name="ResetPassword_YourNewPasswordIsSetAnd" xml:space="preserve">
+    <value>Yeni parolanız ayarlandı ve oturum açtınız.</value>
+  </data>
+  <data name="UserProfile_Account" xml:space="preserve">
+    <value>Hesap</value>
+  </data>
+  <data name="UserProfile_WhoYouAreAndHowTo" xml:space="preserve">
+    <value>Kim olduğunuz ve size nasıl ulaşılacağı.</value>
+  </data>
+  <data name="UserProfile_ToSignInOnlyAnAdministrator" xml:space="preserve">
+    <value>Oturum açmak için. Yalnızca bir yönetici değiştirebilir.</value>
+  </data>
+  <data name="UserProfile_WhereAForgottenPasswordIsReset" xml:space="preserve">
+    <value>Unutulan bir parolanın sıfırlandığı yer.</value>
+  </data>
+  <data name="UserProfile_NeededToChangeTheEmail" xml:space="preserve">
+    <value>E-postayı değiştirmek için gerekli.</value>
+  </data>
+  <data name="UserProfile_EnterYourCurrentPasswordToChange" xml:space="preserve">
+    <value>E-postayı değiştirmek için geçerli parolanızı girin.</value>
+  </data>
+  <data name="UserProfile_DoYouWantToLeaveAnd" xml:space="preserve">
+    <value>Ayrılıp değişikliklerinizi kaybetmek istiyor musunuz?</value>
+  </data>
+  <data name="HomeFolders_HomeFolders" xml:space="preserve">
+    <value>Ana klasörler</value>
+  </data>
+  <data name="LocalAiProviderEdit_AIProvider" xml:space="preserve">
+    <value>Yapay zekâ sağlayıcısı</value>
+  </data>
+  <data name="LocalAiProviderEdit_ANewAIProvider" xml:space="preserve">
+    <value>Yeni bir yapay zekâ sağlayıcısı.</value>
+  </data>
+  <data name="LocalAiProviderEdit_Alias" xml:space="preserve">
+    <value>Takma ad</value>
+  </data>
+  <data name="LocalAiProviderEdit_TheNameYouChooseItBy" xml:space="preserve">
+    <value>Onu seçtiğiniz ad.</value>
+  </data>
+  <data name="LocalAiProviderEdit_Kind" xml:space="preserve">
+    <value>Tür</value>
+  </data>
+  <data name="LocalAiProviderEdit_AChatModelTheAIAssistant" xml:space="preserve">
+    <value>Bir sohbet modeli (yapay zekâ asistanı) ya da bir gömme modeli (anlama göre arama).</value>
+  </data>
+  <data name="LocalAiProviderEdit_Chat" xml:space="preserve">
+    <value>Sohbet</value>
+  </data>
+  <data name="LocalAiProviderEdit_Embeddings" xml:space="preserve">
+    <value>Gömmeler</value>
+  </data>
+  <data name="LocalAiProviderEdit_Provider" xml:space="preserve">
+    <value>Sağlayıcı</value>
+  </data>
+  <data name="LocalAiProviderEdit_OnlyOllamaAndOpenAIOfferEmbedding" xml:space="preserve">
+    <value>Gömme modellerini yalnızca Ollama ve OpenAI sunar.</value>
+  </data>
+  <data name="LocalAiProviderEdit_Host" xml:space="preserve">
+    <value>Sunucu</value>
+  </data>
+  <data name="LocalAiProviderEdit_WhereOllamaRunsForExampleHttp" xml:space="preserve">
+    <value>Ollama'nın çalıştığı yer, örneğin http://localhost:11434.</value>
+  </data>
+  <data name="LocalAiProviderEdit_ContextSize" xml:space="preserve">
+    <value>Bağlam boyutu</value>
+  </data>
+  <data name="LocalAiProviderEdit_WebSearchAPIKey" xml:space="preserve">
+    <value>Web araması API anahtarı</value>
+  </data>
+  <data name="LocalAiProviderEdit_RemoveTheSavedWebSearchKey" xml:space="preserve">
+    <value>Kayıtlı web arama anahtarını kaldır</value>
+  </data>
+  <data name="LocalAiProviderEdit_APIKey" xml:space="preserve">
+    <value>API anahtarı</value>
+  </data>
+  <data name="LocalAiProviderEdit_SavedLeaveItEmptyToKeep" xml:space="preserve">
+    <value>Kayıtlı: korumak için boş bırakın.</value>
+  </data>
+  <data name="LocalAiProviderEdit_TheKeyTheProviderGivesYou" xml:space="preserve">
+    <value>Sağlayıcının size verdiği anahtar. Şifreli olarak tutulur.</value>
+  </data>
+  <data name="LocalAiProviderEdit_Test" xml:space="preserve">
+    <value>Test et</value>
+  </data>
+  <data name="LocalAiProviderEdit_Testing" xml:space="preserve">
+    <value>Test ediliyor...</value>
+  </data>
+  <data name="LocalAiProviderEdit_HowMuchTextTheModelReads" xml:space="preserve">
+    <value>Modelin bir kerede okuduğu metin miktarı, belirteç cinsinden (örneğin 131072). Boş: modelinki. Her değişiklik Ollama'nın modeli yeniden yüklemesine neden olur.</value>
+  </data>
+  <data name="LocalAiProviderEdit_OptionalTheKeyOfAnOllama" xml:space="preserve">
+    <value>İsteğe bağlı: asistanın internette arama yapabilmesi için bir ollama.com hesabının anahtarı (ollama.com web araması). Model yine Sunucu'nun belirttiği yerde çalışır. Şifreli olarak tutulur.</value>
+  </data>
+  <data name="LocalAiProviderEdit_TheEmbeddingModelForExampleQwen3" xml:space="preserve">
+    <value>Gömme modeli, örneğin qwen3-embedding:0.6b veya text-embedding-3-small.</value>
+  </data>
+  <data name="LocalAiProviderEdit_TheModelOfTheProviderFor" xml:space="preserve">
+    <value>Sağlayıcının modeli, örneğin gpt-4o-mini, claude-haiku-4-5 veya qwen3.5:9b.</value>
+  </data>
+  <data name="LocalAiProviders_AIProviders" xml:space="preserve">
+    <value>Yapay zekâ sağlayıcıları</value>
+  </data>
+  <data name="LocalAiProviders_TheAIModelsThisComputerUses" xml:space="preserve">
+    <value>Bu bilgisayarın kullandığı yapay zekâ modelleri (OpenAI, Anthropic veya Ollama): yapay zekâ asistanı için sohbet modelleri (ilki varsayılandır) ve anlamına göre arama için gömme modelleri.</value>
+  </data>
+  <data name="LocalAiProviders_AddProvider" xml:space="preserve">
+    <value>Sağlayıcı ekle</value>
+  </data>
+  <data name="LocalAiProviders_Paid" xml:space="preserve">
+    <value> (ücretli)</value>
+  </data>
+  <data name="LocalAiProviders_WebSearchKeySaved" xml:space="preserve">
+    <value>Web araması anahtarı kaydedildi</value>
+  </data>
+  <data name="LocalAiProviders_Saved" xml:space="preserve">
+    <value>Kaydedildi</value>
+  </data>
+  <data name="LocalAiProviders_MakeDefault" xml:space="preserve">
+    <value>Varsayılan yap</value>
+  </data>
+  <data name="LocalAiProviders_NewAIProvider" xml:space="preserve">
+    <value>Yeni yapay zekâ sağlayıcısı</value>
+  </data>
+  <data name="LocalAiProviders_EditAIProvider" xml:space="preserve">
+    <value>Yapay zekâ sağlayıcısını düzenle</value>
+  </data>
+  <data name="LocalAiProviders_RemoveTheAIProviderAndIts" xml:space="preserve">
+    <value>Yapay zekâ sağlayıcısı - {0} - ve API anahtarı kaldırılsın mı?</value>
+  </data>
+  <data name="LocalAiProviders_RemoveAIProvider" xml:space="preserve">
+    <value>Yapay zekâ sağlayıcısını kaldır</value>
+  </data>
+  <data name="LocalEmailSettings_EMail" xml:space="preserve">
+    <value>E-posta</value>
+  </data>
+  <data name="LocalEmailSettings_TheAccountTheEmailAlarmsAre" xml:space="preserve">
+    <value>E-posta alarmlarının gönderildiği hesap. Her depoda açılırlar: Arka plan işleri › Zamanlanmış › Ayarlar. Gmail bir uygulama parolası gerektirir (kılavuza bakın).</value>
+  </data>
+  <data name="LocalEmailSettings_SMTPServer" xml:space="preserve">
+    <value>SMTP sunucusu</value>
+  </data>
+  <data name="LocalEmailSettings_Port" xml:space="preserve">
+    <value>Bağlantı noktası</value>
+  </data>
+  <data name="LocalEmailSettings_SenderSAddress" xml:space="preserve">
+    <value>Gönderenin adresi</value>
+  </data>
+  <data name="LocalEmailSettings_SenderSName" xml:space="preserve">
+    <value>Gönderenin adı</value>
+  </data>
+  <data name="LocalEmailSettings_EmptyTheSenderSAddress" xml:space="preserve">
+    <value>Boş: gönderenin adresi.</value>
+  </data>
+  <data name="LocalEmailSettings_KeptEncrypted" xml:space="preserve">
+    <value>Şifreli olarak tutulur.</value>
+  </data>
+  <data name="LocalEmailSettings_SecureConnectionSSLTLS" xml:space="preserve">
+    <value>Güvenli bağlantı (SSL/TLS)</value>
+  </data>
+  <data name="LocalEmailSettings_SaveEMail" xml:space="preserve">
+    <value>E-postayı kaydet</value>
+  </data>
+  <data name="LocalRepositories_Repositories" xml:space="preserve">
+    <value>Depolar</value>
+  </data>
+  <data name="LocalRepositories_TheNotebooksOfThisComputerUnlinking" xml:space="preserve">
+    <value>Bu bilgisayarın not defterleri. Birinin bağlantısını kaldırmak onu yalnızca listeden çıkarır: veritabanı asla silinmez.</value>
+  </data>
+  <data name="LocalRepositories_NewRepository" xml:space="preserve">
+    <value>Yeni depo</value>
+  </data>
+  <data name="LocalRepositories_LinkExistingDatabase" xml:space="preserve">
+    <value>Mevcut veritabanını bağla</value>
+  </data>
+  <data name="LocalRepositories_LinkSQLServer" xml:space="preserve">
+    <value>SQL Server bağla</value>
+  </data>
+  <data name="LocalRepositories_NotOpen" xml:space="preserve">
+    <value>Açık değil</value>
+  </data>
+  <data name="LocalRepositories_Database" xml:space="preserve">
+    <value>Veritabanı</value>
+  </data>
+  <data name="LocalRepositories_ResourcesFolder" xml:space="preserve">
+    <value>Kaynaklar klasörü</value>
+  </data>
+  <data name="LocalRepositories_Rename" xml:space="preserve">
+    <value>Yeniden adlandır</value>
+  </data>
+  <data name="LocalRepositories_Unlink" xml:space="preserve">
+    <value>Bağlantıyı kaldır</value>
+  </data>
+  <data name="LocalRepositories_UnlinkTheRepositoryItIsOnly" xml:space="preserve">
+    <value>- {0} - deposunun bağlantısı kaldırılsın mı? Yalnızca listeden kaldırılır: veritabanı ({1}) silinmez.</value>
+  </data>
+  <data name="LocalRepositoryAdd_DatabaseFile" xml:space="preserve">
+    <value>Veritabanı dosyası</value>
+  </data>
+  <data name="LocalRepositoryAdd_TheFullPathOfTheDb" xml:space="preserve">
+    <value>Bu bilgisayardaki .db dosyasının tam yolu, örneğin masaüstü uygulamasının veritabanı.</value>
+  </data>
+  <data name="LocalRepositoryAdd_ConnectionString" xml:space="preserve">
+    <value>Bağlantı dizesi</value>
+  </data>
+  <data name="LocalRepositoryAdd_AsInTheDesktopAppIt" xml:space="preserve">
+    <value>Masaüstü uygulamasındaki gibi. Şifreli olarak saklanır.</value>
+  </data>
+  <data name="LocalRepositoryAdd_AsTheAppShowsIt" xml:space="preserve">
+    <value>Uygulamanın gösterdiği gibi.</value>
+  </data>
+  <data name="LocalRepositoryAdd_EmptyTheNameKeptInThe" xml:space="preserve">
+    <value>Boş: veritabanında tutulan ad.</value>
+  </data>
+  <data name="LocalRepositoryAdd_ORM" xml:space="preserve">
+    <value>ORM</value>
+  </data>
+  <data name="LocalRepositoryAdd_HowTheDatabaseIsReadEntity" xml:space="preserve">
+    <value>Veritabanının nasıl okunacağı. Dapper'a ihtiyacınız olduğunu bilmiyorsanız Entity Framework.</value>
+  </data>
+  <data name="LocalRepositoryAdd_WhereTheImagesAndAttachedFiles" xml:space="preserve">
+    <value>Notlarının görüntülerinin ve ekli dosyalarının bulunduğu yer.</value>
+  </data>
+  <data name="LocalRepositoryAdd_InTheDesktopAppTheResources" xml:space="preserve">
+    <value>Masaüstü uygulamasında deponun kaynaklar klasörü. Boş: veri klasöründe yeni bir klasör.</value>
+  </data>
+  <data name="LocalRepositoryAdd_Container" xml:space="preserve">
+    <value>Kapsayıcı</value>
+  </data>
+  <data name="LocalRepositoryAdd_TheFolderInsideItTheDesktop" xml:space="preserve">
+    <value>İçindeki klasör (masaüstü uygulamasının varsayılanı: KntCntResources).</value>
+  </data>
+  <data name="LocalRepositoryAdd_Link" xml:space="preserve">
+    <value>Bağlantı</value>
+  </data>
+  <data name="LocalRepositoryAdd_LinkSQLServerDatabase" xml:space="preserve">
+    <value>SQL Server veritabanı bağla</value>
+  </data>
+  <data name="LocalRepositoryAdd_ASQLiteDatabaseOfThisComputer" xml:space="preserve">
+    <value>Bu bilgisayarın bir SQLite veritabanı.</value>
+  </data>
+  <data name="LocalRepositoryAdd_ADatabaseOfASQLServer" xml:space="preserve">
+    <value>Bir SQL Server veritabanı.</value>
+  </data>
+  <data name="LocalRepositoryAdd_AnEmptySQLiteDatabaseInThe" xml:space="preserve">
+    <value>Veri klasöründe boş bir SQLite veritabanı.</value>
+  </data>
+  <data name="LocalRepositoryRename_KeptInTheRepositorySDatabase" xml:space="preserve">
+    <value>Deponun veritabanında tutulur: masaüstü uygulaması da gösterir.</value>
+  </data>
+  <data name="LocalServerSettings_LocalServer" xml:space="preserve">
+    <value>Yerel sunucu</value>
+  </data>
+  <data name="LocalServerSettings_KNoteLocalRunsInThisComputer" xml:space="preserve">
+    <value>KNote Local yalnızca bu bilgisayarda çalışır. Notlarınız, ayarlarınız ve günlükleriniz onun veri klasöründedir.</value>
+  </data>
+  <data name="LocalServerSettings_TheLocalServerHasStoppedTo" xml:space="preserve">
+    <value>Yerel sunucu durdu. KNote'u yeniden kullanmak için başlatıcısından (KNote simgesi) açın.</value>
+  </data>
+  <data name="LocalServerSettings_Address" xml:space="preserve">
+    <value>Adres</value>
+  </data>
+  <data name="LocalServerSettings_DataFolder" xml:space="preserve">
+    <value>Veri klasörü</value>
+  </data>
+  <data name="LocalServerSettings_AppliesTheNextTimeTheLocal" xml:space="preserve">
+    <value>Yerel sunucu bir sonraki başlatıldığında uygulanır.</value>
+  </data>
+  <data name="LocalServerSettings_StopTheLocalServerKNoteWon" xml:space="preserve">
+    <value>Yerel sunucu durdurulsun mu? KNote, başlatıcısından yeniden açana kadar çalışmaz.</value>
+  </data>
+  <data name="LocalServerSettings_Stop" xml:space="preserve">
+    <value>Durdur</value>
+  </data>
+  <data name="LocalSettingsIndex_SettingsOfKNoteLocalInThis" xml:space="preserve">
+    <value>Bu bilgisayardaki KNote Local ayarları</value>
+  </data>
+  <data name="TraceNoteTypeEdit_EditTraceNoteType" xml:space="preserve">
+    <value>Bağlantı türünü düzenle</value>
+  </data>
+  <data name="TraceNoteTypeEdit_LoadingTraceNoteType" xml:space="preserve">
+    <value>Bağlantı türü yükleniyor ...</value>
+  </data>
+  <data name="TraceNoteTypeEdit_InvalidTraceNoteTypeIdentifier" xml:space="preserve">
+    <value>Geçersiz bağlantı türü tanımlayıcısı.</value>
+  </data>
+  <data name="TraceNoteType_ATypeSaysWhatATrace" xml:space="preserve">
+    <value>Bir tür, iki not arasındaki bağlantının ne anlama geldiğini söyler (bağlıdır, izler, yineler...).</value>
+  </data>
+  <data name="TraceNoteType_ANewTypeOfTraceBetween" xml:space="preserve">
+    <value>Notlar arasında yeni bir bağlantı türü.</value>
+  </data>
+  <data name="TraceNoteType_SaveTraceNoteType" xml:space="preserve">
+    <value>Bağlantı türünü kaydet.</value>
+  </data>
+  <data name="TraceNoteTypeNew_NewTraceNoteType" xml:space="preserve">
+    <value>Yeni bağlantı türü</value>
+  </data>
+  <data name="TraceNoteTypesIndex_NewType" xml:space="preserve">
+    <value>Yeni tür ...</value>
+  </data>
+  <data name="TraceNoteTypesIndex_EditType" xml:space="preserve">
+    <value>Türü düzenle ...</value>
+  </data>
+  <data name="TraceNoteTypesIndex_DeleteType" xml:space="preserve">
+    <value>Türü sil ...</value>
+  </data>
+  <data name="TraceNoteTypesIndex_AreYouSureYouWantDelete" xml:space="preserve">
+    <value>Bağlantı türü - {0} - silinsin mi, emin misiniz?</value>
+  </data>
+  <data name="TypeEdit_EditNoteType" xml:space="preserve">
+    <value>Not türünü düzenle</value>
+  </data>
+  <data name="TypeEdit_LoadingNoteType" xml:space="preserve">
+    <value>Not türü yükleniyor ...</value>
+  </data>
+  <data name="TypeEdit_InvalidNoteTypeIdentifier" xml:space="preserve">
+    <value>Geçersiz not türü tanımlayıcısı.</value>
+  </data>
+  <data name="Type_ATypeGroupsNotesThatShare" xml:space="preserve">
+    <value>Bir tür, öznitelikleri ortak olan notları gruplar.</value>
+  </data>
+  <data name="Type_ANewTypeOfNote" xml:space="preserve">
+    <value>Yeni bir not türü.</value>
+  </data>
+  <data name="Type_SaveNoteType" xml:space="preserve">
+    <value>Not türünü kaydet.</value>
+  </data>
+  <data name="TypeNew_NewNoteType" xml:space="preserve">
+    <value>Yeni not türü</value>
+  </data>
+  <data name="TypesIndex_AreYouSureYouWantDelete" xml:space="preserve">
+    <value>Not türü - {0}) silinsin mi, emin misiniz?</value>
+  </data>
+  <data name="UserEdit_EditUser" xml:space="preserve">
+    <value>Kullanıcıyı düzenle</value>
+  </data>
+  <data name="UserEdit_InvalidUserIdentifier" xml:space="preserve">
+    <value>Geçersiz kullanıcı tanımlayıcısı.</value>
+  </data>
+  <data name="User_WhoTheUserIsAndHow" xml:space="preserve">
+    <value>Kullanıcının kim olduğu ve ona nasıl ulaşılacağı.</value>
+  </data>
+  <data name="User_Roles" xml:space="preserve">
+    <value>Roller</value>
+  </data>
+  <data name="User_WhatTheUserCanDoThe" xml:space="preserve">
+    <value>Kullanıcının yapabilecekleri. Seçilen en yüksek rol geçerlidir.</value>
+  </data>
+  <data name="User_ANewUserOfTheApp" xml:space="preserve">
+    <value>Uygulamanın yeni bir kullanıcısı.</value>
+  </data>
+  <data name="User_ReadsTheNotes" xml:space="preserve">
+    <value>Notları okur.</value>
+  </data>
+  <data name="User_CreatesAndEditsNotesAndUses" xml:space="preserve">
+    <value>Not oluşturur ve düzenler, yapay zekâ asistanını kullanır.</value>
+  </data>
+  <data name="User_AlsoManagesFoldersAndNoteTypes" xml:space="preserve">
+    <value>Klasörleri ve not türlerini de yönetir.</value>
+  </data>
+  <data name="User_ManagesEverythingUsersIncluded" xml:space="preserve">
+    <value>Kullanıcılar dahil her şeyi yönetir.</value>
+  </data>
+  <data name="User_SaveUser" xml:space="preserve">
+    <value>Kullanıcıyı kaydet.</value>
+  </data>
+  <data name="UserNew_NewUser" xml:space="preserve">
+    <value>Yeni kullanıcı</value>
+  </data>
+  <data name="UserSetPassword_TheSessionsTheUserHasOpen" xml:space="preserve">
+    <value>Kullanıcının açık oturumları kapatılacak. Yeni parolayı ona güvenli bir şekilde iletin.</value>
+  </data>
+  <data name="UsersIndex_NewUser" xml:space="preserve">
+    <value>Yeni kullanıcı ...</value>
+  </data>
+  <data name="UsersIndex_EditUser" xml:space="preserve">
+    <value>Kullanıcıyı düzenle ...</value>
+  </data>
+  <data name="UsersIndex_DeleteUser" xml:space="preserve">
+    <value>Kullanıcıyı sil ...</value>
+  </data>
+  <data name="UsersIndex_AreYouSureYouWantDelete" xml:space="preserve">
+    <value>Kullanıcı - {0} - ({1}) silinsin mi, emin misiniz?</value>
+  </data>
+  <data name="ResetPassword_SetIn" xml:space="preserve">
+    <value>Yeni parolanız şurada ayarlandı: {0}.</value>
+  </data>
+  <data name="NoteKResources_CountOne" xml:space="preserve">
+    <value>{0} kaynak</value>
+  </data>
+  <data name="NoteKResources_CountMany" xml:space="preserve">
+    <value>{0} kaynak</value>
+  </data>
+  <data name="NoteKTasks_CountOne" xml:space="preserve">
+    <value>{0} görev</value>
+  </data>
+  <data name="NoteKTasks_CountMany" xml:space="preserve">
+    <value>{0} görev</value>
+  </data>
+  <data name="NoteKMessages_CountOne" xml:space="preserve">
+    <value>{0} alarm</value>
+  </data>
+  <data name="NoteKMessages_CountMany" xml:space="preserve">
+    <value>{0} alarm</value>
+  </data>
+  <data name="NoteTraceNotes_CountOne" xml:space="preserve">
+    <value>{0} bağlantı</value>
+  </data>
+  <data name="NoteTraceNotes_CountMany" xml:space="preserve">
+    <value>{0} bağlantı</value>
+  </data>
+  <data name="NotesAlarmsCalendar_ActivationsOne" xml:space="preserve">
+    <value>{0} etkinleşme</value>
+  </data>
+  <data name="NotesAlarmsCalendar_ActivationsMany" xml:space="preserve">
+    <value>{0} etkinleşme</value>
+  </data>
+  <data name="AlarmNoticesPanel_CountOne" xml:space="preserve">
+    <value>{0} bildirim</value>
+  </data>
+  <data name="AlarmNoticesPanel_CountMany" xml:space="preserve">
+    <value>{0} bildirim</value>
+  </data>
+  <data name="Attribute_ValuesCountOne" xml:space="preserve">
+    <value>{0} değer</value>
+  </data>
+  <data name="Attribute_ValuesCountMany" xml:space="preserve">
+    <value>{0} değer</value>
+  </data>
+  <data name="SearchEvaluation_QueriesOne" xml:space="preserve">
+    <value>{0} sorgu</value>
+  </data>
+  <data name="SearchEvaluation_QueriesMany" xml:space="preserve">
+    <value>{0} sorgu</value>
+  </data>
+  <data name="NotesTasksPanel_DaysOne" xml:space="preserve">
+    <value>{0} gün</value>
+  </data>
+  <data name="NotesTasksPanel_DaysMany" xml:space="preserve">
+    <value>{0} gün</value>
+  </data>
+  <data name="NotesTasksPanel_WeeksOne" xml:space="preserve">
+    <value>{0} hafta</value>
+  </data>
+  <data name="NotesTasksPanel_WeeksMany" xml:space="preserve">
+    <value>{0} hafta</value>
+  </data>
+  <data name="NotesTasksPanel_MonthsOne" xml:space="preserve">
+    <value>{0} ay</value>
+  </data>
+  <data name="NotesTasksPanel_MonthsMany" xml:space="preserve">
+    <value>{0} ay</value>
+  </data>
+  <data name="NotesTasksPanel_Back" xml:space="preserve">
+    <value>{0} geri</value>
+  </data>
+  <data name="NotesTasksPanel_Forward" xml:space="preserve">
+    <value>{0} ileri</value>
+  </data>
+  <data name="FolderNotesOrderEditor_DirectionAscending" xml:space="preserve">
+    <value>artan</value>
+  </data>
+  <data name="FolderNotesOrderEditor_DirectionDescending" xml:space="preserve">
+    <value>azalan</value>
+  </data>
+  <data name="NoteKTasks_ResolvedOne" xml:space="preserve">
+    <value> · {0} çözüldü</value>
+  </data>
+  <data name="NoteKMessages_ActivatedOne" xml:space="preserve">
+    <value> · {0} etkinleştirildi</value>
+  </data>
+  <data name="FolderDialogs_No" xml:space="preserve">
+    <value>Hayır</value>
+  </data>
+  <data name="Schedule_TimeOfDay" xml:space="preserve">
+    <value>Saat</value>
+  </data>
+  <data name="ChatRoom_NoMessagesYet" xml:space="preserve">
+    <value>Henüz mesaj yok: ilkini yazın.</value>
+  </data>
+  <data name="NotesFilter_FilteredNotes" xml:space="preserve">
+    <value>Filtrelenen notlar</value>
+  </data>
+  <data name="NotesList_NoNotesYet" xml:space="preserve">
+    <value>Burada henüz not yok</value>
+  </data>
+  <data name="NoteTraceNotes_EditRelation" xml:space="preserve">
+    <value>Bağlantıyı düzenle</value>
+  </data>
+  <data name="NoteTraceNotes_RemoveRelation" xml:space="preserve">
+    <value>Bağlantıyı kaldır</value>
+  </data>
+  <data name="EntityList_CouldNotBeLoaded" xml:space="preserve">
+    <value>Liste yüklenemedi.</value>
+  </data>
+  <data name="KntActionsMenu_Actions" xml:space="preserve">
+    <value>İşlemler ...</value>
+  </data>
+  <data name="KntFolderPicker_ResetFolder" xml:space="preserve">
+    <value>Klasörü sıfırla</value>
+  </data>
+  <data name="KntReportPreview_Generating" xml:space="preserve">
+    <value>Rapor oluşturuluyor ...</value>
+  </data>
+</root>

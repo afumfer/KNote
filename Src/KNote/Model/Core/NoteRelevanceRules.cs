@@ -2,6 +2,7 @@ using System;
 using System.Collections.Generic;
 using System.Linq;
 using KNote.Model.Dto;
+using KNote.Model.Resources;
 
 namespace KNote.Model.Core;
 
@@ -20,10 +21,7 @@ public static class NoteRelevanceRules
     public const int OutWords = 10;
     public const int DoubtfulWords = 40;
 
-    public const string SelectionHelp = "The notes modified in the period or with task activity in it (a task that started or ended), " +
-        "of the folder and its subfolders, with the keywords and about what «Talks about…» says, if given. Each one goes in, is doubtful " +
-        "or stays out, with its reason; KNote's own notes are always out. «Review selection» shows them and lets you change them: " +
-        "the changes are remembered for the next summaries, without touching the notes.";
+    public static string SelectionHelp => KntTexts.NoteRelevance_TheNotesModifiedInThePeriod;
 
     public sealed record Signals(int Words, int Tasks, int TasksWithActivity, int Resources, int Relations, int CitedBy, bool LeftTheSameDay)
     {
@@ -80,7 +78,7 @@ public static class NoteRelevanceRules
     {
         ArgumentNullException.ThrowIfNull(note);
         if (noise == EnumNoiseReason.KNoteNote)
-            throw new ArgumentException("KNote's own notes are not in the selection.", nameof(noise));
+            throw new ArgumentException(KntTexts.NoteRelevance_KNoteSOwnNotesAreNot, nameof(noise));
 
         var (computed, reason, source) = noise switch
         {
@@ -135,10 +133,10 @@ public static class NoteRelevanceRules
         if (selection == null)
             return "";
         var text = selection.Notes.Count == 0 && selection.KNoteNotes == 0
-            ? "No note was modified or had task activity in the period, with these filters."
-            : $"{selection.In:N0} in, {selection.Doubtful:N0} doubtful, {selection.Out:N0} out.";
+            ? KntTexts.NoteRelevance_NoNoteWasModifiedOrHad
+            : string.Format(KntTexts.NoteRelevance_InDoubtfulOut, selection.In, selection.Doubtful, selection.Out);
         if (selection.KNoteNotes > 0)
-            text += $" {Count(selection.KNoteNotes, "note")} of KNote's own, always out, are not listed.";
+            text += " " + Count(selection.KNoteNotes, KntTexts.NoteRelevance_KNoteNotesOne, KntTexts.NoteRelevance_KNoteNotesMany);
         // J6, T5: «Talks about…» asked for the update of the semantic index in the background.
         if (selection.IndexBeingUpdated)
             text += " " + SemanticIndexTexts.SelectionBeingUpdated;
@@ -149,7 +147,8 @@ public static class NoteRelevanceRules
 
     /// <summary>What «Review selection» would keep (both apps).</summary>
     public static string ChangesText(int included, int total, int changes) =>
-        $"{included:N0} of {total:N0} notes would go into the summary" + (changes == 0 ? "." : $" · {Count(changes, "change")} to keep.");
+        string.Format(KntTexts.NoteRelevance_OfNotesWouldGoIntoThe, included, total) + (changes == 0 ? "."
+            : " · " + Count(changes, KntTexts.NoteRelevance_ChangesOne, KntTexts.NoteRelevance_ChangesMany));
 
     // The signals and, for a doubtful note, the answer of the AI (2.4), if it is still valid (the caller checks its fingerprint).
     private static (EnumSelectionDecision, string, EnumSelectionSource) Signal(Signals signals, RelevanceAiAnswerDto aiAnswer)
@@ -173,5 +172,8 @@ public static class NoteRelevanceRules
         return Convert.ToHexString(hash, 0, 8).ToLowerInvariant();
     }
 
+    // In the reasons, which are kept in English.
     private static string Count(int count, string noun) => count == 1 ? $"1 {noun}" : $"{count:N0} {noun}s";
+
+    private static string Count(int count, string one, string many) => count == 1 ? one : string.Format(many, count);
 }

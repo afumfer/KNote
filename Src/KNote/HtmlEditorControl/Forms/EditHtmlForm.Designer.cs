@@ -55,7 +55,7 @@ namespace MSDN.Html.Editor
             this.bOK.Name = "bOK";
             this.bOK.Size = new System.Drawing.Size(75, 23);
             this.bOK.TabIndex = 1;
-            this.bOK.Text = "&Aceptar";
+            this.bOK.Text = "&OK";
             // 
             // bCancel
             // 
@@ -65,7 +65,7 @@ namespace MSDN.Html.Editor
             this.bCancel.Name = "bCancel";
             this.bCancel.Size = new System.Drawing.Size(75, 23);
             this.bCancel.TabIndex = 2;
-            this.bCancel.Text = "&Cancelar";
+            this.bCancel.Text = "&Cancel";
             // 
             // EditHtmlForm
             // 

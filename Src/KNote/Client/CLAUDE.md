@@ -101,6 +101,10 @@ cambia también `ClientWin` y el JSON de la API.
   `new Dictionary<string, object?>()`.
 - **Tooltips** con `tooltipService.Open(...)`, no con `title`.
 - **La Web no menciona `ClientWin` en la interfaz.**
+- **Textos** (ver `Docs/Dev/Localizacion.md`): en `Resources/WebTexts.resx`, con sus traducciones (`@WebTexts.Clave`), nunca
+  literales en las páginas; `[Required]` con `ErrorMessageResourceType = typeof(WebTexts)`. Un componente de Radzen nuevo: sus claves
+  en `Resources/RadzenTexts.resx` (para los idiomas que Radzen no trae, `Helpers/RadzenTextsLocalizer`). Los textos de `index.html`
+  antes de arrancar, en `js/knt-language.js`. El idioma se aplica en `Program.cs` antes de `RunAsync`; cambiarlo vuelve a abrir la app.
 
 ## Páginas y ventanas
 

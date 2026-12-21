@@ -3,6 +3,7 @@ using KNote.Model;
 using KNote.Reports;
 using KNote.Service.Core;
 using Microsoft.Extensions.Logging;
+using KNote.ClientWin.Resources;
 
 namespace KNote.ClientWin.Controllers;
 
@@ -42,7 +43,7 @@ public class ReportPreviewCtrl : CtrlViewBase<IViewBase>
 
     public ReportPreviewCtrl(Store store) : base(store)
     {
-        ControllerName = "Report preview";
+        ControllerName = WinTexts.ReportPreviewForm_Text;
     }
 
     #endregion
@@ -97,13 +98,13 @@ public class ReportPreviewCtrl : CtrlViewBase<IViewBase>
     public void PdfSaved(string pdfPath)
     {
         LastExportFolder = Path.GetDirectoryName(pdfPath);
-        NotifyMessage($"Report saved as PDF: {pdfPath}");
+        NotifyMessage(string.Format(WinTexts.ReportPreview_ReportSavedAsPDF, pdfPath));
     }
 
     public void ReportError(string action, Exception ex)
     {
         Store.Logger?.LogError(ex, "Report preview - {action}", action);
-        View.ShowInfo($"{action}: {ex.Message}", "KNote - Report", MessageBoxButtons.OK, MessageBoxIcon.Error);
+        View.ShowInfo($"{action}: {ex.Message}", WinTexts.ReportPreview_KNoteReport, MessageBoxButtons.OK, MessageBoxIcon.Error);
     }
 
     #endregion

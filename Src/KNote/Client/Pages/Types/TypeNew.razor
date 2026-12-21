@@ -10,7 +10,7 @@
 
 <NavigationLock ConfirmExternalNavigation=true />
 
-<TypeForm Title="New note type" OnValidSubmit="OnNew" OnExit="OnExit" Saving="saving.IsBusy" NoteType="noteType" />
+<TypeForm Title="@WebTexts.TypeNew_NewNoteType" OnValidSubmit="OnNew" OnExit="OnExit" Saving="saving.IsBusy" NoteType="noteType" />
 
 @code {
     // One save at a time (a double click saves once), and leaving waits for it.
@@ -48,9 +48,9 @@
         if (noteType.IsDirty())
         {
             var resultDialog = await dialogService.Confirm(
-                @"Do you want to leave the page and lose your changes?",
+                WebTexts.FolderEdit_DoYouWantToLeaveThe,
                 $"{KntConst.AppName}",
-                new ConfirmOptions() { OkButtonText = "Yes", CancelButtonText = "No" });
+                new ConfirmOptions() { OkButtonText = WebTexts.FolderDialogs_Yes, CancelButtonText = WebTexts.FolderDialogs_No });
 
             if (resultDialog == true)
             {

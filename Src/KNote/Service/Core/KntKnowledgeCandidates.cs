@@ -7,6 +7,7 @@ using System.Threading.Tasks;
 using KNote.Model;
 using KNote.Model.Core;
 using KNote.Model.Dto;
+using KNote.Service.Resources;
 
 namespace KNote.Service.Core;
 
@@ -174,9 +175,9 @@ public static class KntKnowledgeCandidates
     {
         if (read.IsValid && read.Entity != null)
             return true;
-        result.AddListErrorMessage(read.ListErrorMessage);
+        result.AddErrors(read);
         if (result.IsValid)
-            result.AddErrorMessage("The notes of the repository could not be read.");
+            result.AddErrorMessage(ServiceTexts.KnowledgeCandidates_TheNotesOfTheRepositoryCould);
         return false;
     }
 
@@ -198,11 +199,11 @@ public static class KntKnowledgeCandidates
 /// <summary>The texts of the candidates of the knowledge base, common to both apps.</summary>
 public static class KntKnowledgeCandidateTexts
 {
-    public const string Required = "The candidate is required.";
-    public const string NotThere = "That candidate is no longer in the list: somebody accepted or dismissed it, or it has a card now.";
-    public const string Busy = "The candidates are being changed by somebody else: try again.";
-    public const string NoUsableNotes = "None of those notes can be used for a card: they were deleted, or KNote wrote them.";
-    public const string NotAnExtraction = "Only a saved extraction of knowledge can be proposed as a card.";
+    public static string Required => ServiceTexts.KnowledgeCandidates_TheCandidateIsRequired;
+    public static string NotThere => ServiceTexts.KnowledgeCandidates_ThatCandidateIsNoLongerIn;
+    public static string Busy => ServiceTexts.KnowledgeCandidates_TheCandidatesAreBeingChangedBy;
+    public static string NoUsableNotes => ServiceTexts.KnowledgeCandidates_NoneOfThoseNotesCanBe;
+    public static string NotAnExtraction => ServiceTexts.KnowledgeCandidates_OnlyASavedExtractionOfKnowledge;
 
-    public static string Proposed(string name) => $"«{name}» is proposed already.";
+    public static string Proposed(string name) => string.Format(ServiceTexts.KnowledgeCandidates_IsProposedAlready, name);
 }

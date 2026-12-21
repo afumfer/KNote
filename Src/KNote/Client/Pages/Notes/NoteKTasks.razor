@@ -6,23 +6,23 @@
    narrow window the task goes below the list. Double click (or Enter) edits a task. *@
 
 <div class="knt-list-header">
-    <span>@Tasks.Count @(Tasks.Count == 1 ? "task" : "tasks")@(Tasks.Count > 0 ? $" · {Tasks.Count(t => t.Resolved)} resolved" : "")</span>
-    <RadzenButton Text="Add task" Icon="add_task" Click="() => OnNew.InvokeAsync(null)" ButtonStyle="ButtonStyle.Primary" Size="ButtonSize.Small" Disabled="@Busy" />
+    <span>@Summary</span>
+    <RadzenButton Text="@WebTexts.NoteKTasks_AddTask" Icon="add_task" Click="() => OnNew.InvokeAsync(null)" ButtonStyle="ButtonStyle.Primary" Size="ButtonSize.Small" Disabled="@Busy" />
 </div>
 
 @if (Tasks.Count == 0)
 {
     <div class="knt-empty-state">
         <RadzenIcon Icon="task_alt" />
-        <div class="knt-empty-state-title">No tasks yet</div>
-        <div class="knt-empty-state-text">Add tasks to plan the work of the note and follow it (a new note has to be saved first).</div>
+        <div class="knt-empty-state-title">@WebTexts.NoteKTasks_NoTasksYet</div>
+        <div class="knt-empty-state-text">@WebTexts.NoteKTasks_AddTasksToPlanTheWork</div>
     </div>
 }
 else
 {
     <RadzenSplitter class="knt-tasks-split" Style="@($"height: {Height}")" Resize="paneSizes.Resized">
         <RadzenSplitterPane Size="@paneSizes[0]" Min="240px">
-            <div class="knt-tasks" role="listbox" aria-label="Tasks">
+            <div class="knt-tasks" role="listbox" aria-label="@WebTexts.Note_Tasks">
                 @foreach (var task in Ordered)
                 {
                     <div class="knt-task @(task.Resolved ? "knt-task-resolved" : null) @(task.NoteTaskId == selected?.NoteTaskId ? "knt-task-selected" : null)"
@@ -54,40 +54,40 @@ else
                         <div class="knt-task-view-caption">
                             <h2 class="knt-task-view-title">@Title(task)</h2>
                             <span class="knt-task-status @(task.Resolved ? "knt-task-status-resolved" : null)">
-                                <RadzenIcon Icon="@(task.Resolved ? "check_circle" : "pending")" />@(task.Resolved ? "Resolved" : "Pending")
+                                <RadzenIcon Icon="@(task.Resolved ? "check_circle" : "pending")" />@(task.Resolved ? WebTexts.NoteKTasks_Resolved2 : WebTexts.NoteKTasks_Pending)
                             </span>
                         </div>
                         <div class="knt-task-view-actions">
-                            <RadzenButton Icon="edit" Text="Edit" ButtonStyle="ButtonStyle.Base" Size="ButtonSize.Small" Click="@(() => OnEdit.InvokeAsync(task))" Disabled="@Busy" />
+                            <RadzenButton Icon="edit" Text="@WebTexts.FoldersIndex_Edit" ButtonStyle="ButtonStyle.Base" Size="ButtonSize.Small" Click="@(() => OnEdit.InvokeAsync(task))" Disabled="@Busy" />
                             <RadzenButton Icon="delete" Variant="Variant.Text" ButtonStyle="ButtonStyle.Danger" Size="ButtonSize.Small"
-                                          Click="@(() => OnDelete.InvokeAsync(task))" Disabled="@Busy" MouseEnter="@(args => tooltipService.Open(args, "Delete task"))" />
+                                          Click="@(() => OnDelete.InvokeAsync(task))" Disabled="@Busy" MouseEnter="@(args => tooltipService.Open(args, WebTexts.Note_DeleteTask))" />
                         </div>
                     </div>
                     <dl class="knt-task-facts">
-                        <dt>User</dt>
+                        <dt>@WebTexts.AlarmDetailPane_User</dt>
                         <dd>@(task.UserFullName ?? "-")</dd>
-                        <dt>Priority</dt>
-                        <dd>@task.Priority@(task.DifficultyLevel != null ? $" · difficulty {task.DifficultyLevel}" : "")</dd>
+                        <dt>@WebTexts.FolderNotesOrderEditor_Priority</dt>
+                        <dd>@task.Priority@(task.DifficultyLevel != null ? string.Format(WebTexts.NoteKTasks_Difficulty, task.DifficultyLevel) : "")</dd>
                         @if (task.ExpectedStartDate != null || task.ExpectedEndDate != null)
                         {
-                            <dt>Expected</dt>
+                            <dt>@WebTexts.NoteKTasks_Expected</dt>
                             <dd>@DateTimes(task.ExpectedStartDate, task.ExpectedEndDate)</dd>
                         }
                         @if (task.StartDate != null || task.EndDate != null)
                         {
-                            <dt>Done</dt>
+                            <dt>@WebTexts.NoteKTasks_Done</dt>
                             <dd>@DateTimes(task.StartDate, task.EndDate)</dd>
                         }
                         @if (task.EstimatedTime != null || task.SpentTime != null)
                         {
-                            <dt>Time</dt>
+                            <dt>@WebTexts.NoteKTasks_Time</dt>
                             <dd>@Times(task.EstimatedTime, task.SpentTime)</dd>
                         }
                     </dl>
                     <div class="knt-task-view-description">
                         <ViewMarkdown MarkdownContent="@task.Description">
                             <TemplateContent>
-                                <span class="knt-task-view-empty">No description.</span>
+                                <span class="knt-task-view-empty">@WebTexts.NoteKTasks_NoDescription</span>
                             </TemplateContent>
                         </ViewMarkdown>
                     </div>
@@ -109,6 +109,16 @@ else
 
     private KntPaneSizes paneSizes = null!;
     private NoteTaskDto? selected;
+
+    private string Summary
+    {
+        get
+        {
+            var text = string.Format(Tasks.Count == 1 ? WebTexts.NoteKTasks_CountOne : WebTexts.NoteKTasks_CountMany, Tasks.Count);
+            var resolved = Tasks.Count(t => t.Resolved);
+            return Tasks.Count == 0 ? text : text + string.Format(resolved == 1 ? WebTexts.NoteKTasks_ResolvedOne : WebTexts.NoteKTasks_Resolved, resolved);
+        }
+    }
 
     // As ClientWin lists them: by priority, then by topic.
     private IEnumerable<NoteTaskDto> Ordered => Tasks.OrderBy(t => t.Priority).ThenBy(t => Title(t));
@@ -134,16 +144,16 @@ else
     private static string Title(NoteTaskDto task)
     {
         var topic = task.GetTopic();
-        return topic.Length > 0 ? topic : "(No topic)";
+        return topic.Length > 0 ? topic : WebTexts.NoteKTasks_NoTopic;
     }
 
     // Planned dates: "12/10/2026 → 15/10/2026", or the one there is.
     private static string Dates(DateTime? start, DateTime? end) =>
-        start != null && end != null ? $"{start:d} → {end:d}" : start != null ? $"From {start:d}" : $"Until {end:d}";
+        start != null && end != null ? $"{start:d} → {end:d}" : start != null ? string.Format(WebTexts.NoteKTasks_From, start) : string.Format(WebTexts.NoteKTasks_Until, end);
 
     private static string DateTimes(DateTime? start, DateTime? end) =>
-        start != null && end != null ? $"{start:g} → {end:g}" : start != null ? $"From {start:g}" : $"Until {end:g}";
+        start != null && end != null ? $"{start:g} → {end:g}" : start != null ? string.Format(WebTexts.NoteKTasks_From2, start) : string.Format(WebTexts.NoteKTasks_Until2, end);
 
     private static string Times(double? estimated, double? spent) =>
-        string.Join(" · ", new[] { spent != null ? $"{spent} h spent" : null, estimated != null ? $"{estimated} h estimated" : null }.Where(t => t != null));
+        string.Join(" · ", new[] { spent != null ? string.Format(WebTexts.NoteKTasks_HSpent, spent) : null, estimated != null ? string.Format(WebTexts.NoteKTasks_HEstimated, estimated) : null }.Where(t => t != null));
 }

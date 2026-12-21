@@ -2,6 +2,7 @@ using KNote.ClientWin.Core;
 using KNote.Model;
 using KNote.Model.Dto;
 using KNote.Service.Core;
+using KNote.ClientWin.Resources;
 
 namespace KNote.ClientWin.Controllers;
 
@@ -18,7 +19,7 @@ public class RepositoryResourcesCtrl : CtrlViewEmbeddableBase<IViewResourceProce
 
     public RepositoryResourcesCtrl(Store store) : base(store)
     {
-        ControllerName = "Repository resources";
+        ControllerName = WinTexts.RepositoryResourcesForm_Text;
         Store.Events.Subscribe<ResourceProcessingProgressChanged>(OnProgressChanged);
         Store.Events.Subscribe<SemanticIndexProgressChanged>(OnIndexProgressChanged);
     }
@@ -70,9 +71,9 @@ public class RepositoryResourcesCtrl : CtrlViewEmbeddableBase<IViewResourceProce
     public string WarningText =>
         // T.2b: the index (or a summary) running doesn't stop it: it waits in the queue; another run of the resources does.
         Store.ResourceProcessing.IsRunning && !IsRunning
-            ? $"The resources of {Store.ResourceProcessing.RepositoryName} are being processed: one run of the resources at a time."
+            ? string.Format(WinTexts.RepositoryResources_TheResourcesOfAreBeingProcessed, Store.ResourceProcessing.RepositoryName)
             : Store.SemanticIndex.IsRunning
-                ? $"The semantic index of {Store.SemanticIndex.RepositoryName} is being updated: a run started now waits in the queue until it ends."
+                ? string.Format(WinTexts.RepositoryResources_TheSemanticIndexOfIsBeing, Store.SemanticIndex.RepositoryName)
                 : "";
 
     public string ProgressText => Progress is { } progress ? ResourceProcessingTexts.Progress(progress) : "";

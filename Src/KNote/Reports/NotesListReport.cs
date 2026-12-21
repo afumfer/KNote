@@ -1,5 +1,6 @@
 using System.Globalization;
 using System.Text;
+using KNote.Reports.Resources;
 
 namespace KNote.Reports;
 
@@ -7,7 +8,7 @@ namespace KNote.Reports;
 // texts the user is seeing (NotesListSnapshot), headed by where the notes come from (NotesListContext).
 public static class NotesListReport
 {
-    public const string Title = "Notes list";
+    public static string Title => ReportTexts.List_Title;
 
     // Minimum share of the page width (%) per column, so a column the user left very narrow on a wide
     // screen still fits its header and values on paper. Unknown columns get DefaultMinPercent.
@@ -35,7 +36,7 @@ public static class NotesListReport
 
         var filtered = !string.IsNullOrWhiteSpace(snapshot.TextFilter);
         var notesCount = filtered
-            ? $"{snapshot.Rows.Count} of {snapshot.LoadedCount}"
+            ? string.Format(ReportTexts.List_NotesOfLoaded, snapshot.Rows.Count, snapshot.LoadedCount)
             : snapshot.Rows.Count.ToString();
 
         var report = new ReportDocument
@@ -50,9 +51,9 @@ public static class NotesListReport
         };
 
         if (!string.IsNullOrWhiteSpace(context.Repository))
-            report.Meta.Add(new ReportMetaItem("Repository", context.Repository));
-        report.Meta.Add(new ReportMetaItem("Notes", notesCount));
-        report.Meta.Add(new ReportMetaItem("Generated", generatedAt.ToString("g")));
+            report.Meta.Add(new ReportMetaItem(ReportTexts.Field_Repository, context.Repository));
+        report.Meta.Add(new ReportMetaItem(ReportTexts.Field_Notes, notesCount));
+        report.Meta.Add(new ReportMetaItem(ReportTexts.Field_Generated, generatedAt.ToString("g")));
 
         return report;
     }
@@ -82,7 +83,7 @@ public static class NotesListReport
     private static string BuildBody(NotesListSnapshot snapshot)
     {
         if (snapshot.Columns.Count == 0 || snapshot.Rows.Count == 0)
-            return "<p class=\"knt-empty\">There are no notes in this list.</p>";
+            return $"<p class=\"knt-empty\">{ReportHtml.Encode(ReportTexts.Report_NoNotesInList)}</p>";
 
         var columns = snapshot.Columns;
         var percents = ColumnPercents(columns);
@@ -115,7 +116,7 @@ public static class NotesListReport
         html.AppendLine("</tbody>");
         html.AppendLine("</table>");
 
-        var count = snapshot.Rows.Count == 1 ? "1 note" : $"{snapshot.Rows.Count} notes";
+        var count = snapshot.Rows.Count == 1 ? ReportTexts.List_OneNote : string.Format(ReportTexts.List_NotesCount, snapshot.Rows.Count);
         html.AppendLine($"<p class=\"knt-summary\">{ReportHtml.Encode(count)}</p>");
 
         return html.ToString();

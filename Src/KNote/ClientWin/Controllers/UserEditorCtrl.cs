@@ -2,6 +2,7 @@ using KNote.ClientWin.Core;
 using KNote.Model;
 using KNote.Model.Dto;
 using KNote.Service.Core;
+using KNote.ClientWin.Resources;
 
 namespace KNote.ClientWin.Controllers;
 
@@ -30,7 +31,7 @@ public class UserEditorCtrl : CtrlEditorBase<IViewEditor<UserDto>, UserDto>
 
     public UserEditorCtrl(Store store) : base(store)
     {
-        ControllerName = "User editor";
+        ControllerName = WinTexts.UserEditorForm_Text;
     }
 
     #endregion
@@ -84,7 +85,7 @@ public class UserEditorCtrl : CtrlEditorBase<IViewEditor<UserDto>, UserDto>
 
         var msgVal = Model.GetErrorMessage();
         if (isNew && string.IsNullOrWhiteSpace(NewUserPassword))
-            msgVal += "Password is required.\n";
+            msgVal += WinTexts.UserEditor_PasswordIsRequired;
         if (!string.IsNullOrEmpty(msgVal))
         {
             View.ShowInfo(msgVal);
@@ -149,7 +150,7 @@ public class UserEditorCtrl : CtrlEditorBase<IViewEditor<UserDto>, UserDto>
 
     public async override Task<bool> DeleteModel(IKntService service, Guid id)
     {
-        var result = View.ShowInfo("Are you sure you want to delete this user?", "Delete user", MessageBoxButtons.YesNo);
+        var result = View.ShowInfo(WinTexts.UserEditor_AreYouSureYouWantTo, WinTexts.UserEditor_DeleteUser, MessageBoxButtons.YesNo);
         if (result == DialogResult.Yes)
         {
             try
@@ -187,7 +188,7 @@ public class UserEditorCtrl : CtrlEditorBase<IViewEditor<UserDto>, UserDto>
     {
         if (string.IsNullOrWhiteSpace(newPassword))
         {
-            View.ShowInfo("Password is required.");
+            View.ShowInfo(WinTexts.UserEditor_PasswordIsRequired2);
             return false;
         }
 
@@ -196,7 +197,7 @@ public class UserEditorCtrl : CtrlEditorBase<IViewEditor<UserDto>, UserDto>
             var response = await Service.Users.SetPasswordAsync(Model.UserId, newPassword);
             if (response.IsValid)
             {
-                View.ShowInfo("Password updated.");
+                View.ShowInfo(WinTexts.UserEditor_PasswordUpdated);
                 return true;
             }
             else

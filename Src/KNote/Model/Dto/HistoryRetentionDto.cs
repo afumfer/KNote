@@ -3,6 +3,7 @@ using System.Collections.Generic;
 using System.ComponentModel.DataAnnotations;
 using System.Text.Json;
 using System.Text.Json.Serialization;
+using KNote.Model.Resources;
 
 namespace KNote.Model.Dto;
 
@@ -165,7 +166,7 @@ public class HistoryRetentionDto : SmartModelDtoBase
 
         if (DailyUntilMonths < KeepAllMonths)
             results.Add(new ValidationResult(
-                "The months with one version a day can't be fewer than the months with all of them.",
+                KntTexts.HistoryRetention_TheMonthsWithOneVersionA,
                 new[] { nameof(DailyUntilMonths) }));
 
         return results;

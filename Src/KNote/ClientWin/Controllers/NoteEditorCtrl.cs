@@ -12,6 +12,7 @@ using Microsoft.Extensions.Logging;
 using System.Diagnostics;
 using System.Drawing.Imaging;
 using System.Text.Json;
+using KNote.ClientWin.Resources;
 
 namespace KNote.ClientWin.Controllers;
 
@@ -30,7 +31,7 @@ public class NoteEditorCtrl : CtrlNoteEditorEmbeddableBase<IViewNoteEditorEmbedd
         => Service != null && !Store.Security.IsAuthorized(typeof(KNote.Service.ServicesCommands.KntNotesSaveExtendedAsyncCommand), Service);
 
     public string ConsultModeMessage
-        => $"You can read this note but not change it: your role in the repository '{Service?.RepositoryRef?.Name}' is '{Store.Security.GetRepositoryRoleName(Service)}'.";
+        => string.Format(WinTexts.NoteEditor_YouCanReadThisNoteBut, Service?.RepositoryRef?.Name, Store.Security.GetRepositoryRoleName(Service));
 
     #endregion
 
@@ -38,7 +39,7 @@ public class NoteEditorCtrl : CtrlNoteEditorEmbeddableBase<IViewNoteEditorEmbedd
 
     public NoteEditorCtrl(Store store) : base(store)
     {
-        ControllerName = "Note editor";
+        ControllerName = WinTexts.NoteEditor_NoteEditor;
         Store.Events.Subscribe<EntityDeleted<NoteExtendedDto>>(OnNoteDeletedElsewhere);
         Store.Events.Subscribe<EntitySaved<FolderDto>>(OnFolderSavedElsewhere);
         Store.Events.Subscribe<EntitySaved<RepositoryRef>>(OnRepositorySavedElsewhere);
@@ -164,7 +165,7 @@ public class NoteEditorCtrl : CtrlNoteEditorEmbeddableBase<IViewNoteEditorEmbedd
             var result = await Service.Notes.GetExtendedAsync(noteId);
             if (!result.IsValid || result.Entity == null)
             {
-                View.ShowInfo(string.IsNullOrEmpty(result.ErrorMessage) ? "The note could not be read." : result.ErrorMessage);
+                View.ShowInfo(string.IsNullOrEmpty(result.ErrorMessage) ? WinTexts.NoteEditor_TheNoteCouldNotBeRead : result.ErrorMessage);
                 return false;
             }
             Model = result.Entity;
@@ -203,7 +204,7 @@ public class NoteEditorCtrl : CtrlNoteEditorEmbeddableBase<IViewNoteEditorEmbedd
             // Evaluate whether to put the following default values in the service layer 
             // (null values are by default, we need empty strings so that the IsDirty is 
             //  not altered after leaving the view when there are no modifications).
-            Model.Topic = "New topic ...";                
+            Model.Topic = WinTexts.NoteEditor_NewTopic;                
             Model.Tags = "";
             Model.Description = "";            
 
@@ -235,9 +236,8 @@ public class NoteEditorCtrl : CtrlNoteEditorEmbeddableBase<IViewNoteEditorEmbedd
         return false;
     }
 
-    public const string DiscardChangesQuestion =
-        "Discard the changes not saved yet? The note goes back to how it was last saved. Earlier versions are in the History tab.";
-    public const string DiscardNewNoteQuestion = "Discard the changes of this new note? It goes back to blank.";
+    public static string DiscardChangesQuestion => WinTexts.NoteEditor_DiscardTheChangesNotSavedYet;
+    public static string DiscardNewNoteQuestion => WinTexts.NoteEditor_DiscardTheChangesOfThisNew;
 
     /// <summary>
     /// «Undo»: after confirming, everything not saved yet is discarded (its text and data, and the resources, tasks, alarms,
@@ -251,7 +251,7 @@ public class NoteEditorCtrl : CtrlNoteEditorEmbeddableBase<IViewNoteEditorEmbedd
             return false;
 
         var isNew = Model.NoteId == Guid.Empty;
-        if (View.ShowInfo(isNew ? DiscardNewNoteQuestion : DiscardChangesQuestion, "Discard changes", MessageBoxButtons.YesNo) != DialogResult.Yes)
+        if (View.ShowInfo(isNew ? DiscardNewNoteQuestion : DiscardChangesQuestion, WinTexts.NoteEditor_DiscardChanges, MessageBoxButtons.YesNo) != DialogResult.Yes)
             return false;
 
         if (!isNew)
@@ -292,7 +292,7 @@ public class NoteEditorCtrl : CtrlNoteEditorEmbeddableBase<IViewNoteEditorEmbedd
 
         if (ConsultMode)
         {
-            View.ShowInfo($"{ConsultModeMessage} The changes can't be saved.");
+            View.ShowInfo(string.Format(WinTexts.NoteEditor_TheChangesCanTBeSaved, ConsultModeMessage));
             return false;
         }
 
@@ -357,7 +357,7 @@ public class NoteEditorCtrl : CtrlNoteEditorEmbeddableBase<IViewNoteEditorEmbedd
         if (isNew && !Model.IsDirty())
             return true;
 
-        var result = View.ShowInfo("Are you sure you want to delete this note?", "Delete note", MessageBoxButtons.YesNo);
+        var result = View.ShowInfo(WinTexts.NoteEditor_AreYouSureYouWantTo, WinTexts.KNoteManagementForm_ToolDeleteNote_ToolTipText, MessageBoxButtons.YesNo);
         if (result == DialogResult.Yes || result == DialogResult.Yes)
         {
             if (isNew)
@@ -425,7 +425,7 @@ public class NoteEditorCtrl : CtrlNoteEditorEmbeddableBase<IViewNoteEditorEmbedd
             }                                    
         }
         else
-            View.ShowInfo("Cannot load the list of note types");
+            View.ShowInfo(WinTexts.NoteEditor_CannotLoadTheListOfNote);
 
         return false ;
     }
@@ -461,7 +461,7 @@ public class NoteEditorCtrl : CtrlNoteEditorEmbeddableBase<IViewNoteEditorEmbedd
             
         await messageEditor.NewModel(Service);            
         messageEditor.Model.NoteId = Model.NoteId;
-        messageEditor.Model.Comment = "(Aditional text for message)";
+        messageEditor.Model.Comment = WinTexts.NoteEditor_AditionalTextForMessage;
         var userDto = (await Service.Users.GetByUserNameAsync(Store.AppUserName)).Entity;
         messageEditor.Model.UserId = userDto.UserId;
         messageEditor.Model.UserFullName = userDto.FullName;
@@ -728,7 +728,7 @@ public class NoteEditorCtrl : CtrlNoteEditorEmbeddableBase<IViewNoteEditorEmbedd
 
         var outgoing = RelationSuggestionRules.ConfirmOutgoing(line);
         var noteId = Model.NoteId;
-        var traceEditor = new TraceNoteEditorCtrl(Store) { AutoDBSave = false, Caption = "Confirm a suggestion of KNote" };
+        var traceEditor = new TraceNoteEditorCtrl(Store) { AutoDBSave = false, Caption = WinTexts.NoteEditor_ConfirmASuggestionOfKNote };
         await traceEditor.NewModel(Service);
         traceEditor.OwnerIsFromSide = outgoing;
         if (outgoing)
@@ -809,7 +809,7 @@ public class NoteEditorCtrl : CtrlNoteEditorEmbeddableBase<IViewNoteEditorEmbedd
     {
         if (Service == null || IsUnsavedNote)
         {
-            View.ShowInfo("Save the note first.");
+            View.ShowInfo(WinTexts.NoteEditor_SaveTheNoteFirst);
             return false;
         }
 
@@ -881,16 +881,16 @@ public class NoteEditorCtrl : CtrlNoteEditorEmbeddableBase<IViewNoteEditorEmbedd
             return false;
         if (!CanRestoreVersions)
         {
-            View.ShowInfo(ConsultMode ? $"{ConsultModeMessage} The note can't be restored." : "Open the note in its editor to restore a version.");
+            View.ShowInfo(ConsultMode ? string.Format(WinTexts.NoteEditor_TheNoteCanTBeRestored, ConsultModeMessage) : WinTexts.NoteEditor_OpenTheNoteInItsEditor);
             return false;
         }
 
         View.RefreshModel();
-        var who = string.IsNullOrEmpty(row.UserName) ? "" : $" by {row.UserName}";
-        var question = $"Restore the note as it was after the change of {HistoryRules.WhenText(row)}{who}?"
-            + (Model.IsDirty() ? " Your unsaved changes are saved first." : "")
-            + " The note as it is now stays in its history: restoring can be undone.";
-        if (View.ShowInfo(question, "Restore this version", MessageBoxButtons.YesNo) != DialogResult.Yes)
+        var who = string.IsNullOrEmpty(row.UserName) ? "" : string.Format(WinTexts.NoteCompare_By, row.UserName);
+        var question = string.Format(WinTexts.NoteEditor_RestoreTheNoteAsItWas, HistoryRules.WhenText(row), who)
+            + (Model.IsDirty() ? WinTexts.NoteEditor_YourUnsavedChangesAreSavedFirst : "")
+            + WinTexts.NoteEditor_TheNoteAsItIsNow;
+        if (View.ShowInfo(question, WinTexts.NoteEditor_RestoreThisVersion, MessageBoxButtons.YesNo) != DialogResult.Yes)
             return false;
 
         if (Model.IsDirty() && !await SaveModel())
@@ -965,7 +965,7 @@ public class NoteEditorCtrl : CtrlNoteEditorEmbeddableBase<IViewNoteEditorEmbedd
         }
         else if (res.Entity == EControllerResult.Error)
         {
-            View.ShowInfo($"Error: {res.ErrorMessage}");
+            View.ShowInfo(string.Format(WinTexts.NoteEditor_Error, res.ErrorMessage));
             return null;
         }
         else
@@ -978,7 +978,7 @@ public class NoteEditorCtrl : CtrlNoteEditorEmbeddableBase<IViewNoteEditorEmbedd
         {
             if (!Clipboard.ContainsImage())
             {
-                View.ShowInfo("You do not have any images on the Clipboard to insert into this note.", KntConst.AppName);
+                View.ShowInfo(WinTexts.NoteEditor_YouDoNotHaveAnyImages, KntConst.AppName);
                 return null;
             }
             
@@ -1013,7 +1013,7 @@ public class NoteEditorCtrl : CtrlNoteEditorEmbeddableBase<IViewNoteEditorEmbedd
         }
         catch (Exception ex)
         {
-            View.ShowInfo($"Error: {ex.Message}");
+            View.ShowInfo(string.Format(WinTexts.NoteEditor_Error, ex.Message));
             return null;
         }
 
@@ -1025,7 +1025,7 @@ public class NoteEditorCtrl : CtrlNoteEditorEmbeddableBase<IViewNoteEditorEmbedd
         {
             if (!File.Exists(filePath))
             {
-                View.ShowInfo($"The file '{filePath}' does not exist.", KntConst.AppName);
+                View.ShowInfo(string.Format(WinTexts.NoteEditor_TheFileDoesNotExist, filePath), KntConst.AppName);
                 return null;
             }
 
@@ -1057,7 +1057,7 @@ public class NoteEditorCtrl : CtrlNoteEditorEmbeddableBase<IViewNoteEditorEmbedd
         }
         catch (Exception ex)
         {
-            View.ShowInfo($"Error: {ex.Message}");
+            View.ShowInfo(string.Format(WinTexts.NoteEditor_Error, ex.Message));
             return null;
         }
     }
@@ -1131,8 +1131,8 @@ public class NoteEditorCtrl : CtrlNoteEditorEmbeddableBase<IViewNoteEditorEmbedd
         {
             var photo = photos[i];
             var isPhoto = AiPhotoRules.IsPhoto(photo);
-            progress?.Report(photos.Count > 1 ? $"Describing {i + 1} of {photos.Count}…"
-                : isPhoto ? "Describing the photo…" : "Writing the short summary of the document…");
+            progress?.Report(photos.Count > 1 ? string.Format(WinTexts.NoteEditor_DescribingOf, i + 1, photos.Count)
+                : isPhoto ? WinTexts.NoteEditor_DescribingThePhoto : WinTexts.NoteEditor_WritingTheShortSummaryOfThe);
             try
             {
                 var res = isPhoto
@@ -1193,7 +1193,7 @@ public class NoteEditorCtrl : CtrlNoteEditorEmbeddableBase<IViewNoteEditorEmbedd
     {
         var scanned = await Service.ResourceContent.GetScannedDocumentsAsync(resource.ResourceId);
         var result = new Result<ScannedDocumentDto> { Entity = scanned.Entity?.FirstOrDefault() };
-        result.AddListErrorMessage(scanned.ListErrorMessage);
+        result.AddErrors(scanned);
         return result;
     }
 
@@ -1221,10 +1221,10 @@ public class NoteEditorCtrl : CtrlNoteEditorEmbeddableBase<IViewNoteEditorEmbedd
                 var res = await AiPageTranscriber.TranscribeAsync(Service, chatClient, provider, document.ResourceId, pages[i], Store.Logger, cancellationToken);
                 if (res.IsValid)
                     transcribed++;
-                else if (!res.ListErrorMessage.Contains(AiTranscriptionRules.NotPendingMessage))
+                else if (!res.HasError(KntErrorCodes.NotPendingTranscription))
                 {
                     errors.Add($"{DocumentTexts.PageHeading(pages[i])}: {res.ErrorMessage}");
-                    if (res.ListErrorMessage.Contains(AiDocumentRules.FileNotAvailableMessage))
+                    if (res.HasError(KntErrorCodes.FileNotAvailable))
                         break;
                 }
             }
@@ -1241,7 +1241,7 @@ public class NoteEditorCtrl : CtrlNoteEditorEmbeddableBase<IViewNoteEditorEmbedd
         var summarized = false;
         if (!cancellationToken.IsCancellationRequested && transcribed > 0 && AiDocumentRules.WaitsForSummary(document))
         {
-            progress?.Report((pages.Count, "Writing the short summary of the document…"));
+            progress?.Report((pages.Count, WinTexts.NoteEditor_WritingTheShortSummaryOfThe));
             try
             {
                 var res = await AiDocumentSummarizer.SummarizeAsync(Service, chatClient, provider, document.ResourceId,
@@ -1340,12 +1340,12 @@ public class NoteEditorCtrl : CtrlNoteEditorEmbeddableBase<IViewNoteEditorEmbedd
                 }
             }, ServiceRef?.RepositoryRef?.ResourcesContainerRootPath);
             if (!result.IsValid)
-                View.ShowInfo($"The note could not be printed: {result.ErrorMessage}");
+                View.ShowInfo(string.Format(WinTexts.Management_TheNoteCouldNotBePrinted, result.ErrorMessage));
         }
         catch (Exception ex)
         {
             Store.Logger?.LogError(ex, "PrintNote: {message}", ex.Message);
-            View.ShowInfo($"The note could not be printed: {ex.Message}");
+            View.ShowInfo(string.Format(WinTexts.Management_TheNoteCouldNotBePrinted, ex.Message));
         }
     }
 
@@ -1360,19 +1360,19 @@ public class NoteEditorCtrl : CtrlNoteEditorEmbeddableBase<IViewNoteEditorEmbedd
         var m = (NoteDto)Model;
         var executed = await Store.RunCodeInStdOutConsole(m, Service, this);
         if (!executed)
-            View.ShowInfo("This note's script type does not support running in a stdout console.");
+            View.ShowInfo(WinTexts.NoteEditor_ThisNoteSScriptTypeDoes);
     }
 
     public async Task<NoteDto> GetCatalogTemplate()
     {        
         var assistantServiceRef = Store.GetAssistantServiceRef() ?? ServiceRef;
-        return (await Store.GetCatalogItem(assistantServiceRef, KntConst.TemplateTag, "Select template"));
+        return (await Store.GetCatalogItem(assistantServiceRef, KntConst.TemplateTag, WinTexts.NoteEditor_SelectTemplate));
     }
 
     public async Task<NoteDto> GetCatalogCode()
     {        
         var assistantServiceRef = Store.GetAssistantServiceRef() ?? ServiceRef;
-        return (await Store.GetCatalogItem(assistantServiceRef, KntConst.CodeTag, "Select code snippet"));
+        return (await Store.GetCatalogItem(assistantServiceRef, KntConst.CodeTag, WinTexts.NoteEditor_SelectCodeSnippet));
     }
 
     public async Task ExecKNoteAssistant()
@@ -1382,7 +1382,7 @@ public class NoteEditorCtrl : CtrlNoteEditorEmbeddableBase<IViewNoteEditorEmbedd
             return;
 
         var assistantServiceRef = Store.GetAssistantServiceRef() ?? ServiceRef;
-        var catalogItem = await Store.GetCatalogItem(assistantServiceRef, KntConst.AssistantTag, "Select KNote assistant");
+        var catalogItem = await Store.GetCatalogItem(assistantServiceRef, KntConst.AssistantTag, WinTexts.AIAssistant_SelectKNoteAssistant);
         if (catalogItem == null)                    
             return;  // Action cancelled.
         
@@ -1401,13 +1401,13 @@ public class NoteEditorCtrl : CtrlNoteEditorEmbeddableBase<IViewNoteEditorEmbedd
             {
                 codeInfo = (await assistantServiceRef.Service.Notes.GetAsync(assistantInfo.AssistantScriptNumber)).Entity;
                 if (codeInfo == null)
-                    err = "The assistant cannot be run, the assistant script cannot be found (by identification number).";
+                    err = WinTexts.AIAssistant_TheAssistantCannotBeRunThe;
             }
             else
             {
                 codeInfo = (await assistantServiceRef.Service.Notes.GetAsync(catalogItem.NoteId)).Entity;
                 if (codeInfo == null)
-                    err = "The assistant cannot be run, the assistant script cannot be found (by identification guid).";
+                    err = WinTexts.AIAssistant_TheAssistantCannotBeRunThe2;
             }
 
             if(string.IsNullOrEmpty(err))
@@ -1440,7 +1440,7 @@ public class NoteEditorCtrl : CtrlNoteEditorEmbeddableBase<IViewNoteEditorEmbedd
         }
         catch (Exception ex)
         {
-            View.ShowInfo($"The assistant cannot be run, {ex.Message}");
+            View.ShowInfo(string.Format(WinTexts.AIAssistant_TheAssistantCannotBeRun, ex.Message));
         }
     }
 

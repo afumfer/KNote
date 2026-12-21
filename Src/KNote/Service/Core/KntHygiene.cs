@@ -7,6 +7,7 @@ using KNote.Model;
 using KNote.Model.Core;
 using KNote.Model.Dto;
 using Microsoft.Extensions.Logging;
+using KNote.Service.Resources;
 
 namespace KNote.Service.Core;
 
@@ -230,9 +231,9 @@ internal static class KntHygiene
     {
         if (read.IsValid && read.Entity != null)
             return true;
-        result.AddListErrorMessage(read.ListErrorMessage);
+        result.AddErrors(read);
         if (result.IsValid)
-            result.AddErrorMessage("The repository could not be read.");
+            result.AddErrorMessage(ServiceTexts.Hygiene_TheRepositoryCouldNotBeRead);
         return false;
     }
 }

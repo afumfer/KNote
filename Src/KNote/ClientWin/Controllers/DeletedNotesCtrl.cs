@@ -2,6 +2,7 @@ using KNote.ClientWin.Core;
 using KNote.Model;
 using KNote.Model.Dto;
 using KNote.Service.Core;
+using KNote.ClientWin.Resources;
 
 namespace KNote.ClientWin.Controllers;
 
@@ -18,7 +19,7 @@ public class DeletedNotesCtrl : CtrlViewBase<IViewDeletedNotes>
 
     public DeletedNotesCtrl(Store store, IKntService service) : base(store)
     {
-        ControllerName = "Recover deleted notes";
+        ControllerName = WinTexts.DeletedNotes_RecoverDeletedNotes;
         Service = service;
     }
 
@@ -45,9 +46,9 @@ public class DeletedNotesCtrl : CtrlViewBase<IViewDeletedNotes>
 
     public bool CanRemove => Store.Security.IsAuthorized(new KntAuthorizeAttribute(EnumRoles.Admin), Service);
 
-    public string Title => $"Recover deleted notes [{Service?.RepositoryRef?.Name}]";
+    public string Title => string.Format(WinTexts.DeletedNotes_RecoverDeletedNotes2, Service?.RepositoryRef?.Name);
 
-    public string Subtitle => $"Deleted notes are kept {KeptDays} days. Their tasks, resources, alarms and relations are not recovered.";
+    public string Subtitle => string.Format(WinTexts.DeletedNotes_DeletedNotesAreKeptDaysTheir, KeptDays);
 
     #endregion
 

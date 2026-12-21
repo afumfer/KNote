@@ -16,7 +16,7 @@
     @if (overflows)
     {
         <RadzenButton Variant="Variant.Text" ButtonStyle="ButtonStyle.Base" Size="ButtonSize.Small" class="knt-collapsible-toggle"
-                      Icon="@(expanded ? "expand_less" : "expand_more")" Text="@(expanded ? "Show less" : "Show more")"
+                      Icon="@(expanded ? "expand_less" : "expand_more")" Text="@(expanded ? WebTexts.Collapsible_ShowLess : WebTexts.NoteHistory_ShowMore)"
                       Click="ToggleAsync" aria-expanded="@(expanded ? "true" : "false")" aria-controls="@bodyId" />
     }
 </div>

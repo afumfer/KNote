@@ -8,6 +8,7 @@ using KNote.Model;
 using KNote.Model.Core;
 using KNote.Service.Core;
 using Microsoft.Extensions.Logging;
+using KNote.Service.Resources;
 
 namespace KNote.Service.ServicesCommands;
 
@@ -70,7 +71,7 @@ public class KntNotesHomeFolderAsyncCommand : KntCommandServiceBase<Guid, Result
         if (homeId == null || (Param != homeId && (await Repository.Folders.GetAsync(Param)).Entity?.ParentId != homeId))
         {
             var result = new Result<List<NoteInfoDto>>();
-            result.AddErrorMessage("The folder is not one of the folders of Home.");
+            result.AddErrorMessage(ServiceTexts.Note_TheFolderIsNotOneOf);
             return result;
         }
 
@@ -447,7 +448,7 @@ public class KntNotesSaveExtendedAsyncCommand : KntCommandSaveServiceBase<NoteEx
             {
                 var res = await Service.Notes.DeleteMessageAsync(item.KMessageId);
                 if (!res.IsValid)
-                    result.AddListErrorMessage(res.ListErrorMessage);
+                    result.AddErrors(res);
             }
             else if (item.IsDirty())
             {
@@ -455,7 +456,7 @@ public class KntNotesSaveExtendedAsyncCommand : KntCommandSaveServiceBase<NoteEx
                     item.NoteId = noteEdited.NoteId;
                 var res = await Service.Notes.SaveMessageAsync(item, true);
                 if (!res.IsValid)
-                    result.AddListErrorMessage(res.ListErrorMessage);
+                    result.AddErrors(res);
                 else
                     result.Entity.Messages.Add(Saved(res.Entity));
             }
@@ -470,7 +471,7 @@ public class KntNotesSaveExtendedAsyncCommand : KntCommandSaveServiceBase<NoteEx
             {
                 var res = await Service.Notes.DeleteResourceAsync(item.ResourceId);
                 if (!res.IsValid)
-                    result.AddListErrorMessage(res.ListErrorMessage);
+                    result.AddErrors(res);
             }
             else if (item.IsDirty())
             {
@@ -478,7 +479,7 @@ public class KntNotesSaveExtendedAsyncCommand : KntCommandSaveServiceBase<NoteEx
                     item.NoteId = noteEdited.NoteId;
                 var res = await Service.Notes.SaveResourceAsync(item, true);
                 if (!res.IsValid)
-                    result.AddListErrorMessage(res.ListErrorMessage);
+                    result.AddErrors(res);
                 else
                     result.Entity.Resources.Add(Saved(res.Entity));
             }
@@ -493,7 +494,7 @@ public class KntNotesSaveExtendedAsyncCommand : KntCommandSaveServiceBase<NoteEx
             {
                 var res = await Service.Notes.DeleteNoteTaskAsync(item.NoteTaskId);
                 if (!res.IsValid)
-                    result.AddListErrorMessage(res.ListErrorMessage);
+                    result.AddErrors(res);
             }
             else if (item.IsDirty())
             {
@@ -501,7 +502,7 @@ public class KntNotesSaveExtendedAsyncCommand : KntCommandSaveServiceBase<NoteEx
                     item.NoteId = noteEdited.NoteId;
                 var res = await Service.Notes.SaveNoteTaskAsync(item, true);
                 if (!res.IsValid)
-                    result.AddListErrorMessage(res.ListErrorMessage);
+                    result.AddErrors(res);
                 else
                     result.Entity.Tasks.Add(Saved(res.Entity));
             }
@@ -517,7 +518,7 @@ public class KntNotesSaveExtendedAsyncCommand : KntCommandSaveServiceBase<NoteEx
             {
                 var res = await Service.Notes.DeleteTraceNoteAsync(item.TraceNoteId);
                 if (!res.IsValid)
-                    result.AddListErrorMessage(res.ListErrorMessage);
+                    result.AddErrors(res);
             }
             else if (item.IsDirty())
             {
@@ -525,7 +526,7 @@ public class KntNotesSaveExtendedAsyncCommand : KntCommandSaveServiceBase<NoteEx
                     item.ToId = noteEdited.NoteId;
                 var res = await Service.Notes.SaveTraceNoteAsync(item, true);
                 if (!res.IsValid)
-                    result.AddListErrorMessage(res.ListErrorMessage);
+                    result.AddErrors(res);
                 else
                     result.Entity.TraceNotesFrom.Add(Saved(res.Entity));
             }
@@ -540,7 +541,7 @@ public class KntNotesSaveExtendedAsyncCommand : KntCommandSaveServiceBase<NoteEx
             {
                 var res = await Service.Notes.DeleteTraceNoteAsync(item.TraceNoteId);
                 if (!res.IsValid)
-                    result.AddListErrorMessage(res.ListErrorMessage);
+                    result.AddErrors(res);
             }
             else if (item.IsDirty())
             {
@@ -548,7 +549,7 @@ public class KntNotesSaveExtendedAsyncCommand : KntCommandSaveServiceBase<NoteEx
                     item.FromId = noteEdited.NoteId;
                 var res = await Service.Notes.SaveTraceNoteAsync(item, true);
                 if (!res.IsValid)
-                    result.AddListErrorMessage(res.ListErrorMessage);
+                    result.AddErrors(res);
                 else
                     result.Entity.TraceNotesTo.Add(Saved(res.Entity));
             }
@@ -611,11 +612,11 @@ public class KntNotesDeleteAsyncCommand : KntCommandServiceBase<Guid, Result<Not
                 await KntHistory.AfterDeleteAsync(Service, history);
             }
             else
-                result.AddListErrorMessage(resDelEntity.ListErrorMessage);
+                result.AddErrors(resDelEntity);
         }
         else
         {
-            result.AddListErrorMessage(resGetEntity.ListErrorMessage);
+            result.AddErrors(resGetEntity);
         }
 
         return result;
@@ -649,19 +650,19 @@ public class KntNotesDeleteExtendedAsyncCommand : KntCommandServiceBase<Guid, Re
         {
             var res = await Service.Notes.DeleteMessageAsync(item.KMessageId);
             if (!res.IsValid)
-                result.AddListErrorMessage(res.ListErrorMessage);
+                result.AddErrors(res);
         }
         foreach (var item in neForDelete.Resources)
         {
             var res = await Service.Notes.DeleteResourceAsync(item.ResourceId);
             if (!res.IsValid)
-                result.AddListErrorMessage(res.ListErrorMessage);
+                result.AddErrors(res);
         }
         foreach (var item in neForDelete.Tasks)
         {
             var res = await Service.Notes.DeleteNoteTaskAsync(item.NoteTaskId);
             if (!res.IsValid)
-                result.AddListErrorMessage(res.ListErrorMessage);
+                result.AddErrors(res);
         }
         // TraceNotes' FromId/ToId FKs use DeleteBehavior.Restrict (see ModelBuilderExtensions),
         // deliberately - not Cascade, because both FKs reference the same Notes table and EF Core/
@@ -671,18 +672,18 @@ public class KntNotesDeleteExtendedAsyncCommand : KntCommandServiceBase<Guid, Re
         {
             var res = await Service.Notes.DeleteTraceNoteAsync(item.TraceNoteId);
             if (!res.IsValid)
-                result.AddListErrorMessage(res.ListErrorMessage);
+                result.AddErrors(res);
         }
         foreach (var item in neForDelete.TraceNotesTo)
         {
             var res = await Service.Notes.DeleteTraceNoteAsync(item.TraceNoteId);
             if (!res.IsValid)
-                result.AddListErrorMessage(res.ListErrorMessage);
+                result.AddErrors(res);
         }
 
         var resNote = await Service.Notes.DeleteAsync(Param);
         if (!resNote.IsValid)
-            result.AddListErrorMessage(resNote.ListErrorMessage);
+            result.AddErrors(resNote);
 
         result.Entity = neForDelete;
 
@@ -735,7 +736,7 @@ public class KntNotesGetResourcesInfoAsyncCommand : KntCommandServiceBase<Guid, 
 
         var resGetResources = await Repository.Notes.GetResourcesAsync(Param);
 
-        res.AddListErrorMessage(resGetResources.ListErrorMessage);
+        res.AddErrors(resGetResources);
         res.Entity = new List<ResourceInfoDto>();
         foreach (var r in resGetResources.Entity ?? new List<ResourceDto>())
         {
@@ -811,7 +812,7 @@ public class KntNotesSaveResourceAsyncCommand : KntCommandSaveServiceBase<Resour
         if (hasNewContent && !fileManaged && !Param.ContentInDB)
         {
             result = new Result<ResourceDto>();
-            result.AddErrorMessage("The resource file couldn't be saved on the server (see the server log: the folder of the resources may lack permissions).");
+            result.AddErrorMessage(ServiceTexts.Note_TheResourceFileCouldnTBe);
             return result;
         }
 
@@ -932,7 +933,7 @@ public class KntNotesSaveResourceInfoAsyncCommand : KntCommandSaveServiceBase<Re
             var resGetResource = await Service.Notes.GetResourceAsync(Param.ResourceId);
             if (!resGetResource.IsValid)
             {
-                res.AddListErrorMessage(resGetResource.ListErrorMessage);
+                res.AddErrors(resGetResource);
                 return res;
             }
             resource = resGetResource.Entity;
@@ -944,7 +945,7 @@ public class KntNotesSaveResourceInfoAsyncCommand : KntCommandSaveServiceBase<Re
 
         var resSaveResource = await Service.Notes.SaveResourceAsync(resource, forceNew);
 
-        res.AddListErrorMessage(resSaveResource.ListErrorMessage);
+        res.AddErrors(resSaveResource);
         res.Entity = resSaveResource.Entity?.GetSimpleDto<ResourceInfoDto>();
 
         return res;
@@ -985,11 +986,11 @@ public class KntNotesUploadResourceAsyncCommand : KntCommandServiceBase<KntResou
     {
         var result = new Result();
         if (Param?.Resource == null || Param.Content == null)
-            result.AddErrorMessage("The resource and its file are required.");
+            result.AddErrorMessage(ServiceTexts.Note_TheResourceAndItsFileAre);
         else if (Param.Resource.NoteId == Guid.Empty)
-            result.AddErrorMessage("The note of the resource is required.");
+            result.AddErrorMessage(ServiceTexts.Note_TheNoteOfTheResourceIs);
         else if (string.IsNullOrWhiteSpace(Param.Resource.Name))
-            result.AddErrorMessage("The name of the file is required.");
+            result.AddErrorMessage(ServiceTexts.Note_TheNameOfTheFileIs);
         else if (ResourceFileRules.SizeError(Param.Resource.Name, Param.Length) is string error)
             result.AddErrorMessage(error);
         return result;
@@ -1002,7 +1003,7 @@ public class KntNotesUploadResourceAsyncCommand : KntCommandServiceBase<KntResou
         var note = await Service.Notes.GetAsync(Param.Resource.NoteId);
         if (!note.IsValid || note.Entity == null)
         {
-            result.AddErrorMessage("The note of the resource does not exist.");
+            result.AddErrorMessage(ServiceTexts.Note_TheNoteOfTheResourceDoes);
             return result;
         }
 
@@ -1028,7 +1029,7 @@ public class KntNotesUploadResourceAsyncCommand : KntCommandServiceBase<KntResou
                 file = Service.Notes.UtilGetResourceFilePath(resource);
                 if (string.IsNullOrEmpty(file))
                 {
-                    result.AddErrorMessage("The folder of the resources is not configured on the server.");
+                    result.AddErrorMessage(ServiceTexts.Note_TheFolderOfTheResourcesIs);
                     return result;
                 }
                 Directory.CreateDirectory(Path.GetDirectoryName(file));
@@ -1048,7 +1049,7 @@ public class KntNotesUploadResourceAsyncCommand : KntCommandServiceBase<KntResou
         {
             DeletePart(file);
             Service.Logger?.LogError(ex, "Resource {name}: the file {file} couldn't be written.", resource.Name, file);
-            result.AddErrorMessage("The resource file couldn't be saved on the server (see the server log: the folder of the resources may lack permissions).");
+            result.AddErrorMessage(ServiceTexts.Note_TheResourceFileCouldnTBe);
             return result;
         }
 
@@ -1060,7 +1061,7 @@ public class KntNotesUploadResourceAsyncCommand : KntCommandServiceBase<KntResou
             // Not a resource: its file goes.
             if (file != null)
                 TryDelete(file);
-            result.AddListErrorMessage(saved?.ListErrorMessage ?? valid.ListErrorMessage);
+            result.AddErrors((ResultBase)saved ?? valid);
             return result;
         }
 
@@ -1082,11 +1083,11 @@ public class KntNotesUploadResourceAsyncCommand : KntCommandServiceBase<KntResou
         {
             total += read;
             if (total > KntConst.MaxLenNoteResourceFile)
-                throw new InvalidDataException($"The file is too big: {ResourceFileRules.MaxSizeText} at most.");
+                throw new InvalidDataException(string.Format(ServiceTexts.Note_TheFileIsTooBigAt, ResourceFileRules.MaxSizeText));
             await to.WriteAsync(buffer.AsMemory(0, read));
         }
         if (total == 0)
-            throw new InvalidDataException("The file is empty.");
+            throw new InvalidDataException(ServiceTexts.Note_TheFileIsEmpty);
     }
 
     private void DeletePart(string file)
@@ -1143,11 +1144,11 @@ public class KntNotesDeleteResourceAsyncCommand : KntCommandServiceBase<Guid, Re
                 }
             }
             else
-                result.AddListErrorMessage(resDelEntity.ListErrorMessage);
+                result.AddErrors(resDelEntity);
         }
         else
         {
-            result.AddListErrorMessage(resGetEntity.ListErrorMessage);
+            result.AddErrors(resGetEntity);
         }
 
         return result;
@@ -1167,7 +1168,7 @@ public class KntNotesDeleteResourceInfoAsyncCommand : KntCommandServiceBase<Guid
         var res = new Result<ResourceInfoDto>();
 
         var resDelete = await Service.Notes.DeleteResourceAsync(Param);
-        res.AddListErrorMessage(resDelete.ListErrorMessage);
+        res.AddErrors(resDelete);
         res.Entity = resDelete.Entity.GetSimpleDto<ResourceInfoDto>();
         return res;
     }
@@ -1235,7 +1236,7 @@ public class KntNotesGetTasksPanelAsyncCommand : KntCommandServiceBase<TasksPane
         var counts = await Repository.Notes.GetTasksPanelCountsAsync(query);
         if (!counts.IsValid)
         {
-            result.AddListErrorMessage(counts.ListErrorMessage);
+            result.AddErrors(counts);
             return result;
         }
 
@@ -1246,7 +1247,7 @@ public class KntNotesGetTasksPanelAsyncCommand : KntCommandServiceBase<TasksPane
             var page = await Repository.Notes.GetTasksPanelPageAsync(query, column, filter.Column != null ? filter.Skip : 0, pageSize);
             if (!page.IsValid)
             {
-                result.AddListErrorMessage(page.ListErrorMessage);
+                result.AddErrors(page);
                 return result;
             }
             page.Entity.ForEach(t => t.Column = column);
@@ -1345,11 +1346,11 @@ public class KntNotesDeleteNoteTaskAsyncCommand : KntCommandServiceBase<Guid, Re
                 await KntSemanticIndexer.MarkStaleAsync(Service, result.Entity.NoteId);
             }
             else
-                result.AddListErrorMessage(resDelEntity.ListErrorMessage);
+                result.AddErrors(resDelEntity);
         }
         else
         {
-            result.AddListErrorMessage(resGetEntity.ListErrorMessage);
+            result.AddErrors(resGetEntity);
         }
 
         return result;
@@ -1391,7 +1392,7 @@ public class KntNotesGetMessageAsyncCommand : KntCommandServiceBase<Guid, Result
 [KntAuthorize(EnumRoles.Staff)]
 public class KntNotesNewMessageAsyncCommand : KntCommandServiceBase<Guid, Result<KMessageDto>>
 {
-    public const string DefaultComment = "(Additional text for the alarm)";
+    public static string DefaultComment => ServiceTexts.Note_AdditionalTextForTheAlarm;
 
     public KntNotesNewMessageAsyncCommand(IKntService service, Guid noteId) : base(service, noteId)
     {
@@ -1471,11 +1472,11 @@ public class KntNotesDeleteMessageAsyncCommand : KntCommandServiceBase<Guid, Res
             if (resDelEntity.IsValid)
                 result.Entity = resGetEntity.Entity;
             else
-                result.AddListErrorMessage(resDelEntity.ListErrorMessage);
+                result.AddErrors(resDelEntity);
         }
         else
         {
-            result.AddListErrorMessage(resGetEntity.ListErrorMessage);
+            result.AddErrors(resGetEntity);
         }
 
         return result;
@@ -1527,7 +1528,7 @@ public class KntNotesSaveTraceNoteAsyncCommand : KntCommandSaveServiceBase<Trace
         if (await KntRelationTypes.IsKNoteTypeAsync(Service, Param.TraceNoteTypeId, KntConst.IsSuggestionTraceNoteType))
         {
             var refused = new Result<TraceNoteDto>();
-            refused.AddErrorMessage("This type of relation is KNote's (its suggestions): choose another one.");
+            refused.AddErrorMessage(ServiceTexts.Note_ThisTypeOfRelationIsKNote);
             return refused;
         }
 
@@ -1558,12 +1559,12 @@ public class KntNotesSaveTraceNoteAsyncCommand : KntCommandSaveServiceBase<Trace
         var resExisting = await Repository.TraceNotes.GetAllByFromIdAsync(Param.FromId);
         if (!resExisting.IsValid)
         {
-            result.AddListErrorMessage(resExisting.ListErrorMessage);
+            result.AddErrors(resExisting);
             return result;
         }
 
         if (resExisting.Entity.Any(t => t.ToId == Param.ToId && t.TraceNoteTypeId == Param.TraceNoteTypeId && t.TraceNoteId != Param.TraceNoteId))
-            result.AddErrorMessage("These notes are already traced with the same type (a relation can only be added once).");
+            result.AddErrorMessage(ServiceTexts.Note_TheseNotesAreAlreadyTracedWith);
 
         return result;
     }
@@ -1589,11 +1590,11 @@ public class KntNotesDeleteTraceNoteAsyncCommand : KntCommandServiceBase<Guid, R
             if (resDelEntity.IsValid)
                 result.Entity = resGetEntity.Entity;
             else
-                result.AddListErrorMessage(resDelEntity.ListErrorMessage);
+                result.AddErrors(resDelEntity);
         }
         else
         {
-            result.AddListErrorMessage(resGetEntity.ListErrorMessage);
+            result.AddErrors(resGetEntity);
         }
 
         return result;
@@ -1808,14 +1809,14 @@ public class KntNotesGetAlarmsCalendarAsyncCommand : KntCommandServiceBase<Alarm
         var result = new Result<AlarmsCalendarDto>(new AlarmsCalendarDto());
         if (Param == null || Param.End <= Param.Start)
         {
-            result.AddErrorMessage("The range of dates of the calendar is not valid.");
+            result.AddErrorMessage(ServiceTexts.Note_TheRangeOfDatesOfThe);
             return result;
         }
 
         var resAlarms = await Repository.Notes.GetCalendarAlarmsAsync(Param);
         if (!resAlarms.IsValid)
         {
-            result.AddListErrorMessage(resAlarms.ListErrorMessage);
+            result.AddErrors(resAlarms);
             return result;
         }
 

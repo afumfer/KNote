@@ -8,6 +8,7 @@ using KNote.Model.Dto;
 using KNote.Model.Jobs;
 using KNote.Service.Core;
 using KNote.Service.Interfaces;
+using KNote.Service.Resources;
 
 namespace KNote.Service.ServicesCommands;
 
@@ -30,7 +31,7 @@ public class KntSemanticSearchGetIndexStatusAsyncCommand : KntCommandServiceBase
         var resModels = await Service.SystemValues.GetRepositoryAiModelsAsync();
         if (!resModels.IsValid)
         {
-            result.AddListErrorMessage(resModels.ListErrorMessage);
+            result.AddErrors(resModels);
             return result;
         }
         var models = resModels.Entity;
@@ -39,7 +40,7 @@ public class KntSemanticSearchGetIndexStatusAsyncCommand : KntCommandServiceBase
         var resIndexes = await Repository.SemanticIndex.GetIndexModelsAsync();
         if (!resIndexes.IsValid)
         {
-            result.AddListErrorMessage(resIndexes.ListErrorMessage);
+            result.AddErrors(resIndexes);
             return result;
         }
 
@@ -58,7 +59,7 @@ public class KntSemanticSearchGetIndexStatusAsyncCommand : KntCommandServiceBase
         var resSummary = await Repository.SemanticIndex.GetIndexSummaryAsync(indexKey, excluded);
         if (!resSummary.IsValid)
         {
-            result.AddListErrorMessage(resSummary.ListErrorMessage);
+            result.AddErrors(resSummary);
             return result;
         }
         status.TotalNotes = resSummary.Entity.TotalNotes;
@@ -94,7 +95,7 @@ public class KntSemanticSearchRunIndexAsyncCommand : KntCommandServiceBase<Seman
     {
         var result = new Result();
         if (Param == null)
-            result.AddErrorMessage("The run of the semantic index is required.");
+            result.AddErrorMessage(ServiceTexts.SemanticSearch_TheRunOfTheSemanticIndex);
         return result;
     }
 
@@ -121,7 +122,7 @@ public class KntSemanticSearchRefreshPendingAsyncCommand : KntCommandServiceBase
     {
         var result = new Result();
         if (Param == null || Param.MaxNotes <= 0 || Param.MaxDuration <= TimeSpan.Zero)
-            result.AddErrorMessage("The limits of the update of the semantic index are required.");
+            result.AddErrorMessage(ServiceTexts.SemanticSearch_TheLimitsOfTheUpdateOf);
         return result;
     }
 
@@ -154,7 +155,7 @@ public class KntSemanticSearchMaintainIndexAsyncCommand : KntCommandServiceBase<
     {
         var result = new Result();
         if (Param == null || Param.MaxNotes <= 0)
-            result.AddErrorMessage("The limit of the maintenance of the semantic index is required.");
+            result.AddErrorMessage(ServiceTexts.SemanticSearch_TheLimitOfTheMaintenanceOf);
         return result;
     }
 
@@ -209,7 +210,7 @@ public class KntSemanticSearchDeleteModelIndexAsyncCommand : KntCommandServiceBa
     {
         var result = new Result();
         if (string.IsNullOrWhiteSpace(Param))
-            result.AddErrorMessage("The index to remove is required.");
+            result.AddErrorMessage(ServiceTexts.SemanticSearch_TheIndexToRemoveIsRequired);
         return result;
     }
 
@@ -222,7 +223,7 @@ public class KntSemanticSearchDeleteModelIndexAsyncCommand : KntCommandServiceBa
         if (string.Equals(resModels.Entity.GetIndexKey(), Param, StringComparison.Ordinal))
         {
             var result = new Result();
-            result.AddErrorMessage($"The index {Param} is the one of the repository's embedding model: it is rebuilt, not removed.");
+            result.AddErrorMessage(string.Format(ServiceTexts.SemanticSearch_TheIndexIsTheOneOf, Param));
             return result;
         }
 
@@ -250,9 +251,9 @@ public class KntSemanticSearchSearchAsyncCommand : KntCommandServiceBase<Semanti
     {
         var result = new Result();
         if (string.IsNullOrWhiteSpace(Param?.Text))
-            result.AddErrorMessage("The text to search is required.");
+            result.AddErrorMessage(ServiceTexts.SemanticSearch_TheTextToSearchIsRequired);
         else if (Param.Text.Length > SemanticSearchRequestDto.MaxTextLength)
-            result.AddErrorMessage($"The text to search is longer than {SemanticSearchRequestDto.MaxTextLength} characters.");
+            result.AddErrorMessage(string.Format(ServiceTexts.SemanticSearch_TheTextToSearchIsLonger, SemanticSearchRequestDto.MaxTextLength));
         return result;
     }
 
@@ -277,7 +278,7 @@ public class KntSemanticSearchSearchAsyncCommand : KntCommandServiceBase<Semanti
         }
         catch (Exception ex) when (ex is not OperationCanceledException)
         {
-            result.AddErrorMessage($"The model {index.Models.EmbeddingModel} could not calculate the vector of the search: {ex.Message}");
+            result.AddErrorMessage(string.Format(ServiceTexts.SemanticSearch_TheModelCouldNotCalculateThe, index.Models.EmbeddingModel, ex.Message));
             return result;
         }
 
@@ -338,7 +339,7 @@ public class KntSemanticSearchGetSimilarNotesAsyncCommand : KntCommandServiceBas
     {
         var result = new Result();
         if (Param == Guid.Empty)
-            result.AddErrorMessage("The note is required.");
+            result.AddErrorMessage(ServiceTexts.Relations_TheNoteIsRequired);
         return result;
     }
 
@@ -353,7 +354,7 @@ public class KntSemanticSearchGetSimilarNotesAsyncCommand : KntCommandServiceBas
         var resNote = await Service.Notes.GetAsync(Param);
         if (resNote.Entity == null)
         {
-            result.AddErrorMessage("The note does not exist.");
+            result.AddErrorMessage(ServiceTexts.SuggestedRelations_TheNoteDoesNotExist);
             return result;
         }
 

@@ -26,8 +26,8 @@
                 <RadzenSelectBar TValue="bool" Value="@showText" ValueChanged="@((bool value) => OnShowTextChanged(value))" Size="ButtonSize.Small"
                                  class="knt-resource-viewer-mode">
                     <Items>
-                        <RadzenSelectBarItem Text="File" Value="false" Icon="description" />
-                        <RadzenSelectBarItem Text="Text" Value="true" Icon="notes" />
+                        <RadzenSelectBarItem Text="@WebTexts.NoteResourceEditor_File" Value="false" Icon="description" />
+                        <RadzenSelectBarItem Text="@WebTexts.NoteResourceViewer_Text" Value="true" Icon="notes" />
                     </Items>
                 </RadzenSelectBar>
             }
@@ -39,7 +39,7 @@
                         {
                             <span>@transcribeStep</span>
                             <RadzenProgressBar Value="@transcribeDone" Max="@Math.Max(1, transcribeTotal)" ShowValue="false" class="knt-document-text-progress" />
-                            <RadzenButton Text="Cancel" Icon="stop" ButtonStyle="ButtonStyle.Base" Variant="Variant.Text" Size="ButtonSize.Small"
+                            <RadzenButton Text="@WebTexts.Folder_Cancel" Icon="stop" ButtonStyle="ButtonStyle.Base" Variant="Variant.Text" Size="ButtonSize.Small"
                                           Disabled="@cancelTranscribing" Click="() => cancelTranscribing = true" />
                         }
                         else
@@ -53,7 +53,7 @@
                             }
                             <RadzenButton Text="@(CanReadAgain ? DocumentTexts.ReadAgain : DocumentTexts.ReadDocument)" Icon="plagiarism"
                                           ButtonStyle="ButtonStyle.Base" Variant="Variant.Text" Size="ButtonSize.Small"
-                                          IsBusy="@reading.IsBusy" BusyText="Reading…" Disabled="@(text == null && !loadFailed || transcribingFlight.IsBusy)"
+                                          IsBusy="@reading.IsBusy" BusyText="@WebTexts.NoteResourceViewer_Reading" Disabled="@(text == null && !loadFailed || transcribingFlight.IsBusy)"
                                           Click="OnReadDocument" />
                             @if (OnCopyToDescription.HasDelegate && pages.Count > 0)
                             {
@@ -71,8 +71,8 @@
                         else if (loadFailed)
                         {
                             <div class="knt-load-error">
-                                <span class="knt-load-error-text">The text could not be loaded.</span>
-                                <RadzenButton Text="Retry" Icon="refresh" Size="ButtonSize.Small" Click="LoadTextAsync" />
+                                <span class="knt-load-error-text">@WebTexts.NoteResourceViewer_TheTextCouldNotBeLoaded</span>
+                                <RadzenButton Text="@WebTexts.FoldersIndex_Retry" Icon="refresh" Size="ButtonSize.Small" Click="LoadTextAsync" />
                             </div>
                         }
                         else if (pages.Count == 0)
@@ -124,7 +124,7 @@
                 {
                     case KntFileTypes.Kind.Image:
                         <div class="knt-resource-viewer-image @(actualSize ? "knt-resource-viewer-actual" : null)"
-                             title="@(actualSize ? "Fit to the window" : "Actual size")" @onclick="() => actualSize = !actualSize">
+                             title="@(actualSize ? WebTexts.NoteResourceViewer_FitToTheWindow : WebTexts.NoteResourceViewer_ActualSize)" @onclick="() => actualSize = !actualSize">
                             <img src="@NoteKResources.ImageSource(Resource)" alt="@Title" />
                         </div>
                         break;
@@ -146,8 +146,8 @@
                         <div class="knt-resource-viewer-center">
                             <div class="knt-empty-state">
                                 <RadzenIcon Icon="@KntFileTypes.Icon(Resource.FileType, Resource.Name)" />
-                                <div class="knt-empty-state-title">This file can't be shown here</div>
-                                <div class="knt-empty-state-text">Open it in a new tab to see it or download it@(isDocument ? ", or see its text" : "").</div>
+                                <div class="knt-empty-state-title">@WebTexts.NoteResourceViewer_ThisFileCanTBeShown</div>
+                                <div class="knt-empty-state-text">@(isDocument ? WebTexts.NoteResourceViewer_OpenItInANewTabOrText : WebTexts.NoteResourceViewer_OpenItInANewTab)</div>
                             </div>
                         </div>
                         break;
@@ -170,9 +170,9 @@
             <RadzenButton Text="@(SummaryTexts.TranslateTitle + "…")" Icon="translate" ButtonStyle="ButtonStyle.Base" Variant="Variant.Text"
                           class="knt-footer-start" Disabled="@transcribingFlight.IsBusy" Click="() => OnSummarize(EnumDocumentProcessKind.Translate)" />
         }
-        <RadzenButton Text="Open in a new tab" Icon="open_in_new" ButtonStyle="ButtonStyle.Base" Variant="Variant.Text"
+        <RadzenButton Text="@WebTexts.NoteKResources_OpenInANewTab" Icon="open_in_new" ButtonStyle="ButtonStyle.Base" Variant="Variant.Text"
                       Disabled="@string.IsNullOrEmpty(Resource.FullUrl)" Click="OpenAsync" />
-        <RadzenButton Text="Close" ButtonStyle="ButtonStyle.Primary" Click="() => dialogService.Close(null)" />
+        <RadzenButton Text="@WebTexts.DeletedNotesDialog_Close" ButtonStyle="ButtonStyle.Primary" Click="() => dialogService.Close(null)" />
     </Footer>
 </KntDialogFrame>
 
@@ -224,7 +224,7 @@
         get
         {
             if (text == null)
-                return loadFailed ? "" : "Loading the text…";
+                return loadFailed ? "" : WebTexts.NoteResourceViewer_LoadingTheText;
             var state = DocumentTexts.State(text.State);
             if (text.State == EnumExtractedState.Partial)
                 state += " " + DocumentTexts.ScannedPageHelp;
@@ -286,10 +286,10 @@
 
     private async Task ReadDocumentAsync()
     {
-        if (!await access.CheckAsync(AuthenticationState, EnumRoles.Staff, "Reading documents"))
+        if (!await access.CheckAsync(AuthenticationState, EnumRoles.Staff, WebTexts.NoteResourceViewer_ReadingDocuments))
             return;
         if (CanReadAgain && await dialogService.Confirm(DocumentTexts.ReadAgainQuestion, DocumentTexts.ReadAgain,
-                new ConfirmOptions { OkButtonText = DocumentTexts.ReadAgain, CancelButtonText = "Cancel" }) != true)
+                new ConfirmOptions { OkButtonText = DocumentTexts.ReadAgain, CancelButtonText = WebTexts.Folder_Cancel }) != true)
             return;
 
         // A write: not canceled when the dialog closes (the server may have done it).
@@ -320,7 +320,7 @@
     private async Task OnSummarize(EnumDocumentProcessKind kind)
     {
         if (!await access.CheckAsync(AuthenticationState, EnumRoles.Staff,
-                kind == EnumDocumentProcessKind.Translate ? "Translating documents" : "Summarizing documents"))
+                kind == EnumDocumentProcessKind.Translate ? WebTexts.NoteKResources_TranslatingDocuments : WebTexts.NoteKResources_SummarizingDocuments))
             return;
         var result = await dialogService.OpenAsync<LongDocumentSummaryDialog>(SummaryTexts.TitleOf(kind),
             new Dictionary<string, object?> { { "Resource", Resource }, { "Kind", kind } }, KntDialogs.Framed(KntDialogs.Medium()));
@@ -333,7 +333,7 @@
 
     private async Task TranscribeAsync()
     {
-        if (!await access.CheckAsync(AuthenticationState, EnumRoles.Staff, "Transcribing scanned pages"))
+        if (!await access.CheckAsync(AuthenticationState, EnumRoles.Staff, WebTexts.NoteResourceViewer_TranscribingScannedPages))
             return;
 
         var scanned = await store.Notes.GetScannedPagesAsync(Resource.ResourceId, disposal.Token);
@@ -386,10 +386,10 @@
                 var result = await store.Notes.TranscribePageAsync(Resource.ResourceId, page);
                 if (result.IsValid)
                     transcribed++;
-                else if (!result.ErrorMessage.Contains(AiTranscriptionRules.NotPendingMessage))
+                else if (!result.HasError(KntErrorCodes.NotPendingTranscription))
                 {
                     errors.Add($"{DocumentTexts.PageHeading(page)}: {result.ErrorMessage}");
-                    if (result.ErrorMessage.Contains(AiDocumentRules.FileNotAvailableMessage))
+                    if (result.HasError(KntErrorCodes.FileNotAvailable))
                         break;
                 }
                 transcribeDone++;
@@ -398,7 +398,7 @@
             // Its summary waited for its pages (decided by the owner): in the same process.
             if (!cancelTranscribing && !disposal.IsCancellationRequested && transcribed > 0 && AiDocumentRules.WaitsForSummary(Resource))
             {
-                transcribeStep = "Writing the short summary of the document…";
+                transcribeStep = WebTexts.Note_WritingTheShortSummaryOfThe;
                 StateHasChanged();
                 var summary = await store.Notes.SummarizeDocumentAsync(Resource.ResourceId, replace: false);
                 if (summary.IsValid)

@@ -1,6 +1,7 @@
 using KNote.ClientWin.Controllers;
 using KNote.ClientWin.Core;
 using Microsoft.Extensions.Logging;
+using KNote.ClientWin.Resources;
 
 namespace KNote.ClientWin.Views;
 
@@ -62,14 +63,14 @@ public class NoteVersionForm : KntForm, IViewNoteVersion
         };
 
         var buttons = new FlowLayoutPanel { Dock = DockStyle.Bottom, FlowDirection = FlowDirection.RightToLeft, AutoSize = true, Padding = new Padding(6) };
-        var close = FooterButtons.Create("Close");
+        var close = FooterButtons.Create(WinTexts.ReportPreviewForm_ButtonClose);
         close.DialogResult = DialogResult.Cancel;
         close.Click += (s, e) => Close();
         buttons.Controls.Add(close);
         CancelButton = close;
         if (_ctrl.CanRestore)
         {
-            var restore = FooterButtons.Create("Restore");
+            var restore = FooterButtons.Create(WinTexts.NoteEditor_Restore);
             restore.Click += async (s, e) =>
             {
                 restore.Enabled = false;
@@ -107,13 +108,13 @@ public class NoteVersionForm : KntForm, IViewNoteVersion
         _notice.Text = version.Notice ?? "";
         _notice.Visible = !string.IsNullOrEmpty(version.Notice);
         _change.Text = version.Change ?? "";
-        _topic.Text = string.IsNullOrWhiteSpace(version.Topic) ? "Untitled note" : version.Topic;
-        var meta = new List<string> { $"Folder: {version.FolderPath}" };
+        _topic.Text = string.IsNullOrWhiteSpace(version.Topic) ? WinTexts.NoteVersion_UntitledNote : version.Topic;
+        var meta = new List<string> { string.Format(WinTexts.NoteVersion_Folder, version.FolderPath) };
         if (!string.IsNullOrEmpty(version.NoteTypeName))
-            meta.Add($"Type: {version.NoteTypeName}");
+            meta.Add(string.Format(WinTexts.NoteVersion_Type, version.NoteTypeName));
         if (!string.IsNullOrWhiteSpace(version.Tags))
-            meta.Add($"Tags: {version.Tags}");
-        meta.Add($"Priority: {version.Priority}");
+            meta.Add(string.Format(WinTexts.NoteVersion_Tags, version.Tags));
+        meta.Add(string.Format(WinTexts.NoteVersion_Priority, version.Priority));
         _meta.Text = string.Join("    ", meta);
         _attributes.Text = string.Join(Environment.NewLine, version.Attributes.Select(a => $"{a.Name}: {a.Value}"));
         _attributes.Visible = version.Attributes.Count > 0;
@@ -139,7 +140,7 @@ public class NoteVersionForm : KntForm, IViewNoteVersion
             if (!string.IsNullOrEmpty(_ctrl.ResourcesFolder))
                 await _description.SetVirtualHostNameToFolderMapping(_ctrl.ResourcesFolder);
             var html = _ctrl.DescriptionHtml();
-            await _description.ShowNavigationContent((html ?? "<p><i>No description.</i></p>") + _ctrl.Store.KNoteWebViewStyle);
+            await _description.ShowNavigationContent((html ?? $"<p><i>{System.Net.WebUtility.HtmlEncode(WinTexts.NoteVersion_NoDescription)}</i></p>") + _ctrl.Store.KNoteWebViewStyle);
         }
         catch (Exception ex)
         {

@@ -4,6 +4,7 @@ using KNote.Model;
 using KNote.Model.Dto;
 using KNote.ClientWin.Utils;
 using KntWebView;
+using KNote.ClientWin.Resources;
 
 namespace KNote.ClientWin.Views;
 
@@ -21,6 +22,8 @@ public partial class PostItPropertiesForm : KntForm, IViewPostIt<WindowDto>
     public PostItPropertiesForm(PostItPropertiesCtrl ctrl)
     {
         InitializeComponent();
+        ApplyTexts();
+        TextsLayout.FitWindow(this, panelForm);
 
         _ctrl = ctrl;
     }
@@ -50,7 +53,7 @@ public partial class PostItPropertiesForm : KntForm, IViewPostIt<WindowDto>
             var savedOk = await SaveModel();
             if (!savedOk)
             {
-                ShowInfo("The note could not be saved");
+                ShowInfo(WinTexts.PostItEditor_TheNoteCouldNotBeSaved);
             }
             _ctrl.Finalize();
         }
@@ -129,7 +132,7 @@ public partial class PostItPropertiesForm : KntForm, IViewPostIt<WindowDto>
     {
         if (_formIsDisty)
         {
-            if (KntMessageBox.Show("You have modified this entity, are you sure you want to exit without recording?", KntConst.AppName, MessageBoxButtons.YesNo) == DialogResult.No)
+            if (KntMessageBox.Show(WinTexts.Editor_YouHaveModifiedThisEntityAre, KntConst.AppName, MessageBoxButtons.YesNo) == DialogResult.No)
                 return false;
         }
 

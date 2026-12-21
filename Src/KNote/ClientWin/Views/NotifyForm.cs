@@ -2,6 +2,7 @@
 using KNote.ClientWin.Core;
 using KNote.Model;
 using KNote.ClientWin.Utils;
+using KNote.ClientWin.Resources;
 
 namespace KNote.ClientWin.Views;
 
@@ -18,9 +19,10 @@ public partial class NotifyForm : KntForm, IViewBase
     public NotifyForm(KNoteManagementCtrl ctrl)
     {
         InitializeComponent();
+        ApplyTexts();
         notifyKNote.Icon = AppIcon.Icon;
         notifyKNote.Text = KntConst.AppName;
-        menuShowKNoteManagement.Text = $"Show {KntConst.AppName} management ...";
+        menuShowKNoteManagement.Text = string.Format(WinTexts.Notify_ShowManagement, KntConst.AppName);
 
         _ctrl = ctrl;
     }

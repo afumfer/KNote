@@ -1,0 +1,195 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <resheader name="resmimetype">
+    <value>text/microsoft-resx</value>
+  </resheader>
+  <resheader name="version">
+    <value>2.0</value>
+  </resheader>
+  <resheader name="reader">
+    <value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <resheader name="writer">
+    <value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <data name="ServerAiToolsHost_ThisServerCanTRunThis" xml:space="preserve">
+    <value>Ten serwer nie może uruchomić tego z asystenta.</value>
+  </data>
+  <data name="AiAssistant_TheAIProviderIsNotConfigured" xml:space="preserve">
+    <value>Dostawca AI '{0}' nie jest skonfigurowany na serwerze.</value>
+  </data>
+  <data name="AiAssistant_ThePromptIsRequired" xml:space="preserve">
+    <value>Prompt jest wymagany.</value>
+  </data>
+  <data name="AiAssistant_NoAIProvidersAreConfiguredIn" xml:space="preserve">
+    <value>Na serwerze nie skonfigurowano dostawców AI.</value>
+  </data>
+  <data name="AiAssistant_AMessageCanHaveFilesAt" xml:space="preserve">
+    <value>Wiadomość może mieć najwyżej {0} plików.</value>
+  </data>
+  <data name="AiAssistant_TheAttachmentIsNotAnImage" xml:space="preserve">
+    <value>Załącznik nie jest obrazem, który można wyświetlić.</value>
+  </data>
+  <data name="Jobs_TheJobIsNoLongerRunning" xml:space="preserve">
+    <value>Zadanie nie jest już uruchomione ani w kolejce.</value>
+  </data>
+  <data name="Jobs_OnlyWhoAskedForThisJob" xml:space="preserve">
+    <value>Tylko osoba, która zleciła to zadanie, lub Admin może je anulować.</value>
+  </data>
+  <data name="Notes_TheFileIsRequired" xml:space="preserve">
+    <value>Plik jest wymagany.</value>
+  </data>
+  <data name="ResourceContent_ThePhotoCouldNotBeRead" xml:space="preserve">
+    <value>Nie udało się odczytać zdjęcia.</value>
+  </data>
+  <data name="ResourceContent_ChooseWhatToProcess" xml:space="preserve">
+    <value>Wybierz, co przetworzyć.</value>
+  </data>
+  <data name="Summary_TheDocumentIsRequired" xml:space="preserve">
+    <value>Dokument jest wymagany.</value>
+  </data>
+  <data name="Summary_ThePeriodOfTheSummaryIs" xml:space="preserve">
+    <value>Okres podsumowania jest wymagany.</value>
+  </data>
+  <data name="Summary_ThisServerHasNoAIModel" xml:space="preserve">
+    <value>Ten serwer nie ma modelu AI dla KNote Atlas: skonfiguruj dostawcę czatu.</value>
+  </data>
+  <data name="Summary_TheAIProviderIsNotConfigured" xml:space="preserve">
+    <value>Dostawca AI «{0}» nie jest skonfigurowany na tym serwerze.</value>
+  </data>
+  <data name="Users_UserNotAuthenticated" xml:space="preserve">
+    <value>Użytkownik nie jest uwierzytelniony</value>
+  </data>
+  <data name="Users_YourUserHasAccessToSeveral" xml:space="preserve">
+    <value>Twój użytkownik ma dostęp do kilku repozytoriów na tym serwerze: wybierz to, do którego chcesz się zalogować.</value>
+  </data>
+  <data name="Users_SettingANewPasswordByEmail" xml:space="preserve">
+    <value>Ustawienie nowego hasła przez e-mail nie jest dostępne na tym serwerze. Poproś administratora o jego ustawienie.</value>
+  </data>
+  <data name="Users_IfThereIsAUserWith" xml:space="preserve">
+    <value>Jeśli istnieje użytkownik o tej nazwie lub tym adresie e-mail, na jego e-mail wysłano wiadomość z linkiem do ustawienia nowego hasła.</value>
+  </data>
+  <data name="Users_TheLinkToSetANew" xml:space="preserve">
+    <value>Link do ustawienia nowego hasła jest nieprawidłowy lub wygasł. Poproś o nowy.</value>
+  </data>
+  <data name="CheckUserPermissionsMiddleware_TheUserDoesNotHavePermission" xml:space="preserve">
+    <value>Użytkownik nie ma uprawnień dostępu do alternatywnej ścieżki zawartości</value>
+  </data>
+  <data name="Alarms_TheEmailAccountOfThisComputer" xml:space="preserve">
+    <value>Konto e-mail tego komputera nie jest skonfigurowane (Ten komputer › E-mail)</value>
+  </data>
+  <data name="Alarms_TheEmailAccountOfThisServer" xml:space="preserve">
+    <value>Konto e-mail tego serwera nie jest skonfigurowane (sekcja "Email": Host, FromAddress)</value>
+  </data>
+  <data name="Alarms_TheAssignedUserHasNoValid" xml:space="preserve">
+    <value>Przypisany użytkownik nie ma prawidłowego adresu e-mail.</value>
+  </data>
+  <data name="AtlasJobs_TheRepositoryIsNoLongerIn" xml:space="preserve">
+    <value>Repozytorium nie jest już na tym serwerze.</value>
+  </data>
+  <data name="PasswordResetMail_SetANewPassword" xml:space="preserve">
+    <value>{0} - Ustaw nowe hasło</value>
+  </data>
+  <data name="PasswordResetMail_PSomeoneAskedToSetA" xml:space="preserve">
+    <value>&lt;p&gt;Ktoś poprosił o ustawienie nowego hasła dla Twojego użytkownika {0} &lt;b&gt;{1}&lt;/b&gt;. </value>
+  </data>
+  <data name="PasswordResetMail_ToDoItOpenThisLink" xml:space="preserve">
+    <value>Aby to zrobić, otwórz ten link w ciągu najbliższych {0} minut:&lt;/p&gt;</value>
+  </data>
+  <data name="PasswordResetMail_PTheNewPasswordIsSet" xml:space="preserve">
+    <value>&lt;p&gt;Nowe hasło zostaje ustawione w repozytorium &lt;b&gt;{0}&lt;/b&gt;.&lt;/p&gt;</value>
+  </data>
+  <data name="PasswordResetMail_PTheNewPasswordIsSet2" xml:space="preserve">
+    <value>&lt;p&gt;Nowe hasło zostaje ustawione we wszystkich Twoich repozytoriach z tym użytkownikiem i adresem e-mail: &lt;b&gt;{0}&lt;/b&gt;.&lt;/p&gt;</value>
+  </data>
+  <data name="PasswordResetMail_PTheLinkWorksOnceIf" xml:space="preserve">
+    <value>&lt;p&gt;Link działa jeden raz. Jeśli o to nie prosiłeś, zignoruj tę wiadomość: Twoje hasło się nie zmienia.&lt;/p&gt;</value>
+  </data>
+  <data name="RateLimits_TooManyAttemptsTryAgainLater" xml:space="preserve">
+    <value>Zbyt wiele prób. Spróbuj ponownie później.</value>
+  </data>
+  <data name="Repositories_NoneOfTheRepositoriesCouldBe" xml:space="preserve">
+    <value>Nie można było otworzyć żadnego z repozytoriów: zachowano bieżące.</value>
+  </data>
+  <data name="Repositories_TheRepositoryCouldNotBeOpened" xml:space="preserve">
+    <value>Nie udało się otworzyć repozytorium {0}: {1}</value>
+  </data>
+  <data name="Repositories_TheRepositoryIsTheSameDatabase" xml:space="preserve">
+    <value>Repozytorium {0} to ta sama baza danych co {1} (lub jej kopia).</value>
+  </data>
+  <data name="Repositories_WebRoot" xml:space="preserve">
+    <value>(katalog główny web)</value>
+  </data>
+  <data name="Repositories_GiveEachRepositoryItsOwnResourcesContainerRootPath" xml:space="preserve">
+    <value>Nadaj każdemu repozytorium własne ResourcesContainerRootPath i ResourcesContainerRootUrl.</value>
+  </data>
+  <data name="Repositories_TheResourcesOfTheRepositoryWould" xml:space="preserve">
+    <value>Zasoby repozytorium {0} ({1}) byłyby współdzielone z innym repozytorium.</value>
+  </data>
+  <data name="LocalSettings_TheDatabaseCouldNotBeOpened" xml:space="preserve">
+    <value>Nie udało się otworzyć bazy danych: {0}</value>
+  </data>
+  <data name="LocalSettings_ThisDatabaseIsAlreadyLinked" xml:space="preserve">
+    <value>Ta baza danych jest już połączona.</value>
+  </data>
+  <data name="LocalSettings_TheRepositoryCouldNotBeLinked" xml:space="preserve">
+    <value>Nie udało się połączyć repozytorium (zobacz dziennik serwera).</value>
+  </data>
+  <data name="LocalSettings_TheLastRepositoryCanTBe" xml:space="preserve">
+    <value>Ostatniego repozytorium nie można odłączyć.</value>
+  </data>
+  <data name="LocalSettings_ThisIsTheRepositoryOfYour" xml:space="preserve">
+    <value>To jest repozytorium Twojej sesji: zaloguj się do innego repozytorium, zanim je odłączysz.</value>
+  </data>
+  <data name="LocalSettings_TheNameIsRequired" xml:space="preserve">
+    <value>Nazwa jest wymagana.</value>
+  </data>
+  <data name="LocalSettings_TheRepositoryIsNotOpenIt" xml:space="preserve">
+    <value>Repozytorium nie jest otwarte: nie można zmienić jego nazwy.</value>
+  </data>
+  <data name="LocalSettings_ThereIsNoSuchRepository" xml:space="preserve">
+    <value>Takie repozytorium nie istnieje.</value>
+  </data>
+  <data name="LocalSettings_TheNameOfTheNewRepository" xml:space="preserve">
+    <value>Nazwa nowego repozytorium jest wymagana.</value>
+  </data>
+  <data name="LocalSettings_ThereIsAlreadyADatabaseCalled" xml:space="preserve">
+    <value>W folderze danych istnieje już baza danych o nazwie {0}: wybierz inną nazwę.</value>
+  </data>
+  <data name="LocalSettings_ThereIsNoDatabaseFileAt" xml:space="preserve">
+    <value>W {0} nie ma pliku bazy danych.</value>
+  </data>
+  <data name="LocalSettings_TheConnectionStringIsRequired" xml:space="preserve">
+    <value>Parametry połączenia są wymagane.</value>
+  </data>
+  <data name="LocalSettings_TheDatabaseMustBeOr" xml:space="preserve">
+    <value>Baza danych musi być {0} lub {1}.</value>
+  </data>
+  <data name="LocalSettings_ThereAreTwoAIProvidersCalled" xml:space="preserve">
+    <value>Istnieje dwóch dostawców AI o nazwie {0}.</value>
+  </data>
+  <data name="LocalSettings_ThereIsNoAIProviderTo" xml:space="preserve">
+    <value>Nie ma dostawcy AI do przetestowania.</value>
+  </data>
+  <data name="LocalSettings_ThePortOfTheSMTPServer" xml:space="preserve">
+    <value>Port serwera SMTP jest nieprawidłowy.</value>
+  </data>
+  <data name="LocalSettings_ThePortMustBeBetween1024" xml:space="preserve">
+    <value>Port musi mieścić się w zakresie od 1024 do 65535.</value>
+  </data>
+  <data name="Program_TheSessionIsNotInA" xml:space="preserve">
+    <value>Sesja nie jest w repozytorium tego serwera.</value>
+  </data>
+  <data name="Program_TheSessionIsClosedThePassword" xml:space="preserve">
+    <value>Sesja jest zamknięta: hasło użytkownika się zmieniło.</value>
+  </data>
+  <data name="Users_TheNewPasswordIsSetIn" xml:space="preserve">
+    <value>Nowe hasło ustawiono w: {0}. Nie udało się go ustawić w: {1}.</value>
+  </data>
+  <data name="Users_ThePasswordChangedIn" xml:space="preserve">
+    <value>Hasło zmieniono w: {0}.</value>
+  </data>
+  <data name="Users_ThePasswordChangedInNotIn" xml:space="preserve">
+    <value>Hasło zmieniono w: {0}. Nie udało się go zmienić w: {1}.</value>
+  </data>
+</root>

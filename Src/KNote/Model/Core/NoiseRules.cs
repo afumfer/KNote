@@ -2,6 +2,7 @@ using System;
 using System.Collections.Generic;
 using System.Linq;
 using KNote.Model.Dto;
+using KNote.Model.Resources;
 
 namespace KNote.Model.Core;
 
@@ -77,34 +78,32 @@ public static class NoiseRules
     /// <summary>A reason in words, for the lists of the selection (2.3) and the help.</summary>
     public static string ReasonText(EnumNoiseReason reason) => reason switch
     {
-        EnumNoiseReason.KnowledgeTag => $"In by its tag {KntConst.KnowledgeTag}",
-        EnumNoiseReason.KNoteNote => "One of KNote's own notes",
-        EnumNoiseReason.NoKnowledgeTag => $"Out by its tag {KntConst.NoKnowledgeTag}",
-        EnumNoiseReason.ExcludedNoteType => "Its note type is left out",
-        EnumNoiseReason.ExcludedFolder => "Its folder is left out",
+        EnumNoiseReason.KnowledgeTag => string.Format(KntTexts.Noise_InByItsTag, KntConst.KnowledgeTag),
+        EnumNoiseReason.KNoteNote => KntTexts.Noise_OneOfKNoteSOwnNotes,
+        EnumNoiseReason.NoKnowledgeTag => string.Format(KntTexts.Noise_OutByItsTag, KntConst.NoKnowledgeTag),
+        EnumNoiseReason.ExcludedNoteType => KntTexts.Noise_ItsNoteTypeIsLeftOut,
+        EnumNoiseReason.ExcludedFolder => KntTexts.Noise_ItsFolderIsLeftOut,
         _ => "In"
     };
 
     /// <summary>The recount in words (both apps).</summary>
     public static List<string> CountLines(NoiseCountDto count)
     {
-        var lines = new List<string> { $"Of {Notes(count.Notes)}, {Notes(count.Out)} would be left out of the summaries and {Notes(count.In)} would go in." };
+        var lines = new List<string> { string.Format(KntTexts.Noise_OfWouldBeLeftOutOf, Notes(count.Notes), Notes(count.Out), Notes(count.In)) };
         if (count.ExcludedNoteType > 0)
-            lines.Add($"By their note type: {Notes(count.ExcludedNoteType)}.");
+            lines.Add(string.Format(KntTexts.Noise_ByTheirNoteType, Notes(count.ExcludedNoteType)));
         if (count.ExcludedFolder > 0)
-            lines.Add($"By their folder: {Notes(count.ExcludedFolder)}.");
+            lines.Add(string.Format(KntTexts.Noise_ByTheirFolder, Notes(count.ExcludedFolder)));
         if (count.NoKnowledgeTag > 0)
-            lines.Add($"By the tag {KntConst.NoKnowledgeTag}: {Notes(count.NoKnowledgeTag)}.");
+            lines.Add(string.Format(KntTexts.Noise_ByTheTag, KntConst.NoKnowledgeTag, Notes(count.NoKnowledgeTag)));
         if (count.KNoteNotes > 0)
-            lines.Add($"KNote's own notes (always out): {Notes(count.KNoteNotes)}.");
+            lines.Add(string.Format(KntTexts.Noise_KNoteSOwnNotesAlwaysOut, Notes(count.KNoteNotes)));
         if (count.KeptByKnowledgeTag > 0)
-            lines.Add($"Kept by the tag {KntConst.KnowledgeTag}, although the policy would leave them out: {Notes(count.KeptByKnowledgeTag)}.");
+            lines.Add(string.Format(KntTexts.Noise_KeptByTheTagAlthoughThe, KntConst.KnowledgeTag, Notes(count.KeptByKnowledgeTag)));
         return lines;
     }
 
-    public const string Help = "The notes of the note types and of the folders left out never go into a summary. A folder is left out on its own: " +
-        "its subfolders go in unless they are left out too. A note with the tag #NoKnowledge is always out, and one with #Knowledge always in, " +
-        "although its type or its folder are left out. KNote's own notes are always out.";
+    public static string Help => KntTexts.Noise_TheNotesOfTheNoteTypes;
 
-    private static string Notes(int count) => count == 1 ? "1 note" : $"{count:N0} notes";
+    private static string Notes(int count) => count == 1 ? KntTexts.Summary_1Note : string.Format(KntTexts.Summary_Notes, count);
 }

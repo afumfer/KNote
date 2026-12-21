@@ -4,6 +4,7 @@ using KNote.Model.Dto;
 using KNote.Service.Core;
 using Microsoft.Extensions.AI;
 using Microsoft.Extensions.Logging;
+using KNote.Ai.Resources;
 
 namespace KNote.Ai;
 
@@ -24,7 +25,7 @@ public static class AiPhotoDescriber
     {
         var provider = AiProviderSelection.ForRepository(chatProviders, recommendedModel, fallback);
         if (provider == null)
-            return (null, new ResourceDescriberDto { Message = "There is no AI provider configured to describe the photos." });
+            return (null, new ResourceDescriberDto { Message = AiTexts.AiPhotoDescriber_ThereIsNoAIProviderConfigured });
 
         var info = new ResourceDescriberDto
         {
@@ -34,7 +35,7 @@ public static class AiPhotoDescriber
             SupportsImages = await AiModelCapabilities.SupportsImagesAsync(provider, cancellationToken)
         };
         if (!info.SupportsImages)
-            info.Message = $"The model {provider.Model} can't see images: describing photos needs one that can (the repository's recommended LLM).";
+            info.Message = string.Format(AiTexts.AiPhotoDescriber_TheModelCanTSeeImages, provider.Model);
         return (provider, info);
     }
 
@@ -50,20 +51,20 @@ public static class AiPhotoDescriber
         var context = await service.ResourceContent.GetPhotoContextAsync(resourceId);
         if (!context.IsValid)
         {
-            result.AddListErrorMessage(context.ListErrorMessage);
+            result.AddErrors(context);
             return result;
         }
         var resource = context.Entity.Resource;
         if (!replacePersonDescription && AiPhotoRules.HasPersonDescription(resource))
         {
-            result.AddErrorMessage("Its description was written by a person: it is not replaced without asking.");
+            result.AddErrorMessage(AiTexts.AiDocumentSummarizer_ItsDescriptionWasWrittenByA);
             return result;
         }
 
         var image = AiImageReducer.Reduce(resource.ContentArrayBytes, AiPhotoRules.ContentType(resource.FileType, resource.Name));
         if (image == null)
         {
-            result.AddErrorMessage("The photo could not be read.");
+            result.AddErrorMessage(AiTexts.AiPhotoDescriber_ThePhotoCouldNotBeRead);
             return result;
         }
 
@@ -82,7 +83,7 @@ public static class AiPhotoDescriber
         var description = AiPhotoRules.CleanDescription(await AiResourceTask.AnswerAsync(chatClient, provider, messages, cancellationToken));
         if (description.Length == 0)
         {
-            result.AddErrorMessage($"The model {provider.Model} gave no description.");
+            result.AddErrorMessage(string.Format(AiTexts.AiPhotoDescriber_TheModelGaveNoDescription, provider.Model));
             return result;
         }
 

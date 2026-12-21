@@ -1,4 +1,5 @@
 using KNote.Model;
+using KNote.ClientWin.Resources;
 
 namespace KNote.ClientWin.Core;
 
@@ -8,7 +9,7 @@ namespace KNote.ClientWin.Core;
 /// </summary>
 public record CatalogRepositoryOption(RepositoryRef Repository, string Text = "")
 {
-    public const string NoneText = "None: the repository of each note";
+    public static string NoneText => WinTexts.CatalogRepositoryOption_NoneTheRepositoryOfEachNote;
 
     /// <summary>The one configured, as it is in the settings ("not configured" is there a RepositoryRef without connection).</summary>
     public static CatalogRepositoryOption Of(AppUserSettings settings) =>
@@ -25,7 +26,7 @@ public record CatalogRepositoryOption(RepositoryRef Repository, string Text = ""
         options.AddRange(linkedRepositories.Select(r => new CatalogRepositoryOption(IsSame(r, current) ? current : r, r.Name)));
 
         if (current != null && !options.Any(o => ReferenceEquals(o.Repository, current)))
-            options.Add(IsOpen(current) ? new(current, $"{current.Name} (not linked)") : new(current, $"{current.GetDefaultName()} (not available)"));
+            options.Add(IsOpen(current) ? new(current, string.Format(WinTexts.CatalogRepositoryOption_NotLinked, current.Name)) : new(current, string.Format(WinTexts.CatalogRepositoryOption_NotAvailable, current.GetDefaultName())));
 
         return options;
     }

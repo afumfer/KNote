@@ -1,10 +1,12 @@
+using KNote.ClientWin.Utils;
 using KNote.ClientWin.Controllers;
 using KNote.ClientWin.Core;
 using KNote.Model.Dto;
+using KNote.ClientWin.Resources;
 
 namespace KNote.ClientWin.Views;
 
-// Section Â«Semantic indexÂ» of the KNote Atlas window (RepositorySemanticIndexCtrl): the status of the repository's index and
+// Section «Semantic index» of the KNote Atlas window (RepositorySemanticIndexCtrl): the status of the repository's index and
 // creating, updating or rebuilding it, with its progress. Always used embedded (PanelView()) inside RepositoryEditorForm's
 // TabPage, never shown as a window. The run is the Store's: closing the editor does not stop it.
 public partial class RepositorySemanticIndexForm : KntForm, IViewSemanticIndex
@@ -20,6 +22,8 @@ public partial class RepositorySemanticIndexForm : KntForm, IViewSemanticIndex
     public RepositorySemanticIndexForm(RepositorySemanticIndexCtrl ctrl)
     {
         InitializeComponent();
+        ApplyTexts();
+        TextsLayout.Fit(panelForm);
 
         _ctrl = ctrl;
     }
@@ -117,7 +121,7 @@ public partial class RepositorySemanticIndexForm : KntForm, IViewSemanticIndex
 
     private sealed record OtherIndexItem(SemanticIndexModelDto Index)
     {
-        public override string ToString() => $"{Index.IndexKey} · {Index.Notes} notes · {Index.Chunks} fragments";
+        public override string ToString() => string.Format(WinTexts.RepositorySemanticIndex_NotesFragments, Index.IndexKey, Index.Notes, Index.Chunks);
     }
 
     #endregion

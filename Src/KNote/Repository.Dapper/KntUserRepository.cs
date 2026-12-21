@@ -3,6 +3,7 @@ using System.Reflection;
 using Dapper;
 using KNote.Model;
 using KNote.Model.Dto;
+using KNote.Model.Resources;
 
 namespace KNote.Repository.Dapper;
 
@@ -92,7 +93,7 @@ public class KntUserRepository : KntRepositoryDapperBase, IKntUserRepository
             var entity = await db.QueryFirstOrDefaultAsync<UserDto>(sql.ToString(), new { Id = id });
 
             if (entity == null)
-                result.AddErrorMessage("Entity not found.");
+                result.AddErrorMessage(KntTexts.FolderRepository_EntityNotFound);
 
             result.Entity = entity;
 
@@ -120,7 +121,7 @@ public class KntUserRepository : KntRepositoryDapperBase, IKntUserRepository
             var entity = await db.QueryFirstOrDefaultAsync<UserDto>(sql.ToString(), new { userName });
 
             if (entity == null)
-                result.AddErrorMessage("Entity not found.");
+                result.AddErrorMessage(KntTexts.FolderRepository_EntityNotFound);
 
             result.Entity = entity;
 
@@ -148,7 +149,7 @@ public class KntUserRepository : KntRepositoryDapperBase, IKntUserRepository
             var entity = await db.QueryFirstOrDefaultAsync<UserDto>(sql.ToString(), new { eMail });
 
             if (entity == null)
-                result.AddErrorMessage("Entity not found.");
+                result.AddErrorMessage(KntTexts.FolderRepository_EntityNotFound);
 
             result.Entity = entity;
 
@@ -176,7 +177,7 @@ public class KntUserRepository : KntRepositoryDapperBase, IKntUserRepository
             var entity = await db.QueryFirstOrDefaultAsync<UserInternalDto>(sql.ToString(), new { UserName = userName });
 
             if (entity == null)
-                result.AddErrorMessage("Entity not found.");
+                result.AddErrorMessage(KntTexts.FolderRepository_EntityNotFound);
 
             result.Entity = entity;
 
@@ -205,7 +206,7 @@ public class KntUserRepository : KntRepositoryDapperBase, IKntUserRepository
                 new { entity.UserId, entity.UserName, entity.EMail, entity.FullName, entity.RoleDefinition, entity.Disabled });
 
             if (r == 0)
-                result.AddErrorMessage("Entity not inserted");
+                result.AddErrorMessage(KntTexts.FolderRepository_EntityNotInserted);
 
             result.Entity = entity;
 
@@ -239,7 +240,7 @@ public class KntUserRepository : KntRepositoryDapperBase, IKntUserRepository
                 new { entity.UserId, entity.UserName, entity.EMail, entity.FullName, entity.RoleDefinition, entity.Disabled });
 
             if (r == 0)
-                result.AddErrorMessage("Entity not updated");
+                result.AddErrorMessage(KntTexts.FolderRepository_EntityNotUpdated);
 
             result.Entity = entity;
 
@@ -267,7 +268,7 @@ public class KntUserRepository : KntRepositoryDapperBase, IKntUserRepository
                 new { UserId = userId, PasswordHash = passwordHash, PasswordSalt = passwordSalt });
 
             if (r == 0)
-                result.AddErrorMessage("Entity not updated");
+                result.AddErrorMessage(KntTexts.FolderRepository_EntityNotUpdated);
 
             await CloseIsTempConnection(db);
 
@@ -294,7 +295,7 @@ public class KntUserRepository : KntRepositoryDapperBase, IKntUserRepository
                 new { entity.UserId, entity.UserName, entity.EMail, entity.FullName, entity.RoleDefinition, entity.Disabled, entity.PasswordHash, entity.PasswordSalt });
 
             if (r == 0)
-                result.AddErrorMessage("Entity not inserted");
+                result.AddErrorMessage(KntTexts.FolderRepository_EntityNotInserted);
 
             result.Entity = entity;
 
@@ -321,7 +322,7 @@ public class KntUserRepository : KntRepositoryDapperBase, IKntUserRepository
             var r = await db.ExecuteAsync(sql.ToString(), new { Id = id });
 
             if (r == 0)
-                result.AddErrorMessage("Entity not deleted");
+                result.AddErrorMessage(KntTexts.FolderRepository_EntityNotDeleted);
 
             await CloseIsTempConnection(db);
         

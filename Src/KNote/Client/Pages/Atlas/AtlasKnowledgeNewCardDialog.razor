@@ -8,10 +8,10 @@
 @inject DialogService dialogService
 @inject IStore store
 
-<KntDialogFrame Icon="note_add" Title="@(Candidate == null ? "New card" : KnowledgeCandidateSectionRules.AcceptTitle)" Subtitle="A card of the knowledge base: KNote writes it from the notes that talk about it." OnClose="OnCancel">
+<KntDialogFrame Icon="note_add" Title="@(Candidate == null ? WebTexts.AtlasKnowledgeNewCardDialog_NewCard : KnowledgeCandidateSectionRules.AcceptTitle)" Subtitle="@WebTexts.AtlasKnowledgeNewCardDialog_ACardOfTheKnowledgeBase" OnClose="OnCancel">
     <ChildContent>
         <RadzenStack Gap="0.75rem">
-            <KntField Label="Name" Component="KnowledgeCardName" Help="The subject of the card: a computer, a person, a company…">
+            <KntField Label="@WebTexts.Folder_Name" Component="KnowledgeCardName" Help="@WebTexts.AtlasKnowledgeNewCardDialog_TheSubjectOfTheCardA">
                 <RadzenTextBox Name="KnowledgeCardName" @bind-Value="@name" Immediate="true" MaxLength="@KnowledgeRules.MaxNameLength" Style="width: 100%" />
             </KntField>
             @if (KnowledgeAddRules.SimilarText(name, Candidate?.NoteIds, Cards) is { } similar)
@@ -20,17 +20,17 @@
             }
             @if (ProfileClasses.Count > 0)
             {
-                <KntField Label="Classes" Component="KnowledgeCardClasses" Help="The classes of the profile of the repository.">
+                <KntField Label="@WebTexts.AtlasKnowledgeNewCardDialog_Classes" Component="KnowledgeCardClasses" Help="@WebTexts.AtlasKnowledgeNewCardDialog_TheClassesOfTheProfileOf">
                     <RadzenCheckBoxList Name="KnowledgeCardClasses" TValue="string" @bind-Value="@checkedClasses" Data="@ProfileClasses"
                                         Orientation="Orientation.Horizontal" Style="flex-wrap: wrap" />
                 </KntField>
             }
-            <KntField Label="Other classes" Component="KnowledgeCardOtherClasses" Help="Separated by commas.">
+            <KntField Label="@WebTexts.AtlasKnowledgeNewCardDialog_OtherClasses" Component="KnowledgeCardOtherClasses" Help="@WebTexts.AtlasKnowledgeNewCardDialog_SeparatedByCommas">
                 <RadzenTextBox Name="KnowledgeCardOtherClasses" @bind-Value="@otherClasses" Style="width: 100%" />
             </KntField>
             @if (Candidate == null)
             {
-                <KntField Label="Notes to start from" Component="KnowledgeCardStart" Help="Optional: the notes it starts from, by their numbers (#12, #34).">
+                <KntField Label="@WebTexts.AtlasKnowledgeNewCardDialog_NotesToStartFrom" Component="KnowledgeCardStart" Help="@WebTexts.AtlasKnowledgeNewCardDialog_OptionalTheNotesItStartsFrom">
                     <RadzenTextBox Name="KnowledgeCardStart" @bind-Value="@startNotes" Style="width: 100%" />
                 </KntField>
             }
@@ -46,8 +46,8 @@
     </ChildContent>
     <Footer>
         <RadzenStack Orientation="Orientation.Horizontal" AlignItems="AlignItems.Center" JustifyContent="JustifyContent.End" Gap="0.5rem">
-            <RadzenButton Text="Cancel" ButtonStyle="ButtonStyle.Base" Variant="Variant.Text" Click="OnCancel" />
-            <RadzenButton Text="Create" Icon="check" ButtonStyle="ButtonStyle.Primary" IsBusy="@creating.IsBusy" Click="OnCreate" />
+            <RadzenButton Text="@WebTexts.Folder_Cancel" ButtonStyle="ButtonStyle.Base" Variant="Variant.Text" Click="OnCancel" />
+            <RadzenButton Text="@WebTexts.AtlasKnowledgeNewCardDialog_Create" Icon="check" ButtonStyle="ButtonStyle.Primary" IsBusy="@creating.IsBusy" Click="OnCreate" />
         </RadzenStack>
     </Footer>
 </KntDialogFrame>

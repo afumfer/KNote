@@ -1,6 +1,7 @@
 using KNote.ClientWin.Core;
 using KNote.Model.Dto;
 using KNote.Service.Core;
+using KNote.ClientWin.Resources;
 
 namespace KNote.ClientWin.Controllers;
 
@@ -17,7 +18,7 @@ public class UsersSelectorCtrl : CtrlSelectorBase<IViewEmbeddable, UserDto>
 
     public UsersSelectorCtrl(Store store): base(store)
     {
-        ControllerName = "User selector";
+        ControllerName = WinTexts.UsersSelectorForm_Text;
     }
 
     #endregion

@@ -1,0 +1,4254 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <resheader name="resmimetype">
+    <value>text/microsoft-resx</value>
+  </resheader>
+  <resheader name="version">
+    <value>2.0</value>
+  </resheader>
+  <resheader name="reader">
+    <value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <resheader name="writer">
+    <value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <data name="Appearance_Title" xml:space="preserve">
+    <value>外観</value>
+  </data>
+  <data name="Appearance_LanguageHelp" xml:space="preserve">
+    <value>選んだ言語でアプリを再起動します。</value>
+  </data>
+  <data name="ChatRoomHub_TheChatRoomIsForStaff" xml:space="preserve">
+    <value>チャット ルームは Staff ユーザー用です。</value>
+  </data>
+  <data name="ChatRoomHub_ChatRoom" xml:space="preserve">
+    <value>チャット ルーム</value>
+  </data>
+  <data name="ChatRoomHub_TheImageCouldNotBeSent" xml:space="preserve">
+    <value>画像を送信できませんでした ({0} {1})。</value>
+  </data>
+  <data name="ChatRoomHub_TheImageCouldNotBeSent2" xml:space="preserve">
+    <value>画像を送信できませんでした: {0}</value>
+  </data>
+  <data name="ChatRoomHub_TheImageCouldNotBeSent3" xml:space="preserve">
+    <value>画像を送信できませんでした。</value>
+  </data>
+  <data name="ChatRoomHub_ChatRoom2" xml:space="preserve">
+    <value>チャット ルーム - {0}</value>
+  </data>
+  <data name="ChatRoomHub_NotConnectedToTheChatRoom" xml:space="preserve">
+    <value>チャット ルームに接続されていません。</value>
+  </data>
+  <data name="Base_ErrorTheWebServerDidNot" xml:space="preserve">
+    <value>エラー。Web サーバーが {0:0} 秒以内に応答しませんでした。</value>
+  </data>
+  <data name="Base_ErrorTheWebServerCouldNot" xml:space="preserve">
+    <value>エラー。Web サーバーに接続できませんでした: {0}</value>
+  </data>
+  <data name="Base_TheSessionHasEndedSignIn" xml:space="preserve">
+    <value>セッションが終了しました。再度サインインしてください。</value>
+  </data>
+  <data name="Base_ErrorTheWebServerHasResponded" xml:space="preserve">
+    <value>エラー。Web サーバーが次のメッセージで応答しました: StatusCode - {0}。Reason Phrase - {1}</value>
+  </data>
+  <data name="Base_TheActionHasBeenExecuted" xml:space="preserve">
+    <value>アクション '{0}' を実行しました。</value>
+  </data>
+  <data name="Base_TheRequestWasCancelled" xml:space="preserve">
+    <value>要求はキャンセルされました。</value>
+  </data>
+  <data name="AiAssistantWebApi_AIAssistant" xml:space="preserve">
+    <value>AI アシスタント</value>
+  </data>
+  <data name="AiAssistantWebApi_RunTheActionsOfTheAI" xml:space="preserve">
+    <value>AI アシスタントのアクションを実行</value>
+  </data>
+  <data name="AiAssistantWebApi_GetWhatTheAIModelCan" xml:space="preserve">
+    <value>AI モデルにできることを取得</value>
+  </data>
+  <data name="AiAssistantWebApi_AttachTheFile" xml:space="preserve">
+    <value>ファイルを添付</value>
+  </data>
+  <data name="AiAssistantWebApi_GetTheImageOfTheConversation" xml:space="preserve">
+    <value>会話の画像を取得</value>
+  </data>
+  <data name="AiAssistantWebApi_GetAIProviders" xml:space="preserve">
+    <value>AI プロバイダーを取得</value>
+  </data>
+  <data name="AiAssistantWebApi_GetAISessions" xml:space="preserve">
+    <value>AI セッションを取得</value>
+  </data>
+  <data name="AiAssistantWebApi_FindAISessions" xml:space="preserve">
+    <value>AI セッションを検索</value>
+  </data>
+  <data name="AiAssistantWebApi_GetAISession" xml:space="preserve">
+    <value>AI セッションを取得</value>
+  </data>
+  <data name="AiAssistantWebApi_SaveAISession" xml:space="preserve">
+    <value>AI セッションを保存</value>
+  </data>
+  <data name="AiAssistantWebApi_ErrorTheAnswerWasInterrupted" xml:space="preserve">
+    <value>エラー。応答が中断されました: {0}</value>
+  </data>
+  <data name="AlarmWebApi_CheckAlarms" xml:space="preserve">
+    <value>アラームを確認</value>
+  </data>
+  <data name="AlarmWebApi_AlarmNotices" xml:space="preserve">
+    <value>アラーム通知</value>
+  </data>
+  <data name="AtlasWebApi_RepositoryProfile" xml:space="preserve">
+    <value>リポジトリのプロファイル</value>
+  </data>
+  <data name="AtlasWebApi_CreateTheProfile" xml:space="preserve">
+    <value>プロフィールを作成</value>
+  </data>
+  <data name="AtlasWebApi_FillInFoldersAndTypes" xml:space="preserve">
+    <value>フォルダーと種類を入力</value>
+  </data>
+  <data name="AtlasWebApi_Glossary" xml:space="preserve">
+    <value>用語集</value>
+  </data>
+  <data name="AtlasWebApi_CreateTheGlossary" xml:space="preserve">
+    <value>用語集を作成</value>
+  </data>
+  <data name="AtlasWebApi_ProposedTerms" xml:space="preserve">
+    <value>提案された用語</value>
+  </data>
+  <data name="AtlasWebApi_AcceptTheTerm" xml:space="preserve">
+    <value>用語を承認</value>
+  </data>
+  <data name="AtlasWebApi_DismissTheTerm" xml:space="preserve">
+    <value>用語を却下</value>
+  </data>
+  <data name="AtlasWebApi_TaskInstructions" xml:space="preserve">
+    <value>タスクの指示</value>
+  </data>
+  <data name="AtlasWebApi_CustomizeTheTask" xml:space="preserve">
+    <value>タスクをカスタマイズ</value>
+  </data>
+  <data name="AtlasWebApi_WhatTheAIReceives" xml:space="preserve">
+    <value>AI が受け取るもの</value>
+  </data>
+  <data name="FolderWebApi_GetFolders" xml:space="preserve">
+    <value>フォルダーを取得</value>
+  </data>
+  <data name="FolderWebApi_GetHomeFolders" xml:space="preserve">
+    <value>ホーム フォルダーを取得</value>
+  </data>
+  <data name="FolderWebApi_GetFolder" xml:space="preserve">
+    <value>フォルダーを取得</value>
+  </data>
+  <data name="FolderWebApi_GetFolderPath" xml:space="preserve">
+    <value>フォルダーのパスを取得</value>
+  </data>
+  <data name="FolderWebApi_SaveFolder" xml:space="preserve">
+    <value>フォルダーを保存</value>
+  </data>
+  <data name="FolderWebApi_DeleteFolder" xml:space="preserve">
+    <value>フォルダーを削除</value>
+  </data>
+  <data name="FolderWebApi_SaveOrderOfNotes" xml:space="preserve">
+    <value>ノートの順序を保存</value>
+  </data>
+  <data name="HistoryWebApi_GetTheHistoryOfTheNote" xml:space="preserve">
+    <value>ノートの履歴を取得</value>
+  </data>
+  <data name="HistoryWebApi_GetAVersionOfTheNote" xml:space="preserve">
+    <value>ノートのバージョンを取得</value>
+  </data>
+  <data name="HistoryWebApi_CompareTheVersionsOfTheNote" xml:space="preserve">
+    <value>ノートのバージョンを比較</value>
+  </data>
+  <data name="HistoryWebApi_GetTheDeletedNotes" xml:space="preserve">
+    <value>削除済みノートを取得</value>
+  </data>
+  <data name="HistoryWebApi_RecoverTheDeletedNote" xml:space="preserve">
+    <value>削除したノートを回復</value>
+  </data>
+  <data name="HistoryWebApi_RemoveTheDeletedNotePermanently" xml:space="preserve">
+    <value>削除したノートを完全に削除</value>
+  </data>
+  <data name="HistoryWebApi_GetTheChangesOfTheRepository" xml:space="preserve">
+    <value>リポジトリの変更を取得</value>
+  </data>
+  <data name="HistoryWebApi_GetTheUsersOfTheChanges" xml:space="preserve">
+    <value>変更したユーザーを取得</value>
+  </data>
+  <data name="HistoryWebApi_GetTheRetentionOfTheHistory" xml:space="preserve">
+    <value>履歴の保持期間を取得</value>
+  </data>
+  <data name="HistoryWebApi_SaveTheRetentionOfTheHistory" xml:space="preserve">
+    <value>履歴の保持を保存</value>
+  </data>
+  <data name="HistoryWebApi_RestoreAVersionOfTheNote" xml:space="preserve">
+    <value>ノートのバージョンを復元</value>
+  </data>
+  <data name="JobWebApi_GetTheBackgroundJobs" xml:space="preserve">
+    <value>バックグラウンド ジョブを取得</value>
+  </data>
+  <data name="JobWebApi_CancelTheBackgroundJob" xml:space="preserve">
+    <value>バックグラウンド ジョブをキャンセル</value>
+  </data>
+  <data name="JobWebApi_GetTheScheduledJobs" xml:space="preserve">
+    <value>スケジュールされたジョブを取得</value>
+  </data>
+  <data name="JobWebApi_RunTheJobNow" xml:space="preserve">
+    <value>ジョブを今すぐ実行</value>
+  </data>
+  <data name="JobWebApi_GetTheJobsSettings" xml:space="preserve">
+    <value>ジョブの設定を取得</value>
+  </data>
+  <data name="JobWebApi_SaveTheJobsSettings" xml:space="preserve">
+    <value>ジョブの設定を保存</value>
+  </data>
+  <data name="KAttributeWebApi_GetAttributes" xml:space="preserve">
+    <value>属性を取得</value>
+  </data>
+  <data name="KAttributeWebApi_GetAttributesForNoteType" xml:space="preserve">
+    <value>ノートの種類の属性を取得</value>
+  </data>
+  <data name="KAttributeWebApi_GetAttribute" xml:space="preserve">
+    <value>属性を取得</value>
+  </data>
+  <data name="KAttributeWebApi_SaveAttribute" xml:space="preserve">
+    <value>属性を保存</value>
+  </data>
+  <data name="KAttributeWebApi_DeleteAttribute" xml:space="preserve">
+    <value>属性を削除</value>
+  </data>
+  <data name="KAttributeWebApi_GetAttributesTabulatedValues" xml:space="preserve">
+    <value>属性の表形式の値を取得</value>
+  </data>
+  <data name="KnowledgeWebApi_GetTheKnowledgeBase" xml:space="preserve">
+    <value>ナレッジ ベースを取得</value>
+  </data>
+  <data name="KnowledgeWebApi_SaveTheSettingsOfTheKnowledge" xml:space="preserve">
+    <value>ナレッジ ベースの設定を保存</value>
+  </data>
+  <data name="KnowledgeWebApi_CreateTheCard" xml:space="preserve">
+    <value>カードを作成</value>
+  </data>
+  <data name="KnowledgeWebApi_ArchiveTheCard" xml:space="preserve">
+    <value>カードをアーカイブ</value>
+  </data>
+  <data name="KnowledgeWebApi_ReactivateTheCard" xml:space="preserve">
+    <value>カードを再有効化</value>
+  </data>
+  <data name="KnowledgeWebApi_KeepTheCard" xml:space="preserve">
+    <value>カードを保持</value>
+  </data>
+  <data name="KnowledgeWebApi_KeepTheCardAsEdited" xml:space="preserve">
+    <value>カードを編集したまま保持</value>
+  </data>
+  <data name="KnowledgeWebApi_MarkTheContradictionAsReviewed" xml:space="preserve">
+    <value>矛盾を確認済みにする</value>
+  </data>
+  <data name="KnowledgeWebApi_GetWhatIsToReviewIn" xml:space="preserve">
+    <value>ナレッジ ベースで確認すべきものを取得</value>
+  </data>
+  <data name="KnowledgeWebApi_GetTheCandidatesOfTheKnowledge" xml:space="preserve">
+    <value>ナレッジ ベースの候補を取得</value>
+  </data>
+  <data name="KnowledgeWebApi_AcceptTheCandidate" xml:space="preserve">
+    <value>候補を承認</value>
+  </data>
+  <data name="KnowledgeWebApi_AddToTheCard" xml:space="preserve">
+    <value>カードに追加</value>
+  </data>
+  <data name="KnowledgeWebApi_DismissTheCandidate" xml:space="preserve">
+    <value>候補を却下</value>
+  </data>
+  <data name="KnowledgeWebApi_ProposeTheCard" xml:space="preserve">
+    <value>カードを提案</value>
+  </data>
+  <data name="LocalWebApi_GetRepositories" xml:space="preserve">
+    <value>リポジトリを取得</value>
+  </data>
+  <data name="LocalWebApi_AddRepository" xml:space="preserve">
+    <value>リポジトリを追加</value>
+  </data>
+  <data name="LocalWebApi_DefaultRepository" xml:space="preserve">
+    <value>既定のリポジトリ</value>
+  </data>
+  <data name="LocalWebApi_RenameRepository" xml:space="preserve">
+    <value>リポジトリ名の変更</value>
+  </data>
+  <data name="LocalWebApi_UnlinkRepository" xml:space="preserve">
+    <value>リポジトリのリンク解除</value>
+  </data>
+  <data name="LocalWebApi_SaveAIProviders" xml:space="preserve">
+    <value>AI プロバイダーを保存</value>
+  </data>
+  <data name="LocalWebApi_TestAIProvider" xml:space="preserve">
+    <value>AI プロバイダーをテスト</value>
+  </data>
+  <data name="LocalWebApi_GetEMailSettings" xml:space="preserve">
+    <value>メール設定を取得</value>
+  </data>
+  <data name="LocalWebApi_SaveEMailSettings" xml:space="preserve">
+    <value>メール設定を保存</value>
+  </data>
+  <data name="LocalWebApi_GetServerSettings" xml:space="preserve">
+    <value>サーバーの設定を取得</value>
+  </data>
+  <data name="LocalWebApi_SavePort" xml:space="preserve">
+    <value>ポートを保存</value>
+  </data>
+  <data name="LocalWebApi_SaveBackgroundWork" xml:space="preserve">
+    <value>バックグラウンド作業を保存</value>
+  </data>
+  <data name="LocalWebApi_StopLocalServer" xml:space="preserve">
+    <value>ローカル サーバーを停止</value>
+  </data>
+  <data name="NoteTypeWebApi_GetNoteTypes" xml:space="preserve">
+    <value>ノートの種類を取得</value>
+  </data>
+  <data name="NoteTypeWebApi_GetNoteType" xml:space="preserve">
+    <value>ノートの種類を取得</value>
+  </data>
+  <data name="NoteTypeWebApi_SaveNoteType" xml:space="preserve">
+    <value>ノートの種類を保存</value>
+  </data>
+  <data name="NoteTypeWebApi_DeleteNoteType" xml:space="preserve">
+    <value>ノートの種類を削除</value>
+  </data>
+  <data name="NoteTypeWebApi_AddNoteType" xml:space="preserve">
+    <value>ノートの種類を追加</value>
+  </data>
+  <data name="NoteWebApi_GetHomeNotes" xml:space="preserve">
+    <value>ホーム ノートを取得</value>
+  </data>
+  <data name="NoteWebApi_GetNotesFromSearchString" xml:space="preserve">
+    <value>検索文字列からノートを取得</value>
+  </data>
+  <data name="NoteWebApi_GetNotesFromFilter" xml:space="preserve">
+    <value>フィルターからノートを取得</value>
+  </data>
+  <data name="NoteWebApi_GetNote" xml:space="preserve">
+    <value>ノートを取得</value>
+  </data>
+  <data name="NoteWebApi_ShowNote" xml:space="preserve">
+    <value>ノートを表示</value>
+  </data>
+  <data name="NoteWebApi_NewNote" xml:space="preserve">
+    <value>新しいノート</value>
+  </data>
+  <data name="NoteWebApi_SaveNote" xml:space="preserve">
+    <value>ノートを保存</value>
+  </data>
+  <data name="NoteWebApi_DeleteNote" xml:space="preserve">
+    <value>ノートを削除</value>
+  </data>
+  <data name="NoteWebApi_GetNoteResources" xml:space="preserve">
+    <value>ノートのリソースを取得</value>
+  </data>
+  <data name="NoteWebApi_SaveResouce" xml:space="preserve">
+    <value>リソースを保存</value>
+  </data>
+  <data name="NoteWebApi_DeleteResource" xml:space="preserve">
+    <value>リソースを削除</value>
+  </data>
+  <data name="NoteWebApi_DescribePhotos" xml:space="preserve">
+    <value>写真を説明</value>
+  </data>
+  <data name="NoteWebApi_UploadResource" xml:space="preserve">
+    <value>リソースのアップロード</value>
+  </data>
+  <data name="NoteWebApi_TheUploadCouldNotStartPart" xml:space="preserve">
+    <value>アップロードを開始できませんでした: ページの一部を読み込めませんでした。</value>
+  </data>
+  <data name="NoteWebApi_TheWebServerRefusedTheFile" xml:space="preserve">
+    <value>Web サーバーがサイズを理由にファイルを拒否しました (KNote の上限は {0})。</value>
+  </data>
+  <data name="NoteWebApi_TextOfTheDocument" xml:space="preserve">
+    <value>ドキュメントのテキスト</value>
+  </data>
+  <data name="NoteWebApi_DescribePhoto" xml:space="preserve">
+    <value>写真を説明</value>
+  </data>
+  <data name="NoteWebApi_ShortSummaryOfTheDocument" xml:space="preserve">
+    <value>ドキュメントの短い要約</value>
+  </data>
+  <data name="NoteWebApi_Thumbnail" xml:space="preserve">
+    <value>サムネイル</value>
+  </data>
+  <data name="NoteWebApi_PendingResources" xml:space="preserve">
+    <value>保留中のリソース</value>
+  </data>
+  <data name="NoteWebApi_ProcessPendingResources" xml:space="preserve">
+    <value>保留中のリソースを処理</value>
+  </data>
+  <data name="NoteWebApi_ProcessPendingResourcesProgress" xml:space="preserve">
+    <value>保留中のリソースの処理状況</value>
+  </data>
+  <data name="NoteWebApi_CancelProcessPendingResources" xml:space="preserve">
+    <value>保留中のリソースの処理をキャンセル</value>
+  </data>
+  <data name="NoteWebApi_GetNoteTasks" xml:space="preserve">
+    <value>ノートのタスクを取得</value>
+  </data>
+  <data name="NoteWebApi_GetTasksPanel" xml:space="preserve">
+    <value>タスク パネルを取得</value>
+  </data>
+  <data name="NoteWebApi_SaveNoteTask" xml:space="preserve">
+    <value>ノートのタスクを保存</value>
+  </data>
+  <data name="NoteWebApi_DeleteNoteTask" xml:space="preserve">
+    <value>ノートのタスクを削除</value>
+  </data>
+  <data name="NoteWebApi_GetTraceNotes" xml:space="preserve">
+    <value>リンクを取得</value>
+  </data>
+  <data name="NoteWebApi_SaveTraceNote" xml:space="preserve">
+    <value>リンクを保存</value>
+  </data>
+  <data name="NoteWebApi_DeleteTraceNote" xml:space="preserve">
+    <value>リンクを削除</value>
+  </data>
+  <data name="NoteWebApi_GetNoteAlarms" xml:space="preserve">
+    <value>ノートのアラームを取得</value>
+  </data>
+  <data name="NoteWebApi_NewAlarm" xml:space="preserve">
+    <value>新しいアラーム</value>
+  </data>
+  <data name="NoteWebApi_SaveAlarm" xml:space="preserve">
+    <value>アラームを保存</value>
+  </data>
+  <data name="NoteWebApi_DeleteAlarm" xml:space="preserve">
+    <value>アラームを削除</value>
+  </data>
+  <data name="NoteWebApi_GetAlarmsCalendar" xml:space="preserve">
+    <value>アラーム カレンダーを取得</value>
+  </data>
+  <data name="RelationsWebApi_SuggestedRelations" xml:space="preserve">
+    <value>提案された関連</value>
+  </data>
+  <data name="RelationsWebApi_GraphOfTheNote" xml:space="preserve">
+    <value>ノートのグラフ</value>
+  </data>
+  <data name="RelationsWebApi_ConfirmASuggestedRelation" xml:space="preserve">
+    <value>提案された関連を確定</value>
+  </data>
+  <data name="RelationsWebApi_DismissASuggestedRelation" xml:space="preserve">
+    <value>提案された関連を却下</value>
+  </data>
+  <data name="ReportWebApi_PrintNotesList" xml:space="preserve">
+    <value>ノートの一覧を印刷</value>
+  </data>
+  <data name="ReportWebApi_PrintNotesListAsBook" xml:space="preserve">
+    <value>ノートの一覧を本として印刷</value>
+  </data>
+  <data name="ReportWebApi_ExportNotesListToCSV" xml:space="preserve">
+    <value>ノート一覧を CSV にエクスポート</value>
+  </data>
+  <data name="ReportWebApi_PrintNoteDetails" xml:space="preserve">
+    <value>ノートの詳細を印刷</value>
+  </data>
+  <data name="ReportWebApi_RepositoryHygiene" xml:space="preserve">
+    <value>リポジトリの衛生管理</value>
+  </data>
+  <data name="SavedFilterWebApi_SavedFilters" xml:space="preserve">
+    <value>保存済みフィルター</value>
+  </data>
+  <data name="SavedFilterWebApi_SaveFilter" xml:space="preserve">
+    <value>フィルターを保存</value>
+  </data>
+  <data name="SavedFilterWebApi_DeleteFilter" xml:space="preserve">
+    <value>フィルターを削除</value>
+  </data>
+  <data name="SemanticSearchWebApi_GetRepositoryModels" xml:space="preserve">
+    <value>リポジトリのモデルを取得</value>
+  </data>
+  <data name="SemanticSearchWebApi_SaveRepositoryModels" xml:space="preserve">
+    <value>リポジトリのモデルを保存</value>
+  </data>
+  <data name="SemanticSearchWebApi_GetServerModels" xml:space="preserve">
+    <value>サーバーのモデルを取得</value>
+  </data>
+  <data name="SemanticSearchWebApi_GetSemanticIndexStatus" xml:space="preserve">
+    <value>セマンティック インデックスの状態を取得</value>
+  </data>
+  <data name="SemanticSearchWebApi_SemanticIndex" xml:space="preserve">
+    <value>セマンティック インデックス</value>
+  </data>
+  <data name="SemanticSearchWebApi_SemanticIndexProgress" xml:space="preserve">
+    <value>セマンティック インデックスの進行状況</value>
+  </data>
+  <data name="SemanticSearchWebApi_CancelTheSemanticIndex" xml:space="preserve">
+    <value>セマンティック インデックスをキャンセル</value>
+  </data>
+  <data name="SemanticSearchWebApi_RemoveASemanticIndex" xml:space="preserve">
+    <value>セマンティック インデックスを削除</value>
+  </data>
+  <data name="SemanticSearchWebApi_SearchByMeaning" xml:space="preserve">
+    <value>意味で検索</value>
+  </data>
+  <data name="SemanticSearchWebApi_SimilarNotes" xml:space="preserve">
+    <value>類似ノート</value>
+  </data>
+  <data name="SemanticSearchWebApi_SearchEvaluation" xml:space="preserve">
+    <value>検索の評価</value>
+  </data>
+  <data name="SemanticSearchWebApi_EvaluateATestQuery" xml:space="preserve">
+    <value>テスト クエリを評価</value>
+  </data>
+  <data name="SemanticSearchWebApi_SaveTheEvaluationReport" xml:space="preserve">
+    <value>評価レポートを保存</value>
+  </data>
+  <data name="ServerWebApi_ServerCapabilities" xml:space="preserve">
+    <value>サーバーの機能</value>
+  </data>
+  <data name="SummaryWebApi_EstimateTheSummary" xml:space="preserve">
+    <value>要約を見積もる</value>
+  </data>
+  <data name="SummaryWebApi_SummarizeOrTranslateDocument" xml:space="preserve">
+    <value>ドキュメントを要約または翻訳</value>
+  </data>
+  <data name="SummaryWebApi_ProgressOfTheSummaries" xml:space="preserve">
+    <value>要約の進行状況</value>
+  </data>
+  <data name="SummaryWebApi_CancelTheSummary" xml:space="preserve">
+    <value>要約をキャンセル</value>
+  </data>
+  <data name="SummaryWebApi_TranslationsOfTheDocument" xml:space="preserve">
+    <value>ドキュメントの翻訳</value>
+  </data>
+  <data name="SummaryWebApi_SavedExtractions" xml:space="preserve">
+    <value>保存済みの抽出</value>
+  </data>
+  <data name="SummaryWebApi_NoisePolicy" xml:space="preserve">
+    <value>ノイズ ポリシー</value>
+  </data>
+  <data name="SummaryWebApi_SaveTheNoisePolicy" xml:space="preserve">
+    <value>ノイズ ポリシーを保存</value>
+  </data>
+  <data name="SummaryWebApi_CountTheNoise" xml:space="preserve">
+    <value>ノイズを数える</value>
+  </data>
+  <data name="SummaryWebApi_ScheduledSummaries" xml:space="preserve">
+    <value>スケジュールされた要約</value>
+  </data>
+  <data name="SummaryWebApi_SaveTheScheduledSummaries" xml:space="preserve">
+    <value>スケジュールされた要約を保存</value>
+  </data>
+  <data name="SummaryWebApi_RunTheScheduledSummaryNow" xml:space="preserve">
+    <value>スケジュールされた要約を今すぐ実行</value>
+  </data>
+  <data name="SummaryWebApi_PrepareTheSelection" xml:space="preserve">
+    <value>選択を準備</value>
+  </data>
+  <data name="SummaryWebApi_ClassifyDoubtfulNotes" xml:space="preserve">
+    <value>不確定なノートを分類</value>
+  </data>
+  <data name="SummaryWebApi_SaveTheCorrectionsOfTheSelection" xml:space="preserve">
+    <value>選択の修正を保存</value>
+  </data>
+  <data name="SystemValueWebApi_GetRepositoryName" xml:space="preserve">
+    <value>リポジトリ名を取得</value>
+  </data>
+  <data name="SystemValueWebApi_GetTheMarkOfNoteCitations" xml:space="preserve">
+    <value>ノート引用のマークを取得</value>
+  </data>
+  <data name="SystemValueWebApi_TheMarkOfNoteCitationsRead" xml:space="preserve">
+    <value>読み込んだノート引用のマークが無効です。</value>
+  </data>
+  <data name="SystemValueWebApi_SaveTheMarkOfNoteCitations" xml:space="preserve">
+    <value>ノート引用のマークを保存</value>
+  </data>
+  <data name="TraceNoteTypeWebApi_GetTraceNoteTypes" xml:space="preserve">
+    <value>リンクの種類を取得</value>
+  </data>
+  <data name="TraceNoteTypeWebApi_GetTraceNoteType" xml:space="preserve">
+    <value>リンクの種類を取得</value>
+  </data>
+  <data name="TraceNoteTypeWebApi_SaveTraceNoteType" xml:space="preserve">
+    <value>リンクの種類を保存</value>
+  </data>
+  <data name="TraceNoteTypeWebApi_DeleteTraceNoteType" xml:space="preserve">
+    <value>リンクの種類を削除</value>
+  </data>
+  <data name="TraceNoteTypeWebApi_AddTraceNoteType" xml:space="preserve">
+    <value>リンクの種類を追加</value>
+  </data>
+  <data name="UserWebApi_GetUsers" xml:space="preserve">
+    <value>ユーザーを取得</value>
+  </data>
+  <data name="UserWebApi_DeleteUser" xml:space="preserve">
+    <value>ユーザーを削除</value>
+  </data>
+  <data name="UserWebApi_GetUser" xml:space="preserve">
+    <value>ユーザーを取得</value>
+  </data>
+  <data name="UserWebApi_SaveUser" xml:space="preserve">
+    <value>ユーザーを保存</value>
+  </data>
+  <data name="UserWebApi_SetPassword" xml:space="preserve">
+    <value>パスワードを設定</value>
+  </data>
+  <data name="UserWebApi_ForgotYourPassword" xml:space="preserve">
+    <value>パスワードをお忘れですか?</value>
+  </data>
+  <data name="UserWebApi_SetANewPassword" xml:space="preserve">
+    <value>新しいパスワードを設定</value>
+  </data>
+  <data name="UserWebApi_GetProfile" xml:space="preserve">
+    <value>プロフィールを取得</value>
+  </data>
+  <data name="UserWebApi_SaveProfile" xml:space="preserve">
+    <value>プロファイルを保存</value>
+  </data>
+  <data name="UserWebApi_ChangePassword" xml:space="preserve">
+    <value>パスワードの変更</value>
+  </data>
+  <data name="UserWebApi_ErrorTheWebServerSAnswer" xml:space="preserve">
+    <value>エラー。Web サーバーの応答を読み取れませんでした: {0}</value>
+  </data>
+  <data name="Windows_NoteWindow" xml:space="preserve">
+    <value>ノート ウィンドウ</value>
+  </data>
+  <data name="Windows_TheBrowserBlockedTheWindowAllow" xml:space="preserve">
+    <value>ブラウザーがウィンドウをブロックしました: このサイトのポップアップを許可してください。</value>
+  </data>
+  <data name="Windows_Graph" xml:space="preserve">
+    <value>グラフ</value>
+  </data>
+  <data name="Windows_AIAssistant" xml:space="preserve">
+    <value>AI アシスタント</value>
+  </data>
+  <data name="Windows_Note" xml:space="preserve">
+    <value>ノート</value>
+  </data>
+  <data name="Windows_Window" xml:space="preserve">
+    <value>{0} ウィンドウ</value>
+  </data>
+  <data name="Access_RequiresTheRoleOrAHigher" xml:space="preserve">
+    <value>{0} には {1} 以上のロールが必要です。必要な場合は管理者に依頼してください。</value>
+  </data>
+  <data name="Access_RequiresSigningInWithAUser" xml:space="preserve">
+    <value>{0} には {1} 以上のロールを持つユーザーでのサインインが必要です。</value>
+  </data>
+  <data name="Access_AccessDenied" xml:space="preserve">
+    <value>アクセスが拒否されました</value>
+  </data>
+  <data name="SignIn_Login" xml:space="preserve">
+    <value>{0} ログイン</value>
+  </data>
+  <data name="SignIn_ChangeRepository" xml:space="preserve">
+    <value>リポジトリを変更</value>
+  </data>
+  <data name="SignIn_YourUserHasNoOtherRepository" xml:space="preserve">
+    <value>あなたのユーザーにはこのサーバーにほかのリポジトリがありません。</value>
+  </data>
+  <data name="SignIn_YouAreStillInTheSame" xml:space="preserve">
+    <value>まだ同じリポジトリにいます。</value>
+  </data>
+  <data name="SignIn_ChooseARepository" xml:space="preserve">
+    <value>リポジトリを選択</value>
+  </data>
+  <data name="SignIn_Register" xml:space="preserve">
+    <value>登録</value>
+  </data>
+  <data name="SignIn_TheUserCouldNotBeSigned" xml:space="preserve">
+    <value>ユーザーをサインインさせられませんでした。</value>
+  </data>
+  <data name="SignIn_Error" xml:space="preserve">
+    <value>エラー</value>
+  </data>
+  <data name="SignIn_LoginUser" xml:space="preserve">
+    <value>ユーザーのログイン。</value>
+  </data>
+  <data name="SignIn_AuthenticatedUse" xml:space="preserve">
+    <value>認証済みの使用。</value>
+  </data>
+  <data name="IJSRuntimeExtensionMethods_LoadPage" xml:space="preserve">
+    <value>ページを読み込む</value>
+  </data>
+  <data name="IJSRuntimeExtensionMethods_ErrorPartOfThePageCould" xml:space="preserve">
+    <value>エラー。ページの一部 ({0}) を読み込めませんでした: Web サーバーに接続できない可能性があります。</value>
+  </data>
+  <data name="FolderDialogs_NewFolder" xml:space="preserve">
+    <value>新しいフォルダー</value>
+  </data>
+  <data name="FolderDialogs_EditFolder" xml:space="preserve">
+    <value>フォルダーを編集</value>
+  </data>
+  <data name="FolderDialogs_AreYouSureYouWantDelete" xml:space="preserve">
+    <value>フォルダー - {0} を削除してもよろしいですか?</value>
+  </data>
+  <data name="FolderDialogs_Yes" xml:space="preserve">
+    <value>はい</value>
+  </data>
+  <data name="FolderEdit_Loading" xml:space="preserve">
+    <value>読み込み中 ...</value>
+  </data>
+  <data name="FolderEdit_InvalidFolderIdentifier" xml:space="preserve">
+    <value>フォルダーの識別子が無効です。</value>
+  </data>
+  <data name="FolderEdit_DoYouWantToLeaveThe" xml:space="preserve">
+    <value>ページを離れて変更を破棄しますか?</value>
+  </data>
+  <data name="Folder_General" xml:space="preserve">
+    <value>全般</value>
+  </data>
+  <data name="Folder_TheFolderSNameAndHow" xml:space="preserve">
+    <value>フォルダーの名前と見つけ方。</value>
+  </data>
+  <data name="Folder_Name" xml:space="preserve">
+    <value>名前</value>
+  </data>
+  <data name="Folder_FolderName" xml:space="preserve">
+    <value>フォルダー名</value>
+  </data>
+  <data name="Folder_Tags" xml:space="preserve">
+    <value>タグ</value>
+  </data>
+  <data name="Folder_WordsToFindOrClassifyThe" xml:space="preserve">
+    <value>フォルダーを見つけたり分類したりするための単語。</value>
+  </data>
+  <data name="Folder_Order" xml:space="preserve">
+    <value>順序</value>
+  </data>
+  <data name="Folder_AmongItsSiblingFolders" xml:space="preserve">
+    <value>兄弟フォルダーの中での位置。</value>
+  </data>
+  <data name="Folder_Location" xml:space="preserve">
+    <value>場所</value>
+  </data>
+  <data name="Folder_WhereTheFolderIsInThe" xml:space="preserve">
+    <value>フォルダー ツリー内でのフォルダーの位置。</value>
+  </data>
+  <data name="Folder_ParentFolder" xml:space="preserve">
+    <value>親フォルダー</value>
+  </data>
+  <data name="Folder_LeaveItEmptyForAFolder" xml:space="preserve">
+    <value>ツリーのルートのフォルダーにする場合は空欄のままにします。</value>
+  </data>
+  <data name="Folder_MoveToTheRoot" xml:space="preserve">
+    <value>ルートに移動</value>
+  </data>
+  <data name="Folder_NotesOrder" xml:space="preserve">
+    <value>ノートの順序</value>
+  </data>
+  <data name="Folder_HowTheNotesOfThisFolder" xml:space="preserve">
+    <value>このフォルダーのノートの一覧表示方法。</value>
+  </data>
+  <data name="Folder_Cancel" xml:space="preserve">
+    <value>キャンセル</value>
+  </data>
+  <data name="Folder_Save" xml:space="preserve">
+    <value>保存</value>
+  </data>
+  <data name="Folder_Root" xml:space="preserve">
+    <value>(ルート)</value>
+  </data>
+  <data name="Folder_ANewFolderInTheFolders" xml:space="preserve">
+    <value>フォルダー ツリーの新しいフォルダー。</value>
+  </data>
+  <data name="Folder_Folder" xml:space="preserve">
+    <value>フォルダー #{0}</value>
+  </data>
+  <data name="Folder_SaveFolder" xml:space="preserve">
+    <value>フォルダーを保存。</value>
+  </data>
+  <data name="Folder_IncorrectDataCheckTheRequiredAttributes" xml:space="preserve">
+    <value>データが正しくありません。必須の属性を確認してください。</value>
+  </data>
+  <data name="Folder_ParentFolderCanTBeNull" xml:space="preserve">
+    <value>親フォルダーを null にすることはできません。</value>
+  </data>
+  <data name="FolderNotesOrderEditor_Mode" xml:space="preserve">
+    <value>モード</value>
+  </data>
+  <data name="FolderNotesOrderEditor_OrderBy" xml:space="preserve">
+    <value>並べ替え</value>
+  </data>
+  <data name="FolderNotesOrderEditor_Direction" xml:space="preserve">
+    <value>方向</value>
+  </data>
+  <data name="FolderNotesOrderEditor_NoteNumber" xml:space="preserve">
+    <value>ノート番号</value>
+  </data>
+  <data name="FolderNotesOrderEditor_FixedOrder" xml:space="preserve">
+    <value>固定順</value>
+  </data>
+  <data name="FolderNotesOrderEditor_LastOrderUsed" xml:space="preserve">
+    <value>前回使用した順序</value>
+  </data>
+  <data name="FolderNotesOrderEditor_Number" xml:space="preserve">
+    <value>数値</value>
+  </data>
+  <data name="FolderNotesOrderEditor_Topic" xml:space="preserve">
+    <value>トピック</value>
+  </data>
+  <data name="FolderNotesOrderEditor_Priority" xml:space="preserve">
+    <value>優先度</value>
+  </data>
+  <data name="FolderNotesOrderEditor_Status" xml:space="preserve">
+    <value>ステータス</value>
+  </data>
+  <data name="FolderNotesOrderEditor_ModificationDate" xml:space="preserve">
+    <value>更新日</value>
+  </data>
+  <data name="FolderNotesOrderEditor_CreationDate" xml:space="preserve">
+    <value>作成日</value>
+  </data>
+  <data name="FolderNotesOrderEditor_Ascending" xml:space="preserve">
+    <value>昇順</value>
+  </data>
+  <data name="FolderNotesOrderEditor_Descending" xml:space="preserve">
+    <value>降順</value>
+  </data>
+  <data name="FolderNotesOrderEditor_NotesInThisFolderWillAlways" xml:space="preserve">
+    <value>このフォルダーのノートは常に次の順序で表示されます: {0} ({1})。</value>
+  </data>
+  <data name="FolderNotesOrderEditor_TheCurrentOrderForThisFolder" xml:space="preserve">
+    <value>このフォルダーの現在の順序: {0} ({1}) - このフォルダーのノートを並べ替えるたびに自動で更新されます。</value>
+  </data>
+  <data name="FolderNotesOrderEditor_ThisFolderWillFollowTheLast" xml:space="preserve">
+    <value>このフォルダーは、ノートに最後に適用した並べ替えに従います。まだ設定されていないため、それまではノート番号が使われます。</value>
+  </data>
+  <data name="FolderNotesOrderEditor_NotesInThisFolderWillBe" xml:space="preserve">
+    <value>このフォルダーのノートはノート番号順で表示されます。</value>
+  </data>
+  <data name="FoldersIndex_NewFolder" xml:space="preserve">
+    <value>新しいフォルダー ...</value>
+  </data>
+  <data name="FoldersIndex_EditFolder" xml:space="preserve">
+    <value>フォルダーを編集 ...</value>
+  </data>
+  <data name="FoldersIndex_DeleteFolder" xml:space="preserve">
+    <value>フォルダーを削除 ...</value>
+  </data>
+  <data name="FoldersIndex_RefreshTree" xml:space="preserve">
+    <value>ツリーを更新</value>
+  </data>
+  <data name="FoldersIndex_TheFoldersCouldNotBeLoaded" xml:space="preserve">
+    <value>フォルダーを読み込めませんでした。</value>
+  </data>
+  <data name="FoldersIndex_Retry" xml:space="preserve">
+    <value>再試行</value>
+  </data>
+  <data name="FoldersIndex_LoadingTreeFolders" xml:space="preserve">
+    <value>フォルダー ツリーを読み込み中 ...</value>
+  </data>
+  <data name="FoldersIndex_Edit" xml:space="preserve">
+    <value>編集</value>
+  </data>
+  <data name="FoldersIndex_Delete" xml:space="preserve">
+    <value>削除</value>
+  </data>
+  <data name="Index_NoNotesInYet" xml:space="preserve">
+    <value>{0} にはまだノートがありません</value>
+  </data>
+  <data name="Index_NoNotesInHomeYet" xml:space="preserve">
+    <value>ホームにはまだノートがありません</value>
+  </data>
+  <data name="Index_TheNotesSavedInTheFolder" xml:space="preserve">
+    <value>フォルダー {0} に保存されたノートがここに表示されます。</value>
+  </data>
+  <data name="Index_TheNotesSavedInTheHome" xml:space="preserve">
+    <value>Home フォルダーに保存されたノートがここに表示されます。</value>
+  </data>
+  <data name="Index_AreYouSureYouWantDelete" xml:space="preserve">
+    <value>ノート - {0} - ({1}) を削除してもよろしいですか?</value>
+  </data>
+  <data name="AlarmDetailPane_SelectAnAlarm" xml:space="preserve">
+    <value>アラームを選択</value>
+  </data>
+  <data name="AlarmDetailPane_ClickAnAlarmInTheCalendar" xml:space="preserve">
+    <value>カレンダーのアラームをクリックすると、所属するノートとともにここに表示されます。</value>
+  </data>
+  <data name="AlarmDetailPane_ViewNote" xml:space="preserve">
+    <value>ノートを表示</value>
+  </data>
+  <data name="AlarmDetailPane_EditNoteItsAlarms" xml:space="preserve">
+    <value>ノートを編集 (アラーム)</value>
+  </data>
+  <data name="AlarmDetailPane_ThisAlarmDoesnTFireIn" xml:space="preserve">
+    <value>このアラームは現在表示されている期間には発生しません。</value>
+  </data>
+  <data name="AlarmDetailPane_Fires" xml:space="preserve">
+    <value>発生回数</value>
+  </data>
+  <data name="AlarmDetailPane_AndMoreTimesThatDay" xml:space="preserve">
+    <value> (その日さらに {0} 回)</value>
+  </data>
+  <data name="AlarmDetailPane_NextActivation" xml:space="preserve">
+    <value>次回の有効化</value>
+  </data>
+  <data name="AlarmDetailPane_NoneDeactivated" xml:space="preserve">
+    <value>なし (無効)</value>
+  </data>
+  <data name="AlarmDetailPane_Periodicity" xml:space="preserve">
+    <value>周期</value>
+  </data>
+  <data name="AlarmDetailPane_Notification" xml:space="preserve">
+    <value>通知</value>
+  </data>
+  <data name="AlarmDetailPane_User" xml:space="preserve">
+    <value>ユーザー</value>
+  </data>
+  <data name="AlarmDetailPane_NoUser" xml:space="preserve">
+    <value>ユーザーなし</value>
+  </data>
+  <data name="AlarmDetailPane_RepeatsSince" xml:space="preserve">
+    <value>繰り返し開始</value>
+  </data>
+  <data name="AlarmDetailPane_NoteCreated" xml:space="preserve">
+    <value>(ノートを作成しました)</value>
+  </data>
+  <data name="AlarmDetailPane_Deactivated" xml:space="preserve">
+    <value>無効</value>
+  </data>
+  <data name="AlarmDetailPane_Activated" xml:space="preserve">
+    <value>有効</value>
+  </data>
+  <data name="AlarmDetailPane_AlreadyFired" xml:space="preserve">
+    <value>発生済み</value>
+  </data>
+  <data name="AlarmDetailPane_WillFire" xml:space="preserve">
+    <value>発生予定</value>
+  </data>
+  <data name="CitationMarkSettings_HowTheNotesCiteOtherNotes" xml:space="preserve">
+    <value>ノートが他のノートを引用する方法</value>
+  </data>
+  <data name="CitationMarkSettings_MarkOfNoteCitations" xml:space="preserve">
+    <value>ノート引用のマーク</value>
+  </data>
+  <data name="CitationMarkSettings_TheMarkCouldNotBeLoaded" xml:space="preserve">
+    <value>マークを読み込めませんでした。</value>
+  </data>
+  <data name="CitationMarkSettings_Mark" xml:space="preserve">
+    <value>マーク</value>
+  </data>
+  <data name="CitationMarkSettings_DefaultValue" xml:space="preserve">
+    <value>既定値</value>
+  </data>
+  <data name="CitationMarkSettings_TheMarkIsOr1To" xml:space="preserve">
+    <value>マークは "{0}" か、1 ～ {1} 文字の英字の後に "#" を付けたものです (例: KN#)。</value>
+  </data>
+  <data name="DeletedNotesDialog_RecoverDeletedNotes" xml:space="preserve">
+    <value>削除したノートを回復</value>
+  </data>
+  <data name="DeletedNotesDialog_OpenTheNote" xml:space="preserve">
+    <value>ノートを開く</value>
+  </data>
+  <data name="DeletedNotesDialog_LoadingTheDeletedNotes" xml:space="preserve">
+    <value>削除済みノートを読み込み中 ...</value>
+  </data>
+  <data name="DeletedNotesDialog_1DeletedNote" xml:space="preserve">
+    <value>削除済みノート 1 件</value>
+  </data>
+  <data name="DeletedNotesDialog_DeletedNotes" xml:space="preserve">
+    <value>{0} 件の削除済みノート</value>
+  </data>
+  <data name="DeletedNotesDialog_SeeThisVersion" xml:space="preserve">
+    <value>このバージョンを表示</value>
+  </data>
+  <data name="DeletedNotesDialog_Recover" xml:space="preserve">
+    <value>回復</value>
+  </data>
+  <data name="DeletedNotesDialog_RemovePermanently" xml:space="preserve">
+    <value>完全に削除</value>
+  </data>
+  <data name="DeletedNotesDialog_Refresh" xml:space="preserve">
+    <value>更新</value>
+  </data>
+  <data name="DeletedNotesDialog_TheDeletedNotesCouldNotBe" xml:space="preserve">
+    <value>削除したノートを読み込めませんでした。</value>
+  </data>
+  <data name="DeletedNotesDialog_NoDeletedNotesToRecover" xml:space="preserve">
+    <value>回復する削除済みノートはありません。</value>
+  </data>
+  <data name="DeletedNotesDialog_Folder" xml:space="preserve">
+    <value>フォルダー</value>
+  </data>
+  <data name="DeletedNotesDialog_Deleted" xml:space="preserve">
+    <value>削除済み</value>
+  </data>
+  <data name="DeletedNotesDialog_By" xml:space="preserve">
+    <value>実行者</value>
+  </data>
+  <data name="DeletedNotesDialog_Close" xml:space="preserve">
+    <value>閉じる</value>
+  </data>
+  <data name="DeletedNotesDialog_DeletedNotesAreKeptDaysTheir" xml:space="preserve">
+    <value>削除されたノートは {0} 日間保持されます。そのタスク、リソース、アラーム、関連は回復されません。</value>
+  </data>
+  <data name="DeletedNotesDialog_Version" xml:space="preserve">
+    <value>バージョン</value>
+  </data>
+  <data name="DeletedNotesDialog_RemovePermanentlyItsVersionsAreEmptied" xml:space="preserve">
+    <value>#{0} {1} を完全に削除しますか? バージョンは空になり、回復できなくなります。</value>
+  </data>
+  <data name="DeletedNotesDialog_Remove" xml:space="preserve">
+    <value>削除</value>
+  </data>
+  <data name="DescribeWithAiDialog_ADocumentNotReadYetIs" xml:space="preserve">
+    <value>未読の文書は先に読み取られます。テキストのないスキャン文書は、ページの文字起こしを待ちます。</value>
+  </data>
+  <data name="DescribeWithAiDialog_ItsDescriptionWasWrittenByA" xml:space="preserve">
+    <value>説明は人が書いたもので、ロックされていません: AI はそれ (名前や事実) を使って独自の説明を書き、置き換えます。元に戻せません。</value>
+  </data>
+  <data name="DescribeWithAiDialog_Summarize" xml:space="preserve">
+    <value>要約</value>
+  </data>
+  <data name="DescribeWithAiDialog_Describe" xml:space="preserve">
+    <value>説明</value>
+  </data>
+  <data name="HistoryRetentionSettings_HowLongTheVersionsOfThe" xml:space="preserve">
+    <value>ノートのバージョンの保持期間</value>
+  </data>
+  <data name="HistoryRetentionSettings_RetentionOfTheVersions" xml:space="preserve">
+    <value>バージョンの保持</value>
+  </data>
+  <data name="HistoryRetentionSettings_TheRetentionCouldNotBeLoaded" xml:space="preserve">
+    <value>保持期間を読み込めませんでした。</value>
+  </data>
+  <data name="HistoryRetentionSettings_MonthsWithAllTheVersions" xml:space="preserve">
+    <value>すべてのバージョンを保持する月数</value>
+  </data>
+  <data name="HistoryRetentionSettings_MonthsWithOneVersionADay" xml:space="preserve">
+    <value>1 日 1 バージョンを保持する月数</value>
+  </data>
+  <data name="HistoryRetentionSettings_ThenOneAMonth" xml:space="preserve">
+    <value>その後は月に 1 つ。</value>
+  </data>
+  <data name="HistoryRetentionSettings_VersionsPerNote" xml:space="preserve">
+    <value>ノートごとのバージョン数</value>
+  </data>
+  <data name="HistoryRetentionSettings_TheOldestOnesGoFirst" xml:space="preserve">
+    <value>古いものから順に表示されます。</value>
+  </data>
+  <data name="HistoryRetentionSettings_LargestNoteCopiedMB" xml:space="preserve">
+    <value>コピーする最大のノート (MB)</value>
+  </data>
+  <data name="HistoryRetentionSettings_ABiggerNoteIsNotedWithout" xml:space="preserve">
+    <value>大きいノートはコピーなしで記録されます。</value>
+  </data>
+  <data name="HistoryRetentionSettings_DaysInTheDeletedNotes" xml:space="preserve">
+    <value>削除済みノートの保持日数</value>
+  </data>
+  <data name="HistoryRetentionSettings_ThenADeletedNoteCanNo" xml:space="preserve">
+    <value>その後、削除したノートは回復できなくなります。</value>
+  </data>
+  <data name="HistoryRetentionSettings_DaysOfTheBackgroundJobsLog" xml:space="preserve">
+    <value>バックグラウンド ジョブのログの保持日数</value>
+  </data>
+  <data name="HistoryRetentionSettings_0TheBackgroundJobsAreNot" xml:space="preserve">
+    <value>0: バックグラウンド ジョブは記録されません。</value>
+  </data>
+  <data name="HistoryRetentionSettings_DefaultValues" xml:space="preserve">
+    <value>既定値</value>
+  </data>
+  <data name="HistoryRetentionSettings_KNoteKeepsTheHistoryOfThe" xml:space="preserve">
+    <value>KNote は {0:d} からノートの履歴を保持しています。期間を短くするとバージョンが空になります。</value>
+  </data>
+  <data name="HistoryRetentionSettings_ReducingAPeriodEmptiesVersions" xml:space="preserve">
+    <value>期間を短くするとバージョンが空になります。</value>
+  </data>
+  <data name="HistoryRetentionSettings_AShorterRetention" xml:space="preserve">
+    <value>より短い保持期間</value>
+  </data>
+  <data name="LongDocumentSummaryDialog_Language" xml:space="preserve">
+    <value>言語</value>
+  </data>
+  <data name="LongDocumentSummaryDialog_Length" xml:space="preserve">
+    <value>長さ</value>
+  </data>
+  <data name="LongDocumentSummaryDialog_Model" xml:space="preserve">
+    <value>モデル</value>
+  </data>
+  <data name="LongDocumentSummaryDialog_Estimating" xml:space="preserve">
+    <value>見積もり中…</value>
+  </data>
+  <data name="LongDocumentSummaryDialog_TheRepositorySRecommendedModel" xml:space="preserve">
+    <value>リポジトリの推奨モデル</value>
+  </data>
+  <data name="LongDocumentSummaryDialog_ContinueIt" xml:space="preserve">
+    <value>続ける</value>
+  </data>
+  <data name="LongDocumentSummaryDialog_StartAnotherOne" xml:space="preserve">
+    <value>別のものを開始</value>
+  </data>
+  <data name="NoteCompareDialog_CompareWithTheCurrentNote" xml:space="preserve">
+    <value>現在のノートと比較</value>
+  </data>
+  <data name="NoteCompareDialog_TheComparisonCouldNotBeLoaded" xml:space="preserve">
+    <value>比較を読み込めませんでした。</value>
+  </data>
+  <data name="NoteCompareDialog_NoDifferences" xml:space="preserve">
+    <value>差異はありません。</value>
+  </data>
+  <data name="NoteCompareDialog_1UnchangedLine" xml:space="preserve">
+    <value>… 変更のない 1 行</value>
+  </data>
+  <data name="NoteCompareDialog_UnchangedLines" xml:space="preserve">
+    <value>… 変更のない {0} 行</value>
+  </data>
+  <data name="NoteCompareDialog_TooManyLinesTheRestAre" xml:space="preserve">
+    <value>… 行が多すぎます: 残りは表示されません。</value>
+  </data>
+  <data name="NoteCompareDialog_CompareVersionsOfTheNote" xml:space="preserve">
+    <value>ノートのバージョンを比較</value>
+  </data>
+  <data name="NoteCompareDialog_CompareVersionsOf" xml:space="preserve">
+    <value>{0} のバージョンを比較</value>
+  </data>
+  <data name="NoteCompareDialog_TheChangeOf" xml:space="preserve">
+    <value>{0} の変更</value>
+  </data>
+  <data name="NoteCompareDialog_By" xml:space="preserve">
+    <value> {0} による</value>
+  </data>
+  <data name="NoteConfirmSuggestionDialog_ConfirmASuggestion" xml:space="preserve">
+    <value>提案を確定</value>
+  </data>
+  <data name="NoteConfirmSuggestionDialog_KNoteSuggestsIt" xml:space="preserve">
+    <value>KNote の提案: {0}。</value>
+  </data>
+  <data name="NoteConfirmSuggestionDialog_Relation" xml:space="preserve">
+    <value>関連</value>
+  </data>
+  <data name="NoteConfirmSuggestionDialog_Type" xml:space="preserve">
+    <value>種類</value>
+  </data>
+  <data name="NoteConfirmSuggestionDialog_ARelationOfYoursKNoteNo" xml:space="preserve">
+    <value>あなたのリンク: KNote はもう変更しません。種類は管理パネル (リンクの種類) で管理します。</value>
+  </data>
+  <data name="NoteConfirmSuggestionDialog_NoType" xml:space="preserve">
+    <value>種類なし</value>
+  </data>
+  <data name="NoteConfirmSuggestionDialog_Weight" xml:space="preserve">
+    <value>重み</value>
+  </data>
+  <data name="NoteConfirmSuggestionDialog_Confirm" xml:space="preserve">
+    <value>確認</value>
+  </data>
+  <data name="NoteConfirmSuggestionDialog_FromThisNoteTo" xml:space="preserve">
+    <value>このノート ({0}) から {1} へ。</value>
+  </data>
+  <data name="NoteConfirmSuggestionDialog_FromToThisNote" xml:space="preserve">
+    <value>{0} からこのノート ({1}) へ。</value>
+  </data>
+  <data name="NoteEdit_ThisNoteWasChangedElsewhereSaving" xml:space="preserve">
+    <value>このノートは別の場所で変更されました。今保存すると、それらの変更が置き換えられる可能性があります: 変更を見るには、閉じてからもう一度開いてください。</value>
+  </data>
+  <data name="NoteEdit_TheNoteCouldNotBeLoaded" xml:space="preserve">
+    <value>ノートを読み込めませんでした。</value>
+  </data>
+  <data name="NoteEdit_VersionRestored" xml:space="preserve">
+    <value>バージョンを復元しました</value>
+  </data>
+  <data name="NoteEdit_Restore" xml:space="preserve">
+    <value>復元</value>
+  </data>
+  <data name="NoteEdit_DoYouWantToCloseThe" xml:space="preserve">
+    <value>ウィンドウを閉じて変更を破棄しますか?</value>
+  </data>
+  <data name="NoteEdit_DoYouWantToLeaveThe" xml:space="preserve">
+    <value>ノートを離れて変更を破棄しますか?</value>
+  </data>
+  <data name="Note_New" xml:space="preserve">
+    <value>新規</value>
+  </data>
+  <data name="Note_UntitledNote" xml:space="preserve">
+    <value>無題のノート</value>
+  </data>
+  <data name="Note_NoFolder" xml:space="preserve">
+    <value>フォルダーなし</value>
+  </data>
+  <data name="Note_SaveAndNew" xml:space="preserve">
+    <value>保存して新規</value>
+  </data>
+  <data name="Note_Overview" xml:space="preserve">
+    <value>概要</value>
+  </data>
+  <data name="Note_WhatTheNoteIsAbout" xml:space="preserve">
+    <value>ノートの内容</value>
+  </data>
+  <data name="Note_Description" xml:space="preserve">
+    <value>説明</value>
+  </data>
+  <data name="Note_Details" xml:space="preserve">
+    <value>詳細</value>
+  </data>
+  <data name="Note_WhereTheNoteIsAndHow" xml:space="preserve">
+    <value>ノートの場所と分類。</value>
+  </data>
+  <data name="Note_TheTypeGivesTheNoteIts" xml:space="preserve">
+    <value>種類によってノートの属性が決まります。</value>
+  </data>
+  <data name="Note_Record" xml:space="preserve">
+    <value>レコード</value>
+  </data>
+  <data name="Note_AssignedByTheAppAndWhether" xml:space="preserve">
+    <value>アプリによって割り当てられ、内容を編集できるかどうかを示します。</value>
+  </data>
+  <data name="Note_WhenItIsSaved" xml:space="preserve">
+    <value>保存時</value>
+  </data>
+  <data name="Note_Created" xml:space="preserve">
+    <value>作成済み</value>
+  </data>
+  <data name="Note_Modified" xml:space="preserve">
+    <value>更新済み</value>
+  </data>
+  <data name="Note_Content" xml:space="preserve">
+    <value>内容</value>
+  </data>
+  <data name="Note_LockedContent" xml:space="preserve">
+    <value>ロックされた内容</value>
+  </data>
+  <data name="Note_EditableContent" xml:space="preserve">
+    <value>編集可能な内容</value>
+  </data>
+  <data name="Note_Attributes" xml:space="preserve">
+    <value>属性</value>
+  </data>
+  <data name="Note_Resources" xml:space="preserve">
+    <value>リソース</value>
+  </data>
+  <data name="Note_LoadingTheResources" xml:space="preserve">
+    <value>リソースを読み込み中…</value>
+  </data>
+  <data name="Note_Tasks" xml:space="preserve">
+    <value>タスク</value>
+  </data>
+  <data name="Note_LoadingTasks" xml:space="preserve">
+    <value>タスクを読み込み中 ...</value>
+  </data>
+  <data name="Note_Alarms" xml:space="preserve">
+    <value>アラーム</value>
+  </data>
+  <data name="Note_LoadingAlarms" xml:space="preserve">
+    <value>アラームを読み込み中 ...</value>
+  </data>
+  <data name="Note_TraceNotes" xml:space="preserve">
+    <value>リンク</value>
+  </data>
+  <data name="Note_LoadingTraceNotes" xml:space="preserve">
+    <value>リンクを読み込み中 ...</value>
+  </data>
+  <data name="Note_History" xml:space="preserve">
+    <value>履歴</value>
+  </data>
+  <data name="Note_IsRequired" xml:space="preserve">
+    <value> {0} は必須です。</value>
+  </data>
+  <data name="Note_IncorrectDataCheckTheRequiredAttributes" xml:space="preserve">
+    <value>データが正しくありません。必須の属性を確認してください。 </value>
+  </data>
+  <data name="Note_SaveNote" xml:space="preserve">
+    <value>ノートを保存。</value>
+  </data>
+  <data name="Note_NewResourceForThisNote" xml:space="preserve">
+    <value>このノートの新しいリソース。</value>
+  </data>
+  <data name="Note_YouMustSaveTheNoteBefore" xml:space="preserve">
+    <value>リソースを割り当てる前にノートを保存する必要があります。</value>
+  </data>
+  <data name="Note_NewResourceAndUploadResourceFile" xml:space="preserve">
+    <value>新しいリソースとリソース ファイルのアップロード</value>
+  </data>
+  <data name="Note_EditResource" xml:space="preserve">
+    <value>リソースを編集</value>
+  </data>
+  <data name="Note_AreYouSureYouWantTo" xml:space="preserve">
+    <value>リソース - {0} - を削除してもよろしいですか?</value>
+  </data>
+  <data name="Note_ThereAreNoPhotosToDescribe" xml:space="preserve">
+    <value>説明する写真も、短い要約のないドキュメントもありません: ロックされているか、AI がすでに処理しました。</value>
+  </data>
+  <data name="Note_DescribingOf" xml:space="preserve">
+    <value>{0}/{1} を説明しています…</value>
+  </data>
+  <data name="Note_DescribingThePhoto" xml:space="preserve">
+    <value>写真を説明しています…</value>
+  </data>
+  <data name="Note_WritingTheShortSummaryOfThe" xml:space="preserve">
+    <value>ドキュメントの短い要約を書いています…</value>
+  </data>
+  <data name="Note_OfDone" xml:space="preserve">
+    <value>{0} / {1} 完了</value>
+  </data>
+  <data name="Note_Cancelled" xml:space="preserve">
+    <value> (キャンセルしました)。</value>
+  </data>
+  <data name="Note_TheContentOfTheNoteIs" xml:space="preserve">
+    <value>ノートの内容はロックされています: 変更するには「レコード」でロックを解除してください。</value>
+  </data>
+  <data name="Note_NewTaskForThisNote" xml:space="preserve">
+    <value>このノートの新しいタスク。</value>
+  </data>
+  <data name="Note_YouMustSaveTheNoteBefore2" xml:space="preserve">
+    <value>タスクを割り当てる前にノートを保存する必要があります。</value>
+  </data>
+  <data name="Note_NewTask" xml:space="preserve">
+    <value>新しいタスク</value>
+  </data>
+  <data name="Note_EditTask" xml:space="preserve">
+    <value>タスクを編集</value>
+  </data>
+  <data name="Note_AreYouSureYouWantTo2" xml:space="preserve">
+    <value>タスク - {0} - を削除してもよろしいですか?</value>
+  </data>
+  <data name="Note_DeleteTask" xml:space="preserve">
+    <value>タスクを削除</value>
+  </data>
+  <data name="Note_NewAlarmForThisNote" xml:space="preserve">
+    <value>このノートの新しいアラーム。</value>
+  </data>
+  <data name="Note_YouMustSaveTheNoteBefore3" xml:space="preserve">
+    <value>アラームを追加する前にノートを保存する必要があります。</value>
+  </data>
+  <data name="Note_EditAlarm" xml:space="preserve">
+    <value>アラームを編集</value>
+  </data>
+  <data name="Note_AreYouSureYouWantTo3" xml:space="preserve">
+    <value>{0:g} のアラームを削除してもよろしいですか?</value>
+  </data>
+  <data name="Note_NewTraceNoteForThisNote" xml:space="preserve">
+    <value>このノートの新しいリンク。</value>
+  </data>
+  <data name="Note_YouMustSaveTheNoteBefore4" xml:space="preserve">
+    <value>ほかのノートにリンクする前にノートを保存する必要があります。</value>
+  </data>
+  <data name="Note_NewTraceNote" xml:space="preserve">
+    <value>新しいリンク</value>
+  </data>
+  <data name="Note_EditTraceNote" xml:space="preserve">
+    <value>リンクを編集</value>
+  </data>
+  <data name="Note_SuggestionDismissed" xml:space="preserve">
+    <value>提案を却下しました。</value>
+  </data>
+  <data name="Note_KNoteWonTSuggestAgainFor" xml:space="preserve">
+    <value>KNote はこのノートに対して #{0} を今後提案しません。</value>
+  </data>
+  <data name="Note_GraphOfTheNote" xml:space="preserve">
+    <value>ノートのグラフ。</value>
+  </data>
+  <data name="Note_SaveTheNoteFirst" xml:space="preserve">
+    <value>先にノートを保存してください。</value>
+  </data>
+  <data name="Note_AreYouSureYouWantTo4" xml:space="preserve">
+    <value>ノート {0} - {1} - との関連を削除してもよろしいですか? ノート自体は削除されません。</value>
+  </data>
+  <data name="Note_RemoveTraceNote" xml:space="preserve">
+    <value>リンクを削除</value>
+  </data>
+  <data name="NoteGraph_Suggested" xml:space="preserve">
+    <value>提案</value>
+  </data>
+  <data name="NoteGraph_OneMoreLevel" xml:space="preserve">
+    <value>もう 1 レベル</value>
+  </data>
+  <data name="NoteGraph_OneLevel" xml:space="preserve">
+    <value>1 レベル</value>
+  </data>
+  <data name="NoteGraph_ZoomOut" xml:space="preserve">
+    <value>縮小</value>
+  </data>
+  <data name="NoteGraph_FitAsWideAsTheWindow" xml:space="preserve">
+    <value>合わせる: ウィンドウの幅に合わせる (最大で元のサイズの 2 倍)</value>
+  </data>
+  <data name="NoteGraph_ZoomIn" xml:space="preserve">
+    <value>拡大</value>
+  </data>
+  <data name="NoteGraph_ClickANoteToOpenIt" xml:space="preserve">
+    <value>ノートをクリックすると開きます。実線: 関連、破線: 派生元と提案。Ctrl + ホイール: ズーム。</value>
+  </data>
+  <data name="NoteGraph_GraphOf" xml:space="preserve">
+    <value>#{0} のグラフ · {1}</value>
+  </data>
+  <data name="NoteHistory_SaveTheNoteToStartIts" xml:space="preserve">
+    <value>履歴を開始するにはノートを保存してください。</value>
+  </data>
+  <data name="NoteHistory_LoadingTheHistory" xml:space="preserve">
+    <value>履歴を読み込み中 ...</value>
+  </data>
+  <data name="NoteHistory_1Change" xml:space="preserve">
+    <value>1 件の変更</value>
+  </data>
+  <data name="NoteHistory_Changes" xml:space="preserve">
+    <value>{0} 件の変更</value>
+  </data>
+  <data name="NoteHistory_Compare" xml:space="preserve">
+    <value>比較</value>
+  </data>
+  <data name="NoteHistory_WhatTheSelectedChangeDidOr" xml:space="preserve">
+    <value>選択した変更の内容、またはそのバージョンと現在のノートとの比較</value>
+  </data>
+  <data name="NoteHistory_TheNoteAsItWasAfter" xml:space="preserve">
+    <value>選択した変更後のノート</value>
+  </data>
+  <data name="NoteHistory_ReadTheHistoryOfTheNote" xml:space="preserve">
+    <value>ノートの履歴を読み直す</value>
+  </data>
+  <data name="NoteHistory_TheHistoryCouldNotBeLoaded" xml:space="preserve">
+    <value>履歴を読み込めませんでした。</value>
+  </data>
+  <data name="NoteHistory_NoChangesNotedYetTheHistory" xml:space="preserve">
+    <value>記録された変更はまだありません: 履歴はインストールした日から始まります。</value>
+  </data>
+  <data name="NoteHistory_When" xml:space="preserve">
+    <value>日時</value>
+  </data>
+  <data name="NoteHistory_Who" xml:space="preserve">
+    <value>担当者</value>
+  </data>
+  <data name="NoteHistory_From" xml:space="preserve">
+    <value>開始</value>
+  </data>
+  <data name="NoteHistory_Change" xml:space="preserve">
+    <value>変更</value>
+  </data>
+  <data name="NoteHistory_State" xml:space="preserve">
+    <value>状態</value>
+  </data>
+  <data name="NoteHistory_ShowMore" xml:space="preserve">
+    <value>さらに表示</value>
+  </data>
+  <data name="NoteHistory_RestoreTheNoteAsItWas" xml:space="preserve">
+    <value>{0}{1} の変更後の状態にノートを復元しますか?</value>
+  </data>
+  <data name="NoteHistory_YourUnsavedChangesAreSavedFirst" xml:space="preserve">
+    <value> 保存されていない変更が先に保存されます。</value>
+  </data>
+  <data name="NoteHistory_TheNoteAsItIsNow" xml:space="preserve">
+    <value> 現在のノートは履歴に残ります: 復元は元に戻せます。</value>
+  </data>
+  <data name="NoteHistory_RestoreThisVersion" xml:space="preserve">
+    <value>このバージョンを復元</value>
+  </data>
+  <data name="NoteItem_View" xml:space="preserve">
+    <value>表示</value>
+  </data>
+  <data name="NoteItem_EditingNotes" xml:space="preserve">
+    <value>ノートを編集中</value>
+  </data>
+  <data name="NoteItem_DeletingNotes" xml:space="preserve">
+    <value>ノートを削除中</value>
+  </data>
+  <data name="NoteKAttributeFilterSelector_FilterByAttribute" xml:space="preserve">
+    <value>属性で絞り込み</value>
+  </data>
+  <data name="NoteKAttributeFilterSelector_TheNotesWhoseAttributeHasThis" xml:space="preserve">
+    <value>属性がこの値のノート。</value>
+  </data>
+  <data name="NoteKAttributeFilterSelector_Attribute" xml:space="preserve">
+    <value>属性</value>
+  </data>
+  <data name="NoteKAttributeFilterSelector_ChooseAnAttribute" xml:space="preserve">
+    <value>属性を選択</value>
+  </data>
+  <data name="NoteKAttributeFilterSelector_Value" xml:space="preserve">
+    <value>値</value>
+  </data>
+  <data name="NoteKAttributeFilterSelector_ChooseAValue" xml:space="preserve">
+    <value>値を選択</value>
+  </data>
+  <data name="NoteKAttributeFilterSelector_AddFilter" xml:space="preserve">
+    <value>フィルターを追加</value>
+  </data>
+  <data name="NoteKAttributeFilterSelector_LoadingAttributeInfo" xml:space="preserve">
+    <value>属性情報を読み込み中。</value>
+  </data>
+  <data name="NoteKAttributes_ThisNoteHasNoAttributes" xml:space="preserve">
+    <value>このノートには属性がありません</value>
+  </data>
+  <data name="NoteKAttributes_ChooseATypeInOverviewThe" xml:space="preserve">
+    <value>概要で種類を選択してください: ノートはその種類の属性を受け取ります。</value>
+  </data>
+  <data name="NoteKAttributes_TheFieldsOfTheNoteS" xml:space="preserve">
+    <value>ノートの種類のフィールドと、すべてのノートのフィールド。</value>
+  </data>
+  <data name="NoteKAttributes_ChooseTags" xml:space="preserve">
+    <value>タグを選択</value>
+  </data>
+  <data name="NoteKMessages_Activated" xml:space="preserve">
+    <value> · {0} 件有効</value>
+  </data>
+  <data name="NoteKMessages_AddAlarm" xml:space="preserve">
+    <value>アラームを追加</value>
+  </data>
+  <data name="NoteKMessages_NoAlarmsYet" xml:space="preserve">
+    <value>アラームはまだありません</value>
+  </data>
+  <data name="NoteKMessages_AddAlarmsToBeRemindedOf" xml:space="preserve">
+    <value>期限にノートを通知するアラームを追加します (新しいノートは先に保存する必要があります)。</value>
+  </data>
+  <data name="NoteKMessages_NotActivated" xml:space="preserve">
+    <value>無効</value>
+  </data>
+  <data name="NoteKResources_DescribeThePhotosAndWriteThe" xml:space="preserve">
+    <value>AI で写真を説明し、文書の短い要約を作成 (ロックされていないもの)</value>
+  </data>
+  <data name="NoteKResources_AddResource" xml:space="preserve">
+    <value>リソースを追加</value>
+  </data>
+  <data name="NoteKResources_NoResourcesYet" xml:space="preserve">
+    <value>リソースはまだありません</value>
+  </data>
+  <data name="NoteKResources_AddImagesDocumentsOrAnyFile" xml:space="preserve">
+    <value>ノートに画像、文書、任意のファイルを追加します (新しいノートは先に保存する必要があります)。</value>
+  </data>
+  <data name="NoteKResources_Open" xml:space="preserve">
+    <value>開く</value>
+  </data>
+  <data name="NoteKResources_DescriptionLockedTheAIWonT" xml:space="preserve">
+    <value>説明はロックされています: AI は変更しません</value>
+  </data>
+  <data name="NoteKResources_DescribePhotoWithTheAI" xml:space="preserve">
+    <value>AI で写真を説明</value>
+  </data>
+  <data name="NoteKResources_ShortSummaryOfTheDocumentWith" xml:space="preserve">
+    <value>AI によるドキュメントの短い要約</value>
+  </data>
+  <data name="NoteKResources_ExtendedSummaryOfTheWholeDocument" xml:space="preserve">
+    <value>文書全体の詳細な要約を新しいノートに作成</value>
+  </data>
+  <data name="NoteKResources_TranslateTheWholeDocumentIntoA" xml:space="preserve">
+    <value>ドキュメント全体を新しいノートに翻訳</value>
+  </data>
+  <data name="NoteKResources_OpenInANewTab" xml:space="preserve">
+    <value>新しいタブで開く</value>
+  </data>
+  <data name="NoteKResources_InsertInTheDescription" xml:space="preserve">
+    <value>説明に挿入</value>
+  </data>
+  <data name="NoteKResources_ViewResource" xml:space="preserve">
+    <value>リソースを表示</value>
+  </data>
+  <data name="NoteKResources_TranslatingDocuments" xml:space="preserve">
+    <value>ドキュメントを翻訳しています</value>
+  </data>
+  <data name="NoteKResources_SummarizingDocuments" xml:space="preserve">
+    <value>ドキュメントを要約中</value>
+  </data>
+  <data name="NoteKTasks_Resolved" xml:space="preserve">
+    <value> · {0} 件解決済み</value>
+  </data>
+  <data name="NoteKTasks_AddTask" xml:space="preserve">
+    <value>タスクを追加</value>
+  </data>
+  <data name="NoteKTasks_NoTasksYet" xml:space="preserve">
+    <value>タスクはまだありません</value>
+  </data>
+  <data name="NoteKTasks_AddTasksToPlanTheWork" xml:space="preserve">
+    <value>ノートの作業を計画して追跡するタスクを追加します (新しいノートは先に保存する必要があります)。</value>
+  </data>
+  <data name="NoteKTasks_Resolved2" xml:space="preserve">
+    <value>解決済み</value>
+  </data>
+  <data name="NoteKTasks_Pending" xml:space="preserve">
+    <value>保留中</value>
+  </data>
+  <data name="NoteKTasks_Difficulty" xml:space="preserve">
+    <value> · 難易度 {0}</value>
+  </data>
+  <data name="NoteKTasks_Expected" xml:space="preserve">
+    <value>予定</value>
+  </data>
+  <data name="NoteKTasks_Done" xml:space="preserve">
+    <value>完了</value>
+  </data>
+  <data name="NoteKTasks_Time" xml:space="preserve">
+    <value>時間</value>
+  </data>
+  <data name="NoteKTasks_NoDescription" xml:space="preserve">
+    <value>説明はありません。</value>
+  </data>
+  <data name="NoteKTasks_NoTopic" xml:space="preserve">
+    <value>(トピックなし)</value>
+  </data>
+  <data name="NoteKTasks_From" xml:space="preserve">
+    <value>{0:d} から</value>
+  </data>
+  <data name="NoteKTasks_Until" xml:space="preserve">
+    <value>{0:d} まで</value>
+  </data>
+  <data name="NoteKTasks_From2" xml:space="preserve">
+    <value>{0:g} から</value>
+  </data>
+  <data name="NoteKTasks_Until2" xml:space="preserve">
+    <value>{0:g} まで</value>
+  </data>
+  <data name="NoteKTasks_HSpent" xml:space="preserve">
+    <value>実績 {0} 時間</value>
+  </data>
+  <data name="NoteKTasks_HEstimated" xml:space="preserve">
+    <value>見積もり {0} 時間</value>
+  </data>
+  <data name="NoteMessageEditor_WhenTheAlarmIsDueAnd" xml:space="preserve">
+    <value>アラームの期限と繰り返しの頻度。</value>
+  </data>
+  <data name="NoteMessageEditor_DateAndTime" xml:space="preserve">
+    <value>日付と時刻</value>
+  </data>
+  <data name="NoteMessageEditor_Repeat" xml:space="preserve">
+    <value>繰り返し</value>
+  </data>
+  <data name="NoteMessageEditor_EveryMinutes" xml:space="preserve">
+    <value>間隔 (分)</value>
+  </data>
+  <data name="NoteMessageEditor_ADeactivatedAlarmIsKeptBut" xml:space="preserve">
+    <value>無効にしたアラームは保持されますが、通知されることはありません。</value>
+  </data>
+  <data name="NoteMessageEditor_Notice" xml:space="preserve">
+    <value>通知</value>
+  </data>
+  <data name="NoteMessageEditor_HowTheAlarmIsNotifiedTo" xml:space="preserve">
+    <value>アラームの通知方法、通知先、テキスト。</value>
+  </data>
+  <data name="NoteMessageEditor_Comment" xml:space="preserve">
+    <value>コメント</value>
+  </data>
+  <data name="NoteMessageEditor_SaveAlarm" xml:space="preserve">
+    <value>アラームを保存。</value>
+  </data>
+  <data name="NotePreviewPane_LoadingTheNote" xml:space="preserve">
+    <value>ノートを読み込み中</value>
+  </data>
+  <data name="NotePreviewPane_SelectANoteToPreviewIt" xml:space="preserve">
+    <value>プレビューするノートを選択してください。</value>
+  </data>
+  <data name="NoteResourceEditor_UploadAFileToTheNote" xml:space="preserve">
+    <value>ノートにファイルをアップロードします。</value>
+  </data>
+  <data name="NoteResourceEditor_AResourceOfTheNote" xml:space="preserve">
+    <value>ノートのリソース。</value>
+  </data>
+  <data name="NoteResourceEditor_File" xml:space="preserve">
+    <value>ファイル</value>
+  </data>
+  <data name="NoteResourceEditor_WhatTheResourceShowsOrSays" xml:space="preserve">
+    <value>リソースが示す、または述べている内容。最初の文がタイトルになります。</value>
+  </data>
+  <data name="NoteResourceEditor_LockDescriptionAIWonTChange" xml:space="preserve">
+    <value>説明をロック (AI は変更しません)</value>
+  </data>
+  <data name="NoteResourceEditor_PositionInTheList" xml:space="preserve">
+    <value>一覧内の位置。</value>
+  </data>
+  <data name="NoteResourceEditor_Add" xml:space="preserve">
+    <value>追加</value>
+  </data>
+  <data name="NoteResourceEditor_Uploading" xml:space="preserve">
+    <value>アップロードしています…</value>
+  </data>
+  <data name="NoteResourceEditor_Saving" xml:space="preserve">
+    <value>保存中…</value>
+  </data>
+  <data name="NoteResourceEditor_UploadingOf" xml:space="preserve">
+    <value>{0} / {1} をアップロードしています…</value>
+  </data>
+  <data name="NoteResourceViewer_Text" xml:space="preserve">
+    <value>テキスト</value>
+  </data>
+  <data name="NoteResourceViewer_Reading" xml:space="preserve">
+    <value>読み込み中…</value>
+  </data>
+  <data name="NoteResourceViewer_TheTextCouldNotBeLoaded" xml:space="preserve">
+    <value>テキストを読み込めませんでした。</value>
+  </data>
+  <data name="NoteResourceViewer_FitToTheWindow" xml:space="preserve">
+    <value>ウィンドウに合わせる</value>
+  </data>
+  <data name="NoteResourceViewer_ActualSize" xml:space="preserve">
+    <value>実際のサイズ</value>
+  </data>
+  <data name="NoteResourceViewer_ThisFileCanTBeShown" xml:space="preserve">
+    <value>このファイルはここでは表示できません</value>
+  </data>
+  <data name="NoteResourceViewer_LoadingTheText" xml:space="preserve">
+    <value>テキストを読み込み中…</value>
+  </data>
+  <data name="NoteResourceViewer_ReadingDocuments" xml:space="preserve">
+    <value>ドキュメントを読み込み中</value>
+  </data>
+  <data name="NoteResourceViewer_TranscribingScannedPages" xml:space="preserve">
+    <value>スキャンしたページを文字起こししています</value>
+  </data>
+  <data name="NotesAlarmsCalendar_CalendarView" xml:space="preserve">
+    <value>カレンダー ビュー</value>
+  </data>
+  <data name="NotesAlarmsCalendar_Day" xml:space="preserve">
+    <value>日</value>
+  </data>
+  <data name="NotesAlarmsCalendar_Week" xml:space="preserve">
+    <value>週</value>
+  </data>
+  <data name="NotesAlarmsCalendar_Month" xml:space="preserve">
+    <value>月</value>
+  </data>
+  <data name="NotesAlarmsCalendar_Previous" xml:space="preserve">
+    <value>前の {0}</value>
+  </data>
+  <data name="NotesAlarmsCalendar_Today" xml:space="preserve">
+    <value>今日</value>
+  </data>
+  <data name="NotesAlarmsCalendar_Next" xml:space="preserve">
+    <value>次の {0}</value>
+  </data>
+  <data name="NotesAlarmsCalendar_TheAlarmsCouldNotBeLoaded" xml:space="preserve">
+    <value>アラームを読み込めませんでした。</value>
+  </data>
+  <data name="NotesAlarmsCalendar_All" xml:space="preserve">
+    <value>すべて</value>
+  </data>
+  <data name="NotesAlarmsCalendar_IncludeDeactivated" xml:space="preserve">
+    <value>無効なものを含める</value>
+  </data>
+  <data name="NotesAlarmsCalendar_AllUsers" xml:space="preserve">
+    <value>すべてのユーザー</value>
+  </data>
+  <data name="NotesAlarmsCalendar_NoAlarmsInThisPeriod" xml:space="preserve">
+    <value>この期間のアラームはありません</value>
+  </data>
+  <data name="NotesAlarmsCalendar_TooManyOnlyTheFirstOnes" xml:space="preserve">
+    <value> (多すぎます: 先頭のみ表示しています)</value>
+  </data>
+  <data name="NotesAlarmsCalendar_Times" xml:space="preserve">
+    <value> ({0}、{1} 回)</value>
+  </data>
+  <data name="NotesFilter_EditNote" xml:space="preserve">
+    <value>ノートを編集 ...</value>
+  </data>
+  <data name="NotesFilter_DeleteNote" xml:space="preserve">
+    <value>ノートを削除 ...</value>
+  </data>
+  <data name="NotesFilter_CreatingNotes" xml:space="preserve">
+    <value>ノートを作成中</value>
+  </data>
+  <data name="NotesFilterCriteria_AlsoInTheNoteTasks" xml:space="preserve">
+    <value>ノートのタスクも対象</value>
+  </data>
+  <data name="NotesFilterCriteria_AlsoInTheResources" xml:space="preserve">
+    <value>リソースも対象</value>
+  </data>
+  <data name="NotesFilterCriteria_TheDescriptionsOfThePhotosAnd" xml:space="preserve">
+    <value>写真とドキュメントの説明、およびドキュメントのテキスト (スキャンしたページの文字起こしを含む)。</value>
+  </data>
+  <data name="NotesFilterCriteria_NoteType" xml:space="preserve">
+    <value>ノートの種類</value>
+  </data>
+  <data name="NotesFilterCriteria_AnyFolder" xml:space="preserve">
+    <value>任意のフォルダー</value>
+  </data>
+  <data name="NotesFilterCriteria_SelectFolder" xml:space="preserve">
+    <value>フォルダーを選択</value>
+  </data>
+  <data name="NotesFilterCriteria_IncludeSubfolders" xml:space="preserve">
+    <value>サブフォルダーを含める</value>
+  </data>
+  <data name="NotesFilterCriteria_ModifiedBetween" xml:space="preserve">
+    <value>更新期間</value>
+  </data>
+  <data name="NotesFilterCriteria_To" xml:space="preserve">
+    <value>宛先</value>
+  </data>
+  <data name="NotesFilterCriteria_AddNewAttributeFilter" xml:space="preserve">
+    <value>新しい属性フィルターを追加</value>
+  </data>
+  <data name="NotesFilterCriteria_NoAttributeFilters" xml:space="preserve">
+    <value>属性フィルターはありません。</value>
+  </data>
+  <data name="NotesFilterCriteria_TalksAbout" xml:space="preserve">
+    <value>～について…</value>
+  </data>
+  <data name="NotesFilterCriteria_The100NotesMostSimilarTo" xml:space="preserve">
+    <value>他の条件を満たすもののうち、このテキストに最も類似した 100 件のノート</value>
+  </data>
+  <data name="NotesFilterCriteria_Clean" xml:space="preserve">
+    <value>クリーンアップ</value>
+  </data>
+  <data name="NotesFilterCriteria_Apply" xml:space="preserve">
+    <value>適用</value>
+  </data>
+  <data name="NotesFilterCriteria_ApplyFilter" xml:space="preserve">
+    <value>フィルターを適用します。</value>
+  </data>
+  <data name="NotesFilterCriteria_SavedFilter" xml:space="preserve">
+    <value>保存済みフィルター</value>
+  </data>
+  <data name="NotesFilterCriteria_FolderSelector" xml:space="preserve">
+    <value>フォルダーの選択</value>
+  </data>
+  <data name="NotesFilterCriteria_AttributeFilterSelector" xml:space="preserve">
+    <value>属性フィルターの選択</value>
+  </data>
+  <data name="NotesGrid_Notes" xml:space="preserve">
+    <value>{0} 件のノート</value>
+  </data>
+  <data name="NotesGrid_SomeNotesCouldNotBeLoaded" xml:space="preserve">
+    <value>一部のノートを読み込めませんでした。</value>
+  </data>
+  <data name="NotesGrid_TheNotesCouldNotBeLoaded" xml:space="preserve">
+    <value>ノートを読み込めませんでした。</value>
+  </data>
+  <data name="NotesGrid_NoNotesFound" xml:space="preserve">
+    <value>ノートが見つかりません。</value>
+  </data>
+  <data name="NotesGrid_Similarity" xml:space="preserve">
+    <value>類似度</value>
+  </data>
+  <data name="NotesGrid_Fragment" xml:space="preserve">
+    <value>断片</value>
+  </data>
+  <data name="NotesList_LoadingNotes" xml:space="preserve">
+    <value>ノートを読み込み中</value>
+  </data>
+  <data name="NotesListViewToggle_ExtendedList" xml:space="preserve">
+    <value>拡張一覧</value>
+  </data>
+  <data name="NotesListViewToggle_CompactList" xml:space="preserve">
+    <value>コンパクトな一覧</value>
+  </data>
+  <data name="NotesPreviewToggle_HidePreview" xml:space="preserve">
+    <value>プレビューを非表示</value>
+  </data>
+  <data name="NotesPreviewToggle_ShowPreview" xml:space="preserve">
+    <value>プレビューを表示</value>
+  </data>
+  <data name="NotesPrintExportMenu_PrintExport" xml:space="preserve">
+    <value>印刷/エクスポート</value>
+  </data>
+  <data name="NotesPrintExportMenu_PrintList" xml:space="preserve">
+    <value>一覧を印刷 ...</value>
+  </data>
+  <data name="NotesPrintExportMenu_PrintAsBook" xml:space="preserve">
+    <value>本として印刷 ...</value>
+  </data>
+  <data name="NotesPrintExportMenu_PrintNoteDetails" xml:space="preserve">
+    <value>ノートの詳細を印刷 ...</value>
+  </data>
+  <data name="NotesPrintExportMenu_ExportToCSV" xml:space="preserve">
+    <value>CSV にエクスポート ...</value>
+  </data>
+  <data name="NotesPrintExportMenu_PrintingAndExportingNotes" xml:space="preserve">
+    <value>ノートの印刷とエクスポート</value>
+  </data>
+  <data name="NotesPrintExportMenu_NotesList" xml:space="preserve">
+    <value>ノート一覧</value>
+  </data>
+  <data name="NotesPrintExportMenu_DoYouWantToContinue" xml:space="preserve">
+    <value>{0} 続行しますか?</value>
+  </data>
+  <data name="NotesPrintExportMenu_NotesBook" xml:space="preserve">
+    <value>ノート ブック</value>
+  </data>
+  <data name="NotesPrintExportMenu_NoteDetails" xml:space="preserve">
+    <value>ノートの詳細</value>
+  </data>
+  <data name="NotesPrintExportMenu_ExportToCSV2" xml:space="preserve">
+    <value>CSV にエクスポート</value>
+  </data>
+  <data name="NotesPrintExportMenu_ThereAreNoNotesInThe" xml:space="preserve">
+    <value>一覧に {0} するノートがありません。</value>
+  </data>
+  <data name="NotesSavedFilters_NoSavedFilters" xml:space="preserve">
+    <value>保存済みフィルターはありません</value>
+  </data>
+  <data name="NotesSavedFilters_SavingFilters" xml:space="preserve">
+    <value>フィルターを保存中</value>
+  </data>
+  <data name="NotesSearch_Search" xml:space="preserve">
+    <value>検索: {0}</value>
+  </data>
+  <data name="NotesSearch_TextSearch" xml:space="preserve">
+    <value>テキスト検索</value>
+  </data>
+  <data name="NotesSearch_WordsTheNotesWithTheseWords" xml:space="preserve">
+    <value>単語: これらの単語を含むノート。意味: それについて述べているノート (最も類似した 100 件)。</value>
+  </data>
+  <data name="NotesSearch_Words" xml:space="preserve">
+    <value>単語</value>
+  </data>
+  <data name="NotesSearch_Meaning" xml:space="preserve">
+    <value>意味</value>
+  </data>
+  <data name="NotesSearch_AllTheNotesPhotosOrDocuments" xml:space="preserve">
+    <value>すべて: ノート。写真または文書: その説明とテキストによって、それについて書かれた写真や文書。</value>
+  </data>
+  <data name="NotesSearch_Search2" xml:space="preserve">
+    <value>検索</value>
+  </data>
+  <data name="NotesSearch_SearchInNoteDescription" xml:space="preserve">
+    <value>ノートの説明を検索</value>
+  </data>
+  <data name="NotesSearch_SearchInNoteTasks" xml:space="preserve">
+    <value>ノートのタスクを検索</value>
+  </data>
+  <data name="NotesSearch_SearchInResources" xml:space="preserve">
+    <value>リソースを検索</value>
+  </data>
+  <data name="NotesSearch_AlsoInTheDescriptionsOfThe" xml:space="preserve">
+    <value>写真や文書の説明、および文書のテキスト (スキャンされたページの文字起こしを含む) も対象。</value>
+  </data>
+  <data name="NotesTasksPanel_UnitOfThePeriod" xml:space="preserve">
+    <value>期間の単位</value>
+  </data>
+  <data name="NotesTasksPanel_Days" xml:space="preserve">
+    <value>日数</value>
+  </data>
+  <data name="NotesTasksPanel_Weeks" xml:space="preserve">
+    <value>週</value>
+  </data>
+  <data name="NotesTasksPanel_Months" xml:space="preserve">
+    <value>月数</value>
+  </data>
+  <data name="NotesTasksPanel_Size" xml:space="preserve">
+    <value>サイズ</value>
+  </data>
+  <data name="NotesTasksPanel_NotIncludingToday" xml:space="preserve">
+    <value>今日を含まない</value>
+  </data>
+  <data name="NotesTasksPanel_GoTo" xml:space="preserve">
+    <value>移動</value>
+  </data>
+  <data name="NotesTasksPanel_TheTasksCouldNotBeLoaded" xml:space="preserve">
+    <value>タスクを読み込めませんでした。</value>
+  </data>
+  <data name="NotesTasksPanel_NoteTagsAny" xml:space="preserve">
+    <value>ノートのタグ (いずれか)</value>
+  </data>
+  <data name="NotesTasksPanel_WordsWithSpacesOrCommas" xml:space="preserve">
+    <value>単語 (スペースまたはコンマ区切り)</value>
+  </data>
+  <data name="NotesTasksPanel_TaskNoteTopicOrNumber" xml:space="preserve">
+    <value>タスク、ノートのトピック、または #番号</value>
+  </data>
+  <data name="NotesTasksPanel_AllFolders" xml:space="preserve">
+    <value>すべてのフォルダー</value>
+  </data>
+  <data name="NotesTasksPanel_ClearFilters" xml:space="preserve">
+    <value>フィルターをクリア</value>
+  </data>
+  <data name="NotesTasksPanel_NoTaskMatchesTheFilters" xml:space="preserve">
+    <value>フィルターに一致するタスクはありません。</value>
+  </data>
+  <data name="NotesTasksPanel_ShowEveryUserSTasks" xml:space="preserve">
+    <value>すべてのユーザーのタスクを表示</value>
+  </data>
+  <data name="NotesTasksPanel_NoTasksInThisPeriod" xml:space="preserve">
+    <value>この期間のタスクはありません。</value>
+  </data>
+  <data name="NotesTasksPanel_GoToToday" xml:space="preserve">
+    <value>今日に移動</value>
+  </data>
+  <data name="NotesTasksPanel_GoToTheNearestTask" xml:space="preserve">
+    <value>最も近いタスクに移動 ({0:d})</value>
+  </data>
+  <data name="NotesTasksPanel_ColumnShown" xml:space="preserve">
+    <value>表示する列</value>
+  </data>
+  <data name="NotesTasksPanel_NoTasksResolvedInThisPeriod" xml:space="preserve">
+    <value>この期間に解決したタスクはありません。</value>
+  </data>
+  <data name="NotesTasksPanel_InProgress" xml:space="preserve">
+    <value>進行中</value>
+  </data>
+  <data name="NotesTasksPanel_NoTasksInProgressInThis" xml:space="preserve">
+    <value>この期間に進行中のタスクはありません。</value>
+  </data>
+  <data name="NotesTasksPanel_NoTasksPendingInThisPeriod" xml:space="preserve">
+    <value>この期間に保留中のタスクはありません。</value>
+  </data>
+  <data name="NotesTasksPanel_EveryTaskIsInThisPeriod" xml:space="preserve">
+    <value>すべてのタスクがこの期間内です</value>
+  </data>
+  <data name="NotesTree_NoFolderSelected" xml:space="preserve">
+    <value>( フォルダーが選択されていません )</value>
+  </data>
+  <data name="NotesTree_FullPath" xml:space="preserve">
+    <value>フル パス: {0}</value>
+  </data>
+  <data name="NotesTree_ManagingFolders" xml:space="preserve">
+    <value>フォルダーを管理中</value>
+  </data>
+  <data name="NoteSuggestedRelations_SuggestedByKNote" xml:space="preserve">
+    <value>KNote による提案</value>
+  </data>
+  <data name="NoteSuggestedRelations_NotSavedYet" xml:space="preserve">
+    <value>まだ保存されていません</value>
+  </data>
+  <data name="NoteSuggestedRelations_TheNoteChangedCalculatedNowKNote" xml:space="preserve">
+    <value>ノートが変更されました: 今計算しました。KNote がまもなく保存します。</value>
+  </data>
+  <data name="NoteSuggestedRelations_TheNotesItCitesOrThat" xml:space="preserve">
+    <value>このノートが引用する、またはこのノートを引用するノートと、同じ内容について述べるノート。</value>
+  </data>
+  <data name="NoteSuggestedRelations_ShowTheSuggestions" xml:space="preserve">
+    <value>提案を表示</value>
+  </data>
+  <data name="NoteSuggestedRelations_HideTheSuggestions" xml:space="preserve">
+    <value>提案を非表示</value>
+  </data>
+  <data name="NoteSuggestedRelations_LookingForSuggestions" xml:space="preserve">
+    <value>提案を探しています…</value>
+  </data>
+  <data name="NoteSuggestedRelations_NoSuggestions" xml:space="preserve">
+    <value>提案なし</value>
+  </data>
+  <data name="NoteSuggestedRelations_KNoteFindsNoNoteThisOne" xml:space="preserve">
+    <value>このノートが引用している、このノートを引用している、またはこのノートに似ているノートで、まだ関連付けられていないものは見つかりません。</value>
+  </data>
+  <data name="NoteSuggestedRelations_NoOtherNoteNotRelatedTo" xml:space="preserve">
+    <value>このノートに関連付けられていない他のノートで、類似度が {0:0.00} 以上のものはありません。</value>
+  </data>
+  <data name="NoteSuggestedRelations_PossibleDuplicate" xml:space="preserve">
+    <value>重複の可能性</value>
+  </data>
+  <data name="NoteSuggestedRelations_OpenNote" xml:space="preserve">
+    <value>ノートを開く</value>
+  </data>
+  <data name="NoteSuggestedRelations_Confirm" xml:space="preserve">
+    <value>確認 ...</value>
+  </data>
+  <data name="NoteSuggestedRelations_RelateItToThisNoteWith" xml:space="preserve">
+    <value>選んだ種類でこのノートに関連付ける</value>
+  </data>
+  <data name="NoteSuggestedRelations_Dismiss" xml:space="preserve">
+    <value>却下</value>
+  </data>
+  <data name="NoteSuggestedRelations_KNoteWillNotSuggestItAgain" xml:space="preserve">
+    <value>KNote は今後これを提案しません</value>
+  </data>
+  <data name="NotesUtilsMenu_Utils" xml:space="preserve">
+    <value>ユーティリティ</value>
+  </data>
+  <data name="NotesUtilsMenu_RecoverDeletedNotes" xml:space="preserve">
+    <value>削除したノートを回復 ...</value>
+  </data>
+  <data name="NotesUtilsMenu_RepositoryChanges" xml:space="preserve">
+    <value>リポジトリの変更 ...</value>
+  </data>
+  <data name="NotesUtilsMenu_RepositoryHygiene" xml:space="preserve">
+    <value>リポジトリの衛生管理 ...</value>
+  </data>
+  <data name="NotesUtilsMenu_RecoveringDeletedNotes" xml:space="preserve">
+    <value>削除したノートを回復中</value>
+  </data>
+  <data name="NotesUtilsMenu_RepositoryChanges2" xml:space="preserve">
+    <value>リポジトリの変更</value>
+  </data>
+  <data name="NotesUtilsMenu_TheRepositoryHygiene" xml:space="preserve">
+    <value>リポジトリの衛生管理</value>
+  </data>
+  <data name="NotesUtilsMenu_WhatCouldBeTidiedUp" xml:space="preserve">
+    <value>整理できるもの</value>
+  </data>
+  <data name="NotesUtilsMenu_CheckingTheRepository" xml:space="preserve">
+    <value>リポジトリを確認しています ...</value>
+  </data>
+  <data name="NotesViewOptionsMenu_ViewOptions" xml:space="preserve">
+    <value>表示オプション</value>
+  </data>
+  <data name="NoteTaskEditor_ATaskOfTheNote" xml:space="preserve">
+    <value>ノートのタスク。</value>
+  </data>
+  <data name="NoteTaskEditor_Assignment" xml:space="preserve">
+    <value>割り当て</value>
+  </data>
+  <data name="NoteTaskEditor_WhoTheTaskIsForAnd" xml:space="preserve">
+    <value>タスクの対象者と内容。</value>
+  </data>
+  <data name="NoteTaskEditor_TopicTags" xml:space="preserve">
+    <value>トピック / タグ</value>
+  </data>
+  <data name="NoteTaskEditor_AShortTitleOrTheWords" xml:space="preserve">
+    <value>短いタイトル、またはタスクを見つけるための言葉。</value>
+  </data>
+  <data name="NoteTaskEditor_ChooseAUser" xml:space="preserve">
+    <value>ユーザーを選択</value>
+  </data>
+  <data name="NoteTaskEditor_Planning" xml:space="preserve">
+    <value>計画</value>
+  </data>
+  <data name="NoteTaskEditor_HowImportantAndHardItIs" xml:space="preserve">
+    <value>どれほど重要で難しいか、いつ予定されているか。</value>
+  </data>
+  <data name="NoteTaskEditor_Difficulty" xml:space="preserve">
+    <value>難易度</value>
+  </data>
+  <data name="NoteTaskEditor_EstimatedTimeH" xml:space="preserve">
+    <value>見積時間 (h)</value>
+  </data>
+  <data name="NoteTaskEditor_ExpectedStart" xml:space="preserve">
+    <value>予定開始</value>
+  </data>
+  <data name="NoteTaskEditor_ExpectedEnd" xml:space="preserve">
+    <value>予定終了</value>
+  </data>
+  <data name="NoteTaskEditor_Progress" xml:space="preserve">
+    <value>進行状況</value>
+  </data>
+  <data name="NoteTaskEditor_WhenTheWorkStartedAndEnded" xml:space="preserve">
+    <value>作業の開始と終了、およびかかった時間。</value>
+  </data>
+  <data name="NoteTaskEditor_Start" xml:space="preserve">
+    <value>開始</value>
+  </data>
+  <data name="NoteTaskEditor_End" xml:space="preserve">
+    <value>終了</value>
+  </data>
+  <data name="NoteTaskEditor_SpentTimeH" xml:space="preserve">
+    <value>作業時間 (h)</value>
+  </data>
+  <data name="NoteTaskEditor_TheTaskIsDoneItsEnd" xml:space="preserve">
+    <value>タスクは完了しました (終了日がなければ今になります)。</value>
+  </data>
+  <data name="NoteTaskEditor_Ok" xml:space="preserve">
+    <value>OK</value>
+  </data>
+  <data name="NoteTaskEditor_ValidatingTask" xml:space="preserve">
+    <value>タスクを検証しています。</value>
+  </data>
+  <data name="NoteTraceNoteEditor_ARelationFromThisNoteTo" xml:space="preserve">
+    <value>このノートから別のノートへのリンク。</value>
+  </data>
+  <data name="NoteTraceNoteEditor_ARelationFromAnotherNoteTo" xml:space="preserve">
+    <value>別のノートからこのノートへのリンク。</value>
+  </data>
+  <data name="NoteTraceNoteEditor_DirectionOfTheRelation" xml:space="preserve">
+    <value>関連の方向</value>
+  </data>
+  <data name="NoteTraceNoteEditor_RelatedNote" xml:space="preserve">
+    <value>関連ノート</value>
+  </data>
+  <data name="NoteTraceNoteEditor_TheNoteThisNoteLeadsTo" xml:space="preserve">
+    <value>このノートがつながるノート。</value>
+  </data>
+  <data name="NoteTraceNoteEditor_TheNoteThatLeadsToThis" xml:space="preserve">
+    <value>このノートにつながるノート。</value>
+  </data>
+  <data name="NoteTraceNoteEditor_WhatTheRelationMeansAndWhere" xml:space="preserve">
+    <value>関係の意味と、ほかの関係の中での位置。</value>
+  </data>
+  <data name="NoteTraceNoteEditor_TheTypesAreKeptInThe" xml:space="preserve">
+    <value>種類は管理パネル (リンクの種類) で管理します。</value>
+  </data>
+  <data name="NoteTraceNoteEditor_ThisNote" xml:space="preserve">
+    <value> · このノート</value>
+  </data>
+  <data name="NoteTraceNoteEditor_SelectTheNote" xml:space="preserve">
+    <value>ノートを選択</value>
+  </data>
+  <data name="NoteTraceNoteEditor_SaveTraceNote" xml:space="preserve">
+    <value>リンクを保存。</value>
+  </data>
+  <data name="NoteTraceNoteEditor_SelectTheRelatedNote" xml:space="preserve">
+    <value>関連ノートを選択してください。</value>
+  </data>
+  <data name="NoteTraceNotes_Graph" xml:space="preserve">
+    <value>グラフ ...</value>
+  </data>
+  <data name="NoteTraceNotes_TheNoteAndItsRelationsDrawn" xml:space="preserve">
+    <value>ノートとその関連の図</value>
+  </data>
+  <data name="NoteTraceNotes_TraceNotesTo" xml:space="preserve">
+    <value>リンク先</value>
+  </data>
+  <data name="NoteTraceNotes_TraceNotesFrom" xml:space="preserve">
+    <value>リンク元</value>
+  </data>
+  <data name="NoteTraceNotes_OtherNotesThisNoteLeadsTo" xml:space="preserve">
+    <value>このノートがつながる他のノート。</value>
+  </data>
+  <data name="NoteTraceNotes_OtherNotesThatLeadToThis" xml:space="preserve">
+    <value>このノートにつながる他のノート。</value>
+  </data>
+  <data name="NoteTraceNotes_NotTracedToOtherNotes" xml:space="preserve">
+    <value>他のノートへのリンクなし</value>
+  </data>
+  <data name="NoteTraceNotes_NotTracedFromOtherNotes" xml:space="preserve">
+    <value>他のノートからのリンクなし</value>
+  </data>
+  <data name="NoteTraceNotes_AddTheNotesThisOneLeads" xml:space="preserve">
+    <value>このノートがつながるノートを追加します (それらから派生する、それらに依存する...)。</value>
+  </data>
+  <data name="NoteTraceNotes_AddTheNotesThatLeadTo" xml:space="preserve">
+    <value>このノートにつながるノートを追加します。</value>
+  </data>
+  <data name="NoteTraceNotes_NoteNotFound" xml:space="preserve">
+    <value>(ノートが見つかりません)</value>
+  </data>
+  <data name="NoteVersionDialog_TheVersionCouldNotBeLoaded" xml:space="preserve">
+    <value>バージョンを読み込めませんでした。</value>
+  </data>
+  <data name="NoteVersionDialog_VersionOfTheNote" xml:space="preserve">
+    <value>ノートのバージョン</value>
+  </data>
+  <data name="NoteVersionDialog_VersionOf" xml:space="preserve">
+    <value>{0} のバージョン</value>
+  </data>
+  <data name="NoteVersionDialog_AsItWasAfterTheChange" xml:space="preserve">
+    <value>{0} の変更後の状態</value>
+  </data>
+  <data name="NoteView_NoteView" xml:space="preserve">
+    <value>ノートのビュー</value>
+  </data>
+  <data name="NoteView_EditNote" xml:space="preserve">
+    <value>ノートを編集</value>
+  </data>
+  <data name="NoteView_NoteNotFound" xml:space="preserve">
+    <value>ノート #{0} が見つかりません。</value>
+  </data>
+  <data name="NoteViewer_TheNotesKNoteFindsRelatedTo" xml:space="preserve">
+    <value>KNote がこのノートに関連すると判断したノート: 引用先、引用元、類似</value>
+  </data>
+  <data name="RepositoryChangesDialog_WhoChangedWhatAndWhen" xml:space="preserve">
+    <value>誰がいつ何を変更したか</value>
+  </data>
+  <data name="RepositoryChangesDialog_PeriodFrom" xml:space="preserve">
+    <value>期間の開始</value>
+  </data>
+  <data name="RepositoryChangesDialog_What" xml:space="preserve">
+    <value>内容</value>
+  </data>
+  <data name="RepositoryChangesDialog_Action" xml:space="preserve">
+    <value>操作</value>
+  </data>
+  <data name="RepositoryChangesDialog_LoadingTheChanges" xml:space="preserve">
+    <value>変更を読み込み中 ...</value>
+  </data>
+  <data name="RepositoryChangesDialog_TheChangesCouldNotBeLoaded" xml:space="preserve">
+    <value>変更を読み込めませんでした。</value>
+  </data>
+  <data name="RepositoryChangesDialog_NoChangesInThisPeriod" xml:space="preserve">
+    <value>この期間の変更はありません。</value>
+  </data>
+  <data name="RepositoryChangesDialog_Any" xml:space="preserve">
+    <value>任意</value>
+  </data>
+  <data name="RepositoryChangesDialog_Everybody" xml:space="preserve">
+    <value>全員</value>
+  </data>
+  <data name="RepositoryChangesDialog_OpenNote" xml:space="preserve">
+    <value>ノートを開く ...</value>
+  </data>
+  <data name="RepositoryChangesDialog_ItsCopyIsNoLongerKept" xml:space="preserve">
+    <value>そのコピーは保持されなくなりました</value>
+  </data>
+  <data name="ResourceSearchResults_TheSearchCouldNotBeDone" xml:space="preserve">
+    <value>検索を実行できませんでした。</value>
+  </data>
+  <data name="ResourceSearchResults_Document" xml:space="preserve">
+    <value>文書</value>
+  </data>
+  <data name="ResourceSearchResults_Page" xml:space="preserve">
+    <value>ページ</value>
+  </data>
+  <data name="SemanticPendingNotice_QueuedOneRunOfKNoteAtlas" xml:space="preserve">
+    <value>キュー登録済み: KNote Atlas は一度に 1 つずつ実行します。</value>
+  </data>
+  <data name="SemanticPendingNotice_UpdatingTheIndexOf" xml:space="preserve">
+    <value>インデックスを更新しています: {0} / {1}…</value>
+  </data>
+  <data name="SemanticPendingNotice_UpdatingTheIndex" xml:space="preserve">
+    <value>インデックスを更新しています…</value>
+  </data>
+  <data name="TasksPanelColumn_Tasks" xml:space="preserve">
+    <value>{0} 件のタスク</value>
+  </data>
+  <data name="TasksPanelColumn_LoadMoreLeft" xml:space="preserve">
+    <value>さらに読み込む (残り {0:N0} 件)</value>
+  </data>
+  <data name="TasksPanelDetail_SelectATask" xml:space="preserve">
+    <value>タスクを選択</value>
+  </data>
+  <data name="TasksPanelDetail_ClickATaskOfAnyOf" xml:space="preserve">
+    <value>3 つの列のいずれかのタスクをクリックすると、所属するノートとともにここに表示されます。</value>
+  </data>
+  <data name="TasksPanelDetail_EditNoteItsTasks" xml:space="preserve">
+    <value>ノートを編集 (タスク)</value>
+  </data>
+  <data name="TasksPanelDetail_NotGiven" xml:space="preserve">
+    <value>未指定</value>
+  </data>
+  <data name="TasksPanelDetail_NoteTags" xml:space="preserve">
+    <value>ノートのタグ</value>
+  </data>
+  <data name="TasksPanelDetail_AgainstThePeriodShown" xml:space="preserve">
+    <value>表示中の期間と比較</value>
+  </data>
+  <data name="TasksPanelDetail_ThisTaskIsOutOfThe" xml:space="preserve">
+    <value>このタスクは現在表示されている期間外です。</value>
+  </data>
+  <data name="TasksPanelDetail_ResolvedLaterOn" xml:space="preserve">
+    <value>後で解決 ({0:d})。</value>
+  </data>
+  <data name="TasksPanelDetail_WithoutExpectedDatesNoDelayOr" xml:space="preserve">
+    <value>予定日がない場合: 遅れやずれは計算されません。</value>
+  </data>
+  <data name="TasksPanelDetail_StartsIn" xml:space="preserve">
+    <value>開始まで</value>
+  </data>
+  <data name="TasksPanelDetail_OpenFor" xml:space="preserve">
+    <value>経過時間</value>
+  </data>
+  <data name="TasksPanelDetail_Took" xml:space="preserve">
+    <value>所要時間</value>
+  </data>
+  <data name="TasksPanelDetail_NotValid" xml:space="preserve">
+    <value>無効</value>
+  </data>
+  <data name="TasksPanelDetail_Delay" xml:space="preserve">
+    <value>遅延</value>
+  </data>
+  <data name="TasksPanelDetail_NoReference" xml:space="preserve">
+    <value>参照なし</value>
+  </data>
+  <data name="TasksPanelDetail_DLate" xml:space="preserve">
+    <value>{0} 日遅れ</value>
+  </data>
+  <data name="TasksPanelDetail_OnTimeDueInD" xml:space="preserve">
+    <value>予定どおり、期限まで {0} 日</value>
+  </data>
+  <data name="TasksPanelDetail_Deviation" xml:space="preserve">
+    <value>偏差</value>
+  </data>
+  <data name="TasksPanelDetail_DOverPlan" xml:space="preserve">
+    <value>計画より {0} 日超過</value>
+  </data>
+  <data name="TasksPanelDetail_DAheadOfPlan" xml:space="preserve">
+    <value>計画より {0} 日早い</value>
+  </data>
+  <data name="TasksPanelDetail_OnTime" xml:space="preserve">
+    <value>予定どおり</value>
+  </data>
+  <data name="TasksPanelDetail_NotYet" xml:space="preserve">
+    <value>まだ</value>
+  </data>
+  <data name="TranscribePagesDialog_Transcribe" xml:space="preserve">
+    <value>文字起こし</value>
+  </data>
+  <data name="BackgroundJobsDialog_1Job" xml:space="preserve">
+    <value>1 件のジョブ</value>
+  </data>
+  <data name="BackgroundJobsDialog_Jobs" xml:space="preserve">
+    <value>{0} 件のジョブ</value>
+  </data>
+  <data name="BackgroundJobsDialog_TheBackgroundJobsCouldNotBe" xml:space="preserve">
+    <value>バックグラウンド ジョブを読み込めませんでした。</value>
+  </data>
+  <data name="BackgroundJobsDialog_Job" xml:space="preserve">
+    <value>ジョブ</value>
+  </data>
+  <data name="BackgroundJobsDialog_AskedForBy" xml:space="preserve">
+    <value>要求者</value>
+  </data>
+  <data name="BackgroundJobsDialog_Urgency" xml:space="preserve">
+    <value>緊急度</value>
+  </data>
+  <data name="BackgroundJobsDialog_Lane" xml:space="preserve">
+    <value>レーン</value>
+  </data>
+  <data name="BackgroundJobsDialog_Since" xml:space="preserve">
+    <value>以降</value>
+  </data>
+  <data name="BackgroundJobsDialog_TheScheduledJobsCouldNotBe" xml:space="preserve">
+    <value>スケジュールされたジョブを読み込めませんでした。</value>
+  </data>
+  <data name="BackgroundJobsDialog_Schedule" xml:space="preserve">
+    <value>スケジュール</value>
+  </data>
+  <data name="BackgroundJobsDialog_HandledBy" xml:space="preserve">
+    <value>担当</value>
+  </data>
+  <data name="BackgroundJobsDialog_LastRun" xml:space="preserve">
+    <value>前回の実行</value>
+  </data>
+  <data name="BackgroundJobsDialog_TheLogOfTheBackgroundJobs" xml:space="preserve">
+    <value>バックグラウンド ジョブのログを読み込めませんでした。</value>
+  </data>
+  <data name="BackgroundJobsDialog_WhatHappened" xml:space="preserve">
+    <value>起きたこと</value>
+  </data>
+  <data name="BackgroundJobsDialog_RunningAScheduledJobNow" xml:space="preserve">
+    <value>スケジュールされたジョブを今すぐ実行</value>
+  </data>
+  <data name="BackgroundJobsDialog_ChangingTheSettingsOfTheScheduled" xml:space="preserve">
+    <value>スケジュールされたジョブの設定を変更中</value>
+  </data>
+  <data name="BackgroundJobsDialog_CancelWhatIsDoneIsKept" xml:space="preserve">
+    <value>«{0}» をキャンセルしますか? 完了した分は保持されます。</value>
+  </data>
+  <data name="BackgroundJobsDialog_KeepIt" xml:space="preserve">
+    <value>保持する</value>
+  </data>
+  <data name="CustomNotFound_SorryThereSNothingAtThis" xml:space="preserve">
+    <value>申し訳ありません。このアドレスには何もありません。</value>
+  </data>
+  <data name="EntityList_NoRecordsFound" xml:space="preserve">
+    <value>レコードが見つかりません。</value>
+  </data>
+  <data name="InputFileUpload_DropAFileHerePasteIt" xml:space="preserve">
+    <value>ここにファイルをドロップ、貼り付け、またはクリックして選択</value>
+  </data>
+  <data name="InputFileUpload_ClickOrDropAnotherFileTo" xml:space="preserve">
+    <value>· 変更するには、クリックするか別のファイルをドロップしてください。</value>
+  </data>
+  <data name="JobSettingsDialog_TheSettingsCouldNotBeRead" xml:space="preserve">
+    <value>設定を読み込めませんでした。</value>
+  </data>
+  <data name="JobSettingsDialog_Enabled" xml:space="preserve">
+    <value>有効</value>
+  </data>
+  <data name="JobSettingsDialog_EveryDayAt" xml:space="preserve">
+    <value>毎日の時刻</value>
+  </data>
+  <data name="JobSettingsDialog_EveryNMinutes" xml:space="preserve">
+    <value>N 分ごと</value>
+  </data>
+  <data name="JobSettingsDialog_Minutes" xml:space="preserve">
+    <value>分</value>
+  </data>
+  <data name="JobSettingsDialog_Window" xml:space="preserve">
+    <value>ウィンドウ</value>
+  </data>
+  <data name="JobSettingsDialog_From" xml:space="preserve">
+    <value>元</value>
+  </data>
+  <data name="JobSettingsDialog_WindowFrom" xml:space="preserve">
+    <value>ウィンドウの開始</value>
+  </data>
+  <data name="JobSettingsDialog_To" xml:space="preserve">
+    <value>先</value>
+  </data>
+  <data name="JobSettingsDialog_WindowTo" xml:space="preserve">
+    <value>ウィンドウの終了</value>
+  </data>
+  <data name="AccessDenied_YouDonTHaveAccessTo" xml:space="preserve">
+    <value>このページへのアクセス権がありません</value>
+  </data>
+  <data name="AccessDenied_YourRoleDoesnTAllowYou" xml:space="preserve">
+    <value>あなたのロールではこのページを表示できません。必要な場合は管理者に依頼してください。</value>
+  </data>
+  <data name="AccessDenied_CloseWindow" xml:space="preserve">
+    <value>ウィンドウを閉じる</value>
+  </data>
+  <data name="AccessDenied_BackToHome" xml:space="preserve">
+    <value>ホームに戻る</value>
+  </data>
+  <data name="AccessDenied_SignInToContinue" xml:space="preserve">
+    <value>続行するにはサインインしてください</value>
+  </data>
+  <data name="AccessDenied_ThisPageIsOnlyAvailableTo" xml:space="preserve">
+    <value>このページはサインインしたユーザーのみ利用できます。アカウントでサインインするか、まだお持ちでない場合は登録してください。</value>
+  </data>
+  <data name="AccessDenied_SignIn" xml:space="preserve">
+    <value>サインイン</value>
+  </data>
+  <data name="AlarmNoticesPanel_AllowDesktopNotificationsToSeeThe" xml:space="preserve">
+    <value>アプリが画面にないときもアラームを確認できるよう、デスクトップ通知を許可してください。</value>
+  </data>
+  <data name="AlarmNoticesPanel_Allow" xml:space="preserve">
+    <value>許可</value>
+  </data>
+  <data name="AlarmNoticesPanel_DesktopNotificationsAreBlockedForThis" xml:space="preserve">
+    <value>このサイトのデスクトップ通知はブロックされています: アラームはアプリが画面に表示されている間に表示されます。</value>
+  </data>
+  <data name="AlarmNoticesPanel_NoAlarmNotices" xml:space="preserve">
+    <value>アラーム通知はありません</value>
+  </data>
+  <data name="AlarmNoticesPanel_TheApplicationInfoAlarmsOfYour" xml:space="preserve">
+    <value>ノートの Application info アラームは、期限が来るとここに表示され、削除するまで残ります。</value>
+  </data>
+  <data name="AlarmNoticesPanel_RemoveAll" xml:space="preserve">
+    <value>すべて削除</value>
+  </data>
+  <data name="AlarmNoticesPanel_RemoveAllTheAlarmNotices" xml:space="preserve">
+    <value>すべてのアラーム通知を削除しますか?</value>
+  </data>
+  <data name="Alarm_Once" xml:space="preserve">
+    <value>1 回</value>
+  </data>
+  <data name="Alarm_EveryDay" xml:space="preserve">
+    <value>毎日</value>
+  </data>
+  <data name="Alarm_EveryWeek" xml:space="preserve">
+    <value>毎週</value>
+  </data>
+  <data name="Alarm_EveryMonth" xml:space="preserve">
+    <value>毎月</value>
+  </data>
+  <data name="Alarm_EveryYear" xml:space="preserve">
+    <value>毎年</value>
+  </data>
+  <data name="Alarm_EveryFewMinutes" xml:space="preserve">
+    <value>数分ごと</value>
+  </data>
+  <data name="Alarm_ApplicationInfo" xml:space="preserve">
+    <value>アプリケーション情報</value>
+  </data>
+  <data name="Alarm_Email" xml:space="preserve">
+    <value>メール</value>
+  </data>
+  <data name="Alarm_PostItDesktopApp" xml:space="preserve">
+    <value>Post-it (デスクトップ アプリ)</value>
+  </data>
+  <data name="Alarm_RunKntScriptDesktopApp" xml:space="preserve">
+    <value>KntScript を実行 (デスクトップ アプリ)</value>
+  </data>
+  <data name="Alarm_TheWebAppNotifiesApplicationInfo" xml:space="preserve">
+    <value>Web アプリは Application info アラームを通知します (ヘッダーのベル)。メール アラームは、リポジトリで有効になっていればサーバーが送信し (バックグラウンド ジョブ › スケジュール済み › 設定)、またはデスクトップ アプリが送信します。Post-it と KntScript のアラームはデスクトップ アプリだけが処理します。</value>
+  </data>
+  <data name="Alarm_EveryMinutes" xml:space="preserve">
+    <value>{0} 分ごと</value>
+  </data>
+  <data name="Collapsible_ShowLess" xml:space="preserve">
+    <value>表示を減らす</value>
+  </data>
+  <data name="FileTypes_Bytes" xml:space="preserve">
+    <value>{0} バイト</value>
+  </data>
+  <data name="FolderSelector_Selected" xml:space="preserve">
+    <value>選択: {0}</value>
+  </data>
+  <data name="FolderSelector_ChooseAFolderInTheFolders" xml:space="preserve">
+    <value>フォルダー ツリーでフォルダーを選択してください。</value>
+  </data>
+  <data name="FolderSelector_Select" xml:space="preserve">
+    <value>選択</value>
+  </data>
+  <data name="MarkdownEditor_Preview" xml:space="preserve">
+    <value>プレビュー</value>
+  </data>
+  <data name="MarkdownEditor_NoDescriptionYet" xml:space="preserve">
+    <value>説明はまだありません。</value>
+  </data>
+  <data name="MarkdownEditor_FormatBlock" xml:space="preserve">
+    <value>書式ブロック</value>
+  </data>
+  <data name="MarkdownEditor_UndoCtrlZ" xml:space="preserve">
+    <value>元に戻す (Ctrl+Z)</value>
+  </data>
+  <data name="MarkdownEditor_RedoCtrlY" xml:space="preserve">
+    <value>やり直し (Ctrl+Y)</value>
+  </data>
+  <data name="MarkdownEditor_BoldCtrlB" xml:space="preserve">
+    <value>太字 (Ctrl+B)</value>
+  </data>
+  <data name="MarkdownEditor_ItalicCtrlI" xml:space="preserve">
+    <value>斜体 (Ctrl+I)</value>
+  </data>
+  <data name="MarkdownEditor_Strikethrough" xml:space="preserve">
+    <value>取り消し線</value>
+  </data>
+  <data name="MarkdownEditor_Quote" xml:space="preserve">
+    <value>引用</value>
+  </data>
+  <data name="MarkdownEditor_Code" xml:space="preserve">
+    <value>コード</value>
+  </data>
+  <data name="MarkdownEditor_CodeBlock" xml:space="preserve">
+    <value>コード ブロック</value>
+  </data>
+  <data name="MarkdownEditor_BulletedList" xml:space="preserve">
+    <value>箇条書き</value>
+  </data>
+  <data name="MarkdownEditor_NumberedList" xml:space="preserve">
+    <value>番号付きリスト</value>
+  </data>
+  <data name="MarkdownEditor_TaskList" xml:space="preserve">
+    <value>タスク一覧</value>
+  </data>
+  <data name="MarkdownEditor_LinkCtrlK" xml:space="preserve">
+    <value>リンク (Ctrl+K)</value>
+  </data>
+  <data name="MarkdownEditor_Image" xml:space="preserve">
+    <value>画像</value>
+  </data>
+  <data name="MarkdownEditor_HorizontalLine" xml:space="preserve">
+    <value>水平線</value>
+  </data>
+  <data name="MarkdownEditor_Table" xml:space="preserve">
+    <value>表</value>
+  </data>
+  <data name="MarkdownEditor_Normal" xml:space="preserve">
+    <value>標準</value>
+  </data>
+  <data name="MarkdownEditor_Heading" xml:space="preserve">
+    <value>見出し {0}</value>
+  </data>
+  <data name="NotePicker_NoNoteSelected" xml:space="preserve">
+    <value>ノートが選択されていません</value>
+  </data>
+  <data name="NotePicker_SelectNote" xml:space="preserve">
+    <value>ノートを選択</value>
+  </data>
+  <data name="NotePicker_NoteSelector" xml:space="preserve">
+    <value>ノートの選択</value>
+  </data>
+  <data name="NoteSelector_Folders" xml:space="preserve">
+    <value>フォルダー</value>
+  </data>
+  <data name="NoteSelector_TextInTheTopicTheDescription" xml:space="preserve">
+    <value>トピック、説明、またはタグ内のテキスト</value>
+  </data>
+  <data name="NoteSelector_FindTheNote" xml:space="preserve">
+    <value>ノートを検索</value>
+  </data>
+  <data name="NoteSelector_WriteATextAndPressEnter" xml:space="preserve">
+    <value>テキストを入力して Enter キーを押すか、フォルダー ツリーを参照してください。</value>
+  </data>
+  <data name="NoteSelector_ChooseAFolder" xml:space="preserve">
+    <value>フォルダーを選択</value>
+  </data>
+  <data name="NoteSelector_ItsNotesAreShownHere" xml:space="preserve">
+    <value>ここにそのノートが表示されます。</value>
+  </data>
+  <data name="NoteSelector_Selected" xml:space="preserve">
+    <value>選択: #{0} · {1}</value>
+  </data>
+  <data name="NoteSelector_SearchTheNoteOrBrowseA" xml:space="preserve">
+    <value>ノートを検索するか、フォルダーを参照してください。</value>
+  </data>
+  <data name="ReportPreview_TheReportCouldNotBeGenerated" xml:space="preserve">
+    <value>レポートを生成できませんでした</value>
+  </data>
+  <data name="ReportPreview_Print" xml:space="preserve">
+    <value>印刷 ...</value>
+  </data>
+  <data name="Sections_Home" xml:space="preserve">
+    <value>ホーム</value>
+  </data>
+  <data name="Sections_QuickSearch" xml:space="preserve">
+    <value>クイック検索</value>
+  </data>
+  <data name="Sections_TreePanel" xml:space="preserve">
+    <value>ツリー パネル</value>
+  </data>
+  <data name="Sections_NotesFilter" xml:space="preserve">
+    <value>ノート フィルター</value>
+  </data>
+  <data name="Sections_TasksPanel" xml:space="preserve">
+    <value>タスク パネル</value>
+  </data>
+  <data name="Sections_AlarmsCalendar" xml:space="preserve">
+    <value>アラーム カレンダー</value>
+  </data>
+  <data name="Sections_AdminPanel" xml:space="preserve">
+    <value>管理パネル</value>
+  </data>
+  <data name="Sections_UsersManagement" xml:space="preserve">
+    <value>ユーザー管理</value>
+  </data>
+  <data name="Sections_FoldersManagement" xml:space="preserve">
+    <value>フォルダーの管理</value>
+  </data>
+  <data name="Sections_NotesTypes" xml:space="preserve">
+    <value>ノートの種類</value>
+  </data>
+  <data name="Sections_TraceNoteTypes" xml:space="preserve">
+    <value>リンクの種類</value>
+  </data>
+  <data name="Sections_AttributesManagement" xml:space="preserve">
+    <value>属性の管理</value>
+  </data>
+  <data name="Sections_RepositoryModels" xml:space="preserve">
+    <value>リポジトリのモデル</value>
+  </data>
+  <data name="Sections_AIPersonalization" xml:space="preserve">
+    <value>AI のパーソナライズ</value>
+  </data>
+  <data name="Sections_PeriodSummary" xml:space="preserve">
+    <value>期間の要約</value>
+  </data>
+  <data name="Sections_ExtractKnowledge" xml:space="preserve">
+    <value>知識を抽出</value>
+  </data>
+  <data name="Sections_KnowledgeBase" xml:space="preserve">
+    <value>ナレッジ ベース</value>
+  </data>
+  <data name="Sections_Citations" xml:space="preserve">
+    <value>引用</value>
+  </data>
+  <data name="Sections_ThisComputer" xml:space="preserve">
+    <value>このコンピューター</value>
+  </data>
+  <data name="Themes_Software" xml:space="preserve">
+    <value>ソフトウェア</value>
+  </data>
+  <data name="Themes_Standard" xml:space="preserve">
+    <value>標準</value>
+  </data>
+  <data name="Themes_Material" xml:space="preserve">
+    <value>Material</value>
+  </data>
+  <data name="Themes_Humanistic" xml:space="preserve">
+    <value>ヒューマニスティック</value>
+  </data>
+  <data name="Themes_Default" xml:space="preserve">
+    <value>既定</value>
+  </data>
+  <data name="ThemeSelector_Theme" xml:space="preserve">
+    <value>テーマ</value>
+  </data>
+  <data name="ThemeSelector_Light" xml:space="preserve">
+    <value>ライト</value>
+  </data>
+  <data name="ThemeSelector_Dark" xml:space="preserve">
+    <value>ダーク</value>
+  </data>
+  <data name="ThemeSelector_HomeHeader" xml:space="preserve">
+    <value>ホームのヘッダー</value>
+  </data>
+  <data name="ThemeSelector_Soft" xml:space="preserve">
+    <value>ソフト</value>
+  </data>
+  <data name="ThemeSelector_Ink" xml:space="preserve">
+    <value>インク</value>
+  </data>
+  <data name="ThemeSelector_Accessibility" xml:space="preserve">
+    <value>アクセシビリティ</value>
+  </data>
+  <data name="ThemeSelector_HighContrastWCAG" xml:space="preserve">
+    <value>ハイ コントラスト (WCAG)</value>
+  </data>
+  <data name="WindowLayout_SessionRenewed" xml:space="preserve">
+    <value>セッションが更新されました</value>
+  </data>
+  <data name="WindowLayout_YourSessionWasRenewedInAnother" xml:space="preserve">
+    <value>アプリの別のウィンドウでセッションが更新されました。もう一度お試しください。</value>
+  </data>
+  <data name="WindowLayout_SessionEnded" xml:space="preserve">
+    <value>セッションが終了しました</value>
+  </data>
+  <data name="WindowLayout_YourSessionHasEndedItExpired" xml:space="preserve">
+    <value>セッションが終了しました: 期限が切れたか、パスワードが変更されました。もう一度サインインしてください。</value>
+  </data>
+  <data name="MainLayout_SessionChanged" xml:space="preserve">
+    <value>セッションが変更されました</value>
+  </data>
+  <data name="MainLayout_TheSessionWasStartedInAnother" xml:space="preserve">
+    <value>アプリの別のタブで別のリポジトリのセッションが開始されました。</value>
+  </data>
+  <data name="MainLayoutHeader_LightDarkMode" xml:space="preserve">
+    <value>ライト / ダーク モード</value>
+  </data>
+  <data name="NoteWebApi_UploadError" xml:space="preserve">
+    <value>エラー。{0}</value>
+  </data>
+  <data name="NoteWebApi_TheWebServerCouldNotBeReached" xml:space="preserve">
+    <value>Web サーバーに接続できませんでした。</value>
+  </data>
+  <data name="CitationMarkSettings_MarkHelp" xml:space="preserve">
+    <value># (既定) または文字と #。例: KN#。</value>
+  </data>
+  <data name="CitationMarkSettings_Description" xml:space="preserve">
+    <value>ノートがこのリポジトリの他のノートを引用する方法: 既定は #123。#123 が別のプログラムですでに意味を持つ場合 (チケット、課題など)、1 ～ 4 文字の後に # を付けたもの (例: KN#) を選択します: すると KN#123 はノート 123 を引用し、#123 はテキストのままになります。新しいマークにすると KNote はノート間の言及を読み直します。AI にはリポジトリのマークが伝えられます。</value>
+  </data>
+  <data name="DeletedNotesDialog_Recovered" xml:space="preserve">
+    <value>回復しました: #{0} {1}</value>
+  </data>
+  <data name="DescribeWithAiDialog_TheDocumentWillBeSummarizedBy" xml:space="preserve">
+    <value>ドキュメントは {0} が要約します。</value>
+  </data>
+  <data name="DescribeWithAiDialog_ThePhotoWillBeDescribedBy" xml:space="preserve">
+    <value>写真は {0} が説明します。</value>
+  </data>
+  <data name="DescribeWithAiDialog_WillBeProcessedBy" xml:space="preserve">
+    <value>{0} を {1} が 1 つずつ処理します。</value>
+  </data>
+  <data name="DescribeWithAiDialog_TheResourcesChosenBelow" xml:space="preserve">
+    <value>下で選んだリソース</value>
+  </data>
+  <data name="DescribeWithAiDialog_PaidPhotosAndDocuments" xml:space="preserve">
+    <value>{0} は有料モデルです: 写真とドキュメントは {1} に送信されます。</value>
+  </data>
+  <data name="DescribeWithAiDialog_PaidDocument" xml:space="preserve">
+    <value>{0} は有料モデルです: ドキュメントは {1} に送信されます。</value>
+  </data>
+  <data name="DescribeWithAiDialog_PaidDocuments" xml:space="preserve">
+    <value>{0} は有料モデルです: ドキュメントは {1} に送信されます。</value>
+  </data>
+  <data name="DescribeWithAiDialog_PaidPhoto" xml:space="preserve">
+    <value>{0} は有料モデルです: 写真は {1} に送信されます。</value>
+  </data>
+  <data name="DescribeWithAiDialog_PaidPhotos" xml:space="preserve">
+    <value>{0} は有料モデルです: 写真は {1} に送信されます。</value>
+  </data>
+  <data name="TranscribePagesDialog_PaidPages" xml:space="preserve">
+    <value>{0} は有料モデルです: ページは {1} に送信されます。</value>
+  </data>
+  <data name="NoteCompareDialog_Text" xml:space="preserve">
+    <value>テキスト: {0}</value>
+  </data>
+  <data name="NoteCompareDialog_LinesOne" xml:space="preserve">
+    <value>({0} 行)</value>
+  </data>
+  <data name="NoteCompareDialog_LinesMany" xml:space="preserve">
+    <value>({0} 行)</value>
+  </data>
+  <data name="NoteCompareDialog_ReplacedLinesOne" xml:space="preserve">
+    <value>置換しました ({0} 行)</value>
+  </data>
+  <data name="NoteCompareDialog_ReplacedLinesMany" xml:space="preserve">
+    <value>置換しました ({0} 行)</value>
+  </data>
+  <data name="NoteGraph_WithoutTheSuggestions" xml:space="preserve">
+    <value>提案なし: {0}</value>
+  </data>
+  <data name="NoteItem_Info" xml:space="preserve">
+    <value>最終更新: {0} - タグ: {1}</value>
+  </data>
+  <data name="NoteResourceViewer_OpenItInANewTab" xml:space="preserve">
+    <value>新しいタブで開いて表示またはダウンロードしてください。</value>
+  </data>
+  <data name="NoteResourceViewer_OpenItInANewTabOrText" xml:space="preserve">
+    <value>新しいタブで開いて表示またはダウンロードするか、テキストを表示してください。</value>
+  </data>
+  <data name="NoteVersionDialog_Priority" xml:space="preserve">
+    <value>優先度 {0}</value>
+  </data>
+  <data name="NoteViewer_Tags" xml:space="preserve">
+    <value>タグ: {0}</value>
+  </data>
+  <data name="NoteViewer_Created" xml:space="preserve">
+    <value>作成: {0}</value>
+  </data>
+  <data name="NoteViewer_Modified" xml:space="preserve">
+    <value>更新: {0}</value>
+  </data>
+  <data name="NotesPrintExportMenu_GeneratingTheBookOne" xml:space="preserve">
+    <value>ブックを生成しています (ノート 1 件) ...</value>
+  </data>
+  <data name="NotesPrintExportMenu_GeneratingTheBookMany" xml:space="preserve">
+    <value>ブックを生成しています (ノート {0} 件) ...</value>
+  </data>
+  <data name="NotesPrintExportMenu_ExportedOne" xml:space="preserve">
+    <value>ノート一覧をエクスポートしました (ノート 1 件): {0}</value>
+  </data>
+  <data name="NotesPrintExportMenu_ExportedMany" xml:space="preserve">
+    <value>ノート一覧をエクスポートしました (ノート {0} 件): {1}</value>
+  </data>
+  <data name="NotesTasksPanel_OutOfThisPeriodOne" xml:space="preserve">
+    <value>この期間外のタスク {0:N0} 件</value>
+  </data>
+  <data name="NotesTasksPanel_OutOfThisPeriodMany" xml:space="preserve">
+    <value>この期間外のタスク {0:N0} 件</value>
+  </data>
+  <data name="ResourceSearchResults_NoPhotos" xml:space="preserve">
+    <value>それについて写っている写真はありません。</value>
+  </data>
+  <data name="ResourceSearchResults_NoDocuments" xml:space="preserve">
+    <value>それについて書かれた文書はありません。</value>
+  </data>
+  <data name="TasksPanelDetail_EstimatedSpent" xml:space="preserve">
+    <value>見積もり {0} · 実績 {1}</value>
+  </data>
+  <data name="TasksPanelDetail_Timeline" xml:space="preserve">
+    <value>{0:d} から {1} までのタスク ({2:d} から {3:d} の期間内)</value>
+  </data>
+  <data name="TasksPanelDetail_TodayLower" xml:space="preserve">
+    <value>今日</value>
+  </data>
+  <data name="TasksPanelDetail_Real" xml:space="preserve">
+    <value>実数</value>
+  </data>
+  <data name="InputFileUpload_UpTo" xml:space="preserve">
+    <value>最大 {0}。</value>
+  </data>
+  <data name="KntAlarmNoticesButton_One" xml:space="preserve">
+    <value>アラーム: 通知 1 件</value>
+  </data>
+  <data name="KntAlarmNoticesButton_Many" xml:space="preserve">
+    <value>アラーム: 通知 {0} 件</value>
+  </data>
+  <data name="KntWindowLayout_OtherRepository" xml:space="preserve">
+    <value>このウィンドウはリポジトリ {0} で動作しています。セッションは別のリポジトリで開始されました。ここでの作業を保存し、ウィンドウを閉じてください。</value>
+  </data>
+  <data name="KntWindowLayout_OtherRepositoryNoName" xml:space="preserve">
+    <value>このウィンドウは独自のリポジトリで動作しています。セッションは別のリポジトリで開始されました。ここでの作業を保存し、ウィンドウを閉じてください。</value>
+  </data>
+  <data name="AiActionsCard_TheAssistantWantsToDoThis" xml:space="preserve">
+    <value>アシスタントは次の操作を行おうとしています:</value>
+  </data>
+  <data name="AiActionsCard_Reject" xml:space="preserve">
+    <value>却下</value>
+  </data>
+  <data name="AiActionsCard_Accept" xml:space="preserve">
+    <value>承認</value>
+  </data>
+  <data name="AIAssistant_AIModel" xml:space="preserve">
+    <value>AI モデル</value>
+  </data>
+  <data name="AIAssistant_NoAIProviders" xml:space="preserve">
+    <value>AI プロバイダーがありません</value>
+  </data>
+  <data name="AIAssistant_NewConversation" xml:space="preserve">
+    <value>新しい会話</value>
+  </data>
+  <data name="AIAssistant_OpenInANewWindow" xml:space="preserve">
+    <value>新しいウィンドウで開く</value>
+  </data>
+  <data name="AIAssistant_AttachFilesYouCanAlsoPaste" xml:space="preserve">
+    <value>ファイルを添付 (ここに貼り付けやドロップもできます)</value>
+  </data>
+  <data name="AIAssistant_AskTheAssistantCtrlEnterTo" xml:space="preserve">
+    <value>アシスタントに質問 ... (Ctrl+Enter で送信)</value>
+  </data>
+  <data name="AIAssistant_StopTheAnswer" xml:space="preserve">
+    <value>回答を停止</value>
+  </data>
+  <data name="AIAssistant_SendCtrlEnter" xml:space="preserve">
+    <value>送信 (Ctrl+Enter)</value>
+  </data>
+  <data name="AIAssistant_NoAIProvidersAreConfiguredIn" xml:space="preserve">
+    <value>サーバーに AI プロバイダーが構成されていません (構成の "ai" セクション)。</value>
+  </data>
+  <data name="AIAssistant_TheAssistantIsStillAnsweringDo" xml:space="preserve">
+    <value>アシスタントはまだ回答中です。終了して回答を失いますか?</value>
+  </data>
+  <data name="AIAssistant_TheConversationCouldNotBeSaved" xml:space="preserve">
+    <value>会話を保存できませんでした。終了して最後のメッセージを失いますか?</value>
+  </data>
+  <data name="AIAssistant_TooManyFiles" xml:space="preserve">
+    <value>ファイルが多すぎます</value>
+  </data>
+  <data name="AIAssistant_AMessageCanHaveFilesAt" xml:space="preserve">
+    <value>メッセージには最大 {0} 個のファイルを添付できます。</value>
+  </data>
+  <data name="AIAssistant_ThisModelDoesNotSeeImages" xml:space="preserve">
+    <value>このモデルは画像を認識できません</value>
+  </data>
+  <data name="AIAssistant_WillNotReceiveItIsOnly" xml:space="preserve">
+    <value>{0} は {1} を受け取りません: 会話と一緒に保存されるだけです。</value>
+  </data>
+  <data name="AIAssistant_FileTooBig" xml:space="preserve">
+    <value>ファイルが大きすぎます</value>
+  </data>
+  <data name="AIAssistant_MBAtMost" xml:space="preserve">
+    <value>{0}: 最大 {1:0.#} MB。</value>
+  </data>
+  <data name="AIAssistant_NoteCreated" xml:space="preserve">
+    <value>ノート #{0} を作成しました: {1}</value>
+  </data>
+  <data name="AIAssistant_TheModelOfThisSessionIs" xml:space="preserve">
+    <value>{0} このセッションのモデル {1} は利用できなくなりました: {2} で続行します。</value>
+  </data>
+  <data name="AIAssistant_ChangingTheAIProviderStartsA" xml:space="preserve">
+    <value>AI プロバイダーを変更すると新しい会話が始まります。続行しますか?</value>
+  </data>
+  <data name="AIAssistant_TheConversationCouldNotBeSaved2" xml:space="preserve">
+    <value>会話を保存できませんでした。最後のメッセージを破棄しますか?</value>
+  </data>
+  <data name="AiChatView_AskTheAssistantAnythingItCan" xml:space="preserve">
+    <value>アシスタントに何でも質問してください。ノートを検索したり、タスクを作成したりすることもできます。</value>
+  </data>
+  <data name="AiChatView_Writing" xml:space="preserve">
+    <value>書き込み中</value>
+  </data>
+  <data name="AiSessionsList_Sessions" xml:space="preserve">
+    <value>セッション</value>
+  </data>
+  <data name="AiSessionsList_NoSessionsYet" xml:space="preserve">
+    <value>セッションはまだありません。</value>
+  </data>
+  <data name="Atlas_TheAIOfThisRepository" xml:space="preserve">
+    <value>このリポジトリの AI</value>
+  </data>
+  <data name="Atlas_OnlyAnAdminChoosesTheAI" xml:space="preserve">
+    <value>リポジトリの AI モデルを選択できるのは Admin だけです。</value>
+  </data>
+  <data name="Atlas_OnlyAnAdminCreatesOrUpdates" xml:space="preserve">
+    <value>セマンティック インデックスを作成または更新できるのは Admin だけです。</value>
+  </data>
+  <data name="Atlas_OnlyAnAdminProcessesThePending" xml:space="preserve">
+    <value>リポジトリの保留中のリソースを処理できるのは Admin だけです。</value>
+  </data>
+  <data name="Atlas_OnlyAStaffUserOrHigher" xml:space="preserve">
+    <value>要約を要求できるのは Staff 以上のユーザーだけです。</value>
+  </data>
+  <data name="Atlas_OnlyAProjectManagerOrAnAdmin" xml:space="preserve">
+    <value>要約をスケジュールできるのは ProjectManager または Admin だけです。</value>
+  </data>
+  <data name="Atlas_OnlyAStaffUserOrHigher2" xml:space="preserve">
+    <value>知識を抽出できるのは Staff 以上のユーザーだけです。</value>
+  </data>
+  <data name="Atlas_OnlyAProjectManagerOrAnAdmin2" xml:space="preserve">
+    <value>検索を評価できるのは ProjectManager または Admin だけです。</value>
+  </data>
+  <data name="AtlasExtraction_Request" xml:space="preserve">
+    <value>要求</value>
+  </data>
+  <data name="AtlasExtraction_Format" xml:space="preserve">
+    <value>書式</value>
+  </data>
+  <data name="AtlasExtraction_WhereToSearch" xml:space="preserve">
+    <value>検索する場所</value>
+  </data>
+  <data name="AtlasExtraction_SearchIn" xml:space="preserve">
+    <value>検索場所</value>
+  </data>
+  <data name="AtlasExtraction_TheExtraction" xml:space="preserve">
+    <value>抽出</value>
+  </data>
+  <data name="AtlasExtraction_TheAIWritesItInA" xml:space="preserve">
+    <value>AI は読んだノートを引用して新しいノートに書きます。ノートは変更されません。</value>
+  </data>
+  <data name="AtlasExtraction_SaveIn" xml:space="preserve">
+    <value>保存先</value>
+  </data>
+  <data name="AtlasExtraction_EstimatingTheAISplitsTheRequest" xml:space="preserve">
+    <value>見積もり中: AI が要求を概念に分け、KNote がノートを検索します…</value>
+  </data>
+  <data name="AtlasExtraction_TheSavedExtractionsCouldNotBe" xml:space="preserve">
+    <value>保存済みの抽出を読み込めませんでした。</value>
+  </data>
+  <data name="AtlasExtraction_Date" xml:space="preserve">
+    <value>日付</value>
+  </data>
+  <data name="AtlasExtraction_Sources" xml:space="preserve">
+    <value>ソース</value>
+  </data>
+  <data name="AtlasExtraction_FromTo" xml:space="preserve">
+    <value>{0} ～ {1:N0}。</value>
+  </data>
+  <data name="AtlasGlossaryProposals_TheProposedTermsCouldNotBe" xml:space="preserve">
+    <value>提案された用語を読み込めませんでした。</value>
+  </data>
+  <data name="AtlasGlossarySection_TheTermsAcronymsAndProperNames" xml:space="preserve">
+    <value>リポジトリの用語、略語、固有名詞。AI が受け取るのは会話に出てくる用語だけです。</value>
+  </data>
+  <data name="AtlasGlossarySection_TheGlossaryCouldNotBeRead" xml:space="preserve">
+    <value>用語集を読み込めませんでした。</value>
+  </data>
+  <data name="AtlasGlossarySection_Terms" xml:space="preserve">
+    <value>用語</value>
+  </data>
+  <data name="AtlasGlossarySection_OpenInTheEditor" xml:space="preserve">
+    <value>エディターで開く</value>
+  </data>
+  <data name="AtlasKNoteInstructionsDialog_KNoteSInstructions" xml:space="preserve">
+    <value>KNote の指示 · {0}</value>
+  </data>
+  <data name="AtlasKnowledge_TheKnowledgeBaseCouldNotBe" xml:space="preserve">
+    <value>ナレッジ ベースを読み込めませんでした。</value>
+  </data>
+  <data name="AtlasKnowledge_Class" xml:space="preserve">
+    <value>クラス</value>
+  </data>
+  <data name="AtlasKnowledge_Card" xml:space="preserve">
+    <value>カード</value>
+  </data>
+  <data name="AtlasKnowledge_Written" xml:space="preserve">
+    <value>書き込み済み</value>
+  </data>
+  <data name="AtlasKnowledge_TheOneWriteNowUpdateNow" xml:space="preserve">
+    <value>「今すぐ書く」「今すぐ更新」「書き直す」が使うもの。</value>
+  </data>
+  <data name="AtlasKnowledge_Notes" xml:space="preserve">
+    <value>ノート</value>
+  </data>
+  <data name="AtlasKnowledge_Examples" xml:space="preserve">
+    <value>例</value>
+  </data>
+  <data name="AtlasKnowledge_Detail" xml:space="preserve">
+    <value>詳細</value>
+  </data>
+  <data name="AtlasKnowledge_Settings" xml:space="preserve">
+    <value>設定</value>
+  </data>
+  <data name="AtlasKnowledge_TheMostNotesACardReads" xml:space="preserve">
+    <value>カードが読むノートの最大数 ({0} ～ {1})。</value>
+  </data>
+  <data name="AtlasKnowledge_CreatedWritesIt" xml:space="preserve">
+    <value>«{0}» を作成しました: «{1}» が書きます。</value>
+  </data>
+  <data name="AtlasKnowledgeAddDialog_ChooseACard" xml:space="preserve">
+    <value>カードを選択</value>
+  </data>
+  <data name="AtlasKnowledgeNewCardDialog_NewCard" xml:space="preserve">
+    <value>新しいカード</value>
+  </data>
+  <data name="AtlasKnowledgeNewCardDialog_ACardOfTheKnowledgeBase" xml:space="preserve">
+    <value>ナレッジ ベースのカード: KNote はそれについて書かれたノートから作成します。</value>
+  </data>
+  <data name="AtlasKnowledgeNewCardDialog_TheSubjectOfTheCardA" xml:space="preserve">
+    <value>カードの主題: コンピューター、人、会社…</value>
+  </data>
+  <data name="AtlasKnowledgeNewCardDialog_Classes" xml:space="preserve">
+    <value>クラス</value>
+  </data>
+  <data name="AtlasKnowledgeNewCardDialog_TheClassesOfTheProfileOf" xml:space="preserve">
+    <value>リポジトリのプロファイルのクラス。</value>
+  </data>
+  <data name="AtlasKnowledgeNewCardDialog_OtherClasses" xml:space="preserve">
+    <value>その他のクラス</value>
+  </data>
+  <data name="AtlasKnowledgeNewCardDialog_SeparatedByCommas" xml:space="preserve">
+    <value>コンマ区切り。</value>
+  </data>
+  <data name="AtlasKnowledgeNewCardDialog_NotesToStartFrom" xml:space="preserve">
+    <value>開始点となるノート</value>
+  </data>
+  <data name="AtlasKnowledgeNewCardDialog_OptionalTheNotesItStartsFrom" xml:space="preserve">
+    <value>省略可能: 開始点となるノートの番号 (#12, #34)。</value>
+  </data>
+  <data name="AtlasKnowledgeNewCardDialog_Create" xml:space="preserve">
+    <value>作成</value>
+  </data>
+  <data name="AtlasKnowledgeProposeDialog_Propose" xml:space="preserve">
+    <value>提案</value>
+  </data>
+  <data name="AtlasNoisePolicy_TheNoisePolicyCouldNotBe" xml:space="preserve">
+    <value>ノイズ ポリシーを読み込めませんでした。</value>
+  </data>
+  <data name="AtlasNoisePolicy_OnlyAProjectManagerOrAnAdmin" xml:space="preserve">
+    <value>ノイズ ポリシーを変更できるのは ProjectManager または Admin だけです。</value>
+  </data>
+  <data name="AtlasNoisePolicy_NoteTypesLeftOut" xml:space="preserve">
+    <value>除外したノートの種類</value>
+  </data>
+  <data name="AtlasNoisePolicy_TheRepositoryHasNoNoteTypes" xml:space="preserve">
+    <value>リポジトリに独自のノートの種類がありません。</value>
+  </data>
+  <data name="AtlasNoisePolicy_AddFolder" xml:space="preserve">
+    <value>フォルダーを追加…</value>
+  </data>
+  <data name="AtlasNoisePolicy_NoFolderIsLeftOutEach" xml:space="preserve">
+    <value>除外されているフォルダーはありません。各フォルダーは個別に除外されます: サブフォルダーは除外されません。</value>
+  </data>
+  <data name="AtlasNoisePolicy_RemoveFromTheList" xml:space="preserve">
+    <value>一覧から削除</value>
+  </data>
+  <data name="AtlasNoisePolicy_CountAgain" xml:space="preserve">
+    <value>再カウント</value>
+  </data>
+  <data name="AtlasNoisePolicy_CountTheNotesAgainWithThe" xml:space="preserve">
+    <value>その間に加えられた変更を含めて、ノートを再カウントします</value>
+  </data>
+  <data name="AtlasNoisePolicy_DiscardChanges" xml:space="preserve">
+    <value>変更を破棄</value>
+  </data>
+  <data name="AtlasNoisePolicy_SavePolicy" xml:space="preserve">
+    <value>ポリシーを保存</value>
+  </data>
+  <data name="AtlasNoisePolicy_KNoteSOwnFoldersAreAlways" xml:space="preserve">
+    <value>KNote 自身のフォルダーは常に除外されます。</value>
+  </data>
+  <data name="AtlasPeriodSummary_FromTheBeginning" xml:space="preserve">
+    <value>最初から</value>
+  </data>
+  <data name="AtlasPeriodSummary_TheFolderAndItsSubfolders" xml:space="preserve">
+    <value>フォルダーとそのサブフォルダー。</value>
+  </data>
+  <data name="AtlasPeriodSummary_Keywords" xml:space="preserve">
+    <value>キーワード</value>
+  </data>
+  <data name="AtlasPeriodSummary_AsInTheSearchToLeave" xml:space="preserve">
+    <value>検索と同じ: ! で単語を除外、語句は引用符で囲みます。</value>
+  </data>
+  <data name="AtlasPeriodSummary_ByMeaningAmongTheNotesOf" xml:space="preserve">
+    <value>意味によって、期間内のノートの中から。</value>
+  </data>
+  <data name="AtlasPeriodSummary_TheSelectionCouldNotBePrepared" xml:space="preserve">
+    <value>選択を準備できませんでした。</value>
+  </data>
+  <data name="AtlasPeriodSummary_NoteRelevance" xml:space="preserve">
+    <value>ノートの関連性 (#{0})</value>
+  </data>
+  <data name="AtlasPeriodSummary_ReviewSelection" xml:space="preserve">
+    <value>選択を確認…</value>
+  </data>
+  <data name="AtlasPeriodSummary_Summary" xml:space="preserve">
+    <value>要約</value>
+  </data>
+  <data name="AtlasPeriodSummary_TheAIReadsTheNotesThat" xml:space="preserve">
+    <value>AI は対象のノートをバッチで読み、#123 の形で引用しながら「KNote Summary」フォルダーの新しいノートに要約を書きます。ノートは変更されません。</value>
+  </data>
+  <data name="AtlasPeriodSummary_Subject" xml:space="preserve">
+    <value>件名</value>
+  </data>
+  <data name="AtlasPeriodSummary_Classify" xml:space="preserve">
+    <value>分類</value>
+  </data>
+  <data name="AtlasPeriodSummary_ReviewSelection2" xml:space="preserve">
+    <value>選択を確認</value>
+  </data>
+  <data name="AtlasPersonalization_TheContextTheAIReceivesIn" xml:space="preserve">
+    <value>このリポジトリで AI が受け取るコンテキスト</value>
+  </data>
+  <data name="AtlasPersonalization_TheAIReceivesThisContextIn" xml:space="preserve">
+    <value>AI はリポジトリを理解するために、すべてのタスクでこのコンテキストを受け取ります: 目的、語彙、作業の仕方。プロファイル、用語集、指示は「KNote Atlas」フォルダーのノートです。ノート エディターで書き、保存できるのは ProjectManager または Admin だけです。</value>
+  </data>
+  <data name="AtlasProfileSection_ItTellsTheAIWhatThis" xml:space="preserve">
+    <value>このリポジトリの用途を AI に伝えます。AI はすべてのタスクでこれを受け取ります。</value>
+  </data>
+  <data name="AtlasProfileSection_TheProfileCouldNotBeRead" xml:space="preserve">
+    <value>プロファイルを読み込めませんでした。</value>
+  </data>
+  <data name="AtlasPromptSection_TheTextTheAIGetsAs" xml:space="preserve">
+    <value>AI が受け取るテキスト (送信されるとおり)。テスト テキストに出てくる用語集の用語が加わります。</value>
+  </data>
+  <data name="AtlasPromptSection_Task" xml:space="preserve">
+    <value>タスク</value>
+  </data>
+  <data name="AtlasPromptSection_TestText" xml:space="preserve">
+    <value>テスト テキスト</value>
+  </data>
+  <data name="AtlasPromptSection_ShowItsTerms" xml:space="preserve">
+    <value>その用語を表示</value>
+  </data>
+  <data name="AtlasPromptSection_WhatTheAIReceivesCouldNot" xml:space="preserve">
+    <value>AI が受け取るものを組み立てられませんでした。</value>
+  </data>
+  <data name="AtlasRepositoryModels_TheModelsEveryoneWorkingWithThis" xml:space="preserve">
+    <value>このリポジトリで作業する全員が使うモデル: 意味による検索の埋め込みモデル (すべてのノートがこれでインデックス化されます) と、AI タスク用の推奨 LLM。各モデルの実行場所は各インストールで設定します (その AI プロバイダー)。</value>
+  </data>
+  <data name="AtlasRepositoryModels_TheModelsCouldNotBeRead" xml:space="preserve">
+    <value>モデルを読み込めませんでした。</value>
+  </data>
+  <data name="AtlasRepositoryModels_EmbeddingModel" xml:space="preserve">
+    <value>埋め込みモデル</value>
+  </data>
+  <data name="AtlasRepositoryModels_NoneNoSearchByMeaning" xml:space="preserve">
+    <value>なし: 意味による検索なし</value>
+  </data>
+  <data name="AtlasRepositoryModels_Dimensions" xml:space="preserve">
+    <value>次元数</value>
+  </data>
+  <data name="AtlasRepositoryModels_EmptyTheModelSOwnFewer" xml:space="preserve">
+    <value>空欄: モデルの既定。それより少なくできるのは対応したモデルのみです。</value>
+  </data>
+  <data name="AtlasRepositoryModels_QueryInstruction" xml:space="preserve">
+    <value>クエリの指示</value>
+  </data>
+  <data name="AtlasRepositoryModels_SentBeforeEachSearchForThe" xml:space="preserve">
+    <value>それを必要とするモデル (Qwen3-Embedding) 用に、各検索の前に送信されます。空: 検索のみ。</value>
+  </data>
+  <data name="AtlasRepositoryModels_RecommendedLLM" xml:space="preserve">
+    <value>推奨 LLM</value>
+  </data>
+  <data name="AtlasRepositoryModels_None" xml:space="preserve">
+    <value>なし</value>
+  </data>
+  <data name="AtlasRepositoryModels_SaveModels" xml:space="preserve">
+    <value>モデルを保存</value>
+  </data>
+  <data name="AtlasRepositoryModels_APaidModelBuildingTheIndex" xml:space="preserve">
+    <value>有料モデル: インデックスの作成で各ノートの内容がプロバイダーに送信されます。</value>
+  </data>
+  <data name="AtlasRepositoryModels_ChangingItMeansBuildingTheSemantic" xml:space="preserve">
+    <value>変更すると、セマンティック インデックスを再構築することになります。</value>
+  </data>
+  <data name="AtlasRepositoryModels_APaidModelTheAITasks" xml:space="preserve">
+    <value>有料モデル: AI のタスクでノートの内容がプロバイダーに送信されます。</value>
+  </data>
+  <data name="AtlasRepositoryModels_OptionalTheModelTheAITasks" xml:space="preserve">
+    <value>省略可能: このリポジトリの AI タスクが使用するモデル。</value>
+  </data>
+  <data name="AtlasRepositoryModels_NotAvailableInThisServer" xml:space="preserve">
+    <value>{0} (このサーバーでは利用不可)</value>
+  </data>
+  <data name="AtlasRepositoryModels_TheRepositoryUsesTheEmbeddingModel" xml:space="preserve">
+    <value>リポジトリは埋め込みモデル {0} を使用しています。別のモデルや別の次元では、セマンティック インデックスを再構築する必要があります。変更しますか?</value>
+  </data>
+  <data name="AtlasRepositoryModels_ChangeTheEmbeddingModel" xml:space="preserve">
+    <value>埋め込みモデルを変更</value>
+  </data>
+  <data name="AtlasResources_WhatIsPendingCouldNotBe" xml:space="preserve">
+    <value>保留中のものを読み取れませんでした。</value>
+  </data>
+  <data name="AtlasReviewSelectionDialog_NoNote" xml:space="preserve">
+    <value>ノートなし。</value>
+  </data>
+  <data name="AtlasReviewSelectionDialog_In" xml:space="preserve">
+    <value>内部</value>
+  </data>
+  <data name="AtlasReviewSelectionDialog_Reason" xml:space="preserve">
+    <value>理由</value>
+  </data>
+  <data name="AtlasReviewSelectionDialog_Doubtful" xml:space="preserve">
+    <value>不確定</value>
+  </data>
+  <data name="AtlasReviewSelectionDialog_Out" xml:space="preserve">
+    <value>除外</value>
+  </data>
+  <data name="AtlasReviewSourcesDialog_Read" xml:space="preserve">
+    <value>既読</value>
+  </data>
+  <data name="AtlasReviewSourcesDialog_Concept" xml:space="preserve">
+    <value>概念</value>
+  </data>
+  <data name="AtlasReviewSourcesDialog_Why" xml:space="preserve">
+    <value>理由</value>
+  </data>
+  <data name="AtlasScheduledSummaries_New" xml:space="preserve">
+    <value>新規…</value>
+  </data>
+  <data name="AtlasScheduledSummaries_Edit" xml:space="preserve">
+    <value>編集…</value>
+  </data>
+  <data name="AtlasScheduledSummaries_RunNow" xml:space="preserve">
+    <value>今すぐ実行</value>
+  </data>
+  <data name="AtlasScheduledSummaries_OpenLastSummary" xml:space="preserve">
+    <value>最新の要約を開く</value>
+  </data>
+  <data name="AtlasScheduledSummaries_NextTime" xml:space="preserve">
+    <value>次回</value>
+  </data>
+  <data name="AtlasScheduledSummaries_LastResult" xml:space="preserve">
+    <value>前回の結果</value>
+  </data>
+  <data name="AtlasScheduledSummaries_NotEmailed" xml:space="preserve">
+    <value>メール未送信</value>
+  </data>
+  <data name="AtlasScheduledSummaries_NewScheduledSummary" xml:space="preserve">
+    <value>新しいスケジュールされた要約</value>
+  </data>
+  <data name="AtlasScheduledSummaries_EditScheduledSummary" xml:space="preserve">
+    <value>スケジュールされた要約を編集</value>
+  </data>
+  <data name="AtlasScheduledSummaries_DeleteScheduledSummary" xml:space="preserve">
+    <value>スケジュールされた要約を削除</value>
+  </data>
+  <data name="AtlasScheduledSummaryEdit_ScheduledSummary" xml:space="preserve">
+    <value>スケジュールされた要約</value>
+  </data>
+  <data name="AtlasScheduledSummaryEdit_ANewScheduledSummary" xml:space="preserve">
+    <value>新しいスケジュールされた要約。</value>
+  </data>
+  <data name="AtlasScheduledSummaryEdit_Frequency" xml:space="preserve">
+    <value>頻度</value>
+  </data>
+  <data name="AtlasScheduledSummaryEdit_Weekly" xml:space="preserve">
+    <value>毎週</value>
+  </data>
+  <data name="AtlasScheduledSummaryEdit_Monthly" xml:space="preserve">
+    <value>毎月</value>
+  </data>
+  <data name="AtlasScheduledSummaryEdit_DayOfTheWeek" xml:space="preserve">
+    <value>曜日</value>
+  </data>
+  <data name="AtlasScheduledSummaryEdit_ItSummarizesThePreviousWeekMonday" xml:space="preserve">
+    <value>前週 (月曜日～日曜日) を要約します。</value>
+  </data>
+  <data name="AtlasScheduledSummaryEdit_DayOfTheMonth" xml:space="preserve">
+    <value>日 (月)</value>
+  </data>
+  <data name="AtlasScheduledSummaryEdit_From1To28ItSummarizes" xml:space="preserve">
+    <value>1 ～ 28。前月を要約します。</value>
+  </data>
+  <data name="AtlasScheduledSummaryEdit_OfTheInstallationThatMakesIt" xml:space="preserve">
+    <value>それを実行するインストールのもの。</value>
+  </data>
+  <data name="AtlasScheduledSummaryEdit_TheNotesOfThePeriodAs" xml:space="preserve">
+    <value>期間のノート (「期間の要約」と同じ)。</value>
+  </data>
+  <data name="AtlasScheduledSummaryEdit_EmptyTheNameAndTheDates" xml:space="preserve">
+    <value>空欄: 期間の名前と日付。</value>
+  </data>
+  <data name="AtlasScheduledSummaryEdit_EmailAddresses" xml:space="preserve">
+    <value>メール アドレス</value>
+  </data>
+  <data name="AtlasSemanticIndex_TheMeaningOfEveryNoteIts" xml:space="preserve">
+    <value>意味による検索が使う、リポジトリの埋め込みモデルで計算した各ノートの意味 (データ、テキスト、タスク、説明付きのリソース)。変更されたノートは、意味による検索の前、または「今すぐ更新」で更新されます。</value>
+  </data>
+  <data name="AtlasSemanticIndex_TheStatusOfTheIndexCould" xml:space="preserve">
+    <value>インデックスの状態を読み込めませんでした。</value>
+  </data>
+  <data name="AtlasSemanticIndex_TheRepositoryHasNoEmbeddingModel" xml:space="preserve">
+    <value>リポジトリに埋め込みモデルがありません: インデックスを作成するには上で選択してください。</value>
+  </data>
+  <data name="AtlasSemanticIndex_Rebuild" xml:space="preserve">
+    <value>再構築</value>
+  </data>
+  <data name="AtlasSemanticIndex_CreateIndex" xml:space="preserve">
+    <value>インデックスを作成</value>
+  </data>
+  <data name="AtlasSemanticIndex_UpdateNow" xml:space="preserve">
+    <value>今すぐ更新</value>
+  </data>
+  <data name="AtlasSemanticIndex_RemoveThisIndex" xml:space="preserve">
+    <value>このインデックスを削除</value>
+  </data>
+  <data name="AtlasSemanticIndex_RemoveTheIndexOfTheModel" xml:space="preserve">
+    <value>モデル {0} のインデックス ({1} 個のフラグメント) を削除しますか?</value>
+  </data>
+  <data name="AtlasSemanticIndex_RemoveAnIndex" xml:space="preserve">
+    <value>インデックスを削除</value>
+  </data>
+  <data name="AtlasTaskPromptsSection_EachTaskOfKNoteAtlasHas" xml:space="preserve">
+    <value>KNote Atlas の各タスクには KNote の指示があります。指示のノートは、このリポジトリでその指示に追加したり置き換えたりします (KNote の固定ルールは常に残ります)。</value>
+  </data>
+  <data name="AtlasTaskPromptsSection_TheTaskInstructionsCouldNotBe" xml:space="preserve">
+    <value>タスクの指示を読み込めませんでした。</value>
+  </data>
+  <data name="AtlasTaskPromptsSection_Customize" xml:space="preserve">
+    <value>カスタマイズ</value>
+  </data>
+  <data name="AtlasTaskPromptsSection_SeeKNoteS" xml:space="preserve">
+    <value>KNote のものを表示</value>
+  </data>
+  <data name="AtlasTaskPromptsSection_Added" xml:space="preserve">
+    <value>追加済み (#{0})</value>
+  </data>
+  <data name="AtlasTaskPromptsSection_Replaced" xml:space="preserve">
+    <value>置換済み (#{0})</value>
+  </data>
+  <data name="AtlasTaskPromptsSection_KNoteS" xml:space="preserve">
+    <value>KNote のもの</value>
+  </data>
+  <data name="SearchEvaluation_TestQueries" xml:space="preserve">
+    <value>テスト クエリ</value>
+  </data>
+  <data name="SearchEvaluation_TheSearchesToMeasureWithThe" xml:space="preserve">
+    <value>測定する検索と、それで見つかるべきノート。「KNote Atlas」フォルダーの「Search test queries」ノートにあります。ノートを見ずに、実際に行う検索を自分の言葉で書いてください。</value>
+  </data>
+  <data name="SearchEvaluation_TheTestQueriesCouldNotBe" xml:space="preserve">
+    <value>テスト クエリを読み込めませんでした。</value>
+  </data>
+  <data name="SearchEvaluation_ReadAgain" xml:space="preserve">
+    <value>もう一度読む</value>
+  </data>
+  <data name="SearchEvaluation_Indexes" xml:space="preserve">
+    <value>インデックス</value>
+  </data>
+  <data name="SearchEvaluation_TheIndexesOfTheRepositoryTo" xml:space="preserve">
+    <value>比較するリポジトリのインデックス: 現在のものと、他のモデルで保持されているもの (リポジトリの埋め込みモデルを変更して元に戻すと作成できます)。このサーバーにそのモデルがあれば選択できます。</value>
+  </data>
+  <data name="SearchEvaluation_TheRepositoryHasNoSemanticIndex" xml:space="preserve">
+    <value>リポジトリにはまだセマンティック インデックスがありません (管理パネル › KNote Atlas)。</value>
+  </data>
+  <data name="SearchEvaluation_Current" xml:space="preserve">
+    <value> (現在)</value>
+  </data>
+  <data name="SearchEvaluation_ItsModelIsNotInThis" xml:space="preserve">
+    <value>· そのモデルはこのサーバーにありません</value>
+  </data>
+  <data name="SearchEvaluation_Evaluate" xml:space="preserve">
+    <value>評価</value>
+  </data>
+  <data name="SearchEvaluation_SavedAs" xml:space="preserve">
+    <value>#{0} として保存しました</value>
+  </data>
+  <data name="SearchEvaluation_SaveAsNote" xml:space="preserve">
+    <value>ノートとして保存</value>
+  </data>
+  <data name="ChatRoom_ConnectAgain" xml:space="preserve">
+    <value>再接続</value>
+  </data>
+  <data name="ChatRoom_StopFollowingThisThread" xml:space="preserve">
+    <value>このスレッドのフォローを停止</value>
+  </data>
+  <data name="ChatRoom_NewThread" xml:space="preserve">
+    <value>新しいスレッド</value>
+  </data>
+  <data name="ChatRoom_ChooseAThread" xml:space="preserve">
+    <value>スレッドを選択</value>
+  </data>
+  <data name="ChatRoom_PickAThreadOnTheRight" xml:space="preserve">
+    <value>右側のスレッドを選んで読み書きするか、新しいスレッドを開始してください。</value>
+  </data>
+  <data name="ChatRoom_WriteAMessageMarkdownOrPaste" xml:space="preserve">
+    <value>メッセージを入力するか (Markdown)、画像を貼り付けるかドロップしてください ... Enter で送信、Shift+Enter で改行</value>
+  </data>
+  <data name="ChatRoom_ChooseAThreadFirst" xml:space="preserve">
+    <value>最初にスレッドを選択してください</value>
+  </data>
+  <data name="ChatRoom_TheImageIsSentToThe" xml:space="preserve">
+    <value>画像は表示中のスレッドに送信されます。</value>
+  </data>
+  <data name="ChatRoom_ImageTooBig" xml:space="preserve">
+    <value>画像が大きすぎます</value>
+  </data>
+  <data name="ChatRoom_OnlyImages" xml:space="preserve">
+    <value>画像のみ</value>
+  </data>
+  <data name="ChatRoom_OnlyImagesPngJpgGifWebp" xml:space="preserve">
+    <value>チャット ルームに送信できるのは画像 (png、jpg、gif、webp) だけです。</value>
+  </data>
+  <data name="ChatRoom_Connected" xml:space="preserve">
+    <value>接続済み</value>
+  </data>
+  <data name="ChatRoom_Connecting" xml:space="preserve">
+    <value>接続中</value>
+  </data>
+  <data name="ChatRoom_Reconnecting" xml:space="preserve">
+    <value>再接続中</value>
+  </data>
+  <data name="ChatRoom_NotAllowed" xml:space="preserve">
+    <value>許可されていません</value>
+  </data>
+  <data name="ChatRoom_Disconnected" xml:space="preserve">
+    <value>切断</value>
+  </data>
+  <data name="ChatRoomThreadNew_ANewConversationOfTheChat" xml:space="preserve">
+    <value>すべての Staff ユーザーに公開される、チャットルームの新しい会話。</value>
+  </data>
+  <data name="ChatRoomThreadNew_WhatTheThreadIsAboutIt" xml:space="preserve">
+    <value>スレッドの内容。後から変更することはできません。</value>
+  </data>
+  <data name="ChatRoomThreadsList_Threads" xml:space="preserve">
+    <value>スレッド</value>
+  </data>
+  <data name="ChatRoomThreadsList_NoThreadsYet" xml:space="preserve">
+    <value>スレッドはまだありません。</value>
+  </data>
+  <data name="ChatRoomThreadsList_StartTheFirstOneWithNew" xml:space="preserve">
+    <value>「新しいスレッド」で最初のスレッドを開始してください。</value>
+  </data>
+  <data name="ChatRoomThreadsList_FollowedItsNewMessagesAreNotified" xml:space="preserve">
+    <value>フォロー中: 新しいメッセージが通知されます</value>
+  </data>
+  <data name="AIAssistant_ImagesAreSentTo" xml:space="preserve">
+    <value>画像は {0} に送信されます。</value>
+  </data>
+  <data name="AtlasGlossarySection_NoGlossaryYet" xml:space="preserve">
+    <value>このリポジトリにはまだ用語集がありません。</value>
+  </data>
+  <data name="AtlasNoisePolicy_FoldersLeftOut" xml:space="preserve">
+    <value>除外したフォルダー ({0})</value>
+  </data>
+  <data name="AtlasProfileSection_NoProfileYet" xml:space="preserve">
+    <value>このリポジトリにはまだプロファイルがありません。</value>
+  </data>
+  <data name="AtlasProfileSection_Words" xml:space="preserve">
+    <value>{0} 語 (推奨: 最大 {1})</value>
+  </data>
+  <data name="AtlasRepositoryModels_NoEmbeddingsProvider" xml:space="preserve">
+    <value>このサーバーにはモデル {0} の埋め込みプロバイダーがありません: ここでは意味による検索は動作しません。</value>
+  </data>
+  <data name="AtlasRepositoryModels_NoChatProvider" xml:space="preserve">
+    <value>このサーバーにはモデル {0} のチャット プロバイダーがありません: AI タスクはここでは別のものを使います。</value>
+  </data>
+  <data name="AtlasScheduledSummaries_NoRecommendedLlm" xml:space="preserve">
+    <value>{0}: あるまではスケジュールされた要約は作成されません。</value>
+  </data>
+  <data name="AtlasScheduledSummaries_MadeWith" xml:space="preserve">
+    <value>リポジトリの推奨 LLM ({0}) で作成。</value>
+  </data>
+  <data name="AtlasScheduledSummaries_NotSent" xml:space="preserve">
+    <value>未送信: {0}</value>
+  </data>
+  <data name="AtlasSemanticIndex_Model" xml:space="preserve">
+    <value>· モデル {0}</value>
+  </data>
+  <data name="AtlasSemanticIndex_NoEmbeddingsProvider" xml:space="preserve">
+    <value>このサーバーにはモデル {0} の埋め込みプロバイダーがありません: ここではインデックスを作成または更新できません。</value>
+  </data>
+  <data name="AtlasSemanticIndex_IndexesOfOtherModels" xml:space="preserve">
+    <value>他のモデルのインデックス</value>
+  </data>
+  <data name="AtlasSemanticIndex_KeptToCompare" xml:space="preserve">
+    <value>(比較のため保持)</value>
+  </data>
+  <data name="AtlasSemanticIndex_NotesFragments" xml:space="preserve">
+    <value>{0} · {1} 件のノート · {2} 個の断片</value>
+  </data>
+  <data name="SearchEvaluation_NotesFragments" xml:space="preserve">
+    <value>· {0} 件のノート · {1} 個の断片</value>
+  </data>
+  <data name="SearchEvaluation_AndMore" xml:space="preserve">
+    <value>… ほか {0} 件。</value>
+  </data>
+  <data name="SearchEvaluation_AlsoWithoutInstruction" xml:space="preserve">
+    <value>クエリ指示なしでも («{0}»)</value>
+  </data>
+  <data name="SearchEvaluation_QueryOf" xml:space="preserve">
+    <value>クエリ {0} / {1}…</value>
+  </data>
+  <data name="AiSessionsList_Tokens" xml:space="preserve">
+    <value>{0} トークン</value>
+  </data>
+  <data name="ChatRoom_Online" xml:space="preserve">
+    <value>{0} オンライン</value>
+  </data>
+  <data name="ChatRoomThreadNew_TopicRequired" xml:space="preserve">
+    <value>トピックは必須です。</value>
+  </data>
+  <data name="AttributeEdit_InvalidAttributeIdentifier" xml:space="preserve">
+    <value>属性の識別子が無効です。</value>
+  </data>
+  <data name="Attribute_AnAttributeIsAFieldThat" xml:space="preserve">
+    <value>属性は、ノートが入力できるフィールドです。</value>
+  </data>
+  <data name="Attribute_Behavior" xml:space="preserve">
+    <value>動作</value>
+  </data>
+  <data name="Attribute_WhatTheAttributeHoldsAndWhich" xml:space="preserve">
+    <value>属性が保持するものと、それを持つノート。</value>
+  </data>
+  <data name="Attribute_DataType" xml:space="preserve">
+    <value>データ型</value>
+  </data>
+  <data name="Attribute_OnlyTheNotesOfThisType" xml:space="preserve">
+    <value>この種類のノートだけが持ちます。空欄: すべてのノート。</value>
+  </data>
+  <data name="Attribute_AllTheNotes" xml:space="preserve">
+    <value>すべてのノート</value>
+  </data>
+  <data name="Attribute_PositionAmongTheNoteSAttributes" xml:space="preserve">
+    <value>ノートの属性の中での位置。</value>
+  </data>
+  <data name="Attribute_RequiredValue" xml:space="preserve">
+    <value>必須の値</value>
+  </data>
+  <data name="Attribute_ANoteCanTBeSaved" xml:space="preserve">
+    <value>これがないとノートを保存できません。</value>
+  </data>
+  <data name="Attribute_Values" xml:space="preserve">
+    <value>値</value>
+  </data>
+  <data name="Attribute_TheTagsANoteCanChoose" xml:space="preserve">
+    <value>ノートで選べるタグ (複数)。</value>
+  </data>
+  <data name="Attribute_TheValuesANoteCanChoose" xml:space="preserve">
+    <value>ノートで選べる値 (1 つ)。</value>
+  </data>
+  <data name="Attribute_AddValue" xml:space="preserve">
+    <value>値を追加</value>
+  </data>
+  <data name="Attribute_NoValuesYetAddTheFirst" xml:space="preserve">
+    <value>値はまだありません: 最初の値を追加してください。</value>
+  </data>
+  <data name="Attribute_EditValue" xml:space="preserve">
+    <value>値を編集</value>
+  </data>
+  <data name="Attribute_DeleteValue" xml:space="preserve">
+    <value>値を削除</value>
+  </data>
+  <data name="Attribute_NewAttribute" xml:space="preserve">
+    <value>新しい属性</value>
+  </data>
+  <data name="Attribute_EditAttribute" xml:space="preserve">
+    <value>属性を編集</value>
+  </data>
+  <data name="Attribute_ANewFieldForTheNotes" xml:space="preserve">
+    <value>ノートの新しいフィールド。</value>
+  </data>
+  <data name="Attribute_SaveAttribute" xml:space="preserve">
+    <value>属性を保存。</value>
+  </data>
+  <data name="Attribute_AreYouSureYouWantDelete" xml:space="preserve">
+    <value>この属性の表形式の値を削除してもよろしいですか?</value>
+  </data>
+  <data name="Attribute_EditAttributeTabulatedValue" xml:space="preserve">
+    <value>属性の表形式の値を編集</value>
+  </data>
+  <data name="AttributesIndex_NewAttribute" xml:space="preserve">
+    <value>新しい属性 ...</value>
+  </data>
+  <data name="AttributesIndex_EditAttribute" xml:space="preserve">
+    <value>属性を編集 ...</value>
+  </data>
+  <data name="AttributesIndex_DeleteAttribute" xml:space="preserve">
+    <value>属性を削除 ...</value>
+  </data>
+  <data name="AttributesIndex_Required" xml:space="preserve">
+    <value>必須</value>
+  </data>
+  <data name="AttributesIndex_AreYouSureYouWantDelete" xml:space="preserve">
+    <value>属性 - {0}) を削除してもよろしいですか?</value>
+  </data>
+  <data name="AttributeValueEditor_NewValue" xml:space="preserve">
+    <value>新しい値</value>
+  </data>
+  <data name="AttributeValueEditor_PositionInTheListOfValues" xml:space="preserve">
+    <value>値の一覧内の位置。</value>
+  </data>
+  <data name="AttributeValueEditor_EditAttributeTabulatedValue" xml:space="preserve">
+    <value>属性の表形式の値を編集します。</value>
+  </data>
+  <data name="AdminLogin_MyProfile" xml:space="preserve">
+    <value>マイ プロフィール</value>
+  </data>
+  <data name="AdminLogin_SignOut" xml:space="preserve">
+    <value>サインアウト</value>
+  </data>
+  <data name="AdminLogin_Login" xml:space="preserve">
+    <value>ログイン</value>
+  </data>
+  <data name="ChangePassword_CurrentPassword" xml:space="preserve">
+    <value>現在のパスワード</value>
+  </data>
+  <data name="ChangePassword_NewPassword" xml:space="preserve">
+    <value>新しいパスワード</value>
+  </data>
+  <data name="ChangePassword_ConfirmTheNewPassword" xml:space="preserve">
+    <value>新しいパスワードの確認</value>
+  </data>
+  <data name="ChangePassword_YourSessionsInOtherBrowsersAnd" xml:space="preserve">
+    <value>ほかのブラウザーやデバイスでのセッションは閉じられます。</value>
+  </data>
+  <data name="ChangePassword_AtLeastCharactersNotYourUser" xml:space="preserve">
+    <value>{0} 文字以上で、ユーザー名以外にしてください。</value>
+  </data>
+  <data name="ChangePassword_EnterYourCurrentPassword" xml:space="preserve">
+    <value>現在のパスワードを入力してください。</value>
+  </data>
+  <data name="ChangePassword_TheNewPasswordAndItsConfirmation" xml:space="preserve">
+    <value>新しいパスワードと確認が一致しません。</value>
+  </data>
+  <data name="ChooseRepository_YourUserHasAccessToSeveral" xml:space="preserve">
+    <value>あなたのユーザーは複数のリポジトリにアクセスできます。</value>
+  </data>
+  <data name="ChooseRepository_Repository" xml:space="preserve">
+    <value>リポジトリ</value>
+  </data>
+  <data name="ChooseRepository_TheOneYouAreInIs" xml:space="preserve">
+    <value>現在のものが選択されています。</value>
+  </data>
+  <data name="ForgotPassword_WeLlSendYouALink" xml:space="preserve">
+    <value>新しいパスワードを設定するためのリンクをお送りします。</value>
+  </data>
+  <data name="ForgotPassword_UserNameOrEmail" xml:space="preserve">
+    <value>ユーザー名またはメール</value>
+  </data>
+  <data name="ForgotPassword_TheLinkGoesToTheEmail" xml:space="preserve">
+    <value>リンクはユーザーのメール アドレスに送信されます。</value>
+  </data>
+  <data name="ForgotPassword_CheckYourInboxAndTheSpam" xml:space="preserve">
+    <value>受信トレイ (と迷惑メール フォルダー) を確認してください: リンクは 1 回だけ、短時間有効です。</value>
+  </data>
+  <data name="ForgotPassword_SendLink" xml:space="preserve">
+    <value>リンクを送信</value>
+  </data>
+  <data name="ForgotPassword_EnterYourUserNameOrYour" xml:space="preserve">
+    <value>ユーザー名またはメールを入力してください。</value>
+  </data>
+  <data name="Login_SignInAgainToChooseAnother" xml:space="preserve">
+    <value>別のリポジトリを選ぶには再度サインインしてください。</value>
+  </data>
+  <data name="Login_WelcomeTo" xml:space="preserve">
+    <value>{0} へようこそ。</value>
+  </data>
+  <data name="Login_UserName" xml:space="preserve">
+    <value>ユーザー名</value>
+  </data>
+  <data name="Login_Password" xml:space="preserve">
+    <value>パスワード</value>
+  </data>
+  <data name="Logout_Logout" xml:space="preserve">
+    <value>ログアウト ...</value>
+  </data>
+  <data name="Register_CreateAccount" xml:space="preserve">
+    <value>アカウントを作成</value>
+  </data>
+  <data name="Register_RegisterToUse" xml:space="preserve">
+    <value>{0} を使用するには登録してください。</value>
+  </data>
+  <data name="Register_ToSignIn" xml:space="preserve">
+    <value>サインイン用。</value>
+  </data>
+  <data name="Register_FullName" xml:space="preserve">
+    <value>氏名</value>
+  </data>
+  <data name="Register_RegisterUser" xml:space="preserve">
+    <value>ユーザーを登録</value>
+  </data>
+  <data name="ResetPassword_ThisLinkIsNotCompleteAsk" xml:space="preserve">
+    <value>このリンクは不完全です。サインイン ダイアログの「パスワードをお忘れですか?」で新しいリンクを依頼してください。</value>
+  </data>
+  <data name="ResetPassword_YourNewPasswordIsSetAnd" xml:space="preserve">
+    <value>新しいパスワードが設定され、サインインしました。</value>
+  </data>
+  <data name="UserProfile_Account" xml:space="preserve">
+    <value>アカウント</value>
+  </data>
+  <data name="UserProfile_WhoYouAreAndHowTo" xml:space="preserve">
+    <value>あなたが誰で、どう連絡を取るか。</value>
+  </data>
+  <data name="UserProfile_ToSignInOnlyAnAdministrator" xml:space="preserve">
+    <value>サインイン用。変更できるのは管理者のみです。</value>
+  </data>
+  <data name="UserProfile_WhereAForgottenPasswordIsReset" xml:space="preserve">
+    <value>忘れたパスワードをリセットする場所。</value>
+  </data>
+  <data name="UserProfile_NeededToChangeTheEmail" xml:space="preserve">
+    <value>メールの変更に必要です。</value>
+  </data>
+  <data name="UserProfile_EnterYourCurrentPasswordToChange" xml:space="preserve">
+    <value>メールを変更するには現在のパスワードを入力してください。</value>
+  </data>
+  <data name="UserProfile_DoYouWantToLeaveAnd" xml:space="preserve">
+    <value>移動して変更を破棄しますか?</value>
+  </data>
+  <data name="HomeFolders_HomeFolders" xml:space="preserve">
+    <value>ホーム フォルダー</value>
+  </data>
+  <data name="LocalAiProviderEdit_AIProvider" xml:space="preserve">
+    <value>AI プロバイダー</value>
+  </data>
+  <data name="LocalAiProviderEdit_ANewAIProvider" xml:space="preserve">
+    <value>新しい AI プロバイダー。</value>
+  </data>
+  <data name="LocalAiProviderEdit_Alias" xml:space="preserve">
+    <value>エイリアス</value>
+  </data>
+  <data name="LocalAiProviderEdit_TheNameYouChooseItBy" xml:space="preserve">
+    <value>選択に使う名前。</value>
+  </data>
+  <data name="LocalAiProviderEdit_Kind" xml:space="preserve">
+    <value>種類</value>
+  </data>
+  <data name="LocalAiProviderEdit_AChatModelTheAIAssistant" xml:space="preserve">
+    <value>チャット モデル (AI アシスタント) または埋め込みモデル (意味による検索)。</value>
+  </data>
+  <data name="LocalAiProviderEdit_Chat" xml:space="preserve">
+    <value>チャット</value>
+  </data>
+  <data name="LocalAiProviderEdit_Embeddings" xml:space="preserve">
+    <value>埋め込み</value>
+  </data>
+  <data name="LocalAiProviderEdit_Provider" xml:space="preserve">
+    <value>プロバイダー</value>
+  </data>
+  <data name="LocalAiProviderEdit_OnlyOllamaAndOpenAIOfferEmbedding" xml:space="preserve">
+    <value>埋め込みモデルを提供するのは Ollama と OpenAI だけです。</value>
+  </data>
+  <data name="LocalAiProviderEdit_Host" xml:space="preserve">
+    <value>ホスト</value>
+  </data>
+  <data name="LocalAiProviderEdit_WhereOllamaRunsForExampleHttp" xml:space="preserve">
+    <value>Ollama が動作している場所 (例: http://localhost:11434)。</value>
+  </data>
+  <data name="LocalAiProviderEdit_ContextSize" xml:space="preserve">
+    <value>コンテキスト サイズ</value>
+  </data>
+  <data name="LocalAiProviderEdit_WebSearchAPIKey" xml:space="preserve">
+    <value>Web 検索の API キー</value>
+  </data>
+  <data name="LocalAiProviderEdit_RemoveTheSavedWebSearchKey" xml:space="preserve">
+    <value>保存されている Web 検索キーを削除</value>
+  </data>
+  <data name="LocalAiProviderEdit_APIKey" xml:space="preserve">
+    <value>API キー</value>
+  </data>
+  <data name="LocalAiProviderEdit_SavedLeaveItEmptyToKeep" xml:space="preserve">
+    <value>保存済み: そのままにするには空のままにしてください。</value>
+  </data>
+  <data name="LocalAiProviderEdit_TheKeyTheProviderGivesYou" xml:space="preserve">
+    <value>プロバイダーから発行されるキー。暗号化して保存されます。</value>
+  </data>
+  <data name="LocalAiProviderEdit_Test" xml:space="preserve">
+    <value>テスト</value>
+  </data>
+  <data name="LocalAiProviderEdit_Testing" xml:space="preserve">
+    <value>テスト中...</value>
+  </data>
+  <data name="LocalAiProviderEdit_HowMuchTextTheModelReads" xml:space="preserve">
+    <value>モデルが一度に読むテキストの量 (トークン数、例: 131072)。空欄: モデルの既定。変更するたびに Ollama がモデルを再読み込みします。</value>
+  </data>
+  <data name="LocalAiProviderEdit_OptionalTheKeyOfAnOllama" xml:space="preserve">
+    <value>省略可能: アシスタントがインターネットを検索できるようにするための ollama.com アカウントのキー (ollama.com の Web 検索)。モデルは引き続き「ホスト」が示す場所で実行されます。暗号化して保存されます。</value>
+  </data>
+  <data name="LocalAiProviderEdit_TheEmbeddingModelForExampleQwen3" xml:space="preserve">
+    <value>埋め込みモデル。例: qwen3-embedding:0.6b、text-embedding-3-small。</value>
+  </data>
+  <data name="LocalAiProviderEdit_TheModelOfTheProviderFor" xml:space="preserve">
+    <value>プロバイダーのモデル。例: gpt-4o-mini、claude-haiku-4-5、qwen3.5:9b。</value>
+  </data>
+  <data name="LocalAiProviders_AIProviders" xml:space="preserve">
+    <value>AI プロバイダー</value>
+  </data>
+  <data name="LocalAiProviders_TheAIModelsThisComputerUses" xml:space="preserve">
+    <value>このコンピューターが使う AI モデル (OpenAI、Anthropic、Ollama): AI アシスタント用のチャット モデル (最初のものが既定) と、意味による検索用の埋め込みモデル。</value>
+  </data>
+  <data name="LocalAiProviders_AddProvider" xml:space="preserve">
+    <value>プロバイダーを追加</value>
+  </data>
+  <data name="LocalAiProviders_Paid" xml:space="preserve">
+    <value> (有料)</value>
+  </data>
+  <data name="LocalAiProviders_WebSearchKeySaved" xml:space="preserve">
+    <value>Web 検索キーを保存しました</value>
+  </data>
+  <data name="LocalAiProviders_Saved" xml:space="preserve">
+    <value>保存済み</value>
+  </data>
+  <data name="LocalAiProviders_MakeDefault" xml:space="preserve">
+    <value>既定にする</value>
+  </data>
+  <data name="LocalAiProviders_NewAIProvider" xml:space="preserve">
+    <value>新しい AI プロバイダー</value>
+  </data>
+  <data name="LocalAiProviders_EditAIProvider" xml:space="preserve">
+    <value>AI プロバイダーを編集</value>
+  </data>
+  <data name="LocalAiProviders_RemoveTheAIProviderAndIts" xml:space="preserve">
+    <value>AI プロバイダー - {0} - とその API キーを削除しますか?</value>
+  </data>
+  <data name="LocalAiProviders_RemoveAIProvider" xml:space="preserve">
+    <value>AI プロバイダーを削除</value>
+  </data>
+  <data name="LocalEmailSettings_EMail" xml:space="preserve">
+    <value>メール</value>
+  </data>
+  <data name="LocalEmailSettings_TheAccountTheEmailAlarmsAre" xml:space="preserve">
+    <value>メール アラームの送信元アカウント。各リポジトリで有効にします: バックグラウンド ジョブ › スケジュール済み › 設定。Gmail にはアプリ パスワードが必要です (マニュアルを参照)。</value>
+  </data>
+  <data name="LocalEmailSettings_SMTPServer" xml:space="preserve">
+    <value>SMTP サーバー</value>
+  </data>
+  <data name="LocalEmailSettings_Port" xml:space="preserve">
+    <value>ポート</value>
+  </data>
+  <data name="LocalEmailSettings_SenderSAddress" xml:space="preserve">
+    <value>送信者のアドレス</value>
+  </data>
+  <data name="LocalEmailSettings_SenderSName" xml:space="preserve">
+    <value>送信者の名前</value>
+  </data>
+  <data name="LocalEmailSettings_EmptyTheSenderSAddress" xml:space="preserve">
+    <value>空欄: 送信者のアドレス。</value>
+  </data>
+  <data name="LocalEmailSettings_KeptEncrypted" xml:space="preserve">
+    <value>暗号化して保存されます。</value>
+  </data>
+  <data name="LocalEmailSettings_SecureConnectionSSLTLS" xml:space="preserve">
+    <value>セキュリティで保護された接続 (SSL/TLS)</value>
+  </data>
+  <data name="LocalEmailSettings_SaveEMail" xml:space="preserve">
+    <value>メールを保存</value>
+  </data>
+  <data name="LocalRepositories_Repositories" xml:space="preserve">
+    <value>リポジトリ</value>
+  </data>
+  <data name="LocalRepositories_TheNotebooksOfThisComputerUnlinking" xml:space="preserve">
+    <value>このコンピューターのノートブック。リンクを解除しても一覧から外れるだけで、データベースは削除されません。</value>
+  </data>
+  <data name="LocalRepositories_NewRepository" xml:space="preserve">
+    <value>新しいリポジトリ</value>
+  </data>
+  <data name="LocalRepositories_LinkExistingDatabase" xml:space="preserve">
+    <value>既存のデータベースをリンク</value>
+  </data>
+  <data name="LocalRepositories_LinkSQLServer" xml:space="preserve">
+    <value>SQL Server をリンク</value>
+  </data>
+  <data name="LocalRepositories_NotOpen" xml:space="preserve">
+    <value>未オープン</value>
+  </data>
+  <data name="LocalRepositories_Database" xml:space="preserve">
+    <value>データベース</value>
+  </data>
+  <data name="LocalRepositories_ResourcesFolder" xml:space="preserve">
+    <value>リソース フォルダー</value>
+  </data>
+  <data name="LocalRepositories_Rename" xml:space="preserve">
+    <value>名前の変更</value>
+  </data>
+  <data name="LocalRepositories_Unlink" xml:space="preserve">
+    <value>リンク解除</value>
+  </data>
+  <data name="LocalRepositories_UnlinkTheRepositoryItIsOnly" xml:space="preserve">
+    <value>リポジトリ - {0} - のリンクを解除しますか? 一覧から削除されるだけで、そのデータベース ({1}) は削除されません。</value>
+  </data>
+  <data name="LocalRepositoryAdd_DatabaseFile" xml:space="preserve">
+    <value>データベース ファイル</value>
+  </data>
+  <data name="LocalRepositoryAdd_TheFullPathOfTheDb" xml:space="preserve">
+    <value>このコンピューター上の .db ファイルの完全なパス (例: デスクトップ アプリのデータベース)。</value>
+  </data>
+  <data name="LocalRepositoryAdd_ConnectionString" xml:space="preserve">
+    <value>接続文字列</value>
+  </data>
+  <data name="LocalRepositoryAdd_AsInTheDesktopAppIt" xml:space="preserve">
+    <value>デスクトップ アプリと同じです。暗号化して保存されます。</value>
+  </data>
+  <data name="LocalRepositoryAdd_AsTheAppShowsIt" xml:space="preserve">
+    <value>アプリでの表示どおり。</value>
+  </data>
+  <data name="LocalRepositoryAdd_EmptyTheNameKeptInThe" xml:space="preserve">
+    <value>空欄: データベースに保存されている名前。</value>
+  </data>
+  <data name="LocalRepositoryAdd_ORM" xml:space="preserve">
+    <value>ORM</value>
+  </data>
+  <data name="LocalRepositoryAdd_HowTheDatabaseIsReadEntity" xml:space="preserve">
+    <value>データベースの読み取り方法。Dapper が必要とわかっている場合を除き Entity Framework。</value>
+  </data>
+  <data name="LocalRepositoryAdd_WhereTheImagesAndAttachedFiles" xml:space="preserve">
+    <value>ノートの画像と添付ファイルの場所。</value>
+  </data>
+  <data name="LocalRepositoryAdd_InTheDesktopAppTheResources" xml:space="preserve">
+    <value>デスクトップ アプリでは、リポジトリのリソース フォルダー。空欄: データ フォルダー内の新しいフォルダー。</value>
+  </data>
+  <data name="LocalRepositoryAdd_Container" xml:space="preserve">
+    <value>コンテナー</value>
+  </data>
+  <data name="LocalRepositoryAdd_TheFolderInsideItTheDesktop" xml:space="preserve">
+    <value>その中のフォルダー (デスクトップ アプリの既定: KntCntResources)。</value>
+  </data>
+  <data name="LocalRepositoryAdd_Link" xml:space="preserve">
+    <value>リンク</value>
+  </data>
+  <data name="LocalRepositoryAdd_LinkSQLServerDatabase" xml:space="preserve">
+    <value>SQL Server データベースをリンク</value>
+  </data>
+  <data name="LocalRepositoryAdd_ASQLiteDatabaseOfThisComputer" xml:space="preserve">
+    <value>このコンピューターの SQLite データベース。</value>
+  </data>
+  <data name="LocalRepositoryAdd_ADatabaseOfASQLServer" xml:space="preserve">
+    <value>SQL Server のデータベース。</value>
+  </data>
+  <data name="LocalRepositoryAdd_AnEmptySQLiteDatabaseInThe" xml:space="preserve">
+    <value>データ フォルダー内の空の SQLite データベース。</value>
+  </data>
+  <data name="LocalRepositoryRename_KeptInTheRepositorySDatabase" xml:space="preserve">
+    <value>リポジトリのデータベースに保存されます: デスクトップ アプリにも表示されます。</value>
+  </data>
+  <data name="LocalServerSettings_LocalServer" xml:space="preserve">
+    <value>ローカル サーバー</value>
+  </data>
+  <data name="LocalServerSettings_KNoteLocalRunsInThisComputer" xml:space="preserve">
+    <value>KNote Local はこのコンピューターでのみ動作します。ノート、設定、ログはデータ フォルダーにあります。</value>
+  </data>
+  <data name="LocalServerSettings_TheLocalServerHasStoppedTo" xml:space="preserve">
+    <value>ローカル サーバーが停止しました。KNote を再び使うには、ランチャー (KNote アイコン) から開いてください。</value>
+  </data>
+  <data name="LocalServerSettings_Address" xml:space="preserve">
+    <value>アドレス</value>
+  </data>
+  <data name="LocalServerSettings_DataFolder" xml:space="preserve">
+    <value>データ フォルダー</value>
+  </data>
+  <data name="LocalServerSettings_AppliesTheNextTimeTheLocal" xml:space="preserve">
+    <value>ローカル サーバーの次回起動時に適用されます。</value>
+  </data>
+  <data name="LocalServerSettings_StopTheLocalServerKNoteWon" xml:space="preserve">
+    <value>ローカル サーバーを停止しますか? ランチャーから再度開くまで KNote は動作しません。</value>
+  </data>
+  <data name="LocalServerSettings_Stop" xml:space="preserve">
+    <value>停止</value>
+  </data>
+  <data name="LocalSettingsIndex_SettingsOfKNoteLocalInThis" xml:space="preserve">
+    <value>このコンピューターの KNote Local の設定</value>
+  </data>
+  <data name="TraceNoteTypeEdit_EditTraceNoteType" xml:space="preserve">
+    <value>リンクの種類を編集</value>
+  </data>
+  <data name="TraceNoteTypeEdit_LoadingTraceNoteType" xml:space="preserve">
+    <value>リンクの種類を読み込み中 ...</value>
+  </data>
+  <data name="TraceNoteTypeEdit_InvalidTraceNoteTypeIdentifier" xml:space="preserve">
+    <value>リンクの種類の識別子が無効です。</value>
+  </data>
+  <data name="TraceNoteType_ATypeSaysWhatATrace" xml:space="preserve">
+    <value>種類は、2 つのノート間のリンクの意味を示します (依存する、続く、重複する...)。</value>
+  </data>
+  <data name="TraceNoteType_ANewTypeOfTraceBetween" xml:space="preserve">
+    <value>ノート間の新しいリンクの種類。</value>
+  </data>
+  <data name="TraceNoteType_SaveTraceNoteType" xml:space="preserve">
+    <value>リンクの種類を保存。</value>
+  </data>
+  <data name="TraceNoteTypeNew_NewTraceNoteType" xml:space="preserve">
+    <value>新しいリンクの種類</value>
+  </data>
+  <data name="TraceNoteTypesIndex_NewType" xml:space="preserve">
+    <value>新しい種類 ...</value>
+  </data>
+  <data name="TraceNoteTypesIndex_EditType" xml:space="preserve">
+    <value>種類を編集 ...</value>
+  </data>
+  <data name="TraceNoteTypesIndex_DeleteType" xml:space="preserve">
+    <value>種類を削除 ...</value>
+  </data>
+  <data name="TraceNoteTypesIndex_AreYouSureYouWantDelete" xml:space="preserve">
+    <value>リンクの種類 - {0} - を削除してもよろしいですか?</value>
+  </data>
+  <data name="TypeEdit_EditNoteType" xml:space="preserve">
+    <value>ノートの種類を編集</value>
+  </data>
+  <data name="TypeEdit_LoadingNoteType" xml:space="preserve">
+    <value>ノートの種類を読み込み中 ...</value>
+  </data>
+  <data name="TypeEdit_InvalidNoteTypeIdentifier" xml:space="preserve">
+    <value>ノートの種類の識別子が無効です。</value>
+  </data>
+  <data name="Type_ATypeGroupsNotesThatShare" xml:space="preserve">
+    <value>種類は、属性を共有するノートをまとめます。</value>
+  </data>
+  <data name="Type_ANewTypeOfNote" xml:space="preserve">
+    <value>新しいノートの種類。</value>
+  </data>
+  <data name="Type_SaveNoteType" xml:space="preserve">
+    <value>ノートの種類を保存。</value>
+  </data>
+  <data name="TypeNew_NewNoteType" xml:space="preserve">
+    <value>新しいノートの種類</value>
+  </data>
+  <data name="TypesIndex_AreYouSureYouWantDelete" xml:space="preserve">
+    <value>ノートの種類 - {0}) を削除してもよろしいですか?</value>
+  </data>
+  <data name="UserEdit_EditUser" xml:space="preserve">
+    <value>ユーザーを編集</value>
+  </data>
+  <data name="UserEdit_InvalidUserIdentifier" xml:space="preserve">
+    <value>ユーザーの識別子が無効です。</value>
+  </data>
+  <data name="User_WhoTheUserIsAndHow" xml:space="preserve">
+    <value>ユーザーが誰で、どう連絡を取るか。</value>
+  </data>
+  <data name="User_Roles" xml:space="preserve">
+    <value>ロール</value>
+  </data>
+  <data name="User_WhatTheUserCanDoThe" xml:space="preserve">
+    <value>ユーザーができること。選択した中で最も高いロールが適用されます。</value>
+  </data>
+  <data name="User_ANewUserOfTheApp" xml:space="preserve">
+    <value>アプリの新しいユーザー。</value>
+  </data>
+  <data name="User_ReadsTheNotes" xml:space="preserve">
+    <value>ノートを読みます。</value>
+  </data>
+  <data name="User_CreatesAndEditsNotesAndUses" xml:space="preserve">
+    <value>ノートを作成・編集し、AI アシスタントを使用します。</value>
+  </data>
+  <data name="User_AlsoManagesFoldersAndNoteTypes" xml:space="preserve">
+    <value>フォルダーとノートの種類も管理します。</value>
+  </data>
+  <data name="User_ManagesEverythingUsersIncluded" xml:space="preserve">
+    <value>ユーザーを含め、すべてを管理します。</value>
+  </data>
+  <data name="User_SaveUser" xml:space="preserve">
+    <value>ユーザーを保存。</value>
+  </data>
+  <data name="UserNew_NewUser" xml:space="preserve">
+    <value>新しいユーザー</value>
+  </data>
+  <data name="UserSetPassword_TheSessionsTheUserHasOpen" xml:space="preserve">
+    <value>ユーザーが開いているセッションは閉じられます。新しいパスワードは安全な方法で伝えてください。</value>
+  </data>
+  <data name="UsersIndex_NewUser" xml:space="preserve">
+    <value>新しいユーザー ...</value>
+  </data>
+  <data name="UsersIndex_EditUser" xml:space="preserve">
+    <value>ユーザーを編集 ...</value>
+  </data>
+  <data name="UsersIndex_DeleteUser" xml:space="preserve">
+    <value>ユーザーを削除 ...</value>
+  </data>
+  <data name="UsersIndex_AreYouSureYouWantDelete" xml:space="preserve">
+    <value>ユーザー - {0} - ({1}) を削除してもよろしいですか?</value>
+  </data>
+  <data name="ResetPassword_SetIn" xml:space="preserve">
+    <value>新しいパスワードが設定されました: {0}。</value>
+  </data>
+  <data name="NoteKResources_CountOne" xml:space="preserve">
+    <value>リソース {0} 件</value>
+  </data>
+  <data name="NoteKResources_CountMany" xml:space="preserve">
+    <value>リソース {0} 件</value>
+  </data>
+  <data name="NoteKTasks_CountOne" xml:space="preserve">
+    <value>タスク {0} 件</value>
+  </data>
+  <data name="NoteKTasks_CountMany" xml:space="preserve">
+    <value>タスク {0} 件</value>
+  </data>
+  <data name="NoteKMessages_CountOne" xml:space="preserve">
+    <value>アラーム {0} 件</value>
+  </data>
+  <data name="NoteKMessages_CountMany" xml:space="preserve">
+    <value>アラーム {0} 件</value>
+  </data>
+  <data name="NoteTraceNotes_CountOne" xml:space="preserve">
+    <value>リンク {0} 件</value>
+  </data>
+  <data name="NoteTraceNotes_CountMany" xml:space="preserve">
+    <value>リンク {0} 件</value>
+  </data>
+  <data name="NotesAlarmsCalendar_ActivationsOne" xml:space="preserve">
+    <value>{0} 回の作動</value>
+  </data>
+  <data name="NotesAlarmsCalendar_ActivationsMany" xml:space="preserve">
+    <value>{0} 回の作動</value>
+  </data>
+  <data name="AlarmNoticesPanel_CountOne" xml:space="preserve">
+    <value>通知 {0} 件</value>
+  </data>
+  <data name="AlarmNoticesPanel_CountMany" xml:space="preserve">
+    <value>通知 {0} 件</value>
+  </data>
+  <data name="Attribute_ValuesCountOne" xml:space="preserve">
+    <value>値 {0} 件</value>
+  </data>
+  <data name="Attribute_ValuesCountMany" xml:space="preserve">
+    <value>値 {0} 件</value>
+  </data>
+  <data name="SearchEvaluation_QueriesOne" xml:space="preserve">
+    <value>クエリ {0} 件</value>
+  </data>
+  <data name="SearchEvaluation_QueriesMany" xml:space="preserve">
+    <value>クエリ {0} 件</value>
+  </data>
+  <data name="NotesTasksPanel_DaysOne" xml:space="preserve">
+    <value>{0} 日</value>
+  </data>
+  <data name="NotesTasksPanel_DaysMany" xml:space="preserve">
+    <value>{0} 日</value>
+  </data>
+  <data name="NotesTasksPanel_WeeksOne" xml:space="preserve">
+    <value>{0} 週間</value>
+  </data>
+  <data name="NotesTasksPanel_WeeksMany" xml:space="preserve">
+    <value>{0} 週間</value>
+  </data>
+  <data name="NotesTasksPanel_MonthsOne" xml:space="preserve">
+    <value>{0} か月</value>
+  </data>
+  <data name="NotesTasksPanel_MonthsMany" xml:space="preserve">
+    <value>{0} か月</value>
+  </data>
+  <data name="NotesTasksPanel_Back" xml:space="preserve">
+    <value>{0}戻る</value>
+  </data>
+  <data name="NotesTasksPanel_Forward" xml:space="preserve">
+    <value>{0}進む</value>
+  </data>
+  <data name="FolderNotesOrderEditor_DirectionAscending" xml:space="preserve">
+    <value>昇順</value>
+  </data>
+  <data name="FolderNotesOrderEditor_DirectionDescending" xml:space="preserve">
+    <value>降順</value>
+  </data>
+  <data name="NoteKTasks_ResolvedOne" xml:space="preserve">
+    <value> · {0} 件解決済み</value>
+  </data>
+  <data name="NoteKMessages_ActivatedOne" xml:space="preserve">
+    <value> · {0} 件有効</value>
+  </data>
+  <data name="FolderDialogs_No" xml:space="preserve">
+    <value>いいえ</value>
+  </data>
+  <data name="Schedule_TimeOfDay" xml:space="preserve">
+    <value>時刻</value>
+  </data>
+  <data name="ChatRoom_NoMessagesYet" xml:space="preserve">
+    <value>まだメッセージがありません。最初の1件を書いてください。</value>
+  </data>
+  <data name="NotesFilter_FilteredNotes" xml:space="preserve">
+    <value>絞り込んだノート</value>
+  </data>
+  <data name="NotesList_NoNotesYet" xml:space="preserve">
+    <value>ここにはまだノートがありません</value>
+  </data>
+  <data name="NoteTraceNotes_EditRelation" xml:space="preserve">
+    <value>リンクを編集</value>
+  </data>
+  <data name="NoteTraceNotes_RemoveRelation" xml:space="preserve">
+    <value>リンクを削除</value>
+  </data>
+  <data name="EntityList_CouldNotBeLoaded" xml:space="preserve">
+    <value>リストを読み込めませんでした。</value>
+  </data>
+  <data name="KntActionsMenu_Actions" xml:space="preserve">
+    <value>操作 ...</value>
+  </data>
+  <data name="KntFolderPicker_ResetFolder" xml:space="preserve">
+    <value>フォルダーをリセット</value>
+  </data>
+  <data name="KntReportPreview_Generating" xml:space="preserve">
+    <value>レポートを作成中 ...</value>
+  </data>
+</root>

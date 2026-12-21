@@ -2,6 +2,7 @@ using System.Net.Http.Json;
 using KNote.Client.AppStoreService.ClientDataServices.Base;
 using KNote.Model;
 using KNote.Model.Dto;
+using KNote.Client.Resources;
 
 namespace KNote.Client.AppStoreService.ClientDataServices;
 
@@ -13,24 +14,24 @@ public class TraceNoteTypeWebApiService : BaseService, ITraceNoteTypeWebApiServi
     }
 
     public Task<Result<List<TraceNoteTypeDto>>> GetAllAsync(CancellationToken cancellationToken = default) =>
-        SendAsync<List<TraceNoteTypeDto>>(ct => _httpClient.GetAsync($"api/tracenotetypes", ct), "Get trace note types",
+        SendAsync<List<TraceNoteTypeDto>>(ct => _httpClient.GetAsync($"api/tracenotetypes", ct), WebTexts.TraceNoteTypeWebApi_GetTraceNoteTypes,
             cancellationToken: cancellationToken);
 
     public Task<Result<TraceNoteTypeDto>> GetAsync(Guid id, CancellationToken cancellationToken = default) =>
-        SendAsync<TraceNoteTypeDto>(ct => _httpClient.GetAsync($"api/tracenotetypes/{id}", ct), "Get trace note type",
+        SendAsync<TraceNoteTypeDto>(ct => _httpClient.GetAsync($"api/tracenotetypes/{id}", ct), WebTexts.TraceNoteTypeWebApi_GetTraceNoteType,
             cancellationToken: cancellationToken);
 
     public Task<Result<TraceNoteTypeDto>> SaveAsync(TraceNoteTypeDto traceNoteType, CancellationToken cancellationToken = default) =>
         SendAsync<TraceNoteTypeDto>(ct => traceNoteType.TraceNoteTypeId == Guid.Empty
                 ? _httpClient.PostAsJsonAsync($"api/tracenotetypes", traceNoteType, ct)
                 : _httpClient.PutAsJsonAsync($"api/tracenotetypes", traceNoteType, ct),
-            "Save trace note type", true, cancellationToken);
+            WebTexts.TraceNoteTypeWebApi_SaveTraceNoteType, true, cancellationToken);
 
     public Task<Result<TraceNoteTypeDto>> DeleteAsync(Guid id, CancellationToken cancellationToken = default) =>
-        SendAsync<TraceNoteTypeDto>(ct => _httpClient.DeleteAsync($"api/tracenotetypes/{id}", ct), "Delete trace note type", true,
+        SendAsync<TraceNoteTypeDto>(ct => _httpClient.DeleteAsync($"api/tracenotetypes/{id}", ct), WebTexts.TraceNoteTypeWebApi_DeleteTraceNoteType, true,
             cancellationToken);
 
     public Task<Result<TraceNoteTypeDto>> AddSystemTypeAsync(string name, CancellationToken cancellationToken = default) =>
-        SendAsync<TraceNoteTypeDto>(ct => _httpClient.PostAsync($"api/tracenotetypes/system/{Uri.EscapeDataString(name)}", null, ct), "Add trace note type", true,
+        SendAsync<TraceNoteTypeDto>(ct => _httpClient.PostAsync($"api/tracenotetypes/system/{Uri.EscapeDataString(name)}", null, ct), WebTexts.TraceNoteTypeWebApi_AddTraceNoteType, true,
             cancellationToken);
 }

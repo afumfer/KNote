@@ -3,17 +3,17 @@
 @inject IStore store
 @inject DialogService dialogService
 
-<KntDialogFrame Icon="database" Title="Rename repository" Subtitle="@Repository.Name" OnClose="() => dialogService.Close(null)">
+<KntDialogFrame Icon="database" Title="@WebTexts.LocalWebApi_RenameRepository" Subtitle="@Repository.Name" OnClose="() => dialogService.Close(null)">
     <ChildContent>
-        <KntFormSection Icon="badge" Title="Name" Description="Kept in the repository's database: the desktop app shows it too.">
-            <KntField Label="Name" Component="Name" Required="true">
+        <KntFormSection Icon="badge" Title="@WebTexts.Folder_Name" Description="@WebTexts.LocalRepositoryRename_KeptInTheRepositorySDatabase">
+            <KntField Label="@WebTexts.Folder_Name" Component="Name" Required="true">
                 <RadzenTextBox Name="Name" @bind-Value="@name" />
             </KntField>
         </KntFormSection>
     </ChildContent>
     <Footer>
-        <RadzenButton Text="Cancel" Click="() => dialogService.Close(null)" ButtonStyle="ButtonStyle.Base" Variant="Variant.Text" Disabled="@saving.IsBusy" />
-        <RadzenButton Text="Save" Icon="save" Click="OnSave" ButtonStyle="ButtonStyle.Primary" IsBusy="@saving.IsBusy" />
+        <RadzenButton Text="@WebTexts.Folder_Cancel" Click="() => dialogService.Close(null)" ButtonStyle="ButtonStyle.Base" Variant="Variant.Text" Disabled="@saving.IsBusy" />
+        <RadzenButton Text="@WebTexts.Folder_Save" Icon="save" Click="OnSave" ButtonStyle="ButtonStyle.Primary" IsBusy="@saving.IsBusy" />
     </Footer>
 </KntDialogFrame>
 

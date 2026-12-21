@@ -1,4 +1,5 @@
 ﻿using KNote.ClientWin.Core;
+using KNote.ClientWin.Resources;
 using KNote.ClientWin.Views;
 using KNote.Model;
 using KNote.Model.Dto;
@@ -100,7 +101,7 @@ public class KntScriptConsoleCtrl : CtrlViewBase<IViewBase>
     {
         KntScriptInOutDevice.Clear();
         Store.RunCSCode(code, false);
-        KntScriptInOutDevice.Print("\r\n\r\n----\r\nCS code executed.");
+        PrintCodeExecuted("C#");
     }
 
     public void RunPyCode(string code) => RunScriptInteractive(code, "py", "python {0}");
@@ -109,7 +110,7 @@ public class KntScriptConsoleCtrl : CtrlViewBase<IViewBase>
     {
         KntScriptInOutDevice.Clear();
         Store.RunPyCode(code, false);
-        KntScriptInOutDevice.Print("\r\n\r\n----\r\nPython code executed.");
+        PrintCodeExecuted("Python");
     }
 
     public void RunJsCode(string code) => RunScriptInteractive(code, "js", "node {0}");
@@ -118,14 +119,14 @@ public class KntScriptConsoleCtrl : CtrlViewBase<IViewBase>
     {
         KntScriptInOutDevice.Clear();
         Store.RunJsCode(code, false);
-        KntScriptInOutDevice.Print("\r\n\r\n----\r\nJavaScript code executed.");
+        PrintCodeExecuted("JavaScript");
     }
 
     public async Task RunNaturalLanguageCode(string prompt)
     {
         KntScriptInOutDevice.Clear();
         await Store.RunNaturalLanguageCode(prompt);
-        KntScriptInOutDevice.Print("Natural language prompt sent to the KNote AI Assistant - see its window for the response.");
+        KntScriptInOutDevice.Print(WinTexts.KntScriptConsole_PromptSent);
     }
 
     // Same catalog as NoteEditorCtrl.GetCatalogCode. The console has no repository of its own, so
@@ -135,11 +136,11 @@ public class KntScriptConsoleCtrl : CtrlViewBase<IViewBase>
         var serviceRef = Store.GetAssistantServiceRef() ?? Store.ActiveFolderWithServiceRef?.ServiceRef;
         if (serviceRef == null)
         {
-            View.ShowInfo("There is no repository available to look for code snippets.");
+            View.ShowInfo(WinTexts.KntScriptConsole_NoRepositoryForSnippets);
             return null;
         }
 
-        return await Store.GetCatalogItem(serviceRef, KntConst.CodeTag, "Select code snippet");
+        return await Store.GetCatalogItem(serviceRef, KntConst.CodeTag, WinTexts.NoteEditor_SelectCodeSnippet);
     }
 
     // Forwarded to the running process's stdin - a no-op if none is active. The view is
@@ -178,9 +179,12 @@ public class KntScriptConsoleCtrl : CtrlViewBase<IViewBase>
         session.Start();
     }
 
+    private void PrintCodeExecuted(string language) =>
+        KntScriptInOutDevice.Print($"\r\n\r\n----\r\n{string.Format(WinTexts.KntScriptConsole_CodeExecuted, language)}");
+
     private void Session_Exited(object sender, int exitCode)
     {
-        KntScriptInOutDevice.Print($"\r\n----\r\nProcess exited (code {exitCode}).", newLine: true);
+        KntScriptInOutDevice.Print($"\r\n----\r\n{string.Format(WinTexts.KntScriptConsole_ProcessExited, exitCode)}", newLine: true);
         ScriptExited?.Invoke(this, exitCode);
     }
 

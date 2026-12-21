@@ -8,14 +8,14 @@
 @inject TooltipService tooltipService
 
 <KntFormSection Icon="@KntSections.AtlasSemanticIndex.Icon" Title="@KntSections.AtlasSemanticIndex.Text"
-                Description="The meaning of every note (its data, text, tasks and described resources), calculated with the repository's embedding model, that the search by meaning uses. The notes that change are updated before each search by meaning or with Update now.">
+                Description="@WebTexts.AtlasSemanticIndex_TheMeaningOfEveryNoteIts">
     @if (status == null)
     {
         @if (loadFailed)
         {
             <div class="knt-load-error">
-                <span class="knt-load-error-text">The status of the index could not be read.</span>
-                <RadzenButton Text="Retry" Icon="refresh" Size="ButtonSize.Small" Click="RefreshAsync" />
+                <span class="knt-load-error-text">@WebTexts.AtlasSemanticIndex_TheStatusOfTheIndexCould</span>
+                <RadzenButton Text="@WebTexts.FoldersIndex_Retry" Icon="refresh" Size="ButtonSize.Small" Click="RefreshAsync" />
             </div>
         }
         else
@@ -25,12 +25,12 @@
     }
     else if (status.IndexKey == null)
     {
-        <RadzenText TextStyle="TextStyle.Body2">The repository has no embedding model: choose one above to create its index.</RadzenText>
+        <RadzenText TextStyle="TextStyle.Body2">@WebTexts.AtlasSemanticIndex_TheRepositoryHasNoEmbeddingModel</RadzenText>
     }
     else
     {
         <RadzenStack Gap="0.25rem">
-            <RadzenText TextStyle="TextStyle.Body2"><b>@SemanticIndexTexts.Status(status)</b> · model @status.IndexKey</RadzenText>
+            <RadzenText TextStyle="TextStyle.Body2"><b>@SemanticIndexTexts.Status(status)</b> @string.Format(WebTexts.AtlasSemanticIndex_Model, status.IndexKey)</RadzenText>
             <RadzenText TextStyle="TextStyle.Body2">@SemanticIndexTexts.Counts(status)</RadzenText>
             @if (SemanticIndexTexts.LastCreation(status) is string lastCreation)
             {
@@ -40,7 +40,7 @@
         @if (!status.EmbeddingModelAvailable)
         {
             <RadzenAlert AlertStyle="AlertStyle.Warning" Shade="Shade.Lighter" Variant="Variant.Flat" AllowClose="false" Size="AlertSize.Small">
-                This server has no embeddings provider with the model @status.EmbeddingModel: the index cannot be created or updated here.
+                @string.Format(WebTexts.AtlasSemanticIndex_NoEmbeddingsProvider, status.EmbeddingModel)
             </RadzenAlert>
         }
 
@@ -76,16 +76,16 @@
         <RadzenStack Orientation="Orientation.Horizontal" JustifyContent="JustifyContent.End" Gap="0.5rem" class="rz-mt-2">
             @if (Running)
             {
-                <RadzenButton Text="Cancel" Icon="stop" Size="ButtonSize.Small" ButtonStyle="ButtonStyle.Secondary" Click="OnCancel" IsBusy="@acting.IsBusy" />
+                <RadzenButton Text="@WebTexts.Folder_Cancel" Icon="stop" Size="ButtonSize.Small" ButtonStyle="ButtonStyle.Secondary" Click="OnCancel" IsBusy="@acting.IsBusy" />
             }
             else
             {
                 @if (status.Status != EnumSemanticIndexStatus.None)
                 {
-                    <RadzenButton Text="Rebuild" Icon="restart_alt" Size="ButtonSize.Small" ButtonStyle="ButtonStyle.Secondary"
+                    <RadzenButton Text="@WebTexts.AtlasSemanticIndex_Rebuild" Icon="restart_alt" Size="ButtonSize.Small" ButtonStyle="ButtonStyle.Secondary"
                                   Disabled="@(!status.EmbeddingModelAvailable)" Click="@(() => OnRun(true))" IsBusy="@acting.IsBusy" />
                 }
-                <RadzenButton Text="@(status.Status == EnumSemanticIndexStatus.None ? "Create index" : "Update now")" Icon="play_arrow" Size="ButtonSize.Small"
+                <RadzenButton Text="@(status.Status == EnumSemanticIndexStatus.None ? WebTexts.AtlasSemanticIndex_CreateIndex : WebTexts.AtlasSemanticIndex_UpdateNow)" Icon="play_arrow" Size="ButtonSize.Small"
                               Disabled="@(!status.EmbeddingModelAvailable || status.Status == EnumSemanticIndexStatus.Ready && status.PendingNotes == 0)"
                               Click="@(() => OnRun(false))" IsBusy="@acting.IsBusy" />
             }
@@ -94,13 +94,13 @@
 
     @if (status?.OtherIndexes.Count > 0)
     {
-        <RadzenText TextStyle="TextStyle.Body2" class="rz-mt-3"><b>Indexes of other models</b> (kept to compare them)</RadzenText>
+        <RadzenText TextStyle="TextStyle.Body2" class="rz-mt-3"><b>@WebTexts.AtlasSemanticIndex_IndexesOfOtherModels</b> @WebTexts.AtlasSemanticIndex_KeptToCompare</RadzenText>
         @foreach (var other in status.OtherIndexes)
         {
             <RadzenStack Orientation="Orientation.Horizontal" AlignItems="AlignItems.Center" Gap="0.5rem">
-                <RadzenText TextStyle="TextStyle.Body2" Style="flex: 1;">@other.IndexKey · @other.Notes notes · @other.Chunks fragments</RadzenText>
+                <RadzenText TextStyle="TextStyle.Body2" Style="flex: 1;">@string.Format(WebTexts.AtlasSemanticIndex_NotesFragments, other.IndexKey, other.Notes, other.Chunks)</RadzenText>
                 <RadzenButton Icon="delete" Size="ButtonSize.ExtraSmall" ButtonStyle="ButtonStyle.Danger" Variant="Variant.Text"
-                              MouseEnter="@(args => tooltipService.Open(args, "Remove this index"))"
+                              MouseEnter="@(args => tooltipService.Open(args, WebTexts.AtlasSemanticIndex_RemoveThisIndex))"
                               Click="@(() => OnDelete(other))" Disabled="@acting.IsBusy" />
             </RadzenStack>
         }
@@ -166,7 +166,7 @@
     {
         var paid = installation.EmbeddingModels.Any(m => m.IsPaid && string.Equals(m.Model, status!.EmbeddingModel, StringComparison.OrdinalIgnoreCase));
         return await dialogService.Confirm(SemanticIndexTexts.RunConfirmation(status!, rebuild, paid), SemanticIndexTexts.RunTitle(status!, rebuild),
-            new ConfirmOptions { OkButtonText = "Start", CancelButtonText = "Cancel" }) == true;
+            new ConfirmOptions { OkButtonText = WebTexts.NoteTaskEditor_Start, CancelButtonText = WebTexts.Folder_Cancel }) == true;
     }
 
     private Task OnCancel() => acting.RunAsync(async () =>
@@ -177,8 +177,8 @@
 
     private Task OnDelete(SemanticIndexModelDto index) => acting.RunAsync(async () =>
     {
-        var confirmed = await dialogService.Confirm($"Remove the index of the model {index.IndexKey} ({index.Chunks} fragments)?",
-            "Remove an index", new ConfirmOptions { OkButtonText = "Remove", CancelButtonText = "Cancel" });
+        var confirmed = await dialogService.Confirm(string.Format(WebTexts.AtlasSemanticIndex_RemoveTheIndexOfTheModel, index.IndexKey, index.Chunks),
+            WebTexts.AtlasSemanticIndex_RemoveAnIndex, new ConfirmOptions { OkButtonText = WebTexts.DeletedNotesDialog_Remove, CancelButtonText = WebTexts.Folder_Cancel });
         if (confirmed != true)
             return;
         if ((await store.SemanticSearch.DeleteModelIndexAsync(index.IndexKey)).IsValid)

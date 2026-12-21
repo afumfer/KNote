@@ -1,0 +1,600 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <resheader name="resmimetype">
+    <value>text/microsoft-resx</value>
+  </resheader>
+  <resheader name="version">
+    <value>2.0</value>
+  </resheader>
+  <resheader name="reader">
+    <value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <resheader name="writer">
+    <value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <data name="EditHtmlForm_BOK" xml:space="preserve">
+    <value>確定(&amp;O)</value>
+  </data>
+  <data name="EditHtmlForm_BCancel" xml:space="preserve">
+    <value>取消(&amp;C)</value>
+  </data>
+  <data name="EditHtmlForm_Text" xml:space="preserve">
+    <value>Html</value>
+  </data>
+  <data name="EnterHrefForm_BInsert" xml:space="preserve">
+    <value>插入 Href</value>
+  </data>
+  <data name="EnterHrefForm_BRemove" xml:space="preserve">
+    <value>移除 Href</value>
+  </data>
+  <data name="EnterHrefForm_BCancel" xml:space="preserve">
+    <value>取消</value>
+  </data>
+  <data name="EnterHrefForm_LabelText" xml:space="preserve">
+    <value>文字:</value>
+  </data>
+  <data name="EnterHrefForm_LabelHref" xml:space="preserve">
+    <value>Href：</value>
+  </data>
+  <data name="EnterHrefForm_LabelTarget" xml:space="preserve">
+    <value>目標:</value>
+  </data>
+  <data name="EnterHrefForm_Text" xml:space="preserve">
+    <value>輸入 Href</value>
+  </data>
+  <data name="EnterImageForm_BInsert" xml:space="preserve">
+    <value>插入影像</value>
+  </data>
+  <data name="EnterImageForm_BCancel" xml:space="preserve">
+    <value>取消</value>
+  </data>
+  <data name="EnterImageForm_LabelText" xml:space="preserve">
+    <value>文字:</value>
+  </data>
+  <data name="EnterImageForm_LabelHref" xml:space="preserve">
+    <value>Href：</value>
+  </data>
+  <data name="EnterImageForm_LabelAlign" xml:space="preserve">
+    <value>對齊：</value>
+  </data>
+  <data name="EnterImageForm_Text" xml:space="preserve">
+    <value>輸入影像</value>
+  </data>
+  <data name="FindReplaceForm_TabFind" xml:space="preserve">
+    <value>尋找</value>
+  </data>
+  <data name="FindReplaceForm_TabFind_ToolTipText" xml:space="preserve">
+    <value>尋找文字</value>
+  </data>
+  <data name="FindReplaceForm_TabReplace" xml:space="preserve">
+    <value>取代</value>
+  </data>
+  <data name="FindReplaceForm_TabReplace_ToolTipText" xml:space="preserve">
+    <value>尋找與取代文字</value>
+  </data>
+  <data name="FindReplaceForm_LabelFind" xml:space="preserve">
+    <value>尋找目標：</value>
+  </data>
+  <data name="FindReplaceForm_BCancel" xml:space="preserve">
+    <value>取消</value>
+  </data>
+  <data name="FindReplaceForm_BFindNext" xml:space="preserve">
+    <value>尋找下一個</value>
+  </data>
+  <data name="FindReplaceForm_LabelReplace" xml:space="preserve">
+    <value>取代為:</value>
+  </data>
+  <data name="FindReplaceForm_BReplaceAll" xml:space="preserve">
+    <value>全部取代</value>
+  </data>
+  <data name="FindReplaceForm_BReplace" xml:space="preserve">
+    <value>取代</value>
+  </data>
+  <data name="FindReplaceForm_BOptions" xml:space="preserve">
+    <value>選項</value>
+  </data>
+  <data name="FindReplaceForm_OptionMatchCase" xml:space="preserve">
+    <value>大小寫須相符</value>
+  </data>
+  <data name="FindReplaceForm_OptionMatchWhole" xml:space="preserve">
+    <value>全字拼寫須相符</value>
+  </data>
+  <data name="FindReplaceForm_Text" xml:space="preserve">
+    <value>尋找與取代</value>
+  </data>
+  <data name="FontAttributeForm_BCancel" xml:space="preserve">
+    <value>取消</value>
+  </data>
+  <data name="FontAttributeForm_BApply" xml:space="preserve">
+    <value>套用</value>
+  </data>
+  <data name="FontAttributeForm_CheckBold" xml:space="preserve">
+    <value>粗體</value>
+  </data>
+  <data name="FontAttributeForm_CheckUnderline" xml:space="preserve">
+    <value>底線</value>
+  </data>
+  <data name="FontAttributeForm_CheckItalic" xml:space="preserve">
+    <value>斜體</value>
+  </data>
+  <data name="FontAttributeForm_LabelSize" xml:space="preserve">
+    <value>字型大小</value>
+  </data>
+  <data name="FontAttributeForm_CheckStrikeout" xml:space="preserve">
+    <value>刪除線</value>
+  </data>
+  <data name="FontAttributeForm_CheckSubscript" xml:space="preserve">
+    <value>下標</value>
+  </data>
+  <data name="FontAttributeForm_CheckSuperscript" xml:space="preserve">
+    <value>上標</value>
+  </data>
+  <data name="FontAttributeForm_LabelName" xml:space="preserve">
+    <value>字型名稱</value>
+  </data>
+  <data name="FontAttributeForm_LabelSample" xml:space="preserve">
+    <value>範例 AaZa</value>
+  </data>
+  <data name="FontAttributeForm_Text" xml:space="preserve">
+    <value>字型屬性</value>
+  </data>
+  <data name="TablePropertyForm_BCancel" xml:space="preserve">
+    <value>取消</value>
+  </data>
+  <data name="TablePropertyForm_BInsert" xml:space="preserve">
+    <value>插入</value>
+  </data>
+  <data name="TablePropertyForm_GroupCaption" xml:space="preserve">
+    <value>標題屬性</value>
+  </data>
+  <data name="TablePropertyForm_LabelLocation" xml:space="preserve">
+    <value>位置：</value>
+  </data>
+  <data name="TablePropertyForm_LabelCaptionAlign" xml:space="preserve">
+    <value>對齊方式：</value>
+  </data>
+  <data name="TablePropertyForm_LabelCaption" xml:space="preserve">
+    <value>標題：</value>
+  </data>
+  <data name="TablePropertyForm_GroupLayout" xml:space="preserve">
+    <value>儲存格屬性</value>
+  </data>
+  <data name="TablePropertyForm_LabelSpacing" xml:space="preserve">
+    <value>儲存格間距：</value>
+  </data>
+  <data name="TablePropertyForm_LabelPadding" xml:space="preserve">
+    <value>儲存格邊距：</value>
+  </data>
+  <data name="TablePropertyForm_LabelRowColumn" xml:space="preserve">
+    <value>列和欄 :</value>
+  </data>
+  <data name="TablePropertyForm_RadioWidthPixel" xml:space="preserve">
+    <value>像素</value>
+  </data>
+  <data name="TablePropertyForm_RadioWidthPercent" xml:space="preserve">
+    <value>百分比</value>
+  </data>
+  <data name="TablePropertyForm_LabelWidth" xml:space="preserve">
+    <value>寬度 :</value>
+  </data>
+  <data name="TablePropertyForm_GroupTable" xml:space="preserve">
+    <value>表格屬性</value>
+  </data>
+  <data name="TablePropertyForm_LabelBorderAlign" xml:space="preserve">
+    <value>對齊方式：</value>
+  </data>
+  <data name="TablePropertyForm_LabelBorderSize" xml:space="preserve">
+    <value>框線：</value>
+  </data>
+  <data name="TablePropertyForm_Text" xml:space="preserve">
+    <value>表格屬性</value>
+  </data>
+  <data name="HtmlEditorControl_ToolstripTextCut" xml:space="preserve">
+    <value>剪下</value>
+  </data>
+  <data name="HtmlEditorControl_ToolstripTextCut_ToolTipText" xml:space="preserve">
+    <value>剪下</value>
+  </data>
+  <data name="HtmlEditorControl_ToolstripTextCopy" xml:space="preserve">
+    <value>複製</value>
+  </data>
+  <data name="HtmlEditorControl_ToolstripTextCopy_ToolTipText" xml:space="preserve">
+    <value>複製</value>
+  </data>
+  <data name="HtmlEditorControl_ToolstripTextPaste" xml:space="preserve">
+    <value>貼上</value>
+  </data>
+  <data name="HtmlEditorControl_ToolstripTextPaste_ToolTipText" xml:space="preserve">
+    <value>貼上</value>
+  </data>
+  <data name="HtmlEditorControl_ToolstripEditUndo" xml:space="preserve">
+    <value>復原</value>
+  </data>
+  <data name="HtmlEditorControl_ToolstripEditUndo_ToolTipText" xml:space="preserve">
+    <value>復原</value>
+  </data>
+  <data name="HtmlEditorControl_ToolstripEditRedo" xml:space="preserve">
+    <value>取消復原</value>
+  </data>
+  <data name="HtmlEditorControl_ToolstripEditRedo_ToolTipText" xml:space="preserve">
+    <value>取消復原</value>
+  </data>
+  <data name="HtmlEditorControl_ToolstripFormatBold" xml:space="preserve">
+    <value>粗體</value>
+  </data>
+  <data name="HtmlEditorControl_ToolstripFormatBold_ToolTipText" xml:space="preserve">
+    <value>粗體</value>
+  </data>
+  <data name="HtmlEditorControl_ToolstripFormatUnderline" xml:space="preserve">
+    <value>底線</value>
+  </data>
+  <data name="HtmlEditorControl_ToolstripFormatUnderline_ToolTipText" xml:space="preserve">
+    <value>底線</value>
+  </data>
+  <data name="HtmlEditorControl_ToolstripFormatItalic" xml:space="preserve">
+    <value>斜體</value>
+  </data>
+  <data name="HtmlEditorControl_ToolstripFormatItalic_ToolTipText" xml:space="preserve">
+    <value>斜體</value>
+  </data>
+  <data name="HtmlEditorControl_ToolstripFontDialog" xml:space="preserve">
+    <value>編輯字型</value>
+  </data>
+  <data name="HtmlEditorControl_ToolstripFontDialog_ToolTipText" xml:space="preserve">
+    <value>編輯字型</value>
+  </data>
+  <data name="HtmlEditorControl_ToolstripFontNormal" xml:space="preserve">
+    <value>一般</value>
+  </data>
+  <data name="HtmlEditorControl_ToolstripColorDialog" xml:space="preserve">
+    <value>編輯色彩</value>
+  </data>
+  <data name="HtmlEditorControl_ToolstripColorDialog_ToolTipText" xml:space="preserve">
+    <value>編輯色彩</value>
+  </data>
+  <data name="HtmlEditorControl_ToolstripFontIncrease" xml:space="preserve">
+    <value>放大字型</value>
+  </data>
+  <data name="HtmlEditorControl_ToolstripFontIncrease_ToolTipText" xml:space="preserve">
+    <value>放大字型</value>
+  </data>
+  <data name="HtmlEditorControl_ToolstripFontDecrease" xml:space="preserve">
+    <value>縮小字型</value>
+  </data>
+  <data name="HtmlEditorControl_ToolstripFontDecrease_ToolTipText" xml:space="preserve">
+    <value>縮小字型</value>
+  </data>
+  <data name="HtmlEditorControl_ToolstripJustifyLeft" xml:space="preserve">
+    <value>靠左對齊</value>
+  </data>
+  <data name="HtmlEditorControl_ToolstripJustifyLeft_ToolTipText" xml:space="preserve">
+    <value>靠左對齊</value>
+  </data>
+  <data name="HtmlEditorControl_ToolstripJustifyCenter" xml:space="preserve">
+    <value>置中對齊</value>
+  </data>
+  <data name="HtmlEditorControl_ToolstripJustifyCenter_ToolTipText" xml:space="preserve">
+    <value>置中對齊</value>
+  </data>
+  <data name="HtmlEditorControl_ToolstripJustifyRight" xml:space="preserve">
+    <value>靠右對齊</value>
+  </data>
+  <data name="HtmlEditorControl_ToolstripJustifyRight_ToolTipText" xml:space="preserve">
+    <value>靠右對齊</value>
+  </data>
+  <data name="HtmlEditorControl_ToolstripFontIndent" xml:space="preserve">
+    <value>縮排</value>
+  </data>
+  <data name="HtmlEditorControl_ToolstripFontIndent_ToolTipText" xml:space="preserve">
+    <value>縮排</value>
+  </data>
+  <data name="HtmlEditorControl_ToolstripFontOutdent" xml:space="preserve">
+    <value>減少縮排</value>
+  </data>
+  <data name="HtmlEditorControl_ToolstripFontOutdent_ToolTipText" xml:space="preserve">
+    <value>減少縮排</value>
+  </data>
+  <data name="HtmlEditorControl_ToolstripListOrdered" xml:space="preserve">
+    <value>插入編號清單</value>
+  </data>
+  <data name="HtmlEditorControl_ToolstripListOrdered_ToolTipText" xml:space="preserve">
+    <value>插入編號清單</value>
+  </data>
+  <data name="HtmlEditorControl_ToolstripListUnordered" xml:space="preserve">
+    <value>插入項目符號清單</value>
+  </data>
+  <data name="HtmlEditorControl_ToolstripListUnordered_ToolTipText" xml:space="preserve">
+    <value>插入項目符號清單</value>
+  </data>
+  <data name="HtmlEditorControl_ToolstripInsertLine" xml:space="preserve">
+    <value>插入線條</value>
+  </data>
+  <data name="HtmlEditorControl_ToolstripInsertLine_ToolTipText" xml:space="preserve">
+    <value>插入線條</value>
+  </data>
+  <data name="HtmlEditorControl_ToolstripInsertTable" xml:space="preserve">
+    <value>插入表格</value>
+  </data>
+  <data name="HtmlEditorControl_ToolstripInsertTable_ToolTipText" xml:space="preserve">
+    <value>插入表格</value>
+  </data>
+  <data name="HtmlEditorControl_ToolstripInsertImage" xml:space="preserve">
+    <value>插入影像</value>
+  </data>
+  <data name="HtmlEditorControl_ToolstripInsertImage_ToolTipText" xml:space="preserve">
+    <value>插入影像</value>
+  </data>
+  <data name="HtmlEditorControl_ToolstripInsertLink" xml:space="preserve">
+    <value>插入連結</value>
+  </data>
+  <data name="HtmlEditorControl_ToolstripInsertLink_ToolTipText" xml:space="preserve">
+    <value>插入連結</value>
+  </data>
+  <data name="HtmlEditorControl_ToolstripFindReplace" xml:space="preserve">
+    <value>尋找與取代</value>
+  </data>
+  <data name="HtmlEditorControl_ToolstripFindReplace_ToolTipText" xml:space="preserve">
+    <value>尋找與取代</value>
+  </data>
+  <data name="HtmlEditorControl_ToolstripDocumentPrint" xml:space="preserve">
+    <value>列印文件</value>
+  </data>
+  <data name="HtmlEditorControl_ToolstripDocumentPrint_ToolTipText" xml:space="preserve">
+    <value>列印文件</value>
+  </data>
+  <data name="HtmlEditorControl_ContextTable" xml:space="preserve">
+    <value>表格</value>
+  </data>
+  <data name="HtmlEditorControl_ContextEdit" xml:space="preserve">
+    <value>編輯</value>
+  </data>
+  <data name="HtmlEditorControl_ContextDocument" xml:space="preserve">
+    <value>文件</value>
+  </data>
+  <data name="HtmlEditorControl_ContextFormat" xml:space="preserve">
+    <value>格式</value>
+  </data>
+  <data name="HtmlEditorControl_ContextJustify" xml:space="preserve">
+    <value>左右對齊</value>
+  </data>
+  <data name="HtmlEditorControl_ContextFormatting" xml:space="preserve">
+    <value>格式設定</value>
+  </data>
+  <data name="HtmlEditorControl_ContextInsert" xml:space="preserve">
+    <value>插入</value>
+  </data>
+  <data name="HtmlEditorControl_ContextTableModify" xml:space="preserve">
+    <value>屬性</value>
+  </data>
+  <data name="HtmlEditorControl_ContextTableInsertRow" xml:space="preserve">
+    <value>插入列</value>
+  </data>
+  <data name="HtmlEditorControl_ContextTableDeleteRow" xml:space="preserve">
+    <value>刪除列</value>
+  </data>
+  <data name="HtmlEditorControl_ContextEditUndo" xml:space="preserve">
+    <value>復原編輯</value>
+  </data>
+  <data name="HtmlEditorControl_ContextEditRedo" xml:space="preserve">
+    <value>取消復原</value>
+  </data>
+  <data name="HtmlEditorControl_ContextEditCut" xml:space="preserve">
+    <value>剪下</value>
+  </data>
+  <data name="HtmlEditorControl_ContextEditCopy" xml:space="preserve">
+    <value>複製</value>
+  </data>
+  <data name="HtmlEditorControl_ContextEditPaste" xml:space="preserve">
+    <value>貼上</value>
+  </data>
+  <data name="HtmlEditorControl_ContextEditFindReplace" xml:space="preserve">
+    <value>尋找與取代</value>
+  </data>
+  <data name="HtmlEditorControl_ContextEditUnselect" xml:space="preserve">
+    <value>取消選取</value>
+  </data>
+  <data name="HtmlEditorControl_ContextEditSelectAll" xml:space="preserve">
+    <value>全選</value>
+  </data>
+  <data name="HtmlEditorControl_ContextEditDelete" xml:space="preserve">
+    <value>刪除</value>
+  </data>
+  <data name="HtmlEditorControl_ContextDocumentOpen" xml:space="preserve">
+    <value>開啟</value>
+  </data>
+  <data name="HtmlEditorControl_ContextDocumentSave" xml:space="preserve">
+    <value>另存新檔</value>
+  </data>
+  <data name="HtmlEditorControl_ContextDocumentPrint" xml:space="preserve">
+    <value>列印</value>
+  </data>
+  <data name="HtmlEditorControl_ContextDocumentToolbar" xml:space="preserve">
+    <value>工具列</value>
+  </data>
+  <data name="HtmlEditorControl_ContextDocumentScrollbar" xml:space="preserve">
+    <value>捲軸</value>
+  </data>
+  <data name="HtmlEditorControl_ContextDocumentWordwrap" xml:space="preserve">
+    <value>自動換行</value>
+  </data>
+  <data name="HtmlEditorControl_ContextDocumentOverwrite" xml:space="preserve">
+    <value>覆寫</value>
+  </data>
+  <data name="HtmlEditorControl_ContextFormatFontDialog" xml:space="preserve">
+    <value>字型</value>
+  </data>
+  <data name="HtmlEditorControl_ContextFormatColorDialog" xml:space="preserve">
+    <value>字型色彩</value>
+  </data>
+  <data name="HtmlEditorControl_ContextFormatNormal" xml:space="preserve">
+    <value>一般</value>
+  </data>
+  <data name="HtmlEditorControl_ContextFormatBold" xml:space="preserve">
+    <value>粗體</value>
+  </data>
+  <data name="HtmlEditorControl_ContextFormatItalic" xml:space="preserve">
+    <value>斜體</value>
+  </data>
+  <data name="HtmlEditorControl_ContextFormatUnderline" xml:space="preserve">
+    <value>底線</value>
+  </data>
+  <data name="HtmlEditorControl_ContextFormatSuperscript" xml:space="preserve">
+    <value>上標</value>
+  </data>
+  <data name="HtmlEditorControl_ContextFormatSubscript" xml:space="preserve">
+    <value>下標</value>
+  </data>
+  <data name="HtmlEditorControl_ContextFormatStrikeout" xml:space="preserve">
+    <value>刪除線</value>
+  </data>
+  <data name="HtmlEditorControl_ContextFormatIncrease" xml:space="preserve">
+    <value>放大字型</value>
+  </data>
+  <data name="HtmlEditorControl_ContextFormatDecrease" xml:space="preserve">
+    <value>縮小字型</value>
+  </data>
+  <data name="HtmlEditorControl_ContextFormatIndent" xml:space="preserve">
+    <value>縮排</value>
+  </data>
+  <data name="HtmlEditorControl_ContextFormatOutdent" xml:space="preserve">
+    <value>減少縮排</value>
+  </data>
+  <data name="HtmlEditorControl_ContextFormatListOrdered" xml:space="preserve">
+    <value>編號清單</value>
+  </data>
+  <data name="HtmlEditorControl_ContextFormatListUnordered" xml:space="preserve">
+    <value>清單</value>
+  </data>
+  <data name="HtmlEditorControl_ContextJustifyLeft" xml:space="preserve">
+    <value>靠左對齊</value>
+  </data>
+  <data name="HtmlEditorControl_ContextJustifyCenter" xml:space="preserve">
+    <value>置中</value>
+  </data>
+  <data name="HtmlEditorControl_ContextJustifyRight" xml:space="preserve">
+    <value>靠右對齊</value>
+  </data>
+  <data name="HtmlEditorControl_ContextFormattingNormal" xml:space="preserve">
+    <value>一般</value>
+  </data>
+  <data name="HtmlEditorControl_ContextFormattingHeading1" xml:space="preserve">
+    <value>標題 1</value>
+  </data>
+  <data name="HtmlEditorControl_ContextFormattingHeading2" xml:space="preserve">
+    <value>標題 2</value>
+  </data>
+  <data name="HtmlEditorControl_ContextFormattingHeading3" xml:space="preserve">
+    <value>標題 3</value>
+  </data>
+  <data name="HtmlEditorControl_ContextFormattingHeading4" xml:space="preserve">
+    <value>標題 4</value>
+  </data>
+  <data name="HtmlEditorControl_ContextFormattingHeading5" xml:space="preserve">
+    <value>標題 5</value>
+  </data>
+  <data name="HtmlEditorControl_ContextFormattingFormatted" xml:space="preserve">
+    <value>已格式化</value>
+  </data>
+  <data name="HtmlEditorControl_ContextInsertLine" xml:space="preserve">
+    <value>線條</value>
+  </data>
+  <data name="HtmlEditorControl_ContextInsertLink" xml:space="preserve">
+    <value>連結</value>
+  </data>
+  <data name="HtmlEditorControl_ContextInsertImage" xml:space="preserve">
+    <value>影像</value>
+  </data>
+  <data name="HtmlEditorControl_ContextInsertText" xml:space="preserve">
+    <value>文字</value>
+  </data>
+  <data name="HtmlEditorControl_ContextInsertHtml" xml:space="preserve">
+    <value>Html</value>
+  </data>
+  <data name="HtmlEditorControl_ContextInsertTable" xml:space="preserve">
+    <value>表格</value>
+  </data>
+  <data name="HtmlEditor_InnerTextBodyCannotBeSet" xml:space="preserve">
+    <value>無法設定本文的內部文字。</value>
+  </data>
+  <data name="HtmlEditor_InnerHtmlBodyCannotBeSet" xml:space="preserve">
+    <value>無法設定本文的內部 HTML。</value>
+  </data>
+  <data name="HtmlEditor_InnerTextSelectionCannotBeSet" xml:space="preserve">
+    <value>無法設定選取範圍的內部文字。</value>
+  </data>
+  <data name="HtmlEditor_InnerHtmlSelectionCannotBeSet" xml:space="preserve">
+    <value>無法設定選取範圍的內部 HTML。</value>
+  </data>
+  <data name="HtmlEditor_NotAHtmlDocument" xml:space="preserve">
+    <value>不是 HTML 文件：{0}</value>
+  </data>
+  <data name="HtmlEditor_CannotLoadUrl" xml:space="preserve">
+    <value>無法載入 URL：{0}</value>
+  </data>
+  <data name="HtmlEditor_CannotLoadDocument" xml:space="preserve">
+    <value>無法載入文件：{0}</value>
+  </data>
+  <data name="HtmlEditor_NotAValidFileName" xml:space="preserve">
+    <value>檔案名稱無效。</value>
+  </data>
+  <data name="HtmlEditor_ValueRange1To6" xml:space="preserve">
+    <value>值只能在 [1,6] 範圍內。</value>
+  </data>
+  <data name="HtmlEditor_InvalidSelectionForLine" xml:space="preserve">
+    <value>插入線條的選取無效。</value>
+  </data>
+  <data name="HtmlEditor_ImageOnlyOverImage" xml:space="preserve">
+    <value>只能在現有影像上插入影像。</value>
+  </data>
+  <data name="HtmlEditor_SelectTextForLink" xml:space="preserve">
+    <value>必須選取要用來建立連結的文字。</value>
+  </data>
+  <data name="HtmlEditor_InvalidFormatBlockSelection" xml:space="preserve">
+    <value>格式區塊選取無效。</value>
+  </data>
+  <data name="HtmlEditor_InvalidFontSelection" xml:space="preserve">
+    <value>文字選取或字型選取無效。</value>
+  </data>
+  <data name="HtmlEditor_UnableToInsertRow" xml:space="preserve">
+    <value>無法插入新列</value>
+  </data>
+  <data name="HtmlEditor_RowNotSelected" xml:space="preserve">
+    <value>表格中目前未選取資料列</value>
+  </data>
+  <data name="HtmlEditor_UnableToDeleteRow" xml:space="preserve">
+    <value>無法刪除選取的列</value>
+  </data>
+  <data name="HtmlEditor_InvalidSelectionForTable" xml:space="preserve">
+    <value>插入表格的文字選取無效。</value>
+  </data>
+  <data name="HtmlEditor_CannotDeleteControls" xml:space="preserve">
+    <value>無法刪除先前選取的所有控制項。</value>
+  </data>
+  <data name="HtmlEditor_UnableToModifyTable" xml:space="preserve">
+    <value>無法修改 HTML 表格屬性。</value>
+  </data>
+  <data name="HtmlEditor_UnableToReadTable" xml:space="preserve">
+    <value>無法判斷 HTML 表格屬性。</value>
+  </data>
+  <data name="HtmlEditor_UnknownError" xml:space="preserve">
+    <value>未知的錯誤</value>
+  </data>
+  <data name="HtmlEditor_OperationError" xml:space="preserve">
+    <value>{0} 錯誤</value>
+  </data>
+  <data name="HtmlEditor_AllOccurrencesReplaced" xml:space="preserve">
+    <value>已取代所有相符項目！</value>
+  </data>
+  <data name="HtmlEditor_OccurrencesReplaced" xml:space="preserve">
+    <value>已取代 {0} 處</value>
+  </data>
+  <data name="HtmlEditor_NoMoreOccurrences" xml:space="preserve">
+    <value>找不到更多符合項目！</value>
+  </data>
+  <data name="HtmlEditor_LessOptions" xml:space="preserve">
+    <value>較少選項</value>
+  </data>
+  <data name="HtmlEditor_MoreOptions" xml:space="preserve">
+    <value>更多選項</value>
+  </data>
+</root>

@@ -1,5 +1,6 @@
 ﻿using KNote.ClientWin.Controllers;
 using KNote.ClientWin.Core;
+using KNote.ClientWin.Resources;
 using KntScript;
 using System.Runtime.InteropServices;
 using KNote.ClientWin.Utils;
@@ -22,11 +23,11 @@ internal partial class KntScriptConsoleForm : KntForm, IViewBase
     // Language (Store.ScriptTypes code) -> source file extension, for Open/Save.
     private static readonly (string Code, string Extension, string Description)[] SourceFileTypes =
     {
-        ("knt", ".knts", "KntScript file"),
-        ("cs", ".cs", "C# file"),
-        ("py", ".py", "Python file"),
-        ("js", ".js", "JavaScript file"),
-        ("ln", ".txt", "Natural language prompt"),
+        ("knt", ".knts", FileDescription("KntScript")),
+        ("cs", ".cs", FileDescription("C#")),
+        ("py", ".py", FileDescription("Python")),
+        ("js", ".js", FileDescription("JavaScript")),
+        ("ln", ".txt", WinTexts.KntScriptConsole_NaturalLanguagePrompt),
     };
 
     private const int EM_SETTABSTOPS = 0x00CB;
@@ -40,6 +41,8 @@ internal partial class KntScriptConsoleForm : KntForm, IViewBase
     public KntScriptConsoleForm(KntScriptConsoleCtrl ctrl)
     {
         InitializeComponent();
+        ApplyTexts();
+        TextsLayout.FitButtons(buttonCloseInput);
         PersonalizeTabStop();
         KntEditView.UseMonospaceFont(textSourceCode);
 
@@ -206,10 +209,10 @@ internal partial class KntScriptConsoleForm : KntForm, IViewBase
 
         if (string.IsNullOrEmpty(_sourceCodeDirWork))
             _sourceCodeDirWork = Application.StartupPath;
-        openFileDialogScript.Title = "Open script file";
+        openFileDialogScript.Title = WinTexts.KntScriptConsole_OpenScriptFile;
         openFileDialogScript.InitialDirectory = _sourceCodeDirWork;
         openFileDialogScript.Filter =
-            $"Script files|{string.Join(";", SourceFileTypes.Select(t => "*" + t.Extension))}|{SourceFileFilter()}";
+            $"{WinTexts.KntScriptConsole_ScriptFiles}|{string.Join(";", SourceFileTypes.Select(t => "*" + t.Extension))}|{SourceFileFilter()}";
         openFileDialogScript.FileName = "";
         openFileDialogScript.CheckFileExists = true;
 
@@ -223,7 +226,7 @@ internal partial class KntScriptConsoleForm : KntForm, IViewBase
         {
             var fileTypeIndex = Math.Max(0, Array.FindIndex(SourceFileTypes, t => t.Code == SelectedLanguage));
 
-            saveFileDialogScript.Title = "Save script file";
+            saveFileDialogScript.Title = WinTexts.KntScriptConsole_SaveScriptFile;
             saveFileDialogScript.InitialDirectory = _sourceCodeDirWork;
             saveFileDialogScript.Filter = SourceFileFilter();
             saveFileDialogScript.FilterIndex = fileTypeIndex + 1;
@@ -269,6 +272,8 @@ internal partial class KntScriptConsoleForm : KntForm, IViewBase
         if (index >= 0)
             comboLanguage.SelectedIndex = index;
     }
+
+    private static string FileDescription(string language) => string.Format(WinTexts.KntScriptConsole_File, language);
 
     private static string SourceFileFilter() =>
         string.Join("|", SourceFileTypes.Select(t => $"{t.Description} (*{t.Extension})|*{t.Extension}"));
@@ -331,14 +336,14 @@ internal partial class KntScriptConsoleForm : KntForm, IViewBase
         if (!string.IsNullOrEmpty(textSourceCode.Text.Trim()))
             return true;
 
-        KntMessageBox.Show("No code found to run", "KntScript");
+        KntMessageBox.Show(WinTexts.KntScriptConsole_NoCodeToRun, "KntScript");
         return false;
     }
 
     private bool ConfirmDiscardChanges()
     {
         return !_isDirty
-            || ShowInfo("The code has unsaved changes. Do you want to discard them?", "KntScript",
+            || ShowInfo(WinTexts.KntScriptConsole_DiscardChanges, "KntScript",
                 MessageBoxButtons.YesNo, MessageBoxIcon.Question) == DialogResult.Yes;
     }
 
@@ -374,7 +379,7 @@ internal partial class KntScriptConsoleForm : KntForm, IViewBase
         }
         else
         {
-            ShowInfo("Source code file no exist.");
+            ShowInfo(WinTexts.KntScriptConsole_FileNotFound);
         }
     }
 
@@ -395,7 +400,7 @@ internal partial class KntScriptConsoleForm : KntForm, IViewBase
     {
         if (running)
         {
-            statusAction.Text = "Running code ... ";
+            statusAction.Text = WinTexts.KntScriptConsole_RunningCode;
             statusStripKntConsole.Refresh();
             toolStripConsole.Enabled = false;
         }
@@ -418,7 +423,7 @@ internal partial class KntScriptConsoleForm : KntForm, IViewBase
 
         if (_ctrl.IsScriptRunning)
         {
-            KntMessageBox.Show("A script is already running - use \"Close stdin\" or wait for it to finish before starting another one.", "KntScript");
+            KntMessageBox.Show(string.Format(WinTexts.KntScriptConsole_AScriptIsAlreadyRunning, buttonCloseInput.Text), "KntScript");
             return false;
         }
 
@@ -446,7 +451,7 @@ internal partial class KntScriptConsoleForm : KntForm, IViewBase
     {
         toolStripConsole.Visible = false;
         splitContainer1.Panel1Collapsed = true;
-        Text = $"KntScript - Console ({_ctrl.AutoRunForScript})";
+        Text = string.Format(WinTexts.KntScriptConsole_Title, _ctrl.AutoRunForScript);
 
         SetSourceCode(_ctrl.AutoRunCode);
         statusFileName.Text = "";

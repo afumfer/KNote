@@ -3,6 +3,7 @@ using KNote.ClientWin.Core;
 using KNote.ClientWin.Utils;
 using KntIcons;
 using KNote.Model;
+using KNote.ClientWin.Resources;
 
 namespace KNote.ClientWin.Views;
 
@@ -24,9 +25,10 @@ public partial class AppInfoAlarmsForm : KntForm, IViewAppInfoAlarms
     public AppInfoAlarmsForm(AppInfoAlarmsCtrl ctrl)
     {
         InitializeComponent();
+        ApplyTexts();
 
         _ctrl = ctrl;
-        this.Text = $"{KntConst.AppName} - Application info alarms";
+        this.Text = string.Format(WinTexts.AppInfoAlarms_ApplicationInfoAlarms, KntConst.AppName);
         _sorter = ListViewSortHelper.Attach(listViewAlarms);
 
         // Applied here, before the window is ever shown, rather than in Load: this form starts
@@ -220,11 +222,11 @@ public partial class AppInfoAlarmsForm : KntForm, IViewAppInfoAlarms
         ListViewStyle.ApplyStandard(listView);
         listView.MultiSelect = false;
 
-        listView.Columns.Add("Notified", LogicalToDeviceUnits(130), HorizontalAlignment.Left);
-        listView.Columns.Add("Note", LogicalToDeviceUnits(200), HorizontalAlignment.Left);
-        listView.Columns.Add("Repository", LogicalToDeviceUnits(100), HorizontalAlignment.Left);
-        listView.Columns.Add("User", LogicalToDeviceUnits(120), HorizontalAlignment.Left);
-        listView.Columns.Add("Comment", LogicalToDeviceUnits(250), HorizontalAlignment.Left);
+        listView.Columns.Add(WinTexts.AppInfoAlarms_Notified, LogicalToDeviceUnits(130), HorizontalAlignment.Left);
+        listView.Columns.Add(WinTexts.AppInfoAlarms_Note, LogicalToDeviceUnits(200), HorizontalAlignment.Left);
+        listView.Columns.Add(WinTexts.NewRepositoryDefaults_Repository, LogicalToDeviceUnits(100), HorizontalAlignment.Left);
+        listView.Columns.Add(WinTexts.KntChatForm_ToolStripStatusUser, LogicalToDeviceUnits(120), HorizontalAlignment.Left);
+        listView.Columns.Add(WinTexts.AppInfoAlarms_Comment, LogicalToDeviceUnits(250), HorizontalAlignment.Left);
     }
 
     #endregion

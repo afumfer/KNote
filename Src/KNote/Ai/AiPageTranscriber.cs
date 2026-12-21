@@ -24,7 +24,7 @@ public static class AiPageTranscriber
         var context = await service.ResourceContent.GetPageContextAsync(resourceId, page);
         if (!context.IsValid)
         {
-            result.AddListErrorMessage(context.ListErrorMessage);
+            result.AddErrors(context);
             return result;
         }
         var drawn = context.Entity;

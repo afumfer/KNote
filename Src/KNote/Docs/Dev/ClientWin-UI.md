@@ -35,6 +35,12 @@ secciones «En ClientWin».
 - **`Views/FooterButtons`**: 75 × 29, como los del Designer, escalados con el formulario, y más anchos solo si el texto no cabe (`FitTexts`
   en `OnLoad`, que mide el texto inicial: crea los botones con el texto más largo). **Sin `AutoSize`**: se medía a la escala de Windows y el
   formulario lo volvía a escalar (a 200 %, 96 de alto en lugar de 62).
+- **Un texto traducido puede no caber donde cabía el inglés** (`Utils/TextsLayout`): después de `ApplyTexts`, `FitWindow(this, paneles...)`
+  mueve la columna de campos que una etiqueta taparía, ensancha los botones y, con ellos, la ventana (sus paneles y pestañas tienen que estar
+  anclados a la derecha); `Fit(panel)` hace lo mismo sin tocar la ventana (paneles embebidos) y `FitButtons` va antes de colocar en código unos
+  botones. `FitWindowHeight` da a un texto de varias líneas el alto que necesita. Además, `Fit` centra cada etiqueta en el campo de una
+  línea que acompaña (`CenterOnField`): la altura real del campo no es la del diseñador. Los campos que deban llenar el ancho, anclados a los dos lados. En inglés solo centra las etiquetas. Un formulario nuevo del diseñador lo llama igual; compruébalo con el harness en los 14 idiomas.
+- **Las columnas de un `ListView` no se escalan solas**: `LogicalToDeviceUnits(ancho)` al crearlas, o `ListViewColumnResizer.FitToContent`.
 - **Una sección embebida construida en código no se escala sola**: su formulario nunca carga y `AtlasForm` ya se escaló antes de
   recibirla. Sus tamaños y márgenes pasan por `LogicalToDeviceUnits` (`RepositoryExtractionForm.Px`/`Pad`), también los de
   `FooterButtons`. No vale envolverla en `SuspendLayout`/`ResumeLayout`: el autoescalado no ensancha los controles de un

@@ -9,10 +9,10 @@
 @inject KntAccess access
 @inject IStore store
 
-<RadzenMenuItem Text="Utils" Icon="handyman" class="knt-menu-separator">
-    <RadzenMenuItem Text="Recover deleted notes ..." Icon="restore_from_trash" Click="RecoverDeletedNotesAsync" />
-    <RadzenMenuItem Text="Repository changes ..." Icon="manage_history" Click="RepositoryChangesAsync" />
-    <RadzenMenuItem Text="Repository hygiene ..." Icon="cleaning_services" Click="RepositoryHygieneAsync" />
+<RadzenMenuItem Text="@WebTexts.NotesUtilsMenu_Utils" Icon="handyman" class="knt-menu-separator">
+    <RadzenMenuItem Text="@WebTexts.NotesUtilsMenu_RecoverDeletedNotes" Icon="restore_from_trash" Click="RecoverDeletedNotesAsync" />
+    <RadzenMenuItem Text="@WebTexts.NotesUtilsMenu_RepositoryChanges" Icon="manage_history" Click="RepositoryChangesAsync" />
+    <RadzenMenuItem Text="@WebTexts.NotesUtilsMenu_RepositoryHygiene" Icon="cleaning_services" Click="RepositoryHygieneAsync" />
 </RadzenMenuItem>
 
 @code {
@@ -22,9 +22,9 @@
 
     private async Task RecoverDeletedNotesAsync()
     {
-        if (!await access.CheckAsync(AuthenticationState, EnumRoles.Staff, "Recovering deleted notes"))
+        if (!await access.CheckAsync(AuthenticationState, EnumRoles.Staff, WebTexts.NotesUtilsMenu_RecoveringDeletedNotes))
             return;
-        var recovered = await dialogService.OpenAsync<DeletedNotesDialog>("Recover deleted notes", new Dictionary<string, object?>(),
+        var recovered = await dialogService.OpenAsync<DeletedNotesDialog>(WebTexts.DeletedNotesDialog_RecoverDeletedNotes, new Dictionary<string, object?>(),
             KntDialogs.Framed(KntDialogs.Large()));
         if (recovered is true)
             await Changed.InvokeAsync();
@@ -33,7 +33,7 @@
     // «Repository changes» (H28): the notes for any user, the structure for ProjectManager and up (Server leaves it out).
     private async Task RepositoryChangesAsync()
     {
-        var recovered = await dialogService.OpenAsync<RepositoryChangesDialog>("Repository changes", new Dictionary<string, object?>(),
+        var recovered = await dialogService.OpenAsync<RepositoryChangesDialog>(WebTexts.NotesUtilsMenu_RepositoryChanges2, new Dictionary<string, object?>(),
             KntDialogs.Framed(KntDialogs.Large()));
         if (recovered is true)
             await Changed.InvokeAsync();
@@ -42,9 +42,9 @@
     // What could be tidied up (KNote Atlas, stage 6), as ClientWin's Tools › «Repository hygiene ...».
     private async Task RepositoryHygieneAsync()
     {
-        if (!await access.CheckAsync(AuthenticationState, EnumRoles.Staff, "The repository hygiene"))
+        if (!await access.CheckAsync(AuthenticationState, EnumRoles.Staff, WebTexts.NotesUtilsMenu_TheRepositoryHygiene))
             return;
-        await KntReportPreview.OpenAsync(dialogService, "Repository hygiene", "What could be tidied up",
-            cancellationToken => store.Reports.GetHygieneAsync(cancellationToken), "Checking the repository ...");
+        await KntReportPreview.OpenAsync(dialogService, WebTexts.ReportWebApi_RepositoryHygiene, WebTexts.NotesUtilsMenu_WhatCouldBeTidiedUp,
+            cancellationToken => store.Reports.GetHygieneAsync(cancellationToken), WebTexts.NotesUtilsMenu_CheckingTheRepository);
     }
 }

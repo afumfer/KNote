@@ -10,36 +10,36 @@
 
     <DataAnnotationsValidator></DataAnnotationsValidator>
 
-    <KntDialogFrame Icon="@KntSections.TraceNoteTypes.Icon" Title="@(IsNew ? "New trace note" : "Edit trace note")"
-                    Subtitle="@(Outgoing ? "A relation from this note to another one." : "A relation from another note to this one.")">
+    <KntDialogFrame Icon="@KntSections.TraceNoteTypes.Icon" Title="@(IsNew ? WebTexts.Note_NewTraceNote : WebTexts.Note_EditTraceNote)"
+                    Subtitle="@(Outgoing ? WebTexts.NoteTraceNoteEditor_ARelationFromThisNoteTo : WebTexts.NoteTraceNoteEditor_ARelationFromAnotherNoteTo)">
         <ChildContent>
 
-            <div class="knt-trace-flow" aria-label="Direction of the relation">
-                @FlowNote(Outgoing ? NoteDisplay : relatedDisplay, "From", current: Outgoing)
+            <div class="knt-trace-flow" aria-label="@WebTexts.NoteTraceNoteEditor_DirectionOfTheRelation">
+                @FlowNote(Outgoing ? NoteDisplay : relatedDisplay, WebTexts.NoteHistory_From, current: Outgoing)
                 <span class="knt-trace-flow-arrow"><RadzenIcon Icon="arrow_forward" /></span>
                 @FlowNote(Outgoing ? relatedDisplay : NoteDisplay, "To", current: !Outgoing)
             </div>
 
-            <KntFormSection Icon="description" Title="Related note" Description="@(Outgoing ? "The note this note leads to." : "The note that leads to this note.")">
-                <KntField Label="Note" Required="true">
+            <KntFormSection Icon="description" Title="@WebTexts.NoteTraceNoteEditor_RelatedNote" Description="@(Outgoing ? WebTexts.NoteTraceNoteEditor_TheNoteThisNoteLeadsTo : WebTexts.NoteTraceNoteEditor_TheNoteThatLeadsToThis)">
+                <KntField Label="@WebTexts.Windows_Note" Required="true">
                     <KntNotePicker NoteDisplay="@relatedDisplay" ExcludedNoteIds="@(new[] { NoteId })" NoteSelected="OnRelatedSelected" />
                 </KntField>
             </KntFormSection>
 
-            <KntFormSection Icon="tune" Title="Relation" Description="What the relation means and where it goes among the others.">
-                <KntField Label="Type" Component="TraceNoteTypeId" Help="The types are kept in the admin panel (Trace note types).">
+            <KntFormSection Icon="tune" Title="@WebTexts.NoteConfirmSuggestionDialog_Relation" Description="@WebTexts.NoteTraceNoteEditor_WhatTheRelationMeansAndWhere">
+                <KntField Label="@WebTexts.NoteConfirmSuggestionDialog_Type" Component="TraceNoteTypeId" Help="@WebTexts.NoteTraceNoteEditor_TheTypesAreKeptInThe">
                     <RadzenDropDown Name="TraceNoteTypeId" TValue="Guid?" @bind-Value="@traceNote.TraceNoteTypeId"
                                     Data="@TraceNoteTypes" TextProperty="Name" ValueProperty="TraceNoteTypeId"
-                                    AllowClear="true" Placeholder="No type" />
+                                    AllowClear="true" Placeholder="@WebTexts.NoteConfirmSuggestionDialog_NoType" />
                 </KntField>
                 <RadzenRow Gap="1rem">
                     <RadzenColumn Size="12" SizeSM="6">
-                        <KntField Label="Order" Component="Order">
+                        <KntField Label="@WebTexts.Folder_Order" Component="Order">
                             <RadzenNumeric Name="Order" TValue="int" @bind-Value="@traceNote.Order" />
                         </KntField>
                     </RadzenColumn>
                     <RadzenColumn Size="12" SizeSM="6">
-                        <KntField Label="Weight" Component="Weight">
+                        <KntField Label="@WebTexts.NoteConfirmSuggestionDialog_Weight" Component="Weight">
                             <RadzenNumeric Name="Weight" TValue="double" @bind-Value="@traceNote.Weight" Step="0.1" />
                         </KntField>
                     </RadzenColumn>
@@ -48,8 +48,8 @@
 
         </ChildContent>
         <Footer>
-            <RadzenButton Text="Cancel" Click="OnCancel" ButtonStyle="ButtonStyle.Base" Variant="Variant.Text" />
-            <RadzenButton Text="Save" Icon="save" Click="OnConfirm" ButtonStyle="ButtonStyle.Primary" IsBusy="@saving" />
+            <RadzenButton Text="@WebTexts.Folder_Cancel" Click="OnCancel" ButtonStyle="ButtonStyle.Base" Variant="Variant.Text" />
+            <RadzenButton Text="@WebTexts.Folder_Save" Icon="save" Click="OnConfirm" ButtonStyle="ButtonStyle.Primary" IsBusy="@saving" />
         </Footer>
     </KntDialogFrame>
 
@@ -86,8 +86,8 @@
     private RenderFragment FlowNote(string display, string label, bool current) => __builder =>
     {
         <div class="@(current ? "knt-trace-flow-note knt-trace-flow-current" : "knt-trace-flow-note")">
-            <div class="knt-trace-flow-label">@label@(current ? " · this note" : "")</div>
-            <div class="knt-trace-flow-text">@(string.IsNullOrEmpty(display) ? "Select the note" : display)</div>
+            <div class="knt-trace-flow-label">@label@(current ? WebTexts.NoteTraceNoteEditor_ThisNote : "")</div>
+            <div class="knt-trace-flow-text">@(string.IsNullOrEmpty(display) ? WebTexts.NoteTraceNoteEditor_SelectTheNote : display)</div>
         </div>
     };
 
@@ -101,7 +101,7 @@
     {
         if (relatedNoteId == Guid.Empty)
         {
-            notificationService.Notify(new NotificationMessage { Severity = NotificationSeverity.Error, Summary = "Save trace note.", Detail = "Select the related note.", Duration = 12000 });
+            notificationService.Notify(new NotificationMessage { Severity = NotificationSeverity.Error, Summary = WebTexts.NoteTraceNoteEditor_SaveTraceNote, Detail = WebTexts.NoteTraceNoteEditor_SelectTheRelatedNote, Duration = 12000 });
             return;
         }
 
@@ -111,7 +111,7 @@
         var msgVal = traceNote.GetErrorMessage();
         if (!string.IsNullOrEmpty(msgVal))
         {
-            notificationService.Notify(new NotificationMessage { Severity = NotificationSeverity.Error, Summary = "Save trace note.", Detail = msgVal, Duration = 12000 });
+            notificationService.Notify(new NotificationMessage { Severity = NotificationSeverity.Error, Summary = WebTexts.NoteTraceNoteEditor_SaveTraceNote, Detail = msgVal, Duration = 12000 });
             return;
         }
 

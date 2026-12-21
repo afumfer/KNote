@@ -1,4 +1,5 @@
 using KNote.Model.Dto;
+using KNote.Model.Resources;
 
 namespace KNote.Model;
 
@@ -28,10 +29,10 @@ public static class AtlasJobProgress
 
     /// <summary>Why KNote updates the index after a summary or a translation that saved its note.</summary>
     public static string AfterNote(int? noteNumber) =>
-        noteNumber is int number ? $"For the note #{number} just written" : "For the note just written";
+        noteNumber is int number ? string.Format(KntTexts.AtlasJobProgress_ForTheNoteJustWritten, number) : KntTexts.AtlasJobProgress_ForTheNoteJustWritten2;
 
     /// <summary>Why KNote updates the index after «Process pending resources».</summary>
-    public const string AfterResources = "For the resources just processed";
+    public static string AfterResources => KntTexts.AtlasJobProgress_ForTheResourcesJustProcessed;
 
     public static string WithCause(string cause, string text) =>
         string.IsNullOrWhiteSpace(cause) ? OneLine(text) : $"{cause} · {OneLine(text)}";

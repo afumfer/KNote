@@ -3,6 +3,7 @@ using KNote.ClientWin.Core;
 using KNote.ClientWin.Utils;
 using KntIcons;
 using KNote.Model;
+using KNote.ClientWin.Resources;
 
 namespace KNote.ClientWin.Views;
 
@@ -31,6 +32,7 @@ public partial class AiProvidersManageForm : KntForm, IViewManageList<AiProvider
     public AiProvidersManageForm(AiProvidersManageCtrl ctrl)
     {
         InitializeComponent();
+        ApplyTexts();
 
         buttonAdd.SetKntIcon(KntIcon.Add);
         buttonDelete.SetKntIcon(KntIcon.Remove);
@@ -60,10 +62,10 @@ public partial class AiProvidersManageForm : KntForm, IViewManageList<AiProvider
     {
         listViewProviders.Clear();
 
-        listViewProviders.Columns.Add("Alias", LogicalToDeviceUnits(160), HorizontalAlignment.Left);
-        listViewProviders.Columns.Add("Kind", LogicalToDeviceUnits(90), HorizontalAlignment.Left);
-        listViewProviders.Columns.Add("Provider", LogicalToDeviceUnits(100), HorizontalAlignment.Left);
-        listViewProviders.Columns.Add("Model", -2, HorizontalAlignment.Left);
+        listViewProviders.Columns.Add(WinTexts.AiProvidersManage_Alias, LogicalToDeviceUnits(160), HorizontalAlignment.Left);
+        listViewProviders.Columns.Add(WinTexts.AiProvidersManage_Kind, LogicalToDeviceUnits(90), HorizontalAlignment.Left);
+        listViewProviders.Columns.Add(WinTexts.AiProvidersManage_Provider, LogicalToDeviceUnits(100), HorizontalAlignment.Left);
+        listViewProviders.Columns.Add(WinTexts.LongDocumentSummaryForm_LabelModel, -2, HorizontalAlignment.Left);
 
         if (_ctrl.ListEntities != null)
         {
@@ -112,7 +114,7 @@ public partial class AiProvidersManageForm : KntForm, IViewManageList<AiProvider
         var item = SelectedItem();
         if (item == null)
         {
-            KntMessageBox.Show("There is no AI provider selected.", KntConst.AppName);
+            KntMessageBox.Show(WinTexts.AiProvidersManage_ThereIsNoAIProviderSelected, KntConst.AppName);
             return;
         }
         await _ctrl.DeleteItemAsync(item);
@@ -142,7 +144,7 @@ public partial class AiProvidersManageForm : KntForm, IViewManageList<AiProvider
         var item = SelectedItem();
         if (item == null)
         {
-            KntMessageBox.Show("There is no AI provider selected.", KntConst.AppName);
+            KntMessageBox.Show(WinTexts.AiProvidersManage_ThereIsNoAIProviderSelected, KntConst.AppName);
             return;
         }
         await _ctrl.EditItemAsync(item);
@@ -160,8 +162,8 @@ public partial class AiProvidersManageForm : KntForm, IViewManageList<AiProvider
     private ListViewItem AiProviderRefToListViewItem(AiProviderRef providerRef)
     {
         var item = new ListViewItem(providerRef.Alias) { Name = providerRef.Alias };
-        item.SubItems.Add(providerRef.IsEmbeddings ? "Embeddings" : "Chat");
-        item.SubItems.Add(providerRef.IsPaid ? $"{providerRef.Provider} (paid)" : providerRef.Provider);
+        item.SubItems.Add(providerRef.IsEmbeddings ? WinTexts.AiProvidersManage_Embeddings : WinTexts.AiProvidersManage_Chat);
+        item.SubItems.Add(providerRef.IsPaid ? string.Format(WinTexts.AiProvidersManage_Paid, providerRef.Provider) : providerRef.Provider);
         item.SubItems.Add(providerRef.Model);
         return item;
     }

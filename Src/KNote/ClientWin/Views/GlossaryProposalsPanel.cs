@@ -3,6 +3,7 @@ using KNote.ClientWin.Core;
 using KNote.ClientWin.Utils;
 using KNote.Model.Core;
 using KNote.Model.Dto;
+using KNote.ClientWin.Resources;
 
 namespace KNote.ClientWin.Views;
 
@@ -48,7 +49,7 @@ internal class GlossaryProposalsPanel : UserControl
         _list.Columns.Add(GlossaryProposalSectionRules.TermLabel, Px(140), HorizontalAlignment.Left);
         _list.Columns.Add(GlossaryProposalSectionRules.MeaningLabel, Px(260), HorizontalAlignment.Left);
         _list.Columns.Add(GlossaryProposalSectionRules.OthersLabel, Px(100), HorizontalAlignment.Left);
-        _list.Columns.Add("From", Px(180), HorizontalAlignment.Left);
+        _list.Columns.Add(WinTexts.Common_Origin, Px(180), HorizontalAlignment.Left);
         _list.Resize += (s, e) => ListViewColumnResizer.FitToContent(_list, 1);
         // The first time the tab is shown the list has no vertical scroll bar yet when it is resized: fitted again once it has.
         _list.VisibleChanged += (s, e) => { if (_list.Visible && _list.IsHandleCreated) _list.BeginInvoke(() => ListViewColumnResizer.FitToContent(_list, 1)); };

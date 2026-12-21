@@ -4,6 +4,7 @@ using KNote.Model.Dto;
 using KNote.Model.Jobs;
 using KNote.Service.Core;
 using Microsoft.Extensions.Logging;
+using KNote.ClientWin.Resources;
 
 namespace KNote.ClientWin.Controllers;
 
@@ -125,7 +126,7 @@ public class BackgroundJobsCtrl : CtrlViewBase<IViewBackgroundJobs>
 
     /// <summary>The name of the repository of a job; a job of the installation (the alarms), «This computer».</summary>
     public string RepositoryText(JobSnapshotDto job) =>
-        job.RepositoryId is Guid id && id != Guid.Empty ? Store.GetServiceRefByRepositoryId(id)?.Name ?? "" : "This computer";
+        job.RepositoryId is Guid id && id != Guid.Empty ? Store.GetServiceRefByRepositoryId(id)?.Name ?? "" : WinTexts.BackgroundJobs_ThisComputer;
 
     public bool CanCancel(JobSnapshotDto job) => JobPanelRules.CanCancel(job, Store.AppUserName, IsAdminOf(job));
 
@@ -185,7 +186,7 @@ public class BackgroundJobsCtrl : CtrlViewBase<IViewBackgroundJobs>
         lines.Add(new ScheduledLine(null, JobTexts.ThisComputerTasks, JobTexts.AlarmsCheck, JobTexts.AppTaskSchedule(general.AlarmActivated, general.AlarmSeconds),
             JobTexts.ThisComputer, JobTexts.AppTaskLast(Store.Jobs.LastAlarmsCheck, now), "", null));
         Scheduled = lines;
-        ScheduledError = error == null ? null : $"The scheduled jobs of {serviceRef.Name} could not be read: {error}";
+        ScheduledError = error == null ? null : string.Format(WinTexts.BackgroundJobs_TheScheduledJobsOfCouldNot, serviceRef.Name, error);
         if (IsShown)
             View.RefreshView();
     }
@@ -200,7 +201,7 @@ public class BackgroundJobsCtrl : CtrlViewBase<IViewBackgroundJobs>
             return false;
         if (!Store.Security.IsAuthorized(new KntAuthorizeAttribute(EnumRoles.ProjectManager), service))
         {
-            Store.NotifyAccessDenied($"Running a scheduled job now needs the role {EnumRoles.ProjectManager} in the repository {service.RepositoryRef?.Name}.");
+            Store.NotifyAccessDenied(string.Format(WinTexts.BackgroundJobs_RunningAScheduledJobNowNeeds, EnumRoles.ProjectManager, service.RepositoryRef?.Name));
             return false;
         }
         Store.Jobs.Engine.RunNow(repositoryId, line.Row.Kind, Store.AppUserName);
@@ -218,7 +219,7 @@ public class BackgroundJobsCtrl : CtrlViewBase<IViewBackgroundJobs>
         var serviceRef = line?.RepositoryId is Guid repositoryId ? Store.GetServiceRefByRepositoryId(repositoryId) : ServiceRefOf(ScheduledRepositoryId);
         if (serviceRef == null)
         {
-            View.ShowInfo("There is no repository linked.");
+            View.ShowInfo(WinTexts.BackgroundJobs_ThereIsNoRepositoryLinked);
             return;
         }
         var settingsCtrl = new JobSettingsCtrl(Store, serviceRef.Service);
@@ -302,7 +303,7 @@ public class BackgroundJobsCtrl : CtrlViewBase<IViewBackgroundJobs>
             return false;
         if (!result.IsValid || result.Entity == null)
         {
-            LogError = $"The log of the background jobs could not be read: {result.ErrorMessage}";
+            LogError = string.Format(WinTexts.BackgroundJobs_TheLogOfTheBackgroundJobs, result.ErrorMessage);
             return false;
         }
         LogError = null;

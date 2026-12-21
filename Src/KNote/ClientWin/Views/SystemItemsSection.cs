@@ -43,6 +43,8 @@ internal sealed class SystemItemsSection : Panel
                 if (SelectedKey is { } key && _canAdd.Contains(key))
                     await add(key);
             };
+            // Wide enough for its text in the language of the interface.
+            _add.Width = Math.Max(_add.Width, TextRenderer.MeasureText(_add.Text, _add.Font).Width + Px(16));
             Controls.Add(_add);
         }
     }

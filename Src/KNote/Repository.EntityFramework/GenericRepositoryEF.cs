@@ -9,6 +9,7 @@ using System.Data.Common;
 using System.ComponentModel;
 using System.Linq.Expressions;
 using Microsoft.EntityFrameworkCore.ChangeTracking;
+using KNote.Model.Resources;
 
 namespace KNote.Repository.EntityFramework;
 
@@ -80,7 +81,7 @@ internal class GenericRepositoryEF<TContext, TEntity> : IGenericRepositoryEF<TCo
         {
             dbEntry = _context.Set<TEntity>().Find(keyValues);
             if (dbEntry == null)
-                result.AddErrorMessage("Entity not found.");
+                result.AddErrorMessage(KntTexts.FolderRepository_EntityNotFound);
 
             result.Entity = dbEntry;
 
@@ -108,7 +109,7 @@ internal class GenericRepositoryEF<TContext, TEntity> : IGenericRepositoryEF<TCo
                 .FirstOrDefault();
 
             if (dbEntry == null)
-                result.AddErrorMessage("Entity not found.");
+                result.AddErrorMessage(KntTexts.FolderRepository_EntityNotFound);
 
             result.Entity = dbEntry;
         }
@@ -137,7 +138,7 @@ internal class GenericRepositoryEF<TContext, TEntity> : IGenericRepositoryEF<TCo
                 .FirstOrDefaultAsync();
 
             if (dbEntry == null)
-                result.AddErrorMessage("Entity not found.");
+                result.AddErrorMessage(KntTexts.FolderRepository_EntityNotFound);
 
             result.Entity = dbEntry;
         }
@@ -162,7 +163,7 @@ internal class GenericRepositoryEF<TContext, TEntity> : IGenericRepositoryEF<TCo
         {
             dbEntry = await _context.Set<TEntity>().FindAsync(keyValues);
             if (dbEntry == null)
-                result.AddErrorMessage("Entity not found.");
+                result.AddErrorMessage(KntTexts.FolderRepository_EntityNotFound);
 
             result.Entity = dbEntry;
         }

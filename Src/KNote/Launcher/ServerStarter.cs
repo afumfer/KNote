@@ -1,4 +1,5 @@
 using System.Diagnostics;
+using KNote.Launcher.Resources;
 
 namespace KNote.Launcher;
 
@@ -73,11 +74,6 @@ public static class ServerStarter
         listRuntimes.Split('\n').Any(l => l.TrimStart().StartsWith("Microsoft.NETCore.App 10.", StringComparison.Ordinal))
         && listRuntimes.Split('\n').Any(l => l.TrimStart().StartsWith("Microsoft.AspNetCore.App 10.", StringComparison.Ordinal));
 
-    public const string RuntimesMissing =
-        "KNote needs the .NET Runtime 10 and the ASP.NET Core Runtime 10, free components of Microsoft: on Windows, install the " +
-        "ASP.NET Core Hosting Bundle (it has both); on macOS, the .NET 10 SDK; on Linux, the package aspnetcore-runtime-10.0. " +
-        "Download them from https://dotnet.microsoft.com/download/dotnet/10.0 and open KNote again.";
-
     // What dotnet --list-runtimes says; null if it can't be asked (then the server is started anyway).
     public static string? ListRuntimes(string dotnet)
     {
@@ -127,6 +123,6 @@ public static class ServerStarter
         start.ArgumentList.Add(serverDll);
         start.Environment["ASPNETCORE_ENVIRONMENT"] = "Local";
         start.Environment["Local__DataPath"] = dataPath;
-        return Process.Start(start) ?? throw new InvalidOperationException("The KNote server could not be started.");
+        return Process.Start(start) ?? throw new InvalidOperationException(LauncherTexts.Launcher_ServerCouldNotBeStarted);
     }
 }

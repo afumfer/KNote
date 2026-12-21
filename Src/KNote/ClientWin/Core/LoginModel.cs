@@ -1,5 +1,6 @@
 using System.ComponentModel.DataAnnotations;
 using KNote.Model;
+using KNote.ClientWin.Resources;
 
 namespace KNote.ClientWin.Core;
 
@@ -32,7 +33,7 @@ public class LoginModel : SmartModelDtoBase
             if (_password != value)
             {
                 _password = value;
-                OnPropertyChanged("Password");
+                OnPropertyChanged(WinTexts.LoginModel_Password);
             }
         }
     }
@@ -42,10 +43,10 @@ public class LoginModel : SmartModelDtoBase
         var results = new List<ValidationResult>();
 
         if (string.IsNullOrWhiteSpace(UserName))
-            results.Add(new ValidationResult("The user name is required.", new[] { "UserName" }));
+            results.Add(new ValidationResult(WinTexts.LoginModel_TheUserNameIsRequired, new[] { "UserName" }));
 
         if (string.IsNullOrWhiteSpace(Password))
-            results.Add(new ValidationResult("The password is required.", new[] { "Password" }));
+            results.Add(new ValidationResult(WinTexts.LoginModel_ThePasswordIsRequired, new[] { WinTexts.LoginModel_Password }));
 
         return results;
     }

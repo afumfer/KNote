@@ -7,12 +7,12 @@
    in the note editor of always. Only a ProjectManager or an Admin creates or saves it. *@
 
 <RadzenCard Style="height: 100%">
-    <KntFormSection Icon="menu_book" Title="Glossary" Description="The terms, acronyms and proper names of the repository. The AI only receives the terms that appear in the conversation.">
+    <KntFormSection Icon="menu_book" Title="@WebTexts.AtlasWebApi_Glossary" Description="@WebTexts.AtlasGlossarySection_TheTermsAcronymsAndProperNames">
         @if (info == null)
         {
             @if (loadFailed)
             {
-                <AtlasLoadError Text="The glossary could not be read." Retry="RefreshAsync" />
+                <AtlasLoadError Text="@WebTexts.AtlasGlossarySection_TheGlossaryCouldNotBeRead" Retry="RefreshAsync" />
             }
             else
             {
@@ -23,13 +23,13 @@
         {
             @if (info.Note == null)
             {
-                <p><strong>This repository has no glossary yet.</strong></p>
+                <p><strong>@WebTexts.AtlasGlossarySection_NoGlossaryYet</strong></p>
             }
             else
             {
-                <KntField Label="Note"><span>#@info.Note.NoteNumber @info.Note.Topic</span></KntField>
-                <KntField Label="Terms"><span>@info.Terms</span></KntField>
-                <KntField Label="Modified"><span>@info.Note.ModificationDateTime.ToString("g")</span></KntField>
+                <KntField Label="@WebTexts.Windows_Note"><span>#@info.Note.NoteNumber @info.Note.Topic</span></KntField>
+                <KntField Label="@WebTexts.AtlasGlossarySection_Terms"><span>@info.Terms</span></KntField>
+                <KntField Label="@WebTexts.Note_Modified"><span>@info.Note.ModificationDateTime.ToString("g")</span></KntField>
             }
             @foreach (var notice in info.Notices.Concat(info.Issues))
             {
@@ -39,12 +39,12 @@
                 @if (info.Note == null)
                 {
                     <AuthorizeView Roles="ProjectManager, Admin">
-                        <RadzenButton Text="Create the glossary" Icon="add" IsBusy="saving.IsBusy" Click="CreateAsync" />
+                        <RadzenButton Text="@WebTexts.AtlasWebApi_CreateTheGlossary" Icon="add" IsBusy="saving.IsBusy" Click="CreateAsync" />
                     </AuthorizeView>
                 }
                 else
                 {
-                    <RadzenButton Text="Open in the editor" Icon="edit" Click="() => kntWindows.OpenEditAsync(info.Note.NoteId)" />
+                    <RadzenButton Text="@WebTexts.AtlasGlossarySection_OpenInTheEditor" Icon="edit" Click="() => kntWindows.OpenEditAsync(info.Note.NoteId)" />
                 }
             </RadzenStack>
         }

@@ -1,0 +1,348 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <resheader name="resmimetype">
+    <value>text/microsoft-resx</value>
+  </resheader>
+  <resheader name="version">
+    <value>2.0</value>
+  </resheader>
+  <resheader name="reader">
+    <value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <resheader name="writer">
+    <value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <data name="Field_Folder" xml:space="preserve">
+    <value>폴더</value>
+  </data>
+  <data name="Field_Topic" xml:space="preserve">
+    <value>주제</value>
+  </data>
+  <data name="Field_Tags" xml:space="preserve">
+    <value>태그</value>
+  </data>
+  <data name="Field_Status" xml:space="preserve">
+    <value>상태</value>
+  </data>
+  <data name="Field_Created" xml:space="preserve">
+    <value>생성됨</value>
+  </data>
+  <data name="Field_Modified" xml:space="preserve">
+    <value>수정됨</value>
+  </data>
+  <data name="Field_Priority" xml:space="preserve">
+    <value>우선순위</value>
+  </data>
+  <data name="Field_NoteType" xml:space="preserve">
+    <value>노트 유형</value>
+  </data>
+  <data name="Field_Description" xml:space="preserve">
+    <value>설명</value>
+  </data>
+  <data name="Field_Note" xml:space="preserve">
+    <value>노트</value>
+  </data>
+  <data name="Field_Similarity" xml:space="preserve">
+    <value>유사도</value>
+  </data>
+  <data name="Field_Repository" xml:space="preserve">
+    <value>저장소</value>
+  </data>
+  <data name="Field_Generated" xml:space="preserve">
+    <value>생성됨</value>
+  </data>
+  <data name="Field_Attribute" xml:space="preserve">
+    <value>특성</value>
+  </data>
+  <data name="Field_Notes" xml:space="preserve">
+    <value>노트</value>
+  </data>
+  <data name="Report_PageOfPages" xml:space="preserve">
+    <value>페이지 {0}/{1}</value>
+  </data>
+  <data name="Report_NoTopic" xml:space="preserve">
+    <value>(주제 없음)</value>
+  </data>
+  <data name="Report_WebPage" xml:space="preserve">
+    <value>웹 페이지: {0}</value>
+  </data>
+  <data name="Report_NoNotesInList" xml:space="preserve">
+    <value>이 목록에 노트가 없습니다.</value>
+  </data>
+  <data name="Report_ListTextFilter" xml:space="preserve">
+    <value>목록 텍스트 필터: {0}</value>
+  </data>
+  <data name="Report_FileNameFallback" xml:space="preserve">
+    <value>KNote 보고서</value>
+  </data>
+  <data name="Report_NoteNotExists" xml:space="preserve">
+    <value>노트가 없습니다.</value>
+  </data>
+  <data name="Report_NoFolderSelected" xml:space="preserve">
+    <value>선택한 폴더가 없습니다.</value>
+  </data>
+  <data name="Hygiene_Title" xml:space="preserve">
+    <value>저장소 정리</value>
+  </data>
+  <data name="Hygiene_PossibleDuplicates" xml:space="preserve">
+    <value>중복 가능성</value>
+  </data>
+  <data name="Hygiene_PossibleDuplicatesHelp" xml:space="preserve">
+    <value>거의 같은 내용을 말하는 노트 쌍입니다. 두 버전이거나 번역일 수도 있습니다. 어느 한 노트의 «연결» 탭에서 «무시»를 누르면 이 목록에서 쌍이 빠집니다.</value>
+  </data>
+  <data name="Hygiene_OtherNote" xml:space="preserve">
+    <value>다른 노트</value>
+  </data>
+  <data name="Hygiene_ShortForgotten" xml:space="preserve">
+    <value>짧은 잊힌 노트</value>
+  </data>
+  <data name="Hygiene_ShortForgottenHelp" xml:space="preserve">
+    <value>{0}자 미만, 활성 파일·작업·알람이 없고 {1}개월 동안 수정되지 않음.</value>
+  </data>
+  <data name="Hygiene_Characters" xml:space="preserve">
+    <value>문자</value>
+  </data>
+  <data name="Hygiene_LonelyFolders" xml:space="preserve">
+    <value>비어 있거나 노트가 하나뿐인 폴더</value>
+  </data>
+  <data name="Hygiene_WithoutSubfolders" xml:space="preserve">
+    <value>하위 폴더 없음.</value>
+  </data>
+  <data name="Hygiene_ItsOnlyNote" xml:space="preserve">
+    <value>유일한 노트</value>
+  </data>
+  <data name="Hygiene_Empty" xml:space="preserve">
+    <value>비어 있음</value>
+  </data>
+  <data name="Hygiene_SystemNote" xml:space="preserve">
+    <value>시스템 노트</value>
+  </data>
+  <data name="Hygiene_LostFiles" xml:space="preserve">
+    <value>분실된 파일</value>
+  </data>
+  <data name="Hygiene_LostFilesHelp" xml:space="preserve">
+    <value>노트에는 아직 나열되어 있지만 리소스 폴더에 없는 파일입니다. 백업에서 그곳으로 복사하거나, 백업이 없으면 다시 첨부하거나 노트에서 삭제하세요.</value>
+  </data>
+  <data name="Hygiene_File" xml:space="preserve">
+    <value>파일</value>
+  </data>
+  <data name="Hygiene_NothingFound" xml:space="preserve">
+    <value>찾은 항목이 없습니다.</value>
+  </data>
+  <data name="Detail_Title" xml:space="preserve">
+    <value>노트 세부 정보</value>
+  </data>
+  <data name="Detail_FileNameNew" xml:space="preserve">
+    <value>노트 - {0}</value>
+  </data>
+  <data name="Detail_FileName" xml:space="preserve">
+    <value>노트 {0} - {1}</value>
+  </data>
+  <data name="Detail_NoteNumber" xml:space="preserve">
+    <value>노트 번호</value>
+  </data>
+  <data name="Detail_New" xml:space="preserve">
+    <value>(새로 만들기)</value>
+  </data>
+  <data name="Detail_FolderNumber" xml:space="preserve">
+    <value>폴더 번호</value>
+  </data>
+  <data name="Detail_NewNote" xml:space="preserve">
+    <value>새 노트</value>
+  </data>
+  <data name="Detail_NewNoteNotice" xml:space="preserve">
+    <value>아직 저장되지 않음: 편집기에 표시된 대로 인쇄됩니다.</value>
+  </data>
+  <data name="Detail_UnsavedChanges" xml:space="preserve">
+    <value>저장되지 않은 변경 사항</value>
+  </data>
+  <data name="Detail_UnsavedChangesNotice" xml:space="preserve">
+    <value>아직 저장하지 않은 변경 내용을 포함하여 편집기에 표시된 대로 인쇄됩니다.</value>
+  </data>
+  <data name="Detail_Properties" xml:space="preserve">
+    <value>속성</value>
+  </data>
+  <data name="Detail_NoDescription" xml:space="preserve">
+    <value>설명이 없습니다.</value>
+  </data>
+  <data name="Detail_Attributes" xml:space="preserve">
+    <value>특성</value>
+  </data>
+  <data name="Detail_NoAttributes" xml:space="preserve">
+    <value>특성이 없습니다.</value>
+  </data>
+  <data name="Detail_Value" xml:space="preserve">
+    <value>값</value>
+  </data>
+  <data name="Detail_Resources" xml:space="preserve">
+    <value>리소스</value>
+  </data>
+  <data name="Detail_NoResources" xml:space="preserve">
+    <value>리소스가 없습니다.</value>
+  </data>
+  <data name="Detail_Tasks" xml:space="preserve">
+    <value>작업</value>
+  </data>
+  <data name="Detail_NoTasks" xml:space="preserve">
+    <value>작업이 없습니다.</value>
+  </data>
+  <data name="Detail_Task" xml:space="preserve">
+    <value>작업</value>
+  </data>
+  <data name="Detail_Responsible" xml:space="preserve">
+    <value>담당자</value>
+  </data>
+  <data name="Detail_Dates" xml:space="preserve">
+    <value>날짜</value>
+  </data>
+  <data name="Detail_Effort" xml:space="preserve">
+    <value>공수</value>
+  </data>
+  <data name="Detail_Resolved" xml:space="preserve">
+    <value>해결됨</value>
+  </data>
+  <data name="Detail_Pending" xml:space="preserve">
+    <value>대기 중</value>
+  </data>
+  <data name="Detail_PriorityN" xml:space="preserve">
+    <value>우선순위 {0}</value>
+  </data>
+  <data name="Detail_Start" xml:space="preserve">
+    <value>시작</value>
+  </data>
+  <data name="Detail_End" xml:space="preserve">
+    <value>종료</value>
+  </data>
+  <data name="Detail_ExpectedStart" xml:space="preserve">
+    <value>예정 시작</value>
+  </data>
+  <data name="Detail_ExpectedEnd" xml:space="preserve">
+    <value>예정 종료</value>
+  </data>
+  <data name="Detail_Estimated" xml:space="preserve">
+    <value>예측됨</value>
+  </data>
+  <data name="Detail_Spent" xml:space="preserve">
+    <value>소요됨</value>
+  </data>
+  <data name="Detail_Difficulty" xml:space="preserve">
+    <value>난이도</value>
+  </data>
+  <data name="Detail_TraceNotes" xml:space="preserve">
+    <value>연결</value>
+  </data>
+  <data name="Detail_TraceNotesFrom" xml:space="preserve">
+    <value>들어오는 연결</value>
+  </data>
+  <data name="Detail_TraceNotesTo" xml:space="preserve">
+    <value>나가는 연결</value>
+  </data>
+  <data name="Detail_None" xml:space="preserve">
+    <value>없음.</value>
+  </data>
+  <data name="Detail_Number" xml:space="preserve">
+    <value>숫자</value>
+  </data>
+  <data name="Detail_Type" xml:space="preserve">
+    <value>유형</value>
+  </data>
+  <data name="Detail_Order" xml:space="preserve">
+    <value>순서</value>
+  </data>
+  <data name="Detail_Weight" xml:space="preserve">
+    <value>가중치</value>
+  </data>
+  <data name="Detail_FileKind" xml:space="preserve">
+    <value>파일</value>
+  </data>
+  <data name="Book_Title" xml:space="preserve">
+    <value>노트 책</value>
+  </data>
+  <data name="Book_FileNamePrefix" xml:space="preserve">
+    <value>책</value>
+  </data>
+  <data name="Book_OneChapter" xml:space="preserve">
+    <value>1장</value>
+  </data>
+  <data name="Book_Chapters" xml:space="preserve">
+    <value>장 {0}개</value>
+  </data>
+  <data name="Book_Contents" xml:space="preserve">
+    <value>목차</value>
+  </data>
+  <data name="Book_Chapter" xml:space="preserve">
+    <value>{0}장</value>
+  </data>
+  <data name="Book_NoText" xml:space="preserve">
+    <value>이 노트에는 텍스트가 없습니다.</value>
+  </data>
+  <data name="List_Title" xml:space="preserve">
+    <value>노트 목록</value>
+  </data>
+  <data name="List_NoFolderSelected" xml:space="preserve">
+    <value>(선택한 폴더 없음)</value>
+  </data>
+  <data name="List_SearchHeading" xml:space="preserve">
+    <value>검색: {0}</value>
+  </data>
+  <data name="List_FilterHeading" xml:space="preserve">
+    <value>필터: {0}</value>
+  </data>
+  <data name="List_FolderNumber" xml:space="preserve">
+    <value>폴더 번호 {0}</value>
+  </data>
+  <data name="List_SearchedByMeaning" xml:space="preserve">
+    <value>의미로 검색함</value>
+  </data>
+  <data name="List_SearchedIn" xml:space="preserve">
+    <value>검색 위치: {0}</value>
+  </data>
+  <data name="List_FileNamePrefix" xml:space="preserve">
+    <value>노트</value>
+  </data>
+  <data name="List_FileSearch" xml:space="preserve">
+    <value>{0} 검색</value>
+  </data>
+  <data name="List_FileFilter" xml:space="preserve">
+    <value>필터 {0}</value>
+  </data>
+  <data name="List_DescriptionAlsoTasks" xml:space="preserve">
+    <value>{0}(작업에도 있음)</value>
+  </data>
+  <data name="List_DescriptionAlsoResources" xml:space="preserve">
+    <value>{0}(리소스에도 있음)</value>
+  </data>
+  <data name="List_DescriptionAlsoBoth" xml:space="preserve">
+    <value>{0}(작업과 리소스에도 있음)</value>
+  </data>
+  <data name="List_FolderAndSubfolders" xml:space="preserve">
+    <value>{0}(하위 폴더 포함)</value>
+  </data>
+  <data name="List_TalksAbout" xml:space="preserve">
+    <value>관련 내용</value>
+  </data>
+  <data name="List_NoCriteria" xml:space="preserve">
+    <value>(조건 없음)</value>
+  </data>
+  <data name="List_ScopeTopic" xml:space="preserve">
+    <value>주제</value>
+  </data>
+  <data name="List_ScopeDescription" xml:space="preserve">
+    <value>설명</value>
+  </data>
+  <data name="List_ScopeTasks" xml:space="preserve">
+    <value>작업</value>
+  </data>
+  <data name="List_ScopeResources" xml:space="preserve">
+    <value>리소스</value>
+  </data>
+  <data name="List_NotesOfLoaded" xml:space="preserve">
+    <value>{0}/{1}</value>
+  </data>
+  <data name="List_OneNote" xml:space="preserve">
+    <value>노트 1개</value>
+  </data>
+  <data name="List_NotesCount" xml:space="preserve">
+    <value>노트 {0}개</value>
+  </data>
+</root>

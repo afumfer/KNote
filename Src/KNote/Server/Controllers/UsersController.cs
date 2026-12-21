@@ -16,6 +16,7 @@ using KNote.Model;
 using KNote.Model.Dto;
 using KNote.Service.Core;
 using Microsoft.Extensions.Logging;
+using KNote.Server.Resources;
 
 namespace KNote.Server.Controllers;
 
@@ -190,7 +191,7 @@ public class UsersController : ControllerBase
                 : _repositories.All;
 
             var valid = new List<(KntRepositoryEntry Repository, UserDto User, string Name)>();
-            string error = "User not authenticated";
+            string error = ServerTexts.Users_UserNotAuthenticated;
             foreach (var repository in candidates)
             {
                 using var service = NewService(repository);
@@ -212,7 +213,7 @@ public class UsersController : ControllerBase
                 {
                     success = false,
                     token = "",
-                    error = "Your user has access to several repositories in this server: choose the one to sign in to.",
+                    error = ServerTexts.Users_YourUserHasAccessToSeveral,
                     Repositories = valid.Select(v => new RepositoryInfoDto { RepositoryId = v.Repository.RepositoryId, Name = v.Name }).ToList()
                 });
 
@@ -267,7 +268,7 @@ public class UsersController : ControllerBase
         {
             if (!_passwordResetMail.IsAvailable)
             {
-                kresApi.AddErrorMessage("Setting a new password by email is not available in this server. Ask an administrator to set it.");
+                kresApi.AddErrorMessage(ServerTexts.Users_SettingANewPasswordByEmail);
                 return BadRequest(kresApi);
             }
 
@@ -285,7 +286,7 @@ public class UsersController : ControllerBase
             if (tokens.Count == 0)
                 _logger.LogInformation("Password reset asked for {user}, without a user to send it to.", request?.UserNameOrEMail);
 
-            kresApi.Entity = "If there is a user with that name or email, a message with a link to set a new password has been sent to its email.";
+            kresApi.Entity = ServerTexts.Users_IfThereIsAUserWith;
             return Ok(kresApi);
         }
         catch (Exception ex)
@@ -311,7 +312,7 @@ public class UsersController : ControllerBase
             var tokens = KntPasswordResetLinkToken.Read(reset?.Token);
             if (tokens == null)
             {
-                kresApi.AddErrorMessage("The link to set a new password is not valid or has expired. Ask for a new one.");
+                kresApi.AddErrorMessage(ServerTexts.Users_TheLinkToSetANew);
                 return BadRequest(kresApi);
             }
 
@@ -339,9 +340,9 @@ public class UsersController : ControllerBase
             {
                 // The same reason in every repository (the same user, so the same password policy), or no repository.
                 if (failed.Count > 0)
-                    kresApi.AddListErrorMessage(failed[0].Result.ListErrorMessage);
+                    kresApi.AddErrors(failed[0].Result);
                 else
-                    kresApi.AddErrorMessage("The link to set a new password is not valid or has expired. Ask for a new one.");
+                    kresApi.AddErrorMessage(ServerTexts.Users_TheLinkToSetANew);
                 return BadRequest(kresApi);
             }
 
@@ -361,8 +362,8 @@ public class UsersController : ControllerBase
                     Repositories = changed.Select(c => new RepositoryInfoDto { RepositoryId = c.Repository.RepositoryId, Name = c.Name }).ToList()
                 };
             if (failed.Count > 0)
-                kresApi.Entity.Notice = $"The new password is set in: {string.Join(", ", changed.Select(c => c.Name))}. " +
-                    $"It couldn't be set in: {string.Join("; ", failed.Select(f => $"{f.Name}: {f.Result.ErrorMessage}"))}.";
+                kresApi.Entity.Notice = string.Format(ServerTexts.Users_TheNewPasswordIsSetIn, string.Join(", ", changed.Select(c => c.Name)),
+                    string.Join("; ", failed.Select(f => $"{f.Name}: {f.Result.ErrorMessage}")));
             return Ok(kresApi);
         }
         catch (Exception ex)
@@ -427,7 +428,7 @@ public class UsersController : ControllerBase
             var kresService = await _service.Users.ChangePasswordAsync(passwords);
             if (!kresService.IsValid)
             {
-                kresApi.AddListErrorMessage(kresService.ListErrorMessage);
+                kresApi.AddErrors(kresService);
                 return BadRequest(kresApi);
             }
 
@@ -454,8 +455,9 @@ public class UsersController : ControllerBase
 
             kresApi.Entity = await BuildTokenAsync(kresService.Entity);
             if (changed.Count > 1 || failed.Count > 0)
-                kresApi.Entity.Notice = $"The password changed in: {string.Join(", ", changed)}."
-                    + (failed.Count > 0 ? $" It couldn't be changed in: {string.Join("; ", failed)}." : "");
+                kresApi.Entity.Notice = failed.Count > 0
+                    ? string.Format(ServerTexts.Users_ThePasswordChangedInNotIn, string.Join(", ", changed), string.Join("; ", failed))
+                    : string.Format(ServerTexts.Users_ThePasswordChangedIn, string.Join(", ", changed));
             return Ok(kresApi);
         }
         catch (Exception ex)

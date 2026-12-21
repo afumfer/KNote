@@ -12,19 +12,19 @@
 
     <DataAnnotationsValidator />
 
-    <KntDialogFrame Icon="alarm" Title="@(IsNew ? "New alarm" : "Edit alarm")" Subtitle="@NoteDisplay" OnClose="OnCancel">
+    <KntDialogFrame Icon="alarm" Title="@(IsNew ? WebTexts.NoteWebApi_NewAlarm : WebTexts.Note_EditAlarm)" Subtitle="@NoteDisplay" OnClose="OnCancel">
         <ChildContent>
 
-            <KntFormSection Icon="schedule" Title="When" Description="When the alarm is due and how often it repeats.">
+            <KntFormSection Icon="schedule" Title="@WebTexts.NoteHistory_When" Description="@WebTexts.NoteMessageEditor_WhenTheAlarmIsDueAnd">
                 <RadzenRow Gap="1rem">
                     <RadzenColumn Size="12" SizeSM="6">
-                        <KntField Label="Date and time" Component="AlarmDateTime" Required="true">
+                        <KntField Label="@WebTexts.NoteMessageEditor_DateAndTime" Component="AlarmDateTime" Required="true">
                             <RadzenDatePicker Name="AlarmDateTime" TValue="DateTime?" @bind-Value="@alarm.AlarmDateTime" ShowTime="true" DateFormat="dd/MM/yyyy HH:mm" />
                             <ValidationMessage For="@(() => alarm.AlarmDateTime)" />
                         </KntField>
                     </RadzenColumn>
                     <RadzenColumn Size="12" SizeSM="6">
-                        <KntField Label="Repeat" Component="AlarmType">
+                        <KntField Label="@WebTexts.NoteMessageEditor_Repeat" Component="AlarmType">
                             <RadzenDropDown Name="AlarmType" TValue="EnumAlarmType" @bind-Value="@alarm.AlarmType"
                                             Data="@KntAlarmTexts.Periodicities" TextProperty="Text" ValueProperty="Value" />
                         </KntField>
@@ -32,26 +32,26 @@
                 </RadzenRow>
                 @if (alarm.AlarmType == EnumAlarmType.InMinutes)
                 {
-                    <KntField Label="Every (minutes)" Component="AlarmMinutes" Required="true">
+                    <KntField Label="@WebTexts.NoteMessageEditor_EveryMinutes" Component="AlarmMinutes" Required="true">
                         <RadzenNumeric Name="AlarmMinutes" TValue="int?" @bind-Value="@alarm.AlarmMinutes" Min="1" />
                         <ValidationMessage For="@(() => alarm.AlarmMinutes)" />
                     </KntField>
                 }
-                <KntField Label="Activated" Component="AlarmActivated" Help="A deactivated alarm is kept, but never notified.">
+                <KntField Label="@WebTexts.AlarmDetailPane_Activated" Component="AlarmActivated" Help="@WebTexts.NoteMessageEditor_ADeactivatedAlarmIsKeptBut">
                     <RadzenSwitch Name="AlarmActivated" @bind-Value="@Activated" />
                 </KntField>
             </KntFormSection>
 
-            <KntFormSection Icon="notifications" Title="Notice" Description="How the alarm is notified, to whom and with what text.">
-                <KntField Label="Notification" Component="NotificationType" Help="@KntAlarmTexts.NotificationsHelp">
+            <KntFormSection Icon="notifications" Title="@WebTexts.NoteMessageEditor_Notice" Description="@WebTexts.NoteMessageEditor_HowTheAlarmIsNotifiedTo">
+                <KntField Label="@WebTexts.AlarmDetailPane_Notification" Component="NotificationType" Help="@KntAlarmTexts.NotificationsHelp">
                     <RadzenDropDown Name="NotificationType" TValue="EnumNotificationType" @bind-Value="@alarm.NotificationType"
                                     Data="@KntAlarmTexts.Notifications" TextProperty="Text" ValueProperty="Value" />
                 </KntField>
-                <KntField Label="User" Component="UserId">
+                <KntField Label="@WebTexts.AlarmDetailPane_User" Component="UserId">
                     <RadzenDropDown Name="UserId" TValue="Guid?" Value="@alarm.UserId" ValueChanged="OnUserChanged"
-                                    Data="@Users" TextProperty="FullName" ValueProperty="UserId" AllowFiltering="true" FilterCaseSensitivity="FilterCaseSensitivity.CaseInsensitive" AllowClear="true" Placeholder="No user" />
+                                    Data="@Users" TextProperty="FullName" ValueProperty="UserId" AllowFiltering="true" FilterCaseSensitivity="FilterCaseSensitivity.CaseInsensitive" AllowClear="true" Placeholder="@WebTexts.AlarmDetailPane_NoUser" />
                 </KntField>
-                <KntField Label="Comment" Component="Comment">
+                <KntField Label="@WebTexts.NoteMessageEditor_Comment" Component="Comment">
                     <RadzenTextArea Name="Comment" @bind-Value="@alarm.Comment" Rows="3" />
                     <ValidationMessage For="@(() => alarm.Comment)" />
                 </KntField>
@@ -59,8 +59,8 @@
 
         </ChildContent>
         <Footer>
-            <RadzenButton Text="Cancel" Click="OnCancel" ButtonStyle="ButtonStyle.Base" Variant="Variant.Text" Disabled="@saving" />
-            <RadzenButton Text="Save" Icon="save" ButtonType="ButtonType.Submit" ButtonStyle="ButtonStyle.Primary" IsBusy="@saving" />
+            <RadzenButton Text="@WebTexts.Folder_Cancel" Click="OnCancel" ButtonStyle="ButtonStyle.Base" Variant="Variant.Text" Disabled="@saving" />
+            <RadzenButton Text="@WebTexts.Folder_Save" Icon="save" ButtonType="ButtonType.Submit" ButtonStyle="ButtonStyle.Primary" IsBusy="@saving" />
         </Footer>
     </KntDialogFrame>
 
@@ -104,7 +104,7 @@
 
         if (!formContext.Validate())
         {
-            notificationService.Notify(new NotificationMessage { Severity = NotificationSeverity.Error, Summary = "Save alarm.", Detail = alarm.GetErrorMessage(), Duration = 12000 });
+            notificationService.Notify(new NotificationMessage { Severity = NotificationSeverity.Error, Summary = WebTexts.NoteMessageEditor_SaveAlarm, Detail = alarm.GetErrorMessage(), Duration = 12000 });
             return;
         }
 

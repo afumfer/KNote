@@ -3,6 +3,7 @@ using KNote.ClientWin.Controllers;
 using KNote.ClientWin.Utils;
 using KntIcons;
 using KNote.Model;
+using KNote.ClientWin.Resources;
 using System.IO.Ports;
 
 namespace KNote.ClientWin.Views;
@@ -20,6 +21,7 @@ public partial class KntServerCOMForm : KntForm, IViewServerCOM
     public KntServerCOMForm(KntServerCOMCtrl ctrl)
     {
         InitializeComponent();
+        ApplyTexts();
 
         _ctrl = ctrl;
 
@@ -64,7 +66,7 @@ public partial class KntServerCOMForm : KntForm, IViewServerCOM
         statusInfo.Invoke((MethodInvoker)delegate
         {
             // Running on the UI thread
-            statusLabelInfo.Text = $"Runing service: {_ctrl.RunningService} | Message sending: {_ctrl.MessageSending}";
+            statusLabelInfo.Text = string.Format(WinTexts.KntServerCOM_Status, YesNo(_ctrl.RunningService), YesNo(_ctrl.MessageSending));
 
             // Start is only meaningful while stopped and Stop while running; the settings are locked
             // while the port is open.
@@ -75,12 +77,15 @@ public partial class KntServerCOMForm : KntForm, IViewServerCOM
 
     }
 
+    private static string YesNo(bool value) => value ? WinTexts.NoteTypesManage_Yes : WinTexts.NoteTypesManage_No;
+
     #endregion
 
     #region Form and component event handler
 
     private void KntServerCOMForm_Load(object sender, EventArgs e)
     {
+        FitTexts();
         RefreshStatus();
     }
 
@@ -103,13 +108,13 @@ public partial class KntServerCOMForm : KntForm, IViewServerCOM
     {
         if (!_ctrl.RunningService)
         {
-            KntMessageBox.Show("The service is not running. Press Start button.");
+            KntMessageBox.Show(WinTexts.KntServerCOM_NotRunning);
             return;
         }
 
         if (_ctrl.MessageSending)
         {
-            KntMessageBox.Show("Sending message now ... try later");
+            KntMessageBox.Show(WinTexts.KntServerCOM_SendingNow);
             return;
         }
 
@@ -133,7 +138,7 @@ public partial class KntServerCOMForm : KntForm, IViewServerCOM
             return;
 
         if (_ctrl.SaveSettings())
-            labelSaveResult.Text = "Settings saved.";
+            labelSaveResult.Text = WinTexts.KntServerCOM_SettingsSaved;
         else
             KntMessageBox.Show(_ctrl.Error);
     }
@@ -185,7 +190,7 @@ public partial class KntServerCOMForm : KntForm, IViewServerCOM
         listBoxEcho.Invoke((MethodInvoker)delegate
         {
             // Running on the UI thread                        
-            listBoxEcho.Items.Add("Recived: " + e.Entity.ToString());
+            listBoxEcho.Items.Add(string.Format(WinTexts.KntServerCOM_Received, e.Entity));
         });
     }
 
@@ -278,8 +283,7 @@ public partial class KntServerCOMForm : KntForm, IViewServerCOM
         comboPortName.Items.AddRange(ports);
         comboPortName.Text = current;
 
-        labelSettingsInfo.Text = "The settings can only be changed while the service is stopped." +
-            (ports.Length == 0 ? " No COM ports were detected on this computer." : "");
+        labelSettingsInfo.Text = WinTexts.KntServerCOM_SettingsInfo + (ports.Length == 0 ? " " + WinTexts.KntServerCOM_NoPorts : "");
     }
 
     // Copies the values of the Settings tab to the controller. Returns false (after telling the user)
@@ -288,7 +292,7 @@ public partial class KntServerCOMForm : KntForm, IViewServerCOM
     {
         if (!int.TryParse(comboBaudRate.Text, out var baudRate))
         {
-            KntMessageBox.Show("The baud rate must be a number.");
+            KntMessageBox.Show(WinTexts.KntServerCOM_BaudRateNumber);
             tabControlMain.SelectedTab = tabPageSettings;
             comboBaudRate.Focus();
             return false;
@@ -302,6 +306,32 @@ public partial class KntServerCOMForm : KntForm, IViewServerCOM
         _ctrl.DataBits = (int)numericDataBits.Value;
         _ctrl.StopBits = comboStopBits.SelectedIndex + FirstStopBitsValue;
         return true;
+    }
+
+    #endregion
+
+    #region Widths of the texts
+
+    // Once the form is scaled: the buttons whose text doesn't fit in this language, wider, and what is beside them.
+    private void FitTexts()
+    {
+        var gap = LogicalToDeviceUnits(6);
+        foreach (var button in new[] { buttonRefreshPorts, buttonSaveSettings, buttonStart, buttonStop })
+            FooterButtons.FitText(button);
+        buttonStop.Left = buttonStart.Right + gap;
+        labelSaveResult.Left = buttonSaveSettings.Right + gap;
+
+        // Anchored to the right: they grow to the left, and the list of the models gives them its room.
+        var right = buttonSend.Right;
+        FooterButtons.FitText(buttonSend);
+        buttonSend.Left = right - buttonSend.Width;
+        right = buttonManageProviders.Right;
+        FooterButtons.FitText(buttonManageProviders);
+        buttonManageProviders.Left = right - buttonManageProviders.Width;
+        labelAiProvider.Left = Math.Min(labelAiProvider.Left, buttonManageProviders.Left - gap - comboAiProviders.Width - labelAiProvider.Width - gap);
+        labelAiProvider.Left = Math.Max(labelAiProvider.Left, buttonStop.Right + gap);
+        comboAiProviders.Left = labelAiProvider.Right + gap;
+        comboAiProviders.Width = buttonManageProviders.Left - gap - comboAiProviders.Left;
     }
 
     #endregion

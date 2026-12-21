@@ -2,6 +2,7 @@ using KNote.ClientWin.Core;
 using KNote.Model;
 using KNote.Model.Dto;
 using KNote.Service.Core;
+using KNote.ClientWin.Resources;
 
 namespace KNote.ClientWin.Controllers;
 
@@ -17,7 +18,7 @@ public class ChangePasswordCtrl : CtrlEditorBase<IViewEditor<ChangePasswordModel
 
     public ChangePasswordCtrl(Store store) : base(store)
     {
-        ControllerName = "Change password";
+        ControllerName = WinTexts.ChangePasswordForm_Text;
     }
 
     #endregion
@@ -27,7 +28,7 @@ public class ChangePasswordCtrl : CtrlEditorBase<IViewEditor<ChangePasswordModel
     // Where the password changes, for the view.
     public string RepositoriesText => string.Join(", ", Store.GetAllServiceRef().Select(s => s.Name));
 
-    public string PasswordPolicyText => $"At least {KntPasswordPolicy.MinLength} characters, not your user name.";
+    public string PasswordPolicyText => string.Format(WinTexts.ChangePassword_AtLeastCharactersNotYourUser, KntPasswordPolicy.MinLength);
 
     #endregion
 
@@ -67,7 +68,7 @@ public class ChangePasswordCtrl : CtrlEditorBase<IViewEditor<ChangePasswordModel
         var services = Store.GetAllServiceRef().Select(s => s.Service).ToList();
         if (services.Count == 0)
         {
-            View.ShowInfo("There are no linked repositories: your user, and its password, belong to each repository.");
+            View.ShowInfo(WinTexts.ChangePassword_ThereAreNoLinkedRepositoriesYour);
             return false;
         }
 
@@ -76,7 +77,7 @@ public class ChangePasswordCtrl : CtrlEditorBase<IViewEditor<ChangePasswordModel
 
         if (operation.Done.Count == 0)
         {
-            View.ShowInfo($"The password was not changed:{Environment.NewLine}{operation.FailedText()}");
+            View.ShowInfo(string.Format(WinTexts.ChangePassword_ThePasswordWasNotChanged, Environment.NewLine, operation.FailedText()));
             return false;
         }
 
@@ -105,20 +106,19 @@ public class ChangePasswordCtrl : CtrlEditorBase<IViewEditor<ChangePasswordModel
 
     private string SavedInfo(RepositoriesOperation<Result<UserDto>> operation)
     {
-        var lines = new List<string> { $"The password was changed in: {operation.DoneText()}." };
+        var lines = new List<string> { string.Format(WinTexts.ChangePassword_ThePasswordWasChangedIn, operation.DoneText()) };
 
         if (operation.Failed.Count > 0)
         {
-            lines.Add($"It was not changed in:{Environment.NewLine}{operation.FailedText()}");
+            lines.Add(string.Format(WinTexts.ChangePassword_ItWasNotChangedIn, Environment.NewLine, operation.FailedText()));
             lines.Add(Store.Security.AuthenticationMode == AppAuthenticationMode.Credentials
-                ? "Those repositories keep the old password, so they won't open in your next session until it is the same " +
-                  "(an administrator of each one can set it in its users)."
-                : "Those repositories keep the old password.");
+                ? WinTexts.ChangePassword_ThoseRepositoriesKeepTheOldPassword
+                : WinTexts.ChangePassword_ThoseRepositoriesKeepTheOldPassword2);
         }
 
         // The chat room's server may use one of these databases: its token, issued with the old password, is refused now.
         if (!string.IsNullOrEmpty(Store.Settings.Connectivity.ChatHub.Token))
-            lines.Add("If the chat room's server uses one of these repositories, sign in to it again in Options > Chat room.");
+            lines.Add(WinTexts.ChangePassword_IfTheChatRoomSServer);
 
         return string.Join(Environment.NewLine + Environment.NewLine, lines);
     }

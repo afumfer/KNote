@@ -6,6 +6,7 @@ using KNote.Model.Dto;
 using KNote.Service.Core;
 using Microsoft.Extensions.AI;
 using Microsoft.Extensions.Logging;
+using KNote.ClientWin.Resources;
 
 namespace KNote.ClientWin.Controllers;
 
@@ -35,7 +36,7 @@ public class RepositoryPeriodSummaryCtrl : CtrlViewEmbeddableBase<IViewPeriodSum
 
     public RepositoryPeriodSummaryCtrl(Store store) : base(store)
     {
-        ControllerName = "Period summary";
+        ControllerName = WinTexts.RepositoryPeriodSummaryForm_Text;
         SaveSettings = () => Store.SaveConfig();
         Store.Events.Subscribe<DocumentProcessingProgressChanged>(OnProgressChanged);
         Store.Events.Subscribe<SemanticIndexProgressChanged>(OnOtherJobChanged);
@@ -71,12 +72,12 @@ public class RepositoryPeriodSummaryCtrl : CtrlViewEmbeddableBase<IViewPeriodSum
     public bool LoadFailed { get; private set; }
 
     public string CountText => Selection != null ? NoteRelevanceRules.CountText(Selection)
-        : LoadFailed ? "The selection could not be prepared." : "Preparing the selection…";
+        : LoadFailed ? WinTexts.RepositoryPeriodSummary_TheSelectionCouldNotBePrepared : WinTexts.RepositoryPeriodSummary_PreparingTheSelection;
 
     public bool CanReview => Selection?.Notes.Count > 0 && !IsClassifying;
 
     // «Note relevance», where the corrections and the answers of the AI are kept: the link of the section (empty until it exists).
-    public string RelevanceNoteText => Selection?.RelevanceNote is { } note ? $"Note relevance (#{note.NoteNumber})" : "";
+    public string RelevanceNoteText => Selection?.RelevanceNote is { } note ? string.Format(WinTexts.RepositoryPeriodSummary_NoteRelevance, note.NoteNumber) : "";
 
     // 2.4: the doubtful notes that can be asked to the AI, and the run that asks them.
     public bool CanClassify => !IsClassifying && NoteClassificationRules.PendingCount(Selection) > 0;
@@ -111,7 +112,7 @@ public class RepositoryPeriodSummaryCtrl : CtrlViewEmbeddableBase<IViewPeriodSum
     // Runs «Review selection» and says whether it kept something (replaced by the tests).
     internal Func<ReviewSelectionCtrl, bool> RunReview { get; set; }
 
-    private const string AllFolders = "All folders";
+    private static string AllFolders => WinTexts.RepositoryPeriodSummary_AllFolders;
 
     // 2.5b: the summary.
     public List<AiProviderRef> Providers { get; private set; } = new();
@@ -126,7 +127,7 @@ public class RepositoryPeriodSummaryCtrl : CtrlViewEmbeddableBase<IViewPeriodSum
     // The model chosen; null: the repository's recommended one (resolved when it is used, as in the web).
     public AiProviderRef Provider { get => _provider; set { _provider = value; Remember(); } }
 
-    public const string RecommendedModel = "The repository's recommended model";
+    public static string RecommendedModel => WinTexts.RepositoryPeriodSummary_TheRepositorySRecommendedModel;
 
     public string Subject { get => _subject; set { _subject = value ?? ""; Remember(); } }
 
@@ -231,7 +232,7 @@ public class RepositoryPeriodSummaryCtrl : CtrlViewEmbeddableBase<IViewPeriodSum
         SaveSettings?.Invoke();
         _usedProvider = Providers.Count == 0 ? null : await ProviderToUseAsync();
         if (_usedProvider == null)
-            EstimateError = "There is no AI provider of chat configured (Tools › Manage AI providers).";
+            EstimateError = WinTexts.LongDocumentSummary_ThereIsNoAIProviderOf;
         else
         {
             try
@@ -393,10 +394,10 @@ public class RepositoryPeriodSummaryCtrl : CtrlViewEmbeddableBase<IViewPeriodSum
         var (provider, info) = await (ChooseModel ?? Store.GetPhotoDescriberAsync)(service);
         if (provider == null || !info.CanSummarize)
         {
-            View.ShowInfo(info?.Message ?? "There is no AI model to classify the notes.", ControllerName, MessageBoxButtons.OK, MessageBoxIcon.Information);
+            View.ShowInfo(info?.Message ?? WinTexts.RepositoryPeriodSummary_ThereIsNoAIModelTo, ControllerName, MessageBoxButtons.OK, MessageBoxIcon.Information);
             return false;
         }
-        if (View.ShowInfo(NoteClassificationRules.Confirmation(toClassify.Count, info.Model, info.IsPaid), "Classify doubtful notes",
+        if (View.ShowInfo(NoteClassificationRules.Confirmation(toClassify.Count, info.Model, info.IsPaid), WinTexts.RepositoryPeriodSummary_ClassifyDoubtfulNotes,
             MessageBoxButtons.OKCancel, MessageBoxIcon.Question) != DialogResult.OK)
             return false;
 

@@ -1,7 +1,9 @@
+using KNote.ClientWin.Utils;
 using KNote.ClientWin.Controllers;
 using KNote.ClientWin.Core;
 using KNote.Model;
 using KNote.Model.Dto;
+using KNote.ClientWin.Resources;
 
 namespace KNote.ClientWin.Views;
 
@@ -18,6 +20,8 @@ public partial class UserEditorForm : KntEditorForm, IViewEditor<UserDto>
     public UserEditorForm(UserEditorCtrl ctrl)
     {
         InitializeComponent();
+        ApplyTexts();
+        TextsLayout.FitWindow(this, panelForm);
 
         _ctrl = ctrl;
     }
@@ -72,7 +76,7 @@ public partial class UserEditorForm : KntEditorForm, IViewEditor<UserDto>
         // A new user's password is required and entered through the same Accept flow as the rest of
         // the form; an existing user's password is only ever changed through the separate, immediate
         // "Reset password" action below - Save never touches it.
-        labelPassword.Text = isNew ? "Password:" : "New password:";
+        labelPassword.Text = isNew ? "Password:" : WinTexts.ChangePasswordForm_LabelNewPassword;
         buttonResetPassword.Visible = !isNew;
     }
 

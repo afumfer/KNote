@@ -12,6 +12,7 @@ using System.ComponentModel;
 using System.Diagnostics;
 using System.Reflection;
 using KNote.ClientWin.Utils;
+using KNote.ClientWin.Resources;
 
 namespace KNote.ClientWin.Core;
 
@@ -595,21 +596,20 @@ public class Store
             await userRegisterCtrl.NewModel(service);
             if (userRegisterCtrl.RunModal().Entity != EControllerResult.Executed)
             {
-                result.AddErrorMessage($"The user '{AppUserName}' is not registered in the repository '{alias}', so it is not available in this session.");
+                result.AddErrorMessage(string.Format(WinTexts.Store_TheUserIsNotRegisteredIn, AppUserName, alias));
                 return result;
             }
         }
         else if (Security.AuthenticationMode == AppAuthenticationMode.Credentials && !await PasswordIsValidAsync(service))
         {
-            result.AddErrorMessage($"The password of the user '{AppUserName}' is not valid in the repository '{alias}', so it is not available in this session. " +
-                "An administrator of that repository can set a new one (File > Repositories > Edit repository properties > Users).");
+            result.AddErrorMessage(string.Format(WinTexts.Store_ThePasswordOfTheUserIs, AppUserName, alias));
             return result;
         }
 
         var role = await service.GetCurrentUserRoleAsync();
         if (role == null)
         {
-            result.AddErrorMessage($"The user '{AppUserName}' is disabled or has no role in the repository '{alias}', so it is not available in this session.");
+            result.AddErrorMessage(string.Format(WinTexts.Store_TheUserIsDisabledOrHas, AppUserName, alias));
             return result;
         }
 
@@ -663,7 +663,7 @@ public class Store
         if (CanRunScripts)
             return true;
 
-        var message = $"Running scripts requires the role '{KntConst.Roles[RunScriptsRequirement.MinimumRole]}'.";
+        var message = string.Format(WinTexts.Store_RunningScriptsRequiresTheRole, KntConst.Roles[RunScriptsRequirement.MinimumRole]);
         if (silent)
             Logger?.LogInformation("Access denied: {message}", message);
         else
@@ -735,7 +735,7 @@ public class Store
         if (noteType == null)
         {
             KntMessageBox.Show(
-                $"The repository \"{serviceRef.Name}\" does not have the note type \"{item}\" yet. An administrator can add it: in the properties of the repository, tab \"Note types\", check \"{SystemTypes.ShowTypes}\", choose it and press \"{SystemTypes.AddToRepository}\".",
+                string.Format(WinTexts.Store_TheRepositoryDoesNotHaveThe, serviceRef.Name, item, SystemTypes.ShowNoteTypes, SystemTypes.AddToRepository),
                 "KNote", MessageBoxButtons.OK, MessageBoxIcon.Warning);
             return null;
         }
@@ -789,7 +789,7 @@ public class Store
         // thread and returns immediately, and for cs/py/js/ln below, which just open their own
         // window and return - the indicator only covers the hand-off, not the full run, for those).
         Cursor.Current = Cursors.WaitCursor;
-        OnControllerNotification(caller, $"Running {ScriptEngineLabel(ct.ForScript)}...");
+        OnControllerNotification(caller, string.Format(WinTexts.Store_Running, ScriptEngineLabel(ct.ForScript)));
         try
         {
             switch (ct.ForScript)
@@ -843,15 +843,15 @@ public class Store
         ("cs", "C# Script"),
         ("py", "Python Script"),
         ("js", "JavaScript Script"),
-        ("ln", "Natural Language"),
+        ("ln", WinTexts.Store_NaturalLanguage),
     };
 
     private static string ScriptEngineLabel(string forScript) => forScript switch
     {
-        "cs" => "C# script",
-        "py" => "Python script",
-        "js" => "JavaScript script",
-        "ln" => "natural-language prompt",
+        "cs" => WinTexts.Store_CScript,
+        "py" => WinTexts.Store_PythonScript,
+        "js" => WinTexts.Store_JavaScriptScript,
+        "ln" => WinTexts.Store_NaturalLanguagePrompt,
         _ => "KntScript",
     };
 
@@ -959,7 +959,7 @@ public class Store
         var code = AppendIncludeCode(note?.Script ?? "", await GetIncludeCode(service, note.NoteId, ct.ForScript));
 
         Cursor.Current = Cursors.WaitCursor;
-        OnControllerNotification(caller, $"Running {ScriptEngineLabel(ct.ForScript)} in stdout console...");
+        OnControllerNotification(caller, string.Format(WinTexts.Store_RunningInStdoutConsole, ScriptEngineLabel(ct.ForScript)));
         try
         {
             RunScriptInOsConsole(ct.ForScript, code);
@@ -989,7 +989,7 @@ public class Store
     private (string, string) RunScriptCode(string code, string fileExtension, string runCommandTemplate, bool redirectStandardOut)
     {
         if (!CheckCanRunScripts())
-            return ("", "Not authorized to run scripts.");
+            return ("", WinTexts.Store_NotAuthorizedToRunScripts);
 
         string tempDir = Path.GetTempPath();
         string nameFile = $"kntTmpCodeFile_{Guid.NewGuid().ToString()}.{fileExtension}";
@@ -1007,7 +1007,7 @@ public class Store
     public (string, string) ExecuteCommand(string command, string dir, bool redirectStandardOut = true)
     {
         if (!CheckCanRunScripts())
-            return ("", "Not authorized to run commands.");
+            return ("", WinTexts.Store_NotAuthorizedToRunCommands);
 
         try
         {
@@ -1041,7 +1041,7 @@ public class Store
         }
         catch (System.Exception ex)
         {
-            return ("Exception message:", $"Error: {ex.Message}");
+            return (WinTexts.Store_ExceptionMessage, string.Format(WinTexts.NoteEditor_Error, ex.Message));
         }
     }
     

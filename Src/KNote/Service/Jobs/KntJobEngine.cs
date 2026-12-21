@@ -1,5 +1,6 @@
 using System;
 using System.Collections.Generic;
+using System.Globalization;
 using System.Linq;
 using System.Threading;
 using System.Threading.Tasks;
@@ -8,6 +9,7 @@ using KNote.Model.Core;
 using KNote.Model.Jobs;
 using KNote.Service.Core;
 using Microsoft.Extensions.Logging;
+using KNote.Service.Resources;
 
 namespace KNote.Service.Jobs;
 
@@ -79,6 +81,9 @@ public sealed class KntJobEngine : IAsyncDisposable
         public CancellationTokenSource Cancel { get; } = new();
         public CancellationTokenSource Yield { get; set; } = new();
         public TaskCompletionSource<KntJobOutcome> Completion { get; } = new(TaskCreationOptions.RunContinuationsAsynchronously);
+        // The language of the interface of whoever asked for it (the scheduled ones: the engine's, the default of the process): it runs
+        // with it, for the texts it leaves (Docs/Dev/Localizacion.md).
+        public CultureInfo UiCulture { get; } = CultureInfo.CurrentUICulture;
         public DateTime LastProgressEvent { get; set; }
         public DateTime LastHeartbeat { get; set; }
 
@@ -538,7 +543,7 @@ public sealed class KntJobEngine : IAsyncDisposable
         catch (Exception ex)
         {
             _options.Logger?.LogError(ex, "The job engine could not look at {kind} in the repository {repository}.", job.Kind, slot.RepositoryId);
-            SetSlot(slot, EnumJobState.Waiting, $"It could not be looked at: {ex.Message}");
+            SetSlot(slot, EnumJobState.Waiting, string.Format(ServiceTexts.JobEngine_ItCouldNotBeLookedAt, ex.Message));
         }
     }
 
@@ -587,7 +592,7 @@ public sealed class KntJobEngine : IAsyncDisposable
         catch (Exception ex)
         {
             _options.Logger?.LogWarning(ex, "The job engine could not ask {kind} whether it can run.", (job as IKntJob)?.Kind);
-            return $"It could not be looked at: {ex.Message}";
+            return string.Format(ServiceTexts.JobEngine_ItCouldNotBeLookedAt, ex.Message);
         }
     }
 
@@ -628,7 +633,7 @@ public sealed class KntJobEngine : IAsyncDisposable
             slot.HasLease = false;
         }
         SetSlot(slot, EnumJobState.Waiting, LeaseRules.IsHeldByAnother(current.Lease, me, now) ? JobTexts.HeldBy(current.Lease, me)
-            : "Its lease could not be written: it is tried again");
+            : ServiceTexts.JobEngine_ItsLeaseCouldNotBeWritten);
         return false;
     }
 
@@ -788,6 +793,7 @@ public sealed class KntJobEngine : IAsyncDisposable
 
     private async Task RunAsync(Entry entry)
     {
+        CultureInfo.CurrentUICulture = entry.UiCulture;
         KntJobOutcome outcome;
         JobSettingsDto settings = null;
         IKntService service = null;

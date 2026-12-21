@@ -3,6 +3,7 @@ using KNote.Model;
 using KNote.Model.Dto;
 using KNote.Service.Core;
 using Microsoft.Extensions.Logging;
+using KNote.ClientWin.Resources;
 
 namespace KNote.ClientWin.Controllers;
 
@@ -25,7 +26,7 @@ public class AppInfoAlarmsCtrl : CtrlViewEmbeddableBase<IViewAppInfoAlarms>
 
     public AppInfoAlarmsCtrl(Store store) : base(store)
     {
-        ControllerName = "Application info alarms";
+        ControllerName = WinTexts.AppInfoAlarmsForm_Text;
 
         // A row must disappear if its note is deleted from anywhere else (full editor or PostIt),
         // same as PostIt windows already do for themselves (see PostItEditorCtrl.OnNoteDeletedElsewhere).
@@ -168,7 +169,7 @@ public class AppInfoAlarmsCtrl : CtrlViewEmbeddableBase<IViewAppInfoAlarms>
         var serviceRef = Store.GetServiceRefByRepositoryId(row.RepositoryId);
         if (serviceRef == null)
         {
-            View.ShowInfo($"The repository \"{row.RepositoryName}\" is no longer configured, so this note cannot be opened from here.");
+            View.ShowInfo(string.Format(WinTexts.AppInfoAlarms_TheRepositoryIsNoLongerConfigured, row.RepositoryName));
             return;
         }
 

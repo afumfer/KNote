@@ -4,6 +4,7 @@ using System.Linq;
 using System.Threading.Tasks;
 using System.Text.Json.Serialization;
 using Microsoft.AspNetCore.ResponseCompression;
+using Microsoft.AspNetCore.SignalR;
 using Microsoft.AspNetCore.Authentication.JwtBearer;
 using Microsoft.Extensions.Configuration;
 using Microsoft.AspNetCore.Builder;
@@ -21,6 +22,7 @@ using KNote.Server.Local;
 using KNote.MessageBroker.RabbitMQ;
 using KNote.Service.Core;
 using Microsoft.Extensions.Logging;
+using KNote.Server.Resources;
 
 // KNote Local (a data folder: Local__DataPath, or the Local environment): its logs go to the data folder.
 var localData = KntLocalData.FromEnvironment();
@@ -39,6 +41,10 @@ try
 
     // KNote Local: the user's configuration of the data folder over the rest (see Server/CLAUDE.md, "KNote Local").
     var localProtector = localData != null ? builder.KntAddLocalConfiguration(localData, logger) : null;
+
+    // The language of the interface of what the server does by itself (Localization:DefaultLanguage, else the system's); each request
+    // has its own (UseKntRequestLanguage). See Docs/Dev/Localizacion.md.
+    builder.KntApplyDefaultLanguage();
 
     ////////////////////////////////////////////////////////////////
     // Configure the application and add services to the container.
@@ -99,12 +105,12 @@ try
                 var repository = repositories.FindForUser(context.Principal);
                 if (repository == null)
                 {
-                    context.Fail("The session is not in a repository of this server.");
+                    context.Fail(ServerTexts.Program_TheSessionIsNotInA);
                     return;
                 }
                 var stamps = services.GetRequiredService<KntPasswordStamps>();
                 if (!await stamps.IsValidAsync(context.Principal, repository, repositories))
-                    context.Fail("The session is closed: the password of the user has changed.");
+                    context.Fail(ServerTexts.Program_TheSessionIsClosedThePassword);
             }
         };
     });
@@ -118,7 +124,7 @@ try
         .AddJsonOptions(options =>
         options.JsonSerializerOptions.ReferenceHandler = ReferenceHandler.IgnoreCycles);
     builder.Services.AddRazorPages();
-    builder.Services.AddSignalR();
+    builder.Services.AddSignalR(options => options.AddFilter<KntHubLanguageFilter>());
     builder.Services.AddSingleton<ChatRoomManager>();
     builder.Services.AddResponseCompression(opts =>
     {
@@ -163,6 +169,9 @@ try
 
     app.UseStaticFiles(clientStaticFileOptions);
     app.KntAddResourcesStaticFiles(appSettings, repositories);
+
+    // The language of each request (before the authentication, whose messages are in it too).
+    app.UseKntRequestLanguage();
 
     app.UseRouting();
     app.UseRateLimiter();

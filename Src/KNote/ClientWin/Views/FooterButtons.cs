@@ -18,14 +18,18 @@ internal static class FooterButtons
         foreach (Control control in container.Controls)
         {
             if (control is Button button && ReferenceEquals(button.Tag, FooterTag))
-            {
-                // The text, its icon if it has one (before the text) and, around them, as much room as the button's height.
-                var needed = TextRenderer.MeasureText(button.Text, button.Font).Width + button.Height
-                    + (button.Image == null ? 0 : button.Image.Width + button.LogicalToDeviceUnits(4));
-                if (button.Width < needed)
-                    button.Width = needed;
-            }
+                FitText(button);
             FitTexts(control);
         }
+    }
+
+    /// <summary>Makes a button wider if its text doesn't fit; also one of the Designer, once its form is scaled.</summary>
+    public static void FitText(Button button)
+    {
+        // The text, its icon if it has one (before the text) and, around them, as much room as the button's height.
+        var needed = TextRenderer.MeasureText(button.Text, button.Font).Width + button.Height
+            + (button.Image == null ? 0 : button.Image.Width + button.LogicalToDeviceUnits(4));
+        if (button.Width < needed)
+            button.Width = needed;
     }
 }

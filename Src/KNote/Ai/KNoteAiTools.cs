@@ -6,6 +6,7 @@ using KNote.Model.Core;
 using KNote.Model.Dto;
 using KNote.Service.Core;
 using Microsoft.Extensions.AI;
+using KNote.Ai.Resources;
 
 namespace KNote.Ai;
 
@@ -270,7 +271,7 @@ public partial class KNoteAiTools
         {
             Kind = AiActionRules.CreateTask,
             Status = EnumAiActionStatus.Done,
-            Text = $"Created the note #{saveResponse.Entity.NoteNumber} ({topic})",
+            Text = string.Format(AiTexts.AiTools_CreatedTheNote, saveResponse.Entity.NoteNumber, topic),
             NoteId = saveResponse.Entity.NoteId,
             NoteNumber = saveResponse.Entity.NoteNumber
         });

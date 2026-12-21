@@ -2,7 +2,7 @@
    to be asked again in this conversation. The page runs what is accepted (see AIAssistant). *@
 
 <div class="ai-actions-card">
-    <RadzenText TextStyle="TextStyle.Subtitle2" class="rz-my-0">The assistant wants to do this:</RadzenText>
+    <RadzenText TextStyle="TextStyle.Subtitle2" class="rz-my-0">@WebTexts.AiActionsCard_TheAssistantWantsToDoThis</RadzenText>
     @foreach (var action in Actions)
     {
         <div class="ai-action">
@@ -18,9 +18,9 @@
         </div>
     }
     <RadzenStack Orientation="Orientation.Horizontal" JustifyContent="JustifyContent.End" Gap="0.5rem">
-        <RadzenButton Text="Reject" Variant="Variant.Text" ButtonStyle="ButtonStyle.Base" Size="ButtonSize.Small" Disabled="@Disabled"
+        <RadzenButton Text="@WebTexts.AiActionsCard_Reject" Variant="Variant.Text" ButtonStyle="ButtonStyle.Base" Size="ButtonSize.Small" Disabled="@Disabled"
                       Click="@(() => Answered.InvokeAsync(new AiActionsAnswer(new List<Guid>(), false)))" />
-        <RadzenButton Text="Accept" ButtonStyle="ButtonStyle.Primary" Size="ButtonSize.Small" Disabled="@(Disabled || unmarked.Count == Actions.Count)"
+        <RadzenButton Text="@WebTexts.AiActionsCard_Accept" ButtonStyle="ButtonStyle.Primary" Size="ButtonSize.Small" Disabled="@(Disabled || unmarked.Count == Actions.Count)"
                       Click="@(() => Answered.InvokeAsync(new AiActionsAnswer(Actions.Select(a => a.ActionId).Except(unmarked).ToList(), dontAskAgain)))" />
     </RadzenStack>
 </div>

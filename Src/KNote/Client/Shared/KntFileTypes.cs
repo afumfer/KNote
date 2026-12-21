@@ -1,3 +1,4 @@
+using KNote.Client.Resources;
 namespace KNote.Client.Shared;
 
 /// <summary>
@@ -59,5 +60,5 @@ public static class KntFileTypes
 
     /// <summary>A size for people (e.g. 1.4 MB).</summary>
     public static string Size(long bytes) =>
-        bytes >= 1024 * 1024 ? $"{bytes / 1024d / 1024d:0.#} MB" : bytes >= 1024 ? $"{bytes / 1024d:0} KB" : $"{bytes} bytes";
+        bytes >= 1024 * 1024 ? $"{bytes / 1024d / 1024d:0.#} MB" : bytes >= 1024 ? $"{bytes / 1024d:0} KB" : string.Format(WebTexts.FileTypes_Bytes, bytes);
 }

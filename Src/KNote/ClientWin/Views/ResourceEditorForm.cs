@@ -1,7 +1,9 @@
-﻿using KNote.ClientWin.Controllers;
+﻿using KNote.ClientWin.Utils;
+using KNote.ClientWin.Controllers;
 using KNote.ClientWin.Core;
 using KNote.Model;
 using KNote.Model.Dto;
+using KNote.ClientWin.Resources;
 
 namespace KNote.ClientWin.Views;
 
@@ -30,6 +32,9 @@ public partial class ResourceEditorForm : KntEditorForm, IViewEditor<ResourceDto
     public ResourceEditorForm(ResourceEditorCtrl ctrl)
     {
         InitializeComponent();
+        ApplyTexts();
+        TextsLayout.FitWindow(this, panelForm);
+        PlacePreview();
 
         _ctrl = ctrl;
     }
@@ -74,7 +79,7 @@ public partial class ResourceEditorForm : KntEditorForm, IViewEditor<ResourceDto
 
     private async void buttonSelectFile_Click(object sender, EventArgs e)
     {
-        openFileDialog.Title = "Select file for KeyNote resource";
+        openFileDialog.Title = WinTexts.ResourceEditor_SelectFileForKeyNoteResource;
         if (openFileDialog.ShowDialog() == DialogResult.OK)
         {
             var fileTmp = openFileDialog.FileName;
@@ -125,6 +130,17 @@ public partial class ResourceEditorForm : KntEditorForm, IViewEditor<ResourceDto
 
     #region Private methods
 
+    // The preview takes the room there is: from the line of the author of the description, which is not left blank when there is
+    // none, down to the buttons, with the same margin over them as under them.
+    private void PlacePreview()
+    {
+        var above = string.IsNullOrEmpty(labelAuthor.Text) ? textOrder.Bottom : labelAuthor.Bottom;
+        labelPreview.Top = above + LogicalToDeviceUnits(6);
+        var top = labelPreview.Bottom + LogicalToDeviceUnits(3);
+        var bottom = buttonAccept.Top - (ClientSize.Height - buttonAccept.Bottom) - panelForm.Top;
+        kntView.SetBounds(kntView.Left, top, kntView.Width, bottom - top);
+    }
+
     private void PersonalizeControls()
     {
         kntView.ShowStatusInfo = false;
@@ -137,6 +153,7 @@ public partial class ResourceEditorForm : KntEditorForm, IViewEditor<ResourceDto
         var model = ResourceDescriptionRules.ModelWhileEditing(_ctrl.Model.LoadedDescription, _loadedModel, textDescription.Text);
         var locked = checkLockDescription.Checked;
         labelAuthor.Text = ResourceDescriptionRules.Author(textDescription.Text, locked, model, varName);
+        PlacePreview();
         labelAuthor.ForeColor = ResourceDescriptionRules.IsAtRisk(textDescription.Text, locked, model, varName)
             ? Color.DarkOrange : SystemColors.GrayText;
     }

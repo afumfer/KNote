@@ -1,5 +1,6 @@
 using System.ComponentModel.DataAnnotations;
 using KNote.Model;
+using KNote.ClientWin.Resources;
 
 namespace KNote.ClientWin.Core;
 
@@ -62,6 +63,21 @@ public class OptionsModel : SmartModelDtoBase
             {
                 _autoSaveSeconds = value;
                 OnPropertyChanged("AutoSaveSeconds");
+            }
+        }
+    }
+
+    // Applied on the next start (KntLanguages.Apply, in Program): a code of KntLanguages, or empty for the system's.
+    private string _uiLanguage = "";
+    public string UiLanguage
+    {
+        get { return _uiLanguage; }
+        set
+        {
+            if (_uiLanguage != value)
+            {
+                _uiLanguage = value;
+                OnPropertyChanged("UiLanguage");
             }
         }
     }
@@ -315,6 +331,7 @@ public class OptionsModel : SmartModelDtoBase
             AutoSaveActivated = settings.General.AutoSaveActivated,
             AutoSaveSeconds = settings.General.AutoSaveSeconds,
             ColorMode = settings.General.ColorMode,
+            UiLanguage = settings.General.UiLanguage ?? "",
             BackgroundWork = settings.General.BackgroundWork,
             AuthenticationMode = settings.Security.AuthenticationMode,
             ChatHubUrl = settings.Connectivity.ChatHub.Url,
@@ -344,6 +361,7 @@ public class OptionsModel : SmartModelDtoBase
         settings.General.AutoSaveActivated = AutoSaveActivated;
         settings.General.AutoSaveSeconds = AutoSaveSeconds;
         settings.General.ColorMode = ColorMode;
+        settings.General.UiLanguage = UiLanguage ?? "";
         settings.General.BackgroundWork = BackgroundWork;
         settings.Security.AuthenticationMode = AuthenticationMode;
         settings.Connectivity.ChatHub.Url = ChatHubUrl;
@@ -372,14 +390,14 @@ public class OptionsModel : SmartModelDtoBase
         if (AlarmSeconds < 30 || AlarmSeconds > 300)
         {
             results.Add(new ValidationResult
-                ("The alarm seconds must be in a range between 30 and 300."
+                (WinTexts.OptionsModel_TheAlarmSecondsMustBeIn
                 , new[] { "AlarmSeconds" }));
         }
 
         if (AutoSaveSeconds < 60 || AutoSaveSeconds > 600)
         {
             results.Add(new ValidationResult
-                ("The auto save seconds must be in a range between 60 and 600."
+                (WinTexts.OptionsModel_TheAutoSaveSecondsMustBe
                 , new[] { "AutoSaveSeconds" }));
         }
 

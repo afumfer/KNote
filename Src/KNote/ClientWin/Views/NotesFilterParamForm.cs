@@ -5,6 +5,7 @@ using KntIcons;
 using KNote.Model;
 using KNote.Model.Dto;
 using KNote.Service.Core;
+using KNote.ClientWin.Resources;
 
 namespace KNote.ClientWin.Views;
 
@@ -14,7 +15,7 @@ public partial class NotesFilterParamForm : KntForm, IViewEmbeddable
 
     // Sentinel item for "no note type" (NotesFilterDto.NoteTypeId is nullable): a real NoteTypeDto
     // so comboNoteType.DisplayMember="Name" works uniformly for every item.
-    private static readonly NoteTypeDto NoNoteTypeItem = new() { NoteTypeId = Guid.Empty, Name = "(none)" };
+    private static readonly NoteTypeDto NoNoteTypeItem = new() { NoteTypeId = Guid.Empty, Name = WinTexts.AttributeEditor_None };
 
     private readonly NotesFilterParamCtrl _ctrl;
 
@@ -30,10 +31,13 @@ public partial class NotesFilterParamForm : KntForm, IViewEmbeddable
     private bool _meaningTextShown = true;
     // The panel is being filled from a filter, not by the user.
     private bool _fillingPanel;
+    // The panel has changes that the filter chosen doesn't have saved.
+    private bool _savedFilterChanged;
 
     private readonly ToolTip _toolTip = new();
     private readonly Panel _scrollPanel = new() { Name = "panelScroll", Dock = DockStyle.Fill, AutoScroll = true };
-    private readonly int _minPanelHeight;
+    // The second date is in a line of its own.
+    private bool _datesInTwoLines;
 
     #endregion
 
@@ -42,7 +46,10 @@ public partial class NotesFilterParamForm : KntForm, IViewEmbeddable
     public NotesFilterParamForm(NotesFilterParamCtrl ctrl)
     {
         InitializeComponent();
+        ApplyTexts();
+        FitTexts();
 
+        buttonMoreFilter.AlignToTextBox(comboSavedFilters);
         buttonFolderClear.AlignToTextBox(textFolder);
         buttonFolderSelect.AlignToTextBox(textFolder);
         buttonModifiedFrom.AlignToTextBox(textModifiedFrom);
@@ -63,7 +70,6 @@ public partial class NotesFilterParamForm : KntForm, IViewEmbeddable
 
         // In a low window, the panel scrolls: the fields anchored to the bottom went up over the others. Inside another panel, which is
         // the one that scrolls: the controls anchored to the right of a panel that scrolls don't follow its width.
-        _minPanelHeight = MinPanelHeight();
         Controls.Remove(panelForm);
         panelForm.Dock = DockStyle.None;
         panelForm.Location = Point.Empty;
@@ -309,7 +315,7 @@ public partial class NotesFilterParamForm : KntForm, IViewEmbeddable
         if (IsDateOrEmpty(text))
             return true;
 
-        ShowInfo($"'{text.Text}' is not a date.");
+        ShowInfo(string.Format(WinTexts.NotesFilterParam_IsNotADate, text.Text));
         text.Focus();
         return false;
     }
@@ -354,15 +360,74 @@ public partial class NotesFilterParamForm : KntForm, IViewEmbeddable
     // The whole width, without the scroll bar if it is needed. Not from ClientSize: it depends on the bars that the size set here shows.
     private void FitPanel()
     {
-        var scrolls = _scrollPanel.Height < _minPanelHeight;
-        var barWidth = scrolls ? SystemInformation.GetVerticalScrollBarWidthForDpi(_scrollPanel.DeviceDpi) : 0;
-        panelForm.Size = new Size(Math.Max(0, _scrollPanel.Width - barWidth), scrolls ? _minPanelHeight : _scrollPanel.Height);
+        FitDates();
+        panelForm.Size = new Size(PanelWidth(), Math.Max(_scrollPanel.Height, MinPanelHeight()));
         // Its bars were decided with the size of before.
         _scrollPanel.PerformLayout();
     }
 
+    private int PanelWidth()
+    {
+        var barWidth = _scrollPanel.Height < MinPanelHeight() ? SystemInformation.GetVerticalScrollBarWidthForDpi(_scrollPanel.DeviceDpi) : 0;
+        return Math.Max(0, _scrollPanel.Width - barWidth);
+    }
+
+    // The two dates in one line or, in a narrow panel, the second one under the first: what is below goes down.
+    private void FitDates()
+    {
+        PlaceDates(inTwoLines: false);
+        var right = buttonModifiedTo.Right + LogicalToDeviceUnits(4);
+        if (right > PanelWidth())
+            PlaceDates(inTwoLines: true);
+    }
+
+    private void PlaceDates(bool inTwoLines)
+    {
+        if (_datesInTwoLines == inTwoLines)
+            return;
+        _datesInTwoLines = inTwoLines;
+
+        var line = (textModifiedFrom.Height + LogicalToDeviceUnits(5)) * (inTwoLines ? 1 : -1);
+        textModifiedTo.Location = new Point(inTwoLines ? textModifiedFrom.Left : buttonModifiedFrom.Right + LogicalToDeviceUnits(12), textModifiedTo.Top + line);
+        buttonModifiedTo.Left = textModifiedTo.Right + (buttonModifiedFrom.Left - textModifiedFrom.Right);
+        foreach (var control in new Control[] { labelAttributes, buttonAddAttribute, buttonRemoveAttribute })
+            control.Top += line;
+        listViewAttributes.SetBounds(listViewAttributes.Left, listViewAttributes.Top + line, listViewAttributes.Width, listViewAttributes.Height - line);
+    }
+
     // Down to the attributes, with room for a few, and «Talks about…».
     private int MinPanelHeight() => listViewAttributes.Top + LogicalToDeviceUnits(60 + 8) + (textMeaningText.Bottom - labelMeaningText.Top) + LogicalToDeviceUnits(12);
+
+    #endregion
+
+    #region Widths of the texts
+
+    // The texts of some languages are longer than the ones of the designer: what they would cover makes room for them.
+    private void FitTexts()
+    {
+        TextsLayout.FitButtons(buttonClean, buttonFilter);
+        labelModified.CenterOnField(textModifiedFrom);
+
+        var covered = labelModified.Left + labelModified.PreferredWidth - textModifiedFrom.Left;
+        if (covered > 0)
+        {
+            textModifiedFrom.Left += covered;
+            textModifiedFrom.Width -= covered;
+            // Both the same, also in two lines (FitDates).
+            textModifiedTo.Width = textModifiedFrom.Width;
+            buttonModifiedTo.Left -= covered;
+        }
+
+        // The two boxes, in two lines if they don't fit in one: everything below goes down.
+        if (checkDescriptionInTasks.Left + checkDescriptionInTasks.PreferredSize.Width <= checkDescriptionInResources.Left)
+            return;
+        var below = panelForm.Controls.Cast<Control>().Where(c => c.Top > checkDescriptionInTasks.Bottom && c.Anchor.HasFlag(AnchorStyles.Top)).ToList();
+        var line = checkDescriptionInTasks.PreferredSize.Height + LogicalToDeviceUnits(2);
+        checkDescriptionInResources.Location = new Point(checkDescriptionInTasks.Left, checkDescriptionInTasks.Top + line);
+        foreach (var control in below)
+            control.Top += line;
+        listViewAttributes.Height -= line;
+    }
 
     #endregion
 
@@ -376,12 +441,9 @@ public partial class NotesFilterParamForm : KntForm, IViewEmbeddable
 
     private void ConfigureSavedFilters()
     {
-        buttonMoreFilter.SetKntIcon(KntIcon.More);
-        buttonMoreFilter.AccessibleName = SavedNotesFilterRules.MoreHelp;
+        buttonMoreFilter.AccessibleName = WinTexts.NotesFilterParam_SavedFiltersMenu;
         _toolTip.SetToolTip(comboSavedFilters, SavedNotesFilterRules.ListHelp);
-        _toolTip.SetToolTip(buttonSaveFilter, SavedNotesFilterRules.SaveHelp);
-        _toolTip.SetToolTip(buttonSaveAsNewFilter, SavedNotesFilterRules.SaveAsNewHelp);
-        _toolTip.SetToolTip(buttonMoreFilter, SavedNotesFilterRules.MoreHelp);
+        _toolTip.SetToolTip(buttonMoreFilter, WinTexts.NotesFilterParam_SavedFiltersMenu);
         Disposed += (_, _) => _toolTip.Dispose();
 
         // The wheel over the list closed would choose (and apply) one filter after another.
@@ -428,7 +490,7 @@ public partial class NotesFilterParamForm : KntForm, IViewEmbeddable
         RefreshSavedFiltersState();
     }
 
-    // The filter chosen in the list, if it has changes, and what can be done with it.
+    // The filter chosen in the list, with its mark if it has changes.
     private void RefreshSavedFiltersState()
     {
         if (_fillingPanel)
@@ -455,8 +517,7 @@ public partial class NotesFilterParamForm : KntForm, IViewEmbeddable
         else
             comboSavedFilters.SelectedIndex = 0;
 
-        buttonSaveFilter.Enabled = changed;
-        buttonMoreFilter.Enabled = chosen != null;
+        _savedFilterChanged = changed;
     }
 
     // Once the list is closed: applying it, or a notice, opens a window.
@@ -536,13 +597,13 @@ public partial class NotesFilterParamForm : KntForm, IViewEmbeddable
         }
     }
 
-    private async void buttonSaveFilter_Click(object sender, EventArgs e)
+    private async Task SaveSavedFilterAsync()
     {
         if (CheckDate(textModifiedFrom) && CheckDate(textModifiedTo) && await _ctrl.CanSaveFiltersAsync())
             await ChangeSavedFiltersAsync(() => _ctrl.SaveFilterAsync(GetCriteria()));
     }
 
-    private async void buttonSaveAsNewFilter_Click(object sender, EventArgs e)
+    private async Task SaveAsNewFilterAsync()
     {
         if (!CheckDate(textModifiedFrom) || !CheckDate(textModifiedTo) || !await _ctrl.CanSaveFiltersAsync())
             return;
@@ -553,12 +614,31 @@ public partial class NotesFilterParamForm : KntForm, IViewEmbeddable
 
     private void buttonMoreFilter_Click(object sender, EventArgs e)
     {
-        var menu = new KntContextMenuStrip();
-        menu.Items.Add(SavedNotesFilterRules.Rename, null, async (_, _) => await RenameSavedFilterAsync()).SetKntIcon(KntIcon.Edit);
-        menu.Items.Add(SavedNotesFilterRules.Delete, null, async (_, _) => await DeleteSavedFilterAsync()).SetKntIcon(KntIcon.Delete);
+        var menu = SavedFiltersMenu();
         // The menu freed once its click ran (the click comes after Closed).
         menu.Closed += (_, _) => buttonMoreFilter.BeginInvoke(menu.Dispose);
         menu.Show(buttonMoreFilter, new Point(0, buttonMoreFilter.Height));
+    }
+
+    // Always the four options: the ones that need a filter chosen, or changes to save, are disabled without them.
+    private KntContextMenuStrip SavedFiltersMenu()
+    {
+        var menu = new KntContextMenuStrip();
+        void Add(string text, string help, KntIcon icon, bool enabled, Func<Task> action)
+        {
+            var item = menu.Items.Add(text, null, async (_, _) => await action());
+            item.SetKntIcon(icon);
+            item.ToolTipText = help;
+            item.Enabled = enabled;
+        }
+
+        var isChosen = _ctrl.SavedFilter != null;
+        Add(SavedNotesFilterRules.Save, SavedNotesFilterRules.SaveHelp, KntIcon.Save, _savedFilterChanged, SaveSavedFilterAsync);
+        Add(SavedNotesFilterRules.SaveAsNew, SavedNotesFilterRules.SaveAsNewHelp, KntIcon.Add, true, SaveAsNewFilterAsync);
+        menu.Items.Add(new ToolStripSeparator());
+        Add(SavedNotesFilterRules.Rename, null, KntIcon.Edit, isChosen, RenameSavedFilterAsync);
+        Add(SavedNotesFilterRules.Delete, null, KntIcon.Delete, isChosen, DeleteSavedFilterAsync);
+        return menu;
     }
 
     private async Task RenameSavedFilterAsync()
@@ -579,10 +659,10 @@ public partial class NotesFilterParamForm : KntForm, IViewEmbeddable
             await ChangeSavedFiltersAsync(_ctrl.DeleteFilterAsync);
     }
 
-    // One at a time: the buttons wait disabled.
+    // One at a time: the menu waits disabled.
     private async Task ChangeSavedFiltersAsync(Func<Task> change)
     {
-        buttonSaveFilter.Enabled = buttonSaveAsNewFilter.Enabled = buttonMoreFilter.Enabled = false;
+        buttonMoreFilter.Enabled = false;
         try
         {
             await change();
@@ -593,7 +673,7 @@ public partial class NotesFilterParamForm : KntForm, IViewEmbeddable
         }
         finally
         {
-            buttonSaveAsNewFilter.Enabled = true;
+            buttonMoreFilter.Enabled = true;
             ShowSavedFilters();
         }
     }

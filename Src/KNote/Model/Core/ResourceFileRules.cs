@@ -1,3 +1,5 @@
+using KNote.Model.Resources;
+
 namespace KNote.Model;
 
 /// <summary>
@@ -11,12 +13,12 @@ public static class ResourceFileRules
 
     /// <summary>Why a file can't be a resource of a note (empty or too big), or null.</summary>
     public static string SizeError(string fileName, long length) =>
-        length <= 0 ? $"{fileName} is empty."
-        : length > KntConst.MaxLenNoteResourceFile ? $"{fileName} is too big: {MaxSizeText} at most."
+        length <= 0 ? string.Format(KntTexts.AiAttachment_IsEmpty, fileName)
+        : length > KntConst.MaxLenNoteResourceFile ? string.Format(KntTexts.ResourceFile_IsTooBigAtMost, fileName, MaxSizeText)
         : null;
 
     /// <summary>Why a resource can't be saved with the name of another resource of its note (fileName as the user sees it,
     /// ResourceInfoDto.NameOut).</summary>
     public static string DuplicateNameError(string fileName) =>
-        $"This note already has a resource with the file \"{fileName}\". Choose another file, or rename it before adding it.";
+        string.Format(KntTexts.ResourceFile_ThisNoteAlreadyHasAResource, fileName);
 }

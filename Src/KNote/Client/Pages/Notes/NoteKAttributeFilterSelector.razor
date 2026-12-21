@@ -9,12 +9,12 @@
 
     <DataAnnotationsValidator></DataAnnotationsValidator>
 
-    <KntDialogFrame Icon="filter_list" Title="Filter by attribute" Subtitle="The notes whose attribute has this value.">
+    <KntDialogFrame Icon="filter_list" Title="@WebTexts.NoteKAttributeFilterSelector_FilterByAttribute" Subtitle="@WebTexts.NoteKAttributeFilterSelector_TheNotesWhoseAttributeHasThis">
         <ChildContent>
             <RadzenStack Gap="1rem">
-                <KntField Label="Attribute" Component="AtrId" Required="true">
+                <KntField Label="@WebTexts.NoteKAttributeFilterSelector_Attribute" Component="AtrId" Required="true">
                     <RadzenDropDown Name="AtrId" TValue="Guid" @bind-Value="@Attribute.AtrId" Change="@(_ => OnAttributeChange())"
-                                    Data="@listAtr" TextProperty="Name" ValueProperty="KAttributeId" AllowFiltering="true" FilterCaseSensitivity="FilterCaseSensitivity.CaseInsensitive" Placeholder="Choose an attribute">
+                                    Data="@listAtr" TextProperty="Name" ValueProperty="KAttributeId" AllowFiltering="true" FilterCaseSensitivity="FilterCaseSensitivity.CaseInsensitive" Placeholder="@WebTexts.NoteKAttributeFilterSelector_ChooseAnAttribute">
                         <Template Context="atr">
                             <RadzenStack Orientation="Orientation.Horizontal" AlignItems="AlignItems.Center" Gap="0.5rem">
                                 <RadzenIcon Icon="@KntDataTypes.Icon(((KAttributeInfoDto)atr).KAttributeDataType)" />
@@ -24,11 +24,11 @@
                     </RadzenDropDown>
                     <ValidationMessage For="@(() => Attribute.AtrId)" />
                 </KntField>
-                <KntField Label="Value" Component="Value" Required="true">
+                <KntField Label="@WebTexts.NoteKAttributeFilterSelector_Value" Component="Value" Required="true">
                     @if (listValues.Count > 0)
                     {
                         <RadzenDropDown Name="Value" TValue="string" @bind-Value="@Attribute.Value" Data="@listValues"
-                                        AllowFiltering="true" FilterCaseSensitivity="FilterCaseSensitivity.CaseInsensitive" Placeholder="Choose a value" />
+                                        AllowFiltering="true" FilterCaseSensitivity="FilterCaseSensitivity.CaseInsensitive" Placeholder="@WebTexts.NoteKAttributeFilterSelector_ChooseAValue" />
                     }
                     else
                     {
@@ -39,8 +39,8 @@
             </RadzenStack>
         </ChildContent>
         <Footer>
-            <RadzenButton Text="Cancel" Click="() => OnCancel()" ButtonStyle="ButtonStyle.Base" Variant="Variant.Text" />
-            <RadzenButton Text="Add filter" Icon="filter_alt" Click="() => OnConfirm(formContextAtr)" ButtonStyle="ButtonStyle.Primary" />
+            <RadzenButton Text="@WebTexts.Folder_Cancel" Click="() => OnCancel()" ButtonStyle="ButtonStyle.Base" Variant="Variant.Text" />
+            <RadzenButton Text="@WebTexts.NoteKAttributeFilterSelector_AddFilter" Icon="filter_alt" Click="() => OnConfirm(formContextAtr)" ButtonStyle="ButtonStyle.Primary" />
         </Footer>
     </KntDialogFrame>
 
@@ -94,7 +94,7 @@
         bool formIsValid = formContext.Validate();
         if (formIsValid == false)
         {
-            notificationService.Notify(new NotificationMessage { Severity = NotificationSeverity.Error, Summary = "Loading attribute info.", Detail = "Incorrect data, check the required attributes.", Duration = 12000 });
+            notificationService.Notify(new NotificationMessage { Severity = NotificationSeverity.Error, Summary = WebTexts.NoteKAttributeFilterSelector_LoadingAttributeInfo, Detail = WebTexts.Folder_IncorrectDataCheckTheRequiredAttributes, Duration = 12000 });
             return;
         }
 

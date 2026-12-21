@@ -4,6 +4,7 @@ using System.ComponentModel.DataAnnotations;
 using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
+using KNote.Model.Resources;
 
 namespace KNote.Model.Dto;
 
@@ -40,7 +41,7 @@ public class NoteMinimalDto : SmartModelDtoBase
     }
 
     private string _topic;
-    [Required(ErrorMessage = KMSG)]
+    [KntRequired]
     [MaxLength(1024)]
     public string Topic
     {
@@ -175,14 +176,14 @@ public class NoteMinimalDto : SmartModelDtoBase
         if (FolderId == Guid.Empty)
         {
             results.Add(new ValidationResult
-                ("The FolderId attribute cannot be empty."
+                (KntTexts.NoteMinimal_TheFolderIdAttributeCannotBeEmpty
                 , new[] { nameof(FolderId) }));  // ### Aplicar este ambio a todas las validaciones
         }
 
         if (ModificationDateTime < CreationDateTime)
         {
             results.Add(new ValidationResult
-                ("Modification date cannot be greater than creation date."
+                (KntTexts.NoteMinimal_ModificationDateCannotBeGreaterThan
                 , new[] { "ModificationDateTime", "CreationDateTime" }));
         }
         

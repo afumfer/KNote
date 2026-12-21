@@ -6,6 +6,7 @@ using System.Threading;
 using System.Threading.Tasks;
 using KNote.Model;
 using KNote.Model.Dto;
+using KNote.Service.Resources;
 
 namespace KNote.Service.Core;
 
@@ -36,7 +37,7 @@ internal static class KntSystemNotes
     {
         var user = await service.GetCurrentUserAsync();
         if (user == null)
-            result.AddErrorMessage($"The user '{service.UserIdentityName}' is not registered in the repository '{service.RepositoryRef?.Name}'.");
+            result.AddErrorMessage(string.Format(ServiceTexts.CommandServiceBase_TheUserIsNotRegisteredIn, service.UserIdentityName, service.RepositoryRef?.Name));
         return user;
     }
 
@@ -61,7 +62,7 @@ internal static class KntSystemNotes
                 var resTypes = await service.NoteTypes.GetAllAsync();
                 if (!resTypes.IsValid)
                 {
-                    result.AddListErrorMessage(resTypes.ListErrorMessage);
+                    result.AddErrors(resTypes);
                     return Guid.Empty;
                 }
                 return resTypes.Entity?.FirstOrDefault(t => t.Name == name)?.NoteTypeId ?? Guid.Empty;
@@ -74,11 +75,11 @@ internal static class KntSystemNotes
                     resSave = await service.NoteTypes.SaveAsync(new NoteTypeDto
                     {
                         Name = name,
-                        Description = SystemTypes.FindNoteType(name)?.Description
+                        Description = SystemTypes.FindNoteType(name)?.StoredDescription
                     });
                 }
                 if (!resSave.IsValid)
-                    result.AddListErrorMessage(resSave.ListErrorMessage);
+                    result.AddErrors(resSave);
                 return resSave.Entity?.NoteTypeId ?? Guid.Empty;
             });
 
@@ -90,7 +91,7 @@ internal static class KntSystemNotes
                 var resTypes = await service.TraceNoteTypes.GetAllAsync();
                 if (!resTypes.IsValid)
                 {
-                    result.AddListErrorMessage(resTypes.ListErrorMessage);
+                    result.AddErrors(resTypes);
                     return Guid.Empty;
                 }
                 return resTypes.Entity?.FirstOrDefault(t => t.Name == name)?.TraceNoteTypeId ?? Guid.Empty;
@@ -103,11 +104,11 @@ internal static class KntSystemNotes
                     resSave = await service.TraceNoteTypes.SaveAsync(new TraceNoteTypeDto
                     {
                         Name = name,
-                        Description = SystemTypes.FindTraceNoteType(name)?.Description
+                        Description = SystemTypes.FindTraceNoteType(name)?.StoredDescription
                     });
                 }
                 if (!resSave.IsValid)
-                    result.AddListErrorMessage(resSave.ListErrorMessage);
+                    result.AddErrors(resSave);
                 return resSave.Entity?.TraceNoteTypeId ?? Guid.Empty;
             });
 
@@ -122,7 +123,7 @@ internal static class KntSystemNotes
                 var resAttributes = await service.KAttributes.GetAllAsync(noteTypeId);
                 if (!resAttributes.IsValid)
                 {
-                    result.AddListErrorMessage(resAttributes.ListErrorMessage);
+                    result.AddErrors(resAttributes);
                     return Guid.Empty;
                 }
                 return resAttributes.Entity?.FirstOrDefault(a => a.NoteTypeId == noteTypeId && a.Name == name)?.KAttributeId
@@ -146,7 +147,7 @@ internal static class KntSystemNotes
                     });
                 }
                 if (!resSave.IsValid)
-                    result.AddListErrorMessage(resSave.ListErrorMessage);
+                    result.AddErrors(resSave);
                 return resSave.Entity?.KAttributeId ?? Guid.Empty;
             });
 
@@ -160,7 +161,7 @@ internal static class KntSystemNotes
                 var resFolders = await service.Folders.GetAllAsync();
                 if (!resFolders.IsValid)
                 {
-                    result.AddListErrorMessage(resFolders.ListErrorMessage);
+                    result.AddErrors(resFolders);
                     return null;
                 }
                 return resFolders.Entity?.Where(f => f.Name == name).OrderBy(f => f.FolderNumber).FirstOrDefault();
@@ -173,7 +174,7 @@ internal static class KntSystemNotes
                     resSave = await service.Folders.SaveAsync(new FolderDto { Name = name });
                 }
                 if (!resSave.IsValid)
-                    result.AddListErrorMessage(resSave.ListErrorMessage);
+                    result.AddErrors(resSave);
                 return (FolderInfoDto)resSave.Entity;
             });
 
@@ -225,7 +226,7 @@ internal static class KntSystemNotes
         var resNote = await service.Notes.GetAsync(noteId);
         if (!resNote.IsValid)
         {
-            result.AddListErrorMessage(resNote.ListErrorMessage);
+            result.AddErrors(resNote);
             return null;
         }
 

@@ -17,6 +17,7 @@ public partial class KAttributeTabulatedValueEditorForm : KntEditorForm, IViewEd
     public KAttributeTabulatedValueEditorForm(KAttributeTabulatedValueEditorCtrl ctrl)
     {
         InitializeComponent();
+        ApplyTexts();
 
         _ctrl = ctrl;
     }

@@ -18,6 +18,8 @@ public partial class TaskEditorForm : KntEditorForm, IViewEditor<NoteTaskDto>
     public TaskEditorForm(TaskEditorCtrl ctrl)
     {
         InitializeComponent();
+        ApplyTexts();
+        TextsLayout.FitWindow(this, tabPageBasicData, tabPageMoreDetails);
 
         buttonSelDateStart.AlignToTextBox(textStartDate);
         buttonSelDateEnd.AlignToTextBox(textEndDate);

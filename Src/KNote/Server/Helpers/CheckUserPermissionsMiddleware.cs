@@ -6,6 +6,7 @@ using System.Net;
 using System.Security.AccessControl;
 using System.Security.Principal;
 using System.Threading.Tasks;
+using KNote.Server.Resources;
 
 namespace KNote.Server.Helpers;
 
@@ -38,7 +39,7 @@ public class CheckUserPermissionsMiddleware
 
                 if (!UserHasPermission(_alternativeContentPath, currentUsername))
                 {
-                    await HandleExceptionAsync(context, "The user does not have permission to access the content alternate path");
+                    await HandleExceptionAsync(context, ServerTexts.CheckUserPermissionsMiddleware_TheUserDoesNotHavePermission);
                 }
             }
 

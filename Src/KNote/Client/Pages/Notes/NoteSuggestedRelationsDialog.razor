@@ -5,13 +5,13 @@
    (KNote Atlas, stage 3b, B10): the short list, without «Confirm ...» nor «Dismiss» (that is the editor's). A note opens in its viewer
    window. *@
 
-<KntDialogFrame Icon="@NoteSuggestedRelations.Icon" Title="Suggested by KNote" Subtitle="@Subtitle" OnClose="() => dialogService.Close(null)">
+<KntDialogFrame Icon="@NoteSuggestedRelations.Icon" Title="@WebTexts.NoteSuggestedRelations_SuggestedByKNote" Subtitle="@Subtitle" OnClose="() => dialogService.Close(null)">
     <ChildContent>
         <NoteSuggestedRelations NoteId="NoteId" ShowHeader="false" OnOpenNote="OnOpenNote" />
     </ChildContent>
     <Footer>
         <RadzenStack Orientation="Orientation.Horizontal" JustifyContent="JustifyContent.End" Gap="0.5rem">
-            <RadzenButton Text="Close" ButtonStyle="ButtonStyle.Base" Variant="Variant.Text" Click="() => dialogService.Close(null)" />
+            <RadzenButton Text="@WebTexts.DeletedNotesDialog_Close" ButtonStyle="ButtonStyle.Base" Variant="Variant.Text" Click="() => dialogService.Close(null)" />
         </RadzenStack>
     </Footer>
 </KntDialogFrame>

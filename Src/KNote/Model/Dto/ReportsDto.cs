@@ -1,4 +1,5 @@
 using System;
+using KNote.Model.Resources;
 
 namespace KNote.Model.Dto;
 
@@ -10,7 +11,7 @@ public static class LargeNotesBook
     public static bool Is(int notesCount) => notesCount > Notes;
 
     public static string Warning(int notesCount)
-        => $"The book will have {notesCount} notes (one chapter each): generating it may take a long time.";
+        => string.Format(KntTexts.Reports_TheBookWillHaveNotesOne, notesCount);
 }
 
 public enum NotesListReportSource

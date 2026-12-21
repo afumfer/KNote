@@ -1,0 +1,195 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <resheader name="resmimetype">
+    <value>text/microsoft-resx</value>
+  </resheader>
+  <resheader name="version">
+    <value>2.0</value>
+  </resheader>
+  <resheader name="reader">
+    <value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <resheader name="writer">
+    <value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <data name="ServerAiToolsHost_ThisServerCanTRunThis" xml:space="preserve">
+    <value>此服务器无法从助手运行此操作。</value>
+  </data>
+  <data name="AiAssistant_TheAIProviderIsNotConfigured" xml:space="preserve">
+    <value>AI 提供程序“{0}”未在服务器中配置。</value>
+  </data>
+  <data name="AiAssistant_ThePromptIsRequired" xml:space="preserve">
+    <value>提示词是必需的。</value>
+  </data>
+  <data name="AiAssistant_NoAIProvidersAreConfiguredIn" xml:space="preserve">
+    <value>服务器中未配置 AI 提供商。</value>
+  </data>
+  <data name="AiAssistant_AMessageCanHaveFilesAt" xml:space="preserve">
+    <value>一条消息最多可以有 {0} 个文件。</value>
+  </data>
+  <data name="AiAssistant_TheAttachmentIsNotAnImage" xml:space="preserve">
+    <value>附件不是可显示的图像。</value>
+  </data>
+  <data name="Jobs_TheJobIsNoLongerRunning" xml:space="preserve">
+    <value>作业已不在运行，也不在队列中。</value>
+  </data>
+  <data name="Jobs_OnlyWhoAskedForThisJob" xml:space="preserve">
+    <value>只有请求此作业的人或 Admin 可以取消它。</value>
+  </data>
+  <data name="Notes_TheFileIsRequired" xml:space="preserve">
+    <value>文件是必需的。</value>
+  </data>
+  <data name="ResourceContent_ThePhotoCouldNotBeRead" xml:space="preserve">
+    <value>无法读取照片。</value>
+  </data>
+  <data name="ResourceContent_ChooseWhatToProcess" xml:space="preserve">
+    <value>选择要处理的内容。</value>
+  </data>
+  <data name="Summary_TheDocumentIsRequired" xml:space="preserve">
+    <value>文档是必需的。</value>
+  </data>
+  <data name="Summary_ThePeriodOfTheSummaryIs" xml:space="preserve">
+    <value>摘要的期间是必需的。</value>
+  </data>
+  <data name="Summary_ThisServerHasNoAIModel" xml:space="preserve">
+    <value>此服务器没有用于 KNote Atlas 的 AI 模型：请配置一个聊天提供程序。</value>
+  </data>
+  <data name="Summary_TheAIProviderIsNotConfigured" xml:space="preserve">
+    <value>AI 提供程序«{0}»未在此服务器中配置。</value>
+  </data>
+  <data name="Users_UserNotAuthenticated" xml:space="preserve">
+    <value>用户未经身份验证</value>
+  </data>
+  <data name="Users_YourUserHasAccessToSeveral" xml:space="preserve">
+    <value>你的用户可以访问此服务器上的多个存储库：请选择要登录的存储库。</value>
+  </data>
+  <data name="Users_SettingANewPasswordByEmail" xml:space="preserve">
+    <value>此服务器不支持通过电子邮件设置新密码。请让管理员进行设置。</value>
+  </data>
+  <data name="Users_IfThereIsAUserWith" xml:space="preserve">
+    <value>如果存在具有该名称或电子邮件的用户，则已向其电子邮件发送一条包含设置新密码链接的消息。</value>
+  </data>
+  <data name="Users_TheLinkToSetANew" xml:space="preserve">
+    <value>设置新密码的链接无效或已过期。请申请一个新的链接。</value>
+  </data>
+  <data name="CheckUserPermissionsMiddleware_TheUserDoesNotHavePermission" xml:space="preserve">
+    <value>用户没有访问内容备用路径的权限</value>
+  </data>
+  <data name="Alarms_TheEmailAccountOfThisComputer" xml:space="preserve">
+    <value>此计算机的电子邮件帐户未配置(此计算机 › 电子邮件)</value>
+  </data>
+  <data name="Alarms_TheEmailAccountOfThisServer" xml:space="preserve">
+    <value>此服务器的电子邮件帐户未配置("Email" 部分: Host、FromAddress)</value>
+  </data>
+  <data name="Alarms_TheAssignedUserHasNoValid" xml:space="preserve">
+    <value>分配的用户没有有效的电子邮件地址。</value>
+  </data>
+  <data name="AtlasJobs_TheRepositoryIsNoLongerIn" xml:space="preserve">
+    <value>存储库已不在此服务器中。</value>
+  </data>
+  <data name="PasswordResetMail_SetANewPassword" xml:space="preserve">
+    <value>{0} - 设置新密码</value>
+  </data>
+  <data name="PasswordResetMail_PSomeoneAskedToSetA" xml:space="preserve">
+    <value>&lt;p&gt;有人请求为您的 {0} 用户 &lt;b&gt;{1}&lt;/b&gt; 设置新密码。 </value>
+  </data>
+  <data name="PasswordResetMail_ToDoItOpenThisLink" xml:space="preserve">
+    <value>为此，请在 {0} 分钟内打开此链接：&lt;/p&gt;</value>
+  </data>
+  <data name="PasswordResetMail_PTheNewPasswordIsSet" xml:space="preserve">
+    <value>&lt;p&gt;新密码将在存储库 &lt;b&gt;{0}&lt;/b&gt; 中设置。&lt;/p&gt;</value>
+  </data>
+  <data name="PasswordResetMail_PTheNewPasswordIsSet2" xml:space="preserve">
+    <value>&lt;p&gt;新密码将在您所有使用此用户和电子邮件的存储库中设置: &lt;b&gt;{0}&lt;/b&gt;。&lt;/p&gt;</value>
+  </data>
+  <data name="PasswordResetMail_PTheLinkWorksOnceIf" xml:space="preserve">
+    <value>&lt;p&gt;该链接只能使用一次。如果不是您请求的，请忽略此邮件: 您的密码不会更改。&lt;/p&gt;</value>
+  </data>
+  <data name="RateLimits_TooManyAttemptsTryAgainLater" xml:space="preserve">
+    <value>尝试次数过多。请稍后重试。</value>
+  </data>
+  <data name="Repositories_NoneOfTheRepositoriesCouldBe" xml:space="preserve">
+    <value>无法打开任何存储库：保留当前的存储库。</value>
+  </data>
+  <data name="Repositories_TheRepositoryCouldNotBeOpened" xml:space="preserve">
+    <value>无法打开存储库 {0}: {1}</value>
+  </data>
+  <data name="Repositories_TheRepositoryIsTheSameDatabase" xml:space="preserve">
+    <value>存储库 {0} 与 {1} 是同一个数据库(或其副本)。</value>
+  </data>
+  <data name="Repositories_WebRoot" xml:space="preserve">
+    <value>(网站根目录)</value>
+  </data>
+  <data name="Repositories_GiveEachRepositoryItsOwnResourcesContainerRootPath" xml:space="preserve">
+    <value>为每个存储库指定其自己的 ResourcesContainerRootPath 和 ResourcesContainerRootUrl。</value>
+  </data>
+  <data name="Repositories_TheResourcesOfTheRepositoryWould" xml:space="preserve">
+    <value>存储库 {0} ({1}) 的资源将与另一个存储库共享。</value>
+  </data>
+  <data name="LocalSettings_TheDatabaseCouldNotBeOpened" xml:space="preserve">
+    <value>无法打开数据库: {0}</value>
+  </data>
+  <data name="LocalSettings_ThisDatabaseIsAlreadyLinked" xml:space="preserve">
+    <value>此数据库已链接。</value>
+  </data>
+  <data name="LocalSettings_TheRepositoryCouldNotBeLinked" xml:space="preserve">
+    <value>无法链接存储库(请参阅服务器的日志)。</value>
+  </data>
+  <data name="LocalSettings_TheLastRepositoryCanTBe" xml:space="preserve">
+    <value>无法取消链接最后一个存储库。</value>
+  </data>
+  <data name="LocalSettings_ThisIsTheRepositoryOfYour" xml:space="preserve">
+    <value>这是你的会话所在的存储库：请先登录到另一个存储库，再取消链接它。</value>
+  </data>
+  <data name="LocalSettings_TheNameIsRequired" xml:space="preserve">
+    <value>名称是必需的。</value>
+  </data>
+  <data name="LocalSettings_TheRepositoryIsNotOpenIt" xml:space="preserve">
+    <value>存储库未打开: 无法重命名。</value>
+  </data>
+  <data name="LocalSettings_ThereIsNoSuchRepository" xml:space="preserve">
+    <value>没有这样的存储库。</value>
+  </data>
+  <data name="LocalSettings_TheNameOfTheNewRepository" xml:space="preserve">
+    <value>新存储库的名称是必需的。</value>
+  </data>
+  <data name="LocalSettings_ThereIsAlreadyADatabaseCalled" xml:space="preserve">
+    <value>数据文件夹中已存在名为 {0} 的数据库: 请选择其他名称。</value>
+  </data>
+  <data name="LocalSettings_ThereIsNoDatabaseFileAt" xml:space="preserve">
+    <value>{0} 处没有数据库文件。</value>
+  </data>
+  <data name="LocalSettings_TheConnectionStringIsRequired" xml:space="preserve">
+    <value>连接字符串是必需的。</value>
+  </data>
+  <data name="LocalSettings_TheDatabaseMustBeOr" xml:space="preserve">
+    <value>数据库必须为 {0} 或 {1}。</value>
+  </data>
+  <data name="LocalSettings_ThereAreTwoAIProvidersCalled" xml:space="preserve">
+    <value>有两个名为 {0} 的 AI 提供程序。</value>
+  </data>
+  <data name="LocalSettings_ThereIsNoAIProviderTo" xml:space="preserve">
+    <value>没有可测试的 AI 提供程序。</value>
+  </data>
+  <data name="LocalSettings_ThePortOfTheSMTPServer" xml:space="preserve">
+    <value>SMTP 服务器的端口无效。</value>
+  </data>
+  <data name="LocalSettings_ThePortMustBeBetween1024" xml:space="preserve">
+    <value>端口必须在 1024 到 65535 之间。</value>
+  </data>
+  <data name="Program_TheSessionIsNotInA" xml:space="preserve">
+    <value>会话不在此服务器的存储库中。</value>
+  </data>
+  <data name="Program_TheSessionIsClosedThePassword" xml:space="preserve">
+    <value>会话已关闭: 用户的密码已更改。</value>
+  </data>
+  <data name="Users_TheNewPasswordIsSetIn" xml:space="preserve">
+    <value>新密码已在以下存储库中设置：{0}。未能在以下存储库中设置：{1}。</value>
+  </data>
+  <data name="Users_ThePasswordChangedIn" xml:space="preserve">
+    <value>密码已在以下存储库中更改：{0}。</value>
+  </data>
+  <data name="Users_ThePasswordChangedInNotIn" xml:space="preserve">
+    <value>密码已在以下存储库中更改：{0}。未能在以下存储库中更改：{1}。</value>
+  </data>
+</root>

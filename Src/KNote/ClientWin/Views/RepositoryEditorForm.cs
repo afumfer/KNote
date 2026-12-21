@@ -3,6 +3,7 @@ using KNote.ClientWin.Core;
 using KNote.Model;
 using KNote.Model.Dto;
 using KNote.ClientWin.Utils;
+using KNote.ClientWin.Resources;
 
 namespace KNote.ClientWin.Views;
 
@@ -24,6 +25,8 @@ public partial class RepositoryEditorForm : KntEditorForm, IViewEditor<Repositor
     public RepositoryEditorForm(RepositoryEditorCtrl ctrl)
     {
         InitializeComponent();
+        ApplyTexts();
+        TextsLayout.FitWindow(this, this, panelForm);
 
         buttonSelectDirectory.AlignToTextBox(textSqLiteDirectory);
         buttonSelectFile.AlignToTextBox(textSqLiteDataBase);
@@ -33,9 +36,9 @@ public partial class RepositoryEditorForm : KntEditorForm, IViewEditor<Repositor
 
         panelSqLite.Resize += panelSqLite_Resize;
 
-        textResourcesContainerUrl.PlaceholderText = "Empty: the one of the folder";
+        textResourcesContainerUrl.PlaceholderText = WinTexts.RepositoryEditor_EmptyTheOneOfTheFolder;
         textResourcesContainerRoot.TextChanged += textResourcesContainerRoot_TextChanged;
-        textSQLServer.PlaceholderText = @"For example, MYSERVER\SQLEXPRESS";
+        textSQLServer.PlaceholderText = WinTexts.RepositoryEditor_ForExampleMYSERVERSQLEXPRESS;
 
         textName.TextChanged += (_, _) => FollowProposal();
         textSqLiteDirectory.Validated += (_, _) => DatabaseDirectoryChosen();
@@ -92,16 +95,16 @@ public partial class RepositoryEditorForm : KntEditorForm, IViewEditor<Repositor
         // its label (centered in the row) went far below its box.
         layout.RowCount = 1;
         layout.RowStyles.Add(new RowStyle(SizeType.AutoSize));
-        numericKeepAllMonths = AddValue("Months with all the versions:", HistoryRetentionDto.MaxMonths, 0, null);
-        numericDailyUntilMonths = AddValue("Months with one version a day:", HistoryRetentionDto.MaxMonths, 0, "Then, one a month.");
-        numericMaxCopiesPerNote = AddValue("Versions per note:", HistoryRetentionDto.MaxCopiesLimit, 1, "The oldest ones go first.");
-        numericMaxContentSizeMB = AddValue("Largest note copied (MB):", HistoryRetentionDto.MaxContentSizeLimitMB, 0, "A bigger note is noted without its copy.");
-        numericDeletedNotesDays = AddValue("Days in the deleted notes:", HistoryRetentionDto.MaxDeletedNotesDays, 0, "Then it can no longer be recovered.");
-        numericJobLogDays = AddValue("Days of the background jobs log:", HistoryRetentionDto.MaxJobLogDays, 0, "0: the background jobs are not noted.");
+        numericKeepAllMonths = AddValue(WinTexts.RepositoryEditor_MonthsWithAllTheVersions, HistoryRetentionDto.MaxMonths, 0, null);
+        numericDailyUntilMonths = AddValue(WinTexts.RepositoryEditor_MonthsWithOneVersionADay, HistoryRetentionDto.MaxMonths, 0, WinTexts.RepositoryEditor_ThenOneAMonth);
+        numericMaxCopiesPerNote = AddValue(WinTexts.RepositoryEditor_VersionsPerNote, HistoryRetentionDto.MaxCopiesLimit, 1, WinTexts.RepositoryEditor_TheOldestOnesGoFirst);
+        numericMaxContentSizeMB = AddValue(WinTexts.RepositoryEditor_LargestNoteCopiedMB, HistoryRetentionDto.MaxContentSizeLimitMB, 0, WinTexts.RepositoryEditor_ABiggerNoteIsNotedWithout);
+        numericDeletedNotesDays = AddValue(WinTexts.RepositoryEditor_DaysInTheDeletedNotes, HistoryRetentionDto.MaxDeletedNotesDays, 0, WinTexts.RepositoryEditor_ThenItCanNoLongerBe);
+        numericJobLogDays = AddValue(WinTexts.RepositoryEditor_DaysOfTheBackgroundJobsLog, HistoryRetentionDto.MaxJobLogDays, 0, WinTexts.RepositoryEditor_0TheBackgroundJobsAreNot);
         layout.RowCount++;
         layout.RowStyles.Add(new RowStyle(SizeType.Percent, 100));
 
-        tabPageHistory = new TabPage("History") { Padding = tabPageAttributes.Padding, UseVisualStyleBackColor = true };
+        tabPageHistory = new TabPage(WinTexts.RepositoryEditor_History) { Padding = tabPageAttributes.Padding, UseVisualStyleBackColor = true };
         tabPageHistory.Controls.Add(layout);
         tabControlMain.TabPages.Add(tabPageHistory);
     }
@@ -110,9 +113,9 @@ public partial class RepositoryEditorForm : KntEditorForm, IViewEditor<Repositor
     {
         var retention = _ctrl.Retention;
         tabPageHistory.Enabled = _ctrl.AdministrationAvailable && retention != null;
-        toolTipAdminTabs.SetToolTip(tabPageHistory, _ctrl.AdministrationAvailable ? "" : "Available once the repository is linked.");
-        labelHistorySince.Text = (_ctrl.HistorySince is DateTime since ? $"KNote keeps the history of the notes since {since:d}. " : "")
-            + "How long the versions of the notes are kept. Reducing a period empties versions: it is said before saving.";
+        toolTipAdminTabs.SetToolTip(tabPageHistory, _ctrl.AdministrationAvailable ? "" : WinTexts.RepositoryEditor_AvailableOnceTheRepositoryIsLinked);
+        labelHistorySince.Text = (_ctrl.HistorySince is DateTime since ? string.Format(WinTexts.RepositoryEditor_KNoteKeepsTheHistoryOfThe, since) : "")
+            + WinTexts.RepositoryEditor_HowLongTheVersionsOfThe;
         if (retention == null)
             return;
         numericKeepAllMonths.Value = retention.KeepAllMonths;
@@ -153,14 +156,12 @@ public partial class RepositoryEditorForm : KntEditorForm, IViewEditor<Repositor
         var about = new Label
         {
             AutoSize = true, ForeColor = SystemColors.GrayText, Margin = new Padding(3, 3, 3, 10), MaximumSize = new Size(LogicalToDeviceUnits(600), 0),
-            Text = "How the notes cite other notes of this repository: #123 by default. Where #123 already means something of another " +
-                "program (a ticket, an issue), choose 1 to 4 letters followed by #, e.g. KN#: then KN#123 cites note 123 and #123 stays as text. " +
-                "A new mark makes KNote read the mentions between the notes again; the AI is told the mark of the repository."
+            Text = WinTexts.RepositoryEditor_HowTheNotesCiteOtherNotes
         };
         layout.Controls.Add(about, 0, 0);
         layout.SetColumnSpan(about, 2);
 
-        layout.Controls.Add(new Label { Text = "Mark of note citations:", AutoSize = true, Anchor = AnchorStyles.Left, Margin = new Padding(3, 7, 12, 3) }, 0, 1);
+        layout.Controls.Add(new Label { Text = WinTexts.RepositoryEditor_MarkOfNoteCitations, AutoSize = true, Anchor = AnchorStyles.Left, Margin = new Padding(3, 7, 12, 3) }, 0, 1);
         textCitationMark = new TextBox { Width = LogicalToDeviceUnits(90), MaxLength = NoteCitationLinker.MaxMarkLetters + 1, Anchor = AnchorStyles.Left };
         var cell = new FlowLayoutPanel { AutoSize = true, FlowDirection = FlowDirection.LeftToRight, Margin = new Padding(0), WrapContents = false };
         cell.Controls.Add(textCitationMark);
@@ -173,7 +174,7 @@ public partial class RepositoryEditorForm : KntEditorForm, IViewEditor<Repositor
         layout.RowStyles.Add(new RowStyle(SizeType.AutoSize));
         layout.RowStyles.Add(new RowStyle(SizeType.Percent, 100));
 
-        tabPageCitations = new TabPage("Citations") { Padding = tabPageAttributes.Padding, UseVisualStyleBackColor = true };
+        tabPageCitations = new TabPage(WinTexts.RepositoryEditor_Citations) { Padding = tabPageAttributes.Padding, UseVisualStyleBackColor = true };
         tabPageCitations.Controls.Add(layout);
         tabControlMain.TabPages.Add(tabPageCitations);
     }
@@ -181,7 +182,7 @@ public partial class RepositoryEditorForm : KntEditorForm, IViewEditor<Repositor
     private void CitationMarkToControls()
     {
         tabPageCitations.Enabled = _ctrl.AdministrationAvailable && _ctrl.CitationMark != null;
-        toolTipAdminTabs.SetToolTip(tabPageCitations, _ctrl.AdministrationAvailable ? "" : "Available once the repository is linked.");
+        toolTipAdminTabs.SetToolTip(tabPageCitations, _ctrl.AdministrationAvailable ? "" : WinTexts.RepositoryEditor_AvailableOnceTheRepositoryIsLinked);
         textCitationMark.Text = _ctrl.CitationMark ?? NoteCitationLinker.DefaultMark;
     }
 
@@ -333,7 +334,7 @@ public partial class RepositoryEditorForm : KntEditorForm, IViewEditor<Repositor
             if (Directory.Exists(textSqLiteDirectory.Text))
                 ofd.InitialDirectory = textSqLiteDirectory.Text;
             ofd.DefaultExt = "db";
-            ofd.Filter = "Sqlite database (*.db)|*.db";
+            ofd.Filter = WinTexts.RepositoryEditor_SqliteDatabaseDbDb;
             DialogResult result = ofd.ShowDialog();
             if (result == DialogResult.OK && !string.IsNullOrWhiteSpace(ofd.FileName))
             {
@@ -370,13 +371,13 @@ public partial class RepositoryEditorForm : KntEditorForm, IViewEditor<Repositor
         switch (_ctrl.EditorMode)
         {
             case EnumRepositoryEditorMode.AddLink:
-                Text = "Add link to existing repository";
+                Text = WinTexts.RepositoryEditor_AddLinkToExistingRepository;
                 break;
             case EnumRepositoryEditorMode.Create:
-                Text = "Create new repository";
+                Text = WinTexts.RepositoryEditor_CreateNewRepository;
                 break;
             case EnumRepositoryEditorMode.Management:
-                Text = "Edit repository properties";
+                Text = WinTexts.RepositoryEditor_EditRepositoryProperties;
                 groupRepositoryType.Enabled = false;
                 panelSqLite.Enabled = false;
                 panelMSSqlServer.Enabled = false;
@@ -390,7 +391,7 @@ public partial class RepositoryEditorForm : KntEditorForm, IViewEditor<Repositor
         tabPageTraceNoteTypes.Enabled = _ctrl.AdministrationAvailable;
         tabPageAttributes.Enabled = _ctrl.AdministrationAvailable;
 
-        var adminTabsHint = _ctrl.AdministrationAvailable ? "" : "Available once the repository is linked.";
+        var adminTabsHint = _ctrl.AdministrationAvailable ? "" : WinTexts.RepositoryEditor_AvailableOnceTheRepositoryIsLinked;
 
         // The tab's content gets disabled along with the tab (see above), so a ToolTip on the
         // TabPage itself is what explains why - it still works when hovering the tab header, since

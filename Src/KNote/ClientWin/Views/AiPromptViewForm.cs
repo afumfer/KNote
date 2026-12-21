@@ -10,6 +10,7 @@ public partial class AiPromptViewForm : KntForm
     public AiPromptViewForm()
     {
         InitializeComponent();
+        ApplyTexts();
     }
 
     public AiPromptViewForm(string title, AiComposedPromptDto composed) : this()

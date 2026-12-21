@@ -4,6 +4,7 @@ using System.Globalization;
 using System.Linq;
 using System.Text.RegularExpressions;
 using KNote.Model.Dto;
+using KNote.Model.Resources;
 
 namespace KNote.Model.Core;
 
@@ -36,7 +37,7 @@ public static class ExtractionSourceRules
     // The notes a card starts from (K4): before any found by a search.
     public const double StartScore = 1.2;
 
-    public const string NoSources = "No note talks about what you asked for: change the request or where to search.";
+    public static string NoSources => KntTexts.ExtractionSource_NoNoteTalksAboutWhatYou;
 
     /// <summary>A way a note was found: of a concept, by a search (FromNoteId null) or one level out from a note found so.</summary>
     public sealed record Found(Guid NoteId, string Concept, EnumExtractionReason Reason, double Score, float? Similarity = null,

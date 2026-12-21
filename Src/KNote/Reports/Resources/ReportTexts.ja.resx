@@ -1,0 +1,348 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <resheader name="resmimetype">
+    <value>text/microsoft-resx</value>
+  </resheader>
+  <resheader name="version">
+    <value>2.0</value>
+  </resheader>
+  <resheader name="reader">
+    <value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <resheader name="writer">
+    <value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <data name="Field_Folder" xml:space="preserve">
+    <value>フォルダー</value>
+  </data>
+  <data name="Field_Topic" xml:space="preserve">
+    <value>トピック</value>
+  </data>
+  <data name="Field_Tags" xml:space="preserve">
+    <value>タグ</value>
+  </data>
+  <data name="Field_Status" xml:space="preserve">
+    <value>ステータス</value>
+  </data>
+  <data name="Field_Created" xml:space="preserve">
+    <value>作成済み</value>
+  </data>
+  <data name="Field_Modified" xml:space="preserve">
+    <value>更新済み</value>
+  </data>
+  <data name="Field_Priority" xml:space="preserve">
+    <value>優先度</value>
+  </data>
+  <data name="Field_NoteType" xml:space="preserve">
+    <value>ノートの種類</value>
+  </data>
+  <data name="Field_Description" xml:space="preserve">
+    <value>説明</value>
+  </data>
+  <data name="Field_Note" xml:space="preserve">
+    <value>ノート</value>
+  </data>
+  <data name="Field_Similarity" xml:space="preserve">
+    <value>類似度</value>
+  </data>
+  <data name="Field_Repository" xml:space="preserve">
+    <value>リポジトリ</value>
+  </data>
+  <data name="Field_Generated" xml:space="preserve">
+    <value>生成済み</value>
+  </data>
+  <data name="Field_Attribute" xml:space="preserve">
+    <value>属性</value>
+  </data>
+  <data name="Field_Notes" xml:space="preserve">
+    <value>ノート</value>
+  </data>
+  <data name="Report_PageOfPages" xml:space="preserve">
+    <value>ページ {0} / {1}</value>
+  </data>
+  <data name="Report_NoTopic" xml:space="preserve">
+    <value>(トピックなし)</value>
+  </data>
+  <data name="Report_WebPage" xml:space="preserve">
+    <value>Web ページ: {0}</value>
+  </data>
+  <data name="Report_NoNotesInList" xml:space="preserve">
+    <value>この一覧にはノートがありません。</value>
+  </data>
+  <data name="Report_ListTextFilter" xml:space="preserve">
+    <value>一覧のテキスト フィルター: {0}</value>
+  </data>
+  <data name="Report_FileNameFallback" xml:space="preserve">
+    <value>KNote レポート</value>
+  </data>
+  <data name="Report_NoteNotExists" xml:space="preserve">
+    <value>ノートは存在しません。</value>
+  </data>
+  <data name="Report_NoFolderSelected" xml:space="preserve">
+    <value>フォルダーが選択されていません。</value>
+  </data>
+  <data name="Hygiene_Title" xml:space="preserve">
+    <value>リポジトリの衛生管理</value>
+  </data>
+  <data name="Hygiene_PossibleDuplicates" xml:space="preserve">
+    <value>重複の可能性</value>
+  </data>
+  <data name="Hygiene_PossibleDuplicatesHelp" xml:space="preserve">
+    <value>ほぼ同じ内容のノートのペア。2 つのバージョンや翻訳の場合もあります。どちらかのノートの「リンク」タブで「却下」すると、ペアがこの一覧から外れます。</value>
+  </data>
+  <data name="Hygiene_OtherNote" xml:space="preserve">
+    <value>その他のノート</value>
+  </data>
+  <data name="Hygiene_ShortForgotten" xml:space="preserve">
+    <value>忘れられた短いノート</value>
+  </data>
+  <data name="Hygiene_ShortForgottenHelp" xml:space="preserve">
+    <value>{0} 文字未満、有効なファイル、タスク、アラームがなく、{1} か月間変更されていないもの。</value>
+  </data>
+  <data name="Hygiene_Characters" xml:space="preserve">
+    <value>文字数</value>
+  </data>
+  <data name="Hygiene_LonelyFolders" xml:space="preserve">
+    <value>何もないか、ノートが 1 件だけのフォルダー</value>
+  </data>
+  <data name="Hygiene_WithoutSubfolders" xml:space="preserve">
+    <value>サブフォルダーなし。</value>
+  </data>
+  <data name="Hygiene_ItsOnlyNote" xml:space="preserve">
+    <value>唯一のノート</value>
+  </data>
+  <data name="Hygiene_Empty" xml:space="preserve">
+    <value>空</value>
+  </data>
+  <data name="Hygiene_SystemNote" xml:space="preserve">
+    <value>システムのノート</value>
+  </data>
+  <data name="Hygiene_LostFiles" xml:space="preserve">
+    <value>失われたファイル</value>
+  </data>
+  <data name="Hygiene_LostFilesHelp" xml:space="preserve">
+    <value>ノートにはまだ記載されているが、リソース フォルダーにないファイルです。バックアップからそこにコピーするか、バックアップがなければ再度添付するかノートから削除してください。</value>
+  </data>
+  <data name="Hygiene_File" xml:space="preserve">
+    <value>ファイル</value>
+  </data>
+  <data name="Hygiene_NothingFound" xml:space="preserve">
+    <value>見つかりませんでした。</value>
+  </data>
+  <data name="Detail_Title" xml:space="preserve">
+    <value>ノートの詳細</value>
+  </data>
+  <data name="Detail_FileNameNew" xml:space="preserve">
+    <value>ノート - {0}</value>
+  </data>
+  <data name="Detail_FileName" xml:space="preserve">
+    <value>ノート {0} - {1}</value>
+  </data>
+  <data name="Detail_NoteNumber" xml:space="preserve">
+    <value>ノート番号</value>
+  </data>
+  <data name="Detail_New" xml:space="preserve">
+    <value>(新規)</value>
+  </data>
+  <data name="Detail_FolderNumber" xml:space="preserve">
+    <value>フォルダー番号</value>
+  </data>
+  <data name="Detail_NewNote" xml:space="preserve">
+    <value>新しいノート</value>
+  </data>
+  <data name="Detail_NewNoteNotice" xml:space="preserve">
+    <value>まだ保存されていません: エディターに表示されたとおりに印刷されます。</value>
+  </data>
+  <data name="Detail_UnsavedChanges" xml:space="preserve">
+    <value>保存されていない変更</value>
+  </data>
+  <data name="Detail_UnsavedChangesNotice" xml:space="preserve">
+    <value>まだ保存されていない変更も含め、エディターに表示されているとおりに印刷されます。</value>
+  </data>
+  <data name="Detail_Properties" xml:space="preserve">
+    <value>プロパティ</value>
+  </data>
+  <data name="Detail_NoDescription" xml:space="preserve">
+    <value>説明はありません。</value>
+  </data>
+  <data name="Detail_Attributes" xml:space="preserve">
+    <value>属性</value>
+  </data>
+  <data name="Detail_NoAttributes" xml:space="preserve">
+    <value>属性はありません。</value>
+  </data>
+  <data name="Detail_Value" xml:space="preserve">
+    <value>値</value>
+  </data>
+  <data name="Detail_Resources" xml:space="preserve">
+    <value>リソース</value>
+  </data>
+  <data name="Detail_NoResources" xml:space="preserve">
+    <value>リソースはありません。</value>
+  </data>
+  <data name="Detail_Tasks" xml:space="preserve">
+    <value>タスク</value>
+  </data>
+  <data name="Detail_NoTasks" xml:space="preserve">
+    <value>タスクはありません。</value>
+  </data>
+  <data name="Detail_Task" xml:space="preserve">
+    <value>タスク</value>
+  </data>
+  <data name="Detail_Responsible" xml:space="preserve">
+    <value>担当者</value>
+  </data>
+  <data name="Detail_Dates" xml:space="preserve">
+    <value>日付</value>
+  </data>
+  <data name="Detail_Effort" xml:space="preserve">
+    <value>工数</value>
+  </data>
+  <data name="Detail_Resolved" xml:space="preserve">
+    <value>解決済み</value>
+  </data>
+  <data name="Detail_Pending" xml:space="preserve">
+    <value>保留中</value>
+  </data>
+  <data name="Detail_PriorityN" xml:space="preserve">
+    <value>優先度 {0}</value>
+  </data>
+  <data name="Detail_Start" xml:space="preserve">
+    <value>開始</value>
+  </data>
+  <data name="Detail_End" xml:space="preserve">
+    <value>終了</value>
+  </data>
+  <data name="Detail_ExpectedStart" xml:space="preserve">
+    <value>予定開始</value>
+  </data>
+  <data name="Detail_ExpectedEnd" xml:space="preserve">
+    <value>予定終了</value>
+  </data>
+  <data name="Detail_Estimated" xml:space="preserve">
+    <value>見積もり済み</value>
+  </data>
+  <data name="Detail_Spent" xml:space="preserve">
+    <value>費やした時間</value>
+  </data>
+  <data name="Detail_Difficulty" xml:space="preserve">
+    <value>難易度</value>
+  </data>
+  <data name="Detail_TraceNotes" xml:space="preserve">
+    <value>リンク</value>
+  </data>
+  <data name="Detail_TraceNotesFrom" xml:space="preserve">
+    <value>リンク元</value>
+  </data>
+  <data name="Detail_TraceNotesTo" xml:space="preserve">
+    <value>リンク先</value>
+  </data>
+  <data name="Detail_None" xml:space="preserve">
+    <value>なし。</value>
+  </data>
+  <data name="Detail_Number" xml:space="preserve">
+    <value>数値</value>
+  </data>
+  <data name="Detail_Type" xml:space="preserve">
+    <value>種類</value>
+  </data>
+  <data name="Detail_Order" xml:space="preserve">
+    <value>順序</value>
+  </data>
+  <data name="Detail_Weight" xml:space="preserve">
+    <value>重み</value>
+  </data>
+  <data name="Detail_FileKind" xml:space="preserve">
+    <value>ファイル</value>
+  </data>
+  <data name="Book_Title" xml:space="preserve">
+    <value>ノート ブック</value>
+  </data>
+  <data name="Book_FileNamePrefix" xml:space="preserve">
+    <value>ブック</value>
+  </data>
+  <data name="Book_OneChapter" xml:space="preserve">
+    <value>1 章</value>
+  </data>
+  <data name="Book_Chapters" xml:space="preserve">
+    <value>{0} 章</value>
+  </data>
+  <data name="Book_Contents" xml:space="preserve">
+    <value>目次</value>
+  </data>
+  <data name="Book_Chapter" xml:space="preserve">
+    <value>第 {0} 章</value>
+  </data>
+  <data name="Book_NoText" xml:space="preserve">
+    <value>このノートにはテキストがありません。</value>
+  </data>
+  <data name="List_Title" xml:space="preserve">
+    <value>ノート一覧</value>
+  </data>
+  <data name="List_NoFolderSelected" xml:space="preserve">
+    <value>(フォルダーが選択されていません)</value>
+  </data>
+  <data name="List_SearchHeading" xml:space="preserve">
+    <value>検索: {0}</value>
+  </data>
+  <data name="List_FilterHeading" xml:space="preserve">
+    <value>フィルター: {0}</value>
+  </data>
+  <data name="List_FolderNumber" xml:space="preserve">
+    <value>フォルダー番号 {0}</value>
+  </data>
+  <data name="List_SearchedByMeaning" xml:space="preserve">
+    <value>意味で検索しました</value>
+  </data>
+  <data name="List_SearchedIn" xml:space="preserve">
+    <value>検索場所: {0}</value>
+  </data>
+  <data name="List_FileNamePrefix" xml:space="preserve">
+    <value>ノート</value>
+  </data>
+  <data name="List_FileSearch" xml:space="preserve">
+    <value>{0} を検索</value>
+  </data>
+  <data name="List_FileFilter" xml:space="preserve">
+    <value>フィルター {0}</value>
+  </data>
+  <data name="List_DescriptionAlsoTasks" xml:space="preserve">
+    <value>{0} (タスクにも)</value>
+  </data>
+  <data name="List_DescriptionAlsoResources" xml:space="preserve">
+    <value>{0} (リソースにも)</value>
+  </data>
+  <data name="List_DescriptionAlsoBoth" xml:space="preserve">
+    <value>{0} (タスクとリソースにも)</value>
+  </data>
+  <data name="List_FolderAndSubfolders" xml:space="preserve">
+    <value>{0} (サブフォルダーを含む)</value>
+  </data>
+  <data name="List_TalksAbout" xml:space="preserve">
+    <value>～について</value>
+  </data>
+  <data name="List_NoCriteria" xml:space="preserve">
+    <value>(条件なし)</value>
+  </data>
+  <data name="List_ScopeTopic" xml:space="preserve">
+    <value>トピック</value>
+  </data>
+  <data name="List_ScopeDescription" xml:space="preserve">
+    <value>説明</value>
+  </data>
+  <data name="List_ScopeTasks" xml:space="preserve">
+    <value>タスク</value>
+  </data>
+  <data name="List_ScopeResources" xml:space="preserve">
+    <value>リソース</value>
+  </data>
+  <data name="List_NotesOfLoaded" xml:space="preserve">
+    <value>{0} / {1}</value>
+  </data>
+  <data name="List_OneNote" xml:space="preserve">
+    <value>1 件のノート</value>
+  </data>
+  <data name="List_NotesCount" xml:space="preserve">
+    <value>{0} 件のノート</value>
+  </data>
+</root>

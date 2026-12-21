@@ -1,0 +1,822 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <resheader name="resmimetype">
+    <value>text/microsoft-resx</value>
+  </resheader>
+  <resheader name="version">
+    <value>2.0</value>
+  </resheader>
+  <resheader name="reader">
+    <value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <resheader name="writer">
+    <value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <data name="AiActionExecutor_NoteNotFound" xml:space="preserve">
+    <value>Not bulunamadı.</value>
+  </data>
+  <data name="AiActionExecutor_TheNoteIsLockedAndCannot" xml:space="preserve">
+    <value>Not kilitli ve değiştirilemez.</value>
+  </data>
+  <data name="AiActionExecutor_TheNoteHasChangedSinceThis" xml:space="preserve">
+    <value>Bu önerildiğinden beri not değişti, bu yüzden hiçbir şey değiştirilmedi. Yeniden sorun.</value>
+  </data>
+  <data name="AiActionExecutor_UnknownAction" xml:space="preserve">
+    <value>Bilinmeyen eylem: {0}.</value>
+  </data>
+  <data name="AiActionExecutor_TheNameOfTheFolderIs" xml:space="preserve">
+    <value>Klasörün adı gereklidir.</value>
+  </data>
+  <data name="AiActionExecutor_TheParentFolderWasNotFound" xml:space="preserve">
+    <value>Üst klasör bulunamadı.</value>
+  </data>
+  <data name="AiActionExecutor_ThereIsAlreadyAFolderThere" xml:space="preserve">
+    <value>Orada zaten bir {0} klasörü var.</value>
+  </data>
+  <data name="AiActionExecutor_TheFolderOfTheNoteWas" xml:space="preserve">
+    <value>Notun klasörü bulunamadı.</value>
+  </data>
+  <data name="AiActionExecutor_CreatedTheNote" xml:space="preserve">
+    <value>#{0} ({1}) notu oluşturuldu</value>
+  </data>
+  <data name="AiActionExecutor_TheNewTextOfTheNote" xml:space="preserve">
+    <value>Notun yeni metni gereklidir.</value>
+  </data>
+  <data name="AiActionExecutor_TheFolderWasNotFound" xml:space="preserve">
+    <value>Klasör bulunamadı.</value>
+  </data>
+  <data name="AiActionExecutor_TheUserOfTheTaskWas" xml:space="preserve">
+    <value>Görevin kullanıcısı bulunamadı.</value>
+  </data>
+  <data name="AiActionExecutor_TheNoteDoesNotHaveThat" xml:space="preserve">
+    <value>Notun bu özniteliği yok.</value>
+  </data>
+  <data name="AtlasNotes_OnlyAProjectManagerOrAnAdmin" xml:space="preserve">
+    <value>KNote Atlas'ın notlarını (profil, sözlük, görev talimatları, test sorguları ve not önemi) yalnızca bir ProjectManager veya Admin değiştirebilir.</value>
+  </data>
+  <data name="CommandServiceBase_TheOperationDoesNotDeclareThe" xml:space="preserve">
+    <value>{0} işlemi gerektirdiği rolü bildirmiyor.</value>
+  </data>
+  <data name="CommandServiceBase_TheUserIsNotRegisteredIn" xml:space="preserve">
+    <value>'{0}' kullanıcısı '{1}' deposunda kayıtlı değil.</value>
+  </data>
+  <data name="CommandServiceBase_TheUserNeedsTheRoleIn" xml:space="preserve">
+    <value>'{0}' kullanıcısının bu işlem için '{2}' deposunda '{1}' rolüne ihtiyacı var (geçerli rol: '{3}').</value>
+  </data>
+  <data name="ConversationSearch_TheTextToFindIsRequired" xml:space="preserve">
+    <value>Bulunacak metin gereklidir.</value>
+  </data>
+  <data name="ConversationSearch_TheTextToFindCanT" xml:space="preserve">
+    <value>Bulunacak metin {0} karakterden uzun olamaz.</value>
+  </data>
+  <data name="ExtractionSources_TheModelCouldNotCalculateThe" xml:space="preserve">
+    <value>{0} modeli «{1}» vektörünü hesaplayamadı: {2}</value>
+  </data>
+  <data name="GlossaryProposals_TheProposedTermIsRequired" xml:space="preserve">
+    <value>Önerilen terim gereklidir.</value>
+  </data>
+  <data name="GlossaryProposals_ThatTermIsNoLongerIn" xml:space="preserve">
+    <value>Bu terim artık listede değil: biri onu kabul etti veya reddetti ya da artık sözlükte.</value>
+  </data>
+  <data name="GlossaryProposals_TheProposedTermsAreBeingChanged" xml:space="preserve">
+    <value>Önerilen terimler başka biri tarafından değiştiriliyor: yeniden deneyin.</value>
+  </data>
+  <data name="GlossaryProposals_IsAlreadyInTheGlossaryNothing" xml:space="preserve">
+    <value>«{0}» zaten sözlükte: hiçbir şey eklenmedi.</value>
+  </data>
+  <data name="GlossaryProposals_TheGlossaryTheNoteIsWritten" xml:space="preserve">
+    <value>Sözlük, #{0} notu, HTML ile yazılmış: KNote yalnızca Markdown ile yazılmış bir sözlüğe terim ekler. Terimi not düzenleyicide ekleyin.</value>
+  </data>
+  <data name="Hygiene_TheRepositoryCouldNotBeRead" xml:space="preserve">
+    <value>Depo okunamadı.</value>
+  </data>
+  <data name="KnowledgeCandidates_TheNotesOfTheRepositoryCould" xml:space="preserve">
+    <value>Deponun notları okunamadı.</value>
+  </data>
+  <data name="KnowledgeCandidates_TheCandidateIsRequired" xml:space="preserve">
+    <value>Aday gereklidir.</value>
+  </data>
+  <data name="KnowledgeCandidates_ThatCandidateIsNoLongerIn" xml:space="preserve">
+    <value>Bu aday artık listede değil: biri onu kabul etti veya reddetti ya da artık bir kartı var.</value>
+  </data>
+  <data name="KnowledgeCandidates_TheCandidatesAreBeingChangedBy" xml:space="preserve">
+    <value>Adaylar başka biri tarafından değiştiriliyor: yeniden deneyin.</value>
+  </data>
+  <data name="KnowledgeCandidates_NoneOfThoseNotesCanBe" xml:space="preserve">
+    <value>Bu notların hiçbiri bir kart için kullanılamaz: silindiler ya da KNote tarafından yazıldılar.</value>
+  </data>
+  <data name="KnowledgeCandidates_OnlyASavedExtractionOfKnowledge" xml:space="preserve">
+    <value>Kart olarak yalnızca kaydedilmiş bir bilgi çıkarımı önerilebilir.</value>
+  </data>
+  <data name="KnowledgeCandidates_IsProposedAlready" xml:space="preserve">
+    <value>«{0}» zaten önerildi.</value>
+  </data>
+  <data name="NoteSelection_TheEndOfThePeriodIs" xml:space="preserve">
+    <value>Dönemin sonu başlangıcından önce.</value>
+  </data>
+  <data name="RelationGraph_DerivedFrom" xml:space="preserve">
+    <value>Türetildiği not</value>
+  </data>
+  <data name="RelationGraph_TheNoteDoesNotExistOr" xml:space="preserve">
+    <value>Not yok veya bir KNote sistem notu.</value>
+  </data>
+  <data name="RelationsMaintainer_TheTypesOfTheSuggestedRelations" xml:space="preserve">
+    <value>Önerilen ilişkilerin türleri oluşturulamadı.</value>
+  </data>
+  <data name="SearchEvaluationNotes_TheNoteOfTheSearchTest" xml:space="preserve">
+    <value>Arama test sorgularının notu okunamadı.</value>
+  </data>
+  <data name="SemanticIndexer_TheSemanticIndexIsBeingUpdated" xml:space="preserve">
+    <value>Anlamsal dizin başka bir çalıştırma tarafından güncelleniyor.</value>
+  </data>
+  <data name="SemanticIndexer_TheRepositoryHasNoEmbeddingModel" xml:space="preserve">
+    <value>Deponun gömme modeli yok (KNote Atlas, deponun yapay zekâ modelleri).</value>
+  </data>
+  <data name="SemanticIndexer_ThisInstallationHasNoEmbeddingsProvider" xml:space="preserve">
+    <value>Bu kurulumda {0} modeliyle bir embedding sağlayıcısı yok (yapay zeka sağlayıcıları).</value>
+  </data>
+  <data name="SemanticSearcher_TheRepositoryHasNoSemanticIndex" xml:space="preserve">
+    <value>Deponun henüz anlamsal dizini yok (KNote Atlas, anlamsal dizin).</value>
+  </data>
+  <data name="ServiceBase_InvalidParam" xml:space="preserve">
+    <value>Geçersiz parametre. </value>
+  </data>
+  <data name="ServiceBase_NotAuthorized" xml:space="preserve">
+    <value>Yetkiniz yok. </value>
+  </data>
+  <data name="SuggestedRelations_TheNoteDoesNotExist" xml:space="preserve">
+    <value>Not yok.</value>
+  </data>
+  <data name="SuggestedRelations_ThisTypeOfRelationIsKNote" xml:space="preserve">
+    <value>Bu ilişki türü KNote'a ait: başka birini seçin.</value>
+  </data>
+  <data name="SuggestedRelations_TheTypeOfRelationDoesNot" xml:space="preserve">
+    <value>İlişki türü yok.</value>
+  </data>
+  <data name="SuggestedRelations_TheTypeOfTheDismissedSuggestions" xml:space="preserve">
+    <value>Reddedilen önerilerin türü oluşturulamadı.</value>
+  </data>
+  <data name="SuggestedRelations_TwoDifferentNotesAreRequired" xml:space="preserve">
+    <value>İki farklı not gerekiyor.</value>
+  </data>
+  <data name="SuggestedRelations_TheNoteDoesNotExistOr" xml:space="preserve">
+    <value>Not yok veya KNote onun için ilişki önermiyor.</value>
+  </data>
+  <data name="SuggestedRelations_TheseNotesAreAlreadyRelatedOr" xml:space="preserve">
+    <value>Bu notlar zaten ilişkili veya öneri reddedildi.</value>
+  </data>
+  <data name="HistoryPurgeJob_TheRepositoryIsNoLongerOpen" xml:space="preserve">
+    <value>Depo artık burada açık değil.</value>
+  </data>
+  <data name="HistoryPurgeJob_EmptyingTheDeletedNotes" xml:space="preserve">
+    <value>Silinen notlar boşaltılıyor</value>
+  </data>
+  <data name="HistoryPurgeJob_ApplyingTheRetention" xml:space="preserve">
+    <value>Saklama süresi uygulanıyor</value>
+  </data>
+  <data name="HistoryPurgeJob_DeletingTheOldRowsOfThe" xml:space="preserve">
+    <value>İşlerin eski satırları siliniyor</value>
+  </data>
+  <data name="IndexMaintenanceJob_TheSemanticIndexCouldNotBe" xml:space="preserve">
+    <value>Anlamsal dizinin bakımı yapılamadı.</value>
+  </data>
+  <data name="IndexRefreshJob_BringingThePendingNotesUpTo" xml:space="preserve">
+    <value>Bekleyen notlar güncelleniyor</value>
+  </data>
+  <data name="IndexRefreshJob_TheSemanticIndexCouldNotBe" xml:space="preserve">
+    <value>Anlamsal dizin güncellenemedi.</value>
+  </data>
+  <data name="JobEngine_ItCouldNotBeLookedAt" xml:space="preserve">
+    <value>İncelenemedi: {0}</value>
+  </data>
+  <data name="JobEngine_ItsLeaseCouldNotBeWritten" xml:space="preserve">
+    <value>Kirası yazılamadı: yeniden denenecek</value>
+  </data>
+  <data name="RelationsMaintenanceJob_TheSuggestedRelationsCouldNotBe" xml:space="preserve">
+    <value>Önerilen ilişkiler hesaplanamadı.</value>
+  </data>
+  <data name="AiSession_TheAISessionIsRequired" xml:space="preserve">
+    <value>Yapay zekâ oturumu gereklidir.</value>
+  </data>
+  <data name="AiSession_AnAISessionNeedsAtLeast" xml:space="preserve">
+    <value>Bir yapay zekâ oturumu en az bir mesaj gerektirir.</value>
+  </data>
+  <data name="AiSession_TheAIProviderAndModelOf" xml:space="preserve">
+    <value>Oturumun yapay zekâ sağlayıcısı ve modeli gereklidir.</value>
+  </data>
+  <data name="AiSession_TheFileIsRequired" xml:space="preserve">
+    <value>Dosya gereklidir.</value>
+  </data>
+  <data name="AiSession_TheAttachmentDoesNotExist" xml:space="preserve">
+    <value>Ek yok.</value>
+  </data>
+  <data name="AiSession_TheFileOfTheAttachmentIs" xml:space="preserve">
+    <value>Ekin dosyası burada kullanılamıyor.</value>
+  </data>
+  <data name="AiSession_TheAISessionDoesNotExist" xml:space="preserve">
+    <value>Yapay zekâ oturumu yok.</value>
+  </data>
+  <data name="AiSession_TheAISessionBelongsToAnother" xml:space="preserve">
+    <value>Yapay zekâ oturumu başka bir kullanıcıya ait.</value>
+  </data>
+  <data name="AtlasContext_TheProfileHasWordsTheAI" xml:space="preserve">
+    <value>Profilde {0} kelime var: yapay zekâ yalnızca ilk {1} kelimeyi alır.</value>
+  </data>
+  <data name="AtlasContext_ThereAreProfilesKNoteUsesThe" xml:space="preserve">
+    <value>{0} profil var: KNote en eskisini kullanır, #{1}.</value>
+  </data>
+  <data name="AtlasContext_TheProfileIsWrittenInHTML" xml:space="preserve">
+    <value>Profil HTML ile yazılmış: klasörler ve türler yalnızca Markdown ile yazılmış bir profilde doldurulabilir.</value>
+  </data>
+  <data name="AtlasContext_ThereAreGlossariesKNoteUsesThe" xml:space="preserve">
+    <value>{0} sözlük var: KNote en eskisini kullanır, #{1}.</value>
+  </data>
+  <data name="AtlasContext_TheTaskHasActiveNotesKNote" xml:space="preserve">
+    <value>«{0}» görevinin {1} etkin notu var: KNote en eskisini kullanır, #{2}.</value>
+  </data>
+  <data name="AtlasContext_IsNotATaskOfKNote" xml:space="preserve">
+    <value>«{0}» bir KNote Atlas görevi değil.</value>
+  </data>
+  <data name="ChatRoom_TheTopicOfTheThreadIs" xml:space="preserve">
+    <value>Konunun başlığı gereklidir.</value>
+  </data>
+  <data name="ChatRoom_TheTopicOfTheThreadCan" xml:space="preserve">
+    <value>Konunun başlığı {0} karakterden uzun olamaz.</value>
+  </data>
+  <data name="ChatRoom_TheMessageIsRequired" xml:space="preserve">
+    <value>İleti gereklidir.</value>
+  </data>
+  <data name="ChatRoom_TheThreadOfTheMessageIs" xml:space="preserve">
+    <value>İletinin konusu gereklidir.</value>
+  </data>
+  <data name="ChatRoom_TheMessageIsEmpty" xml:space="preserve">
+    <value>İleti boş.</value>
+  </data>
+  <data name="ChatRoom_TheMessageCanTBeLonger" xml:space="preserve">
+    <value>İleti {0} karakterden uzun olamaz.</value>
+  </data>
+  <data name="ChatRoom_TheImageIsRequired" xml:space="preserve">
+    <value>Resim gereklidir.</value>
+  </data>
+  <data name="ChatRoom_TheThreadOfTheImageIs" xml:space="preserve">
+    <value>Resmin konusu gereklidir.</value>
+  </data>
+  <data name="ChatRoom_TheImageIsEmpty" xml:space="preserve">
+    <value>Resim boş.</value>
+  </data>
+  <data name="ChatRoom_TheImageIsTooBigMB" xml:space="preserve">
+    <value>Resim çok büyük: en fazla {0:0.#} MB.</value>
+  </data>
+  <data name="ChatRoom_TheChatRoomThreadDoesNot" xml:space="preserve">
+    <value>Sohbet odası konusu yok.</value>
+  </data>
+  <data name="Folder_TheFoldersOfHomeCouldNot" xml:space="preserve">
+    <value>Home klasörleri okunamadı.</value>
+  </data>
+  <data name="Folder_UnrecognizedNotesOrder" xml:space="preserve">
+    <value>Tanınmayan not sıralaması: '{0}'.</value>
+  </data>
+  <data name="Folder_IsTheDefaultFolderItCannot" xml:space="preserve">
+    <value>{0} varsayılan klasördür. Silinemez.</value>
+  </data>
+  <data name="Folder_ThisFolderHasChildFoldersDelete" xml:space="preserve">
+    <value>Bu klasörün alt klasörleri var. Silmek mümkün değil.</value>
+  </data>
+  <data name="Folder_ThisFolderHasNotesDeleteIs" xml:space="preserve">
+    <value>Bu klasörde notlar var. Silmek mümkün değil.</value>
+  </data>
+  <data name="History_UnknownFolder" xml:space="preserve">
+    <value>(bilinmeyen klasör)</value>
+  </data>
+  <data name="History_DeletedType" xml:space="preserve">
+    <value>(silinmiş tür)</value>
+  </data>
+  <data name="History_DeletedAttribute" xml:space="preserve">
+    <value>(silinmiş öznitelik)</value>
+  </data>
+  <data name="History_ThisChangeDidnTTouchThe" xml:space="preserve">
+    <value>Bu değişiklik notun kendi verilerine dokunmadı: karşılaştırılacak bir şey yok.</value>
+  </data>
+  <data name="History_TheNoteNoLongerExistsIt" xml:space="preserve">
+    <value>Not artık yok: notun şimdiki hâliyle karşılaştırılamaz.</value>
+  </data>
+  <data name="History_TheCopyOfTheNoteBefore" xml:space="preserve">
+    <value>Bu değişiklikten önceki not kopyası artık tutulmuyor: notun şimdiki hâliyle karşılaştırılır.</value>
+  </data>
+  <data name="History_ThisVersion" xml:space="preserve">
+    <value>Bu sürüm</value>
+  </data>
+  <data name="History_BeforeTheChange" xml:space="preserve">
+    <value>Değişiklikten önce</value>
+  </data>
+  <data name="History_TheNoteNow" xml:space="preserve">
+    <value>Notun şimdiki hâli</value>
+  </data>
+  <data name="History_AfterTheChange" xml:space="preserve">
+    <value>Değişiklikten sonra</value>
+  </data>
+  <data name="History_TheNoteWasDeletedItIs" xml:space="preserve">
+    <value>Not silindi: «Silinen notlar» bölümünden kurtarılır.</value>
+  </data>
+  <data name="History_ThisIsHowTheNoteIs" xml:space="preserve">
+    <value>Not şu anda böyle: geri yüklenecek bir şey yok.</value>
+  </data>
+  <data name="History_TheNoteWasAlreadyAsIn" xml:space="preserve">
+    <value>Not zaten o sürümdeki gibiydi.</value>
+  </data>
+  <data name="History_TheTypeOfThatVersionNo" xml:space="preserve">
+    <value>O sürümün türü artık yok: not kendi türünü korur.</value>
+  </data>
+  <data name="History_1AttributeOfThatVersionNo" xml:space="preserve">
+    <value>O sürümün 1 özniteliği artık yok ya da notun türüne ait değil: geri yüklenmedi.</value>
+  </data>
+  <data name="History_AttributesOfThatVersionNoLonger" xml:space="preserve">
+    <value>O sürümün {0} özniteliği artık yok veya notun türüne ait değil: geri yüklenmediler.</value>
+  </data>
+  <data name="History_ThisNoteIsNotAmongThe" xml:space="preserve">
+    <value>Bu not, kurtarılabilecek silinmiş notlar arasında değil.</value>
+  </data>
+  <data name="History_ItsTasksResourcesAlarmsAndRelations" xml:space="preserve">
+    <value>Görevleri, kaynakları, alarmları ve ilişkileri kurtarılmaz.</value>
+  </data>
+  <data name="History_TheFolderOfTheNoteNo" xml:space="preserve">
+    <value>Notun klasörü artık yok, Home klasörü de yok.</value>
+  </data>
+  <data name="History_ItsFolderNoLongerExistsIt" xml:space="preserve">
+    <value>Klasörü artık yok: {0} içinde.</value>
+  </data>
+  <data name="History_ItsTypeNoLongerExistsIt" xml:space="preserve">
+    <value>Türü artık yok: türü yok.</value>
+  </data>
+  <data name="History_1AttributeOfItNoLonger" xml:space="preserve">
+    <value>Bunun 1 özniteliği artık yok ya da türüne ait değil: kurtarılmadı.</value>
+  </data>
+  <data name="History_AttributesOfItNoLongerExist" xml:space="preserve">
+    <value>Özniteliklerinden {0} tanesi artık yok veya türüne ait değil: kurtarılmadılar.</value>
+  </data>
+  <data name="History_ItsNumberIsNowAnotherNote" xml:space="preserve">
+    <value>#{0} numarası artık başka bir notun: bu not #{1}.</value>
+  </data>
+  <data name="History_TheRetentionOfTheHistoryIs" xml:space="preserve">
+    <value>Geçmişin saklanması gereklidir.</value>
+  </data>
+  <data name="Jobs_TheSettingsOfTheBackgroundJobs" xml:space="preserve">
+    <value>Arka plan işlerinin ayarları gereklidir.</value>
+  </data>
+  <data name="KAttribute_AnAttributeNamedAlreadyExists" xml:space="preserve">
+    <value>"{0}" adlı bir öznitelik zaten var.</value>
+  </data>
+  <data name="KAttribute_CanTDeleteThisAttributeNote" xml:space="preserve">
+    <value>Bu öznitelik silinemez: {0} not hâlâ onu kullanıyor.</value>
+  </data>
+  <data name="Knowledge_TheCardToWriteIsRequired" xml:space="preserve">
+    <value>Yazılacak kart gereklidir.</value>
+  </data>
+  <data name="Knowledge_TheAIWroteNothing" xml:space="preserve">
+    <value>Yapay zekâ hiçbir şey yazmadı.</value>
+  </data>
+  <data name="Knowledge_TheModelThatWroteTheCard" xml:space="preserve">
+    <value>Kartı yazan model gereklidir.</value>
+  </data>
+  <data name="Knowledge_TheContradictionToMarkIsRequired" xml:space="preserve">
+    <value>İşaretlenecek çelişki gereklidir.</value>
+  </data>
+  <data name="Knowledge_TheCommentIsTooLongAt" xml:space="preserve">
+    <value>Yorum çok uzun: en fazla {0} karakter.</value>
+  </data>
+  <data name="Knowledge_ItIsNotACardOf" xml:space="preserve">
+    <value>Bilgi bankasının bir kartı değil.</value>
+  </data>
+  <data name="Knowledge_NoNoteTalksAboutTheSubject" xml:space="preserve">
+    <value>Hiçbir not kartın konusundan bahsetmiyor: adını değiştirin veya ona başlangıç notları verin.</value>
+  </data>
+  <data name="Knowledge_WasEditedByHandKNoteDoesn" xml:space="preserve">
+    <value>«{0}» elle düzenlendi: KNote onu artık kendiliğinden yeniden yazmaz. «Yeniden yaz» bunu yapar (önceki sürümü geçmişinde kalır) veya KNote'un hiç değiştirmediği «People's notes» bölümüne yazın.</value>
+  </data>
+  <data name="Knowledge_IsArchivedItIsNotWritten" xml:space="preserve">
+    <value>«{0}» arşivlendi: yeniden yazılmaz.</value>
+  </data>
+  <data name="Knowledge_TheMaintenanceOfTheKnowledgeBase" xml:space="preserve">
+    <value>Bilgi bankası bakımı bir kartı asla yeniden yazmaz: «Yeniden yaz» isteğini yalnızca bir kişi yapar.</value>
+  </data>
+  <data name="Knowledge_NothingChangedSinceIsUpTo" xml:space="preserve">
+    <value>{0:yyyy-MM-dd HH:mm} tarihinden beri hiçbir şey değişmedi: «{1}» güncel. «Yeniden yaz» onu tüm notlarından yeniden yazar.</value>
+  </data>
+  <data name="Knowledge_ThereIsNoNoteToStart" xml:space="preserve">
+    <value>Başlanacak #{0} notu yok (veya bir KNote notu).</value>
+  </data>
+  <data name="Knowledge_TheCardNoLongerHasThat" xml:space="preserve">
+    <value>Kartta artık bu çelişki yok: bu arada yeniden yazıldı.</value>
+  </data>
+  <data name="Knowledge_WasWrittenAgainMeanwhileBringIt" xml:space="preserve">
+    <value>«{0}» bu arada yeniden yazıldı: onu yeniden güncelleyin.</value>
+  </data>
+  <data name="Knowledge_LostTheHiddenDataKNoteKeeps" xml:space="preserve">
+    <value>«{0}», KNote'un başında tuttuğu gizli verileri kaybetti (bir kişi onu düzenledi): «Yeniden yaz» onu bu verilerle yeniden yazar.</value>
+  </data>
+  <data name="Knowledge_ChooseACandidateOrASaved" xml:space="preserve">
+    <value>Notlarını eklemek için bir aday veya kayıtlı bir çıkarım seçin.</value>
+  </data>
+  <data name="Knowledge_HasAllThoseNotesAlready" xml:space="preserve">
+    <value>«{0}» zaten tüm bu notlara sahip.</value>
+  </data>
+  <data name="Knowledge_HasNotesChosenByPeopleAlready" xml:space="preserve">
+    <value>«{0}» zaten kişilerin seçtiği {1} nota sahip, bir kartın okuyabileceği en fazla sayı: daha fazlası eklenemez.</value>
+  </data>
+  <data name="Knowledge_IsAsKNoteWroteItThere" xml:space="preserve">
+    <value>«{0}» KNote'un yazdığı gibi: korunacak bir düzenleme yok.</value>
+  </data>
+  <data name="Note_TheFolderIsNotOneOf" xml:space="preserve">
+    <value>Klasör, Home klasörlerinden biri değil.</value>
+  </data>
+  <data name="Note_TheResourceFileCouldnTBe" xml:space="preserve">
+    <value>Kaynak dosyası sunucuya kaydedilemedi (sunucu günlüğüne bakın: kaynaklar klasörünün izinleri eksik olabilir).</value>
+  </data>
+  <data name="Note_TheResourceAndItsFileAre" xml:space="preserve">
+    <value>Kaynak ve dosyası gereklidir.</value>
+  </data>
+  <data name="Note_TheNoteOfTheResourceIs" xml:space="preserve">
+    <value>Kaynağın notu gereklidir.</value>
+  </data>
+  <data name="Note_TheNameOfTheFileIs" xml:space="preserve">
+    <value>Dosyanın adı gereklidir.</value>
+  </data>
+  <data name="Note_TheNoteOfTheResourceDoes" xml:space="preserve">
+    <value>Kaynağın notu yok.</value>
+  </data>
+  <data name="Note_TheFolderOfTheResourcesIs" xml:space="preserve">
+    <value>Kaynakların klasörü sunucuda yapılandırılmamış.</value>
+  </data>
+  <data name="Note_TheFileIsTooBigAt" xml:space="preserve">
+    <value>Dosya çok büyük: en fazla {0}.</value>
+  </data>
+  <data name="Note_TheFileIsEmpty" xml:space="preserve">
+    <value>Dosya boş.</value>
+  </data>
+  <data name="Note_AdditionalTextForTheAlarm" xml:space="preserve">
+    <value>(Alarm için ek metin)</value>
+  </data>
+  <data name="Note_ThisTypeOfRelationIsKNote" xml:space="preserve">
+    <value>Bu ilişki türü KNote'a ait (önerileri): başka birini seçin.</value>
+  </data>
+  <data name="Note_TheseNotesAreAlreadyTracedWith" xml:space="preserve">
+    <value>Bu notlar zaten aynı türle bağlı (bir ilişki yalnızca bir kez eklenebilir).</value>
+  </data>
+  <data name="Note_TheRangeOfDatesOfThe" xml:space="preserve">
+    <value>Takvimin tarih aralığı geçerli değil.</value>
+  </data>
+  <data name="NoteType_CanTDeleteThisNoteType" xml:space="preserve">
+    <value>Bu not türü silinemez: {0} not hâlâ onu kullanıyor.</value>
+  </data>
+  <data name="Relations_TheLimitOfTheSuggestedRelations" xml:space="preserve">
+    <value>Önerilen ilişkilerin sınırı gereklidir.</value>
+  </data>
+  <data name="Relations_TheNoteIsRequired" xml:space="preserve">
+    <value>Not gereklidir.</value>
+  </data>
+  <data name="Relations_TheSuggestionToConfirmIsRequired" xml:space="preserve">
+    <value>Onaylanacak öneri gereklidir.</value>
+  </data>
+  <data name="Relations_TheSuggestionToDismissIsRequired" xml:space="preserve">
+    <value>Reddedilecek öneri gereklidir.</value>
+  </data>
+  <data name="ResourceContent_ItIsNotAPhotoKNote" xml:space="preserve">
+    <value>KNote'un açıklayabileceği bir fotoğraf değil (PNG, JPEG, GIF veya WEBP).</value>
+  </data>
+  <data name="ResourceContent_ItsDescriptionIsLockedTheAI" xml:space="preserve">
+    <value>Açıklaması kilitli: yapay zekâ onu değiştirmez.</value>
+  </data>
+  <data name="ResourceContent_TheResourceIsRequired" xml:space="preserve">
+    <value>Kaynak gereklidir.</value>
+  </data>
+  <data name="ResourceContent_TheModelThatWroteTheDescription" xml:space="preserve">
+    <value>Açıklamayı yazan model gereklidir.</value>
+  </data>
+  <data name="ResourceContent_TheAIGaveNoDescription" xml:space="preserve">
+    <value>Yapay zekâ açıklama vermedi.</value>
+  </data>
+  <data name="ResourceContent_ItsDescriptionChangedOrWasLocked" xml:space="preserve">
+    <value>Yapay zekâ yazarken açıklaması değişti veya kilitlendi: yazılmadı.</value>
+  </data>
+  <data name="ResourceContent_ChooseWhatToProcess" xml:space="preserve">
+    <value>Neyin işleneceğini seçin.</value>
+  </data>
+  <data name="ResourceContent_TheRunIsNotValid" xml:space="preserve">
+    <value>Çalıştırma geçerli değil.</value>
+  </data>
+  <data name="ResourceContent_ItIsNotADocumentKNote" xml:space="preserve">
+    <value>KNote'un okuduğu bir belge değil (PDF, DOCX, ODT, TXT veya MD).</value>
+  </data>
+  <data name="ResourceContent_ThisInstallationCanTReadDocuments" xml:space="preserve">
+    <value>Bu kurulum belgeleri okuyamıyor.</value>
+  </data>
+  <data name="ResourceContent_TheResourceAndThePageAre" xml:space="preserve">
+    <value>Kaynak ve sayfa gereklidir.</value>
+  </data>
+  <data name="ResourceContent_OnlyThePagesOfAPDF" xml:space="preserve">
+    <value>Yalnızca bir PDF'nin sayfaları incelenebilir.</value>
+  </data>
+  <data name="ResourceContent_TheResourcesOfKNoteSOwn" xml:space="preserve">
+    <value>KNote'un kendi notlarının kaynakları açıklanmaz.</value>
+  </data>
+  <data name="ResourceContent_ItIsNotAPhotoPNG" xml:space="preserve">
+    <value>Bir fotoğraf değil (PNG, JPEG, GIF veya WEBP).</value>
+  </data>
+  <data name="ResourceContent_OnlyThePagesOfAPDF2" xml:space="preserve">
+    <value>Yalnızca bir PDF'nin sayfaları dökülür.</value>
+  </data>
+  <data name="ResourceContent_TheTranscriptionIsRequiredEmptyFor" xml:space="preserve">
+    <value>Döküm gereklidir (metni olmayan bir sayfa için boş).</value>
+  </data>
+  <data name="ResourceContent_ItsFileWasReplacedWhileThe" xml:space="preserve">
+    <value>Sayfa dökülürken dosyası değiştirildi: tutulmadı.</value>
+  </data>
+  <data name="ResourceContent_ItsFileWasReplacedWhileIt" xml:space="preserve">
+    <value>Okunurken dosyası değiştirildi: yeniden okuyun.</value>
+  </data>
+  <data name="ResourceContent_ItsFileWasReplacedWhileIt2" xml:space="preserve">
+    <value>Okunurken dosyası değiştirildi: yeniden deneyin.</value>
+  </data>
+  <data name="ResourceContent_TheResourceDoesNotExist" xml:space="preserve">
+    <value>Kaynak yok.</value>
+  </data>
+  <data name="SavedFilter_TheFilterToSaveIsRequired" xml:space="preserve">
+    <value>Kaydedilecek filtre gereklidir.</value>
+  </data>
+  <data name="SemanticSearch_TheRunOfTheSemanticIndex" xml:space="preserve">
+    <value>Anlamsal dizinin çalıştırması gereklidir.</value>
+  </data>
+  <data name="SemanticSearch_TheLimitsOfTheUpdateOf" xml:space="preserve">
+    <value>Anlamsal dizin güncellemesinin sınırları gereklidir.</value>
+  </data>
+  <data name="SemanticSearch_TheLimitOfTheMaintenanceOf" xml:space="preserve">
+    <value>Anlamsal dizin bakımının sınırı gereklidir.</value>
+  </data>
+  <data name="SemanticSearch_TheIndexToRemoveIsRequired" xml:space="preserve">
+    <value>Kaldırılacak dizin gereklidir.</value>
+  </data>
+  <data name="SemanticSearch_TheIndexIsTheOneOf" xml:space="preserve">
+    <value>{0} dizini, deponun gömme modelinin dizinidir: kaldırılmaz, yeniden oluşturulur.</value>
+  </data>
+  <data name="SemanticSearch_TheTextToSearchIsRequired" xml:space="preserve">
+    <value>Aranacak metin gereklidir.</value>
+  </data>
+  <data name="SemanticSearch_TheTextToSearchIsLonger" xml:space="preserve">
+    <value>Aranacak metin {0} karakterden uzun.</value>
+  </data>
+  <data name="SemanticSearch_TheModelCouldNotCalculateThe" xml:space="preserve">
+    <value>{0} modeli aramanın vektörünü hesaplayamadı: {1}</value>
+  </data>
+  <data name="SemanticSearchEvaluation_RowTheNoteDoesNotExist" xml:space="preserve">
+    <value>Satır {0}: #{1} notu yok.</value>
+  </data>
+  <data name="SemanticSearchEvaluation_TheTestQueryIsRequired" xml:space="preserve">
+    <value>Test sorgusu gereklidir.</value>
+  </data>
+  <data name="SemanticSearchEvaluation_TheTestQueryHasNoExpected" xml:space="preserve">
+    <value>Test sorgusunun beklenen notu yok.</value>
+  </data>
+  <data name="SemanticSearchEvaluation_TheReportIsRequired" xml:space="preserve">
+    <value>Rapor gereklidir.</value>
+  </data>
+  <data name="Summary_TheDocumentIsRequired" xml:space="preserve">
+    <value>Belge gereklidir.</value>
+  </data>
+  <data name="Summary_TheAIGaveNoSummary" xml:space="preserve">
+    <value>Yapay zekâ özet vermedi.</value>
+  </data>
+  <data name="Summary_TheModelThatWroteTheSummary" xml:space="preserve">
+    <value>Özeti yazan model gereklidir.</value>
+  </data>
+  <data name="Summary_TheModelThatTranslatedIsRequired" xml:space="preserve">
+    <value>Çeviriyi yapan model gereklidir.</value>
+  </data>
+  <data name="Summary_ThePartOfTheTranslationIs" xml:space="preserve">
+    <value>Çevirinin bölümü geçerli değil.</value>
+  </data>
+  <data name="Summary_ThePeriodOfTheSelectionIs" xml:space="preserve">
+    <value>Seçimin dönemi gereklidir.</value>
+  </data>
+  <data name="Summary_ThePeriodOfTheSummaryIs" xml:space="preserve">
+    <value>Özetin dönemi gereklidir.</value>
+  </data>
+  <data name="Summary_TheRequestOfTheExtractionIs" xml:space="preserve">
+    <value>Çıkarımın isteği gereklidir.</value>
+  </data>
+  <data name="Summary_TheConceptsOfTheExtractionAre" xml:space="preserve">
+    <value>Çıkarımın kavramları gereklidir.</value>
+  </data>
+  <data name="Summary_TheModelThatWroteTheExtraction" xml:space="preserve">
+    <value>Çıkarımı yazan model gereklidir.</value>
+  </data>
+  <data name="Summary_TheDocumentHasNoTextTo" xml:space="preserve">
+    <value>Belgede özetlenecek metin yok: taranmışsa önce sayfalarının dökümünü yapın.</value>
+  </data>
+  <data name="Summary_TheDocumentWasReplacedWhileIt" xml:space="preserve">
+    <value>Belge işlenirken değiştirildi: hiçbir şey kaydedilmedi.</value>
+  </data>
+  <data name="Summary_TheLanguageOfTheTranslationIs" xml:space="preserve">
+    <value>Çevirinin dili gereklidir.</value>
+  </data>
+  <data name="Summary_TheTranslationIsNotWhereIt" xml:space="preserve">
+    <value>Çeviri bırakıldığı yerde değil (notu veya belgesi değişti): yeniden başlatın.</value>
+  </data>
+  <data name="Summary_ItIsNotAnExtractionOf" xml:space="preserve">
+    <value>Başlığıyla birlikte bir bilgi çıkarımı değil: güncellenemez.</value>
+  </data>
+  <data name="Summary_TheSchedulesAreNotValid" xml:space="preserve">
+    <value>Zamanlamalar geçerli değil.</value>
+  </data>
+  <data name="Summary_ItsFolderNoLongerExists" xml:space="preserve">
+    <value>«{0}»: klasörü artık yok.</value>
+  </data>
+  <data name="Summary_TheScheduleNoLongerExists" xml:space="preserve">
+    <value>Zamanlama artık yok.</value>
+  </data>
+  <data name="Summary_TheScheduleCouldNotBeMarked" xml:space="preserve">
+    <value>Zamanlama şimdi çalıştırılmak üzere işaretlenemedi: yeniden deneyin.</value>
+  </data>
+  <data name="Summary_TheJobIsTurnedOffIn" xml:space="preserve">
+    <value>«{0}» işi bu depoda kapalı (Arka plan işleri › Zamanlanmış): iş açıldığında yapılır.</value>
+  </data>
+  <data name="Summary_ItIsMadeWhenItHas" xml:space="preserve">
+    <value>{0}: bir tane olduğunda yapılır.</value>
+  </data>
+  <data name="Summary_ItIsMadeByAtIts" xml:space="preserve">
+    <value>Bir sonraki çalıştırmasında, {1} dakika içinde {0} tarafından yapılır.</value>
+  </data>
+  <data name="Summary_TheResultOfTheScheduledSummary" xml:space="preserve">
+    <value>Zamanlanmış özetin sonucu saklanamadı.</value>
+  </data>
+  <data name="SystemValues_TheRepositoryHasNoValid" xml:space="preserve">
+    <value>Deponun geçerli bir {0} öğesi yok.</value>
+  </data>
+  <data name="SystemValues_TheRepositoryHasNo" xml:space="preserve">
+    <value>Deponun {0} öğesi yok.</value>
+  </data>
+  <data name="SystemValues_TheMarkOfTheCitationsIs" xml:space="preserve">
+    <value>Alıntıların işareti "{0}" veya ardından "#" gelen 1 ile {1} arası harftir, ör. KN#.</value>
+  </data>
+  <data name="SystemValues_TheRepositoryNameIsRequired" xml:space="preserve">
+    <value>Depo adı gereklidir.</value>
+  </data>
+  <data name="SystemValues_TheRepositoryNameCannotBeLonger" xml:space="preserve">
+    <value>Depo adı {0} karakterden uzun olamaz.</value>
+  </data>
+  <data name="SystemValues_TheRepositorySAIModelsAre" xml:space="preserve">
+    <value>Deponun yapay zekâ modelleri gereklidir.</value>
+  </data>
+  <data name="SystemValues_TheSystemValueIsManagedBy" xml:space="preserve">
+    <value>{0}/{1} sistem değeri {2} tarafından yönetilir ve bu şekilde değiştirilemez veya silinemez.</value>
+  </data>
+  <data name="User_UserNotAuthenticated" xml:space="preserve">
+    <value>Kullanıcının kimliği doğrulanmadı</value>
+  </data>
+  <data name="User_TheUserIsNotRegistered" xml:space="preserve">
+    <value>'{0}' kullanıcısı kayıtlı değil.</value>
+  </data>
+  <data name="User_ThereIsNoUserToSend" xml:space="preserve">
+    <value>Bağlantı gönderilecek kullanıcı yok.</value>
+  </data>
+  <data name="User_TheLinkToSetANew" xml:space="preserve">
+    <value>Yeni parola belirleme bağlantısı geçerli değil veya süresi doldu. Yenisini isteyin.</value>
+  </data>
+  <data name="User_UsernameIsAlreadyTaken" xml:space="preserve">
+    <value>"{0}" kullanıcı adı zaten alınmış.</value>
+  </data>
+  <data name="User_EmailIsAlreadyInUse" xml:space="preserve">
+    <value>"{0}" e-postası zaten kullanılıyor.</value>
+  </data>
+  <data name="User_ThereIsNoUserSignedIn" xml:space="preserve">
+    <value>Oturum açmış kullanıcı yok.</value>
+  </data>
+  <data name="User_TheUserIsDisabledInThe" xml:space="preserve">
+    <value>'{0}' kullanıcısı '{1}' deposunda devre dışı.</value>
+  </data>
+  <data name="User_TheCurrentPasswordIsNotCorrect" xml:space="preserve">
+    <value>Geçerli parola doğru değil. E-postayı değiştirmek için gereklidir.</value>
+  </data>
+  <data name="User_ThePasswordsAreRequired" xml:space="preserve">
+    <value>Parolalar gereklidir.</value>
+  </data>
+  <data name="User_TheCurrentPasswordIsNotCorrect2" xml:space="preserve">
+    <value>Geçerli parola doğru değil.</value>
+  </data>
+  <data name="User_TheNewPasswordMustBeDifferent" xml:space="preserve">
+    <value>Yeni parola geçerli paroladan farklı olmalıdır.</value>
+  </data>
+  <data name="HistoryPurge_EmptiedOneCopy" xml:space="preserve">
+    <value>1 notun 1 kopyası boşaltıldı</value>
+  </data>
+  <data name="HistoryPurge_EmptiedCopiesOfOneNote" xml:space="preserve">
+    <value>1 notun {0} kopyası boşaltıldı</value>
+  </data>
+  <data name="HistoryPurge_EmptiedCopiesOfNotes" xml:space="preserve">
+    <value>{1} notun {0} kopyası boşaltıldı</value>
+  </data>
+  <data name="HistoryPurge_OneDeletedNoteEmptied" xml:space="preserve">
+    <value>1 silinmiş not boşaltıldı</value>
+  </data>
+  <data name="HistoryPurge_DeletedNotesEmptied" xml:space="preserve">
+    <value>{0} silinmiş not boşaltıldı</value>
+  </data>
+  <data name="HistoryPurge_OneJobRowRemoved" xml:space="preserve">
+    <value>1 iş satırı kaldırıldı</value>
+  </data>
+  <data name="HistoryPurge_JobRowsRemoved" xml:space="preserve">
+    <value>{0} iş satırı kaldırıldı</value>
+  </data>
+  <data name="IndexRefresh_OneNoteUpToDate" xml:space="preserve">
+    <value>1 not güncellendi</value>
+  </data>
+  <data name="IndexRefresh_NotesUpToDate" xml:space="preserve">
+    <value>{0} not güncellendi</value>
+  </data>
+  <data name="Outcome_Failed" xml:space="preserve">
+    <value>{0} başarısız</value>
+  </data>
+  <data name="Outcome_FailedNoMessage" xml:space="preserve">
+    <value>Başarısız</value>
+  </data>
+  <data name="Outcome_OneNoteIndexed" xml:space="preserve">
+    <value>1 not dizinlendi</value>
+  </data>
+  <data name="Outcome_NotesIndexed" xml:space="preserve">
+    <value>{0} not dizine eklendi</value>
+  </data>
+  <data name="Outcome_OneNoteIndexedAgain" xml:space="preserve">
+    <value>1 not yeniden dizinlendi</value>
+  </data>
+  <data name="Outcome_NotesIndexedAgain" xml:space="preserve">
+    <value>{0} not yeniden dizine eklendi</value>
+  </data>
+  <data name="Outcome_OnePhotoDescribed" xml:space="preserve">
+    <value>1 fotoğraf açıklandı</value>
+  </data>
+  <data name="Outcome_PhotosDescribed" xml:space="preserve">
+    <value>{0} fotoğraf açıklandı</value>
+  </data>
+  <data name="Outcome_OneDocumentRead" xml:space="preserve">
+    <value>1 belge okundu</value>
+  </data>
+  <data name="Outcome_DocumentsRead" xml:space="preserve">
+    <value>{0} belge okundu</value>
+  </data>
+  <data name="Outcome_OnePageTranscribed" xml:space="preserve">
+    <value>1 sayfa yazıya döküldü</value>
+  </data>
+  <data name="Outcome_PagesTranscribed" xml:space="preserve">
+    <value>{0} sayfa metne döküldü</value>
+  </data>
+  <data name="Outcome_OneDocumentSummarized" xml:space="preserve">
+    <value>1 belge özetlendi</value>
+  </data>
+  <data name="Outcome_DocumentsSummarized" xml:space="preserve">
+    <value>{0} belge özetlendi</value>
+  </data>
+  <data name="Outcome_Translation" xml:space="preserve">
+    <value>Çeviri</value>
+  </data>
+  <data name="Outcome_PeriodSummary" xml:space="preserve">
+    <value>Dönem özeti</value>
+  </data>
+  <data name="Outcome_Extraction" xml:space="preserve">
+    <value>Çıkarım</value>
+  </data>
+  <data name="Outcome_KnowledgeCard" xml:space="preserve">
+    <value>Bilgi kartı</value>
+  </data>
+  <data name="Outcome_ExtendedSummary" xml:space="preserve">
+    <value>Genişletilmiş özet</value>
+  </data>
+  <data name="Outcome_WhatOfFile" xml:space="preserve">
+    <value>{0} / {1}</value>
+  </data>
+  <data name="Outcome_WhatNote" xml:space="preserve">
+    <value>{0}: not #{1}</value>
+  </data>
+  <data name="Outcome_WhatNoteCanceled" xml:space="preserve">
+    <value>{0}: not #{1} (iptal edildi)</value>
+  </data>
+  <data name="History_FolderGoneStaysIn" xml:space="preserve">
+    <value>O sürümün klasörü artık yok: not {0} içinde kalır.</value>
+  </data>
+  <data name="History_FolderGoneStaysInItsFolder" xml:space="preserve">
+    <value>O sürümün klasörü artık yok: not kendi klasöründe kalır.</value>
+  </data>
+  <data name="ChatRoom_OnlyImages" xml:space="preserve">
+    <value>Yalnızca resimler gönderilebilir ({0}).</value>
+  </data>
+  <data name="User_InUseMessages" xml:space="preserve">
+    <value>{0} alarm/ileti</value>
+  </data>
+  <data name="User_InUseWindows" xml:space="preserve">
+    <value>{0} açık not penceresi</value>
+  </data>
+  <data name="User_InUseTasks" xml:space="preserve">
+    <value>{0} görev</value>
+  </data>
+  <data name="User_CannotDeleteInUse" xml:space="preserve">
+    <value>Bu kullanıcı silinemez: hâlâ {0} tarafından başvuruluyor.</value>
+  </data>
+</root>

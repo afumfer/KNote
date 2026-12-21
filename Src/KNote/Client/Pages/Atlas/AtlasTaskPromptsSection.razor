@@ -9,12 +9,12 @@
    the note editor of always). *@
 
 <RadzenCard>
-    <KntFormSection Icon="tune" Title="Task instructions" Description="Each task of KNote Atlas has KNote's instructions. A note of instructions adds to them or replaces them in this repository (KNote's fixed rules always stay).">
+    <KntFormSection Icon="tune" Title="@WebTexts.AtlasWebApi_TaskInstructions" Description="@WebTexts.AtlasTaskPromptsSection_EachTaskOfKNoteAtlasHas">
         @if (tasks == null)
         {
             @if (loadFailed)
             {
-                <AtlasLoadError Text="The task instructions could not be read." Retry="RefreshAsync" />
+                <AtlasLoadError Text="@WebTexts.AtlasTaskPromptsSection_TheTaskInstructionsCouldNotBe" Retry="RefreshAsync" />
             }
             else
             {
@@ -26,8 +26,8 @@
             <RadzenDataGrid TItem="AtlasTaskPromptStatusDto" Data="tasks" @bind-Value="selected" SelectionMode="DataGridSelectionMode.Single"
                             Density="Density.Compact" AllowSorting="false">
                 <Columns>
-                    <RadzenDataGridColumn TItem="AtlasTaskPromptStatusDto" Property="TaskName" Title="Task" />
-                    <RadzenDataGridColumn TItem="AtlasTaskPromptStatusDto" Title="State">
+                    <RadzenDataGridColumn TItem="AtlasTaskPromptStatusDto" Property="TaskName" Title="@WebTexts.AtlasPromptSection_Task" />
+                    <RadzenDataGridColumn TItem="AtlasTaskPromptStatusDto" Title="@WebTexts.NoteHistory_State">
                         <Template Context="task">@State(task)</Template>
                     </RadzenDataGridColumn>
                 </Columns>
@@ -38,9 +38,9 @@
             }
             <RadzenStack Orientation="Orientation.Horizontal" Gap="0.5rem" Wrap="FlexWrap.Wrap" class="rz-mt-2">
                 <AuthorizeView Roles="ProjectManager, Admin">
-                    <RadzenButton Text="Customize" Icon="edit" IsBusy="saving.IsBusy" Disabled="Current == null" Click="CustomizeAsync" />
+                    <RadzenButton Text="@WebTexts.AtlasTaskPromptsSection_Customize" Icon="edit" IsBusy="saving.IsBusy" Disabled="Current == null" Click="CustomizeAsync" />
                 </AuthorizeView>
-                <RadzenButton Text="See KNote's" Icon="info" ButtonStyle="ButtonStyle.Secondary" Disabled="Current == null"
+                <RadzenButton Text="@WebTexts.AtlasTaskPromptsSection_SeeKNoteS" Icon="info" ButtonStyle="ButtonStyle.Secondary" Disabled="Current == null"
                               Click="ShowKNoteAsync" />
             </RadzenStack>
         }
@@ -75,9 +75,9 @@
 
     private static string State(AtlasTaskPromptStatusDto task) => task.State switch
     {
-        EnumAtlasTaskPromptState.Added => $"Added (#{task.Note?.NoteNumber})",
-        EnumAtlasTaskPromptState.Replaced => $"Replaced (#{task.Note?.NoteNumber})",
-        _ => "KNote's"
+        EnumAtlasTaskPromptState.Added => string.Format(WebTexts.AtlasTaskPromptsSection_Added, task.Note?.NoteNumber),
+        EnumAtlasTaskPromptState.Replaced => string.Format(WebTexts.AtlasTaskPromptsSection_Replaced, task.Note?.NoteNumber),
+        _ => WebTexts.AtlasTaskPromptsSection_KNoteS
     };
 
     private Task ShowKNoteAsync()
@@ -85,7 +85,7 @@
         var task = AiTaskCatalog.Find(Current?.TaskKey);
         if (task == null)
             return Task.CompletedTask;
-        return dialogService.OpenAsync<AtlasKNoteInstructionsDialog>($"KNote's instructions · {task.Name}",
+        return dialogService.OpenAsync<AtlasKNoteInstructionsDialog>(string.Format(WebTexts.AtlasKNoteInstructionsDialog_KNoteSInstructions, task.Name),
             new Dictionary<string, object?> { { nameof(AtlasKNoteInstructionsDialog.AiTask), task } },
             KntDialogs.Framed(KntDialogs.Large()));
     }

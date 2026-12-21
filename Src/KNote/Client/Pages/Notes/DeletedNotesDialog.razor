@@ -10,48 +10,48 @@
    again (its own data: Server says what didn't come back, and the window offers to open it); an Admin can «Remove permanently»
    (H27). It closes with true if a note was recovered (the page reads its list again). *@
 
-<KntDialogFrame Icon="restore_from_trash" Title="Recover deleted notes" Subtitle="@Subtitle" OnClose="Close">
+<KntDialogFrame Icon="restore_from_trash" Title="@WebTexts.DeletedNotesDialog_RecoverDeletedNotes" Subtitle="@Subtitle" OnClose="Close">
     <ChildContent>
         <RadzenStack Gap="0.75rem">
             @if (recovered != null)
             {
                 <RadzenAlert AlertStyle="AlertStyle.Success" Variant="Variant.Flat" Shade="Shade.Lighter" AllowClose="false">
-                    <div>Recovered: #@recovered.NoteNumber @recovered.Topic</div>
+                    <div>@string.Format(WebTexts.DeletedNotesDialog_Recovered, recovered.NoteNumber, recovered.Topic)</div>
                     @foreach (var notice in recovered.Notices)
                     {
                         <div class="knt-deleted-notice">@notice</div>
                     }
-                    <RadzenButton Text="Open the note" Icon="open_in_new" Size="ButtonSize.Small" Variant="Variant.Text"
+                    <RadzenButton Text="@WebTexts.DeletedNotesDialog_OpenTheNote" Icon="open_in_new" Size="ButtonSize.Small" Variant="Variant.Text"
                                   Click="() => kntWindows.OpenEditAsync(recovered.NoteId)" />
                 </RadzenAlert>
             }
 
             <div class="knt-list-header">
-                <span>@(notes == null ? "Loading the deleted notes ..." : notes.Count == 1 ? "1 deleted note" : $"{notes.Count} deleted notes")</span>
+                <span>@(notes == null ? WebTexts.DeletedNotesDialog_LoadingTheDeletedNotes : notes.Count == 1 ? WebTexts.DeletedNotesDialog_1DeletedNote : string.Format(WebTexts.DeletedNotesDialog_DeletedNotes, notes.Count))</span>
                 <RadzenStack Orientation="Orientation.Horizontal" Gap="0.5rem">
-                    <RadzenButton Text="See this version" Icon="history" ButtonStyle="ButtonStyle.Base" Size="ButtonSize.Small"
+                    <RadzenButton Text="@WebTexts.DeletedNotesDialog_SeeThisVersion" Icon="history" ButtonStyle="ButtonStyle.Base" Size="ButtonSize.Small"
                                   Disabled="@(Selected == null)" Click="SeeVersionAsync" />
-                    <RadzenButton Text="Recover" Icon="restore_from_trash" ButtonStyle="ButtonStyle.Primary" Size="ButtonSize.Small"
+                    <RadzenButton Text="@WebTexts.DeletedNotesDialog_Recover" Icon="restore_from_trash" ButtonStyle="ButtonStyle.Primary" Size="ButtonSize.Small"
                                   Disabled="@(Selected == null)" IsBusy="@working.IsBusy" Click="RecoverAsync" />
                     @if (isAdmin)
                     {
-                        <RadzenButton Text="Remove permanently" Icon="delete_forever" ButtonStyle="ButtonStyle.Danger" Variant="Variant.Outlined"
+                        <RadzenButton Text="@WebTexts.DeletedNotesDialog_RemovePermanently" Icon="delete_forever" ButtonStyle="ButtonStyle.Danger" Variant="Variant.Outlined"
                                       Size="ButtonSize.Small" Disabled="@(Selected == null || working.IsBusy)" Click="RemoveAsync" />
                     }
-                    <RadzenButton Text="Refresh" Icon="refresh" Variant="Variant.Text" ButtonStyle="ButtonStyle.Base" Size="ButtonSize.Small" Click="LoadAsync" />
+                    <RadzenButton Text="@WebTexts.DeletedNotesDialog_Refresh" Icon="refresh" Variant="Variant.Text" ButtonStyle="ButtonStyle.Base" Size="ButtonSize.Small" Click="LoadAsync" />
                 </RadzenStack>
             </div>
 
             @if (loadFailed)
             {
                 <div class="knt-load-error">
-                    <span class="knt-load-error-text">The deleted notes could not be loaded.</span>
-                    <RadzenButton Text="Retry" Icon="refresh" ButtonStyle="ButtonStyle.Base" Click="LoadAsync" />
+                    <span class="knt-load-error-text">@WebTexts.DeletedNotesDialog_TheDeletedNotesCouldNotBe</span>
+                    <RadzenButton Text="@WebTexts.FoldersIndex_Retry" Icon="refresh" ButtonStyle="ButtonStyle.Base" Click="LoadAsync" />
                 </div>
             }
             else if (notes != null && notes.Count == 0)
             {
-                <div class="knt-empty-state">No deleted notes to recover.</div>
+                <div class="knt-empty-state">@WebTexts.DeletedNotesDialog_NoDeletedNotesToRecover</div>
             }
             else if (notes != null)
             {
@@ -59,12 +59,12 @@
                                 SelectionMode="DataGridSelectionMode.Single" @bind-Value="@selected" RowDoubleClick="_ => SeeVersionAsync()">
                     <Columns>
                         <RadzenDataGridColumn TItem="DeletedNoteDto" Property="NoteNumber" Title="#" Width="70px" />
-                        <RadzenDataGridColumn TItem="DeletedNoteDto" Property="Topic" Title="Topic" />
-                        <RadzenDataGridColumn TItem="DeletedNoteDto" Property="FolderPath" Title="Folder" Width="200px" />
-                        <RadzenDataGridColumn TItem="DeletedNoteDto" Property="DeletedAt" Title="Deleted" Width="160px">
+                        <RadzenDataGridColumn TItem="DeletedNoteDto" Property="Topic" Title="@WebTexts.FolderNotesOrderEditor_Topic" />
+                        <RadzenDataGridColumn TItem="DeletedNoteDto" Property="FolderPath" Title="@WebTexts.DeletedNotesDialog_Folder" Width="200px" />
+                        <RadzenDataGridColumn TItem="DeletedNoteDto" Property="DeletedAt" Title="@WebTexts.DeletedNotesDialog_Deleted" Width="160px">
                             <Template Context="note">@note.DeletedAt.ToString("g")</Template>
                         </RadzenDataGridColumn>
-                        <RadzenDataGridColumn TItem="DeletedNoteDto" Property="DeletedBy" Title="By" Width="110px" />
+                        <RadzenDataGridColumn TItem="DeletedNoteDto" Property="DeletedBy" Title="@WebTexts.DeletedNotesDialog_By" Width="110px" />
                     </Columns>
                 </RadzenDataGrid>
             }
@@ -72,7 +72,7 @@
     </ChildContent>
     <Footer>
         <RadzenStack Orientation="Orientation.Horizontal" JustifyContent="JustifyContent.End" Gap="0.5rem">
-            <RadzenButton Text="Close" ButtonStyle="ButtonStyle.Base" Variant="Variant.Text" Click="Close" />
+            <RadzenButton Text="@WebTexts.DeletedNotesDialog_Close" ButtonStyle="ButtonStyle.Base" Variant="Variant.Text" Click="Close" />
         </RadzenStack>
     </Footer>
 </KntDialogFrame>
@@ -97,7 +97,7 @@
 
     private DeletedNoteDto? Selected => selected.FirstOrDefault();
 
-    private string Subtitle => $"Deleted notes are kept {keptDays} days. Their tasks, resources, alarms and relations are not recovered.";
+    private string Subtitle => string.Format(WebTexts.DeletedNotesDialog_DeletedNotesAreKeptDaysTheir, keptDays);
 
     protected override async Task OnInitializedAsync()
     {
@@ -133,7 +133,7 @@
         var note = Selected;
         if (note?.Row == null)
             return;
-        await dialogService.OpenAsync<NoteVersionDialog>("Version",
+        await dialogService.OpenAsync<NoteVersionDialog>(WebTexts.DeletedNotesDialog_Version,
             new Dictionary<string, object?> { { "NoteId", note.NoteId }, { "Row", note.Row }, { "NoteTitle", $"#{note.NoteNumber} · {note.Topic}" } },
             KntDialogs.Framed(KntDialogs.Large()));
     }
@@ -157,8 +157,8 @@
         if (note == null || !isAdmin)
             return;
         var confirmed = await dialogService.Confirm(
-            $"Remove #{note.NoteNumber} {note.Topic} permanently? Its versions are emptied and it can no longer be recovered.",
-            "Remove permanently", new ConfirmOptions { OkButtonText = "Remove", CancelButtonText = "Cancel" });
+            string.Format(WebTexts.DeletedNotesDialog_RemovePermanentlyItsVersionsAreEmptied, note.NoteNumber, note.Topic),
+            WebTexts.DeletedNotesDialog_RemovePermanently, new ConfirmOptions { OkButtonText = WebTexts.DeletedNotesDialog_Remove, CancelButtonText = WebTexts.Folder_Cancel });
         if (confirmed != true)
             return;
         if ((await webApiService.History.RemoveDeletedNoteAsync(note.NoteId)).IsValid)

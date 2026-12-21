@@ -3,6 +3,7 @@ using KNote.Model;
 using KNote.Model.Core;
 using KNote.Model.Dto;
 using KNote.Service.Core;
+using KNote.ClientWin.Resources;
 
 namespace KNote.ClientWin.Controllers;
 
@@ -18,7 +19,7 @@ public class NoteGraphCtrl : CtrlViewBase<IViewNoteGraph>
 
     public NoteGraphCtrl(Store store, IKntService service, Guid noteId, string noteTitle, Func<Guid, Task<bool>> openNote) : base(store)
     {
-        ControllerName = "Note graph";
+        ControllerName = WinTexts.NoteGraph_NoteGraph;
         Service = service;
         NoteId = noteId;
         NoteTitle = noteTitle;
@@ -41,13 +42,13 @@ public class NoteGraphCtrl : CtrlViewBase<IViewNoteGraph>
     public RelationGraphDto Graph { get; private set; }
     public string Error { get; private set; }
 
-    public string Title => string.IsNullOrEmpty(NoteTitle) ? "Graph of the note" : $"Graph of {NoteTitle}";
+    public string Title => string.IsNullOrEmpty(NoteTitle) ? WinTexts.NoteGraph_GraphOfTheNote : string.Format(WinTexts.NoteGraph_GraphOf, NoteTitle);
 
     /// <summary>The text of the graph for Mermaid, or null if it couldn't be read.</summary>
     public string MermaidText => Graph == null ? null : RelationGraphRules.ToMermaid(Graph);
 
     /// <summary>The text of «One more level» / «One level».</summary>
-    public string LevelText => Levels == 1 ? "One more level" : "One level";
+    public string LevelText => Levels == 1 ? WinTexts.NoteGraph_OneMoreLevel : WinTexts.NoteGraph_OneLevel;
 
     #endregion
 

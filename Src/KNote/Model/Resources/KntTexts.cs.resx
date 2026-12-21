@@ -1,0 +1,2853 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <resheader name="resmimetype">
+    <value>text/microsoft-resx</value>
+  </resheader>
+  <resheader name="version">
+    <value>2.0</value>
+  </resheader>
+  <resheader name="reader">
+    <value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <resheader name="writer">
+    <value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <data name="Language_System" xml:space="preserve">
+    <value>Jazyk systému</value>
+  </data>
+  <data name="Language_SystemWithName" xml:space="preserve">
+    <value>Jazyk systému ({0})</value>
+  </data>
+  <data name="Language_Title" xml:space="preserve">
+    <value>Jazyk</value>
+  </data>
+  <data name="Job_TurnedOffInThisRepository" xml:space="preserve">
+    <value>Vypnuto v tomto repozitáři</value>
+  </data>
+  <data name="Job_OffOnThisComputer" xml:space="preserve">
+    <value>Vypnuto na tomto počítači</value>
+  </data>
+  <data name="Job_SomeoneIsUsingTheModelIt" xml:space="preserve">
+    <value>Model někdo používá: pokračuje po</value>
+  </data>
+  <data name="Job_ItHasNoValidSchedule" xml:space="preserve">
+    <value>Nemá platný plán</value>
+  </data>
+  <data name="Job_OutsideItsWindow" xml:space="preserve">
+    <value>Mimo své okno ({0}–{1})</value>
+  </data>
+  <data name="Job_OutsideItsWindow2" xml:space="preserve">
+    <value>Mimo své okno</value>
+  </data>
+  <data name="Job_TheServerKeepsThisJob" xml:space="preserve">
+    <value>Server drží tuto úlohu</value>
+  </data>
+  <data name="Job_AnotherComputerKeepsThisJob" xml:space="preserve">
+    <value>Jiný počítač drží tuto úlohu ({0})</value>
+  </data>
+  <data name="Job_Until" xml:space="preserve">
+    <value> do {0:t}</value>
+  </data>
+  <data name="Job_ThisServer" xml:space="preserve">
+    <value>tento server</value>
+  </data>
+  <data name="Job_ThisComputer" xml:space="preserve">
+    <value>tento počítač</value>
+  </data>
+  <data name="Job_TheServer" xml:space="preserve">
+    <value>server</value>
+  </data>
+  <data name="Job_AnotherComputer" xml:space="preserve">
+    <value>jiný počítač: {0}</value>
+  </data>
+  <data name="Job_ThisInstallationDoesNotKeepThis" xml:space="preserve">
+    <value>Tato instalace tuto úlohu zatím nevykonává: za chvíli se zkusí znovu</value>
+  </data>
+  <data name="Job_NeedsTheRoleStaffOrHigher" xml:space="preserve">
+    <value>Vyžaduje roli Staff nebo vyšší v tomto repozitáři</value>
+  </data>
+  <data name="Job_TheRepositoryHasNoRecommendedLLM" xml:space="preserve">
+    <value>Repozitář nemá doporučený LLM (KNote Atlas › Modely repozitáře)</value>
+  </data>
+  <data name="Job_CanTSeeImagesOnlyThe" xml:space="preserve">
+    <value>{0} nevidí obrázky: zpracovány byly jen dokumenty s textem</value>
+  </data>
+  <data name="Job_TheRepositoryHasNoEmbeddingModel" xml:space="preserve">
+    <value>Repozitář nemá model embeddingů (KNote Atlas › Modely repozitáře)</value>
+  </data>
+  <data name="Job_TheModelIsNotConfiguredOn" xml:space="preserve">
+    <value>Model {0} není v tomto počítači nakonfigurován</value>
+  </data>
+  <data name="Job_NextRun" xml:space="preserve">
+    <value>Další spuštění {0:g}</value>
+  </data>
+  <data name="Job_NextInItsLane" xml:space="preserve">
+    <value>Další v jeho dráze</value>
+  </data>
+  <data name="Job_QueuedInItsLane" xml:space="preserve">
+    <value>Ve frontě ({0} v jeho dráze)</value>
+  </data>
+  <data name="Job_Light" xml:space="preserve">
+    <value>Světlý</value>
+  </data>
+  <data name="Job_BackgroundJobs" xml:space="preserve">
+    <value>Úlohy na pozadí</value>
+  </data>
+  <data name="Job_BackgroundJobs2" xml:space="preserve">
+    <value>Úlohy na pozadí ...</value>
+  </data>
+  <data name="Job_Now" xml:space="preserve">
+    <value>Teď</value>
+  </data>
+  <data name="Job_NothingRunsOrWaitsNow" xml:space="preserve">
+    <value>Teď nic neběží ani nečeká.</value>
+  </data>
+  <data name="Job_Cancel" xml:space="preserve">
+    <value>Zrušit</value>
+  </data>
+  <data name="Job_1JobRunning" xml:space="preserve">
+    <value>1 úloha běží</value>
+  </data>
+  <data name="Job_JobsRunning" xml:space="preserve">
+    <value>{0} úloh běží</value>
+  </data>
+  <data name="Job_KNoteSBackgroundJobsClickTo" xml:space="preserve">
+    <value>Úlohy KNote na pozadí: kliknutím je zobrazíte.</value>
+  </data>
+  <data name="Job_HistoryPurge" xml:space="preserve">
+    <value>Vyčištění historie</value>
+  </data>
+  <data name="Job_EmailAlarms" xml:space="preserve">
+    <value>E-mailové alarmy</value>
+  </data>
+  <data name="Job_AlarmsCheck" xml:space="preserve">
+    <value>Kontrola alarmů</value>
+  </data>
+  <data name="Job_SemanticIndex" xml:space="preserve">
+    <value>Sémantický index</value>
+  </data>
+  <data name="Job_SemanticIndexQuickUpdate" xml:space="preserve">
+    <value>Sémantický index, rychlá aktualizace</value>
+  </data>
+  <data name="Job_SemanticIndexMaintenance" xml:space="preserve">
+    <value>Údržba sémantického indexu</value>
+  </data>
+  <data name="Job_ProcessPendingResources" xml:space="preserve">
+    <value>Zpracovat čekající zdroje</value>
+  </data>
+  <data name="Job_PhotosAndDocuments" xml:space="preserve">
+    <value>Fotky a dokumenty</value>
+  </data>
+  <data name="Job_SuggestedRelations" xml:space="preserve">
+    <value>Navržené vztahy</value>
+  </data>
+  <data name="Job_ScheduledSummaries" xml:space="preserve">
+    <value>Plánovaná shrnutí</value>
+  </data>
+  <data name="Job_KnowledgeBase" xml:space="preserve">
+    <value>Znalostní báze</value>
+  </data>
+  <data name="Job_SummariesExtractionsAndCards" xml:space="preserve">
+    <value>Shrnutí, extrakce a karty</value>
+  </data>
+  <data name="Job_AlarmNotices" xml:space="preserve">
+    <value>Oznámení alarmů</value>
+  </data>
+  <data name="Job_AskedFor" xml:space="preserve">
+    <value>Požadováno</value>
+  </data>
+  <data name="Job_Maintenance" xml:space="preserve">
+    <value>Údržba</value>
+  </data>
+  <data name="Job_WhenIdle" xml:space="preserve">
+    <value>Při nečinnosti</value>
+  </data>
+  <data name="Job_Running" xml:space="preserve">
+    <value>Běží</value>
+  </data>
+  <data name="Job_Running2" xml:space="preserve">
+    <value>Běží · {0}</value>
+  </data>
+  <data name="Job_Queued" xml:space="preserve">
+    <value>Ve frontě</value>
+  </data>
+  <data name="Job_Waiting" xml:space="preserve">
+    <value>Čeká</value>
+  </data>
+  <data name="Job_Waiting2" xml:space="preserve">
+    <value>Čeká · {0}</value>
+  </data>
+  <data name="Job_Of" xml:space="preserve">
+    <value>{0:N0} z {1:N0}</value>
+  </data>
+  <data name="Job_Scheduled" xml:space="preserve">
+    <value>Naplánováno</value>
+  </data>
+  <data name="Job_ThisRepositoryHasNoScheduledJobs" xml:space="preserve">
+    <value>Tento repozitář nemá žádné naplánované úlohy.</value>
+  </data>
+  <data name="Job_RunNow" xml:space="preserve">
+    <value>Spustit nyní</value>
+  </data>
+  <data name="Job_RunsTheJobNowWithoutWaiting" xml:space="preserve">
+    <value>Spustí úlohu nyní, bez čekání na její plán (ProjectManager a vyšší).</value>
+  </data>
+  <data name="Job_Settings" xml:space="preserve">
+    <value>Nastavení ...</value>
+  </data>
+  <data name="Job_TheScheduleOfTheJobsOf" xml:space="preserve">
+    <value>Plán úloh tohoto repozitáře (Admin).</value>
+  </data>
+  <data name="Job_ScheduledJobsSettings" xml:space="preserve">
+    <value>Nastavení plánovaných úloh</value>
+  </data>
+  <data name="Job_TheSettingsOfTheScheduledJobs" xml:space="preserve">
+    <value>Nastavení plánovaných úloh byla uložena.</value>
+  </data>
+  <data name="Job_AskedForItIsInThe" xml:space="preserve">
+    <value>Požadováno: je to v panelu, karta Nyní.</value>
+  </data>
+  <data name="Job_AnotherInstallationRunsThisJobIt" xml:space="preserve">
+    <value>Tuto úlohu spouští jiná instalace: odsud ji nelze spustit ani nastavit.</value>
+  </data>
+  <data name="Job_ThisComputer2" xml:space="preserve">
+    <value>Tento počítač</value>
+  </data>
+  <data name="Job_ThisServer2" xml:space="preserve">
+    <value>Tento server</value>
+  </data>
+  <data name="Job_TheServer2" xml:space="preserve">
+    <value>Server</value>
+  </data>
+  <data name="Job_AnotherComputer2" xml:space="preserve">
+    <value>Jiný počítač</value>
+  </data>
+  <data name="Job_AnotherInstallation" xml:space="preserve">
+    <value>Jiná instalace</value>
+  </data>
+  <data name="Job_NobodyNowTheFirstInstallationThat" xml:space="preserve">
+    <value>Teď nikdo: převezme ji první instalace, která se podívá</value>
+  </data>
+  <data name="Job_AutosaveOfTheNotes" xml:space="preserve">
+    <value>Automatické ukládání poznámek</value>
+  </data>
+  <data name="Job_ThisBrowser" xml:space="preserve">
+    <value>Tento prohlížeč</value>
+  </data>
+  <data name="Job_TheWebSOwnTaskThis" xml:space="preserve">
+    <value>Vlastní úloha webové aplikace: tento prohlížeč kontroluje alarmy aplikace, dokud je v něm KNote otevřený (Staff a vyšší). Není to úloha serveru.</value>
+  </data>
+  <data name="Job_NotYet" xml:space="preserve">
+    <value>Zatím ne</value>
+  </data>
+  <data name="Job_Off" xml:space="preserve">
+    <value>Vypnuto</value>
+  </data>
+  <data name="Job_BackgroundWorkOnThisComputer" xml:space="preserve">
+    <value>Práce na pozadí na tomto počítači</value>
+  </data>
+  <data name="Job_TheAutomaticWorkOfKNoteAtlas" xml:space="preserve">
+    <value>Automatická práce KNote Atlas s AI (udržování indexu aktuálního...) běží na tomto počítači. Co člověk požádá, běží vždy.</value>
+  </data>
+  <data name="Job_HHMm24HoursForExample" xml:space="preserve">
+    <value>HH:mm, 24 hodin (například 03:00).</value>
+  </data>
+  <data name="Job_From1To10080Minutes" xml:space="preserve">
+    <value>Od 1 do 10 080 minut (7 dní).</value>
+  </data>
+  <data name="Job_HHMmBothOrNoneFor" xml:space="preserve">
+    <value>HH:mm, oba nebo žádný (například od 22:00 do 06:00). Prázdné: kdykoli.</value>
+  </data>
+  <data name="Job_OnlyWithEveryNMinutes" xml:space="preserve">
+    <value>Jen s "Každých N minut".</value>
+  </data>
+  <data name="Job_EveryDayAt" xml:space="preserve">
+    <value>Každý den v {0}</value>
+  </data>
+  <data name="Job_NoSchedule" xml:space="preserve">
+    <value>Bez plánu</value>
+  </data>
+  <data name="Job_EveryMinute" xml:space="preserve">
+    <value>Každou minutu</value>
+  </data>
+  <data name="Job_EveryHour" xml:space="preserve">
+    <value>Každou hodinu</value>
+  </data>
+  <data name="Job_EveryHours" xml:space="preserve">
+    <value>Každých {0} hodin</value>
+  </data>
+  <data name="Job_EveryMinutes" xml:space="preserve">
+    <value>Každých {0} minut</value>
+  </data>
+  <data name="Job_NothingToDo" xml:space="preserve">
+    <value>Není co dělat</value>
+  </data>
+  <data name="Job_Done" xml:space="preserve">
+    <value>Hotovo</value>
+  </data>
+  <data name="Job_DoneMoreLeft" xml:space="preserve">
+    <value>Hotovo, zbývá další</value>
+  </data>
+  <data name="Job_Failed" xml:space="preserve">
+    <value>Selhalo</value>
+  </data>
+  <data name="Job_Canceled" xml:space="preserve">
+    <value>Zrušeno</value>
+  </data>
+  <data name="Job_EverySecond" xml:space="preserve">
+    <value>Každou sekundu</value>
+  </data>
+  <data name="Job_EverySeconds" xml:space="preserve">
+    <value>Každých {0} sekund</value>
+  </data>
+  <data name="Job_JustNow" xml:space="preserve">
+    <value>právě teď</value>
+  </data>
+  <data name="Job_MinAgo" xml:space="preserve">
+    <value>před {0} min</value>
+  </data>
+  <data name="Job_HAgo" xml:space="preserve">
+    <value>před {0} h</value>
+  </data>
+  <data name="Job_Log" xml:space="preserve">
+    <value>Protokol</value>
+  </data>
+  <data name="Job_NoBackgroundJobDidAnythingIn" xml:space="preserve">
+    <value>Za posledních 7 dní žádná úloha na pozadí v tomto repozitáři nic neudělala.</value>
+  </data>
+  <data name="Job_OneRowForTheRunsOf" xml:space="preserve">
+    <value>Jeden řádek za spuštění úlohy během jednoho dne v jedné instalaci, podle toho, kdo je vyžádal; selhání má vlastní řádek. Spuštění, která nemají co dělat, se nezaznamenávají.</value>
+  </data>
+  <data name="Job_1RowInTheLastDays" xml:space="preserve">
+    <value>1 řádek za posledních {0} dní</value>
+  </data>
+  <data name="Job_RowsInTheLastDays" xml:space="preserve">
+    <value>{0:N0} řádků za posledních {1} dní</value>
+  </data>
+  <data name="Job_BackgroundJob" xml:space="preserve">
+    <value>Úloha na pozadí</value>
+  </data>
+  <data name="Job_1NoticeDelivered" xml:space="preserve">
+    <value>1 oznámení doručeno</value>
+  </data>
+  <data name="Job_NoticesDelivered" xml:space="preserve">
+    <value>{0:N0} doručených oznámení</value>
+  </data>
+  <data name="Summary_ExtendedSummary" xml:space="preserve">
+    <value>Rozšířené shrnutí</value>
+  </data>
+  <data name="Summary_ExtendedSummaryOfTheDocument" xml:space="preserve">
+    <value>Rozšířené shrnutí dokumentu...</value>
+  </data>
+  <data name="Summary_Estimate" xml:space="preserve">
+    <value>Odhadnout</value>
+  </data>
+  <data name="Summary_Generate" xml:space="preserve">
+    <value>Generovat</value>
+  </data>
+  <data name="Summary_OpenTheNote" xml:space="preserve">
+    <value>Otevřít poznámku</value>
+  </data>
+  <data name="Summary_TranscribeThemFirst" xml:space="preserve">
+    <value>Nejprve je přepište</value>
+  </data>
+  <data name="Summary_EmptyTheLanguageOfTheDocument" xml:space="preserve">
+    <value>Prázdné: jazyk dokumentu.</value>
+  </data>
+  <data name="Summary_TheAIReadsTheWholeDocument" xml:space="preserve">
+    <value>AI čte celý dokument po částech a píše jeho rozšířené shrnutí do nové poznámky vedle poznámky dokumentu a propojené s ní. Poznámka dokumentu se nemění.</value>
+  </data>
+  <data name="Summary_AnExtendedSummaryIsBeingWritten" xml:space="preserve">
+    <value>Píše se rozšířené shrnutí: pokračuje, i když zavřete toto okno.</value>
+  </data>
+  <data name="Summary_UpdatingTheSearchIndexWaitUntil" xml:space="preserve">
+    <value>Aktualizuje se vyhledávací index: počkejte, až skončí.</value>
+  </data>
+  <data name="Summary_YouAlreadyHaveExtendedSummariesTranslations" xml:space="preserve">
+    <value>Už máte ve frontě nebo spuštěno {0} rozšířených shrnutí, překladů, shrnutí období nebo extrakcí: počkejte, až některé skončí.</value>
+  </data>
+  <data name="Summary_ItWillStartAfter1Job" xml:space="preserve">
+    <value>Začne po 1 úloze fronty AI.</value>
+  </data>
+  <data name="Summary_ItWillStartAfterJobsOf" xml:space="preserve">
+    <value>Začne po {0} úlohách fronty AI.</value>
+  </data>
+  <data name="Summary_QueuedNumberInTheAIQueue" xml:space="preserve">
+    <value>ve frontě, číslo {0} ve frontě AI</value>
+  </data>
+  <data name="Summary_QueuedInTheAIQueue" xml:space="preserve">
+    <value>ve frontě AI</value>
+  </data>
+  <data name="Summary_TranslateDocument" xml:space="preserve">
+    <value>Přeložit dokument</value>
+  </data>
+  <data name="Summary_TranslateTheWholeDocument" xml:space="preserve">
+    <value>Přeložit celý dokument...</value>
+  </data>
+  <data name="Summary_Continue" xml:space="preserve">
+    <value>Pokračovat</value>
+  </data>
+  <data name="Summary_TheLanguageToTranslateItInto" xml:space="preserve">
+    <value>Jazyk, do kterého se má přeložit.</value>
+  </data>
+  <data name="Summary_TheAITranslatesTheWholeDocument" xml:space="preserve">
+    <value>AI překládá celý dokument stránku po stránce do textu nové poznámky vedle poznámky dokumentu a propojené s ní. Poznámka dokumentu se nemění. Pokud se zastaví, «Pokračovat» v ní pokračuje.</value>
+  </data>
+  <data name="Summary_ATranslationIsBeingWrittenIt" xml:space="preserve">
+    <value>Píše se překlad: pokračuje, i když zavřete toto okno.</value>
+  </data>
+  <data name="Summary_PeriodSummary" xml:space="preserve">
+    <value>Shrnutí období</value>
+  </data>
+  <data name="Summary_ASummaryIsBeingWrittenIt" xml:space="preserve">
+    <value>Píše se shrnutí: pokračuje, i když opustíte tuto stránku nebo zavřete okno.</value>
+  </data>
+  <data name="Summary_EmptyThePeriodAndTheSubject" xml:space="preserve">
+    <value>Prázdné: období a předmět filtrů.</value>
+  </data>
+  <data name="Summary_EmptyTheLanguageOfTheNotes" xml:space="preserve">
+    <value>Prázdné: jazyk poznámek.</value>
+  </data>
+  <data name="Summary_ConceptAttributes" xml:space="preserve">
+    <value>Atributy pojmu</value>
+  </data>
+  <data name="Summary_TheIndexByConceptGroupsThe" xml:space="preserve">
+    <value>Index «Podle konceptu» seskupuje poznámky podle hodnot těchto atributů a AI je čte.</value>
+  </data>
+  <data name="Summary_FromTo" xml:space="preserve">
+    <value>Od {0} do {1:N0}.</value>
+  </data>
+  <data name="Summary_ExtractKnowledge" xml:space="preserve">
+    <value>Extrahovat znalosti</value>
+  </data>
+  <data name="Summary_AnExtractionIsBeingWrittenIt" xml:space="preserve">
+    <value>Píše se extrakce: pokračuje, i když opustíte tuto stránku nebo zavřete okno.</value>
+  </data>
+  <data name="Summary_KnowledgeCard" xml:space="preserve">
+    <value>Znalostní karta</value>
+  </data>
+  <data name="Summary_ACardIsBeingWrittenIt" xml:space="preserve">
+    <value>Píše se karta: pokračuje, i když opustíte tuto stránku nebo zavřete okno.</value>
+  </data>
+  <data name="Summary_NotFinishedNote" xml:space="preserve">
+    <value>Nedokončeno: {0}, {1} (poznámka #{2}).</value>
+  </data>
+  <data name="Summary_ThereIsATranslationIntoNot" xml:space="preserve">
+    <value>Existuje nedokončený překlad do {0} (poznámka #{1}, {2}).&#xA;&#xA;Pokračovat v něm místo zahájení dalšího? (Ne: zahájit další.)</value>
+  </data>
+  <data name="Summary_Pages1Of" xml:space="preserve">
+    <value>stránky 1–{0} z {1}</value>
+  </data>
+  <data name="Summary_PartOfThePage1Of" xml:space="preserve">
+    <value>část stránky 1 z {0}</value>
+  </data>
+  <data name="Summary_OfParts" xml:space="preserve">
+    <value>{0} z {1} částí</value>
+  </data>
+  <data name="Summary_ShortAboutWords" xml:space="preserve">
+    <value>Krátké (asi {0} slov)</value>
+  </data>
+  <data name="Summary_LongAboutWords" xml:space="preserve">
+    <value>Dlouhé (asi {0:N0} slov)</value>
+  </data>
+  <data name="Summary_MediumAboutWords" xml:space="preserve">
+    <value>Střední (asi {0} slov)</value>
+  </data>
+  <data name="Summary_PagesCharactersToTheModel" xml:space="preserve">
+    <value>{0} stránek, {1:N0} znaků: {2} pro model.</value>
+  </data>
+  <data name="Summary_CharactersToTheModel" xml:space="preserve">
+    <value>{0:N0} znaků: {1} pro model.</value>
+  </data>
+  <data name="Summary_AboutWith" xml:space="preserve">
+    <value>O {0} s {1}.</value>
+  </data>
+  <data name="Summary_NoTimeYetItsFirstTranslation" xml:space="preserve">
+    <value>{0}: zatím žádný čas, jeho první překlad ukáže tempo.</value>
+  </data>
+  <data name="Summary_NoTimeYetItsFirstExtended" xml:space="preserve">
+    <value>{0}: zatím žádný čas, jeho první rozšířené shrnutí ukáže tempo.</value>
+  </data>
+  <data name="Summary_ItGoesOnFromThePage" xml:space="preserve">
+    <value>Pokračuje od stránky {0}.</value>
+  </data>
+  <data name="Summary_TheWholeDocumentIsSentTo" xml:space="preserve">
+    <value>Celý dokument se posílá poskytovateli, který si za to účtuje.</value>
+  </data>
+  <data name="Summary_TheWholeDocumentIsSentTo2" xml:space="preserve">
+    <value>Celý dokument se posílá {0}, který si za to účtuje.</value>
+  </data>
+  <data name="Summary_NoNoteToReadToThe" xml:space="preserve">
+    <value>Žádná poznámka ke čtení: {0} pro model.</value>
+  </data>
+  <data name="Summary_ToReadCharactersToTheModel" xml:space="preserve">
+    <value>{0} ke čtení, {1:N0} znaků: {2} pro model.</value>
+  </data>
+  <data name="Summary_NoTimeYet" xml:space="preserve">
+    <value>{0}: zatím žádný čas.</value>
+  </data>
+  <data name="Summary_CharactersInWhatHappenedToThe" xml:space="preserve">
+    <value>{0}, {1:N0} znaků, {2} v «Co se stalo»: {3} pro model.</value>
+  </data>
+  <data name="Summary_NoTimeYetItsFirstPeriod" xml:space="preserve">
+    <value>{0}: zatím žádný čas, jeho první shrnutí období ukáže tempo.</value>
+  </data>
+  <data name="Summary_FirstTheAIIsAskedAbout" xml:space="preserve">
+    <value>Nejprve se AI zeptá na 1 spornou poznámku (v těchto voláních).</value>
+  </data>
+  <data name="Summary_FirstTheAIIsAskedAbout2" xml:space="preserve">
+    <value>Nejprve se AI zeptá na {0} sporných poznámek (v těchto voláních).</value>
+  </data>
+  <data name="Summary_Concepts" xml:space="preserve">
+    <value>Pojmy: {0}.</value>
+  </data>
+  <data name="Summary_SearchedOnlyByWords" xml:space="preserve">
+    <value>Hledáno jen podle slov: {0}</value>
+  </data>
+  <data name="Summary_TheSearchIndexIsBeingUpdated" xml:space="preserve">
+    <value>Index hledání se aktualizuje: nejnovější změny se možná ještě nenajdou.</value>
+  </data>
+  <data name="Summary_ToReadOfFound" xml:space="preserve">
+    <value>{0} ke čtení z {1:N0} nalezených</value>
+  </data>
+  <data name="Summary_LeftOutByTheLimitOf" xml:space="preserve">
+    <value> ({0:N0} vynecháno kvůli limitu {1})</value>
+  </data>
+  <data name="Summary_CharactersToTheModel2" xml:space="preserve">
+    <value>{0}, {1:N0} znaků: {2} pro model.</value>
+  </data>
+  <data name="Summary_SearchingForFoundNoNote" xml:space="preserve">
+    <value>Hledání {0} nenašlo žádnou poznámku.</value>
+  </data>
+  <data name="Summary_NoTimeYetItsFirstPeriod2" xml:space="preserve">
+    <value>{0}: zatím žádný čas, jeho první shrnutí období nebo extrakce ukáže tempo.</value>
+  </data>
+  <data name="Summary_ScannedPagesWithoutTextAreLeft" xml:space="preserve">
+    <value>Naskenované stránky bez textu jsou vynechány ({0}: {1}). Nejprve je přepište, aby byly zahrnuty také.</value>
+  </data>
+  <data name="Summary_WaitingInTheQueue" xml:space="preserve">
+    <value>Čeká ve frontě ({0})</value>
+  </data>
+  <data name="Summary_WaitingInTheQueue2" xml:space="preserve">
+    <value>Čeká ve frontě</value>
+  </data>
+  <data name="Summary_PreparingTheNotes" xml:space="preserve">
+    <value>Příprava poznámek</value>
+  </data>
+  <data name="Summary_Preparing" xml:space="preserve">
+    <value>Příprava</value>
+  </data>
+  <data name="Summary_PreparingTheDocument" xml:space="preserve">
+    <value>Příprava dokumentu</value>
+  </data>
+  <data name="Summary_FindingTheNotesOfTheCard" xml:space="preserve">
+    <value>Hledání poznámek karty</value>
+  </data>
+  <data name="Summary_FindingTheNotesAboutTheRequest" xml:space="preserve">
+    <value>Hledání poznámek k požadavku</value>
+  </data>
+  <data name="Summary_AskingTheAIAboutTheDoubtful" xml:space="preserve">
+    <value>Dotazování AI na sporné poznámky: {0} z {1}</value>
+  </data>
+  <data name="Summary_ReadingTheNotesOf" xml:space="preserve">
+    <value>Čtení poznámek: {0} z {1}</value>
+  </data>
+  <data name="Summary_ReadingTheDocumentOf" xml:space="preserve">
+    <value>Čtení dokumentu: {0} z {1}</value>
+  </data>
+  <data name="Summary_JoiningItsNotesOf" xml:space="preserve">
+    <value>Spojování jeho poznámek: {0} z {1}</value>
+  </data>
+  <data name="Summary_WritingTheSummaryOf" xml:space="preserve">
+    <value>Psaní shrnutí: {0} z {1}</value>
+  </data>
+  <data name="Summary_WritingTheExtraction" xml:space="preserve">
+    <value>Psaní extrakce</value>
+  </data>
+  <data name="Summary_WritingTheCard" xml:space="preserve">
+    <value>Psaní karty</value>
+  </data>
+  <data name="Summary_WritingTheExtendedSummary" xml:space="preserve">
+    <value>Psaní rozšířeného shrnutí</value>
+  </data>
+  <data name="Summary_SavingTheNote" xml:space="preserve">
+    <value>Ukládání poznámky</value>
+  </data>
+  <data name="Summary_TranslatingPageOf" xml:space="preserve">
+    <value>Překlad: stránka {0} z {1}</value>
+  </data>
+  <data name="Summary_TranslatingPartOf" xml:space="preserve">
+    <value>Překlad: část {0} z {1}</value>
+  </data>
+  <data name="Summary_CanceledWhatWasTranslatedIsIn" xml:space="preserve">
+    <value>Zrušeno: co bylo přeloženo, je v poznámce #{0}; «Pokračovat» s ní pokračuje.</value>
+  </data>
+  <data name="Summary_CanceledNothingWasKept" xml:space="preserve">
+    <value>Zrušeno: nic nebylo zachováno.</value>
+  </data>
+  <data name="Summary_ItFailedWhatWasTranslatedIs" xml:space="preserve">
+    <value>Selhalo: {0} Přeložená část je v poznámce #{1}.</value>
+  </data>
+  <data name="Summary_ItFailed" xml:space="preserve">
+    <value>Selhalo: {0}</value>
+  </data>
+  <data name="Summary_AboutLeft" xml:space="preserve">
+    <value> · zbývá asi {0}</value>
+  </data>
+  <data name="Summary_Min" xml:space="preserve">
+    <value>{0:0} min</value>
+  </data>
+  <data name="Summary_1Call" xml:space="preserve">
+    <value>1 volání</value>
+  </data>
+  <data name="Summary_Calls" xml:space="preserve">
+    <value>{0} volání</value>
+  </data>
+  <data name="Summary_1Note" xml:space="preserve">
+    <value>1 poznámka</value>
+  </data>
+  <data name="Summary_Notes" xml:space="preserve">
+    <value>{0:N0} poznámek</value>
+  </data>
+  <data name="Summary_1Part" xml:space="preserve">
+    <value>1 část</value>
+  </data>
+  <data name="Summary_Parts" xml:space="preserve">
+    <value>{0} částí</value>
+  </data>
+  <data name="Summary_TheNotesAreSentToThe" xml:space="preserve">
+    <value>Poznámky se posílají poskytovateli, který si za to účtuje.</value>
+  </data>
+  <data name="Summary_TheNotesAreSentToWhich" xml:space="preserve">
+    <value>Poznámky se posílají {0}, který si za to účtuje.</value>
+  </data>
+  <data name="Summary_DoneTheTranslationIsInThe" xml:space="preserve">
+    <value>Hotovo: překlad je v poznámce #{0}.</value>
+  </data>
+  <data name="Summary_DoneTheSummaryIsInThe" xml:space="preserve">
+    <value>Hotovo: shrnutí je v poznámce #{0}.</value>
+  </data>
+  <data name="Summary_DoneTheExtractionIsInThe" xml:space="preserve">
+    <value>Hotovo: extrakce je v poznámce #{0}.</value>
+  </data>
+  <data name="Summary_DoneTheCardIsInThe" xml:space="preserve">
+    <value>Hotovo: karta je v poznámce #{0}.</value>
+  </data>
+  <data name="Summary_DoneTheExtendedSummaryIsIn" xml:space="preserve">
+    <value>Hotovo: rozšířené shrnutí je v poznámce #{0}.</value>
+  </data>
+  <data name="ResourceProcessing_DescribeWithAI" xml:space="preserve">
+    <value>Popsat pomocí AI</value>
+  </data>
+  <data name="ResourceProcessing_TheAIDescribesThePhotosAnd" xml:space="preserve">
+    <value>AI popisuje fotky a píše krátká shrnutí dokumentů poznámek, které nemají vlastní popis, KNote čte text dosud nepřečtených dokumentů a AI přepisuje jejich naskenované stránky, aby je hledání našlo podle toho, co ukazují nebo říkají. Co člověk napsal a uzamkl, se nikdy nemění, a nic z toho nemění datum poznámky.</value>
+  </data>
+  <data name="ResourceProcessing_PhotosDescribeThem" xml:space="preserve">
+    <value>Fotky: popsat je</value>
+  </data>
+  <data name="ResourceProcessing_DocumentsReadTheirTextAndWrite" xml:space="preserve">
+    <value>Dokumenty: přečíst jejich text a napsat jejich krátké shrnutí</value>
+  </data>
+  <data name="ResourceProcessing_ScannedPagesTranscribeThemSlowSome" xml:space="preserve">
+    <value>Naskenované stránky: přepsat je (pomalé: několik sekund na stránku)</value>
+  </data>
+  <data name="ResourceProcessing_AlsoThePagesWithTheText" xml:space="preserve">
+    <value>Také stránky s textem starého rozpoznávání (vrstva OCR), obvykle horším</value>
+  </data>
+  <data name="ResourceProcessing_LeaveThemAsTheyAreNot" xml:space="preserve">
+    <value>Ponechat je, jak jsou (nepopsané)</value>
+  </data>
+  <data name="ResourceProcessing_KeepThemAndLockThem" xml:space="preserve">
+    <value>Ponechat a uzamknout</value>
+  </data>
+  <data name="ResourceProcessing_ReplaceThemWithTheAIS" xml:space="preserve">
+    <value>Nahradit je popisy AI napsanými z nich (nelze vrátit)</value>
+  </data>
+  <data name="ResourceProcessing_PhotosWithoutADescriptionOfTheir" xml:space="preserve">
+    <value>Fotky: {0} bez vlastního popisu · {1} s popisem napsaným člověkem, neuzamčeným. Dokumenty: {2} bez vlastního popisu · {3} s popisem napsaným člověkem, neuzamčeným · {4} zatím nepřečteno. Naskenované stránky: {5} k přepisu</value>
+  </data>
+  <data name="ResourceProcessing_WithAnOCRLayer" xml:space="preserve">
+    <value> ({0} s vrstvou OCR)</value>
+  </data>
+  <data name="ResourceProcessing_In" xml:space="preserve">
+    <value> v {0}.</value>
+  </data>
+  <data name="ResourceProcessing_PerPhoto" xml:space="preserve">
+    <value>{0} na fotku</value>
+  </data>
+  <data name="ResourceProcessing_PerDocument" xml:space="preserve">
+    <value>{0} na dokument</value>
+  </data>
+  <data name="ResourceProcessing_PerPage" xml:space="preserve">
+    <value>{0} na stránku</value>
+  </data>
+  <data name="ResourceProcessing_LastRun" xml:space="preserve">
+    <value>Poslední spuštění: {0:g}</value>
+  </data>
+  <data name="ResourceProcessing_And" xml:space="preserve">
+    <value>{0} a {1}</value>
+  </data>
+  <data name="ResourceProcessing_HasADescriptionWrittenByA" xml:space="preserve">
+    <value>{0} má popis napsaný člověkem, nezamčený. Nelze ho odlišit od popisu napsaného ručně:</value>
+  </data>
+  <data name="ResourceProcessing_HaveADescriptionWrittenByA" xml:space="preserve">
+    <value>{0} mají popis napsaný člověkem, nezamčený. Nelze je odlišit od popisu napsaného ručně:</value>
+  </data>
+  <data name="ResourceProcessing_Describes" xml:space="preserve">
+    <value>popisuje {0}</value>
+  </data>
+  <data name="ResourceProcessing_Transcribes" xml:space="preserve">
+    <value>přepisuje {0}</value>
+  </data>
+  <data name="ResourceProcessing_WritesTheShortSummaryOf" xml:space="preserve">
+    <value>píše krátké shrnutí {0}</value>
+  </data>
+  <data name="ResourceProcessing_TheAIWithTheModel" xml:space="preserve">
+    <value>AI {0} modelem {1}.</value>
+  </data>
+  <data name="ResourceProcessing_KNoteReadsTheTextOfFirst" xml:space="preserve">
+    <value> KNote nejprve přečte text {0} (bez AI)</value>
+  </data>
+  <data name="ResourceProcessing_AndTheirScannedPagesAreTranscribed" xml:space="preserve">
+    <value>, a jejich naskenované stránky se také přepíšou.</value>
+  </data>
+  <data name="ResourceProcessing_ItShouldTakeAbout" xml:space="preserve">
+    <value> Mělo by to trvat asi {0}.</value>
+  </data>
+  <data name="ResourceProcessing_DescriptionsWrittenByPeopleAreLocked" xml:space="preserve">
+    <value> {0} popisů napsaných lidmi je uzamčeno, aby se zachovaly.</value>
+  </data>
+  <data name="ResourceProcessing_IsAPaidModelTheseAre" xml:space="preserve">
+    <value> {0} je placený model: tyto {1} se odešlou jeho poskytovateli.</value>
+  </data>
+  <data name="ResourceProcessing_YouCanGoOnWorkingMeanwhile" xml:space="preserve">
+    <value>{0}{1}{2}{3}{4} Mezitím můžete dál pracovat; zrušení zachová, co je hotovo.</value>
+  </data>
+  <data name="ResourceProcessing_Position" xml:space="preserve">
+    <value> (pozice {0})</value>
+  </data>
+  <data name="ResourceProcessing_OneRunOfKNoteAtlasAt" xml:space="preserve">
+    <value>: vždy jen jedno spuštění KNote Atlas.</value>
+  </data>
+  <data name="ResourceProcessing_Preparing" xml:space="preserve">
+    <value>Příprava…</value>
+  </data>
+  <data name="ResourceProcessing_ReadingDocumentsOf" xml:space="preserve">
+    <value>Čtení dokumentů: {0} z {1}</value>
+  </data>
+  <data name="ResourceProcessing_TranscribingScannedPagesOf" xml:space="preserve">
+    <value>Přepisování naskenovaných stránek: {0} z {1}</value>
+  </data>
+  <data name="ResourceProcessing_ShortSummariesOfDocumentsOf" xml:space="preserve">
+    <value>Krátká shrnutí dokumentů: {0} z {1}</value>
+  </data>
+  <data name="ResourceProcessing_DescribingPhotosOf" xml:space="preserve">
+    <value>Popisování fotek: {0} z {1}</value>
+  </data>
+  <data name="ResourceProcessing_DoneIn" xml:space="preserve">
+    <value>Hotovo: {0} za {1}</value>
+  </data>
+  <data name="ResourceProcessing_CanceledAfterWhatIsDoneIs" xml:space="preserve">
+    <value>Zrušeno po {0}{1}: co je hotové, zůstane zachováno.</value>
+  </data>
+  <data name="ResourceProcessing_Failed" xml:space="preserve">
+    <value>Selhalo: {0}</value>
+  </data>
+  <data name="ResourceProcessing_1ResourceFailedTriedAgainIn" xml:space="preserve">
+    <value>1 zdroj selhal (zkusí se znovu při dalším spuštění):</value>
+  </data>
+  <data name="ResourceProcessing_ResourcesFailedTriedAgainInThe" xml:space="preserve">
+    <value>{0} zdrojů selhalo (zkusí se znovu v dalším běhu):</value>
+  </data>
+  <data name="ResourceProcessing_Described" xml:space="preserve">
+    <value>{0} popsáno</value>
+  </data>
+  <data name="ResourceProcessing_WithAShortSummary" xml:space="preserve">
+    <value>{0} s krátkým shrnutím</value>
+  </data>
+  <data name="ResourceProcessing_Read" xml:space="preserve">
+    <value>{0} přečteno</value>
+  </data>
+  <data name="ResourceProcessing_Transcribed" xml:space="preserve">
+    <value>{0} přepsáno</value>
+  </data>
+  <data name="ResourceProcessing_And2" xml:space="preserve">
+    <value> a </value>
+  </data>
+  <data name="ResourceProcessing_Locked" xml:space="preserve">
+    <value> · {0} uzamčeno</value>
+  </data>
+  <data name="ResourceProcessing_ScannedWaitingForTranscription" xml:space="preserve">
+    <value> · {0} naskenováno, čeká na přepis</value>
+  </data>
+  <data name="ResourceProcessing_ThatCanTBeRead" xml:space="preserve">
+    <value> · {0} nelze přečíst</value>
+  </data>
+  <data name="ResourceProcessing_NotAvailableHere" xml:space="preserve">
+    <value> · {0} zde není k dispozici</value>
+  </data>
+  <data name="ResourceProcessing_1Photo" xml:space="preserve">
+    <value>1 fotografie</value>
+  </data>
+  <data name="ResourceProcessing_Photos" xml:space="preserve">
+    <value>{0} fotek</value>
+  </data>
+  <data name="ResourceProcessing_1Document" xml:space="preserve">
+    <value>1 dokument</value>
+  </data>
+  <data name="ResourceProcessing_Documents" xml:space="preserve">
+    <value>{0} dokumentů</value>
+  </data>
+  <data name="ResourceProcessing_1ScannedPage" xml:space="preserve">
+    <value>1 naskenovaná stránka</value>
+  </data>
+  <data name="ResourceProcessing_ScannedPages" xml:space="preserve">
+    <value>{0} naskenovaných stránek</value>
+  </data>
+  <data name="SemanticIndex_BeingRebuiltTheOldVectorsAre" xml:space="preserve">
+    <value>Znovu se sestavuje (mezitím se používají staré vektory)</value>
+  </data>
+  <data name="SemanticIndex_Ready" xml:space="preserve">
+    <value>Připraveno</value>
+  </data>
+  <data name="SemanticIndex_BeingCreatedNotFinishedTheNext" xml:space="preserve">
+    <value>Vytváří se (nedokončeno: další spuštění pokračuje)</value>
+  </data>
+  <data name="SemanticIndex_NotCreated" xml:space="preserve">
+    <value>Nevytvořeno</value>
+  </data>
+  <data name="SemanticIndex_1NoteIsNotUpTo" xml:space="preserve">
+    <value>1 poznámka není v sémantickém indexu aktuální: může ve výsledcích chybět nebo být nalezena podle předchozího obsahu.</value>
+  </data>
+  <data name="SemanticIndex_NotesAreNotUpToDate" xml:space="preserve">
+    <value>{0} poznámek není v sémantickém indexu aktuálních: mohou ve výsledcích chybět nebo být nalezeny podle předchozího obsahu.</value>
+  </data>
+  <data name="SemanticIndex_TheOthersAreBeingBroughtUp" xml:space="preserve">
+    <value> Ostatní se aktualizují na pozadí: «{0}», až skončí.</value>
+  </data>
+  <data name="SemanticIndex_ItIsBeingBroughtUpTo" xml:space="preserve">
+    <value> Aktualizuje se na pozadí: «{0}», až skončí.</value>
+  </data>
+  <data name="SemanticIndex_TheyAreBeingBroughtUpTo" xml:space="preserve">
+    <value> Aktualizují se na pozadí: «{0}», až skončí.</value>
+  </data>
+  <data name="SemanticIndex_ItWaitsForTheFullIndexing" xml:space="preserve">
+    <value> Čeká na úplné indexování (dokumenty ještě nepřečtené, příliš dlouhé nebo zde několikrát neúspěšné).</value>
+  </data>
+  <data name="SemanticIndex_TheyWaitForTheFullIndexing" xml:space="preserve">
+    <value> Čekají na úplné indexování (dokumenty ještě nepřečtené, příliš dlouhé nebo zde několikrát neúspěšné).</value>
+  </data>
+  <data name="SemanticIndex_1OfThemWaitsForThe" xml:space="preserve">
+    <value> 1 z nich čeká na úplné indexování (dokumenty ještě nepřečtené, příliš dlouhé nebo zde několikrát neúspěšné).</value>
+  </data>
+  <data name="SemanticIndex_OfThemWaitForTheFull" xml:space="preserve">
+    <value> {0} z nich čeká na úplné indexování (dokumenty ještě nepřečtené, příliš dlouhé nebo zde několikrát neúspěšné).</value>
+  </data>
+  <data name="SemanticIndex_AnAdminCanBringTheIndex" xml:space="preserve">
+    <value> Admin může index aktualizovat v KNote Atlas › Sémantický index.</value>
+  </data>
+  <data name="SemanticIndex_Besides1NoteHasDocumentsWhose" xml:space="preserve">
+    <value> Navíc 1 poznámka má dokumenty, jejichž soubor není v této instalaci.</value>
+  </data>
+  <data name="SemanticIndex_BesidesNotesHaveDocumentsWhoseFile" xml:space="preserve">
+    <value> Navíc {0} poznámek má dokumenty, jejichž soubor není v této instalaci.</value>
+  </data>
+  <data name="SemanticIndex_SearchAgain" xml:space="preserve">
+    <value>Hledat znovu</value>
+  </data>
+  <data name="SemanticIndex_TheFirstSearchAfterStartingKNote" xml:space="preserve">
+    <value>První hledání po spuštění KNote čte vektory indexu a načítá model: trvá déle.</value>
+  </data>
+  <data name="SemanticIndex_TheSemanticIndexHasBeenBrought" xml:space="preserve">
+    <value>Sémantický index byl aktualizován.</value>
+  </data>
+  <data name="SemanticIndex_ThisNoteIsBeingBroughtUp" xml:space="preserve">
+    <value>Tato poznámka se v sémantickém indexu aktualizuje: její podobné poznámky se mohou změnit.</value>
+  </data>
+  <data name="SemanticIndex_ThisNoteIsNotInThe" xml:space="preserve">
+    <value>Tato poznámka ještě není v sémantickém indexu.</value>
+  </data>
+  <data name="SemanticIndex_ThisNoteIsNotInThe2" xml:space="preserve">
+    <value>Tato poznámka ještě není v sémantickém indexu: právě se aktualizuje, zkuste to za chvíli znovu.</value>
+  </data>
+  <data name="SemanticIndex_SomeNotesAreBeingBroughtUp" xml:space="preserve">
+    <value>Některé poznámky se v sémantickém indexu aktualizují: «Mluví o…» se po dokončení může změnit.</value>
+  </data>
+  <data name="SemanticIndex_TheIndexMaintenanceBringsItUp" xml:space="preserve">
+    <value>Údržba indexu ({0}) ji aktualizuje: hledejte znovu za pár minut.</value>
+  </data>
+  <data name="SemanticIndex_TheIndexMaintenanceBringsThemUp" xml:space="preserve">
+    <value>Údržba indexu ({0}) je aktualizuje: hledejte znovu za pár minut.</value>
+  </data>
+  <data name="SemanticIndex_ThisNoteIsNotUpTo" xml:space="preserve">
+    <value>Tato poznámka není v sémantickém indexu aktuální: údržba indexu ({0}) ji aktualizuje a její podobné poznámky se mohou změnit.</value>
+  </data>
+  <data name="SemanticIndex_ThisNoteIsNotInThe3" xml:space="preserve">
+    <value>Tato poznámka ještě není v sémantickém indexu: údržba indexu ({0}) ji přidá, zkuste to znovu za několik minut.</value>
+  </data>
+  <data name="SemanticIndex_SomeNotesAreNotUpTo" xml:space="preserve">
+    <value>Některé poznámky nejsou v sémantickém indexu aktuální: údržba indexu ({0}) je aktualizuje a «Mluví o…» se může změnit.</value>
+  </data>
+  <data name="SemanticIndex_UpdateIndex" xml:space="preserve">
+    <value>Aktualizovat index</value>
+  </data>
+  <data name="SemanticIndex_BringsTheWholeSemanticIndexUp" xml:space="preserve">
+    <value>Aktualizuje celý sémantický index jako «Aktualizovat nyní» v KNote Atlas › Sémantický index na pozadí (můžete pracovat dál) a po skončení hledá znovu.</value>
+  </data>
+  <data name="SemanticIndex_BringTheWholeSemanticIndexOf" xml:space="preserve">
+    <value>Aktualizovat nyní celý sémantický index repozitáře? Běží na pozadí jako «Aktualizovat nyní» v KNote Atlas › Sémantický index: můžete pracovat dál a hledání se zopakuje, až skončí. S placeným modelem se texty poznámek odešlou jeho poskytovateli.</value>
+  </data>
+  <data name="SemanticIndex_OfNotesIndexedPendingFragments" xml:space="preserve">
+    <value>{0} z {1} poznámek zaindexováno · {2} čeká · {3} fragmentů</value>
+  </data>
+  <data name="SemanticIndex_LastCompleteCreation" xml:space="preserve">
+    <value>Poslední úplné vytvoření: {0:g}</value>
+  </data>
+  <data name="SemanticIndex_OneIndexIsCreatedAtA" xml:space="preserve">
+    <value>: vytváří se vždy jen jeden index.</value>
+  </data>
+  <data name="SemanticIndex_RebuildingOfNotes" xml:space="preserve">
+    <value>Znovu sestavování: {0} z {1} poznámek</value>
+  </data>
+  <data name="SemanticIndex_IndexingOfNotes" xml:space="preserve">
+    <value>Indexování: {0} z {1} poznámek</value>
+  </data>
+  <data name="SemanticIndex_DoneNotesIn" xml:space="preserve">
+    <value>Hotovo: {0} poznámek za {1}</value>
+  </data>
+  <data name="SemanticIndex_DocumentsNotAvailableHere" xml:space="preserve">
+    <value> · {0} dokumentů zde není k dispozici</value>
+  </data>
+  <data name="SemanticIndex_CanceledAfterNotesWhatIsDone" xml:space="preserve">
+    <value>Zrušeno po {0} poznámkách: co je hotové, zůstane zachováno.</value>
+  </data>
+  <data name="SemanticIndex_NotesFailedTheyAreTriedAgain" xml:space="preserve">
+    <value>{0} poznámek selhalo (zkusí se znovu v dalším běhu):</value>
+  </data>
+  <data name="SemanticIndex_RebuildTheSemanticIndex" xml:space="preserve">
+    <value>Znovu sestavit sémantický index</value>
+  </data>
+  <data name="SemanticIndex_CreateTheSemanticIndex" xml:space="preserve">
+    <value>Vytvořit sémantický index</value>
+  </data>
+  <data name="SemanticIndex_UpdateTheSemanticIndex" xml:space="preserve">
+    <value>Aktualizovat sémantický index</value>
+  </data>
+  <data name="SemanticIndex_IsAPaidModelTheContent" xml:space="preserve">
+    <value> {0} je placený model: obsah těchto poznámek se odešle jeho poskytovateli.</value>
+  </data>
+  <data name="SemanticIndex_KNoteCalculatesAgainTheMeaningOf" xml:space="preserve">
+    <value>KNote znovu vypočítá význam {0} poznámek pomocí modelu {1}.</value>
+  </data>
+  <data name="SemanticIndex_KNoteCalculatesTheMeaningOfNotes" xml:space="preserve">
+    <value>KNote vypočítá význam {0} poznámek pomocí modelu {1}.</value>
+  </data>
+  <data name="SemanticIndex_YouCanGoOnWorkingMeanwhile" xml:space="preserve">
+    <value>{0}{1}{2} Mezitím můžete dál pracovat; zrušení zachová, co je hotovo.</value>
+  </data>
+  <data name="Document_ReadDocument" xml:space="preserve">
+    <value>Přečíst dokument</value>
+  </data>
+  <data name="Document_ReadAgain" xml:space="preserve">
+    <value>Přečíst znovu</value>
+  </data>
+  <data name="Document_ScannedPageTranscriptionPending" xml:space="preserve">
+    <value>Naskenovaná stránka: čeká na přepis</value>
+  </data>
+  <data name="Document_ItsTranscriptionComesLaterMeanwhileThe" xml:space="preserve">
+    <value>Jeho přepis přijde později; mezitím text jeho vrstvy OCR, pokud ji má.</value>
+  </data>
+  <data name="Document_TheDocumentHasBeenReadAlready" xml:space="preserve">
+    <value>Dokument už byl přečten. Přečíst ho znovu, pro případ, že ho KNote teď přečte lépe?</value>
+  </data>
+  <data name="Document_NothingWasReadFromIt" xml:space="preserve">
+    <value>Nic se z něj nepřečetlo.</value>
+  </data>
+  <data name="Document_NotReadYetReadItTo" xml:space="preserve">
+    <value>Zatím nepřečteno. Přečtěte ho, abyste viděli jeho text a našli ho podle toho, co říká.</value>
+  </data>
+  <data name="Document_ReadWithScannedPagesPendingTranscription" xml:space="preserve">
+    <value>Přečteno, s naskenovanými stránkami čekajícími na přepis.</value>
+  </data>
+  <data name="Document_ItCanTBeReadIt" xml:space="preserve">
+    <value>Nelze ho přečíst: je chráněný, šifrovaný nebo poškozený.</value>
+  </data>
+  <data name="Document_Pages" xml:space="preserve">
+    <value> {0} stran</value>
+  </data>
+  <data name="Document_ReadOfThemScanned" xml:space="preserve">
+    <value>Přečteno:{0}, z toho {1} naskenovaných. {2}</value>
+  </data>
+  <data name="Document_Page" xml:space="preserve">
+    <value>Stránka {0}</value>
+  </data>
+  <data name="Document_TranscribeScannedPages" xml:space="preserve">
+    <value>Přepsat naskenované stránky</value>
+  </data>
+  <data name="Document_AutomaticTranscription" xml:space="preserve">
+    <value>Automatický přepis</value>
+  </data>
+  <data name="Document_WrittenByTheAIFromThe" xml:space="preserve">
+    <value>Napsala AI z naskenované stránky: u stránky nízké kvality může být chybný.</value>
+  </data>
+  <data name="Document_SeeTheOriginalPage" xml:space="preserve">
+    <value>Zobrazit původní stránku</value>
+  </data>
+  <data name="Document_ThereAreNoScannedPagesTo" xml:space="preserve">
+    <value>V tomto dokumentu nejsou žádné naskenované stránky k přepisu.</value>
+  </data>
+  <data name="Document_TheAITranscribesOfThisDocument" xml:space="preserve">
+    <value>AI přepisuje {0} tohoto dokumentu modelem {1}, jednu po druhé.</value>
+  </data>
+  <data name="Document_IsAPaidModelThePages" xml:space="preserve">
+    <value> {0} je placený model: stránky se odešlou jeho poskytovateli.</value>
+  </data>
+  <data name="Document_EachPageIsKeptAsSoon" xml:space="preserve">
+    <value> Každá stránka se uloží, jakmile je přepsána: zrušení je zachová a můžete pokračovat později.</value>
+  </data>
+  <data name="Document_TranscribingPageOf" xml:space="preserve">
+    <value>Přepisování stránky {0} z {1}…</value>
+  </data>
+  <data name="Document_CanceledAfterTranscribedWhatIsDone" xml:space="preserve">
+    <value>Zrušeno po {0} přepsaných: co je hotové, zůstane zachováno.</value>
+  </data>
+  <data name="Document_OfScannedPagesTranscribed" xml:space="preserve">
+    <value>Přepsáno {0} z {1} naskenovaných stránek.</value>
+  </data>
+  <data name="Document_ItsShortSummaryWasWrittenToo" xml:space="preserve">
+    <value> Bylo napsáno i jeho krátké shrnutí.</value>
+  </data>
+  <data name="Document_ShowingPages1Of" xml:space="preserve">
+    <value>Zobrazeny stránky 1–{0} z {1}.</value>
+  </data>
+  <data name="Document_CopyToDescription" xml:space="preserve">
+    <value>Kopírovat do popisu</value>
+  </data>
+  <data name="Document_CopyTheSelectedTextToThe" xml:space="preserve">
+    <value>Zkopírovat vybraný text do popisu poznámky, na místo kurzoru</value>
+  </data>
+  <data name="Document_SelectSomeTextOfTheDocument" xml:space="preserve">
+    <value>Nejprve vyberte text dokumentu.</value>
+  </data>
+  <data name="Document_CopiedToTheDescriptionSaveThe" xml:space="preserve">
+    <value>Zkopírováno do popisu: uložte poznámku, aby zůstalo zachováno.</value>
+  </data>
+  <data name="ScheduledSummary_MonthlyDayAt" xml:space="preserve">
+    <value>Měsíčně, den {0} v {1}</value>
+  </data>
+  <data name="ScheduledSummary_WeeklyAt" xml:space="preserve">
+    <value>Týdně, {0} v {1}</value>
+  </data>
+  <data name="ScheduledSummary_AskedToRunNow" xml:space="preserve">
+    <value>Požadováno okamžité spuštění</value>
+  </data>
+  <data name="ScheduledSummary_RunningSince" xml:space="preserve">
+    <value>Běží od {0}{1}</value>
+  </data>
+  <data name="ScheduledSummary_Done" xml:space="preserve">
+    <value>Hotovo {0}{1}</value>
+  </data>
+  <data name="ScheduledSummary_Note" xml:space="preserve">
+    <value>, poznámka {0}</value>
+  </data>
+  <data name="ScheduledSummary_EmailedTo" xml:space="preserve">
+    <value>, odesláno e-mailem na {0}</value>
+  </data>
+  <data name="ScheduledSummary_Failed" xml:space="preserve">
+    <value>Selhalo {0}{1}</value>
+  </data>
+  <data name="ScheduledSummary_AttemptOf" xml:space="preserve">
+    <value> (pokus {0} z {1})</value>
+  </data>
+  <data name="ScheduledSummary_AskedToRunNow2" xml:space="preserve">
+    <value>{0} · požadováno okamžité spuštění</value>
+  </data>
+  <data name="ScheduledSummary_NoteBB" xml:space="preserve">
+    <value>, poznámka &lt;b&gt;{0}&lt;/b&gt;</value>
+  </data>
+  <data name="ScheduledSummary_DOCTYPEHtmlHtmlHeadMetaCharset" xml:space="preserve">
+    <value>&lt;!DOCTYPE html&gt;&lt;html&gt;&lt;head&gt;&lt;meta charset="utf-8"&gt;&lt;/head&gt;&lt;body style="font-family:Segoe UI,Arial,sans-serif"&gt;&lt;p style="color:#555"&gt;Plánované shrnutí «{0}» repozitáře «{1}», {2} - {3}{4}.&lt;/p&gt;&lt;hr&gt;</value>
+  </data>
+  <data name="ScheduledSummary_PeriodSummariesThatKNoteMakesBy" xml:space="preserve">
+    <value>Shrnutí období, která KNote sám vytváří a posílá e-mailem: týdenní (předchozí týden, od pondělí do neděle) nebo měsíční (předchozí měsíc), v čase instalace, která drží úlohu «Plánovaná shrnutí» (Úlohy na pozadí). Nový plán začíná v nejbližším čase; «Spustit nyní» hned vytvoří jeho poslední období. Shrnutí zaměstná model na minuty: plánujte je na noc.</value>
+  </data>
+  <data name="ScheduledSummary_OnlyAProjectManagerOrAnAdmin" xml:space="preserve">
+    <value>Shrnutí plánuje jen ProjectManager nebo Admin.</value>
+  </data>
+  <data name="ScheduledSummary_AskedItIsMadeInA" xml:space="preserve">
+    <value>Požadováno: provede se za chvíli a jeho výsledek se objeví zde.</value>
+  </data>
+  <data name="ScheduledSummary_AllFolders" xml:space="preserve">
+    <value>Všechny složky</value>
+  </data>
+  <data name="ScheduledSummary_TheScheduledSummariesCouldNotBe" xml:space="preserve">
+    <value>Plánovaná shrnutí se nepodařilo přečíst.</value>
+  </data>
+  <data name="ScheduledSummary_NoScheduledSummaryIsMadeUntil" xml:space="preserve">
+    <value>{0}: žádné plánované shrnutí se nevytvoří, dokud nějaký nebude mít.</value>
+  </data>
+  <data name="ScheduledSummary_MadeWithTheRepositorySRecommended" xml:space="preserve">
+    <value>Vytvořeno doporučeným LLM repozitáře, {0}.</value>
+  </data>
+  <data name="ScheduledSummary_NotSent" xml:space="preserve">
+    <value>Neodesláno: {0}</value>
+  </data>
+  <data name="ScheduledSummary_NotEmailed" xml:space="preserve">
+    <value>Neodesláno e-mailem</value>
+  </data>
+  <data name="ScheduledSummary_DeleteTheScheduledSummaryTheSummaries" xml:space="preserve">
+    <value>Odstranit plánované shrnutí - {0} -? Shrnutí, která vytvořilo, zůstanou zachována.</value>
+  </data>
+  <data name="ScheduledSummary_SeparatedByCommasSemicolonsOrLines" xml:space="preserve">
+    <value>Oddělené čárkami, středníky nebo řádky; nejvýše {0}. Prázdné: shrnutí se uchová jen v jeho poznámce.</value>
+  </data>
+  <data name="ScheduledSummary_Name" xml:space="preserve">
+    <value>Název</value>
+  </data>
+  <data name="ScheduledSummary_AScheduleNeedsAName" xml:space="preserve">
+    <value>Plán potřebuje název.</value>
+  </data>
+  <data name="ScheduledSummary_TheNameIsLongerThanCharacters" xml:space="preserve">
+    <value>Název «{0}…» je delší než {1} znaků.</value>
+  </data>
+  <data name="ScheduledSummary_ThereIsAlreadyAScheduleNamed" xml:space="preserve">
+    <value>Plán s názvem «{0}» již existuje.</value>
+  </data>
+  <data name="ScheduledSummary_TheSchedule" xml:space="preserve">
+    <value>Plán</value>
+  </data>
+  <data name="ScheduledSummary_TheFrequencyIsNotValid" xml:space="preserve">
+    <value>{0}: frekvence není platná.</value>
+  </data>
+  <data name="ScheduledSummary_TheDayOfTheWeekIs" xml:space="preserve">
+    <value>{0}: den v týdnu není platný.</value>
+  </data>
+  <data name="ScheduledSummary_TheDayOfTheMonthGoes" xml:space="preserve">
+    <value>{0}: den v měsíci je od {1} do {2}.</value>
+  </data>
+  <data name="ScheduledSummary_TheTimeIsNotValid" xml:space="preserve">
+    <value>{0}: čas není platný.</value>
+  </data>
+  <data name="ScheduledSummary_EmailAddressesAtMost" xml:space="preserve">
+    <value>{0}: nejvýše {1} e-mailových adres.</value>
+  </data>
+  <data name="ScheduledSummary_NotValidEmailAddress" xml:space="preserve">
+    <value>{0}: neplatná e-mailová adresa: {1}.</value>
+  </data>
+  <data name="ScheduledSummary_NotValidEmailAddresses" xml:space="preserve">
+    <value>{0}: neplatné e-mailové adresy: {1}.</value>
+  </data>
+  <data name="ScheduledSummary_SchedulesAtMost" xml:space="preserve">
+    <value>nejvýše {0} plánů.</value>
+  </data>
+  <data name="ScheduledSummary_AScheduleIsEmpty" xml:space="preserve">
+    <value>Plán je prázdný.</value>
+  </data>
+  <data name="ScheduledSummary_TwoSchedulesHaveTheSameId" xml:space="preserve">
+    <value>Dva plány mají stejné ID.</value>
+  </data>
+  <data name="PeriodSummary_NoNoteOfTheSelectionGoes" xml:space="preserve">
+    <value>Žádná poznámka z výběru nevstupuje do shrnutí: změňte období nebo filtry.</value>
+  </data>
+  <data name="History_NoChanges" xml:space="preserve">
+    <value>Žádné změny</value>
+  </data>
+  <data name="History_1Change" xml:space="preserve">
+    <value>1 změna</value>
+  </data>
+  <data name="History_Changes" xml:space="preserve">
+    <value>{0} změn</value>
+  </data>
+  <data name="History_FromTo" xml:space="preserve">
+    <value>{0} od {1} do {2}</value>
+  </data>
+  <data name="History_Notes" xml:space="preserve">
+    <value>Poznámky</value>
+  </data>
+  <data name="History_Folders" xml:space="preserve">
+    <value>Složky</value>
+  </data>
+  <data name="History_NoteTypes" xml:space="preserve">
+    <value>Typy poznámek</value>
+  </data>
+  <data name="History_Attributes" xml:space="preserve">
+    <value>Atributy</value>
+  </data>
+  <data name="History_RelationTypes" xml:space="preserve">
+    <value>Typy vazeb</value>
+  </data>
+  <data name="History_Users" xml:space="preserve">
+    <value>Uživatelé</value>
+  </data>
+  <data name="History_Settings" xml:space="preserve">
+    <value>Nastavení</value>
+  </data>
+  <data name="History_Created" xml:space="preserve">
+    <value>Vytvořeno</value>
+  </data>
+  <data name="History_Updated" xml:space="preserve">
+    <value>Aktualizováno</value>
+  </data>
+  <data name="History_Deleted" xml:space="preserve">
+    <value>Odstraněno</value>
+  </data>
+  <data name="History_Restored" xml:space="preserve">
+    <value>Obnoveno</value>
+  </data>
+  <data name="History_Removed" xml:space="preserve">
+    <value>Odebráno</value>
+  </data>
+  <data name="History_Ran" xml:space="preserve">
+    <value>Spuštěno</value>
+  </data>
+  <data name="History_TheVersionsAreEmptiedInEach" xml:space="preserve">
+    <value>Verze se v každé poznámce vyprázdní při jejím příštím uložení a verze odstraněných poznámek při odstranění jiné poznámky nebo otevření repozitáře. Vyprázdněnou verzi nelze vrátit.</value>
+  </data>
+  <data name="History_AllTheVersionsMonthsOlderOnes" xml:space="preserve">
+    <value>Všechny verze: {0} → {1} měsíců. Starší si ponechají jednu denně.</value>
+  </data>
+  <data name="History_OneVersionADayMonthsOlder" xml:space="preserve">
+    <value>Jedna verze denně: {0} → {1} měsíců. Starší si ponechávají jednu za měsíc.</value>
+  </data>
+  <data name="History_VersionsPerNoteTheOldestOnes" xml:space="preserve">
+    <value>Verzí na poznámku: {0} → {1}. Nejstarší nad touto hranicí se vyprázdní.</value>
+  </data>
+  <data name="History_DaysInTheDeletedNotesNotes" xml:space="preserve">
+    <value>Dny v odstraněných poznámkách: {0} → {1}. Dříve odstraněné poznámky již nelze obnovit.</value>
+  </data>
+  <data name="History_DaysOfTheBackgroundJobsLog" xml:space="preserve">
+    <value>Dny protokolu úloh na pozadí: {0} → 0. Úlohy se již nezaznamenávají a jejich řádky se odstraní.</value>
+  </data>
+  <data name="History_DaysOfTheBackgroundJobsLog2" xml:space="preserve">
+    <value>Dny protokolu úloh na pozadí: {0} → {1}. Starší řádky úloh se odstraní.</value>
+  </data>
+  <data name="History_LargestNoteCopiedMBBiggerNotes" xml:space="preserve">
+    <value>Největší kopírovaná poznámka: {0} → {1} MB. Větší poznámky se zaznamenají bez kopie.</value>
+  </data>
+  <data name="History_ThisChangeIsNotInThe" xml:space="preserve">
+    <value>Tato změna není v historii poznámky.</value>
+  </data>
+  <data name="History_TheCopyOfThisVersionIs" xml:space="preserve">
+    <value>Kopie této verze se již neuchovává.</value>
+  </data>
+  <data name="History_IncludesLaterChangesUpToThe" xml:space="preserve">
+    <value>Zahrnuje pozdější změny až do {0}: kopie mezi nimi nebyly zachovány.</value>
+  </data>
+  <data name="HistoryRowStates_Recoverable" xml:space="preserve">
+    <value>Obnovitelné</value>
+  </data>
+  <data name="HistoryRowStates_RecoverableByStaffAndUp" xml:space="preserve">
+    <value>Obnovitelné rolí Staff a vyšší</value>
+  </data>
+  <data name="HistoryRowStates_CanTBeRecovered" xml:space="preserve">
+    <value>Nelze obnovit</value>
+  </data>
+  <data name="HistoryRowStates_OnlyNoted" xml:space="preserve">
+    <value>Jen zaznamenáno</value>
+  </data>
+  <data name="HistoryRowStates_TheNoteNow" xml:space="preserve">
+    <value>Poznámka nyní</value>
+  </data>
+  <data name="HistoryRowStates_IncludesLaterChanges" xml:space="preserve">
+    <value>Zahrnuje pozdější změny</value>
+  </data>
+  <data name="HistoryRowStates_CanTBeRestored" xml:space="preserve">
+    <value>Nelze obnovit</value>
+  </data>
+  <data name="HistoryRowStates_TheNoteIsInTheDeleted" xml:space="preserve">
+    <value>Poznámka je mezi odstraněnými poznámkami: «Obnovit odstraněné poznámky ...» ji vrátí až do toho dne.</value>
+  </data>
+  <data name="HistoryRowStates_TheNoteIsInTheDeleted2" xml:space="preserve">
+    <value>Poznámka je mezi odstraněnými poznámkami: uživatel s rolí Staff nebo vyšší ji může obnovit.</value>
+  </data>
+  <data name="HistoryRowStates_TheNoteWasDeletedAndIts" xml:space="preserve">
+    <value>Poznámka byla odstraněna a její kopie se již neuchovává: nelze ji obnovit.</value>
+  </data>
+  <data name="HistoryRowStates_FoldersNoteTypesAttributesRelationTypes" xml:space="preserve">
+    <value>Složky, typy poznámek, atributy, typy vazeb, uživatelé a nastavení: jejich změny se jen zaznamenávají, nelze je obnovit.</value>
+  </data>
+  <data name="HistoryRowStates_TheNoteAsItWasAfter" xml:space="preserve">
+    <value>Poznámka, jak vypadala po této změně, je poznámka, jak je teď: není co obnovit.</value>
+  </data>
+  <data name="HistoryRowStates_RestoringItBringsBackALater" xml:space="preserve">
+    <value>Její obnovení vrátí pozdější verzi: kopie mezi nimi se již neuchovávají.</value>
+  </data>
+  <data name="HistoryRowStates_ThereIsNoCopyOfThe" xml:space="preserve">
+    <value>Neexistuje kopie poznámky po této změně, nebo jde o její odstranění: nelze ji obnovit.</value>
+  </data>
+  <data name="ExtractionSection_AskForWhatYouWantTo" xml:space="preserve">
+    <value>Zeptejte se, co chcete vědět: AI to rozdělí na pojmy, KNote najde poznámky, které o nich mluví (podle významu, podle slov a o krok dál ty, které s nimi souvisejí nebo je citují), a AI napíše, co říkají, do nové poznámky s citacemi. Poznámky se nemění.</value>
+  </data>
+  <data name="ExtractionSection_WhatYouWantToKnowAs" xml:space="preserve">
+    <value>Co chcete vědět, jako byste se ptali člověka, který četl vaše poznámky.</value>
+  </data>
+  <data name="ExtractionSection_TheFolderAndItsSubfolders" xml:space="preserve">
+    <value>Složka a její podsložky.</value>
+  </data>
+  <data name="ExtractionSection_OptionalOnlyTheNotesModifiedFrom" xml:space="preserve">
+    <value>Volitelné: jen poznámky změněné od, do nebo mezi těmito daty.</value>
+  </data>
+  <data name="ExtractionSection_EmptyTheFolderKNoteSummary" xml:space="preserve">
+    <value>Prázdné: složka «KNote Summary».</value>
+  </data>
+  <data name="ExtractionSection_EmptyTheLanguageOfTheRequest" xml:space="preserve">
+    <value>Prázdné: jazyk požadavku.</value>
+  </data>
+  <data name="ExtractionSection_TheRepositorySRecommendedModel" xml:space="preserve">
+    <value>Doporučený model repozitáře</value>
+  </data>
+  <data name="ExtractionSection_Extract" xml:space="preserve">
+    <value>Extrahovat</value>
+  </data>
+  <data name="ExtractionSection_ReviewSources" xml:space="preserve">
+    <value>Zkontrolovat zdroje…</value>
+  </data>
+  <data name="ExtractionSection_ReviewSources2" xml:space="preserve">
+    <value>Zkontrolovat zdroje</value>
+  </data>
+  <data name="ExtractionSection_EstimateItToSeeAndReview" xml:space="preserve">
+    <value>Odhadněte ho, abyste viděli a zkontrolovali poznámky, které přečte.</value>
+  </data>
+  <data name="ExtractionSection_ThePeriodEndsBeforeItStarts" xml:space="preserve">
+    <value>Období končí dřív, než začne.</value>
+  </data>
+  <data name="ExtractionSection_LeftOut" xml:space="preserve">
+    <value>{0}. Vynecháno: {1}</value>
+  </data>
+  <data name="ExtractionSection_LeftOutByTheLimitOf" xml:space="preserve">
+    <value>{0}. Vynecháno kvůli limitu {1}</value>
+  </data>
+  <data name="ExtractionSection_OfNotesFoundWillBeRead" xml:space="preserve">
+    <value>Přečte se {0:N0} z {1:N0} nalezených poznámek</value>
+  </data>
+  <data name="ExtractionSection_AtMostTheFirstOnesOf" xml:space="preserve">
+    <value> (nejvýše {0}: první ze seznamu)</value>
+  </data>
+  <data name="ExtractionSection_KNoteSOwnNotesFoundNever" xml:space="preserve">
+    <value>; nalezené vlastní poznámky KNote, nikdy nečtené: {0:N0}</value>
+  </data>
+  <data name="ExtractionSection_SourcesReviewedNotesWillBeRead" xml:space="preserve">
+    <value>Zdroje zkontrolovány: přečte se {0:N0} poznámek, jak jste zvolili.</value>
+  </data>
+  <data name="ExtractionSection_TheEstimateWasDiscardedChangedEstimate" xml:space="preserve">
+    <value>Odhad byl zahozen: «{0}» se změnilo. Odhadněte znovu, abyste viděli poznámky, které se přečtou.</value>
+  </data>
+  <data name="ExtractionSection_SavedExtractions" xml:space="preserve">
+    <value>Uložené extrakce</value>
+  </data>
+  <data name="ExtractionSection_UpdateSearchesTheNotesAgainAnd" xml:space="preserve">
+    <value>«Aktualizovat» znovu prohledá poznámky a napíše extrakci s modelem vybraným výše (ostatní pole patří extrakci). Pokud nikdo nezměnil její text, nahradí se a předchozí zůstane v její historii; jinak se vytvoří nová poznámka.</value>
+  </data>
+  <data name="ExtractionSection_NoExtractionWasSavedInThis" xml:space="preserve">
+    <value>V tomto repozitáři zatím nebyla uložena žádná extrakce.</value>
+  </data>
+  <data name="ExtractionSection_ItsHeaderWasRemovedItCan" xml:space="preserve">
+    <value>Jeho hlavička byla odstraněna: nelze ji aktualizovat.</value>
+  </data>
+  <data name="ExtractionSection_HeaderRemoved" xml:space="preserve">
+    <value>záhlaví odstraněno</value>
+  </data>
+  <data name="ExtractionSection_Open" xml:space="preserve">
+    <value>Otevřít</value>
+  </data>
+  <data name="ExtractionSection_Update" xml:space="preserve">
+    <value>Aktualizovat</value>
+  </data>
+  <data name="ExtractionSection_Refresh" xml:space="preserve">
+    <value>Aktualizovat</value>
+  </data>
+  <data name="ExtractionSection_SearchingTheNotesAgainToSee" xml:space="preserve">
+    <value>Opětovné prohledávání poznámek, aby bylo vidět, co se změnilo…</value>
+  </data>
+  <data name="ExtractionSection_1NewSource" xml:space="preserve">
+    <value>1 nový zdroj</value>
+  </data>
+  <data name="ExtractionSection_NewSources" xml:space="preserve">
+    <value>{0} nových zdrojů</value>
+  </data>
+  <data name="ExtractionSection_Changed" xml:space="preserve">
+    <value>{0} změněno</value>
+  </data>
+  <data name="ExtractionSection_NoLongerRead" xml:space="preserve">
+    <value>{0} už se nečte</value>
+  </data>
+  <data name="ExtractionSection_Since" xml:space="preserve">
+    <value>Od{0}: {1}.</value>
+  </data>
+  <data name="ExtractionSection_NoSourceChangedSince" xml:space="preserve">
+    <value>Žádný zdroj se nezměnil od{0}.</value>
+  </data>
+  <data name="ExtractionSection_About" xml:space="preserve">
+    <value>, asi {0}</value>
+  </data>
+  <data name="ExtractionSection_WritingItTakes1CallTo" xml:space="preserve">
+    <value>Napsání vyžaduje 1 volání {0}{1}.</value>
+  </data>
+  <data name="ExtractionSection_WritingItTakesCallsTo" xml:space="preserve">
+    <value>Napsání vyžaduje {0:N0} volání {1}{2}.</value>
+  </data>
+  <data name="ExtractionSection_ItsTextIsReplacedInThe" xml:space="preserve">
+    <value>Jeho text se nahradí v #{0}; aktuální zůstane v jeho Historii.</value>
+  </data>
+  <data name="ExtractionSection_WasEditedAfterKNoteWroteIt" xml:space="preserve">
+    <value>#{0} byla upravena poté, co ji KNote napsal: nemění se, aktualizace jde do nové poznámky s ní propojené.</value>
+  </data>
+  <data name="ExtractionSection_UpdateIt" xml:space="preserve">
+    <value>Aktualizovat ji?</value>
+  </data>
+  <data name="ExtractionSection_WriteItAgainAnyway" xml:space="preserve">
+    <value>Přesto ji napsat znovu?</value>
+  </data>
+  <data name="AiAction_TheseKindsOfChange" xml:space="preserve">
+    <value>tyto druhy změn</value>
+  </data>
+  <data name="AiAction_DonTAskAgainForIn" xml:space="preserve">
+    <value>V této konverzaci se již neptat na {0}</value>
+  </data>
+  <data name="AiAction_TextAddedToNotes" xml:space="preserve">
+    <value>text přidaný do poznámek</value>
+  </data>
+  <data name="AiAction_ReplacingTheTextOfNotes" xml:space="preserve">
+    <value>nahrazování textu poznámek</value>
+  </data>
+  <data name="AiAction_MovingNotes" xml:space="preserve">
+    <value>přesun poznámek</value>
+  </data>
+  <data name="AiAction_FilesAttachedToNotes" xml:space="preserve">
+    <value>soubory přiložené k poznámkám</value>
+  </data>
+  <data name="AiAction_EmailAlarms" xml:space="preserve">
+    <value>e-mailová upozornění</value>
+  </data>
+  <data name="AiAction_NoteRelations" xml:space="preserve">
+    <value>vztahy poznámek</value>
+  </data>
+  <data name="AiAction_NewFolders" xml:space="preserve">
+    <value>nové složky</value>
+  </data>
+  <data name="AiAction_SummariesAndTranslationsOfDocuments" xml:space="preserve">
+    <value>shrnutí a překlady dokumentů</value>
+  </data>
+  <data name="AiAction_ExtractionsOfKnowledge" xml:space="preserve">
+    <value>extrakce znalostí</value>
+  </data>
+  <data name="AiAction_KnowledgeCardsProposed" xml:space="preserve">
+    <value>navržené karty znalostí</value>
+  </data>
+  <data name="AiAction_ThisKindOfChange" xml:space="preserve">
+    <value>tento druh změny</value>
+  </data>
+  <data name="AiAction_MoreCharacters" xml:space="preserve">
+    <value>{0}… (dalších {1} znaků)</value>
+  </data>
+  <data name="AiAction_WhatItHasNowIsReplaced" xml:space="preserve">
+    <value>{0}. **To, co má teď, se nahradí**: můžete to vrátit z karty «Historie» poznámky, dokud se tato verze uchovává. Nový text:&#xA;&#xA;{1}</value>
+  </data>
+  <data name="AiAction_Started" xml:space="preserve">
+    <value>▶ Spuštěno: {0}</value>
+  </data>
+  <data name="AiAction_Started2" xml:space="preserve">
+    <value>▶ Spuštěno ({0}): {1}</value>
+  </data>
+  <data name="AiAction_Rejected" xml:space="preserve">
+    <value>✖ Odmítnuto: {0}</value>
+  </data>
+  <data name="AiAction_NotConfirmed" xml:space="preserve">
+    <value>✖ Nepotvrzeno: {0}</value>
+  </data>
+  <data name="KnowledgeSection_WithoutClass" xml:space="preserve">
+    <value>Bez třídy</value>
+  </data>
+  <data name="KnowledgeSection_Archived" xml:space="preserve">
+    <value>Archivováno</value>
+  </data>
+  <data name="KnowledgeSection_WriteNow" xml:space="preserve">
+    <value>Napsat teď</value>
+  </data>
+  <data name="KnowledgeSection_UpdateNow" xml:space="preserve">
+    <value>Aktualizovat teď</value>
+  </data>
+  <data name="KnowledgeSection_ChooseACard" xml:space="preserve">
+    <value>Vyberte kartu.</value>
+  </data>
+  <data name="KnowledgeSection_NoCardsYetNewCardCreates" xml:space="preserve">
+    <value>Zatím žádné karty: «Nová karta…» vytvoří první.</value>
+  </data>
+  <data name="KnowledgeSection_TheCardsOfTheKnowledgeBase" xml:space="preserve">
+    <value>Karty znalostní báze: poznámky, které KNote píše z poznámek, jež mluví o nějakém tématu, a cituje je. Číst je může kdokoli; ProjectManager je vytváří, píše a archivuje. «People's notes» karty je pro lidi: KNote je nikdy nemění.</value>
+  </data>
+  <data name="KnowledgeSection_HowTheCardsAreWrittenTheir" xml:space="preserve">
+    <value>Jak se karty píší: jejich jazyk (prázdné: jazyk poznámek), slova jejich aktuálního stavu a nejvyšší počet poznámek, které karta přečte.</value>
+  </data>
+  <data name="KnowledgeSection_NewCard" xml:space="preserve">
+    <value>Nová karta…</value>
+  </data>
+  <data name="KnowledgeSection_OpenTheCatalog" xml:space="preserve">
+    <value>Otevřít katalog</value>
+  </data>
+  <data name="KnowledgeSection_Archive" xml:space="preserve">
+    <value>Archivovat</value>
+  </data>
+  <data name="KnowledgeSection_Reactivate" xml:space="preserve">
+    <value>Znovu aktivovat</value>
+  </data>
+  <data name="KnowledgeSection_SearchingTheNotesOfTheCard" xml:space="preserve">
+    <value>Prohledávání poznámek karty…</value>
+  </data>
+  <data name="KnowledgeSection_ManagingTheKnowledgeBase" xml:space="preserve">
+    <value>Správa znalostní báze</value>
+  </data>
+  <data name="KnowledgeSection_1Card" xml:space="preserve">
+    <value>1 karta</value>
+  </data>
+  <data name="KnowledgeSection_Cards" xml:space="preserve">
+    <value>{0:N0} karet</value>
+  </data>
+  <data name="KnowledgeSection_Archived2" xml:space="preserve">
+    <value>{0:N0} archivováno</value>
+  </data>
+  <data name="KnowledgeSection_NotWrittenYet" xml:space="preserve">
+    <value>{0:N0} ještě nenapsáno</value>
+  </data>
+  <data name="KnowledgeSection_EditedByHand" xml:space="preserve">
+    <value>{0:N0} ručně upraveno</value>
+  </data>
+  <data name="KnowledgeSection_NotWrittenYet2" xml:space="preserve">
+    <value>Zatím nenapsáno</value>
+  </data>
+  <data name="KnowledgeSection_EditedByHandKept" xml:space="preserve">
+    <value>Upraveno ručně (zachováno)</value>
+  </data>
+  <data name="KnowledgeSection_EditedByHand2" xml:space="preserve">
+    <value>Upraveno ručně</value>
+  </data>
+  <data name="KnowledgeSection_1NoteToRead" xml:space="preserve">
+    <value>1 poznámka k přečtení</value>
+  </data>
+  <data name="KnowledgeSection_NotesToRead" xml:space="preserve">
+    <value>{0} poznámek ke čtení</value>
+  </data>
+  <data name="KnowledgeSection_IsArchivedReactivateItToWrite" xml:space="preserve">
+    <value>«{0}» je archivovaná: pomocí «Znovu aktivovat» ji znovu napíšete.</value>
+  </data>
+  <data name="KnowledgeSection_WasEditedByHandKNoteNo" xml:space="preserve">
+    <value>«{0}» byla upravena ručně: KNote ji už sám nepíše. «Přepsat» ji napíše znovu ze všech jejích poznámek (upravený text zůstane v historii).</value>
+  </data>
+  <data name="KnowledgeSection_RewriteFromAllItsNotesThe" xml:space="preserve">
+    <value>Přepsat «{0}» ze všech jejích poznámek?&#xA;&#xA;AI znovu napíše její aktuální stav, fakta, časovou osu a otevřené otázky; «People's notes» zůstane, jak je, a aktuální text zůstane v historii poznámky.</value>
+  </data>
+  <data name="KnowledgeSection_Rewrite" xml:space="preserve">
+    <value>Přepsat</value>
+  </data>
+  <data name="KnowledgeSection_ArchiveItIsNoLongerBrought" xml:space="preserve">
+    <value>Archivovat «{0}»?&#xA;&#xA;Už se nebude aktualizovat; stále se prohledává a cituje a katalog ji uvádí zvlášť. «Znovu aktivovat» ji opět zaktivní.</value>
+  </data>
+  <data name="KnowledgeSection_TheJob" xml:space="preserve">
+    <value>Úloha «{0}»</value>
+  </data>
+  <data name="KnowledgeSection_IsOffTheCardsAreOnly" xml:space="preserve">
+    <value>{0} je vypnuto: karty se píší jen pomocí «{1}». Admin to zapne v Úlohách na pozadí.</value>
+  </data>
+  <data name="KnowledgeSection_IsOnLastRun" xml:space="preserve">
+    <value>{0} je zapnuto · poslední běh: {1}</value>
+  </data>
+  <data name="KnowledgeSection_IsNotTheNumberOfA" xml:space="preserve">
+    <value>«{0}» není číslo poznámky: pište je jako #12, #34.</value>
+  </data>
+  <data name="RepositoryRef_Repository" xml:space="preserve">
+    <value>Repozitář {0}</value>
+  </data>
+  <data name="RepositoryRef_ProviderIsInvalidSupportedProvidersAre" xml:space="preserve">
+    <value>Poskytovatel je neplatný. (Podporovaní poskytovatelé jsou Microsoft.Data.SqlClient nebo Microsoft.Data.Sqlite.</value>
+  </data>
+  <data name="RepositoryRef_ResourcesRootPathDirectoryDoesNot" xml:space="preserve">
+    <value>Kořenový adresář zdrojů neexistuje.</value>
+  </data>
+  <data name="RepositoryRef_ORMIsInvalidSupportedORMsAre" xml:space="preserve">
+    <value>ORM je neplatné. (Podporovaná ORM jsou Dapper nebo EntityFramework.</value>
+  </data>
+  <data name="RepositoryRef_DatabaseDirectoryAndFileNameCannot" xml:space="preserve">
+    <value>Adresář a název souboru databáze nesmí být prázdné.</value>
+  </data>
+  <data name="RepositoryRef_DatabaseDirectoryDoesNotExist" xml:space="preserve">
+    <value>Adresář databáze neexistuje.</value>
+  </data>
+  <data name="RepositoryRef_DatabaseAndSqlServerNameCannot" xml:space="preserve">
+    <value>Název databáze a SQL serveru nesmí být prázdné.</value>
+  </data>
+  <data name="NoteTask_ModificationDateCannotBeGreaterThan" xml:space="preserve">
+    <value>Datum změny nemůže být pozdější než datum vytvoření </value>
+  </data>
+  <data name="NoteTask_TheEndDateCannotBeHigher" xml:space="preserve">
+    <value>Datum konce nemůže být pozdější než datum začátku</value>
+  </data>
+  <data name="NoteTask_TheStartDateCannotBeHigher" xml:space="preserve">
+    <value>Datum začátku nemůže být pozdější než datum vyřešení </value>
+  </data>
+  <data name="NoteTask_IfTheResolvedIndicatorIsActive" xml:space="preserve">
+    <value>Pokud je aktivní indikátor vyřešení, musíte zadat datum vyřešení </value>
+  </data>
+  <data name="KnowledgeCandidateSection_Candidates" xml:space="preserve">
+    <value>Kandidáti</value>
+  </data>
+  <data name="KnowledgeCandidateSection_SubjectsThatCouldHaveACard" xml:space="preserve">
+    <value>Témata, která by mohla mít kartu, nalezená v poznámkách bez AI: termíny glosáře, jména opakovaná v mnoha poznámkách a skupiny podobných poznámek; a ta, která lidé navrhnou z extrakce. ProjectManager je přijme (karta se vytvoří), přidá jejich poznámky k existující kartě, nebo je zamítne (už se znovu nenajdou).</value>
+  </data>
+  <data name="KnowledgeCandidateSection_Accept" xml:space="preserve">
+    <value>Přijmout…</value>
+  </data>
+  <data name="KnowledgeCandidateSection_AcceptCandidate" xml:space="preserve">
+    <value>Přijmout kandidáta</value>
+  </data>
+  <data name="KnowledgeCandidateSection_Dismiss" xml:space="preserve">
+    <value>Zamítnout</value>
+  </data>
+  <data name="KnowledgeCandidateSection_OpenNote" xml:space="preserve">
+    <value>Otevřít poznámku</value>
+  </data>
+  <data name="KnowledgeCandidateSection_OpenExtraction" xml:space="preserve">
+    <value>Otevřít extrakci</value>
+  </data>
+  <data name="KnowledgeCandidateSection_ThereAreNoCandidatesNow" xml:space="preserve">
+    <value>Nyní nejsou žádní kandidáti.</value>
+  </data>
+  <data name="KnowledgeCandidateSection_TheNotesWereNotLookedAt" xml:space="preserve">
+    <value>Poznámky ještě nebyly prohlédnuty: úloha «Znalostní báze» to dělá jednou denně, když je zapnutá.</value>
+  </data>
+  <data name="KnowledgeCandidateSection_ProposeAsKnowledgeCard" xml:space="preserve">
+    <value>Navrhnout jako znalostní kartu…</value>
+  </data>
+  <data name="KnowledgeCandidateSection_ProposeAsKnowledgeCard2" xml:space="preserve">
+    <value>Navrhnout jako znalostní kartu</value>
+  </data>
+  <data name="KnowledgeCandidateSection_TheSubjectOfTheCardThe" xml:space="preserve">
+    <value>Téma karty. Karta by začínala z poznámek, které tato extrakce přečetla. ProjectManager o tom rozhoduje v «Znalostní báze» mezi kandidáty.</value>
+  </data>
+  <data name="KnowledgeCandidateSection_LastSearchNotesRead" xml:space="preserve">
+    <value>poslední hledání {0:yyyy-MM-dd HH:mm}, přečteno {1:N0} poznámek</value>
+  </data>
+  <data name="KnowledgeCandidateSection_Glossary" xml:space="preserve">
+    <value>Glosář</value>
+  </data>
+  <data name="KnowledgeCandidateSection_RepeatedName" xml:space="preserve">
+    <value>Opakovaný název</value>
+  </data>
+  <data name="KnowledgeCandidateSection_SimilarNotes" xml:space="preserve">
+    <value>Podobné poznámky</value>
+  </data>
+  <data name="KnowledgeCandidateSection_Extraction" xml:space="preserve">
+    <value>Extrakce #{0}</value>
+  </data>
+  <data name="KnowledgeCandidateSection_FromTheAssistant" xml:space="preserve">
+    <value>Od asistenta</value>
+  </data>
+  <data name="KnowledgeCandidateSection_ItHasNoNotesToStart" xml:space="preserve">
+    <value>Nemá žádné výchozí poznámky: KNote je hledá podle názvu karty.</value>
+  </data>
+  <data name="KnowledgeCandidateSection_ItStartsFromItsNote" xml:space="preserve">
+    <value>Začíná od své poznámky.</value>
+  </data>
+  <data name="KnowledgeCandidateSection_ItStartsFromItsNotes" xml:space="preserve">
+    <value>Začíná od svých {0} poznámek.</value>
+  </data>
+  <data name="KnowledgeCandidateSection_ItStartsFromOfItsNotes" xml:space="preserve">
+    <value>Začíná od {0} ze svých {1:N0} poznámek.</value>
+  </data>
+  <data name="KnowledgeCandidateSection_WhenKNoteWritesItItAlso" xml:space="preserve">
+    <value> Když ji KNote píše, hledá i ostatní podle jejího názvu.</value>
+  </data>
+  <data name="KnowledgeCandidateSection_DismissKNoteDoesnTProposeIt" xml:space="preserve">
+    <value>Zamítnout «{0}»?&#xA;&#xA;KNote ho znovu nenavrhne a zde to nelze vrátit. Kartu s tímto názvem lze stále vytvořit pomocí «{1}».</value>
+  </data>
+  <data name="KnowledgeCandidateSection_ProposedAProjectManagerDecidesItIn" xml:space="preserve">
+    <value>«{0}» navrženo: rozhodne o tom ProjectManager v «Znalostní báze».</value>
+  </data>
+  <data name="KnowledgeReview_ToReview" xml:space="preserve">
+    <value>Ke kontrole</value>
+  </data>
+  <data name="KnowledgeReview_WhatAsksForTheAttentionOf" xml:space="preserve">
+    <value>Co vyžaduje pozornost odpovědné osoby: rozpory mezi poznámkami karty, ručně upravené karty, které už KNote nepíše, a karty, jejichž poznámky se dlouho nemění.</value>
+  </data>
+  <data name="KnowledgeReview_NothingToReview" xml:space="preserve">
+    <value>Není co kontrolovat.</value>
+  </data>
+  <data name="KnowledgeReview_MarkAsReviewed" xml:space="preserve">
+    <value>Označit jako zkontrolované</value>
+  </data>
+  <data name="KnowledgeReview_KeepAsEdited" xml:space="preserve">
+    <value>Ponechat upravenou</value>
+  </data>
+  <data name="KnowledgeReview_Keep" xml:space="preserve">
+    <value>Ponechat</value>
+  </data>
+  <data name="KnowledgeReview_OpenCard" xml:space="preserve">
+    <value>Otevřít kartu</value>
+  </data>
+  <data name="KnowledgeReview_ItIsMarkedReviewedInThe" xml:space="preserve">
+    <value>V kartě se označí «(zkontrolováno)» a opustí «Ke kontrole», dokud se jeho poznámky nezmění.</value>
+  </data>
+  <data name="KnowledgeReview_WhyOptional" xml:space="preserve">
+    <value>Proč (volitelné)</value>
+  </data>
+  <data name="KnowledgeReview_WrittenInPeopleSNotesOf" xml:space="preserve">
+    <value>Zapsáno do «People's notes» karty s citací rozporu: kdo kartu čte, uvidí ho, a AI ho vezme v úvahu, až ji bude příště psát.</value>
+  </data>
+  <data name="KnowledgeReview_CardEditedByHand" xml:space="preserve">
+    <value>ručně upravená karta</value>
+  </data>
+  <data name="KnowledgeReview_CardsEditedByHand" xml:space="preserve">
+    <value>ručně upravené karty</value>
+  </data>
+  <data name="KnowledgeReview_ProposalToArchive" xml:space="preserve">
+    <value>návrh k archivaci</value>
+  </data>
+  <data name="KnowledgeReview_ProposalsToArchive" xml:space="preserve">
+    <value>návrhy k archivaci</value>
+  </data>
+  <data name="KnowledgeReview_Contradiction" xml:space="preserve">
+    <value>Rozpor</value>
+  </data>
+  <data name="KnowledgeReview_ProposalToArchive2" xml:space="preserve">
+    <value>Návrh na archivaci</value>
+  </data>
+  <data name="KnowledgeReview_KNoteNoLongerWritesItOn" xml:space="preserve">
+    <value>KNote ji již sám nepíše: «Přepsat» ji napíše znovu, «Ponechat upravenou» ji nechá, jak je.</value>
+  </data>
+  <data name="KnowledgeReview_ItsNotesHavenTChangedSince" xml:space="preserve">
+    <value>Jeho poznámky se nezměnily od {0:yyyy-MM-dd}: «Archivujte» ho, nebo ho «Ponechte» aktivní.</value>
+  </data>
+  <data name="KnowledgeReview_ItsNotesHavenTChangedFor" xml:space="preserve">
+    <value>Jeho poznámky se dlouho nezměnily: «Archivujte» ho, nebo ho «Ponechte» aktivní.</value>
+  </data>
+  <data name="KnowledgeReview_KeepAsItWasEditedKNote" xml:space="preserve">
+    <value>Ponechat «{0}» tak, jak byla upravena?&#xA;&#xA;KNote ji sám nepíše a opustí «Ke kontrole». Pokud ji někdo znovu upraví, vrátí se sem; «Přepsat» z ní opět udělá kartu KNote.</value>
+  </data>
+  <data name="KnowledgeReview_KeepActiveItIsNotProposed" xml:space="preserve">
+    <value>Ponechat «{0}» aktivní?&#xA;&#xA;Po dobu {1} měsíců se znovu nenavrhne k archivaci.</value>
+  </data>
+  <data name="AiProviderRef_HostIsRequiredForTheOllama" xml:space="preserve">
+    <value>Pro poskytovatele Ollama je hostitel povinný.</value>
+  </data>
+  <data name="AiProviderRef_TheContextSizeMustBeBetween" xml:space="preserve">
+    <value>Velikost kontextu musí být mezi {0} a {1} tokeny.</value>
+  </data>
+  <data name="SavedNotesFilter_SavedFilters" xml:space="preserve">
+    <value>Uložené filtry</value>
+  </data>
+  <data name="SavedNotesFilter_NoSavedFilters" xml:space="preserve">
+    <value>(žádné uložené filtry)</value>
+  </data>
+  <data name="SavedNotesFilter_Save" xml:space="preserve">
+    <value>Uložit</value>
+  </data>
+  <data name="SavedNotesFilter_SaveAsNew" xml:space="preserve">
+    <value>Uložit jako nový ...</value>
+  </data>
+  <data name="SavedNotesFilter_Rename" xml:space="preserve">
+    <value>Přejmenovat ...</value>
+  </data>
+  <data name="SavedNotesFilter_Delete" xml:space="preserve">
+    <value>Odstranit ...</value>
+  </data>
+  <data name="SavedNotesFilter_YourSavedFiltersInThisRepository" xml:space="preserve">
+    <value>Vaše uložené filtry v tomto repozitáři. Výběrem se filtr použije.</value>
+  </data>
+  <data name="SavedNotesFilter_SaveTheChangesInTheFilter" xml:space="preserve">
+    <value>Uložit změny ve zvoleném filtru</value>
+  </data>
+  <data name="SavedNotesFilter_SaveTheCriteriaOfThisPanel" xml:space="preserve">
+    <value>Uložit kritéria tohoto panelu jako nový filtr</value>
+  </data>
+  <data name="SavedNotesFilter_RenameOrDeleteTheFilterChosen" xml:space="preserve">
+    <value>Přejmenovat nebo odstranit zvolený filtr</value>
+  </data>
+  <data name="SavedNotesFilter_NewSavedFilter" xml:space="preserve">
+    <value>Nový uložený filtr</value>
+  </data>
+  <data name="SavedNotesFilter_OnlyYouSeeItInBoth" xml:space="preserve">
+    <value>Vidíte to jen vy, v obou aplikacích.</value>
+  </data>
+  <data name="SavedNotesFilter_RenameFilter" xml:space="preserve">
+    <value>Přejmenovat filtr</value>
+  </data>
+  <data name="SavedNotesFilter_TheNameOfTheFilterIs" xml:space="preserve">
+    <value>Název filtru je povinný.</value>
+  </data>
+  <data name="SavedNotesFilter_TheSavedFilterDoesNotExist" xml:space="preserve">
+    <value>Uložený filtr neexistuje.</value>
+  </data>
+  <data name="SavedNotesFilter_TheNameOfTheFilterCan" xml:space="preserve">
+    <value>Název filtru nemůže být delší než {0} znaků.</value>
+  </data>
+  <data name="SavedNotesFilter_YouAlreadyHaveAFilterCalled" xml:space="preserve">
+    <value>Už máte filtr s názvem «{0}».</value>
+  </data>
+  <data name="SavedNotesFilter_AreYouSureYouWantTo" xml:space="preserve">
+    <value>Opravdu chcete smazat uložený filtr «{0}»?</value>
+  </data>
+  <data name="SavedNotesFilter_TheFilterHasNotBeenApplied" xml:space="preserve">
+    <value>Filtr «{0}» nebyl použit, protože jeho část už neexistuje: {1}. Zkontrolujte ostatní kritéria a použijte ho, nebo ho uložte, aby zůstal tak, jak je teď.</value>
+  </data>
+  <data name="SavedNotesFilter_TheFilterHasATextIn" xml:space="preserve">
+    <value>Filtr «{0}» má text v «Mluví o…», který se nepoužije: tento repozitář teď nemůže hledat podle významu.</value>
+  </data>
+  <data name="SavedNotesFilter_TheFolder" xml:space="preserve">
+    <value>složka «{0}»</value>
+  </data>
+  <data name="SavedNotesFilter_TheNoteType" xml:space="preserve">
+    <value>typ poznámky «{0}»</value>
+  </data>
+  <data name="SavedNotesFilter_TheAttribute" xml:space="preserve">
+    <value>atribut «{0}»</value>
+  </data>
+  <data name="NoteClassification_ClassifyDoubtfulNotesWithAI" xml:space="preserve">
+    <value>Klasifikovat sporné poznámky pomocí AI…</value>
+  </data>
+  <data name="NoteClassification_1DoubtfulNote" xml:space="preserve">
+    <value>1 sporná poznámka</value>
+  </data>
+  <data name="NoteClassification_DoubtfulNotes" xml:space="preserve">
+    <value>{0:N0} pochybných poznámek</value>
+  </data>
+  <data name="NoteClassification_CanBeAskedToTheAI" xml:space="preserve">
+    <value>{0} lze požádat AI.</value>
+  </data>
+  <data name="NoteClassification_CanBeAskedToTheAI2" xml:space="preserve">
+    <value>{0} lze požádat AI: prvních {1} teď, zbytek v dalším běhu.</value>
+  </data>
+  <data name="NoteClassification_TheAIWillClassifyIn1" xml:space="preserve">
+    <value>AI zařadí {0} v 1 volání modelu {1}. </value>
+  </data>
+  <data name="NoteClassification_TheAIWillClassifyInCalls" xml:space="preserve">
+    <value>AI zařadí {0} v {1} voláních modelu {2}. </value>
+  </data>
+  <data name="NoteClassification_ItReadsTheTopicTheFolder" xml:space="preserve">
+    <value>Čte téma, složku, typ, štítky a začátek textu každé poznámky. Její odpovědi se pamatují, dokud se poznámky nezmění.</value>
+  </data>
+  <data name="NoteClassification_AskingTheAIBatchOf" xml:space="preserve">
+    <value>Dotazování AI: dávka {0} z {1}…</value>
+  </data>
+  <data name="NoteClassification_TheAIClassifiedOf" xml:space="preserve">
+    <value>AI zařadila {0} z {1}.</value>
+  </data>
+  <data name="NoteClassification_1BatchFailedThoseNotesStay" xml:space="preserve">
+    <value> 1 dávka selhala: tyto poznámky zůstávají sporné.</value>
+  </data>
+  <data name="NoteClassification_BatchesFailedThoseNotesStayDoubtful" xml:space="preserve">
+    <value> {0} dávek selhalo: tyto poznámky zůstávají sporné.</value>
+  </data>
+  <data name="NoteRelevance_TheNotesModifiedInThePeriod" xml:space="preserve">
+    <value>Poznámky změněné v období nebo s aktivitou úkolů v něm (úkol, který začal nebo skončil), ze složky a jejích podsložek, s klíčovými slovy a o tom, co říká «Mluví o…», pokud je uvedeno. Každá je zahrnuta, sporná nebo vynechána, s uvedením důvodu; vlastní poznámky KNote jsou vždy vynechány. «Zkontrolovat výběr» je zobrazí a umožní je změnit: změny se zapamatují pro další shrnutí, aniž by se poznámky měnily.</value>
+  </data>
+  <data name="NoteRelevance_KNoteSOwnNotesAreNot" xml:space="preserve">
+    <value>Vlastní poznámky KNote nejsou ve výběru.</value>
+  </data>
+  <data name="NoteRelevance_NoNoteWasModifiedOrHad" xml:space="preserve">
+    <value>S těmito filtry nebyla v období změněna žádná poznámka ani neměla aktivitu úkolů.</value>
+  </data>
+  <data name="NoteRelevance_InDoubtfulOut" xml:space="preserve">
+    <value>{0:N0} uvnitř, {1:N0} pochybných, {2:N0} venku.</value>
+  </data>
+  <data name="NoteRelevance_OfNotesWouldGoIntoThe" xml:space="preserve">
+    <value>{0:N0} z {1:N0} poznámek by šlo do shrnutí</value>
+  </data>
+  <data name="GlossaryProposalSection_ProposedTerms" xml:space="preserve">
+    <value>Navržené termíny</value>
+  </data>
+  <data name="GlossaryProposalSection_TermsTheAIFoundInThe" xml:space="preserve">
+    <value>Termíny, které AI našla v poznámkách při psaní znalostních karet, a jiné názvy karty navržené lidmi. Nic se nedostane do glosáře, dokud to ProjectManager nepřijme; zamítnutý termín se znovu nenavrhuje.</value>
+  </data>
+  <data name="GlossaryProposalSection_ThereAreNoProposedTermsNow" xml:space="preserve">
+    <value>Nyní nejsou žádné navržené termíny.</value>
+  </data>
+  <data name="GlossaryProposalSection_Accept" xml:space="preserve">
+    <value>Přijmout</value>
+  </data>
+  <data name="GlossaryProposalSection_Edit" xml:space="preserve">
+    <value>Upravit…</value>
+  </data>
+  <data name="GlossaryProposalSection_EditAndAccept" xml:space="preserve">
+    <value>Upravit a přijmout</value>
+  </data>
+  <data name="GlossaryProposalSection_DecidingTheProposedTerms" xml:space="preserve">
+    <value>Rozhodování o navržených termínech</value>
+  </data>
+  <data name="GlossaryProposalSection_Term" xml:space="preserve">
+    <value>Termín</value>
+  </data>
+  <data name="GlossaryProposalSection_OtherWayOfWritingIt" xml:space="preserve">
+    <value>Jiný způsob zápisu</value>
+  </data>
+  <data name="GlossaryProposalSection_Meaning" xml:space="preserve">
+    <value>Význam</value>
+  </data>
+  <data name="GlossaryProposalSection_AlsoWrittenAs" xml:space="preserve">
+    <value>Také psáno jako</value>
+  </data>
+  <data name="GlossaryProposalSection_SeparatedByCommas" xml:space="preserve">
+    <value>Oddělené čárkami.</value>
+  </data>
+  <data name="GlossaryProposalSection_AnotherWayOfWriting" xml:space="preserve">
+    <value>Jiný způsob zápisu «{0}»</value>
+  </data>
+  <data name="GlossaryProposalSection_ThatIsNotInTheGlossary" xml:space="preserve">
+    <value>, který ještě není v glosáři: potřebuje význam</value>
+  </data>
+  <data name="GlossaryProposalSection_Card" xml:space="preserve">
+    <value>Karta «{0}»</value>
+  </data>
+  <data name="GlossaryProposalSection_Of" xml:space="preserve">
+    <value>{0} z «{1}»</value>
+  </data>
+  <data name="GlossaryProposalSection_CanTBeAnotherWayOf" xml:space="preserve">
+    <value>«{0}» nemůže být jiným způsobem jeho zápisu. {1}</value>
+  </data>
+  <data name="GlossaryProposalSection_NeedsAMeaningToBeAdded" xml:space="preserve">
+    <value>«{0}» potřebuje význam, aby mohl být přidán do glosáře.</value>
+  </data>
+  <data name="GlossaryProposalSection_IsInTheGlossaryNow" xml:space="preserve">
+    <value>«{0}» je teď v glosáři.</value>
+  </data>
+  <data name="GlossaryProposalSection_IsInTheGlossaryNowAs" xml:space="preserve">
+    <value>«{0}» je teď v glosáři jako jiný způsob zápisu «{1}».</value>
+  </data>
+  <data name="GlossaryProposalSection_DismissedTheAIDoesnTPropose" xml:space="preserve">
+    <value>«{0}» zamítnuto: AI ho znovu nenavrhne. Stále ho lze zapsat do poznámky glosáře.</value>
+  </data>
+  <data name="KnowledgeAdd_AddToACard" xml:space="preserve">
+    <value>Přidat ke kartě…</value>
+  </data>
+  <data name="KnowledgeAdd_AddToACard2" xml:space="preserve">
+    <value>Přidat ke kartě</value>
+  </data>
+  <data name="KnowledgeAdd_Add" xml:space="preserve">
+    <value>Přidat</value>
+  </data>
+  <data name="KnowledgeAdd_Card" xml:space="preserve">
+    <value>Karta</value>
+  </data>
+  <data name="KnowledgeAdd_TheCardReadsTheseNotesBesides" xml:space="preserve">
+    <value>Karta čte tyto poznámky kromě svých vlastních. Nyní se nic nepíše.</value>
+  </data>
+  <data name="KnowledgeAdd_ThereIsNoActiveCardTo" xml:space="preserve">
+    <value>Není žádná aktivní karta, ke které by je šlo přidat: «Nová karta…» ji vytvoří.</value>
+  </data>
+  <data name="KnowledgeAdd_TheNotesOfTheCandidate" xml:space="preserve">
+    <value>Poznámky kandidáta «{0}»</value>
+  </data>
+  <data name="KnowledgeAdd_TheNotesOfTheExtraction" xml:space="preserve">
+    <value>Poznámky extrakce #{0} {1}</value>
+  </data>
+  <data name="KnowledgeAdd_ProposeForTheGlossaryAsAnother" xml:space="preserve">
+    <value>Navrhnout «{0}» do glosáře jako jiný způsob zápisu «{1}»</value>
+  </data>
+  <data name="KnowledgeAdd_WaitsInOfTheGlossary" xml:space="preserve">
+    <value> «{0}» čeká v «{1}» glosáře.</value>
+  </data>
+  <data name="KnowledgeAdd_WasNotProposedItIsIn" xml:space="preserve">
+    <value> «{0}» nebylo navrženo: už je v glosáři, nebo se navrhované termíny právě měnily.</value>
+  </data>
+  <data name="KnowledgeAdd_NoNoteAdded" xml:space="preserve">
+    <value>nepřidána žádná poznámka</value>
+  </data>
+  <data name="KnowledgeAdd_1NoteAdded" xml:space="preserve">
+    <value>1 poznámka přidána</value>
+  </data>
+  <data name="KnowledgeAdd_NotesAdded" xml:space="preserve">
+    <value>{0} poznámek přidáno</value>
+  </data>
+  <data name="KnowledgeAdd_NoNoteToAdd" xml:space="preserve">
+    <value>žádná poznámka k přidání</value>
+  </data>
+  <data name="KnowledgeAdd_1NoteToAdd" xml:space="preserve">
+    <value>1 poznámka k přidání</value>
+  </data>
+  <data name="KnowledgeAdd_NotesToAdd" xml:space="preserve">
+    <value>{0} poznámek k přidání</value>
+  </data>
+  <data name="KnowledgeAdd_ItHasAlready" xml:space="preserve">
+    <value>{0:N0} už obsahuje</value>
+  </data>
+  <data name="KnowledgeAdd_LeftOutAtMostEachTime" xml:space="preserve">
+    <value>{0:N0} vynecháno (nejvýše {1} pokaždé a {2} vybraných pro kartu)</value>
+  </data>
+  <data name="KnowledgeAdd_TheCardWasEditedByHand" xml:space="preserve">
+    <value>Karta byla upravena ručně: čte je jen «{0}».</value>
+  </data>
+  <data name="KnowledgeAdd_ReadsThemOrTheJobKnowledge" xml:space="preserve">
+    <value>«{0}» je přečte, nebo úloha «Znalostní báze».</value>
+  </data>
+  <data name="KnowledgeAdd_Archived" xml:space="preserve">
+    <value> (archivováno)</value>
+  </data>
+  <data name="KnowledgeAdd_ItLooksLike" xml:space="preserve">
+    <value>Vypadá to jako {0}. </value>
+  </data>
+  <data name="KnowledgeAdd_IfItIsTheSameSubject" xml:space="preserve">
+    <value>Pokud jde o stejné téma, použijte tuto kartu místo jiné.</value>
+  </data>
+  <data name="KnowledgeAdd_IfItIsTheSameSubject2" xml:space="preserve">
+    <value>Pokud jde o stejné téma, nevytvářejte další kartu: «{0}» přidá její poznámky k té existující.</value>
+  </data>
+  <data name="DocumentTranslation_TheContextOfTheModelTokens" xml:space="preserve">
+    <value>Kontext modelu ({0} tokenů) je pro překlad příliš malý: dejte jeho poskytovateli větší «Velikost kontextu».</value>
+  </data>
+  <data name="FolderInfo_AFolderCannotBeTheParent" xml:space="preserve">
+    <value>Složka nemůže být nadřazenou sama sobě </value>
+  </data>
+  <data name="ResourceInfo_IfTheContentIsInThe" xml:space="preserve">
+    <value>Pokud je obsah v databázi, musíte zadat jeho obsah v base 64  </value>
+  </data>
+  <data name="NoteMinimal_TheFolderIdAttributeCannotBeEmpty" xml:space="preserve">
+    <value>Atribut FolderId nesmí být prázdný.</value>
+  </data>
+  <data name="NoteMinimal_ModificationDateCannotBeGreaterThan" xml:space="preserve">
+    <value>Datum změny nemůže být pozdější než datum vytvoření.</value>
+  </data>
+  <data name="TaskPanel_ItHasNoStartDateIts" xml:space="preserve">
+    <value>Nemá datum začátku: použije se datum vytvoření.</value>
+  </data>
+  <data name="TaskPanel_ItIsMarkedAsResolvedBut" xml:space="preserve">
+    <value>Je označen jako vyřešený, ale nemá datum konce: považuje se za otevřený.</value>
+  </data>
+  <data name="TaskPanel_ItHasAnEndDateBut" xml:space="preserve">
+    <value>Má datum konce, ale není označen jako vyřešený: považuje se za vyřešený.</value>
+  </data>
+  <data name="TaskPanel_ItsEndDateIsEarlierThan" xml:space="preserve">
+    <value>Jeho datum konce je dřívější než datum začátku: jeho doba trvání není platná.</value>
+  </data>
+  <data name="TaskPanel_StartsIn" xml:space="preserve">
+    <value>Začíná za {0}</value>
+  </data>
+  <data name="TaskPanel_OpenedToday" xml:space="preserve">
+    <value>Otevřeno dnes</value>
+  </data>
+  <data name="TaskPanel_Open" xml:space="preserve">
+    <value>Otevřít {0}</value>
+  </data>
+  <data name="TaskPanel_Late" xml:space="preserve">
+    <value>Zpoždění {0}</value>
+  </data>
+  <data name="TaskPanel_ResolvedLater" xml:space="preserve">
+    <value>Vyřešeno později</value>
+  </data>
+  <data name="TaskPanel_InvalidDuration" xml:space="preserve">
+    <value>Neplatná doba trvání</value>
+  </data>
+  <data name="TaskPanel_SameDay" xml:space="preserve">
+    <value>Stejný den</value>
+  </data>
+  <data name="TaskPanel_Took" xml:space="preserve">
+    <value>Trvání: {0}</value>
+  </data>
+  <data name="TaskPanel_DOverPlan" xml:space="preserve">
+    <value>{0} d nad plánem</value>
+  </data>
+  <data name="TaskPanel_DAheadOfPlan" xml:space="preserve">
+    <value>{0} d před plánem</value>
+  </data>
+  <data name="TaskPanel_OnTime" xml:space="preserve">
+    <value>Včas</value>
+  </data>
+  <data name="TaskPanel_InconsistentData" xml:space="preserve">
+    <value>Nekonzistentní data</value>
+  </data>
+  <data name="Noise_InByItsTag" xml:space="preserve">
+    <value>Zahrnuto díky štítku {0}</value>
+  </data>
+  <data name="Noise_OneOfKNoteSOwnNotes" xml:space="preserve">
+    <value>Jedna z vlastních poznámek KNote</value>
+  </data>
+  <data name="Noise_OutByItsTag" xml:space="preserve">
+    <value>Vynecháno díky štítku {0}</value>
+  </data>
+  <data name="Noise_ItsNoteTypeIsLeftOut" xml:space="preserve">
+    <value>Jeho typ poznámky je vynechán</value>
+  </data>
+  <data name="Noise_ItsFolderIsLeftOut" xml:space="preserve">
+    <value>Jeho složka je vynechána</value>
+  </data>
+  <data name="Noise_OfWouldBeLeftOutOf" xml:space="preserve">
+    <value>Z {0} by {1} bylo vynecháno ze shrnutí a {2} by do nich vstoupilo.</value>
+  </data>
+  <data name="Noise_ByTheirNoteType" xml:space="preserve">
+    <value>Podle jejich typu poznámky: {0}.</value>
+  </data>
+  <data name="Noise_ByTheirFolder" xml:space="preserve">
+    <value>Podle jejich složky: {0}.</value>
+  </data>
+  <data name="Noise_ByTheTag" xml:space="preserve">
+    <value>Podle štítku {0}: {1}.</value>
+  </data>
+  <data name="Noise_KNoteSOwnNotesAlwaysOut" xml:space="preserve">
+    <value>Vlastní poznámky KNote (vždy vynechány): {0}.</value>
+  </data>
+  <data name="Noise_KeptByTheTagAlthoughThe" xml:space="preserve">
+    <value>Ponechány díky štítku {0}, přestože by je zásada vynechala: {1}.</value>
+  </data>
+  <data name="Noise_TheNotesOfTheNoteTypes" xml:space="preserve">
+    <value>Poznámky vynechaných typů poznámek a složek se nikdy nedostanou do shrnutí. Složka se vynechává sama: její podsložky se zahrnou, pokud nejsou také vynechány. Poznámka se štítkem #NoKnowledge je vždy vynechána a poznámka s #Knowledge vždy zahrnuta, i když je její typ nebo složka vynechána. Vlastní poznámky KNote jsou vždy vynechány.</value>
+  </data>
+  <data name="AiWebSearch_SearchTheInternet" xml:space="preserve">
+    <value>Hledat na internetu</value>
+  </data>
+  <data name="AiWebSearch_InternetSearchIsOnWhatIs" xml:space="preserve">
+    <value>Hledání na internetu je zapnuté: hledaný text opustí tento počítač a dorazí do vyhledávání Anthropic, které účtuje každé hledání.</value>
+  </data>
+  <data name="AiWebSearch_InternetSearchIsOnWhatIs2" xml:space="preserve">
+    <value>Hledání na internetu je zapnuté: hledaný text opustí tento počítač a dorazí do vyhledávání OpenAI.</value>
+  </data>
+  <data name="AiWebSearch_InternetSearchIsOnWhatIs3" xml:space="preserve">
+    <value>Hledání na internetu je zapnuté: hledaný text opustí tento počítač a dorazí do webového vyhledávání ollama.com, i když model běží na tomto počítači.</value>
+  </data>
+  <data name="KMessage_TheMessageOrAlarmDateTime" xml:space="preserve">
+    <value>Zpráva nebo datum a čas alarmu je povinný.</value>
+  </data>
+  <data name="KMessage_TheMinutesAreMandatoryInTypes" xml:space="preserve">
+    <value>Minuty jsou povinné u typů periodických alarmů 'v minutách'.</value>
+  </data>
+  <data name="RelationSuggestion_TheyCiteEachOther" xml:space="preserve">
+    <value>Navzájem se citují</value>
+  </data>
+  <data name="RelationSuggestion_ThisNoteCitesIt" xml:space="preserve">
+    <value>Tato poznámka ji cituje</value>
+  </data>
+  <data name="RelationSuggestion_ItCitesThisNote" xml:space="preserve">
+    <value>Cituje tuto poznámku</value>
+  </data>
+  <data name="AiDocument_TheDocumentIsScannedItsShort" xml:space="preserve">
+    <value>Dokument je naskenovaný: jeho krátké shrnutí čeká na přepis jeho stránek.</value>
+  </data>
+  <data name="AiDocument_TheDocumentCanTBeRead" xml:space="preserve">
+    <value>Dokument nelze přečíst: je chráněný, zašifrovaný nebo poškozený.</value>
+  </data>
+  <data name="AiDocument_TheFileOfTheDocumentIs" xml:space="preserve">
+    <value>Soubor dokumentu není v této instalaci k dispozici.</value>
+  </data>
+  <data name="NoteComparer_ChangedNotShown" xml:space="preserve">
+    <value>Změněno (nezobrazeno)</value>
+  </data>
+  <data name="NoteComparer_Topic" xml:space="preserve">
+    <value>Téma</value>
+  </data>
+  <data name="NoteComparer_Folder" xml:space="preserve">
+    <value>Složka</value>
+  </data>
+  <data name="NoteComparer_Type" xml:space="preserve">
+    <value>Typ</value>
+  </data>
+  <data name="NoteComparer_Tags" xml:space="preserve">
+    <value>Štítky</value>
+  </data>
+  <data name="NoteComparer_Priority" xml:space="preserve">
+    <value>Priorita</value>
+  </data>
+  <data name="NoteComparer_DescriptionFormat" xml:space="preserve">
+    <value>Formát popisu</value>
+  </data>
+  <data name="NoteComparer_DescriptionBlocked" xml:space="preserve">
+    <value>Popis zablokován</value>
+  </data>
+  <data name="NoteComparer_Yes" xml:space="preserve">
+    <value>Ano</value>
+  </data>
+  <data name="NoteComparer_ScriptFormat" xml:space="preserve">
+    <value>Formát skriptu</value>
+  </data>
+  <data name="NoteComparer_Script" xml:space="preserve">
+    <value>Skript</value>
+  </data>
+  <data name="ExtractionSource_NoNoteTalksAboutWhatYou" xml:space="preserve">
+    <value>Žádná poznámka nemluví o tom, na co jste se ptali: změňte požadavek nebo místo hledání.</value>
+  </data>
+  <data name="ServerCOMConfig_ThePortNameIsRequired" xml:space="preserve">
+    <value>Název portu je povinný.</value>
+  </data>
+  <data name="ServerCOMConfig_TheBaudRateMustBeGreater" xml:space="preserve">
+    <value>Přenosová rychlost musí být větší než nula.</value>
+  </data>
+  <data name="ServerCOMConfig_TheHandshakeMustBeBetween0" xml:space="preserve">
+    <value>Handshake musí být mezi 0 (None) a 3 (RequestToSendXOnXOff).</value>
+  </data>
+  <data name="ServerCOMConfig_TheParityMustBeBetween0" xml:space="preserve">
+    <value>Parita musí být mezi 0 (None) a 4 (Space).</value>
+  </data>
+  <data name="ServerCOMConfig_TheDataBitsMustBeBetween" xml:space="preserve">
+    <value>Datové bity musí být mezi 5 a 8.</value>
+  </data>
+  <data name="ServerCOMConfig_TheStopBitsMustBeBetween" xml:space="preserve">
+    <value>Stop bity musí být mezi 1 (One) a 3 (OnePointFive).</value>
+  </data>
+  <data name="ServerCOMConfig_TheRetroDelayMustBeBetween" xml:space="preserve">
+    <value>Zpoždění retro musí být mezi 0 a 5000 milisekundami.</value>
+  </data>
+  <data name="AiAttachment_IsEmpty" xml:space="preserve">
+    <value>{0} je prázdné.</value>
+  </data>
+  <data name="AiAttachment_IsTooBigMBAtMost" xml:space="preserve">
+    <value>{0} je příliš velký: nejvýše {1:0.#} MB.</value>
+  </data>
+  <data name="AiPhoto_TheFileOfThePhotoIs" xml:space="preserve">
+    <value>Soubor fotky není v této instalaci k dispozici.</value>
+  </data>
+  <data name="AiTranscription_ThePageCouldNotBeTranscribed" xml:space="preserve">
+    <value>Stránku se nepodařilo přepsat: model nedal žádný text.</value>
+  </data>
+  <data name="AiTranscription_ThePageIsNotPendingOf" xml:space="preserve">
+    <value>Stránka nečeká na přepis: byla přepsána nebo byl dokument přečten znovu.</value>
+  </data>
+  <data name="AtlasJobProgress_ForTheNoteJustWritten" xml:space="preserve">
+    <value>Pro právě napsanou poznámku #{0}</value>
+  </data>
+  <data name="AtlasJobProgress_ForTheNoteJustWritten2" xml:space="preserve">
+    <value>Pro právě napsanou poznámku</value>
+  </data>
+  <data name="AtlasJobProgress_ForTheResourcesJustProcessed" xml:space="preserve">
+    <value>Pro právě zpracované zdroje</value>
+  </data>
+  <data name="ConversationFilter_Filter" xml:space="preserve">
+    <value>Filtr</value>
+  </data>
+  <data name="ConversationFilter_AlsoInTheMessages" xml:space="preserve">
+    <value>Také ve zprávách</value>
+  </data>
+  <data name="ConversationFilter_TheConversationsWithAllTheseWords" xml:space="preserve">
+    <value>Konverzace se všemi těmito slovy v názvu, v libovolném pořadí, nebo s číslem (#123).</value>
+  </data>
+  <data name="ConversationFilter_LooksForTheWordsAlsoIn" xml:space="preserve">
+    <value>Hledá slova i v textu konverzací: když jich je hodně, trvá to o něco déle.</value>
+  </data>
+  <data name="ConversationFilter_ClearTheFilterEsc" xml:space="preserve">
+    <value>Vymazat filtr (Esc)</value>
+  </data>
+  <data name="ConversationFilter_NoConversationMatchesTheFilter" xml:space="preserve">
+    <value>Filtru neodpovídá žádná konverzace.</value>
+  </data>
+  <data name="ConversationFilter_OnlyTheTitlesAreFiltered" xml:space="preserve">
+    <value>Filtrují se jen názvy: {0}</value>
+  </data>
+  <data name="ConversationFilter_Of" xml:space="preserve">
+    <value>{0} z {1}</value>
+  </data>
+  <data name="DocumentProcess_TheRequestOfTheExtractionIs" xml:space="preserve">
+    <value>Požadavek extrakce je povinný.</value>
+  </data>
+  <data name="DocumentProcess_TheCardToWriteIsRequired" xml:space="preserve">
+    <value>Karta k napsání je povinná.</value>
+  </data>
+  <data name="ExtractionPlan_WriteWhatYouWantToExtract" xml:space="preserve">
+    <value>Napište, co chcete extrahovat.</value>
+  </data>
+  <data name="ExtractionPlan_TheRequestIsTooLongAt" xml:space="preserve">
+    <value>Požadavek je příliš dlouhý: nejvýše {0:N0} znaků.</value>
+  </data>
+  <data name="GlossaryProposal_TheTermIsRequired" xml:space="preserve">
+    <value>Termín je povinný.</value>
+  </data>
+  <data name="GlossaryProposal_ATermHasAtMostCharacters" xml:space="preserve">
+    <value>Termín má nejvýše {0} znaků a {1} slov.</value>
+  </data>
+  <data name="GlossaryProposal_ATermCanTHaveCommas" xml:space="preserve">
+    <value>Termín nesmí obsahovat čárky: v glosáři oddělují jeho další zápisy.</value>
+  </data>
+  <data name="GlossaryTable_RowWithoutATerm" xml:space="preserve">
+    <value>Řádek {0}: bez termínu.</value>
+  </data>
+  <data name="GlossaryTable_RowHasNoMeaning" xml:space="preserve">
+    <value>Řádek {0}: «{1}» nemá význam.</value>
+  </data>
+  <data name="GlossaryTable_RowIsRepeatedRow" xml:space="preserve">
+    <value>Řádek {0}: «{1}» se opakuje (řádek {2}).</value>
+  </data>
+  <data name="JobLog_1Run" xml:space="preserve">
+    <value>1 spuštění</value>
+  </data>
+  <data name="JobLog_Runs" xml:space="preserve">
+    <value>{0} běhů</value>
+  </data>
+  <data name="JobLog_On" xml:space="preserve">
+    <value>{0} dne {1}</value>
+  </data>
+  <data name="JobLog_1Item" xml:space="preserve">
+    <value>1 položka</value>
+  </data>
+  <data name="JobLog_Items" xml:space="preserve">
+    <value>{0} položek</value>
+  </data>
+  <data name="JobLog_Last" xml:space="preserve">
+    <value>poslední: {0}</value>
+  </data>
+  <data name="JobLog_Canceled" xml:space="preserve">
+    <value>{0} zrušeno</value>
+  </data>
+  <data name="JobLog_Failed" xml:space="preserve">
+    <value>{0} selhalo</value>
+  </data>
+  <data name="JobLog_Failed2" xml:space="preserve">
+    <value>{0} selhalo: {1}</value>
+  </data>
+  <data name="JobScheduled_RunningIn" xml:space="preserve">
+    <value>Běží v {0}: {1} ({2})</value>
+  </data>
+  <data name="JobScheduled_RunningIn2" xml:space="preserve">
+    <value>Běží v {0} ({1})</value>
+  </data>
+  <data name="JobSettingsEdit_WriteTheTimeOfTheDay" xml:space="preserve">
+    <value>{0}: zadejte čas dne ve formátu HH:mm (například 03:00).</value>
+  </data>
+  <data name="JobSettingsEdit_AWindowGoesFromATime" xml:space="preserve">
+    <value>{0}: okno vede od času HH:mm do jiného (například od 22:00 do 06:00), nebo žádné není.</value>
+  </data>
+  <data name="JobSettingsEdit_ChooseAtLeastOneDay" xml:space="preserve">
+    <value>{0}: vyberte alespoň jeden den.</value>
+  </data>
+  <data name="Knowledge_WriteTheNameOfTheCard" xml:space="preserve">
+    <value>Napište název karty.</value>
+  </data>
+  <data name="Knowledge_TheNameOfACardHas" xml:space="preserve">
+    <value>Název karty má nejvýše {0} znaků.</value>
+  </data>
+  <data name="Knowledge_ThereIsACardAlready" xml:space="preserve">
+    <value>Karta «{0}» již existuje (#{1}).</value>
+  </data>
+  <data name="Knowledge_TheSettingsOfTheKnowledgeBase" xml:space="preserve">
+    <value>Nastavení znalostní báze jsou povinná.</value>
+  </data>
+  <data name="Knowledge_TheLanguageHasAtMostCharacters" xml:space="preserve">
+    <value>Jazyk má nejvýše {0} znaků.</value>
+  </data>
+  <data name="Knowledge_TheWordsOfACardGo" xml:space="preserve">
+    <value>Slova karty jsou od {0} do {1:N0}.</value>
+  </data>
+  <data name="Knowledge_TheNotesACardReadsGo" xml:space="preserve">
+    <value>Poznámky, které karta čte, jsou od {0} do {1}.</value>
+  </data>
+  <data name="ResourceDescription_WrittenByTheAI" xml:space="preserve">
+    <value>Napsala AI ({0}).</value>
+  </data>
+  <data name="ResourceDescription_LockedWithoutADescriptionTheAI" xml:space="preserve">
+    <value>Uzamčeno bez popisu: AI tento zdroj nepopíše.</value>
+  </data>
+  <data name="ResourceDescription_WrittenByAPerson" xml:space="preserve">
+    <value>Napsal člověk.</value>
+  </data>
+  <data name="ResourceDescription_WrittenByAPersonNotLocked" xml:space="preserve">
+    <value>Napsal člověk, nezamčeno: AI ho může přepsat a tento text by se ztratil.</value>
+  </data>
+  <data name="ResourceFile_IsTooBigAtMost" xml:space="preserve">
+    <value>{0} je příliš velký: nejvýše {1}.</value>
+  </data>
+  <data name="ResourceFile_ThisNoteAlreadyHasAResource" xml:space="preserve">
+    <value>Tato poznámka už má zdroj se souborem "{0}". Vyberte jiný soubor nebo jej před přidáním přejmenujte.</value>
+  </data>
+  <data name="SearchTestQueries_RowWithoutAQuery" xml:space="preserve">
+    <value>Řádek {0}: bez dotazu.</value>
+  </data>
+  <data name="SearchTestQueries_RowIsNotANoteNumber" xml:space="preserve">
+    <value>Řádek {0}: «{1}» není číslo poznámky (#123).</value>
+  </data>
+  <data name="SearchTestQueries_RowHasNoExpectedNotes" xml:space="preserve">
+    <value>Řádek {0}: «{1}» nemá očekávané poznámky.</value>
+  </data>
+  <data name="AiChatSession_TheAnswerWasCutItReached" xml:space="preserve">
+    <value>Odpověď byla useknuta: dosáhla limitu výstupních tokenů.</value>
+  </data>
+  <data name="AiChatSession_Thinking" xml:space="preserve">
+    <value>Přemýšlím…</value>
+  </data>
+  <data name="AiChatSession_Reasoning" xml:space="preserve">
+    <value>Uvažování</value>
+  </data>
+  <data name="AiChatSession_SearchingTheInternet" xml:space="preserve">
+    <value>Hledání na internetu…</value>
+  </data>
+  <data name="AiChatSession_ReadingAPageOfTheInternet" xml:space="preserve">
+    <value>Čtení stránky z internetu…</value>
+  </data>
+  <data name="AiChatSession_Using" xml:space="preserve">
+    <value>Používá {0}</value>
+  </data>
+  <data name="AiChatSession_ThoughtForS" xml:space="preserve">
+    <value>Přemýšlel {0} s</value>
+  </data>
+  <data name="AiChatSession_TokensEstimated" xml:space="preserve">
+    <value>~{0} tokenů (odhad)</value>
+  </data>
+  <data name="AiChatSession_InOutReasoningTokens" xml:space="preserve">
+    <value>{0} vstup · {1} výstup · {2} uvažování · {3} tokenů</value>
+  </data>
+  <data name="AiChatSession_InOutTokens" xml:space="preserve">
+    <value>{0} vstup · {1} výstup · {2} tokenů</value>
+  </data>
+  <data name="AiChatSession_Tokens" xml:space="preserve">
+    <value>{0} tokenů</value>
+  </data>
+  <data name="HistoryRetention_TheMonthsWithOneVersionA" xml:space="preserve">
+    <value>Měsíců s jednou verzí denně nemůže být méně než měsíců se všemi.</value>
+  </data>
+  <data name="NoteKAttribute_TheValueMustBeIntegerType" xml:space="preserve">
+    <value>Hodnota musí být typu integer.</value>
+  </data>
+  <data name="NoteKAttribute_TheValueMustBeDoubleType" xml:space="preserve">
+    <value>Hodnota musí být typu double. </value>
+  </data>
+  <data name="NoteKAttribute_TheValueMustBeDateTime" xml:space="preserve">
+    <value>Hodnota musí být typu datum a čas. </value>
+  </data>
+  <data name="NoteKAttribute_TheValueMustBeBooleanType" xml:space="preserve">
+    <value>Hodnota musí být typu boolean. </value>
+  </data>
+  <data name="NoteKAttribute_ValueIsRequired" xml:space="preserve">
+    <value>Hodnota je povinná. </value>
+  </data>
+  <data name="NoteType_EnterNewTypeNoteName" xml:space="preserve">
+    <value>(Zadejte název nového typu poznámky)</value>
+  </data>
+  <data name="Reports_TheBookWillHaveNotesOne" xml:space="preserve">
+    <value>Kniha bude mít {0} poznámek (každá jednu kapitolu): její vytvoření může trvat dlouho.</value>
+  </data>
+  <data name="RepositoryAiModels_TheDimensionsMustBeBetweenAnd" xml:space="preserve">
+    <value>Rozměry musí být mezi {0} a {1} (nebo prázdné: rozměry modelu).</value>
+  </data>
+  <data name="RepositoryAiModels_TheDimensionsAndTheQueryInstruction" xml:space="preserve">
+    <value>Rozměry a instrukce dotazu potřebují model embeddingů.</value>
+  </data>
+  <data name="Resource_IfTheContentIsInThe" xml:space="preserve">
+    <value>Pokud je obsah v databázi, musíte zadat jeho obsah </value>
+  </data>
+  <data name="TraceNote_ANoteCannotBeTracedTo" xml:space="preserve">
+    <value>Poznámku nelze propojit se sebou samou (FromId a ToId jsou stejná poznámka).</value>
+  </data>
+  <data name="JobDtos_AScheduleNeedsATimeOf" xml:space="preserve">
+    <value>Plán potřebuje denní čas nebo počet minut.</value>
+  </data>
+  <data name="JobDtos_TheMinutesOfAScheduleGo" xml:space="preserve">
+    <value>Minuty plánu jsou od 1 do 10080 (týden).</value>
+  </data>
+  <data name="JobDtos_TheTimeOfAScheduleIs" xml:space="preserve">
+    <value>Čas plánu je denní čas.</value>
+  </data>
+  <data name="JobDtos_AWindowNeedsItsStartAnd" xml:space="preserve">
+    <value>Okno potřebuje začátek a konec.</value>
+  </data>
+  <data name="JobDtos_AWindowGoesFromOneTime" xml:space="preserve">
+    <value>Okno trvá od jednoho denního času do druhého.</value>
+  </data>
+  <data name="JobDtos_AWindowIsOnlyForEvery" xml:space="preserve">
+    <value>Okno je jen pro „každých N minut“: denní čas už říká, kdy úloha běží.</value>
+  </data>
+  <data name="JobDtos_EachJobNeedsItsKind" xml:space="preserve">
+    <value>Každá úloha potřebuje svůj druh.</value>
+  </data>
+  <data name="JobDtos_TheLimitOfIs1Or" xml:space="preserve">
+    <value>Limit {0} je 1 nebo více.</value>
+  </data>
+  <data name="JobDtos_TheSettingsOfAJobAre" xml:space="preserve">
+    <value>Nastavení úlohy jsou prázdná.</value>
+  </data>
+  <data name="JobDtos_TheJobIsTwiceInThe" xml:space="preserve">
+    <value>Úloha {0} je v nastavení dvakrát.</value>
+  </data>
+  <data name="PasswordPolicy_PasswordIsRequired" xml:space="preserve">
+    <value>Heslo je povinné.</value>
+  </data>
+  <data name="PasswordPolicy_ThePasswordMustHaveAtLeast" xml:space="preserve">
+    <value>Heslo musí mít alespoň {0} znaků.</value>
+  </data>
+  <data name="PasswordPolicy_ThePasswordCanTHaveMore" xml:space="preserve">
+    <value>Heslo nemůže mít více než {0} znaků.</value>
+  </data>
+  <data name="PasswordPolicy_ThePasswordCanTBeThe" xml:space="preserve">
+    <value>Heslo nemůže být uživatelské jméno.</value>
+  </data>
+  <data name="AiProvider_ProviderIsInvalid" xml:space="preserve">
+    <value>Poskytovatel je neplatný. (Podporovaní poskytovatelé jsou {0}).</value>
+  </data>
+  <data name="AiProvider_KindIsInvalid" xml:space="preserve">
+    <value>Druh je neplatný. (Podporované druhy jsou {0}).</value>
+  </data>
+  <data name="AiProvider_NoEmbeddingModels" xml:space="preserve">
+    <value>{0} nenabízí modely embeddingů. (Poskytovatelé s embeddingy jsou {1}).</value>
+  </data>
+  <data name="History_ChangesSinceStart" xml:space="preserve">
+    <value>{0} (historie začíná {1:d})</value>
+  </data>
+  <data name="HistoryRowState_RecoverableUntil" xml:space="preserve">
+    <value>Obnovitelné do {0:d}</value>
+  </data>
+  <data name="Validation_AttributeRequired" xml:space="preserve">
+    <value>Atribut {0} je povinný.</value>
+  </data>
+  <data name="Validation_NoteTypeRequired" xml:space="preserve">
+    <value>Typ poznámky {0} je povinný.</value>
+  </data>
+  <data name="RepositoryRef_ContainerNameRequired" xml:space="preserve">
+    <value>Název kontejneru zdrojů je povinný.</value>
+  </data>
+  <data name="RepositoryRef_ContainerRootRequired" xml:space="preserve">
+    <value>Kořenová složka kontejneru zdrojů je povinná.</value>
+  </data>
+  <data name="RepositoryRef_ContainerUrlRequired" xml:space="preserve">
+    <value>Adresa URL kontejneru zdrojů je povinná.</value>
+  </data>
+  <data name="AiAction_Tags" xml:space="preserve">
+    <value>štítky</value>
+  </data>
+  <data name="AiAction_Tasks" xml:space="preserve">
+    <value>úkoly</value>
+  </data>
+  <data name="AiAction_Alarms" xml:space="preserve">
+    <value>upozornění</value>
+  </data>
+  <data name="AiAction_Attributes" xml:space="preserve">
+    <value>atributy</value>
+  </data>
+  <data name="AttributeType_String" xml:space="preserve">
+    <value>Řetězec</value>
+  </data>
+  <data name="AttributeType_TextArea" xml:space="preserve">
+    <value>Textová oblast</value>
+  </data>
+  <data name="AttributeType_Integer" xml:space="preserve">
+    <value>Celé číslo</value>
+  </data>
+  <data name="AttributeType_Double" xml:space="preserve">
+    <value>Double</value>
+  </data>
+  <data name="AttributeType_DateTime" xml:space="preserve">
+    <value>Datum a čas</value>
+  </data>
+  <data name="AttributeType_Boolean" xml:space="preserve">
+    <value>Logická hodnota</value>
+  </data>
+  <data name="AttributeType_TabulatedValue" xml:space="preserve">
+    <value>Tabulková hodnota</value>
+  </data>
+  <data name="AttributeType_TagsValue" xml:space="preserve">
+    <value>Hodnota štítků</value>
+  </data>
+  <data name="AlarmType_Standard" xml:space="preserve">
+    <value>Standardní</value>
+  </data>
+  <data name="AlarmType_Daily" xml:space="preserve">
+    <value>Denně</value>
+  </data>
+  <data name="AlarmType_Weekly" xml:space="preserve">
+    <value>Týdně</value>
+  </data>
+  <data name="AlarmType_Monthly" xml:space="preserve">
+    <value>Měsíčně</value>
+  </data>
+  <data name="AlarmType_Annual" xml:space="preserve">
+    <value>Roční</value>
+  </data>
+  <data name="AlarmType_InMinutes" xml:space="preserve">
+    <value>V minutách</value>
+  </data>
+  <data name="NotificationType_PostIt" xml:space="preserve">
+    <value>PostIt</value>
+  </data>
+  <data name="NotificationType_Email" xml:space="preserve">
+    <value>E-mail</value>
+  </data>
+  <data name="NotificationType_AppInfo" xml:space="preserve">
+    <value>Informace o aplikaci</value>
+  </data>
+  <data name="NotificationType_ExecuteKntScript" xml:space="preserve">
+    <value>Spustit KntScript</value>
+  </data>
+  <data name="ActionType_UserAlarm" xml:space="preserve">
+    <value>Upozornění uživatele</value>
+  </data>
+  <data name="ActionType_NoteAlarm" xml:space="preserve">
+    <value>Alarm poznámky</value>
+  </data>
+  <data name="ActionType_UserMessage" xml:space="preserve">
+    <value>Zpráva uživatele</value>
+  </data>
+  <data name="ActionType_NoteMessage" xml:space="preserve">
+    <value>Zpráva poznámky</value>
+  </data>
+  <data name="ActionType_ScriptExecution" xml:space="preserve">
+    <value>Spuštění skriptu</value>
+  </data>
+  <data name="FolderRepository_EntityNotFound" xml:space="preserve">
+    <value>Entita nebyla nalezena.</value>
+  </data>
+  <data name="FolderRepository_EntityNotInserted" xml:space="preserve">
+    <value>Entita nebyla vložena</value>
+  </data>
+  <data name="FolderRepository_EntityNotUpdated" xml:space="preserve">
+    <value>Entita nebyla aktualizována</value>
+  </data>
+  <data name="FolderRepository_EntityNotDeleted" xml:space="preserve">
+    <value>Entita nebyla odstraněna</value>
+  </data>
+  <data name="KAttributeRepository_YouCanNotChangeTheNote" xml:space="preserve">
+    <value>Typ poznámky pro tento atribut nelze změnit. Tento atribut už používá několik poznámek. </value>
+  </data>
+  <data name="KAttributeRepository_EntityTabulatedValueNotUpdated" xml:space="preserve">
+    <value>Tabulková hodnota entity - {0} - nebyla aktualizována.</value>
+  </data>
+  <data name="NoteRepository_AtributeValueNoteEntityNotInserted" xml:space="preserve">
+    <value>Záznam atribut-hodnota poznámky nebyl vložen</value>
+  </data>
+  <data name="NoteRepository_AtributeValueNoteEntityNotSaved" xml:space="preserve">
+    <value>Záznam atribut-hodnota poznámky nebyl uložen</value>
+  </data>
+  <data name="FolderRepository_CanTFindEntityForUpdate" xml:space="preserve">
+    <value>Entitu k aktualizaci nelze najít.</value>
+  </data>
+  <data name="NoteRepository_TaskNotFound" xml:space="preserve">
+    <value>Úkol nebyl nalezen.</value>
+  </data>
+  <data name="NoteRepository_InvalidTagsParameters" xml:space="preserve">
+    <value>Neplatné parametry štítků.</value>
+  </data>
+  <data name="ConversationFilter_Searching" xml:space="preserve">
+    <value>Hledání...</value>
+  </data>
+  <data name="KnowledgeSection_TheChangesMadeByHandIn" xml:space="preserve">
+    <value>&#xA;&#xA;Ruční změny v těchto částech se nahradí.</value>
+  </data>
+  <data name="NoteClassification_IsAPaidModelTheBeginning" xml:space="preserve">
+    <value>&#xA;&#xA;{0} je placený model: začátek těchto poznámek se odešle jeho poskytovateli.</value>
+  </data>
+  <data name="NoteClassification_Continue" xml:space="preserve">
+    <value>&#xA;&#xA;Pokračovat?</value>
+  </data>
+  <data name="SystemTypes_ShowNoteTypes" xml:space="preserve">
+    <value>Zobrazit systémové typy poznámek</value>
+  </data>
+  <data name="SystemTypes_ShowTraceNoteTypes" xml:space="preserve">
+    <value>Zobrazit systémové typy vazeb</value>
+  </data>
+  <data name="SystemTypes_ShowAttributes" xml:space="preserve">
+    <value>Zobrazit atributy systémových typů poznámek</value>
+  </data>
+  <data name="SystemTypes_AddToRepository" xml:space="preserve">
+    <value>Přidat do tohoto repozitáře</value>
+  </data>
+  <data name="SystemTypes_InRepository" xml:space="preserve">
+    <value>V tomto repozitáři</value>
+  </data>
+  <data name="SystemTypes_Help" xml:space="preserve">
+    <value>KNote tyto typy používá, proto je nelze změnit. Můžete přidat ty, které jsou určeny pro vaše vlastní poznámky.</value>
+  </data>
+  <data name="NoteComparer_No" xml:space="preserve">
+    <value>Ne</value>
+  </data>
+  <data name="SystemTypes_ReservedName" xml:space="preserve">
+    <value>Názvy začínající na '@' jsou vyhrazeny pro systémové typy.</value>
+  </data>
+  <data name="SystemTypes_ProtectedType" xml:space="preserve">
+    <value>Tento typ je systémový: nelze ho vytvořit, změnit ani odstranit.</value>
+  </data>
+  <data name="SystemTypes_ProtectedAttribute" xml:space="preserve">
+    <value>Atributy systémových typů nelze vytvářet, měnit ani odstraňovat.</value>
+  </data>
+  <data name="SystemTypes_NotForPeople" xml:space="preserve">
+    <value>Tento typ nelze přidat: KNote ho vytvoří, až ho bude potřebovat.</value>
+  </data>
+  <data name="SystemTypes_RenameIt" xml:space="preserve">
+    <value>Vyhrazený název: přejmenujte ho bez '@'. {0}</value>
+  </data>
+  <data name="SystemTypes_Template" xml:space="preserve">
+    <value>Textové šablony k vložení do jiných poznámek.</value>
+  </data>
+  <data name="SystemTypes_Code" xml:space="preserve">
+    <value>Úryvky kódu a skripty k opětovnému použití v jiných poznámkách.</value>
+  </data>
+  <data name="SystemTypes_Prompt" xml:space="preserve">
+    <value>Pokyny k opětovnému použití s AI asistentem.</value>
+  </data>
+  <data name="SystemTypes_Assistant" xml:space="preserve">
+    <value>Připravené požadavky na AI ke spuštění z poznámky.</value>
+  </data>
+  <data name="SystemTypes_ChatSessions" xml:space="preserve">
+    <value>Uložené konverzace s AI asistentem.</value>
+  </data>
+  <data name="SystemTypes_ChatRoom" xml:space="preserve">
+    <value>Konverzace chatovací místnosti.</value>
+  </data>
+  <data name="SystemTypes_SavedFilter" xml:space="preserve">
+    <value>Filtry poznámek uložené uživateli.</value>
+  </data>
+  <data name="SystemTypes_Summary" xml:space="preserve">
+    <value>Shrnutí napsaná aplikací KNote.</value>
+  </data>
+  <data name="SystemTypes_Translation" xml:space="preserve">
+    <value>Překlady napsané aplikací KNote.</value>
+  </data>
+  <data name="SystemTypes_Extraction" xml:space="preserve">
+    <value>Dokumenty, které KNote píše z toho, co vaše poznámky říkají o tématu.</value>
+  </data>
+  <data name="SystemTypes_KnowledgeCard" xml:space="preserve">
+    <value>Karty znalostní báze, jedna pro každé téma.</value>
+  </data>
+  <data name="SystemTypes_KnowledgeCatalog" xml:space="preserve">
+    <value>Rejstřík znalostní báze.</value>
+  </data>
+  <data name="SystemTypes_Profile" xml:space="preserve">
+    <value>O čem je tento repozitář, jako vodítko pro AI.</value>
+  </data>
+  <data name="SystemTypes_Glossary" xml:space="preserve">
+    <value>Pojmy tohoto repozitáře a jejich význam.</value>
+  </data>
+  <data name="SystemTypes_TaskPrompt" xml:space="preserve">
+    <value>Vaše vlastní pokyny pro úkoly AI.</value>
+  </data>
+  <data name="SystemTypes_Relevance" xml:space="preserve">
+    <value>Vaše opravy výběru poznámek pro shrnutí.</value>
+  </data>
+  <data name="SystemTypes_TestQueries" xml:space="preserve">
+    <value>Zkušební hledání sloužící k měření kvality hledání.</value>
+  </data>
+  <data name="SystemTypes_SearchEvaluation" xml:space="preserve">
+    <value>Zprávy o kvalitě hledání.</value>
+  </data>
+  <data name="SystemTypes_IncludeCode" xml:space="preserve">
+    <value>Skript poznámky zahrnuje kód druhé poznámky.</value>
+  </data>
+  <data name="SystemTypes_DerivedFrom" xml:space="preserve">
+    <value>Poznámku napsala aplikace KNote z druhé poznámky.</value>
+  </data>
+  <data name="SystemTypes_Mentions" xml:space="preserve">
+    <value>Poznámka cituje druhou poznámku. Nalezeno aplikací KNote.</value>
+  </data>
+  <data name="SystemTypes_Similar" xml:space="preserve">
+    <value>Obě poznámky mají podobný obsah. Nalezeno aplikací KNote.</value>
+  </data>
+  <data name="SystemTypes_Dismissed" xml:space="preserve">
+    <value>Návrh aplikace KNote, který jste odmítli.</value>
+  </data>
+  <data name="KnowledgeCandidateSection_CountOne" xml:space="preserve">
+    <value>1 kandidát</value>
+  </data>
+  <data name="KnowledgeCandidateSection_CountMany" xml:space="preserve">
+    <value>Kandidáti: {0:N0}</value>
+  </data>
+  <data name="KnowledgeCandidate_NewOne" xml:space="preserve">
+    <value>1 nový kandidát</value>
+  </data>
+  <data name="KnowledgeCandidate_NewMany" xml:space="preserve">
+    <value>noví kandidáti: {0:N0}</value>
+  </data>
+  <data name="KnowledgeMaintenance_WrittenOne" xml:space="preserve">
+    <value>1 karta napsána</value>
+  </data>
+  <data name="KnowledgeMaintenance_WrittenMany" xml:space="preserve">
+    <value>napsané karty: {0:N0}</value>
+  </data>
+  <data name="KnowledgeMaintenance_UpdatedOne" xml:space="preserve">
+    <value>1 karta aktualizována</value>
+  </data>
+  <data name="KnowledgeMaintenance_UpdatedMany" xml:space="preserve">
+    <value>aktualizované karty: {0:N0}</value>
+  </data>
+  <data name="KnowledgeMaintenance_ArchivedOne" xml:space="preserve">
+    <value>1 karta archivována</value>
+  </data>
+  <data name="KnowledgeMaintenance_ArchivedMany" xml:space="preserve">
+    <value>archivované karty: {0:N0}</value>
+  </data>
+  <data name="KnowledgeMaintenance_FailedOne" xml:space="preserve">
+    <value>1 karta selhala</value>
+  </data>
+  <data name="KnowledgeMaintenance_FailedMany" xml:space="preserve">
+    <value>neúspěšné karty: {0:N0}</value>
+  </data>
+  <data name="KnowledgeMaintenance_Updated" xml:space="preserve">
+    <value>aktualizované: {0:N0}</value>
+  </data>
+  <data name="KnowledgeMaintenance_Archived" xml:space="preserve">
+    <value>archivované: {0:N0}</value>
+  </data>
+  <data name="KnowledgeMaintenance_Failed" xml:space="preserve">
+    <value>neúspěšné: {0:N0}</value>
+  </data>
+  <data name="KnowledgeReview_ContradictionOne" xml:space="preserve">
+    <value>rozpor</value>
+  </data>
+  <data name="KnowledgeReview_ContradictionMany" xml:space="preserve">
+    <value>rozpory</value>
+  </data>
+  <data name="RelationSuggestion_NotesOne" xml:space="preserve">
+    <value>1 poznámka</value>
+  </data>
+  <data name="RelationSuggestion_NotesMany" xml:space="preserve">
+    <value>Poznámky: {0}</value>
+  </data>
+  <data name="RelationSuggestion_SimilarChanges" xml:space="preserve">
+    <value>Podobné +{0} −{1}</value>
+  </data>
+  <data name="RelationSuggestion_MentionsChanges" xml:space="preserve">
+    <value>Zmínky +{0} −{1}</value>
+  </data>
+  <data name="RelationSuggestion_IndexChanged" xml:space="preserve">
+    <value>podobné poznámky znovu vytvořeny (jiný sémantický index)</value>
+  </data>
+  <data name="RelationSuggestion_WithoutIndex" xml:space="preserve">
+    <value>jen zmínky (bez sémantického indexu)</value>
+  </data>
+  <data name="RelationSuggestion_FailedOne" xml:space="preserve">
+    <value>1 selhala: {0}</value>
+  </data>
+  <data name="RelationSuggestion_FailedMany" xml:space="preserve">
+    <value>neúspěšné: {0}, poslední: {1}</value>
+  </data>
+  <data name="RelationSuggestion_Mentions" xml:space="preserve">
+    <value>Zmínky</value>
+  </data>
+  <data name="RelationSuggestion_MentionsTimes" xml:space="preserve">
+    <value>Zmínky ×{0}</value>
+  </data>
+  <data name="RelationSuggestion_Similar" xml:space="preserve">
+    <value>Podobná {0}</value>
+  </data>
+  <data name="NoteRelevance_KNoteNotesOne" xml:space="preserve">
+    <value>1 vlastní poznámka KNote, vždy mimo, není v seznamu.</value>
+  </data>
+  <data name="NoteRelevance_KNoteNotesMany" xml:space="preserve">
+    <value>Vlastní poznámky KNote ({0:N0}), vždy mimo, nejsou v seznamu.</value>
+  </data>
+  <data name="NoteRelevance_ChangesOne" xml:space="preserve">
+    <value>1 změna k uložení.</value>
+  </data>
+  <data name="NoteRelevance_ChangesMany" xml:space="preserve">
+    <value>Změny k uložení: {0:N0}.</value>
+  </data>
+  <data name="ResourceKind_All" xml:space="preserve">
+    <value>Vše</value>
+  </data>
+  <data name="ResourceKind_Photos" xml:space="preserve">
+    <value>Fotografie</value>
+  </data>
+  <data name="ResourceKind_Documents" xml:space="preserve">
+    <value>Dokumenty</value>
+  </data>
+  <data name="ExtractionFormat_Synthesis" xml:space="preserve">
+    <value>Syntéza</value>
+  </data>
+  <data name="ExtractionFormat_StudyGuide" xml:space="preserve">
+    <value>Studijní průvodce</value>
+  </data>
+  <data name="ExtractionFormat_Catalog" xml:space="preserve">
+    <value>Katalog</value>
+  </data>
+  <data name="ExtractionFormat_Report" xml:space="preserve">
+    <value>Zpráva</value>
+  </data>
+  <data name="ExtractionFormat_Timeline" xml:space="preserve">
+    <value>Časová osa</value>
+  </data>
+  <data name="ExtractionFormat_StoryWithPhotos" xml:space="preserve">
+    <value>Příběh s fotografiemi</value>
+  </data>
+  <data name="ExtractionSection_Edited" xml:space="preserve">
+    <value>upraveno</value>
+  </data>
+  <data name="RelationGraph_More" xml:space="preserve">
+    <value>+{0} dalších</value>
+  </data>
+</root>

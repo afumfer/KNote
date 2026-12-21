@@ -4,6 +4,7 @@ using System.Linq;
 using System.Threading.Tasks;
 using KNote.Model;
 using KNote.Model.Dto;
+using KNote.Service.Resources;
 
 namespace KNote.Service.Core;
 
@@ -18,9 +19,9 @@ internal static class KntConversationSearch
     {
         var result = new Result();
         if (ConversationFilterRules.IsEmpty(text))
-            result.AddErrorMessage("The text to find is required.");
+            result.AddErrorMessage(ServiceTexts.ConversationSearch_TheTextToFindIsRequired);
         else if (text.Length > ConversationFilterRules.MaxLength)
-            result.AddErrorMessage($"The text to find can't be longer than {ConversationFilterRules.MaxLength} characters.");
+            result.AddErrorMessage(string.Format(ServiceTexts.ConversationSearch_TheTextToFindCanT, ConversationFilterRules.MaxLength));
         return result;
     }
 
@@ -42,7 +43,7 @@ internal static class KntConversationSearch
             var resNotes = await service.Notes.GetFilterAsync(filter);
             if (!resNotes.IsValid)
             {
-                result.AddListErrorMessage(resNotes.ListErrorMessage);
+                result.AddErrors(resNotes);
                 return null;
             }
             foreach (var note in resNotes.Entity)

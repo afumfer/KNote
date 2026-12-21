@@ -10,6 +10,7 @@ using KNote.Service.Core;
 using Microsoft.AspNetCore.Http;
 using Microsoft.Extensions.Configuration;
 using Microsoft.Extensions.Logging;
+using KNote.Server.Resources;
 
 namespace KNote.Server.Helpers;
 
@@ -136,7 +137,7 @@ public class KntRepositories
             var problems = new List<string>();
             var entries = await OpenEntriesAsync(configs, _webRootPath, _serveResources, logger, problems);
             if (entries.Count == 0)
-                problems.Add("None of the repositories could be opened: the current ones are kept.");
+                problems.Add(ServerTexts.Repositories_NoneOfTheRepositoriesCouldBe);
             else
                 _snapshot = ToSnapshot(entries);
             return problems;
@@ -173,7 +174,7 @@ public class KntRepositories
             catch (Exception ex)
             {
                 logger.LogError(ex, "The repository {repository} could not be opened: it is left out until the Server restarts.", label);
-                problems.Add($"The repository {label} could not be opened: {ex.Message}");
+                problems.Add(string.Format(ServerTexts.Repositories_TheRepositoryCouldNotBeOpened, label, ex.Message));
                 continue;
             }
 
@@ -182,21 +183,21 @@ public class KntRepositories
             {
                 logger.LogError("The repository {repository} is the same database as (or a copy of) {other} (RepositoryId {id}): it is left out.",
                     label, sameDatabase.Config.Name ?? sameDatabase.Config.GetDefaultName(), repositoryId);
-                problems.Add($"The repository {label} is the same database as (or a copy of) {sameDatabase.Config.Name ?? sameDatabase.Config.GetDefaultName()}.");
+                problems.Add(string.Format(ServerTexts.Repositories_TheRepositoryIsTheSameDatabase, label, sameDatabase.Config.Name ?? sameDatabase.Config.GetDefaultName()));
                 continue;
             }
 
             // The resources of each repository in their own folder, served from their own url.
             if (serveResources && string.IsNullOrEmpty(config.ResourcesContainerRootUrl))
                 config.ResourcesContainerRootUrl = $"/KNote{ResourcesPath}/{repositoryId}";
-            var rootPath = string.IsNullOrEmpty(config.ResourcesContainerRootPath) ? webRootPath ?? "(web root)" : config.ResourcesContainerRootPath;
+            var rootPath = string.IsNullOrEmpty(config.ResourcesContainerRootPath) ? webRootPath ?? ServerTexts.Repositories_WebRoot : config.ResourcesContainerRootPath;
             var folder = Path.Combine(rootPath, config.ResourcesContainer ?? "").TrimEnd('/', '\\');
             var url = $"{(string.IsNullOrEmpty(config.ResourcesContainerRootUrl) ? "(this host)" : config.ResourcesContainerRootUrl.TrimEnd('/'))}/{config.ResourcesContainer}";
             if (resourceFolders.Contains(folder) || resourceUrls.Contains(url))
             {
                 logger.LogError("The resources of the repository {repository} ({folder}, {url}) would be shared with another repository: it is left out. " +
-                    "Give each repository its own ResourcesContainerRootPath and ResourcesContainerRootUrl.", label, folder, url);
-                problems.Add($"The resources of the repository {label} ({folder}) would be shared with another repository.");
+                    ServerTexts.Repositories_GiveEachRepositoryItsOwnResourcesContainerRootPath, label, folder, url);
+                problems.Add(string.Format(ServerTexts.Repositories_TheResourcesOfTheRepositoryWould, label, folder));
                 continue;
             }
             resourceFolders.Add(folder);

@@ -2,6 +2,7 @@ using System;
 using System.Collections.Generic;
 using System.Linq;
 using KNote.Model.Dto;
+using KNote.Model.Resources;
 
 namespace KNote.Model.Core;
 
@@ -16,7 +17,7 @@ public static class NoteComparer
     public const int ContextLines = 3;
     public const int MaxLinesShown = 3000;
     public const int MaxFieldValueLength = 2000;
-    public const string ScriptChanged = "Changed (not shown)";
+    public static string ScriptChanged => KntTexts.NoteComparer_ChangedNotShown;
 
     /// <summary>before null: a new note (everything it has is added).</summary>
     public static NoteComparisonDto Compare(NoteVersionDto before, NoteVersionDto after, HistoryNames names)
@@ -33,28 +34,28 @@ public static class NoteComparer
             fields.Add(new NoteComparisonFieldDto { Name = name, Before = Cut(was), After = Cut(now) });
         }
 
-        Add("Topic", before?.Topic, after.Topic);
+        Add(KntTexts.NoteComparer_Topic, before?.Topic, after.Topic);
         if (before == null || before.FolderId != after.FolderId)
-            Add("Folder", before == null ? null : names.Folder(before.FolderId), names.Folder(after.FolderId));
+            Add(KntTexts.NoteComparer_Folder, before == null ? null : names.Folder(before.FolderId), names.Folder(after.FolderId));
         if (before == null ? after.NoteTypeId != null : before.NoteTypeId != after.NoteTypeId)
-            Add("Type", before == null ? null : NoValueAsNull(names.NoteType(before.NoteTypeId)), NoValueAsNull(names.NoteType(after.NoteTypeId)));
-        Add("Tags", before?.Tags, after.Tags);
+            Add(KntTexts.NoteComparer_Type, before == null ? null : NoValueAsNull(names.NoteType(before.NoteTypeId)), NoValueAsNull(names.NoteType(after.NoteTypeId)));
+        Add(KntTexts.NoteComparer_Tags, before?.Tags, after.Tags);
         if (before == null ? after.Priority != 0 : before.Priority != after.Priority)
-            Add("Priority", before?.Priority.ToString(), after.Priority.ToString());
+            Add(KntTexts.NoteComparer_Priority, before?.Priority.ToString(), after.Priority.ToString());
 
         var wasType = ContentTypeExtJsonHelper.Read(before?.ContentType);
         var nowType = ContentTypeExtJsonHelper.Read(after.ContentType);
         if (before != null)
         {
             if (!SameName(wasType.ForDescription, nowType.ForDescription))
-                Add("Description format", wasType.ForDescription, nowType.ForDescription);
+                Add(KntTexts.NoteComparer_DescriptionFormat, wasType.ForDescription, nowType.ForDescription);
             if (wasType.DescriptionBlocked != nowType.DescriptionBlocked)
-                Add("Description blocked", wasType.DescriptionBlocked ? "Yes" : "No", nowType.DescriptionBlocked ? "Yes" : "No");
+                Add(KntTexts.NoteComparer_DescriptionBlocked, wasType.DescriptionBlocked ? KntTexts.NoteComparer_Yes : KntTexts.NoteComparer_No, nowType.DescriptionBlocked ? KntTexts.NoteComparer_Yes : KntTexts.NoteComparer_No);
             if (!SameName(wasType.ForScript, nowType.ForScript))
-                Add("Script format", wasType.ForScript, nowType.ForScript);
+                Add(KntTexts.NoteComparer_ScriptFormat, wasType.ForScript, nowType.ForScript);
         }
         if (!NoteChangeRules.SameText(before?.Script, after.Script))
-            fields.Add(new NoteComparisonFieldDto { Name = "Script", Before = null, After = ScriptChanged });
+            fields.Add(new NoteComparisonFieldDto { Name = KntTexts.NoteComparer_Script, Before = null, After = ScriptChanged });
 
         var beforeAttributes = before?.Attributes ?? new List<NoteVersionAttributeDto>();
         foreach (var id in beforeAttributes.Select(a => a.Id).Union(after.Attributes.Select(a => a.Id)))

@@ -131,6 +131,16 @@ public class ExtractionSectionRulesTests
             DocumentProcessRules.RunKey(ExtractionSectionRules.UpdateRequest(Saved(), "Paid")!), "the update of another note is another run");
     }
 
+    // The screens say the names in the language of the interface; the notes and the cards of the assistant, in English.
+    [TestMethod]
+    public void EveryFormat_AndKindOfResource_HasItsNameForTheScreens()
+    {
+        foreach (var format in ExtractionSectionRules.Formats)
+            Assert.AreEqual(ExtractionDocument.FormatName(format), KntConst.ExtractionFormat[format]);
+        foreach (var kind in Enum.GetValues<EnumResourceKind>())
+            Assert.AreEqual(kind.ToString(), KntConst.ResourceKind[kind]);
+    }
+
     [TestMethod]
     public void TheList_SaysWhatUpdateWillDo()
     {

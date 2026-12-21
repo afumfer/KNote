@@ -4,6 +4,7 @@ using System.Linq;
 using System.Text;
 using System.Text.RegularExpressions;
 using KNote.Model.Dto;
+using KNote.Model.Resources;
 
 namespace KNote.Model;
 
@@ -21,7 +22,7 @@ public static class AiPhotoRules
 
     // A photo whose file is in another installation (its folder of resources is not here): not an error of a run, it is
     // described where the file is.
-    public const string FileNotAvailableMessage = "The file of the photo is not available in this installation.";
+    public static string FileNotAvailableMessage => KntTexts.AiPhoto_TheFileOfThePhotoIs;
 
     /// <summary>Whether the resource is a photo the AI can describe (by its type or, without one, by its name).</summary>
     public static bool IsPhoto(string fileType, string name) =>

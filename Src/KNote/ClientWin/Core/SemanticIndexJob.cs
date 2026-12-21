@@ -4,6 +4,7 @@ using KNote.Model.Jobs;
 using KNote.Service.Core;
 using KNote.Service.Interfaces;
 using KNote.Service.Jobs;
+using KNote.ClientWin.Resources;
 
 namespace KNote.ClientWin.Core;
 
@@ -58,8 +59,8 @@ public class SemanticIndexJob
             if (!IsRunning || progress == null)
                 return null;
             return progress.Phase == EnumSemanticIndexPhase.Indexing
-                ? $"Semantic index of {RepositoryName}: {progress.NotesDone}/{progress.NotesTotal}"
-                : $"Semantic index of {RepositoryName}: {progress.Phase.ToString().ToLowerInvariant()}";
+                ? string.Format(WinTexts.SemanticIndexJob_SemanticIndexOf, RepositoryName, progress.NotesDone, progress.NotesTotal)
+                : string.Format(WinTexts.SemanticIndexJob_SemanticIndexOf2, RepositoryName, progress.Phase.ToString().ToLowerInvariant());
         }
     }
 

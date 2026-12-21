@@ -13,8 +13,8 @@
         <RadzenStack Gap="0.75rem">
             <RadzenSelectBar @bind-Value="mode" TValue="SelectorMode" Size="ButtonSize.Small" Change="@((SelectorMode _) => OnModeChanged())">
                 <Items>
-                    <RadzenSelectBarItem Text="Search" Icon="search" Value="SelectorMode.Search" />
-                    <RadzenSelectBarItem Text="Folders" Icon="folder" Value="SelectorMode.Folders" />
+                    <RadzenSelectBarItem Text="@WebTexts.NotesSearch_Search2" Icon="search" Value="SelectorMode.Search" />
+                    <RadzenSelectBarItem Text="@WebTexts.NoteSelector_Folders" Icon="folder" Value="SelectorMode.Folders" />
                 </Items>
             </RadzenSelectBar>
 
@@ -26,18 +26,18 @@
                             <RadzenIcon Icon="search" />
                         </Start>
                         <ChildContent>
-                            <RadzenTextBox @bind-Value="searchText" Immediate="true" Placeholder="Text in the topic, the description or the tags" @onkeydown="OnSearchKey" autofocus />
+                            <RadzenTextBox @bind-Value="searchText" Immediate="true" Placeholder="@WebTexts.NoteSelector_TextInTheTopicTheDescription" @onkeydown="OnSearchKey" autofocus />
                         </ChildContent>
                     </RadzenFormField>
-                    <RadzenButton Text="Search" Click="OnSearch" ButtonStyle="ButtonStyle.Base" />
+                    <RadzenButton Text="@WebTexts.NotesSearch_Search2" Click="OnSearch" ButtonStyle="ButtonStyle.Base" />
                 </RadzenStack>
 
                 @if (string.IsNullOrWhiteSpace(searchedText))
                 {
                     <div class="knt-empty-state">
                         <RadzenIcon Icon="manage_search" />
-                        <div class="knt-empty-state-title">Find the note</div>
-                        <div class="knt-empty-state-text">Write a text and press Enter, or browse the folders tree.</div>
+                        <div class="knt-empty-state-title">@WebTexts.NoteSelector_FindTheNote</div>
+                        <div class="knt-empty-state-text">@WebTexts.NoteSelector_WriteATextAndPressEnter</div>
                     </div>
                 }
                 else
@@ -58,8 +58,8 @@
                         {
                             <div class="knt-empty-state">
                                 <RadzenIcon Icon="folder_open" />
-                                <div class="knt-empty-state-title">Choose a folder</div>
-                                <div class="knt-empty-state-text">Its notes are shown here.</div>
+                                <div class="knt-empty-state-title">@WebTexts.NoteSelector_ChooseAFolder</div>
+                                <div class="knt-empty-state-text">@WebTexts.NoteSelector_ItsNotesAreShownHere</div>
                             </div>
                         }
                         else
@@ -73,13 +73,13 @@
         </div>
     </ChildContent>
     <Footer>
-        <RadzenButton Text="Cancel" Click="OnCancel" ButtonStyle="ButtonStyle.Base" Variant="Variant.Text" />
-        <RadzenButton Text="Select" Icon="check" Click="OnConfirm" ButtonStyle="ButtonStyle.Primary" Disabled="@(Selected == null)" />
+        <RadzenButton Text="@WebTexts.Folder_Cancel" Click="OnCancel" ButtonStyle="ButtonStyle.Base" Variant="Variant.Text" />
+        <RadzenButton Text="@WebTexts.FolderSelector_Select" Icon="check" Click="OnConfirm" ButtonStyle="ButtonStyle.Primary" Disabled="@(Selected == null)" />
     </Footer>
 </KntDialogFrame>
 
 @code {
-    [Parameter] public string Title { get; set; } = "Select note";
+    [Parameter] public string Title { get; set; } = WebTexts.NotePicker_SelectNote;
     // Notes that can't be chosen (shown dimmed).
     [Parameter] public IEnumerable<Guid>? ExcludedNoteIds { get; set; }
 
@@ -108,8 +108,8 @@
     private AppState appState = null!;
 
     private string Subtitle => Selected != null
-        ? $"Selected: #{Selected.NoteNumber} · {Selected.Topic}"
-        : "Search the note, or browse a folder.";
+        ? string.Format(WebTexts.NoteSelector_Selected, Selected.NoteNumber, Selected.Topic)
+        : WebTexts.NoteSelector_SearchTheNoteOrBrowseA;
 
     protected override void OnInitialized()
     {
@@ -131,13 +131,13 @@
                         Density="Density.Compact" AllowColumnResize="true" class="knt-list knt-note-selector-list" AllowAlternatingRows="false"
                         SelectionMode="DataGridSelectionMode.Single" Value="@selection" ValueChanged="@((IList<NoteMinimalDto> s) => OnSelectionChanged(s))"
                         RowRender="OnRowRender" RowDoubleClick="@(args => OnRowDoubleClick(args.Data!))"
-                        EmptyText="No notes found.">
+                        EmptyText=WebTexts.NotesGrid_NoNotesFound>
             <Columns>
                 <RadzenDataGridColumn TItem="NoteMinimalDto" Property="NoteNumber" Title="#" Width="70px">
                     <Template Context="note">#@note.NoteNumber</Template>
                 </RadzenDataGridColumn>
-                <RadzenDataGridColumn TItem="NoteMinimalDto" Property="Topic" Title="Topic" MinWidth="12rem" />
-                <RadzenDataGridColumn TItem="NoteMinimalDto" Property="Tags" Title="Tags" Width="25%" />
+                <RadzenDataGridColumn TItem="NoteMinimalDto" Property=WebTexts.FolderNotesOrderEditor_Topic Title=WebTexts.FolderNotesOrderEditor_Topic MinWidth="12rem" />
+                <RadzenDataGridColumn TItem="NoteMinimalDto" Property=WebTexts.Folder_Tags Title=WebTexts.Folder_Tags Width="25%" />
             </Columns>
         </RadzenDataGrid>
     };

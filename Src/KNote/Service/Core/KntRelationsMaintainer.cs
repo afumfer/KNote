@@ -8,6 +8,7 @@ using KNote.Model.Core;
 using KNote.Model.Dto;
 using KNote.Service.Interfaces;
 using Microsoft.Extensions.Logging;
+using KNote.Service.Resources;
 
 namespace KNote.Service.Core;
 
@@ -51,7 +52,7 @@ internal static class KntRelationsMaintainer
         if (!result.IsValid || mentionsId == Guid.Empty || similarId == Guid.Empty || dismissedId == Guid.Empty)
         {
             if (result.IsValid)
-                result.AddErrorMessage("The types of the suggested relations could not be created.");
+                result.AddErrorMessage(ServiceTexts.RelationsMaintainer_TheTypesOfTheSuggestedRelations);
             return result;
         }
 
@@ -74,7 +75,7 @@ internal static class KntRelationsMaintainer
                 var resDeleted = await service.Repository.TraceNotes.DeleteAllOfTypeAsync(similarId);
                 if (!resDeleted.IsValid)
                 {
-                    result.AddListErrorMessage(resDeleted.ListErrorMessage);
+                    result.AddErrors(resDeleted);
                     return result;
                 }
                 progress.IndexChanged = true;
@@ -93,7 +94,7 @@ internal static class KntRelationsMaintainer
                 var resDeleted = await service.Repository.TraceNotes.DeleteAllOfTypeAsync(mentionsId);
                 if (!resDeleted.IsValid)
                 {
-                    result.AddListErrorMessage(resDeleted.ListErrorMessage);
+                    result.AddErrors(resDeleted);
                     return result;
                 }
                 progress.MentionsRemoved += resDeleted.Entity;
@@ -193,7 +194,7 @@ internal static class KntRelationsMaintainer
 
         var resState = await KntRelationsState.WriteAsync(service, state);
         if (!resState.IsValid)
-            result.AddListErrorMessage(resState.ListErrorMessage);
+            result.AddErrors(resState);
 
         progress.Finished = state.FirstPassDone && !progress.Stopped && !progress.MoreChanged;
         progress.Message = RelationSuggestionRules.Line(progress);
@@ -208,7 +209,7 @@ internal static class KntRelationsMaintainer
         var resNotes = await service.Repository.Notes.GetClassificationsAsync();
         if (!resNotes.IsValid)
         {
-            result.AddListErrorMessage(resNotes.ListErrorMessage);
+            result.AddErrors(resNotes);
             return null;
         }
         return (resNotes.Entity ?? new())

@@ -1,5 +1,6 @@
 using System.Collections.Generic;
 using KNote.Model.Dto;
+using KNote.Model.Resources;
 
 namespace KNote.Model;
 
@@ -9,30 +10,24 @@ namespace KNote.Model;
 /// </summary>
 public static class ResourceProcessingTexts
 {
-    public const string Title = "Process pending resources";
-    public const string DescribeWithAi = "Describe with AI";
+    public static string Title => KntTexts.Job_ProcessPendingResources;
+    public static string DescribeWithAi => KntTexts.ResourceProcessing_DescribeWithAI;
 
-    public const string Description = "The AI describes the photos and writes the short summaries of the documents of the notes that have no description " +
-        "of their own, KNote reads the text of the documents not read yet and the AI transcribes their scanned pages, so that the " +
-        "search finds them by what they show or say. What a person wrote and locked is never changed, and none of this changes the " +
-        "date of a note.";
+    public static string Description => KntTexts.ResourceProcessing_TheAIDescribesThePhotosAnd;
 
-    public const string PhotosOption = "Photos: describe them";
-    public const string DocumentsOption = "Documents: read their text and write their short summary";
-    public const string ScannedPagesOption = "Scanned pages: transcribe them (slow: some seconds per page)";
-    public const string OcrPagesOption = "Also the pages with the text of an old recognition (OCR layer), usually worse";
+    public static string PhotosOption => KntTexts.ResourceProcessing_PhotosDescribeThem;
+    public static string DocumentsOption => KntTexts.ResourceProcessing_DocumentsReadTheirTextAndWrite;
+    public static string ScannedPagesOption => KntTexts.ResourceProcessing_ScannedPagesTranscribeThemSlowSome;
+    public static string OcrPagesOption => KntTexts.ResourceProcessing_AlsoThePagesWithTheText;
 
     // The choice for the descriptions written by people that are not locked (the same as «Describe with AI» in a note).
-    public const string PersonChoiceSkip = "Leave them as they are (not described)";
-    public const string PersonChoiceLock = "Keep them and lock them";
-    public const string PersonChoiceReplace = "Replace them with the AI's, written from them (it can't be undone)";
+    public static string PersonChoiceSkip => KntTexts.ResourceProcessing_LeaveThemAsTheyAreNot;
+    public static string PersonChoiceLock => KntTexts.ResourceProcessing_KeepThemAndLockThem;
+    public static string PersonChoiceReplace => KntTexts.ResourceProcessing_ReplaceThemWithTheAIS;
 
     public static string Counts(ResourceProcessingStatusDto status) =>
-        $"Photos: {status.PendingPhotos} without a description of their own · {status.PersonPhotos} with one written by a person, not locked. " +
-        $"Documents: {status.PendingDocuments} without a description of their own · {status.PersonDocuments} with one written by a person, " +
-        $"not locked · {status.DocumentsToRead} not read yet. " +
-        $"Scanned pages: {status.PendingPages} to transcribe" + (status.OcrPages > 0 ? $" ({status.OcrPages} with an OCR layer)" : "") +
-        (status.ScannedDocuments > 0 ? $" in {Documents(status.ScannedDocuments)}." : ".");
+        string.Format(KntTexts.ResourceProcessing_PhotosWithoutADescriptionOfTheir, status.PendingPhotos, status.PersonPhotos, status.PendingDocuments, status.PersonDocuments, status.DocumentsToRead, status.PendingPages) + (status.OcrPages > 0 ? string.Format(KntTexts.ResourceProcessing_WithAnOCRLayer, status.OcrPages) : "") +
+        (status.ScannedDocuments > 0 ? string.Format(KntTexts.ResourceProcessing_In, Documents(status.ScannedDocuments)) : ".");
 
     // Null before the first run.
     public static string LastRun(ResourceProcessingStatusDto status)
@@ -41,12 +36,12 @@ public static class ResourceProcessingTexts
             return null;
         var paces = new List<string>();
         if (status.SecondsPerPhoto is double photo)
-            paces.Add($"{SemanticIndexTexts.Duration(photo)} per photo");
+            paces.Add(string.Format(KntTexts.ResourceProcessing_PerPhoto, SemanticIndexTexts.Duration(photo)));
         if (status.SecondsPerDocument is double document)
-            paces.Add($"{SemanticIndexTexts.Duration(document)} per document");
+            paces.Add(string.Format(KntTexts.ResourceProcessing_PerDocument, SemanticIndexTexts.Duration(document)));
         if (status.SecondsPerPage is double page)
-            paces.Add($"{SemanticIndexTexts.Duration(page)} per page");
-        return $"Last run: {status.LastRunDateTime.Value:g}" + (paces.Count > 0 ? " · " + string.Join(" · ", paces) : "");
+            paces.Add(string.Format(KntTexts.ResourceProcessing_PerPage, SemanticIndexTexts.Duration(page)));
+        return string.Format(KntTexts.ResourceProcessing_LastRun, status.LastRunDateTime.Value) + (paces.Count > 0 ? " · " + string.Join(" · ", paces) : "");
     }
 
     /// <summary>The resources with a description a person wrote and didn't lock (the question of the choice), or null if none.</summary>
@@ -54,10 +49,11 @@ public static class ResourceProcessingTexts
     {
         if (photos + documents == 0)
             return null;
-        var what = photos > 0 && documents > 0 ? $"{Photos(photos)} and {Documents(documents)}"
+        var what = photos > 0 && documents > 0 ? string.Format(KntTexts.ResourceProcessing_And, Photos(photos), Documents(documents))
             : photos > 0 ? Photos(photos) : Documents(documents);
-        return $"{what} {(photos + documents == 1 ? "has" : "have")} a description written by a person, not locked. They can't be told " +
-            "apart from one written by hand:";
+        return photos + documents == 1
+            ? string.Format(KntTexts.ResourceProcessing_HasADescriptionWrittenByA, what)
+            : string.Format(KntTexts.ResourceProcessing_HaveADescriptionWrittenByA, what);
     }
 
     /// <summary>
@@ -90,24 +86,24 @@ public static class ResourceProcessingTexts
         var (photos, documents, pages) = ToProcess(status, options);
         var parts = new List<string>();
         if (photos > 0)
-            parts.Add($"describes {Photos(photos)}");
+            parts.Add(string.Format(KntTexts.ResourceProcessing_Describes, Photos(photos)));
         if (pages > 0)
-            parts.Add($"transcribes {Pages(pages)}");
+            parts.Add(string.Format(KntTexts.ResourceProcessing_Transcribes, Pages(pages)));
         if (documents > 0)
-            parts.Add($"writes the short summary of {Documents(documents)}");
-        var ai = parts.Count > 0 ? $"The AI {Join(parts)} with the model {describer.Model}." : "";
+            parts.Add(string.Format(KntTexts.ResourceProcessing_WritesTheShortSummaryOf, Documents(documents)));
+        var ai = parts.Count > 0 ? string.Format(KntTexts.ResourceProcessing_TheAIWithTheModel, Join(parts), describer.Model) : "";
         var read = (options.Documents || options.ScannedPages) && status.DocumentsToRead > 0
-            ? $" KNote reads the text of {Documents(status.DocumentsToRead)} first (without the AI)"
-                + (options.ScannedPages ? ", and their scanned pages are transcribed too." : ".")
+            ? string.Format(KntTexts.ResourceProcessing_KNoteReadsTheTextOfFirst, Documents(status.DocumentsToRead))
+                + (options.ScannedPages ? KntTexts.ResourceProcessing_AndTheirScannedPagesAreTranscribed : ".")
             : "";
         var estimate = parts.Count > 0
             && ResourceProcessingRules.EstimateSeconds(photos, status.SecondsPerPhoto, documents, status.SecondsPerDocument,
                 pages, status.SecondsPerPage) is double seconds
-            ? $" It should take about {SemanticIndexTexts.Duration(seconds)}."
+            ? string.Format(KntTexts.ResourceProcessing_ItShouldTakeAbout, SemanticIndexTexts.Duration(seconds))
             : "";
         var toLock = (options.Photos ? status.PersonPhotos : 0) + (options.Documents ? status.PersonDocuments : 0);
         var locked = options.PersonDescriptions == EnumPersonDescriptions.Lock && toLock > 0
-            ? $" {toLock} descriptions written by people are locked to keep them."
+            ? string.Format(KntTexts.ResourceProcessing_DescriptionsWrittenByPeopleAreLocked, toLock)
             : "";
         var sent = new List<string>();
         if (photos > 0)
@@ -117,26 +113,26 @@ public static class ResourceProcessingTexts
         if (documents > 0)
             sent.Add("documents");
         var paid = describer.IsPaid && parts.Count > 0
-            ? $" {describer.Model} is a paid model: these {Join(sent)} are sent to its provider."
+            ? string.Format(KntTexts.ResourceProcessing_IsAPaidModelTheseAre, describer.Model, Join(sent))
             : "";
-        return $"{ai}{read}{estimate}{locked}{paid} You can go on working meanwhile; canceling keeps what is done.".Trim();
+        return string.Format(KntTexts.ResourceProcessing_YouCanGoOnWorkingMeanwhile, ai, read, estimate, locked, paid).Trim();
     }
 
     public static string Progress(ResourceProcessingProgressDto progress) => progress.Phase switch
     {
-        EnumResourceProcessingPhase.Queued => "Queued" + (progress.QueuePosition > 0 ? $" (position {progress.QueuePosition})" : "")
-            + ": one run of KNote Atlas at a time.",
-        EnumResourceProcessingPhase.Preparing => "Preparing…",
+        EnumResourceProcessingPhase.Queued => KntTexts.Job_Queued + (progress.QueuePosition > 0 ? string.Format(KntTexts.ResourceProcessing_Position, progress.QueuePosition) : "")
+            + KntTexts.ResourceProcessing_OneRunOfKNoteAtlasAt,
+        EnumResourceProcessingPhase.Preparing => KntTexts.ResourceProcessing_Preparing,
         EnumResourceProcessingPhase.Processing => progress.Step switch
         {
-            EnumResourceProcessingStep.ReadingDocuments => $"Reading documents: {progress.DocumentsReadDone} of {progress.DocumentsToReadTotal}",
-            EnumResourceProcessingStep.Pages => $"Transcribing scanned pages: {progress.PagesDone} of {progress.PagesTotal}",
-            EnumResourceProcessingStep.Documents => $"Short summaries of documents: {progress.DocumentsDone} of {progress.DocumentsTotal}",
-            _ => $"Describing photos: {progress.PhotosDone} of {progress.PhotosTotal}"
-        } + (progress.RemainingSeconds is double left && left > 0 ? $" · about {SemanticIndexTexts.Duration(left)} left" : ""),
-        EnumResourceProcessingPhase.Completed => $"Done: {Done(progress)} in {SemanticIndexTexts.Duration(progress.ElapsedSeconds)}" + Extra(progress) + ".",
-        EnumResourceProcessingPhase.Canceled => $"Canceled after {Done(progress)}{Extra(progress)}: what is done is kept.",
-        _ => $"Failed: {progress.Message}"
+            EnumResourceProcessingStep.ReadingDocuments => string.Format(KntTexts.ResourceProcessing_ReadingDocumentsOf, progress.DocumentsReadDone, progress.DocumentsToReadTotal),
+            EnumResourceProcessingStep.Pages => string.Format(KntTexts.ResourceProcessing_TranscribingScannedPagesOf, progress.PagesDone, progress.PagesTotal),
+            EnumResourceProcessingStep.Documents => string.Format(KntTexts.ResourceProcessing_ShortSummariesOfDocumentsOf, progress.DocumentsDone, progress.DocumentsTotal),
+            _ => string.Format(KntTexts.ResourceProcessing_DescribingPhotosOf, progress.PhotosDone, progress.PhotosTotal)
+        } + (progress.RemainingSeconds is double left && left > 0 ? string.Format(KntTexts.Summary_AboutLeft, SemanticIndexTexts.Duration(left)) : ""),
+        EnumResourceProcessingPhase.Completed => string.Format(KntTexts.ResourceProcessing_DoneIn, Done(progress), SemanticIndexTexts.Duration(progress.ElapsedSeconds)) + Extra(progress) + ".",
+        EnumResourceProcessingPhase.Canceled => string.Format(KntTexts.ResourceProcessing_CanceledAfterWhatIsDoneIs, Done(progress), Extra(progress)),
+        _ => string.Format(KntTexts.ResourceProcessing_Failed, progress.Message)
     };
 
     /// <summary>The value and the maximum of the progress bar of the step being done.</summary>
@@ -149,35 +145,36 @@ public static class ResourceProcessingTexts
     };
 
     public static string Errors(ResourceProcessingProgressDto progress) =>
-        progress.ErrorsCount == 0 ? null : $"{progress.ErrorsCount} {(progress.ErrorsCount == 1 ? "resource" : "resources")} failed (tried again in the next run):";
+        progress.ErrorsCount == 0 ? null : progress.ErrorsCount == 1 ? KntTexts.ResourceProcessing_1ResourceFailedTriedAgainIn
+            : string.Format(KntTexts.ResourceProcessing_ResourcesFailedTriedAgainInThe, progress.ErrorsCount);
 
     private static string Done(ResourceProcessingProgressDto progress)
     {
         var parts = new List<string>();
         if (progress.PhotosTotal > 0 || progress.DocumentsTotal == 0 && progress.DocumentsToReadTotal == 0 && progress.PagesTotal == 0)
-            parts.Add($"{Photos(progress.PhotosDescribed)} described");
+            parts.Add(string.Format(KntTexts.ResourceProcessing_Described, Photos(progress.PhotosDescribed)));
         if (progress.DocumentsTotal > 0)
-            parts.Add($"{Documents(progress.DocumentsSummarized)} with a short summary");
+            parts.Add(string.Format(KntTexts.ResourceProcessing_WithAShortSummary, Documents(progress.DocumentsSummarized)));
         if (progress.DocumentsToReadTotal > 0)
-            parts.Add($"{Documents(progress.DocumentsRead)} read");
+            parts.Add(string.Format(KntTexts.ResourceProcessing_Read, Documents(progress.DocumentsRead)));
         if (progress.PagesTotal > 0)
-            parts.Add($"{Pages(progress.PagesTranscribed)} transcribed");
+            parts.Add(string.Format(KntTexts.ResourceProcessing_Transcribed, Pages(progress.PagesTranscribed)));
         return string.Join(", ", parts);
     }
 
     // "a", "a and b", "a, b and c".
     private static string Join(List<string> parts) =>
-        parts.Count <= 1 ? string.Join("", parts) : string.Join(", ", parts.GetRange(0, parts.Count - 1)) + " and " + parts[^1];
+        parts.Count <= 1 ? string.Join("", parts) : string.Join(", ", parts.GetRange(0, parts.Count - 1)) + KntTexts.ResourceProcessing_And2 + parts[^1];
 
     private static string Extra(ResourceProcessingProgressDto progress) =>
-        (progress.PhotosLocked > 0 ? $" · {progress.PhotosLocked} locked" : "")
-        + (progress.DocumentsWaiting > 0 ? $" · {Documents(progress.DocumentsWaiting)} scanned, waiting for transcription" : "")
-        + (progress.DocumentsUnreadable > 0 ? $" · {Documents(progress.DocumentsUnreadable)} that can't be read" : "")
-        + (progress.NotAvailable > 0 ? $" · {progress.NotAvailable} not available here" : "");
+        (progress.PhotosLocked > 0 ? string.Format(KntTexts.ResourceProcessing_Locked, progress.PhotosLocked) : "")
+        + (progress.DocumentsWaiting > 0 ? string.Format(KntTexts.ResourceProcessing_ScannedWaitingForTranscription, Documents(progress.DocumentsWaiting)) : "")
+        + (progress.DocumentsUnreadable > 0 ? string.Format(KntTexts.ResourceProcessing_ThatCanTBeRead, Documents(progress.DocumentsUnreadable)) : "")
+        + (progress.NotAvailable > 0 ? string.Format(KntTexts.ResourceProcessing_NotAvailableHere, progress.NotAvailable) : "");
 
-    public static string Photos(int count) => count == 1 ? "1 photo" : $"{count} photos";
+    public static string Photos(int count) => count == 1 ? KntTexts.ResourceProcessing_1Photo : string.Format(KntTexts.ResourceProcessing_Photos, count);
 
-    public static string Documents(int count) => count == 1 ? "1 document" : $"{count} documents";
+    public static string Documents(int count) => count == 1 ? KntTexts.ResourceProcessing_1Document : string.Format(KntTexts.ResourceProcessing_Documents, count);
 
-    public static string Pages(int count) => count == 1 ? "1 scanned page" : $"{count} scanned pages";
+    public static string Pages(int count) => count == 1 ? KntTexts.ResourceProcessing_1ScannedPage : string.Format(KntTexts.ResourceProcessing_ScannedPages, count);
 }

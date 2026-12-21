@@ -18,15 +18,15 @@
             @if (Describer.IsPaid)
             {
                 <RadzenAlert AlertStyle="AlertStyle.Warning" Variant="Variant.Flat" Shade="Shade.Lighter" AllowClose="false">
-                    @Describer.Model is a paid model: the pages are sent to @Describer.Provider.
+                    @string.Format(WebTexts.TranscribePagesDialog_PaidPages, Describer.Model, Describer.Provider)
                 </RadzenAlert>
             }
             <RadzenText TextStyle="TextStyle.Caption">@DocumentTexts.AutomaticTranscriptionHelp</RadzenText>
         </RadzenStack>
     </ChildContent>
     <Footer>
-        <RadzenButton Text="Cancel" Click="() => dialogService.Close(null)" ButtonStyle="ButtonStyle.Base" Variant="Variant.Text" />
-        <RadzenButton Text="Transcribe" Icon="document_scanner" ButtonStyle="ButtonStyle.Primary" Disabled="@(Pages == 0)"
+        <RadzenButton Text="@WebTexts.Folder_Cancel" Click="() => dialogService.Close(null)" ButtonStyle="ButtonStyle.Base" Variant="Variant.Text" />
+        <RadzenButton Text="@WebTexts.TranscribePagesDialog_Transcribe" Icon="document_scanner" ButtonStyle="ButtonStyle.Primary" Disabled="@(Pages == 0)"
                       Click="() => dialogService.Close(withOcr)" />
     </Footer>
 </KntDialogFrame>

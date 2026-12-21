@@ -6,6 +6,7 @@ using KNote.Model.Dto;
 using KNote.Service.Core;
 using Microsoft.Extensions.AI;
 using Microsoft.Extensions.Logging;
+using KNote.ClientWin.Resources;
 
 namespace KNote.ClientWin.Controllers;
 
@@ -64,20 +65,20 @@ public class RepositoryExtractionCtrl : CtrlViewEmbeddableBase<IViewExtraction>
 
     public List<AiProviderRef> Providers { get; private set; } = new();
 
-    public string Request { get => _request; set => Change(ref _request, value ?? "", "Request", remember: false); }
+    public string Request { get => _request; set => Change(ref _request, value ?? "", WinTexts.RepositoryExtraction_Request, remember: false); }
 
-    public EnumExtractionFormat Format { get => _format; set => Change(ref _format, value, "Format"); }
+    public EnumExtractionFormat Format { get => _format; set => Change(ref _format, value, WinTexts.RepositoryExtraction_Format); }
 
-    public int Words { get => _words; set => Change(ref _words, value, "Words"); }
+    public int Words { get => _words; set => Change(ref _words, value, WinTexts.NotesSearchParamForm_RadioSearchWords); }
 
-    public DateTime? From { get => _from; set => Change(ref _from, value?.Date, "Period", remember: false); }
+    public DateTime? From { get => _from; set => Change(ref _from, value?.Date, WinTexts.RepositoryExtraction_Period, remember: false); }
 
-    public DateTime? To { get => _to; set => Change(ref _to, value?.Date, "Period", remember: false); }
+    public DateTime? To { get => _to; set => Change(ref _to, value?.Date, WinTexts.RepositoryExtraction_Period, remember: false); }
 
-    public string Language { get => _language; set => Change(ref _language, value ?? "", "Language"); }
+    public string Language { get => _language; set => Change(ref _language, value ?? "", WinTexts.LongDocumentSummaryForm_LabelLanguage); }
 
     // The model chosen; null: the repository's recommended one (resolved when it is used, as in the web).
-    public AiProviderRef Provider { get => _provider; set => Change(ref _provider, value, "Model"); }
+    public AiProviderRef Provider { get => _provider; set => Change(ref _provider, value, WinTexts.LongDocumentSummaryForm_LabelModel); }
 
     // Where to search (null: the whole repository) and where to save (null: «KNote Summary»).
     public FolderInfoDto SearchFolder { get; private set; }
@@ -109,7 +110,7 @@ public class RepositoryExtractionCtrl : CtrlViewEmbeddableBase<IViewExtraction>
             if (EstimateError != null)
                 return EstimateError;
             if (IsEstimating)
-                return "Estimating: the AI splits the request in concepts and KNote searches the notes…";
+                return WinTexts.RepositoryExtraction_EstimatingTheAISplitsTheRequest;
             if (Estimate == null)
                 return "";
             var lines = SummaryTexts.EstimateLines(Estimate, _usedProvider?.Provider).ToList();
@@ -267,7 +268,7 @@ public class RepositoryExtractionCtrl : CtrlViewEmbeddableBase<IViewExtraction>
             _usedProvider = await ProviderToUseAsync();
             if (_usedProvider == null)
             {
-                EstimateError = "There is no AI provider of chat configured (Tools › Manage AI providers).";
+                EstimateError = WinTexts.LongDocumentSummary_ThereIsNoAIProviderOf;
                 return;
             }
             var estimate = await AiDocumentProcessor.EstimateAsync(service, _usedProvider, ExtractionRequest(withEstimate: false), Store.Logger,
@@ -344,7 +345,7 @@ public class RepositoryExtractionCtrl : CtrlViewEmbeddableBase<IViewExtraction>
         var provider = await ProviderToUseAsync();
         if (provider == null)
         {
-            View.ShowInfo("There is no AI provider of chat configured (Tools › Manage AI providers).");
+            View.ShowInfo(WinTexts.LongDocumentSummary_ThereIsNoAIProviderOf);
             return false;
         }
         var index = await Service.SemanticSearch.GetIndexStatusAsync();
@@ -375,7 +376,7 @@ public class RepositoryExtractionCtrl : CtrlViewEmbeddableBase<IViewExtraction>
         var provider = await ProviderToUseAsync();
         if (provider == null)
         {
-            View.ShowInfo("There is no AI provider of chat configured (Tools › Manage AI providers).");
+            View.ShowInfo(WinTexts.LongDocumentSummary_ThereIsNoAIProviderOf);
             return false;
         }
         var service = Service;
@@ -525,7 +526,7 @@ public class RepositoryExtractionCtrl : CtrlViewEmbeddableBase<IViewExtraction>
             return false;
         SearchFolder = folder;
         SearchFolderText = await PathOfAsync(Service, folder);
-        FieldChanged("Search in");
+        FieldChanged(WinTexts.RepositoryExtraction_SearchIn);
         return true;
     }
 
@@ -535,7 +536,7 @@ public class RepositoryExtractionCtrl : CtrlViewEmbeddableBase<IViewExtraction>
             return;
         SearchFolder = null;
         SearchFolderText = ExtractionSectionRules.AllFolders;
-        FieldChanged("Search in");
+        FieldChanged(WinTexts.RepositoryExtraction_SearchIn);
     }
 
     public async Task<bool> ChooseSaveFolderAsync()
@@ -545,7 +546,7 @@ public class RepositoryExtractionCtrl : CtrlViewEmbeddableBase<IViewExtraction>
             return false;
         SaveFolder = folder;
         SaveFolderText = await PathOfAsync(Service, folder);
-        FieldChanged("Save in");
+        FieldChanged(WinTexts.RepositoryExtraction_SaveIn);
         return true;
     }
 
@@ -555,7 +556,7 @@ public class RepositoryExtractionCtrl : CtrlViewEmbeddableBase<IViewExtraction>
             return;
         SaveFolder = null;
         SaveFolderText = ExtractionSectionRules.DefaultSaveFolder;
-        FieldChanged("Save in");
+        FieldChanged(WinTexts.RepositoryExtraction_SaveIn);
     }
 
     public override void Dispose()

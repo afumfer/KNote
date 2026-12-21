@@ -1,0 +1,54 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <resheader name="resmimetype">
+    <value>text/microsoft-resx</value>
+  </resheader>
+  <resheader name="version">
+    <value>2.0</value>
+  </resheader>
+  <resheader name="reader">
+    <value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <resheader name="writer">
+    <value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <data name="Launcher_PortNeedsNumber" xml:space="preserve">
+    <value>--port potřebuje číslo mezi 1024 a 65535.</value>
+  </data>
+  <data name="Launcher_DataNeedsFolder" xml:space="preserve">
+    <value>--data potřebuje složku.</value>
+  </data>
+  <data name="Launcher_ServerNeedsPath" xml:space="preserve">
+    <value>--server potřebuje cestu ke KNote.Server.dll.</value>
+  </data>
+  <data name="Launcher_UnknownArgument" xml:space="preserve">
+    <value>Neznámý argument: {0}.</value>
+  </data>
+  <data name="Launcher_CouldNotBeStarted" xml:space="preserve">
+    <value>KNote nelze spustit: {0}</value>
+  </data>
+  <data name="Launcher_ServerNotFound" xml:space="preserve">
+    <value>Server KNote nebyl nalezen vedle spouštěče (server/KNote.Server.dll). Nainstalujte KNote znovu.</value>
+  </data>
+  <data name="Launcher_ServerDidNotStart" xml:space="preserve">
+    <value>Server KNote se nespustil. Podrobnosti jsou v jeho protokolech: {0}</value>
+  </data>
+  <data name="Launcher_NotStartedYet" xml:space="preserve">
+    <value>KNote ještě nebyl spuštěn: otevřete ho jednou bez --port (volný port si zvolí sám).</value>
+  </data>
+  <data name="Launcher_PortAppliesNextTime" xml:space="preserve">
+    <value>Port {0} se použije při příštím spuštění KNote: nejprve ho zastavte (KNote.Launcher --stop).</value>
+  </data>
+  <data name="Launcher_PortUsedByOtherKNote" xml:space="preserve">
+    <value>Port {0} tohoto počítače používá KNote jiného uživatele tohoto počítače. Otevřete KNote s jiným portem, například: KNote.Launcher --port {1}</value>
+  </data>
+  <data name="Launcher_PortUsedByOtherProgram" xml:space="preserve">
+    <value>Port {0} tohoto počítače používá jiný program. Otevřete KNote s jiným portem, například: KNote.Launcher --port {1}</value>
+  </data>
+  <data name="Launcher_RuntimesMissing" xml:space="preserve">
+    <value>KNote potřebuje .NET Runtime 10 a ASP.NET Core Runtime 10, bezplatné komponenty společnosti Microsoft: ve Windows nainstalujte ASP.NET Core Hosting Bundle (obsahuje obojí); v macOS .NET 10 SDK; v Linuxu balíček aspnetcore-runtime-10.0. Stáhněte je z https://dotnet.microsoft.com/download/dotnet/10.0 a znovu otevřete KNote.</value>
+  </data>
+  <data name="Launcher_ServerCouldNotBeStarted" xml:space="preserve">
+    <value>Server KNote se nepodařilo spustit.</value>
+  </data>
+</root>

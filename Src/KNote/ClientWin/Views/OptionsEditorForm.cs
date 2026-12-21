@@ -1,8 +1,12 @@
+using KNote.ClientWin.Utils;
 using KNote.ClientWin.Controllers;
 using KNote.ClientWin.Core;
 using KNote.Service.Core;
 using KNote.Model;
+using KNote.Model.Core;
+using KNote.Model.Resources;
 using KNote.Model.Dto;
+using KNote.ClientWin.Resources;
 
 namespace KNote.ClientWin.Views;
 
@@ -19,16 +23,19 @@ public partial class OptionsEditorForm : KntEditorForm, IViewEditor<OptionsModel
     // Items of comboColorMode, in the same order.
     private static readonly (AppColorMode Mode, string Text)[] ColorModes =
     {
-        (AppColorMode.Light, "Light"),
-        (AppColorMode.Dark, "Dark"),
-        (AppColorMode.System, "Use the Windows setting")
+        (AppColorMode.Light, WinTexts.OptionsEditor_Light),
+        (AppColorMode.Dark, WinTexts.OptionsEditor_Dark),
+        (AppColorMode.System, WinTexts.OptionsEditor_UseTheWindowsSetting)
     };
+
+    // Items of comboUiLanguage, in the same order: the system's (empty) and each language, by its own name.
+    private static readonly string[] UiLanguages = new[] { "" }.Concat(KntLanguages.All.Select(l => l.Code)).ToArray();
 
     // Items of comboAuthenticationMode, in the same order.
     private static readonly (AppAuthenticationMode Mode, string Text)[] AuthenticationModes =
     {
-        (AppAuthenticationMode.Windows, "With my Windows account"),
-        (AppAuthenticationMode.Credentials, "With a KNote user name and password")
+        (AppAuthenticationMode.Windows, WinTexts.OptionsEditor_WithMyWindowsAccount),
+        (AppAuthenticationMode.Credentials, WinTexts.OptionsEditor_WithAKNoteUserNameAnd)
     };
 
     #endregion
@@ -38,9 +45,14 @@ public partial class OptionsEditorForm : KntEditorForm, IViewEditor<OptionsModel
     public OptionsEditorForm(OptionsEditorCtrl ctrl)
     {
         InitializeComponent();
-        this.Text = $"{KntConst.AppName} options";
+        ApplyTexts();
+        TextsLayout.FitWindow(this, this, tabGlobalOptions, tabEmailOptions, tabChatRoomOptions);
+        buttonTestSmtp.CenterOnField(textTestEmailTo);
+        this.Text = string.Format(WinTexts.OptionsEditor_Options, KntConst.AppName);
         comboColorMode.Items.AddRange(ColorModes.Select(c => (object)c.Text).ToArray());
         comboAuthenticationMode.Items.AddRange(AuthenticationModes.Select(a => (object)a.Text).ToArray());
+        comboUiLanguage.Items.Add(string.Format(KntTexts.Language_SystemWithName, KntLanguages.SystemLanguage.NativeName));
+        comboUiLanguage.Items.AddRange(KntLanguages.All.Select(l => (object)l.NativeName).ToArray());
         new ToolTip().SetToolTip(checkBackgroundWork, JobTexts.BackgroundWorkHelp);
 
         _ctrl = ctrl;
@@ -63,20 +75,19 @@ public partial class OptionsEditorForm : KntEditorForm, IViewEditor<OptionsModel
         layout.RowStyles.Add(new RowStyle(SizeType.AutoSize));
         layout.RowStyles.Add(new RowStyle(SizeType.Percent, 100));
 
-        layout.Controls.Add(new Label { Text = "Catalog repository:", AutoSize = true, Anchor = AnchorStyles.Left }, 0, 0);
+        layout.Controls.Add(new Label { Text = WinTexts.OptionsEditor_CatalogRepository, AutoSize = true, Anchor = AnchorStyles.Left }, 0, 0);
         comboCatalogRepository = new ComboBox { DropDownStyle = ComboBoxStyle.DropDownList, Anchor = AnchorStyles.Left | AnchorStyles.Right };
         layout.Controls.Add(comboCatalogRepository, 1, 0);
 
         var help = new Label
         {
             Dock = DockStyle.Fill, ForeColor = SystemColors.GrayText, Margin = new Padding(3, LogicalToDeviceUnits(8), 3, 3),
-            Text = "Where KNote looks for the templates, code snippets, prompts and assistants of the catalog. It is one of your repositories: " +
-                "to use another one, link it or create it first in the Repositories menu."
+            Text = WinTexts.OptionsEditor_WhereKNoteLooksForTheTemplates
         };
         layout.Controls.Add(help, 0, 1);
         layout.SetColumnSpan(help, 2);
 
-        var tabAdvancedOptions = new TabPage("Advanced") { Padding = tabChatRoomOptions.Padding, UseVisualStyleBackColor = true };
+        var tabAdvancedOptions = new TabPage(WinTexts.OptionsEditor_Advanced) { Padding = tabChatRoomOptions.Padding, UseVisualStyleBackColor = true };
         tabAdvancedOptions.Controls.Add(layout);
         tabOptions.TabPages.Add(tabAdvancedOptions);
     }
@@ -117,14 +128,14 @@ public partial class OptionsEditorForm : KntEditorForm, IViewEditor<OptionsModel
             var signIn = await ChatRoomServer.SignInAsync(url, userName, textChatPassword.Text);
             if (!signIn.IsValid)
             {
-                ShowInfo($"Could not sign in to the chat room server. {signIn.ErrorMessage}");
+                ShowInfo(string.Format(WinTexts.OptionsEditor_CouldNotSignInToThe, signIn.ErrorMessage));
                 return;
             }
 
             var test = await ChatRoomServer.TestConnectionAsync(url, signIn.Entity[0].Token);
             if (!test.IsValid)
             {
-                ShowInfo($"Signed in, but the chat room could not be reached. {test.ErrorMessage}");
+                ShowInfo(string.Format(WinTexts.OptionsEditor_SignedInButTheChatRoom, test.ErrorMessage));
                 return;
             }
 
@@ -135,7 +146,7 @@ public partial class OptionsEditorForm : KntEditorForm, IViewEditor<OptionsModel
             _chatSignedInUrl = url;
             textChatPassword.Text = "";
             RefreshChatStatus();
-            ShowInfo($"Signed in to the chat room as {userName}{InRepositories()}. Accept the options to keep it.");
+            ShowInfo(string.Format(WinTexts.OptionsEditor_SignedInToTheChatRoom, userName, InRepositories()));
         }
         finally
         {
@@ -155,10 +166,10 @@ public partial class OptionsEditorForm : KntEditorForm, IViewEditor<OptionsModel
     {
         var signedIn = _ctrl.Model.ChatHubSignedIn;
         labelChatStatus.Text = signedIn
-            ? $"Signed in as {_ctrl.Model.ChatHubUserName}{InRepositories()}" +
-                (_ctrl.Model.ChatHubRepositories.Count > 1 ? " (choose the chat room in its window)" : "") +
-                ". Only the sign-in tokens are kept (encrypted), not the password. Sign in again if the server refuses them (they expire after a year)."
-            : "Not signed in. Enter the user name and the password of your user in the KNote Server (Staff or higher) and sign in. The password is not kept.";
+            ? string.Format(WinTexts.OptionsEditor_SignedInAs, _ctrl.Model.ChatHubUserName, InRepositories()) +
+                (_ctrl.Model.ChatHubRepositories.Count > 1 ? WinTexts.OptionsEditor_ChooseTheChatRoomInIts : "") +
+                WinTexts.OptionsEditor_OnlyTheSignInTokensAre
+            : WinTexts.OptionsEditor_NotSignedInEnterTheUser;
         buttonChatSignOut.Enabled = signedIn;
     }
 
@@ -169,8 +180,8 @@ public partial class OptionsEditorForm : KntEditorForm, IViewEditor<OptionsModel
         return names.Count switch
         {
             0 => "",
-            1 => $" in the repository {names[0]}",
-            _ => $" in the repositories {string.Join(", ", names)}"
+            1 => string.Format(WinTexts.OptionsEditor_InTheRepository, names[0]),
+            _ => string.Format(WinTexts.OptionsEditor_InTheRepositories, string.Join(", ", names))
         };
     }
 
@@ -179,13 +190,13 @@ public partial class OptionsEditorForm : KntEditorForm, IViewEditor<OptionsModel
         var to = textTestEmailTo.Text?.Trim();
         if (string.IsNullOrEmpty(to))
         {
-            ShowInfo("Enter a recipient address for the test email first.");
+            ShowInfo(WinTexts.OptionsEditor_EnterARecipientAddressForThe);
             return;
         }
 
         if (string.IsNullOrEmpty(textSmtpHost.Text) || string.IsNullOrEmpty(textSmtpFromAddress.Text))
         {
-            ShowInfo("Enter at least the SMTP host and the from address first.");
+            ShowInfo(WinTexts.OptionsEditor_EnterAtLeastTheSMTPHost);
             return;
         }
 
@@ -204,13 +215,13 @@ public partial class OptionsEditorForm : KntEditorForm, IViewEditor<OptionsModel
         this.Cursor = Cursors.WaitCursor;
         try
         {
-            await Task.Run(() => new SmtpEmailSender().Send(settings, to, $"{KntConst.AppName} test email",
-                "This is a test email sent from the KNote options dialog."));
-            ShowInfo("Test email sent successfully.");
+            await Task.Run(() => new SmtpEmailSender().Send(settings, to, string.Format(WinTexts.OptionsEditor_TestEmail, KntConst.AppName),
+                WinTexts.OptionsEditor_ThisIsATestEmailSent));
+            ShowInfo(WinTexts.OptionsEditor_TestEmailSentSuccessfully);
         }
         catch (Exception ex)
         {
-            ShowInfo($"The test email could not be sent. Error: {ex.Message}");
+            ShowInfo(string.Format(WinTexts.OptionsEditor_TheTestEmailCouldNotBe, ex.Message));
         }
         finally
         {
@@ -237,6 +248,7 @@ public partial class OptionsEditorForm : KntEditorForm, IViewEditor<OptionsModel
         RefreshChatStatus();
         comboColorMode.SelectedIndex = Math.Max(0, Array.FindIndex(ColorModes, c => c.Mode == _ctrl.Model.ColorMode));
         comboAuthenticationMode.SelectedIndex = Math.Max(0, Array.FindIndex(AuthenticationModes, a => a.Mode == _ctrl.Model.AuthenticationMode));
+        comboUiLanguage.SelectedIndex = Math.Max(0, Array.FindIndex(UiLanguages, c => string.Equals(c, _ctrl.Model.UiLanguage ?? "", StringComparison.OrdinalIgnoreCase)));
         textSmtpHost.Text = _ctrl.Model.SmtpHost;
         textSmtpPort.Text = _ctrl.Model.SmtpPort.ToString();
         checkSmtpEnableSsl.Checked = _ctrl.Model.SmtpEnableSsl;
@@ -267,6 +279,7 @@ public partial class OptionsEditorForm : KntEditorForm, IViewEditor<OptionsModel
             _ctrl.Model.ChatHubRepositories = new();
         _ctrl.Model.ColorMode = ColorModes[comboColorMode.SelectedIndex].Mode;
         _ctrl.Model.AuthenticationMode = AuthenticationModes[comboAuthenticationMode.SelectedIndex].Mode;
+        _ctrl.Model.UiLanguage = UiLanguages[Math.Max(0, comboUiLanguage.SelectedIndex)];
         _ctrl.Model.SmtpHost = textSmtpHost.Text;
         _ctrl.Model.SmtpPort = _ctrl.Store.KntTextUtils.TextToInt(textSmtpPort.Text);
         _ctrl.Model.SmtpEnableSsl = checkSmtpEnableSsl.Checked;

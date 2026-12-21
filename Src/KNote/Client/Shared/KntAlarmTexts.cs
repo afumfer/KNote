@@ -1,5 +1,6 @@
 using KNote.Model;
 using KNote.Model.Dto;
+using KNote.Client.Resources;
 
 namespace KNote.Client.Shared;
 
@@ -14,30 +15,30 @@ public static class KntAlarmTexts
 
     public static readonly List<Option<EnumAlarmType>> Periodicities = new()
     {
-        new(EnumAlarmType.Standard, "Once"),
-        new(EnumAlarmType.Daily, "Every day"),
-        new(EnumAlarmType.Weekly, "Every week"),
-        new(EnumAlarmType.Monthly, "Every month"),
-        new(EnumAlarmType.Annual, "Every year"),
-        new(EnumAlarmType.InMinutes, "Every few minutes")
+        new(EnumAlarmType.Standard, WebTexts.Alarm_Once),
+        new(EnumAlarmType.Daily, WebTexts.Alarm_EveryDay),
+        new(EnumAlarmType.Weekly, WebTexts.Alarm_EveryWeek),
+        new(EnumAlarmType.Monthly, WebTexts.Alarm_EveryMonth),
+        new(EnumAlarmType.Annual, WebTexts.Alarm_EveryYear),
+        new(EnumAlarmType.InMinutes, WebTexts.Alarm_EveryFewMinutes)
     };
 
     public static readonly List<Option<EnumNotificationType>> Notifications = new()
     {
-        new(EnumNotificationType.AppInfo, "Application info"),
-        new(EnumNotificationType.Email, "Email"),
-        new(EnumNotificationType.PostIt, "Post-it (desktop app)"),
-        new(EnumNotificationType.ExecuteKntScript, "Run KntScript (desktop app)")
+        new(EnumNotificationType.AppInfo, WebTexts.Alarm_ApplicationInfo),
+        new(EnumNotificationType.Email, WebTexts.Alarm_Email),
+        new(EnumNotificationType.PostIt, WebTexts.Alarm_PostItDesktopApp),
+        new(EnumNotificationType.ExecuteKntScript, WebTexts.Alarm_RunKntScriptDesktopApp)
     };
 
     // Which ones each app notifies (the help of the notification's field).
-    public const string NotificationsHelp =
-        "The web app notifies Application info alarms (the bell of the header). Email alarms are sent by the server, when they are turned on in the repository (Background jobs › Scheduled › Settings), or by the desktop app. Post-it and KntScript alarms are only processed by the desktop app.";
+    public static string NotificationsHelp =>
+        WebTexts.Alarm_TheWebAppNotifiesApplicationInfo;
 
     // "Once", "Every week", "Every 15 minutes".
     public static string Periodicity(KMessageDto alarm) =>
         alarm.AlarmType == EnumAlarmType.InMinutes && alarm.AlarmMinutes > 0
-            ? $"Every {alarm.AlarmMinutes} minutes"
+            ? string.Format(WebTexts.Alarm_EveryMinutes, alarm.AlarmMinutes)
             : Periodicities.FirstOrDefault(p => p.Value == alarm.AlarmType)?.Text ?? alarm.AlarmType.ToString();
 
     public static string Notification(EnumNotificationType notification) =>

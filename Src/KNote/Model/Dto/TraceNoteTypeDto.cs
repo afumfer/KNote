@@ -26,7 +26,7 @@ public class TraceNoteTypeDto : SmartModelDtoBase
     }
 
     private string _name;
-    [Required(ErrorMessage = KMSG)]
+    [KntRequired]
     [MaxLength(256)]
     public string Name
     {

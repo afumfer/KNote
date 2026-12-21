@@ -29,7 +29,7 @@ public class UserProfileDto : SmartModelDtoBase
     }
 
     private string _eMail;
-    [Required(ErrorMessage = KMSG)]
+    [KntRequired]
     [MaxLength(256)]
     public string EMail
     {
@@ -45,7 +45,7 @@ public class UserProfileDto : SmartModelDtoBase
     }
 
     private string _fullName;
-    [Required(ErrorMessage = KMSG)]
+    [KntRequired]
     [MaxLength(256)]
     public string FullName
     {

@@ -2,6 +2,7 @@
 using KNote.Model;
 using KNote.Model.Dto;
 using KNote.Service.Core;
+using KNote.ClientWin.Resources;
 
 namespace KNote.ClientWin.Controllers;
 
@@ -11,7 +12,7 @@ public class TaskEditorCtrl : CtrlEditorBase<IViewEditor<NoteTaskDto>, NoteTaskD
 
     public TaskEditorCtrl(Store store) : base(store)
     {
-        ControllerName = "Task / comment editor";
+        ControllerName = WinTexts.TaskEditor_TaskCommentEditor;
     }
 
     #endregion
@@ -114,7 +115,7 @@ public class TaskEditorCtrl : CtrlEditorBase<IViewEditor<NoteTaskDto>, NoteTaskD
 
     public override async  Task<bool> DeleteModel(IKntService service, Guid id)
     {
-        var result = View.ShowInfo("Are you sure you want to delete this task?", "Delete message", MessageBoxButtons.YesNo);
+        var result = View.ShowInfo(WinTexts.TaskEditor_AreYouSureYouWantTo, WinTexts.MessageEditor_DeleteMessage, MessageBoxButtons.YesNo);
         if (result == DialogResult.Yes || result == DialogResult.Yes)
         {
             try

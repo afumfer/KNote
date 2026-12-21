@@ -1,10 +1,11 @@
+using KNote.ClientWin.Utils;
 using KNote.ClientWin.Controllers;
 using KNote.ClientWin.Core;
 using KNote.Model.Dto;
 
 namespace KNote.ClientWin.Views;
 
-// Section Â«Repository modelsÂ» of the KNote Atlas window (RepositoryAiModelsCtrl): the AI models of the repository. Always used
+// Section «Repository models» of the KNote Atlas window (RepositoryAiModelsCtrl): the AI models of the repository. Always used
 // embedded (PanelView()) inside RepositoryEditorForm's TabPage, never shown as a window. The model names can be typed
 // (a model declared for the repository may not be configured in this installation); the lists are this installation's
 // models ("Manage models" opens this installation's AI providers). "Save models" saves them at once, as the other tabs
@@ -22,6 +23,8 @@ public partial class RepositoryAiModelsForm : KntForm, IViewEditorEmbeddable<Rep
     public RepositoryAiModelsForm(RepositoryAiModelsCtrl ctrl)
     {
         InitializeComponent();
+        ApplyTexts();
+        TextsLayout.Fit(panelForm);
 
         _ctrl = ctrl;
     }

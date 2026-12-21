@@ -9,16 +9,16 @@
 
     <DataAnnotationsValidator />
 
-    <KntDialogFrame Icon="add_comment" Title="New thread" Subtitle="A new conversation of the chat room, open to every Staff user.">
+    <KntDialogFrame Icon="add_comment" Title="@WebTexts.ChatRoom_NewThread" Subtitle="@WebTexts.ChatRoomThreadNew_ANewConversationOfTheChat">
         <ChildContent>
-            <KntField Label="Topic" Component="Topic" Required="true" Help="What the thread is about. It can't be changed later.">
+            <KntField Label="@WebTexts.FolderNotesOrderEditor_Topic" Component="Topic" Required="true" Help="@WebTexts.ChatRoomThreadNew_WhatTheThreadIsAboutIt">
                 <RadzenTextBox Name="Topic" @bind-Value="@model.Topic" MaxLength="@ChatRoomThreadInfoDto.MaxTopicLength" />
                 <ValidationMessage For="@(() => model.Topic)" />
             </KntField>
         </ChildContent>
         <Footer>
-            <RadzenButton Text="Cancel" Click="() => dialogService.Close(null)" ButtonStyle="ButtonStyle.Base" Variant="Variant.Text" />
-            <RadzenButton Text="Create" Icon="add_comment" ButtonType="ButtonType.Submit" ButtonStyle="ButtonStyle.Primary" />
+            <RadzenButton Text="@WebTexts.Folder_Cancel" Click="() => dialogService.Close(null)" ButtonStyle="ButtonStyle.Base" Variant="Variant.Text" />
+            <RadzenButton Text="@WebTexts.AtlasKnowledgeNewCardDialog_Create" Icon="add_comment" ButtonType="ButtonType.Submit" ButtonStyle="ButtonStyle.Primary" />
         </Footer>
     </KntDialogFrame>
 
@@ -34,8 +34,8 @@
 
     private class ThreadModel
     {
-        [Required(ErrorMessage = "The topic is required.")]
-        [RegularExpression(@".*\S.*", ErrorMessage = "The topic is required.")]
+        [Required(ErrorMessageResourceType = typeof(WebTexts), ErrorMessageResourceName = nameof(WebTexts.ChatRoomThreadNew_TopicRequired))]
+        [RegularExpression(@".*\S.*", ErrorMessageResourceType = typeof(WebTexts), ErrorMessageResourceName = nameof(WebTexts.ChatRoomThreadNew_TopicRequired))]
         [MaxLength(ChatRoomThreadInfoDto.MaxTopicLength)]
         public string? Topic { get; set; }
     }

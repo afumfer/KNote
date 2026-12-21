@@ -3,6 +3,7 @@ using System.Collections.Generic;
 using System.Linq;
 using System.Text.RegularExpressions;
 using KNote.Model.Dto;
+using KNote.Model.Resources;
 
 namespace KNote.Model.Core;
 
@@ -196,7 +197,7 @@ public static class KnowledgeCandidateRules
 
     /// <summary>The line of the candidates in the panel of the jobs; null, none new.</summary>
     public static string Outcome(int newCandidates) =>
-        newCandidates <= 0 ? null : newCandidates == 1 ? "1 new candidate" : $"{newCandidates:N0} new candidates";
+        newCandidates <= 0 ? null : newCandidates == 1 ? KntTexts.KnowledgeCandidate_NewOne : string.Format(KntTexts.KnowledgeCandidate_NewMany, newCandidates);
 
     // Half of these notes or more are among the others.
     private static bool IsHalf(ICollection<Guid> notes, ICollection<Guid> others) => notes.Count > 0 && notes.Count(others.Contains) * 2 >= notes.Count;

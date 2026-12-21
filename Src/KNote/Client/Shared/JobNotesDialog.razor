@@ -9,13 +9,13 @@
    so that several can be opened. OpenAsync opens the only one at once, without the dialog (in the same click: the browser blocks a window
    opened later). *@
 
-<KntDialogFrame Icon="open_in_new" Title="Open note" Subtitle="@Subtitle" OnClose="Close">
+<KntDialogFrame Icon="open_in_new" Title="@WebTexts.NoteSuggestedRelations_OpenNote" Subtitle="@Subtitle" OnClose="Close">
     <ChildContent>
         <RadzenDataGrid TItem="JobNoteDto" Data="@Notes" Density="Density.Compact" AllowAlternatingRows="false" class="knt-list"
                         Style="max-height: 50vh" SelectionMode="DataGridSelectionMode.Single" @bind-Value="@selected"
                         RowDoubleClick="args => OpenAsync(args.Data)">
             <Columns>
-                <RadzenDataGridColumn TItem="JobNoteDto" Title="Note">
+                <RadzenDataGridColumn TItem="JobNoteDto" Title="@WebTexts.Windows_Note">
                     <Template Context="note">@JobLogRules.NoteText(note)</Template>
                 </RadzenDataGridColumn>
             </Columns>
@@ -23,8 +23,8 @@
     </ChildContent>
     <Footer>
         <RadzenStack Orientation="Orientation.Horizontal" JustifyContent="JustifyContent.End" Gap="0.5rem">
-            <RadzenButton Text="Close" ButtonStyle="ButtonStyle.Base" Variant="Variant.Text" Click="Close" />
-            <RadzenButton Text="Open note" Icon="open_in_new" ButtonStyle="ButtonStyle.Primary" Disabled="@(selected.Count == 0)"
+            <RadzenButton Text="@WebTexts.DeletedNotesDialog_Close" ButtonStyle="ButtonStyle.Base" Variant="Variant.Text" Click="Close" />
+            <RadzenButton Text="@WebTexts.NoteSuggestedRelations_OpenNote" Icon="open_in_new" ButtonStyle="ButtonStyle.Primary" Disabled="@(selected.Count == 0)"
                           Click="() => OpenAsync(selected.FirstOrDefault())" />
         </RadzenStack>
     </Footer>
@@ -46,7 +46,7 @@
             return false;
         if (notes.Count == 1)
             return await windows.OpenEditAsync(notes[0].NoteId);
-        await dialogs.OpenAsync<JobNotesDialog>("Open note",
+        await dialogs.OpenAsync<JobNotesDialog>(WebTexts.NoteSuggestedRelations_OpenNote,
             new Dictionary<string, object?> { { nameof(Notes), notes }, { nameof(Subtitle), HistoryRules.WhatText(row!) } },
             KntDialogs.Framed(KntDialogs.Small()));
         return true;

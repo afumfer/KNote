@@ -1,0 +1,54 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <resheader name="resmimetype">
+    <value>text/microsoft-resx</value>
+  </resheader>
+  <resheader name="version">
+    <value>2.0</value>
+  </resheader>
+  <resheader name="reader">
+    <value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <resheader name="writer">
+    <value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <data name="Launcher_PortNeedsNumber" xml:space="preserve">
+    <value>--port a besoin d'un nombre entre 1024 et 65535.</value>
+  </data>
+  <data name="Launcher_DataNeedsFolder" xml:space="preserve">
+    <value>--data a besoin d'un dossier.</value>
+  </data>
+  <data name="Launcher_ServerNeedsPath" xml:space="preserve">
+    <value>--server a besoin du chemin de KNote.Server.dll.</value>
+  </data>
+  <data name="Launcher_UnknownArgument" xml:space="preserve">
+    <value>Argument inconnu : {0}.</value>
+  </data>
+  <data name="Launcher_CouldNotBeStarted" xml:space="preserve">
+    <value>KNote n'a pas pu démarrer : {0}</value>
+  </data>
+  <data name="Launcher_ServerNotFound" xml:space="preserve">
+    <value>Le serveur KNote est introuvable à côté du lanceur (server/KNote.Server.dll). Réinstallez KNote.</value>
+  </data>
+  <data name="Launcher_ServerDidNotStart" xml:space="preserve">
+    <value>Le serveur KNote n'a pas démarré. Les détails sont dans ses journaux : {0}</value>
+  </data>
+  <data name="Launcher_NotStartedYet" xml:space="preserve">
+    <value>KNote n'a pas encore été démarré : ouvrez-le une fois sans --port (il choisit lui-même un port libre).</value>
+  </data>
+  <data name="Launcher_PortAppliesNextTime" xml:space="preserve">
+    <value>Le port {0} s'applique au prochain démarrage de KNote : arrêtez-le d'abord (KNote.Launcher --stop).</value>
+  </data>
+  <data name="Launcher_PortUsedByOtherKNote" xml:space="preserve">
+    <value>Le port {0} de cet ordinateur est utilisé par le KNote d'un autre utilisateur de cet ordinateur. Ouvrez KNote avec un autre port, par exemple : KNote.Launcher --port {1}</value>
+  </data>
+  <data name="Launcher_PortUsedByOtherProgram" xml:space="preserve">
+    <value>Le port {0} de cet ordinateur est utilisé par un autre programme. Ouvrez KNote avec un autre port, par exemple : KNote.Launcher --port {1}</value>
+  </data>
+  <data name="Launcher_RuntimesMissing" xml:space="preserve">
+    <value>KNote a besoin du .NET Runtime 10 et de l'ASP.NET Core Runtime 10, des composants gratuits de Microsoft : sous Windows, installez l'ASP.NET Core Hosting Bundle (il contient les deux) ; sous macOS, le SDK .NET 10 ; sous Linux, le paquet aspnetcore-runtime-10.0. Téléchargez-les depuis https://dotnet.microsoft.com/download/dotnet/10.0 et ouvrez KNote à nouveau.</value>
+  </data>
+  <data name="Launcher_ServerCouldNotBeStarted" xml:space="preserve">
+    <value>Le serveur KNote n'a pas pu être démarré.</value>
+  </data>
+</root>

@@ -1,4 +1,5 @@
 ﻿using KntScript;
+using KNote.ClientWin.Utils;
 
 namespace KNote.ClientWin.Views;
 
@@ -25,6 +26,8 @@ public partial class ReadVarForm : KntForm
     public ReadVarForm(List<ReadVarItem> readVarItems)
     {
         InitializeComponent();
+        ApplyTexts();
+        TextsLayout.FitWindow(this, panelButtons);
 
         _readVarItems = readVarItems;
 

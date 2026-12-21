@@ -15,14 +15,14 @@
             <RadzenStack Orientation="Orientation.Horizontal" AlignItems="AlignItems.Center" Gap="0.5rem">
                 <RadzenCheckBox TValue="bool" Value="@withCurrentNote" ValueChanged="OnWithCurrentNoteChanged" Name="withCurrentNote"
                                 Disabled="@(comparison != null && !comparison.CanCompareChange)" />
-                <RadzenLabel Text="Compare with the current note" Component="withCurrentNote" />
+                <RadzenLabel Text="@WebTexts.NoteCompareDialog_CompareWithTheCurrentNote" Component="withCurrentNote" />
             </RadzenStack>
 
             @if (loadFailed)
             {
                 <div class="knt-load-error">
-                    <span class="knt-load-error-text">@(error ?? "The comparison could not be loaded.")</span>
-                    <RadzenButton Text="Retry" Icon="refresh" ButtonStyle="ButtonStyle.Base" Click="LoadAsync" />
+                    <span class="knt-load-error-text">@(error ?? WebTexts.NoteCompareDialog_TheComparisonCouldNotBeLoaded)</span>
+                    <RadzenButton Text="@WebTexts.FoldersIndex_Retry" Icon="refresh" ButtonStyle="ButtonStyle.Base" Click="LoadAsync" />
                 </div>
             }
             else if (comparison == null)
@@ -40,7 +40,7 @@
 
                 @if (comparison.Same)
                 {
-                    <div class="knt-empty-state">No differences.</div>
+                    <div class="knt-empty-state">@WebTexts.NoteCompareDialog_NoDifferences</div>
                 }
 
                 @if (comparison.Fields.Count > 0)
@@ -65,7 +65,7 @@
                 @if (!comparison.Text.Same)
                 {
                     <div class="knt-compare-text-header">
-                        Text: @TextSummary(comparison.Text)
+                        @string.Format(WebTexts.NoteCompareDialog_Text, TextSummary(comparison.Text))
                         <span class="knt-compare-legend">− @comparison.BeforeLabel · + @comparison.AfterLabel</span>
                     </div>
                     <div class="knt-compare-text">
@@ -75,7 +75,7 @@
                             {
                                 <div class="knt-compare-line knt-compare-folded">
                                     <span class="knt-compare-num"></span><span class="knt-compare-num"></span><span class="knt-compare-sign"></span>
-                                    <span class="knt-compare-code">@(line.Skipped == 1 ? "… 1 unchanged line" : $"… {line.Skipped} unchanged lines")</span>
+                                    <span class="knt-compare-code">@(line.Skipped == 1 ? WebTexts.NoteCompareDialog_1UnchangedLine : string.Format(WebTexts.NoteCompareDialog_UnchangedLines, line.Skipped))</span>
                                 </div>
                             }
                             else
@@ -109,7 +109,7 @@
                         {
                             <div class="knt-compare-line knt-compare-folded">
                                 <span class="knt-compare-num"></span><span class="knt-compare-num"></span><span class="knt-compare-sign"></span>
-                                <span class="knt-compare-code">… too many lines: the rest are not shown.</span>
+                                <span class="knt-compare-code">@WebTexts.NoteCompareDialog_TooManyLinesTheRestAre</span>
                             </div>
                         }
                     </div>
@@ -119,7 +119,7 @@
     </ChildContent>
     <Footer>
         <RadzenStack Orientation="Orientation.Horizontal" JustifyContent="JustifyContent.End" Gap="0.5rem">
-            <RadzenButton Text="Close" ButtonStyle="ButtonStyle.Base" Variant="Variant.Text" Click="() => dialogService.Close(null)" />
+            <RadzenButton Text="@WebTexts.DeletedNotesDialog_Close" ButtonStyle="ButtonStyle.Base" Variant="Variant.Text" Click="() => dialogService.Close(null)" />
         </RadzenStack>
     </Footer>
 </KntDialogFrame>
@@ -138,8 +138,8 @@
     // The comparison asked for last: switching meanwhile leaves the previous one out of date.
     private readonly KntLatestRequest request = new();
 
-    private string Title => string.IsNullOrEmpty(NoteTitle) ? "Compare versions of the note" : $"Compare versions of {NoteTitle}";
-    private string Subtitle => $"The change of {HistoryRules.WhenText(Row)}" + (string.IsNullOrEmpty(Row.UserName) ? "" : $" by {Row.UserName}");
+    private string Title => string.IsNullOrEmpty(NoteTitle) ? WebTexts.NoteCompareDialog_CompareVersionsOfTheNote : string.Format(WebTexts.NoteCompareDialog_CompareVersionsOf, NoteTitle);
+    private string Subtitle => string.Format(WebTexts.NoteCompareDialog_TheChangeOf, HistoryRules.WhenText(Row)) + (string.IsNullOrEmpty(Row.UserName) ? "" : string.Format(WebTexts.NoteCompareDialog_By, Row.UserName));
 
     protected override Task OnInitializedAsync() => LoadAsync();
 
@@ -176,8 +176,11 @@
         var counts = new List<string>();
         if (text.Added > 0) counts.Add($"+{text.Added}");
         if (text.Removed > 0) counts.Add($"−{text.Removed}");
-        var lines = text.Added + text.Removed == 1 ? "line" : "lines";
-        return (text.Replaced ? "replaced " : "") + $"({string.Join(" ", counts)} {lines})";
+        var one = text.Added + text.Removed == 1;
+        var format = text.Replaced
+            ? (one ? WebTexts.NoteCompareDialog_ReplacedLinesOne : WebTexts.NoteCompareDialog_ReplacedLinesMany)
+            : (one ? WebTexts.NoteCompareDialog_LinesOne : WebTexts.NoteCompareDialog_LinesMany);
+        return string.Format(format, string.Join(" ", counts));
     }
 
     private static string LineClass(EnumComparisonLine kind) => kind switch

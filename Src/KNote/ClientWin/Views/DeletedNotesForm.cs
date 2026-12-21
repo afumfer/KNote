@@ -2,6 +2,7 @@ using KNote.ClientWin.Controllers;
 using KNote.ClientWin.Core;
 using KNote.ClientWin.Utils;
 using KNote.Model.Dto;
+using KNote.ClientWin.Resources;
 
 namespace KNote.ClientWin.Views;
 
@@ -42,22 +43,22 @@ public class DeletedNotesForm : KntForm, IViewDeletedNotes
 
         _list = new ListView { Dock = DockStyle.Fill, MultiSelect = false, HideSelection = false, FullRowSelect = true };
         ListViewStyle.ApplyStandard(_list);
-        _list.Columns.Add("#", 60, HorizontalAlignment.Right);
-        _list.Columns.Add("Topic", 320, HorizontalAlignment.Left);
-        _list.Columns.Add("Folder", 180, HorizontalAlignment.Left);
-        _list.Columns.Add("Deleted", 130, HorizontalAlignment.Left);
-        _list.Columns.Add("By", 100, HorizontalAlignment.Left);
+        _list.Columns.Add("#", LogicalToDeviceUnits(60), HorizontalAlignment.Right);
+        _list.Columns.Add(WinTexts.DeletedNotes_Topic, LogicalToDeviceUnits(320), HorizontalAlignment.Left);
+        _list.Columns.Add(WinTexts.DeletedNotes_Folder, LogicalToDeviceUnits(180), HorizontalAlignment.Left);
+        _list.Columns.Add(WinTexts.DeletedNotes_Deleted, LogicalToDeviceUnits(130), HorizontalAlignment.Left);
+        _list.Columns.Add(WinTexts.DeletedNotes_By, LogicalToDeviceUnits(100), HorizontalAlignment.Left);
         _list.Resize += (s, e) => ListViewColumnResizer.Resize(_list, TopicColumnIndex);
         _list.SelectedIndexChanged += (s, e) => UpdateButtons();
         _list.DoubleClick += async (s, e) => await _ctrl.ShowVersionAsync(Selected());
 
         var buttons = new FlowLayoutPanel { Dock = DockStyle.Bottom, FlowDirection = FlowDirection.RightToLeft, AutoSize = true, Padding = new Padding(6) };
-        var close = FooterButtons.Create("Close");
+        var close = FooterButtons.Create(WinTexts.ReportPreviewForm_ButtonClose);
         close.DialogResult = DialogResult.OK;
-        _remove = FooterButtons.Create("Remove permanently");
+        _remove = FooterButtons.Create(WinTexts.DeletedNotes_RemovePermanently);
         _remove.Visible = _ctrl.CanRemove;
-        _recover = FooterButtons.Create("Recover");
-        _seeVersion = FooterButtons.Create("See this version");
+        _recover = FooterButtons.Create(WinTexts.DeletedNotes_Recover);
+        _seeVersion = FooterButtons.Create(WinTexts.DeletedNotes_SeeThisVersion);
         _status = new Label { AutoSize = true, Anchor = AnchorStyles.Left, Margin = new Padding(3, 8, 12, 3), ForeColor = SystemColors.GrayText };
         _seeVersion.Click += async (s, e) => await _ctrl.ShowVersionAsync(Selected());
         _recover.Click += async (s, e) => await RecoverAsync();
@@ -69,7 +70,10 @@ public class DeletedNotesForm : KntForm, IViewDeletedNotes
         buttons.Controls.Add(_status);
         CancelButton = close;
 
-        Controls.Add(_list);
+        // The list doesn't touch the sides of the window.
+        var listPanel = new Panel { Dock = DockStyle.Fill, Padding = new Padding(4, 0, 4, 0) };
+        listPanel.Controls.Add(_list);
+        Controls.Add(listPanel);
         Controls.Add(buttons);
         Controls.Add(_subtitle);
         ResumeLayout(true);
@@ -96,8 +100,8 @@ public class DeletedNotesForm : KntForm, IViewDeletedNotes
             _list.Items.Add(item);
         }
         _list.EndUpdate();
-        _status.Text = _ctrl.Notes.Count == 0 ? "No deleted notes to recover."
-            : _ctrl.Notes.Count == 1 ? "1 deleted note" : $"{_ctrl.Notes.Count} deleted notes";
+        _status.Text = _ctrl.Notes.Count == 0 ? WinTexts.DeletedNotes_NoDeletedNotesToRecover
+            : _ctrl.Notes.Count == 1 ? WinTexts.DeletedNotes_1DeletedNote : string.Format(WinTexts.DeletedNotes_DeletedNotes, _ctrl.Notes.Count);
         ListViewColumnResizer.Resize(_list, TopicColumnIndex);
         UpdateButtons();
     }
@@ -152,9 +156,9 @@ public class DeletedNotesForm : KntForm, IViewDeletedNotes
             }
             RefreshView();
             var recovered = _ctrl.Recovered;
-            var message = $"Recovered: #{recovered.NoteNumber} {recovered.Topic}." + Environment.NewLine + Environment.NewLine
-                + string.Join(Environment.NewLine, recovered.Notices) + Environment.NewLine + Environment.NewLine + "Open the note?";
-            if (ShowInfo(message, "Recover deleted notes", MessageBoxButtons.YesNo) == DialogResult.Yes)
+            var message = string.Format(WinTexts.DeletedNotes_Recovered, recovered.NoteNumber, recovered.Topic) + Environment.NewLine + Environment.NewLine
+                + string.Join(Environment.NewLine, recovered.Notices) + Environment.NewLine + Environment.NewLine + WinTexts.DeletedNotes_OpenTheNote;
+            if (ShowInfo(message, WinTexts.DeletedNotes_RecoverDeletedNotes, MessageBoxButtons.YesNo) == DialogResult.Yes)
                 await _ctrl.OpenRecoveredAsync();
         }
         finally
@@ -169,8 +173,8 @@ public class DeletedNotesForm : KntForm, IViewDeletedNotes
         var note = Selected();
         if (note == null || !_ctrl.CanRemove)
             return;
-        if (ShowInfo($"Remove #{note.NoteNumber} {note.Topic} permanently? Its versions are emptied and it can no longer be recovered.",
-                "Remove permanently", MessageBoxButtons.YesNo, MessageBoxIcon.Warning) != DialogResult.Yes)
+        if (ShowInfo(string.Format(WinTexts.DeletedNotes_RemovePermanentlyItsVersionsAreEmptied, note.NoteNumber, note.Topic),
+                WinTexts.DeletedNotes_RemovePermanently, MessageBoxButtons.YesNo, MessageBoxIcon.Warning) != DialogResult.Yes)
             return;
         if (await _ctrl.RemoveAsync(note))
             RefreshView();

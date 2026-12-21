@@ -1,7 +1,9 @@
+using KNote.ClientWin.Utils;
 using KNote.ClientWin.Controllers;
 using KNote.ClientWin.Core;
 using KNote.Model.Core;
 using KNote.Model.Dto;
+using KNote.ClientWin.Resources;
 
 namespace KNote.ClientWin.Views;
 
@@ -23,6 +25,8 @@ public partial class RepositoryNoisePolicyForm : KntForm, IViewNoisePolicy
     public RepositoryNoisePolicyForm(RepositoryNoisePolicyCtrl ctrl)
     {
         InitializeComponent();
+        ApplyTexts();
+        TextsLayout.Fit(panelForm);
 
         _ctrl = ctrl;
         labelDescription.Text = NoiseRules.Help;
@@ -70,7 +74,7 @@ public partial class RepositoryNoisePolicyForm : KntForm, IViewNoisePolicy
             }
             listFolders.SelectedIndex = selectedId is Guid id ? _folderIds.IndexOf(id) : -1;
             listFolders.EndUpdate();
-            labelFolders.Text = $"Folders left out ({folders.Count})";
+            labelFolders.Text = string.Format(WinTexts.RepositoryNoisePolicy_FoldersLeftOut, folders.Count);
 
             buttonAddFolder.Enabled = canSave && _ctrl.Policy != null;
             buttonSave.Visible = buttonDiscard.Visible = canSave;

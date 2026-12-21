@@ -2,6 +2,7 @@
 using KNote.Model;
 using KNote.Service.Core;
 using KNote.ClientWin.Utils;
+using KNote.ClientWin.Resources;
 
 namespace KNote.ClientWin.Views;
 
@@ -18,6 +19,7 @@ public partial class SplashForm : Form
     public SplashForm(Store appContext)
     {
         InitializeComponent();
+        ApplyTexts();
         Icon = AppIcon.Icon;
         AppIcon.ShowIn(iconoANotas);
         this.labelANotas.Text = KntConst.AppName;
@@ -40,14 +42,14 @@ public partial class SplashForm : Form
 
     private void AppContext_AddedServiceRef(ServiceRefAdded e)
     {
-        labelMessage.Text = "Loading " + e.ServiceRef.Name + "...";
+        labelMessage.Text = string.Format(WinTexts.Splash_Loading, e.ServiceRef.Name);
         labelMessage.Refresh();
         Application.DoEvents();
     }
 
     private void SplashForm_Load(object sender, EventArgs e)
     {
-        labelVersion.Text = $"Version: {_appContext.AppVersion}";
+        labelVersion.Text = string.Format(WinTexts.About_Version, _appContext.AppVersion);
     }
 
     // Flat look: no window border (FormBorderStyle.None), just a thin line around it.

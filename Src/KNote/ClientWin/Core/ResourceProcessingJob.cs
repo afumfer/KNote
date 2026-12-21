@@ -4,6 +4,7 @@ using KNote.Model.Dto;
 using KNote.Model.Jobs;
 using KNote.Service.Core;
 using KNote.Service.Jobs;
+using KNote.ClientWin.Resources;
 
 namespace KNote.ClientWin.Core;
 
@@ -59,16 +60,16 @@ public class ResourceProcessingJob
             if (!IsRunning || progress == null)
                 return null;
             if (progress.Phase != EnumResourceProcessingPhase.Processing)
-                return $"Resources of {RepositoryName}: {progress.Phase.ToString().ToLowerInvariant()}";
+                return string.Format(WinTexts.ResourceProcessingJob_ResourcesOf, RepositoryName, progress.Phase.ToString().ToLowerInvariant());
             var (done, total) = ResourceProcessingTexts.Bar(progress);
             var what = progress.Step switch
             {
-                EnumResourceProcessingStep.ReadingDocuments => "Reading documents",
-                EnumResourceProcessingStep.Pages => "Transcribing scanned pages",
-                EnumResourceProcessingStep.Documents => "Short summaries of documents",
-                _ => "Describing photos"
+                EnumResourceProcessingStep.ReadingDocuments => WinTexts.ResourceProcessingJob_ReadingDocuments,
+                EnumResourceProcessingStep.Pages => WinTexts.ResourceProcessingJob_TranscribingScannedPages,
+                EnumResourceProcessingStep.Documents => WinTexts.ResourceProcessingJob_ShortSummariesOfDocuments,
+                _ => WinTexts.ResourceProcessingJob_DescribingPhotos
             };
-            return $"{what} of {RepositoryName}: {done}/{total}";
+            return string.Format(WinTexts.ResourceProcessingJob_Of, what, RepositoryName, done, total);
         }
     }
 

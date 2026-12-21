@@ -2,6 +2,7 @@
 using System.Threading.Tasks;
 using KNote.Model;
 using KNote.Repository;
+using KNote.Service.Resources;
 
 namespace KNote.Service.Core;
 public abstract class KntCommandSaveServiceBase<TParam, TResult> : KntCommandServiceBase<TParam, TResult> where TParam : ModelBase
@@ -76,16 +77,16 @@ public abstract class KntCommandServiceBase<TResult>
         var authorize = commandType.GetCustomAttribute<KntAuthorizeAttribute>(inherit: false);
         if (authorize == null)
         {
-            result.AddErrorMessage($"The operation {commandType.Name} does not declare the role it requires.");
+            result.AddErrorMessage(string.Format(ServiceTexts.CommandServiceBase_TheOperationDoesNotDeclareThe, commandType.Name));
             return result;
         }
 
         var repositoryAlias = Service.RepositoryRef?.Name;
         var role = await Service.GetCurrentUserRoleAsync();
         if (role == null)
-            result.AddErrorMessage($"The user '{UserIdentityName}' is not registered in the repository '{repositoryAlias}'.");
+            result.AddErrorMessage(string.Format(ServiceTexts.CommandServiceBase_TheUserIsNotRegisteredIn, UserIdentityName, repositoryAlias));
         else if (role < authorize.MinimumRole)
-            result.AddErrorMessage($"The user '{UserIdentityName}' needs the role '{authorize.MinimumRole}' in the repository '{repositoryAlias}' for this operation (current role: '{role}').");
+            result.AddErrorMessage(string.Format(ServiceTexts.CommandServiceBase_TheUserNeedsTheRoleIn, UserIdentityName, authorize.MinimumRole, repositoryAlias, role));
 
         return result;
     }

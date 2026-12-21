@@ -1,0 +1,600 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <resheader name="resmimetype">
+    <value>text/microsoft-resx</value>
+  </resheader>
+  <resheader name="version">
+    <value>2.0</value>
+  </resheader>
+  <resheader name="reader">
+    <value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <resheader name="writer">
+    <value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <data name="EditHtmlForm_BOK" xml:space="preserve">
+    <value>&amp;OK</value>
+  </data>
+  <data name="EditHtmlForm_BCancel" xml:space="preserve">
+    <value>&amp;Annulla</value>
+  </data>
+  <data name="EditHtmlForm_Text" xml:space="preserve">
+    <value>Html</value>
+  </data>
+  <data name="EnterHrefForm_BInsert" xml:space="preserve">
+    <value>Inserisci href</value>
+  </data>
+  <data name="EnterHrefForm_BRemove" xml:space="preserve">
+    <value>Rimuovi href</value>
+  </data>
+  <data name="EnterHrefForm_BCancel" xml:space="preserve">
+    <value>Annulla</value>
+  </data>
+  <data name="EnterHrefForm_LabelText" xml:space="preserve">
+    <value>Testo:</value>
+  </data>
+  <data name="EnterHrefForm_LabelHref" xml:space="preserve">
+    <value>Href:</value>
+  </data>
+  <data name="EnterHrefForm_LabelTarget" xml:space="preserve">
+    <value>Destinazione:</value>
+  </data>
+  <data name="EnterHrefForm_Text" xml:space="preserve">
+    <value>Inserisci href</value>
+  </data>
+  <data name="EnterImageForm_BInsert" xml:space="preserve">
+    <value>Inserisci immagine</value>
+  </data>
+  <data name="EnterImageForm_BCancel" xml:space="preserve">
+    <value>Annulla</value>
+  </data>
+  <data name="EnterImageForm_LabelText" xml:space="preserve">
+    <value>Testo:</value>
+  </data>
+  <data name="EnterImageForm_LabelHref" xml:space="preserve">
+    <value>Href:</value>
+  </data>
+  <data name="EnterImageForm_LabelAlign" xml:space="preserve">
+    <value>Allineamento:</value>
+  </data>
+  <data name="EnterImageForm_Text" xml:space="preserve">
+    <value>Inserisci immagine</value>
+  </data>
+  <data name="FindReplaceForm_TabFind" xml:space="preserve">
+    <value>Trova</value>
+  </data>
+  <data name="FindReplaceForm_TabFind_ToolTipText" xml:space="preserve">
+    <value>Trova testo</value>
+  </data>
+  <data name="FindReplaceForm_TabReplace" xml:space="preserve">
+    <value>Sostituisci</value>
+  </data>
+  <data name="FindReplaceForm_TabReplace_ToolTipText" xml:space="preserve">
+    <value>Trova e sostituisci testo</value>
+  </data>
+  <data name="FindReplaceForm_LabelFind" xml:space="preserve">
+    <value>Trova:</value>
+  </data>
+  <data name="FindReplaceForm_BCancel" xml:space="preserve">
+    <value>Annulla</value>
+  </data>
+  <data name="FindReplaceForm_BFindNext" xml:space="preserve">
+    <value>Trova successivo</value>
+  </data>
+  <data name="FindReplaceForm_LabelReplace" xml:space="preserve">
+    <value>Sostituisci  con:</value>
+  </data>
+  <data name="FindReplaceForm_BReplaceAll" xml:space="preserve">
+    <value>Sostituisci tutto</value>
+  </data>
+  <data name="FindReplaceForm_BReplace" xml:space="preserve">
+    <value>Sostituisci</value>
+  </data>
+  <data name="FindReplaceForm_BOptions" xml:space="preserve">
+    <value>Opzioni</value>
+  </data>
+  <data name="FindReplaceForm_OptionMatchCase" xml:space="preserve">
+    <value>Maiuscole/minuscole</value>
+  </data>
+  <data name="FindReplaceForm_OptionMatchWhole" xml:space="preserve">
+    <value>Solo parole intere</value>
+  </data>
+  <data name="FindReplaceForm_Text" xml:space="preserve">
+    <value>Trova e sostituisci</value>
+  </data>
+  <data name="FontAttributeForm_BCancel" xml:space="preserve">
+    <value>Annulla</value>
+  </data>
+  <data name="FontAttributeForm_BApply" xml:space="preserve">
+    <value>Applica</value>
+  </data>
+  <data name="FontAttributeForm_CheckBold" xml:space="preserve">
+    <value>Grassetto</value>
+  </data>
+  <data name="FontAttributeForm_CheckUnderline" xml:space="preserve">
+    <value>Sottolineato</value>
+  </data>
+  <data name="FontAttributeForm_CheckItalic" xml:space="preserve">
+    <value>Corsivo</value>
+  </data>
+  <data name="FontAttributeForm_LabelSize" xml:space="preserve">
+    <value>Dimensione del carattere</value>
+  </data>
+  <data name="FontAttributeForm_CheckStrikeout" xml:space="preserve">
+    <value>Barrato</value>
+  </data>
+  <data name="FontAttributeForm_CheckSubscript" xml:space="preserve">
+    <value>Pedice</value>
+  </data>
+  <data name="FontAttributeForm_CheckSuperscript" xml:space="preserve">
+    <value>Apice</value>
+  </data>
+  <data name="FontAttributeForm_LabelName" xml:space="preserve">
+    <value>Nome del carattere</value>
+  </data>
+  <data name="FontAttributeForm_LabelSample" xml:space="preserve">
+    <value>Esempio AaZa</value>
+  </data>
+  <data name="FontAttributeForm_Text" xml:space="preserve">
+    <value>Attributi del carattere</value>
+  </data>
+  <data name="TablePropertyForm_BCancel" xml:space="preserve">
+    <value>Annulla</value>
+  </data>
+  <data name="TablePropertyForm_BInsert" xml:space="preserve">
+    <value>Inserisci</value>
+  </data>
+  <data name="TablePropertyForm_GroupCaption" xml:space="preserve">
+    <value>Proprietà della didascalia</value>
+  </data>
+  <data name="TablePropertyForm_LabelLocation" xml:space="preserve">
+    <value>Posizione :</value>
+  </data>
+  <data name="TablePropertyForm_LabelCaptionAlign" xml:space="preserve">
+    <value>Allineamento:</value>
+  </data>
+  <data name="TablePropertyForm_LabelCaption" xml:space="preserve">
+    <value>Didascalia:</value>
+  </data>
+  <data name="TablePropertyForm_GroupLayout" xml:space="preserve">
+    <value>Proprietà delle celle</value>
+  </data>
+  <data name="TablePropertyForm_LabelSpacing" xml:space="preserve">
+    <value>Spaziatura tra le celle:</value>
+  </data>
+  <data name="TablePropertyForm_LabelPadding" xml:space="preserve">
+    <value>Spaziatura interna delle celle:</value>
+  </data>
+  <data name="TablePropertyForm_LabelRowColumn" xml:space="preserve">
+    <value>Righe e colonne :</value>
+  </data>
+  <data name="TablePropertyForm_RadioWidthPixel" xml:space="preserve">
+    <value>Pixel</value>
+  </data>
+  <data name="TablePropertyForm_RadioWidthPercent" xml:space="preserve">
+    <value>Percentuale</value>
+  </data>
+  <data name="TablePropertyForm_LabelWidth" xml:space="preserve">
+    <value>Larghezza :</value>
+  </data>
+  <data name="TablePropertyForm_GroupTable" xml:space="preserve">
+    <value>Proprietà tabella</value>
+  </data>
+  <data name="TablePropertyForm_LabelBorderAlign" xml:space="preserve">
+    <value>Allineamento:</value>
+  </data>
+  <data name="TablePropertyForm_LabelBorderSize" xml:space="preserve">
+    <value>Bordo:</value>
+  </data>
+  <data name="TablePropertyForm_Text" xml:space="preserve">
+    <value>Proprietà tabella</value>
+  </data>
+  <data name="HtmlEditorControl_ToolstripTextCut" xml:space="preserve">
+    <value>Taglia</value>
+  </data>
+  <data name="HtmlEditorControl_ToolstripTextCut_ToolTipText" xml:space="preserve">
+    <value>Taglia</value>
+  </data>
+  <data name="HtmlEditorControl_ToolstripTextCopy" xml:space="preserve">
+    <value>Copia</value>
+  </data>
+  <data name="HtmlEditorControl_ToolstripTextCopy_ToolTipText" xml:space="preserve">
+    <value>Copia</value>
+  </data>
+  <data name="HtmlEditorControl_ToolstripTextPaste" xml:space="preserve">
+    <value>Incolla</value>
+  </data>
+  <data name="HtmlEditorControl_ToolstripTextPaste_ToolTipText" xml:space="preserve">
+    <value>Incolla</value>
+  </data>
+  <data name="HtmlEditorControl_ToolstripEditUndo" xml:space="preserve">
+    <value>Annulla</value>
+  </data>
+  <data name="HtmlEditorControl_ToolstripEditUndo_ToolTipText" xml:space="preserve">
+    <value>Annulla</value>
+  </data>
+  <data name="HtmlEditorControl_ToolstripEditRedo" xml:space="preserve">
+    <value>Ripeti</value>
+  </data>
+  <data name="HtmlEditorControl_ToolstripEditRedo_ToolTipText" xml:space="preserve">
+    <value>Ripeti</value>
+  </data>
+  <data name="HtmlEditorControl_ToolstripFormatBold" xml:space="preserve">
+    <value>Grassetto</value>
+  </data>
+  <data name="HtmlEditorControl_ToolstripFormatBold_ToolTipText" xml:space="preserve">
+    <value>Grassetto</value>
+  </data>
+  <data name="HtmlEditorControl_ToolstripFormatUnderline" xml:space="preserve">
+    <value>Sottolineato</value>
+  </data>
+  <data name="HtmlEditorControl_ToolstripFormatUnderline_ToolTipText" xml:space="preserve">
+    <value>Sottolineato</value>
+  </data>
+  <data name="HtmlEditorControl_ToolstripFormatItalic" xml:space="preserve">
+    <value>Corsivo</value>
+  </data>
+  <data name="HtmlEditorControl_ToolstripFormatItalic_ToolTipText" xml:space="preserve">
+    <value>Corsivo</value>
+  </data>
+  <data name="HtmlEditorControl_ToolstripFontDialog" xml:space="preserve">
+    <value>Modifica carattere</value>
+  </data>
+  <data name="HtmlEditorControl_ToolstripFontDialog_ToolTipText" xml:space="preserve">
+    <value>Modifica carattere</value>
+  </data>
+  <data name="HtmlEditorControl_ToolstripFontNormal" xml:space="preserve">
+    <value>Normale</value>
+  </data>
+  <data name="HtmlEditorControl_ToolstripColorDialog" xml:space="preserve">
+    <value>Modifica colore</value>
+  </data>
+  <data name="HtmlEditorControl_ToolstripColorDialog_ToolTipText" xml:space="preserve">
+    <value>Modifica colore</value>
+  </data>
+  <data name="HtmlEditorControl_ToolstripFontIncrease" xml:space="preserve">
+    <value>Aumenta carattere</value>
+  </data>
+  <data name="HtmlEditorControl_ToolstripFontIncrease_ToolTipText" xml:space="preserve">
+    <value>Aumenta carattere</value>
+  </data>
+  <data name="HtmlEditorControl_ToolstripFontDecrease" xml:space="preserve">
+    <value>Riduci carattere</value>
+  </data>
+  <data name="HtmlEditorControl_ToolstripFontDecrease_ToolTipText" xml:space="preserve">
+    <value>Riduci carattere</value>
+  </data>
+  <data name="HtmlEditorControl_ToolstripJustifyLeft" xml:space="preserve">
+    <value>Allinea a sinistra</value>
+  </data>
+  <data name="HtmlEditorControl_ToolstripJustifyLeft_ToolTipText" xml:space="preserve">
+    <value>Allinea a sinistra</value>
+  </data>
+  <data name="HtmlEditorControl_ToolstripJustifyCenter" xml:space="preserve">
+    <value>Centra</value>
+  </data>
+  <data name="HtmlEditorControl_ToolstripJustifyCenter_ToolTipText" xml:space="preserve">
+    <value>Centra</value>
+  </data>
+  <data name="HtmlEditorControl_ToolstripJustifyRight" xml:space="preserve">
+    <value>Allinea a destra</value>
+  </data>
+  <data name="HtmlEditorControl_ToolstripJustifyRight_ToolTipText" xml:space="preserve">
+    <value>Allinea a destra</value>
+  </data>
+  <data name="HtmlEditorControl_ToolstripFontIndent" xml:space="preserve">
+    <value>Rientro</value>
+  </data>
+  <data name="HtmlEditorControl_ToolstripFontIndent_ToolTipText" xml:space="preserve">
+    <value>Rientro</value>
+  </data>
+  <data name="HtmlEditorControl_ToolstripFontOutdent" xml:space="preserve">
+    <value>Riduci rientro</value>
+  </data>
+  <data name="HtmlEditorControl_ToolstripFontOutdent_ToolTipText" xml:space="preserve">
+    <value>Riduci rientro</value>
+  </data>
+  <data name="HtmlEditorControl_ToolstripListOrdered" xml:space="preserve">
+    <value>Inserisci elenco numerato</value>
+  </data>
+  <data name="HtmlEditorControl_ToolstripListOrdered_ToolTipText" xml:space="preserve">
+    <value>Inserisci elenco numerato</value>
+  </data>
+  <data name="HtmlEditorControl_ToolstripListUnordered" xml:space="preserve">
+    <value>Inserisci elenco puntato</value>
+  </data>
+  <data name="HtmlEditorControl_ToolstripListUnordered_ToolTipText" xml:space="preserve">
+    <value>Inserisci elenco puntato</value>
+  </data>
+  <data name="HtmlEditorControl_ToolstripInsertLine" xml:space="preserve">
+    <value>Inserisci linea</value>
+  </data>
+  <data name="HtmlEditorControl_ToolstripInsertLine_ToolTipText" xml:space="preserve">
+    <value>Inserisci linea</value>
+  </data>
+  <data name="HtmlEditorControl_ToolstripInsertTable" xml:space="preserve">
+    <value>Inserisci tabella</value>
+  </data>
+  <data name="HtmlEditorControl_ToolstripInsertTable_ToolTipText" xml:space="preserve">
+    <value>Inserisci tabella</value>
+  </data>
+  <data name="HtmlEditorControl_ToolstripInsertImage" xml:space="preserve">
+    <value>Inserisci immagine</value>
+  </data>
+  <data name="HtmlEditorControl_ToolstripInsertImage_ToolTipText" xml:space="preserve">
+    <value>Inserisci immagine</value>
+  </data>
+  <data name="HtmlEditorControl_ToolstripInsertLink" xml:space="preserve">
+    <value>Inserisci link</value>
+  </data>
+  <data name="HtmlEditorControl_ToolstripInsertLink_ToolTipText" xml:space="preserve">
+    <value>Inserisci link</value>
+  </data>
+  <data name="HtmlEditorControl_ToolstripFindReplace" xml:space="preserve">
+    <value>Trova e sostituisci</value>
+  </data>
+  <data name="HtmlEditorControl_ToolstripFindReplace_ToolTipText" xml:space="preserve">
+    <value>Trova e sostituisci</value>
+  </data>
+  <data name="HtmlEditorControl_ToolstripDocumentPrint" xml:space="preserve">
+    <value>Stampa documento</value>
+  </data>
+  <data name="HtmlEditorControl_ToolstripDocumentPrint_ToolTipText" xml:space="preserve">
+    <value>Stampa documento</value>
+  </data>
+  <data name="HtmlEditorControl_ContextTable" xml:space="preserve">
+    <value>Tabella</value>
+  </data>
+  <data name="HtmlEditorControl_ContextEdit" xml:space="preserve">
+    <value>Modifica</value>
+  </data>
+  <data name="HtmlEditorControl_ContextDocument" xml:space="preserve">
+    <value>Documento</value>
+  </data>
+  <data name="HtmlEditorControl_ContextFormat" xml:space="preserve">
+    <value>Formato</value>
+  </data>
+  <data name="HtmlEditorControl_ContextJustify" xml:space="preserve">
+    <value>Giustifica</value>
+  </data>
+  <data name="HtmlEditorControl_ContextFormatting" xml:space="preserve">
+    <value>Formattazione</value>
+  </data>
+  <data name="HtmlEditorControl_ContextInsert" xml:space="preserve">
+    <value>Inserisci</value>
+  </data>
+  <data name="HtmlEditorControl_ContextTableModify" xml:space="preserve">
+    <value>Proprietà</value>
+  </data>
+  <data name="HtmlEditorControl_ContextTableInsertRow" xml:space="preserve">
+    <value>Inserisci riga</value>
+  </data>
+  <data name="HtmlEditorControl_ContextTableDeleteRow" xml:space="preserve">
+    <value>Elimina riga</value>
+  </data>
+  <data name="HtmlEditorControl_ContextEditUndo" xml:space="preserve">
+    <value>Annulla modifica</value>
+  </data>
+  <data name="HtmlEditorControl_ContextEditRedo" xml:space="preserve">
+    <value>Ripeti</value>
+  </data>
+  <data name="HtmlEditorControl_ContextEditCut" xml:space="preserve">
+    <value>Taglia</value>
+  </data>
+  <data name="HtmlEditorControl_ContextEditCopy" xml:space="preserve">
+    <value>Copia</value>
+  </data>
+  <data name="HtmlEditorControl_ContextEditPaste" xml:space="preserve">
+    <value>Incolla</value>
+  </data>
+  <data name="HtmlEditorControl_ContextEditFindReplace" xml:space="preserve">
+    <value>Trova e sostituisci</value>
+  </data>
+  <data name="HtmlEditorControl_ContextEditUnselect" xml:space="preserve">
+    <value>Deseleziona</value>
+  </data>
+  <data name="HtmlEditorControl_ContextEditSelectAll" xml:space="preserve">
+    <value>Seleziona tutto</value>
+  </data>
+  <data name="HtmlEditorControl_ContextEditDelete" xml:space="preserve">
+    <value>Elimina</value>
+  </data>
+  <data name="HtmlEditorControl_ContextDocumentOpen" xml:space="preserve">
+    <value>Apri</value>
+  </data>
+  <data name="HtmlEditorControl_ContextDocumentSave" xml:space="preserve">
+    <value>Salva come</value>
+  </data>
+  <data name="HtmlEditorControl_ContextDocumentPrint" xml:space="preserve">
+    <value>Stampa</value>
+  </data>
+  <data name="HtmlEditorControl_ContextDocumentToolbar" xml:space="preserve">
+    <value>Barra degli strumenti</value>
+  </data>
+  <data name="HtmlEditorControl_ContextDocumentScrollbar" xml:space="preserve">
+    <value>Barra di scorrimento</value>
+  </data>
+  <data name="HtmlEditorControl_ContextDocumentWordwrap" xml:space="preserve">
+    <value>A capo automatico</value>
+  </data>
+  <data name="HtmlEditorControl_ContextDocumentOverwrite" xml:space="preserve">
+    <value>Sovrascrivi</value>
+  </data>
+  <data name="HtmlEditorControl_ContextFormatFontDialog" xml:space="preserve">
+    <value>Carattere</value>
+  </data>
+  <data name="HtmlEditorControl_ContextFormatColorDialog" xml:space="preserve">
+    <value>Colore carattere</value>
+  </data>
+  <data name="HtmlEditorControl_ContextFormatNormal" xml:space="preserve">
+    <value>Normale</value>
+  </data>
+  <data name="HtmlEditorControl_ContextFormatBold" xml:space="preserve">
+    <value>Grassetto</value>
+  </data>
+  <data name="HtmlEditorControl_ContextFormatItalic" xml:space="preserve">
+    <value>Corsivo</value>
+  </data>
+  <data name="HtmlEditorControl_ContextFormatUnderline" xml:space="preserve">
+    <value>Sottolineato</value>
+  </data>
+  <data name="HtmlEditorControl_ContextFormatSuperscript" xml:space="preserve">
+    <value>Apice</value>
+  </data>
+  <data name="HtmlEditorControl_ContextFormatSubscript" xml:space="preserve">
+    <value>Pedice</value>
+  </data>
+  <data name="HtmlEditorControl_ContextFormatStrikeout" xml:space="preserve">
+    <value>Barrato</value>
+  </data>
+  <data name="HtmlEditorControl_ContextFormatIncrease" xml:space="preserve">
+    <value>Aumenta carattere</value>
+  </data>
+  <data name="HtmlEditorControl_ContextFormatDecrease" xml:space="preserve">
+    <value>Riduci carattere</value>
+  </data>
+  <data name="HtmlEditorControl_ContextFormatIndent" xml:space="preserve">
+    <value>Rientro</value>
+  </data>
+  <data name="HtmlEditorControl_ContextFormatOutdent" xml:space="preserve">
+    <value>Riduci rientro</value>
+  </data>
+  <data name="HtmlEditorControl_ContextFormatListOrdered" xml:space="preserve">
+    <value>Elenco numerato</value>
+  </data>
+  <data name="HtmlEditorControl_ContextFormatListUnordered" xml:space="preserve">
+    <value>Elenco</value>
+  </data>
+  <data name="HtmlEditorControl_ContextJustifyLeft" xml:space="preserve">
+    <value>Allinea a sinistra</value>
+  </data>
+  <data name="HtmlEditorControl_ContextJustifyCenter" xml:space="preserve">
+    <value>Centra</value>
+  </data>
+  <data name="HtmlEditorControl_ContextJustifyRight" xml:space="preserve">
+    <value>Allinea a destra</value>
+  </data>
+  <data name="HtmlEditorControl_ContextFormattingNormal" xml:space="preserve">
+    <value>Normale</value>
+  </data>
+  <data name="HtmlEditorControl_ContextFormattingHeading1" xml:space="preserve">
+    <value>Titolo 1</value>
+  </data>
+  <data name="HtmlEditorControl_ContextFormattingHeading2" xml:space="preserve">
+    <value>Titolo 2</value>
+  </data>
+  <data name="HtmlEditorControl_ContextFormattingHeading3" xml:space="preserve">
+    <value>Titolo 3</value>
+  </data>
+  <data name="HtmlEditorControl_ContextFormattingHeading4" xml:space="preserve">
+    <value>Titolo 4</value>
+  </data>
+  <data name="HtmlEditorControl_ContextFormattingHeading5" xml:space="preserve">
+    <value>Titolo 5</value>
+  </data>
+  <data name="HtmlEditorControl_ContextFormattingFormatted" xml:space="preserve">
+    <value>Formattato</value>
+  </data>
+  <data name="HtmlEditorControl_ContextInsertLine" xml:space="preserve">
+    <value>Linea</value>
+  </data>
+  <data name="HtmlEditorControl_ContextInsertLink" xml:space="preserve">
+    <value>Link</value>
+  </data>
+  <data name="HtmlEditorControl_ContextInsertImage" xml:space="preserve">
+    <value>Immagine</value>
+  </data>
+  <data name="HtmlEditorControl_ContextInsertText" xml:space="preserve">
+    <value>Testo</value>
+  </data>
+  <data name="HtmlEditorControl_ContextInsertHtml" xml:space="preserve">
+    <value>Html</value>
+  </data>
+  <data name="HtmlEditorControl_ContextInsertTable" xml:space="preserve">
+    <value>Tabella</value>
+  </data>
+  <data name="HtmlEditor_InnerTextBodyCannotBeSet" xml:space="preserve">
+    <value>Impossibile impostare il testo interno del corpo.</value>
+  </data>
+  <data name="HtmlEditor_InnerHtmlBodyCannotBeSet" xml:space="preserve">
+    <value>Impossibile impostare l'HTML interno del corpo.</value>
+  </data>
+  <data name="HtmlEditor_InnerTextSelectionCannotBeSet" xml:space="preserve">
+    <value>Impossibile impostare il testo interno della selezione.</value>
+  </data>
+  <data name="HtmlEditor_InnerHtmlSelectionCannotBeSet" xml:space="preserve">
+    <value>Impossibile impostare l'HTML interno della selezione.</value>
+  </data>
+  <data name="HtmlEditor_NotAHtmlDocument" xml:space="preserve">
+    <value>Non è un documento HTML: {0}</value>
+  </data>
+  <data name="HtmlEditor_CannotLoadUrl" xml:space="preserve">
+    <value>Impossibile caricare l'URL: {0}</value>
+  </data>
+  <data name="HtmlEditor_CannotLoadDocument" xml:space="preserve">
+    <value>Impossibile caricare il documento: {0}</value>
+  </data>
+  <data name="HtmlEditor_NotAValidFileName" xml:space="preserve">
+    <value>Nome file non valido.</value>
+  </data>
+  <data name="HtmlEditor_ValueRange1To6" xml:space="preserve">
+    <value>Il valore può essere solo nell'intervallo [1,6].</value>
+  </data>
+  <data name="HtmlEditor_InvalidSelectionForLine" xml:space="preserve">
+    <value>Selezione non valida per l'inserimento della linea.</value>
+  </data>
+  <data name="HtmlEditor_ImageOnlyOverImage" xml:space="preserve">
+    <value>Si può inserire un'immagine solo su un'immagine esistente.</value>
+  </data>
+  <data name="HtmlEditor_SelectTextForLink" xml:space="preserve">
+    <value>Devi selezionare il testo da cui creare un link.</value>
+  </data>
+  <data name="HtmlEditor_InvalidFormatBlockSelection" xml:space="preserve">
+    <value>Selezione del blocco di formato non valida.</value>
+  </data>
+  <data name="HtmlEditor_InvalidFontSelection" xml:space="preserve">
+    <value>Selezione di testo o di carattere non valida.</value>
+  </data>
+  <data name="HtmlEditor_UnableToInsertRow" xml:space="preserve">
+    <value>Impossibile inserire una nuova riga</value>
+  </data>
+  <data name="HtmlEditor_RowNotSelected" xml:space="preserve">
+    <value>Riga non selezionata nella tabella</value>
+  </data>
+  <data name="HtmlEditor_UnableToDeleteRow" xml:space="preserve">
+    <value>Impossibile eliminare la riga selezionata</value>
+  </data>
+  <data name="HtmlEditor_InvalidSelectionForTable" xml:space="preserve">
+    <value>Selezione di testo non valida per l'inserimento di una tabella.</value>
+  </data>
+  <data name="HtmlEditor_CannotDeleteControls" xml:space="preserve">
+    <value>Impossibile eliminare tutti i controlli selezionati in precedenza.</value>
+  </data>
+  <data name="HtmlEditor_UnableToModifyTable" xml:space="preserve">
+    <value>Impossibile modificare le proprietà della tabella HTML.</value>
+  </data>
+  <data name="HtmlEditor_UnableToReadTable" xml:space="preserve">
+    <value>Impossibile determinare le proprietà della tabella HTML.</value>
+  </data>
+  <data name="HtmlEditor_UnknownError" xml:space="preserve">
+    <value>Errore sconosciuto</value>
+  </data>
+  <data name="HtmlEditor_OperationError" xml:space="preserve">
+    <value>{0} Errore</value>
+  </data>
+  <data name="HtmlEditor_AllOccurrencesReplaced" xml:space="preserve">
+    <value>Tutte le occorrenze sono state sostituite!</value>
+  </data>
+  <data name="HtmlEditor_OccurrencesReplaced" xml:space="preserve">
+    <value>{0} occorrenze sostituite</value>
+  </data>
+  <data name="HtmlEditor_NoMoreOccurrences" xml:space="preserve">
+    <value>Nessun'altra occorrenza trovata!</value>
+  </data>
+  <data name="HtmlEditor_LessOptions" xml:space="preserve">
+    <value>Meno opzioni</value>
+  </data>
+  <data name="HtmlEditor_MoreOptions" xml:space="preserve">
+    <value>Altre opzioni</value>
+  </data>
+</root>

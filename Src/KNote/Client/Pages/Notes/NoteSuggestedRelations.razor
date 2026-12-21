@@ -16,25 +16,25 @@
 
 @if (group?.Available == true || loading || error != null)
 {
-    <section class="knt-similar-panel" aria-label="Suggested by KNote">
+    <section class="knt-similar-panel" aria-label="@WebTexts.NoteSuggestedRelations_SuggestedByKNote">
         @if (ShowHeader)
         {
             <div class="knt-similar-panel-head">
                 <span class="knt-similar-panel-icon"><RadzenIcon Icon="@Icon" /></span>
                 <div class="knt-similar-panel-heading">
                     <h3 class="knt-similar-panel-title">
-                        Suggested by KNote
+                        @WebTexts.NoteSuggestedRelations_SuggestedByKNote
                         @if (group?.NotSavedYet == true)
                         {
-                            <RadzenBadge BadgeStyle="BadgeStyle.Info" Shade="Shade.Lighter" Text="Not saved yet" class="rz-ms-2"
-                                         MouseEnter="@(args => tooltipService.Open(args, "The note changed: calculated now, KNote will save them soon."))" />
+                            <RadzenBadge BadgeStyle="BadgeStyle.Info" Shade="Shade.Lighter" Text="@WebTexts.NoteSuggestedRelations_NotSavedYet" class="rz-ms-2"
+                                         MouseEnter="@(args => tooltipService.Open(args, WebTexts.NoteSuggestedRelations_TheNoteChangedCalculatedNowKNote))" />
                         }
                     </h3>
-                    <div class="knt-similar-panel-description">The notes it cites or that cite it, and the ones that talk about the same.</div>
+                    <div class="knt-similar-panel-description">@WebTexts.NoteSuggestedRelations_TheNotesItCitesOrThat</div>
                 </div>
                 <RadzenButton Icon="@(collapsed ? "expand_more" : "expand_less")" Variant="Variant.Text" ButtonStyle="ButtonStyle.Base"
                               Size="ButtonSize.Small" Click="ToggleAsync"
-                              MouseEnter="@(args => tooltipService.Open(args, collapsed ? "Show the suggestions" : "Hide the suggestions"))" />
+                              MouseEnter="@(args => tooltipService.Open(args, collapsed ? WebTexts.NoteSuggestedRelations_ShowTheSuggestions : WebTexts.NoteSuggestedRelations_HideTheSuggestions))" />
             </div>
         }
 
@@ -43,13 +43,13 @@
             @if (loading)
             {
                 <RadzenProgressBar Mode="ProgressBarMode.Indeterminate" ShowValue="false" Style="height: 0.25rem" />
-                <div class="knt-similar-panel-description rz-pt-2">Looking for suggestions…</div>
+                <div class="knt-similar-panel-description rz-pt-2">@WebTexts.NoteSuggestedRelations_LookingForSuggestions</div>
             }
             else if (error != null)
             {
                 <div class="knt-load-error">
                     <span class="knt-load-error-text"><RadzenIcon Icon="error" /> @error</span>
-                    <RadzenButton Text="Retry" Icon="refresh" ButtonStyle="ButtonStyle.Primary" Size="ButtonSize.Small" Click="ReloadAsync" />
+                    <RadzenButton Text="@WebTexts.FoldersIndex_Retry" Icon="refresh" ButtonStyle="ButtonStyle.Primary" Size="ButtonSize.Small" Click="ReloadAsync" />
                 </div>
             }
             else if (group != null)
@@ -62,10 +62,10 @@
                 {
                     <div class="knt-empty-state">
                         <RadzenIcon Icon="@Icon" />
-                        <div class="knt-empty-state-title">No suggestions</div>
+                        <div class="knt-empty-state-title">@WebTexts.NoteSuggestedRelations_NoSuggestions</div>
                         <div class="knt-empty-state-text">
-                            @(group.JobOn ? "KNote finds no note this one cites, that cites it or that is similar to it, not related to it yet."
-                                : $"No other note not related to this one is {SemanticSearchRules.MinSimilarNotes:0.00} or more similar.")
+                            @(group.JobOn ? WebTexts.NoteSuggestedRelations_KNoteFindsNoNoteThisOne
+                                : string.Format(WebTexts.NoteSuggestedRelations_NoOtherNoteNotRelatedTo, SemanticSearchRules.MinSimilarNotes))
                         </div>
                     </div>
                 }
@@ -82,7 +82,7 @@
                                         <span class="knt-similar-number">#@line.NoteNumber</span> @line.Topic
                                         @if (line.Similarity is double similarity && SemanticSearchRules.IsPossibleDuplicate((float)similarity))
                                         {
-                                            <RadzenBadge BadgeStyle="BadgeStyle.Warning" Shade="Shade.Lighter" Text="Possible duplicate" class="rz-ms-2" />
+                                            <RadzenBadge BadgeStyle="BadgeStyle.Warning" Shade="Shade.Lighter" Text="@WebTexts.NoteSuggestedRelations_PossibleDuplicate" class="rz-ms-2" />
                                         }
                                     </div>
                                     <div class="knt-similar-kind">
@@ -100,18 +100,18 @@
                                 </div>
                                 <div class="knt-similar-actions">
                                     <RadzenButton Icon="open_in_new" Variant="Variant.Text" ButtonStyle="ButtonStyle.Base" Size="ButtonSize.Small"
-                                                  Click="() => OnOpenNote.InvokeAsync(line)" MouseEnter="@(args => tooltipService.Open(args, "Open note"))" />
+                                                  Click="() => OnOpenNote.InvokeAsync(line)" MouseEnter="@(args => tooltipService.Open(args, WebTexts.NoteSuggestedRelations_OpenNote))" />
                                     @if (OnConfirm.HasDelegate)
                                     {
-                                        <RadzenButton Text="Confirm ..." Icon="add_link" Variant="Variant.Text" ButtonStyle="ButtonStyle.Primary" Size="ButtonSize.Small"
+                                        <RadzenButton Text="@WebTexts.NoteSuggestedRelations_Confirm" Icon="add_link" Variant="Variant.Text" ButtonStyle="ButtonStyle.Primary" Size="ButtonSize.Small"
                                                       Click="() => OnConfirm.InvokeAsync(line)" Disabled="@Busy"
-                                                      MouseEnter="@(args => tooltipService.Open(args, "Relate it to this note, with the type you choose"))" />
+                                                      MouseEnter="@(args => tooltipService.Open(args, WebTexts.NoteSuggestedRelations_RelateItToThisNoteWith))" />
                                     }
                                     @if (OnDismiss.HasDelegate)
                                     {
-                                        <RadzenButton Text="Dismiss" Icon="link_off" Variant="Variant.Text" ButtonStyle="ButtonStyle.Base" Size="ButtonSize.Small"
+                                        <RadzenButton Text="@WebTexts.NoteSuggestedRelations_Dismiss" Icon="link_off" Variant="Variant.Text" ButtonStyle="ButtonStyle.Base" Size="ButtonSize.Small"
                                                       Click="() => OnDismiss.InvokeAsync(line)" Disabled="@Busy"
-                                                      MouseEnter="@(args => tooltipService.Open(args, "KNote will not suggest it again"))" />
+                                                      MouseEnter="@(args => tooltipService.Open(args, WebTexts.NoteSuggestedRelations_KNoteWillNotSuggestItAgain))" />
                                     }
                                 </div>
                             </div>

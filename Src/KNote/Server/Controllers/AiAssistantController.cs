@@ -16,6 +16,7 @@ using KNote.Model.Dto;
 using KNote.Server.Ai;
 using KNote.Server.Helpers;
 using KNote.Service.Core;
+using KNote.Server.Resources;
 
 namespace KNote.Server.Controllers;
 
@@ -63,7 +64,7 @@ public class AiAssistantController : ControllerBase
         var providerRef = _providers.Find(alias);
         if (providerRef == null)
         {
-            resApi.AddErrorMessage($"The AI provider '{alias}' is not configured in the server.");
+            resApi.AddErrorMessage(string.Format(ServerTexts.AiAssistant_TheAIProviderIsNotConfigured, alias));
             return BadRequest(resApi);
         }
 
@@ -80,7 +81,7 @@ public class AiAssistantController : ControllerBase
 
         if (string.IsNullOrWhiteSpace(request?.Prompt))
         {
-            resApi.AddErrorMessage("The prompt is required.");
+            resApi.AddErrorMessage(ServerTexts.AiAssistant_ThePromptIsRequired);
             return TypedResults.BadRequest(resApi);
         }
 
@@ -88,14 +89,14 @@ public class AiAssistantController : ControllerBase
         if (providerRef == null)
         {
             resApi.AddErrorMessage(_providers.Default == null
-                ? "No AI providers are configured in the server."
-                : $"The AI provider '{request.ProviderAlias}' is not configured in the server.");
+                ? ServerTexts.AiAssistant_NoAIProvidersAreConfiguredIn
+                : string.Format(ServerTexts.AiAssistant_TheAIProviderIsNotConfigured, request.ProviderAlias));
             return TypedResults.BadRequest(resApi);
         }
 
         if (request.Attachments?.Count > AiAttachmentRules.MaxPerMessage)
         {
-            resApi.AddErrorMessage($"A message can have {AiAttachmentRules.MaxPerMessage} files at most.");
+            resApi.AddErrorMessage(string.Format(ServerTexts.AiAssistant_AMessageCanHaveFilesAt, AiAttachmentRules.MaxPerMessage));
             return TypedResults.BadRequest(resApi);
         }
 
@@ -213,7 +214,7 @@ public class AiAssistantController : ControllerBase
             var preview = AiImageReducer.Preview(Convert.FromBase64String(file.Entity.ContentBase64), file.Entity.ContentType);
             if (preview == null)
             {
-                resApi.AddErrorMessage("The attachment is not an image that can be shown.");
+                resApi.AddErrorMessage(ServerTexts.AiAssistant_TheAttachmentIsNotAnImage);
                 return BadRequest(resApi);
             }
 

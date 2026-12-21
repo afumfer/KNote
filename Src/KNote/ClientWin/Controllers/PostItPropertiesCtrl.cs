@@ -1,6 +1,7 @@
 ﻿using KNote.ClientWin.Core;
 using KNote.Model.Dto;
 using KNote.Service.Core;
+using KNote.ClientWin.Resources;
 
 namespace KNote.ClientWin.Controllers;
 
@@ -10,7 +11,7 @@ public class PostItPropertiesCtrl : CtrlEditorBase<IViewPostIt<WindowDto>, Windo
 
     public PostItPropertiesCtrl(Store store) : base(store)
     {
-        ControllerName = "PostIt properties editor";
+        ControllerName = WinTexts.PostItProperties_PostItPropertiesEditor;
     }
 
     #endregion

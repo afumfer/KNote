@@ -14,6 +14,7 @@ using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Http;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.Extensions.Logging;
+using KNote.Server.Resources;
 
 namespace KNote.Server.Controllers;
 
@@ -190,11 +191,11 @@ public class SummaryController : ControllerBase
     private async Task<(AiProviderRef Provider, Result Error)> ProviderAsync(DocumentProcessRequestDto request)
     {
         // A period summary (2.5) has no document: its period. An extraction (stage 5), its request.
-        var missingWhat = request == null ? "The document is required."
-            : request.Kind == EnumDocumentProcessKind.PeriodSummary ? (request.Period?.Selection == null ? "The period of the summary is required." : null)
+        var missingWhat = request == null ? ServerTexts.Summary_TheDocumentIsRequired
+            : request.Kind == EnumDocumentProcessKind.PeriodSummary ? (request.Period?.Selection == null ? ServerTexts.Summary_ThePeriodOfTheSummaryIs : null)
             : request.Kind == EnumDocumentProcessKind.Extraction ? DocumentProcessRules.ExtractionError(request)
             : request.Kind == EnumDocumentProcessKind.KnowledgeCard ? DocumentProcessRules.KnowledgeCardError(request)
-            : request.ResourceId == Guid.Empty ? "The document is required." : null;
+            : request.ResourceId == Guid.Empty ? ServerTexts.Summary_TheDocumentIsRequired : null;
         if (missingWhat != null)
         {
             var missing = new Result();
@@ -219,8 +220,8 @@ public class SummaryController : ControllerBase
         if (provider == null)
         {
             error.AddErrorMessage(string.IsNullOrWhiteSpace(providerAlias)
-                ? "This Server has no AI model for KNote Atlas: configure a chat provider."
-                : $"The AI provider «{providerAlias}» is not configured in this Server.");
+                ? ServerTexts.Summary_ThisServerHasNoAIModel
+                : string.Format(ServerTexts.Summary_TheAIProviderIsNotConfigured, providerAlias));
             return (null, error);
         }
         return (provider, null);
@@ -249,7 +250,7 @@ internal static class SummaryControllerResults
     public static Result<T> As<T>(this Result result)
     {
         var typed = new Result<T>();
-        typed.AddListErrorMessage(result.ListErrorMessage);
+        typed.AddErrors(result);
         return typed;
     }
 }

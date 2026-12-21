@@ -7,28 +7,28 @@
     <KntDialogFrame Icon="@(IsNew ? "person_add" : KntSections.Users.Icon)" Title="@Title" Subtitle="@Subtitle" OnClose="() => OnExit.InvokeAsync(null)">
         <ChildContent>
 
-            <KntFormSection Icon="badge" Title="Account" Description="Who the user is and how to reach them.">
+            <KntFormSection Icon="badge" Title="@WebTexts.UserProfile_Account" Description="@WebTexts.User_WhoTheUserIsAndHow">
                 <RadzenRow Gap="1rem">
                     <RadzenColumn Size="12" SizeSM="5">
-                        <KntField Label="User name" Component="UserName" Required="true" Help="To sign in.">
+                        <KntField Label="@WebTexts.Login_UserName" Component="UserName" Required="true" Help="@WebTexts.Register_ToSignIn">
                             <RadzenTextBox Name="UserName" @bind-Value="@User.UserName" />
                             <ValidationMessage For="@(() => User.UserName)" />
                         </KntField>
                     </RadzenColumn>
                     <RadzenColumn Size="12" SizeSM="7">
-                        <KntField Label="Email" Component="EMail" Required="true">
+                        <KntField Label="@WebTexts.Alarm_Email" Component="EMail" Required="true">
                             <RadzenTextBox Name="EMail" @bind-Value="@User.EMail" Placeholder="name@example.com" />
                             <ValidationMessage For="@(() => User.EMail)" />
                         </KntField>
                     </RadzenColumn>
                 </RadzenRow>
-                <KntField Label="Full name" Component="FullName" Required="true">
+                <KntField Label="@WebTexts.Register_FullName" Component="FullName" Required="true">
                     <RadzenTextBox Name="FullName" @bind-Value="@User.FullName" />
                     <ValidationMessage For="@(() => User.FullName)" />
                 </KntField>
             </KntFormSection>
 
-            <KntFormSection Icon="admin_panel_settings" Title="Roles" Description="What the user can do. The highest role selected is the one that counts.">
+            <KntFormSection Icon="admin_panel_settings" Title="@WebTexts.User_Roles" Description="@WebTexts.User_WhatTheUserCanDoThe">
                 <div class="knt-role-options">
                     @foreach (var role in roles)
                     {
@@ -51,10 +51,10 @@
         <Footer>
             @if (!IsNew && OnSetPassword.HasDelegate)
             {
-                <RadzenButton Text="Set password" Icon="key" Click="() => OnSetPassword.InvokeAsync(null)" ButtonStyle="ButtonStyle.Base" Variant="Variant.Text" Disabled="@Saving" class="knt-footer-start" />
+                <RadzenButton Text="@WebTexts.UserWebApi_SetPassword" Icon="key" Click="() => OnSetPassword.InvokeAsync(null)" ButtonStyle="ButtonStyle.Base" Variant="Variant.Text" Disabled="@Saving" class="knt-footer-start" />
             }
-            <RadzenButton Text="Cancel" Click="() => OnExit.InvokeAsync(null)" ButtonStyle="ButtonStyle.Base" Variant="Variant.Text" Disabled="@Saving" />
-            <RadzenButton Text="Save" Icon="save" Click="() => Save(formContext)" ButtonStyle="ButtonStyle.Primary" IsBusy="@Saving" />
+            <RadzenButton Text="@WebTexts.Folder_Cancel" Click="() => OnExit.InvokeAsync(null)" ButtonStyle="ButtonStyle.Base" Variant="Variant.Text" Disabled="@Saving" />
+            <RadzenButton Text="@WebTexts.Folder_Save" Icon="save" Click="() => Save(formContext)" ButtonStyle="ButtonStyle.Primary" IsBusy="@Saving" />
         </Footer>
     </KntDialogFrame>
 
@@ -76,7 +76,7 @@
 
     private bool IsNew => User.UserId == Guid.Empty;
 
-    private string Subtitle => IsNew ? "A new user of the app." : $"{User.UserName} · {User.FullName}";
+    private string Subtitle => IsNew ? WebTexts.User_ANewUserOfTheApp : $"{User.UserName} · {User.FullName}";
 
     private void OnRoleChanged(string role, bool selected)
     {
@@ -91,10 +91,10 @@
 
     private static string RoleDescription(string role) => role switch
     {
-        nameof(EnumRoles.Guest) => "Reads the notes.",
-        nameof(EnumRoles.Staff) => "Creates and edits notes, and uses the AI assistant.",
-        nameof(EnumRoles.ProjectManager) => "Also manages folders and note types.",
-        nameof(EnumRoles.Admin) => "Manages everything, users included.",
+        nameof(EnumRoles.Guest) => WebTexts.User_ReadsTheNotes,
+        nameof(EnumRoles.Staff) => WebTexts.User_CreatesAndEditsNotesAndUses,
+        nameof(EnumRoles.ProjectManager) => WebTexts.User_AlsoManagesFoldersAndNoteTypes,
+        nameof(EnumRoles.Admin) => WebTexts.User_ManagesEverythingUsersIncluded,
         _ => ""
     };
 
@@ -125,7 +125,7 @@
         bool formIsValid = formContext.Validate();
         if (formIsValid == false)
         {            
-            notificationService.Notify(new NotificationMessage { Severity = NotificationSeverity.Error, Summary = "Save user.", Detail =  "Incorrect data, check the required attributes.", Duration = 12000 });
+            notificationService.Notify(new NotificationMessage { Severity = NotificationSeverity.Error, Summary = WebTexts.User_SaveUser, Detail =  WebTexts.Folder_IncorrectDataCheckTheRequiredAttributes, Duration = 12000 });
             return;
         }
 

@@ -7,20 +7,20 @@
     <KntDialogFrame Icon="@(IsNew ? "create_new_folder" : "folder")" Title="@Title" Subtitle="@Subtitle" OnClose="() => OnExit.InvokeAsync(null)">
         <ChildContent>
 
-            <KntFormSection Icon="badge" Title="General" Description="The folder's name and how it is found.">
-                <KntField Label="Name" Component="Name" Required="true">
-                    <RadzenTextBox Name="Name" @bind-Value="@Folder.Name" Placeholder="Folder name" />
+            <KntFormSection Icon="badge" Title="@WebTexts.Folder_General" Description="@WebTexts.Folder_TheFolderSNameAndHow">
+                <KntField Label="@WebTexts.Folder_Name" Component="Name" Required="true">
+                    <RadzenTextBox Name="Name" @bind-Value="@Folder.Name" Placeholder="@WebTexts.Folder_FolderName" />
                     <ValidationMessage For="@(() => Folder.Name)" />
                 </KntField>
                 <RadzenRow Gap="1rem">
                     <RadzenColumn Size="12" SizeSM="8">
-                        <KntField Label="Tags" Component="Tags" Help="Words to find or classify the folder.">
+                        <KntField Label="@WebTexts.Folder_Tags" Component="Tags" Help="@WebTexts.Folder_WordsToFindOrClassifyThe">
                             <RadzenTextBox Name="Tags" @bind-Value="@Folder.Tags" />
                             <ValidationMessage For="@(() => Folder.Tags)" />
                         </KntField>
                     </RadzenColumn>
                     <RadzenColumn Size="12" SizeSM="4">
-                        <KntField Label="Order" Component="Order" Help="Among its sibling folders.">
+                        <KntField Label="@WebTexts.Folder_Order" Component="Order" Help="@WebTexts.Folder_AmongItsSiblingFolders">
                             <RadzenNumeric Name="Order" @bind-Value="@Folder.Order" />
                             <ValidationMessage For="@(() => Folder.Order)" />
                         </KntField>
@@ -28,23 +28,23 @@
                 </RadzenRow>
             </KntFormSection>
 
-            <KntFormSection Icon="account_tree" Title="Location" Description="Where the folder is in the folders tree.">
-                <KntField Label="Parent folder" Help="Leave it empty for a folder at the root of the tree.">
-                    <KntFolderPicker FolderName="@nameParent" ResetTitle="Move to the root"
+            <KntFormSection Icon="account_tree" Title="@WebTexts.Folder_Location" Description="@WebTexts.Folder_WhereTheFolderIsInThe">
+                <KntField Label="@WebTexts.Folder_ParentFolder" Help="@WebTexts.Folder_LeaveItEmptyForAFolder">
+                    <KntFolderPicker FolderName="@nameParent" ResetTitle="@WebTexts.Folder_MoveToTheRoot"
                                      FolderSelected="OnFolderSelected" FolderReset="OnResetParentFolder" />
                     <ValidationMessage For="@(() => Folder.ParentId)" />
                 </KntField>
             </KntFormSection>
 
-            <KntFormSection Icon="sort" Title="Notes order" Description="How the notes of this folder are listed.">
+            <KntFormSection Icon="sort" Title="@WebTexts.Folder_NotesOrder" Description="@WebTexts.Folder_HowTheNotesOfThisFolder">
                 <FolderNotesOrderEditor Name="OrderNotes" @bind-OrderNotes="@Folder.OrderNotes" />
                 <ValidationMessage For="@(() => Folder.OrderNotes)" />
             </KntFormSection>
 
         </ChildContent>
         <Footer>
-            <RadzenButton Text="Cancel" Click="() => OnExit.InvokeAsync(null)" ButtonStyle="ButtonStyle.Base" Variant="Variant.Text" Disabled="@Saving" />
-            <RadzenButton Text="Save" Icon="save" Click="() => Save(formContext)" ButtonStyle="ButtonStyle.Primary" IsBusy="@Saving" />
+            <RadzenButton Text="@WebTexts.Folder_Cancel" Click="() => OnExit.InvokeAsync(null)" ButtonStyle="ButtonStyle.Base" Variant="Variant.Text" Disabled="@Saving" />
+            <RadzenButton Text="@WebTexts.Folder_Save" Icon="save" Click="() => Save(formContext)" ButtonStyle="ButtonStyle.Primary" IsBusy="@Saving" />
         </Footer>
     </KntDialogFrame>
 
@@ -58,11 +58,11 @@
     // Being saved: the buttons wait for it (the page ignores another save or leaving meanwhile).
     [Parameter] public bool Saving { get; set; }
 
-    private string nameParent = "(root)";
+    private string nameParent = WebTexts.Folder_Root;
 
     private bool IsNew => Folder.FolderId == Guid.Empty;
 
-    private string Subtitle => IsNew ? "A new folder in the folders tree." : $"Folder #{Folder.FolderNumber}";
+    private string Subtitle => IsNew ? WebTexts.Folder_ANewFolderInTheFolders : string.Format(WebTexts.Folder_Folder, Folder.FolderNumber);
 
     protected override void OnInitialized()
     {
@@ -81,13 +81,13 @@
         bool formIsValid = formContext.Validate();
         if (formIsValid == false)
         {            
-            notificationService.Notify(new NotificationMessage { Severity = NotificationSeverity.Error, Summary = "Save folder.", Detail =  "Incorrect data, check the required attributes.", Duration = 12000 });
+            notificationService.Notify(new NotificationMessage { Severity = NotificationSeverity.Error, Summary = WebTexts.Folder_SaveFolder, Detail =  WebTexts.Folder_IncorrectDataCheckTheRequiredAttributes, Duration = 12000 });
             return;
         }
 
         if (string.IsNullOrEmpty(nameParent))
         {
-            notificationService.Notify(new NotificationMessage { Severity = NotificationSeverity.Error, Summary = "Save folder.", Detail = "Parent folder can't be null value.", Duration = 12000 });
+            notificationService.Notify(new NotificationMessage { Severity = NotificationSeverity.Error, Summary = WebTexts.Folder_SaveFolder, Detail = WebTexts.Folder_ParentFolderCanTBeNull, Duration = 12000 });
             return;
         }
 
@@ -107,7 +107,7 @@
     {
         Folder.ParentId = null;
         Folder.ParentFolderDto = null;
-        nameParent = "(root)";
+        nameParent = WebTexts.Folder_Root;
     }
 
     #endregion

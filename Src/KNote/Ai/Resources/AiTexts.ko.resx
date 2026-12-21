@@ -1,0 +1,186 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <resheader name="resmimetype">
+    <value>text/microsoft-resx</value>
+  </resheader>
+  <resheader name="version">
+    <value>2.0</value>
+  </resheader>
+  <resheader name="reader">
+    <value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <resheader name="writer">
+    <value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <data name="AiDocumentProcessor_TheTranslationIsFinished" xml:space="preserve">
+    <value>번역이 완료되었습니다.</value>
+  </data>
+  <data name="AiDocumentSummarizer_ItsDescriptionWasWrittenByA" xml:space="preserve">
+    <value>설명은 사람이 작성했습니다: 묻지 않고 대체하지 않습니다.</value>
+  </data>
+  <data name="AiDocumentSummarizer_TheModelGaveNoSummary" xml:space="preserve">
+    <value>모델 {0}이(가) 요약을 제공하지 않았습니다.</value>
+  </data>
+  <data name="AiEmptyAnswer_TheAIModelEndedWithoutWriting" xml:space="preserve">
+    <value>*AI 모델이 답변을 쓰지 않고 끝났습니다. 다시 질문하거나 다른 모델을 선택하세요.*</value>
+  </data>
+  <data name="AiKnowledgeExtractor_TheConceptsOfTheRequestAre" xml:space="preserve">
+    <value>요청의 개념은 AI에 묻습니다: 모델이 필요합니다.</value>
+  </data>
+  <data name="AiPeriodSummarizer_ThePeriodOfTheSummaryIs" xml:space="preserve">
+    <value>요약 기간이 필요합니다.</value>
+  </data>
+  <data name="AiPhotoDescriber_ThereIsNoAIProviderConfigured" xml:space="preserve">
+    <value>사진을 설명하도록 구성된 AI 공급자가 없습니다.</value>
+  </data>
+  <data name="AiPhotoDescriber_TheModelCanTSeeImages" xml:space="preserve">
+    <value>모델 {0}은(는) 이미지를 볼 수 없습니다: 사진을 설명하려면 볼 수 있는 모델(저장소의 권장 LLM)이 필요합니다.</value>
+  </data>
+  <data name="AiPhotoDescriber_ThePhotoCouldNotBeRead" xml:space="preserve">
+    <value>사진을 읽을 수 없습니다.</value>
+  </data>
+  <data name="AiPhotoDescriber_TheModelGaveNoDescription" xml:space="preserve">
+    <value>모델 {0}이(가) 설명을 제공하지 않았습니다.</value>
+  </data>
+  <data name="AiProviderTester_ThereIsNoAIProviderTo" xml:space="preserve">
+    <value>테스트할 AI 공급자가 없습니다.</value>
+  </data>
+  <data name="AiProviderTester_TheEmbeddingModelAnsweredInMs" xml:space="preserve">
+    <value>임베딩 모델이 {0}ms 만에 응답했습니다: {1}차원 벡터.</value>
+  </data>
+  <data name="AiProviderTester_TheModelAnsweredInMs" xml:space="preserve">
+    <value>모델이 {0}ms 만에 응답했습니다: "{1}".</value>
+  </data>
+  <data name="AiProviderTester_TheWebSearchKeyWorks" xml:space="preserve">
+    <value> 웹 검색 키가 작동합니다.</value>
+  </data>
+  <data name="AiProviderTester_TheProviderDidNotAnswerIn" xml:space="preserve">
+    <value>공급자가 {0:0}초 안에 응답하지 않았습니다.</value>
+  </data>
+  <data name="AiProviderTester_OllamaDoesNotAnswerAtCheck" xml:space="preserve">
+    <value>Ollama가 {0}에서 응답하지 않습니다: 실행 중인지와 주소를 확인하세요. ({1})</value>
+  </data>
+  <data name="AiProviderTester_TheProviderCouldNotBeReached" xml:space="preserve">
+    <value>공급자에 연결할 수 없습니다: 인터넷 연결을 확인하세요. ({0})</value>
+  </data>
+  <data name="AiProviderTester_OllamaDoesNotHaveTheModel" xml:space="preserve">
+    <value>Ollama에 모델 {0}이(가) 없습니다: "ollama pull {1}"로 다운로드하세요. ({2})</value>
+  </data>
+  <data name="AiProviderTester_TheProviderRefusedTheAPIKey" xml:space="preserve">
+    <value>공급자가 API 키를 거부했습니다: 키를 확인하세요. ({0})</value>
+  </data>
+  <data name="AiResourceProcessor_ScannedPages" xml:space="preserve">
+    <value>스캔한 페이지</value>
+  </data>
+  <data name="AiResourceProcessor_Page" xml:space="preserve">
+    <value>{0}, 페이지 {1}</value>
+  </data>
+  <data name="AiSummaryEngine_TheContextOfTheModelTokens" xml:space="preserve">
+    <value>모델의 컨텍스트({0} 토큰)가 이 요약에 너무 작습니다: 더 짧은 요약을 요청하거나 공급자에 더 큰 «컨텍스트 크기»를 지정하세요.</value>
+  </data>
+  <data name="IKNoteAiToolsHost_ThisApplicationCanTRunThis" xml:space="preserve">
+    <value>이 애플리케이션은 어시스턴트에서 이 작업을 실행할 수 없습니다.</value>
+  </data>
+  <data name="KnowledgeMaintenanceJob_TheRepositoryIsNoLongerOpen" xml:space="preserve">
+    <value>저장소가 더 이상 여기서 열려 있지 않습니다.</value>
+  </data>
+  <data name="ResourcesMaintenanceJob_ThePhotosAndTheDocumentsCould" xml:space="preserve">
+    <value>사진과 문서를 처리할 수 없습니다.</value>
+  </data>
+  <data name="ScheduledSummariesJob_ThereIsNoEmailAccountIn" xml:space="preserve">
+    <value>이 설치에는 이메일 계정이 없습니다</value>
+  </data>
+  <data name="ScheduledSummariesJob_CanceledItIsMadeAgainIn" xml:space="preserve">
+    <value>{0}: 취소됨, 다음 실행에서 다시 만들어집니다</value>
+  </data>
+  <data name="ScheduledSummariesJob_TheSummaryCouldNotBeMade" xml:space="preserve">
+    <value>요약을 만들 수 없습니다.</value>
+  </data>
+  <data name="ScheduledSummariesJob_AttemptOf" xml:space="preserve">
+    <value> (시도 {0}/{1})</value>
+  </data>
+  <data name="ScheduledSummariesJob_Note" xml:space="preserve">
+    <value>{0}: 노트 {1}{2}</value>
+  </data>
+  <data name="ScheduledSummariesJob_EmailedTo" xml:space="preserve">
+    <value>, {0}에게 이메일로 보냄</value>
+  </data>
+  <data name="ScheduledSummariesJob_NotEmailed" xml:space="preserve">
+    <value> · 이메일로 보내지 않음: {0}</value>
+  </data>
+  <data name="ScheduledSummariesJob_TheNoteOfTheSummaryCould" xml:space="preserve">
+    <value>요약 노트를 읽을 수 없습니다: </value>
+  </data>
+  <data name="AiActionTools_SentOnlyIfKNoteSEmail" xml:space="preserve">
+    <value> (KNote 이메일 알람이 켜져 있을 때만 전송)</value>
+  </data>
+  <data name="AiActionTools_TheNoteIsOpenInAn" xml:space="preserve">
+    <value>노트가 편집기에서 열려 있습니다: 닫고 다시 요청하세요.</value>
+  </data>
+  <data name="AiActionTools_CreateTheNote" xml:space="preserve">
+    <value>노트 만들기({0})</value>
+  </data>
+  <data name="AiActionTools_AddTo" xml:space="preserve">
+    <value>#{0}({1})에 추가: {2}</value>
+  </data>
+  <data name="AiActionTools_ReplaceTheWholeTextOfCharacters" xml:space="preserve">
+    <value>#{0}({1})의 전체 텍스트 바꾸기, {2} → {3}자</value>
+  </data>
+  <data name="AiActionTools_MoveFromTo" xml:space="preserve">
+    <value>#{0}({1})을(를) {2}에서 {3}(으)로 이동</value>
+  </data>
+  <data name="AiActionTools_AttachTo" xml:space="preserve">
+    <value>{0}을(를) #{1}({2})에 첨부</value>
+  </data>
+  <data name="AiActionTools_By" xml:space="preserve">
+    <value>, {0} 작성</value>
+  </data>
+  <data name="AiActionTools_TaskOnFor" xml:space="preserve">
+    <value>#{0}({1})의 {2}{3} 작업: {4}</value>
+  </data>
+  <data name="AiActionTools_Alarm" xml:space="preserve">
+    <value>알람</value>
+  </data>
+  <data name="AiActionTools_EmailAlarm" xml:space="preserve">
+    <value>이메일 알람</value>
+  </data>
+  <data name="AiActionTools_On" xml:space="preserve">
+    <value>#{1}({2})의 {0}, {3}{4}: {5}{6}</value>
+  </data>
+  <data name="AiActionTools_Empty" xml:space="preserve">
+    <value>(비어 있음)</value>
+  </data>
+  <data name="AiActionTools_Of" xml:space="preserve">
+    <value>#{1}({2})의 {0}: {3} → {4}</value>
+  </data>
+  <data name="AiActionTools_As" xml:space="preserve">
+    <value>, {0}(으)로</value>
+  </data>
+  <data name="AiActionTools_RelateTo" xml:space="preserve">
+    <value>#{0}({1})을(를) #{2}({3})에 연관{4}</value>
+  </data>
+  <data name="AiActionTools_CreateTheFolderIn" xml:space="preserve">
+    <value>{1}에 {0} 폴더 만들기</value>
+  </data>
+  <data name="AiTools_CreatedTheNote" xml:space="preserve">
+    <value>노트 #{0}({1})을(를) 만들었습니다</value>
+  </data>
+  <data name="Action_TagsAdd" xml:space="preserve">
+    <value>#{0}({1})의 태그: {2} 추가</value>
+  </data>
+  <data name="Action_TagsRemove" xml:space="preserve">
+    <value>#{0}({1})의 태그: {2} 제거</value>
+  </data>
+  <data name="Action_TagsAddAndRemove" xml:space="preserve">
+    <value>#{0}({1})의 태그: {2} 추가 및 {3} 제거</value>
+  </data>
+  <data name="ProviderTest_WebSearchKeyFails" xml:space="preserve">
+    <value>{0} 하지만 웹 검색 키가 작동하지 않습니다: {1}</value>
+  </data>
+  <data name="ProviderTest_NotAnEmbeddingModel" xml:space="preserve">
+    <value>모델 {0}은(는) 임베딩 모델로 사용할 수 없습니다. ({1})</value>
+  </data>
+  <data name="ProviderTest_NotAChatModel" xml:space="preserve">
+    <value>모델 {0}은(는) 채팅 모델로 사용할 수 없습니다. ({1})</value>
+  </data>
+</root>

@@ -1,6 +1,8 @@
+using KNote.ClientWin.Utils;
 using KNote.ClientWin.Controllers;
 using KNote.ClientWin.Core;
 using KNote.Model.Dto;
+using KNote.ClientWin.Resources;
 
 namespace KNote.ClientWin.Views;
 
@@ -17,6 +19,8 @@ public partial class UserProfileForm : KntForm, IViewEditor<UserProfileDto>
     public UserProfileForm(UserProfileCtrl ctrl)
     {
         InitializeComponent();
+        ApplyTexts();
+        TextsLayout.FitWindow(this, this);
 
         _ctrl = ctrl;
     }
@@ -56,8 +60,7 @@ public partial class UserProfileForm : KntForm, IViewEditor<UserProfileDto>
 
     protected override void ModelToControls()
     {
-        labelInfo.Text = $"Your account as it is in the repository '{_ctrl.RepositoryName}'. " +
-            "Only an administrator can change your user name.";
+        labelInfo.Text = string.Format(WinTexts.UserProfile_YourAccountAsItIsIn, _ctrl.RepositoryName);
 
         textUserName.Text = _ctrl.Model.UserName;
         textFullName.Text = _ctrl.Model.FullName;
@@ -66,7 +69,7 @@ public partial class UserProfileForm : KntForm, IViewEditor<UserProfileDto>
         textCurrentPassword.Enabled = false;
 
         // With a single repository there is nothing to choose.
-        checkApplyToAll.Text = $"Save it in every linked repository ({_ctrl.RepositoriesCount})";
+        checkApplyToAll.Text = string.Format(WinTexts.UserProfile_SaveItInEveryLinkedRepository, _ctrl.RepositoriesCount);
         checkApplyToAll.Checked = _ctrl.ApplyToAllRepositories;
         checkApplyToAll.Visible = _ctrl.RepositoriesCount > 1;
     }

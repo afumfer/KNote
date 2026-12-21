@@ -1,6 +1,7 @@
 using KNote.ClientWin.Controllers;
 using KNote.ClientWin.Utils;
 using KNote.Model.Dto;
+using KNote.ClientWin.Resources;
 
 namespace KNote.ClientWin.Views;
 
@@ -26,7 +27,7 @@ public class ResourceGalleryForm : KntForm
     {
         _ctrl = ctrl;
         _list = list;
-        Text = "Photos found";
+        Text = WinTexts.ResourceGallery_PhotosFound;
         ShowInTaskbar = false;
         MinimizeBox = false;
         StartPosition = FormStartPosition.CenterParent;
@@ -58,8 +59,8 @@ public class ResourceGalleryForm : KntForm
         };
 
         var menu = new KntContextMenuStrip();
-        menu.Items.Add("Open photo", null, (s, e) => { if (SelectedHit() is ResourceSearchHitDto hit) _list.OpenResource(hit); });
-        menu.Items.Add("Open note", null, (s, e) => { if (SelectedHit() is ResourceSearchHitDto hit) _list.OpenNote(hit); });
+        menu.Items.Add(WinTexts.ResourceGallery_OpenPhoto, null, (s, e) => { if (SelectedHit() is ResourceSearchHitDto hit) _list.OpenResource(hit); });
+        menu.Items.Add(WinTexts.JobNotesOpener_OpenNote2, null, (s, e) => { if (SelectedHit() is ResourceSearchHitDto hit) _list.OpenNote(hit); });
         _view.ContextMenuStrip = menu;
         Controls.Add(_view);
 

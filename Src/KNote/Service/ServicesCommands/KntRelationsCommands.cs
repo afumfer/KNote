@@ -5,6 +5,7 @@ using KNote.Model;
 using KNote.Model.Dto;
 using KNote.Service.Core;
 using KNote.Service.Interfaces;
+using KNote.Service.Resources;
 
 namespace KNote.Service.ServicesCommands;
 
@@ -27,7 +28,7 @@ public class KntRelationsMaintainAsyncCommand : KntCommandServiceBase<RelationsM
     {
         var result = new Result();
         if (Param == null || Param.MaxNotes <= 0)
-            result.AddErrorMessage("The limit of the suggested relations is required.");
+            result.AddErrorMessage(ServiceTexts.Relations_TheLimitOfTheSuggestedRelations);
         return result;
     }
 
@@ -60,7 +61,7 @@ public class KntRelationsGetSuggestedAsyncCommand : KntCommandServiceBase<Guid, 
     {
         var result = new Result();
         if (Param == Guid.Empty)
-            result.AddErrorMessage("The note is required.");
+            result.AddErrorMessage(ServiceTexts.Relations_TheNoteIsRequired);
         return result;
     }
 
@@ -82,7 +83,7 @@ public class KntRelationsGetGraphAsyncCommand : KntCommandServiceBase<RelationGr
     {
         var result = new Result();
         if (Param == null || Param.NoteId == Guid.Empty)
-            result.AddErrorMessage("The note is required.");
+            result.AddErrorMessage(ServiceTexts.Relations_TheNoteIsRequired);
         return result;
     }
 
@@ -102,7 +103,7 @@ public class KntRelationsConfirmAsyncCommand : KntCommandServiceBase<RelationCon
     {
         var result = new Result();
         if (Param == null)
-            result.AddErrorMessage("The suggestion to confirm is required.");
+            result.AddErrorMessage(ServiceTexts.Relations_TheSuggestionToConfirmIsRequired);
         return result;
     }
 
@@ -122,7 +123,7 @@ public class KntRelationsDismissAsyncCommand : KntCommandServiceBase<RelationPai
     {
         var result = new Result();
         if (Param == null)
-            result.AddErrorMessage("The suggestion to dismiss is required.");
+            result.AddErrorMessage(ServiceTexts.Relations_TheSuggestionToDismissIsRequired);
         return result;
     }
 

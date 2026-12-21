@@ -6,12 +6,13 @@ using KNote.Client.AppStoreService.ClientDataServices.Base;
 using KNote.Model;
 using KNote.Model.Dto;
 using Microsoft.AspNetCore.Components.WebAssembly.Http;
+using KNote.Client.Resources;
 
 namespace KNote.Client.AppStoreService.ClientDataServices;
 
 public class AiAssistantWebApiService : BaseService, IAiAssistantWebApiService
 {
-    private const string ChatAction = "AI assistant";
+    private static string ChatAction => WebTexts.AiAssistantWebApi_AIAssistant;
 
     public AiAssistantWebApiService(AppState appState, HttpClient httpClient) : base(appState, httpClient)
     {
@@ -19,23 +20,23 @@ public class AiAssistantWebApiService : BaseService, IAiAssistantWebApiService
     }
 
     public Task<Result<List<AiActionDto>>> RunActionsAsync(List<AiActionDto> actions, CancellationToken cancellationToken = default) =>
-        SendAsync<List<AiActionDto>>(ct => _httpClient.PostAsJsonAsync("api/aiassistant/actions", actions, ct), "Run the actions of the AI assistant",
+        SendAsync<List<AiActionDto>>(ct => _httpClient.PostAsJsonAsync("api/aiassistant/actions", actions, ct), WebTexts.AiAssistantWebApi_RunTheActionsOfTheAI,
             cancellationToken: cancellationToken);
 
     public Task<Result<AiModelCapabilitiesDto>> GetCapabilitiesAsync(string providerAlias, CancellationToken cancellationToken = default) =>
         SendAsync<AiModelCapabilitiesDto>(ct => _httpClient.GetAsync($"api/aiassistant/providers/{Uri.EscapeDataString(providerAlias)}/capabilities", ct),
-            "Get what the AI model can do", notifyErrors: false, cancellationToken: cancellationToken);
+            WebTexts.AiAssistantWebApi_GetWhatTheAIModelCan, notifyErrors: false, cancellationToken: cancellationToken);
 
     public Task<Result<AiChatAttachmentDto>> AddAttachmentAsync(AiChatAttachmentUploadDto attachment, CancellationToken cancellationToken = default) =>
-        SendAsync<AiChatAttachmentDto>(ct => _httpClient.PostAsJsonAsync("api/aiassistant/sessions/attachments", attachment, ct), "Attach the file",
+        SendAsync<AiChatAttachmentDto>(ct => _httpClient.PostAsJsonAsync("api/aiassistant/sessions/attachments", attachment, ct), WebTexts.AiAssistantWebApi_AttachTheFile,
             cancellationToken: cancellationToken);
 
     public Task<Result<AiChatAttachmentContentDto>> GetAttachmentPreviewAsync(Guid sessionNoteId, Guid resourceId, CancellationToken cancellationToken = default) =>
         SendAsync<AiChatAttachmentContentDto>(ct => _httpClient.GetAsync($"api/aiassistant/sessions/{sessionNoteId}/attachments/{resourceId}/preview", ct),
-            "Get the image of the conversation", notifyErrors: false, cancellationToken: cancellationToken);
+            WebTexts.AiAssistantWebApi_GetTheImageOfTheConversation, notifyErrors: false, cancellationToken: cancellationToken);
 
     public Task<Result<List<AiProviderInfoDto>>> GetProvidersAsync(CancellationToken cancellationToken = default) =>
-        SendAsync<List<AiProviderInfoDto>>(ct => _httpClient.GetAsync("api/aiassistant/providers", ct), "Get AI providers",
+        SendAsync<List<AiProviderInfoDto>>(ct => _httpClient.GetAsync("api/aiassistant/providers", ct), WebTexts.AiAssistantWebApi_GetAIProviders,
             cancellationToken: cancellationToken);
 
     // api/aiassistant/chat answers with server-sent events: an "event:" and a "data:" line (AiChatStreamEventDto
@@ -101,19 +102,19 @@ public class AiAssistantWebApiService : BaseService, IAiAssistantWebApiService
     }
 
     public Task<Result<List<AiChatSessionInfoDto>>> GetSessionsAsync(CancellationToken cancellationToken = default) =>
-        SendAsync<List<AiChatSessionInfoDto>>(ct => _httpClient.GetAsync("api/aiassistant/sessions", ct), "Get AI sessions",
+        SendAsync<List<AiChatSessionInfoDto>>(ct => _httpClient.GetAsync("api/aiassistant/sessions", ct), WebTexts.AiAssistantWebApi_GetAISessions,
             cancellationToken: cancellationToken);
 
     public Task<Result<List<Guid>>> FindSessionsAsync(string text, CancellationToken cancellationToken = default) =>
-        SendAsync<List<Guid>>(ct => _httpClient.GetAsync($"api/aiassistant/sessions/find?text={Uri.EscapeDataString(text)}", ct), "Find AI sessions",
+        SendAsync<List<Guid>>(ct => _httpClient.GetAsync($"api/aiassistant/sessions/find?text={Uri.EscapeDataString(text)}", ct), WebTexts.AiAssistantWebApi_FindAISessions,
             notifyErrors: false, cancellationToken: cancellationToken);
 
     public Task<Result<AiChatSessionDto>> GetSessionAsync(Guid noteId, CancellationToken cancellationToken = default) =>
-        SendAsync<AiChatSessionDto>(ct => _httpClient.GetAsync($"api/aiassistant/sessions/{noteId}", ct), "Get AI session",
+        SendAsync<AiChatSessionDto>(ct => _httpClient.GetAsync($"api/aiassistant/sessions/{noteId}", ct), WebTexts.AiAssistantWebApi_GetAISession,
             cancellationToken: cancellationToken);
 
     public Task<Result<AiChatSessionDto>> SaveSessionAsync(AiChatSessionDto session, CancellationToken cancellationToken = default) =>
-        SendAsync<AiChatSessionDto>(ct => _httpClient.PostAsJsonAsync("api/aiassistant/sessions", session, ct), "Save AI session",
+        SendAsync<AiChatSessionDto>(ct => _httpClient.PostAsJsonAsync("api/aiassistant/sessions", session, ct), WebTexts.AiAssistantWebApi_SaveAISession,
             cancellationToken: cancellationToken);
 
     // An iterator can't yield from a catch: these return the failure, and ChatAsync turns it into an Error event.
@@ -126,7 +127,7 @@ public class AiAssistantWebApiService : BaseService, IAiAssistantWebApiService
         }
         catch (Exception ex) when (ex is HttpRequestException || (ex is OperationCanceledException && !cancellationToken.IsCancellationRequested))
         {
-            return (null, $"Error. The web server could not be reached: {ex.Message}");
+            return (null, string.Format(WebTexts.Base_ErrorTheWebServerCouldNot, ex.Message));
         }
     }
 
@@ -138,7 +139,7 @@ public class AiAssistantWebApiService : BaseService, IAiAssistantWebApiService
         }
         catch (Exception ex) when ((ex is HttpRequestException or IOException) && !cancellationToken.IsCancellationRequested)
         {
-            return (null, $"Error. The answer was interrupted: {ex.Message}");
+            return (null, string.Format(WebTexts.AiAssistantWebApi_ErrorTheAnswerWasInterrupted, ex.Message));
         }
     }
 

@@ -5,6 +5,7 @@ using KNote.Model.Dto;
 using KNote.Model;
 using KNote.Model.Core;
 using KNote.Service.Core;
+using KNote.Service.Resources;
 
 namespace KNote.Service.ServicesCommands;
 
@@ -123,11 +124,11 @@ public class KntSystemValueDeleteAsyncCommand : KntCommandServiceBase<Guid, Resu
                     $"{resGetEntity.Entity.Scope}/{resGetEntity.Entity.Key}", StructureChangeDescriber.Setting(resGetEntity.Entity.Value ?? "", null, false));
             }
             else
-                result.AddListErrorMessage(resDelEntity.ListErrorMessage);
+                result.AddErrors(resDelEntity);
         }
         else
         {
-            result.AddListErrorMessage(resGetEntity.ListErrorMessage);
+            result.AddErrors(resGetEntity);
         }
 
         return result;
@@ -152,9 +153,9 @@ public class KntSystemValueGetRepositoryInfoAsyncCommand : KntCommandServiceBase
         // Both are added by KntSchemaUpdater when the repository is opened, so a missing one means a
         // damaged database.
         if (!resId.IsValid || !Guid.TryParse(resId.Entity?.Value, out var repositoryId))
-            result.AddErrorMessage($"The repository has no valid {KntConst.RepositoryIdKey}.");
+            result.AddErrorMessage(string.Format(ServiceTexts.SystemValues_TheRepositoryHasNoValid, KntConst.RepositoryIdKey));
         else if (!resName.IsValid || string.IsNullOrEmpty(resName.Entity?.Value))
-            result.AddErrorMessage($"The repository has no {KntConst.RepositoryNameKey}.");
+            result.AddErrorMessage(string.Format(ServiceTexts.SystemValues_TheRepositoryHasNo, KntConst.RepositoryNameKey));
         else
             result.Entity = new RepositoryInfoDto
             {
@@ -180,8 +181,7 @@ public class KntSystemValueSaveCitationMarkAsyncCommand : KntCommandServiceBase<
     {
         var result = new Result();
         if (!NoteCitationLinker.IsValidMark(Param))
-            result.AddErrorMessage($"The mark of the citations is \"{NoteCitationLinker.DefaultMark}\" or 1 to {NoteCitationLinker.MaxMarkLetters} " +
-                "letters followed by \"#\", e.g. KN#.");
+            result.AddErrorMessage(string.Format(ServiceTexts.SystemValues_TheMarkOfTheCitationsIs, NoteCitationLinker.DefaultMark, NoteCitationLinker.MaxMarkLetters));
         return result;
     }
 
@@ -206,7 +206,7 @@ public class KntSystemValueSaveCitationMarkAsyncCommand : KntCommandServiceBase<
             if (!resSave.IsValid)
             {
                 var result = new Result<RepositoryInfoDto>();
-                result.AddListErrorMessage(resSave.ListErrorMessage);
+                result.AddErrors(resSave);
                 return result;
             }
 
@@ -233,9 +233,9 @@ public class KntSystemValueSaveRepositoryNameAsyncCommand : KntCommandServiceBas
     {
         var result = new Result();
         if (string.IsNullOrEmpty(Param))
-            result.AddErrorMessage("The repository name is required.");
+            result.AddErrorMessage(ServiceTexts.SystemValues_TheRepositoryNameIsRequired);
         else if (Param.Length > MaxNameLength)
-            result.AddErrorMessage($"The repository name cannot be longer than {MaxNameLength} characters.");
+            result.AddErrorMessage(string.Format(ServiceTexts.SystemValues_TheRepositoryNameCannotBeLonger, MaxNameLength));
         return result;
     }
 
@@ -256,7 +256,7 @@ public class KntSystemValueSaveRepositoryNameAsyncCommand : KntCommandServiceBas
         if (!resSave.IsValid)
         {
             var result = new Result<RepositoryInfoDto>();
-            result.AddListErrorMessage(resSave.ListErrorMessage);
+            result.AddErrors(resSave);
             return result;
         }
 
@@ -312,7 +312,7 @@ public class KntSystemValueSaveRepositoryAiModelsAsyncCommand : KntCommandSaveSe
             return base.ValidateParam();
 
         var result = new Result();
-        result.AddErrorMessage("The repository's AI models are required.");
+        result.AddErrorMessage(ServiceTexts.SystemValues_TheRepositorySAIModelsAre);
         return result;
     }
 
@@ -333,7 +333,7 @@ public class KntSystemValueSaveRepositoryAiModelsAsyncCommand : KntCommandSaveSe
             if (!resSave.IsValid)
             {
                 var result = new Result<RepositoryAiModelsDto>();
-                result.AddListErrorMessage(resSave.ListErrorMessage);
+                result.AddErrors(resSave);
                 return result;
             }
         }
@@ -383,5 +383,5 @@ internal static class KntSystemValueProtectedKeys
             || string.Equals(value.Scope, KntConst.JobsScope, StringComparison.OrdinalIgnoreCase));
 
     public static string ErrorMessage(SystemValueDto value) =>
-        $"The system value {value.Scope}/{value.Key} is managed by {KntConst.AppName} and cannot be changed or deleted this way.";
+        string.Format(ServiceTexts.SystemValues_TheSystemValueIsManagedBy, value.Scope, value.Key, KntConst.AppName);
 }

@@ -16,12 +16,12 @@
     <div class="knt-note-header">
         <div class="knt-note-header-badge">
             <span class="knt-note-header-icon"><RadzenIcon Icon="@(Note.IsNew() ? "note_add" : "edit_note")" /></span>
-            <span class="knt-note-header-number">@(Note.IsNew() ? "New" : $"#{Note.NoteNumber}")</span>
+            <span class="knt-note-header-number">@(Note.IsNew() ? WebTexts.Note_New : $"#{Note.NoteNumber}")</span>
         </div>
         <div class="knt-note-header-caption">
-            <h1 class="knt-note-header-title">@(string.IsNullOrWhiteSpace(Note.Topic) ? "Untitled note" : Note.Topic)</h1>
+            <h1 class="knt-note-header-title">@(string.IsNullOrWhiteSpace(Note.Topic) ? WebTexts.Note_UntitledNote : Note.Topic)</h1>
             <div class="knt-note-header-meta">
-                <span><RadzenIcon Icon="folder" />@(string.IsNullOrEmpty(folderPath) ? "No folder" : folderPath)</span>
+                <span><RadzenIcon Icon="folder" />@(string.IsNullOrEmpty(folderPath) ? WebTexts.Note_NoFolder : folderPath)</span>
                 @if (Note.NoteTypeId != null && Note.NoteTypeDto != null)
                 {
                     <span><RadzenIcon Icon="@KntSections.NoteTypes.Icon" />@Note.NoteTypeDto.Name</span>
@@ -33,27 +33,27 @@
             </div>
         </div>
         <div class="knt-note-header-actions">
-            <RadzenButton Text="Save and new" Icon="library_add" Click="() => Save(formContext, true)" ButtonStyle="ButtonStyle.Base"
+            <RadzenButton Text="@WebTexts.Note_SaveAndNew" Icon="library_add" Click="() => Save(formContext, true)" ButtonStyle="ButtonStyle.Base"
                           IsBusy="@(Saving && savingAndNew)" Disabled="@Saving" />
-            <RadzenButton Text="Save" Icon="save" Click="() => Save(formContext, false)" ButtonStyle="ButtonStyle.Primary"
+            <RadzenButton Text="@WebTexts.Folder_Save" Icon="save" Click="() => Save(formContext, false)" ButtonStyle="ButtonStyle.Primary"
                           IsBusy="@(Saving && !savingAndNew)" Disabled="@Saving" />
             <RadzenButton Icon="close" Variant="Variant.Text" ButtonStyle="ButtonStyle.Base" Click="() => OnExit.InvokeAsync(null)" Disabled="@Saving"
-                          MouseEnter="@(args => tooltipService.Open(args, "Close", new TooltipOptions { Position = TooltipPosition.Left }))" />
+                          MouseEnter="@(args => tooltipService.Open(args, WebTexts.DeletedNotesDialog_Close, new TooltipOptions { Position = TooltipPosition.Left }))" />
         </div>
     </div>
 
     <RadzenTabs Change=@ShowPanel TabPosition="TabPosition.Top" @bind-SelectedIndex="tabsSelectedIndex" class="knt-note-tabs">
         <Tabs>
-            <RadzenTabsItem Text="Overview" Icon="article">
+            <RadzenTabsItem Text="@WebTexts.Note_Overview" Icon="article">
 
                 <RadzenRow Gap="1.5rem">
                     <RadzenColumn Size="12" SizeLG="8">
                         <RadzenStack Gap="1rem">
-                            <KntField Label="Topic" Component="Topic" Required="true">
-                                <RadzenTextBox Name="Topic" @bind-Value="@Note.Topic" Placeholder="What the note is about" class="knt-note-topic" />
+                            <KntField Label="@WebTexts.FolderNotesOrderEditor_Topic" Component="Topic" Required="true">
+                                <RadzenTextBox Name="Topic" @bind-Value="@Note.Topic" Placeholder="@WebTexts.Note_WhatTheNoteIsAbout" class="knt-note-topic" />
                                 <ValidationMessage For="@(() => Note.Topic)" />
                             </KntField>
-                            <KntField Label="Description" Component="Description">
+                            <KntField Label="@WebTexts.Note_Description" Component="Description">
                                 <KntMarkdownEditor @ref="descriptionEditor" @bind-Value="@Note.Description" Locked="@ContentLocked"
                                                    Name="Description" State="descriptionState" />
                                 <ValidationMessage For="@(() => Note.Description)" />
@@ -63,28 +63,28 @@
 
                     <RadzenColumn Size="12" SizeLG="4">
                         <div class="knt-note-side">
-                            <KntFormSection Icon="info" Title="Details" Description="Where the note is and how it is classified.">
-                                <KntField Label="Folder" Required="true">
+                            <KntFormSection Icon="info" Title="@WebTexts.Note_Details" Description="@WebTexts.Note_WhereTheNoteIsAndHow">
+                                <KntField Label="@WebTexts.DeletedNotesDialog_Folder" Required="true">
                                     <KntFolderPicker FolderName="@folderPath" FolderSelected="OnFolderSelected" />
                                     <ValidationMessage For="@(() => Note.FolderId)" />
                                 </KntField>
-                                <KntField Label="Type" Component="NoteTypeId" Help="The type gives the note its attributes.">
+                                <KntField Label="@WebTexts.NoteConfirmSuggestionDialog_Type" Component="NoteTypeId" Help="@WebTexts.Note_TheTypeGivesTheNoteIts">
                                     <RadzenDropDown Name="NoteTypeId" TValue="Guid?" Data="@NoteTypes" TextProperty="Name" ValueProperty="NoteTypeId"
                                                     Value="@Note.NoteTypeId"
                                                     ValueChanged="@((Guid? noteTypeId) => OnChangeNoteTypeActions(noteTypeId))"
                                                     ValueExpression="@(() => Note.NoteTypeId)"
-                                                    AllowClear="true" Placeholder="No type" />
+                                                    AllowClear="true" Placeholder="@WebTexts.NoteConfirmSuggestionDialog_NoType" />
                                     <ValidationMessage For="@(() => Note.NoteTypeId)" />
                                 </KntField>
                                 <RadzenRow Gap="1rem">
                                     <RadzenColumn Size="12" SizeSM="4" SizeLG="5">
-                                        <KntField Label="Priority" Component="Priority">
+                                        <KntField Label="@WebTexts.FolderNotesOrderEditor_Priority" Component="Priority">
                                             <RadzenNumeric Name="Priority" @bind-Value="@Note.Priority" />
                                             <ValidationMessage For="@(() => Note.Priority)" />
                                         </KntField>
                                     </RadzenColumn>
                                     <RadzenColumn Size="12" SizeSM="8" SizeLG="7">
-                                        <KntField Label="Tags" Component="Tags">
+                                        <KntField Label="@WebTexts.Folder_Tags" Component="Tags">
                                             <RadzenTextBox Name="Tags" @bind-Value="@Note.Tags" />
                                             <ValidationMessage For="@(() => Note.Tags)" />
                                         </KntField>
@@ -92,22 +92,22 @@
                                 </RadzenRow>
                             </KntFormSection>
 
-                            <KntFormSection Icon="history" Title="Record" Description="Assigned by the app, and whether the content can be edited.">
+                            <KntFormSection Icon="history" Title="@WebTexts.Note_Record" Description="@WebTexts.Note_AssignedByTheAppAndWhether">
                                 <dl class="knt-note-facts">
-                                    <dt>Number</dt>
-                                    <dd>@(Note.IsNew() ? "When it is saved" : $"#{Note.NoteNumber}")</dd>
-                                    <dt>Created</dt>
+                                    <dt>@WebTexts.FolderNotesOrderEditor_Number</dt>
+                                    <dd>@(Note.IsNew() ? WebTexts.Note_WhenItIsSaved : $"#{Note.NoteNumber}")</dd>
+                                    <dt>@WebTexts.Note_Created</dt>
                                     <dd>@(Note.IsNew() ? "-" : Note.CreationDateTime.ToString("g"))</dd>
-                                    <dt>Modified</dt>
+                                    <dt>@WebTexts.Note_Modified</dt>
                                     <dd>@(Note.IsNew() ? "-" : Note.ModificationDateTime.ToString("g"))</dd>
-                                    <dt>Status</dt>
+                                    <dt>@WebTexts.FolderNotesOrderEditor_Status</dt>
                                     <dd>@(string.IsNullOrEmpty(Note.InternalTags) ? "-" : Note.InternalTags)</dd>
-                                    <dt>Content</dt>
+                                    <dt>@WebTexts.Note_Content</dt>
                                     <dd class="knt-note-lock">
                                         <RadzenSwitch Value="@ContentLocked" ValueChanged="@((bool locked) => SetContentLocked(locked))" />
                                         <span>
                                             <RadzenIcon Icon="@(ContentLocked ? "lock" : "lock_open")" />
-                                            @(ContentLocked ? "Locked content" : "Editable content")
+                                            @(ContentLocked ? WebTexts.Note_LockedContent : WebTexts.Note_EditableContent)
                                         </span>
                                     </dd>
                                 </dl>
@@ -120,7 +120,7 @@
 
             <RadzenTabsItem Icon="fact_check">
                 <Template Context="tab">
-                    <span class="knt-tab-text">Attributes</span><span class="knt-tab-count">@Note.KAttributesDto.Count</span>
+                    <span class="knt-tab-text">@WebTexts.Note_Attributes</span><span class="knt-tab-count">@Note.KAttributesDto.Count</span>
                 </Template>
                 <ChildContent>
                     <NoteKAttributes Attributes="Note.KAttributesDto"></NoteKAttributes>
@@ -129,7 +129,7 @@
 
             <RadzenTabsItem Icon="attach_file">
                 <Template Context="tab">
-                    <span class="knt-tab-text">Resources</span>
+                    <span class="knt-tab-text">@WebTexts.Note_Resources</span>
                     @if (resources != null)
                     {
                         <span class="knt-tab-count">@resources.Count</span>
@@ -140,7 +140,7 @@
                     {
                         <RadzenStack Orientation="Orientation.Horizontal" AlignItems="AlignItems.Center" Gap="0.5rem" class="rz-p-4">
                             <RadzenProgressBarCircular ShowValue="false" Mode="ProgressBarMode.Indeterminate" Size="ProgressBarCircularSize.Small" />
-                            <span>Loading the resources…</span>
+                            <span>@WebTexts.Note_LoadingTheResources</span>
                         </RadzenStack>
                     }
                     else
@@ -162,7 +162,7 @@
 
             <RadzenTabsItem Icon="task_alt">
                 <Template Context="tab">
-                    <span class="knt-tab-text">Tasks</span>
+                    <span class="knt-tab-text">@WebTexts.Note_Tasks</span>
                     @if (tasks != null)
                     {
                         <span class="knt-tab-count">@tasks.Count</span>
@@ -171,7 +171,7 @@
                 <ChildContent>
                     @if (tasks == null && !Note.IsNew())
                     {
-                        <p>Loading tasks ...</p>
+                        <p>@WebTexts.Note_LoadingTasks</p>
                     }
                     else
                     {
@@ -186,7 +186,7 @@
 
             <RadzenTabsItem Icon="alarm">
                 <Template Context="tab">
-                    <span class="knt-tab-text">Alarms</span>
+                    <span class="knt-tab-text">@WebTexts.Note_Alarms</span>
                     @if (alarms != null)
                     {
                         <span class="knt-tab-count">@alarms.Count</span>
@@ -195,7 +195,7 @@
                 <ChildContent>
                     @if (alarms == null && !Note.IsNew())
                     {
-                        <p>Loading alarms ...</p>
+                        <p>@WebTexts.Note_LoadingAlarms</p>
                     }
                     else
                     {
@@ -210,7 +210,7 @@
 
             <RadzenTabsItem Icon="@KntSections.TraceNoteTypes.Icon">
                 <Template Context="tab">
-                    <span class="knt-tab-text">Trace notes</span>
+                    <span class="knt-tab-text">@WebTexts.Note_TraceNotes</span>
                     @if (traceNotes != null)
                     {
                         <span class="knt-tab-count">@(traceNotes.TraceNotesFrom.Count + traceNotes.TraceNotesTo.Count)</span>
@@ -219,7 +219,7 @@
                 <ChildContent>
                     @if (traceNotes == null && !Note.IsNew())
                     {
-                        <p>Loading trace notes ...</p>
+                        <p>@WebTexts.Note_LoadingTraceNotes</p>
                     }
                     else
                     {
@@ -248,7 +248,7 @@
             @* The history of the note (H.3): read when the tab is shown (only the chosen tab is drawn). *@
             <RadzenTabsItem Icon="history">
                 <Template Context="tab">
-                    <span class="knt-tab-text">History</span>
+                    <span class="knt-tab-text">@WebTexts.Note_History</span>
                 </Template>
                 <ChildContent>
                     <NoteHistory NoteId="Note.NoteId" NoteIsNew="Note.IsNew()" NoteTitle="@($"#{Note.NoteNumber} · {Note.Topic}")"
@@ -472,14 +472,14 @@
             if (KAttribute.RequiredValue == true && string.IsNullOrEmpty(KAttribute.Value))
             {
                 formIsValid = false;
-                addMessage += $" {KAttribute.Name} is required.";
+                addMessage += string.Format(WebTexts.Note_IsRequired, KAttribute.Name);
             }
         }
 
         if (formIsValid == false)
         {            
-            var msgErr = "Incorrect data, check the required attributes. " + addMessage;
-            notificationService.Notify(new NotificationMessage { Severity = NotificationSeverity.Error, Summary = "Save note.", Detail =  msgErr, Duration = 12000 });
+            var msgErr = WebTexts.Note_IncorrectDataCheckTheRequiredAttributes + addMessage;
+            notificationService.Notify(new NotificationMessage { Severity = NotificationSeverity.Error, Summary = WebTexts.Note_SaveNote, Detail =  msgErr, Duration = 12000 });
             return;
         }
 
@@ -537,12 +537,12 @@
     {
         if (Note.IsNew())
         {            
-            notificationService.Notify(new NotificationMessage { Severity = NotificationSeverity.Error, Summary = "New resource for this note.", Detail =  "You must save the note before assigning resources to it.", Duration = 12000 });
+            notificationService.Notify(new NotificationMessage { Severity = NotificationSeverity.Error, Summary = WebTexts.Note_NewResourceForThisNote, Detail =  WebTexts.Note_YouMustSaveTheNoteBefore, Duration = 12000 });
         }
         else
         {            
             // The dialog uploads and saves it (KNote Atlas, stage 4, D6): the result is the resource saved.
-            var resultDialog = await dialogService.OpenAsync<NoteResourceEditor>($"New resource and upload resource file",
+            var resultDialog = await dialogService.OpenAsync<NoteResourceEditor>(WebTexts.Note_NewResourceAndUploadResourceFile,
                    new Dictionary<string, object?>() { { "NoteTopic", Note.Topic }, { "NoteId", Note.NoteId } },
                    KntDialogs.Framed(KntDialogs.Medium()));
 
@@ -557,7 +557,7 @@
     // Its description and order (not its file).
     private async Task OnEditResource(ResourceInfoDto resource)
     {
-        var resultDialog = await dialogService.OpenAsync<NoteResourceEditor>("Edit resource",
+        var resultDialog = await dialogService.OpenAsync<NoteResourceEditor>(WebTexts.Note_EditResource,
                new Dictionary<string, object?>() { { "Resource", resource }, { "NoteTopic", Note.Topic } },
                KntDialogs.Framed(KntDialogs.Medium()));
         if (resultDialog is not ResourceInfoDto edited)
@@ -576,8 +576,8 @@
     private async Task OnDeleteResource(ResourceInfoDto resource)
     {
         var confirmed = await dialogService.Confirm(
-            $"Are you sure you want to delete the resource - {resource.GetTitle()} -?", "Delete resource",
-            new ConfirmOptions() { OkButtonText = "Yes", CancelButtonText = "No" });
+            string.Format(WebTexts.Note_AreYouSureYouWantTo, resource.GetTitle()), WebTexts.NoteWebApi_DeleteResource,
+            new ConfirmOptions() { OkButtonText = WebTexts.FolderDialogs_Yes, CancelButtonText = WebTexts.FolderDialogs_No });
         if (confirmed != true)
             return;
 
@@ -607,7 +607,7 @@
         if (toDescribe.Count == 0)
         {
             notificationService.Notify(new NotificationMessage { Severity = NotificationSeverity.Info, Summary = ResourceProcessingTexts.DescribeWithAi,
-                Detail = "There are no photos to describe nor documents without a short summary: they are locked or already done by the AI.", Duration = 8000 });
+                Detail = WebTexts.Note_ThereAreNoPhotosToDescribe, Duration = 8000 });
             return;
         }
 
@@ -652,7 +652,7 @@
             return;
 
         var person = photo ? AiPhotoRules.HasPersonDescription(resource) : AiDocumentRules.HasPersonDescription(resource);
-        var choice = await dialogService.OpenAsync<DescribeWithAiDialog>(photo ? "Describe photo" : "Short summary of the document",
+        var choice = await dialogService.OpenAsync<DescribeWithAiDialog>(photo ? WebTexts.NoteWebApi_DescribePhoto : WebTexts.NoteWebApi_ShortSummaryOfTheDocument,
             new Dictionary<string, object?> { { "NoteTopic", resource.GetTitle() }, { "Describer", describer }, { "Single", true },
                 { photo ? "Photos" : "Documents", person ? 0 : 1 }, { photo ? "PersonPhotos" : "PersonDocuments", person ? 1 : 0 } },
             KntDialogs.Framed(KntDialogs.Medium()));
@@ -687,8 +687,8 @@
             for (var i = 0; i < items.Count && !cancelDescribing; i++)
             {
                 var photo = AiPhotoRules.IsPhoto(items[i]);
-                describing = items.Count > 1 ? $"Describing {i + 1} of {items.Count}…"
-                    : photo ? "Describing the photo…" : "Writing the short summary of the document…";
+                describing = items.Count > 1 ? string.Format(WebTexts.Note_DescribingOf, i + 1, items.Count)
+                    : photo ? WebTexts.Note_DescribingThePhoto : WebTexts.Note_WritingTheShortSummaryOfThe;
                 StateHasChanged();
 
                 var res = photo
@@ -708,13 +708,13 @@
         resources = null;
         await ShowPanel(2);
 
-        var detail = $"{done} of {items.Count} done" + (cancelDescribing ? " (cancelled)." : ".");
+        var detail = string.Format(WebTexts.Note_OfDone, done, items.Count) + (cancelDescribing ? WebTexts.Note_Cancelled : ".");
         if (errors.Count > 0)
             detail += " " + string.Join(" ", errors);
         notificationService.Notify(new NotificationMessage
         {
             Severity = errors.Count > 0 ? NotificationSeverity.Warning : NotificationSeverity.Success,
-            Summary = items.Count == 1 ? (AiPhotoRules.IsPhoto(items[0]) ? "Describe photo" : "Short summary of the document") : ResourceProcessingTexts.DescribeWithAi,
+            Summary = items.Count == 1 ? (AiPhotoRules.IsPhoto(items[0]) ? WebTexts.NoteWebApi_DescribePhoto : WebTexts.NoteWebApi_ShortSummaryOfTheDocument) : ResourceProcessingTexts.DescribeWithAi,
             Detail = detail, Duration = errors.Count > 0 ? 20000 : 6000
         });
     }
@@ -740,7 +740,7 @@
     {
         if (ContentLocked)
         {
-            NotifyCopy(NotificationSeverity.Warning, "The content of the note is locked: unlock it in «Record» to change it.");
+            NotifyCopy(NotificationSeverity.Warning, WebTexts.Note_TheContentOfTheNoteIs);
             return;
         }
         Note.Description = descriptionState.InsertBlock(Note.Description, text);
@@ -760,7 +760,7 @@
     {
         if (Note.IsNew())
         {            
-            notificationService.Notify(new NotificationMessage { Severity = NotificationSeverity.Error, Summary = "New task for this note.", Detail =  "You must save the note before assigning tasks to it.", Duration = 12000 });
+            notificationService.Notify(new NotificationMessage { Severity = NotificationSeverity.Error, Summary = WebTexts.Note_NewTaskForThisNote, Detail =  WebTexts.Note_YouMustSaveTheNoteBefore2, Duration = 12000 });
         }
         else
         {
@@ -777,7 +777,7 @@
                 StartDate = DateTime.Now
             };
 
-            var result = await dialogService.OpenAsync<NoteTaskEditor>($"New task",
+            var result = await dialogService.OpenAsync<NoteTaskEditor>(WebTexts.Note_NewTask,
                    new Dictionary<string, object?>() { { "TaskEdit", newTask }, { "Users" , users}, { "NoteTopic", Note.Topic } },
                    KntDialogs.Framed(KntDialogs.Large()));
 
@@ -790,7 +790,7 @@
     {
         taskEdit = task;        
 
-        var result = await dialogService.OpenAsync<NoteTaskEditor>($"Edit task",
+        var result = await dialogService.OpenAsync<NoteTaskEditor>(WebTexts.Note_EditTask,
                new Dictionary<string, object?>() { { "TaskEdit", task }, { "Users" , users}, { "NoteTopic", Note.Topic } },
                KntDialogs.Framed(KntDialogs.Large()));
 
@@ -816,8 +816,8 @@
     private async Task OnDeleteTask(NoteTaskDto task)
     {
         var confirmed = await dialogService.Confirm(
-            $"Are you sure you want to delete the task - {task.Description} -?", "Delete task",
-            new ConfirmOptions() { OkButtonText = "Yes", CancelButtonText = "No" });
+            string.Format(WebTexts.Note_AreYouSureYouWantTo2, task.Description), WebTexts.Note_DeleteTask,
+            new ConfirmOptions() { OkButtonText = WebTexts.FolderDialogs_Yes, CancelButtonText = WebTexts.FolderDialogs_No });
         if (confirmed != true)
             return;
 
@@ -840,7 +840,7 @@
     {
         if (Note.IsNew())
         {
-            notificationService.Notify(new NotificationMessage { Severity = NotificationSeverity.Error, Summary = "New alarm for this note.", Detail = "You must save the note before adding alarms to it.", Duration = 12000 });
+            notificationService.Notify(new NotificationMessage { Severity = NotificationSeverity.Error, Summary = WebTexts.Note_NewAlarmForThisNote, Detail = WebTexts.Note_YouMustSaveTheNoteBefore3, Duration = 12000 });
             return;
         }
 
@@ -851,7 +851,7 @@
 
     private async Task OpenAlarmEditor(KMessageDto alarm)
     {
-        var result = await dialogService.OpenAsync<NoteMessageEditor>(alarm.KMessageId == Guid.Empty ? "New alarm" : "Edit alarm",
+        var result = await dialogService.OpenAsync<NoteMessageEditor>(alarm.KMessageId == Guid.Empty ? WebTexts.NoteWebApi_NewAlarm : WebTexts.Note_EditAlarm,
                new Dictionary<string, object?>()
                {
                    { "Alarm", alarm }, { "Users", users ?? new() }, { "NoteDisplay", $"#{Note.NoteNumber} · {Note.Topic}" },
@@ -878,8 +878,8 @@
     private async Task OnDeleteAlarm(KMessageDto alarm)
     {
         var confirmed = await dialogService.Confirm(
-            $"Are you sure you want to delete the alarm of {alarm.AlarmDateTime:g}?", "Delete alarm",
-            new ConfirmOptions() { OkButtonText = "Yes", CancelButtonText = "No" });
+            string.Format(WebTexts.Note_AreYouSureYouWantTo3, alarm.AlarmDateTime), WebTexts.NoteWebApi_DeleteAlarm,
+            new ConfirmOptions() { OkButtonText = WebTexts.FolderDialogs_Yes, CancelButtonText = WebTexts.FolderDialogs_No });
         if (confirmed != true)
             return;
 
@@ -901,7 +901,7 @@
     {
         if (Note.IsNew())
         {
-            notificationService.Notify(new NotificationMessage { Severity = NotificationSeverity.Error, Summary = "New trace note for this note.", Detail = "You must save the note before tracing it to other notes.", Duration = 12000 });
+            notificationService.Notify(new NotificationMessage { Severity = NotificationSeverity.Error, Summary = WebTexts.Note_NewTraceNoteForThisNote, Detail = WebTexts.Note_YouMustSaveTheNoteBefore4, Duration = 12000 });
             return;
         }
 
@@ -932,7 +932,7 @@
         // the one of the relation edited stays).
         var types = SystemTypes.Offered(allTypes, traceNote.TraceNoteTypeId);
 
-        var result = await dialogService.OpenAsync<NoteTraceNoteEditor>(traceNote.TraceNoteId == Guid.Empty ? "New trace note" : "Edit trace note",
+        var result = await dialogService.OpenAsync<NoteTraceNoteEditor>(traceNote.TraceNoteId == Guid.Empty ? WebTexts.Note_NewTraceNote : WebTexts.Note_EditTraceNote,
                new Dictionary<string, object?>()
                {
                    { "TraceNote", traceNote }, { "Outgoing", outgoing }, { "NoteId", Note.NoteId },
@@ -966,7 +966,7 @@
             Mentions = line.Cites || line.CitedBy,
             Similarity = line.Similarity
         };
-        var result = await dialogService.OpenAsync<NoteConfirmSuggestionDialog>("Confirm a suggestion",
+        var result = await dialogService.OpenAsync<NoteConfirmSuggestionDialog>(WebTexts.NoteConfirmSuggestionDialog_ConfirmASuggestion,
             new Dictionary<string, object?>()
             {
                 { "Line", line }, { "NoteDisplay", $"#{Note.NoteNumber} · {Note.Topic}" },
@@ -988,8 +988,8 @@
             return;
         notificationService.Notify(new NotificationMessage
         {
-            Severity = NotificationSeverity.Success, Summary = "Suggestion dismissed.",
-            Detail = $"KNote won't suggest #{line.NoteNumber} again for this note.", Duration = 6000
+            Severity = NotificationSeverity.Success, Summary = WebTexts.Note_SuggestionDismissed,
+            Detail = string.Format(WebTexts.Note_KNoteWonTSuggestAgainFor, line.NoteNumber), Duration = 6000
         });
         if (suggestedRelations != null)
             await suggestedRelations.ReloadAsync();
@@ -1002,7 +1002,7 @@
     {
         if (Note.IsNew())
         {
-            notificationService.Notify(new NotificationMessage { Severity = NotificationSeverity.Info, Summary = "Graph of the note.", Detail = "Save the note first.", Duration = 6000 });
+            notificationService.Notify(new NotificationMessage { Severity = NotificationSeverity.Info, Summary = WebTexts.Note_GraphOfTheNote, Detail = WebTexts.Note_SaveTheNoteFirst, Duration = 6000 });
             return;
         }
         await kntWindows.OpenGraphAsync(Note.NoteId);
@@ -1017,9 +1017,9 @@
     private async Task OnDeleteTraceNote(TraceNoteInfoDto traceNote)
     {
         var confirmed = await dialogService.Confirm(
-            $"Are you sure you want to remove the relation with the note {traceNote.RelatedNoteNumber} - {traceNote.RelatedNoteTopic} -? The note itself is not deleted.",
-            "Remove trace note",
-            new ConfirmOptions() { OkButtonText = "Yes", CancelButtonText = "No" });
+            string.Format(WebTexts.Note_AreYouSureYouWantTo4, traceNote.RelatedNoteNumber, traceNote.RelatedNoteTopic),
+            WebTexts.Note_RemoveTraceNote,
+            new ConfirmOptions() { OkButtonText = WebTexts.FolderDialogs_Yes, CancelButtonText = WebTexts.FolderDialogs_No });
         if (confirmed != true)
             return;
 

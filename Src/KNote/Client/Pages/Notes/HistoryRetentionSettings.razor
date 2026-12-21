@@ -8,16 +8,16 @@
    the deleted notes can be recovered, and the days of the log of the background jobs (T50). Before saving a shorter one it says what it shortens and when it applies
    (HistoryRules.RetentionReductions): reducing a period empties versions. *@
 
-<KntIndexHeader Section="KntSections.HistoryRetention" Subtitle="How long the versions of the notes are kept" />
+<KntIndexHeader Section="KntSections.HistoryRetention" Subtitle="@WebTexts.HistoryRetentionSettings_HowLongTheVersionsOfThe" />
 
 <div class="rz-pt-2 knt-history-retention">
-    <KntFormSection Icon="history" Title="Retention of the versions"
+    <KntFormSection Icon="history" Title="@WebTexts.HistoryRetentionSettings_RetentionOfTheVersions"
                     Description="@Description">
         @if (loadFailed)
         {
             <div class="knt-load-error">
-                <span class="knt-load-error-text">The retention could not be loaded.</span>
-                <RadzenButton Text="Retry" Icon="refresh" ButtonStyle="ButtonStyle.Base" Click="LoadAsync" />
+                <span class="knt-load-error-text">@WebTexts.HistoryRetentionSettings_TheRetentionCouldNotBeLoaded</span>
+                <RadzenButton Text="@WebTexts.FoldersIndex_Retry" Icon="refresh" ButtonStyle="ButtonStyle.Base" Click="LoadAsync" />
             </div>
         }
         else if (edited == null)
@@ -27,22 +27,22 @@
         else
         {
             <div class="knt-retention-fields">
-                <KntField Label="Months with all the versions" Component="KeepAllMonths">
+                <KntField Label="@WebTexts.HistoryRetentionSettings_MonthsWithAllTheVersions" Component="KeepAllMonths">
                     <RadzenNumeric Name="KeepAllMonths" TValue="int" @bind-Value="@edited.KeepAllMonths" Min="0" Max="@HistoryRetentionDto.MaxMonths" />
                 </KntField>
-                <KntField Label="Months with one version a day" Component="DailyUntilMonths" Help="Then, one a month.">
+                <KntField Label="@WebTexts.HistoryRetentionSettings_MonthsWithOneVersionADay" Component="DailyUntilMonths" Help="@WebTexts.HistoryRetentionSettings_ThenOneAMonth">
                     <RadzenNumeric Name="DailyUntilMonths" TValue="int" @bind-Value="@edited.DailyUntilMonths" Min="0" Max="@HistoryRetentionDto.MaxMonths" />
                 </KntField>
-                <KntField Label="Versions per note" Component="MaxCopiesPerNote" Help="The oldest ones go first.">
+                <KntField Label="@WebTexts.HistoryRetentionSettings_VersionsPerNote" Component="MaxCopiesPerNote" Help="@WebTexts.HistoryRetentionSettings_TheOldestOnesGoFirst">
                     <RadzenNumeric Name="MaxCopiesPerNote" TValue="int" @bind-Value="@edited.MaxCopiesPerNote" Min="1" Max="@HistoryRetentionDto.MaxCopiesLimit" />
                 </KntField>
-                <KntField Label="Largest note copied (MB)" Component="MaxContentSizeMB" Help="A bigger note is noted without its copy.">
+                <KntField Label="@WebTexts.HistoryRetentionSettings_LargestNoteCopiedMB" Component="MaxContentSizeMB" Help="@WebTexts.HistoryRetentionSettings_ABiggerNoteIsNotedWithout">
                     <RadzenNumeric Name="MaxContentSizeMB" TValue="int" @bind-Value="@edited.MaxContentSizeMB" Min="0" Max="@HistoryRetentionDto.MaxContentSizeLimitMB" />
                 </KntField>
-                <KntField Label="Days in the deleted notes" Component="DeletedNotesDays" Help="Then a deleted note can no longer be recovered.">
+                <KntField Label="@WebTexts.HistoryRetentionSettings_DaysInTheDeletedNotes" Component="DeletedNotesDays" Help="@WebTexts.HistoryRetentionSettings_ThenADeletedNoteCanNo">
                     <RadzenNumeric Name="DeletedNotesDays" TValue="int" @bind-Value="@edited.DeletedNotesDays" Min="0" Max="@HistoryRetentionDto.MaxDeletedNotesDays" />
                 </KntField>
-                <KntField Label="Days of the background jobs log" Component="JobLogDays" Help="0: the background jobs are not noted.">
+                <KntField Label="@WebTexts.HistoryRetentionSettings_DaysOfTheBackgroundJobsLog" Component="JobLogDays" Help="@WebTexts.HistoryRetentionSettings_0TheBackgroundJobsAreNot">
                     <RadzenNumeric Name="JobLogDays" TValue="int" @bind-Value="@edited.JobLogDays" Min="0" Max="@HistoryRetentionDto.MaxJobLogDays" />
                 </KntField>
             </div>
@@ -51,9 +51,9 @@
                 <RadzenAlert AlertStyle="AlertStyle.Danger" Variant="Variant.Flat" Shade="Shade.Lighter" AllowClose="false">@error</RadzenAlert>
             }
             <div class="knt-retention-actions">
-                <RadzenButton Text="Save" Icon="save" Size="ButtonSize.Small" Click="SaveAsync" IsBusy="@saving.IsBusy"
+                <RadzenButton Text="@WebTexts.Folder_Save" Icon="save" Size="ButtonSize.Small" Click="SaveAsync" IsBusy="@saving.IsBusy"
                               Disabled="@(!Changed || Error != null)" />
-                <RadzenButton Text="Default values" Icon="settings_backup_restore" Size="ButtonSize.Small" ButtonStyle="ButtonStyle.Base"
+                <RadzenButton Text="@WebTexts.HistoryRetentionSettings_DefaultValues" Icon="settings_backup_restore" Size="ButtonSize.Small" ButtonStyle="ButtonStyle.Base"
                               Variant="Variant.Text" Click="Defaults" />
             </div>
         }
@@ -68,8 +68,8 @@
     private readonly KntSingleFlight saving = new();
 
     private string Description => since is DateTime day
-        ? $"KNote keeps the history of the notes since {day:d}. Reducing a period empties versions."
-        : "Reducing a period empties versions.";
+        ? string.Format(WebTexts.HistoryRetentionSettings_KNoteKeepsTheHistoryOfThe, day)
+        : WebTexts.HistoryRetentionSettings_ReducingAPeriodEmptiesVersions;
 
     private bool Changed => stored != null && edited != null && stored.ToJson() != edited.ToJson();
 
@@ -103,7 +103,7 @@
         if (reductions.Count > 0)
         {
             var confirmed = await dialogService.Confirm(string.Join(" ", reductions) + " " + HistoryRules.RetentionApplies,
-                "A shorter retention", new ConfirmOptions { OkButtonText = "Save", CancelButtonText = "Cancel" });
+                WebTexts.HistoryRetentionSettings_AShorterRetention, new ConfirmOptions { OkButtonText = WebTexts.Folder_Save, CancelButtonText = WebTexts.Folder_Cancel });
             if (confirmed != true)
                 return;
         }

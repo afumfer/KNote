@@ -6,15 +6,15 @@
    default, or 1 to 4 letters and "#" (KN#) where #123 already means something of another program. A new mark makes the suggested
    relations job read the @Mentions again; the AI is told the mark. *@
 
-<KntIndexHeader Section="KntSections.CitationMark" Subtitle="How the notes cite other notes" />
+<KntIndexHeader Section="KntSections.CitationMark" Subtitle="@WebTexts.CitationMarkSettings_HowTheNotesCiteOtherNotes" />
 
 <div class="rz-pt-2 knt-citation-mark">
-    <KntFormSection Icon="tag" Title="Mark of note citations" Description="@Description">
+    <KntFormSection Icon="tag" Title="@WebTexts.CitationMarkSettings_MarkOfNoteCitations" Description="@Description">
         @if (loadFailed)
         {
             <div class="knt-load-error">
-                <span class="knt-load-error-text">The mark could not be loaded.</span>
-                <RadzenButton Text="Retry" Icon="refresh" ButtonStyle="ButtonStyle.Base" Click="LoadAsync" />
+                <span class="knt-load-error-text">@WebTexts.CitationMarkSettings_TheMarkCouldNotBeLoaded</span>
+                <RadzenButton Text="@WebTexts.FoldersIndex_Retry" Icon="refresh" ButtonStyle="ButtonStyle.Base" Click="LoadAsync" />
             </div>
         }
         else if (stored == null)
@@ -24,7 +24,7 @@
         else
         {
             <div class="knt-citation-mark-fields">
-                <KntField Label="Mark" Component="CitationMark" Help="# (default) or letters and #, e.g. KN#.">
+                <KntField Label="@WebTexts.CitationMarkSettings_Mark" Component="CitationMark" Help="@WebTexts.CitationMarkSettings_MarkHelp">
                     <RadzenTextBox Name="CitationMark" @bind-Value="@edited" Immediate="true" MaxLength="@(NoteCitationLinker.MaxMarkLetters + 1)" />
                 </KntField>
             </div>
@@ -33,9 +33,9 @@
                 <RadzenAlert AlertStyle="AlertStyle.Danger" Variant="Variant.Flat" Shade="Shade.Lighter" AllowClose="false">@error</RadzenAlert>
             }
             <div class="knt-citation-mark-actions">
-                <RadzenButton Text="Save" Icon="save" Size="ButtonSize.Small" Click="SaveAsync" IsBusy="@saving.IsBusy"
+                <RadzenButton Text="@WebTexts.Folder_Save" Icon="save" Size="ButtonSize.Small" Click="SaveAsync" IsBusy="@saving.IsBusy"
                               Disabled="@(!Changed || Error != null)" />
-                <RadzenButton Text="Default value" Icon="settings_backup_restore" Size="ButtonSize.Small" ButtonStyle="ButtonStyle.Base"
+                <RadzenButton Text="@WebTexts.CitationMarkSettings_DefaultValue" Icon="settings_backup_restore" Size="ButtonSize.Small" ButtonStyle="ButtonStyle.Base"
                               Variant="Variant.Text" Click="Default" />
             </div>
         }
@@ -48,14 +48,12 @@
     private bool loadFailed;
     private readonly KntSingleFlight saving = new();
 
-    private const string Description = "How the notes cite other notes of this repository: #123 by default. Where #123 already means " +
-        "something of another program (a ticket, an issue), choose 1 to 4 letters followed by #, e.g. KN#: then KN#123 cites note 123 and " +
-        "#123 stays as text. A new mark makes KNote read the mentions between the notes again; the AI is told the mark of the repository.";
+    private static string Description => WebTexts.CitationMarkSettings_Description;
 
     private bool Changed => stored != null && !string.Equals(edited.Trim(), stored, StringComparison.OrdinalIgnoreCase);
 
     private string? Error => NoteCitationLinker.IsValidMark(edited) ? null
-        : $"The mark is \"{NoteCitationLinker.DefaultMark}\" or 1 to {NoteCitationLinker.MaxMarkLetters} letters followed by \"#\", e.g. KN#.";
+        : string.Format(WebTexts.CitationMarkSettings_TheMarkIsOr1To, NoteCitationLinker.DefaultMark, NoteCitationLinker.MaxMarkLetters);
 
     protected override Task OnInitializedAsync() => LoadAsync();
 

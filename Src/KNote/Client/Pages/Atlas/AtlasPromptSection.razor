@@ -7,10 +7,10 @@
    Staff, as the assistant. *@
 
 <RadzenCard>
-    <KntFormSection Icon="visibility" Title="What the AI receives" Description="The text the AI gets, as it is sent. The glossary terms that appear in the test text go in.">
+    <KntFormSection Icon="visibility" Title="@WebTexts.AtlasWebApi_WhatTheAIReceives" Description="@WebTexts.AtlasPromptSection_TheTextTheAIGetsAs">
         <RadzenRow Gap="1rem" AlignItems="AlignItems.End" class="rz-mb-3">
             <RadzenColumn Size="12" SizeSM="3">
-                <KntField Label="Task" Component="atlasTask">
+                <KntField Label="@WebTexts.AtlasPromptSection_Task" Component="atlasTask">
                     <RadzenDropDown Name="atlasTask" TValue="string" Data="AiTaskCatalog.Tasks" TextProperty="Name" ValueProperty="Key"
                                     @bind-Value="taskKey" Disabled="AiTaskCatalog.Tasks.Count < 2" Change="@(_ => RefreshAsync())" />
                 </KntField>
@@ -18,17 +18,17 @@
             <RadzenColumn Size="12" SizeSM="9">
                 <RadzenStack Orientation="Orientation.Horizontal" Gap="0.5rem" AlignItems="AlignItems.End">
                     <div style="flex: 1; min-width: 0">
-                        <KntField Label="Test text" Component="atlasTestText">
+                        <KntField Label="@WebTexts.AtlasPromptSection_TestText" Component="atlasTestText">
                             <RadzenTextBox Name="atlasTestText" @bind-Value="testText" />
                         </KntField>
                     </div>
-                    <RadzenButton Text="Show its terms" ButtonStyle="ButtonStyle.Secondary" IsBusy="composing" Click="RefreshAsync" />
+                    <RadzenButton Text="@WebTexts.AtlasPromptSection_ShowItsTerms" ButtonStyle="ButtonStyle.Secondary" IsBusy="composing" Click="RefreshAsync" />
                 </RadzenStack>
             </RadzenColumn>
         </RadzenRow>
         @if (loadFailed)
         {
-            <AtlasLoadError Text="What the AI receives could not be put together." Retry="RefreshAsync" />
+            <AtlasLoadError Text="@WebTexts.AtlasPromptSection_WhatTheAIReceivesCouldNot" Retry="RefreshAsync" />
         }
         else if (composed == null)
         {

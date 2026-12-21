@@ -8,6 +8,7 @@ using KNote.Model.Dto;
 using KNote.Model.Jobs;
 using KNote.Service.Core;
 using KNote.Service.Jobs;
+using KNote.Service.Resources;
 
 namespace KNote.Service.ServicesCommands;
 
@@ -41,7 +42,7 @@ public class KntJobsSaveSettingsAsyncCommand : KntCommandServiceBase<JobsSetting
     {
         var result = new Result();
         if (Param == null)
-            result.AddErrorMessage("The settings of the background jobs are required.");
+            result.AddErrorMessage(ServiceTexts.Jobs_TheSettingsOfTheBackgroundJobs);
         else if (Param.GetErrorMessage() is string error)
             result.AddErrorMessage(error);
         return result;
@@ -69,7 +70,7 @@ public class KntJobsSaveSettingsAsyncCommand : KntCommandServiceBase<JobsSetting
             });
         if (!saved.IsValid)
         {
-            result.AddListErrorMessage(saved.ListErrorMessage);
+            result.AddErrors(saved);
             return result;
         }
 

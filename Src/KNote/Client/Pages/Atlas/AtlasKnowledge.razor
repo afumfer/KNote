@@ -49,7 +49,7 @@
                       Click="OnOpenCatalog" Disabled="@(knowledgeBase?.CatalogNoteId == null)" />
         <RadzenButton Text="@KnowledgeSectionRules.Refresh" Icon="refresh" Size="ButtonSize.Small" Variant="Variant.Text" Click="LoadAsync" />
     </RadzenStack>
-    <EntityList List="rows" LoadFailed="loadFailed" Retry="LoadAsync" FailedText="The knowledge base could not be read.">
+    <EntityList List="rows" LoadFailed="loadFailed" Retry="LoadAsync" FailedText="@WebTexts.AtlasKnowledge_TheKnowledgeBaseCouldNotBe">
         <NotRecordsFound>
             <RadzenText TextStyle="TextStyle.Body2" class="rz-my-0">@KnowledgeSectionRules.NoCards</RadzenText>
         </NotRecordsFound>
@@ -58,17 +58,17 @@
                             AllowAlternatingRows="false" SelectionMode="DataGridSelectionMode.Single" @bind-Value="selection"
                             CellContextMenu="OnContextMenu" RowDoubleClick="@(args => OnOpen(args.Data?.Card))">
                 <Columns>
-                    <RadzenDataGridColumn TItem="KnowledgeSectionRow" Property="Group" Title="Class" Width="150px" />
-                    <RadzenDataGridColumn TItem="KnowledgeSectionRow" Title="Card" MinWidth="180px">
+                    <RadzenDataGridColumn TItem="KnowledgeSectionRow" Property="Group" Title="@WebTexts.AtlasKnowledge_Class" Width="150px" />
+                    <RadzenDataGridColumn TItem="KnowledgeSectionRow" Title="@WebTexts.AtlasKnowledge_Card" MinWidth="180px">
                         <Template Context="row">#@row.Card.NoteNumber @row.Card.Name</Template>
                     </RadzenDataGridColumn>
-                    <RadzenDataGridColumn TItem="KnowledgeSectionRow" Title="Sources" Width="90px" TextAlign="TextAlign.Right">
+                    <RadzenDataGridColumn TItem="KnowledgeSectionRow" Title="@WebTexts.AtlasExtraction_Sources" Width="90px" TextAlign="TextAlign.Right">
                         <Template Context="row">@row.Card.Sources</Template>
                     </RadzenDataGridColumn>
-                    <RadzenDataGridColumn TItem="KnowledgeSectionRow" Title="Written" Width="140px">
+                    <RadzenDataGridColumn TItem="KnowledgeSectionRow" Title="@WebTexts.AtlasKnowledge_Written" Width="140px">
                         <Template Context="row">@KnowledgeSectionRules.Written(row.Card)</Template>
                     </RadzenDataGridColumn>
-                    <RadzenDataGridColumn TItem="KnowledgeSectionRow" Title="Model" Width="150px">
+                    <RadzenDataGridColumn TItem="KnowledgeSectionRow" Title="@WebTexts.LongDocumentSummaryDialog_Model" Width="150px">
                         <Template Context="row">@KnowledgeSectionRules.Model(row.Card)</Template>
                     </RadzenDataGridColumn>
                     <RadzenDataGridColumn TItem="KnowledgeSectionRow" Title="" Width="130px">
@@ -80,7 +80,7 @@
     </EntityList>
     <RadzenRow Gap="1rem" class="rz-mt-2">
         <RadzenColumn Size="12" SizeSM="6">
-            <KntField Label="Model" Component="KnowledgeModel" Help="The one «Write now», «Update now» and «Rewrite» use.">
+            <KntField Label="@WebTexts.LongDocumentSummaryDialog_Model" Component="KnowledgeModel" Help="@WebTexts.AtlasKnowledge_TheOneWriteNowUpdateNow">
                 <RadzenDropDown Name="KnowledgeModel" TValue="string" @bind-Value="@providerAlias" Data="@models" Disabled="@Running"
                                 TextProperty="Text" ValueProperty="Value" Style="width: 100%" />
             </KntField>
@@ -146,13 +146,13 @@
                         AllowAlternatingRows="false" SelectionMode="DataGridSelectionMode.Single" @bind-Value="candidateSelection" Style="max-height: 24rem"
                         CellContextMenu="OnCandidateContextMenu" RowDoubleClick="@(args => OnAccept(args.Data))">
             <Columns>
-                <RadzenDataGridColumn TItem="KnowledgeCandidateDto" Property="Name" Title="Name" Width="200px" />
-                <RadzenDataGridColumn TItem="KnowledgeCandidateDto" Title="From" Width="150px">
+                <RadzenDataGridColumn TItem="KnowledgeCandidateDto" Property="Name" Title="@WebTexts.Folder_Name" Width="200px" />
+                <RadzenDataGridColumn TItem="KnowledgeCandidateDto" Title="@WebTexts.NoteHistory_From" Width="150px">
                     <Template Context="item">@KnowledgeCandidateSectionRules.From(item)</Template>
                 </RadzenDataGridColumn>
-                <RadzenDataGridColumn TItem="KnowledgeCandidateDto" Property="Notes" Title="Notes" Width="80px" TextAlign="TextAlign.Right" />
-                <RadzenDataGridColumn TItem="KnowledgeCandidateDto" Property="Folders" Title="Folders" Width="80px" TextAlign="TextAlign.Right" />
-                <RadzenDataGridColumn TItem="KnowledgeCandidateDto" Title="Examples" MinWidth="250px">
+                <RadzenDataGridColumn TItem="KnowledgeCandidateDto" Property="Notes" Title="@WebTexts.AtlasKnowledge_Notes" Width="80px" TextAlign="TextAlign.Right" />
+                <RadzenDataGridColumn TItem="KnowledgeCandidateDto" Property="Folders" Title="@WebTexts.NoteSelector_Folders" Width="80px" TextAlign="TextAlign.Right" />
+                <RadzenDataGridColumn TItem="KnowledgeCandidateDto" Title="@WebTexts.AtlasKnowledge_Examples" MinWidth="250px">
                     <Template Context="item"><span title="@KnowledgeCandidateSectionRules.Examples(item)">@KnowledgeCandidateSectionRules.Examples(item)</span></Template>
                 </RadzenDataGridColumn>
             </Columns>
@@ -196,13 +196,13 @@
                         AllowAlternatingRows="false" SelectionMode="DataGridSelectionMode.Single" @bind-Value="reviewSelection"
                         CellContextMenu="OnReviewContextMenu" RowDoubleClick="@(args => OnOpenReviewCard(args.Data))">
             <Columns>
-                <RadzenDataGridColumn TItem="KnowledgeReviewItemDto" Title="Card" Width="200px">
+                <RadzenDataGridColumn TItem="KnowledgeReviewItemDto" Title="@WebTexts.AtlasKnowledge_Card" Width="200px">
                     <Template Context="item">@KnowledgeReviewRules.Card(item)</Template>
                 </RadzenDataGridColumn>
-                <RadzenDataGridColumn TItem="KnowledgeReviewItemDto" Title="What" Width="150px">
+                <RadzenDataGridColumn TItem="KnowledgeReviewItemDto" Title="@WebTexts.RepositoryChangesDialog_What" Width="150px">
                     <Template Context="item">@KnowledgeReviewRules.What(item)</Template>
                 </RadzenDataGridColumn>
-                <RadzenDataGridColumn TItem="KnowledgeReviewItemDto" Title="Detail" MinWidth="250px">
+                <RadzenDataGridColumn TItem="KnowledgeReviewItemDto" Title="@WebTexts.AtlasKnowledge_Detail" MinWidth="250px">
                     <Template Context="item"><span style="white-space: normal">@KnowledgeReviewRules.Detail(item)</span></Template>
                 </RadzenDataGridColumn>
             </Columns>
@@ -210,31 +210,31 @@
     }
 </KntFormSection>
 
-<KntFormSection Icon="tune" Title="Settings" Description="@KnowledgeSectionRules.SettingsHelp">
+<KntFormSection Icon="tune" Title="@WebTexts.AtlasKnowledge_Settings" Description="@KnowledgeSectionRules.SettingsHelp">
     @if (settings != null)
     {
         <RadzenRow Gap="1rem">
             <RadzenColumn Size="12" SizeSM="4">
-                <KntField Label="Language" Component="KnowledgeLanguage">
+                <KntField Label="@WebTexts.LongDocumentSummaryDialog_Language" Component="KnowledgeLanguage">
                     <RadzenAutoComplete Name="KnowledgeLanguage" @bind-Value="@settings.Language" Data="@SummaryTexts.Languages"
                                         FilterCaseSensitivity="FilterCaseSensitivity.CaseInsensitive" MinLength="0" OpenOnFocus="true" Style="width: 100%" />
                 </KntField>
             </RadzenColumn>
             <RadzenColumn Size="12" SizeSM="4">
-                <KntField Label="Words" Component="KnowledgeWords" Help="@($"From {KnowledgeSettingsDto.MinWords} to {KnowledgeSettingsDto.MaxWords:N0}.")">
+                <KntField Label="@WebTexts.NotesSearch_Words" Component="KnowledgeWords" Help="@(string.Format(WebTexts.AtlasExtraction_FromTo, KnowledgeSettingsDto.MinWords, KnowledgeSettingsDto.MaxWords))">
                     <RadzenNumeric Name="KnowledgeWords" TValue="int" @bind-Value="@settings.Words" Min="@KnowledgeSettingsDto.MinWords"
                                    Max="@KnowledgeSettingsDto.MaxWords" Step="50" Style="width: 100%" />
                 </KntField>
             </RadzenColumn>
             <RadzenColumn Size="12" SizeSM="4">
-                <KntField Label="Sources" Component="KnowledgeSources" Help="@($"The most notes a card reads, from {KnowledgeSettingsDto.MinSources} to {KnowledgeSettingsDto.MaxSourcesLimit}.")">
+                <KntField Label="@WebTexts.AtlasExtraction_Sources" Component="KnowledgeSources" Help="@(string.Format(WebTexts.AtlasKnowledge_TheMostNotesACardReads, KnowledgeSettingsDto.MinSources, KnowledgeSettingsDto.MaxSourcesLimit))">
                     <RadzenNumeric Name="KnowledgeSources" TValue="int" @bind-Value="@settings.MaxSources" Min="@KnowledgeSettingsDto.MinSources"
                                    Max="@KnowledgeSettingsDto.MaxSourcesLimit" Style="width: 100%" />
                 </KntField>
             </RadzenColumn>
         </RadzenRow>
         <RadzenStack Orientation="Orientation.Horizontal" JustifyContent="JustifyContent.End" class="rz-mt-2">
-            <RadzenButton Text="Save" Icon="save" ButtonStyle="ButtonStyle.Primary" Size="ButtonSize.Small" IsBusy="@saving.IsBusy" Click="OnSaveSettings" />
+            <RadzenButton Text="@WebTexts.Folder_Save" Icon="save" ButtonStyle="ButtonStyle.Primary" Size="ButtonSize.Small" IsBusy="@saving.IsBusy" Click="OnSaveSettings" />
         </RadzenStack>
     }
 </KntFormSection>
@@ -428,7 +428,7 @@
         {
             await LoadAsync();
             selection = rows.Where(r => r.Card.NoteId == note.NoteId).Take(1).ToList();
-            notice = $"«{note.Topic}» created: «{KnowledgeSectionRules.WriteNow}» writes it.";
+            notice = string.Format(WebTexts.AtlasKnowledge_CreatedWritesIt, note.Topic, KnowledgeSectionRules.WriteNow);
             return true;
         }
         return false;
@@ -468,7 +468,7 @@
         RenderFragment message = @<div>@foreach (var line in KnowledgeCandidateSectionRules.DismissQuestion(candidate).Split("\n\n")) { <p class="rz-my-2">@line</p> }</div>;
         var go = await dialogService.Confirm(message, KnowledgeCandidateSectionRules.Dismiss, new ConfirmOptions
         {
-            OkButtonText = KnowledgeCandidateSectionRules.Dismiss, CancelButtonText = "Cancel", AutoFocusFirstElement = false
+            OkButtonText = KnowledgeCandidateSectionRules.Dismiss, CancelButtonText = WebTexts.Folder_Cancel, AutoFocusFirstElement = false
         });
         if (go != true || disposal.IsCancellationRequested)
             return;
@@ -528,7 +528,7 @@
         RenderFragment message = @<div>@foreach (var line in question.Split("\n")) { <p class="rz-my-1">@line</p> }</div>;
         var go = await dialogService.Confirm(message, KnowledgeSectionRules.WriteTitle(card, rewrite), new ConfirmOptions
         {
-            OkButtonText = KnowledgeSectionRules.WriteTitle(card, rewrite), CancelButtonText = "Cancel", AutoFocusFirstElement = !rewrite
+            OkButtonText = KnowledgeSectionRules.WriteTitle(card, rewrite), CancelButtonText = WebTexts.Folder_Cancel, AutoFocusFirstElement = !rewrite
         });
         if (go != true || disposal.IsCancellationRequested)
             return;
@@ -549,7 +549,7 @@
         RenderFragment message = @<div>@foreach (var line in KnowledgeSectionRules.ArchiveQuestion(card).Split("\n\n")) { <p class="rz-my-2">@line</p> }</div>;
         var go = await dialogService.Confirm(message, KnowledgeSectionRules.ArchiveText, new ConfirmOptions
         {
-            OkButtonText = KnowledgeSectionRules.ArchiveText, CancelButtonText = "Cancel"
+            OkButtonText = KnowledgeSectionRules.ArchiveText, CancelButtonText = WebTexts.Folder_Cancel
         });
         if (go != true || disposal.IsCancellationRequested)
             return;
@@ -606,7 +606,7 @@
         if (item == null || !can || !CanAct())
             return;
         RenderFragment message = @<div>@foreach (var line in question(item).Split("\n\n")) { <p class="rz-my-2">@line</p> }</div>;
-        var go = await dialogService.Confirm(message, action, new ConfirmOptions { OkButtonText = action, CancelButtonText = "Cancel" });
+        var go = await dialogService.Confirm(message, action, new ConfirmOptions { OkButtonText = action, CancelButtonText = WebTexts.Folder_Cancel });
         if (go != true || disposal.IsCancellationRequested)
             return;
         await changing.RunAsync(async () =>

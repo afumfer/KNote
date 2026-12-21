@@ -10,7 +10,7 @@
 @inject DialogService dialogService
 @inject KntWindows kntWindows
 
-<KntDialogFrame Icon="checklist" Title="Review selection" Subtitle="@SubtitleText" OnClose="OnCancel">
+<KntDialogFrame Icon="checklist" Title="@WebTexts.AtlasPeriodSummary_ReviewSelection2" Subtitle="@SubtitleText" OnClose="OnCancel">
     <ChildContent>
         <RadzenTabs @bind-SelectedIndex="selectedTab">
             <Tabs>
@@ -20,25 +20,25 @@
                     <RadzenTabsItem Text="@($"{TabText(decision)} ({notes.Count})")">
                         @if (notes.Count == 0)
                         {
-                            <div class="knt-empty-state-text">No note.</div>
+                            <div class="knt-empty-state-text">@WebTexts.AtlasReviewSelectionDialog_NoNote</div>
                         }
                         else
                         {
                             <RadzenDataGrid TItem="NoteSelectionDto" Data="@notes" Density="Density.Compact" AllowColumnResize="true" AllowSorting="true"
                                             AllowAlternatingRows="false" class="knt-list" Style="max-height: 55vh" RowDoubleClick="OnRowDoubleClick">
                                 <Columns>
-                                    <RadzenDataGridColumn TItem="NoteSelectionDto" Title="In" Width="56px" Sortable="false" TextAlign="TextAlign.Center">
+                                    <RadzenDataGridColumn TItem="NoteSelectionDto" Title="@WebTexts.AtlasReviewSelectionDialog_In" Width="56px" Sortable="false" TextAlign="TextAlign.Center">
                                         <Template Context="note">
                                             <RadzenCheckBox TValue="bool" Value="@IsChecked(note)" ValueChanged="@(value => SetChecked(note, value))"
                                                             Disabled="@saving.IsBusy" />
                                         </Template>
                                     </RadzenDataGridColumn>
                                     <RadzenDataGridColumn TItem="NoteSelectionDto" Property="@nameof(NoteSelectionDto.NoteNumber)" Title="#" Width="70px" />
-                                    <RadzenDataGridColumn TItem="NoteSelectionDto" Property="@nameof(NoteSelectionDto.Topic)" Title="Topic" MinWidth="180px" />
-                                    <RadzenDataGridColumn TItem="NoteSelectionDto" Property="@nameof(NoteSelectionDto.FolderName)" Title="Folder" Width="140px" />
-                                    <RadzenDataGridColumn TItem="NoteSelectionDto" Property="@nameof(NoteSelectionDto.ModificationDateTime)" Title="Modified"
+                                    <RadzenDataGridColumn TItem="NoteSelectionDto" Property="@nameof(NoteSelectionDto.Topic)" Title="@WebTexts.FolderNotesOrderEditor_Topic" MinWidth="180px" />
+                                    <RadzenDataGridColumn TItem="NoteSelectionDto" Property="@nameof(NoteSelectionDto.FolderName)" Title="@WebTexts.DeletedNotesDialog_Folder" Width="140px" />
+                                    <RadzenDataGridColumn TItem="NoteSelectionDto" Property="@nameof(NoteSelectionDto.ModificationDateTime)" Title="@WebTexts.Note_Modified"
                                                           FormatString="{0:d}" Width="110px" />
-                                    <RadzenDataGridColumn TItem="NoteSelectionDto" Property="@nameof(NoteSelectionDto.Reason)" Title="Reason" MinWidth="240px">
+                                    <RadzenDataGridColumn TItem="NoteSelectionDto" Property="@nameof(NoteSelectionDto.Reason)" Title="@WebTexts.AtlasReviewSelectionDialog_Reason" MinWidth="240px">
                                         <Template Context="note">
                                             <span style="white-space: normal">@note.Reason</span>
                                         </Template>
@@ -54,8 +54,8 @@
     <Footer>
         <RadzenStack Orientation="Orientation.Horizontal" AlignItems="AlignItems.Center" JustifyContent="JustifyContent.End" Gap="0.5rem">
             <RadzenText TextStyle="TextStyle.Body2" class="rz-my-0" style="flex: 1">@ChangesText</RadzenText>
-            <RadzenButton Text="Cancel" ButtonStyle="ButtonStyle.Base" Variant="Variant.Text" Click="OnCancel" Disabled="@saving.IsBusy" />
-            <RadzenButton Text="Accept" Icon="check" ButtonStyle="ButtonStyle.Primary" Click="OnAccept" IsBusy="@saving.IsBusy" />
+            <RadzenButton Text="@WebTexts.Folder_Cancel" ButtonStyle="ButtonStyle.Base" Variant="Variant.Text" Click="OnCancel" Disabled="@saving.IsBusy" />
+            <RadzenButton Text="@WebTexts.AiActionsCard_Accept" Icon="check" ButtonStyle="ButtonStyle.Primary" Click="OnAccept" IsBusy="@saving.IsBusy" />
         </RadzenStack>
     </Footer>
 </KntDialogFrame>
@@ -82,8 +82,8 @@
     private static string TabText(EnumSelectionDecision decision) => decision switch
     {
         EnumSelectionDecision.In => "In",
-        EnumSelectionDecision.Doubtful => "Doubtful",
-        _ => "Out"
+        EnumSelectionDecision.Doubtful => WebTexts.AtlasReviewSelectionDialog_Doubtful,
+        _ => WebTexts.AtlasReviewSelectionDialog_Out
     };
 
     private bool IsChecked(NoteSelectionDto note) => checkedNotes.TryGetValue(note.NoteId, out var value) ? value : note.IsIncluded;

@@ -3,6 +3,7 @@ using System.Collections.Generic;
 using System.Linq;
 using System.Text.RegularExpressions;
 using KNote.Model.Dto;
+using KNote.Model.Resources;
 
 namespace KNote.Model;
 
@@ -43,7 +44,7 @@ public static class SearchTestQueries
             var words = cells.ElementAtOrDefault(2) ?? "";
             if (query.Length == 0)
             {
-                issues.Add($"Row {row}: without a query.");
+                issues.Add(string.Format(KntTexts.SearchTestQueries_RowWithoutAQuery, row));
                 continue;
             }
 
@@ -57,11 +58,11 @@ public static class SearchTestQueries
                         numbers.Add(number);
                 }
                 else
-                    issues.Add($"Row {row}: «{token.Trim()}» is not a note number (#123).");
+                    issues.Add(string.Format(KntTexts.SearchTestQueries_RowIsNotANoteNumber, row, token.Trim()));
             }
             if (numbers.Count == 0)
             {
-                issues.Add($"Row {row}: «{query}» has no expected notes.");
+                issues.Add(string.Format(KntTexts.SearchTestQueries_RowHasNoExpectedNotes, row, query));
                 continue;
             }
 

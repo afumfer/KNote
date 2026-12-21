@@ -1,6 +1,7 @@
 using System.Xml;
 using System.Xml.Serialization;
 using KNote.Model;
+using KNote.ClientWin.Resources;
 
 namespace KNote.ClientWin.Core;
 
@@ -47,6 +48,27 @@ public sealed class AppConfigStorage
 
     public string PreMigrationBackupFile => SettingsFile + PreMigrationBackupSuffix;
 
+    /// <summary>
+    /// The language of the interface (GeneralConfig.UiLanguage), read before anything else: the app applies it before it shows its first
+    /// window, before the configuration is loaded. Null with no file, in the old format (it had none) or if it can't be read: the system's.
+    /// </summary>
+    public static string ReadUiLanguage(string settingsFile)
+    {
+        try
+        {
+            if (!File.Exists(settingsFile))
+                return null;
+            var root = System.Xml.Linq.XDocument.Load(settingsFile).Root;
+            return root?.Name.LocalName == V2SettingsRoot
+                ? root.Element(nameof(AppUserSettings.General))?.Element(nameof(GeneralConfig.UiLanguage))?.Value
+                : null;
+        }
+        catch (Exception ex) when (ex is IOException or UnauthorizedAccessException or XmlException)
+        {
+            return null;
+        }
+    }
+
     /// <summary>Returns null when there is no configuration yet (first run).</summary>
     public AppConfigLoadResult Load()
     {
@@ -90,12 +112,11 @@ public sealed class AppConfigStorage
     {
         var settings = XmlConfigFile.Load<AppUserSettings>(SettingsFile, out var recoveredFromBackup);
         if (recoveredFromBackup)
-            notices.Add($"'{Path.GetFileName(SettingsFile)}' could not be read, so its last backup was loaded instead.");
+            notices.Add(string.Format(WinTexts.AppConfigStorage_CouldNotBeReadSoIts, Path.GetFileName(SettingsFile)));
 
         var read = _secrets.Unprotect(settings);
         if (read.Undecryptable.Count > 0)
-            notices.Add("These secrets could not be decrypted (they were saved by another Windows user or on "
-                + "another computer) and must be entered again:" + Environment.NewLine
+            notices.Add(WinTexts.AppConfigStorage_TheseSecretsCouldNotBeDecrypted + Environment.NewLine
                 + string.Join(Environment.NewLine, read.Undecryptable.Select(s => "  - " + s)));
 
         // A plain-text secret (hand-edited file) or a file recovered from its backup is rewritten on the next save.
@@ -112,7 +133,7 @@ public sealed class AppConfigStorage
         catch (Exception ex) when (ex is InvalidOperationException or IOException)
         {
             // Only remembered window positions and the like: never worth failing the startup.
-            notices.Add($"'{StateFileName}' could not be read; the window positions and other remembered state were reset.");
+            notices.Add(string.Format(WinTexts.AppConfigStorage_CouldNotBeReadTheWindow, StateFileName));
             return new AppUserState();
         }
     }
@@ -150,7 +171,7 @@ public sealed class AppConfigStorage
     {
         var v1 = XmlConfigFile.Load<AppConfigV1>(SettingsFile, out var recoveredFromBackup);
         if (recoveredFromBackup)
-            notices.Add($"'{Path.GetFileName(SettingsFile)}' could not be read, so its last backup was loaded instead.");
+            notices.Add(string.Format(WinTexts.AppConfigStorage_CouldNotBeReadSoIts, Path.GetFileName(SettingsFile)));
 
         if (!File.Exists(PreMigrationBackupFile))
             XmlConfigFile.Save(AppConfigMigrator.WithoutSecrets(v1), PreMigrationBackupFile, keepBackup: false);
@@ -162,9 +183,7 @@ public sealed class AppConfigStorage
         DeleteBackupHoldingOldSecrets();
         _savedSettingsXml = Serialize(settings);
 
-        notices.Add("The configuration was upgraded to the new format (KNoteData.config for settings, "
-            + $"{StateFileName} for window state). A copy of the previous file, without passwords or API keys, "
-            + $"was kept as '{Path.GetFileName(PreMigrationBackupFile)}'.");
+        notices.Add(string.Format(WinTexts.AppConfigStorage_TheConfigurationWasUpgradedToThe, StateFileName, Path.GetFileName(PreMigrationBackupFile)));
 
         return (settings, state);
     }

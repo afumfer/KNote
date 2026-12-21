@@ -3,6 +3,7 @@ using System.Reflection;
 using Dapper;
 using KNote.Model;
 using KNote.Model.Dto;
+using KNote.Model.Resources;
 
 namespace KNote.Repository.Dapper;
 
@@ -52,7 +53,7 @@ public class KntSystemValuesRepository : KntRepositoryDapperBase, IKntSystemValu
                     WHERE Scope = @Scope and [Key] = @Key ";
             var entity = await db.QueryFirstOrDefaultAsync<SystemValueDto>(sql.ToString(), new { Scope = scope, Key = key });
             if (entity == null)
-                result.AddErrorMessage("Entity not found.");
+                result.AddErrorMessage(KntTexts.FolderRepository_EntityNotFound);
             result.Entity = entity;
 
             await CloseIsTempConnection(db);
@@ -77,7 +78,7 @@ public class KntSystemValuesRepository : KntRepositoryDapperBase, IKntSystemValu
                     WHERE SystemValueId = @Id ";
             var entity = await db.QueryFirstOrDefaultAsync<SystemValueDto>(sql.ToString(), new { Id = id });
             if (entity == null)
-                result.AddErrorMessage("Entity not found.");
+                result.AddErrorMessage(KntTexts.FolderRepository_EntityNotFound);
             result.Entity = entity;
 
             await CloseIsTempConnection(db);
@@ -103,7 +104,7 @@ public class KntSystemValuesRepository : KntRepositoryDapperBase, IKntSystemValu
             var r = await db.ExecuteAsync(sql.ToString(),
                 new { entity.SystemValueId, entity.Scope, entity.Key, entity.Value });
             if (r == 0)
-                result.AddErrorMessage("Entity not inserted");
+                result.AddErrorMessage(KntTexts.FolderRepository_EntityNotInserted);
             result.Entity = entity;
 
             await CloseIsTempConnection(db);
@@ -139,7 +140,7 @@ public class KntSystemValuesRepository : KntRepositoryDapperBase, IKntSystemValu
             var r = await db.ExecuteAsync(sql.ToString(),
                 new { entity.SystemValueId, entity.Scope, entity.Key, entity.Value });
             if (r == 0)
-                result.AddErrorMessage("Entity not updated");
+                result.AddErrorMessage(KntTexts.FolderRepository_EntityNotUpdated);
             result.Entity = entity;
 
             await CloseIsTempConnection(db);
@@ -195,7 +196,7 @@ public class KntSystemValuesRepository : KntRepositoryDapperBase, IKntSystemValu
             var sql = @"DELETE FROM SystemValues WHERE SystemValueId = @Id";
             var r = await db.ExecuteAsync(sql.ToString(), new { Id = id });
             if (r == 0)
-                result.AddErrorMessage("Entity not deleted");
+                result.AddErrorMessage(KntTexts.FolderRepository_EntityNotDeleted);
 
             await CloseIsTempConnection(db);
             

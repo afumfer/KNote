@@ -35,7 +35,7 @@
             }
             <RadzenRow Gap="1rem">
                 <RadzenColumn Size="12" SizeSM="6">
-                    <KntField Label="Language" Component="SummaryLanguage" Help="@SummaryTexts.LanguageHelpOf(Kind)">
+                    <KntField Label="@WebTexts.LongDocumentSummaryDialog_Language" Component="SummaryLanguage" Help="@SummaryTexts.LanguageHelpOf(Kind)">
                         <RadzenAutoComplete Name="SummaryLanguage" @bind-Value="@language" Data="@SummaryTexts.Languages" Disabled="@Running"
                                             FilterCaseSensitivity="FilterCaseSensitivity.CaseInsensitive" MinLength="0" OpenOnFocus="true" />
                     </KntField>
@@ -43,21 +43,21 @@
                 @if (!IsTranslation)
                 {
                     <RadzenColumn Size="12" SizeSM="6">
-                        <KntField Label="Length" Component="SummaryLength">
+                        <KntField Label="@WebTexts.LongDocumentSummaryDialog_Length" Component="SummaryLength">
                             <RadzenDropDown Name="SummaryLength" TValue="EnumSummaryLength" @bind-Value="@length" Data="@lengths" Disabled="@Running"
                                             TextProperty="Text" ValueProperty="Value" />
                         </KntField>
                     </RadzenColumn>
                 }
             </RadzenRow>
-            <KntField Label="Model" Component="SummaryModel">
+            <KntField Label="@WebTexts.LongDocumentSummaryDialog_Model" Component="SummaryModel">
                 <RadzenDropDown Name="SummaryModel" TValue="string" @bind-Value="@providerAlias" Data="@models" Disabled="@Running"
                                 TextProperty="Text" ValueProperty="Value" />
             </KntField>
 
             <RadzenStack Orientation="Orientation.Horizontal" AlignItems="AlignItems.Center" Gap="0.5rem">
                 <RadzenButton Text="@SummaryTexts.Estimate" Icon="calculate" ButtonStyle="ButtonStyle.Base" Variant="Variant.Text"
-                              IsBusy="@estimating.IsBusy" BusyText="Estimating…" Disabled="@Running" Click="OnEstimate" />
+                              IsBusy="@estimating.IsBusy" BusyText="@WebTexts.LongDocumentSummaryDialog_Estimating" Disabled="@Running" Click="OnEstimate" />
             </RadzenStack>
             @if (estimateError != null)
             {
@@ -109,7 +109,7 @@
             <RadzenButton Text="@SummaryTexts.Cancel" Icon="stop" ButtonStyle="ButtonStyle.Base" Variant="Variant.Text"
                           IsBusy="@canceling.IsBusy" Click="OnCancel" />
         }
-        <RadzenButton Text="Close" ButtonStyle="ButtonStyle.Base" Variant="Variant.Text" Click="() => CloseDialog(null)" />
+        <RadzenButton Text="@WebTexts.DeletedNotesDialog_Close" ButtonStyle="ButtonStyle.Base" Variant="Variant.Text" Click="() => CloseDialog(null)" />
         <RadzenButton Text="@SummaryTexts.Generate" Icon="@(IsTranslation ? "translate" : "summarize")" ButtonStyle="ButtonStyle.Primary"
                       IsBusy="@starting.IsBusy" Disabled="@(Running || (IsTranslation && string.IsNullOrWhiteSpace(language)))" Click="OnGenerate" />
     </Footer>
@@ -125,7 +125,7 @@
     private sealed record Option<T>(string Text, T Value);
 
     private readonly List<Option<EnumSummaryLength>> lengths = SummaryTexts.Lengths.Select(l => new Option<EnumSummaryLength>(SummaryTexts.LengthText(l), l)).ToList();
-    private List<Option<string?>> models = [new("The repository's recommended model", null)];
+    private List<Option<string?>> models = [new(WebTexts.LongDocumentSummaryDialog_TheRepositorySRecommendedModel, null)];
     private List<AiProviderInfoDto> providers = [];
     private List<DocumentTranslationDto> translations = [];
 
@@ -177,7 +177,7 @@
         if (listed.IsValid)
         {
             providers = listed.Entity;
-            models = [new("The repository's recommended model", null), .. providers.Select(p => new Option<string?>($"{p.Alias} ({p.Model})", p.Alias))];
+            models = [new(WebTexts.LongDocumentSummaryDialog_TheRepositorySRecommendedModel, null), .. providers.Select(p => new Option<string?>($"{p.Alias} ({p.Model})", p.Alias))];
         }
 
         await LoadTranslationsAsync();
@@ -244,7 +244,7 @@
         if (Unfinished is { } unfinished && string.Equals(unfinished.Language?.Trim(), language?.Trim(), StringComparison.OrdinalIgnoreCase))
         {
             var answer = await dialogService.Confirm(SummaryTexts.ContinueInstead(unfinished), SummaryTexts.TranslateTitle,
-                new ConfirmOptions { OkButtonText = "Continue it", CancelButtonText = "Start another one" });
+                new ConfirmOptions { OkButtonText = WebTexts.LongDocumentSummaryDialog_ContinueIt, CancelButtonText = WebTexts.LongDocumentSummaryDialog_StartAnotherOne });
             if (answer == null)
                 return;
             if (answer == true)

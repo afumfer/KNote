@@ -2,6 +2,7 @@ using KNote.ClientWin.Core;
 using KNote.Model;
 using KNote.Model.Dto;
 using KNote.Service.Core;
+using KNote.ClientWin.Resources;
 
 namespace KNote.ClientWin.Controllers;
 
@@ -16,7 +17,7 @@ public class UsersManageCtrl : CtrlManageListBase<IViewManageList<UserDto>, User
 
     public UsersManageCtrl(Store store) : base(store)
     {
-        ControllerName = "Users management";
+        ControllerName = WinTexts.UsersManage_UsersManagement;
     }
 
     #endregion

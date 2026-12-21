@@ -9,7 +9,7 @@
 <KntDialogFrame Icon="lightbulb" Title="@KnowledgeCandidateSectionRules.ProposeTitle" Subtitle="@($"#{Extraction.NoteNumber} {Extraction.Topic}")" OnClose="OnCancel">
     <ChildContent>
         <RadzenStack Gap="0.75rem">
-            <KntField Label="Name" Component="KnowledgeProposalName" Help="@KnowledgeCandidateSectionRules.ProposeHelp">
+            <KntField Label="@WebTexts.Folder_Name" Component="KnowledgeProposalName" Help="@KnowledgeCandidateSectionRules.ProposeHelp">
                 <RadzenTextBox Name="KnowledgeProposalName" @bind-Value="@name" Immediate="true" MaxLength="@KnowledgeRules.MaxNameLength" Style="width: 100%" />
             </KntField>
             @if (KnowledgeAddRules.SimilarText(name, KnowledgeAddRules.NoteIds(Extraction), cards) is { } similar)
@@ -24,8 +24,8 @@
     </ChildContent>
     <Footer>
         <RadzenStack Orientation="Orientation.Horizontal" AlignItems="AlignItems.Center" JustifyContent="JustifyContent.End" Gap="0.5rem">
-            <RadzenButton Text="Cancel" ButtonStyle="ButtonStyle.Base" Variant="Variant.Text" Click="OnCancel" />
-            <RadzenButton Text="Propose" Icon="check" ButtonStyle="ButtonStyle.Primary" IsBusy="@proposing.IsBusy" Click="OnPropose" />
+            <RadzenButton Text="@WebTexts.Folder_Cancel" ButtonStyle="ButtonStyle.Base" Variant="Variant.Text" Click="OnCancel" />
+            <RadzenButton Text="@WebTexts.AtlasKnowledgeProposeDialog_Propose" Icon="check" ButtonStyle="ButtonStyle.Primary" IsBusy="@proposing.IsBusy" Click="OnPropose" />
         </RadzenStack>
     </Footer>
 </KntDialogFrame>

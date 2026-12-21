@@ -12,9 +12,9 @@
 @* Tooltips with TooltipService, like AdminLogin's (not the browser's title). The toggle is wrapped because it
    doesn't raise MouseEnter itself. *@
 <RadzenButton Icon="palette" Variant="Variant.Text" ButtonStyle="ButtonStyle.Base" Click="OpenThemeSelector"
-              MouseEnter="@(args => ShowTooltip(args, "Appearance"))" />
+              MouseEnter="@(args => ShowTooltip(args, WebTexts.Appearance_Title))" />
 
-<span @ref="themeToggle" @onmouseenter="@(() => ShowTooltip(themeToggle, "Light / dark mode"))">
+<span @ref="themeToggle" @onmouseenter="@(() => ShowTooltip(themeToggle, WebTexts.MainLayoutHeader_LightDarkMode))">
     <RadzenAppearanceToggle />
 </span>
 
@@ -34,6 +34,6 @@
 
     // Side panel without mask, so the page shows each change at once.
     private async Task OpenThemeSelector() =>
-        await dialogService.OpenSideAsync<KntThemeSelector>("Appearance",
+        await dialogService.OpenSideAsync<KntThemeSelector>(WebTexts.Appearance_Title,
             options: new SideDialogOptions { Position = DialogPosition.Right, Width = "320px", ShowMask = false });
 }

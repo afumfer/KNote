@@ -1,4 +1,5 @@
 ﻿using KntScript;
+using KNote.ClientWin.Resources;
 using KNote.ClientWin.Utils;
 using KntWebView;
 
@@ -18,6 +19,7 @@ public partial class InOutDeviceForm : Form, IInOutDevice
     public InOutDeviceForm()
     {
         InitializeComponent();
+        ApplyTexts();
         Icon = AppIcon.Icon;
         KntEditView.UseMonospaceFont(textOut);
 
@@ -110,7 +112,7 @@ public partial class InOutDeviceForm : Form, IInOutDevice
     {
         if (FlagClose)
         {
-            KntMessageBox.Show("You can not close this window until script execution is finished.", "KntScript");
+            KntMessageBox.Show(WinTexts.InOutDevice_CannotClose, "KntScript");
             e.Cancel = true;
         }
     }

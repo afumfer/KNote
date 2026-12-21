@@ -100,7 +100,7 @@ public class KntTraceNoteTypeDeleteAsyncCommand : KntCommandServiceBase<Guid, Re
 
         if (!resGetEntity.IsValid)
         {
-            result.AddListErrorMessage(resGetEntity.ListErrorMessage);
+            result.AddErrors(resGetEntity);
             return result;
         }
         if (SystemTypes.FindTraceNoteType(resGetEntity.Entity?.Name) != null)
@@ -123,7 +123,7 @@ public class KntTraceNoteTypeDeleteAsyncCommand : KntCommandServiceBase<Guid, Re
                 StructureChangeDescriber.TraceNoteType(resGetEntity.Entity, null));
         }
         else
-            result.AddListErrorMessage(resDelEntity.ListErrorMessage);
+            result.AddErrors(resDelEntity);
 
         return result;
     }
@@ -150,7 +150,7 @@ public class KntTraceNoteTypeAddSystemTypeAsyncCommand : KntCommandServiceBase<s
         var resTypes = await Service.TraceNoteTypes.GetAllAsync();
         if (!resTypes.IsValid)
         {
-            result.AddListErrorMessage(resTypes.ListErrorMessage);
+            result.AddErrors(resTypes);
             return result;
         }
         if (resTypes.Entity?.FirstOrDefault(t => t.Name == type.Name) is { } existing)

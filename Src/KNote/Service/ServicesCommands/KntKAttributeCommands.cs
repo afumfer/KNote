@@ -7,6 +7,7 @@ using KNote.Model;
 using KNote.Model.Core;
 using KNote.Repository;
 using KNote.Service.Core;
+using KNote.Service.Resources;
 
 namespace KNote.Service.ServicesCommands;
 
@@ -85,7 +86,7 @@ public class KntKAttributesSaveAsyncCommand : KntCommandSaveServiceBase<KAttribu
                     string.Equals(a.Name, Param.Name, StringComparison.OrdinalIgnoreCase)))
             {
                 var result = new Result<KAttributeDto>();
-                result.AddErrorMessage($"An attribute named \"{Param.Name}\" already exists.");
+                result.AddErrorMessage(string.Format(ServiceTexts.KAttribute_AnAttributeNamedAlreadyExists, Param.Name));
                 return result;
             }
         }
@@ -138,7 +139,7 @@ public class KntKAttributesDeleteAsyncCommand : KntCommandServiceBase<Guid, Resu
 
         if (!resGetEntity.IsValid)
         {
-            result.AddListErrorMessage(resGetEntity.ListErrorMessage);
+            result.AddErrors(resGetEntity);
             return result;
         }
 
@@ -156,7 +157,7 @@ public class KntKAttributesDeleteAsyncCommand : KntCommandServiceBase<Guid, Resu
         var resCountUsages = await Repository.KAttributes.CountNoteUsagesAsync(Param);
         if (resCountUsages.IsValid && resCountUsages.Entity > 0)
         {
-            result.AddErrorMessage($"Can't delete this attribute: {resCountUsages.Entity} note(s) still use it.");
+            result.AddErrorMessage(string.Format(ServiceTexts.KAttribute_CanTDeleteThisAttributeNote, resCountUsages.Entity));
             return result;
         }
 
@@ -167,7 +168,7 @@ public class KntKAttributesDeleteAsyncCommand : KntCommandServiceBase<Guid, Resu
         if (resDelEntity.IsValid)
             result.Entity = resGetEntity.Entity;
         else
-            result.AddListErrorMessage(resDelEntity.ListErrorMessage);
+            result.AddErrors(resDelEntity);
 
         return result;
     }

@@ -1,6 +1,7 @@
 using System.Diagnostics;
 using KNote.Model;
 using Microsoft.Extensions.AI;
+using KNote.Ai.Resources;
 
 namespace KNote.Ai;
 
@@ -19,7 +20,7 @@ public static class AiProviderTester
         var result = new Result<string>();
         if (providerRef is null)
         {
-            result.AddErrorMessage("There is no AI provider to test.");
+            result.AddErrorMessage(AiTexts.AiProviderTester_ThereIsNoAIProviderTo);
             return result;
         }
         if (!providerRef.IsValid())
@@ -35,7 +36,7 @@ public static class AiProviderTester
             {
                 var generator = AiEmbeddingGeneratorFactory.CreateKntGenerator(providerRef);
                 var vectors = await generator.GenerateAsync(new[] { EmbeddingsTestText }, cancellationToken);
-                result.Entity = $"The embedding model answered in {watch.ElapsedMilliseconds} ms: vectors of {vectors[0].Length} dimensions.";
+                result.Entity = string.Format(AiTexts.AiProviderTester_TheEmbeddingModelAnsweredInMs, watch.ElapsedMilliseconds, vectors[0].Length);
             }
             else
             {
@@ -44,21 +45,21 @@ public static class AiProviderTester
                 var text = (response.Text ?? "").Trim();
                 if (text.Length > 80)
                     text = text[..80] + "…";
-                result.Entity = $"The model answered in {watch.ElapsedMilliseconds} ms: \"{text}\".";
+                result.Entity = string.Format(AiTexts.AiProviderTester_TheModelAnsweredInMs, watch.ElapsedMilliseconds, text);
 
                 if (providerRef.Provider == EnumAiProvider.Ollama && !string.IsNullOrWhiteSpace(providerRef.WebSearchApiKey))
                 {
                     var error = await new OllamaWebSearch(providerRef.WebSearchApiKey, webSearchHttpClient).TestAsync(cancellationToken);
                     if (error != null)
-                        result.AddErrorMessage($"{result.Entity} But the web search key does not work: {error.Replace("Error: ", "")}");
+                        result.AddErrorMessage(string.Format(AiTexts.ProviderTest_WebSearchKeyFails, result.Entity, error.Replace("Error: ", "")));
                     else
-                        result.Entity += " The web search key works.";
+                        result.Entity += AiTexts.AiProviderTester_TheWebSearchKeyWorks;
                 }
             }
         }
         catch (OperationCanceledException) when (cancellationToken.IsCancellationRequested)
         {
-            result.AddErrorMessage($"The provider did not answer in {watch.Elapsed.TotalSeconds:0} seconds.");
+            result.AddErrorMessage(string.Format(AiTexts.AiProviderTester_TheProviderDidNotAnswerIn, watch.Elapsed.TotalSeconds));
         }
         catch (Exception ex)
         {
@@ -75,18 +76,18 @@ public static class AiProviderTester
         // No answer at all (connection refused, unknown host...): an HttpRequestException without a status code.
         if (Chain(ex).Any(e => e is HttpRequestException { StatusCode: null }))
             return providerRef.Provider == EnumAiProvider.Ollama
-                ? $"Ollama does not answer at {providerRef.Host}: check that it is running and the address. ({message})"
-                : $"The provider could not be reached: check the connection to the Internet. ({message})";
+                ? string.Format(AiTexts.AiProviderTester_OllamaDoesNotAnswerAtCheck, providerRef.Host, message)
+                : string.Format(AiTexts.AiProviderTester_TheProviderCouldNotBeReached, message);
 
         if (message.Contains("not found", StringComparison.OrdinalIgnoreCase) && providerRef.Provider == EnumAiProvider.Ollama)
-            return $"Ollama does not have the model {providerRef.Model}: download it with \"ollama pull {providerRef.Model}\". ({message})";
+            return string.Format(AiTexts.AiProviderTester_OllamaDoesNotHaveTheModel, providerRef.Model, providerRef.Model, message);
 
         if (message.Contains("401") || message.Contains("invalid x-api-key", StringComparison.OrdinalIgnoreCase)
             || message.Contains("Incorrect API key", StringComparison.OrdinalIgnoreCase))
-            return $"The provider refused the API key: check it. ({message})";
+            return string.Format(AiTexts.AiProviderTester_TheProviderRefusedTheAPIKey, message);
 
         if (message.Contains("does not support", StringComparison.OrdinalIgnoreCase))
-            return $"The model {providerRef.Model} cannot be used as a {(providerRef.IsEmbeddings ? "embedding" : "chat")} model. ({message})";
+            return string.Format(providerRef.IsEmbeddings ? AiTexts.ProviderTest_NotAnEmbeddingModel : AiTexts.ProviderTest_NotAChatModel, providerRef.Model, message);
 
         return message;
     }

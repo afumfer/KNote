@@ -1,0 +1,822 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <resheader name="resmimetype">
+    <value>text/microsoft-resx</value>
+  </resheader>
+  <resheader name="version">
+    <value>2.0</value>
+  </resheader>
+  <resheader name="reader">
+    <value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <resheader name="writer">
+    <value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <data name="AiActionExecutor_NoteNotFound" xml:space="preserve">
+    <value>ノートが見つかりません。</value>
+  </data>
+  <data name="AiActionExecutor_TheNoteIsLockedAndCannot" xml:space="preserve">
+    <value>ノートはロックされているため変更できません。</value>
+  </data>
+  <data name="AiActionExecutor_TheNoteHasChangedSinceThis" xml:space="preserve">
+    <value>提案後にノートが変更されたため、何も置き換えていません。もう一度依頼してください。</value>
+  </data>
+  <data name="AiActionExecutor_UnknownAction" xml:space="preserve">
+    <value>不明なアクション: {0}。</value>
+  </data>
+  <data name="AiActionExecutor_TheNameOfTheFolderIs" xml:space="preserve">
+    <value>フォルダーの名前は必須です。</value>
+  </data>
+  <data name="AiActionExecutor_TheParentFolderWasNotFound" xml:space="preserve">
+    <value>親フォルダーが見つかりませんでした。</value>
+  </data>
+  <data name="AiActionExecutor_ThereIsAlreadyAFolderThere" xml:space="preserve">
+    <value>そこにはすでにフォルダー {0} があります。</value>
+  </data>
+  <data name="AiActionExecutor_TheFolderOfTheNoteWas" xml:space="preserve">
+    <value>ノートのフォルダーが見つかりませんでした。</value>
+  </data>
+  <data name="AiActionExecutor_CreatedTheNote" xml:space="preserve">
+    <value>ノート #{0} ({1}) を作成しました</value>
+  </data>
+  <data name="AiActionExecutor_TheNewTextOfTheNote" xml:space="preserve">
+    <value>ノートの新しいテキストは必須です。</value>
+  </data>
+  <data name="AiActionExecutor_TheFolderWasNotFound" xml:space="preserve">
+    <value>フォルダーが見つかりませんでした。</value>
+  </data>
+  <data name="AiActionExecutor_TheUserOfTheTaskWas" xml:space="preserve">
+    <value>タスクのユーザーが見つかりませんでした。</value>
+  </data>
+  <data name="AiActionExecutor_TheNoteDoesNotHaveThat" xml:space="preserve">
+    <value>ノートにその属性はありません。</value>
+  </data>
+  <data name="AtlasNotes_OnlyAProjectManagerOrAnAdmin" xml:space="preserve">
+    <value>KNote Atlas のノート (プロフィール、用語集、タスクの指示、テスト クエリ、ノートの関連性) を変更できるのは ProjectManager または Admin だけです。</value>
+  </data>
+  <data name="CommandServiceBase_TheOperationDoesNotDeclareThe" xml:space="preserve">
+    <value>操作 {0} は必要なロールを宣言していません。</value>
+  </data>
+  <data name="CommandServiceBase_TheUserIsNotRegisteredIn" xml:space="preserve">
+    <value>ユーザー '{0}' はリポジトリ '{1}' に登録されていません。</value>
+  </data>
+  <data name="CommandServiceBase_TheUserNeedsTheRoleIn" xml:space="preserve">
+    <value>ユーザー '{0}' がこの操作を行うには、リポジトリ '{2}' でロール '{1}' が必要です (現在のロール: '{3}')。</value>
+  </data>
+  <data name="ConversationSearch_TheTextToFindIsRequired" xml:space="preserve">
+    <value>検索するテキストは必須です。</value>
+  </data>
+  <data name="ConversationSearch_TheTextToFindCanT" xml:space="preserve">
+    <value>検索するテキストは {0} 文字を超えることはできません。</value>
+  </data>
+  <data name="ExtractionSources_TheModelCouldNotCalculateThe" xml:space="preserve">
+    <value>モデル {0} は «{1}» のベクトルを計算できませんでした: {2}</value>
+  </data>
+  <data name="GlossaryProposals_TheProposedTermIsRequired" xml:space="preserve">
+    <value>提案する用語は必須です。</value>
+  </data>
+  <data name="GlossaryProposals_ThatTermIsNoLongerIn" xml:space="preserve">
+    <value>その用語はもう一覧にありません: 誰かが承認または却下したか、すでに用語集にあります。</value>
+  </data>
+  <data name="GlossaryProposals_TheProposedTermsAreBeingChanged" xml:space="preserve">
+    <value>提案された用語は他の人が変更中です: もう一度お試しください。</value>
+  </data>
+  <data name="GlossaryProposals_IsAlreadyInTheGlossaryNothing" xml:space="preserve">
+    <value>«{0}» は既に用語集にあります: 何も追加されませんでした。</value>
+  </data>
+  <data name="GlossaryProposals_TheGlossaryTheNoteIsWritten" xml:space="preserve">
+    <value>用語集 (ノート #{0}) は HTML で書かれています: KNote が用語を追加できるのは Markdown の用語集だけです。ノート エディターで用語を追加してください。</value>
+  </data>
+  <data name="Hygiene_TheRepositoryCouldNotBeRead" xml:space="preserve">
+    <value>リポジトリを読み込めませんでした。</value>
+  </data>
+  <data name="KnowledgeCandidates_TheNotesOfTheRepositoryCould" xml:space="preserve">
+    <value>リポジトリのノートを読み込めませんでした。</value>
+  </data>
+  <data name="KnowledgeCandidates_TheCandidateIsRequired" xml:space="preserve">
+    <value>候補は必須です。</value>
+  </data>
+  <data name="KnowledgeCandidates_ThatCandidateIsNoLongerIn" xml:space="preserve">
+    <value>その候補はもう一覧にありません: 誰かが承認または却下したか、すでにカードがあります。</value>
+  </data>
+  <data name="KnowledgeCandidates_TheCandidatesAreBeingChangedBy" xml:space="preserve">
+    <value>候補は他の人が変更中です: もう一度お試しください。</value>
+  </data>
+  <data name="KnowledgeCandidates_NoneOfThoseNotesCanBe" xml:space="preserve">
+    <value>これらのノートはどれもカードに使用できません: 削除されたか、KNote が書いたものです。</value>
+  </data>
+  <data name="KnowledgeCandidates_OnlyASavedExtractionOfKnowledge" xml:space="preserve">
+    <value>カードとして提案できるのは保存済みの知識の抽出だけです。</value>
+  </data>
+  <data name="KnowledgeCandidates_IsProposedAlready" xml:space="preserve">
+    <value>«{0}» は既に提案されています。</value>
+  </data>
+  <data name="NoteSelection_TheEndOfThePeriodIs" xml:space="preserve">
+    <value>期間の終了が開始より前です。</value>
+  </data>
+  <data name="RelationGraph_DerivedFrom" xml:space="preserve">
+    <value>派生元</value>
+  </data>
+  <data name="RelationGraph_TheNoteDoesNotExistOr" xml:space="preserve">
+    <value>ノートが存在しないか、KNote のシステム ノートです。</value>
+  </data>
+  <data name="RelationsMaintainer_TheTypesOfTheSuggestedRelations" xml:space="preserve">
+    <value>提案された関連の種類を作成できませんでした。</value>
+  </data>
+  <data name="SearchEvaluationNotes_TheNoteOfTheSearchTest" xml:space="preserve">
+    <value>検索テスト クエリのノートを読み込めませんでした。</value>
+  </data>
+  <data name="SemanticIndexer_TheSemanticIndexIsBeingUpdated" xml:space="preserve">
+    <value>セマンティック インデックスは別の実行で更新中です。</value>
+  </data>
+  <data name="SemanticIndexer_TheRepositoryHasNoEmbeddingModel" xml:space="preserve">
+    <value>リポジトリに埋め込みモデルがありません (KNote Atlas、リポジトリの AI モデル)。</value>
+  </data>
+  <data name="SemanticIndexer_ThisInstallationHasNoEmbeddingsProvider" xml:space="preserve">
+    <value>このインストールにはモデル {0} の埋め込みプロバイダーがありません (AI プロバイダー)。</value>
+  </data>
+  <data name="SemanticSearcher_TheRepositoryHasNoSemanticIndex" xml:space="preserve">
+    <value>リポジトリにはまだセマンティック インデックスがありません (KNote Atlas、セマンティック インデックス)。</value>
+  </data>
+  <data name="ServiceBase_InvalidParam" xml:space="preserve">
+    <value>パラメーターが無効です。 </value>
+  </data>
+  <data name="ServiceBase_NotAuthorized" xml:space="preserve">
+    <value>権限がありません。 </value>
+  </data>
+  <data name="SuggestedRelations_TheNoteDoesNotExist" xml:space="preserve">
+    <value>ノートは存在しません。</value>
+  </data>
+  <data name="SuggestedRelations_ThisTypeOfRelationIsKNote" xml:space="preserve">
+    <value>この関係の種類は KNote のものです: 別のものを選んでください。</value>
+  </data>
+  <data name="SuggestedRelations_TheTypeOfRelationDoesNot" xml:space="preserve">
+    <value>関連の種類は存在しません。</value>
+  </data>
+  <data name="SuggestedRelations_TheTypeOfTheDismissedSuggestions" xml:space="preserve">
+    <value>却下された提案の種類を作成できませんでした。</value>
+  </data>
+  <data name="SuggestedRelations_TwoDifferentNotesAreRequired" xml:space="preserve">
+    <value>2 つの異なるノートが必要です。</value>
+  </data>
+  <data name="SuggestedRelations_TheNoteDoesNotExistOr" xml:space="preserve">
+    <value>ノートが存在しないか、KNote はそのノートの関連を提案しません。</value>
+  </data>
+  <data name="SuggestedRelations_TheseNotesAreAlreadyRelatedOr" xml:space="preserve">
+    <value>これらのノートは既に関連付けられているか、提案が却下されました。</value>
+  </data>
+  <data name="HistoryPurgeJob_TheRepositoryIsNoLongerOpen" xml:space="preserve">
+    <value>リポジトリはもうここで開かれていません。</value>
+  </data>
+  <data name="HistoryPurgeJob_EmptyingTheDeletedNotes" xml:space="preserve">
+    <value>削除済みノートを空にしています</value>
+  </data>
+  <data name="HistoryPurgeJob_ApplyingTheRetention" xml:space="preserve">
+    <value>保持期間を適用中</value>
+  </data>
+  <data name="HistoryPurgeJob_DeletingTheOldRowsOfThe" xml:space="preserve">
+    <value>ジョブの古い行を削除中</value>
+  </data>
+  <data name="IndexMaintenanceJob_TheSemanticIndexCouldNotBe" xml:space="preserve">
+    <value>セマンティック インデックスのメンテナンスができませんでした。</value>
+  </data>
+  <data name="IndexRefreshJob_BringingThePendingNotesUpTo" xml:space="preserve">
+    <value>保留中のノートを更新中</value>
+  </data>
+  <data name="IndexRefreshJob_TheSemanticIndexCouldNotBe" xml:space="preserve">
+    <value>セマンティック インデックスを最新にできませんでした。</value>
+  </data>
+  <data name="JobEngine_ItCouldNotBeLookedAt" xml:space="preserve">
+    <value>確認できませんでした: {0}</value>
+  </data>
+  <data name="JobEngine_ItsLeaseCouldNotBeWritten" xml:space="preserve">
+    <value>リースを書き込めませんでした: 再試行します</value>
+  </data>
+  <data name="RelationsMaintenanceJob_TheSuggestedRelationsCouldNotBe" xml:space="preserve">
+    <value>提案された関連を計算できませんでした。</value>
+  </data>
+  <data name="AiSession_TheAISessionIsRequired" xml:space="preserve">
+    <value>AI セッションは必須です。</value>
+  </data>
+  <data name="AiSession_AnAISessionNeedsAtLeast" xml:space="preserve">
+    <value>AI セッションには 1 つ以上のメッセージが必要です。</value>
+  </data>
+  <data name="AiSession_TheAIProviderAndModelOf" xml:space="preserve">
+    <value>セッションの AI プロバイダーとモデルは必須です。</value>
+  </data>
+  <data name="AiSession_TheFileIsRequired" xml:space="preserve">
+    <value>ファイルは必須です。</value>
+  </data>
+  <data name="AiSession_TheAttachmentDoesNotExist" xml:space="preserve">
+    <value>添付ファイルが存在しません。</value>
+  </data>
+  <data name="AiSession_TheFileOfTheAttachmentIs" xml:space="preserve">
+    <value>添付ファイルのファイルはここでは利用できません。</value>
+  </data>
+  <data name="AiSession_TheAISessionDoesNotExist" xml:space="preserve">
+    <value>AI セッションは存在しません。</value>
+  </data>
+  <data name="AiSession_TheAISessionBelongsToAnother" xml:space="preserve">
+    <value>AI セッションは別のユーザーのものです。</value>
+  </data>
+  <data name="AtlasContext_TheProfileHasWordsTheAI" xml:space="preserve">
+    <value>プロファイルは {0} 語あります: AI が受け取るのは最初の {1} 語だけです。</value>
+  </data>
+  <data name="AtlasContext_ThereAreProfilesKNoteUsesThe" xml:space="preserve">
+    <value>プロファイルが {0} 個あります: KNote は最も古い #{1} を使います。</value>
+  </data>
+  <data name="AtlasContext_TheProfileIsWrittenInHTML" xml:space="preserve">
+    <value>プロファイルは HTML で書かれています: フォルダーと種類を入力できるのは Markdown のプロファイルだけです。</value>
+  </data>
+  <data name="AtlasContext_ThereAreGlossariesKNoteUsesThe" xml:space="preserve">
+    <value>用語集が {0} 個あります: KNote は最も古い #{1} を使います。</value>
+  </data>
+  <data name="AtlasContext_TheTaskHasActiveNotesKNote" xml:space="preserve">
+    <value>タスク «{0}» にはアクティブなノートが {1} 件あります: KNote は最も古い #{2} を使います。</value>
+  </data>
+  <data name="AtlasContext_IsNotATaskOfKNote" xml:space="preserve">
+    <value>«{0}» は KNote Atlas のタスクではありません。</value>
+  </data>
+  <data name="ChatRoom_TheTopicOfTheThreadIs" xml:space="preserve">
+    <value>スレッドのトピックは必須です。</value>
+  </data>
+  <data name="ChatRoom_TheTopicOfTheThreadCan" xml:space="preserve">
+    <value>スレッドのトピックは {0} 文字を超えることはできません。</value>
+  </data>
+  <data name="ChatRoom_TheMessageIsRequired" xml:space="preserve">
+    <value>メッセージは必須です。</value>
+  </data>
+  <data name="ChatRoom_TheThreadOfTheMessageIs" xml:space="preserve">
+    <value>メッセージのスレッドは必須です。</value>
+  </data>
+  <data name="ChatRoom_TheMessageIsEmpty" xml:space="preserve">
+    <value>メッセージが空です。</value>
+  </data>
+  <data name="ChatRoom_TheMessageCanTBeLonger" xml:space="preserve">
+    <value>メッセージは {0} 文字を超えることはできません。</value>
+  </data>
+  <data name="ChatRoom_TheImageIsRequired" xml:space="preserve">
+    <value>画像は必須です。</value>
+  </data>
+  <data name="ChatRoom_TheThreadOfTheImageIs" xml:space="preserve">
+    <value>画像のスレッドは必須です。</value>
+  </data>
+  <data name="ChatRoom_TheImageIsEmpty" xml:space="preserve">
+    <value>画像が空です。</value>
+  </data>
+  <data name="ChatRoom_TheImageIsTooBigMB" xml:space="preserve">
+    <value>画像が大きすぎます: 最大 {0:0.#} MB です。</value>
+  </data>
+  <data name="ChatRoom_TheChatRoomThreadDoesNot" xml:space="preserve">
+    <value>チャット ルームのスレッドは存在しません。</value>
+  </data>
+  <data name="Folder_TheFoldersOfHomeCouldNot" xml:space="preserve">
+    <value>Home のフォルダーを読み込めませんでした。</value>
+  </data>
+  <data name="Folder_UnrecognizedNotesOrder" xml:space="preserve">
+    <value>認識できないノートの並べ替え: '{0}'。</value>
+  </data>
+  <data name="Folder_IsTheDefaultFolderItCannot" xml:space="preserve">
+    <value>{0} は既定のフォルダーです。削除できません。</value>
+  </data>
+  <data name="Folder_ThisFolderHasChildFoldersDelete" xml:space="preserve">
+    <value>このフォルダーには子フォルダーがあります。削除できません。</value>
+  </data>
+  <data name="Folder_ThisFolderHasNotesDeleteIs" xml:space="preserve">
+    <value>このフォルダーにはノートがあります。削除できません。</value>
+  </data>
+  <data name="History_UnknownFolder" xml:space="preserve">
+    <value>(不明なフォルダー)</value>
+  </data>
+  <data name="History_DeletedType" xml:space="preserve">
+    <value>(削除された種類)</value>
+  </data>
+  <data name="History_DeletedAttribute" xml:space="preserve">
+    <value>(削除された属性)</value>
+  </data>
+  <data name="History_ThisChangeDidnTTouchThe" xml:space="preserve">
+    <value>この変更はノート自体のデータには触れていません: 比較するものはありません。</value>
+  </data>
+  <data name="History_TheNoteNoLongerExistsIt" xml:space="preserve">
+    <value>ノートはもう存在しません: 現在のノートと比較できません。</value>
+  </data>
+  <data name="History_TheCopyOfTheNoteBefore" xml:space="preserve">
+    <value>この変更前のノートのコピーはもう保持されていません: 現在のノートと比較します。</value>
+  </data>
+  <data name="History_ThisVersion" xml:space="preserve">
+    <value>このバージョン</value>
+  </data>
+  <data name="History_BeforeTheChange" xml:space="preserve">
+    <value>変更前</value>
+  </data>
+  <data name="History_TheNoteNow" xml:space="preserve">
+    <value>現在のノート</value>
+  </data>
+  <data name="History_AfterTheChange" xml:space="preserve">
+    <value>変更後</value>
+  </data>
+  <data name="History_TheNoteWasDeletedItIs" xml:space="preserve">
+    <value>ノートは削除されました: 「削除済みノート」から回復します。</value>
+  </data>
+  <data name="History_ThisIsHowTheNoteIs" xml:space="preserve">
+    <value>これが現在のノートです: 復元するものはありません。</value>
+  </data>
+  <data name="History_TheNoteWasAlreadyAsIn" xml:space="preserve">
+    <value>ノートはすでにそのバージョンのとおりでした。</value>
+  </data>
+  <data name="History_TheTypeOfThatVersionNo" xml:space="preserve">
+    <value>そのバージョンの種類はもう存在しません: ノートは種類を維持します。</value>
+  </data>
+  <data name="History_1AttributeOfThatVersionNo" xml:space="preserve">
+    <value>そのバージョンの属性 1 つがもう存在しないか、ノートの種類のものではありません: 復元されませんでした。</value>
+  </data>
+  <data name="History_AttributesOfThatVersionNoLonger" xml:space="preserve">
+    <value>そのバージョンの属性のうち {0} 件はもう存在しないか、ノートの種類のものではありません: 復元されませんでした。</value>
+  </data>
+  <data name="History_ThisNoteIsNotAmongThe" xml:space="preserve">
+    <value>このノートは復元可能な削除済みノートに含まれていません。</value>
+  </data>
+  <data name="History_ItsTasksResourcesAlarmsAndRelations" xml:space="preserve">
+    <value>そのタスク、リソース、アラーム、関連は回復されません。</value>
+  </data>
+  <data name="History_TheFolderOfTheNoteNo" xml:space="preserve">
+    <value>ノートのフォルダーも Home フォルダーも存在しません。</value>
+  </data>
+  <data name="History_ItsFolderNoLongerExistsIt" xml:space="preserve">
+    <value>そのフォルダーはもう存在しません: {0} にあります。</value>
+  </data>
+  <data name="History_ItsTypeNoLongerExistsIt" xml:space="preserve">
+    <value>その種類はもう存在しません: 種類がありません。</value>
+  </data>
+  <data name="History_1AttributeOfItNoLonger" xml:space="preserve">
+    <value>その属性 1 つがもう存在しないか、その種類のものではありません: 復元されませんでした。</value>
+  </data>
+  <data name="History_AttributesOfItNoLongerExist" xml:space="preserve">
+    <value>その属性のうち {0} 件はもう存在しないか、その種類のものではありません: 復元されませんでした。</value>
+  </data>
+  <data name="History_ItsNumberIsNowAnotherNote" xml:space="preserve">
+    <value>番号 #{0} は別のノートのものになりました: このノートは #{1} です。</value>
+  </data>
+  <data name="History_TheRetentionOfTheHistoryIs" xml:space="preserve">
+    <value>履歴の保持期間は必須です。</value>
+  </data>
+  <data name="Jobs_TheSettingsOfTheBackgroundJobs" xml:space="preserve">
+    <value>バックグラウンド ジョブの設定は必須です。</value>
+  </data>
+  <data name="KAttribute_AnAttributeNamedAlreadyExists" xml:space="preserve">
+    <value>"{0}" という名前の属性はすでに存在します。</value>
+  </data>
+  <data name="KAttribute_CanTDeleteThisAttributeNote" xml:space="preserve">
+    <value>この属性は削除できません: {0} 件のノートがまだ使用しています。</value>
+  </data>
+  <data name="Knowledge_TheCardToWriteIsRequired" xml:space="preserve">
+    <value>書くカードは必須です。</value>
+  </data>
+  <data name="Knowledge_TheAIWroteNothing" xml:space="preserve">
+    <value>AI は何も書きませんでした。</value>
+  </data>
+  <data name="Knowledge_TheModelThatWroteTheCard" xml:space="preserve">
+    <value>カードを書いたモデルは必須です。</value>
+  </data>
+  <data name="Knowledge_TheContradictionToMarkIsRequired" xml:space="preserve">
+    <value>マークする矛盾は必須です。</value>
+  </data>
+  <data name="Knowledge_TheCommentIsTooLongAt" xml:space="preserve">
+    <value>コメントが長すぎます: 最大 {0} 文字です。</value>
+  </data>
+  <data name="Knowledge_ItIsNotACardOf" xml:space="preserve">
+    <value>ナレッジ ベースのカードではありません。</value>
+  </data>
+  <data name="Knowledge_NoNoteTalksAboutTheSubject" xml:space="preserve">
+    <value>カードの主題について書かれたノートはありません: 名前を変更するか、開始点となるノートを指定してください。</value>
+  </data>
+  <data name="Knowledge_WasEditedByHandKNoteDoesn" xml:space="preserve">
+    <value>«{0}» は手動で編集されました: KNote はもう自動で書き直しません。«書き直す» で書き直せます (以前のバージョンは履歴に残ります)。または、KNote が決して変更しない «People's notes» に書いてください。</value>
+  </data>
+  <data name="Knowledge_IsArchivedItIsNotWritten" xml:space="preserve">
+    <value>«{0}» はアーカイブされています: 再び書かれることはありません。</value>
+  </data>
+  <data name="Knowledge_TheMaintenanceOfTheKnowledgeBase" xml:space="preserve">
+    <value>ナレッジ ベースのメンテナンスはカードを書き直しません: 「書き直す」を依頼するのは人だけです。</value>
+  </data>
+  <data name="Knowledge_NothingChangedSinceIsUpTo" xml:space="preserve">
+    <value>{0:yyyy-MM-dd HH:mm} 以降変更はありません: «{1}» は最新です。«書き直す» ですべてのノートから再度書きます。</value>
+  </data>
+  <data name="Knowledge_ThereIsNoNoteToStart" xml:space="preserve">
+    <value>開始点となるノート #{0} がありません (または KNote のノートです)。</value>
+  </data>
+  <data name="Knowledge_TheCardNoLongerHasThat" xml:space="preserve">
+    <value>カードにはもうその矛盾はありません: その間に書き直されました。</value>
+  </data>
+  <data name="Knowledge_WasWrittenAgainMeanwhileBringIt" xml:space="preserve">
+    <value>«{0}» はその間に書き直されました: もう一度更新してください。</value>
+  </data>
+  <data name="Knowledge_LostTheHiddenDataKNoteKeeps" xml:space="preserve">
+    <value>«{0}» は KNote が先頭に保持している非表示のデータを失いました (人が編集しました): «書き直す» でそれを含めて再び書きます。</value>
+  </data>
+  <data name="Knowledge_ChooseACandidateOrASaved" xml:space="preserve">
+    <value>ノートを追加する候補または保存済みの抽出を選択してください。</value>
+  </data>
+  <data name="Knowledge_HasAllThoseNotesAlready" xml:space="preserve">
+    <value>«{0}» には既にそれらのノートがすべてあります。</value>
+  </data>
+  <data name="Knowledge_HasNotesChosenByPeopleAlready" xml:space="preserve">
+    <value>«{0}» には既に人が選んだノートが {1} 件あり、カードが読み取る上限です: これ以上追加できません。</value>
+  </data>
+  <data name="Knowledge_IsAsKNoteWroteItThere" xml:space="preserve">
+    <value>«{0}» は KNote が書いたままです: 保持する編集はありません。</value>
+  </data>
+  <data name="Note_TheFolderIsNotOneOf" xml:space="preserve">
+    <value>フォルダーは Home のフォルダーではありません。</value>
+  </data>
+  <data name="Note_TheResourceFileCouldnTBe" xml:space="preserve">
+    <value>リソース ファイルをサーバーに保存できませんでした (サーバーのログを参照: リソースのフォルダーに権限がない可能性があります)。</value>
+  </data>
+  <data name="Note_TheResourceAndItsFileAre" xml:space="preserve">
+    <value>リソースとそのファイルは必須です。</value>
+  </data>
+  <data name="Note_TheNoteOfTheResourceIs" xml:space="preserve">
+    <value>リソースのノートは必須です。</value>
+  </data>
+  <data name="Note_TheNameOfTheFileIs" xml:space="preserve">
+    <value>ファイルの名前は必須です。</value>
+  </data>
+  <data name="Note_TheNoteOfTheResourceDoes" xml:space="preserve">
+    <value>リソースのノートは存在しません。</value>
+  </data>
+  <data name="Note_TheFolderOfTheResourcesIs" xml:space="preserve">
+    <value>リソースのフォルダーがサーバーで構成されていません。</value>
+  </data>
+  <data name="Note_TheFileIsTooBigAt" xml:space="preserve">
+    <value>ファイルが大きすぎます: 最大 {0} です。</value>
+  </data>
+  <data name="Note_TheFileIsEmpty" xml:space="preserve">
+    <value>ファイルが空です。</value>
+  </data>
+  <data name="Note_AdditionalTextForTheAlarm" xml:space="preserve">
+    <value>(アラームの追加テキスト)</value>
+  </data>
+  <data name="Note_ThisTypeOfRelationIsKNote" xml:space="preserve">
+    <value>この関係の種類は KNote のもの (その提案) です: 別のものを選んでください。</value>
+  </data>
+  <data name="Note_TheseNotesAreAlreadyTracedWith" xml:space="preserve">
+    <value>これらのノートは既に同じ種類でリンクされています (関係は一度しか追加できません)。</value>
+  </data>
+  <data name="Note_TheRangeOfDatesOfThe" xml:space="preserve">
+    <value>カレンダーの日付範囲が無効です。</value>
+  </data>
+  <data name="NoteType_CanTDeleteThisNoteType" xml:space="preserve">
+    <value>このノートの種類は削除できません: {0} 件のノートがまだ使用しています。</value>
+  </data>
+  <data name="Relations_TheLimitOfTheSuggestedRelations" xml:space="preserve">
+    <value>提案された関連の上限は必須です。</value>
+  </data>
+  <data name="Relations_TheNoteIsRequired" xml:space="preserve">
+    <value>ノートは必須です。</value>
+  </data>
+  <data name="Relations_TheSuggestionToConfirmIsRequired" xml:space="preserve">
+    <value>確定する提案は必須です。</value>
+  </data>
+  <data name="Relations_TheSuggestionToDismissIsRequired" xml:space="preserve">
+    <value>却下する提案は必須です。</value>
+  </data>
+  <data name="ResourceContent_ItIsNotAPhotoKNote" xml:space="preserve">
+    <value>KNote が説明できる写真ではありません (PNG、JPEG、GIF、WEBP)。</value>
+  </data>
+  <data name="ResourceContent_ItsDescriptionIsLockedTheAI" xml:space="preserve">
+    <value>説明はロックされています: AI は変更しません。</value>
+  </data>
+  <data name="ResourceContent_TheResourceIsRequired" xml:space="preserve">
+    <value>リソースは必須です。</value>
+  </data>
+  <data name="ResourceContent_TheModelThatWroteTheDescription" xml:space="preserve">
+    <value>説明を書いたモデルは必須です。</value>
+  </data>
+  <data name="ResourceContent_TheAIGaveNoDescription" xml:space="preserve">
+    <value>AI は説明を返しませんでした。</value>
+  </data>
+  <data name="ResourceContent_ItsDescriptionChangedOrWasLocked" xml:space="preserve">
+    <value>AI が作成中に説明が変更またはロックされました: 書き込まれませんでした。</value>
+  </data>
+  <data name="ResourceContent_ChooseWhatToProcess" xml:space="preserve">
+    <value>処理する対象を選択してください。</value>
+  </data>
+  <data name="ResourceContent_TheRunIsNotValid" xml:space="preserve">
+    <value>実行が無効です。</value>
+  </data>
+  <data name="ResourceContent_ItIsNotADocumentKNote" xml:space="preserve">
+    <value>KNote が読み取る文書ではありません (PDF、DOCX、ODT、TXT、MD)。</value>
+  </data>
+  <data name="ResourceContent_ThisInstallationCanTReadDocuments" xml:space="preserve">
+    <value>このインストールではドキュメントを読み取れません。</value>
+  </data>
+  <data name="ResourceContent_TheResourceAndThePageAre" xml:space="preserve">
+    <value>リソースとページは必須です。</value>
+  </data>
+  <data name="ResourceContent_OnlyThePagesOfAPDF" xml:space="preserve">
+    <value>確認できるのは PDF のページだけです。</value>
+  </data>
+  <data name="ResourceContent_TheResourcesOfKNoteSOwn" xml:space="preserve">
+    <value>KNote 自身のノートのリソースは説明されません。</value>
+  </data>
+  <data name="ResourceContent_ItIsNotAPhotoPNG" xml:space="preserve">
+    <value>写真ではありません (PNG、JPEG、GIF、WEBP)。</value>
+  </data>
+  <data name="ResourceContent_OnlyThePagesOfAPDF2" xml:space="preserve">
+    <value>文字起こしされるのは PDF のページだけです。</value>
+  </data>
+  <data name="ResourceContent_TheTranscriptionIsRequiredEmptyFor" xml:space="preserve">
+    <value>文字起こしは必須です (テキストのないページの場合は空)。</value>
+  </data>
+  <data name="ResourceContent_ItsFileWasReplacedWhileThe" xml:space="preserve">
+    <value>ページの文字起こし中にファイルが置き換えられました: 保持されませんでした。</value>
+  </data>
+  <data name="ResourceContent_ItsFileWasReplacedWhileIt" xml:space="preserve">
+    <value>読み取り中にファイルが置き換えられました: もう一度読み取ってください。</value>
+  </data>
+  <data name="ResourceContent_ItsFileWasReplacedWhileIt2" xml:space="preserve">
+    <value>読み取り中にファイルが置き換えられました: もう一度お試しください。</value>
+  </data>
+  <data name="ResourceContent_TheResourceDoesNotExist" xml:space="preserve">
+    <value>リソースは存在しません。</value>
+  </data>
+  <data name="SavedFilter_TheFilterToSaveIsRequired" xml:space="preserve">
+    <value>保存するフィルターは必須です。</value>
+  </data>
+  <data name="SemanticSearch_TheRunOfTheSemanticIndex" xml:space="preserve">
+    <value>セマンティック インデックスの実行は必須です。</value>
+  </data>
+  <data name="SemanticSearch_TheLimitsOfTheUpdateOf" xml:space="preserve">
+    <value>セマンティック インデックスの更新の上限は必須です。</value>
+  </data>
+  <data name="SemanticSearch_TheLimitOfTheMaintenanceOf" xml:space="preserve">
+    <value>セマンティック インデックスのメンテナンスの上限は必須です。</value>
+  </data>
+  <data name="SemanticSearch_TheIndexToRemoveIsRequired" xml:space="preserve">
+    <value>削除するインデックスは必須です。</value>
+  </data>
+  <data name="SemanticSearch_TheIndexIsTheOneOf" xml:space="preserve">
+    <value>インデックス {0} はリポジトリの埋め込みモデルのものです: 削除ではなく再構築されます。</value>
+  </data>
+  <data name="SemanticSearch_TheTextToSearchIsRequired" xml:space="preserve">
+    <value>検索するテキストは必須です。</value>
+  </data>
+  <data name="SemanticSearch_TheTextToSearchIsLonger" xml:space="preserve">
+    <value>検索するテキストが {0} 文字を超えています。</value>
+  </data>
+  <data name="SemanticSearch_TheModelCouldNotCalculateThe" xml:space="preserve">
+    <value>モデル {0} は検索のベクトルを計算できませんでした: {1}</value>
+  </data>
+  <data name="SemanticSearchEvaluation_RowTheNoteDoesNotExist" xml:space="preserve">
+    <value>行 {0}: ノート #{1} は存在しません。</value>
+  </data>
+  <data name="SemanticSearchEvaluation_TheTestQueryIsRequired" xml:space="preserve">
+    <value>テスト クエリは必須です。</value>
+  </data>
+  <data name="SemanticSearchEvaluation_TheTestQueryHasNoExpected" xml:space="preserve">
+    <value>テスト クエリに期待されるノートがありません。</value>
+  </data>
+  <data name="SemanticSearchEvaluation_TheReportIsRequired" xml:space="preserve">
+    <value>レポートは必須です。</value>
+  </data>
+  <data name="Summary_TheDocumentIsRequired" xml:space="preserve">
+    <value>ドキュメントは必須です。</value>
+  </data>
+  <data name="Summary_TheAIGaveNoSummary" xml:space="preserve">
+    <value>AI は要約を返しませんでした。</value>
+  </data>
+  <data name="Summary_TheModelThatWroteTheSummary" xml:space="preserve">
+    <value>要約を書いたモデルは必須です。</value>
+  </data>
+  <data name="Summary_TheModelThatTranslatedIsRequired" xml:space="preserve">
+    <value>翻訳したモデルは必須です。</value>
+  </data>
+  <data name="Summary_ThePartOfTheTranslationIs" xml:space="preserve">
+    <value>翻訳の部分が無効です。</value>
+  </data>
+  <data name="Summary_ThePeriodOfTheSelectionIs" xml:space="preserve">
+    <value>選択の期間は必須です。</value>
+  </data>
+  <data name="Summary_ThePeriodOfTheSummaryIs" xml:space="preserve">
+    <value>要約の期間は必須です。</value>
+  </data>
+  <data name="Summary_TheRequestOfTheExtractionIs" xml:space="preserve">
+    <value>抽出の要求は必須です。</value>
+  </data>
+  <data name="Summary_TheConceptsOfTheExtractionAre" xml:space="preserve">
+    <value>抽出の概念は必須です。</value>
+  </data>
+  <data name="Summary_TheModelThatWroteTheExtraction" xml:space="preserve">
+    <value>抽出を書いたモデルは必須です。</value>
+  </data>
+  <data name="Summary_TheDocumentHasNoTextTo" xml:space="preserve">
+    <value>ドキュメントに要約するテキストがありません: スキャンしたものなら、先にページを文字起こししてください。</value>
+  </data>
+  <data name="Summary_TheDocumentWasReplacedWhileIt" xml:space="preserve">
+    <value>処理中にドキュメントが置き換えられました: 何も保存されていません。</value>
+  </data>
+  <data name="Summary_TheLanguageOfTheTranslationIs" xml:space="preserve">
+    <value>翻訳の言語は必須です。</value>
+  </data>
+  <data name="Summary_TheTranslationIsNotWhereIt" xml:space="preserve">
+    <value>翻訳が中断した位置にありません (ノートまたはドキュメントが変更されました): もう一度開始してください。</value>
+  </data>
+  <data name="Summary_ItIsNotAnExtractionOf" xml:space="preserve">
+    <value>ヘッダー付きの知識の抽出ではありません: 更新できません。</value>
+  </data>
+  <data name="Summary_TheSchedulesAreNotValid" xml:space="preserve">
+    <value>スケジュールが無効です。</value>
+  </data>
+  <data name="Summary_ItsFolderNoLongerExists" xml:space="preserve">
+    <value>«{0}»: そのフォルダーはもう存在しません。</value>
+  </data>
+  <data name="Summary_TheScheduleNoLongerExists" xml:space="preserve">
+    <value>スケジュールはもう存在しません。</value>
+  </data>
+  <data name="Summary_TheScheduleCouldNotBeMarked" xml:space="preserve">
+    <value>スケジュールを今すぐ実行に設定できませんでした: もう一度お試しください。</value>
+  </data>
+  <data name="Summary_TheJobIsTurnedOffIn" xml:space="preserve">
+    <value>ジョブ «{0}» はこのリポジトリで無効になっています (バックグラウンド ジョブ › スケジュール済み): ジョブを有効にすると実行されます。</value>
+  </data>
+  <data name="Summary_ItIsMadeWhenItHas" xml:space="preserve">
+    <value>{0}: あるときに作成されます。</value>
+  </data>
+  <data name="Summary_ItIsMadeByAtIts" xml:space="preserve">
+    <value>次回の実行時に {0} によって、{1} 分以内に作成されます。</value>
+  </data>
+  <data name="Summary_TheResultOfTheScheduledSummary" xml:space="preserve">
+    <value>スケジュールされた要約の結果を保持できませんでした。</value>
+  </data>
+  <data name="SystemValues_TheRepositoryHasNoValid" xml:space="preserve">
+    <value>リポジトリに有効な {0} がありません。</value>
+  </data>
+  <data name="SystemValues_TheRepositoryHasNo" xml:space="preserve">
+    <value>リポジトリに {0} がありません。</value>
+  </data>
+  <data name="SystemValues_TheMarkOfTheCitationsIs" xml:space="preserve">
+    <value>引用のマークは "{0}" か、1 ～ {1} 文字の英字の後に "#" を付けたものです (例: KN#)。</value>
+  </data>
+  <data name="SystemValues_TheRepositoryNameIsRequired" xml:space="preserve">
+    <value>リポジトリ名は必須です。</value>
+  </data>
+  <data name="SystemValues_TheRepositoryNameCannotBeLonger" xml:space="preserve">
+    <value>リポジトリ名は {0} 文字を超えることはできません。</value>
+  </data>
+  <data name="SystemValues_TheRepositorySAIModelsAre" xml:space="preserve">
+    <value>リポジトリの AI モデルは必須です。</value>
+  </data>
+  <data name="SystemValues_TheSystemValueIsManagedBy" xml:space="preserve">
+    <value>システム値 {0}/{1} は {2} が管理しているため、この方法では変更も削除もできません。</value>
+  </data>
+  <data name="User_UserNotAuthenticated" xml:space="preserve">
+    <value>ユーザーが認証されていません</value>
+  </data>
+  <data name="User_TheUserIsNotRegistered" xml:space="preserve">
+    <value>ユーザー '{0}' は登録されていません。</value>
+  </data>
+  <data name="User_ThereIsNoUserToSend" xml:space="preserve">
+    <value>リンクを送信できるユーザーがいません。</value>
+  </data>
+  <data name="User_TheLinkToSetANew" xml:space="preserve">
+    <value>新しいパスワードを設定するリンクが無効か期限切れです。新しいリンクを依頼してください。</value>
+  </data>
+  <data name="User_UsernameIsAlreadyTaken" xml:space="preserve">
+    <value>ユーザー名 "{0}" は既に使われています。</value>
+  </data>
+  <data name="User_EmailIsAlreadyInUse" xml:space="preserve">
+    <value>メール "{0}" はすでに使用されています。</value>
+  </data>
+  <data name="User_ThereIsNoUserSignedIn" xml:space="preserve">
+    <value>サインインしているユーザーがいません。</value>
+  </data>
+  <data name="User_TheUserIsDisabledInThe" xml:space="preserve">
+    <value>ユーザー '{0}' はリポジトリ '{1}' で無効になっています。</value>
+  </data>
+  <data name="User_TheCurrentPasswordIsNotCorrect" xml:space="preserve">
+    <value>現在のパスワードが正しくありません。メールを変更するには必要です。</value>
+  </data>
+  <data name="User_ThePasswordsAreRequired" xml:space="preserve">
+    <value>パスワードは必須です。</value>
+  </data>
+  <data name="User_TheCurrentPasswordIsNotCorrect2" xml:space="preserve">
+    <value>現在のパスワードが正しくありません。</value>
+  </data>
+  <data name="User_TheNewPasswordMustBeDifferent" xml:space="preserve">
+    <value>新しいパスワードは現在のものと異なる必要があります。</value>
+  </data>
+  <data name="HistoryPurge_EmptiedOneCopy" xml:space="preserve">
+    <value>1 件のノートのコピー 1 件を空にしました</value>
+  </data>
+  <data name="HistoryPurge_EmptiedCopiesOfOneNote" xml:space="preserve">
+    <value>1 件のノートのコピー {0} 件を空にしました</value>
+  </data>
+  <data name="HistoryPurge_EmptiedCopiesOfNotes" xml:space="preserve">
+    <value>{1} 件のノートのコピー {0} 件を空にしました</value>
+  </data>
+  <data name="HistoryPurge_OneDeletedNoteEmptied" xml:space="preserve">
+    <value>削除済みノート 1 件を完全に削除</value>
+  </data>
+  <data name="HistoryPurge_DeletedNotesEmptied" xml:space="preserve">
+    <value>{0} 件の削除済みノートを空にしました</value>
+  </data>
+  <data name="HistoryPurge_OneJobRowRemoved" xml:space="preserve">
+    <value>ジョブ行 1 件を削除</value>
+  </data>
+  <data name="HistoryPurge_JobRowsRemoved" xml:space="preserve">
+    <value>{0} 行のジョブを削除しました</value>
+  </data>
+  <data name="IndexRefresh_OneNoteUpToDate" xml:space="preserve">
+    <value>ノート 1 件を更新</value>
+  </data>
+  <data name="IndexRefresh_NotesUpToDate" xml:space="preserve">
+    <value>{0} 件のノートを更新しました</value>
+  </data>
+  <data name="Outcome_Failed" xml:space="preserve">
+    <value>{0} 件失敗</value>
+  </data>
+  <data name="Outcome_FailedNoMessage" xml:space="preserve">
+    <value>失敗</value>
+  </data>
+  <data name="Outcome_OneNoteIndexed" xml:space="preserve">
+    <value>ノート 1 件をインデックス作成</value>
+  </data>
+  <data name="Outcome_NotesIndexed" xml:space="preserve">
+    <value>{0} 件のノートをインデックスに登録しました</value>
+  </data>
+  <data name="Outcome_OneNoteIndexedAgain" xml:space="preserve">
+    <value>ノート 1 件を再インデックス作成</value>
+  </data>
+  <data name="Outcome_NotesIndexedAgain" xml:space="preserve">
+    <value>{0} 件のノートを再びインデックスに登録しました</value>
+  </data>
+  <data name="Outcome_OnePhotoDescribed" xml:space="preserve">
+    <value>写真 1 枚を説明</value>
+  </data>
+  <data name="Outcome_PhotosDescribed" xml:space="preserve">
+    <value>{0} 枚の写真を説明</value>
+  </data>
+  <data name="Outcome_OneDocumentRead" xml:space="preserve">
+    <value>文書 1 件を読み取りました</value>
+  </data>
+  <data name="Outcome_DocumentsRead" xml:space="preserve">
+    <value>{0} 件のドキュメントを読み取り</value>
+  </data>
+  <data name="Outcome_OnePageTranscribed" xml:space="preserve">
+    <value>1 ページを文字起こし</value>
+  </data>
+  <data name="Outcome_PagesTranscribed" xml:space="preserve">
+    <value>{0} ページを文字起こししました</value>
+  </data>
+  <data name="Outcome_OneDocumentSummarized" xml:space="preserve">
+    <value>文書 1 件を要約しました</value>
+  </data>
+  <data name="Outcome_DocumentsSummarized" xml:space="preserve">
+    <value>{0} 件のドキュメントを要約</value>
+  </data>
+  <data name="Outcome_Translation" xml:space="preserve">
+    <value>翻訳</value>
+  </data>
+  <data name="Outcome_PeriodSummary" xml:space="preserve">
+    <value>期間の要約</value>
+  </data>
+  <data name="Outcome_Extraction" xml:space="preserve">
+    <value>抽出</value>
+  </data>
+  <data name="Outcome_KnowledgeCard" xml:space="preserve">
+    <value>ナレッジ カード</value>
+  </data>
+  <data name="Outcome_ExtendedSummary" xml:space="preserve">
+    <value>詳細な要約</value>
+  </data>
+  <data name="Outcome_WhatOfFile" xml:space="preserve">
+    <value>{0} / {1}</value>
+  </data>
+  <data name="Outcome_WhatNote" xml:space="preserve">
+    <value>{0}: ノート #{1}</value>
+  </data>
+  <data name="Outcome_WhatNoteCanceled" xml:space="preserve">
+    <value>{0}: ノート #{1} (キャンセル)</value>
+  </data>
+  <data name="History_FolderGoneStaysIn" xml:space="preserve">
+    <value>そのバージョンのフォルダーはもう存在しません: ノートは {0} に残ります。</value>
+  </data>
+  <data name="History_FolderGoneStaysInItsFolder" xml:space="preserve">
+    <value>そのバージョンのフォルダーはもう存在しません: ノートは自身のフォルダーに残ります。</value>
+  </data>
+  <data name="ChatRoom_OnlyImages" xml:space="preserve">
+    <value>送信できるのは画像だけです ({0})。</value>
+  </data>
+  <data name="User_InUseMessages" xml:space="preserve">
+    <value>{0} 件のアラーム/メッセージ</value>
+  </data>
+  <data name="User_InUseWindows" xml:space="preserve">
+    <value>{0} 個のノート ウィンドウが開いています</value>
+  </data>
+  <data name="User_InUseTasks" xml:space="preserve">
+    <value>{0} 件のタスク</value>
+  </data>
+  <data name="User_CannotDeleteInUse" xml:space="preserve">
+    <value>このユーザーは削除できません: {0} からまだ参照されています。</value>
+  </data>
+</root>

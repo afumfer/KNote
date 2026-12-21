@@ -4,6 +4,7 @@ using KNote.ClientWin.Utils;
 using KNote.Model;
 using KNote.Model.Core;
 using KNote.Model.Dto;
+using KNote.ClientWin.Resources;
 
 namespace KNote.ClientWin.Views;
 
@@ -77,55 +78,55 @@ public class RepositoryExtractionForm : KntForm, IViewExtraction
         _request = new TextBox { Multiline = true, ScrollBars = ScrollBars.Vertical, Height = Px(72), Dock = DockStyle.Fill,
             MaxLength = ExtractionPlanRules.MaxRequestLength, AcceptsReturn = true };
         _request.TextChanged += (s, e) => FieldToCtrl(() => _ctrl.Request = _request.Text);
-        AddRow("Request", _request);
+        AddRow(WinTexts.RepositoryExtraction_Request, _request);
         AddHelpRow(ExtractionSectionRules.RequestHelp);
 
         _format = new ComboBox { DropDownStyle = ComboBoxStyle.DropDownList, Width = Px(180), FormattingEnabled = true };
-        _format.Format += (s, e) => { if (e.ListItem is EnumExtractionFormat format) e.Value = ExtractionDocument.FormatName(format); };
+        _format.Format += (s, e) => { if (e.ListItem is EnumExtractionFormat format) e.Value = KntConst.ExtractionFormat[format]; };
         foreach (var format in ExtractionSectionRules.Formats)
             _format.Items.Add(format);
         _format.SelectedIndexChanged += (s, e) => FieldToCtrl(() => { if (_format.SelectedItem is EnumExtractionFormat format) _ctrl.Format = format; });
-        AddRow("Format", _format);
+        AddRow(WinTexts.RepositoryExtraction_Format, _format);
 
         _words = new NumericUpDown { Minimum = ExtractionDocument.MinWords, Maximum = ExtractionDocument.MaxWords, Increment = 100, Width = Px(90) };
         _words.ValueChanged += (s, e) => FieldToCtrl(() => _ctrl.Words = (int)_words.Value);
-        AddRow("Words", _words);
-        AddHelpRow($"From {ExtractionDocument.MinWords} to {ExtractionDocument.MaxWords:N0}.");
+        AddRow(WinTexts.NotesSearchParamForm_RadioSearchWords, _words);
+        AddHelpRow(string.Format(WinTexts.RepositoryExtraction_FromTo, ExtractionDocument.MinWords, ExtractionDocument.MaxWords));
 
-        AddHeader("Where to search");
+        AddHeader(WinTexts.RepositoryExtraction_WhereToSearch);
         _searchFolder = new Label { AutoSize = true, Margin = Pad(3, 7, 9, 3) };
-        var changeSearchFolder = new Button { Text = "Change…", AutoSize = true, UseVisualStyleBackColor = true };
+        var changeSearchFolder = new Button { Text = WinTexts.RepositoryExtraction_Change, AutoSize = true, UseVisualStyleBackColor = true };
         changeSearchFolder.Click += async (s, e) => await _ctrl.ChooseSearchFolderAsync();
         _allFolders = new Button { Text = ExtractionSectionRules.AllFolders, AutoSize = true, UseVisualStyleBackColor = true };
         _allFolders.Click += (s, e) => _ctrl.ClearSearchFolder();
-        AddRow("Search in", Flow(_searchFolder, changeSearchFolder, _allFolders));
+        AddRow(WinTexts.RepositoryExtraction_SearchIn, Flow(_searchFolder, changeSearchFolder, _allFolders));
         AddHelpRow(ExtractionSectionRules.SearchInHelp);
 
         _from = new DateTimePicker { Format = DateTimePickerFormat.Short, ShowCheckBox = true, Checked = false, Width = Px(130) };
         _to = new DateTimePicker { Format = DateTimePickerFormat.Short, ShowCheckBox = true, Checked = false, Width = Px(130) };
         _from.ValueChanged += (s, e) => FieldToCtrl(() => _ctrl.From = _from.Checked ? _from.Value.Date : null);
         _to.ValueChanged += (s, e) => FieldToCtrl(() => _ctrl.To = _to.Checked ? _to.Value.Date : null);
-        AddRow("Period", Flow(Help("From"), _from, Help("to"), _to));
+        AddRow(WinTexts.RepositoryExtraction_Period, Flow(Help(WinTexts.RepositoryPeriodSummaryForm_LabelFrom), _from, Help(WinTexts.RepositoryExtraction_To), _to));
         AddHelpRow(ExtractionSectionRules.PeriodHelp);
 
-        AddHeader("The extraction");
+        AddHeader(WinTexts.RepositoryExtraction_TheExtraction);
         _saveFolder = new Label { AutoSize = true, Margin = Pad(3, 7, 9, 3) };
-        var changeSaveFolder = new Button { Text = "Change…", AutoSize = true, UseVisualStyleBackColor = true };
+        var changeSaveFolder = new Button { Text = WinTexts.RepositoryExtraction_Change, AutoSize = true, UseVisualStyleBackColor = true };
         changeSaveFolder.Click += async (s, e) => await _ctrl.ChooseSaveFolderAsync();
         _defaultSaveFolder = new Button { Text = ExtractionSectionRules.DefaultSaveFolder, AutoSize = true, UseVisualStyleBackColor = true };
         _defaultSaveFolder.Click += (s, e) => _ctrl.ClearSaveFolder();
-        AddRow("Save in", Flow(_saveFolder, changeSaveFolder, _defaultSaveFolder));
+        AddRow(WinTexts.RepositoryExtraction_SaveIn, Flow(_saveFolder, changeSaveFolder, _defaultSaveFolder));
         AddHelpRow(ExtractionSectionRules.SaveInHelp);
 
         _language = new ComboBox { DropDownStyle = ComboBoxStyle.DropDown, Width = Px(180) };
         _language.Items.AddRange(SummaryTexts.Languages.ToArray<object>());
         _language.TextChanged += (s, e) => FieldToCtrl(() => _ctrl.Language = _language.Text);
-        AddRow("Language", _language);
+        AddRow(WinTexts.LongDocumentSummaryForm_LabelLanguage, _language);
         AddHelpRow(ExtractionSectionRules.LanguageHelp);
 
         _model = new ComboBox { DropDownStyle = ComboBoxStyle.DropDownList, Width = Px(360) };
         _model.SelectedIndexChanged += (s, e) => FieldToCtrl(() => _ctrl.Provider = (_model.SelectedItem as ModelItem)?.Provider);
-        AddRow("Model", _model);
+        AddRow(WinTexts.LongDocumentSummaryForm_LabelModel, _model);
 
         // The estimate, the progress and the buttons, under the fields.
         _estimate = new Label { AutoSize = true, Anchor = AnchorStyles.Left | AnchorStyles.Right, Margin = Pad(3, 16, 3, 4) };
@@ -157,11 +158,11 @@ public class RepositoryExtractionForm : KntForm, IViewExtraction
         _saved = new KntListView { Dock = DockStyle.Fill, Height = Px(200), MultiSelect = false, HideSelection = false, FullRowSelect = true,
             ShowItemToolTips = true, Margin = Pad(3, 4, 3, 4) };
         ListViewStyle.ApplyStandard(_saved);
-        _saved.Columns.Add("Note", Px(60), HorizontalAlignment.Left);
-        _saved.Columns.Add("Topic", Px(300), HorizontalAlignment.Left);
-        _saved.Columns.Add("Date", Px(90), HorizontalAlignment.Left);
-        _saved.Columns.Add("Model", Px(150), HorizontalAlignment.Left);
-        _saved.Columns.Add("Sources", Px(70), HorizontalAlignment.Right);
+        _saved.Columns.Add(WinTexts.AppInfoAlarms_Note, Px(60), HorizontalAlignment.Left);
+        _saved.Columns.Add(WinTexts.DeletedNotes_Topic, Px(300), HorizontalAlignment.Left);
+        _saved.Columns.Add(WinTexts.RepositoryExtraction_Date, Px(90), HorizontalAlignment.Left);
+        _saved.Columns.Add(WinTexts.LongDocumentSummaryForm_LabelModel, Px(150), HorizontalAlignment.Left);
+        _saved.Columns.Add(WinTexts.RepositoryExtraction_Sources, Px(70), HorizontalAlignment.Right);
         _saved.Columns.Add("", Px(260), HorizontalAlignment.Left);
         _saved.Resize += (s, e) => ListViewColumnResizer.FitToContent(_saved, 1);
         _saved.SelectedIndexChanged += (s, e) =>
@@ -293,7 +294,7 @@ public class RepositoryExtractionForm : KntForm, IViewExtraction
         _proposeSaved.Enabled = _ctrl.CanProposeSaved;
         _addSavedToCard.Enabled = _ctrl.CanAddSavedToCard;
         _savedText.Text = _ctrl.SavedError ?? (_ctrl.IsCheckingUpdate ? ExtractionSectionRules.CheckingUpdate
-            : _ctrl.SavedExtractions == null ? "Reading the saved extractions…"
+            : _ctrl.SavedExtractions == null ? WinTexts.RepositoryExtraction_ReadingTheSavedExtractions
             : _ctrl.SavedExtractions.Count == 0 ? ExtractionSectionRules.NoSaved
             : _ctrl.SelectedSaved is { CanUpdate: false } ? ExtractionSectionRules.NoHeader : "");
         _savedText.ForeColor = _ctrl.SavedError != null ? Color.Firebrick : SystemColors.GrayText;

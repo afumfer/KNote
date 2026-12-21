@@ -1,5 +1,6 @@
 using KNote.ClientWin.Core;
 using KNote.Service.Core;
+using KNote.ClientWin.Resources;
 
 namespace KNote.ClientWin.Controllers;
 
@@ -28,7 +29,7 @@ public class NotesSearchParamCtrl : CtrlViewEmbeddableBase<IViewEmbeddable>
 
     public NotesSearchParamCtrl(Store store) : base(store)
     {
-        ControllerName = "Notes search param";
+        ControllerName = WinTexts.NotesSearchParam_NotesSearchParam;
     }
 
     #endregion

@@ -3,6 +3,7 @@ using KNote.Model.Core;
 using KNote.Model.Dto;
 using KNote.Model.Jobs;
 using KNote.Service.Core;
+using KNote.ClientWin.Resources;
 
 namespace KNote.ClientWin.Controllers;
 
@@ -18,7 +19,7 @@ public static class JobNotesOpener
 
     /// <summary>The text of the button: «Open note ...» when it asks which (several notes), «Open note» if not.</summary>
     public static string OpenText(KLogDto row, IReadOnlyCollection<Guid> existingNotes) =>
-        JobLogRules.NotesToOpen(row, existingNotes).Count > 1 ? "Open note ..." : "Open note";
+        JobLogRules.NotesToOpen(row, existingNotes).Count > 1 ? WinTexts.JobNotesOpener_OpenNote : WinTexts.JobNotesOpener_OpenNote2;
 
     /// <summary>The note to open of a row: the only one, or the one chosen (null: none, or the choice was canceled).</summary>
     public static JobNoteDto NoteToOpen(KLogDto row, IReadOnlyCollection<Guid> existingNotes, IViewJobNotesChooser chooser)

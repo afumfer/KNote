@@ -1,0 +1,2853 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <resheader name="resmimetype">
+    <value>text/microsoft-resx</value>
+  </resheader>
+  <resheader name="version">
+    <value>2.0</value>
+  </resheader>
+  <resheader name="reader">
+    <value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <resheader name="writer">
+    <value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <data name="Language_System" xml:space="preserve">
+    <value>Язык системы</value>
+  </data>
+  <data name="Language_SystemWithName" xml:space="preserve">
+    <value>Язык системы ({0})</value>
+  </data>
+  <data name="Language_Title" xml:space="preserve">
+    <value>Язык</value>
+  </data>
+  <data name="Job_TurnedOffInThisRepository" xml:space="preserve">
+    <value>Отключено в этом репозитории</value>
+  </data>
+  <data name="Job_OffOnThisComputer" xml:space="preserve">
+    <value>Выключено на этом компьютере</value>
+  </data>
+  <data name="Job_SomeoneIsUsingTheModelIt" xml:space="preserve">
+    <value>Кто-то использует модель: продолжится после</value>
+  </data>
+  <data name="Job_ItHasNoValidSchedule" xml:space="preserve">
+    <value>У него нет допустимого расписания</value>
+  </data>
+  <data name="Job_OutsideItsWindow" xml:space="preserve">
+    <value>Вне своего окна ({0}–{1})</value>
+  </data>
+  <data name="Job_OutsideItsWindow2" xml:space="preserve">
+    <value>Вне своего окна</value>
+  </data>
+  <data name="Job_TheServerKeepsThisJob" xml:space="preserve">
+    <value>Сервер выполняет это задание</value>
+  </data>
+  <data name="Job_AnotherComputerKeepsThisJob" xml:space="preserve">
+    <value>Другой компьютер удерживает это задание ({0})</value>
+  </data>
+  <data name="Job_Until" xml:space="preserve">
+    <value> до {0:t}</value>
+  </data>
+  <data name="Job_ThisServer" xml:space="preserve">
+    <value>этот сервер</value>
+  </data>
+  <data name="Job_ThisComputer" xml:space="preserve">
+    <value>этот компьютер</value>
+  </data>
+  <data name="Job_TheServer" xml:space="preserve">
+    <value>сервер</value>
+  </data>
+  <data name="Job_AnotherComputer" xml:space="preserve">
+    <value>другой компьютер: {0}</value>
+  </data>
+  <data name="Job_ThisInstallationDoesNotKeepThis" xml:space="preserve">
+    <value>Эта установка пока не выполняет это задание: оно будет повторено через минуту</value>
+  </data>
+  <data name="Job_NeedsTheRoleStaffOrHigher" xml:space="preserve">
+    <value>Требуется роль Staff или выше в этом репозитории</value>
+  </data>
+  <data name="Job_TheRepositoryHasNoRecommendedLLM" xml:space="preserve">
+    <value>У репозитория нет рекомендованной LLM (KNote Atlas › Модели репозитория)</value>
+  </data>
+  <data name="Job_CanTSeeImagesOnlyThe" xml:space="preserve">
+    <value>{0} не видит изображения: обработаны только документы с текстом</value>
+  </data>
+  <data name="Job_TheRepositoryHasNoEmbeddingModel" xml:space="preserve">
+    <value>У репозитория нет модели эмбеддингов (KNote Atlas › Модели репозитория)</value>
+  </data>
+  <data name="Job_TheModelIsNotConfiguredOn" xml:space="preserve">
+    <value>Модель {0} не настроена на этом компьютере</value>
+  </data>
+  <data name="Job_NextRun" xml:space="preserve">
+    <value>Следующий запуск {0:g}</value>
+  </data>
+  <data name="Job_NextInItsLane" xml:space="preserve">
+    <value>Следующая на её дорожке</value>
+  </data>
+  <data name="Job_QueuedInItsLane" xml:space="preserve">
+    <value>В очереди ({0} на её дорожке)</value>
+  </data>
+  <data name="Job_Light" xml:space="preserve">
+    <value>Светлый</value>
+  </data>
+  <data name="Job_BackgroundJobs" xml:space="preserve">
+    <value>Фоновые задания</value>
+  </data>
+  <data name="Job_BackgroundJobs2" xml:space="preserve">
+    <value>Фоновые задания ...</value>
+  </data>
+  <data name="Job_Now" xml:space="preserve">
+    <value>Сейчас</value>
+  </data>
+  <data name="Job_NothingRunsOrWaitsNow" xml:space="preserve">
+    <value>Сейчас ничего не выполняется и не ожидает.</value>
+  </data>
+  <data name="Job_Cancel" xml:space="preserve">
+    <value>Отмена</value>
+  </data>
+  <data name="Job_1JobRunning" xml:space="preserve">
+    <value>1 задание выполняется</value>
+  </data>
+  <data name="Job_JobsRunning" xml:space="preserve">
+    <value>выполняется заданий: {0}</value>
+  </data>
+  <data name="Job_KNoteSBackgroundJobsClickTo" xml:space="preserve">
+    <value>Фоновые задания KNote: щёлкните, чтобы их увидеть.</value>
+  </data>
+  <data name="Job_HistoryPurge" xml:space="preserve">
+    <value>Очистка истории</value>
+  </data>
+  <data name="Job_EmailAlarms" xml:space="preserve">
+    <value>Оповещения по эл. почте</value>
+  </data>
+  <data name="Job_AlarmsCheck" xml:space="preserve">
+    <value>Проверка оповещений</value>
+  </data>
+  <data name="Job_SemanticIndex" xml:space="preserve">
+    <value>Семантический индекс</value>
+  </data>
+  <data name="Job_SemanticIndexQuickUpdate" xml:space="preserve">
+    <value>Семантический индекс, быстрое обновление</value>
+  </data>
+  <data name="Job_SemanticIndexMaintenance" xml:space="preserve">
+    <value>Обслуживание семантического индекса</value>
+  </data>
+  <data name="Job_ProcessPendingResources" xml:space="preserve">
+    <value>Обработать ожидающие ресурсы</value>
+  </data>
+  <data name="Job_PhotosAndDocuments" xml:space="preserve">
+    <value>Фото и документы</value>
+  </data>
+  <data name="Job_SuggestedRelations" xml:space="preserve">
+    <value>Предложенные связи</value>
+  </data>
+  <data name="Job_ScheduledSummaries" xml:space="preserve">
+    <value>Запланированные сводки</value>
+  </data>
+  <data name="Job_KnowledgeBase" xml:space="preserve">
+    <value>База знаний</value>
+  </data>
+  <data name="Job_SummariesExtractionsAndCards" xml:space="preserve">
+    <value>Сводки, извлечения и карточки</value>
+  </data>
+  <data name="Job_AlarmNotices" xml:space="preserve">
+    <value>Уведомления об оповещениях</value>
+  </data>
+  <data name="Job_AskedFor" xml:space="preserve">
+    <value>Запрошено</value>
+  </data>
+  <data name="Job_Maintenance" xml:space="preserve">
+    <value>Обслуживание</value>
+  </data>
+  <data name="Job_WhenIdle" xml:space="preserve">
+    <value>При простое</value>
+  </data>
+  <data name="Job_Running" xml:space="preserve">
+    <value>Выполняется</value>
+  </data>
+  <data name="Job_Running2" xml:space="preserve">
+    <value>Выполняется · {0}</value>
+  </data>
+  <data name="Job_Queued" xml:space="preserve">
+    <value>В очереди</value>
+  </data>
+  <data name="Job_Waiting" xml:space="preserve">
+    <value>Ожидание</value>
+  </data>
+  <data name="Job_Waiting2" xml:space="preserve">
+    <value>Ожидание · {0}</value>
+  </data>
+  <data name="Job_Of" xml:space="preserve">
+    <value>{0:N0} из {1:N0}</value>
+  </data>
+  <data name="Job_Scheduled" xml:space="preserve">
+    <value>Запланировано</value>
+  </data>
+  <data name="Job_ThisRepositoryHasNoScheduledJobs" xml:space="preserve">
+    <value>В этом репозитории нет запланированных заданий.</value>
+  </data>
+  <data name="Job_RunNow" xml:space="preserve">
+    <value>Запустить сейчас</value>
+  </data>
+  <data name="Job_RunsTheJobNowWithoutWaiting" xml:space="preserve">
+    <value>Запускает задание сейчас, не дожидаясь расписания (ProjectManager и выше).</value>
+  </data>
+  <data name="Job_Settings" xml:space="preserve">
+    <value>Настройки ...</value>
+  </data>
+  <data name="Job_TheScheduleOfTheJobsOf" xml:space="preserve">
+    <value>Расписание заданий этого репозитория (Admin).</value>
+  </data>
+  <data name="Job_ScheduledJobsSettings" xml:space="preserve">
+    <value>Параметры запланированных заданий</value>
+  </data>
+  <data name="Job_TheSettingsOfTheScheduledJobs" xml:space="preserve">
+    <value>Параметры запланированных заданий сохранены.</value>
+  </data>
+  <data name="Job_AskedForItIsInThe" xml:space="preserve">
+    <value>Запрошено: это в панели, вкладка «Сейчас».</value>
+  </data>
+  <data name="Job_AnotherInstallationRunsThisJobIt" xml:space="preserve">
+    <value>Это задание выполняет другая установка: отсюда его нельзя запустить или настроить.</value>
+  </data>
+  <data name="Job_ThisComputer2" xml:space="preserve">
+    <value>Этот компьютер</value>
+  </data>
+  <data name="Job_ThisServer2" xml:space="preserve">
+    <value>Этот сервер</value>
+  </data>
+  <data name="Job_TheServer2" xml:space="preserve">
+    <value>Сервер</value>
+  </data>
+  <data name="Job_AnotherComputer2" xml:space="preserve">
+    <value>Другой компьютер</value>
+  </data>
+  <data name="Job_AnotherInstallation" xml:space="preserve">
+    <value>Другая установка</value>
+  </data>
+  <data name="Job_NobodyNowTheFirstInstallationThat" xml:space="preserve">
+    <value>Сейчас никто: его возьмёт первая проверившая установка</value>
+  </data>
+  <data name="Job_AutosaveOfTheNotes" xml:space="preserve">
+    <value>Автосохранение заметок</value>
+  </data>
+  <data name="Job_ThisBrowser" xml:space="preserve">
+    <value>Этот браузер</value>
+  </data>
+  <data name="Job_TheWebSOwnTaskThis" xml:space="preserve">
+    <value>Собственная задача веб-приложения: этот браузер проверяет оповещения приложения, пока в нём открыт KNote (Staff и выше). Это не задание сервера.</value>
+  </data>
+  <data name="Job_NotYet" xml:space="preserve">
+    <value>Ещё нет</value>
+  </data>
+  <data name="Job_Off" xml:space="preserve">
+    <value>Выкл.</value>
+  </data>
+  <data name="Job_BackgroundWorkOnThisComputer" xml:space="preserve">
+    <value>Фоновая работа на этом компьютере</value>
+  </data>
+  <data name="Job_TheAutomaticWorkOfKNoteAtlas" xml:space="preserve">
+    <value>Автоматическая работа KNote Atlas с ИИ (поддержание индекса в актуальном состоянии...) выполняется на этом компьютере. То, что просит человек, выполняется всегда.</value>
+  </data>
+  <data name="Job_HHMm24HoursForExample" xml:space="preserve">
+    <value>ЧЧ:мм, 24 часа (например, 03:00).</value>
+  </data>
+  <data name="Job_From1To10080Minutes" xml:space="preserve">
+    <value>От 1 до 10 080 минут (7 дней).</value>
+  </data>
+  <data name="Job_HHMmBothOrNoneFor" xml:space="preserve">
+    <value>ЧЧ:мм, оба или ни одного (например, с 22:00 до 06:00). Пусто: в любое время.</value>
+  </data>
+  <data name="Job_OnlyWithEveryNMinutes" xml:space="preserve">
+    <value>Только при "Каждые N минут".</value>
+  </data>
+  <data name="Job_EveryDayAt" xml:space="preserve">
+    <value>Каждый день в {0}</value>
+  </data>
+  <data name="Job_NoSchedule" xml:space="preserve">
+    <value>Нет расписания</value>
+  </data>
+  <data name="Job_EveryMinute" xml:space="preserve">
+    <value>Каждую минуту</value>
+  </data>
+  <data name="Job_EveryHour" xml:space="preserve">
+    <value>Каждый час</value>
+  </data>
+  <data name="Job_EveryHours" xml:space="preserve">
+    <value>Каждые {0} ч</value>
+  </data>
+  <data name="Job_EveryMinutes" xml:space="preserve">
+    <value>Каждые {0} мин</value>
+  </data>
+  <data name="Job_NothingToDo" xml:space="preserve">
+    <value>Делать нечего</value>
+  </data>
+  <data name="Job_Done" xml:space="preserve">
+    <value>Готово</value>
+  </data>
+  <data name="Job_DoneMoreLeft" xml:space="preserve">
+    <value>Готово, осталось ещё</value>
+  </data>
+  <data name="Job_Failed" xml:space="preserve">
+    <value>Ошибка</value>
+  </data>
+  <data name="Job_Canceled" xml:space="preserve">
+    <value>Отменено</value>
+  </data>
+  <data name="Job_EverySecond" xml:space="preserve">
+    <value>Каждую секунду</value>
+  </data>
+  <data name="Job_EverySeconds" xml:space="preserve">
+    <value>Каждые {0} с</value>
+  </data>
+  <data name="Job_JustNow" xml:space="preserve">
+    <value>только что</value>
+  </data>
+  <data name="Job_MinAgo" xml:space="preserve">
+    <value>{0} мин назад</value>
+  </data>
+  <data name="Job_HAgo" xml:space="preserve">
+    <value>{0} ч назад</value>
+  </data>
+  <data name="Job_Log" xml:space="preserve">
+    <value>Журнал</value>
+  </data>
+  <data name="Job_NoBackgroundJobDidAnythingIn" xml:space="preserve">
+    <value>За последние 7 дней ни одно фоновое задание ничего не сделало в этом репозитории.</value>
+  </data>
+  <data name="Job_OneRowForTheRunsOf" xml:space="preserve">
+    <value>Одна строка на запуски задания за день в одной установке, по инициатору; у сбоя своя строка. Запуски, которым нечего делать, не записываются.</value>
+  </data>
+  <data name="Job_1RowInTheLastDays" xml:space="preserve">
+    <value>1 строка за последние {0} дн.</value>
+  </data>
+  <data name="Job_RowsInTheLastDays" xml:space="preserve">
+    <value>строк за последние {1} дн.: {0:N0}</value>
+  </data>
+  <data name="Job_BackgroundJob" xml:space="preserve">
+    <value>Фоновое задание</value>
+  </data>
+  <data name="Job_1NoticeDelivered" xml:space="preserve">
+    <value>1 уведомление доставлено</value>
+  </data>
+  <data name="Job_NoticesDelivered" xml:space="preserve">
+    <value>доставлено уведомлений: {0:N0}</value>
+  </data>
+  <data name="Summary_ExtendedSummary" xml:space="preserve">
+    <value>Расширенная сводка</value>
+  </data>
+  <data name="Summary_ExtendedSummaryOfTheDocument" xml:space="preserve">
+    <value>Расширенная сводка документа...</value>
+  </data>
+  <data name="Summary_Estimate" xml:space="preserve">
+    <value>Оценить</value>
+  </data>
+  <data name="Summary_Generate" xml:space="preserve">
+    <value>Создать</value>
+  </data>
+  <data name="Summary_OpenTheNote" xml:space="preserve">
+    <value>Открыть заметку</value>
+  </data>
+  <data name="Summary_TranscribeThemFirst" xml:space="preserve">
+    <value>Сначала расшифруйте их</value>
+  </data>
+  <data name="Summary_EmptyTheLanguageOfTheDocument" xml:space="preserve">
+    <value>Пусто: язык документа.</value>
+  </data>
+  <data name="Summary_TheAIReadsTheWholeDocument" xml:space="preserve">
+    <value>ИИ читает весь документ по частям и пишет его расширенную сводку в новую заметку рядом с заметкой документа и связанную с ней. Заметка документа не меняется.</value>
+  </data>
+  <data name="Summary_AnExtendedSummaryIsBeingWritten" xml:space="preserve">
+    <value>Пишется расширенная сводка: работа продолжится, если вы закроете это окно.</value>
+  </data>
+  <data name="Summary_UpdatingTheSearchIndexWaitUntil" xml:space="preserve">
+    <value>Обновляется поисковый индекс: дождитесь окончания.</value>
+  </data>
+  <data name="Summary_YouAlreadyHaveExtendedSummariesTranslations" xml:space="preserve">
+    <value>У вас уже {0} расширенных сводок, переводов, сводок за период или извлечений в очереди или выполняются: дождитесь окончания одного из них.</value>
+  </data>
+  <data name="Summary_ItWillStartAfter1Job" xml:space="preserve">
+    <value>Начнётся после 1 задания очереди ИИ.</value>
+  </data>
+  <data name="Summary_ItWillStartAfterJobsOf" xml:space="preserve">
+    <value>Начнётся после заданий очереди ИИ: {0}.</value>
+  </data>
+  <data name="Summary_QueuedNumberInTheAIQueue" xml:space="preserve">
+    <value>в очереди, номер {0} в очереди ИИ</value>
+  </data>
+  <data name="Summary_QueuedInTheAIQueue" xml:space="preserve">
+    <value>в очереди ИИ</value>
+  </data>
+  <data name="Summary_TranslateDocument" xml:space="preserve">
+    <value>Перевести документ</value>
+  </data>
+  <data name="Summary_TranslateTheWholeDocument" xml:space="preserve">
+    <value>Перевести весь документ...</value>
+  </data>
+  <data name="Summary_Continue" xml:space="preserve">
+    <value>Продолжить</value>
+  </data>
+  <data name="Summary_TheLanguageToTranslateItInto" xml:space="preserve">
+    <value>Язык, на который нужно перевести.</value>
+  </data>
+  <data name="Summary_TheAITranslatesTheWholeDocument" xml:space="preserve">
+    <value>ИИ переводит весь документ постранично в текст новой заметки рядом с заметкой документа и связанной с ней. Заметка документа не меняется. Если он остановится, «Продолжить» продолжит работу.</value>
+  </data>
+  <data name="Summary_ATranslationIsBeingWrittenIt" xml:space="preserve">
+    <value>Пишется перевод: работа продолжится, если вы закроете это окно.</value>
+  </data>
+  <data name="Summary_PeriodSummary" xml:space="preserve">
+    <value>Сводка за период</value>
+  </data>
+  <data name="Summary_ASummaryIsBeingWrittenIt" xml:space="preserve">
+    <value>Пишется сводка: работа продолжится, если вы уйдёте с этой страницы или закроете окно.</value>
+  </data>
+  <data name="Summary_EmptyThePeriodAndTheSubject" xml:space="preserve">
+    <value>Пусто: период и тема фильтров.</value>
+  </data>
+  <data name="Summary_EmptyTheLanguageOfTheNotes" xml:space="preserve">
+    <value>Пусто: язык заметок.</value>
+  </data>
+  <data name="Summary_ConceptAttributes" xml:space="preserve">
+    <value>Атрибуты понятия</value>
+  </data>
+  <data name="Summary_TheIndexByConceptGroupsThe" xml:space="preserve">
+    <value>Индекс «По понятию» группирует заметки по значениям этих атрибутов, и ИИ их читает.</value>
+  </data>
+  <data name="Summary_FromTo" xml:space="preserve">
+    <value>С {0} по {1:N0}.</value>
+  </data>
+  <data name="Summary_ExtractKnowledge" xml:space="preserve">
+    <value>Извлечь знания</value>
+  </data>
+  <data name="Summary_AnExtractionIsBeingWrittenIt" xml:space="preserve">
+    <value>Пишется извлечение: работа продолжится, если вы уйдёте с этой страницы или закроете окно.</value>
+  </data>
+  <data name="Summary_KnowledgeCard" xml:space="preserve">
+    <value>Карточка знаний</value>
+  </data>
+  <data name="Summary_ACardIsBeingWrittenIt" xml:space="preserve">
+    <value>Пишется карточка: работа продолжится, если вы уйдёте с этой страницы или закроете окно.</value>
+  </data>
+  <data name="Summary_NotFinishedNote" xml:space="preserve">
+    <value>Не завершено: {0}, {1} (заметка #{2}).</value>
+  </data>
+  <data name="Summary_ThereIsATranslationIntoNot" xml:space="preserve">
+    <value>Есть незавершённый перевод на {0} (заметка #{1}, {2}).&#xA;&#xA;Продолжить его вместо того, чтобы начинать новый? (Нет: начать новый.)</value>
+  </data>
+  <data name="Summary_Pages1Of" xml:space="preserve">
+    <value>страницы 1–{0} из {1}</value>
+  </data>
+  <data name="Summary_PartOfThePage1Of" xml:space="preserve">
+    <value>часть страницы 1 из {0}</value>
+  </data>
+  <data name="Summary_OfParts" xml:space="preserve">
+    <value>{0} из {1} частей</value>
+  </data>
+  <data name="Summary_ShortAboutWords" xml:space="preserve">
+    <value>Кратко (около {0} слов)</value>
+  </data>
+  <data name="Summary_LongAboutWords" xml:space="preserve">
+    <value>Длинный (около {0:N0} слов)</value>
+  </data>
+  <data name="Summary_MediumAboutWords" xml:space="preserve">
+    <value>Средний (около {0} слов)</value>
+  </data>
+  <data name="Summary_PagesCharactersToTheModel" xml:space="preserve">
+    <value>{0} стр., {1:N0} символов: {2} для модели.</value>
+  </data>
+  <data name="Summary_CharactersToTheModel" xml:space="preserve">
+    <value>{0:N0} симв.: {1} для модели.</value>
+  </data>
+  <data name="Summary_AboutWith" xml:space="preserve">
+    <value>О {0} с {1}.</value>
+  </data>
+  <data name="Summary_NoTimeYetItsFirstTranslation" xml:space="preserve">
+    <value>{0}: времени пока нет, первый перевод покажет темп.</value>
+  </data>
+  <data name="Summary_NoTimeYetItsFirstExtended" xml:space="preserve">
+    <value>{0}: времени пока нет, первая расширенная сводка покажет темп.</value>
+  </data>
+  <data name="Summary_ItGoesOnFromThePage" xml:space="preserve">
+    <value>Продолжается со страницы {0}.</value>
+  </data>
+  <data name="Summary_TheWholeDocumentIsSentTo" xml:space="preserve">
+    <value>Весь документ отправляется поставщику, который за это берёт плату.</value>
+  </data>
+  <data name="Summary_TheWholeDocumentIsSentTo2" xml:space="preserve">
+    <value>Весь документ отправляется {0}, который за это берёт плату.</value>
+  </data>
+  <data name="Summary_NoNoteToReadToThe" xml:space="preserve">
+    <value>Нет заметок для чтения: {0} в модель.</value>
+  </data>
+  <data name="Summary_ToReadCharactersToTheModel" xml:space="preserve">
+    <value>{0} для чтения, {1:N0} символов: {2} для модели.</value>
+  </data>
+  <data name="Summary_NoTimeYet" xml:space="preserve">
+    <value>{0}: времени пока нет.</value>
+  </data>
+  <data name="Summary_CharactersInWhatHappenedToThe" xml:space="preserve">
+    <value>{0}, {1:N0} символов, {2} в «Что произошло»: {3} для модели.</value>
+  </data>
+  <data name="Summary_NoTimeYetItsFirstPeriod" xml:space="preserve">
+    <value>{0}: времени пока нет, первая сводка за период покажет темп.</value>
+  </data>
+  <data name="Summary_FirstTheAIIsAskedAbout" xml:space="preserve">
+    <value>Сначала ИИ спрашивают о 1 сомнительной заметке (в этих вызовах).</value>
+  </data>
+  <data name="Summary_FirstTheAIIsAskedAbout2" xml:space="preserve">
+    <value>Сначала ИИ спрашивают о сомнительных заметках: {0} (в этих вызовах).</value>
+  </data>
+  <data name="Summary_Concepts" xml:space="preserve">
+    <value>Понятия: {0}.</value>
+  </data>
+  <data name="Summary_SearchedOnlyByWords" xml:space="preserve">
+    <value>Искали только по словам: {0}</value>
+  </data>
+  <data name="Summary_TheSearchIndexIsBeingUpdated" xml:space="preserve">
+    <value>Поисковый индекс обновляется: самые новые изменения могут быть ещё не найдены.</value>
+  </data>
+  <data name="Summary_ToReadOfFound" xml:space="preserve">
+    <value>{0} для чтения из {1:N0} найденных</value>
+  </data>
+  <data name="Summary_LeftOutByTheLimitOf" xml:space="preserve">
+    <value> ({0:N0} пропущено из-за лимита {1})</value>
+  </data>
+  <data name="Summary_CharactersToTheModel2" xml:space="preserve">
+    <value>{0}, {1:N0} символов: {2} для модели.</value>
+  </data>
+  <data name="Summary_SearchingForFoundNoNote" xml:space="preserve">
+    <value>Поиск {0} не нашёл ни одной заметки.</value>
+  </data>
+  <data name="Summary_NoTimeYetItsFirstPeriod2" xml:space="preserve">
+    <value>{0}: времени пока нет, первая сводка за период или извлечение покажет темп.</value>
+  </data>
+  <data name="Summary_ScannedPagesWithoutTextAreLeft" xml:space="preserve">
+    <value>Сканированные страницы без текста пропускаются ({0}: {1}). Сначала расшифруйте их, чтобы включить и их.</value>
+  </data>
+  <data name="Summary_WaitingInTheQueue" xml:space="preserve">
+    <value>Ожидает в очереди ({0})</value>
+  </data>
+  <data name="Summary_WaitingInTheQueue2" xml:space="preserve">
+    <value>Ожидает в очереди</value>
+  </data>
+  <data name="Summary_PreparingTheNotes" xml:space="preserve">
+    <value>Подготовка заметок</value>
+  </data>
+  <data name="Summary_Preparing" xml:space="preserve">
+    <value>Подготовка</value>
+  </data>
+  <data name="Summary_PreparingTheDocument" xml:space="preserve">
+    <value>Подготовка документа</value>
+  </data>
+  <data name="Summary_FindingTheNotesOfTheCard" xml:space="preserve">
+    <value>Поиск заметок карточки</value>
+  </data>
+  <data name="Summary_FindingTheNotesAboutTheRequest" xml:space="preserve">
+    <value>Поиск заметок по запросу</value>
+  </data>
+  <data name="Summary_AskingTheAIAboutTheDoubtful" xml:space="preserve">
+    <value>Опрос ИИ о сомнительных заметках: {0} из {1}</value>
+  </data>
+  <data name="Summary_ReadingTheNotesOf" xml:space="preserve">
+    <value>Чтение заметок: {0} из {1}</value>
+  </data>
+  <data name="Summary_ReadingTheDocumentOf" xml:space="preserve">
+    <value>Чтение документа: {0} из {1}</value>
+  </data>
+  <data name="Summary_JoiningItsNotesOf" xml:space="preserve">
+    <value>Объединение её заметок: {0} из {1}</value>
+  </data>
+  <data name="Summary_WritingTheSummaryOf" xml:space="preserve">
+    <value>Написание сводки: {0} из {1}</value>
+  </data>
+  <data name="Summary_WritingTheExtraction" xml:space="preserve">
+    <value>Написание извлечения</value>
+  </data>
+  <data name="Summary_WritingTheCard" xml:space="preserve">
+    <value>Написание карточки</value>
+  </data>
+  <data name="Summary_WritingTheExtendedSummary" xml:space="preserve">
+    <value>Написание расширенной сводки</value>
+  </data>
+  <data name="Summary_SavingTheNote" xml:space="preserve">
+    <value>Сохранение заметки</value>
+  </data>
+  <data name="Summary_TranslatingPageOf" xml:space="preserve">
+    <value>Перевод: страница {0} из {1}</value>
+  </data>
+  <data name="Summary_TranslatingPartOf" xml:space="preserve">
+    <value>Перевод: часть {0} из {1}</value>
+  </data>
+  <data name="Summary_CanceledWhatWasTranslatedIsIn" xml:space="preserve">
+    <value>Отменено: переведённое находится в заметке #{0}; «Продолжить» продолжает с ней.</value>
+  </data>
+  <data name="Summary_CanceledNothingWasKept" xml:space="preserve">
+    <value>Отменено: ничего не сохранено.</value>
+  </data>
+  <data name="Summary_ItFailedWhatWasTranslatedIs" xml:space="preserve">
+    <value>Ошибка: {0} Переведённое находится в заметке #{1}.</value>
+  </data>
+  <data name="Summary_ItFailed" xml:space="preserve">
+    <value>Ошибка: {0}</value>
+  </data>
+  <data name="Summary_AboutLeft" xml:space="preserve">
+    <value> · осталось около {0}</value>
+  </data>
+  <data name="Summary_Min" xml:space="preserve">
+    <value>{0:0} мин</value>
+  </data>
+  <data name="Summary_1Call" xml:space="preserve">
+    <value>1 вызов</value>
+  </data>
+  <data name="Summary_Calls" xml:space="preserve">
+    <value>вызовов: {0}</value>
+  </data>
+  <data name="Summary_1Note" xml:space="preserve">
+    <value>1 заметка</value>
+  </data>
+  <data name="Summary_Notes" xml:space="preserve">
+    <value>заметок: {0:N0}</value>
+  </data>
+  <data name="Summary_1Part" xml:space="preserve">
+    <value>1 часть</value>
+  </data>
+  <data name="Summary_Parts" xml:space="preserve">
+    <value>частей: {0}</value>
+  </data>
+  <data name="Summary_TheNotesAreSentToThe" xml:space="preserve">
+    <value>Заметки отправляются поставщику, который за это берёт плату.</value>
+  </data>
+  <data name="Summary_TheNotesAreSentToWhich" xml:space="preserve">
+    <value>Заметки отправляются {0}, который за это берёт плату.</value>
+  </data>
+  <data name="Summary_DoneTheTranslationIsInThe" xml:space="preserve">
+    <value>Готово: перевод в заметке #{0}.</value>
+  </data>
+  <data name="Summary_DoneTheSummaryIsInThe" xml:space="preserve">
+    <value>Готово: сводка в заметке #{0}.</value>
+  </data>
+  <data name="Summary_DoneTheExtractionIsInThe" xml:space="preserve">
+    <value>Готово: извлечение в заметке #{0}.</value>
+  </data>
+  <data name="Summary_DoneTheCardIsInThe" xml:space="preserve">
+    <value>Готово: карточка в заметке #{0}.</value>
+  </data>
+  <data name="Summary_DoneTheExtendedSummaryIsIn" xml:space="preserve">
+    <value>Готово: расширенная сводка в заметке #{0}.</value>
+  </data>
+  <data name="ResourceProcessing_DescribeWithAI" xml:space="preserve">
+    <value>Описать с помощью ИИ</value>
+  </data>
+  <data name="ResourceProcessing_TheAIDescribesThePhotosAnd" xml:space="preserve">
+    <value>ИИ описывает фото и пишет краткие сводки документов заметок, у которых нет собственного описания, KNote читает текст ещё не прочитанных документов, а ИИ расшифровывает их сканированные страницы, чтобы поиск находил их по тому, что они показывают или говорят. То, что человек написал и заблокировал, никогда не меняется, и ничто из этого не меняет дату заметки.</value>
+  </data>
+  <data name="ResourceProcessing_PhotosDescribeThem" xml:space="preserve">
+    <value>Фото: описать их</value>
+  </data>
+  <data name="ResourceProcessing_DocumentsReadTheirTextAndWrite" xml:space="preserve">
+    <value>Документы: прочитать их текст и написать их краткую сводку</value>
+  </data>
+  <data name="ResourceProcessing_ScannedPagesTranscribeThemSlowSome" xml:space="preserve">
+    <value>Сканированные страницы: расшифровать (медленно: несколько секунд на страницу)</value>
+  </data>
+  <data name="ResourceProcessing_AlsoThePagesWithTheText" xml:space="preserve">
+    <value>Также страницы с текстом старого распознавания (слой OCR), обычно хуже</value>
+  </data>
+  <data name="ResourceProcessing_LeaveThemAsTheyAreNot" xml:space="preserve">
+    <value>Оставить как есть (без описания)</value>
+  </data>
+  <data name="ResourceProcessing_KeepThemAndLockThem" xml:space="preserve">
+    <value>Оставить и заблокировать</value>
+  </data>
+  <data name="ResourceProcessing_ReplaceThemWithTheAIS" xml:space="preserve">
+    <value>Заменить их описаниями ИИ, написанными на их основе (нельзя отменить)</value>
+  </data>
+  <data name="ResourceProcessing_PhotosWithoutADescriptionOfTheir" xml:space="preserve">
+    <value>Фото: {0} без собственного описания · {1} с описанием, написанным человеком, не заблокированным. Документы: {2} без собственного описания · {3} с описанием, написанным человеком, не заблокированным · {4} ещё не прочитано. Сканированные страницы: {5} для расшифровки</value>
+  </data>
+  <data name="ResourceProcessing_WithAnOCRLayer" xml:space="preserve">
+    <value> ({0} со слоем OCR)</value>
+  </data>
+  <data name="ResourceProcessing_In" xml:space="preserve">
+    <value> в {0}.</value>
+  </data>
+  <data name="ResourceProcessing_PerPhoto" xml:space="preserve">
+    <value>{0} за фото</value>
+  </data>
+  <data name="ResourceProcessing_PerDocument" xml:space="preserve">
+    <value>{0} за документ</value>
+  </data>
+  <data name="ResourceProcessing_PerPage" xml:space="preserve">
+    <value>{0} за страницу</value>
+  </data>
+  <data name="ResourceProcessing_LastRun" xml:space="preserve">
+    <value>Последний запуск: {0:g}</value>
+  </data>
+  <data name="ResourceProcessing_And" xml:space="preserve">
+    <value>{0} и {1}</value>
+  </data>
+  <data name="ResourceProcessing_HasADescriptionWrittenByA" xml:space="preserve">
+    <value>У {0} есть описание, написанное человеком, не заблокированное. Его нельзя отличить от написанного вручную:</value>
+  </data>
+  <data name="ResourceProcessing_HaveADescriptionWrittenByA" xml:space="preserve">
+    <value>У {0} есть описание, написанное человеком, не заблокированное. Их нельзя отличить от написанных вручную:</value>
+  </data>
+  <data name="ResourceProcessing_Describes" xml:space="preserve">
+    <value>описывает {0}</value>
+  </data>
+  <data name="ResourceProcessing_Transcribes" xml:space="preserve">
+    <value>расшифровывает {0}</value>
+  </data>
+  <data name="ResourceProcessing_WritesTheShortSummaryOf" xml:space="preserve">
+    <value>пишет краткую сводку {0}</value>
+  </data>
+  <data name="ResourceProcessing_TheAIWithTheModel" xml:space="preserve">
+    <value>ИИ {0} моделью {1}.</value>
+  </data>
+  <data name="ResourceProcessing_KNoteReadsTheTextOfFirst" xml:space="preserve">
+    <value> KNote сначала читает текст {0} (без ИИ)</value>
+  </data>
+  <data name="ResourceProcessing_AndTheirScannedPagesAreTranscribed" xml:space="preserve">
+    <value>, и их отсканированные страницы тоже расшифровываются.</value>
+  </data>
+  <data name="ResourceProcessing_ItShouldTakeAbout" xml:space="preserve">
+    <value> Это должно занять около {0}.</value>
+  </data>
+  <data name="ResourceProcessing_DescriptionsWrittenByPeopleAreLocked" xml:space="preserve">
+    <value> {0} описаний, написанных людьми, заблокированы, чтобы их сохранить.</value>
+  </data>
+  <data name="ResourceProcessing_IsAPaidModelTheseAre" xml:space="preserve">
+    <value> {0} — платная модель: эти {1} отправляются её поставщику.</value>
+  </data>
+  <data name="ResourceProcessing_YouCanGoOnWorkingMeanwhile" xml:space="preserve">
+    <value>{0}{1}{2}{3}{4} Тем временем можно продолжать работу; при отмене сделанное сохраняется.</value>
+  </data>
+  <data name="ResourceProcessing_Position" xml:space="preserve">
+    <value> (позиция {0})</value>
+  </data>
+  <data name="ResourceProcessing_OneRunOfKNoteAtlasAt" xml:space="preserve">
+    <value>: одновременно один запуск KNote Atlas.</value>
+  </data>
+  <data name="ResourceProcessing_Preparing" xml:space="preserve">
+    <value>Подготовка…</value>
+  </data>
+  <data name="ResourceProcessing_ReadingDocumentsOf" xml:space="preserve">
+    <value>Чтение документов: {0} из {1}</value>
+  </data>
+  <data name="ResourceProcessing_TranscribingScannedPagesOf" xml:space="preserve">
+    <value>Расшифровка отсканированных страниц: {0} из {1}</value>
+  </data>
+  <data name="ResourceProcessing_ShortSummariesOfDocumentsOf" xml:space="preserve">
+    <value>Краткие сводки документов: {0} из {1}</value>
+  </data>
+  <data name="ResourceProcessing_DescribingPhotosOf" xml:space="preserve">
+    <value>Описание фото: {0} из {1}</value>
+  </data>
+  <data name="ResourceProcessing_DoneIn" xml:space="preserve">
+    <value>Готово: {0} за {1}</value>
+  </data>
+  <data name="ResourceProcessing_CanceledAfterWhatIsDoneIs" xml:space="preserve">
+    <value>Отменено после {0}{1}: сделанное сохраняется.</value>
+  </data>
+  <data name="ResourceProcessing_Failed" xml:space="preserve">
+    <value>Ошибка: {0}</value>
+  </data>
+  <data name="ResourceProcessing_1ResourceFailedTriedAgainIn" xml:space="preserve">
+    <value>1 ресурс не обработан (будет повторён при следующем запуске):</value>
+  </data>
+  <data name="ResourceProcessing_ResourcesFailedTriedAgainInThe" xml:space="preserve">
+    <value>Ресурсов с ошибкой: {0} (будут повторены в следующем запуске):</value>
+  </data>
+  <data name="ResourceProcessing_Described" xml:space="preserve">
+    <value>описано: {0}</value>
+  </data>
+  <data name="ResourceProcessing_WithAShortSummary" xml:space="preserve">
+    <value>{0} с краткой сводкой</value>
+  </data>
+  <data name="ResourceProcessing_Read" xml:space="preserve">
+    <value>прочитано: {0}</value>
+  </data>
+  <data name="ResourceProcessing_Transcribed" xml:space="preserve">
+    <value>расшифровано: {0}</value>
+  </data>
+  <data name="ResourceProcessing_And2" xml:space="preserve">
+    <value> и </value>
+  </data>
+  <data name="ResourceProcessing_Locked" xml:space="preserve">
+    <value> · {0} заблокировано</value>
+  </data>
+  <data name="ResourceProcessing_ScannedWaitingForTranscription" xml:space="preserve">
+    <value> · {0} отсканировано, ожидают расшифровки</value>
+  </data>
+  <data name="ResourceProcessing_ThatCanTBeRead" xml:space="preserve">
+    <value> · {0} нельзя прочитать</value>
+  </data>
+  <data name="ResourceProcessing_NotAvailableHere" xml:space="preserve">
+    <value> · {0} здесь недоступны</value>
+  </data>
+  <data name="ResourceProcessing_1Photo" xml:space="preserve">
+    <value>1 фото</value>
+  </data>
+  <data name="ResourceProcessing_Photos" xml:space="preserve">
+    <value>фото: {0}</value>
+  </data>
+  <data name="ResourceProcessing_1Document" xml:space="preserve">
+    <value>1 документ</value>
+  </data>
+  <data name="ResourceProcessing_Documents" xml:space="preserve">
+    <value>документов: {0}</value>
+  </data>
+  <data name="ResourceProcessing_1ScannedPage" xml:space="preserve">
+    <value>1 отсканированная страница</value>
+  </data>
+  <data name="ResourceProcessing_ScannedPages" xml:space="preserve">
+    <value>отсканированных страниц: {0}</value>
+  </data>
+  <data name="SemanticIndex_BeingRebuiltTheOldVectorsAre" xml:space="preserve">
+    <value>Перестраивается (пока используются старые векторы)</value>
+  </data>
+  <data name="SemanticIndex_Ready" xml:space="preserve">
+    <value>Готово</value>
+  </data>
+  <data name="SemanticIndex_BeingCreatedNotFinishedTheNext" xml:space="preserve">
+    <value>Создаётся (не завершено: следующий запуск продолжит)</value>
+  </data>
+  <data name="SemanticIndex_NotCreated" xml:space="preserve">
+    <value>Не создано</value>
+  </data>
+  <data name="SemanticIndex_1NoteIsNotUpTo" xml:space="preserve">
+    <value>1 заметка не актуальна в семантическом индексе: она может отсутствовать в результатах или находиться по прежнему содержимому.</value>
+  </data>
+  <data name="SemanticIndex_NotesAreNotUpToDate" xml:space="preserve">
+    <value>Заметок, не актуальных в семантическом индексе: {0}. Они могут отсутствовать в результатах или находиться по прежнему содержимому.</value>
+  </data>
+  <data name="SemanticIndex_TheOthersAreBeingBroughtUp" xml:space="preserve">
+    <value> Остальные обновляются в фоне: «{0}», когда закончится.</value>
+  </data>
+  <data name="SemanticIndex_ItIsBeingBroughtUpTo" xml:space="preserve">
+    <value> Он обновляется в фоне: «{0}», когда закончится.</value>
+  </data>
+  <data name="SemanticIndex_TheyAreBeingBroughtUpTo" xml:space="preserve">
+    <value> Они обновляются в фоне: «{0}», когда закончится.</value>
+  </data>
+  <data name="SemanticIndex_ItWaitsForTheFullIndexing" xml:space="preserve">
+    <value> Она ждёт полной индексации (документы ещё не прочитаны, слишком длинные или здесь несколько раз не удались).</value>
+  </data>
+  <data name="SemanticIndex_TheyWaitForTheFullIndexing" xml:space="preserve">
+    <value> Они ждут полной индексации (документы ещё не прочитаны, слишком длинные или здесь несколько раз не удались).</value>
+  </data>
+  <data name="SemanticIndex_1OfThemWaitsForThe" xml:space="preserve">
+    <value> 1 из них ждёт полной индексации (документы ещё не прочитаны, слишком длинные или здесь несколько раз не удались).</value>
+  </data>
+  <data name="SemanticIndex_OfThemWaitForTheFull" xml:space="preserve">
+    <value> {0} из них ждут полной индексации (документы ещё не прочитаны, слишком длинные или здесь несколько раз не удались).</value>
+  </data>
+  <data name="SemanticIndex_AnAdminCanBringTheIndex" xml:space="preserve">
+    <value> Admin может обновить индекс в KNote Atlas › Семантический индекс.</value>
+  </data>
+  <data name="SemanticIndex_Besides1NoteHasDocumentsWhose" xml:space="preserve">
+    <value> Кроме того, у 1 заметки есть документы, файла которых нет в этой установке.</value>
+  </data>
+  <data name="SemanticIndex_BesidesNotesHaveDocumentsWhoseFile" xml:space="preserve">
+    <value> Кроме того, у {0} заметок есть документы, файла которых нет в этой установке.</value>
+  </data>
+  <data name="SemanticIndex_SearchAgain" xml:space="preserve">
+    <value>Искать снова</value>
+  </data>
+  <data name="SemanticIndex_TheFirstSearchAfterStartingKNote" xml:space="preserve">
+    <value>Первый поиск после запуска KNote читает векторы индекса и загружает модель: это занимает больше времени.</value>
+  </data>
+  <data name="SemanticIndex_TheSemanticIndexHasBeenBrought" xml:space="preserve">
+    <value>Семантический индекс обновлён.</value>
+  </data>
+  <data name="SemanticIndex_ThisNoteIsBeingBroughtUp" xml:space="preserve">
+    <value>Эта заметка обновляется в семантическом индексе: похожие на неё заметки могут измениться.</value>
+  </data>
+  <data name="SemanticIndex_ThisNoteIsNotInThe" xml:space="preserve">
+    <value>Этой заметки ещё нет в семантическом индексе.</value>
+  </data>
+  <data name="SemanticIndex_ThisNoteIsNotInThe2" xml:space="preserve">
+    <value>Этой заметки ещё нет в семантическом индексе: она обновляется, повторите попытку через минуту.</value>
+  </data>
+  <data name="SemanticIndex_SomeNotesAreBeingBroughtUp" xml:space="preserve">
+    <value>Некоторые заметки обновляются в семантическом индексе: «Говорит о…» может измениться по окончании.</value>
+  </data>
+  <data name="SemanticIndex_TheIndexMaintenanceBringsItUp" xml:space="preserve">
+    <value>Обслуживание индекса ({0}) обновит её: повторите поиск через несколько минут.</value>
+  </data>
+  <data name="SemanticIndex_TheIndexMaintenanceBringsThemUp" xml:space="preserve">
+    <value>Обслуживание индекса ({0}) обновит их: повторите поиск через несколько минут.</value>
+  </data>
+  <data name="SemanticIndex_ThisNoteIsNotUpTo" xml:space="preserve">
+    <value>Эта заметка не актуальна в семантическом индексе: обслуживание индекса ({0}) обновит её, и похожие на неё заметки могут измениться.</value>
+  </data>
+  <data name="SemanticIndex_ThisNoteIsNotInThe3" xml:space="preserve">
+    <value>Этой заметки ещё нет в семантическом индексе: обслуживание индекса ({0}) добавит её, повторите попытку через несколько минут.</value>
+  </data>
+  <data name="SemanticIndex_SomeNotesAreNotUpTo" xml:space="preserve">
+    <value>Некоторые заметки не актуальны в семантическом индексе: обслуживание индекса ({0}) обновит их, и «Говорит о…» может измениться.</value>
+  </data>
+  <data name="SemanticIndex_UpdateIndex" xml:space="preserve">
+    <value>Обновить индекс</value>
+  </data>
+  <data name="SemanticIndex_BringsTheWholeSemanticIndexUp" xml:space="preserve">
+    <value>Обновляет весь семантический индекс, как «Обновить сейчас» в KNote Atlas › Семантический индекс, в фоне (можно продолжать работу) и ищет снова по завершении.</value>
+  </data>
+  <data name="SemanticIndex_BringTheWholeSemanticIndexOf" xml:space="preserve">
+    <value>Обновить сейчас весь семантический индекс репозитория? Это выполняется в фоне, как «Обновить сейчас» в KNote Atlas › Семантический индекс: можно продолжать работу, а поиск повторится по завершении. С платной моделью тексты заметок отправляются её поставщику.</value>
+  </data>
+  <data name="SemanticIndex_OfNotesIndexedPendingFragments" xml:space="preserve">
+    <value>Проиндексировано {0} из {1} заметок · ожидает {2} · фрагментов {3}</value>
+  </data>
+  <data name="SemanticIndex_LastCompleteCreation" xml:space="preserve">
+    <value>Последнее полное создание: {0:g}</value>
+  </data>
+  <data name="SemanticIndex_OneIndexIsCreatedAtA" xml:space="preserve">
+    <value>: одновременно создаётся один индекс.</value>
+  </data>
+  <data name="SemanticIndex_RebuildingOfNotes" xml:space="preserve">
+    <value>Перестроение: {0} из {1} заметок</value>
+  </data>
+  <data name="SemanticIndex_IndexingOfNotes" xml:space="preserve">
+    <value>Индексирование: {0} из {1} заметок</value>
+  </data>
+  <data name="SemanticIndex_DoneNotesIn" xml:space="preserve">
+    <value>Готово: заметок {0} за {1}</value>
+  </data>
+  <data name="SemanticIndex_DocumentsNotAvailableHere" xml:space="preserve">
+    <value> · {0} документов здесь недоступны</value>
+  </data>
+  <data name="SemanticIndex_CanceledAfterNotesWhatIsDone" xml:space="preserve">
+    <value>Отменено после {0} заметок: сделанное сохраняется.</value>
+  </data>
+  <data name="SemanticIndex_NotesFailedTheyAreTriedAgain" xml:space="preserve">
+    <value>Заметок с ошибкой: {0} (будут повторены в следующем запуске):</value>
+  </data>
+  <data name="SemanticIndex_RebuildTheSemanticIndex" xml:space="preserve">
+    <value>Перестроить семантический индекс</value>
+  </data>
+  <data name="SemanticIndex_CreateTheSemanticIndex" xml:space="preserve">
+    <value>Создать семантический индекс</value>
+  </data>
+  <data name="SemanticIndex_UpdateTheSemanticIndex" xml:space="preserve">
+    <value>Обновить семантический индекс</value>
+  </data>
+  <data name="SemanticIndex_IsAPaidModelTheContent" xml:space="preserve">
+    <value> {0} — платная модель: содержимое этих заметок отправляется её поставщику.</value>
+  </data>
+  <data name="SemanticIndex_KNoteCalculatesAgainTheMeaningOf" xml:space="preserve">
+    <value>KNote заново вычисляет смысл заметок ({0}) с моделью {1}.</value>
+  </data>
+  <data name="SemanticIndex_KNoteCalculatesTheMeaningOfNotes" xml:space="preserve">
+    <value>KNote вычисляет смысл заметок ({0}) с моделью {1}.</value>
+  </data>
+  <data name="SemanticIndex_YouCanGoOnWorkingMeanwhile" xml:space="preserve">
+    <value>{0}{1}{2} Тем временем можно продолжать работу; при отмене сделанное сохраняется.</value>
+  </data>
+  <data name="Document_ReadDocument" xml:space="preserve">
+    <value>Прочитать документ</value>
+  </data>
+  <data name="Document_ReadAgain" xml:space="preserve">
+    <value>Прочитать снова</value>
+  </data>
+  <data name="Document_ScannedPageTranscriptionPending" xml:space="preserve">
+    <value>Сканированная страница: ожидает расшифровки</value>
+  </data>
+  <data name="Document_ItsTranscriptionComesLaterMeanwhileThe" xml:space="preserve">
+    <value>Её расшифровка появится позже; пока что — текст её слоя OCR, если он есть.</value>
+  </data>
+  <data name="Document_TheDocumentHasBeenReadAlready" xml:space="preserve">
+    <value>Документ уже прочитан. Прочитать его снова на случай, если KNote теперь прочтёт его лучше?</value>
+  </data>
+  <data name="Document_NothingWasReadFromIt" xml:space="preserve">
+    <value>Из него ничего не прочитано.</value>
+  </data>
+  <data name="Document_NotReadYetReadItTo" xml:space="preserve">
+    <value>Ещё не прочитан. Прочитайте его, чтобы увидеть текст и находить его по содержанию.</value>
+  </data>
+  <data name="Document_ReadWithScannedPagesPendingTranscription" xml:space="preserve">
+    <value>Прочитан, есть сканированные страницы, ожидающие расшифровки.</value>
+  </data>
+  <data name="Document_ItCanTBeReadIt" xml:space="preserve">
+    <value>Его нельзя прочитать: он защищён, зашифрован или повреждён.</value>
+  </data>
+  <data name="Document_Pages" xml:space="preserve">
+    <value> {0} стр.</value>
+  </data>
+  <data name="Document_ReadOfThemScanned" xml:space="preserve">
+    <value>Прочитано:{0}, из них сканированных: {1}. {2}</value>
+  </data>
+  <data name="Document_Page" xml:space="preserve">
+    <value>Страница {0}</value>
+  </data>
+  <data name="Document_TranscribeScannedPages" xml:space="preserve">
+    <value>Расшифровать отсканированные страницы</value>
+  </data>
+  <data name="Document_AutomaticTranscription" xml:space="preserve">
+    <value>Автоматическая расшифровка</value>
+  </data>
+  <data name="Document_WrittenByTheAIFromThe" xml:space="preserve">
+    <value>Написано ИИ по отсканированной странице: на странице плохого качества возможны ошибки.</value>
+  </data>
+  <data name="Document_SeeTheOriginalPage" xml:space="preserve">
+    <value>Посмотреть исходную страницу</value>
+  </data>
+  <data name="Document_ThereAreNoScannedPagesTo" xml:space="preserve">
+    <value>В этом документе нет сканированных страниц для расшифровки.</value>
+  </data>
+  <data name="Document_TheAITranscribesOfThisDocument" xml:space="preserve">
+    <value>ИИ расшифровывает {0} этого документа моделью {1}, одну за другой.</value>
+  </data>
+  <data name="Document_IsAPaidModelThePages" xml:space="preserve">
+    <value> {0} — платная модель: страницы отправляются её поставщику.</value>
+  </data>
+  <data name="Document_EachPageIsKeptAsSoon" xml:space="preserve">
+    <value> Каждая страница сохраняется сразу после расшифровки: при отмене они сохраняются, и можно продолжить позже.</value>
+  </data>
+  <data name="Document_TranscribingPageOf" xml:space="preserve">
+    <value>Расшифровка страницы {0} из {1}…</value>
+  </data>
+  <data name="Document_CanceledAfterTranscribedWhatIsDone" xml:space="preserve">
+    <value>Отменено после {0} расшифрованных: сделанное сохраняется.</value>
+  </data>
+  <data name="Document_OfScannedPagesTranscribed" xml:space="preserve">
+    <value>Расшифровано {0} из {1} отсканированных страниц.</value>
+  </data>
+  <data name="Document_ItsShortSummaryWasWrittenToo" xml:space="preserve">
+    <value> Её краткая сводка тоже написана.</value>
+  </data>
+  <data name="Document_ShowingPages1Of" xml:space="preserve">
+    <value>Показаны страницы 1–{0} из {1}.</value>
+  </data>
+  <data name="Document_CopyToDescription" xml:space="preserve">
+    <value>Копировать в описание</value>
+  </data>
+  <data name="Document_CopyTheSelectedTextToThe" xml:space="preserve">
+    <value>Копировать выделенный текст в описание заметки, в позицию курсора</value>
+  </data>
+  <data name="Document_SelectSomeTextOfTheDocument" xml:space="preserve">
+    <value>Сначала выделите текст документа.</value>
+  </data>
+  <data name="Document_CopiedToTheDescriptionSaveThe" xml:space="preserve">
+    <value>Скопировано в описание: сохраните заметку, чтобы сохранить это.</value>
+  </data>
+  <data name="ScheduledSummary_MonthlyDayAt" xml:space="preserve">
+    <value>Ежемесячно, {0}-го числа в {1}</value>
+  </data>
+  <data name="ScheduledSummary_WeeklyAt" xml:space="preserve">
+    <value>Еженедельно, {0} в {1}</value>
+  </data>
+  <data name="ScheduledSummary_AskedToRunNow" xml:space="preserve">
+    <value>Запрошен немедленный запуск</value>
+  </data>
+  <data name="ScheduledSummary_RunningSince" xml:space="preserve">
+    <value>Выполняется с {0}{1}</value>
+  </data>
+  <data name="ScheduledSummary_Done" xml:space="preserve">
+    <value>Готово {0}{1}</value>
+  </data>
+  <data name="ScheduledSummary_Note" xml:space="preserve">
+    <value>, заметка {0}</value>
+  </data>
+  <data name="ScheduledSummary_EmailedTo" xml:space="preserve">
+    <value>, отправлено по почте на {0}</value>
+  </data>
+  <data name="ScheduledSummary_Failed" xml:space="preserve">
+    <value>Ошибка {0}{1}</value>
+  </data>
+  <data name="ScheduledSummary_AttemptOf" xml:space="preserve">
+    <value> (попытка {0} из {1})</value>
+  </data>
+  <data name="ScheduledSummary_AskedToRunNow2" xml:space="preserve">
+    <value>{0} · запрошен запуск сейчас</value>
+  </data>
+  <data name="ScheduledSummary_NoteBB" xml:space="preserve">
+    <value>, заметка &lt;b&gt;{0}&lt;/b&gt;</value>
+  </data>
+  <data name="ScheduledSummary_DOCTYPEHtmlHtmlHeadMetaCharset" xml:space="preserve">
+    <value>&lt;!DOCTYPE html&gt;&lt;html&gt;&lt;head&gt;&lt;meta charset="utf-8"&gt;&lt;/head&gt;&lt;body style="font-family:Segoe UI,Arial,sans-serif"&gt;&lt;p style="color:#555"&gt;Запланированная сводка «{0}» репозитория «{1}», {2} - {3}{4}.&lt;/p&gt;&lt;hr&gt;</value>
+  </data>
+  <data name="ScheduledSummary_PeriodSummariesThatKNoteMakesBy" xml:space="preserve">
+    <value>Сводки за период, которые KNote делает сам и отправляет по эл. почте: еженедельные (предыдущая неделя, с понедельника по воскресенье) или ежемесячные (предыдущий месяц), во время установки, которая держит задание «Запланированные сводки» (Фоновые задания). Новое расписание начинается в ближайшее время запуска; «Запустить сейчас» сразу делает его последний период. Сводка занимает модель на несколько минут: планируйте их на ночь.</value>
+  </data>
+  <data name="ScheduledSummary_OnlyAProjectManagerOrAnAdmin" xml:space="preserve">
+    <value>Только ProjectManager или Admin планирует сводки.</value>
+  </data>
+  <data name="ScheduledSummary_AskedItIsMadeInA" xml:space="preserve">
+    <value>Запрошено: выполнится через мгновение, и результат появится здесь.</value>
+  </data>
+  <data name="ScheduledSummary_AllFolders" xml:space="preserve">
+    <value>Все папки</value>
+  </data>
+  <data name="ScheduledSummary_TheScheduledSummariesCouldNotBe" xml:space="preserve">
+    <value>Не удалось прочитать запланированные сводки.</value>
+  </data>
+  <data name="ScheduledSummary_NoScheduledSummaryIsMadeUntil" xml:space="preserve">
+    <value>{0}: плановая сводка не создаётся, пока его нет.</value>
+  </data>
+  <data name="ScheduledSummary_MadeWithTheRepositorySRecommended" xml:space="preserve">
+    <value>Сделано рекомендованной LLM репозитория, {0}.</value>
+  </data>
+  <data name="ScheduledSummary_NotSent" xml:space="preserve">
+    <value>Не отправлено: {0}</value>
+  </data>
+  <data name="ScheduledSummary_NotEmailed" xml:space="preserve">
+    <value>Не отправлено по эл. почте</value>
+  </data>
+  <data name="ScheduledSummary_DeleteTheScheduledSummaryTheSummaries" xml:space="preserve">
+    <value>Удалить запланированную сводку - {0} -? Созданные ею сводки сохранятся.</value>
+  </data>
+  <data name="ScheduledSummary_SeparatedByCommasSemicolonsOrLines" xml:space="preserve">
+    <value>Через запятые, точки с запятой или строки; не более {0}. Пусто: сводка хранится только в её заметке.</value>
+  </data>
+  <data name="ScheduledSummary_Name" xml:space="preserve">
+    <value>Имя</value>
+  </data>
+  <data name="ScheduledSummary_AScheduleNeedsAName" xml:space="preserve">
+    <value>Расписанию нужно имя.</value>
+  </data>
+  <data name="ScheduledSummary_TheNameIsLongerThanCharacters" xml:space="preserve">
+    <value>Имя «{0}…» длиннее {1} символов.</value>
+  </data>
+  <data name="ScheduledSummary_ThereIsAlreadyAScheduleNamed" xml:space="preserve">
+    <value>Уже есть расписание с именем «{0}».</value>
+  </data>
+  <data name="ScheduledSummary_TheSchedule" xml:space="preserve">
+    <value>Расписание</value>
+  </data>
+  <data name="ScheduledSummary_TheFrequencyIsNotValid" xml:space="preserve">
+    <value>{0}: недопустимая частота.</value>
+  </data>
+  <data name="ScheduledSummary_TheDayOfTheWeekIs" xml:space="preserve">
+    <value>{0}: недопустимый день недели.</value>
+  </data>
+  <data name="ScheduledSummary_TheDayOfTheMonthGoes" xml:space="preserve">
+    <value>{0}: день месяца — от {1} до {2}.</value>
+  </data>
+  <data name="ScheduledSummary_TheTimeIsNotValid" xml:space="preserve">
+    <value>{0}: недопустимое время.</value>
+  </data>
+  <data name="ScheduledSummary_EmailAddressesAtMost" xml:space="preserve">
+    <value>{0}: не более {1} адресов эл. почты.</value>
+  </data>
+  <data name="ScheduledSummary_NotValidEmailAddress" xml:space="preserve">
+    <value>{0}: недопустимый адрес эл. почты: {1}.</value>
+  </data>
+  <data name="ScheduledSummary_NotValidEmailAddresses" xml:space="preserve">
+    <value>{0}: недопустимые адреса эл. почты: {1}.</value>
+  </data>
+  <data name="ScheduledSummary_SchedulesAtMost" xml:space="preserve">
+    <value>не более {0} расписаний.</value>
+  </data>
+  <data name="ScheduledSummary_AScheduleIsEmpty" xml:space="preserve">
+    <value>Расписание пусто.</value>
+  </data>
+  <data name="ScheduledSummary_TwoSchedulesHaveTheSameId" xml:space="preserve">
+    <value>У двух расписаний одинаковый идентификатор.</value>
+  </data>
+  <data name="PeriodSummary_NoNoteOfTheSelectionGoes" xml:space="preserve">
+    <value>Ни одна заметка из выборки не попадает в сводку: измените период или фильтры.</value>
+  </data>
+  <data name="History_NoChanges" xml:space="preserve">
+    <value>Нет изменений</value>
+  </data>
+  <data name="History_1Change" xml:space="preserve">
+    <value>1 изменение</value>
+  </data>
+  <data name="History_Changes" xml:space="preserve">
+    <value>изменений: {0}</value>
+  </data>
+  <data name="History_FromTo" xml:space="preserve">
+    <value>{0} с {1} по {2}</value>
+  </data>
+  <data name="History_Notes" xml:space="preserve">
+    <value>Заметки</value>
+  </data>
+  <data name="History_Folders" xml:space="preserve">
+    <value>Папки</value>
+  </data>
+  <data name="History_NoteTypes" xml:space="preserve">
+    <value>Типы заметок</value>
+  </data>
+  <data name="History_Attributes" xml:space="preserve">
+    <value>Атрибуты</value>
+  </data>
+  <data name="History_RelationTypes" xml:space="preserve">
+    <value>Типы связей</value>
+  </data>
+  <data name="History_Users" xml:space="preserve">
+    <value>Пользователи</value>
+  </data>
+  <data name="History_Settings" xml:space="preserve">
+    <value>Настройки</value>
+  </data>
+  <data name="History_Created" xml:space="preserve">
+    <value>Создано</value>
+  </data>
+  <data name="History_Updated" xml:space="preserve">
+    <value>Обновлено</value>
+  </data>
+  <data name="History_Deleted" xml:space="preserve">
+    <value>Удалено</value>
+  </data>
+  <data name="History_Restored" xml:space="preserve">
+    <value>Восстановлено</value>
+  </data>
+  <data name="History_Removed" xml:space="preserve">
+    <value>Удалено</value>
+  </data>
+  <data name="History_Ran" xml:space="preserve">
+    <value>Выполнено</value>
+  </data>
+  <data name="History_TheVersionsAreEmptiedInEach" xml:space="preserve">
+    <value>Версии очищаются в каждой заметке при её следующем сохранении, а версии удалённых заметок — когда удаляется другая заметка или открывается репозиторий. Очищенную версию вернуть нельзя.</value>
+  </data>
+  <data name="History_AllTheVersionsMonthsOlderOnes" xml:space="preserve">
+    <value>Все версии: {0} → {1} мес. Для более старых сохраняется одна в день.</value>
+  </data>
+  <data name="History_OneVersionADayMonthsOlder" xml:space="preserve">
+    <value>Одна версия в день: {0} → {1} мес. Более старые сохраняют одну в месяц.</value>
+  </data>
+  <data name="History_VersionsPerNoteTheOldestOnes" xml:space="preserve">
+    <value>Версий на заметку: {0} → {1}. Самые старые сверх этого числа очищаются.</value>
+  </data>
+  <data name="History_DaysInTheDeletedNotesNotes" xml:space="preserve">
+    <value>Дни в удалённых заметках: {0} → {1}. Заметки, удалённые раньше, больше нельзя восстановить.</value>
+  </data>
+  <data name="History_DaysOfTheBackgroundJobsLog" xml:space="preserve">
+    <value>Дни журнала фоновых заданий: {0} → 0. Задания больше не записываются, а их строки удаляются.</value>
+  </data>
+  <data name="History_DaysOfTheBackgroundJobsLog2" xml:space="preserve">
+    <value>Дни журнала фоновых заданий: {0} → {1}. Более старые строки заданий удаляются.</value>
+  </data>
+  <data name="History_LargestNoteCopiedMBBiggerNotes" xml:space="preserve">
+    <value>Самая большая копируемая заметка: {0} → {1} МБ. Более крупные заметки будут записываться без копии.</value>
+  </data>
+  <data name="History_ThisChangeIsNotInThe" xml:space="preserve">
+    <value>Этого изменения нет в истории заметки.</value>
+  </data>
+  <data name="History_TheCopyOfThisVersionIs" xml:space="preserve">
+    <value>Копия этой версии больше не хранится.</value>
+  </data>
+  <data name="History_IncludesLaterChangesUpToThe" xml:space="preserve">
+    <value>Включает более поздние изменения, до {0}: промежуточные копии не сохранялись.</value>
+  </data>
+  <data name="HistoryRowStates_Recoverable" xml:space="preserve">
+    <value>Можно восстановить</value>
+  </data>
+  <data name="HistoryRowStates_RecoverableByStaffAndUp" xml:space="preserve">
+    <value>Могут восстановить Staff и выше</value>
+  </data>
+  <data name="HistoryRowStates_CanTBeRecovered" xml:space="preserve">
+    <value>Нельзя восстановить</value>
+  </data>
+  <data name="HistoryRowStates_OnlyNoted" xml:space="preserve">
+    <value>Только записывать</value>
+  </data>
+  <data name="HistoryRowStates_TheNoteNow" xml:space="preserve">
+    <value>Заметка сейчас</value>
+  </data>
+  <data name="HistoryRowStates_IncludesLaterChanges" xml:space="preserve">
+    <value>Включает более поздние изменения</value>
+  </data>
+  <data name="HistoryRowStates_CanTBeRestored" xml:space="preserve">
+    <value>Нельзя восстановить</value>
+  </data>
+  <data name="HistoryRowStates_TheNoteIsInTheDeleted" xml:space="preserve">
+    <value>Заметка находится среди удалённых: «Восстановить удалённые заметки ...» возвращает её до этого дня.</value>
+  </data>
+  <data name="HistoryRowStates_TheNoteIsInTheDeleted2" xml:space="preserve">
+    <value>Заметка находится среди удалённых: пользователь с ролью Staff или выше может её восстановить.</value>
+  </data>
+  <data name="HistoryRowStates_TheNoteWasDeletedAndIts" xml:space="preserve">
+    <value>Заметка удалена, и её копия больше не хранится: её нельзя восстановить.</value>
+  </data>
+  <data name="HistoryRowStates_FoldersNoteTypesAttributesRelationTypes" xml:space="preserve">
+    <value>Папки, типы заметок, атрибуты, типы связей, пользователи и настройки: их изменения только записываются, восстановить их нельзя.</value>
+  </data>
+  <data name="HistoryRowStates_TheNoteAsItWasAfter" xml:space="preserve">
+    <value>Заметка после этого изменения такая же, как сейчас: восстанавливать нечего.</value>
+  </data>
+  <data name="HistoryRowStates_RestoringItBringsBackALater" xml:space="preserve">
+    <value>Её восстановление возвращает более позднюю версию: промежуточные копии больше не хранятся.</value>
+  </data>
+  <data name="HistoryRowStates_ThereIsNoCopyOfThe" xml:space="preserve">
+    <value>Нет копии заметки после этого изменения, или это её удаление: её нельзя восстановить.</value>
+  </data>
+  <data name="ExtractionSection_AskForWhatYouWantTo" xml:space="preserve">
+    <value>Спросите, что хотите узнать: ИИ разбивает это на понятия, KNote находит заметки, где о них говорится (по смыслу, по словам и на шаг дальше — связанные с ними или процитированные ими), и ИИ пишет, что в них сказано, в новой заметке со ссылками на них. Заметки не меняются.</value>
+  </data>
+  <data name="ExtractionSection_WhatYouWantToKnowAs" xml:space="preserve">
+    <value>Что вы хотите узнать, так, как спросили бы человека, прочитавшего ваши заметки.</value>
+  </data>
+  <data name="ExtractionSection_TheFolderAndItsSubfolders" xml:space="preserve">
+    <value>Папка и её подпапки.</value>
+  </data>
+  <data name="ExtractionSection_OptionalOnlyTheNotesModifiedFrom" xml:space="preserve">
+    <value>Необязательно: только заметки, изменённые с, до или между этими датами.</value>
+  </data>
+  <data name="ExtractionSection_EmptyTheFolderKNoteSummary" xml:space="preserve">
+    <value>Пусто: папка «KNote Summary».</value>
+  </data>
+  <data name="ExtractionSection_EmptyTheLanguageOfTheRequest" xml:space="preserve">
+    <value>Пусто: язык запроса.</value>
+  </data>
+  <data name="ExtractionSection_TheRepositorySRecommendedModel" xml:space="preserve">
+    <value>Рекомендованная модель репозитория</value>
+  </data>
+  <data name="ExtractionSection_Extract" xml:space="preserve">
+    <value>Извлечь</value>
+  </data>
+  <data name="ExtractionSection_ReviewSources" xml:space="preserve">
+    <value>Проверить источники…</value>
+  </data>
+  <data name="ExtractionSection_ReviewSources2" xml:space="preserve">
+    <value>Проверить источники</value>
+  </data>
+  <data name="ExtractionSection_EstimateItToSeeAndReview" xml:space="preserve">
+    <value>Оцените, чтобы увидеть и проверить заметки, которые будут прочитаны.</value>
+  </data>
+  <data name="ExtractionSection_ThePeriodEndsBeforeItStarts" xml:space="preserve">
+    <value>Период заканчивается раньше, чем начинается.</value>
+  </data>
+  <data name="ExtractionSection_LeftOut" xml:space="preserve">
+    <value>{0}. Пропущено: {1}</value>
+  </data>
+  <data name="ExtractionSection_LeftOutByTheLimitOf" xml:space="preserve">
+    <value>{0}. Пропущено из-за ограничения {1}</value>
+  </data>
+  <data name="ExtractionSection_OfNotesFoundWillBeRead" xml:space="preserve">
+    <value>Будет прочитано {0:N0} из {1:N0} найденных заметок</value>
+  </data>
+  <data name="ExtractionSection_AtMostTheFirstOnesOf" xml:space="preserve">
+    <value> (не более {0}: первые в списке)</value>
+  </data>
+  <data name="ExtractionSection_KNoteSOwnNotesFoundNever" xml:space="preserve">
+    <value>; найдено собственных заметок KNote, никогда не читаемых: {0:N0}</value>
+  </data>
+  <data name="ExtractionSection_SourcesReviewedNotesWillBeRead" xml:space="preserve">
+    <value>Источники проверены: будет прочитано заметок: {0:N0}, как вы выбрали.</value>
+  </data>
+  <data name="ExtractionSection_TheEstimateWasDiscardedChangedEstimate" xml:space="preserve">
+    <value>Оценка отброшена: «{0}» изменилось. Оцените снова, чтобы увидеть заметки, которые будут прочитаны.</value>
+  </data>
+  <data name="ExtractionSection_SavedExtractions" xml:space="preserve">
+    <value>Сохранённые извлечения</value>
+  </data>
+  <data name="ExtractionSection_UpdateSearchesTheNotesAgainAnd" xml:space="preserve">
+    <value>«Обновить» снова ищет заметки и пишет извлечение моделью, выбранной выше (остальные поля относятся к самому извлечению). Если никто не менял его текст, оно заменяется, а предыдущее остаётся в его истории; иначе создаётся новая заметка.</value>
+  </data>
+  <data name="ExtractionSection_NoExtractionWasSavedInThis" xml:space="preserve">
+    <value>В этом репозитории ещё не сохранено ни одного извлечения.</value>
+  </data>
+  <data name="ExtractionSection_ItsHeaderWasRemovedItCan" xml:space="preserve">
+    <value>Его заголовок был удалён: его нельзя обновить.</value>
+  </data>
+  <data name="ExtractionSection_HeaderRemoved" xml:space="preserve">
+    <value>заголовок удалён</value>
+  </data>
+  <data name="ExtractionSection_Open" xml:space="preserve">
+    <value>Открыть</value>
+  </data>
+  <data name="ExtractionSection_Update" xml:space="preserve">
+    <value>Обновить</value>
+  </data>
+  <data name="ExtractionSection_Refresh" xml:space="preserve">
+    <value>Обновить</value>
+  </data>
+  <data name="ExtractionSection_SearchingTheNotesAgainToSee" xml:space="preserve">
+    <value>Повторный поиск по заметкам, чтобы увидеть, что изменилось…</value>
+  </data>
+  <data name="ExtractionSection_1NewSource" xml:space="preserve">
+    <value>1 новый источник</value>
+  </data>
+  <data name="ExtractionSection_NewSources" xml:space="preserve">
+    <value>новых источников: {0}</value>
+  </data>
+  <data name="ExtractionSection_Changed" xml:space="preserve">
+    <value>{0}: изменено</value>
+  </data>
+  <data name="ExtractionSection_NoLongerRead" xml:space="preserve">
+    <value>больше не читается: {0}</value>
+  </data>
+  <data name="ExtractionSection_Since" xml:space="preserve">
+    <value>С{0}: {1}.</value>
+  </data>
+  <data name="ExtractionSection_NoSourceChangedSince" xml:space="preserve">
+    <value>Ни один источник не изменился с{0}.</value>
+  </data>
+  <data name="ExtractionSection_About" xml:space="preserve">
+    <value>, около {0}</value>
+  </data>
+  <data name="ExtractionSection_WritingItTakes1CallTo" xml:space="preserve">
+    <value>Для написания нужен 1 вызов {0}{1}.</value>
+  </data>
+  <data name="ExtractionSection_WritingItTakesCallsTo" xml:space="preserve">
+    <value>Для написания нужно {0:N0} вызовов {1}{2}.</value>
+  </data>
+  <data name="ExtractionSection_ItsTextIsReplacedInThe" xml:space="preserve">
+    <value>Её текст заменяется в #{0}; текущий остаётся в её Истории.</value>
+  </data>
+  <data name="ExtractionSection_WasEditedAfterKNoteWroteIt" xml:space="preserve">
+    <value>#{0} была изменена после того, как KNote её написал: она не меняется, обновление идёт в новую связанную с ней заметку.</value>
+  </data>
+  <data name="ExtractionSection_UpdateIt" xml:space="preserve">
+    <value>Обновить её?</value>
+  </data>
+  <data name="ExtractionSection_WriteItAgainAnyway" xml:space="preserve">
+    <value>Всё равно написать её заново?</value>
+  </data>
+  <data name="AiAction_TheseKindsOfChange" xml:space="preserve">
+    <value>эти виды изменений</value>
+  </data>
+  <data name="AiAction_DonTAskAgainForIn" xml:space="preserve">
+    <value>Больше не спрашивать о {0} в этом разговоре</value>
+  </data>
+  <data name="AiAction_TextAddedToNotes" xml:space="preserve">
+    <value>текст, добавленный в заметки</value>
+  </data>
+  <data name="AiAction_ReplacingTheTextOfNotes" xml:space="preserve">
+    <value>замена текста заметок</value>
+  </data>
+  <data name="AiAction_MovingNotes" xml:space="preserve">
+    <value>перемещение заметок</value>
+  </data>
+  <data name="AiAction_FilesAttachedToNotes" xml:space="preserve">
+    <value>файлы, вложенные в заметки</value>
+  </data>
+  <data name="AiAction_EmailAlarms" xml:space="preserve">
+    <value>оповещения по эл. почте</value>
+  </data>
+  <data name="AiAction_NoteRelations" xml:space="preserve">
+    <value>отношения заметок</value>
+  </data>
+  <data name="AiAction_NewFolders" xml:space="preserve">
+    <value>новые папки</value>
+  </data>
+  <data name="AiAction_SummariesAndTranslationsOfDocuments" xml:space="preserve">
+    <value>сводки и переводы документов</value>
+  </data>
+  <data name="AiAction_ExtractionsOfKnowledge" xml:space="preserve">
+    <value>извлечения знаний</value>
+  </data>
+  <data name="AiAction_KnowledgeCardsProposed" xml:space="preserve">
+    <value>предложенные карточки знаний</value>
+  </data>
+  <data name="AiAction_ThisKindOfChange" xml:space="preserve">
+    <value>этот вид изменения</value>
+  </data>
+  <data name="AiAction_MoreCharacters" xml:space="preserve">
+    <value>{0}… (ещё символов: {1})</value>
+  </data>
+  <data name="AiAction_WhatItHasNowIsReplaced" xml:space="preserve">
+    <value>{0}. **То, что в ней сейчас, будет заменено**: вы можете вернуть это на вкладке «История» заметки, пока эта версия хранится. Новый текст:&#xA;&#xA;{1}</value>
+  </data>
+  <data name="AiAction_Started" xml:space="preserve">
+    <value>▶ Запущено: {0}</value>
+  </data>
+  <data name="AiAction_Started2" xml:space="preserve">
+    <value>▶ Запущено ({0}): {1}</value>
+  </data>
+  <data name="AiAction_Rejected" xml:space="preserve">
+    <value>✖ Отклонено: {0}</value>
+  </data>
+  <data name="AiAction_NotConfirmed" xml:space="preserve">
+    <value>✖ Не подтверждено: {0}</value>
+  </data>
+  <data name="KnowledgeSection_WithoutClass" xml:space="preserve">
+    <value>Без класса</value>
+  </data>
+  <data name="KnowledgeSection_Archived" xml:space="preserve">
+    <value>В архиве</value>
+  </data>
+  <data name="KnowledgeSection_WriteNow" xml:space="preserve">
+    <value>Написать сейчас</value>
+  </data>
+  <data name="KnowledgeSection_UpdateNow" xml:space="preserve">
+    <value>Обновить сейчас</value>
+  </data>
+  <data name="KnowledgeSection_ChooseACard" xml:space="preserve">
+    <value>Выберите карточку.</value>
+  </data>
+  <data name="KnowledgeSection_NoCardsYetNewCardCreates" xml:space="preserve">
+    <value>Карточек пока нет: «Новая карточка…» создаёт первую.</value>
+  </data>
+  <data name="KnowledgeSection_TheCardsOfTheKnowledgeBase" xml:space="preserve">
+    <value>Карточки базы знаний: заметки, которые KNote пишет по заметкам, говорящим о какой-то теме, и цитирует их. Читать их может любой; ProjectManager создаёт, пишет и архивирует их. «People's notes» карточки — для людей: KNote никогда его не меняет.</value>
+  </data>
+  <data name="KnowledgeSection_HowTheCardsAreWrittenTheir" xml:space="preserve">
+    <value>Как пишутся карточки: их язык (пусто: язык заметок), слова их текущего состояния и наибольшее число заметок, которые читает карточка.</value>
+  </data>
+  <data name="KnowledgeSection_NewCard" xml:space="preserve">
+    <value>Новая карточка…</value>
+  </data>
+  <data name="KnowledgeSection_OpenTheCatalog" xml:space="preserve">
+    <value>Открыть каталог</value>
+  </data>
+  <data name="KnowledgeSection_Archive" xml:space="preserve">
+    <value>Архивировать</value>
+  </data>
+  <data name="KnowledgeSection_Reactivate" xml:space="preserve">
+    <value>Активировать снова</value>
+  </data>
+  <data name="KnowledgeSection_SearchingTheNotesOfTheCard" xml:space="preserve">
+    <value>Поиск заметок карточки…</value>
+  </data>
+  <data name="KnowledgeSection_ManagingTheKnowledgeBase" xml:space="preserve">
+    <value>Управление базой знаний</value>
+  </data>
+  <data name="KnowledgeSection_1Card" xml:space="preserve">
+    <value>1 карточка</value>
+  </data>
+  <data name="KnowledgeSection_Cards" xml:space="preserve">
+    <value>карточек: {0:N0}</value>
+  </data>
+  <data name="KnowledgeSection_Archived2" xml:space="preserve">
+    <value>архивировано: {0:N0}</value>
+  </data>
+  <data name="KnowledgeSection_NotWrittenYet" xml:space="preserve">
+    <value>ещё не написано: {0:N0}</value>
+  </data>
+  <data name="KnowledgeSection_EditedByHand" xml:space="preserve">
+    <value>изменено вручную: {0:N0}</value>
+  </data>
+  <data name="KnowledgeSection_NotWrittenYet2" xml:space="preserve">
+    <value>Ещё не написано</value>
+  </data>
+  <data name="KnowledgeSection_EditedByHandKept" xml:space="preserve">
+    <value>Изменено вручную (сохранено)</value>
+  </data>
+  <data name="KnowledgeSection_EditedByHand2" xml:space="preserve">
+    <value>Изменено вручную</value>
+  </data>
+  <data name="KnowledgeSection_1NoteToRead" xml:space="preserve">
+    <value>1 заметка для чтения</value>
+  </data>
+  <data name="KnowledgeSection_NotesToRead" xml:space="preserve">
+    <value>заметок для чтения: {0}</value>
+  </data>
+  <data name="KnowledgeSection_IsArchivedReactivateItToWrite" xml:space="preserve">
+    <value>«{0}» в архиве: «Активируйте снова», чтобы написать её заново.</value>
+  </data>
+  <data name="KnowledgeSection_WasEditedByHandKNoteNo" xml:space="preserve">
+    <value>«{0}» изменена вручную: KNote больше не пишет её сам. «Переписать» пишет её снова по всем её заметкам (изменённый текст остаётся в истории).</value>
+  </data>
+  <data name="KnowledgeSection_RewriteFromAllItsNotesThe" xml:space="preserve">
+    <value>Переписать «{0}» по всем её заметкам?&#xA;&#xA;ИИ заново пишет её текущее состояние, факты, хронологию и открытые вопросы; «People's notes» остаётся как есть, а текущий текст остаётся в истории заметки.</value>
+  </data>
+  <data name="KnowledgeSection_Rewrite" xml:space="preserve">
+    <value>Переписать</value>
+  </data>
+  <data name="KnowledgeSection_ArchiveItIsNoLongerBrought" xml:space="preserve">
+    <value>Архивировать «{0}»?&#xA;&#xA;Она больше не обновляется; по ней по-прежнему ищут и её цитируют, а каталог показывает её отдельно. «Активировать снова» делает её снова активной.</value>
+  </data>
+  <data name="KnowledgeSection_TheJob" xml:space="preserve">
+    <value>Задание «{0}»</value>
+  </data>
+  <data name="KnowledgeSection_IsOffTheCardsAreOnly" xml:space="preserve">
+    <value>{0} выключено: карточки пишутся только через «{1}». Admin включает это в Фоновых заданиях.</value>
+  </data>
+  <data name="KnowledgeSection_IsOnLastRun" xml:space="preserve">
+    <value>{0} включено · последний запуск: {1}</value>
+  </data>
+  <data name="KnowledgeSection_IsNotTheNumberOfA" xml:space="preserve">
+    <value>«{0}» — не номер заметки: пишите их как #12, #34.</value>
+  </data>
+  <data name="RepositoryRef_Repository" xml:space="preserve">
+    <value>Репозиторий {0}</value>
+  </data>
+  <data name="RepositoryRef_ProviderIsInvalidSupportedProvidersAre" xml:space="preserve">
+    <value>Недопустимый поставщик. (Поддерживаются Microsoft.Data.SqlClient или Microsoft.Data.Sqlite.</value>
+  </data>
+  <data name="RepositoryRef_ResourcesRootPathDirectoryDoesNot" xml:space="preserve">
+    <value>Корневой каталог ресурсов не существует.</value>
+  </data>
+  <data name="RepositoryRef_ORMIsInvalidSupportedORMsAre" xml:space="preserve">
+    <value>Недопустимый ORM. (Поддерживаются Dapper или EntityFramework.</value>
+  </data>
+  <data name="RepositoryRef_DatabaseDirectoryAndFileNameCannot" xml:space="preserve">
+    <value>Каталог и имя файла базы данных не могут быть пустыми.</value>
+  </data>
+  <data name="RepositoryRef_DatabaseDirectoryDoesNotExist" xml:space="preserve">
+    <value>Каталог базы данных не существует.</value>
+  </data>
+  <data name="RepositoryRef_DatabaseAndSqlServerNameCannot" xml:space="preserve">
+    <value>Имя базы данных и SQL-сервера не могут быть пустыми.</value>
+  </data>
+  <data name="NoteTask_ModificationDateCannotBeGreaterThan" xml:space="preserve">
+    <value>Дата изменения не может быть позже даты создания </value>
+  </data>
+  <data name="NoteTask_TheEndDateCannotBeHigher" xml:space="preserve">
+    <value>Дата окончания не может быть позже даты начала</value>
+  </data>
+  <data name="NoteTask_TheStartDateCannotBeHigher" xml:space="preserve">
+    <value>Дата начала не может быть позже даты решения </value>
+  </data>
+  <data name="NoteTask_IfTheResolvedIndicatorIsActive" xml:space="preserve">
+    <value>Если включён признак «решено», необходимо ввести дату решения </value>
+  </data>
+  <data name="KnowledgeCandidateSection_Candidates" xml:space="preserve">
+    <value>Кандидаты</value>
+  </data>
+  <data name="KnowledgeCandidateSection_SubjectsThatCouldHaveACard" xml:space="preserve">
+    <value>Темы, которые могли бы иметь карточку, найденные в заметках без ИИ: термины глоссария, имена, повторяющиеся во многих заметках, и группы похожих заметок; а также предложенные людьми из извлечения. ProjectManager принимает их (карточка создаётся), добавляет их заметки к существующей карточке или отклоняет их (они больше не находятся).</value>
+  </data>
+  <data name="KnowledgeCandidateSection_Accept" xml:space="preserve">
+    <value>Принять…</value>
+  </data>
+  <data name="KnowledgeCandidateSection_AcceptCandidate" xml:space="preserve">
+    <value>Принять кандидата</value>
+  </data>
+  <data name="KnowledgeCandidateSection_Dismiss" xml:space="preserve">
+    <value>Отклонить</value>
+  </data>
+  <data name="KnowledgeCandidateSection_OpenNote" xml:space="preserve">
+    <value>Открыть заметку</value>
+  </data>
+  <data name="KnowledgeCandidateSection_OpenExtraction" xml:space="preserve">
+    <value>Открыть извлечение</value>
+  </data>
+  <data name="KnowledgeCandidateSection_ThereAreNoCandidatesNow" xml:space="preserve">
+    <value>Сейчас кандидатов нет.</value>
+  </data>
+  <data name="KnowledgeCandidateSection_TheNotesWereNotLookedAt" xml:space="preserve">
+    <value>Заметки ещё не просмотрены: задание «База знаний» делает это раз в день, когда оно включено.</value>
+  </data>
+  <data name="KnowledgeCandidateSection_ProposeAsKnowledgeCard" xml:space="preserve">
+    <value>Предложить как карточку знаний…</value>
+  </data>
+  <data name="KnowledgeCandidateSection_ProposeAsKnowledgeCard2" xml:space="preserve">
+    <value>Предложить как карточку знаний</value>
+  </data>
+  <data name="KnowledgeCandidateSection_TheSubjectOfTheCardThe" xml:space="preserve">
+    <value>Тема карточки. Карточка начиналась бы с заметок, которые прочитало это извлечение. ProjectManager решает это в «База знаний», среди кандидатов.</value>
+  </data>
+  <data name="KnowledgeCandidateSection_LastSearchNotesRead" xml:space="preserve">
+    <value>последний поиск {0:yyyy-MM-dd HH:mm}, прочитано заметок: {1:N0}</value>
+  </data>
+  <data name="KnowledgeCandidateSection_Glossary" xml:space="preserve">
+    <value>Глоссарий</value>
+  </data>
+  <data name="KnowledgeCandidateSection_RepeatedName" xml:space="preserve">
+    <value>Повторяющееся имя</value>
+  </data>
+  <data name="KnowledgeCandidateSection_SimilarNotes" xml:space="preserve">
+    <value>Похожие заметки</value>
+  </data>
+  <data name="KnowledgeCandidateSection_Extraction" xml:space="preserve">
+    <value>Извлечение #{0}</value>
+  </data>
+  <data name="KnowledgeCandidateSection_FromTheAssistant" xml:space="preserve">
+    <value>От ассистента</value>
+  </data>
+  <data name="KnowledgeCandidateSection_ItHasNoNotesToStart" xml:space="preserve">
+    <value>У неё нет заметок для начала: KNote ищет их по названию карточки.</value>
+  </data>
+  <data name="KnowledgeCandidateSection_ItStartsFromItsNote" xml:space="preserve">
+    <value>Начинает со своей заметки.</value>
+  </data>
+  <data name="KnowledgeCandidateSection_ItStartsFromItsNotes" xml:space="preserve">
+    <value>Начинает со своих заметок: {0}.</value>
+  </data>
+  <data name="KnowledgeCandidateSection_ItStartsFromOfItsNotes" xml:space="preserve">
+    <value>Начинает с {0} из своих заметок: {1:N0}.</value>
+  </data>
+  <data name="KnowledgeCandidateSection_WhenKNoteWritesItItAlso" xml:space="preserve">
+    <value> Когда KNote пишет её, он также ищет остальные по её имени.</value>
+  </data>
+  <data name="KnowledgeCandidateSection_DismissKNoteDoesnTProposeIt" xml:space="preserve">
+    <value>Отклонить «{0}»?&#xA;&#xA;KNote больше не предложит его, и здесь это нельзя отменить. Карточку с таким именем всё ещё можно создать с помощью «{1}».</value>
+  </data>
+  <data name="KnowledgeCandidateSection_ProposedAProjectManagerDecidesItIn" xml:space="preserve">
+    <value>«{0}» предложено: решение принимает ProjectManager в «База знаний».</value>
+  </data>
+  <data name="KnowledgeReview_ToReview" xml:space="preserve">
+    <value>На проверку</value>
+  </data>
+  <data name="KnowledgeReview_WhatAsksForTheAttentionOf" xml:space="preserve">
+    <value>Что требует внимания ответственного: противоречия между заметками карточки, карточки, изменённые вручную, которые KNote больше не пишет, и карточки, заметки которых давно не меняются.</value>
+  </data>
+  <data name="KnowledgeReview_NothingToReview" xml:space="preserve">
+    <value>Проверять нечего.</value>
+  </data>
+  <data name="KnowledgeReview_MarkAsReviewed" xml:space="preserve">
+    <value>Отметить как проверенное</value>
+  </data>
+  <data name="KnowledgeReview_KeepAsEdited" xml:space="preserve">
+    <value>Оставить как отредактировано</value>
+  </data>
+  <data name="KnowledgeReview_Keep" xml:space="preserve">
+    <value>Оставить</value>
+  </data>
+  <data name="KnowledgeReview_OpenCard" xml:space="preserve">
+    <value>Открыть карточку</value>
+  </data>
+  <data name="KnowledgeReview_ItIsMarkedReviewedInThe" xml:space="preserve">
+    <value>В карточке она отмечается как «(проверено)» и уходит из «На проверку», пока её заметки не изменятся.</value>
+  </data>
+  <data name="KnowledgeReview_WhyOptional" xml:space="preserve">
+    <value>Почему (необязательно)</value>
+  </data>
+  <data name="KnowledgeReview_WrittenInPeopleSNotesOf" xml:space="preserve">
+    <value>Записано в «People's notes» карточки с цитатой противоречия: тот, кто читает карточку, видит его, и ИИ учтёт его, когда будет писать её в следующий раз.</value>
+  </data>
+  <data name="KnowledgeReview_CardEditedByHand" xml:space="preserve">
+    <value>карточка, изменённая вручную</value>
+  </data>
+  <data name="KnowledgeReview_CardsEditedByHand" xml:space="preserve">
+    <value>карточки, изменённые вручную</value>
+  </data>
+  <data name="KnowledgeReview_ProposalToArchive" xml:space="preserve">
+    <value>предложение архивировать</value>
+  </data>
+  <data name="KnowledgeReview_ProposalsToArchive" xml:space="preserve">
+    <value>предложения архивировать</value>
+  </data>
+  <data name="KnowledgeReview_Contradiction" xml:space="preserve">
+    <value>Противоречие</value>
+  </data>
+  <data name="KnowledgeReview_ProposalToArchive2" xml:space="preserve">
+    <value>Предложение архивировать</value>
+  </data>
+  <data name="KnowledgeReview_KNoteNoLongerWritesItOn" xml:space="preserve">
+    <value>KNote больше не пишет её сам: «Переписать» пишет её заново, «Оставить как отредактировано» оставляет как есть.</value>
+  </data>
+  <data name="KnowledgeReview_ItsNotesHavenTChangedSince" xml:space="preserve">
+    <value>Её заметки не менялись с {0:yyyy-MM-dd}: «Архивируйте» её или «Оставьте» активной.</value>
+  </data>
+  <data name="KnowledgeReview_ItsNotesHavenTChangedFor" xml:space="preserve">
+    <value>Её заметки давно не менялись: «Архивируйте» её или «Оставьте» активной.</value>
+  </data>
+  <data name="KnowledgeReview_KeepAsItWasEditedKNote" xml:space="preserve">
+    <value>Оставить «{0}» в отредактированном виде?&#xA;&#xA;KNote не пишет её сам, и она уходит из «На проверку». Если кто-то снова её отредактирует, она вернётся сюда; «Переписать» снова делает её карточкой KNote.</value>
+  </data>
+  <data name="KnowledgeReview_KeepActiveItIsNotProposed" xml:space="preserve">
+    <value>Оставить «{0}» активной?&#xA;&#xA;Её не предложат архивировать снова в течение {1} мес.</value>
+  </data>
+  <data name="AiProviderRef_HostIsRequiredForTheOllama" xml:space="preserve">
+    <value>Для поставщика Ollama требуется хост.</value>
+  </data>
+  <data name="AiProviderRef_TheContextSizeMustBeBetween" xml:space="preserve">
+    <value>Размер контекста должен быть от {0} до {1} токенов.</value>
+  </data>
+  <data name="SavedNotesFilter_SavedFilters" xml:space="preserve">
+    <value>Сохранённые фильтры</value>
+  </data>
+  <data name="SavedNotesFilter_NoSavedFilters" xml:space="preserve">
+    <value>(нет сохранённых фильтров)</value>
+  </data>
+  <data name="SavedNotesFilter_Save" xml:space="preserve">
+    <value>Сохранить</value>
+  </data>
+  <data name="SavedNotesFilter_SaveAsNew" xml:space="preserve">
+    <value>Сохранить как новый ...</value>
+  </data>
+  <data name="SavedNotesFilter_Rename" xml:space="preserve">
+    <value>Переименовать ...</value>
+  </data>
+  <data name="SavedNotesFilter_Delete" xml:space="preserve">
+    <value>Удалить ...</value>
+  </data>
+  <data name="SavedNotesFilter_YourSavedFiltersInThisRepository" xml:space="preserve">
+    <value>Ваши сохранённые фильтры в этом репозитории. Выбор фильтра применяет его.</value>
+  </data>
+  <data name="SavedNotesFilter_SaveTheChangesInTheFilter" xml:space="preserve">
+    <value>Сохранить изменения в выбранном фильтре</value>
+  </data>
+  <data name="SavedNotesFilter_SaveTheCriteriaOfThisPanel" xml:space="preserve">
+    <value>Сохранить критерии этой панели как новый фильтр</value>
+  </data>
+  <data name="SavedNotesFilter_RenameOrDeleteTheFilterChosen" xml:space="preserve">
+    <value>Переименовать или удалить выбранный фильтр</value>
+  </data>
+  <data name="SavedNotesFilter_NewSavedFilter" xml:space="preserve">
+    <value>Новый сохранённый фильтр</value>
+  </data>
+  <data name="SavedNotesFilter_OnlyYouSeeItInBoth" xml:space="preserve">
+    <value>Видите только вы, в обоих приложениях.</value>
+  </data>
+  <data name="SavedNotesFilter_RenameFilter" xml:space="preserve">
+    <value>Переименовать фильтр</value>
+  </data>
+  <data name="SavedNotesFilter_TheNameOfTheFilterIs" xml:space="preserve">
+    <value>Требуется имя фильтра.</value>
+  </data>
+  <data name="SavedNotesFilter_TheSavedFilterDoesNotExist" xml:space="preserve">
+    <value>Сохранённый фильтр не существует.</value>
+  </data>
+  <data name="SavedNotesFilter_TheNameOfTheFilterCan" xml:space="preserve">
+    <value>Имя фильтра не может быть длиннее {0} символов.</value>
+  </data>
+  <data name="SavedNotesFilter_YouAlreadyHaveAFilterCalled" xml:space="preserve">
+    <value>У вас уже есть фильтр с именем «{0}».</value>
+  </data>
+  <data name="SavedNotesFilter_AreYouSureYouWantTo" xml:space="preserve">
+    <value>Вы действительно хотите удалить сохранённый фильтр «{0}»?</value>
+  </data>
+  <data name="SavedNotesFilter_TheFilterHasNotBeenApplied" xml:space="preserve">
+    <value>Фильтр «{0}» не применён, потому что его части больше нет: {1}. Проверьте остальные критерии и примените его или сохраните, чтобы оставить его в текущем виде.</value>
+  </data>
+  <data name="SavedNotesFilter_TheFilterHasATextIn" xml:space="preserve">
+    <value>У фильтра «{0}» есть текст в «Говорит о…», который не применяется: этот репозиторий сейчас не может искать по смыслу.</value>
+  </data>
+  <data name="SavedNotesFilter_TheFolder" xml:space="preserve">
+    <value>папка «{0}»</value>
+  </data>
+  <data name="SavedNotesFilter_TheNoteType" xml:space="preserve">
+    <value>тип заметки «{0}»</value>
+  </data>
+  <data name="SavedNotesFilter_TheAttribute" xml:space="preserve">
+    <value>атрибут «{0}»</value>
+  </data>
+  <data name="NoteClassification_ClassifyDoubtfulNotesWithAI" xml:space="preserve">
+    <value>Классифицировать сомнительные заметки с помощью ИИ…</value>
+  </data>
+  <data name="NoteClassification_1DoubtfulNote" xml:space="preserve">
+    <value>1 сомнительная заметка</value>
+  </data>
+  <data name="NoteClassification_DoubtfulNotes" xml:space="preserve">
+    <value>сомнительных заметок: {0:N0}</value>
+  </data>
+  <data name="NoteClassification_CanBeAskedToTheAI" xml:space="preserve">
+    <value>У ИИ можно запросить: {0}.</value>
+  </data>
+  <data name="NoteClassification_CanBeAskedToTheAI2" xml:space="preserve">
+    <value>У ИИ можно запросить: {0}. Первые {1} сейчас, остальные — в другом запуске.</value>
+  </data>
+  <data name="NoteClassification_TheAIWillClassifyIn1" xml:space="preserve">
+    <value>ИИ классифицирует {0} за 1 вызов модели {1}. </value>
+  </data>
+  <data name="NoteClassification_TheAIWillClassifyInCalls" xml:space="preserve">
+    <value>ИИ классифицирует {0} за {1} вызовов модели {2}. </value>
+  </data>
+  <data name="NoteClassification_ItReadsTheTopicTheFolder" xml:space="preserve">
+    <value>Читает тему, папку, тип, теги и начало текста каждой заметки. Её ответы запоминаются, пока заметки не меняются.</value>
+  </data>
+  <data name="NoteClassification_AskingTheAIBatchOf" xml:space="preserve">
+    <value>Опрос ИИ: пакет {0} из {1}…</value>
+  </data>
+  <data name="NoteClassification_TheAIClassifiedOf" xml:space="preserve">
+    <value>ИИ классифицировал {0} из {1}.</value>
+  </data>
+  <data name="NoteClassification_1BatchFailedThoseNotesStay" xml:space="preserve">
+    <value> 1 пакет не удался: эти заметки остаются сомнительными.</value>
+  </data>
+  <data name="NoteClassification_BatchesFailedThoseNotesStayDoubtful" xml:space="preserve">
+    <value> {0} пакетов не удалось: эти заметки остаются сомнительными.</value>
+  </data>
+  <data name="NoteRelevance_TheNotesModifiedInThePeriod" xml:space="preserve">
+    <value>Заметки, изменённые за период или с активностью задач в нём (задача, которая началась или закончилась), из папки и её подпапок, с ключевыми словами и о том, что говорит «Говорит о…», если указано. Каждая включается, сомнительна или исключается, с указанием причины; собственные заметки KNote всегда исключаются. «Проверить выборку» показывает их и позволяет изменить: изменения запоминаются для следующих сводок, не затрагивая заметки.</value>
+  </data>
+  <data name="NoteRelevance_KNoteSOwnNotesAreNot" xml:space="preserve">
+    <value>Собственных заметок KNote нет в выборке.</value>
+  </data>
+  <data name="NoteRelevance_NoNoteWasModifiedOrHad" xml:space="preserve">
+    <value>С этими фильтрами ни одна заметка не изменялась и не имела активности задач за период.</value>
+  </data>
+  <data name="NoteRelevance_InDoubtfulOut" xml:space="preserve">
+    <value>внутри: {0:N0}, сомнительных: {1:N0}, вне: {2:N0}.</value>
+  </data>
+  <data name="NoteRelevance_OfNotesWouldGoIntoThe" xml:space="preserve">
+    <value>{0:N0} из {1:N0} заметок вошли бы в сводку</value>
+  </data>
+  <data name="GlossaryProposalSection_ProposedTerms" xml:space="preserve">
+    <value>Предложенные термины</value>
+  </data>
+  <data name="GlossaryProposalSection_TermsTheAIFoundInThe" xml:space="preserve">
+    <value>Термины, которые ИИ нашёл в заметках, когда писал карточки знаний, и другие названия карточки, предложенные людьми. Ничего не попадает в глоссарий, пока ProjectManager это не примет; отклонённый термин больше не предлагается.</value>
+  </data>
+  <data name="GlossaryProposalSection_ThereAreNoProposedTermsNow" xml:space="preserve">
+    <value>Сейчас предложенных терминов нет.</value>
+  </data>
+  <data name="GlossaryProposalSection_Accept" xml:space="preserve">
+    <value>Принять</value>
+  </data>
+  <data name="GlossaryProposalSection_Edit" xml:space="preserve">
+    <value>Изменить…</value>
+  </data>
+  <data name="GlossaryProposalSection_EditAndAccept" xml:space="preserve">
+    <value>Изменить и принять</value>
+  </data>
+  <data name="GlossaryProposalSection_DecidingTheProposedTerms" xml:space="preserve">
+    <value>Принятие решений о предложенных терминах</value>
+  </data>
+  <data name="GlossaryProposalSection_Term" xml:space="preserve">
+    <value>Термин</value>
+  </data>
+  <data name="GlossaryProposalSection_OtherWayOfWritingIt" xml:space="preserve">
+    <value>Другое написание</value>
+  </data>
+  <data name="GlossaryProposalSection_Meaning" xml:space="preserve">
+    <value>Смысл</value>
+  </data>
+  <data name="GlossaryProposalSection_AlsoWrittenAs" xml:space="preserve">
+    <value>Также пишется как</value>
+  </data>
+  <data name="GlossaryProposalSection_SeparatedByCommas" xml:space="preserve">
+    <value>Через запятую.</value>
+  </data>
+  <data name="GlossaryProposalSection_AnotherWayOfWriting" xml:space="preserve">
+    <value>Другое написание «{0}»</value>
+  </data>
+  <data name="GlossaryProposalSection_ThatIsNotInTheGlossary" xml:space="preserve">
+    <value>, которого ещё нет в глоссарии: нужно значение</value>
+  </data>
+  <data name="GlossaryProposalSection_Card" xml:space="preserve">
+    <value>Карточка «{0}»</value>
+  </data>
+  <data name="GlossaryProposalSection_Of" xml:space="preserve">
+    <value>{0} из «{1}»</value>
+  </data>
+  <data name="GlossaryProposalSection_CanTBeAnotherWayOf" xml:space="preserve">
+    <value>«{0}» не может быть другим написанием этого термина. {1}</value>
+  </data>
+  <data name="GlossaryProposalSection_NeedsAMeaningToBeAdded" xml:space="preserve">
+    <value>Чтобы добавить «{0}» в глоссарий, нужно значение.</value>
+  </data>
+  <data name="GlossaryProposalSection_IsInTheGlossaryNow" xml:space="preserve">
+    <value>«{0}» теперь в глоссарии.</value>
+  </data>
+  <data name="GlossaryProposalSection_IsInTheGlossaryNowAs" xml:space="preserve">
+    <value>«{0}» теперь в глоссарии как другое написание «{1}».</value>
+  </data>
+  <data name="GlossaryProposalSection_DismissedTheAIDoesnTPropose" xml:space="preserve">
+    <value>«{0}» отклонено: ИИ больше не предложит его. Его всё ещё можно записать в заметку глоссария.</value>
+  </data>
+  <data name="KnowledgeAdd_AddToACard" xml:space="preserve">
+    <value>Добавить в карточку…</value>
+  </data>
+  <data name="KnowledgeAdd_AddToACard2" xml:space="preserve">
+    <value>Добавить в карточку</value>
+  </data>
+  <data name="KnowledgeAdd_Add" xml:space="preserve">
+    <value>Добавить</value>
+  </data>
+  <data name="KnowledgeAdd_Card" xml:space="preserve">
+    <value>Карточка</value>
+  </data>
+  <data name="KnowledgeAdd_TheCardReadsTheseNotesBesides" xml:space="preserve">
+    <value>Карточка читает эти заметки в дополнение к своим. Сейчас ничего не записывается.</value>
+  </data>
+  <data name="KnowledgeAdd_ThereIsNoActiveCardTo" xml:space="preserve">
+    <value>Нет активной карточки, к которой их можно добавить: «Новая карточка…» создаёт её.</value>
+  </data>
+  <data name="KnowledgeAdd_TheNotesOfTheCandidate" xml:space="preserve">
+    <value>Заметки кандидата «{0}»</value>
+  </data>
+  <data name="KnowledgeAdd_TheNotesOfTheExtraction" xml:space="preserve">
+    <value>Заметки извлечения #{0} {1}</value>
+  </data>
+  <data name="KnowledgeAdd_ProposeForTheGlossaryAsAnother" xml:space="preserve">
+    <value>Предложить «{0}» для глоссария как другое написание «{1}»</value>
+  </data>
+  <data name="KnowledgeAdd_WaitsInOfTheGlossary" xml:space="preserve">
+    <value> «{0}» ждёт в «{1}» глоссария.</value>
+  </data>
+  <data name="KnowledgeAdd_WasNotProposedItIsIn" xml:space="preserve">
+    <value> «{0}» не предложен: он уже есть в глоссарии, или предлагаемые термины в это время изменялись.</value>
+  </data>
+  <data name="KnowledgeAdd_NoNoteAdded" xml:space="preserve">
+    <value>заметки не добавлены</value>
+  </data>
+  <data name="KnowledgeAdd_1NoteAdded" xml:space="preserve">
+    <value>1 заметка добавлена</value>
+  </data>
+  <data name="KnowledgeAdd_NotesAdded" xml:space="preserve">
+    <value>добавлено заметок: {0}</value>
+  </data>
+  <data name="KnowledgeAdd_NoNoteToAdd" xml:space="preserve">
+    <value>нет заметок для добавления</value>
+  </data>
+  <data name="KnowledgeAdd_1NoteToAdd" xml:space="preserve">
+    <value>1 заметка для добавления</value>
+  </data>
+  <data name="KnowledgeAdd_NotesToAdd" xml:space="preserve">
+    <value>заметок для добавления: {0}</value>
+  </data>
+  <data name="KnowledgeAdd_ItHasAlready" xml:space="preserve">
+    <value>уже есть: {0:N0}</value>
+  </data>
+  <data name="KnowledgeAdd_LeftOutAtMostEachTime" xml:space="preserve">
+    <value>пропущено: {0:N0} (не более {1} за раз и {2} выбрано для карточки)</value>
+  </data>
+  <data name="KnowledgeAdd_TheCardWasEditedByHand" xml:space="preserve">
+    <value>Карточка была отредактирована вручную: их читает только «{0}».</value>
+  </data>
+  <data name="KnowledgeAdd_ReadsThemOrTheJobKnowledge" xml:space="preserve">
+    <value>Их читает «{0}» или задание «База знаний».</value>
+  </data>
+  <data name="KnowledgeAdd_Archived" xml:space="preserve">
+    <value> (в архиве)</value>
+  </data>
+  <data name="KnowledgeAdd_ItLooksLike" xml:space="preserve">
+    <value>Похоже на {0}. </value>
+  </data>
+  <data name="KnowledgeAdd_IfItIsTheSameSubject" xml:space="preserve">
+    <value>Если тема та же, используйте эту карточку вместо другой.</value>
+  </data>
+  <data name="KnowledgeAdd_IfItIsTheSameSubject2" xml:space="preserve">
+    <value>Если тема та же, не создавайте другую карточку: «{0}» добавит свои заметки к той.</value>
+  </data>
+  <data name="DocumentTranslation_TheContextOfTheModelTokens" xml:space="preserve">
+    <value>Контекст модели ({0} токенов) слишком мал для перевода: задайте её поставщику больший «Размер контекста».</value>
+  </data>
+  <data name="FolderInfo_AFolderCannotBeTheParent" xml:space="preserve">
+    <value>Папка не может быть родителем самой себя </value>
+  </data>
+  <data name="ResourceInfo_IfTheContentIsInThe" xml:space="preserve">
+    <value>Если содержимое хранится в базе данных, необходимо ввести его содержимое в base 64  </value>
+  </data>
+  <data name="NoteMinimal_TheFolderIdAttributeCannotBeEmpty" xml:space="preserve">
+    <value>Атрибут FolderId не может быть пустым.</value>
+  </data>
+  <data name="NoteMinimal_ModificationDateCannotBeGreaterThan" xml:space="preserve">
+    <value>Дата изменения не может быть позже даты создания.</value>
+  </data>
+  <data name="TaskPanel_ItHasNoStartDateIts" xml:space="preserve">
+    <value>У неё нет даты начала: используется дата создания.</value>
+  </data>
+  <data name="TaskPanel_ItIsMarkedAsResolvedBut" xml:space="preserve">
+    <value>Она отмечена как решённая, но не имеет даты окончания: считается открытой.</value>
+  </data>
+  <data name="TaskPanel_ItHasAnEndDateBut" xml:space="preserve">
+    <value>У неё есть дата окончания, но она не отмечена как решённая: считается решённой.</value>
+  </data>
+  <data name="TaskPanel_ItsEndDateIsEarlierThan" xml:space="preserve">
+    <value>Дата окончания раньше даты начала: длительность недопустима.</value>
+  </data>
+  <data name="TaskPanel_StartsIn" xml:space="preserve">
+    <value>Начинается через {0}</value>
+  </data>
+  <data name="TaskPanel_OpenedToday" xml:space="preserve">
+    <value>Открыта сегодня</value>
+  </data>
+  <data name="TaskPanel_Open" xml:space="preserve">
+    <value>Открыть {0}</value>
+  </data>
+  <data name="TaskPanel_Late" xml:space="preserve">
+    <value>Опоздание {0}</value>
+  </data>
+  <data name="TaskPanel_ResolvedLater" xml:space="preserve">
+    <value>Решена позже</value>
+  </data>
+  <data name="TaskPanel_InvalidDuration" xml:space="preserve">
+    <value>Недопустимая длительность</value>
+  </data>
+  <data name="TaskPanel_SameDay" xml:space="preserve">
+    <value>Тот же день</value>
+  </data>
+  <data name="TaskPanel_Took" xml:space="preserve">
+    <value>Заняло {0}</value>
+  </data>
+  <data name="TaskPanel_DOverPlan" xml:space="preserve">
+    <value>{0} дн. сверх плана</value>
+  </data>
+  <data name="TaskPanel_DAheadOfPlan" xml:space="preserve">
+    <value>{0} дн. до плана</value>
+  </data>
+  <data name="TaskPanel_OnTime" xml:space="preserve">
+    <value>Вовремя</value>
+  </data>
+  <data name="TaskPanel_InconsistentData" xml:space="preserve">
+    <value>Несогласованные данные</value>
+  </data>
+  <data name="Noise_InByItsTag" xml:space="preserve">
+    <value>Включена по тегу {0}</value>
+  </data>
+  <data name="Noise_OneOfKNoteSOwnNotes" xml:space="preserve">
+    <value>Одна из собственных заметок KNote</value>
+  </data>
+  <data name="Noise_OutByItsTag" xml:space="preserve">
+    <value>Исключена по тегу {0}</value>
+  </data>
+  <data name="Noise_ItsNoteTypeIsLeftOut" xml:space="preserve">
+    <value>Его тип заметки исключён</value>
+  </data>
+  <data name="Noise_ItsFolderIsLeftOut" xml:space="preserve">
+    <value>Его папка исключена</value>
+  </data>
+  <data name="Noise_OfWouldBeLeftOutOf" xml:space="preserve">
+    <value>Из {0} заметок {1} были бы исключены из сводок, а {2} вошли бы в них.</value>
+  </data>
+  <data name="Noise_ByTheirNoteType" xml:space="preserve">
+    <value>По их типу заметки: {0}.</value>
+  </data>
+  <data name="Noise_ByTheirFolder" xml:space="preserve">
+    <value>По их папке: {0}.</value>
+  </data>
+  <data name="Noise_ByTheTag" xml:space="preserve">
+    <value>По тегу {0}: {1}.</value>
+  </data>
+  <data name="Noise_KNoteSOwnNotesAlwaysOut" xml:space="preserve">
+    <value>Собственные заметки KNote (всегда исключены): {0}.</value>
+  </data>
+  <data name="Noise_KeptByTheTagAlthoughThe" xml:space="preserve">
+    <value>Оставлены благодаря тегу {0}, хотя политика исключила бы их: {1}.</value>
+  </data>
+  <data name="Noise_TheNotesOfTheNoteTypes" xml:space="preserve">
+    <value>Заметки исключённых типов заметок и папок никогда не попадают в сводку. Папка исключается сама по себе: её подпапки включаются, если они тоже не исключены. Заметка с тегом #NoKnowledge всегда исключается, а с #Knowledge всегда включается, даже если её тип или папка исключены. Собственные заметки KNote всегда исключаются.</value>
+  </data>
+  <data name="AiWebSearch_SearchTheInternet" xml:space="preserve">
+    <value>Искать в интернете</value>
+  </data>
+  <data name="AiWebSearch_InternetSearchIsOnWhatIs" xml:space="preserve">
+    <value>Поиск в интернете включён: то, что ищется, покидает этот компьютер и попадает в поиск Anthropic, который тарифицирует каждый поиск.</value>
+  </data>
+  <data name="AiWebSearch_InternetSearchIsOnWhatIs2" xml:space="preserve">
+    <value>Поиск в интернете включён: то, что ищется, покидает этот компьютер и попадает в поиск OpenAI.</value>
+  </data>
+  <data name="AiWebSearch_InternetSearchIsOnWhatIs3" xml:space="preserve">
+    <value>Поиск в интернете включён: то, что ищется, покидает этот компьютер и попадает в веб-поиск ollama.com, даже если модель работает на этом компьютере.</value>
+  </data>
+  <data name="KMessage_TheMessageOrAlarmDateTime" xml:space="preserve">
+    <value>Сообщение или дата и время оповещения обязательны.</value>
+  </data>
+  <data name="KMessage_TheMinutesAreMandatoryInTypes" xml:space="preserve">
+    <value>Минуты обязательны для типов периодических оповещений 'в минутах'.</value>
+  </data>
+  <data name="RelationSuggestion_TheyCiteEachOther" xml:space="preserve">
+    <value>Они цитируют друг друга</value>
+  </data>
+  <data name="RelationSuggestion_ThisNoteCitesIt" xml:space="preserve">
+    <value>Эта заметка цитирует её</value>
+  </data>
+  <data name="RelationSuggestion_ItCitesThisNote" xml:space="preserve">
+    <value>Она цитирует эту заметку</value>
+  </data>
+  <data name="AiDocument_TheDocumentIsScannedItsShort" xml:space="preserve">
+    <value>Документ отсканирован: его краткая сводка ждёт расшифровки страниц.</value>
+  </data>
+  <data name="AiDocument_TheDocumentCanTBeRead" xml:space="preserve">
+    <value>Документ невозможно прочитать: он защищён, зашифрован или повреждён.</value>
+  </data>
+  <data name="AiDocument_TheFileOfTheDocumentIs" xml:space="preserve">
+    <value>Файл документа недоступен в этой установке.</value>
+  </data>
+  <data name="NoteComparer_ChangedNotShown" xml:space="preserve">
+    <value>Изменено (не показано)</value>
+  </data>
+  <data name="NoteComparer_Topic" xml:space="preserve">
+    <value>Тема</value>
+  </data>
+  <data name="NoteComparer_Folder" xml:space="preserve">
+    <value>Папка</value>
+  </data>
+  <data name="NoteComparer_Type" xml:space="preserve">
+    <value>Тип</value>
+  </data>
+  <data name="NoteComparer_Tags" xml:space="preserve">
+    <value>Теги</value>
+  </data>
+  <data name="NoteComparer_Priority" xml:space="preserve">
+    <value>Приоритет</value>
+  </data>
+  <data name="NoteComparer_DescriptionFormat" xml:space="preserve">
+    <value>Формат описания</value>
+  </data>
+  <data name="NoteComparer_DescriptionBlocked" xml:space="preserve">
+    <value>Описание заблокировано</value>
+  </data>
+  <data name="NoteComparer_Yes" xml:space="preserve">
+    <value>Да</value>
+  </data>
+  <data name="NoteComparer_ScriptFormat" xml:space="preserve">
+    <value>Формат скрипта</value>
+  </data>
+  <data name="NoteComparer_Script" xml:space="preserve">
+    <value>Скрипт</value>
+  </data>
+  <data name="ExtractionSource_NoNoteTalksAboutWhatYou" xml:space="preserve">
+    <value>Ни одна заметка не говорит о том, что вы спросили: измените запрос или область поиска.</value>
+  </data>
+  <data name="ServerCOMConfig_ThePortNameIsRequired" xml:space="preserve">
+    <value>Требуется имя порта.</value>
+  </data>
+  <data name="ServerCOMConfig_TheBaudRateMustBeGreater" xml:space="preserve">
+    <value>Скорость передачи должна быть больше нуля.</value>
+  </data>
+  <data name="ServerCOMConfig_TheHandshakeMustBeBetween0" xml:space="preserve">
+    <value>Подтверждение связи должно быть от 0 (None) до 3 (RequestToSendXOnXOff).</value>
+  </data>
+  <data name="ServerCOMConfig_TheParityMustBeBetween0" xml:space="preserve">
+    <value>Чётность должна быть от 0 (None) до 4 (Space).</value>
+  </data>
+  <data name="ServerCOMConfig_TheDataBitsMustBeBetween" xml:space="preserve">
+    <value>Биты данных должны быть от 5 до 8.</value>
+  </data>
+  <data name="ServerCOMConfig_TheStopBitsMustBeBetween" xml:space="preserve">
+    <value>Стоповые биты должны быть от 1 (One) до 3 (OnePointFive).</value>
+  </data>
+  <data name="ServerCOMConfig_TheRetroDelayMustBeBetween" xml:space="preserve">
+    <value>Ретро-задержка должна быть от 0 до 5000 миллисекунд.</value>
+  </data>
+  <data name="AiAttachment_IsEmpty" xml:space="preserve">
+    <value>{0} пусто.</value>
+  </data>
+  <data name="AiAttachment_IsTooBigMBAtMost" xml:space="preserve">
+    <value>{0} слишком велик: не более {1:0.#} МБ.</value>
+  </data>
+  <data name="AiPhoto_TheFileOfThePhotoIs" xml:space="preserve">
+    <value>Файл фото недоступен в этой установке.</value>
+  </data>
+  <data name="AiTranscription_ThePageCouldNotBeTranscribed" xml:space="preserve">
+    <value>Не удалось расшифровать страницу: модель не дала текста.</value>
+  </data>
+  <data name="AiTranscription_ThePageIsNotPendingOf" xml:space="preserve">
+    <value>Страница не ожидает расшифровки: она расшифрована или документ прочитан заново.</value>
+  </data>
+  <data name="AtlasJobProgress_ForTheNoteJustWritten" xml:space="preserve">
+    <value>Для только что написанной заметки #{0}</value>
+  </data>
+  <data name="AtlasJobProgress_ForTheNoteJustWritten2" xml:space="preserve">
+    <value>Для только что написанной заметки</value>
+  </data>
+  <data name="AtlasJobProgress_ForTheResourcesJustProcessed" xml:space="preserve">
+    <value>Для только что обработанных ресурсов</value>
+  </data>
+  <data name="ConversationFilter_Filter" xml:space="preserve">
+    <value>Фильтр</value>
+  </data>
+  <data name="ConversationFilter_AlsoInTheMessages" xml:space="preserve">
+    <value>Также в сообщениях</value>
+  </data>
+  <data name="ConversationFilter_TheConversationsWithAllTheseWords" xml:space="preserve">
+    <value>Беседы со всеми этими словами в названии, в любом порядке, или с номером (#123).</value>
+  </data>
+  <data name="ConversationFilter_LooksForTheWordsAlsoIn" xml:space="preserve">
+    <value>Ищет слова также в тексте разговоров: если их много, это занимает немного больше времени.</value>
+  </data>
+  <data name="ConversationFilter_ClearTheFilterEsc" xml:space="preserve">
+    <value>Сбросить фильтр (Esc)</value>
+  </data>
+  <data name="ConversationFilter_NoConversationMatchesTheFilter" xml:space="preserve">
+    <value>Ни один разговор не соответствует фильтру.</value>
+  </data>
+  <data name="ConversationFilter_OnlyTheTitlesAreFiltered" xml:space="preserve">
+    <value>Фильтруются только заголовки: {0}</value>
+  </data>
+  <data name="ConversationFilter_Of" xml:space="preserve">
+    <value>{0} из {1}</value>
+  </data>
+  <data name="DocumentProcess_TheRequestOfTheExtractionIs" xml:space="preserve">
+    <value>Требуется запрос извлечения.</value>
+  </data>
+  <data name="DocumentProcess_TheCardToWriteIsRequired" xml:space="preserve">
+    <value>Требуется карточка для записи.</value>
+  </data>
+  <data name="ExtractionPlan_WriteWhatYouWantToExtract" xml:space="preserve">
+    <value>Напишите, что вы хотите извлечь.</value>
+  </data>
+  <data name="ExtractionPlan_TheRequestIsTooLongAt" xml:space="preserve">
+    <value>Запрос слишком длинный: не более {0:N0} символов.</value>
+  </data>
+  <data name="GlossaryProposal_TheTermIsRequired" xml:space="preserve">
+    <value>Требуется термин.</value>
+  </data>
+  <data name="GlossaryProposal_ATermHasAtMostCharacters" xml:space="preserve">
+    <value>Термин содержит не более {0} символов и {1} слов.</value>
+  </data>
+  <data name="GlossaryProposal_ATermCanTHaveCommas" xml:space="preserve">
+    <value>В термине не может быть запятых: в глоссарии они разделяют другие варианты написания.</value>
+  </data>
+  <data name="GlossaryTable_RowWithoutATerm" xml:space="preserve">
+    <value>Строка {0}: без термина.</value>
+  </data>
+  <data name="GlossaryTable_RowHasNoMeaning" xml:space="preserve">
+    <value>Строка {0}: у «{1}» нет смысла.</value>
+  </data>
+  <data name="GlossaryTable_RowIsRepeatedRow" xml:space="preserve">
+    <value>Строка {0}: «{1}» повторяется (строка {2}).</value>
+  </data>
+  <data name="JobLog_1Run" xml:space="preserve">
+    <value>1 запуск</value>
+  </data>
+  <data name="JobLog_Runs" xml:space="preserve">
+    <value>запусков: {0}</value>
+  </data>
+  <data name="JobLog_On" xml:space="preserve">
+    <value>{0} {1}</value>
+  </data>
+  <data name="JobLog_1Item" xml:space="preserve">
+    <value>1 элемент</value>
+  </data>
+  <data name="JobLog_Items" xml:space="preserve">
+    <value>элементов: {0}</value>
+  </data>
+  <data name="JobLog_Last" xml:space="preserve">
+    <value>последний: {0}</value>
+  </data>
+  <data name="JobLog_Canceled" xml:space="preserve">
+    <value>{0}: отменено</value>
+  </data>
+  <data name="JobLog_Failed" xml:space="preserve">
+    <value>{0}: ошибка</value>
+  </data>
+  <data name="JobLog_Failed2" xml:space="preserve">
+    <value>{0}: ошибка: {1}</value>
+  </data>
+  <data name="JobScheduled_RunningIn" xml:space="preserve">
+    <value>Выполняется в {0}: {1} ({2})</value>
+  </data>
+  <data name="JobScheduled_RunningIn2" xml:space="preserve">
+    <value>Выполняется в {0} ({1})</value>
+  </data>
+  <data name="JobSettingsEdit_WriteTheTimeOfTheDay" xml:space="preserve">
+    <value>{0}: укажите время суток в формате HH:mm (например, 03:00).</value>
+  </data>
+  <data name="JobSettingsEdit_AWindowGoesFromATime" xml:space="preserve">
+    <value>{0}: окно длится от времени HH:mm до другого (например, с 22:00 до 06:00), или его нет.</value>
+  </data>
+  <data name="JobSettingsEdit_ChooseAtLeastOneDay" xml:space="preserve">
+    <value>{0}: выберите хотя бы один день.</value>
+  </data>
+  <data name="Knowledge_WriteTheNameOfTheCard" xml:space="preserve">
+    <value>Введите название карточки.</value>
+  </data>
+  <data name="Knowledge_TheNameOfACardHas" xml:space="preserve">
+    <value>Название карточки содержит не более {0} символов.</value>
+  </data>
+  <data name="Knowledge_ThereIsACardAlready" xml:space="preserve">
+    <value>Карточка «{0}» уже существует (#{1}).</value>
+  </data>
+  <data name="Knowledge_TheSettingsOfTheKnowledgeBase" xml:space="preserve">
+    <value>Требуются параметры базы знаний.</value>
+  </data>
+  <data name="Knowledge_TheLanguageHasAtMostCharacters" xml:space="preserve">
+    <value>Язык содержит не более {0} символов.</value>
+  </data>
+  <data name="Knowledge_TheWordsOfACardGo" xml:space="preserve">
+    <value>Слов в карточке — от {0} до {1:N0}.</value>
+  </data>
+  <data name="Knowledge_TheNotesACardReadsGo" xml:space="preserve">
+    <value>Заметки, которые читает карточка, — от {0} до {1}.</value>
+  </data>
+  <data name="ResourceDescription_WrittenByTheAI" xml:space="preserve">
+    <value>Написано ИИ ({0}).</value>
+  </data>
+  <data name="ResourceDescription_LockedWithoutADescriptionTheAI" xml:space="preserve">
+    <value>Заблокировано без описания: ИИ не будет описывать этот ресурс.</value>
+  </data>
+  <data name="ResourceDescription_WrittenByAPerson" xml:space="preserve">
+    <value>Написано человеком.</value>
+  </data>
+  <data name="ResourceDescription_WrittenByAPersonNotLocked" xml:space="preserve">
+    <value>Написано человеком, не заблокировано: ИИ может переписать это, и этот текст будет потерян.</value>
+  </data>
+  <data name="ResourceFile_IsTooBigAtMost" xml:space="preserve">
+    <value>{0} слишком велик: не более {1}.</value>
+  </data>
+  <data name="ResourceFile_ThisNoteAlreadyHasAResource" xml:space="preserve">
+    <value>У этой заметки уже есть ресурс с файлом "{0}". Выберите другой файл или переименуйте его перед добавлением.</value>
+  </data>
+  <data name="SearchTestQueries_RowWithoutAQuery" xml:space="preserve">
+    <value>Строка {0}: без запроса.</value>
+  </data>
+  <data name="SearchTestQueries_RowIsNotANoteNumber" xml:space="preserve">
+    <value>Строка {0}: «{1}» не является номером заметки (#123).</value>
+  </data>
+  <data name="SearchTestQueries_RowHasNoExpectedNotes" xml:space="preserve">
+    <value>Строка {0}: у «{1}» нет ожидаемых заметок.</value>
+  </data>
+  <data name="AiChatSession_TheAnswerWasCutItReached" xml:space="preserve">
+    <value>Ответ обрезан: достигнут лимит выходных токенов.</value>
+  </data>
+  <data name="AiChatSession_Thinking" xml:space="preserve">
+    <value>Думаю…</value>
+  </data>
+  <data name="AiChatSession_Reasoning" xml:space="preserve">
+    <value>Рассуждение</value>
+  </data>
+  <data name="AiChatSession_SearchingTheInternet" xml:space="preserve">
+    <value>Поиск в интернете…</value>
+  </data>
+  <data name="AiChatSession_ReadingAPageOfTheInternet" xml:space="preserve">
+    <value>Чтение страницы из интернета…</value>
+  </data>
+  <data name="AiChatSession_Using" xml:space="preserve">
+    <value>Использует {0}</value>
+  </data>
+  <data name="AiChatSession_ThoughtForS" xml:space="preserve">
+    <value>Думал {0} с</value>
+  </data>
+  <data name="AiChatSession_TokensEstimated" xml:space="preserve">
+    <value>~{0} токенов (оценка)</value>
+  </data>
+  <data name="AiChatSession_InOutReasoningTokens" xml:space="preserve">
+    <value>{0} вход · {1} выход · {2} рассуждение · {3} токенов</value>
+  </data>
+  <data name="AiChatSession_InOutTokens" xml:space="preserve">
+    <value>{0} вход · {1} выход · {2} токенов</value>
+  </data>
+  <data name="AiChatSession_Tokens" xml:space="preserve">
+    <value>токенов: {0}</value>
+  </data>
+  <data name="HistoryRetention_TheMonthsWithOneVersionA" xml:space="preserve">
+    <value>Месяцев с одной версией в день не может быть меньше, чем месяцев со всеми.</value>
+  </data>
+  <data name="NoteKAttribute_TheValueMustBeIntegerType" xml:space="preserve">
+    <value>Значение должно быть целочисленного типа.</value>
+  </data>
+  <data name="NoteKAttribute_TheValueMustBeDoubleType" xml:space="preserve">
+    <value>Значение должно быть типа double. </value>
+  </data>
+  <data name="NoteKAttribute_TheValueMustBeDateTime" xml:space="preserve">
+    <value>Значение должно быть типа дата и время. </value>
+  </data>
+  <data name="NoteKAttribute_TheValueMustBeBooleanType" xml:space="preserve">
+    <value>Значение должно быть логического типа. </value>
+  </data>
+  <data name="NoteKAttribute_ValueIsRequired" xml:space="preserve">
+    <value>Значение обязательно. </value>
+  </data>
+  <data name="NoteType_EnterNewTypeNoteName" xml:space="preserve">
+    <value>(Введите имя нового типа заметки)</value>
+  </data>
+  <data name="Reports_TheBookWillHaveNotesOne" xml:space="preserve">
+    <value>В книге будет заметок: {0} (по одной главе на каждую): её создание может занять много времени.</value>
+  </data>
+  <data name="RepositoryAiModels_TheDimensionsMustBeBetweenAnd" xml:space="preserve">
+    <value>Размерность должна быть от {0} до {1} (или пусто: размерность модели).</value>
+  </data>
+  <data name="RepositoryAiModels_TheDimensionsAndTheQueryInstruction" xml:space="preserve">
+    <value>Для размерности и инструкции запроса нужна модель эмбеддингов.</value>
+  </data>
+  <data name="Resource_IfTheContentIsInThe" xml:space="preserve">
+    <value>Если содержимое хранится в базе данных, необходимо ввести его содержимое </value>
+  </data>
+  <data name="TraceNote_ANoteCannotBeTracedTo" xml:space="preserve">
+    <value>Заметку нельзя связать с ней самой (FromId и ToId — одна и та же заметка).</value>
+  </data>
+  <data name="JobDtos_AScheduleNeedsATimeOf" xml:space="preserve">
+    <value>Расписанию нужно время дня или число минут.</value>
+  </data>
+  <data name="JobDtos_TheMinutesOfAScheduleGo" xml:space="preserve">
+    <value>Минуты расписания — от 1 до 10080 (неделя).</value>
+  </data>
+  <data name="JobDtos_TheTimeOfAScheduleIs" xml:space="preserve">
+    <value>Время расписания — это время суток.</value>
+  </data>
+  <data name="JobDtos_AWindowNeedsItsStartAnd" xml:space="preserve">
+    <value>Окну нужны начало и конец.</value>
+  </data>
+  <data name="JobDtos_AWindowGoesFromOneTime" xml:space="preserve">
+    <value>Окно длится от одного времени дня до другого.</value>
+  </data>
+  <data name="JobDtos_AWindowIsOnlyForEvery" xml:space="preserve">
+    <value>Окно бывает только для «каждые N минут»: время дня уже говорит, когда запускается задание.</value>
+  </data>
+  <data name="JobDtos_EachJobNeedsItsKind" xml:space="preserve">
+    <value>Каждому заданию нужен свой вид.</value>
+  </data>
+  <data name="JobDtos_TheLimitOfIs1Or" xml:space="preserve">
+    <value>Лимит {0} — 1 или больше.</value>
+  </data>
+  <data name="JobDtos_TheSettingsOfAJobAre" xml:space="preserve">
+    <value>Параметры задания пусты.</value>
+  </data>
+  <data name="JobDtos_TheJobIsTwiceInThe" xml:space="preserve">
+    <value>Задание {0} указано в параметрах дважды.</value>
+  </data>
+  <data name="PasswordPolicy_PasswordIsRequired" xml:space="preserve">
+    <value>Требуется пароль.</value>
+  </data>
+  <data name="PasswordPolicy_ThePasswordMustHaveAtLeast" xml:space="preserve">
+    <value>Пароль должен содержать не менее {0} символов.</value>
+  </data>
+  <data name="PasswordPolicy_ThePasswordCanTHaveMore" xml:space="preserve">
+    <value>Пароль не может содержать более {0} символов.</value>
+  </data>
+  <data name="PasswordPolicy_ThePasswordCanTBeThe" xml:space="preserve">
+    <value>Пароль не может совпадать с именем пользователя.</value>
+  </data>
+  <data name="AiProvider_ProviderIsInvalid" xml:space="preserve">
+    <value>Недопустимый поставщик. (Поддерживаемые поставщики: {0}).</value>
+  </data>
+  <data name="AiProvider_KindIsInvalid" xml:space="preserve">
+    <value>Недопустимый вид. (Поддерживаемые виды: {0}).</value>
+  </data>
+  <data name="AiProvider_NoEmbeddingModels" xml:space="preserve">
+    <value>{0} не предлагает моделей эмбеддингов. (Поставщики с эмбеддингами: {1}).</value>
+  </data>
+  <data name="History_ChangesSinceStart" xml:space="preserve">
+    <value>{0} (история начинается {1:d})</value>
+  </data>
+  <data name="HistoryRowState_RecoverableUntil" xml:space="preserve">
+    <value>Можно восстановить до {0:d}</value>
+  </data>
+  <data name="Validation_AttributeRequired" xml:space="preserve">
+    <value>Атрибут {0} обязателен.</value>
+  </data>
+  <data name="Validation_NoteTypeRequired" xml:space="preserve">
+    <value>Тип заметки {0} обязателен.</value>
+  </data>
+  <data name="RepositoryRef_ContainerNameRequired" xml:space="preserve">
+    <value>Требуется имя контейнера ресурсов.</value>
+  </data>
+  <data name="RepositoryRef_ContainerRootRequired" xml:space="preserve">
+    <value>Требуется корневая папка контейнера ресурсов.</value>
+  </data>
+  <data name="RepositoryRef_ContainerUrlRequired" xml:space="preserve">
+    <value>Требуется URL контейнера ресурсов.</value>
+  </data>
+  <data name="AiAction_Tags" xml:space="preserve">
+    <value>теги</value>
+  </data>
+  <data name="AiAction_Tasks" xml:space="preserve">
+    <value>задачи</value>
+  </data>
+  <data name="AiAction_Alarms" xml:space="preserve">
+    <value>оповещения</value>
+  </data>
+  <data name="AiAction_Attributes" xml:space="preserve">
+    <value>атрибуты</value>
+  </data>
+  <data name="AttributeType_String" xml:space="preserve">
+    <value>Строка</value>
+  </data>
+  <data name="AttributeType_TextArea" xml:space="preserve">
+    <value>Текстовая область</value>
+  </data>
+  <data name="AttributeType_Integer" xml:space="preserve">
+    <value>Целое число</value>
+  </data>
+  <data name="AttributeType_Double" xml:space="preserve">
+    <value>Double</value>
+  </data>
+  <data name="AttributeType_DateTime" xml:space="preserve">
+    <value>Дата и время</value>
+  </data>
+  <data name="AttributeType_Boolean" xml:space="preserve">
+    <value>Логический</value>
+  </data>
+  <data name="AttributeType_TabulatedValue" xml:space="preserve">
+    <value>Табличное значение</value>
+  </data>
+  <data name="AttributeType_TagsValue" xml:space="preserve">
+    <value>Значение тегов</value>
+  </data>
+  <data name="AlarmType_Standard" xml:space="preserve">
+    <value>Стандартный</value>
+  </data>
+  <data name="AlarmType_Daily" xml:space="preserve">
+    <value>Ежедневно</value>
+  </data>
+  <data name="AlarmType_Weekly" xml:space="preserve">
+    <value>Еженедельно</value>
+  </data>
+  <data name="AlarmType_Monthly" xml:space="preserve">
+    <value>Ежемесячно</value>
+  </data>
+  <data name="AlarmType_Annual" xml:space="preserve">
+    <value>Ежегодно</value>
+  </data>
+  <data name="AlarmType_InMinutes" xml:space="preserve">
+    <value>В минутах</value>
+  </data>
+  <data name="NotificationType_PostIt" xml:space="preserve">
+    <value>PostIt</value>
+  </data>
+  <data name="NotificationType_Email" xml:space="preserve">
+    <value>Эл. почта</value>
+  </data>
+  <data name="NotificationType_AppInfo" xml:space="preserve">
+    <value>Сведения о приложении</value>
+  </data>
+  <data name="NotificationType_ExecuteKntScript" xml:space="preserve">
+    <value>Выполнить KntScript</value>
+  </data>
+  <data name="ActionType_UserAlarm" xml:space="preserve">
+    <value>Оповещение пользователя</value>
+  </data>
+  <data name="ActionType_NoteAlarm" xml:space="preserve">
+    <value>Оповещение заметки</value>
+  </data>
+  <data name="ActionType_UserMessage" xml:space="preserve">
+    <value>Сообщение пользователя</value>
+  </data>
+  <data name="ActionType_NoteMessage" xml:space="preserve">
+    <value>Сообщение заметки</value>
+  </data>
+  <data name="ActionType_ScriptExecution" xml:space="preserve">
+    <value>Выполнение скрипта</value>
+  </data>
+  <data name="FolderRepository_EntityNotFound" xml:space="preserve">
+    <value>Сущность не найдена.</value>
+  </data>
+  <data name="FolderRepository_EntityNotInserted" xml:space="preserve">
+    <value>Сущность не вставлена</value>
+  </data>
+  <data name="FolderRepository_EntityNotUpdated" xml:space="preserve">
+    <value>Сущность не обновлена</value>
+  </data>
+  <data name="FolderRepository_EntityNotDeleted" xml:space="preserve">
+    <value>Сущность не удалена</value>
+  </data>
+  <data name="KAttributeRepository_YouCanNotChangeTheNote" xml:space="preserve">
+    <value>Нельзя изменить тип заметки для этого атрибута. Этот атрибут уже используется несколькими заметками. </value>
+  </data>
+  <data name="KAttributeRepository_EntityTabulatedValueNotUpdated" xml:space="preserve">
+    <value>Табличное значение сущности - {0} - не обновлено.</value>
+  </data>
+  <data name="NoteRepository_AtributeValueNoteEntityNotInserted" xml:space="preserve">
+    <value>Запись «атрибут — значение» заметки не вставлена</value>
+  </data>
+  <data name="NoteRepository_AtributeValueNoteEntityNotSaved" xml:space="preserve">
+    <value>Запись «атрибут — значение» заметки не сохранена</value>
+  </data>
+  <data name="FolderRepository_CanTFindEntityForUpdate" xml:space="preserve">
+    <value>Не найдена сущность для обновления.</value>
+  </data>
+  <data name="NoteRepository_TaskNotFound" xml:space="preserve">
+    <value>Задача не найдена.</value>
+  </data>
+  <data name="NoteRepository_InvalidTagsParameters" xml:space="preserve">
+    <value>Недопустимые параметры тегов.</value>
+  </data>
+  <data name="ConversationFilter_Searching" xml:space="preserve">
+    <value>Поиск...</value>
+  </data>
+  <data name="KnowledgeSection_TheChangesMadeByHandIn" xml:space="preserve">
+    <value>&#xA;&#xA;Изменения, внесённые вручную в эти части, будут заменены.</value>
+  </data>
+  <data name="NoteClassification_IsAPaidModelTheBeginning" xml:space="preserve">
+    <value>&#xA;&#xA;{0} — платная модель: начало этих заметок отправляется её поставщику.</value>
+  </data>
+  <data name="NoteClassification_Continue" xml:space="preserve">
+    <value>&#xA;&#xA;Продолжить?</value>
+  </data>
+  <data name="SystemTypes_ShowNoteTypes" xml:space="preserve">
+    <value>Показать системные типы заметок</value>
+  </data>
+  <data name="SystemTypes_ShowTraceNoteTypes" xml:space="preserve">
+    <value>Показать системные типы связей</value>
+  </data>
+  <data name="SystemTypes_ShowAttributes" xml:space="preserve">
+    <value>Показать атрибуты системных типов заметок</value>
+  </data>
+  <data name="SystemTypes_AddToRepository" xml:space="preserve">
+    <value>Добавить в этот репозиторий</value>
+  </data>
+  <data name="SystemTypes_InRepository" xml:space="preserve">
+    <value>В этом репозитории</value>
+  </data>
+  <data name="SystemTypes_Help" xml:space="preserve">
+    <value>KNote использует эти типы, поэтому их нельзя изменить. Вы можете добавить те, что предназначены для ваших заметок.</value>
+  </data>
+  <data name="NoteComparer_No" xml:space="preserve">
+    <value>Нет</value>
+  </data>
+  <data name="SystemTypes_ReservedName" xml:space="preserve">
+    <value>Имена, начинающиеся с '@', зарезервированы для системных типов.</value>
+  </data>
+  <data name="SystemTypes_ProtectedType" xml:space="preserve">
+    <value>Это системный тип: его нельзя создать, изменить или удалить.</value>
+  </data>
+  <data name="SystemTypes_ProtectedAttribute" xml:space="preserve">
+    <value>Атрибуты системных типов нельзя создавать, изменять или удалять.</value>
+  </data>
+  <data name="SystemTypes_NotForPeople" xml:space="preserve">
+    <value>Этот тип нельзя добавить: KNote создаёт его, когда он нужен.</value>
+  </data>
+  <data name="SystemTypes_RenameIt" xml:space="preserve">
+    <value>Зарезервированное имя: переименуйте без '@'. {0}</value>
+  </data>
+  <data name="SystemTypes_Template" xml:space="preserve">
+    <value>Текстовые шаблоны для вставки в другие заметки.</value>
+  </data>
+  <data name="SystemTypes_Code" xml:space="preserve">
+    <value>Фрагменты кода и скрипты для повторного использования в других заметках.</value>
+  </data>
+  <data name="SystemTypes_Prompt" xml:space="preserve">
+    <value>Инструкции для повторного использования с ИИ-помощником.</value>
+  </data>
+  <data name="SystemTypes_Assistant" xml:space="preserve">
+    <value>Готовые запросы к ИИ для запуска из заметки.</value>
+  </data>
+  <data name="SystemTypes_ChatSessions" xml:space="preserve">
+    <value>Сохранённые беседы с ИИ-помощником.</value>
+  </data>
+  <data name="SystemTypes_ChatRoom" xml:space="preserve">
+    <value>Беседы чат-комнаты.</value>
+  </data>
+  <data name="SystemTypes_SavedFilter" xml:space="preserve">
+    <value>Фильтры заметок, сохранённые пользователями.</value>
+  </data>
+  <data name="SystemTypes_Summary" xml:space="preserve">
+    <value>Сводки, написанные KNote.</value>
+  </data>
+  <data name="SystemTypes_Translation" xml:space="preserve">
+    <value>Переводы, написанные KNote.</value>
+  </data>
+  <data name="SystemTypes_Extraction" xml:space="preserve">
+    <value>Документы, которые KNote пишет из того, что ваши заметки говорят о теме.</value>
+  </data>
+  <data name="SystemTypes_KnowledgeCard" xml:space="preserve">
+    <value>Карточки базы знаний, по одной на тему.</value>
+  </data>
+  <data name="SystemTypes_KnowledgeCatalog" xml:space="preserve">
+    <value>Указатель базы знаний.</value>
+  </data>
+  <data name="SystemTypes_Profile" xml:space="preserve">
+    <value>О чём этот репозиторий, чтобы направлять ИИ.</value>
+  </data>
+  <data name="SystemTypes_Glossary" xml:space="preserve">
+    <value>Термины этого репозитория и их значение.</value>
+  </data>
+  <data name="SystemTypes_TaskPrompt" xml:space="preserve">
+    <value>Ваши собственные инструкции для задач ИИ.</value>
+  </data>
+  <data name="SystemTypes_Relevance" xml:space="preserve">
+    <value>Ваши исправления к заметкам, выбранным для сводок.</value>
+  </data>
+  <data name="SystemTypes_TestQueries" xml:space="preserve">
+    <value>Тестовые запросы для измерения качества поиска.</value>
+  </data>
+  <data name="SystemTypes_SearchEvaluation" xml:space="preserve">
+    <value>Отчёты о качестве поиска.</value>
+  </data>
+  <data name="SystemTypes_IncludeCode" xml:space="preserve">
+    <value>Скрипт заметки включает код другой заметки.</value>
+  </data>
+  <data name="SystemTypes_DerivedFrom" xml:space="preserve">
+    <value>Заметку написал KNote на основе другой заметки.</value>
+  </data>
+  <data name="SystemTypes_Mentions" xml:space="preserve">
+    <value>Заметка цитирует другую заметку. Найдено KNote.</value>
+  </data>
+  <data name="SystemTypes_Similar" xml:space="preserve">
+    <value>Содержание двух заметок похоже. Найдено KNote.</value>
+  </data>
+  <data name="SystemTypes_Dismissed" xml:space="preserve">
+    <value>Предложение KNote, которое вы отклонили.</value>
+  </data>
+  <data name="KnowledgeCandidateSection_CountOne" xml:space="preserve">
+    <value>1 кандидат</value>
+  </data>
+  <data name="KnowledgeCandidateSection_CountMany" xml:space="preserve">
+    <value>Кандидатов: {0:N0}</value>
+  </data>
+  <data name="KnowledgeCandidate_NewOne" xml:space="preserve">
+    <value>1 новый кандидат</value>
+  </data>
+  <data name="KnowledgeCandidate_NewMany" xml:space="preserve">
+    <value>новых кандидатов: {0:N0}</value>
+  </data>
+  <data name="KnowledgeMaintenance_WrittenOne" xml:space="preserve">
+    <value>написана 1 карточка</value>
+  </data>
+  <data name="KnowledgeMaintenance_WrittenMany" xml:space="preserve">
+    <value>написано карточек: {0:N0}</value>
+  </data>
+  <data name="KnowledgeMaintenance_UpdatedOne" xml:space="preserve">
+    <value>обновлена 1 карточка</value>
+  </data>
+  <data name="KnowledgeMaintenance_UpdatedMany" xml:space="preserve">
+    <value>обновлено карточек: {0:N0}</value>
+  </data>
+  <data name="KnowledgeMaintenance_ArchivedOne" xml:space="preserve">
+    <value>архивирована 1 карточка</value>
+  </data>
+  <data name="KnowledgeMaintenance_ArchivedMany" xml:space="preserve">
+    <value>архивировано карточек: {0:N0}</value>
+  </data>
+  <data name="KnowledgeMaintenance_FailedOne" xml:space="preserve">
+    <value>ошибка в 1 карточке</value>
+  </data>
+  <data name="KnowledgeMaintenance_FailedMany" xml:space="preserve">
+    <value>карточек с ошибкой: {0:N0}</value>
+  </data>
+  <data name="KnowledgeMaintenance_Updated" xml:space="preserve">
+    <value>обновлено: {0:N0}</value>
+  </data>
+  <data name="KnowledgeMaintenance_Archived" xml:space="preserve">
+    <value>архивировано: {0:N0}</value>
+  </data>
+  <data name="KnowledgeMaintenance_Failed" xml:space="preserve">
+    <value>с ошибкой: {0:N0}</value>
+  </data>
+  <data name="KnowledgeReview_ContradictionOne" xml:space="preserve">
+    <value>противоречие</value>
+  </data>
+  <data name="KnowledgeReview_ContradictionMany" xml:space="preserve">
+    <value>противоречия</value>
+  </data>
+  <data name="RelationSuggestion_NotesOne" xml:space="preserve">
+    <value>1 заметка</value>
+  </data>
+  <data name="RelationSuggestion_NotesMany" xml:space="preserve">
+    <value>Заметок: {0}</value>
+  </data>
+  <data name="RelationSuggestion_SimilarChanges" xml:space="preserve">
+    <value>Похожие +{0} −{1}</value>
+  </data>
+  <data name="RelationSuggestion_MentionsChanges" xml:space="preserve">
+    <value>Упоминания +{0} −{1}</value>
+  </data>
+  <data name="RelationSuggestion_IndexChanged" xml:space="preserve">
+    <value>похожие заметки определены заново (другой семантический индекс)</value>
+  </data>
+  <data name="RelationSuggestion_WithoutIndex" xml:space="preserve">
+    <value>только упоминания (нет семантического индекса)</value>
+  </data>
+  <data name="RelationSuggestion_FailedOne" xml:space="preserve">
+    <value>1 с ошибкой: {0}</value>
+  </data>
+  <data name="RelationSuggestion_FailedMany" xml:space="preserve">
+    <value>с ошибкой: {0}, последняя: {1}</value>
+  </data>
+  <data name="RelationSuggestion_Mentions" xml:space="preserve">
+    <value>Упоминания</value>
+  </data>
+  <data name="RelationSuggestion_MentionsTimes" xml:space="preserve">
+    <value>Упоминания ×{0}</value>
+  </data>
+  <data name="RelationSuggestion_Similar" xml:space="preserve">
+    <value>Похожа {0}</value>
+  </data>
+  <data name="NoteRelevance_KNoteNotesOne" xml:space="preserve">
+    <value>1 собственная заметка KNote, всегда вне выборки, не показана.</value>
+  </data>
+  <data name="NoteRelevance_KNoteNotesMany" xml:space="preserve">
+    <value>Собственные заметки KNote ({0:N0}), всегда вне выборки, не показаны.</value>
+  </data>
+  <data name="NoteRelevance_ChangesOne" xml:space="preserve">
+    <value>1 изменение для сохранения.</value>
+  </data>
+  <data name="NoteRelevance_ChangesMany" xml:space="preserve">
+    <value>Изменений для сохранения: {0:N0}.</value>
+  </data>
+  <data name="ResourceKind_All" xml:space="preserve">
+    <value>Все</value>
+  </data>
+  <data name="ResourceKind_Photos" xml:space="preserve">
+    <value>Фото</value>
+  </data>
+  <data name="ResourceKind_Documents" xml:space="preserve">
+    <value>Документы</value>
+  </data>
+  <data name="ExtractionFormat_Synthesis" xml:space="preserve">
+    <value>Обобщение</value>
+  </data>
+  <data name="ExtractionFormat_StudyGuide" xml:space="preserve">
+    <value>Учебное пособие</value>
+  </data>
+  <data name="ExtractionFormat_Catalog" xml:space="preserve">
+    <value>Каталог</value>
+  </data>
+  <data name="ExtractionFormat_Report" xml:space="preserve">
+    <value>Отчёт</value>
+  </data>
+  <data name="ExtractionFormat_Timeline" xml:space="preserve">
+    <value>Хронология</value>
+  </data>
+  <data name="ExtractionFormat_StoryWithPhotos" xml:space="preserve">
+    <value>История с фотографиями</value>
+  </data>
+  <data name="ExtractionSection_Edited" xml:space="preserve">
+    <value>изменено</value>
+  </data>
+  <data name="RelationGraph_More" xml:space="preserve">
+    <value>ещё {0}</value>
+  </data>
+</root>

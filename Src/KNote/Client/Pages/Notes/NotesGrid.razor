@@ -25,7 +25,7 @@
     <div class="knt-notes-grid-summary">
         @if (!loadFailed)
         {
-            @($"{count} notes")
+            @(string.Format(WebTexts.NotesGrid_Notes, count))
         }
         else if (noteIndexes.Count > 0)
         {
@@ -33,8 +33,8 @@
                may still be the one of the list before a sort). *@
             <span class="knt-load-error-text">
                 <RadzenIcon Icon="error" />
-                Some notes could not be loaded.
-                <RadzenButton Text="Retry" Icon="refresh" ButtonStyle="ButtonStyle.Primary" Variant="Variant.Text" Size="ButtonSize.ExtraSmall" Click="RetryAsync" />
+                @WebTexts.NotesGrid_SomeNotesCouldNotBeLoaded
+                <RadzenButton Text="@WebTexts.FoldersIndex_Retry" Icon="refresh" ButtonStyle="ButtonStyle.Primary" Variant="Variant.Text" Size="ButtonSize.ExtraSmall" Click="RetryAsync" />
             </span>
         }
     </div>
@@ -48,13 +48,13 @@
             @if (loadFailed)
             {
                 <div class="knt-load-error">
-                    <span class="knt-load-error-text"><RadzenIcon Icon="error" /> The notes could not be loaded.</span>
-                    <RadzenButton Text="Retry" Icon="refresh" ButtonStyle="ButtonStyle.Primary" Size="ButtonSize.Small" Click="RetryAsync" />
+                    <span class="knt-load-error-text"><RadzenIcon Icon="error" /> @WebTexts.NotesGrid_TheNotesCouldNotBeLoaded</span>
+                    <RadzenButton Text="@WebTexts.FoldersIndex_Retry" Icon="refresh" ButtonStyle="ButtonStyle.Primary" Size="ButtonSize.Small" Click="RetryAsync" />
                 </div>
             }
             else
             {
-                <span>No notes found.</span>
+                <span>@WebTexts.NotesGrid_NoNotesFound</span>
             }
         </EmptyTemplate>
         @* The columns of ClientWin's notes selector, in the same order. *@
@@ -65,20 +65,20 @@
                     <span class="knt-notes-grid-muted">@note.NoteNumber</span>
                 </Template>
             </RadzenDataGridColumn>
-            <RadzenDataGridColumn TItem="NoteMinimalDto" Property="Topic" Title="Topic" MinWidth="220px" SortOrder="@SortOrderOf("Topic")">
+            <RadzenDataGridColumn TItem="NoteMinimalDto" Property="Topic" Title="@WebTexts.FolderNotesOrderEditor_Topic" MinWidth="220px" SortOrder="@SortOrderOf("Topic")">
                 <Template Context="note">
                     <span class="knt-notes-grid-title">@note.Topic</span>
                 </Template>
             </RadzenDataGridColumn>
             @* Found by meaning: how similar each note is and the start of its most similar fragment. Not sortable with
                its header (not a property of NoteMinimalDto): removing another column's sort goes back to it. *@
-            <RadzenDataGridColumn TItem="NoteMinimalDto" Title="Similarity" Width="96px" TextAlign="TextAlign.Right" Sortable="false"
+            <RadzenDataGridColumn TItem="NoteMinimalDto" Title="@WebTexts.NotesGrid_Similarity" Width="96px" TextAlign="TextAlign.Right" Sortable="false"
                                   Visible="@ShowSimilarity">
                 <Template Context="note">
                     <span class="knt-notes-grid-muted">@((note as NoteSearchHitDto)?.Similarity.ToString("0.00"))</span>
                 </Template>
             </RadzenDataGridColumn>
-            <RadzenDataGridColumn TItem="NoteMinimalDto" Title="Fragment" MinWidth="220px" Sortable="false" Visible="@ShowSimilarity">
+            <RadzenDataGridColumn TItem="NoteMinimalDto" Title="@WebTexts.NotesGrid_Fragment" MinWidth="220px" Sortable="false" Visible="@ShowSimilarity">
                 <Template Context="note">
                     @if (note is NoteSearchHitDto { Fragment.Length: > 0 } hit)
                     {
@@ -87,25 +87,25 @@
                     }
                 </Template>
             </RadzenDataGridColumn>
-            <RadzenDataGridColumn TItem="NoteMinimalDto" Property="Priority" Title="Priority" Width="96px" TextAlign="TextAlign.Center"
+            <RadzenDataGridColumn TItem="NoteMinimalDto" Property="Priority" Title="@WebTexts.FolderNotesOrderEditor_Priority" Width="96px" TextAlign="TextAlign.Center"
                                   SortOrder="@SortOrderOf("Priority")" />
-            <RadzenDataGridColumn TItem="NoteMinimalDto" Property="Tags" Title="Tags" Width="120px" SortOrder="@SortOrderOf("Tags")">
+            <RadzenDataGridColumn TItem="NoteMinimalDto" Property="Tags" Title="@WebTexts.Folder_Tags" Width="120px" SortOrder="@SortOrderOf("Tags")">
                 <Template Context="note">
                     <span class="knt-notes-grid-muted">@note.Tags</span>
                 </Template>
             </RadzenDataGridColumn>
-            <RadzenDataGridColumn TItem="NoteMinimalDto" Property="InternalTags" Title="Status" Width="110px" Visible="@(!Compact)" SortOrder="@SortOrderOf("InternalTags")">
+            <RadzenDataGridColumn TItem="NoteMinimalDto" Property="InternalTags" Title="@WebTexts.FolderNotesOrderEditor_Status" Width="110px" Visible="@(!Compact)" SortOrder="@SortOrderOf("InternalTags")">
                 <Template Context="note">
                     <span class="knt-notes-grid-muted">@note.InternalTags</span>
                 </Template>
             </RadzenDataGridColumn>
-            <RadzenDataGridColumn TItem="NoteMinimalDto" Property="ModificationDateTime" Title="Modified" Width="100px" TextAlign="TextAlign.Right" Visible="@(!Compact)"
+            <RadzenDataGridColumn TItem="NoteMinimalDto" Property="ModificationDateTime" Title="@WebTexts.Note_Modified" Width="100px" TextAlign="TextAlign.Right" Visible="@(!Compact)"
                                   SortOrder="@SortOrderOf("ModificationDateTime")">
                 <Template Context="note">
                     <span class="knt-notes-grid-muted">@note.ModificationDateTime.ToShortDateString()</span>
                 </Template>
             </RadzenDataGridColumn>
-            <RadzenDataGridColumn TItem="NoteMinimalDto" Property="CreationDateTime" Title="Created" Width="100px" TextAlign="TextAlign.Right" Visible="@(!Compact)"
+            <RadzenDataGridColumn TItem="NoteMinimalDto" Property="CreationDateTime" Title="@WebTexts.Note_Created" Width="100px" TextAlign="TextAlign.Right" Visible="@(!Compact)"
                                   SortOrder="@SortOrderOf("CreationDateTime")">
                 <Template Context="note">
                     <span class="knt-notes-grid-muted">@note.CreationDateTime.ToShortDateString()</span>
@@ -453,9 +453,9 @@
 
     private List<KntAction> ActionsOf(NoteMinimalDto note) =>
     [
-        new("View", "launch", () => RunActionAsync(NoteAction.View, note)),
-        new("Edit", "edit", () => RunActionAsync(NoteAction.Edit, note)),
-        new("Delete", "delete", () => RunActionAsync(NoteAction.Delete, note), Danger: true)
+        new(WebTexts.NoteItem_View, "launch", () => RunActionAsync(NoteAction.View, note)),
+        new(WebTexts.FoldersIndex_Edit, "edit", () => RunActionAsync(NoteAction.Edit, note)),
+        new(WebTexts.FoldersIndex_Delete, "delete", () => RunActionAsync(NoteAction.Delete, note), Danger: true)
     ];
 
     /// <summary>Shows the actions of a note at the mouse (args) or, from the keyboard, below its row.</summary>
@@ -478,8 +478,8 @@
     private Task RunActionAsync(NoteAction action, NoteMinimalDto note) => action switch
     {
         NoteAction.View => OnNoteView.InvokeAsync(note),
-        NoteAction.Edit => access.Check(user, EnumRoles.Staff, "Editing notes") ? OnNoteEdit.InvokeAsync(note) : Task.CompletedTask,
-        _ => access.Check(user, EnumRoles.Staff, "Deleting notes") ? OnNoteDelete.InvokeAsync(note) : Task.CompletedTask
+        NoteAction.Edit => access.Check(user, EnumRoles.Staff, WebTexts.NoteItem_EditingNotes) ? OnNoteEdit.InvokeAsync(note) : Task.CompletedTask,
+        _ => access.Check(user, EnumRoles.Staff, WebTexts.NoteItem_DeletingNotes) ? OnNoteDelete.InvokeAsync(note) : Task.CompletedTask
     };
 
     private async Task<IJSObjectReference?> GetModuleAsync() =>

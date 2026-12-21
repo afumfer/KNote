@@ -5,6 +5,7 @@ using System.Threading;
 using System.Threading.Tasks;
 using KNote.Model;
 using KNote.Model.Dto;
+using KNote.Service.Resources;
 
 namespace KNote.Service.Core;
 
@@ -27,31 +28,31 @@ internal static class KntSemanticSearcher
         var resModels = await service.SystemValues.GetRepositoryAiModelsAsync();
         if (!resModels.IsValid)
         {
-            result.AddListErrorMessage(resModels.ListErrorMessage);
+            result.AddErrors(resModels);
             return null;
         }
         var models = resModels.Entity;
         var indexKey = models.GetIndexKey();
         if (indexKey == null)
         {
-            result.AddErrorMessage("The repository has no embedding model (KNote Atlas, repository's AI models).");
+            result.AddErrorMessage(ServiceTexts.SemanticIndexer_TheRepositoryHasNoEmbeddingModel);
             return null;
         }
         var generator = service.EmbeddingGenerators?.Find(models.EmbeddingModel);
         if (generator == null)
         {
-            result.AddErrorMessage($"This installation has no embeddings provider with the model {models.EmbeddingModel} (AI providers).");
+            result.AddErrorMessage(string.Format(ServiceTexts.SemanticIndexer_ThisInstallationHasNoEmbeddingsProvider, models.EmbeddingModel));
             return null;
         }
         var resWatermark = await service.Repository.SemanticIndex.GetIndexWatermarkAsync(indexKey);
         if (!resWatermark.IsValid)
         {
-            result.AddListErrorMessage(resWatermark.ListErrorMessage);
+            result.AddErrors(resWatermark);
             return null;
         }
         if (resWatermark.Entity.Count == 0)
         {
-            result.AddErrorMessage("The repository has no semantic index yet (KNote Atlas, semantic index).");
+            result.AddErrorMessage(ServiceTexts.SemanticSearcher_TheRepositoryHasNoSemanticIndex);
             return null;
         }
         return new Index(models, indexKey, generator);
@@ -74,7 +75,7 @@ internal static class KntSemanticSearcher
         var resNotes = await service.Notes.GetFilterMinimalAsync(filter);
         if (!resNotes.IsValid)
         {
-            result.AddListErrorMessage(resNotes.ListErrorMessage);
+            result.AddErrors(resNotes);
             return null;
         }
         return resNotes.Entity.GroupBy(n => n.NoteId).ToDictionary(g => g.Key, g => g.First());
@@ -205,7 +206,7 @@ internal static class KntSemanticSearcher
         var states = await service.Repository.Notes.GetResourceTextStatesAsync(excluded);
         if (!states.IsValid)
         {
-            result.AddListErrorMessage(states.ListErrorMessage);
+            result.AddErrors(states);
             return null;
         }
         var kinds = new Dictionary<Guid, EnumResourceKind>();
@@ -230,7 +231,7 @@ internal static class KntSemanticSearcher
         var resContents = await service.Repository.SemanticIndex.GetChunkContentsAsync(ids);
         if (!resContents.IsValid)
         {
-            result.AddListErrorMessage(resContents.ListErrorMessage);
+            result.AddErrors(resContents);
             return null;
         }
         return resContents.Entity.ToDictionary(c => c.NoteChunkId);
@@ -245,7 +246,7 @@ internal static class KntSemanticSearcher
         var resResources = await service.Repository.Notes.GetResourcesWithoutContentAsync(ids);
         if (!resResources.IsValid)
         {
-            result.AddListErrorMessage(resResources.ListErrorMessage);
+            result.AddErrors(resResources);
             return null;
         }
         var resources = new Dictionary<Guid, ResourceInfoDto>();

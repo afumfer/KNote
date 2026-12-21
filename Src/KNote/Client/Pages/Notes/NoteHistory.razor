@@ -13,39 +13,39 @@
 
 @if (NoteIsNew)
 {
-    <div class="knt-empty-state">Save the note to start its history.</div>
+    <div class="knt-empty-state">@WebTexts.NoteHistory_SaveTheNoteToStartIts</div>
 }
 else
 {
     <div class="knt-list-header">
-        <span>@(page == null ? "Loading the history ..." : page.Total == 1 ? "1 change" : $"{page.Total} changes")</span>
+        <span>@(page == null ? WebTexts.NoteHistory_LoadingTheHistory : page.Total == 1 ? WebTexts.NoteHistory_1Change : string.Format(WebTexts.NoteHistory_Changes, page.Total))</span>
         <RadzenStack Orientation="Orientation.Horizontal" Gap="0.5rem">
-            <RadzenButton Text="See this version" Icon="history" ButtonStyle="ButtonStyle.Primary" Size="ButtonSize.Small"
+            <RadzenButton Text="@WebTexts.DeletedNotesDialog_SeeThisVersion" Icon="history" ButtonStyle="ButtonStyle.Primary" Size="ButtonSize.Small"
                           Disabled="@(selected.Count == 0)" Click="() => SeeVersionAsync(selected.FirstOrDefault())" />
-            <RadzenButton Text="Compare" Icon="difference" ButtonStyle="ButtonStyle.Base" Size="ButtonSize.Small"
+            <RadzenButton Text="@WebTexts.NoteHistory_Compare" Icon="difference" ButtonStyle="ButtonStyle.Base" Size="ButtonSize.Small"
                           Disabled="@(!HistoryRules.CanCompare(selected.FirstOrDefault()))" Click="() => CompareAsync(selected.FirstOrDefault())"
-                          MouseEnter="@(args => tooltipService.Open(args, "What the selected change did, or that version against the note now"))" />
+                          MouseEnter="@(args => tooltipService.Open(args, WebTexts.NoteHistory_WhatTheSelectedChangeDidOr))" />
             @if (RestoreVersion != null)
             {
-                <RadzenButton Text="Restore" Icon="restore" ButtonStyle="ButtonStyle.Base" Size="ButtonSize.Small" IsBusy="@restoring"
+                <RadzenButton Text="@WebTexts.NoteEdit_Restore" Icon="restore" ButtonStyle="ButtonStyle.Base" Size="ButtonSize.Small" IsBusy="@restoring"
                               Disabled="@(!CanRestore(selected.FirstOrDefault()))" Click="() => RestoreAsync(selected.FirstOrDefault())"
-                              MouseEnter="@(args => tooltipService.Open(args, "The note as it was after the selected change"))" />
+                              MouseEnter="@(args => tooltipService.Open(args, WebTexts.NoteHistory_TheNoteAsItWasAfter))" />
             }
-            <RadzenButton Text="Refresh" Icon="refresh" Variant="Variant.Text" ButtonStyle="ButtonStyle.Base" Size="ButtonSize.Small" Click="ReloadAsync"
-                          MouseEnter="@(args => tooltipService.Open(args, "Read the history of the note again"))" />
+            <RadzenButton Text="@WebTexts.DeletedNotesDialog_Refresh" Icon="refresh" Variant="Variant.Text" ButtonStyle="ButtonStyle.Base" Size="ButtonSize.Small" Click="ReloadAsync"
+                          MouseEnter="@(args => tooltipService.Open(args, WebTexts.NoteHistory_ReadTheHistoryOfTheNote))" />
         </RadzenStack>
     </div>
 
     @if (loadFailed)
     {
         <div class="knt-load-error">
-            <span class="knt-load-error-text">The history could not be loaded.</span>
-            <RadzenButton Text="Retry" Icon="refresh" ButtonStyle="ButtonStyle.Base" Click="ReloadAsync" />
+            <span class="knt-load-error-text">@WebTexts.NoteHistory_TheHistoryCouldNotBeLoaded</span>
+            <RadzenButton Text="@WebTexts.FoldersIndex_Retry" Icon="refresh" ButtonStyle="ButtonStyle.Base" Click="ReloadAsync" />
         </div>
     }
     else if (page != null && rows.Count == 0)
     {
-        <div class="knt-empty-state">No changes noted yet: the history starts the day it was installed.</div>
+        <div class="knt-empty-state">@WebTexts.NoteHistory_NoChangesNotedYetTheHistory</div>
     }
     else if (page != null)
     {
@@ -55,15 +55,15 @@ else
                         RowDoubleClick="args => SeeVersionAsync(args.Data)"
                         CellRender="@(args => KntHistoryStates.PaintCell(args, StateOf))">
             <Columns>
-                <RadzenDataGridColumn TItem="KLogDto" Title="When" Width="190px">
+                <RadzenDataGridColumn TItem="KLogDto" Title="@WebTexts.NoteHistory_When" Width="190px">
                     <Template Context="row">@HistoryRules.WhenText(row)</Template>
                 </RadzenDataGridColumn>
-                <RadzenDataGridColumn TItem="KLogDto" Property="UserName" Title="Who" Width="120px" />
-                <RadzenDataGridColumn TItem="KLogDto" Property="Origin" Title="From" Width="100px" />
-                <RadzenDataGridColumn TItem="KLogDto" Property="RegistryMessage" Title="Change">
+                <RadzenDataGridColumn TItem="KLogDto" Property="UserName" Title="@WebTexts.NoteHistory_Who" Width="120px" />
+                <RadzenDataGridColumn TItem="KLogDto" Property="Origin" Title="@WebTexts.NoteHistory_From" Width="100px" />
+                <RadzenDataGridColumn TItem="KLogDto" Property="RegistryMessage" Title="@WebTexts.NoteHistory_Change">
                     <Template Context="row"><span class="knt-history-change">@row.RegistryMessage</span></Template>
                 </RadzenDataGridColumn>
-                <RadzenDataGridColumn TItem="KLogDto" Title="State" Width="170px">
+                <RadzenDataGridColumn TItem="KLogDto" Title="@WebTexts.NoteHistory_State" Width="170px">
                     <Template Context="row"><KntHistoryState State="@StateOf(row)" /></Template>
                 </RadzenDataGridColumn>
             </Columns>
@@ -73,7 +73,7 @@ else
         @if (page.HasMore)
         {
             <RadzenStack Orientation="Orientation.Horizontal" JustifyContent="JustifyContent.Center" class="rz-mt-2">
-                <RadzenButton Text="Show more" Icon="expand_more" Variant="Variant.Text" ButtonStyle="ButtonStyle.Base"
+                <RadzenButton Text="@WebTexts.NoteHistory_ShowMore" Icon="expand_more" Variant="Variant.Text" ButtonStyle="ButtonStyle.Base"
                               IsBusy="@loadingMore" Click="ShowMoreAsync" />
             </RadzenStack>
         }
@@ -178,7 +178,7 @@ else
     {
         if (row == null)
             return;
-        var answer = await dialogService.OpenAsync<NoteVersionDialog>("Version",
+        var answer = await dialogService.OpenAsync<NoteVersionDialog>(WebTexts.DeletedNotesDialog_Version,
             new Dictionary<string, object?> { { "NoteId", NoteId }, { "Row", row }, { "NoteTitle", NoteTitle }, { "CanRestore", CanRestore(row) } },
             KntDialogs.Framed(KntDialogs.Large()));
         if (answer is true)
@@ -189,7 +189,7 @@ else
     {
         if (!HistoryRules.CanCompare(row))
             return;
-        await dialogService.OpenAsync<NoteCompareDialog>("Compare",
+        await dialogService.OpenAsync<NoteCompareDialog>(WebTexts.NoteHistory_Compare,
             new Dictionary<string, object?> { { "NoteId", NoteId }, { "Row", row }, { "NoteTitle", NoteTitle } },
             KntDialogs.Framed(KntDialogs.Large()));
     }
@@ -200,12 +200,12 @@ else
         if (row == null || restoring || !CanRestore(row))
             return;
 
-        var who = string.IsNullOrEmpty(row.UserName) ? "" : $" by {row.UserName}";
-        var message = $"Restore the note as it was after the change of {HistoryRules.WhenText(row)}{who}?"
-            + (NoteIsDirty ? " Your unsaved changes are saved first." : "")
-            + " The note as it is now stays in its history: restoring can be undone.";
-        var confirmed = await dialogService.Confirm(message, "Restore this version",
-            new ConfirmOptions { OkButtonText = "Restore", CancelButtonText = "Cancel" });
+        var who = string.IsNullOrEmpty(row.UserName) ? "" : string.Format(WebTexts.NoteCompareDialog_By, row.UserName);
+        var message = string.Format(WebTexts.NoteHistory_RestoreTheNoteAsItWas, HistoryRules.WhenText(row), who)
+            + (NoteIsDirty ? WebTexts.NoteHistory_YourUnsavedChangesAreSavedFirst : "")
+            + WebTexts.NoteHistory_TheNoteAsItIsNow;
+        var confirmed = await dialogService.Confirm(message, WebTexts.NoteHistory_RestoreThisVersion,
+            new ConfirmOptions { OkButtonText = WebTexts.NoteEdit_Restore, CancelButtonText = WebTexts.Folder_Cancel });
         if (confirmed != true)
             return;
 

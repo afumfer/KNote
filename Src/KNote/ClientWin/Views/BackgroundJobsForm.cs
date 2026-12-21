@@ -5,6 +5,7 @@ using KNote.Model;
 using KNote.Model.Core;
 using KNote.Model.Dto;
 using KNote.Model.Jobs;
+using KNote.ClientWin.Resources;
 using static KNote.ClientWin.Controllers.BackgroundJobsCtrl;
 
 namespace KNote.ClientWin.Views;
@@ -68,14 +69,14 @@ public class BackgroundJobsForm : KntForm, IViewBackgroundJobs
 
         _list = new KntListView { Dock = DockStyle.Fill, MultiSelect = false, HideSelection = false, FullRowSelect = true, ShowItemToolTips = true };
         ListViewStyle.ApplyStandard(_list);
-        _list.Columns.Add("Job", 200, HorizontalAlignment.Left);
-        _list.Columns.Add("Repository", 130, HorizontalAlignment.Left);
-        _list.Columns.Add("Asked for by", 100, HorizontalAlignment.Left);
-        _list.Columns.Add("Urgency", 90, HorizontalAlignment.Left);
-        _list.Columns.Add("Lane", 50, HorizontalAlignment.Left);
-        _list.Columns.Add("State", 260, HorizontalAlignment.Left);
-        _list.Columns.Add("Progress", 90, HorizontalAlignment.Right);
-        _list.Columns.Add("Since", 80, HorizontalAlignment.Left);
+        _list.Columns.Add(WinTexts.BackgroundJobs_Job, 200, HorizontalAlignment.Left);
+        _list.Columns.Add(WinTexts.NewRepositoryDefaults_Repository, 130, HorizontalAlignment.Left);
+        _list.Columns.Add(WinTexts.BackgroundJobs_AskedForBy, 100, HorizontalAlignment.Left);
+        _list.Columns.Add(WinTexts.BackgroundJobs_Urgency, 90, HorizontalAlignment.Left);
+        _list.Columns.Add(WinTexts.BackgroundJobs_Lane, 50, HorizontalAlignment.Left);
+        _list.Columns.Add(WinTexts.AtlasForm_ColumnState, 260, HorizontalAlignment.Left);
+        _list.Columns.Add(WinTexts.BackgroundJobs_Progress, 90, HorizontalAlignment.Right);
+        _list.Columns.Add(WinTexts.BackgroundJobs_Since, 80, HorizontalAlignment.Left);
         _list.Resize += (s, e) => ListViewColumnResizer.FitToContent(_list, StateColumnIndex);
         _list.SelectedIndexChanged += (s, e) => UpdateButtons();
 
@@ -89,12 +90,12 @@ public class BackgroundJobsForm : KntForm, IViewBackgroundJobs
         tabs.TabPages.Add(scheduledPage);
         _scheduled = new KntListView { Dock = DockStyle.Fill, MultiSelect = false, HideSelection = false, FullRowSelect = true, ShowItemToolTips = true };
         ListViewStyle.ApplyStandard(_scheduled);
-        _scheduled.Columns.Add("Repository", 130, HorizontalAlignment.Left);
-        _scheduled.Columns.Add("Job", 150, HorizontalAlignment.Left);
-        _scheduled.Columns.Add("Schedule", 170, HorizontalAlignment.Left);
-        _scheduled.Columns.Add("Handled by", 170, HorizontalAlignment.Left);
-        _scheduled.Columns.Add("Last run", 230, HorizontalAlignment.Left);
-        _scheduled.Columns.Add("State", 150, HorizontalAlignment.Left);
+        _scheduled.Columns.Add(WinTexts.NewRepositoryDefaults_Repository, 130, HorizontalAlignment.Left);
+        _scheduled.Columns.Add(WinTexts.BackgroundJobs_Job, 150, HorizontalAlignment.Left);
+        _scheduled.Columns.Add(WinTexts.BackgroundJobs_Schedule, 170, HorizontalAlignment.Left);
+        _scheduled.Columns.Add(WinTexts.BackgroundJobs_HandledBy, 170, HorizontalAlignment.Left);
+        _scheduled.Columns.Add(WinTexts.BackgroundJobs_LastRun, 230, HorizontalAlignment.Left);
+        _scheduled.Columns.Add(WinTexts.AtlasForm_ColumnState, 150, HorizontalAlignment.Left);
         _scheduled.Resize += (s, e) => ListViewColumnResizer.FitToContent(_scheduled, ScheduledLastRunColumnIndex);
         _scheduled.SelectedIndexChanged += (s, e) => UpdateButtons();
         _scheduledError = new Label { Dock = DockStyle.Top, AutoSize = true, ForeColor = SystemColors.GrayText, Padding = new Padding(6, 4, 6, 4), Visible = false };
@@ -123,10 +124,10 @@ public class BackgroundJobsForm : KntForm, IViewBackgroundJobs
         _logSummary = new Label { AutoSize = true, ForeColor = SystemColors.GrayText };
         _log = new KntListView { Dock = DockStyle.Fill, MultiSelect = false, HideSelection = false, FullRowSelect = true, ShowItemToolTips = true };
         ListViewStyle.ApplyStandard(_log);
-        _log.Columns.Add("When", 150, HorizontalAlignment.Left);
-        _log.Columns.Add("Job", 170, HorizontalAlignment.Left);
-        _log.Columns.Add("Asked for by", 110, HorizontalAlignment.Left);
-        _log.Columns.Add("What happened", 450, HorizontalAlignment.Left);
+        _log.Columns.Add(WinTexts.BackgroundJobs_When, 150, HorizontalAlignment.Left);
+        _log.Columns.Add(WinTexts.BackgroundJobs_Job, 170, HorizontalAlignment.Left);
+        _log.Columns.Add(WinTexts.BackgroundJobs_AskedForBy, 110, HorizontalAlignment.Left);
+        _log.Columns.Add(WinTexts.BackgroundJobs_WhatHappened, 450, HorizontalAlignment.Left);
         _log.Resize += (s, e) => ListViewColumnResizer.Resize(_log, LogWhatColumnIndex);
         _log.SelectedIndexChanged += (s, e) => UpdateButtons();
         _log.DoubleClick += async (s, e) => await _ctrl.OpenLogNoteAsync(SelectedLog());
@@ -148,7 +149,7 @@ public class BackgroundJobsForm : KntForm, IViewBackgroundJobs
                 await LoadLogAsync();
         };
         var buttons = new FlowLayoutPanel { Dock = DockStyle.Bottom, FlowDirection = FlowDirection.RightToLeft, AutoSize = true, Padding = new Padding(6) };
-        var close = FooterButtons.Create("Close");
+        var close = FooterButtons.Create(WinTexts.ReportPreviewForm_ButtonClose);
         close.Click += (s, e) => Close();
         _cancel = FooterButtons.Create(JobTexts.CancelJob);
         _cancel.Click += (s, e) => CancelSelected();
@@ -157,11 +158,11 @@ public class BackgroundJobsForm : KntForm, IViewBackgroundJobs
         _runNow = FooterButtons.Create(JobTexts.RunNow);
         _runNow.Click += (s, e) => RunNowSelected();
         // Measured with the longest of its texts (FitTexts): a row with several notes says «Open note ...».
-        _openNote = FooterButtons.Create("Open note ...");
+        _openNote = FooterButtons.Create(WinTexts.JobNotesOpener_OpenNote);
         _openNote.Click += async (s, e) => await _ctrl.OpenLogNoteAsync(SelectedLog());
-        _moreLog = FooterButtons.Create("Show more");
+        _moreLog = FooterButtons.Create(WinTexts.BackgroundJobs_ShowMore);
         _moreLog.Click += async (s, e) => await MoreLogAsync();
-        _refreshLog = FooterButtons.Create("Refresh");
+        _refreshLog = FooterButtons.Create(WinTexts.BackgroundJobs_Refresh);
         _refreshLog.Click += async (s, e) => await LoadLogAsync();
         var toolTip = new ToolTip();
         toolTip.SetToolTip(_runNow, JobTexts.RunNowHelp);
@@ -314,7 +315,7 @@ public class BackgroundJobsForm : KntForm, IViewBackgroundJobs
         row.ColumnStyles.Add(new ColumnStyle(SizeType.AutoSize));
         row.ColumnStyles.Add(new ColumnStyle(SizeType.AutoSize));
         row.ColumnStyles.Add(new ColumnStyle(SizeType.Percent, 100));
-        row.Controls.Add(new Label { Text = "Repository:", AutoSize = true, Anchor = AnchorStyles.Left, Margin = new Padding(3, 0, 3, 0) }, 0, 0);
+        row.Controls.Add(new Label { Text = WinTexts.BackgroundJobs_RepositoryLabel, AutoSize = true, Anchor = AnchorStyles.Left, Margin = new Padding(3, 0, 3, 0) }, 0, 0);
         combo.Anchor = AnchorStyles.Left;
         combo.Margin = new Padding(0, 3, 12, 3);
         row.Controls.Add(combo, 1, 0);
@@ -382,7 +383,7 @@ public class BackgroundJobsForm : KntForm, IViewBackgroundJobs
     // The tab Log again (its first page); a failure is said in the tab.
     private async Task LoadLogAsync()
     {
-        _logSummary.Text = "Loading the log ...";
+        _logSummary.Text = WinTexts.BackgroundJobs_LoadingTheLog;
         await _ctrl.LoadLogAsync();
         if (!IsDisposed)
             RefreshView();
@@ -414,7 +415,7 @@ public class BackgroundJobsForm : KntForm, IViewBackgroundJobs
         catch (Exception ex)
         {
             if (!IsDisposed && !quiet)
-                ShowInfo($"The scheduled jobs could not be read: {ex.Message}");
+                ShowInfo(string.Format(WinTexts.BackgroundJobs_TheScheduledJobsCouldNotBe, ex.Message));
         }
     }
 
@@ -430,10 +431,10 @@ public class BackgroundJobsForm : KntForm, IViewBackgroundJobs
         var job = Selected();
         if (job == null || !_ctrl.CanCancel(job))
             return;
-        if (ShowInfo($"Cancel «{_ctrl.KindText(job)}»? What is done is kept.", JobTexts.PanelTitle, MessageBoxButtons.YesNo,
+        if (ShowInfo(string.Format(WinTexts.BackgroundJobs_CancelWhatIsDoneIsKept, _ctrl.KindText(job)), JobTexts.PanelTitle, MessageBoxButtons.YesNo,
                 MessageBoxIcon.Question) != DialogResult.Yes)
             return;
         if (!_ctrl.Cancel(job))
-            ShowInfo("The job is no longer running nor queued.");
+            ShowInfo(WinTexts.BackgroundJobs_TheJobIsNoLongerRunning);
     }
 }

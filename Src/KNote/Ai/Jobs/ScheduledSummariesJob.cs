@@ -6,6 +6,7 @@ using KNote.Service.Core;
 using KNote.Service.Jobs;
 using Microsoft.Extensions.AI;
 using Microsoft.Extensions.Logging;
+using KNote.Ai.Resources;
 
 namespace KNote.Ai.Jobs;
 
@@ -36,7 +37,7 @@ public sealed class ScheduledSummariesJob : IKntJob, IKntJobServiceCondition
         _chatClients = chatClients;
         _emailAccount = emailAccount ?? (() => null);
         _emailSender = emailSender;
-        _noEmailAccount = noEmailAccount ?? "There is no email account in this installation";
+        _noEmailAccount = noEmailAccount ?? AiTexts.ScheduledSummariesJob_ThereIsNoEmailAccountIn;
         _clock = clock ?? (() => DateTime.Now);
     }
 
@@ -54,7 +55,7 @@ public sealed class ScheduledSummariesJob : IKntJob, IKntJobServiceCondition
     {
         var service = context.Service;
         if (service == null)
-            return KntJobOutcome.Failed("The repository is no longer open here.");
+            return KntJobOutcome.Failed(AiTexts.KnowledgeMaintenanceJob_TheRepositoryIsNoLongerOpen);
         if (await ScheduledSummaries.CannotMaintainAsync(service).ConfigureAwait(false) is string reason)
             return KntJobOutcome.NothingToDo(reason);
         var (provider, noModel) = await AiJobModels.RecommendedLlmAsync(service, _chatProviders).ConfigureAwait(false);
@@ -102,15 +103,15 @@ public sealed class ScheduledSummariesJob : IKntJob, IKntJobServiceCondition
         if (progress?.Phase == EnumDocumentProcessPhase.Canceled)
         {
             await SaveAsync(service, ScheduledSummaryRules.Canceled(run.State, run.RunNow)).ConfigureAwait(false);
-            return KntJobOutcome.Canceled($"{schedule.Name}: canceled, it is made again in the next run");
+            return KntJobOutcome.Canceled(string.Format(AiTexts.ScheduledSummariesJob_CanceledItIsMadeAgainIn, schedule.Name));
         }
         if (progress?.Phase != EnumDocumentProcessPhase.Completed || progress.NoteId == null)
         {
             state.Result = EnumScheduledSummaryResult.Failed;
             state.Error = !string.IsNullOrWhiteSpace(progress?.Message) ? progress.Message.Trim()
-                : summarized.ListErrorMessage.FirstOrDefault() ?? "The summary could not be made.";
+                : summarized.ListErrorMessage.FirstOrDefault() ?? AiTexts.ScheduledSummariesJob_TheSummaryCouldNotBeMade;
             await SaveAsync(service, state).ConfigureAwait(false);
-            var attempts = state.Attempts >= ScheduledSummaryRules.MaxAttempts ? "" : $" (attempt {state.Attempts} of {ScheduledSummaryRules.MaxAttempts})";
+            var attempts = state.Attempts >= ScheduledSummaryRules.MaxAttempts ? "" : string.Format(AiTexts.ScheduledSummariesJob_AttemptOf, state.Attempts, ScheduledSummaryRules.MaxAttempts);
             return KntJobOutcome.Failed($"{schedule.Name}: {state.Error}{attempts}");
         }
 
@@ -125,9 +126,9 @@ public sealed class ScheduledSummariesJob : IKntJob, IKntJobServiceCondition
             (state.EmailedTo, state.EmailError) = await EmailAsync(service, run, progress.NoteId.Value, info).ConfigureAwait(false);
 
         var due = await SaveAsync(service, state).ConfigureAwait(false);
-        var message = $"{schedule.Name}: note {NoteCitationLinker.NormalizeMark(info?.CitationMark)}{progress.NoteNumber}"
-            + (state.EmailedTo > 0 ? $", emailed to {state.EmailedTo}" : "")
-            + (state.EmailError != null ? $" · not emailed: {state.EmailError}" : "");
+        var message = string.Format(AiTexts.ScheduledSummariesJob_Note, schedule.Name, NoteCitationLinker.NormalizeMark(info?.CitationMark), progress.NoteNumber)
+            + (state.EmailedTo > 0 ? string.Format(AiTexts.ScheduledSummariesJob_EmailedTo, state.EmailedTo) : "")
+            + (state.EmailError != null ? string.Format(AiTexts.ScheduledSummariesJob_NotEmailed, state.EmailError) : "");
         return new KntJobOutcome(due > 0 ? EnumJobRunResult.MoreWork : EnumJobRunResult.Done, message, 1,
             state.EmailError != null ? 1 : 0, Notes: new[] { progress.NoteId.Value });
     }
@@ -142,7 +143,7 @@ public sealed class ScheduledSummariesJob : IKntJob, IKntJobServiceCondition
         {
             var note = await service.Notes.GetAsync(noteId).ConfigureAwait(false);
             if (!note.IsValid || note.Entity == null)
-                return (0, "The note of the summary could not be read: " + note.ErrorMessage);
+                return (0, AiTexts.ScheduledSummariesJob_TheNoteOfTheSummaryCould + note.ErrorMessage);
             var description = note.Entity.Description ?? "";
             var html = note.Entity.GetContentTypeExt().ForDescription == "html" ? description : service.Notes.UtilMarkdownToHtml(description);
             var body = ScheduledSummaryRules.EmailHtml(run.Schedule.Name, info?.Name ?? service.RepositoryRef?.Name, run.From, run.To,

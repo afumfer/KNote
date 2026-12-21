@@ -7,6 +7,7 @@ using KNote.Service.Core;
 using KNote.Service.Jobs;
 using KNote.Service.ServicesCommands;
 using Microsoft.Extensions.Logging;
+using KNote.ClientWin.Resources;
 
 namespace KNote.ClientWin.Core;
 
@@ -179,7 +180,7 @@ public sealed class DesktopJobs
         return KntJobOutcome.Done();
     }
 
-    internal const string NoEmailAccount = "The email account of this computer is not configured (Options › Email)";
+    internal static string NoEmailAccount => WinTexts.DesktopJobs_TheEmailAccountOfThisComputer;
 
     // The account of Options › Email, if it has a server and a sender; null: the summary is kept in its note and not emailed.
     private SmtpSettings EmailAccount() =>

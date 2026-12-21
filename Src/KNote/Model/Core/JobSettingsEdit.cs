@@ -3,6 +3,7 @@ using System.Collections.Generic;
 using System.Globalization;
 using System.Linq;
 using KNote.Model.Jobs;
+using KNote.Model.Resources;
 
 namespace KNote.Model;
 
@@ -72,7 +73,7 @@ public sealed class JobSettingsEdit
         if (Daily)
         {
             if (ParseTime(At) is not TimeSpan at)
-                return (null, $"{name}: write the time of the day as HH:mm (for example, 03:00).");
+                return (null, string.Format(KntTexts.JobSettingsEdit_WriteTheTimeOfTheDay, name));
             schedule.At = at;
         }
         else
@@ -84,14 +85,14 @@ public sealed class JobSettingsEdit
         if (hasFrom || hasTo)
         {
             if (ParseTime(WindowFrom) is not TimeSpan from || ParseTime(WindowTo) is not TimeSpan to)
-                return (null, $"{name}: a window goes from a time HH:mm to another (for example, from 22:00 to 06:00), or has none.");
+                return (null, string.Format(KntTexts.JobSettingsEdit_AWindowGoesFromATime, name));
             schedule.WindowFrom = from;
             schedule.WindowTo = to;
         }
 
         var days = (Days ?? new List<DayOfWeek>()).Distinct().ToList();
         if (Enabled && days.Count == 0)
-            return (null, $"{name}: choose at least one day.");
+            return (null, string.Format(KntTexts.JobSettingsEdit_ChooseAtLeastOneDay, name));
         schedule.Days = days.Count == Week.Count ? new List<DayOfWeek>() : Week.Where(days.Contains).ToList();
 
         var settings = new JobSettingsDto { Kind = Kind, Enabled = Enabled, Schedule = schedule, MaxItems = MaxItems, Options = new(Options ?? new()) };

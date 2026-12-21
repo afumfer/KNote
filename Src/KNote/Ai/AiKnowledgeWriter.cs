@@ -31,7 +31,7 @@ public static class AiKnowledgeWriter
         var prepared = await service.Knowledge.PrepareCardAsync(request.KnowledgeCard, cancellationToken);
         if (!prepared.IsValid)
         {
-            result.AddListErrorMessage(prepared.ListErrorMessage);
+            result.AddErrors(prepared);
             result.NotAuthorized = prepared.NotAuthorized;
             return result;
         }

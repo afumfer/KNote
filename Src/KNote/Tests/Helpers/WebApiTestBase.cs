@@ -30,6 +30,8 @@ public class WebApiTestBase
 
         HttpClient = new HttpClient();
         HttpClient.DefaultRequestHeaders.Authorization = new AuthenticationHeaderValue("bearer", testSession.Token);
+        // The messages of the Server in English, as the tests compare them (the Server's own language is its system's).
+        HttpClient.DefaultRequestHeaders.AcceptLanguage.ParseAdd("en");
     }
 
     private static async Task<TestSession> SignInAsync()
@@ -55,6 +57,7 @@ public class WebApiTestBase
         try
         {
             using var httpClient = new HttpClient();
+            httpClient.DefaultRequestHeaders.AcceptLanguage.ParseAdd("en");
             var credentials = new UserCredentialsDto
             {
                 UserName = configuration["testsUserName"],

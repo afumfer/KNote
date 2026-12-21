@@ -90,7 +90,7 @@ The administrator manages their repositories from the **This computer** screen (
 
 The changes apply at once, without restarting anything.
 
-**If you link the desktop app's database**: in the web app you always sign in with a user name and a password. If in the desktop app you sign in with your Windows account, without a password, first set one there (**My account → Change password**); then you will be able to sign in with it in KNote Local.
+**If you link the desktop app's database**: in the web app you always sign in with a user name and a password. If in the desktop app you sign in with your Windows account, without a password, first set one there (**Tools → User → Change password ...**); then you will be able to sign in with it in KNote Local.
 
 ## The "This computer" screen
 

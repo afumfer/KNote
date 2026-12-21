@@ -3,6 +3,7 @@ using KNote.Model;
 using KNote.Model.Core;
 using KNote.Model.Dto;
 using KNote.Service.Core;
+using KNote.ClientWin.Resources;
 
 namespace KNote.ClientWin.Controllers;
 
@@ -18,7 +19,7 @@ public class NoteVersionCtrl : CtrlViewBase<IViewNoteVersion>
     // restore: «Restore» of this version (H23, the note editor, which asks first); null, no «Restore».
     public NoteVersionCtrl(Store store, IKntService service, Guid noteId, KLogDto row, string noteTitle, Func<Task<bool>> restore = null) : base(store)
     {
-        ControllerName = "Note version";
+        ControllerName = WinTexts.NoteVersion_NoteVersion;
         Service = service;
         NoteId = noteId;
         Row = row;
@@ -39,10 +40,10 @@ public class NoteVersionCtrl : CtrlViewBase<IViewNoteVersion>
 
     public NoteVersionViewDto Version { get; private set; }
 
-    public string Title => string.IsNullOrEmpty(NoteTitle) ? "Version of the note" : $"Version of {NoteTitle}";
+    public string Title => string.IsNullOrEmpty(NoteTitle) ? WinTexts.NoteVersion_VersionOfTheNote : string.Format(WinTexts.NoteVersion_VersionOf, NoteTitle);
 
-    public string Subtitle => $"As it was after the change of {HistoryRules.WhenText(Row)}"
-        + (string.IsNullOrEmpty(Row?.UserName) ? "" : $" by {Row.UserName}");
+    public string Subtitle => string.Format(WinTexts.NoteVersion_AsItWasAfterTheChange, HistoryRules.WhenText(Row))
+        + (string.IsNullOrEmpty(Row?.UserName) ? "" : string.Format(WinTexts.NoteCompare_By, Row.UserName));
 
     #endregion
 

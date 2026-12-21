@@ -2,6 +2,7 @@ using KNote.ClientWin.Controllers;
 using KNote.ClientWin.Core;
 using KNote.Model.Dto;
 using KNote.ClientWin.Utils;
+using KNote.ClientWin.Resources;
 
 namespace KNote.ClientWin.Views;
 
@@ -12,7 +13,7 @@ public partial class TraceNoteEditorForm : KntEditorForm, IViewEditor<TraceNoteD
     // Sentinel item for "no relation type" (TraceNoteDto.TraceNoteTypeId is nullable): a real
     // TraceNoteTypeDto so comboTraceNoteType.DisplayMember="Name" works uniformly for every item,
     // same idiom as NotesFilterParamForm's NoNoteTypeItem.
-    private static readonly TraceNoteTypeDto NoTraceNoteTypeItem = new() { TraceNoteTypeId = Guid.Empty, Name = "(none)" };
+    private static readonly TraceNoteTypeDto NoTraceNoteTypeItem = new() { TraceNoteTypeId = Guid.Empty, Name = WinTexts.AttributeEditor_None };
 
     private readonly TraceNoteEditorCtrl _ctrl;
 
@@ -23,6 +24,7 @@ public partial class TraceNoteEditorForm : KntEditorForm, IViewEditor<TraceNoteD
     public TraceNoteEditorForm(TraceNoteEditorCtrl ctrl)
     {
         InitializeComponent();
+        ApplyTexts();
 
         buttonSelectRelatedNote.AlignToTextBox(textRelatedNote);
 

@@ -2,6 +2,7 @@ using KNote.ClientWin.Core;
 using KNote.Model;
 using KNote.Model.Dto;
 using KNote.Service.Core;
+using KNote.ClientWin.Resources;
 
 namespace KNote.ClientWin.Controllers;
 
@@ -30,7 +31,7 @@ public class AttributeEditorCtrl : CtrlEditorBase<IViewEditor<KAttributeDto>, KA
 
     public AttributeEditorCtrl(Store store) : base(store)
     {
-        ControllerName = "Attribute editor";
+        ControllerName = WinTexts.AttributeEditorForm_Text;
     }
 
     #endregion
@@ -127,7 +128,7 @@ public class AttributeEditorCtrl : CtrlEditorBase<IViewEditor<KAttributeDto>, KA
 
     public async override Task<bool> DeleteModel(IKntService service, Guid id)
     {
-        var result = View.ShowInfo("Are you sure you want to delete this attribute?", "Delete attribute", MessageBoxButtons.YesNo);
+        var result = View.ShowInfo(WinTexts.AttributeEditor_AreYouSureYouWantTo, WinTexts.AttributeEditor_DeleteAttribute, MessageBoxButtons.YesNo);
         if (result == DialogResult.Yes)
         {
             try

@@ -40,7 +40,7 @@ public class KAttributeTabulatedValueDto : SmartModelDtoBase
     }
 
     private string _value;
-    [Required(ErrorMessage = "Attribute {0} is required. ")]
+    [KntRequired]
     public string Value
     {
         get { return _value; }

@@ -38,6 +38,7 @@ namespace MSDN.Html.Editor
 			// Required for Windows Form Designer support
 			//
 			InitializeComponent();
+			ApplyTexts();
 			this.Icon = KntIconProvider.CreateIcon(KntIcon.Html, this.DeviceDpi);
 
 			// ensure content is empty

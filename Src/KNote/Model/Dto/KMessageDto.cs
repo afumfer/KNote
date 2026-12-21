@@ -4,6 +4,7 @@ using System.ComponentModel.DataAnnotations;
 using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
+using KNote.Model.Resources;
 
 namespace KNote.Model.Dto;
 
@@ -184,7 +185,7 @@ public class KMessageDto : SmartModelDtoBase, IAlarmSchedule
         if (AlarmDateTime  == null)
         {
             results.Add(new ValidationResult
-             ("The message or alarm date-time in mandatory."
+             (KntTexts.KMessage_TheMessageOrAlarmDateTime
              , new[] { "AlarmDateTime" }));
         }
 
@@ -193,7 +194,7 @@ public class KMessageDto : SmartModelDtoBase, IAlarmSchedule
         if(AlarmType == EnumAlarmType.InMinutes && (AlarmMinutes ?? 0) < 1)
         {
             results.Add(new ValidationResult
-             ("The minutes are mandatory in types of periodic alarms 'in minutes'."
+             (KntTexts.KMessage_TheMinutesAreMandatoryInTypes
              , new[] { "AlarmMinutes" }));
         }
 

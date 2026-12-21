@@ -2,6 +2,7 @@ using System;
 using System.Collections.Generic;
 using System.Linq;
 using KNote.Model.Dto;
+using KNote.Model.Resources;
 
 namespace KNote.Model.Core;
 
@@ -18,12 +19,12 @@ public static class KnowledgeAddRules
     // The most facts of a card with notes added: more than the others, so that bringing sources together doesn't cost it what it knew.
     public const int MaxCardFacts = 60;
 
-    public const string Add = "Add to a card…";
-    public const string AddTitle = "Add to a card";
-    public const string AddAction = "Add";
-    public const string CardLabel = "Card";
-    public const string AddHelp = "The card reads these notes besides its own. Nothing is written now.";
-    public const string NoCards = "There is no active card to add them to: «New card…» creates one.";
+    public static string Add => KntTexts.KnowledgeAdd_AddToACard;
+    public static string AddTitle => KntTexts.KnowledgeAdd_AddToACard2;
+    public static string AddAction => KntTexts.KnowledgeAdd_Add;
+    public static string CardLabel => KntTexts.KnowledgeAdd_Card;
+    public static string AddHelp => KntTexts.KnowledgeAdd_TheCardReadsTheseNotesBesides;
+    public static string NoCards => KntTexts.KnowledgeAdd_ThereIsNoActiveCardTo;
 
     /// <summary>What adding notes to a card does: the ones added, how many it has already and how many are left out by the limits.</summary>
     public sealed record Plan(List<Guid> ToAdd, int AlreadyThere, int LeftOut);
@@ -80,9 +81,9 @@ public static class KnowledgeAddRules
         (extraction?.Header?.Sources ?? new List<ExtractionHeaderSourceDto>()).Select(s => s.NoteId).Distinct().ToList();
 
     /// <summary>A candidate or a saved extraction in the dialog, in words.</summary>
-    public static string From(KnowledgeCandidateDto candidate) => $"The notes of the candidate «{candidate?.Name}»";
+    public static string From(KnowledgeCandidateDto candidate) => string.Format(KntTexts.KnowledgeAdd_TheNotesOfTheCandidate, candidate?.Name);
 
-    public static string From(SavedExtractionDto extraction) => $"The notes of the extraction #{extraction?.NoteNumber} {extraction?.Topic}";
+    public static string From(SavedExtractionDto extraction) => string.Format(KntTexts.KnowledgeAdd_TheNotesOfTheExtraction, extraction?.NoteNumber, extraction?.Topic);
 
     /// <summary>A card in the list to choose from.</summary>
     public static string Card(KnowledgeCardInfoDto card) => card == null ? "" : $"#{card.NoteNumber} {card.Name}";
@@ -93,7 +94,7 @@ public static class KnowledgeAddRules
         if (card == null)
             return "";
         var plan = For(card, noteIds);
-        var text = Counts(plan.ToAdd.Count, plan.AlreadyThere, plan.LeftOut, "to add");
+        var text = Counts(plan.ToAdd.Count, plan.AlreadyThere, plan.LeftOut, done: false);
         return plan.ToAdd.Count == 0 ? text : $"{text} {Reads(card)}";
     }
 
@@ -104,34 +105,38 @@ public static class KnowledgeAddRules
         if (card == null || GlossaryProposalRules.TermError(name) != null || GlossaryProposalRules.TermError(card.Name) != null
             || GlossaryProposalRules.Key(name) == GlossaryProposalRules.Key(card.Name))
             return null;
-        return $"Propose «{GlossaryProposalRules.Clean(name)}» for the glossary, as another way of writing «{GlossaryProposalRules.Clean(card.Name)}»";
+        return string.Format(KntTexts.KnowledgeAdd_ProposeForTheGlossaryAsAnother, GlossaryProposalRules.Clean(name), GlossaryProposalRules.Clean(card.Name));
     }
 
     /// <summary>What was added, once it is done; variant: the name that was asked to be proposed for the glossary, if it was.</summary>
     public static string Added(KnowledgeAddedNotesDto added, string variant = null)
     {
-        var text = $"«{added?.Card?.Name}»: {Counts(added?.Added ?? 0, added?.AlreadyThere ?? 0, added?.LeftOut ?? 0, "added")}";
+        var text = $"«{added?.Card?.Name}»: {Counts(added?.Added ?? 0, added?.AlreadyThere ?? 0, added?.LeftOut ?? 0, done: true)}";
         if (added?.Added > 0)
             text += $" {Reads(added.Card)}";
         if (variant != null)
-            text += added?.VariantProposed == true ? $" «{variant}» waits in «{GlossaryProposalSectionRules.Title}» of the glossary."
-                : $" «{variant}» was not proposed: it is in the glossary already, or the proposed terms were being changed.";
+            text += added?.VariantProposed == true ? string.Format(KntTexts.KnowledgeAdd_WaitsInOfTheGlossary, variant, GlossaryProposalSectionRules.Title)
+                : string.Format(KntTexts.KnowledgeAdd_WasNotProposedItIsIn, variant);
         return text;
     }
 
-    private static string Counts(int added, int there, int leftOut, string verb)
+    private static string Counts(int added, int there, int leftOut, bool done)
     {
-        var parts = new List<string> { added == 0 ? $"no note {verb}" : added == 1 ? $"1 note {verb}" : $"{added} notes {verb}" };
+        var parts = new List<string>
+        {
+            done ? (added == 0 ? KntTexts.KnowledgeAdd_NoNoteAdded : added == 1 ? KntTexts.KnowledgeAdd_1NoteAdded : string.Format(KntTexts.KnowledgeAdd_NotesAdded, added))
+                : added == 0 ? KntTexts.KnowledgeAdd_NoNoteToAdd : added == 1 ? KntTexts.KnowledgeAdd_1NoteToAdd : string.Format(KntTexts.KnowledgeAdd_NotesToAdd, added)
+        };
         if (there > 0)
-            parts.Add($"{there:N0} it has already");
+            parts.Add(string.Format(KntTexts.KnowledgeAdd_ItHasAlready, there));
         if (leftOut > 0)
-            parts.Add($"{leftOut:N0} left out (at most {MaxPerAdd} each time and {MaxCardNotes} chosen for a card)");
+            parts.Add(string.Format(KntTexts.KnowledgeAdd_LeftOutAtMostEachTime, leftOut, MaxPerAdd, MaxCardNotes));
         return string.Join(" · ", parts) + ".";
     }
 
     private static string Reads(KnowledgeCardInfoDto card) =>
-        card.IsWritten && card.EditedByHand ? $"The card was edited by hand: only «{KnowledgeSectionRules.Rewrite}» reads them."
-            : $"«{KnowledgeSectionRules.WriteLabel(card)}» reads them, or the job «Knowledge base».";
+        card.IsWritten && card.EditedByHand ? string.Format(KntTexts.KnowledgeAdd_TheCardWasEditedByHand, KnowledgeSectionRules.Rewrite)
+            : string.Format(KntTexts.KnowledgeAdd_ReadsThemOrTheJobKnowledge, KnowledgeSectionRules.WriteLabel(card));
 
     /// <summary>
     /// The cards that look like a new one, the most alike first: the same name, or one name inside the other as whole words (without case
@@ -160,9 +165,10 @@ public static class KnowledgeAddRules
     /// candidate or an extraction) it says how to add them to that card.</summary>
     public static string SimilarText(string name, IEnumerable<Guid> noteIds, IEnumerable<KnowledgeCardInfoDto> cards)
     {
-        var similar = Similar(name, noteIds, cards).Take(3).Select(c => Card(c) + (c.IsArchived ? " (archived)" : "")).ToList();
-        return similar.Count == 0 ? null : $"It looks like {string.Join(", ", similar)}. " + (noteIds == null
-            ? "If it is the same subject, use that card instead of another one."
-            : $"If it is the same subject, don't create another card: «{Add}» adds its notes to that one.");
+        var similar = Similar(name, noteIds, cards).Take(3).Select(c => Card(c) + (c.IsArchived ? KntTexts.KnowledgeAdd_Archived : "")).ToList();
+        var names = string.Join(", ", similar);
+        return similar.Count == 0 ? null : string.Format(KntTexts.KnowledgeAdd_ItLooksLike, names) + (noteIds == null
+            ? KntTexts.KnowledgeAdd_IfItIsTheSameSubject
+            : string.Format(KntTexts.KnowledgeAdd_IfItIsTheSameSubject2, Add));
     }
 }

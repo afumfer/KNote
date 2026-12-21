@@ -2,6 +2,7 @@ using System;
 using System.Collections.Generic;
 using System.Linq;
 using KNote.Model.Dto;
+using KNote.Model.Resources;
 
 namespace KNote.Model.Core;
 
@@ -92,26 +93,26 @@ public static class HistoryRowStates
     public static string Text(EnumHistoryRowState state, DateTime? until = null, IFormatProvider culture = null) => state switch
     {
         EnumHistoryRowState.Recoverable => until is DateTime day
-            ? $"Recoverable until {day.ToString("d", culture ?? System.Globalization.CultureInfo.CurrentCulture)}" : "Recoverable",
-        EnumHistoryRowState.RecoverableByStaff => "Recoverable by Staff and up",
-        EnumHistoryRowState.NotRecoverable => "Can't be recovered",
-        EnumHistoryRowState.OnlyNoted => "Only noted",
-        EnumHistoryRowState.CurrentVersion => "The note now",
-        EnumHistoryRowState.LaterChanges => "Includes later changes",
-        EnumHistoryRowState.NotRestorable => "Can't be restored",
+            ? string.Format(culture ?? System.Globalization.CultureInfo.CurrentCulture, KntTexts.HistoryRowState_RecoverableUntil, day) : KntTexts.HistoryRowStates_Recoverable,
+        EnumHistoryRowState.RecoverableByStaff => KntTexts.HistoryRowStates_RecoverableByStaffAndUp,
+        EnumHistoryRowState.NotRecoverable => KntTexts.HistoryRowStates_CanTBeRecovered,
+        EnumHistoryRowState.OnlyNoted => KntTexts.HistoryRowStates_OnlyNoted,
+        EnumHistoryRowState.CurrentVersion => KntTexts.HistoryRowStates_TheNoteNow,
+        EnumHistoryRowState.LaterChanges => KntTexts.HistoryRowStates_IncludesLaterChanges,
+        EnumHistoryRowState.NotRestorable => KntTexts.HistoryRowStates_CanTBeRestored,
         _ => ""
     };
 
     /// <summary>The legend under the list (and the tooltip of the state): why.</summary>
     public static string Legend(EnumHistoryRowState state) => state switch
     {
-        EnumHistoryRowState.Recoverable => "The note is in the deleted notes: «Recover deleted notes ...» brings it back until that day.",
-        EnumHistoryRowState.RecoverableByStaff => "The note is in the deleted notes: a user with the Staff role or higher can recover it.",
-        EnumHistoryRowState.NotRecoverable => "The note was deleted and its copy is no longer kept: it can't be recovered.",
-        EnumHistoryRowState.OnlyNoted => "Folders, note types, attributes, relation types, users and settings: their changes are only noted, they can't be restored.",
-        EnumHistoryRowState.CurrentVersion => "The note as it was after this change is the note as it is now: there is nothing to restore.",
-        EnumHistoryRowState.LaterChanges => "Restoring it brings back a later version: the copies in between are no longer kept.",
-        EnumHistoryRowState.NotRestorable => "There is no copy of the note after this change, or it is its deletion: it can't be restored.",
+        EnumHistoryRowState.Recoverable => KntTexts.HistoryRowStates_TheNoteIsInTheDeleted,
+        EnumHistoryRowState.RecoverableByStaff => KntTexts.HistoryRowStates_TheNoteIsInTheDeleted2,
+        EnumHistoryRowState.NotRecoverable => KntTexts.HistoryRowStates_TheNoteWasDeletedAndIts,
+        EnumHistoryRowState.OnlyNoted => KntTexts.HistoryRowStates_FoldersNoteTypesAttributesRelationTypes,
+        EnumHistoryRowState.CurrentVersion => KntTexts.HistoryRowStates_TheNoteAsItWasAfter,
+        EnumHistoryRowState.LaterChanges => KntTexts.HistoryRowStates_RestoringItBringsBackALater,
+        EnumHistoryRowState.NotRestorable => KntTexts.HistoryRowStates_ThereIsNoCopyOfThe,
         _ => ""
     };
 

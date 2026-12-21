@@ -6,6 +6,7 @@ using KNote.Model.Dto;
 using KNote.Model;
 using KNote.Model.Core;
 using KNote.Service.Core;
+using KNote.Service.Resources;
 
 namespace KNote.Service.ServicesCommands;
 
@@ -95,9 +96,9 @@ public class KntFoldersGetHomeChildrenAsyncCommand : KntCommandServiceBase<Resul
         var resFolders = await Repository.Folders.GetAllAsync();
         if (!resHome.IsValid || resHome.Entity == null || !resFolders.IsValid)
         {
-            result.AddErrorMessage("The folders of Home could not be read.");
-            result.AddListErrorMessage(resHome.ListErrorMessage);
-            result.AddListErrorMessage(resFolders.ListErrorMessage);
+            result.AddErrorMessage(ServiceTexts.Folder_TheFoldersOfHomeCouldNot);
+            result.AddErrors(resHome);
+            result.AddErrors(resFolders);
             return result;
         }
 
@@ -169,7 +170,7 @@ public class KntFoldersUpdateOrderNotesAsyncCommand : KntCommandServiceBase<(Gui
         if (NoteOrderCriteria.Parse(orderNotes).Format() != orderNotes)
         {
             var result = new Result();
-            result.AddErrorMessage($"Unrecognized notes order: '{orderNotes}'.");
+            result.AddErrorMessage(string.Format(ServiceTexts.Folder_UnrecognizedNotesOrder, orderNotes));
             return result;
         }
 
@@ -197,13 +198,13 @@ public class KntFoldersDeleteAsyncCommand : KntCommandServiceBase<Guid, Result<F
 
             // Check rules
             if (result.Entity.FolderNumber == 1)
-                result.AddErrorMessage($"{result.Entity.Name} is the default folder. It cannot be erased.");
+                result.AddErrorMessage(string.Format(ServiceTexts.Folder_IsTheDefaultFolderItCannot, result.Entity.Name));
 
             if (resGetEntity.Entity.ChildFolders.Count > 0)
-                result.AddErrorMessage("This folder has child folders. Delete is not possible.");
+                result.AddErrorMessage(ServiceTexts.Folder_ThisFolderHasChildFoldersDelete);
 
             if ((await Repository.Notes.CountNotesInFolderAsync(Param)).Entity > 0)
-                result.AddErrorMessage("This folder has notes. Delete is not possible.");
+                result.AddErrorMessage(ServiceTexts.Folder_ThisFolderHasNotesDeleteIs);
 
             if (!result.IsValid)
                 return result;
@@ -218,11 +219,11 @@ public class KntFoldersDeleteAsyncCommand : KntCommandServiceBase<Guid, Result<F
                     StructureChangeDescriber.Folder(resGetEntity.Entity, null, null, null));
             }
             else
-                result.AddListErrorMessage(resDelEntity.ListErrorMessage);
+                result.AddErrors(resDelEntity);
         }
         else
         {
-            result.AddListErrorMessage(resGetEntity.ListErrorMessage);
+            result.AddErrors(resGetEntity);
         }
 
         return result;

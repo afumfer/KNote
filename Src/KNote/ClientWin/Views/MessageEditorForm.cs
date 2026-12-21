@@ -3,6 +3,7 @@ using KNote.ClientWin.Core;
 using KNote.Model;
 using KNote.Model.Dto;
 using KNote.ClientWin.Utils;
+using KNote.ClientWin.Resources;
 
 namespace KNote.ClientWin.Views;
 
@@ -19,6 +20,8 @@ public partial class MessageEditorForm : KntEditorForm, IViewEditor<KMessageDto>
     public MessageEditorForm(MessageEditorCtrl ctrl)
     {
         InitializeComponent();
+        ApplyTexts();
+        TextsLayout.FitWindow(this, panelForm);
 
         buttonSelectDate.AlignToTextBox(textAlarmDateTime);
         buttonSelectUser.AlignToTextBox(textUserFullName);

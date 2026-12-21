@@ -8,14 +8,14 @@
 @inject NotificationService notificationService
 
 <KntFormSection Icon="@KntSections.AtlasModels.Icon" Title="@KntSections.AtlasModels.Text"
-                Description="The models everyone working with this repository uses: the embedding model of the search by meaning (all its notes are indexed with it) and the LLM recommended for its AI tasks. Where each model runs is set in each installation (its AI providers).">
+                Description="@WebTexts.AtlasRepositoryModels_TheModelsEveryoneWorkingWithThis">
     @if (models == null)
     {
         @if (loadFailed)
         {
             <div class="knt-load-error">
-                <span class="knt-load-error-text">The models could not be read.</span>
-                <RadzenButton Text="Retry" Icon="refresh" Size="ButtonSize.Small" Click="Load" />
+                <span class="knt-load-error-text">@WebTexts.AtlasRepositoryModels_TheModelsCouldNotBeRead</span>
+                <RadzenButton Text="@WebTexts.FoldersIndex_Retry" Icon="refresh" Size="ButtonSize.Small" Click="Load" />
             </div>
         }
         else
@@ -27,41 +27,41 @@
     {
         <RadzenRow Gap="1rem">
             <RadzenColumn Size="12" SizeSM="8">
-                <KntField Label="Embedding model" Component="EmbeddingModel" Help="@EmbeddingModelHelp">
+                <KntField Label="@WebTexts.AtlasRepositoryModels_EmbeddingModel" Component="EmbeddingModel" Help="@EmbeddingModelHelp">
                     <RadzenDropDown Name="EmbeddingModel" TValue="string" @bind-Value="@models.EmbeddingModel" Data="@embeddingOptions"
-                                    TextProperty="Text" ValueProperty="Value" AllowClear="true" Placeholder="None: no search by meaning" />
+                                    TextProperty="Text" ValueProperty="Value" AllowClear="true" Placeholder="@WebTexts.AtlasRepositoryModels_NoneNoSearchByMeaning" />
                 </KntField>
             </RadzenColumn>
             <RadzenColumn Size="12" SizeSM="4">
-                <KntField Label="Dimensions" Component="EmbeddingDimensions" Help="Empty: the model's own. Fewer only with models made for it.">
+                <KntField Label="@WebTexts.AtlasRepositoryModels_Dimensions" Component="EmbeddingDimensions" Help="@WebTexts.AtlasRepositoryModels_EmptyTheModelSOwnFewer">
                     <RadzenNumeric Name="EmbeddingDimensions" TValue="int?" @bind-Value="@models.EmbeddingDimensions"
                                    Min="RepositoryAiModelsDto.MinEmbeddingDimensions" Max="RepositoryAiModelsDto.MaxEmbeddingDimensions" ShowUpDown="false" />
                 </KntField>
             </RadzenColumn>
         </RadzenRow>
-        <KntField Label="Query instruction" Component="QueryInstruction"
-                  Help="Sent before each search, for the models that expect one (Qwen3-Embedding). Empty: the search alone.">
+        <KntField Label="@WebTexts.AtlasRepositoryModels_QueryInstruction" Component="QueryInstruction"
+                  Help="@WebTexts.AtlasRepositoryModels_SentBeforeEachSearchForThe">
             <RadzenTextArea Name="QueryInstruction" @bind-Value="@models.QueryInstruction" Rows="2"
                             Placeholder="Given a search query, retrieve the notes that answer it" />
         </KntField>
-        <KntField Label="Recommended LLM" Component="LlmModel" Help="@LlmModelHelp">
+        <KntField Label="@WebTexts.AtlasRepositoryModels_RecommendedLLM" Component="LlmModel" Help="@LlmModelHelp">
             <RadzenDropDown Name="LlmModel" TValue="string" @bind-Value="@models.LlmModel" Data="@chatOptions"
-                            TextProperty="Text" ValueProperty="Value" AllowClear="true" Placeholder="None" />
+                            TextProperty="Text" ValueProperty="Value" AllowClear="true" Placeholder="@WebTexts.AtlasRepositoryModels_None" />
         </KntField>
         @if (!string.IsNullOrEmpty(saved?.EmbeddingModel) && !saved.EmbeddingModelAvailable)
         {
             <RadzenAlert AlertStyle="AlertStyle.Warning" Shade="Shade.Lighter" Variant="Variant.Flat" AllowClose="false" Size="AlertSize.Small">
-                This server has no embeddings provider with the model @saved.EmbeddingModel: the search by meaning will not work here.
+                @string.Format(WebTexts.AtlasRepositoryModels_NoEmbeddingsProvider, saved.EmbeddingModel)
             </RadzenAlert>
         }
         @if (!string.IsNullOrEmpty(saved?.LlmModel) && !IsInstalled(chatOptions, saved.LlmModel))
         {
             <RadzenAlert AlertStyle="AlertStyle.Warning" Shade="Shade.Lighter" Variant="Variant.Flat" AllowClose="false" Size="AlertSize.Small">
-                This server has no chat provider with the model @saved.LlmModel: the AI tasks will use another one here.
+                @string.Format(WebTexts.AtlasRepositoryModels_NoChatProvider, saved.LlmModel)
             </RadzenAlert>
         }
         <RadzenStack Orientation="Orientation.Horizontal" JustifyContent="JustifyContent.End" Gap="0.5rem">
-            <RadzenButton Text="Save models" Icon="save" Size="ButtonSize.Small" Click="OnSave" IsBusy="@saving.IsBusy" />
+            <RadzenButton Text="@WebTexts.AtlasRepositoryModels_SaveModels" Icon="save" Size="ButtonSize.Small" Click="OnSave" IsBusy="@saving.IsBusy" />
         </RadzenStack>
     }
 </KntFormSection>
@@ -83,13 +83,13 @@
 
     private string EmbeddingModelHelp =>
         OptionOf(embeddingOptions, models?.EmbeddingModel)?.IsPaid == true
-            ? "A paid model: building the index sends the content of every note to the provider."
-            : "Changing it means building the semantic index again.";
+            ? WebTexts.AtlasRepositoryModels_APaidModelBuildingTheIndex
+            : WebTexts.AtlasRepositoryModels_ChangingItMeansBuildingTheSemantic;
 
     private string LlmModelHelp =>
         OptionOf(chatOptions, models?.LlmModel)?.IsPaid == true
-            ? "A paid model: the AI tasks send the content of the notes to the provider."
-            : "Optional: the model the AI tasks of this repository should use.";
+            ? WebTexts.AtlasRepositoryModels_APaidModelTheAITasks
+            : WebTexts.AtlasRepositoryModels_OptionalTheModelTheAITasks;
 
     protected override async Task OnInitializedAsync() => await Load();
 
@@ -139,7 +139,7 @@
             .Select(m => new ModelOption(m.Model, $"{m.Model} ({m.Provider}{(m.IsPaid ? ", paid" : "")})", m.IsPaid))
             .ToList();
         if (!string.IsNullOrEmpty(declared) && !options.Any(o => string.Equals(o.Value, declared, StringComparison.OrdinalIgnoreCase)))
-            options.Insert(0, new ModelOption(declared, $"{declared} (not available in this server)", false, IsInstalled: false));
+            options.Insert(0, new ModelOption(declared, string.Format(WebTexts.AtlasRepositoryModels_NotAvailableInThisServer, declared), false, IsInstalled: false));
         return options;
     }
 
@@ -150,15 +150,15 @@
 
         if (!models.IsValid())
         {
-            notificationService.Notify(new NotificationMessage { Severity = NotificationSeverity.Warning, Summary = "Repository models", Detail = models.GetErrorMessage() });
+            notificationService.Notify(new NotificationMessage { Severity = NotificationSeverity.Warning, Summary = WebTexts.Sections_RepositoryModels, Detail = models.GetErrorMessage() });
             return;
         }
 
         if (!string.IsNullOrEmpty(saved.EmbeddingModel) && !models.SameEmbeddingModel(saved))
         {
             var confirmed = await dialogService.Confirm(
-                $"The repository uses the embedding model {saved.EmbeddingModel}. With another model or other dimensions its semantic index has to be built again. Change it?",
-                "Change the embedding model", new ConfirmOptions { OkButtonText = "Change", CancelButtonText = "Cancel" });
+                string.Format(WebTexts.AtlasRepositoryModels_TheRepositoryUsesTheEmbeddingModel, saved.EmbeddingModel),
+                WebTexts.AtlasRepositoryModels_ChangeTheEmbeddingModel, new ConfirmOptions { OkButtonText = WebTexts.NoteHistory_Change, CancelButtonText = WebTexts.Folder_Cancel });
             if (confirmed != true)
                 return;
         }

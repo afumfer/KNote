@@ -9,6 +9,7 @@ using KntScript;
 using Microsoft.Extensions.AI;
 using System.Text;
 using System.Text.Json;
+using KNote.ClientWin.Resources;
 
 namespace KNote.ClientWin.Controllers;
 
@@ -199,7 +200,7 @@ public class KNoteAIAssistantCtrl : CtrlBase
 
     public KNoteAIAssistantCtrl(Store store) : base(store)
     {
-        ControllerName = "KNoteAIAssistant Controller";
+        ControllerName = WinTexts.AIAssistant_KNoteAIAssistantController;
         ServiceRef = store.GetActiveOrDefaultServiceRef();
         RootSystemChat = KntConst.DefaultRootSystemChat;
         SessionsFilter = new ConversationFilter(FindSessionsAsync);
@@ -225,9 +226,7 @@ public class KNoteAIAssistantCtrl : CtrlBase
         {
             if (AiProviderRefs.Count == 0)
             {
-                var message = "No AI providers are configured yet (Settings.Ai.Providers is empty). " +
-                    "Add at least one entry to the <AiProviderRefs> section of KNoteData.config " +
-                    "(a maintenance screen for this is planned for a later phase).";
+                var message = WinTexts.AIAssistant_NoAIProvidersAreConfiguredYet;
                 throw new Exception(message);
             }
 
@@ -239,7 +238,7 @@ public class KNoteAIAssistantCtrl : CtrlBase
         catch (Exception ex)
         {
             var res = new Result<EControllerResult>(EControllerResult.Error);
-            var resMessage = $"OnInitialized KNoteAIAssistantController error: {ex.Message}";
+            var resMessage = string.Format(WinTexts.AIAssistant_OnInitializedKNoteAIAssistantControllerError, ex.Message);
             res.AddErrorMessage(resMessage);
             AIAssistantView.ShowInfo(resMessage);
             return res;
@@ -288,7 +287,7 @@ public class KNoteAIAssistantCtrl : CtrlBase
         }
         else
         {
-            AIAssistantView.ShowInfo("KNoteAIAssistant controller is no started.");
+            AIAssistantView.ShowInfo(WinTexts.AIAssistant_KNoteAIAssistantControllerIsNoStarted);
         }
     }
 
@@ -434,16 +433,16 @@ public class KNoteAIAssistantCtrl : CtrlBase
         AddTurn(turn);
 
         _chatTextMessages.Append($"\r\n");
-        _chatTextMessages.Append($"**User:** \r\n");
+        _chatTextMessages.Append(WinTexts.AIAssistant_User);
         _chatTextMessages.Append($"{prompt}\r\n");
         _chatTextMessages.Append($"\r\n");
-        _chatTextMessages.Append($"**Assistant:** \r\n");
+        _chatTextMessages.Append(WinTexts.AIAssistant_Assistant);
         _chatTextMessages.Append(_result);
         _chatTextMessages.Append($"\r\n\r\n\r\n");
-        _chatTextMessages.Append($"(Tokens: {turn.InputTokens ?? 0} tokens.\r\n");
-        _chatTextMessages.Append($"(Tokens: {turn.OutputTokens ?? 0} tokens.\r\n");
-        _chatTextMessages.Append($"(Tokens: {turn.TotalTokens} tokens.\r\n");
-        _chatTextMessages.Append($"(Processing time: {turn.ProcessingTime})\r\n");
+        _chatTextMessages.Append(string.Format(WinTexts.AIAssistant_TokensTokens, turn.InputTokens ?? 0));
+        _chatTextMessages.Append(string.Format(WinTexts.AIAssistant_TokensTokens, turn.OutputTokens ?? 0));
+        _chatTextMessages.Append(string.Format(WinTexts.AIAssistant_TokensTokens, turn.TotalTokens));
+        _chatTextMessages.Append(string.Format(WinTexts.AIAssistant_ProcessingTime, turn.ProcessingTime));
         _chatTextMessages.Append($"\r\n");
         _chatTextMessages.Append($"\r\n");
 
@@ -467,7 +466,7 @@ public class KNoteAIAssistantCtrl : CtrlBase
         StringBuilder resAssistant = _streamingResult;
         resAssistant.Clear();
 
-        var intro = $"**User:** \r\n{prompt}\r\n\r\n**Assistant:** \r\n";
+        var intro = string.Format(WinTexts.AIAssistant_UserAssistant, prompt);
         _chatTextMessages.Append(intro);
         StreamToken?.Invoke(this, new ControllerEventArgs<string>(intro));
 
@@ -657,7 +656,7 @@ public class KNoteAIAssistantCtrl : CtrlBase
     public string AddAttachment(string fileName, byte[] content)
     {
         if (_pendingAttachments.Count >= AiAttachmentRules.MaxPerMessage)
-            return $"A message can have {AiAttachmentRules.MaxPerMessage} files at most.";
+            return string.Format(WinTexts.AIAssistant_AMessageCanHaveFilesAt, AiAttachmentRules.MaxPerMessage);
 
         var error = AiAttachmentRules.SizeError(fileName, content.LongLength);
         if (error != null)
@@ -689,7 +688,7 @@ public class KNoteAIAssistantCtrl : CtrlBase
             });
             if (!res.IsValid)
             {
-                AIAssistantView.ShowInfo($"{file.FileName} could not be attached: {res.ErrorMessage}");
+                AIAssistantView.ShowInfo(string.Format(WinTexts.AIAssistant_CouldNotBeAttached, file.FileName, res.ErrorMessage));
                 return false;
             }
 
@@ -782,11 +781,11 @@ public class KNoteAIAssistantCtrl : CtrlBase
             var res = await ServiceRef.Service.AiSessions.GetUserSessionsAsync();
             if (res.IsValid)
                 return res.Entity ?? new List<AiChatSessionInfoDto>();
-            AIAssistantView.ShowInfo($"The AI sessions could not be read: {res.ErrorMessage}");
+            AIAssistantView.ShowInfo(string.Format(WinTexts.AIAssistant_TheAISessionsCouldNotBe, res.ErrorMessage));
         }
         catch (Exception ex)
         {
-            AIAssistantView.ShowInfo($"The AI sessions could not be read: {ex.Message}");
+            AIAssistantView.ShowInfo(string.Format(WinTexts.AIAssistant_TheAISessionsCouldNotBe, ex.Message));
         }
         return new List<AiChatSessionInfoDto>();
     }
@@ -815,11 +814,11 @@ public class KNoteAIAssistantCtrl : CtrlBase
                 SessionPendingSave = false;
                 return true;
             }
-            AIAssistantView.ShowInfo($"The AI session could not be saved: {res.ErrorMessage}");
+            AIAssistantView.ShowInfo(string.Format(WinTexts.AIAssistant_TheAISessionCouldNotBe, res.ErrorMessage));
         }
         catch (Exception ex)
         {
-            AIAssistantView.ShowInfo($"The AI session could not be saved: {ex.Message}");
+            AIAssistantView.ShowInfo(string.Format(WinTexts.AIAssistant_TheAISessionCouldNotBe, ex.Message));
         }
         return false;
     }
@@ -831,7 +830,7 @@ public class KNoteAIAssistantCtrl : CtrlBase
         if (!PersistSession || await SaveSessionAsync())
             return true;
 
-        return AIAssistantView.ShowInfo("The conversation could not be saved. Do you want to discard its last messages?",
+        return AIAssistantView.ShowInfo(WinTexts.AIAssistant_TheConversationCouldNotBeSaved,
             "KNote", MessageBoxButtons.YesNo, MessageBoxIcon.Warning) == DialogResult.Yes;
     }
 
@@ -863,12 +862,12 @@ public class KNoteAIAssistantCtrl : CtrlBase
         }
         catch (Exception ex)
         {
-            AIAssistantView.ShowInfo($"The AI session could not be opened: {ex.Message}");
+            AIAssistantView.ShowInfo(string.Format(WinTexts.AIAssistant_TheAISessionCouldNotBe2, ex.Message));
             return false;
         }
         if (!res.IsValid)
         {
-            AIAssistantView.ShowInfo($"The AI session could not be opened: {res.ErrorMessage}");
+            AIAssistantView.ShowInfo(string.Format(WinTexts.AIAssistant_TheAISessionCouldNotBe2, res.ErrorMessage));
             return false;
         }
 
@@ -879,8 +878,7 @@ public class KNoteAIAssistantCtrl : CtrlBase
             providerRef = GetPreferredProvider();
             if (providerRef == null)
                 return false;
-            AIAssistantView.ShowInfo($"{session.Provider} {session.Model}, the model of this session, is no longer configured: " +
-                $"it continues with {providerRef.Alias}.");
+            AIAssistantView.ShowInfo(string.Format(WinTexts.AIAssistant_TheModelOfThisSessionIs, session.Provider, session.Model, providerRef.Alias));
         }
 
         RootSystemChat = KntConst.DefaultRootSystemChat;
@@ -889,7 +887,7 @@ public class KNoteAIAssistantCtrl : CtrlBase
         foreach (var turn in session.Turns)
         {
             AddTurn(turn);
-            _chatTextMessages.Append($"**User:** \r\n{turn.Prompt}\r\n\r\n**Assistant:** \r\n{turn.Answer}\r\n\r\n");
+            _chatTextMessages.Append(string.Format(WinTexts.AIAssistant_UserAssistant2, turn.Prompt, turn.Answer));
         }
         await LoadPreviewsAsync(session.NoteId, session.Turns);
         _session = session;
@@ -919,7 +917,7 @@ public class KNoteAIAssistantCtrl : CtrlBase
             return null;
 
         var assistantServiceRef = Store.GetAssistantServiceRef() ?? ServiceRef;
-        var catalogItem = await Store.GetCatalogItem(assistantServiceRef, KntConst.PromptTag, "Select prompt");
+        var catalogItem = await Store.GetCatalogItem(assistantServiceRef, KntConst.PromptTag, WinTexts.AIAssistant_SelectPrompt);
 
         if (string.IsNullOrEmpty(catalogItem?.Description))
             return null;
@@ -952,7 +950,7 @@ public class KNoteAIAssistantCtrl : CtrlBase
             return;
 
         var assistantServiceRef = Store.GetAssistantServiceRef() ?? ServiceRef;
-        var catalogItem = await Store.GetCatalogItem(assistantServiceRef, KntConst.AssistantTag, "Select KNote assistant");
+        var catalogItem = await Store.GetCatalogItem(assistantServiceRef, KntConst.AssistantTag, WinTexts.AIAssistant_SelectKNoteAssistant);
         if (catalogItem == null)
             return;  // Action cancelled.
 
@@ -971,13 +969,13 @@ public class KNoteAIAssistantCtrl : CtrlBase
             {
                 codeInfo = (await assistantServiceRef.Service.Notes.GetAsync(assistantInfo.AssistantScriptNumber)).Entity;
                 if (codeInfo == null)
-                    err = "The assistant cannot be run, the assistant script cannot be found (by identification number).";
+                    err = WinTexts.AIAssistant_TheAssistantCannotBeRunThe;
             }
             else
             {
                 codeInfo = (await assistantServiceRef.Service.Notes.GetAsync(catalogItem.NoteId)).Entity;
                 if (codeInfo == null)
-                    err = "The assistant cannot be run, the assistant script cannot be found (by identification guid).";
+                    err = WinTexts.AIAssistant_TheAssistantCannotBeRunThe2;
             }
 
             if (string.IsNullOrEmpty(err))
@@ -1010,7 +1008,7 @@ public class KNoteAIAssistantCtrl : CtrlBase
         }
         catch (Exception ex)
         {
-            _aiAssistantView.ShowInfo($"The assistant cannot be run, {ex.Message}");
+            _aiAssistantView.ShowInfo(string.Format(WinTexts.AIAssistant_TheAssistantCannotBeRun, ex.Message));
         }
     }
 

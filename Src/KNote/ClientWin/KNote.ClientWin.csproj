@@ -46,6 +46,10 @@
     </Compile>
   </ItemGroup>
   <ItemGroup>
+    <!-- The texts of each form in the language of the interface (Docs/Dev/Localizacion.md), nested under the form. -->
+    <Compile Update="Views\*.Texts.cs" DependentUpon="$([System.String]::Copy('%(Filename)').Replace('.Texts', '.cs'))" />
+  </ItemGroup>
+  <ItemGroup>
     <EmbeddedResource Update="Properties\Resources.resx">
       <Generator>ResXFileCodeGenerator</Generator>
       <LastGenOutput>Resources.Designer.cs</LastGenOutput>

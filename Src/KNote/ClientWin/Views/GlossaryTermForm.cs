@@ -1,5 +1,6 @@
 using KNote.Model.Core;
 using KNote.Model.Dto;
+using KNote.ClientWin.Resources;
 
 namespace KNote.ClientWin.Views;
 
@@ -50,7 +51,7 @@ internal class GlossaryTermForm : KntForm
         }
 
         var buttons = new FlowLayoutPanel { Dock = DockStyle.Bottom, FlowDirection = FlowDirection.RightToLeft, AutoSize = true, Padding = new Padding(6) };
-        var cancel = FooterButtons.Create("Cancel");
+        var cancel = FooterButtons.Create(WinTexts.LongDocumentSummaryForm_ButtonCancelRun);
         cancel.DialogResult = DialogResult.Cancel;
         var accept = FooterButtons.Create(GlossaryProposalSectionRules.Accept);
         accept.DialogResult = DialogResult.OK;

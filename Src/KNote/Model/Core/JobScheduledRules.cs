@@ -2,6 +2,7 @@ using System;
 using System.Collections.Generic;
 using System.Linq;
 using KNote.Model.Jobs;
+using KNote.Model.Resources;
 
 namespace KNote.Model;
 
@@ -100,7 +101,8 @@ public static class JobScheduledRules
             return "";
         var amount = progress.Total > 0 ? $"{progress.Done:N0} of {progress.Total:N0}" : progress.Done > 0 ? $"{progress.Done:N0}" : "";
         var what = string.Join(" · ", new[] { progress.Text, amount }.Where(t => !string.IsNullOrWhiteSpace(t)));
-        return $"Running in {progress.Computer}{(what.Length > 0 ? $": {what}" : "")} ({JobTexts.Ago(nowUtc - progress.At)})";
+        var ago = JobTexts.Ago(nowUtc - progress.At);
+        return what.Length > 0 ? string.Format(KntTexts.JobScheduled_RunningIn, progress.Computer, what, ago) : string.Format(KntTexts.JobScheduled_RunningIn2, progress.Computer, ago);
     }
 
     /// <summary>

@@ -33,6 +33,9 @@ Client (I*WebApiService) ──HTTP/JWT──► XxxController ──► IKntSer
 - **Estáticos de `Client` con `Cache-Control: no-cache`, también `_framework`** (`KntExtensions.KntClientStaticFileOptions`): sus
   URLs no cambian entre versiones y `_framework/dotnet.js` lleva la configuración de arranque con las huellas de los ensamblados; uno
   viejo en la caché impide arrancar. Test en `ClientStaticFilesInProcessTests`.
+- **Idioma de cada petición**: `UseKntRequestLanguage` (`UseRequestLocalization` con un proveedor propio: la cookie `KNoteLanguage`
+  y, sin ella, `Accept-Language`), **antes de la autenticación**; los hubs, con `KntHubLanguageFilter`. Lo que el `Server` hace solo, en el suyo
+  (`Localization:DefaultLanguage`). Por eso sus textos nunca son `const` ni `static readonly`. Ver `Docs/Dev/Localizacion.md`.
 - NLog (`nlog.config`, logs en `Log/`, rutas con `/`). `KntConfigureMessageBroker` es experimental (solo el repositorio por defecto).
 - `public partial class Program { }` existe para `WebApplicationFactory<Program>` de `Tests`: **no lo quites**.
 

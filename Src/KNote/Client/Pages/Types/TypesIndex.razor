@@ -12,9 +12,9 @@
 <KntIndexHeader Section="KntSections.NoteTypes">
     <IndexMenu>
         <RadzenMenu>
-            <RadzenMenuItem Text="New type ..." Icon="post_add"  Click="OnNew"></RadzenMenuItem>
-            <RadzenMenuItem Text="Edit type ..." Icon="edit" Disabled="@(Selected == null)" Click="@(() => OnEdit(Selected!))"></RadzenMenuItem>
-            <RadzenMenuItem Text="Delete type ..." Icon="delete" Disabled="@(Selected == null || deleting.IsBusy)" Click="@(() => OnDelete(Selected!))"></RadzenMenuItem>
+            <RadzenMenuItem Text="@WebTexts.TraceNoteTypesIndex_NewType" Icon="post_add"  Click="OnNew"></RadzenMenuItem>
+            <RadzenMenuItem Text="@WebTexts.TraceNoteTypesIndex_EditType" Icon="edit" Disabled="@(Selected == null)" Click="@(() => OnEdit(Selected!))"></RadzenMenuItem>
+            <RadzenMenuItem Text="@WebTexts.TraceNoteTypesIndex_DeleteType" Icon="delete" Disabled="@(Selected == null || deleting.IsBusy)" Click="@(() => OnDelete(Selected!))"></RadzenMenuItem>
         </RadzenMenu>
     </IndexMenu>
 </KntIndexHeader>
@@ -28,8 +28,8 @@
                             CellContextMenu="OnCellContextMenu"
                             RowDoubleClick="@(args => OnEdit(args.Data!))">
                 <Columns>
-                    <RadzenDataGridColumn TItem="NoteTypeDto" Property="Name" Title="Name" />
-                    <RadzenDataGridColumn TItem="NoteTypeDto" Property="Description" Title="Description">
+                    <RadzenDataGridColumn TItem="NoteTypeDto" Property="Name" Title="@WebTexts.Folder_Name" />
+                    <RadzenDataGridColumn TItem="NoteTypeDto" Property="Description" Title="@WebTexts.Note_Description">
                         <Template Context="type">@SystemTypes.ListDescription(type.Name, type.Description)</Template>
                     </RadzenDataGridColumn>
                 </Columns> 
@@ -39,7 +39,7 @@
 
     @if (systemTypes != null)
     {
-        <KntSystemTypes Name="ShowSystemNoteTypes" Rows="systemTypes" Add="AddSystemTypeAsync" />
+        <KntSystemTypes Name="ShowSystemNoteTypes" Text="@SystemTypes.ShowNoteTypes" Rows="systemTypes" Add="AddSystemTypeAsync" />
     }
 </div>
 
@@ -89,7 +89,7 @@
 
     async Task OnNew()
     {        
-        var res = await dialogService.OpenAsync<TypeNew>($"New note type",
+        var res = await dialogService.OpenAsync<TypeNew>(WebTexts.TypeNew_NewNoteType,
                new Dictionary<string, object?>() {  },
                KntDialogs.Framed(KntDialogs.Small()));
 
@@ -109,13 +109,13 @@
 
     private List<KntAction> ActionsOf(NoteTypeDto noteType) =>
     [
-        new("Edit", "edit", () => OnEdit(noteType)),
-        new("Delete", "delete", () => OnDelete(noteType), Danger: true)
+        new(WebTexts.FoldersIndex_Edit, "edit", () => OnEdit(noteType)),
+        new(WebTexts.FoldersIndex_Delete, "delete", () => OnDelete(noteType), Danger: true)
     ];
 
     async Task OnEdit(NoteTypeDto noteType)
     {        
-        var res = await dialogService.OpenAsync<TypeEdit>($"Edit note type",
+        var res = await dialogService.OpenAsync<TypeEdit>(WebTexts.TypeEdit_EditNoteType,
                new Dictionary<string, object?>() { { "TypeId", noteType.NoteTypeId.ToString() } },
                KntDialogs.Framed(KntDialogs.Small()));
 
@@ -131,9 +131,9 @@
     async Task DeleteAsync(NoteTypeDto item)
     {             
         var resultDialog = await dialogService.Confirm(
-            $"Are you sure you want delete note type - {@item.Name})?", 
-            "Delete note type", 
-            new ConfirmOptions() { OkButtonText = "Yes", CancelButtonText = "No" });
+            string.Format(WebTexts.TypesIndex_AreYouSureYouWantDelete, @item.Name), 
+            WebTexts.NoteTypeWebApi_DeleteNoteType, 
+            new ConfirmOptions() { OkButtonText = WebTexts.FolderDialogs_Yes, CancelButtonText = WebTexts.FolderDialogs_No });
 
         if (resultDialog == true)
         {

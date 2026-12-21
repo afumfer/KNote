@@ -4,6 +4,7 @@ using System.ComponentModel.DataAnnotations;
 using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
+using KNote.Model.Resources;
 
 namespace KNote.Model.Dto;
 
@@ -121,7 +122,7 @@ public class TraceNoteDto : SmartModelDtoBase
         if (FromId == ToId)
         {
             results.Add(new ValidationResult
-             ("A note cannot be traced to itself (FromId and ToId are the same note)."
+             (KntTexts.TraceNote_ANoteCannotBeTracedTo
              , new[] { "FromId", "ToId" }));
         }
 

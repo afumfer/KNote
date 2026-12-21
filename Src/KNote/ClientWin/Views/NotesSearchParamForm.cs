@@ -1,8 +1,11 @@
+using KNote.ClientWin.Utils;
 using KNote.ClientWin.Controllers;
 using KNote.ClientWin.Core;
+using KNote.Model;
 using KNote.Model.Dto;
 using KNote.Service.Core;
 using KntIcons;
+using KNote.ClientWin.Resources;
 
 namespace KNote.ClientWin.Views;
 
@@ -19,10 +22,12 @@ public partial class NotesSearchParamForm : KntForm, IViewEmbeddable
     public NotesSearchParamForm(NotesSearchParamCtrl ctrl)
     {
         InitializeComponent();
+        ApplyTexts();
 
         _ctrl = ctrl;
 
         buttonSearch.SetKntIcon(KntIcon.Search);
+        TextsLayout.Fit(panelForm);
         comboRepositories.SelectedIndexChanged += async (s, e) => await RefreshSearchModeAsync();
     }
 
@@ -123,6 +128,8 @@ public partial class NotesSearchParamForm : KntForm, IViewEmbeddable
         comboRepositories.DisplayMember = "Name";
         comboRepositories.SelectedIndex = comboRepositories.Items.Count > 0 ? 0 : -1;
 
+        comboResourceKind.FormattingEnabled = true;
+        comboResourceKind.Format += (s, e) => { if (e.ListItem is EnumResourceKind kind) e.Value = KntConst.ResourceKind[kind]; };
         comboResourceKind.Items.Clear();
         foreach (var kind in Enum.GetValues<EnumResourceKind>())
             comboResourceKind.Items.Add(kind);

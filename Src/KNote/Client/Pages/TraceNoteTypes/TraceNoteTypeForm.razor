@@ -6,20 +6,20 @@
 
     <KntDialogFrame Icon="@KntSections.TraceNoteTypes.Icon" Title="@Title" Subtitle="@Subtitle" OnClose="() => OnExit.InvokeAsync(null)">
         <ChildContent>
-            <KntFormSection Icon="badge" Title="General" Description="A type says what a trace between two notes means (depends on, follows, duplicates...).">
-                <KntField Label="Name" Component="Name" Required="true">
+            <KntFormSection Icon="badge" Title="@WebTexts.Folder_General" Description="@WebTexts.TraceNoteType_ATypeSaysWhatATrace">
+                <KntField Label="@WebTexts.Folder_Name" Component="Name" Required="true">
                     <RadzenTextBox Name="Name" @bind-Value="@TraceNoteType.Name" />
                     <ValidationMessage For="@(() => TraceNoteType.Name)" />
                 </KntField>
-                <KntField Label="Description" Component="Description">
+                <KntField Label="@WebTexts.Note_Description" Component="Description">
                     <RadzenTextArea Name="Description" @bind-Value="@TraceNoteType.Description" Rows="3" />
                     <ValidationMessage For="@(() => TraceNoteType.Description)" />
                 </KntField>
             </KntFormSection>
         </ChildContent>
         <Footer>
-            <RadzenButton Text="Cancel" Click="() => OnExit.InvokeAsync(null)" ButtonStyle="ButtonStyle.Base" Variant="Variant.Text" Disabled="@Saving" />
-            <RadzenButton Text="Save" Icon="save" Click="() => Save(formContext)" ButtonStyle="ButtonStyle.Primary" IsBusy="@Saving" />
+            <RadzenButton Text="@WebTexts.Folder_Cancel" Click="() => OnExit.InvokeAsync(null)" ButtonStyle="ButtonStyle.Base" Variant="Variant.Text" Disabled="@Saving" />
+            <RadzenButton Text="@WebTexts.Folder_Save" Icon="save" Click="() => Save(formContext)" ButtonStyle="ButtonStyle.Primary" IsBusy="@Saving" />
         </Footer>
     </KntDialogFrame>
 
@@ -33,13 +33,13 @@
     // Being saved: the buttons wait for it (the page ignores another save or leaving meanwhile).
     [Parameter] public bool Saving { get; set; }
 
-    private string Subtitle => TraceNoteType.TraceNoteTypeId == Guid.Empty ? "A new type of trace between notes." : TraceNoteType.Name;
+    private string Subtitle => TraceNoteType.TraceNoteTypeId == Guid.Empty ? WebTexts.TraceNoteType_ANewTypeOfTraceBetween : TraceNoteType.Name;
 
     protected async Task Save(EditContext formContext)
     {
         if (!formContext.Validate())
         {
-            notificationService.Notify(new NotificationMessage { Severity = NotificationSeverity.Error, Summary = "Save trace note type.", Detail = "Incorrect data, check the required attributes.", Duration = 12000 });
+            notificationService.Notify(new NotificationMessage { Severity = NotificationSeverity.Error, Summary = WebTexts.TraceNoteType_SaveTraceNoteType, Detail = WebTexts.Folder_IncorrectDataCheckTheRequiredAttributes, Duration = 12000 });
             return;
         }
 

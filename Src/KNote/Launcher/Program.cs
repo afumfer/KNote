@@ -1,5 +1,6 @@
 using System.Diagnostics;
 using KNote.Launcher;
+using KNote.Launcher.Resources;
 
 // KNote Local's launcher (see CLAUDE.md): starts the user's local server if it isn't running, waits until it answers and
 // opens the browser in KNote. With --stop, stops it. Its problems are shown with the system's notice and logged in the
@@ -30,7 +31,7 @@ try
 }
 catch (Exception ex)
 {
-    notifier.Problem($"KNote could not be started: {ex.Message}");
+    notifier.Problem(string.Format(LauncherTexts.Launcher_CouldNotBeStarted, ex.Message));
     return 1;
 }
 
@@ -60,11 +61,11 @@ namespace KNote.Launcher
             {
                 var serverDll = ServerStarter.FindServer(options.ServerPath, AppContext.BaseDirectory);
                 if (serverDll == null)
-                    return Problem("The KNote server was not found next to the launcher (server/KNote.Server.dll). Install KNote again.");
+                    return Problem(LauncherTexts.Launcher_ServerNotFound);
 
                 var dotnet = ServerStarter.FindDotnet(Environment.GetEnvironmentVariable, File.Exists, Environment.ProcessPath, OperatingSystem.IsWindows());
                 if (dotnet == null || ServerStarter.ListRuntimes(dotnet) is { } runtimes && !ServerStarter.HasRuntimes(runtimes))
-                    return Problem(ServerStarter.RuntimesMissing);
+                    return Problem(LauncherTexts.Launcher_RuntimesMissing);
 
                 _notifier.Log($"Starting the server {serverDll} (data folder {_instance.Path}).");
                 using var server = ServerStarter.Start(dotnet, serverDll, _instance.Path);
@@ -76,7 +77,7 @@ namespace KNote.Launcher
             if (state is HealthState.OtherKNote or HealthState.OtherProgram)
                 return PortInUse(state);
             if (state != HealthState.ThisKNote)
-                return Problem($"The KNote server didn't start. The details are in its logs: {_instance.LogsFolder}");
+                return Problem(string.Format(LauncherTexts.Launcher_ServerDidNotStart, _instance.LogsFolder));
 
             if (!options.NoBrowser)
                 BrowserOpener.Open(_instance.AppUrl, options.AppWindow);
@@ -129,13 +130,13 @@ namespace KNote.Launcher
         {
             if (!_instance.HasConfig)
             {
-                Problem("KNote hasn't been started yet: open it once without --port (it chooses a free port by itself).");
+                Problem(LauncherTexts.Launcher_NotStartedYet);
                 return false;
             }
             _instance.WritePort(port);
             _notifier.Log($"Port changed to {port}.");
             if (IsServerProcessAlive())
-                _notifier.Problem($"The port {port} applies the next time KNote starts: stop it first (KNote.Launcher --stop).");
+                _notifier.Problem(string.Format(LauncherTexts.Launcher_PortAppliesNextTime, port));
             return true;
         }
 
@@ -194,8 +195,8 @@ namespace KNote.Launcher
         private int PortInUse(HealthState state)
         {
             var port = _instance.ReadConfig().ServerUrl.Port;
-            var who = state == HealthState.OtherKNote ? "the KNote of another user of this computer" : "another program";
-            return Problem($"The port {port} of this computer is used by {who}. Open KNote with another port, for example: KNote.Launcher --port {port + 1}");
+            return Problem(string.Format(state == HealthState.OtherKNote ? LauncherTexts.Launcher_PortUsedByOtherKNote : LauncherTexts.Launcher_PortUsedByOtherProgram,
+                port, port + 1));
         }
 
         private int Problem(string message)

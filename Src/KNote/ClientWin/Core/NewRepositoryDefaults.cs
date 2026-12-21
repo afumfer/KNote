@@ -1,5 +1,6 @@
 using System.Data.Common;
 using KNote.Model;
+using KNote.ClientWin.Resources;
 
 namespace KNote.ClientWin.Core;
 
@@ -14,7 +15,7 @@ public record NewRepositoryProposal(string DataFolder, string DatabaseFile, stri
 public class NewRepositoryDefaults(string userDataFolder, IEnumerable<RepositoryRef> linkedRepositories)
 {
     public const string ResourcesContainer = "KntCntResources";
-    private const string DefaultName = "New repository";
+    private static string DefaultName => WinTexts.NewRepositoryDefaults_NewRepository;
     private const int MaxFileNameLength = 60;
 
     private readonly string _userDataFolder = Path.GetFullPath(userDataFolder);
@@ -44,7 +45,7 @@ public class NewRepositoryDefaults(string userDataFolder, IEnumerable<Repository
     private static string FileNameOf(string name)
     {
         var fileName = new string((name ?? "").Trim().Select(c => char.IsLetterOrDigit(c) || c == '-' ? c : '_').Take(MaxFileNameLength).ToArray()).Trim('_');
-        return fileName.Length == 0 ? "Repository" : fileName;
+        return fileName.Length == 0 ? WinTexts.NewRepositoryDefaults_Repository : fileName;
     }
 
     private static string FirstFree(string name, string separator, Func<string, bool> isFree)

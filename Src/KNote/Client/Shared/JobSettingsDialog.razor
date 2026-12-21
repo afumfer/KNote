@@ -14,8 +14,8 @@
         @if (loadFailed)
         {
             <div class="knt-load-error">
-                <span class="knt-load-error-text">The settings could not be read.</span>
-                <RadzenButton Text="Retry" Icon="refresh" ButtonStyle="ButtonStyle.Base" Click="LoadAsync" />
+                <span class="knt-load-error-text">@WebTexts.JobSettingsDialog_TheSettingsCouldNotBeRead</span>
+                <RadzenButton Text="@WebTexts.FoldersIndex_Retry" Icon="refresh" ButtonStyle="ButtonStyle.Base" Click="LoadAsync" />
             </div>
         }
         else if (jobs == null)
@@ -33,16 +33,16 @@
                 <KntFormSection Icon="schedule" Title="@JobTexts.KindName(job.Kind)" Description="@JobTexts.Schedule(job.ToSettings().Settings)">
                     <RadzenRow Gap="1rem">
                         <RadzenColumn Size="12" SizeSM="3">
-                            <KntField Label="Enabled">
+                            <KntField Label="@WebTexts.JobSettingsDialog_Enabled">
                                 <RadzenSwitch @bind-Value="@job.Enabled" Disabled="@saving.IsBusy" />
                             </KntField>
                         </RadzenColumn>
                         <RadzenColumn Size="12" SizeSM="5">
-                            <KntField Label="When">
+                            <KntField Label="@WebTexts.NoteHistory_When">
                                 <RadzenSelectBar TValue="bool" @bind-Value="@job.Daily" Size="ButtonSize.Small" Disabled="@saving.IsBusy">
                                     <Items>
-                                        <RadzenSelectBarItem Text="Every day at" Value="true" />
-                                        <RadzenSelectBarItem Text="Every N minutes" Value="false" />
+                                        <RadzenSelectBarItem Text="@WebTexts.JobSettingsDialog_EveryDayAt" Value="true" />
+                                        <RadzenSelectBarItem Text="@WebTexts.JobSettingsDialog_EveryNMinutes" Value="false" />
                                     </Items>
                                 </RadzenSelectBar>
                             </KntField>
@@ -50,13 +50,13 @@
                         <RadzenColumn Size="12" SizeSM="4">
                             @if (job.Daily)
                             {
-                                <KntField Label="Time" Help="@JobTexts.TimeHelp">
+                                <KntField Label="@WebTexts.Schedule_TimeOfDay" Help="@JobTexts.TimeHelp">
                                     <RadzenTextBox @bind-Value="@job.At" MaxLength="5" Disabled="@saving.IsBusy" />
                                 </KntField>
                             }
                             else
                             {
-                                <KntField Label="Minutes" Help="@JobTexts.MinutesHelp">
+                                <KntField Label="@WebTexts.JobSettingsDialog_Minutes" Help="@JobTexts.MinutesHelp">
                                     <RadzenNumeric TValue="int" @bind-Value="@job.Minutes" Min="1" Max="10080" Disabled="@saving.IsBusy" />
                                 </KntField>
                             }
@@ -64,29 +64,29 @@
                     </RadzenRow>
                     @* The window only goes with «every N minutes»: with «every day at» it is shown empty and disabled (what was written in it
                        comes back when going to «every N minutes» again, and it is not saved). *@
-                    <KntField Label="Window" Help="@(job.Daily ? JobTexts.WindowOnlyEveryMinutes : JobTexts.WindowHelp)">
+                    <KntField Label="@WebTexts.JobSettingsDialog_Window" Help="@(job.Daily ? JobTexts.WindowOnlyEveryMinutes : JobTexts.WindowHelp)">
                         <RadzenStack Orientation="Orientation.Horizontal" AlignItems="AlignItems.Center" Gap="0.5rem">
-                            <span>from</span>
+                            <span>@WebTexts.JobSettingsDialog_From</span>
                             @if (job.Daily)
                             {
-                                <RadzenTextBox Value="" Disabled="true" Style="width: 6rem" aria-label="Window from" />
+                                <RadzenTextBox Value="" Disabled="true" Style="width: 6rem" aria-label="@WebTexts.JobSettingsDialog_WindowFrom" />
                             }
                             else
                             {
-                                <RadzenTextBox @bind-Value="@job.WindowFrom" MaxLength="5" Disabled="@saving.IsBusy" Style="width: 6rem" aria-label="Window from" />
+                                <RadzenTextBox @bind-Value="@job.WindowFrom" MaxLength="5" Disabled="@saving.IsBusy" Style="width: 6rem" aria-label="@WebTexts.JobSettingsDialog_WindowFrom" />
                             }
-                            <span>to</span>
+                            <span>@WebTexts.JobSettingsDialog_To</span>
                             @if (job.Daily)
                             {
-                                <RadzenTextBox Value="" Disabled="true" Style="width: 6rem" aria-label="Window to" />
+                                <RadzenTextBox Value="" Disabled="true" Style="width: 6rem" aria-label="@WebTexts.JobSettingsDialog_WindowTo" />
                             }
                             else
                             {
-                                <RadzenTextBox @bind-Value="@job.WindowTo" MaxLength="5" Disabled="@saving.IsBusy" Style="width: 6rem" aria-label="Window to" />
+                                <RadzenTextBox @bind-Value="@job.WindowTo" MaxLength="5" Disabled="@saving.IsBusy" Style="width: 6rem" aria-label="@WebTexts.JobSettingsDialog_WindowTo" />
                             }
                         </RadzenStack>
                     </KntField>
-                    <KntField Label="Days">
+                    <KntField Label="@WebTexts.NotesTasksPanel_Days">
                         <RadzenCheckBoxList TValue="DayOfWeek" Value="@job.Days" ValueChanged="@((IEnumerable<DayOfWeek> days) => job.Days = days.ToList())"
                                             Orientation="Orientation.Horizontal" Disabled="@saving.IsBusy">
                             <Items>
@@ -103,8 +103,8 @@
     </ChildContent>
     <Footer>
         <RadzenStack Orientation="Orientation.Horizontal" JustifyContent="JustifyContent.End" Gap="0.5rem">
-            <RadzenButton Text="Cancel" ButtonStyle="ButtonStyle.Base" Variant="Variant.Text" Click="Close" Disabled="@saving.IsBusy" />
-            <RadzenButton Text="Save" Icon="save" ButtonStyle="ButtonStyle.Primary" Click="SaveAsync" IsBusy="@saving.IsBusy"
+            <RadzenButton Text="@WebTexts.Folder_Cancel" ButtonStyle="ButtonStyle.Base" Variant="Variant.Text" Click="Close" Disabled="@saving.IsBusy" />
+            <RadzenButton Text="@WebTexts.Folder_Save" Icon="save" ButtonStyle="ButtonStyle.Primary" Click="SaveAsync" IsBusy="@saving.IsBusy"
                           Disabled="@(jobs == null || jobs.Count == 0)" />
         </RadzenStack>
     </Footer>

@@ -1,0 +1,195 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <resheader name="resmimetype">
+    <value>text/microsoft-resx</value>
+  </resheader>
+  <resheader name="version">
+    <value>2.0</value>
+  </resheader>
+  <resheader name="reader">
+    <value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <resheader name="writer">
+    <value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <data name="ServerAiToolsHost_ThisServerCanTRunThis" xml:space="preserve">
+    <value>Ce serveur ne peut pas exécuter ceci depuis l'assistant.</value>
+  </data>
+  <data name="AiAssistant_TheAIProviderIsNotConfigured" xml:space="preserve">
+    <value>Le fournisseur d'IA '{0}' n'est pas configuré sur le serveur.</value>
+  </data>
+  <data name="AiAssistant_ThePromptIsRequired" xml:space="preserve">
+    <value>Le prompt est requis.</value>
+  </data>
+  <data name="AiAssistant_NoAIProvidersAreConfiguredIn" xml:space="preserve">
+    <value>Aucun fournisseur d'IA n'est configuré sur le serveur.</value>
+  </data>
+  <data name="AiAssistant_AMessageCanHaveFilesAt" xml:space="preserve">
+    <value>Un message peut avoir {0} fichiers au plus.</value>
+  </data>
+  <data name="AiAssistant_TheAttachmentIsNotAnImage" xml:space="preserve">
+    <value>La pièce jointe n'est pas une image affichable.</value>
+  </data>
+  <data name="Jobs_TheJobIsNoLongerRunning" xml:space="preserve">
+    <value>La tâche n'est plus en cours ni en file d'attente.</value>
+  </data>
+  <data name="Jobs_OnlyWhoAskedForThisJob" xml:space="preserve">
+    <value>Seul celui qui a demandé cette tâche, ou un Admin, peut l'annuler.</value>
+  </data>
+  <data name="Notes_TheFileIsRequired" xml:space="preserve">
+    <value>Le fichier est requis.</value>
+  </data>
+  <data name="ResourceContent_ThePhotoCouldNotBeRead" xml:space="preserve">
+    <value>La photo n'a pas pu être lue.</value>
+  </data>
+  <data name="ResourceContent_ChooseWhatToProcess" xml:space="preserve">
+    <value>Choisissez ce qu'il faut traiter.</value>
+  </data>
+  <data name="Summary_TheDocumentIsRequired" xml:space="preserve">
+    <value>Le document est requis.</value>
+  </data>
+  <data name="Summary_ThePeriodOfTheSummaryIs" xml:space="preserve">
+    <value>La période du résumé est requise.</value>
+  </data>
+  <data name="Summary_ThisServerHasNoAIModel" xml:space="preserve">
+    <value>Ce serveur n'a aucun modèle d'IA pour KNote Atlas : configurez un fournisseur de chat.</value>
+  </data>
+  <data name="Summary_TheAIProviderIsNotConfigured" xml:space="preserve">
+    <value>Le fournisseur d'IA «{0}» n'est pas configuré sur ce serveur.</value>
+  </data>
+  <data name="Users_UserNotAuthenticated" xml:space="preserve">
+    <value>Utilisateur non authentifié</value>
+  </data>
+  <data name="Users_YourUserHasAccessToSeveral" xml:space="preserve">
+    <value>Votre utilisateur a accès à plusieurs dépôts sur ce serveur : choisissez celui auquel vous connecter.</value>
+  </data>
+  <data name="Users_SettingANewPasswordByEmail" xml:space="preserve">
+    <value>La définition d'un nouveau mot de passe par e-mail n'est pas disponible sur ce serveur. Demandez à un administrateur de le définir.</value>
+  </data>
+  <data name="Users_IfThereIsAUserWith" xml:space="preserve">
+    <value>S'il existe un utilisateur avec ce nom ou cet e-mail, un message contenant un lien pour définir un nouveau mot de passe a été envoyé à son e-mail.</value>
+  </data>
+  <data name="Users_TheLinkToSetANew" xml:space="preserve">
+    <value>Le lien pour définir un nouveau mot de passe n'est pas valide ou a expiré. Demandez-en un nouveau.</value>
+  </data>
+  <data name="CheckUserPermissionsMiddleware_TheUserDoesNotHavePermission" xml:space="preserve">
+    <value>L'utilisateur n'a pas l'autorisation d'accéder au chemin alternatif du contenu</value>
+  </data>
+  <data name="Alarms_TheEmailAccountOfThisComputer" xml:space="preserve">
+    <value>Le compte de messagerie de cet ordinateur n'est pas configuré (Cet ordinateur › E-mail)</value>
+  </data>
+  <data name="Alarms_TheEmailAccountOfThisServer" xml:space="preserve">
+    <value>Le compte de messagerie de ce serveur n'est pas configuré (la section "Email" : Host, FromAddress)</value>
+  </data>
+  <data name="Alarms_TheAssignedUserHasNoValid" xml:space="preserve">
+    <value>L'utilisateur assigné n'a pas d'adresse e-mail valide.</value>
+  </data>
+  <data name="AtlasJobs_TheRepositoryIsNoLongerIn" xml:space="preserve">
+    <value>Le dépôt n'est plus sur ce serveur.</value>
+  </data>
+  <data name="PasswordResetMail_SetANewPassword" xml:space="preserve">
+    <value>{0} - Définir un nouveau mot de passe</value>
+  </data>
+  <data name="PasswordResetMail_PSomeoneAskedToSetA" xml:space="preserve">
+    <value>&lt;p&gt;Quelqu'un a demandé à définir un nouveau mot de passe pour votre utilisateur {0} &lt;b&gt;{1}&lt;/b&gt;. </value>
+  </data>
+  <data name="PasswordResetMail_ToDoItOpenThisLink" xml:space="preserve">
+    <value>Pour cela, ouvrez ce lien dans les {0} prochaines minutes :&lt;/p&gt;</value>
+  </data>
+  <data name="PasswordResetMail_PTheNewPasswordIsSet" xml:space="preserve">
+    <value>&lt;p&gt;Le nouveau mot de passe est défini dans le dépôt &lt;b&gt;{0}&lt;/b&gt;.&lt;/p&gt;</value>
+  </data>
+  <data name="PasswordResetMail_PTheNewPasswordIsSet2" xml:space="preserve">
+    <value>&lt;p&gt;Le nouveau mot de passe est défini dans tous vos dépôts avec cet utilisateur et cet e-mail : &lt;b&gt;{0}&lt;/b&gt;.&lt;/p&gt;</value>
+  </data>
+  <data name="PasswordResetMail_PTheLinkWorksOnceIf" xml:space="preserve">
+    <value>&lt;p&gt;Le lien fonctionne une fois. Si vous ne l'avez pas demandé, ignorez ce message : votre mot de passe ne change pas.&lt;/p&gt;</value>
+  </data>
+  <data name="RateLimits_TooManyAttemptsTryAgainLater" xml:space="preserve">
+    <value>Trop de tentatives. Réessayez plus tard.</value>
+  </data>
+  <data name="Repositories_NoneOfTheRepositoriesCouldBe" xml:space="preserve">
+    <value>Aucun des dépôts n'a pu être ouvert : les dépôts actuels sont conservés.</value>
+  </data>
+  <data name="Repositories_TheRepositoryCouldNotBeOpened" xml:space="preserve">
+    <value>Le dépôt {0} n'a pas pu être ouvert : {1}</value>
+  </data>
+  <data name="Repositories_TheRepositoryIsTheSameDatabase" xml:space="preserve">
+    <value>Le dépôt {0} est la même base de données que {1} (ou une copie).</value>
+  </data>
+  <data name="Repositories_WebRoot" xml:space="preserve">
+    <value>(racine web)</value>
+  </data>
+  <data name="Repositories_GiveEachRepositoryItsOwnResourcesContainerRootPath" xml:space="preserve">
+    <value>Donnez à chaque dépôt ses propres ResourcesContainerRootPath et ResourcesContainerRootUrl.</value>
+  </data>
+  <data name="Repositories_TheResourcesOfTheRepositoryWould" xml:space="preserve">
+    <value>Les ressources du dépôt {0} ({1}) seraient partagées avec un autre dépôt.</value>
+  </data>
+  <data name="LocalSettings_TheDatabaseCouldNotBeOpened" xml:space="preserve">
+    <value>La base de données n'a pas pu être ouverte : {0}</value>
+  </data>
+  <data name="LocalSettings_ThisDatabaseIsAlreadyLinked" xml:space="preserve">
+    <value>Cette base de données est déjà liée.</value>
+  </data>
+  <data name="LocalSettings_TheRepositoryCouldNotBeLinked" xml:space="preserve">
+    <value>Le dépôt n'a pas pu être lié (voir le journal du serveur).</value>
+  </data>
+  <data name="LocalSettings_TheLastRepositoryCanTBe" xml:space="preserve">
+    <value>Le dernier dépôt ne peut pas être délié.</value>
+  </data>
+  <data name="LocalSettings_ThisIsTheRepositoryOfYour" xml:space="preserve">
+    <value>C'est le dépôt de votre session : connectez-vous à un autre dépôt avant de le délier.</value>
+  </data>
+  <data name="LocalSettings_TheNameIsRequired" xml:space="preserve">
+    <value>Le nom est requis.</value>
+  </data>
+  <data name="LocalSettings_TheRepositoryIsNotOpenIt" xml:space="preserve">
+    <value>Le dépôt n'est pas ouvert : il ne peut pas être renommé.</value>
+  </data>
+  <data name="LocalSettings_ThereIsNoSuchRepository" xml:space="preserve">
+    <value>Ce dépôt n'existe pas.</value>
+  </data>
+  <data name="LocalSettings_TheNameOfTheNewRepository" xml:space="preserve">
+    <value>Le nom du nouveau dépôt est requis.</value>
+  </data>
+  <data name="LocalSettings_ThereIsAlreadyADatabaseCalled" xml:space="preserve">
+    <value>Il existe déjà une base de données nommée {0} dans le dossier de données : choisissez un autre nom.</value>
+  </data>
+  <data name="LocalSettings_ThereIsNoDatabaseFileAt" xml:space="preserve">
+    <value>Il n'y a pas de fichier de base de données à {0}.</value>
+  </data>
+  <data name="LocalSettings_TheConnectionStringIsRequired" xml:space="preserve">
+    <value>La chaîne de connexion est requise.</value>
+  </data>
+  <data name="LocalSettings_TheDatabaseMustBeOr" xml:space="preserve">
+    <value>La base de données doit être {0} ou {1}.</value>
+  </data>
+  <data name="LocalSettings_ThereAreTwoAIProvidersCalled" xml:space="preserve">
+    <value>Il y a deux fournisseurs d'IA nommés {0}.</value>
+  </data>
+  <data name="LocalSettings_ThereIsNoAIProviderTo" xml:space="preserve">
+    <value>Il n'y a aucun fournisseur d'IA à tester.</value>
+  </data>
+  <data name="LocalSettings_ThePortOfTheSMTPServer" xml:space="preserve">
+    <value>Le port du serveur SMTP n'est pas valide.</value>
+  </data>
+  <data name="LocalSettings_ThePortMustBeBetween1024" xml:space="preserve">
+    <value>Le port doit être compris entre 1024 et 65535.</value>
+  </data>
+  <data name="Program_TheSessionIsNotInA" xml:space="preserve">
+    <value>La session n'est pas dans un dépôt de ce serveur.</value>
+  </data>
+  <data name="Program_TheSessionIsClosedThePassword" xml:space="preserve">
+    <value>La session est fermée : le mot de passe de l'utilisateur a changé.</value>
+  </data>
+  <data name="Users_TheNewPasswordIsSetIn" xml:space="preserve">
+    <value>Le nouveau mot de passe est défini dans : {0}. Il n'a pas pu être défini dans : {1}.</value>
+  </data>
+  <data name="Users_ThePasswordChangedIn" xml:space="preserve">
+    <value>Le mot de passe a été modifié dans : {0}.</value>
+  </data>
+  <data name="Users_ThePasswordChangedInNotIn" xml:space="preserve">
+    <value>Le mot de passe a été modifié dans : {0}. Il n'a pas pu être modifié dans : {1}.</value>
+  </data>
+</root>

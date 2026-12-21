@@ -1,6 +1,6 @@
 @* The types of the system of the repository (Rows, SystemTypes.Rows): only read, but for the ones people can add to it (Add). *@
 
-<KntSystemItems Name="@Name" Text="@SystemTypes.ShowTypes" Help="@SystemTypes.TypesHelp">
+<KntSystemItems Name="@Name" Text="@Text" Help="@SystemTypes.TypesHelp">
     <Tools>
         <RadzenButton Text="@SystemTypes.AddToRepository" Icon="add" ButtonStyle="ButtonStyle.Primary" Variant="Variant.Text" Size="ButtonSize.Small"
                       Disabled="@(Selected?.CanAdd != true)" IsBusy="@adding.IsBusy" Click="OnAdd" />
@@ -10,10 +10,10 @@
                         class="knt-admin-list knt-list" AllowAlternatingRows="false"
                         SelectionMode="DataGridSelectionMode.Single" @bind-Value="selection">
             <Columns>
-                <RadzenDataGridColumn TItem="SystemTypeRow" Property="Name" Title="Name" Width="35%" />
-                <RadzenDataGridColumn TItem="SystemTypeRow" Property="Description" Title="Description" />
+                <RadzenDataGridColumn TItem="SystemTypeRow" Property="Name" Title="@WebTexts.Folder_Name" Width="35%" />
+                <RadzenDataGridColumn TItem="SystemTypeRow" Property="Description" Title="@WebTexts.Note_Description" />
                 <RadzenDataGridColumn TItem="SystemTypeRow" Title="@SystemTypes.InRepositoryColumn" Width="140px">
-                    <Template Context="row">@(row.InRepository ? "Yes" : "No")</Template>
+                    <Template Context="row">@(row.InRepository ? WebTexts.FolderDialogs_Yes : WebTexts.FolderDialogs_No)</Template>
                 </RadzenDataGridColumn>
             </Columns>
         </RadzenDataGrid>
@@ -22,6 +22,8 @@
 
 @code {
     [Parameter][EditorRequired] public string Name { get; set; } = "";
+    // The text of the check box: SystemTypes.ShowNoteTypes or ShowTraceNoteTypes.
+    [Parameter][EditorRequired] public string Text { get; set; } = "";
     [Parameter][EditorRequired] public List<SystemTypeRow> Rows { get; set; } = null!;
     // Adds the type to the repository and reads the list again.
     [Parameter][EditorRequired] public Func<string, Task> Add { get; set; } = null!;

@@ -181,9 +181,37 @@ public class NotesFilterSavedFiltersTests
         public FakeKntService Service { get; }
         public NotesFilterParamCtrl Ctrl { get; }
         public List<NotesFilterDto> Applied { get; } = new();
+        public int Width
+        {
+            get => _form.Width;
+            set
+            {
+                _form.Width = value;
+                Application.DoEvents();
+            }
+        }
         public ComboBox Combo => Field<ComboBox>("comboSavedFilters");
-        public Button Save => Field<Button>("buttonSaveFilter");
         public Button More => Field<Button>("buttonMoreFilter");
+
+        // The options of the menu of the saved filters that can be chosen now.
+        public string[] Options
+        {
+            get
+            {
+                using var menu = Menu();
+                return menu.Items.OfType<ToolStripMenuItem>().Where(i => i.Enabled).Select(i => i.Text!).ToArray();
+            }
+        }
+
+        public void ClickOption(string text)
+        {
+            using var menu = Menu();
+            menu.Items.OfType<ToolStripMenuItem>().Single(i => i.Text == text).PerformClick();
+            Application.DoEvents();
+        }
+
+        private ContextMenuStrip Menu() =>
+            (ContextMenuStrip)typeof(NotesFilterParamForm).GetMethod("SavedFiltersMenu", BindingFlags.NonPublic | BindingFlags.Instance)!.Invoke(_form, null)!;
 
         public T Field<T>(string name) => (T)typeof(NotesFilterParamForm).GetField(name, BindingFlags.NonPublic | BindingFlags.Instance)!.GetValue(_form)!;
 
@@ -230,9 +258,33 @@ public class NotesFilterSavedFiltersTests
 
         Assert.IsFalse(panel.Combo.Enabled);
         Assert.AreEqual(SavedNotesFilterRules.NoFilters, panel.Combo.Text);
-        Assert.IsFalse(panel.Save.Enabled);
-        Assert.IsFalse(panel.More.Enabled);
-        Assert.IsTrue(panel.Field<Button>("buttonSaveAsNewFilter").Enabled);
+        Assert.IsTrue(panel.More.Enabled);
+        CollectionAssert.AreEqual(new[] { SavedNotesFilterRules.SaveAsNew }, panel.Options);
+    });
+
+    [TestMethod]
+    public void InANarrowPanel_TheSecondDateGoesToItsOwnLine_AndBackWhenItFits() => OnStaThread(() =>
+    {
+        using var panel = new PanelWindow();
+        var from = panel.Field<TextBox>("textModifiedFrom");
+        var to = panel.Field<TextBox>("textModifiedTo");
+        var button = panel.Field<Button>("buttonModifiedTo");
+        var attributes = panel.Field<ListView>("listViewAttributes");
+        var addAttribute = panel.Field<Button>("buttonAddAttribute");
+        var designed = (to.Bounds, button.Bounds, attributes.Bounds, addAttribute.Bounds);
+        Assert.AreEqual(from.Top, to.Top);
+        var width = panel.Width;
+
+        panel.Width = width * 3 / 4;
+
+        Assert.AreEqual(from.Left, to.Left);
+        Assert.IsTrue(to.Top >= from.Bottom && addAttribute.Top >= to.Bottom && attributes.Top >= addAttribute.Bottom, "Something is covered.");
+        Assert.IsTrue(button.Right <= button.Parent!.ClientSize.Width, "The button of the second date is cut.");
+        Assert.AreEqual(designed.Item3.Bottom, attributes.Bottom);
+
+        panel.Width = width;
+
+        Assert.AreEqual(designed, (to.Bounds, button.Bounds, attributes.Bounds, addAttribute.Bounds));
     });
 
     [TestMethod]
@@ -256,8 +308,7 @@ public class NotesFilterSavedFiltersTests
         Assert.HasCount(1, panel.Field<ListView>("listViewAttributes").Items);
         Assert.IsTrue(SavedNotesFilterRules.SameCriteria(saved.Filter, panel.Applied.Single()));
         Assert.AreEqual("Mine", panel.Combo.Text, "No changes.");
-        Assert.IsFalse(panel.Save.Enabled);
-        Assert.IsTrue(panel.More.Enabled);
+        CollectionAssert.AreEqual(new[] { SavedNotesFilterRules.SaveAsNew, SavedNotesFilterRules.Rename, SavedNotesFilterRules.Delete }, panel.Options);
 
         panel.Choose(1);
 
@@ -275,26 +326,25 @@ public class NotesFilterSavedFiltersTests
 
         topic.Text = "b";
         Assert.AreEqual("Mine *", panel.Combo.Text);
-        Assert.IsTrue(panel.Save.Enabled);
+        Assert.Contains(SavedNotesFilterRules.Save, panel.Options);
         topic.Text = "a";
         Assert.AreEqual("Mine", panel.Combo.Text, "As it was saved again.");
-        Assert.IsFalse(panel.Save.Enabled);
+        Assert.DoesNotContain(SavedNotesFilterRules.Save, panel.Options);
 
         panel.Field<TextBox>("textModifiedFrom").Text = "not a date";
-        Assert.IsTrue(panel.Save.Enabled, "Not what is saved.");
+        Assert.Contains(SavedNotesFilterRules.Save, panel.Options, "Not what is saved.");
         panel.Field<TextBox>("textModifiedFrom").Text = "";
 
         topic.Text = "b";
-        panel.Call("buttonSaveFilter_Click", panel.Save, EventArgs.Empty);
-        Application.DoEvents();
+        panel.ClickOption(SavedNotesFilterRules.Save);
         Assert.AreEqual("b", panel.Service.SavedFiltersFake.Filters.Single().Filter.Topic);
         Assert.AreEqual("Mine", panel.Combo.Text);
-        Assert.IsFalse(panel.Save.Enabled);
+        Assert.DoesNotContain(SavedNotesFilterRules.Save, panel.Options);
 
-        panel.Call("buttonClean_Click", panel.Save, EventArgs.Empty);
+        panel.Call("buttonClean_Click", panel.More, EventArgs.Empty);
         Assert.AreEqual(-1, panel.Combo.SelectedIndex);
         Assert.AreEqual("", topic.Text);
-        Assert.IsFalse(panel.More.Enabled);
+        CollectionAssert.AreEqual(new[] { SavedNotesFilterRules.SaveAsNew }, panel.Options);
         Assert.HasCount(1, panel.Service.SavedFiltersFake.Filters, "Nothing is deleted.");
         Assert.HasCount(1, panel.Applied, "Clean does not filter.");
     });

@@ -11,6 +11,7 @@ using KNote.Reports;
 using KNote.Service.Core;
 using KntScript;
 using Microsoft.Extensions.Logging;
+using KNote.ClientWin.Resources;
 
 namespace KNote.ClientWin.Controllers;
 
@@ -66,7 +67,7 @@ public class KNoteManagementCtrl : CtrlViewBase<IViewKNoteManagement>
     {
         get
         {
-            var applicationRole = $"Application: {Store.Security.ApplicationRoleName}";
+            var applicationRole = string.Format(WinTexts.Management_Application, Store.Security.ApplicationRoleName);
             var serviceRef = SelectedServiceRef;
             if (serviceRef == null)
                 return $"{Store.AppUserName} · {applicationRole}";
@@ -83,14 +84,14 @@ public class KNoteManagementCtrl : CtrlViewBase<IViewKNoteManagement>
             var lines = new List<string>
             {
                 Store.Security.AuthenticationMode == AppAuthenticationMode.Windows
-                    ? $"Signed in with the Windows account '{Store.AppUserName}'."
-                    : $"Signed in as the {KntConst.AppName} user '{Store.AppUserName}'.",
-                $"Application role: {Store.Security.ApplicationRoleName} (your highest role among your repositories, for options, AI, chat, scripts, creating repositories...).",
-                "Role in each repository (for its notes and folders):"
+                    ? string.Format(WinTexts.Management_SignedInWithTheWindowsAccount, Store.AppUserName)
+                    : string.Format(WinTexts.Management_SignedInAsTheUser, KntConst.AppName, Store.AppUserName),
+                string.Format(WinTexts.Management_ApplicationRoleYourHighestRoleAmong, Store.Security.ApplicationRoleName),
+                WinTexts.Management_RoleInEachRepositoryForIts
             };
             foreach (var serviceRef in Store.GetAllServiceRef())
                 lines.Add($"   {serviceRef.Name}: {Store.Security.GetRepositoryRoleName(serviceRef.Service)}");
-            lines.Add("Double-click: My profile.");
+            lines.Add(WinTexts.Management_DoubleClickMyProfile);
 
             return string.Join(Environment.NewLine, lines);
         }
@@ -168,7 +169,7 @@ public class KNoteManagementCtrl : CtrlViewBase<IViewKNoteManagement>
 
         SelectMode = EnumSelectMode.Folders;
 
-        NotifyMessage($"Loading notes list for folder {FolderCaption(folderWithServideRef.FolderInfo)}");
+        NotifyMessage(string.Format(WinTexts.Management_LoadingNotesListForFolder, FolderCaption(folderWithServideRef.FolderInfo)));
 
         FolderPath = FoldersSelectorCtrl.Path;
 
@@ -178,7 +179,7 @@ public class KNoteManagementCtrl : CtrlViewBase<IViewKNoteManagement>
         CountNotes = NotesSelectorCtrl.ListEntities?.Count;
 
         View.ShowInfo(null);
-        NotifyMessage($"Loaded notes list for folder {FolderCaption(folderWithServideRef.FolderInfo)}");
+        NotifyMessage(string.Format(WinTexts.Management_LoadedNotesListForFolder, FolderCaption(folderWithServideRef.FolderInfo)));
 
         View.DeactivateWaitState();
     }
@@ -191,9 +192,7 @@ public class KNoteManagementCtrl : CtrlViewBase<IViewKNoteManagement>
 
     private bool ConfirmLoadAllNotes(ServiceRef serviceRef)
     {
-        var message = $"You are going to load all the notes of the repository '{serviceRef?.Name}'. " +
-            $"It may take a long time if the database contains a large number of notes.{Environment.NewLine}{Environment.NewLine}" +
-            "Do you want to continue?";
+        var message = string.Format(WinTexts.Management_YouAreGoingToLoadAll, serviceRef?.Name, Environment.NewLine, Environment.NewLine);
 
         return View.ShowInfo(message, KntConst.AppName, MessageBoxButtons.OKCancel, MessageBoxIcon.Warning) == DialogResult.OK;
     }
@@ -210,7 +209,7 @@ public class KNoteManagementCtrl : CtrlViewBase<IViewKNoteManagement>
         NotesSelectorCtrl.CleanView();
 
         View.ShowInfo(null);
-        NotifyMessage("Loading all the notes of the repository canceled");
+        NotifyMessage(WinTexts.Management_LoadingAllTheNotesOfThe);
     }
 
     // Name and number, as the status bar shows a folder or a note: "'Name' (#12)".
@@ -232,21 +231,26 @@ public class KNoteManagementCtrl : CtrlViewBase<IViewKNoteManagement>
         var description = isFilter
             ? await BuildFilterDescription(selectedNotesInServiceRef.ServiceRef, selectedNotesInServiceRef.NotesFilter)
             : search?.Mode == EnumNotesSearchMode.Meaning
-                ? $"{search.TextSearch} (by meaning{(search.ResourceKind == EnumResourceKind.All ? "" : $", {search.ResourceKind.ToString().ToLowerInvariant()}")})"
+                ? string.Format(search.ResourceKind switch
+                {
+                    EnumResourceKind.Photos => WinTexts.Management_ByMeaningPhotos,
+                    EnumResourceKind.Documents => WinTexts.Management_ByMeaningDocuments,
+                    _ => WinTexts.Management_ByMeaning
+                }, search.TextSearch)
                 : search?.TextSearch;
 
-        NotifyMessage($"Loading notes filter: {description}");
+        NotifyMessage(string.Format(WinTexts.Management_LoadingNotesFilter, description));
 
         _selectedNoteInfo = null;
         NoteEditorCtrl.View.CleanView();
 
         using var cancellation = new CancellationTokenSource();
-        var what = isFilter ? "Filtering the notes" : "Searching the notes";
+        var what = isFilter ? WinTexts.Management_FilteringTheNotes : WinTexts.Management_SearchingTheNotes;
         // By meaning, the search does not bring the index up to date (J6, T.2b: a background job does it). What makes the first one slower
         // is reading the vectors of the index and, with Ollama, loading the model.
         var text = $"{what}: {description}" + (byMeaning ? Environment.NewLine + SemanticIndexTexts.FirstSearchSlower : "");
         using (KntTimings.Measure($"Notes list · {(isFilter ? "filter" : "search")}{(byMeaning ? " by meaning" : "")}{(byMeaning && !bringIndexUpToDate ? ", shown again" : "")}"))
-        using (View.ShowWorkInProgress(isFilter ? "Filter" : "Search", text, cancellation))
+        using (View.ShowWorkInProgress(isFilter ? WinTexts.KNoteManagementForm_ButtonFilterMode : WinTexts.Management_Searching, text, cancellation))
         {
             if (isFilter)
                 await NotesSelectorCtrl.LoadFilteredEntities(selectedNotesInServiceRef.ServiceRef?.Service, selectedNotesInServiceRef.NotesFilter,
@@ -258,21 +262,21 @@ public class KNoteManagementCtrl : CtrlViewBase<IViewKNoteManagement>
 
         if (NotesSelectorCtrl.LastLoadCanceled)
         {
-            NotifyMessage($"Notes filter canceled: {description}");
+            NotifyMessage(string.Format(WinTexts.Management_NotesFilterCanceled, description));
             return;
         }
 
-        FolderPath = $"Notes filter: {description}";
+        FolderPath = string.Format(WinTexts.Management_NotesFilter, description);
         CountNotes = NotesSelectorCtrl.ListEntities?.Count;
 
         View.ShowInfo(null);
-        NotifyMessage($"Loaded notes filter {description}");
+        NotifyMessage(string.Format(WinTexts.Management_LoadedNotesFilter, description));
     }
 
     private async Task<string> BuildFilterDescription(ServiceRef serviceRef, NotesFilterDto notesFilter)
     {
         var criteria = await DescribeFilterCriteriaAsync(serviceRef, notesFilter);
-        return criteria.Count > 0 ? string.Join(", ", criteria.Select(c => $"{c.Label}={c.Value}")) : "(no criteria)";
+        return criteria.Count > 0 ? string.Join(", ", criteria.Select(c => $"{c.Label}={c.Value}")) : WinTexts.Management_NoCriteria;
     }
 
     // The criteria actually set in a structured filter, with names instead of ids (shared with the web app).
@@ -387,7 +391,7 @@ public class KNoteManagementCtrl : CtrlViewBase<IViewKNoteManagement>
 
     protected override Result<EControllerResult> OnInitialized()
     {
-        ControllerName = $"{KntConst.AppName} management";
+        ControllerName = string.Format(WinTexts.Management_Management, KntConst.AppName);
 
         var result = base.OnInitialized();
 
@@ -426,7 +430,7 @@ public class KNoteManagementCtrl : CtrlViewBase<IViewKNoteManagement>
                     }
                     else
                     {
-                        NotifyMessage($"Chat auto-connect is disabled because the last connection to '{Store.Settings.Connectivity.ChatHub.Url}' failed. Fix the chat room settings and sign in again from Options to re-enable it.");
+                        NotifyMessage(string.Format(WinTexts.Management_ChatAutoConnectIsDisabledBecause, Store.Settings.Connectivity.ChatHub.Url));
                     }
                 }
                 //-----------------------------------------------------
@@ -461,9 +465,9 @@ public class KNoteManagementCtrl : CtrlViewBase<IViewKNoteManagement>
                 _folderSelectorCtrl.EmbededMode = true;                    
                 _folderSelectorCtrl.EntitySelection += _folderSelectorCtrl_EntitySelection;
 
-                _folderSelectorCtrl.Extensions.Add("New folder ...", new ExtensionsEventHandler<FolderWithServiceRef>(ExtendNewFolder));
-                _folderSelectorCtrl.Extensions.Add("Edit folder ...", new ExtensionsEventHandler<FolderWithServiceRef>(ExtendEditFolder));
-                _folderSelectorCtrl.Extensions.Add("Delete folder ...", new ExtensionsEventHandler<FolderWithServiceRef>(ExtendDeleteFolder));
+                _folderSelectorCtrl.Extensions.Add(WinTexts.Management_NewFolder, new ExtensionsEventHandler<FolderWithServiceRef>(ExtendNewFolder));
+                _folderSelectorCtrl.Extensions.Add(WinTexts.Management_EditFolder, new ExtensionsEventHandler<FolderWithServiceRef>(ExtendEditFolder));
+                _folderSelectorCtrl.Extensions.Add(WinTexts.KNoteManagementForm_MenuDeleteFolder, new ExtensionsEventHandler<FolderWithServiceRef>(ExtendDeleteFolder));
 
             }
             return _folderSelectorCtrl;
@@ -506,19 +510,19 @@ public class KNoteManagementCtrl : CtrlViewBase<IViewKNoteManagement>
                 _notesSelectorCtrl.EntitySelection += _notesSelectorCtrl_EntitySelection;
                 _notesSelectorCtrl.EntitySelectionDoubleClick += _notesSelectorCtrl_EntitySelectionDoubleClick;
 
-                _notesSelectorCtrl.Extensions.Add("New note ...", new ExtensionsEventHandler<NoteMinimalDto>(ExtendAddNote));
-                _notesSelectorCtrl.Extensions.Add("New note as PostIt...", new ExtensionsEventHandler<NoteMinimalDto>(ExtendAddNoteAsPostIt));
-                _notesSelectorCtrl.Extensions.Add("Edit note ...", new ExtensionsEventHandler<NoteMinimalDto>(ExtendEditNote));
-                _notesSelectorCtrl.Extensions.Add("Edit note as PostIt ...", new ExtensionsEventHandler<NoteMinimalDto>(ExtendEditNoteAsPostIt));
-                _notesSelectorCtrl.Extensions.Add("Delete note ...", new ExtensionsEventHandler<NoteMinimalDto>(ExtendDeleteNote));
+                _notesSelectorCtrl.Extensions.Add(WinTexts.Management_NewNote, new ExtensionsEventHandler<NoteMinimalDto>(ExtendAddNote));
+                _notesSelectorCtrl.Extensions.Add(WinTexts.Management_NewNoteAsPostIt, new ExtensionsEventHandler<NoteMinimalDto>(ExtendAddNoteAsPostIt));
+                _notesSelectorCtrl.Extensions.Add(WinTexts.Management_EditNote, new ExtensionsEventHandler<NoteMinimalDto>(ExtendEditNote));
+                _notesSelectorCtrl.Extensions.Add(WinTexts.Management_EditNoteAsPostIt, new ExtensionsEventHandler<NoteMinimalDto>(ExtendEditNoteAsPostIt));
+                _notesSelectorCtrl.Extensions.Add(WinTexts.Management_DeleteNote, new ExtensionsEventHandler<NoteMinimalDto>(ExtendDeleteNote));
                 _notesSelectorCtrl.Extensions.Add("--0", new ExtensionsEventHandler<NoteMinimalDto>(ExtendNull));
-                _notesSelectorCtrl.Extensions.Add("Add quick resolved task", new ExtensionsEventHandler<NoteMinimalDto>(AddFastResolvedTask));
+                _notesSelectorCtrl.Extensions.Add(WinTexts.PostItEditorForm_MenuAddResolvedTask, new ExtensionsEventHandler<NoteMinimalDto>(AddFastResolvedTask));
                 _notesSelectorCtrl.Extensions.Add("--1", new ExtensionsEventHandler<NoteMinimalDto>(ExtendNull));
-                _notesSelectorCtrl.Extensions.Add("Move selected notes ...", new ExtensionsEventHandler<NoteMinimalDto>(ExtendMoveSelectedNotes));
-                _notesSelectorCtrl.Extensions.Add("Add tag to selected notes ...", new ExtensionsEventHandler<NoteMinimalDto>(ExtendAddTagSelectedNotes));
-                _notesSelectorCtrl.Extensions.Add("Remove tag from selected notes ...", new ExtensionsEventHandler<NoteMinimalDto>(ExtendRemoveTagSelectedNotes));
-                _notesSelectorCtrl.Extensions.Add("Trace selected notes to ...", new ExtensionsEventHandler<NoteMinimalDto>(ExtendTraceSelectedNotesTo));
-                _notesSelectorCtrl.Extensions.Add("Trace selected notes from ...", new ExtensionsEventHandler<NoteMinimalDto>(ExtendTraceSelectedNotesFrom));
+                _notesSelectorCtrl.Extensions.Add(WinTexts.Management_MoveSelectedNotes, new ExtensionsEventHandler<NoteMinimalDto>(ExtendMoveSelectedNotes));
+                _notesSelectorCtrl.Extensions.Add(WinTexts.Management_AddTagToSelectedNotes, new ExtensionsEventHandler<NoteMinimalDto>(ExtendAddTagSelectedNotes));
+                _notesSelectorCtrl.Extensions.Add(WinTexts.Management_RemoveTagFromSelectedNotes, new ExtensionsEventHandler<NoteMinimalDto>(ExtendRemoveTagSelectedNotes));
+                _notesSelectorCtrl.Extensions.Add(WinTexts.KNoteManagementForm_MenuTraceSelectedNotesTo, new ExtensionsEventHandler<NoteMinimalDto>(ExtendTraceSelectedNotesTo));
+                _notesSelectorCtrl.Extensions.Add(WinTexts.KNoteManagementForm_MenuTraceSelectedNotesFrom, new ExtensionsEventHandler<NoteMinimalDto>(ExtendTraceSelectedNotesFrom));
                 _notesSelectorCtrl.Extensions.Add("--2", new ExtensionsEventHandler<NoteMinimalDto>(ExtendNull));
                 _notesSelectorCtrl.Extensions.Add(NotesSelectorForm.ToggleTextFilterMenuText, new ExtensionsEventHandler<NoteMinimalDto>(ExtendToggleTextFilter));
             }
@@ -539,12 +543,12 @@ public class KNoteManagementCtrl : CtrlViewBase<IViewKNoteManagement>
         if (e.Entity == null || SelectedServiceRef == null)
             return;
 
-        NotifyMessage($"Loading note details for note {NoteCaption(e.Entity)}");
+        NotifyMessage(string.Format(WinTexts.Management_LoadingNoteDetailsForNote, NoteCaption(e.Entity)));
 
         _selectedNoteInfo = e.Entity;
         await NoteEditorCtrl.LoadModelById(SelectedServiceRef.Service, _selectedNoteInfo.NoteId);
 
-        NotifyMessage($"Loaded note details for note {NoteCaption(e.Entity)}");
+        NotifyMessage(string.Format(WinTexts.Management_LoadedNoteDetailsForNote, NoteCaption(e.Entity)));
     }
 
     private async void ExtendAddNote(object sender, ControllerEventArgs<NoteMinimalDto> e)
@@ -730,7 +734,7 @@ public class KNoteManagementCtrl : CtrlViewBase<IViewKNoteManagement>
     {
         if (await Store.CheckNoteIsOpenOnDesktop(e.Entity.NoteId))
         {
-            View.ShowInfo("This note is already active.");
+            View.ShowInfo(WinTexts.Management_ThisNoteIsAlreadyActive);
             return;
         }
         await EditNote(e.Entity.Service, e.Entity.NoteId);
@@ -778,7 +782,7 @@ public class KNoteManagementCtrl : CtrlViewBase<IViewKNoteManagement>
         }
         catch (Exception ex)
         {
-            ReportAlarmError(ex, "Application info", noteId);
+            ReportAlarmError(ex, WinTexts.Management_ApplicationInfo, noteId);
         }
     }
 
@@ -811,7 +815,7 @@ public class KNoteManagementCtrl : CtrlViewBase<IViewKNoteManagement>
         }
         catch (Exception ex)
         {
-            ReportAlarmError(ex, "Email", noteId);
+            ReportAlarmError(ex, WinTexts.Management_Email, noteId);
         }
     }
 
@@ -821,7 +825,7 @@ public class KNoteManagementCtrl : CtrlViewBase<IViewKNoteManagement>
         {
             var recipient = (await service.Users.GetAsync(message.UserId ?? Guid.Empty)).Entity;
             if (recipient == null || string.IsNullOrEmpty(recipient.EMail))
-                throw new InvalidOperationException("The assigned user has no valid email address.");
+                throw new InvalidOperationException(WinTexts.Management_TheAssignedUserHasNoValid);
 
             var settings = SmtpSettings.FromConfig(Store.Settings.Notifications.Email);
             // The same email the Server's alarm service sends.
@@ -851,7 +855,7 @@ public class KNoteManagementCtrl : CtrlViewBase<IViewKNoteManagement>
         }
         catch (Exception ex)
         {
-            ReportAlarmError(ex, "PostIt", e.Entity.NoteId);
+            ReportAlarmError(ex, WinTexts.Management_PostIt, e.Entity.NoteId);
         }
     }
 
@@ -866,7 +870,7 @@ public class KNoteManagementCtrl : CtrlViewBase<IViewKNoteManagement>
         catch (Exception ex)
         {
             Store.Logger?.LogError(ex, "Reopening the PostIt of note {noteId} failed.", e.Entity.NoteId);
-            NotifyMessage($"A PostIt could not be reopened: {ex.Message}");
+            NotifyMessage(string.Format(WinTexts.Management_APostItCouldNotBeReopened, ex.Message));
         }
     }
 
@@ -875,7 +879,7 @@ public class KNoteManagementCtrl : CtrlViewBase<IViewKNoteManagement>
     private void ReportAlarmError(Exception ex, string alarmType, Guid noteId)
     {
         Store.Logger?.LogError(ex, "{alarmType} alarm of note {noteId} failed.", alarmType, noteId);
-        NotifyMessage($"The {alarmType} alarm of a note could not be processed: {ex.Message}");
+        NotifyMessage(string.Format(WinTexts.Management_TheAlarmOfANoteCould, alarmType, ex.Message));
     }
 
     #endregion
@@ -985,7 +989,7 @@ public class KNoteManagementCtrl : CtrlViewBase<IViewKNoteManagement>
 
     public async Task<bool> FinalizeApp()
     {
-        if (View.ShowInfo($"Are you sure exit {KntConst.AppName}?", KntConst.AppName, MessageBoxButtons.YesNo, MessageBoxIcon.Question) == DialogResult.Yes)
+        if (View.ShowInfo(string.Format(WinTexts.Management_AreYouSureExit, KntConst.AppName), KntConst.AppName, MessageBoxButtons.YesNo, MessageBoxIcon.Question) == DialogResult.Yes)
         {
             return await FinalizeAppForce();
         }                
@@ -1074,7 +1078,7 @@ public class KNoteManagementCtrl : CtrlViewBase<IViewKNoteManagement>
         var atlasCtrl = new AtlasCtrl(Store);
         if (atlasCtrl.Service == null)
         {
-            View.ShowInfo("There is no repository to work in.");
+            View.ShowInfo(WinTexts.Management_ThereIsNoRepositoryToWork);
             atlasCtrl.Dispose();
             return;
         }
@@ -1114,14 +1118,14 @@ public class KNoteManagementCtrl : CtrlViewBase<IViewKNoteManagement>
         {
             lock (lockObject)
                 loadingNote = false;
-            View.ShowInfo("There is no note selected to edit.");
+            View.ShowInfo(WinTexts.Management_ThereIsNoNoteSelectedTo);
             return;
         }            
         if (await Store.CheckNoteIsOpenOnDesktop(SelectedNoteInfo.NoteId))
         {
             lock (lockObject)
                 loadingNote = false;
-            View.ShowInfo("This note is already active.");
+            View.ShowInfo(WinTexts.Management_ThisNoteIsAlreadyActive);
             return;
         }
 
@@ -1135,19 +1139,19 @@ public class KNoteManagementCtrl : CtrlViewBase<IViewKNoteManagement>
     {
         if (SelectedNoteInfo == null)
         {
-            View.ShowInfo("There is no note selected to edit.");
+            View.ShowInfo(WinTexts.Management_ThereIsNoNoteSelectedTo);
             return;
         }
         if (await Store.CheckNoteIsOpenOnDesktop(SelectedNoteInfo.NoteId))
         {
-            View.ShowInfo("This note is already active. Add task with editor form.");
+            View.ShowInfo(WinTexts.Management_ThisNoteIsAlreadyActiveAdd);
             return;
         }
         
         var userId = await Store.GetUserId(SelectedServiceRef.Service);
         if(userId == null)
         {
-            View.ShowInfo("There is no recognized user to create a quick task.");
+            View.ShowInfo(WinTexts.Management_ThereIsNoRecognizedUserTo);
             return;
         }
 
@@ -1196,12 +1200,12 @@ public class KNoteManagementCtrl : CtrlViewBase<IViewKNoteManagement>
     {
         if (SelectedNoteInfo == null)
         {
-            View.ShowInfo("There is no note selected to edit.");
+            View.ShowInfo(WinTexts.Management_ThereIsNoNoteSelectedTo);
             return;
         }
         if (await Store.CheckNoteIsOpenOnDesktop(SelectedNoteInfo.NoteId))
         {
-            View.ShowInfo("This note is already active.");
+            View.ShowInfo(WinTexts.Management_ThisNoteIsAlreadyActive);
             return;
         }
         await EditNotePostIt(SelectedServiceRef.Service, SelectedNoteInfo.NoteId);
@@ -1230,7 +1234,7 @@ public class KNoteManagementCtrl : CtrlViewBase<IViewKNoteManagement>
         var serviceRef = SelectedServiceRef ?? SelectedFolderWithServiceRef?.ServiceRef;
         if (SelectedFolderInfo == null || serviceRef == null)
         {
-            View.ShowInfo("There is no selected folder to create new note.");
+            View.ShowInfo(WinTexts.Management_ThereIsNoSelectedFolderTo);
             return;
         }
         await AddNote(serviceRef.Service);
@@ -1249,7 +1253,7 @@ public class KNoteManagementCtrl : CtrlViewBase<IViewKNoteManagement>
     {
         if (SelectedFolderInfo == null)
         {
-            View.ShowInfo("There is no selected folder to create new note.");
+            View.ShowInfo(WinTexts.Management_ThereIsNoSelectedFolderTo);
             return;
         }
 
@@ -1260,7 +1264,7 @@ public class KNoteManagementCtrl : CtrlViewBase<IViewKNoteManagement>
     {
         if (Store.DefaultFolderWithServiceRef == null)
         {
-            View.ShowInfo("A default folder has not been defined for personal notes.");
+            View.ShowInfo(WinTexts.Management_ADefaultFolderHasNotBeen);
             return;
         }
 
@@ -1271,7 +1275,7 @@ public class KNoteManagementCtrl : CtrlViewBase<IViewKNoteManagement>
     {
         if (SelectedNoteInfo == null)
         {
-            View.ShowInfo("There is no note selected to delete.");
+            View.ShowInfo(WinTexts.Management_ThereIsNoNoteSelectedTo2);
             return;
         }
 
@@ -1288,7 +1292,7 @@ public class KNoteManagementCtrl : CtrlViewBase<IViewKNoteManagement>
         var serviceRef = SelectedFolderServiceRef;
         if (serviceRef == null)
         {
-            View.ShowInfo("There is no repository selected to create a folder in.");
+            View.ShowInfo(WinTexts.Management_ThereIsNoRepositorySelectedTo);
             return;
         }
         var folderEditorCtrl = new FolderEditorCtrl(Store);
@@ -1307,7 +1311,7 @@ public class KNoteManagementCtrl : CtrlViewBase<IViewKNoteManagement>
     {
         if(SelectedFolderInfo == null)
         {
-            View.ShowInfo("There is no folder selected to edit.");
+            View.ShowInfo(WinTexts.Management_ThereIsNoFolderSelectedTo);
             return;
         }
 
@@ -1326,7 +1330,7 @@ public class KNoteManagementCtrl : CtrlViewBase<IViewKNoteManagement>
     {
         if (SelectedFolderInfo == null)
         {
-            View.ShowInfo("There is no folder selected to delete.");
+            View.ShowInfo(WinTexts.Management_ThereIsNoFolderSelectedTo2);
             return;
         }
 
@@ -1342,7 +1346,7 @@ public class KNoteManagementCtrl : CtrlViewBase<IViewKNoteManagement>
     {
         if (SelectedServiceRef == null)
         {
-            View.ShowInfo("There is no repository selected to remove.");
+            View.ShowInfo(WinTexts.Management_ThereIsNoRepositorySelectedTo2);
             return;
         }            
         var repositoryEditorCtrl = new RepositoryEditorCtrl(Store);            
@@ -1367,7 +1371,7 @@ public class KNoteManagementCtrl : CtrlViewBase<IViewKNoteManagement>
     {
         if (SelectedServiceRef == null)
         {
-            View.ShowInfo("There is no repository selected to configure.");
+            View.ShowInfo(WinTexts.Management_ThereIsNoRepositorySelectedTo3);
             return;
         }
         if (_repositoryEditorOpen)
@@ -1400,7 +1404,7 @@ public class KNoteManagementCtrl : CtrlViewBase<IViewKNoteManagement>
     public async void RefreshRepositoryAndFolderTree()
     {
         View.ActivateWaitState();
-        NotifyMessage("Refreshing tree folder ...");
+        NotifyMessage(WinTexts.Management_RefreshingTreeFolder);
 
         // Captured before any of the resets below can change SelectMode/SelectedFolderWithServiceRef.
         // FoldersSelectorCtrl.SelectedFolderId re-highlights this folder in the tree once it reloads
@@ -1432,7 +1436,7 @@ public class KNoteManagementCtrl : CtrlViewBase<IViewKNoteManagement>
             View.ShowInfo(null);
         }
 
-        NotifyMessage("Refreshed tree folder ...");
+        NotifyMessage(WinTexts.Management_RefreshedTreeFolder);
         View.DeactivateWaitState();
     }
 
@@ -1475,7 +1479,7 @@ public class KNoteManagementCtrl : CtrlViewBase<IViewKNoteManagement>
         var serviceRef = SelectedServiceRef ?? Store.GetActiveOrDefaultServiceRef();
         if (serviceRef == null)
         {
-            View.ShowInfo("There is no repository selected.");
+            View.ShowInfo(WinTexts.Management_ThereIsNoRepositorySelected);
             return;
         }
 
@@ -1503,7 +1507,7 @@ public class KNoteManagementCtrl : CtrlViewBase<IViewKNoteManagement>
         var serviceRef = SelectedServiceRef ?? Store.GetActiveOrDefaultServiceRef();
         if (serviceRef == null)
         {
-            View.ShowInfo("There is no repository selected.");
+            View.ShowInfo(WinTexts.Management_ThereIsNoRepositorySelected);
             return;
         }
 
@@ -1530,7 +1534,7 @@ public class KNoteManagementCtrl : CtrlViewBase<IViewKNoteManagement>
         var serviceRef = SelectedServiceRef ?? Store.GetActiveOrDefaultServiceRef();
         if (serviceRef == null)
         {
-            View.ShowInfo("There is no repository selected.");
+            View.ShowInfo(WinTexts.Management_ThereIsNoRepositorySelected);
             return;
         }
 
@@ -1547,12 +1551,12 @@ public class KNoteManagementCtrl : CtrlViewBase<IViewKNoteManagement>
                 }
             });
             if (!result.IsValid)
-                View.ShowInfo($"The repository could not be checked: {result.ErrorMessage}");
+                View.ShowInfo(string.Format(WinTexts.Management_TheRepositoryCouldNotBeChecked, result.ErrorMessage));
         }
         catch (Exception ex)
         {
             Store.Logger?.LogError(ex, "RepositoryHygiene: {message}", ex.Message);
-            View.ShowInfo($"The repository could not be checked: {ex.Message}");
+            View.ShowInfo(string.Format(WinTexts.Management_TheRepositoryCouldNotBeChecked, ex.Message));
         }
     }
 
@@ -1561,7 +1565,7 @@ public class KNoteManagementCtrl : CtrlViewBase<IViewKNoteManagement>
         var selectedNotes = NotesSelectorCtrl.GetSelectedListNotesMinimal().ToList();
         if(selectedNotes == null || selectedNotes?.Count == 0)
         {                
-            View.ShowInfo("You have not selected notes .");
+            View.ShowInfo(WinTexts.Management_YouHaveNotSelectedNotes);
             return;
         }
 
@@ -1579,7 +1583,7 @@ public class KNoteManagementCtrl : CtrlViewBase<IViewKNoteManagement>
             var folderName = folderSelector.SelectedEntity.FolderInfo.Name;
 
             // --- Heavy process singleton model
-            HeavyProcessCtrl.UpdateProcessName($"Moving notes to folder '{folderName}'.");
+            HeavyProcessCtrl.UpdateProcessName(string.Format(WinTexts.Management_MovingNotesToFolder, folderName));
             await HeavyProcessCtrl.Exec2(MoveSelectedNotesAction, selectedNotes, folderId);            
         }
         catch (KntNotAuthorizedException ex)
@@ -1616,7 +1620,7 @@ public class KNoteManagementCtrl : CtrlViewBase<IViewKNoteManagement>
 
             await Task.Delay(1); // This delay is necessary
             if (progress != null)                
-                progress.Report(new KNoteProgress { Progress = percentageInt, Info = $"Updating Note #{n.NoteNumber}", HeavyProcessCtrl = heavyProcessCtrl });
+                progress.Report(new KNoteProgress { Progress = percentageInt, Info = string.Format(WinTexts.Management_UpdatingNote, n.NoteNumber), HeavyProcessCtrl = heavyProcessCtrl });
 
             if (cancellationToken != null && cancellationToken.IsCancellationRequested)
             {
@@ -1633,20 +1637,20 @@ public class KNoteManagementCtrl : CtrlViewBase<IViewKNoteManagement>
         if (selectedNotes == null || selectedNotes?.Count == 0)
         {
             if (action == EnumChangeTag.Add)
-                View.ShowInfo("You have not selected notes for add tags.");
+                View.ShowInfo(WinTexts.Management_YouHaveNotSelectedNotesFor);
             else
-                View.ShowInfo("You have not selected notes for remove tags.");
+                View.ShowInfo(WinTexts.Management_YouHaveNotSelectedNotesFor2);
             return;
         }
 
         if (action == EnumChangeTag.Add)
-            labelInput = "New tag:";
+            labelInput = WinTexts.Management_NewTag;
         else
-            labelInput = "Tag for remove:";
+            labelInput = WinTexts.Management_TagForRemove;
 
         var caption = action == EnumChangeTag.Add
-            ? "New tags for selected notes"
-            : "Remove tags in selected notes";
+            ? WinTexts.Management_NewTagsForSelectedNotes
+            : WinTexts.Management_RemoveTagsInSelectedNotes;
 
         var tag = View.PromptForValue(labelInput, caption);
 
@@ -1659,7 +1663,7 @@ public class KNoteManagementCtrl : CtrlViewBase<IViewKNoteManagement>
                 // --- Heavy process instance model
                 using var heavyProcessCtrl = new HeavyProcessCtrl(Store);
                 heavyProcessCtrl.ReportProgress = new Progress<KNoteProgress>(ReportProgressChangeTags);
-                heavyProcessCtrl.UpdateProcessName($"Updating tags. {labelInput} {tag} .");
+                heavyProcessCtrl.UpdateProcessName(string.Format(WinTexts.Management_UpdatingTags, labelInput, tag));
                 await heavyProcessCtrl.Exec3(ChangeTagsAction, action, selectedNotes, tag);
             }
             catch (KntNotAuthorizedException ex)
@@ -1700,7 +1704,7 @@ public class KNoteManagementCtrl : CtrlViewBase<IViewKNoteManagement>
             var percentageInt = (int)Math.Round(percentage, 0);
             await Task.Delay(1); // This delay is necessary
             if (progress != null)
-                progress.Report(new KNoteProgress { Progress = percentageInt, Info = $"Updating Note #{note.NoteNumber}", HeavyProcessCtrl = heavyProcessCtrl });
+                progress.Report(new KNoteProgress { Progress = percentageInt, Info = string.Format(WinTexts.Management_UpdatingNote, note.NoteNumber), HeavyProcessCtrl = heavyProcessCtrl });
 
             if (cancellationToken != null && cancellationToken.IsCancellationRequested)
             {
@@ -1718,7 +1722,7 @@ public class KNoteManagementCtrl : CtrlViewBase<IViewKNoteManagement>
         var selectedNotes = NotesSelectorCtrl.GetSelectedListNotesMinimal().ToList();
         if (selectedNotes == null || selectedNotes.Count == 0)
         {
-            View.ShowInfo("You have not selected notes for trace.");
+            View.ShowInfo(WinTexts.Management_YouHaveNotSelectedNotesFor3);
             return;
         }
 
@@ -1729,7 +1733,7 @@ public class KNoteManagementCtrl : CtrlViewBase<IViewKNoteManagement>
         await traceEditor.NewModel(SelectedServiceRef.Service);
         traceEditor.OwnerIsFromSide = selectedAreFromSide;
         traceEditor.Model.SetIsNew(true);
-        traceEditor.Caption = $"Trace {selectedNotes.Count} selected note(s) {direction}";
+        traceEditor.Caption = string.Format(WinTexts.Management_TraceSelectedNoteS, selectedNotes.Count, direction);
         await traceEditor.LoadTraceNoteTypeOptionsAsync();
 
         var res = traceEditor.RunModal();
@@ -1742,7 +1746,7 @@ public class KNoteManagementCtrl : CtrlViewBase<IViewKNoteManagement>
             // --- Heavy process instance model
             using var heavyProcessCtrl = new HeavyProcessCtrl(Store);
             heavyProcessCtrl.ReportProgress = new Progress<KNoteProgress>(ReportProgressChangeTags);
-            heavyProcessCtrl.UpdateProcessName($"Tracing selected notes {direction} {traceEditor.RelatedNoteDisplay} .");
+            heavyProcessCtrl.UpdateProcessName(string.Format(WinTexts.Management_TracingSelectedNotes, direction, traceEditor.RelatedNoteDisplay));
             await heavyProcessCtrl.Exec2(TraceSelectedNotesAction, job, selectedNotes);
         }
         catch (KntNotAuthorizedException ex)
@@ -1778,7 +1782,7 @@ public class KNoteManagementCtrl : CtrlViewBase<IViewKNoteManagement>
             var percentageInt = (int)Math.Round(percentage, 0);
             await Task.Delay(1); // This delay is necessary
             if (progress != null)
-                progress.Report(new KNoteProgress { Progress = percentageInt, Info = $"Tracing Note #{note.NoteNumber}", HeavyProcessCtrl = heavyProcessCtrl });
+                progress.Report(new KNoteProgress { Progress = percentageInt, Info = string.Format(WinTexts.Management_TracingNote, note.NoteNumber), HeavyProcessCtrl = heavyProcessCtrl });
 
             if (cancellationToken != null && cancellationToken.IsCancellationRequested)
             {
@@ -1793,7 +1797,7 @@ public class KNoteManagementCtrl : CtrlViewBase<IViewKNoteManagement>
 
         if (selectedNotes == null || selectedNotes?.Count == 0)
         {
-            View.ShowInfo("You have not selected notes for run scripts .");
+            View.ShowInfo(WinTexts.Management_YouHaveNotSelectedNotesFor4);
             return;
         }
 
@@ -1816,7 +1820,7 @@ public class KNoteManagementCtrl : CtrlViewBase<IViewKNoteManagement>
         }
 
         if (unsupportedNotes.Count > 0)
-            View.ShowInfo($"\"Run in new task\" is not supported for the script type of the following note(s) - they were skipped: {string.Join(", ", unsupportedNotes)}.");
+            View.ShowInfo(string.Format(WinTexts.Management_RunInNewTaskNotSupported, string.Join(", ", unsupportedNotes)));
     }
 
     // "...in stdout console" (Shift+F5): unlike RunCodeSelectedNotes, this always forces the OS
@@ -1830,7 +1834,7 @@ public class KNoteManagementCtrl : CtrlViewBase<IViewKNoteManagement>
 
         if (selectedNotes == null || selectedNotes?.Count == 0)
         {
-            View.ShowInfo("You have not selected notes for run scripts .");
+            View.ShowInfo(WinTexts.Management_YouHaveNotSelectedNotesFor4);
             return;
         }
 
@@ -1844,7 +1848,7 @@ public class KNoteManagementCtrl : CtrlViewBase<IViewKNoteManagement>
         }
 
         if (unsupportedNotes.Count > 0)
-            View.ShowInfo($"The stdout console mode is not supported for the script type of the following note(s) - they were skipped: {string.Join(", ", unsupportedNotes)}.");
+            View.ShowInfo(string.Format(WinTexts.Management_StdoutConsoleNotSupported, string.Join(", ", unsupportedNotes)));
     }
 
     // Prints the notes list as the user is seeing it (columns, order, text filter), headed by the folder
@@ -1854,7 +1858,7 @@ public class KNoteManagementCtrl : CtrlViewBase<IViewKNoteManagement>
     {
         if (NotesSelectorCtrl?.ByResources != true)
             return false;
-        View.ShowInfo("A list of photos or documents found can't be printed or exported: search the notes («All») to do it.");
+        View.ShowInfo(WinTexts.Management_AListOfPhotosOrDocuments);
         return true;
     }
 
@@ -1867,7 +1871,7 @@ public class KNoteManagementCtrl : CtrlViewBase<IViewKNoteManagement>
             var snapshot = NotesSelectorCtrl.GetDisplayedNotes();
             if (snapshot.Rows.Count == 0)
             {
-                View.ShowInfo("There are no notes in the list to print.");
+                View.ShowInfo(WinTexts.Management_ThereAreNoNotesInThe);
                 return;
             }
 
@@ -1880,12 +1884,12 @@ public class KNoteManagementCtrl : CtrlViewBase<IViewKNoteManagement>
                 }
             });
             if (!result.IsValid)
-                View.ShowInfo($"The notes list could not be printed: {result.ErrorMessage}");
+                View.ShowInfo(string.Format(WinTexts.Management_TheNotesListCouldNotBe, result.ErrorMessage));
         }
         catch (Exception ex)
         {
             Store.Logger?.LogError(ex, "PrintNotesList: {message}", ex.Message);
-            View.ShowInfo($"The notes list could not be printed: {ex.Message}");
+            View.ShowInfo(string.Format(WinTexts.Management_TheNotesListCouldNotBe, ex.Message));
         }
     }
 
@@ -1900,12 +1904,12 @@ public class KNoteManagementCtrl : CtrlViewBase<IViewKNoteManagement>
             var snapshot = NotesSelectorCtrl.GetDisplayedNotes();
             if (snapshot.NoteIds.Count == 0)
             {
-                View.ShowInfo("There are no notes in the list to print.");
+                View.ShowInfo(WinTexts.Management_ThereAreNoNotesInThe);
                 return;
             }
 
             if (LargeNotesBook.Is(snapshot.NoteIds.Count) &&
-                View.ShowInfo($"{LargeNotesBook.Warning(snapshot.NoteIds.Count)}\r\n\r\nDo you want to continue?", NotesBook.Title,
+                View.ShowInfo(string.Format(WinTexts.Management_DoYouWantToContinue, LargeNotesBook.Warning(snapshot.NoteIds.Count)), NotesBook.Title,
                     MessageBoxButtons.YesNo, MessageBoxIcon.Warning) != DialogResult.Yes)
                 return;
 
@@ -1920,12 +1924,12 @@ public class KNoteManagementCtrl : CtrlViewBase<IViewKNoteManagement>
                 }
             }, serviceRef?.RepositoryRef?.ResourcesContainerRootPath);
             if (!result.IsValid)
-                View.ShowInfo($"The notes book could not be printed: {result.ErrorMessage}");
+                View.ShowInfo(string.Format(WinTexts.Management_TheNotesBookCouldNotBe, result.ErrorMessage));
         }
         catch (Exception ex)
         {
             Store.Logger?.LogError(ex, "PrintNotesBook: {message}", ex.Message);
-            View.ShowInfo($"The notes book could not be printed: {ex.Message}");
+            View.ShowInfo(string.Format(WinTexts.Management_TheNotesBookCouldNotBe, ex.Message));
         }
     }
 
@@ -1935,7 +1939,7 @@ public class KNoteManagementCtrl : CtrlViewBase<IViewKNoteManagement>
     {
         if (SelectedNoteInfo == null)
         {
-            View.ShowInfo("There is no note selected to print.");
+            View.ShowInfo(WinTexts.Management_ThereIsNoNoteSelectedTo3);
             return;
         }
 
@@ -1957,12 +1961,12 @@ public class KNoteManagementCtrl : CtrlViewBase<IViewKNoteManagement>
                 }
             }, serviceRef.RepositoryRef?.ResourcesContainerRootPath);
             if (!result.IsValid)
-                View.ShowInfo($"The note could not be printed: {result.ErrorMessage}");
+                View.ShowInfo(string.Format(WinTexts.Management_TheNoteCouldNotBePrinted, result.ErrorMessage));
         }
         catch (Exception ex)
         {
             Store.Logger?.LogError(ex, "PrintSelectedNote: {message}", ex.Message);
-            View.ShowInfo($"The note could not be printed: {ex.Message}");
+            View.ShowInfo(string.Format(WinTexts.Management_TheNoteCouldNotBePrinted, ex.Message));
         }
     }
 
@@ -2026,7 +2030,7 @@ public class KNoteManagementCtrl : CtrlViewBase<IViewKNoteManagement>
         var service = SelectedServiceRef?.Service ?? Store.GetFirstServiceRef()?.Service;
         if (service == null)
         {
-            View.ShowInfo("There are no linked repositories: your user belongs to each repository.");
+            View.ShowInfo(WinTexts.Management_ThereAreNoLinkedRepositoriesYour);
             return;
         }
 
@@ -2053,6 +2057,7 @@ public class KNoteManagementCtrl : CtrlViewBase<IViewKNoteManagement>
     {
         var optionsEditorCtrl = new OptionsEditorCtrl(Store);
         var colorMode = Store.Settings.General.ColorMode;
+        var uiLanguage = Store.Settings.General.UiLanguage ?? "";
         var authenticationMode = Store.Settings.Security.AuthenticationMode;
 
         optionsEditorCtrl.LoadModel(
@@ -2065,15 +2070,17 @@ public class KNoteManagementCtrl : CtrlViewBase<IViewKNoteManagement>
             // TODO: refresh context management
             // ... for next major version
 
-            // Both are applied once, at startup.
+            // They are applied once, at startup.
             var changesOnRestart = new List<string>();
+            if (!string.Equals(Store.Settings.General.UiLanguage ?? "", uiLanguage, StringComparison.OrdinalIgnoreCase))
+                changesOnRestart.Add("language");
             if (Store.Settings.General.ColorMode != colorMode)
-                changesOnRestart.Add("color mode");
+                changesOnRestart.Add(WinTexts.Management_ColorMode);
             if (Store.Settings.Security.AuthenticationMode != authenticationMode)
-                changesOnRestart.Add("way of signing in");
+                changesOnRestart.Add(WinTexts.Management_WayOfSigningIn);
 
             if (changesOnRestart.Count > 0)
-                await OfferRestartToApply(string.Join(" and ", changesOnRestart));
+                await OfferRestartToApply(string.Join(WinTexts.Management_And, changesOnRestart));
         }
     }
 
@@ -2089,14 +2096,14 @@ public class KNoteManagementCtrl : CtrlViewBase<IViewKNoteManagement>
     {
         Store.Settings.General.ColorMode = IsDarkModeConfigured ? AppColorMode.Light : AppColorMode.Dark;
         Store.SaveConfig();
-        await OfferRestartToApply("color mode");
+        await OfferRestartToApply(WinTexts.Management_ColorMode);
     }
 
     // Settings that can't change while the app is running (the color mode, see AppTheme; the way of signing
     // in, see Store.Security): offer to restart it now.
     private async Task OfferRestartToApply(string changedSettings)
     {
-        var answer = View.ShowInfo($"The new {changedSettings} will be applied the next time {KntConst.AppName} starts.\r\n\r\nRestart {KntConst.AppName} now?",
+        var answer = View.ShowInfo(string.Format(WinTexts.Management_TheNewWillBeAppliedThe, changedSettings, KntConst.AppName, KntConst.AppName),
             KntConst.AppName, MessageBoxButtons.YesNo, MessageBoxIcon.Question);
         if (answer != DialogResult.Yes)
             return;

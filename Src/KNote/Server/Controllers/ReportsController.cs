@@ -120,8 +120,9 @@ public class ReportsController : ControllerBase
         }
     }
 
-    // The report is written in the user's culture (dates, numbers, CSV separator), for this request only: an
-    // async method's culture changes don't reach its caller. An unknown culture keeps the server's.
+    // The report is written with the formats of the user's culture (dates, numbers, CSV separator), for this request only: an
+    // async method's culture changes don't reach its caller. An unknown culture keeps the server's. Its language is the request's
+    // (KntLanguage.UseKntRequestLanguage).
     private static void UseCulture(string culture)
     {
         if (string.IsNullOrWhiteSpace(culture))
@@ -131,7 +132,6 @@ public class ReportsController : ControllerBase
         {
             var cultureInfo = CultureInfo.GetCultureInfo(culture);
             CultureInfo.CurrentCulture = cultureInfo;
-            CultureInfo.CurrentUICulture = cultureInfo;
         }
         catch (CultureNotFoundException)
         {

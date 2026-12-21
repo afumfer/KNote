@@ -4,6 +4,7 @@ using System.ComponentModel.DataAnnotations;
 using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
+using KNote.Model.Resources;
 
 namespace KNote.Model.Dto;
 
@@ -102,7 +103,7 @@ public class ResourceDto : ResourceInfoDto
         if (ContentInDB == true && ContentArrayBytes == null)
         {
             results.Add(new ValidationResult
-             ("If the content is in the database, you must enter its content "
+             (KntTexts.Resource_IfTheContentIsInThe
              , new[] { "ContentInDB", "ContentArrayBytes" }));
         }
 

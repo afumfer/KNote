@@ -862,7 +862,7 @@
     <value>244, 22</value>
   </data>
   <data name="contextFormatDecrease.Text" xml:space="preserve">
-    <value>Drecrease Font</value>
+    <value>Decrease Font</value>
   </data>
   <data name="contextFormatIndent.ImageTransparentColor" type="System.Drawing.Color, System.Drawing">
     <value>Silver</value>

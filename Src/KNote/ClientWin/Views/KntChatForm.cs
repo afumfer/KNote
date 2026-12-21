@@ -4,6 +4,7 @@ using KNote.ClientWin.Utils;
 using KNote.Model;
 using KNote.Model.Dto;
 using KntIcons;
+using KNote.ClientWin.Resources;
 
 namespace KNote.ClientWin.Views;
 
@@ -20,8 +21,8 @@ public partial class KntChatForm : KntForm, IViewChatRoom
     private readonly ConversationFilterPanel _threadsFilter;
     // The menu items with a keyboard shortcut, by its text (AiChatHtml.ShortcutText).
     private readonly Dictionary<string, ToolStripMenuItem> _menuShortcuts;
-    private const string ViewCaptionText = "Chat room";
-    private const string NoThreadText = "Choose a thread on the right to read it and write in it, or start a new one with New thread.";
+    private static string ViewCaptionText => WinTexts.KntChatForm_Text;
+    private static string NoThreadText => WinTexts.Chat_ChooseAThreadOnTheRight;
     // Part of the window the threads panel takes the first time (later, the width the user left).
     private const double ThreadsPanelShare = 0.25;
     // The threads list is being filled or its selection set from code: not the user choosing a thread.
@@ -38,20 +39,22 @@ public partial class KntChatForm : KntForm, IViewChatRoom
     public KntChatForm(KntChatCtrl ctrl)
     {
         InitializeComponent();
+        ApplyTexts();
 
         buttonSend.SetKntIcon(KntIcon.Send);
         buttonSendImage.SetKntIcon(KntIcon.Image);
         buttonNewThread.SetKntIcon(KntIcon.Add);
         buttonUnfollow.SetKntIcon(KntIcon.Close);
+        TextsLayout.FitButtons(buttonSend, buttonSendImage, buttonNewThread, buttonUnfollow);
 
         _ctrl = ctrl;
 
         ListViewStyle.ApplyStandard(listViewThreads);
         listViewThreads.HeaderStyle = ColumnHeaderStyle.Nonclickable;
         listViewThreads.ShowItemToolTips = true;
-        listViewThreads.Columns.Add("Thread", LogicalToDeviceUnits(140), HorizontalAlignment.Left);
-        listViewThreads.Columns.Add("New", LogicalToDeviceUnits(38), HorizontalAlignment.Right);
-        listViewThreads.Columns.Add("Activity", LogicalToDeviceUnits(70), HorizontalAlignment.Left);
+        listViewThreads.Columns.Add(WinTexts.Chat_Thread, LogicalToDeviceUnits(140), HorizontalAlignment.Left);
+        listViewThreads.Columns.Add(WinTexts.Chat_NewMessages, LogicalToDeviceUnits(38), HorizontalAlignment.Right);
+        listViewThreads.Columns.Add(WinTexts.Chat_Activity, LogicalToDeviceUnits(70), HorizontalAlignment.Left);
         ListViewColumnResizer.Attach(listViewThreads, 0);
         _threadsFilter = new ConversationFilterPanel(_ctrl.ThreadsFilter);
         _threadsFilter.AttachOver(listViewThreads);
@@ -145,7 +148,7 @@ public partial class KntChatForm : KntForm, IViewChatRoom
                 var item = new ListViewItem(thread.Topic)
                 {
                     Tag = thread.ThreadId,
-                    ToolTipText = $"#{thread.NoteNumber} {thread.Topic}{(followed ? " (followed: its new messages arrive here)" : "")}",
+                    ToolTipText = followed ? string.Format(WinTexts.Chat_ThreadFollowed, thread.NoteNumber, thread.Topic) : $"#{thread.NoteNumber} {thread.Topic}",
                     Selected = thread.ThreadId == _ctrl.CurrentThreadId
                 };
                 item.SubItems.Add(unread > 0 ? (unread > 99 ? "99+" : unread.ToString()) : "");
@@ -162,7 +165,7 @@ public partial class KntChatForm : KntForm, IViewChatRoom
             _syncingThreads = false;
         }
 
-        labelThreads.Text = $"{ConversationFilterRules.Title("Threads", threads.Count, _ctrl.Threads.Count, _ctrl.ThreadsFilter.Text)}:";
+        labelThreads.Text = $"{ConversationFilterRules.Title(WinTexts.Chat_Threads, threads.Count, _ctrl.Threads.Count, _ctrl.ThreadsFilter.Text)}:";
         _threadsFilter.ShowState(threads.Count, _ctrl.Threads.Count);
     }
 
@@ -171,7 +174,7 @@ public partial class KntChatForm : KntForm, IViewChatRoom
         var thread = _ctrl.CurrentThread;
         _shownThreadId = thread?.ThreadId;
 
-        labelThread.Text = thread == null ? "No thread selected" : $"#{thread.NoteNumber}  {thread.Topic}";
+        labelThread.Text = thread == null ? WinTexts.KntChatForm_LabelThread : $"#{thread.NoteNumber}  {thread.Topic}";
         var repository = string.IsNullOrEmpty(_ctrl.CurrentRepository?.Name) ? "" : $" - {_ctrl.CurrentRepository.Name}";
         Text = thread == null ? $"{ViewCaptionText}{repository}" : $"{ViewCaptionText}{repository} - {thread.Topic}";
         RefreshOnlineUsers();
@@ -198,13 +201,13 @@ public partial class KntChatForm : KntForm, IViewChatRoom
     {
         toolStripStatusConnection.Text = _ctrl.ConnectionState switch
         {
-            ChatRoomConnectionState.Connected => " Connected",
-            ChatRoomConnectionState.Connecting => " Connecting ...",
-            ChatRoomConnectionState.Reconnecting => " Reconnecting ...",
-            ChatRoomConnectionState.NotAuthorized => " Not allowed: sign in again from Options",
-            _ => string.IsNullOrEmpty(_ctrl.ConnectionError) ? " Disconnected" : $" Disconnected: {_ctrl.ConnectionError}"
+            ChatRoomConnectionState.Connected => WinTexts.Chat_Connected,
+            ChatRoomConnectionState.Connecting => WinTexts.Chat_Connecting,
+            ChatRoomConnectionState.Reconnecting => WinTexts.Chat_Reconnecting,
+            ChatRoomConnectionState.NotAuthorized => WinTexts.Chat_NotAllowedSignInAgainFrom,
+            _ => string.IsNullOrEmpty(_ctrl.ConnectionError) ? WinTexts.Chat_Disconnected : string.Format(WinTexts.Chat_Disconnected2, _ctrl.ConnectionError)
         };
-        toolStripStatusUser.Text = string.IsNullOrEmpty(_ctrl.UserName) ? "Not signed in" : _ctrl.UserName;
+        toolStripStatusUser.Text = string.IsNullOrEmpty(_ctrl.UserName) ? WinTexts.Chat_NotSignedIn : _ctrl.UserName;
         toolStripStatusServer.Text = string.IsNullOrEmpty(_ctrl.CurrentRepository?.Name) ? _ctrl.ServerUrl : $"{_ctrl.ServerUrl} · {_ctrl.CurrentRepository.Name}";
         UpdateActions();
     }
@@ -352,7 +355,7 @@ public partial class KntChatForm : KntForm, IViewChatRoom
     {
         using var dialog = new OpenFileDialog
         {
-            Title = "Send an image to the thread",
+            Title = WinTexts.Chat_SendAnImageToTheThread,
             Filter = KntChatCtrl.ImageFilesFilter,
             Multiselect = true
         };
@@ -501,7 +504,7 @@ public partial class KntChatForm : KntForm, IViewChatRoom
                 }
                 catch (Exception ex)
                 {
-                    ShowInfo($"{name} could not be read: {ex.Message}");
+                    ShowInfo(string.Format(WinTexts.AIAssistant_CouldNotBeRead, name, ex.Message));
                     continue;
                 }
                 if (!await _ctrl.SendImageAsync(name, bytes))
@@ -525,7 +528,7 @@ public partial class KntChatForm : KntForm, IViewChatRoom
             // The user may be writing the filter when the chat room connects again.
             var filtering = _threadsFilter.ContainsFocus;
             await _conversation.LoadAsync(thread?.Messages ?? new List<ChatRoomMessageDto>(), _ctrl.UserName,
-                thread == null ? NoThreadText : "No messages yet: write the first one.", _ctrl.ServerBaseUrl);
+                thread == null ? NoThreadText : WinTexts.Chat_NoMessagesYetWriteTheFirst, _ctrl.ServerBaseUrl);
             // Loading the page moves the focus into WebView2: back to the message box, to type in it right away.
             if (filtering && ContainsFocus)
                 _threadsFilter.FocusText();

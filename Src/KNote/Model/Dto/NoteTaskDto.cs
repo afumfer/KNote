@@ -4,6 +4,7 @@ using System.ComponentModel.DataAnnotations;
 using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
+using KNote.Model.Resources;
 
 namespace KNote.Model.Dto;
 
@@ -83,7 +84,7 @@ public class NoteTaskDto : SmartModelDtoBase
     }
 
     private string _description;
-    [Required(ErrorMessage = KMSG)]
+    [KntRequired]
     public string Description
     {
         get { return _description; }
@@ -289,7 +290,7 @@ public class NoteTaskDto : SmartModelDtoBase
         if (ModificationDateTime < CreationDateTime)
         {
             results.Add(new ValidationResult
-             ("Modification date cannot be greater than creation date "
+             (KntTexts.NoteTask_ModificationDateCannotBeGreaterThan
              , new[] { "ModificationDateTime", "CreationDateTime" }));
         }
 
@@ -297,7 +298,7 @@ public class NoteTaskDto : SmartModelDtoBase
             if (ExpectedStartDate > ExpectedEndDate)
             {
                 results.Add(new ValidationResult
-                 ("The end date cannot be higher than the start date"
+                 (KntTexts.NoteTask_TheEndDateCannotBeHigher
                  , new[] { "ExpectedStartDate", "ExpectedEndDate" }));
             }
 
@@ -305,14 +306,14 @@ public class NoteTaskDto : SmartModelDtoBase
             if (StartDate > EndDate)
             {
                 results.Add(new ValidationResult
-                 ("The start date cannot be higher than the resolution date "
+                 (KntTexts.NoteTask_TheStartDateCannotBeHigher
                  , new[] { "StartDate", "EndDate" }));
             }
 
         if (Resolved == true && EndDate == null)
         {
             results.Add(new ValidationResult
-             ("If the resolved indicator is active, you must enter a resolution date "
+             (KntTexts.NoteTask_IfTheResolvedIndicatorIsActive
              , new[] { "Resolved", "EndDate" }));
         }
 

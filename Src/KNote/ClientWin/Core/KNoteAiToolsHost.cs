@@ -3,6 +3,7 @@ using KNote.ClientWin.Controllers;
 using KNote.Model;
 using KNote.Model.Dto;
 using KNote.Service.Core;
+using KNote.ClientWin.Resources;
 
 namespace KNote.ClientWin.Core;
 
@@ -121,7 +122,7 @@ public class KNoteAiToolsHost : IKNoteAiToolsHost
         if (_repository == null)
         {
             var noRepository = new Result<DocumentProcessProgressDto>();
-            noRepository.AddErrorMessage("The assistant has no repository.");
+            noRepository.AddErrorMessage(WinTexts.AiToolsHost_TheAssistantHasNoRepository);
             return noRepository;
         }
 

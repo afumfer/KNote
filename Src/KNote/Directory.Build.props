@@ -1,0 +1,12 @@
+<Project>
+
+  <!--
+    Languages of KNote's interface (Docs/Dev/Localizacion.md). The same list as Model/Core/KntLanguages, plus "pt": Radzen brings
+    its texts in "pt", the parent of "pt-BR". The packages' satellite assemblies of any other language are left out of the build
+    and of the published apps.
+  -->
+  <PropertyGroup>
+    <SatelliteResourceLanguages>en;cs;de;es;fr;it;ja;ko;pl;pt;pt-BR;ru;tr;zh-Hans;zh-Hant</SatelliteResourceLanguages>
+  </PropertyGroup>
+
+</Project>

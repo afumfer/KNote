@@ -6,15 +6,15 @@
 @* Dialog to choose a folder in the folders tree (KntFolderPicker opens it framed): the result is the folder
    chosen, or null if cancelled. Double click chooses a folder at once. *@
 
-<KntDialogFrame Icon="folder_open" Title="Select folder" Subtitle="@(folderSelected?.Name is { Length: > 0 } name ? $"Selected: {name}" : "Choose a folder in the folders tree.")">
+<KntDialogFrame Icon="folder_open" Title="@WebTexts.NotesFilterCriteria_SelectFolder" Subtitle="@(folderSelected?.Name is { Length: > 0 } name ? string.Format(WebTexts.FolderSelector_Selected, name) : WebTexts.FolderSelector_ChooseAFolderInTheFolders)">
     <ChildContent>
         <div class="knt-folder-selector" @ondblclick="OnConfirm">
             <KntFoldersTreeView FoldersInfo="@foldersTree" FolderSelected="OnFolderSelected" />
         </div>
     </ChildContent>
     <Footer>
-        <RadzenButton Text="Cancel" Click="() => OnCancel()" ButtonStyle="ButtonStyle.Base" Variant="Variant.Text" />
-        <RadzenButton Text="Select" Icon="check" Click="() => OnConfirm()" ButtonStyle="ButtonStyle.Primary" Disabled="@(folderSelected == null)" />
+        <RadzenButton Text="@WebTexts.Folder_Cancel" Click="() => OnCancel()" ButtonStyle="ButtonStyle.Base" Variant="Variant.Text" />
+        <RadzenButton Text="@WebTexts.FolderSelector_Select" Icon="check" Click="() => OnConfirm()" ButtonStyle="ButtonStyle.Primary" Disabled="@(folderSelected == null)" />
     </Footer>
 </KntDialogFrame>
 

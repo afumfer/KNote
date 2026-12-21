@@ -1,6 +1,7 @@
 using KNote.ClientWin.Core;
 using KNote.Model.Core;
 using KNote.Model.Dto;
+using KNote.ClientWin.Resources;
 
 namespace KNote.ClientWin.Views;
 
@@ -34,26 +35,26 @@ internal class KnowledgeNewCardForm : KntForm
         table.ColumnStyles.Add(new ColumnStyle(SizeType.Percent, 100));
 
         _name = new TextBox { Dock = DockStyle.Top, MaxLength = KnowledgeRules.MaxNameLength, Text = previous?.Name ?? candidate?.Name ?? "" };
-        Add(table, "Name", _name, "The subject of the card: a computer, a person, a company…");
+        Add(table, WinTexts.AttributeEditor_Name, _name, WinTexts.KnowledgeNewCard_TheSubjectOfTheCardA);
         table.Controls.Add(KnowledgeSimilarCardLabel.Create(_name, candidate?.NoteIds, cards));
         _classes = new CheckedListBox { Dock = DockStyle.Top, Height = 110, CheckOnClick = true, IntegralHeight = false };
         foreach (var name in profileClasses)
             _classes.Items.Add(name, previous?.CheckedClasses?.Any(c => KnowledgeClasses.Same(c, name)) == true);
         if (profileClasses.Count > 0)
-            Add(table, "Classes", _classes, "The classes of the profile of the repository.");
+            Add(table, WinTexts.KnowledgeNewCard_Classes, _classes, WinTexts.KnowledgeNewCard_TheClassesOfTheProfileOf);
         _otherClasses = new TextBox { Dock = DockStyle.Top, Text = previous?.OtherClasses ?? "" };
-        Add(table, "Other classes", _otherClasses, "Separated by commas.");
+        Add(table, WinTexts.KnowledgeNewCard_OtherClasses, _otherClasses, WinTexts.KnowledgeNewCard_SeparatedByCommas);
         _startNotes = new TextBox { Dock = DockStyle.Top, Text = previous?.StartNotes ?? "" };
         if (candidate == null)
-            Add(table, "Notes to start from", _startNotes, "Optional: the notes it starts from, by their numbers (#12, #34).");
+            Add(table, WinTexts.KnowledgeNewCard_NotesToStartFrom, _startNotes, WinTexts.KnowledgeNewCard_OptionalTheNotesItStartsFrom);
         else
             table.Controls.Add(new Label { Text = KnowledgeCandidateSectionRules.StartNotesText(candidate), AutoSize = true, MaximumSize = new Size(480, 0),
                 Margin = new Padding(3, 8, 3, 6) });
 
         var buttons = new FlowLayoutPanel { Dock = DockStyle.Bottom, FlowDirection = FlowDirection.RightToLeft, AutoSize = true, Padding = new Padding(6) };
-        var cancel = FooterButtons.Create("Cancel");
+        var cancel = FooterButtons.Create(WinTexts.LongDocumentSummaryForm_ButtonCancelRun);
         cancel.DialogResult = DialogResult.Cancel;
-        var create = FooterButtons.Create("Create");
+        var create = FooterButtons.Create(WinTexts.KnowledgeNewCard_Create);
         create.DialogResult = DialogResult.OK;
         buttons.Controls.Add(cancel);
         buttons.Controls.Add(create);

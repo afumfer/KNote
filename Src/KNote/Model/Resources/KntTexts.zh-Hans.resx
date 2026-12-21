@@ -1,0 +1,2853 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <resheader name="resmimetype">
+    <value>text/microsoft-resx</value>
+  </resheader>
+  <resheader name="version">
+    <value>2.0</value>
+  </resheader>
+  <resheader name="reader">
+    <value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <resheader name="writer">
+    <value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <data name="Language_System" xml:space="preserve">
+    <value>系统语言</value>
+  </data>
+  <data name="Language_SystemWithName" xml:space="preserve">
+    <value>系统语言({0})</value>
+  </data>
+  <data name="Language_Title" xml:space="preserve">
+    <value>语言</value>
+  </data>
+  <data name="Job_TurnedOffInThisRepository" xml:space="preserve">
+    <value>在此存储库中已关闭</value>
+  </data>
+  <data name="Job_OffOnThisComputer" xml:space="preserve">
+    <value>在这台计算机上关闭</value>
+  </data>
+  <data name="Job_SomeoneIsUsingTheModelIt" xml:space="preserve">
+    <value>有人正在使用模型: 将在之后继续</value>
+  </data>
+  <data name="Job_ItHasNoValidSchedule" xml:space="preserve">
+    <value>它没有有效的计划</value>
+  </data>
+  <data name="Job_OutsideItsWindow" xml:space="preserve">
+    <value>在其时间窗口之外({0}–{1})</value>
+  </data>
+  <data name="Job_OutsideItsWindow2" xml:space="preserve">
+    <value>在其时间窗口之外</value>
+  </data>
+  <data name="Job_TheServerKeepsThisJob" xml:space="preserve">
+    <value>服务器运行此作业</value>
+  </data>
+  <data name="Job_AnotherComputerKeepsThisJob" xml:space="preserve">
+    <value>另一台计算机持有此作业 ({0})</value>
+  </data>
+  <data name="Job_Until" xml:space="preserve">
+    <value> 直到 {0:t}</value>
+  </data>
+  <data name="Job_ThisServer" xml:space="preserve">
+    <value>此服务器</value>
+  </data>
+  <data name="Job_ThisComputer" xml:space="preserve">
+    <value>此计算机</value>
+  </data>
+  <data name="Job_TheServer" xml:space="preserve">
+    <value>服务器</value>
+  </data>
+  <data name="Job_AnotherComputer" xml:space="preserve">
+    <value>另一台计算机：{0}</value>
+  </data>
+  <data name="Job_ThisInstallationDoesNotKeepThis" xml:space="preserve">
+    <value>此安装尚不执行此作业：稍后将重试</value>
+  </data>
+  <data name="Job_NeedsTheRoleStaffOrHigher" xml:space="preserve">
+    <value>需要此存储库中的 Staff 或更高角色</value>
+  </data>
+  <data name="Job_TheRepositoryHasNoRecommendedLLM" xml:space="preserve">
+    <value>存储库没有推荐的 LLM(KNote Atlas › 存储库模型)</value>
+  </data>
+  <data name="Job_CanTSeeImagesOnlyThe" xml:space="preserve">
+    <value>{0} 无法识别图像：仅处理了含文本的文档</value>
+  </data>
+  <data name="Job_TheRepositoryHasNoEmbeddingModel" xml:space="preserve">
+    <value>存储库没有嵌入模型(KNote Atlas › 存储库模型)</value>
+  </data>
+  <data name="Job_TheModelIsNotConfiguredOn" xml:space="preserve">
+    <value>模型 {0} 未在此计算机上配置</value>
+  </data>
+  <data name="Job_NextRun" xml:space="preserve">
+    <value>下次运行 {0:g}</value>
+  </data>
+  <data name="Job_NextInItsLane" xml:space="preserve">
+    <value>其泳道中的下一个</value>
+  </data>
+  <data name="Job_QueuedInItsLane" xml:space="preserve">
+    <value>已排队(在其通道中第 {0} 个)</value>
+  </data>
+  <data name="Job_Light" xml:space="preserve">
+    <value>浅色</value>
+  </data>
+  <data name="Job_BackgroundJobs" xml:space="preserve">
+    <value>后台作业</value>
+  </data>
+  <data name="Job_BackgroundJobs2" xml:space="preserve">
+    <value>后台作业 ...</value>
+  </data>
+  <data name="Job_Now" xml:space="preserve">
+    <value>现在</value>
+  </data>
+  <data name="Job_NothingRunsOrWaitsNow" xml:space="preserve">
+    <value>目前没有正在运行或等待的内容。</value>
+  </data>
+  <data name="Job_Cancel" xml:space="preserve">
+    <value>取消</value>
+  </data>
+  <data name="Job_1JobRunning" xml:space="preserve">
+    <value>1 个作业正在运行</value>
+  </data>
+  <data name="Job_JobsRunning" xml:space="preserve">
+    <value>{0} 个作业正在运行</value>
+  </data>
+  <data name="Job_KNoteSBackgroundJobsClickTo" xml:space="preserve">
+    <value>KNote 的后台作业：单击可查看。</value>
+  </data>
+  <data name="Job_HistoryPurge" xml:space="preserve">
+    <value>历史记录清除</value>
+  </data>
+  <data name="Job_EmailAlarms" xml:space="preserve">
+    <value>电子邮件提醒</value>
+  </data>
+  <data name="Job_AlarmsCheck" xml:space="preserve">
+    <value>提醒检查</value>
+  </data>
+  <data name="Job_SemanticIndex" xml:space="preserve">
+    <value>语义索引</value>
+  </data>
+  <data name="Job_SemanticIndexQuickUpdate" xml:space="preserve">
+    <value>语义索引，快速更新</value>
+  </data>
+  <data name="Job_SemanticIndexMaintenance" xml:space="preserve">
+    <value>语义索引维护</value>
+  </data>
+  <data name="Job_ProcessPendingResources" xml:space="preserve">
+    <value>处理待处理的资源</value>
+  </data>
+  <data name="Job_PhotosAndDocuments" xml:space="preserve">
+    <value>照片和文档</value>
+  </data>
+  <data name="Job_SuggestedRelations" xml:space="preserve">
+    <value>建议的关系</value>
+  </data>
+  <data name="Job_ScheduledSummaries" xml:space="preserve">
+    <value>计划的摘要</value>
+  </data>
+  <data name="Job_KnowledgeBase" xml:space="preserve">
+    <value>知识库</value>
+  </data>
+  <data name="Job_SummariesExtractionsAndCards" xml:space="preserve">
+    <value>摘要、提取和卡片</value>
+  </data>
+  <data name="Job_AlarmNotices" xml:space="preserve">
+    <value>提醒通知</value>
+  </data>
+  <data name="Job_AskedFor" xml:space="preserve">
+    <value>已请求</value>
+  </data>
+  <data name="Job_Maintenance" xml:space="preserve">
+    <value>维护</value>
+  </data>
+  <data name="Job_WhenIdle" xml:space="preserve">
+    <value>空闲时</value>
+  </data>
+  <data name="Job_Running" xml:space="preserve">
+    <value>正在运行</value>
+  </data>
+  <data name="Job_Running2" xml:space="preserve">
+    <value>正在运行 · {0}</value>
+  </data>
+  <data name="Job_Queued" xml:space="preserve">
+    <value>已排队</value>
+  </data>
+  <data name="Job_Waiting" xml:space="preserve">
+    <value>等待中</value>
+  </data>
+  <data name="Job_Waiting2" xml:space="preserve">
+    <value>等待中 · {0}</value>
+  </data>
+  <data name="Job_Of" xml:space="preserve">
+    <value>{0:N0}/{1:N0}</value>
+  </data>
+  <data name="Job_Scheduled" xml:space="preserve">
+    <value>已计划</value>
+  </data>
+  <data name="Job_ThisRepositoryHasNoScheduledJobs" xml:space="preserve">
+    <value>此存储库没有计划的作业。</value>
+  </data>
+  <data name="Job_RunNow" xml:space="preserve">
+    <value>立即运行</value>
+  </data>
+  <data name="Job_RunsTheJobNowWithoutWaiting" xml:space="preserve">
+    <value>立即运行作业，不等待其计划(ProjectManager 及以上)。</value>
+  </data>
+  <data name="Job_Settings" xml:space="preserve">
+    <value>设置 ...</value>
+  </data>
+  <data name="Job_TheScheduleOfTheJobsOf" xml:space="preserve">
+    <value>此存储库作业的计划(Admin)。</value>
+  </data>
+  <data name="Job_ScheduledJobsSettings" xml:space="preserve">
+    <value>计划作业设置</value>
+  </data>
+  <data name="Job_TheSettingsOfTheScheduledJobs" xml:space="preserve">
+    <value>计划作业的设置已保存。</value>
+  </data>
+  <data name="Job_AskedForItIsInThe" xml:space="preserve">
+    <value>已请求：位于面板的“现在”选项卡中。</value>
+  </data>
+  <data name="Job_AnotherInstallationRunsThisJobIt" xml:space="preserve">
+    <value>另一个安装运行此作业：无法从这里运行或设置。</value>
+  </data>
+  <data name="Job_ThisComputer2" xml:space="preserve">
+    <value>此计算机</value>
+  </data>
+  <data name="Job_ThisServer2" xml:space="preserve">
+    <value>此服务器</value>
+  </data>
+  <data name="Job_TheServer2" xml:space="preserve">
+    <value>服务器</value>
+  </data>
+  <data name="Job_AnotherComputer2" xml:space="preserve">
+    <value>另一台计算机</value>
+  </data>
+  <data name="Job_AnotherInstallation" xml:space="preserve">
+    <value>另一个安装</value>
+  </data>
+  <data name="Job_NobodyNowTheFirstInstallationThat" xml:space="preserve">
+    <value>目前无人：第一个查看的安装会接手</value>
+  </data>
+  <data name="Job_AutosaveOfTheNotes" xml:space="preserve">
+    <value>笔记自动保存</value>
+  </data>
+  <data name="Job_ThisBrowser" xml:space="preserve">
+    <value>此浏览器</value>
+  </data>
+  <data name="Job_TheWebSOwnTaskThis" xml:space="preserve">
+    <value>Web 应用自身的任务: 当 KNote 在此浏览器中打开时，浏览器会检查应用的提醒(Staff 及以上)。这不是服务器的作业。</value>
+  </data>
+  <data name="Job_NotYet" xml:space="preserve">
+    <value>尚未</value>
+  </data>
+  <data name="Job_Off" xml:space="preserve">
+    <value>关</value>
+  </data>
+  <data name="Job_BackgroundWorkOnThisComputer" xml:space="preserve">
+    <value>此计算机上的后台工作</value>
+  </data>
+  <data name="Job_TheAutomaticWorkOfKNoteAtlas" xml:space="preserve">
+    <value>KNote Atlas 使用 AI 的自动工作(使索引保持最新...)在此计算机上运行。人工请求的操作始终会运行。</value>
+  </data>
+  <data name="Job_HHMm24HoursForExample" xml:space="preserve">
+    <value>HH:mm，24 小时制（例如 03:00）。</value>
+  </data>
+  <data name="Job_From1To10080Minutes" xml:space="preserve">
+    <value>1 到 10,080 分钟（7 天）。</value>
+  </data>
+  <data name="Job_HHMmBothOrNoneFor" xml:space="preserve">
+    <value>HH:mm，两者都填或都不填（例如从 22:00 到 06:00）。留空：任意时间。</value>
+  </data>
+  <data name="Job_OnlyWithEveryNMinutes" xml:space="preserve">
+    <value>仅适用于“每 N 分钟”。</value>
+  </data>
+  <data name="Job_EveryDayAt" xml:space="preserve">
+    <value>每天 {0}</value>
+  </data>
+  <data name="Job_NoSchedule" xml:space="preserve">
+    <value>无计划</value>
+  </data>
+  <data name="Job_EveryMinute" xml:space="preserve">
+    <value>每分钟</value>
+  </data>
+  <data name="Job_EveryHour" xml:space="preserve">
+    <value>每小时</value>
+  </data>
+  <data name="Job_EveryHours" xml:space="preserve">
+    <value>每 {0} 小时</value>
+  </data>
+  <data name="Job_EveryMinutes" xml:space="preserve">
+    <value>每 {0} 分钟</value>
+  </data>
+  <data name="Job_NothingToDo" xml:space="preserve">
+    <value>无事可做</value>
+  </data>
+  <data name="Job_Done" xml:space="preserve">
+    <value>完成</value>
+  </data>
+  <data name="Job_DoneMoreLeft" xml:space="preserve">
+    <value>完成，还有剩余</value>
+  </data>
+  <data name="Job_Failed" xml:space="preserve">
+    <value>失败</value>
+  </data>
+  <data name="Job_Canceled" xml:space="preserve">
+    <value>已取消</value>
+  </data>
+  <data name="Job_EverySecond" xml:space="preserve">
+    <value>每秒</value>
+  </data>
+  <data name="Job_EverySeconds" xml:space="preserve">
+    <value>每 {0} 秒</value>
+  </data>
+  <data name="Job_JustNow" xml:space="preserve">
+    <value>刚刚</value>
+  </data>
+  <data name="Job_MinAgo" xml:space="preserve">
+    <value>{0} 分钟前</value>
+  </data>
+  <data name="Job_HAgo" xml:space="preserve">
+    <value>{0} 小时前</value>
+  </data>
+  <data name="Job_Log" xml:space="preserve">
+    <value>日志</value>
+  </data>
+  <data name="Job_NoBackgroundJobDidAnythingIn" xml:space="preserve">
+    <value>最近 7 天内没有后台作业在此存储库中执行任何操作。</value>
+  </data>
+  <data name="Job_OneRowForTheRunsOf" xml:space="preserve">
+    <value>每个安装中某个作业一天的运行按请求者记为一行；失败有单独的一行。无事可做的运行不会被记录。</value>
+  </data>
+  <data name="Job_1RowInTheLastDays" xml:space="preserve">
+    <value>过去 {0} 天内 1 行</value>
+  </data>
+  <data name="Job_RowsInTheLastDays" xml:space="preserve">
+    <value>最近 {1} 天内 {0:N0} 行</value>
+  </data>
+  <data name="Job_BackgroundJob" xml:space="preserve">
+    <value>后台作业</value>
+  </data>
+  <data name="Job_1NoticeDelivered" xml:space="preserve">
+    <value>已送达 1 条通知</value>
+  </data>
+  <data name="Job_NoticesDelivered" xml:space="preserve">
+    <value>已送达 {0:N0} 条通知</value>
+  </data>
+  <data name="Summary_ExtendedSummary" xml:space="preserve">
+    <value>扩展摘要</value>
+  </data>
+  <data name="Summary_ExtendedSummaryOfTheDocument" xml:space="preserve">
+    <value>文档的扩展摘要...</value>
+  </data>
+  <data name="Summary_Estimate" xml:space="preserve">
+    <value>估算</value>
+  </data>
+  <data name="Summary_Generate" xml:space="preserve">
+    <value>生成</value>
+  </data>
+  <data name="Summary_OpenTheNote" xml:space="preserve">
+    <value>打开笔记</value>
+  </data>
+  <data name="Summary_TranscribeThemFirst" xml:space="preserve">
+    <value>请先转录它们</value>
+  </data>
+  <data name="Summary_EmptyTheLanguageOfTheDocument" xml:space="preserve">
+    <value>留空：文档的语言。</value>
+  </data>
+  <data name="Summary_TheAIReadsTheWholeDocument" xml:space="preserve">
+    <value>AI 分部分读取整个文档，并将其详细摘要写入一条新笔记，该笔记位于文档笔记旁边并与之关联。文档笔记不会改变。</value>
+  </data>
+  <data name="Summary_AnExtendedSummaryIsBeingWritten" xml:space="preserve">
+    <value>正在撰写扩展摘要：关闭此窗口后仍会继续。</value>
+  </data>
+  <data name="Summary_UpdatingTheSearchIndexWaitUntil" xml:space="preserve">
+    <value>正在更新搜索索引：请等待其完成。</value>
+  </data>
+  <data name="Summary_YouAlreadyHaveExtendedSummariesTranslations" xml:space="preserve">
+    <value>你已有 {0} 个扩展摘要、翻译、时间段摘要或提取在排队或运行中：请等待其中一个完成。</value>
+  </data>
+  <data name="Summary_ItWillStartAfter1Job" xml:space="preserve">
+    <value>将在 AI 队列中的 1 个作业之后开始。</value>
+  </data>
+  <data name="Summary_ItWillStartAfterJobsOf" xml:space="preserve">
+    <value>将在 AI 队列中的 {0} 个作业之后开始。</value>
+  </data>
+  <data name="Summary_QueuedNumberInTheAIQueue" xml:space="preserve">
+    <value>已排队，AI 队列中第 {0} 位</value>
+  </data>
+  <data name="Summary_QueuedInTheAIQueue" xml:space="preserve">
+    <value>在 AI 队列中排队</value>
+  </data>
+  <data name="Summary_TranslateDocument" xml:space="preserve">
+    <value>翻译文档</value>
+  </data>
+  <data name="Summary_TranslateTheWholeDocument" xml:space="preserve">
+    <value>翻译整个文档...</value>
+  </data>
+  <data name="Summary_Continue" xml:space="preserve">
+    <value>继续</value>
+  </data>
+  <data name="Summary_TheLanguageToTranslateItInto" xml:space="preserve">
+    <value>要翻译成的语言。</value>
+  </data>
+  <data name="Summary_TheAITranslatesTheWholeDocument" xml:space="preserve">
+    <value>AI 将整个文档逐页翻译为一条新笔记的文本，该笔记位于文档笔记旁边并与之关联。文档笔记不会改变。如果中途停止，«继续»会接着进行。</value>
+  </data>
+  <data name="Summary_ATranslationIsBeingWrittenIt" xml:space="preserve">
+    <value>正在编写翻译: 即使关闭此窗口也会继续。</value>
+  </data>
+  <data name="Summary_PeriodSummary" xml:space="preserve">
+    <value>期间摘要</value>
+  </data>
+  <data name="Summary_ASummaryIsBeingWrittenIt" xml:space="preserve">
+    <value>正在编写摘要: 即使离开此页面或关闭窗口也会继续。</value>
+  </data>
+  <data name="Summary_EmptyThePeriodAndTheSubject" xml:space="preserve">
+    <value>留空：筛选器的期间和主题。</value>
+  </data>
+  <data name="Summary_EmptyTheLanguageOfTheNotes" xml:space="preserve">
+    <value>留空：笔记的语言。</value>
+  </data>
+  <data name="Summary_ConceptAttributes" xml:space="preserve">
+    <value>概念属性</value>
+  </data>
+  <data name="Summary_TheIndexByConceptGroupsThe" xml:space="preserve">
+    <value>«按概念»索引按这些属性的值对笔记分组，AI 会读取它们。</value>
+  </data>
+  <data name="Summary_FromTo" xml:space="preserve">
+    <value>从 {0} 到 {1:N0}。</value>
+  </data>
+  <data name="Summary_ExtractKnowledge" xml:space="preserve">
+    <value>提取知识</value>
+  </data>
+  <data name="Summary_AnExtractionIsBeingWrittenIt" xml:space="preserve">
+    <value>正在撰写提取内容：离开此页面或关闭窗口后仍会继续。</value>
+  </data>
+  <data name="Summary_KnowledgeCard" xml:space="preserve">
+    <value>知识卡片</value>
+  </data>
+  <data name="Summary_ACardIsBeingWrittenIt" xml:space="preserve">
+    <value>正在编写卡片: 即使离开此页面或关闭窗口也会继续。</value>
+  </data>
+  <data name="Summary_NotFinishedNote" xml:space="preserve">
+    <value>未完成：{0}，{1}（笔记 #{2}）。</value>
+  </data>
+  <data name="Summary_ThereIsATranslationIntoNot" xml:space="preserve">
+    <value>有一个未完成的 {0} 翻译(笔记 #{1}，{2})。&#xA;&#xA;是否继续它而不是开始另一个? (否: 开始另一个。)</value>
+  </data>
+  <data name="Summary_Pages1Of" xml:space="preserve">
+    <value>第 1–{0} 页，共 {1} 页</value>
+  </data>
+  <data name="Summary_PartOfThePage1Of" xml:space="preserve">
+    <value>第 1 页的一部分，共 {0} 页</value>
+  </data>
+  <data name="Summary_OfParts" xml:space="preserve">
+    <value>第 {0}/{1} 部分</value>
+  </data>
+  <data name="Summary_ShortAboutWords" xml:space="preserve">
+    <value>简短(约 {0} 个字)</value>
+  </data>
+  <data name="Summary_LongAboutWords" xml:space="preserve">
+    <value>长（约 {0:N0} 个词）</value>
+  </data>
+  <data name="Summary_MediumAboutWords" xml:space="preserve">
+    <value>中（约 {0} 个词）</value>
+  </data>
+  <data name="Summary_PagesCharactersToTheModel" xml:space="preserve">
+    <value>{0} 页，{1:N0} 个字符：{2} 发送给模型。</value>
+  </data>
+  <data name="Summary_CharactersToTheModel" xml:space="preserve">
+    <value>{0:N0} 个字符：{1} 发送给模型。</value>
+  </data>
+  <data name="Summary_AboutWith" xml:space="preserve">
+    <value>关于 {0}，使用 {1}。</value>
+  </data>
+  <data name="Summary_NoTimeYetItsFirstTranslation" xml:space="preserve">
+    <value>{0}：尚无时间，它的第一个翻译将显示其速度。</value>
+  </data>
+  <data name="Summary_NoTimeYetItsFirstExtended" xml:space="preserve">
+    <value>{0}：尚无时间，它的第一个扩展摘要将显示其速度。</value>
+  </data>
+  <data name="Summary_ItGoesOnFromThePage" xml:space="preserve">
+    <value>从第 {0} 页继续。</value>
+  </data>
+  <data name="Summary_TheWholeDocumentIsSentTo" xml:space="preserve">
+    <value>整个文档会发送给提供程序，提供程序会为此收费。</value>
+  </data>
+  <data name="Summary_TheWholeDocumentIsSentTo2" xml:space="preserve">
+    <value>整个文档会发送给 {0}，其会为此收费。</value>
+  </data>
+  <data name="Summary_NoNoteToReadToThe" xml:space="preserve">
+    <value>没有可读取的笔记：{0} 给模型。</value>
+  </data>
+  <data name="Summary_ToReadCharactersToTheModel" xml:space="preserve">
+    <value>要读取 {0}，{1:N0} 个字符：{2} 发送给模型。</value>
+  </data>
+  <data name="Summary_NoTimeYet" xml:space="preserve">
+    <value>{0}：尚无时间。</value>
+  </data>
+  <data name="Summary_CharactersInWhatHappenedToThe" xml:space="preserve">
+    <value>{0}，{1:N0} 个字符，«发生了什么» 中 {2}：{3} 发送给模型。</value>
+  </data>
+  <data name="Summary_NoTimeYetItsFirstPeriod" xml:space="preserve">
+    <value>{0}：尚无时间，它的第一个时间段摘要将显示其速度。</value>
+  </data>
+  <data name="Summary_FirstTheAIIsAskedAbout" xml:space="preserve">
+    <value>首先，会就 1 条存疑笔记询问 AI（在这些调用中）。</value>
+  </data>
+  <data name="Summary_FirstTheAIIsAskedAbout2" xml:space="preserve">
+    <value>首先，会就 {0} 条存疑笔记询问 AI（在这些调用中）。</value>
+  </data>
+  <data name="Summary_Concepts" xml:space="preserve">
+    <value>概念：{0}。</value>
+  </data>
+  <data name="Summary_SearchedOnlyByWords" xml:space="preserve">
+    <value>仅按字词搜索: {0}</value>
+  </data>
+  <data name="Summary_TheSearchIndexIsBeingUpdated" xml:space="preserve">
+    <value>正在更新搜索索引: 可能还找不到最新的更改。</value>
+  </data>
+  <data name="Summary_ToReadOfFound" xml:space="preserve">
+    <value>要读取 {0}，共找到 {1:N0}</value>
+  </data>
+  <data name="Summary_LeftOutByTheLimitOf" xml:space="preserve">
+    <value> (因 {1} 的限制省略了 {0:N0} 个)</value>
+  </data>
+  <data name="Summary_CharactersToTheModel2" xml:space="preserve">
+    <value>{0}，{1:N0} 个字符：{2} 发送给模型。</value>
+  </data>
+  <data name="Summary_SearchingForFoundNoNote" xml:space="preserve">
+    <value>搜索 {0} 未找到任何笔记。</value>
+  </data>
+  <data name="Summary_NoTimeYetItsFirstPeriod2" xml:space="preserve">
+    <value>{0}：尚无时间，它的第一个时间段摘要或提取将显示其速度。</value>
+  </data>
+  <data name="Summary_ScannedPagesWithoutTextAreLeft" xml:space="preserve">
+    <value>没有文本的扫描页将被排除({0}: {1})。请先转录它们以将其包含在内。</value>
+  </data>
+  <data name="Summary_WaitingInTheQueue" xml:space="preserve">
+    <value>在队列中等待（{0}）</value>
+  </data>
+  <data name="Summary_WaitingInTheQueue2" xml:space="preserve">
+    <value>在队列中等待</value>
+  </data>
+  <data name="Summary_PreparingTheNotes" xml:space="preserve">
+    <value>正在准备笔记</value>
+  </data>
+  <data name="Summary_Preparing" xml:space="preserve">
+    <value>正在准备</value>
+  </data>
+  <data name="Summary_PreparingTheDocument" xml:space="preserve">
+    <value>正在准备文档</value>
+  </data>
+  <data name="Summary_FindingTheNotesOfTheCard" xml:space="preserve">
+    <value>正在查找卡片的笔记</value>
+  </data>
+  <data name="Summary_FindingTheNotesAboutTheRequest" xml:space="preserve">
+    <value>正在查找与请求相关的笔记</value>
+  </data>
+  <data name="Summary_AskingTheAIAboutTheDoubtful" xml:space="preserve">
+    <value>正在就存疑的笔记询问 AI：{0}/{1}</value>
+  </data>
+  <data name="Summary_ReadingTheNotesOf" xml:space="preserve">
+    <value>正在读取笔记: {0}/{1}</value>
+  </data>
+  <data name="Summary_ReadingTheDocumentOf" xml:space="preserve">
+    <value>正在读取文档: {0}/{1}</value>
+  </data>
+  <data name="Summary_JoiningItsNotesOf" xml:space="preserve">
+    <value>正在合并其笔记：{0}/{1}</value>
+  </data>
+  <data name="Summary_WritingTheSummaryOf" xml:space="preserve">
+    <value>正在写入摘要：{0}/{1}</value>
+  </data>
+  <data name="Summary_WritingTheExtraction" xml:space="preserve">
+    <value>正在写入提取内容</value>
+  </data>
+  <data name="Summary_WritingTheCard" xml:space="preserve">
+    <value>正在写入卡片</value>
+  </data>
+  <data name="Summary_WritingTheExtendedSummary" xml:space="preserve">
+    <value>正在写入扩展摘要</value>
+  </data>
+  <data name="Summary_SavingTheNote" xml:space="preserve">
+    <value>正在保存笔记</value>
+  </data>
+  <data name="Summary_TranslatingPageOf" xml:space="preserve">
+    <value>正在翻译：第 {0} 页，共 {1} 页</value>
+  </data>
+  <data name="Summary_TranslatingPartOf" xml:space="preserve">
+    <value>正在翻译：第 {0} 部分，共 {1} 部分</value>
+  </data>
+  <data name="Summary_CanceledWhatWasTranslatedIsIn" xml:space="preserve">
+    <value>已取消：已翻译的部分位于笔记 #{0} 中；«继续» 将接着处理。</value>
+  </data>
+  <data name="Summary_CanceledNothingWasKept" xml:space="preserve">
+    <value>已取消：未保留任何内容。</value>
+  </data>
+  <data name="Summary_ItFailedWhatWasTranslatedIs" xml:space="preserve">
+    <value>失败：{0} 已翻译的部分位于笔记 #{1} 中。</value>
+  </data>
+  <data name="Summary_ItFailed" xml:space="preserve">
+    <value>失败：{0}</value>
+  </data>
+  <data name="Summary_AboutLeft" xml:space="preserve">
+    <value> · 剩余约 {0}</value>
+  </data>
+  <data name="Summary_Min" xml:space="preserve">
+    <value>{0:0} 分钟</value>
+  </data>
+  <data name="Summary_1Call" xml:space="preserve">
+    <value>1 次调用</value>
+  </data>
+  <data name="Summary_Calls" xml:space="preserve">
+    <value>{0} 次调用</value>
+  </data>
+  <data name="Summary_1Note" xml:space="preserve">
+    <value>1 条笔记</value>
+  </data>
+  <data name="Summary_Notes" xml:space="preserve">
+    <value>{0:N0} 条笔记</value>
+  </data>
+  <data name="Summary_1Part" xml:space="preserve">
+    <value>1 部分</value>
+  </data>
+  <data name="Summary_Parts" xml:space="preserve">
+    <value>{0} 个部分</value>
+  </data>
+  <data name="Summary_TheNotesAreSentToThe" xml:space="preserve">
+    <value>笔记会发送给提供程序，提供程序会为此收费。</value>
+  </data>
+  <data name="Summary_TheNotesAreSentToWhich" xml:space="preserve">
+    <value>笔记会发送给 {0}，其会为此收费。</value>
+  </data>
+  <data name="Summary_DoneTheTranslationIsInThe" xml:space="preserve">
+    <value>完成：翻译位于笔记 #{0} 中。</value>
+  </data>
+  <data name="Summary_DoneTheSummaryIsInThe" xml:space="preserve">
+    <value>完成：摘要位于笔记 #{0} 中。</value>
+  </data>
+  <data name="Summary_DoneTheExtractionIsInThe" xml:space="preserve">
+    <value>完成：提取内容位于笔记 #{0} 中。</value>
+  </data>
+  <data name="Summary_DoneTheCardIsInThe" xml:space="preserve">
+    <value>完成：卡片位于笔记 #{0} 中。</value>
+  </data>
+  <data name="Summary_DoneTheExtendedSummaryIsIn" xml:space="preserve">
+    <value>完成：扩展摘要位于笔记 #{0} 中。</value>
+  </data>
+  <data name="ResourceProcessing_DescribeWithAI" xml:space="preserve">
+    <value>用 AI 描述</value>
+  </data>
+  <data name="ResourceProcessing_TheAIDescribesThePhotosAnd" xml:space="preserve">
+    <value>AI 会为没有自己说明的笔记描述照片并编写文档的简短摘要，KNote 会读取尚未读取的文档的文本，AI 会转录其扫描页，以便搜索能按其显示或叙述的内容找到它们。人工编写并锁定的内容永远不会更改，这些操作也都不会更改笔记的日期。</value>
+  </data>
+  <data name="ResourceProcessing_PhotosDescribeThem" xml:space="preserve">
+    <value>照片: 为其添加说明</value>
+  </data>
+  <data name="ResourceProcessing_DocumentsReadTheirTextAndWrite" xml:space="preserve">
+    <value>文档：读取其文本并撰写简短摘要</value>
+  </data>
+  <data name="ResourceProcessing_ScannedPagesTranscribeThemSlowSome" xml:space="preserve">
+    <value>扫描页: 转录它们(较慢: 每页几秒)</value>
+  </data>
+  <data name="ResourceProcessing_AlsoThePagesWithTheText" xml:space="preserve">
+    <value>也包括带有旧识别（OCR 层）文本的页面，通常质量较差</value>
+  </data>
+  <data name="ResourceProcessing_LeaveThemAsTheyAreNot" xml:space="preserve">
+    <value>保持原样（不描述）</value>
+  </data>
+  <data name="ResourceProcessing_KeepThemAndLockThem" xml:space="preserve">
+    <value>保留并锁定</value>
+  </data>
+  <data name="ResourceProcessing_ReplaceThemWithTheAIS" xml:space="preserve">
+    <value>用根据它们编写的 AI 说明替换(无法撤消)</value>
+  </data>
+  <data name="ResourceProcessing_PhotosWithoutADescriptionOfTheir" xml:space="preserve">
+    <value>照片: {0} 张没有自己的说明 · {1} 张有人工编写且未锁定的说明。文档: {2} 份没有自己的说明 · {3} 份有人工编写且未锁定的说明 · {4} 份尚未读取。扫描页: {5} 页待转录</value>
+  </data>
+  <data name="ResourceProcessing_WithAnOCRLayer" xml:space="preserve">
+    <value> ({0} 个带 OCR 层)</value>
+  </data>
+  <data name="ResourceProcessing_In" xml:space="preserve">
+    <value> 在 {0} 中。</value>
+  </data>
+  <data name="ResourceProcessing_PerPhoto" xml:space="preserve">
+    <value>每张照片 {0}</value>
+  </data>
+  <data name="ResourceProcessing_PerDocument" xml:space="preserve">
+    <value>每个文档 {0}</value>
+  </data>
+  <data name="ResourceProcessing_PerPage" xml:space="preserve">
+    <value>每页 {0}</value>
+  </data>
+  <data name="ResourceProcessing_LastRun" xml:space="preserve">
+    <value>上次运行：{0:g}</value>
+  </data>
+  <data name="ResourceProcessing_And" xml:space="preserve">
+    <value>{0} 和 {1}</value>
+  </data>
+  <data name="ResourceProcessing_HasADescriptionWrittenByA" xml:space="preserve">
+    <value>{0} 有一条由人编写、未锁定的说明。它无法与手动编写的说明区分开：</value>
+  </data>
+  <data name="ResourceProcessing_HaveADescriptionWrittenByA" xml:space="preserve">
+    <value>{0} 有由人编写、未锁定的说明。它们无法与手动编写的说明区分开：</value>
+  </data>
+  <data name="ResourceProcessing_Describes" xml:space="preserve">
+    <value>描述 {0}</value>
+  </data>
+  <data name="ResourceProcessing_Transcribes" xml:space="preserve">
+    <value>转录 {0}</value>
+  </data>
+  <data name="ResourceProcessing_WritesTheShortSummaryOf" xml:space="preserve">
+    <value>编写 {0} 的简短摘要</value>
+  </data>
+  <data name="ResourceProcessing_TheAIWithTheModel" xml:space="preserve">
+    <value>AI 使用模型 {1} {0}。</value>
+  </data>
+  <data name="ResourceProcessing_KNoteReadsTheTextOfFirst" xml:space="preserve">
+    <value> KNote 先读取 {0} 的文本 (不使用 AI)</value>
+  </data>
+  <data name="ResourceProcessing_AndTheirScannedPagesAreTranscribed" xml:space="preserve">
+    <value>，其扫描页面也会被转录。</value>
+  </data>
+  <data name="ResourceProcessing_ItShouldTakeAbout" xml:space="preserve">
+    <value> 大约需要 {0}。</value>
+  </data>
+  <data name="ResourceProcessing_DescriptionsWrittenByPeopleAreLocked" xml:space="preserve">
+    <value> {0} 条由人编写的描述已锁定以便保留。</value>
+  </data>
+  <data name="ResourceProcessing_IsAPaidModelTheseAre" xml:space="preserve">
+    <value> {0} 是付费模型: 这些 {1} 会发送给其提供商。</value>
+  </data>
+  <data name="ResourceProcessing_YouCanGoOnWorkingMeanwhile" xml:space="preserve">
+    <value>{0}{1}{2}{3}{4} 在此期间你可以继续工作；取消会保留已完成的部分。</value>
+  </data>
+  <data name="ResourceProcessing_Position" xml:space="preserve">
+    <value> (位置 {0})</value>
+  </data>
+  <data name="ResourceProcessing_OneRunOfKNoteAtlasAt" xml:space="preserve">
+    <value>: 一次运行一个 KNote Atlas。</value>
+  </data>
+  <data name="ResourceProcessing_Preparing" xml:space="preserve">
+    <value>正在准备…</value>
+  </data>
+  <data name="ResourceProcessing_ReadingDocumentsOf" xml:space="preserve">
+    <value>正在读取文档: {0}/{1}</value>
+  </data>
+  <data name="ResourceProcessing_TranscribingScannedPagesOf" xml:space="preserve">
+    <value>正在转录扫描页：{0}/{1}</value>
+  </data>
+  <data name="ResourceProcessing_ShortSummariesOfDocumentsOf" xml:space="preserve">
+    <value>文档的简短摘要: {0}/{1}</value>
+  </data>
+  <data name="ResourceProcessing_DescribingPhotosOf" xml:space="preserve">
+    <value>正在描述照片：{0}/{1}</value>
+  </data>
+  <data name="ResourceProcessing_DoneIn" xml:space="preserve">
+    <value>完成：{0}，用时 {1}</value>
+  </data>
+  <data name="ResourceProcessing_CanceledAfterWhatIsDoneIs" xml:space="preserve">
+    <value>在 {0}{1} 后取消：已完成的部分会保留。</value>
+  </data>
+  <data name="ResourceProcessing_Failed" xml:space="preserve">
+    <value>失败：{0}</value>
+  </data>
+  <data name="ResourceProcessing_1ResourceFailedTriedAgainIn" xml:space="preserve">
+    <value>1 个资源失败 (将在下次运行时重试):</value>
+  </data>
+  <data name="ResourceProcessing_ResourcesFailedTriedAgainInThe" xml:space="preserve">
+    <value>{0} 个资源失败（将在下次运行时重试）：</value>
+  </data>
+  <data name="ResourceProcessing_Described" xml:space="preserve">
+    <value>已描述 {0}</value>
+  </data>
+  <data name="ResourceProcessing_WithAShortSummary" xml:space="preserve">
+    <value>带简短摘要的 {0}</value>
+  </data>
+  <data name="ResourceProcessing_Read" xml:space="preserve">
+    <value>已读取 {0}</value>
+  </data>
+  <data name="ResourceProcessing_Transcribed" xml:space="preserve">
+    <value>已转录 {0}</value>
+  </data>
+  <data name="ResourceProcessing_And2" xml:space="preserve">
+    <value> 和 </value>
+  </data>
+  <data name="ResourceProcessing_Locked" xml:space="preserve">
+    <value> · {0} 个已锁定</value>
+  </data>
+  <data name="ResourceProcessing_ScannedWaitingForTranscription" xml:space="preserve">
+    <value> · {0} 个已扫描，等待转录</value>
+  </data>
+  <data name="ResourceProcessing_ThatCanTBeRead" xml:space="preserve">
+    <value> · {0} 个无法读取</value>
+  </data>
+  <data name="ResourceProcessing_NotAvailableHere" xml:space="preserve">
+    <value> · {0} 个在此处不可用</value>
+  </data>
+  <data name="ResourceProcessing_1Photo" xml:space="preserve">
+    <value>1 张照片</value>
+  </data>
+  <data name="ResourceProcessing_Photos" xml:space="preserve">
+    <value>{0} 张照片</value>
+  </data>
+  <data name="ResourceProcessing_1Document" xml:space="preserve">
+    <value>1 个文档</value>
+  </data>
+  <data name="ResourceProcessing_Documents" xml:space="preserve">
+    <value>{0} 个文档</value>
+  </data>
+  <data name="ResourceProcessing_1ScannedPage" xml:space="preserve">
+    <value>1 张扫描页</value>
+  </data>
+  <data name="ResourceProcessing_ScannedPages" xml:space="preserve">
+    <value>{0} 个扫描页</value>
+  </data>
+  <data name="SemanticIndex_BeingRebuiltTheOldVectorsAre" xml:space="preserve">
+    <value>正在重建（期间使用旧向量）</value>
+  </data>
+  <data name="SemanticIndex_Ready" xml:space="preserve">
+    <value>就绪</value>
+  </data>
+  <data name="SemanticIndex_BeingCreatedNotFinishedTheNext" xml:space="preserve">
+    <value>正在创建（未完成：下次运行将继续）</value>
+  </data>
+  <data name="SemanticIndex_NotCreated" xml:space="preserve">
+    <value>未创建</value>
+  </data>
+  <data name="SemanticIndex_1NoteIsNotUpTo" xml:space="preserve">
+    <value>1 条笔记在语义索引中不是最新的: 它可能在结果中缺失，或按其以前的内容被找到。</value>
+  </data>
+  <data name="SemanticIndex_NotesAreNotUpToDate" xml:space="preserve">
+    <value>{0} 条笔记在语义索引中不是最新的：它们可能不会出现在结果中，或会按其以前的内容被找到。</value>
+  </data>
+  <data name="SemanticIndex_TheOthersAreBeingBroughtUp" xml:space="preserve">
+    <value> 其余的正在后台更新: 完成时显示“{0}”。</value>
+  </data>
+  <data name="SemanticIndex_ItIsBeingBroughtUpTo" xml:space="preserve">
+    <value> 正在后台更新: 完成时显示“{0}”。</value>
+  </data>
+  <data name="SemanticIndex_TheyAreBeingBroughtUpTo" xml:space="preserve">
+    <value> 正在后台更新: 完成时显示“{0}”。</value>
+  </data>
+  <data name="SemanticIndex_ItWaitsForTheFullIndexing" xml:space="preserve">
+    <value> 正在等待完整索引 (文档尚未读取、太长或在此处多次失败)。</value>
+  </data>
+  <data name="SemanticIndex_TheyWaitForTheFullIndexing" xml:space="preserve">
+    <value> 正在等待完整索引 (文档尚未读取、太长或在此处多次失败)。</value>
+  </data>
+  <data name="SemanticIndex_1OfThemWaitsForThe" xml:space="preserve">
+    <value> 其中 1 个正在等待完整索引 (文档尚未读取、太长或在此处多次失败)。</value>
+  </data>
+  <data name="SemanticIndex_OfThemWaitForTheFull" xml:space="preserve">
+    <value> 其中 {0} 个正在等待完整索引 (文档尚未读取、太长或在此处多次失败)。</value>
+  </data>
+  <data name="SemanticIndex_AnAdminCanBringTheIndex" xml:space="preserve">
+    <value> Admin 可以在 KNote Atlas › 语义索引中更新索引。</value>
+  </data>
+  <data name="SemanticIndex_Besides1NoteHasDocumentsWhose" xml:space="preserve">
+    <value> 此外，有 1 条笔记的文档文件不在此安装中。</value>
+  </data>
+  <data name="SemanticIndex_BesidesNotesHaveDocumentsWhoseFile" xml:space="preserve">
+    <value> 此外，有 {0} 条笔记的文档文件不在此安装中。</value>
+  </data>
+  <data name="SemanticIndex_SearchAgain" xml:space="preserve">
+    <value>再次搜索</value>
+  </data>
+  <data name="SemanticIndex_TheFirstSearchAfterStartingKNote" xml:space="preserve">
+    <value>启动 KNote 后的第一次搜索会读取索引的向量并加载模型: 需要更长时间。</value>
+  </data>
+  <data name="SemanticIndex_TheSemanticIndexHasBeenBrought" xml:space="preserve">
+    <value>语义索引已更新为最新。</value>
+  </data>
+  <data name="SemanticIndex_ThisNoteIsBeingBroughtUp" xml:space="preserve">
+    <value>此笔记正在语义索引中更新：与其相似的笔记可能会变化。</value>
+  </data>
+  <data name="SemanticIndex_ThisNoteIsNotInThe" xml:space="preserve">
+    <value>此笔记尚未加入语义索引。</value>
+  </data>
+  <data name="SemanticIndex_ThisNoteIsNotInThe2" xml:space="preserve">
+    <value>此笔记尚未加入语义索引：正在更新，请稍后重试。</value>
+  </data>
+  <data name="SemanticIndex_SomeNotesAreBeingBroughtUp" xml:space="preserve">
+    <value>部分笔记正在语义索引中更新: 完成后«讨论…»可能会改变。</value>
+  </data>
+  <data name="SemanticIndex_TheIndexMaintenanceBringsItUp" xml:space="preserve">
+    <value>索引维护({0})会将其更新: 请几分钟后再次搜索。</value>
+  </data>
+  <data name="SemanticIndex_TheIndexMaintenanceBringsThemUp" xml:space="preserve">
+    <value>索引维护({0})会将其更新: 请几分钟后再次搜索。</value>
+  </data>
+  <data name="SemanticIndex_ThisNoteIsNotUpTo" xml:space="preserve">
+    <value>此笔记在语义索引中不是最新的：索引维护（{0}）会更新它，与其相似的笔记可能会变化。</value>
+  </data>
+  <data name="SemanticIndex_ThisNoteIsNotInThe3" xml:space="preserve">
+    <value>此笔记尚未加入语义索引：索引维护（{0}）会添加它，请几分钟后重试。</value>
+  </data>
+  <data name="SemanticIndex_SomeNotesAreNotUpTo" xml:space="preserve">
+    <value>部分笔记在语义索引中不是最新的: 索引维护({0})会更新它们，«讨论…»可能会改变。</value>
+  </data>
+  <data name="SemanticIndex_UpdateIndex" xml:space="preserve">
+    <value>更新索引</value>
+  </data>
+  <data name="SemanticIndex_BringsTheWholeSemanticIndexUp" xml:space="preserve">
+    <value>在后台更新整个语义索引，与 KNote Atlas › 语义索引中的 «立即更新» 相同（您可以继续工作），结束后重新搜索。</value>
+  </data>
+  <data name="SemanticIndex_BringTheWholeSemanticIndexOf" xml:space="preserve">
+    <value>现在更新存储库的整个语义索引吗？它在后台运行，与 KNote Atlas › 语义索引中的 «立即更新» 相同：您可以继续工作，结束后将重新搜索。使用付费模型时，笔记的文本会发送给其提供商。</value>
+  </data>
+  <data name="SemanticIndex_OfNotesIndexedPendingFragments" xml:space="preserve">
+    <value>已索引 {0}/{1} 条笔记 · {2} 条待处理 · {3} 个片段</value>
+  </data>
+  <data name="SemanticIndex_LastCompleteCreation" xml:space="preserve">
+    <value>上次完整创建：{0:g}</value>
+  </data>
+  <data name="SemanticIndex_OneIndexIsCreatedAtA" xml:space="preserve">
+    <value>: 一次创建一个索引。</value>
+  </data>
+  <data name="SemanticIndex_RebuildingOfNotes" xml:space="preserve">
+    <value>正在重新生成: {0}/{1} 条笔记</value>
+  </data>
+  <data name="SemanticIndex_IndexingOfNotes" xml:space="preserve">
+    <value>正在编制索引：{0}/{1} 条笔记</value>
+  </data>
+  <data name="SemanticIndex_DoneNotesIn" xml:space="preserve">
+    <value>完成：{0} 条笔记，用时 {1}</value>
+  </data>
+  <data name="SemanticIndex_DocumentsNotAvailableHere" xml:space="preserve">
+    <value> · {0} 个文档在此处不可用</value>
+  </data>
+  <data name="SemanticIndex_CanceledAfterNotesWhatIsDone" xml:space="preserve">
+    <value>在 {0} 条笔记后取消：已完成的部分会保留。</value>
+  </data>
+  <data name="SemanticIndex_NotesFailedTheyAreTriedAgain" xml:space="preserve">
+    <value>{0} 条笔记失败（将在下次运行时重试）：</value>
+  </data>
+  <data name="SemanticIndex_RebuildTheSemanticIndex" xml:space="preserve">
+    <value>重新生成语义索引</value>
+  </data>
+  <data name="SemanticIndex_CreateTheSemanticIndex" xml:space="preserve">
+    <value>创建语义索引</value>
+  </data>
+  <data name="SemanticIndex_UpdateTheSemanticIndex" xml:space="preserve">
+    <value>更新语义索引</value>
+  </data>
+  <data name="SemanticIndex_IsAPaidModelTheContent" xml:space="preserve">
+    <value> {0} 是付费模型: 这些笔记的内容会发送给其提供商。</value>
+  </data>
+  <data name="SemanticIndex_KNoteCalculatesAgainTheMeaningOf" xml:space="preserve">
+    <value>KNote 使用模型 {1} 重新计算 {0} 条笔记的含义。</value>
+  </data>
+  <data name="SemanticIndex_KNoteCalculatesTheMeaningOfNotes" xml:space="preserve">
+    <value>KNote 使用模型 {1} 计算 {0} 条笔记的含义。</value>
+  </data>
+  <data name="SemanticIndex_YouCanGoOnWorkingMeanwhile" xml:space="preserve">
+    <value>{0}{1}{2} 在此期间你可以继续工作；取消会保留已完成的部分。</value>
+  </data>
+  <data name="Document_ReadDocument" xml:space="preserve">
+    <value>读取文档</value>
+  </data>
+  <data name="Document_ReadAgain" xml:space="preserve">
+    <value>再次读取</value>
+  </data>
+  <data name="Document_ScannedPageTranscriptionPending" xml:space="preserve">
+    <value>扫描页: 等待转录</value>
+  </data>
+  <data name="Document_ItsTranscriptionComesLaterMeanwhileThe" xml:space="preserve">
+    <value>其转录稍后进行；在此期间，使用其 OCR 层的文本（如果有）。</value>
+  </data>
+  <data name="Document_TheDocumentHasBeenReadAlready" xml:space="preserve">
+    <value>文档已读取过。是否再次读取，以防 KNote 现在能读得更好?</value>
+  </data>
+  <data name="Document_NothingWasReadFromIt" xml:space="preserve">
+    <value>没有从中读取任何内容。</value>
+  </data>
+  <data name="Document_NotReadYetReadItTo" xml:space="preserve">
+    <value>尚未读取。读取后可查看其文本，并按其内容找到它。</value>
+  </data>
+  <data name="Document_ReadWithScannedPagesPendingTranscription" xml:space="preserve">
+    <value>已读取，有扫描页等待转录。</value>
+  </data>
+  <data name="Document_ItCanTBeReadIt" xml:space="preserve">
+    <value>无法读取：它受保护、已加密或已损坏。</value>
+  </data>
+  <data name="Document_Pages" xml:space="preserve">
+    <value> {0} 页</value>
+  </data>
+  <data name="Document_ReadOfThemScanned" xml:space="preserve">
+    <value>已读取:{0}，其中扫描 {1}。{2}</value>
+  </data>
+  <data name="Document_Page" xml:space="preserve">
+    <value>第 {0} 页</value>
+  </data>
+  <data name="Document_TranscribeScannedPages" xml:space="preserve">
+    <value>转录扫描页</value>
+  </data>
+  <data name="Document_AutomaticTranscription" xml:space="preserve">
+    <value>自动转录</value>
+  </data>
+  <data name="Document_WrittenByTheAIFromThe" xml:space="preserve">
+    <value>由 AI 根据扫描页编写：在质量较差的页面上可能有误。</value>
+  </data>
+  <data name="Document_SeeTheOriginalPage" xml:space="preserve">
+    <value>查看原始页面</value>
+  </data>
+  <data name="Document_ThereAreNoScannedPagesTo" xml:space="preserve">
+    <value>此文档中没有要转录的扫描页。</value>
+  </data>
+  <data name="Document_TheAITranscribesOfThisDocument" xml:space="preserve">
+    <value>AI 使用模型 {1} 逐一转录此文档的 {0}。</value>
+  </data>
+  <data name="Document_IsAPaidModelThePages" xml:space="preserve">
+    <value> {0} 是付费模型: 页面会发送给其提供商。</value>
+  </data>
+  <data name="Document_EachPageIsKeptAsSoon" xml:space="preserve">
+    <value> 每页一经转录便会保存: 取消也会保留，之后可以继续。</value>
+  </data>
+  <data name="Document_TranscribingPageOf" xml:space="preserve">
+    <value>正在转录第 {0} 页，共 {1} 页…</value>
+  </data>
+  <data name="Document_CanceledAfterTranscribedWhatIsDone" xml:space="preserve">
+    <value>在转录 {0} 个后取消：已完成的部分会保留。</value>
+  </data>
+  <data name="Document_OfScannedPagesTranscribed" xml:space="preserve">
+    <value>已转录 {0}/{1} 个扫描页。</value>
+  </data>
+  <data name="Document_ItsShortSummaryWasWrittenToo" xml:space="preserve">
+    <value> 其简短摘要也已写好。</value>
+  </data>
+  <data name="Document_ShowingPages1Of" xml:space="preserve">
+    <value>正在显示第 1–{0} 页，共 {1} 页。</value>
+  </data>
+  <data name="Document_CopyToDescription" xml:space="preserve">
+    <value>复制到描述</value>
+  </data>
+  <data name="Document_CopyTheSelectedTextToThe" xml:space="preserve">
+    <value>将所选文本复制到笔记描述中光标所在位置</value>
+  </data>
+  <data name="Document_SelectSomeTextOfTheDocument" xml:space="preserve">
+    <value>请先选择文档中的一些文本。</value>
+  </data>
+  <data name="Document_CopiedToTheDescriptionSaveThe" xml:space="preserve">
+    <value>已复制到描述：保存笔记以保留它。</value>
+  </data>
+  <data name="ScheduledSummary_MonthlyDayAt" xml:space="preserve">
+    <value>每月 {0} 日 {1}</value>
+  </data>
+  <data name="ScheduledSummary_WeeklyAt" xml:space="preserve">
+    <value>每周{0} {1}</value>
+  </data>
+  <data name="ScheduledSummary_AskedToRunNow" xml:space="preserve">
+    <value>已请求立即运行</value>
+  </data>
+  <data name="ScheduledSummary_RunningSince" xml:space="preserve">
+    <value>自 {0}{1} 起运行</value>
+  </data>
+  <data name="ScheduledSummary_Done" xml:space="preserve">
+    <value>完成 {0}{1}</value>
+  </data>
+  <data name="ScheduledSummary_Note" xml:space="preserve">
+    <value>，笔记 {0}</value>
+  </data>
+  <data name="ScheduledSummary_EmailedTo" xml:space="preserve">
+    <value>，已通过电子邮件发送给 {0}</value>
+  </data>
+  <data name="ScheduledSummary_Failed" xml:space="preserve">
+    <value>失败 {0}{1}</value>
+  </data>
+  <data name="ScheduledSummary_AttemptOf" xml:space="preserve">
+    <value> (第 {0} 次尝试，共 {1} 次)</value>
+  </data>
+  <data name="ScheduledSummary_AskedToRunNow2" xml:space="preserve">
+    <value>{0} · 已请求立即运行</value>
+  </data>
+  <data name="ScheduledSummary_NoteBB" xml:space="preserve">
+    <value>，笔记 &lt;b&gt;{0}&lt;/b&gt;</value>
+  </data>
+  <data name="ScheduledSummary_DOCTYPEHtmlHtmlHeadMetaCharset" xml:space="preserve">
+    <value>&lt;!DOCTYPE html&gt;&lt;html&gt;&lt;head&gt;&lt;meta charset="utf-8"&gt;&lt;/head&gt;&lt;body style="font-family:Segoe UI,Arial,sans-serif"&gt;&lt;p style="color:#555"&gt;存储库“{1}”的计划摘要“{0}”，{2} - {3}{4}。&lt;/p&gt;&lt;hr&gt;</value>
+  </data>
+  <data name="ScheduledSummary_PeriodSummariesThatKNoteMakesBy" xml:space="preserve">
+    <value>KNote 自动生成并通过电子邮件发送的期间摘要: 每周(上一周，周一至周日)或每月(上个月)，在保持«计划的摘要»作业的安装的时间运行(后台作业)。新计划从其下一个时间开始；«立即运行»会立即生成其最后一个期间。摘要会占用模型几分钟: 请将其安排在夜间。</value>
+  </data>
+  <data name="ScheduledSummary_OnlyAProjectManagerOrAnAdmin" xml:space="preserve">
+    <value>只有 ProjectManager 或 Admin 可以计划摘要。</value>
+  </data>
+  <data name="ScheduledSummary_AskedItIsMadeInA" xml:space="preserve">
+    <value>已请求：稍后完成，结果将显示在此处。</value>
+  </data>
+  <data name="ScheduledSummary_AllFolders" xml:space="preserve">
+    <value>所有文件夹</value>
+  </data>
+  <data name="ScheduledSummary_TheScheduledSummariesCouldNotBe" xml:space="preserve">
+    <value>无法读取计划的摘要。</value>
+  </data>
+  <data name="ScheduledSummary_NoScheduledSummaryIsMadeUntil" xml:space="preserve">
+    <value>{0}：在有一个之前不会生成计划的摘要。</value>
+  </data>
+  <data name="ScheduledSummary_MadeWithTheRepositorySRecommended" xml:space="preserve">
+    <value>使用存储库推荐的 LLM {0} 生成。</value>
+  </data>
+  <data name="ScheduledSummary_NotSent" xml:space="preserve">
+    <value>未发送：{0}</value>
+  </data>
+  <data name="ScheduledSummary_NotEmailed" xml:space="preserve">
+    <value>未通过电子邮件发送</value>
+  </data>
+  <data name="ScheduledSummary_DeleteTheScheduledSummaryTheSummaries" xml:space="preserve">
+    <value>删除计划摘要 - {0} - 吗？它已生成的摘要会保留。</value>
+  </data>
+  <data name="ScheduledSummary_SeparatedByCommasSemicolonsOrLines" xml:space="preserve">
+    <value>用逗号、分号或换行分隔；最多 {0} 个。为空: 摘要仅保存在其笔记中。</value>
+  </data>
+  <data name="ScheduledSummary_Name" xml:space="preserve">
+    <value>名称</value>
+  </data>
+  <data name="ScheduledSummary_AScheduleNeedsAName" xml:space="preserve">
+    <value>计划需要名称。</value>
+  </data>
+  <data name="ScheduledSummary_TheNameIsLongerThanCharacters" xml:space="preserve">
+    <value>名称«{0}…»超过 {1} 个字符。</value>
+  </data>
+  <data name="ScheduledSummary_ThereIsAlreadyAScheduleNamed" xml:space="preserve">
+    <value>已存在名为«{0}»的计划。</value>
+  </data>
+  <data name="ScheduledSummary_TheSchedule" xml:space="preserve">
+    <value>计划</value>
+  </data>
+  <data name="ScheduledSummary_TheFrequencyIsNotValid" xml:space="preserve">
+    <value>{0}：频率无效。</value>
+  </data>
+  <data name="ScheduledSummary_TheDayOfTheWeekIs" xml:space="preserve">
+    <value>{0}：星期几无效。</value>
+  </data>
+  <data name="ScheduledSummary_TheDayOfTheMonthGoes" xml:space="preserve">
+    <value>{0}：月份中的日期从 {1} 到 {2}。</value>
+  </data>
+  <data name="ScheduledSummary_TheTimeIsNotValid" xml:space="preserve">
+    <value>{0}：时间无效。</value>
+  </data>
+  <data name="ScheduledSummary_EmailAddressesAtMost" xml:space="preserve">
+    <value>{0}：最多 {1} 个电子邮件地址。</value>
+  </data>
+  <data name="ScheduledSummary_NotValidEmailAddress" xml:space="preserve">
+    <value>{0}：无效的电子邮件地址：{1}。</value>
+  </data>
+  <data name="ScheduledSummary_NotValidEmailAddresses" xml:space="preserve">
+    <value>{0}：无效的电子邮件地址：{1}。</value>
+  </data>
+  <data name="ScheduledSummary_SchedulesAtMost" xml:space="preserve">
+    <value>最多 {0} 个计划。</value>
+  </data>
+  <data name="ScheduledSummary_AScheduleIsEmpty" xml:space="preserve">
+    <value>计划为空。</value>
+  </data>
+  <data name="ScheduledSummary_TwoSchedulesHaveTheSameId" xml:space="preserve">
+    <value>两个计划的 ID 相同。</value>
+  </data>
+  <data name="PeriodSummary_NoNoteOfTheSelectionGoes" xml:space="preserve">
+    <value>所选笔记中没有笔记进入摘要：请更改期间或筛选器。</value>
+  </data>
+  <data name="History_NoChanges" xml:space="preserve">
+    <value>没有更改</value>
+  </data>
+  <data name="History_1Change" xml:space="preserve">
+    <value>1 项更改</value>
+  </data>
+  <data name="History_Changes" xml:space="preserve">
+    <value>{0} 处更改</value>
+  </data>
+  <data name="History_FromTo" xml:space="preserve">
+    <value>{0}（从 {1} 到 {2}）</value>
+  </data>
+  <data name="History_Notes" xml:space="preserve">
+    <value>笔记</value>
+  </data>
+  <data name="History_Folders" xml:space="preserve">
+    <value>文件夹</value>
+  </data>
+  <data name="History_NoteTypes" xml:space="preserve">
+    <value>笔记类型</value>
+  </data>
+  <data name="History_Attributes" xml:space="preserve">
+    <value>属性</value>
+  </data>
+  <data name="History_RelationTypes" xml:space="preserve">
+    <value>关系类型</value>
+  </data>
+  <data name="History_Users" xml:space="preserve">
+    <value>用户</value>
+  </data>
+  <data name="History_Settings" xml:space="preserve">
+    <value>设置</value>
+  </data>
+  <data name="History_Created" xml:space="preserve">
+    <value>已创建</value>
+  </data>
+  <data name="History_Updated" xml:space="preserve">
+    <value>已更新</value>
+  </data>
+  <data name="History_Deleted" xml:space="preserve">
+    <value>已删除</value>
+  </data>
+  <data name="History_Restored" xml:space="preserve">
+    <value>已还原</value>
+  </data>
+  <data name="History_Removed" xml:space="preserve">
+    <value>已移除</value>
+  </data>
+  <data name="History_Ran" xml:space="preserve">
+    <value>已运行</value>
+  </data>
+  <data name="History_TheVersionsAreEmptiedInEach" xml:space="preserve">
+    <value>每条笔记的版本会在其下次保存时清空，已删除笔记的版本会在删除另一条笔记或打开存储库时清空。已清空的版本无法找回。</value>
+  </data>
+  <data name="History_AllTheVersionsMonthsOlderOnes" xml:space="preserve">
+    <value>所有版本：{0} → {1} 个月。更早的每天保留一个。</value>
+  </data>
+  <data name="History_OneVersionADayMonthsOlder" xml:space="preserve">
+    <value>每天一个版本：{0} → {1} 个月。更早的每月保留一个。</value>
+  </data>
+  <data name="History_VersionsPerNoteTheOldestOnes" xml:space="preserve">
+    <value>每条笔记的版本数：{0} → {1}。超出部分中最旧的版本将被清空。</value>
+  </data>
+  <data name="History_DaysInTheDeletedNotesNotes" xml:space="preserve">
+    <value>已删除笔记的保留天数：{0} → {1}。在此之前删除的笔记将无法再恢复。</value>
+  </data>
+  <data name="History_DaysOfTheBackgroundJobsLog" xml:space="preserve">
+    <value>后台作业日志的保留天数：{0} → 0。作业将不再记录，其行将被删除。</value>
+  </data>
+  <data name="History_DaysOfTheBackgroundJobsLog2" xml:space="preserve">
+    <value>后台作业日志的保留天数：{0} → {1}。作业的较旧行将被删除。</value>
+  </data>
+  <data name="History_LargestNoteCopiedMBBiggerNotes" xml:space="preserve">
+    <value>复制的最大笔记：{0} → {1} MB。更大的笔记将在不带副本的情况下记录。</value>
+  </data>
+  <data name="History_ThisChangeIsNotInThe" xml:space="preserve">
+    <value>此更改不在笔记的历史记录中。</value>
+  </data>
+  <data name="History_TheCopyOfThisVersionIs" xml:space="preserve">
+    <value>此版本的副本已不再保留。</value>
+  </data>
+  <data name="History_IncludesLaterChangesUpToThe" xml:space="preserve">
+    <value>包括截至 {0} 的之后的更改：期间的副本未保留。</value>
+  </data>
+  <data name="HistoryRowStates_Recoverable" xml:space="preserve">
+    <value>可恢复</value>
+  </data>
+  <data name="HistoryRowStates_RecoverableByStaffAndUp" xml:space="preserve">
+    <value>Staff 及以上可恢复</value>
+  </data>
+  <data name="HistoryRowStates_CanTBeRecovered" xml:space="preserve">
+    <value>无法恢复</value>
+  </data>
+  <data name="HistoryRowStates_OnlyNoted" xml:space="preserve">
+    <value>仅记录</value>
+  </data>
+  <data name="HistoryRowStates_TheNoteNow" xml:space="preserve">
+    <value>当前笔记</value>
+  </data>
+  <data name="HistoryRowStates_IncludesLaterChanges" xml:space="preserve">
+    <value>包括之后的更改</value>
+  </data>
+  <data name="HistoryRowStates_CanTBeRestored" xml:space="preserve">
+    <value>无法还原</value>
+  </data>
+  <data name="HistoryRowStates_TheNoteIsInTheDeleted" xml:space="preserve">
+    <value>笔记位于已删除的笔记中: «恢复已删除的笔记 ...»可在那天之前将其恢复。</value>
+  </data>
+  <data name="HistoryRowStates_TheNoteIsInTheDeleted2" xml:space="preserve">
+    <value>笔记位于已删除的笔记中: 具有 Staff 或更高角色的用户可以恢复它。</value>
+  </data>
+  <data name="HistoryRowStates_TheNoteWasDeletedAndIts" xml:space="preserve">
+    <value>笔记已删除，其副本已不再保留: 无法恢复。</value>
+  </data>
+  <data name="HistoryRowStates_FoldersNoteTypesAttributesRelationTypes" xml:space="preserve">
+    <value>文件夹、笔记类型、属性、关系类型、用户和设置：其更改仅被记录，无法还原。</value>
+  </data>
+  <data name="HistoryRowStates_TheNoteAsItWasAfter" xml:space="preserve">
+    <value>此更改之后的笔记与当前笔记相同: 没有需要还原的内容。</value>
+  </data>
+  <data name="HistoryRowStates_RestoringItBringsBackALater" xml:space="preserve">
+    <value>还原会恢复较晚的版本: 其间的副本不再保留。</value>
+  </data>
+  <data name="HistoryRowStates_ThereIsNoCopyOfThe" xml:space="preserve">
+    <value>此更改之后没有笔记的副本，或者此更改是删除: 无法还原。</value>
+  </data>
+  <data name="ExtractionSection_AskForWhatYouWantTo" xml:space="preserve">
+    <value>询问您想了解的内容：AI 将其拆分为概念，KNote 找到谈及这些概念的笔记（按含义、按词语，并再向外一步，找到与之相关或被其引用的笔记），然后 AI 将它们的内容写入一条新笔记并加以引用。笔记不会改变。</value>
+  </data>
+  <data name="ExtractionSection_WhatYouWantToKnowAs" xml:space="preserve">
+    <value>你想知道的内容，就像询问一个读过你笔记的人那样。</value>
+  </data>
+  <data name="ExtractionSection_TheFolderAndItsSubfolders" xml:space="preserve">
+    <value>文件夹及其子文件夹。</value>
+  </data>
+  <data name="ExtractionSection_OptionalOnlyTheNotesModifiedFrom" xml:space="preserve">
+    <value>可选: 仅这些日期之后、之前或之间修改的笔记。</value>
+  </data>
+  <data name="ExtractionSection_EmptyTheFolderKNoteSummary" xml:space="preserve">
+    <value>留空：文件夹 «KNote Summary»。</value>
+  </data>
+  <data name="ExtractionSection_EmptyTheLanguageOfTheRequest" xml:space="preserve">
+    <value>留空：请求的语言。</value>
+  </data>
+  <data name="ExtractionSection_TheRepositorySRecommendedModel" xml:space="preserve">
+    <value>存储库推荐的模型</value>
+  </data>
+  <data name="ExtractionSection_Extract" xml:space="preserve">
+    <value>提取</value>
+  </data>
+  <data name="ExtractionSection_ReviewSources" xml:space="preserve">
+    <value>检查来源…</value>
+  </data>
+  <data name="ExtractionSection_ReviewSources2" xml:space="preserve">
+    <value>检查来源</value>
+  </data>
+  <data name="ExtractionSection_EstimateItToSeeAndReview" xml:space="preserve">
+    <value>估算一下，以查看并审阅它将读取的笔记。</value>
+  </data>
+  <data name="ExtractionSection_ThePeriodEndsBeforeItStarts" xml:space="preserve">
+    <value>期间在开始之前就结束了。</value>
+  </data>
+  <data name="ExtractionSection_LeftOut" xml:space="preserve">
+    <value>{0}。已排除：{1}</value>
+  </data>
+  <data name="ExtractionSection_LeftOutByTheLimitOf" xml:space="preserve">
+    <value>{0}。因 {1} 的限制被排除</value>
+  </data>
+  <data name="ExtractionSection_OfNotesFoundWillBeRead" xml:space="preserve">
+    <value>将读取找到的 {1:N0} 条笔记中的 {0:N0} 条</value>
+  </data>
+  <data name="ExtractionSection_AtMostTheFirstOnesOf" xml:space="preserve">
+    <value> (最多 {0} 个: 列表中的前几个)</value>
+  </data>
+  <data name="ExtractionSection_KNoteSOwnNotesFoundNever" xml:space="preserve">
+    <value>; 找到的 KNote 自有笔记 (从不读取): {0:N0}</value>
+  </data>
+  <data name="ExtractionSection_SourcesReviewedNotesWillBeRead" xml:space="preserve">
+    <value>来源已检查: 将按你的选择读取 {0:N0} 条笔记。</value>
+  </data>
+  <data name="ExtractionSection_TheEstimateWasDiscardedChangedEstimate" xml:space="preserve">
+    <value>估算已放弃: «{0}»已更改。请重新估算以查看将读取的笔记。</value>
+  </data>
+  <data name="ExtractionSection_SavedExtractions" xml:space="preserve">
+    <value>已保存的提取</value>
+  </data>
+  <data name="ExtractionSection_UpdateSearchesTheNotesAgainAnd" xml:space="preserve">
+    <value>«更新» 会重新搜索笔记，并用上面选择的模型写入提取内容（其他字段属于提取本身）。如果没有人更改过其文本，它将被替换，之前的版本保留在其历史记录中；否则将创建一条新笔记。</value>
+  </data>
+  <data name="ExtractionSection_NoExtractionWasSavedInThis" xml:space="preserve">
+    <value>此存储库中尚未保存任何提取。</value>
+  </data>
+  <data name="ExtractionSection_ItsHeaderWasRemovedItCan" xml:space="preserve">
+    <value>其标题已被删除：无法更新。</value>
+  </data>
+  <data name="ExtractionSection_HeaderRemoved" xml:space="preserve">
+    <value>已删除页眉</value>
+  </data>
+  <data name="ExtractionSection_Open" xml:space="preserve">
+    <value>打开</value>
+  </data>
+  <data name="ExtractionSection_Update" xml:space="preserve">
+    <value>更新</value>
+  </data>
+  <data name="ExtractionSection_Refresh" xml:space="preserve">
+    <value>刷新</value>
+  </data>
+  <data name="ExtractionSection_SearchingTheNotesAgainToSee" xml:space="preserve">
+    <value>正在重新搜索笔记以查看更改…</value>
+  </data>
+  <data name="ExtractionSection_1NewSource" xml:space="preserve">
+    <value>1 个新来源</value>
+  </data>
+  <data name="ExtractionSection_NewSources" xml:space="preserve">
+    <value>{0} 个新来源</value>
+  </data>
+  <data name="ExtractionSection_Changed" xml:space="preserve">
+    <value>已更改 {0}</value>
+  </data>
+  <data name="ExtractionSection_NoLongerRead" xml:space="preserve">
+    <value>{0} 不再读取</value>
+  </data>
+  <data name="ExtractionSection_Since" xml:space="preserve">
+    <value>自{0}: {1}。</value>
+  </data>
+  <data name="ExtractionSection_NoSourceChangedSince" xml:space="preserve">
+    <value>自以下时间以来没有来源更改：{0}。</value>
+  </data>
+  <data name="ExtractionSection_About" xml:space="preserve">
+    <value>，大约 {0}</value>
+  </data>
+  <data name="ExtractionSection_WritingItTakes1CallTo" xml:space="preserve">
+    <value>写入需要调用 {0}{1} 1 次。</value>
+  </data>
+  <data name="ExtractionSection_WritingItTakesCallsTo" xml:space="preserve">
+    <value>写入需要调用 {1}{2} {0:N0} 次。</value>
+  </data>
+  <data name="ExtractionSection_ItsTextIsReplacedInThe" xml:space="preserve">
+    <value>其文本将在 #{0} 中被替换；当前文本保留在其历史记录中。</value>
+  </data>
+  <data name="ExtractionSection_WasEditedAfterKNoteWroteIt" xml:space="preserve">
+    <value>#{0} 在 KNote 编写后被编辑过: 它不会被更改，更新会写入一条与其关联的新笔记。</value>
+  </data>
+  <data name="ExtractionSection_UpdateIt" xml:space="preserve">
+    <value>要更新吗？</value>
+  </data>
+  <data name="ExtractionSection_WriteItAgainAnyway" xml:space="preserve">
+    <value>仍要重新写入吗？</value>
+  </data>
+  <data name="AiAction_TheseKindsOfChange" xml:space="preserve">
+    <value>这些类型的更改</value>
+  </data>
+  <data name="AiAction_DonTAskAgainForIn" xml:space="preserve">
+    <value>在此对话中不再询问 {0}</value>
+  </data>
+  <data name="AiAction_TextAddedToNotes" xml:space="preserve">
+    <value>添加到笔记的文本</value>
+  </data>
+  <data name="AiAction_ReplacingTheTextOfNotes" xml:space="preserve">
+    <value>替换笔记的文本</value>
+  </data>
+  <data name="AiAction_MovingNotes" xml:space="preserve">
+    <value>移动笔记</value>
+  </data>
+  <data name="AiAction_FilesAttachedToNotes" xml:space="preserve">
+    <value>附加到笔记的文件</value>
+  </data>
+  <data name="AiAction_EmailAlarms" xml:space="preserve">
+    <value>电子邮件提醒</value>
+  </data>
+  <data name="AiAction_NoteRelations" xml:space="preserve">
+    <value>笔记关系</value>
+  </data>
+  <data name="AiAction_NewFolders" xml:space="preserve">
+    <value>新文件夹</value>
+  </data>
+  <data name="AiAction_SummariesAndTranslationsOfDocuments" xml:space="preserve">
+    <value>文档的摘要和翻译</value>
+  </data>
+  <data name="AiAction_ExtractionsOfKnowledge" xml:space="preserve">
+    <value>知识提取</value>
+  </data>
+  <data name="AiAction_KnowledgeCardsProposed" xml:space="preserve">
+    <value>提议的知识卡片</value>
+  </data>
+  <data name="AiAction_ThisKindOfChange" xml:space="preserve">
+    <value>此类型的更改</value>
+  </data>
+  <data name="AiAction_MoreCharacters" xml:space="preserve">
+    <value>{0}…（还有 {1} 个字符）</value>
+  </data>
+  <data name="AiAction_WhatItHasNowIsReplaced" xml:space="preserve">
+    <value>{0}。**它现在的内容将被替换**：在该版本保留期间，你可以从笔记的 «历史记录» 选项卡中找回它。新文本：&#xA;&#xA;{1}</value>
+  </data>
+  <data name="AiAction_Started" xml:space="preserve">
+    <value>▶ 已开始：{0}</value>
+  </data>
+  <data name="AiAction_Started2" xml:space="preserve">
+    <value>▶ 已开始（{0}）：{1}</value>
+  </data>
+  <data name="AiAction_Rejected" xml:space="preserve">
+    <value>✖ 已拒绝：{0}</value>
+  </data>
+  <data name="AiAction_NotConfirmed" xml:space="preserve">
+    <value>✖ 未确认：{0}</value>
+  </data>
+  <data name="KnowledgeSection_WithoutClass" xml:space="preserve">
+    <value>无类别</value>
+  </data>
+  <data name="KnowledgeSection_Archived" xml:space="preserve">
+    <value>已归档</value>
+  </data>
+  <data name="KnowledgeSection_WriteNow" xml:space="preserve">
+    <value>立即写入</value>
+  </data>
+  <data name="KnowledgeSection_UpdateNow" xml:space="preserve">
+    <value>立即更新</value>
+  </data>
+  <data name="KnowledgeSection_ChooseACard" xml:space="preserve">
+    <value>请选择一张卡片。</value>
+  </data>
+  <data name="KnowledgeSection_NoCardsYetNewCardCreates" xml:space="preserve">
+    <value>尚无卡片：«新建卡片…» 会创建第一张。</value>
+  </data>
+  <data name="KnowledgeSection_TheCardsOfTheKnowledgeBase" xml:space="preserve">
+    <value>知识库的卡片: KNote 根据讨论某个主题的笔记编写并引用这些笔记的笔记。任何人都可以阅读；ProjectManager 负责创建、编写和归档。卡片的«People's notes»是给人们用的: KNote 永远不会更改它。</value>
+  </data>
+  <data name="KnowledgeSection_HowTheCardsAreWrittenTheir" xml:space="preserve">
+    <value>卡片的撰写方式：其语言（留空：笔记的语言）、表示其当前状态的词语，以及一张卡片最多读取的笔记数。</value>
+  </data>
+  <data name="KnowledgeSection_NewCard" xml:space="preserve">
+    <value>新建卡片…</value>
+  </data>
+  <data name="KnowledgeSection_OpenTheCatalog" xml:space="preserve">
+    <value>打开目录</value>
+  </data>
+  <data name="KnowledgeSection_Archive" xml:space="preserve">
+    <value>归档</value>
+  </data>
+  <data name="KnowledgeSection_Reactivate" xml:space="preserve">
+    <value>重新激活</value>
+  </data>
+  <data name="KnowledgeSection_SearchingTheNotesOfTheCard" xml:space="preserve">
+    <value>正在搜索卡片的笔记…</value>
+  </data>
+  <data name="KnowledgeSection_ManagingTheKnowledgeBase" xml:space="preserve">
+    <value>正在管理知识库</value>
+  </data>
+  <data name="KnowledgeSection_1Card" xml:space="preserve">
+    <value>1 张卡片</value>
+  </data>
+  <data name="KnowledgeSection_Cards" xml:space="preserve">
+    <value>{0:N0} 张卡片</value>
+  </data>
+  <data name="KnowledgeSection_Archived2" xml:space="preserve">
+    <value>已归档 {0:N0}</value>
+  </data>
+  <data name="KnowledgeSection_NotWrittenYet" xml:space="preserve">
+    <value>尚未编写 {0:N0}</value>
+  </data>
+  <data name="KnowledgeSection_EditedByHand" xml:space="preserve">
+    <value>手动编辑 {0:N0}</value>
+  </data>
+  <data name="KnowledgeSection_NotWrittenYet2" xml:space="preserve">
+    <value>尚未撰写</value>
+  </data>
+  <data name="KnowledgeSection_EditedByHandKept" xml:space="preserve">
+    <value>手动编辑（已保留）</value>
+  </data>
+  <data name="KnowledgeSection_EditedByHand2" xml:space="preserve">
+    <value>手动编辑</value>
+  </data>
+  <data name="KnowledgeSection_1NoteToRead" xml:space="preserve">
+    <value>1 条待读取的笔记</value>
+  </data>
+  <data name="KnowledgeSection_NotesToRead" xml:space="preserve">
+    <value>要读取 {0} 条笔记</value>
+  </data>
+  <data name="KnowledgeSection_IsArchivedReactivateItToWrite" xml:space="preserve">
+    <value>«{0}» 已归档：请 «重新激活» 它以再次写入。</value>
+  </data>
+  <data name="KnowledgeSection_WasEditedByHandKNoteNo" xml:space="preserve">
+    <value>«{0}» 已被手动编辑：KNote 不再自行写入它。«重写» 会根据它的所有笔记再次写入它（编辑过的文本保留在历史记录中）。</value>
+  </data>
+  <data name="KnowledgeSection_RewriteFromAllItsNotesThe" xml:space="preserve">
+    <value>根据其所有笔记重写«{0}»?&#xA;&#xA;AI 会重新编写其当前状态、事实、时间线和未决问题；«People's notes» 保持不变，当前文本保留在笔记的历史记录中。</value>
+  </data>
+  <data name="KnowledgeSection_Rewrite" xml:space="preserve">
+    <value>重写</value>
+  </data>
+  <data name="KnowledgeSection_ArchiveItIsNoLongerBrought" xml:space="preserve">
+    <value>归档 «{0}»？&#xA;&#xA;它将不再更新；但仍会被搜索和引用，目录会将其单独列出。«重新激活» 会使其再次处于活动状态。</value>
+  </data>
+  <data name="KnowledgeSection_TheJob" xml:space="preserve">
+    <value>作业«{0}»</value>
+  </data>
+  <data name="KnowledgeSection_IsOffTheCardsAreOnly" xml:space="preserve">
+    <value>{0} 已关闭：卡片仅通过 «{1}» 编写。Admin 可在“后台作业”中开启它。</value>
+  </data>
+  <data name="KnowledgeSection_IsOnLastRun" xml:space="preserve">
+    <value>{0} 已开启 · 上次运行：{1}</value>
+  </data>
+  <data name="KnowledgeSection_IsNotTheNumberOfA" xml:space="preserve">
+    <value>«{0}» 不是笔记编号：请写成 #12、#34。</value>
+  </data>
+  <data name="RepositoryRef_Repository" xml:space="preserve">
+    <value>{0} 存储库</value>
+  </data>
+  <data name="RepositoryRef_ProviderIsInvalidSupportedProvidersAre" xml:space="preserve">
+    <value>提供程序无效。(支持的提供程序为 Microsoft.Data.SqlClient 或 Microsoft.Data.Sqlite。</value>
+  </data>
+  <data name="RepositoryRef_ResourcesRootPathDirectoryDoesNot" xml:space="preserve">
+    <value>资源根目录不存在。</value>
+  </data>
+  <data name="RepositoryRef_ORMIsInvalidSupportedORMsAre" xml:space="preserve">
+    <value>ORM 无效。（支持的 ORM 为 Dapper 或 EntityFramework。</value>
+  </data>
+  <data name="RepositoryRef_DatabaseDirectoryAndFileNameCannot" xml:space="preserve">
+    <value>数据库目录和文件名不能为空。</value>
+  </data>
+  <data name="RepositoryRef_DatabaseDirectoryDoesNotExist" xml:space="preserve">
+    <value>数据库目录不存在。</value>
+  </data>
+  <data name="RepositoryRef_DatabaseAndSqlServerNameCannot" xml:space="preserve">
+    <value>数据库和 SQL Server 名称不能为空。</value>
+  </data>
+  <data name="NoteTask_ModificationDateCannotBeGreaterThan" xml:space="preserve">
+    <value>修改日期不能晚于创建日期 </value>
+  </data>
+  <data name="NoteTask_TheEndDateCannotBeHigher" xml:space="preserve">
+    <value>结束日期不能晚于开始日期</value>
+  </data>
+  <data name="NoteTask_TheStartDateCannotBeHigher" xml:space="preserve">
+    <value>开始日期不能晚于解决日期 </value>
+  </data>
+  <data name="NoteTask_IfTheResolvedIndicatorIsActive" xml:space="preserve">
+    <value>如果“已解决”指示器处于活动状态，则必须输入解决日期 </value>
+  </data>
+  <data name="KnowledgeCandidateSection_Candidates" xml:space="preserve">
+    <value>候选项</value>
+  </data>
+  <data name="KnowledgeCandidateSection_SubjectsThatCouldHaveACard" xml:space="preserve">
+    <value>可能拥有卡片的主题，在不使用 AI 的情况下从笔记中找到: 术语表中的术语、在许多笔记中重复出现的名称、相似笔记组；以及人们从提取中提出的主题。ProjectManager 可以接受它们(创建卡片)、将其笔记添加到现有卡片，或忽略它们(不会再次找到)。</value>
+  </data>
+  <data name="KnowledgeCandidateSection_Accept" xml:space="preserve">
+    <value>接受…</value>
+  </data>
+  <data name="KnowledgeCandidateSection_AcceptCandidate" xml:space="preserve">
+    <value>接受候选项</value>
+  </data>
+  <data name="KnowledgeCandidateSection_Dismiss" xml:space="preserve">
+    <value>忽略</value>
+  </data>
+  <data name="KnowledgeCandidateSection_OpenNote" xml:space="preserve">
+    <value>打开笔记</value>
+  </data>
+  <data name="KnowledgeCandidateSection_OpenExtraction" xml:space="preserve">
+    <value>打开提取</value>
+  </data>
+  <data name="KnowledgeCandidateSection_ThereAreNoCandidatesNow" xml:space="preserve">
+    <value>目前没有候选项。</value>
+  </data>
+  <data name="KnowledgeCandidateSection_TheNotesWereNotLookedAt" xml:space="preserve">
+    <value>尚未查看笔记: «知识库»作业开启时每天执行一次。</value>
+  </data>
+  <data name="KnowledgeCandidateSection_ProposeAsKnowledgeCard" xml:space="preserve">
+    <value>建议为知识卡片…</value>
+  </data>
+  <data name="KnowledgeCandidateSection_ProposeAsKnowledgeCard2" xml:space="preserve">
+    <value>建议为知识卡片</value>
+  </data>
+  <data name="KnowledgeCandidateSection_TheSubjectOfTheCardThe" xml:space="preserve">
+    <value>卡片的主题。卡片将从此提取读取的笔记开始。ProjectManager 在«知识库»的候选项中决定。</value>
+  </data>
+  <data name="KnowledgeCandidateSection_LastSearchNotesRead" xml:space="preserve">
+    <value>上次搜索 {0:yyyy-MM-dd HH:mm}，已读取 {1:N0} 条笔记</value>
+  </data>
+  <data name="KnowledgeCandidateSection_Glossary" xml:space="preserve">
+    <value>术语表</value>
+  </data>
+  <data name="KnowledgeCandidateSection_RepeatedName" xml:space="preserve">
+    <value>名称重复</value>
+  </data>
+  <data name="KnowledgeCandidateSection_SimilarNotes" xml:space="preserve">
+    <value>相似笔记</value>
+  </data>
+  <data name="KnowledgeCandidateSection_Extraction" xml:space="preserve">
+    <value>提取 #{0}</value>
+  </data>
+  <data name="KnowledgeCandidateSection_FromTheAssistant" xml:space="preserve">
+    <value>来自助手</value>
+  </data>
+  <data name="KnowledgeCandidateSection_ItHasNoNotesToStart" xml:space="preserve">
+    <value>它没有起始笔记：KNote 按卡片名称搜索笔记。</value>
+  </data>
+  <data name="KnowledgeCandidateSection_ItStartsFromItsNote" xml:space="preserve">
+    <value>从其笔记开始。</value>
+  </data>
+  <data name="KnowledgeCandidateSection_ItStartsFromItsNotes" xml:space="preserve">
+    <value>从其 {0} 条笔记开始。</value>
+  </data>
+  <data name="KnowledgeCandidateSection_ItStartsFromOfItsNotes" xml:space="preserve">
+    <value>从其 {1:N0} 条笔记中的 {0} 条开始。</value>
+  </data>
+  <data name="KnowledgeCandidateSection_WhenKNoteWritesItItAlso" xml:space="preserve">
+    <value> KNote 编写它时，也会按其名称搜索其他内容。</value>
+  </data>
+  <data name="KnowledgeCandidateSection_DismissKNoteDoesnTProposeIt" xml:space="preserve">
+    <value>忽略 «{0}»？&#xA;&#xA;KNote 不会再次建议它，且此处无法撤消。仍可使用 «{1}» 创建同名卡片。</value>
+  </data>
+  <data name="KnowledgeCandidateSection_ProposedAProjectManagerDecidesItIn" xml:space="preserve">
+    <value>已建议 «{0}»：由 ProjectManager 在 «知识库» 中决定。</value>
+  </data>
+  <data name="KnowledgeReview_ToReview" xml:space="preserve">
+    <value>待审阅</value>
+  </data>
+  <data name="KnowledgeReview_WhatAsksForTheAttentionOf" xml:space="preserve">
+    <value>需要负责人关注的事项：卡片中笔记之间的矛盾、KNote 不再写入的手动编辑卡片，以及笔记长时间没有变化的卡片。</value>
+  </data>
+  <data name="KnowledgeReview_NothingToReview" xml:space="preserve">
+    <value>没有需要审阅的内容。</value>
+  </data>
+  <data name="KnowledgeReview_MarkAsReviewed" xml:space="preserve">
+    <value>标记为已审阅</value>
+  </data>
+  <data name="KnowledgeReview_KeepAsEdited" xml:space="preserve">
+    <value>保留编辑结果</value>
+  </data>
+  <data name="KnowledgeReview_Keep" xml:space="preserve">
+    <value>保留</value>
+  </data>
+  <data name="KnowledgeReview_OpenCard" xml:space="preserve">
+    <value>打开卡片</value>
+  </data>
+  <data name="KnowledgeReview_ItIsMarkedReviewedInThe" xml:space="preserve">
+    <value>它在卡片中被标记为 «(已审阅)»，只要其笔记不变，就会离开 «待审阅»。</value>
+  </data>
+  <data name="KnowledgeReview_WhyOptional" xml:space="preserve">
+    <value>原因（可选）</value>
+  </data>
+  <data name="KnowledgeReview_WrittenInPeopleSNotesOf" xml:space="preserve">
+    <value>已写入卡片的 «People's notes»，并引用了矛盾之处：阅读卡片的人会看到它，AI 下次编写卡片时会考虑它。</value>
+  </data>
+  <data name="KnowledgeReview_CardEditedByHand" xml:space="preserve">
+    <value>手动编辑的卡片</value>
+  </data>
+  <data name="KnowledgeReview_CardsEditedByHand" xml:space="preserve">
+    <value>手动编辑的卡片</value>
+  </data>
+  <data name="KnowledgeReview_ProposalToArchive" xml:space="preserve">
+    <value>归档建议</value>
+  </data>
+  <data name="KnowledgeReview_ProposalsToArchive" xml:space="preserve">
+    <value>归档建议</value>
+  </data>
+  <data name="KnowledgeReview_Contradiction" xml:space="preserve">
+    <value>矛盾</value>
+  </data>
+  <data name="KnowledgeReview_ProposalToArchive2" xml:space="preserve">
+    <value>归档建议</value>
+  </data>
+  <data name="KnowledgeReview_KNoteNoLongerWritesItOn" xml:space="preserve">
+    <value>KNote 不再自行撰写它：«重写» 会重新撰写，«保留编辑结果» 会保持原样。</value>
+  </data>
+  <data name="KnowledgeReview_ItsNotesHavenTChangedSince" xml:space="preserve">
+    <value>其笔记自 {0:yyyy-MM-dd} 以来没有变化：将其 «归档»，或 «保留» 为活动状态。</value>
+  </data>
+  <data name="KnowledgeReview_ItsNotesHavenTChangedFor" xml:space="preserve">
+    <value>其笔记很久没有变化：将其 «归档»，或 «保留» 为活动状态。</value>
+  </data>
+  <data name="KnowledgeReview_KeepAsItWasEditedKNote" xml:space="preserve">
+    <value>保留 «{0}» 的编辑结果？&#xA;&#xA;KNote 不会自行撰写它，它会离开 «待审阅»。如果有人再次编辑它，它会回到这里；«重写» 会让它再次归 KNote 撰写。</value>
+  </data>
+  <data name="KnowledgeReview_KeepActiveItIsNotProposed" xml:space="preserve">
+    <value>将 «{0}» 保留为活动状态？&#xA;&#xA;{1} 个月内不会再次建议归档。</value>
+  </data>
+  <data name="AiProviderRef_HostIsRequiredForTheOllama" xml:space="preserve">
+    <value>Ollama 提供商需要主机。</value>
+  </data>
+  <data name="AiProviderRef_TheContextSizeMustBeBetween" xml:space="preserve">
+    <value>上下文大小必须在 {0} 到 {1} 个令牌之间。</value>
+  </data>
+  <data name="SavedNotesFilter_SavedFilters" xml:space="preserve">
+    <value>已保存的筛选器</value>
+  </data>
+  <data name="SavedNotesFilter_NoSavedFilters" xml:space="preserve">
+    <value>(无已保存的筛选器)</value>
+  </data>
+  <data name="SavedNotesFilter_Save" xml:space="preserve">
+    <value>保存</value>
+  </data>
+  <data name="SavedNotesFilter_SaveAsNew" xml:space="preserve">
+    <value>另存为新的 ...</value>
+  </data>
+  <data name="SavedNotesFilter_Rename" xml:space="preserve">
+    <value>重命名 ...</value>
+  </data>
+  <data name="SavedNotesFilter_Delete" xml:space="preserve">
+    <value>删除 ...</value>
+  </data>
+  <data name="SavedNotesFilter_YourSavedFiltersInThisRepository" xml:space="preserve">
+    <value>你在此存储库中保存的筛选器。选择一个即可应用。</value>
+  </data>
+  <data name="SavedNotesFilter_SaveTheChangesInTheFilter" xml:space="preserve">
+    <value>保存所选筛选器中的更改</value>
+  </data>
+  <data name="SavedNotesFilter_SaveTheCriteriaOfThisPanel" xml:space="preserve">
+    <value>将此面板的条件保存为新筛选器</value>
+  </data>
+  <data name="SavedNotesFilter_RenameOrDeleteTheFilterChosen" xml:space="preserve">
+    <value>重命名或删除所选的筛选器</value>
+  </data>
+  <data name="SavedNotesFilter_NewSavedFilter" xml:space="preserve">
+    <value>新建已保存的筛选器</value>
+  </data>
+  <data name="SavedNotesFilter_OnlyYouSeeItInBoth" xml:space="preserve">
+    <value>只有您能看到，在两个应用中均如此。</value>
+  </data>
+  <data name="SavedNotesFilter_RenameFilter" xml:space="preserve">
+    <value>重命名筛选器</value>
+  </data>
+  <data name="SavedNotesFilter_TheNameOfTheFilterIs" xml:space="preserve">
+    <value>筛选器名称是必需的。</value>
+  </data>
+  <data name="SavedNotesFilter_TheSavedFilterDoesNotExist" xml:space="preserve">
+    <value>已保存的筛选器不存在。</value>
+  </data>
+  <data name="SavedNotesFilter_TheNameOfTheFilterCan" xml:space="preserve">
+    <value>筛选器名称不能超过 {0} 个字符。</value>
+  </data>
+  <data name="SavedNotesFilter_YouAlreadyHaveAFilterCalled" xml:space="preserve">
+    <value>你已经有一个名为 «{0}» 的筛选器。</value>
+  </data>
+  <data name="SavedNotesFilter_AreYouSureYouWantTo" xml:space="preserve">
+    <value>确定要删除已保存的筛选器 «{0}» 吗？</value>
+  </data>
+  <data name="SavedNotesFilter_TheFilterHasNotBeenApplied" xml:space="preserve">
+    <value>未应用筛选器«{0}»，因为其中一部分已不存在: {1}。请检查其他条件并应用它，或将其保存以保持现状。</value>
+  </data>
+  <data name="SavedNotesFilter_TheFilterHasATextIn" xml:space="preserve">
+    <value>筛选器«{0}»在«讨论…»中有文本，但不会应用: 此存储库目前无法按含义搜索。</value>
+  </data>
+  <data name="SavedNotesFilter_TheFolder" xml:space="preserve">
+    <value>文件夹 «{0}»</value>
+  </data>
+  <data name="SavedNotesFilter_TheNoteType" xml:space="preserve">
+    <value>笔记类型 «{0}»</value>
+  </data>
+  <data name="SavedNotesFilter_TheAttribute" xml:space="preserve">
+    <value>属性 «{0}»</value>
+  </data>
+  <data name="NoteClassification_ClassifyDoubtfulNotesWithAI" xml:space="preserve">
+    <value>用 AI 对存疑笔记分类…</value>
+  </data>
+  <data name="NoteClassification_1DoubtfulNote" xml:space="preserve">
+    <value>1 条存疑笔记</value>
+  </data>
+  <data name="NoteClassification_DoubtfulNotes" xml:space="preserve">
+    <value>{0:N0} 条可疑笔记</value>
+  </data>
+  <data name="NoteClassification_CanBeAskedToTheAI" xml:space="preserve">
+    <value>可以向 AI 请求 {0} 项。</value>
+  </data>
+  <data name="NoteClassification_CanBeAskedToTheAI2" xml:space="preserve">
+    <value>可以向 AI 请求 {0} 项：现在请求前 {1} 项，其余在另一次运行中请求。</value>
+  </data>
+  <data name="NoteClassification_TheAIWillClassifyIn1" xml:space="preserve">
+    <value>AI 将通过对模型 {1} 的 1 次调用来分类 {0}。 </value>
+  </data>
+  <data name="NoteClassification_TheAIWillClassifyInCalls" xml:space="preserve">
+    <value>AI 将通过对模型 {2} 的 {1} 次调用来分类 {0}。 </value>
+  </data>
+  <data name="NoteClassification_ItReadsTheTopicTheFolder" xml:space="preserve">
+    <value>它读取每条笔记的主题、文件夹、类型、标签和文本开头。只要笔记不变，其回答就会被记住。</value>
+  </data>
+  <data name="NoteClassification_AskingTheAIBatchOf" xml:space="preserve">
+    <value>正在询问 AI：第 {0}/{1} 批…</value>
+  </data>
+  <data name="NoteClassification_TheAIClassifiedOf" xml:space="preserve">
+    <value>AI 已分类 {1} 中的 {0}。</value>
+  </data>
+  <data name="NoteClassification_1BatchFailedThoseNotesStay" xml:space="preserve">
+    <value> 1 个批次失败: 这些笔记仍为存疑。</value>
+  </data>
+  <data name="NoteClassification_BatchesFailedThoseNotesStayDoubtful" xml:space="preserve">
+    <value> {0} 个批次失败: 这些笔记仍为存疑。</value>
+  </data>
+  <data name="NoteRelevance_TheNotesModifiedInThePeriod" xml:space="preserve">
+    <value>在该期间内修改的笔记或在该期间内有任务活动(开始或结束的任务)的笔记，来自该文件夹及其子文件夹，包含关键字，并且(如果指定)与«讨论…»所述内容相关。每条笔记都会注明原因，被纳入、存疑或排除；KNote 自己的笔记始终排除。«检查选择»会显示它们并允许你更改: 这些更改会被记住用于后续摘要，而不会改动笔记。</value>
+  </data>
+  <data name="NoteRelevance_KNoteSOwnNotesAreNot" xml:space="preserve">
+    <value>KNote 自己的笔记不在所选内容中。</value>
+  </data>
+  <data name="NoteRelevance_NoNoteWasModifiedOrHad" xml:space="preserve">
+    <value>使用这些筛选器时，此期间内没有笔记被修改或有任务活动。</value>
+  </data>
+  <data name="NoteRelevance_InDoubtfulOut" xml:space="preserve">
+    <value>纳入 {0:N0}，可疑 {1:N0}，排除 {2:N0}。</value>
+  </data>
+  <data name="NoteRelevance_OfNotesWouldGoIntoThe" xml:space="preserve">
+    <value>{1:N0} 条笔记中有 {0:N0} 条将纳入摘要</value>
+  </data>
+  <data name="GlossaryProposalSection_ProposedTerms" xml:space="preserve">
+    <value>建议的术语</value>
+  </data>
+  <data name="GlossaryProposalSection_TermsTheAIFoundInThe" xml:space="preserve">
+    <value>AI 在编写知识卡片时在笔记中找到的术语，以及人们提出的卡片的其他名称。在 ProjectManager 接受之前，任何内容都不会进入术语表；被忽略的术语不会再次被提出。</value>
+  </data>
+  <data name="GlossaryProposalSection_ThereAreNoProposedTermsNow" xml:space="preserve">
+    <value>目前没有建议的术语。</value>
+  </data>
+  <data name="GlossaryProposalSection_Accept" xml:space="preserve">
+    <value>接受</value>
+  </data>
+  <data name="GlossaryProposalSection_Edit" xml:space="preserve">
+    <value>编辑…</value>
+  </data>
+  <data name="GlossaryProposalSection_EditAndAccept" xml:space="preserve">
+    <value>编辑并接受</value>
+  </data>
+  <data name="GlossaryProposalSection_DecidingTheProposedTerms" xml:space="preserve">
+    <value>正在决定建议的术语</value>
+  </data>
+  <data name="GlossaryProposalSection_Term" xml:space="preserve">
+    <value>术语</value>
+  </data>
+  <data name="GlossaryProposalSection_OtherWayOfWritingIt" xml:space="preserve">
+    <value>另一种写法</value>
+  </data>
+  <data name="GlossaryProposalSection_Meaning" xml:space="preserve">
+    <value>含义</value>
+  </data>
+  <data name="GlossaryProposalSection_AlsoWrittenAs" xml:space="preserve">
+    <value>也写作</value>
+  </data>
+  <data name="GlossaryProposalSection_SeparatedByCommas" xml:space="preserve">
+    <value>用逗号分隔。</value>
+  </data>
+  <data name="GlossaryProposalSection_AnotherWayOfWriting" xml:space="preserve">
+    <value>«{0}» 的另一种写法</value>
+  </data>
+  <data name="GlossaryProposalSection_ThatIsNotInTheGlossary" xml:space="preserve">
+    <value>，尚未在术语表中: 需要一个含义</value>
+  </data>
+  <data name="GlossaryProposalSection_Card" xml:space="preserve">
+    <value>卡片 «{0}»</value>
+  </data>
+  <data name="GlossaryProposalSection_Of" xml:space="preserve">
+    <value>«{1}» 的 {0}</value>
+  </data>
+  <data name="GlossaryProposalSection_CanTBeAnotherWayOf" xml:space="preserve">
+    <value>«{0}» 不能是它的另一种写法。{1}</value>
+  </data>
+  <data name="GlossaryProposalSection_NeedsAMeaningToBeAdded" xml:space="preserve">
+    <value>«{0}» 需要一个含义才能加入词汇表。</value>
+  </data>
+  <data name="GlossaryProposalSection_IsInTheGlossaryNow" xml:space="preserve">
+    <value>«{0}» 现已加入词汇表。</value>
+  </data>
+  <data name="GlossaryProposalSection_IsInTheGlossaryNowAs" xml:space="preserve">
+    <value>«{0}» 现已作为 «{1}» 的另一种写法加入词汇表。</value>
+  </data>
+  <data name="GlossaryProposalSection_DismissedTheAIDoesnTPropose" xml:space="preserve">
+    <value>已忽略 «{0}»：AI 不会再建议它。它仍可写入词汇表笔记中。</value>
+  </data>
+  <data name="KnowledgeAdd_AddToACard" xml:space="preserve">
+    <value>添加到卡片…</value>
+  </data>
+  <data name="KnowledgeAdd_AddToACard2" xml:space="preserve">
+    <value>添加到卡片</value>
+  </data>
+  <data name="KnowledgeAdd_Add" xml:space="preserve">
+    <value>添加</value>
+  </data>
+  <data name="KnowledgeAdd_Card" xml:space="preserve">
+    <value>卡片</value>
+  </data>
+  <data name="KnowledgeAdd_TheCardReadsTheseNotesBesides" xml:space="preserve">
+    <value>卡片除了读取自己的笔记外，还会读取这些笔记。现在不会写入任何内容。</value>
+  </data>
+  <data name="KnowledgeAdd_ThereIsNoActiveCardTo" xml:space="preserve">
+    <value>没有可向其添加的活动卡片: «新建卡片…»可创建一个。</value>
+  </data>
+  <data name="KnowledgeAdd_TheNotesOfTheCandidate" xml:space="preserve">
+    <value>候选项«{0}»的笔记</value>
+  </data>
+  <data name="KnowledgeAdd_TheNotesOfTheExtraction" xml:space="preserve">
+    <value>提取 #{0} {1} 的笔记</value>
+  </data>
+  <data name="KnowledgeAdd_ProposeForTheGlossaryAsAnother" xml:space="preserve">
+    <value>将«{0}»作为«{1}»的另一种写法建议加入术语表</value>
+  </data>
+  <data name="KnowledgeAdd_WaitsInOfTheGlossary" xml:space="preserve">
+    <value> “{0}”正在术语表的“{1}”中等待。</value>
+  </data>
+  <data name="KnowledgeAdd_WasNotProposedItIsIn" xml:space="preserve">
+    <value> 未提议“{0}”: 它已在术语表中，或者提议的术语正在更改。</value>
+  </data>
+  <data name="KnowledgeAdd_NoNoteAdded" xml:space="preserve">
+    <value>未添加笔记</value>
+  </data>
+  <data name="KnowledgeAdd_1NoteAdded" xml:space="preserve">
+    <value>已添加 1 条笔记</value>
+  </data>
+  <data name="KnowledgeAdd_NotesAdded" xml:space="preserve">
+    <value>已添加 {0} 条笔记</value>
+  </data>
+  <data name="KnowledgeAdd_NoNoteToAdd" xml:space="preserve">
+    <value>没有要添加的笔记</value>
+  </data>
+  <data name="KnowledgeAdd_1NoteToAdd" xml:space="preserve">
+    <value>1 条待添加的笔记</value>
+  </data>
+  <data name="KnowledgeAdd_NotesToAdd" xml:space="preserve">
+    <value>要添加 {0} 条笔记</value>
+  </data>
+  <data name="KnowledgeAdd_ItHasAlready" xml:space="preserve">
+    <value>已有 {0:N0}</value>
+  </data>
+  <data name="KnowledgeAdd_LeftOutAtMostEachTime" xml:space="preserve">
+    <value>排除 {0:N0}（每次最多 {1}，为卡片选择了 {2}）</value>
+  </data>
+  <data name="KnowledgeAdd_TheCardWasEditedByHand" xml:space="preserve">
+    <value>卡片已被手动编辑: 只有«{0}»会读取它们。</value>
+  </data>
+  <data name="KnowledgeAdd_ReadsThemOrTheJobKnowledge" xml:space="preserve">
+    <value>«{0}» 或作业 «知识库» 会读取它们。</value>
+  </data>
+  <data name="KnowledgeAdd_Archived" xml:space="preserve">
+    <value> (已归档)</value>
+  </data>
+  <data name="KnowledgeAdd_ItLooksLike" xml:space="preserve">
+    <value>它看起来像 {0}。 </value>
+  </data>
+  <data name="KnowledgeAdd_IfItIsTheSameSubject" xml:space="preserve">
+    <value>如果是同一主题，请使用那张卡片，而不是另一张。</value>
+  </data>
+  <data name="KnowledgeAdd_IfItIsTheSameSubject2" xml:space="preserve">
+    <value>如果是同一主题，请不要创建另一张卡片：«{0}» 会将其笔记添加到那张卡片。</value>
+  </data>
+  <data name="DocumentTranslation_TheContextOfTheModelTokens" xml:space="preserve">
+    <value>模型的上下文({0} 个令牌)太小，无法翻译: 请为其提供程序设置更大的«上下文大小»。</value>
+  </data>
+  <data name="FolderInfo_AFolderCannotBeTheParent" xml:space="preserve">
+    <value>文件夹不能是其自身的父文件夹 </value>
+  </data>
+  <data name="ResourceInfo_IfTheContentIsInThe" xml:space="preserve">
+    <value>如果内容在数据库中，则必须以 base 64 输入其内容  </value>
+  </data>
+  <data name="NoteMinimal_TheFolderIdAttributeCannotBeEmpty" xml:space="preserve">
+    <value>FolderId 属性不能为空。</value>
+  </data>
+  <data name="NoteMinimal_ModificationDateCannotBeGreaterThan" xml:space="preserve">
+    <value>修改日期不能晚于创建日期。</value>
+  </data>
+  <data name="TaskPanel_ItHasNoStartDateIts" xml:space="preserve">
+    <value>它没有开始日期：使用其创建日期。</value>
+  </data>
+  <data name="TaskPanel_ItIsMarkedAsResolvedBut" xml:space="preserve">
+    <value>它已标记为已解决但没有结束日期：视为未完成。</value>
+  </data>
+  <data name="TaskPanel_ItHasAnEndDateBut" xml:space="preserve">
+    <value>它有结束日期但未标记为已解决：视为已解决。</value>
+  </data>
+  <data name="TaskPanel_ItsEndDateIsEarlierThan" xml:space="preserve">
+    <value>其结束日期早于开始日期：持续时间无效。</value>
+  </data>
+  <data name="TaskPanel_StartsIn" xml:space="preserve">
+    <value>{0} 后开始</value>
+  </data>
+  <data name="TaskPanel_OpenedToday" xml:space="preserve">
+    <value>今天打开</value>
+  </data>
+  <data name="TaskPanel_Open" xml:space="preserve">
+    <value>打开 {0}</value>
+  </data>
+  <data name="TaskPanel_Late" xml:space="preserve">
+    <value>延迟 {0}</value>
+  </data>
+  <data name="TaskPanel_ResolvedLater" xml:space="preserve">
+    <value>稍后解决</value>
+  </data>
+  <data name="TaskPanel_InvalidDuration" xml:space="preserve">
+    <value>持续时间无效</value>
+  </data>
+  <data name="TaskPanel_SameDay" xml:space="preserve">
+    <value>同一天</value>
+  </data>
+  <data name="TaskPanel_Took" xml:space="preserve">
+    <value>耗时 {0}</value>
+  </data>
+  <data name="TaskPanel_DOverPlan" xml:space="preserve">
+    <value>超出计划 {0} 天</value>
+  </data>
+  <data name="TaskPanel_DAheadOfPlan" xml:space="preserve">
+    <value>比计划提前 {0} 天</value>
+  </data>
+  <data name="TaskPanel_OnTime" xml:space="preserve">
+    <value>按时</value>
+  </data>
+  <data name="TaskPanel_InconsistentData" xml:space="preserve">
+    <value>数据不一致</value>
+  </data>
+  <data name="Noise_InByItsTag" xml:space="preserve">
+    <value>因其标签 {0} 而包含</value>
+  </data>
+  <data name="Noise_OneOfKNoteSOwnNotes" xml:space="preserve">
+    <value>KNote 自己的笔记之一</value>
+  </data>
+  <data name="Noise_OutByItsTag" xml:space="preserve">
+    <value>因标签 {0} 排除</value>
+  </data>
+  <data name="Noise_ItsNoteTypeIsLeftOut" xml:space="preserve">
+    <value>其笔记类型已排除</value>
+  </data>
+  <data name="Noise_ItsFolderIsLeftOut" xml:space="preserve">
+    <value>其文件夹已排除</value>
+  </data>
+  <data name="Noise_OfWouldBeLeftOutOf" xml:space="preserve">
+    <value>在 {0} 条中，{1} 条将被排除在摘要之外，{2} 条将被纳入。</value>
+  </data>
+  <data name="Noise_ByTheirNoteType" xml:space="preserve">
+    <value>按其笔记类型：{0}。</value>
+  </data>
+  <data name="Noise_ByTheirFolder" xml:space="preserve">
+    <value>按其文件夹：{0}。</value>
+  </data>
+  <data name="Noise_ByTheTag" xml:space="preserve">
+    <value>按标签 {0}：{1}。</value>
+  </data>
+  <data name="Noise_KNoteSOwnNotesAlwaysOut" xml:space="preserve">
+    <value>KNote 自己的笔记（始终排除）：{0}。</value>
+  </data>
+  <data name="Noise_KeptByTheTagAlthoughThe" xml:space="preserve">
+    <value>尽管策略会排除它们，但因标签 {0} 而保留：{1}。</value>
+  </data>
+  <data name="Noise_TheNotesOfTheNoteTypes" xml:space="preserve">
+    <value>被排除的笔记类型和文件夹的笔记永远不会进入摘要。文件夹只排除其本身: 其子文件夹会被纳入，除非它们也被排除。带有 #NoKnowledge 标签的笔记始终排除，带有 #Knowledge 的笔记始终纳入，即使其类型或文件夹被排除。KNote 自己的笔记始终排除。</value>
+  </data>
+  <data name="AiWebSearch_SearchTheInternet" xml:space="preserve">
+    <value>搜索互联网</value>
+  </data>
+  <data name="AiWebSearch_InternetSearchIsOnWhatIs" xml:space="preserve">
+    <value>Internet 搜索已开启：搜索的内容会离开这台计算机，发送到 Anthropic 的搜索，每次搜索都会计费。</value>
+  </data>
+  <data name="AiWebSearch_InternetSearchIsOnWhatIs2" xml:space="preserve">
+    <value>Internet 搜索已开启：搜索的内容会离开这台计算机，发送到 OpenAI 的搜索。</value>
+  </data>
+  <data name="AiWebSearch_InternetSearchIsOnWhatIs3" xml:space="preserve">
+    <value>Internet 搜索已开启：即使模型在这台计算机上运行，搜索的内容也会离开这台计算机，发送到 ollama.com 的网页搜索。</value>
+  </data>
+  <data name="KMessage_TheMessageOrAlarmDateTime" xml:space="preserve">
+    <value>消息或提醒日期时间是必需的。</value>
+  </data>
+  <data name="KMessage_TheMinutesAreMandatoryInTypes" xml:space="preserve">
+    <value>在“按分钟”的周期提醒类型中，分钟是必需的。</value>
+  </data>
+  <data name="RelationSuggestion_TheyCiteEachOther" xml:space="preserve">
+    <value>它们互相引用</value>
+  </data>
+  <data name="RelationSuggestion_ThisNoteCitesIt" xml:space="preserve">
+    <value>此笔记引用了它</value>
+  </data>
+  <data name="RelationSuggestion_ItCitesThisNote" xml:space="preserve">
+    <value>它引用了此笔记</value>
+  </data>
+  <data name="AiDocument_TheDocumentIsScannedItsShort" xml:space="preserve">
+    <value>文档是扫描件: 其简短摘要正在等待页面转录。</value>
+  </data>
+  <data name="AiDocument_TheDocumentCanTBeRead" xml:space="preserve">
+    <value>无法读取文档: 它受保护、已加密或已损坏。</value>
+  </data>
+  <data name="AiDocument_TheFileOfTheDocumentIs" xml:space="preserve">
+    <value>此安装中无法使用文档的文件。</value>
+  </data>
+  <data name="NoteComparer_ChangedNotShown" xml:space="preserve">
+    <value>已更改（未显示）</value>
+  </data>
+  <data name="NoteComparer_Topic" xml:space="preserve">
+    <value>主题</value>
+  </data>
+  <data name="NoteComparer_Folder" xml:space="preserve">
+    <value>文件夹</value>
+  </data>
+  <data name="NoteComparer_Type" xml:space="preserve">
+    <value>类型</value>
+  </data>
+  <data name="NoteComparer_Tags" xml:space="preserve">
+    <value>标签</value>
+  </data>
+  <data name="NoteComparer_Priority" xml:space="preserve">
+    <value>优先级</value>
+  </data>
+  <data name="NoteComparer_DescriptionFormat" xml:space="preserve">
+    <value>描述格式</value>
+  </data>
+  <data name="NoteComparer_DescriptionBlocked" xml:space="preserve">
+    <value>描述已阻止</value>
+  </data>
+  <data name="NoteComparer_Yes" xml:space="preserve">
+    <value>是</value>
+  </data>
+  <data name="NoteComparer_ScriptFormat" xml:space="preserve">
+    <value>脚本格式</value>
+  </data>
+  <data name="NoteComparer_Script" xml:space="preserve">
+    <value>脚本</value>
+  </data>
+  <data name="ExtractionSource_NoNoteTalksAboutWhatYou" xml:space="preserve">
+    <value>没有笔记谈及您询问的内容：请更改请求或搜索位置。</value>
+  </data>
+  <data name="ServerCOMConfig_ThePortNameIsRequired" xml:space="preserve">
+    <value>端口名称是必需的。</value>
+  </data>
+  <data name="ServerCOMConfig_TheBaudRateMustBeGreater" xml:space="preserve">
+    <value>波特率必须大于零。</value>
+  </data>
+  <data name="ServerCOMConfig_TheHandshakeMustBeBetween0" xml:space="preserve">
+    <value>握手必须在 0 (None) 到 3 (RequestToSendXOnXOff) 之间。</value>
+  </data>
+  <data name="ServerCOMConfig_TheParityMustBeBetween0" xml:space="preserve">
+    <value>奇偶校验必须在 0 (None) 到 4 (Space) 之间。</value>
+  </data>
+  <data name="ServerCOMConfig_TheDataBitsMustBeBetween" xml:space="preserve">
+    <value>数据位必须在 5 到 8 之间。</value>
+  </data>
+  <data name="ServerCOMConfig_TheStopBitsMustBeBetween" xml:space="preserve">
+    <value>停止位必须在 1 (One) 到 3 (OnePointFive) 之间。</value>
+  </data>
+  <data name="ServerCOMConfig_TheRetroDelayMustBeBetween" xml:space="preserve">
+    <value>复古延迟必须在 0 到 5000 毫秒之间。</value>
+  </data>
+  <data name="AiAttachment_IsEmpty" xml:space="preserve">
+    <value>{0} 为空。</value>
+  </data>
+  <data name="AiAttachment_IsTooBigMBAtMost" xml:space="preserve">
+    <value>{0} 太大：最多 {1:0.#} MB。</value>
+  </data>
+  <data name="AiPhoto_TheFileOfThePhotoIs" xml:space="preserve">
+    <value>此安装中无法使用照片的文件。</value>
+  </data>
+  <data name="AiTranscription_ThePageCouldNotBeTranscribed" xml:space="preserve">
+    <value>无法转录页面: 模型没有给出文本。</value>
+  </data>
+  <data name="AiTranscription_ThePageIsNotPendingOf" xml:space="preserve">
+    <value>页面未在等待转录: 它已被转录或文档已重新读取。</value>
+  </data>
+  <data name="AtlasJobProgress_ForTheNoteJustWritten" xml:space="preserve">
+    <value>针对刚写好的笔记 #{0}</value>
+  </data>
+  <data name="AtlasJobProgress_ForTheNoteJustWritten2" xml:space="preserve">
+    <value>针对刚写好的笔记</value>
+  </data>
+  <data name="AtlasJobProgress_ForTheResourcesJustProcessed" xml:space="preserve">
+    <value>针对刚处理的资源</value>
+  </data>
+  <data name="ConversationFilter_Filter" xml:space="preserve">
+    <value>筛选器</value>
+  </data>
+  <data name="ConversationFilter_AlsoInTheMessages" xml:space="preserve">
+    <value>也在消息中</value>
+  </data>
+  <data name="ConversationFilter_TheConversationsWithAllTheseWords" xml:space="preserve">
+    <value>标题中包含所有这些字词(任意顺序)或带有编号(#123)的对话。</value>
+  </data>
+  <data name="ConversationFilter_LooksForTheWordsAlsoIn" xml:space="preserve">
+    <value>也在对话文本中查找这些词：对话较多时会稍慢一些。</value>
+  </data>
+  <data name="ConversationFilter_ClearTheFilterEsc" xml:space="preserve">
+    <value>清除筛选器 (Esc)</value>
+  </data>
+  <data name="ConversationFilter_NoConversationMatchesTheFilter" xml:space="preserve">
+    <value>没有与筛选器匹配的对话。</value>
+  </data>
+  <data name="ConversationFilter_OnlyTheTitlesAreFiltered" xml:space="preserve">
+    <value>只筛选标题：{0}</value>
+  </data>
+  <data name="ConversationFilter_Of" xml:space="preserve">
+    <value>{0}/{1}</value>
+  </data>
+  <data name="DocumentProcess_TheRequestOfTheExtractionIs" xml:space="preserve">
+    <value>提取的请求是必需的。</value>
+  </data>
+  <data name="DocumentProcess_TheCardToWriteIsRequired" xml:space="preserve">
+    <value>要编写的卡片是必需的。</value>
+  </data>
+  <data name="ExtractionPlan_WriteWhatYouWantToExtract" xml:space="preserve">
+    <value>输入你想提取的内容。</value>
+  </data>
+  <data name="ExtractionPlan_TheRequestIsTooLongAt" xml:space="preserve">
+    <value>请求太长: 最多 {0:N0} 个字符。</value>
+  </data>
+  <data name="GlossaryProposal_TheTermIsRequired" xml:space="preserve">
+    <value>术语是必需的。</value>
+  </data>
+  <data name="GlossaryProposal_ATermHasAtMostCharacters" xml:space="preserve">
+    <value>术语最多 {0} 个字符和 {1} 个词。</value>
+  </data>
+  <data name="GlossaryProposal_ATermCanTHaveCommas" xml:space="preserve">
+    <value>术语不能包含逗号: 在术语表中逗号用于分隔其他写法。</value>
+  </data>
+  <data name="GlossaryTable_RowWithoutATerm" xml:space="preserve">
+    <value>第 {0} 行: 没有术语。</value>
+  </data>
+  <data name="GlossaryTable_RowHasNoMeaning" xml:space="preserve">
+    <value>第 {0} 行: «{1}» 没有含义。</value>
+  </data>
+  <data name="GlossaryTable_RowIsRepeatedRow" xml:space="preserve">
+    <value>第 {0} 行: «{1}» 重复(第 {2} 行)。</value>
+  </data>
+  <data name="JobLog_1Run" xml:space="preserve">
+    <value>1 次运行</value>
+  </data>
+  <data name="JobLog_Runs" xml:space="preserve">
+    <value>{0} 次运行</value>
+  </data>
+  <data name="JobLog_On" xml:space="preserve">
+    <value>{1} 的 {0}</value>
+  </data>
+  <data name="JobLog_1Item" xml:space="preserve">
+    <value>1 项</value>
+  </data>
+  <data name="JobLog_Items" xml:space="preserve">
+    <value>{0} 项</value>
+  </data>
+  <data name="JobLog_Last" xml:space="preserve">
+    <value>上次：{0}</value>
+  </data>
+  <data name="JobLog_Canceled" xml:space="preserve">
+    <value>已取消 {0}</value>
+  </data>
+  <data name="JobLog_Failed" xml:space="preserve">
+    <value>{0} 个失败</value>
+  </data>
+  <data name="JobLog_Failed2" xml:space="preserve">
+    <value>{0} 失败：{1}</value>
+  </data>
+  <data name="JobScheduled_RunningIn" xml:space="preserve">
+    <value>正在 {0} 中运行: {1}({2})</value>
+  </data>
+  <data name="JobScheduled_RunningIn2" xml:space="preserve">
+    <value>正在 {0} 中运行({1})</value>
+  </data>
+  <data name="JobSettingsEdit_WriteTheTimeOfTheDay" xml:space="preserve">
+    <value>{0}：请以 HH:mm 格式写入一天中的时间（例如 03:00）。</value>
+  </data>
+  <data name="JobSettingsEdit_AWindowGoesFromATime" xml:space="preserve">
+    <value>{0}：时间窗口从某个 HH:mm 时间到另一个时间（例如从 22:00 到 06:00），或者没有。</value>
+  </data>
+  <data name="JobSettingsEdit_ChooseAtLeastOneDay" xml:space="preserve">
+    <value>{0}：请至少选择一天。</value>
+  </data>
+  <data name="Knowledge_WriteTheNameOfTheCard" xml:space="preserve">
+    <value>输入卡片的名称。</value>
+  </data>
+  <data name="Knowledge_TheNameOfACardHas" xml:space="preserve">
+    <value>卡片名称最多 {0} 个字符。</value>
+  </data>
+  <data name="Knowledge_ThereIsACardAlready" xml:space="preserve">
+    <value>已存在卡片«{0}»(#{1})。</value>
+  </data>
+  <data name="Knowledge_TheSettingsOfTheKnowledgeBase" xml:space="preserve">
+    <value>知识库的设置是必需的。</value>
+  </data>
+  <data name="Knowledge_TheLanguageHasAtMostCharacters" xml:space="preserve">
+    <value>语言最多 {0} 个字符。</value>
+  </data>
+  <data name="Knowledge_TheWordsOfACardGo" xml:space="preserve">
+    <value>卡片的字数为 {0} 到 {1:N0}。</value>
+  </data>
+  <data name="Knowledge_TheNotesACardReadsGo" xml:space="preserve">
+    <value>卡片读取的笔记为 {0} 到 {1}。</value>
+  </data>
+  <data name="ResourceDescription_WrittenByTheAI" xml:space="preserve">
+    <value>由 AI 编写（{0}）。</value>
+  </data>
+  <data name="ResourceDescription_LockedWithoutADescriptionTheAI" xml:space="preserve">
+    <value>无描述锁定：AI 不会描述此资源。</value>
+  </data>
+  <data name="ResourceDescription_WrittenByAPerson" xml:space="preserve">
+    <value>由人编写。</value>
+  </data>
+  <data name="ResourceDescription_WrittenByAPersonNotLocked" xml:space="preserve">
+    <value>由人编写，未锁定：AI 可能会重写它，此文本将丢失。</value>
+  </data>
+  <data name="ResourceFile_IsTooBigAtMost" xml:space="preserve">
+    <value>{0} 太大：最多 {1}。</value>
+  </data>
+  <data name="ResourceFile_ThisNoteAlreadyHasAResource" xml:space="preserve">
+    <value>此笔记已有一个包含文件“{0}”的资源。请选择其他文件，或在添加前将其重命名。</value>
+  </data>
+  <data name="SearchTestQueries_RowWithoutAQuery" xml:space="preserve">
+    <value>第 {0} 行: 没有查询。</value>
+  </data>
+  <data name="SearchTestQueries_RowIsNotANoteNumber" xml:space="preserve">
+    <value>第 {0} 行: «{1}» 不是笔记编号(#123)。</value>
+  </data>
+  <data name="SearchTestQueries_RowHasNoExpectedNotes" xml:space="preserve">
+    <value>第 {0} 行: «{1}» 没有预期的笔记。</value>
+  </data>
+  <data name="AiChatSession_TheAnswerWasCutItReached" xml:space="preserve">
+    <value>回答被截断: 已达到输出令牌上限。</value>
+  </data>
+  <data name="AiChatSession_Thinking" xml:space="preserve">
+    <value>正在思考…</value>
+  </data>
+  <data name="AiChatSession_Reasoning" xml:space="preserve">
+    <value>推理</value>
+  </data>
+  <data name="AiChatSession_SearchingTheInternet" xml:space="preserve">
+    <value>正在搜索互联网…</value>
+  </data>
+  <data name="AiChatSession_ReadingAPageOfTheInternet" xml:space="preserve">
+    <value>正在读取互联网页面…</value>
+  </data>
+  <data name="AiChatSession_Using" xml:space="preserve">
+    <value>正在使用 {0}</value>
+  </data>
+  <data name="AiChatSession_ThoughtForS" xml:space="preserve">
+    <value>思考了 {0} 秒</value>
+  </data>
+  <data name="AiChatSession_TokensEstimated" xml:space="preserve">
+    <value>~{0} 个令牌（估计）</value>
+  </data>
+  <data name="AiChatSession_InOutReasoningTokens" xml:space="preserve">
+    <value>输入 {0} · 输出 {1} · 推理 {2} · {3} 个令牌</value>
+  </data>
+  <data name="AiChatSession_InOutTokens" xml:space="preserve">
+    <value>输入 {0} · 输出 {1} · {2} 个令牌</value>
+  </data>
+  <data name="AiChatSession_Tokens" xml:space="preserve">
+    <value>{0} 个令牌</value>
+  </data>
+  <data name="HistoryRetention_TheMonthsWithOneVersionA" xml:space="preserve">
+    <value>每天一个版本的月数不能少于保留所有版本的月数。</value>
+  </data>
+  <data name="NoteKAttribute_TheValueMustBeIntegerType" xml:space="preserve">
+    <value>值必须为整数类型。</value>
+  </data>
+  <data name="NoteKAttribute_TheValueMustBeDoubleType" xml:space="preserve">
+    <value>值必须为 double 类型。 </value>
+  </data>
+  <data name="NoteKAttribute_TheValueMustBeDateTime" xml:space="preserve">
+    <value>值必须为日期时间类型。 </value>
+  </data>
+  <data name="NoteKAttribute_TheValueMustBeBooleanType" xml:space="preserve">
+    <value>值必须为布尔类型。 </value>
+  </data>
+  <data name="NoteKAttribute_ValueIsRequired" xml:space="preserve">
+    <value>值是必需的。 </value>
+  </data>
+  <data name="NoteType_EnterNewTypeNoteName" xml:space="preserve">
+    <value>(输入新笔记类型的名称)</value>
+  </data>
+  <data name="Reports_TheBookWillHaveNotesOne" xml:space="preserve">
+    <value>书籍将包含 {0} 条笔记(每条一章): 生成可能需要很长时间。</value>
+  </data>
+  <data name="RepositoryAiModels_TheDimensionsMustBeBetweenAnd" xml:space="preserve">
+    <value>维度必须在 {0} 到 {1} 之间(或为空: 使用模型自身的维度)。</value>
+  </data>
+  <data name="RepositoryAiModels_TheDimensionsAndTheQueryInstruction" xml:space="preserve">
+    <value>维度和查询指令需要嵌入模型。</value>
+  </data>
+  <data name="Resource_IfTheContentIsInThe" xml:space="preserve">
+    <value>如果内容在数据库中，则必须输入其内容 </value>
+  </data>
+  <data name="TraceNote_ANoteCannotBeTracedTo" xml:space="preserve">
+    <value>笔记不能链接到自身 (FromId 和 ToId 是同一条笔记)。</value>
+  </data>
+  <data name="JobDtos_AScheduleNeedsATimeOf" xml:space="preserve">
+    <value>计划需要一天中的时间或分钟数。</value>
+  </data>
+  <data name="JobDtos_TheMinutesOfAScheduleGo" xml:space="preserve">
+    <value>计划的分钟数为 1 到 10080(一周)。</value>
+  </data>
+  <data name="JobDtos_TheTimeOfAScheduleIs" xml:space="preserve">
+    <value>计划的时间是一天中的某个时间。</value>
+  </data>
+  <data name="JobDtos_AWindowNeedsItsStartAnd" xml:space="preserve">
+    <value>时间窗口需要开始和结束。</value>
+  </data>
+  <data name="JobDtos_AWindowGoesFromOneTime" xml:space="preserve">
+    <value>时间窗口从一天中的一个时间到另一个时间。</value>
+  </data>
+  <data name="JobDtos_AWindowIsOnlyForEvery" xml:space="preserve">
+    <value>时间窗口仅适用于“每 N 分钟”: 一天中的时间已说明作业何时运行。</value>
+  </data>
+  <data name="JobDtos_EachJobNeedsItsKind" xml:space="preserve">
+    <value>每个作业都需要其种类。</value>
+  </data>
+  <data name="JobDtos_TheLimitOfIs1Or" xml:space="preserve">
+    <value>{0} 的上限为 1 或更大。</value>
+  </data>
+  <data name="JobDtos_TheSettingsOfAJobAre" xml:space="preserve">
+    <value>作业的设置为空。</value>
+  </data>
+  <data name="JobDtos_TheJobIsTwiceInThe" xml:space="preserve">
+    <value>作业 {0} 在设置中出现了两次。</value>
+  </data>
+  <data name="PasswordPolicy_PasswordIsRequired" xml:space="preserve">
+    <value>密码是必需的。</value>
+  </data>
+  <data name="PasswordPolicy_ThePasswordMustHaveAtLeast" xml:space="preserve">
+    <value>密码必须至少包含 {0} 个字符。</value>
+  </data>
+  <data name="PasswordPolicy_ThePasswordCanTHaveMore" xml:space="preserve">
+    <value>密码不能超过 {0} 个字符。</value>
+  </data>
+  <data name="PasswordPolicy_ThePasswordCanTBeThe" xml:space="preserve">
+    <value>密码不能与用户名相同。</value>
+  </data>
+  <data name="AiProvider_ProviderIsInvalid" xml:space="preserve">
+    <value>提供程序无效。(支持的提供程序: {0})。</value>
+  </data>
+  <data name="AiProvider_KindIsInvalid" xml:space="preserve">
+    <value>种类无效。（支持的种类为 {0}）。</value>
+  </data>
+  <data name="AiProvider_NoEmbeddingModels" xml:space="preserve">
+    <value>{0} 不提供嵌入模型。（提供嵌入的提供程序是 {1}）。</value>
+  </data>
+  <data name="History_ChangesSinceStart" xml:space="preserve">
+    <value>{0}（历史记录从 {1:d} 开始）</value>
+  </data>
+  <data name="HistoryRowState_RecoverableUntil" xml:space="preserve">
+    <value>可恢复至 {0:d}</value>
+  </data>
+  <data name="Validation_AttributeRequired" xml:space="preserve">
+    <value>属性 {0} 为必填项。</value>
+  </data>
+  <data name="Validation_NoteTypeRequired" xml:space="preserve">
+    <value>笔记类型 {0} 为必填项。</value>
+  </data>
+  <data name="RepositoryRef_ContainerNameRequired" xml:space="preserve">
+    <value>资源容器名称是必需的。</value>
+  </data>
+  <data name="RepositoryRef_ContainerRootRequired" xml:space="preserve">
+    <value>资源容器根文件夹是必需的。</value>
+  </data>
+  <data name="RepositoryRef_ContainerUrlRequired" xml:space="preserve">
+    <value>资源容器 URL 是必需的。</value>
+  </data>
+  <data name="AiAction_Tags" xml:space="preserve">
+    <value>标签</value>
+  </data>
+  <data name="AiAction_Tasks" xml:space="preserve">
+    <value>任务</value>
+  </data>
+  <data name="AiAction_Alarms" xml:space="preserve">
+    <value>提醒</value>
+  </data>
+  <data name="AiAction_Attributes" xml:space="preserve">
+    <value>属性</value>
+  </data>
+  <data name="AttributeType_String" xml:space="preserve">
+    <value>字符串</value>
+  </data>
+  <data name="AttributeType_TextArea" xml:space="preserve">
+    <value>文本区域</value>
+  </data>
+  <data name="AttributeType_Integer" xml:space="preserve">
+    <value>整数</value>
+  </data>
+  <data name="AttributeType_Double" xml:space="preserve">
+    <value>Double</value>
+  </data>
+  <data name="AttributeType_DateTime" xml:space="preserve">
+    <value>日期时间</value>
+  </data>
+  <data name="AttributeType_Boolean" xml:space="preserve">
+    <value>布尔值</value>
+  </data>
+  <data name="AttributeType_TabulatedValue" xml:space="preserve">
+    <value>表格值</value>
+  </data>
+  <data name="AttributeType_TagsValue" xml:space="preserve">
+    <value>标签值</value>
+  </data>
+  <data name="AlarmType_Standard" xml:space="preserve">
+    <value>标准</value>
+  </data>
+  <data name="AlarmType_Daily" xml:space="preserve">
+    <value>每天</value>
+  </data>
+  <data name="AlarmType_Weekly" xml:space="preserve">
+    <value>每周</value>
+  </data>
+  <data name="AlarmType_Monthly" xml:space="preserve">
+    <value>每月</value>
+  </data>
+  <data name="AlarmType_Annual" xml:space="preserve">
+    <value>每年</value>
+  </data>
+  <data name="AlarmType_InMinutes" xml:space="preserve">
+    <value>以分钟计</value>
+  </data>
+  <data name="NotificationType_PostIt" xml:space="preserve">
+    <value>便笺</value>
+  </data>
+  <data name="NotificationType_Email" xml:space="preserve">
+    <value>电子邮件</value>
+  </data>
+  <data name="NotificationType_AppInfo" xml:space="preserve">
+    <value>应用程序信息</value>
+  </data>
+  <data name="NotificationType_ExecuteKntScript" xml:space="preserve">
+    <value>执行 KntScript</value>
+  </data>
+  <data name="ActionType_UserAlarm" xml:space="preserve">
+    <value>用户提醒</value>
+  </data>
+  <data name="ActionType_NoteAlarm" xml:space="preserve">
+    <value>笔记提醒</value>
+  </data>
+  <data name="ActionType_UserMessage" xml:space="preserve">
+    <value>用户消息</value>
+  </data>
+  <data name="ActionType_NoteMessage" xml:space="preserve">
+    <value>笔记消息</value>
+  </data>
+  <data name="ActionType_ScriptExecution" xml:space="preserve">
+    <value>脚本执行</value>
+  </data>
+  <data name="FolderRepository_EntityNotFound" xml:space="preserve">
+    <value>未找到实体。</value>
+  </data>
+  <data name="FolderRepository_EntityNotInserted" xml:space="preserve">
+    <value>未插入实体</value>
+  </data>
+  <data name="FolderRepository_EntityNotUpdated" xml:space="preserve">
+    <value>未更新实体</value>
+  </data>
+  <data name="FolderRepository_EntityNotDeleted" xml:space="preserve">
+    <value>未删除实体</value>
+  </data>
+  <data name="KAttributeRepository_YouCanNotChangeTheNote" xml:space="preserve">
+    <value>无法更改此属性的笔记类型。此属性已被多条笔记使用。 </value>
+  </data>
+  <data name="KAttributeRepository_EntityTabulatedValueNotUpdated" xml:space="preserve">
+    <value>未更新实体表值 - {0} -。</value>
+  </data>
+  <data name="NoteRepository_AtributeValueNoteEntityNotInserted" xml:space="preserve">
+    <value>未插入笔记的属性值条目</value>
+  </data>
+  <data name="NoteRepository_AtributeValueNoteEntityNotSaved" xml:space="preserve">
+    <value>未保存笔记的属性值条目</value>
+  </data>
+  <data name="FolderRepository_CanTFindEntityForUpdate" xml:space="preserve">
+    <value>找不到要更新的实体。</value>
+  </data>
+  <data name="NoteRepository_TaskNotFound" xml:space="preserve">
+    <value>未找到任务。</value>
+  </data>
+  <data name="NoteRepository_InvalidTagsParameters" xml:space="preserve">
+    <value>标签参数无效。</value>
+  </data>
+  <data name="ConversationFilter_Searching" xml:space="preserve">
+    <value>正在搜索...</value>
+  </data>
+  <data name="KnowledgeSection_TheChangesMadeByHandIn" xml:space="preserve">
+    <value>&#xA;&#xA;这些部分中手动所做的更改将被替换。</value>
+  </data>
+  <data name="NoteClassification_IsAPaidModelTheBeginning" xml:space="preserve">
+    <value>&#xA;&#xA;{0} 是付费模型：这些笔记的开头部分将发送给其提供程序。</value>
+  </data>
+  <data name="NoteClassification_Continue" xml:space="preserve">
+    <value>&#xA;&#xA;是否继续？</value>
+  </data>
+  <data name="SystemTypes_ShowNoteTypes" xml:space="preserve">
+    <value>显示系统笔记类型</value>
+  </data>
+  <data name="SystemTypes_ShowTraceNoteTypes" xml:space="preserve">
+    <value>显示系统链接类型</value>
+  </data>
+  <data name="SystemTypes_ShowAttributes" xml:space="preserve">
+    <value>显示系统笔记类型的属性</value>
+  </data>
+  <data name="SystemTypes_AddToRepository" xml:space="preserve">
+    <value>添加到此存储库</value>
+  </data>
+  <data name="SystemTypes_InRepository" xml:space="preserve">
+    <value>在此存储库中</value>
+  </data>
+  <data name="SystemTypes_Help" xml:space="preserve">
+    <value>KNote 使用这些类型，因此无法更改。您可以添加用于自己笔记的类型。</value>
+  </data>
+  <data name="NoteComparer_No" xml:space="preserve">
+    <value>否</value>
+  </data>
+  <data name="SystemTypes_ReservedName" xml:space="preserve">
+    <value>以“@”开头的名称保留给系统类型。</value>
+  </data>
+  <data name="SystemTypes_ProtectedType" xml:space="preserve">
+    <value>此类型属于系统: 无法创建、更改或删除。</value>
+  </data>
+  <data name="SystemTypes_ProtectedAttribute" xml:space="preserve">
+    <value>无法创建、更改或删除系统类型的属性。</value>
+  </data>
+  <data name="SystemTypes_NotForPeople" xml:space="preserve">
+    <value>无法添加此类型: KNote 会在需要时创建它。</value>
+  </data>
+  <data name="SystemTypes_RenameIt" xml:space="preserve">
+    <value>保留名称: 请改为不含“@”的名称。{0}</value>
+  </data>
+  <data name="SystemTypes_Template" xml:space="preserve">
+    <value>用于插入其他笔记的文本模板。</value>
+  </data>
+  <data name="SystemTypes_Code" xml:space="preserve">
+    <value>可在其他笔记中重复使用的代码片段和脚本。</value>
+  </data>
+  <data name="SystemTypes_Prompt" xml:space="preserve">
+    <value>可与 AI 助手重复使用的指令。</value>
+  </data>
+  <data name="SystemTypes_Assistant" xml:space="preserve">
+    <value>可从笔记运行的现成 AI 请求。</value>
+  </data>
+  <data name="SystemTypes_ChatSessions" xml:space="preserve">
+    <value>已保存的与 AI 助手的对话。</value>
+  </data>
+  <data name="SystemTypes_ChatRoom" xml:space="preserve">
+    <value>聊天室的对话。</value>
+  </data>
+  <data name="SystemTypes_SavedFilter" xml:space="preserve">
+    <value>用户保存的笔记筛选器。</value>
+  </data>
+  <data name="SystemTypes_Summary" xml:space="preserve">
+    <value>KNote 撰写的摘要。</value>
+  </data>
+  <data name="SystemTypes_Translation" xml:space="preserve">
+    <value>KNote 撰写的翻译。</value>
+  </data>
+  <data name="SystemTypes_Extraction" xml:space="preserve">
+    <value>KNote 根据您的笔记中有关某一主题的内容撰写的文档。</value>
+  </data>
+  <data name="SystemTypes_KnowledgeCard" xml:space="preserve">
+    <value>知识库卡片，每个主题一张。</value>
+  </data>
+  <data name="SystemTypes_KnowledgeCatalog" xml:space="preserve">
+    <value>知识库的索引。</value>
+  </data>
+  <data name="SystemTypes_Profile" xml:space="preserve">
+    <value>此存储库的内容说明，用于引导 AI。</value>
+  </data>
+  <data name="SystemTypes_Glossary" xml:space="preserve">
+    <value>此存储库的术语及其含义。</value>
+  </data>
+  <data name="SystemTypes_TaskPrompt" xml:space="preserve">
+    <value>您为 AI 任务编写的指令。</value>
+  </data>
+  <data name="SystemTypes_Relevance" xml:space="preserve">
+    <value>您对为摘要所选笔记的更正。</value>
+  </data>
+  <data name="SystemTypes_TestQueries" xml:space="preserve">
+    <value>用于衡量搜索质量的测试搜索。</value>
+  </data>
+  <data name="SystemTypes_SearchEvaluation" xml:space="preserve">
+    <value>有关搜索质量的报告。</value>
+  </data>
+  <data name="SystemTypes_IncludeCode" xml:space="preserve">
+    <value>一条笔记的脚本包含另一条笔记的代码。</value>
+  </data>
+  <data name="SystemTypes_DerivedFrom" xml:space="preserve">
+    <value>该笔记由 KNote 根据另一条笔记撰写。</value>
+  </data>
+  <data name="SystemTypes_Mentions" xml:space="preserve">
+    <value>该笔记引用了另一条笔记。由 KNote 发现。</value>
+  </data>
+  <data name="SystemTypes_Similar" xml:space="preserve">
+    <value>两条笔记内容相似。由 KNote 发现。</value>
+  </data>
+  <data name="SystemTypes_Dismissed" xml:space="preserve">
+    <value>您已忽略的 KNote 建议。</value>
+  </data>
+  <data name="KnowledgeCandidateSection_CountOne" xml:space="preserve">
+    <value>1 个候选项</value>
+  </data>
+  <data name="KnowledgeCandidateSection_CountMany" xml:space="preserve">
+    <value>{0:N0} 个候选项</value>
+  </data>
+  <data name="KnowledgeCandidate_NewOne" xml:space="preserve">
+    <value>1 个新候选项</value>
+  </data>
+  <data name="KnowledgeCandidate_NewMany" xml:space="preserve">
+    <value>{0:N0} 个新候选项</value>
+  </data>
+  <data name="KnowledgeMaintenance_WrittenOne" xml:space="preserve">
+    <value>已撰写 1 张卡片</value>
+  </data>
+  <data name="KnowledgeMaintenance_WrittenMany" xml:space="preserve">
+    <value>已撰写 {0:N0} 张卡片</value>
+  </data>
+  <data name="KnowledgeMaintenance_UpdatedOne" xml:space="preserve">
+    <value>已更新 1 张卡片</value>
+  </data>
+  <data name="KnowledgeMaintenance_UpdatedMany" xml:space="preserve">
+    <value>已更新 {0:N0} 张卡片</value>
+  </data>
+  <data name="KnowledgeMaintenance_ArchivedOne" xml:space="preserve">
+    <value>已归档 1 张卡片</value>
+  </data>
+  <data name="KnowledgeMaintenance_ArchivedMany" xml:space="preserve">
+    <value>已归档 {0:N0} 张卡片</value>
+  </data>
+  <data name="KnowledgeMaintenance_FailedOne" xml:space="preserve">
+    <value>1 张卡片失败</value>
+  </data>
+  <data name="KnowledgeMaintenance_FailedMany" xml:space="preserve">
+    <value>{0:N0} 张卡片失败</value>
+  </data>
+  <data name="KnowledgeMaintenance_Updated" xml:space="preserve">
+    <value>更新 {0:N0} 张</value>
+  </data>
+  <data name="KnowledgeMaintenance_Archived" xml:space="preserve">
+    <value>归档 {0:N0} 张</value>
+  </data>
+  <data name="KnowledgeMaintenance_Failed" xml:space="preserve">
+    <value>失败 {0:N0} 张</value>
+  </data>
+  <data name="KnowledgeReview_ContradictionOne" xml:space="preserve">
+    <value>个矛盾</value>
+  </data>
+  <data name="KnowledgeReview_ContradictionMany" xml:space="preserve">
+    <value>个矛盾</value>
+  </data>
+  <data name="RelationSuggestion_NotesOne" xml:space="preserve">
+    <value>1 条笔记</value>
+  </data>
+  <data name="RelationSuggestion_NotesMany" xml:space="preserve">
+    <value>{0} 条笔记</value>
+  </data>
+  <data name="RelationSuggestion_SimilarChanges" xml:space="preserve">
+    <value>相似 +{0} −{1}</value>
+  </data>
+  <data name="RelationSuggestion_MentionsChanges" xml:space="preserve">
+    <value>提及 +{0} −{1}</value>
+  </data>
+  <data name="RelationSuggestion_IndexChanged" xml:space="preserve">
+    <value>已重新计算相似笔记（另一个语义索引）</value>
+  </data>
+  <data name="RelationSuggestion_WithoutIndex" xml:space="preserve">
+    <value>仅提及（无语义索引）</value>
+  </data>
+  <data name="RelationSuggestion_FailedOne" xml:space="preserve">
+    <value>1 个失败: {0}</value>
+  </data>
+  <data name="RelationSuggestion_FailedMany" xml:space="preserve">
+    <value>{0} 个失败，最后一个: {1}</value>
+  </data>
+  <data name="RelationSuggestion_Mentions" xml:space="preserve">
+    <value>提及</value>
+  </data>
+  <data name="RelationSuggestion_MentionsTimes" xml:space="preserve">
+    <value>提及 ×{0}</value>
+  </data>
+  <data name="RelationSuggestion_Similar" xml:space="preserve">
+    <value>相似 {0}</value>
+  </data>
+  <data name="NoteRelevance_KNoteNotesOne" xml:space="preserve">
+    <value>1 条 KNote 自己的笔记始终被排除，未列出。</value>
+  </data>
+  <data name="NoteRelevance_KNoteNotesMany" xml:space="preserve">
+    <value>{0:N0} 条 KNote 自己的笔记始终被排除，未列出。</value>
+  </data>
+  <data name="NoteRelevance_ChangesOne" xml:space="preserve">
+    <value>1 项更改待保留。</value>
+  </data>
+  <data name="NoteRelevance_ChangesMany" xml:space="preserve">
+    <value>{0:N0} 项更改待保留。</value>
+  </data>
+  <data name="ResourceKind_All" xml:space="preserve">
+    <value>全部</value>
+  </data>
+  <data name="ResourceKind_Photos" xml:space="preserve">
+    <value>照片</value>
+  </data>
+  <data name="ResourceKind_Documents" xml:space="preserve">
+    <value>文档</value>
+  </data>
+  <data name="ExtractionFormat_Synthesis" xml:space="preserve">
+    <value>综述</value>
+  </data>
+  <data name="ExtractionFormat_StudyGuide" xml:space="preserve">
+    <value>学习指南</value>
+  </data>
+  <data name="ExtractionFormat_Catalog" xml:space="preserve">
+    <value>目录</value>
+  </data>
+  <data name="ExtractionFormat_Report" xml:space="preserve">
+    <value>报告</value>
+  </data>
+  <data name="ExtractionFormat_Timeline" xml:space="preserve">
+    <value>时间线</value>
+  </data>
+  <data name="ExtractionFormat_StoryWithPhotos" xml:space="preserve">
+    <value>图文故事</value>
+  </data>
+  <data name="ExtractionSection_Edited" xml:space="preserve">
+    <value>已编辑</value>
+  </data>
+  <data name="RelationGraph_More" xml:space="preserve">
+    <value>还有 {0} 条</value>
+  </data>
+</root>

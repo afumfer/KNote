@@ -126,7 +126,7 @@ internal static class KntKnowledgeNotes
             var note = await service.Notes.GetAsync(minimal.NoteId);
             if (!note.IsValid)
             {
-                result.AddListErrorMessage(note.ListErrorMessage);
+                result.AddErrors(note);
                 return cards;
             }
             cards.Add(KnowledgeCard.Info(note.Entity));
@@ -158,7 +158,7 @@ internal static class KntKnowledgeNotes
                     var created = await service.Notes.NewAsync(new NoteInfoDto { NoteTypeId = typeId });
                     if (!created.IsValid)
                     {
-                        result.AddListErrorMessage(created.ListErrorMessage);
+                        result.AddErrors(created);
                         return Guid.Empty;
                     }
                     var note = created.Entity;
@@ -169,7 +169,7 @@ internal static class KntKnowledgeNotes
                     note.Tags ??= "";
                     var saved = await service.Notes.SaveAsync(note);
                     if (!saved.IsValid)
-                        result.AddListErrorMessage(saved.ListErrorMessage);
+                        result.AddErrors(saved);
                     return saved.Entity?.NoteId ?? Guid.Empty;
                 });
             if (!result.IsValid || noteId == Guid.Empty)

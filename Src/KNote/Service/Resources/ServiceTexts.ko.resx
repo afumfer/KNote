@@ -1,0 +1,822 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <resheader name="resmimetype">
+    <value>text/microsoft-resx</value>
+  </resheader>
+  <resheader name="version">
+    <value>2.0</value>
+  </resheader>
+  <resheader name="reader">
+    <value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <resheader name="writer">
+    <value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <data name="AiActionExecutor_NoteNotFound" xml:space="preserve">
+    <value>노트를 찾을 수 없습니다.</value>
+  </data>
+  <data name="AiActionExecutor_TheNoteIsLockedAndCannot" xml:space="preserve">
+    <value>노트가 잠겨 있어 변경할 수 없습니다.</value>
+  </data>
+  <data name="AiActionExecutor_TheNoteHasChangedSinceThis" xml:space="preserve">
+    <value>제안 이후 노트가 바뀌었으므로 아무것도 바꾸지 않았습니다. 다시 요청하세요.</value>
+  </data>
+  <data name="AiActionExecutor_UnknownAction" xml:space="preserve">
+    <value>알 수 없는 동작: {0}.</value>
+  </data>
+  <data name="AiActionExecutor_TheNameOfTheFolderIs" xml:space="preserve">
+    <value>폴더 이름이 필요합니다.</value>
+  </data>
+  <data name="AiActionExecutor_TheParentFolderWasNotFound" xml:space="preserve">
+    <value>상위 폴더를 찾을 수 없습니다.</value>
+  </data>
+  <data name="AiActionExecutor_ThereIsAlreadyAFolderThere" xml:space="preserve">
+    <value>그곳에 이미 폴더 {0}이(가) 있습니다.</value>
+  </data>
+  <data name="AiActionExecutor_TheFolderOfTheNoteWas" xml:space="preserve">
+    <value>노트의 폴더를 찾을 수 없습니다.</value>
+  </data>
+  <data name="AiActionExecutor_CreatedTheNote" xml:space="preserve">
+    <value>노트 #{0}({1})을(를) 만들었습니다</value>
+  </data>
+  <data name="AiActionExecutor_TheNewTextOfTheNote" xml:space="preserve">
+    <value>노트의 새 텍스트가 필요합니다.</value>
+  </data>
+  <data name="AiActionExecutor_TheFolderWasNotFound" xml:space="preserve">
+    <value>폴더를 찾을 수 없습니다.</value>
+  </data>
+  <data name="AiActionExecutor_TheUserOfTheTaskWas" xml:space="preserve">
+    <value>작업의 사용자를 찾을 수 없습니다.</value>
+  </data>
+  <data name="AiActionExecutor_TheNoteDoesNotHaveThat" xml:space="preserve">
+    <value>노트에 그 특성이 없습니다.</value>
+  </data>
+  <data name="AtlasNotes_OnlyAProjectManagerOrAnAdmin" xml:space="preserve">
+    <value>KNote Atlas의 노트(프로필, 용어집, 작업 지침, 테스트 쿼리, 노트 관련성)는 ProjectManager 또는 Admin만 변경할 수 있습니다.</value>
+  </data>
+  <data name="CommandServiceBase_TheOperationDoesNotDeclareThe" xml:space="preserve">
+    <value>작업 {0}이(가) 필요한 역할을 선언하지 않습니다.</value>
+  </data>
+  <data name="CommandServiceBase_TheUserIsNotRegisteredIn" xml:space="preserve">
+    <value>사용자 '{0}'은(는) 저장소 '{1}'에 등록되어 있지 않습니다.</value>
+  </data>
+  <data name="CommandServiceBase_TheUserNeedsTheRoleIn" xml:space="preserve">
+    <value>사용자 '{0}'이(가) 이 작업을 하려면 저장소 '{2}'에서 역할 '{1}'이(가) 필요합니다(현재 역할: '{3}').</value>
+  </data>
+  <data name="ConversationSearch_TheTextToFindIsRequired" xml:space="preserve">
+    <value>찾을 텍스트가 필요합니다.</value>
+  </data>
+  <data name="ConversationSearch_TheTextToFindCanT" xml:space="preserve">
+    <value>찾을 텍스트는 {0}자를 넘을 수 없습니다.</value>
+  </data>
+  <data name="ExtractionSources_TheModelCouldNotCalculateThe" xml:space="preserve">
+    <value>모델 {0}이(가) «{1}»의 벡터를 계산할 수 없습니다: {2}</value>
+  </data>
+  <data name="GlossaryProposals_TheProposedTermIsRequired" xml:space="preserve">
+    <value>제안할 용어가 필요합니다.</value>
+  </data>
+  <data name="GlossaryProposals_ThatTermIsNoLongerIn" xml:space="preserve">
+    <value>그 용어는 더 이상 목록에 없습니다: 누군가 수락하거나 무시했거나, 이제 용어집에 있습니다.</value>
+  </data>
+  <data name="GlossaryProposals_TheProposedTermsAreBeingChanged" xml:space="preserve">
+    <value>다른 사람이 제안된 용어를 변경하고 있습니다: 다시 시도하세요.</value>
+  </data>
+  <data name="GlossaryProposals_IsAlreadyInTheGlossaryNothing" xml:space="preserve">
+    <value>«{0}»은(는) 이미 용어집에 있습니다: 아무것도 추가되지 않았습니다.</value>
+  </data>
+  <data name="GlossaryProposals_TheGlossaryTheNoteIsWritten" xml:space="preserve">
+    <value>용어집(노트 #{0})이 HTML로 작성되어 있습니다: KNote는 Markdown 용어집에만 용어를 추가합니다. 노트 편집기에서 용어를 추가하세요.</value>
+  </data>
+  <data name="Hygiene_TheRepositoryCouldNotBeRead" xml:space="preserve">
+    <value>저장소를 읽을 수 없습니다.</value>
+  </data>
+  <data name="KnowledgeCandidates_TheNotesOfTheRepositoryCould" xml:space="preserve">
+    <value>저장소의 노트를 읽을 수 없습니다.</value>
+  </data>
+  <data name="KnowledgeCandidates_TheCandidateIsRequired" xml:space="preserve">
+    <value>후보가 필요합니다.</value>
+  </data>
+  <data name="KnowledgeCandidates_ThatCandidateIsNoLongerIn" xml:space="preserve">
+    <value>그 후보는 더 이상 목록에 없습니다: 누군가 수락하거나 무시했거나, 이제 카드가 있습니다.</value>
+  </data>
+  <data name="KnowledgeCandidates_TheCandidatesAreBeingChangedBy" xml:space="preserve">
+    <value>다른 사람이 후보를 변경하고 있습니다: 다시 시도하세요.</value>
+  </data>
+  <data name="KnowledgeCandidates_NoneOfThoseNotesCanBe" xml:space="preserve">
+    <value>이 노트 중 어느 것도 카드에 사용할 수 없습니다: 삭제되었거나 KNote가 작성한 노트입니다.</value>
+  </data>
+  <data name="KnowledgeCandidates_OnlyASavedExtractionOfKnowledge" xml:space="preserve">
+    <value>저장된 지식 추출만 카드로 제안할 수 있습니다.</value>
+  </data>
+  <data name="KnowledgeCandidates_IsProposedAlready" xml:space="preserve">
+    <value>«{0}»은(는) 이미 제안되었습니다.</value>
+  </data>
+  <data name="NoteSelection_TheEndOfThePeriodIs" xml:space="preserve">
+    <value>기간의 끝이 시작보다 앞입니다.</value>
+  </data>
+  <data name="RelationGraph_DerivedFrom" xml:space="preserve">
+    <value>파생 원본</value>
+  </data>
+  <data name="RelationGraph_TheNoteDoesNotExistOr" xml:space="preserve">
+    <value>노트가 없거나 KNote 시스템 노트입니다.</value>
+  </data>
+  <data name="RelationsMaintainer_TheTypesOfTheSuggestedRelations" xml:space="preserve">
+    <value>제안된 관계의 유형을 만들 수 없습니다.</value>
+  </data>
+  <data name="SearchEvaluationNotes_TheNoteOfTheSearchTest" xml:space="preserve">
+    <value>검색 테스트 쿼리 노트를 읽을 수 없습니다.</value>
+  </data>
+  <data name="SemanticIndexer_TheSemanticIndexIsBeingUpdated" xml:space="preserve">
+    <value>다른 실행이 의미 인덱스를 업데이트하는 중입니다.</value>
+  </data>
+  <data name="SemanticIndexer_TheRepositoryHasNoEmbeddingModel" xml:space="preserve">
+    <value>저장소에 임베딩 모델이 없습니다(KNote Atlas, 저장소 AI 모델).</value>
+  </data>
+  <data name="SemanticIndexer_ThisInstallationHasNoEmbeddingsProvider" xml:space="preserve">
+    <value>이 설치에는 모델 {0}의 임베딩 공급자가 없습니다(AI 공급자).</value>
+  </data>
+  <data name="SemanticSearcher_TheRepositoryHasNoSemanticIndex" xml:space="preserve">
+    <value>저장소에 아직 의미 인덱스가 없습니다(KNote Atlas, 의미 인덱스).</value>
+  </data>
+  <data name="ServiceBase_InvalidParam" xml:space="preserve">
+    <value>매개 변수가 잘못되었습니다. </value>
+  </data>
+  <data name="ServiceBase_NotAuthorized" xml:space="preserve">
+    <value>권한이 없습니다. </value>
+  </data>
+  <data name="SuggestedRelations_TheNoteDoesNotExist" xml:space="preserve">
+    <value>노트가 없습니다.</value>
+  </data>
+  <data name="SuggestedRelations_ThisTypeOfRelationIsKNote" xml:space="preserve">
+    <value>이 관계 유형은 KNote의 것입니다: 다른 유형을 선택하세요.</value>
+  </data>
+  <data name="SuggestedRelations_TheTypeOfRelationDoesNot" xml:space="preserve">
+    <value>관계 유형이 없습니다.</value>
+  </data>
+  <data name="SuggestedRelations_TheTypeOfTheDismissedSuggestions" xml:space="preserve">
+    <value>무시된 제안의 유형을 만들 수 없습니다.</value>
+  </data>
+  <data name="SuggestedRelations_TwoDifferentNotesAreRequired" xml:space="preserve">
+    <value>서로 다른 두 노트가 필요합니다.</value>
+  </data>
+  <data name="SuggestedRelations_TheNoteDoesNotExistOr" xml:space="preserve">
+    <value>노트가 없거나 KNote가 그 노트의 관계를 제안하지 않습니다.</value>
+  </data>
+  <data name="SuggestedRelations_TheseNotesAreAlreadyRelatedOr" xml:space="preserve">
+    <value>이 노트들은 이미 관련되어 있거나 제안이 거부되었습니다.</value>
+  </data>
+  <data name="HistoryPurgeJob_TheRepositoryIsNoLongerOpen" xml:space="preserve">
+    <value>저장소가 더 이상 여기서 열려 있지 않습니다.</value>
+  </data>
+  <data name="HistoryPurgeJob_EmptyingTheDeletedNotes" xml:space="preserve">
+    <value>삭제된 노트 비우는 중</value>
+  </data>
+  <data name="HistoryPurgeJob_ApplyingTheRetention" xml:space="preserve">
+    <value>보존 기간 적용 중</value>
+  </data>
+  <data name="HistoryPurgeJob_DeletingTheOldRowsOfThe" xml:space="preserve">
+    <value>작업의 오래된 행 삭제 중</value>
+  </data>
+  <data name="IndexMaintenanceJob_TheSemanticIndexCouldNotBe" xml:space="preserve">
+    <value>의미 인덱스를 유지 관리할 수 없습니다.</value>
+  </data>
+  <data name="IndexRefreshJob_BringingThePendingNotesUpTo" xml:space="preserve">
+    <value>대기 중인 노트 업데이트 중</value>
+  </data>
+  <data name="IndexRefreshJob_TheSemanticIndexCouldNotBe" xml:space="preserve">
+    <value>의미 인덱스를 최신 상태로 만들 수 없습니다.</value>
+  </data>
+  <data name="JobEngine_ItCouldNotBeLookedAt" xml:space="preserve">
+    <value>확인할 수 없습니다: {0}</value>
+  </data>
+  <data name="JobEngine_ItsLeaseCouldNotBeWritten" xml:space="preserve">
+    <value>임대를 기록할 수 없습니다: 다시 시도합니다</value>
+  </data>
+  <data name="RelationsMaintenanceJob_TheSuggestedRelationsCouldNotBe" xml:space="preserve">
+    <value>제안된 관계를 계산할 수 없습니다.</value>
+  </data>
+  <data name="AiSession_TheAISessionIsRequired" xml:space="preserve">
+    <value>AI 세션이 필요합니다.</value>
+  </data>
+  <data name="AiSession_AnAISessionNeedsAtLeast" xml:space="preserve">
+    <value>AI 세션에는 메시지가 하나 이상 필요합니다.</value>
+  </data>
+  <data name="AiSession_TheAIProviderAndModelOf" xml:space="preserve">
+    <value>세션의 AI 공급자와 모델이 필요합니다.</value>
+  </data>
+  <data name="AiSession_TheFileIsRequired" xml:space="preserve">
+    <value>파일이 필요합니다.</value>
+  </data>
+  <data name="AiSession_TheAttachmentDoesNotExist" xml:space="preserve">
+    <value>첨부 파일이 없습니다.</value>
+  </data>
+  <data name="AiSession_TheFileOfTheAttachmentIs" xml:space="preserve">
+    <value>첨부 파일의 파일을 여기서 사용할 수 없습니다.</value>
+  </data>
+  <data name="AiSession_TheAISessionDoesNotExist" xml:space="preserve">
+    <value>AI 세션이 없습니다.</value>
+  </data>
+  <data name="AiSession_TheAISessionBelongsToAnother" xml:space="preserve">
+    <value>AI 세션은 다른 사용자의 것입니다.</value>
+  </data>
+  <data name="AtlasContext_TheProfileHasWordsTheAI" xml:space="preserve">
+    <value>프로필은 {0}단어입니다: AI는 처음 {1}단어만 받습니다.</value>
+  </data>
+  <data name="AtlasContext_ThereAreProfilesKNoteUsesThe" xml:space="preserve">
+    <value>프로필이 {0}개 있습니다: KNote는 가장 오래된 #{1}을(를) 사용합니다.</value>
+  </data>
+  <data name="AtlasContext_TheProfileIsWrittenInHTML" xml:space="preserve">
+    <value>프로필이 HTML로 작성되어 있습니다: 폴더와 유형은 Markdown 프로필에서만 채울 수 있습니다.</value>
+  </data>
+  <data name="AtlasContext_ThereAreGlossariesKNoteUsesThe" xml:space="preserve">
+    <value>용어집이 {0}개 있습니다: KNote는 가장 오래된 #{1}을(를) 사용합니다.</value>
+  </data>
+  <data name="AtlasContext_TheTaskHasActiveNotesKNote" xml:space="preserve">
+    <value>작업 «{0}»에 활성 노트가 {1}개 있습니다: KNote는 가장 오래된 #{2}을(를) 사용합니다.</value>
+  </data>
+  <data name="AtlasContext_IsNotATaskOfKNote" xml:space="preserve">
+    <value>«{0}»은(는) KNote Atlas의 작업이 아닙니다.</value>
+  </data>
+  <data name="ChatRoom_TheTopicOfTheThreadIs" xml:space="preserve">
+    <value>스레드 주제가 필요합니다.</value>
+  </data>
+  <data name="ChatRoom_TheTopicOfTheThreadCan" xml:space="preserve">
+    <value>스레드 주제는 {0}자를 넘을 수 없습니다.</value>
+  </data>
+  <data name="ChatRoom_TheMessageIsRequired" xml:space="preserve">
+    <value>메시지가 필요합니다.</value>
+  </data>
+  <data name="ChatRoom_TheThreadOfTheMessageIs" xml:space="preserve">
+    <value>메시지의 스레드가 필요합니다.</value>
+  </data>
+  <data name="ChatRoom_TheMessageIsEmpty" xml:space="preserve">
+    <value>메시지가 비어 있습니다.</value>
+  </data>
+  <data name="ChatRoom_TheMessageCanTBeLonger" xml:space="preserve">
+    <value>메시지는 {0}자를 넘을 수 없습니다.</value>
+  </data>
+  <data name="ChatRoom_TheImageIsRequired" xml:space="preserve">
+    <value>이미지가 필요합니다.</value>
+  </data>
+  <data name="ChatRoom_TheThreadOfTheImageIs" xml:space="preserve">
+    <value>이미지의 스레드가 필요합니다.</value>
+  </data>
+  <data name="ChatRoom_TheImageIsEmpty" xml:space="preserve">
+    <value>이미지가 비어 있습니다.</value>
+  </data>
+  <data name="ChatRoom_TheImageIsTooBigMB" xml:space="preserve">
+    <value>이미지가 너무 큽니다: 최대 {0:0.#}MB입니다.</value>
+  </data>
+  <data name="ChatRoom_TheChatRoomThreadDoesNot" xml:space="preserve">
+    <value>채팅방 스레드가 없습니다.</value>
+  </data>
+  <data name="Folder_TheFoldersOfHomeCouldNot" xml:space="preserve">
+    <value>Home의 폴더를 읽을 수 없습니다.</value>
+  </data>
+  <data name="Folder_UnrecognizedNotesOrder" xml:space="preserve">
+    <value>인식할 수 없는 노트 정렬: '{0}'.</value>
+  </data>
+  <data name="Folder_IsTheDefaultFolderItCannot" xml:space="preserve">
+    <value>{0}은(는) 기본 폴더입니다. 지울 수 없습니다.</value>
+  </data>
+  <data name="Folder_ThisFolderHasChildFoldersDelete" xml:space="preserve">
+    <value>이 폴더에는 하위 폴더가 있습니다. 삭제할 수 없습니다.</value>
+  </data>
+  <data name="Folder_ThisFolderHasNotesDeleteIs" xml:space="preserve">
+    <value>이 폴더에는 노트가 있습니다. 삭제할 수 없습니다.</value>
+  </data>
+  <data name="History_UnknownFolder" xml:space="preserve">
+    <value>(알 수 없는 폴더)</value>
+  </data>
+  <data name="History_DeletedType" xml:space="preserve">
+    <value>(삭제된 유형)</value>
+  </data>
+  <data name="History_DeletedAttribute" xml:space="preserve">
+    <value>(삭제된 특성)</value>
+  </data>
+  <data name="History_ThisChangeDidnTTouchThe" xml:space="preserve">
+    <value>이 변경은 노트 자체의 데이터를 건드리지 않았습니다: 비교할 것이 없습니다.</value>
+  </data>
+  <data name="History_TheNoteNoLongerExistsIt" xml:space="preserve">
+    <value>노트가 더 이상 없습니다: 현재 노트와 비교할 수 없습니다.</value>
+  </data>
+  <data name="History_TheCopyOfTheNoteBefore" xml:space="preserve">
+    <value>이 변경 전 노트의 사본은 더 이상 보관되지 않습니다: 현재 노트와 비교합니다.</value>
+  </data>
+  <data name="History_ThisVersion" xml:space="preserve">
+    <value>이 버전</value>
+  </data>
+  <data name="History_BeforeTheChange" xml:space="preserve">
+    <value>변경 전</value>
+  </data>
+  <data name="History_TheNoteNow" xml:space="preserve">
+    <value>현재 노트</value>
+  </data>
+  <data name="History_AfterTheChange" xml:space="preserve">
+    <value>변경 후</value>
+  </data>
+  <data name="History_TheNoteWasDeletedItIs" xml:space="preserve">
+    <value>노트가 삭제되었습니다: «삭제된 노트»에서 복구합니다.</value>
+  </data>
+  <data name="History_ThisIsHowTheNoteIs" xml:space="preserve">
+    <value>지금 노트는 이 상태입니다: 복원할 것이 없습니다.</value>
+  </data>
+  <data name="History_TheNoteWasAlreadyAsIn" xml:space="preserve">
+    <value>노트가 이미 그 버전과 같았습니다.</value>
+  </data>
+  <data name="History_TheTypeOfThatVersionNo" xml:space="preserve">
+    <value>그 버전의 유형이 더 이상 없습니다: 노트는 유형을 유지합니다.</value>
+  </data>
+  <data name="History_1AttributeOfThatVersionNo" xml:space="preserve">
+    <value>해당 버전의 특성 1개가 더 이상 없거나 노트 유형이 아닙니다: 복원되지 않았습니다.</value>
+  </data>
+  <data name="History_AttributesOfThatVersionNoLonger" xml:space="preserve">
+    <value>해당 버전의 특성 중 {0}개가 더 이상 없거나 노트 유형이 아닙니다: 복원되지 않았습니다.</value>
+  </data>
+  <data name="History_ThisNoteIsNotAmongThe" xml:space="preserve">
+    <value>이 노트는 복구할 수 있는 삭제된 노트에 없습니다.</value>
+  </data>
+  <data name="History_ItsTasksResourcesAlarmsAndRelations" xml:space="preserve">
+    <value>해당 작업, 리소스, 알람, 관계는 복구되지 않습니다.</value>
+  </data>
+  <data name="History_TheFolderOfTheNoteNo" xml:space="preserve">
+    <value>노트의 폴더도, Home 폴더도 더 이상 없습니다.</value>
+  </data>
+  <data name="History_ItsFolderNoLongerExistsIt" xml:space="preserve">
+    <value>해당 폴더가 더 이상 없습니다: {0}에 있습니다.</value>
+  </data>
+  <data name="History_ItsTypeNoLongerExistsIt" xml:space="preserve">
+    <value>해당 유형이 더 이상 없습니다: 유형이 없습니다.</value>
+  </data>
+  <data name="History_1AttributeOfItNoLonger" xml:space="preserve">
+    <value>특성 1개가 더 이상 없거나 해당 유형이 아닙니다: 복구되지 않았습니다.</value>
+  </data>
+  <data name="History_AttributesOfItNoLongerExist" xml:space="preserve">
+    <value>특성 중 {0}개가 더 이상 없거나 해당 유형이 아닙니다: 복구되지 않았습니다.</value>
+  </data>
+  <data name="History_ItsNumberIsNowAnotherNote" xml:space="preserve">
+    <value>번호 #{0}은(는) 이제 다른 노트의 것입니다: 이 노트는 #{1}입니다.</value>
+  </data>
+  <data name="History_TheRetentionOfTheHistoryIs" xml:space="preserve">
+    <value>기록 보존이 필요합니다.</value>
+  </data>
+  <data name="Jobs_TheSettingsOfTheBackgroundJobs" xml:space="preserve">
+    <value>백그라운드 작업 설정이 필요합니다.</value>
+  </data>
+  <data name="KAttribute_AnAttributeNamedAlreadyExists" xml:space="preserve">
+    <value>"{0}"(이)라는 특성이 이미 있습니다.</value>
+  </data>
+  <data name="KAttribute_CanTDeleteThisAttributeNote" xml:space="preserve">
+    <value>이 특성을 삭제할 수 없습니다: 노트 {0}개가 아직 사용 중입니다.</value>
+  </data>
+  <data name="Knowledge_TheCardToWriteIsRequired" xml:space="preserve">
+    <value>작성할 카드가 필요합니다.</value>
+  </data>
+  <data name="Knowledge_TheAIWroteNothing" xml:space="preserve">
+    <value>AI가 아무것도 쓰지 않았습니다.</value>
+  </data>
+  <data name="Knowledge_TheModelThatWroteTheCard" xml:space="preserve">
+    <value>카드를 쓴 모델이 필요합니다.</value>
+  </data>
+  <data name="Knowledge_TheContradictionToMarkIsRequired" xml:space="preserve">
+    <value>표시할 모순이 필요합니다.</value>
+  </data>
+  <data name="Knowledge_TheCommentIsTooLongAt" xml:space="preserve">
+    <value>댓글이 너무 깁니다: 최대 {0}자입니다.</value>
+  </data>
+  <data name="Knowledge_ItIsNotACardOf" xml:space="preserve">
+    <value>지식 베이스의 카드가 아닙니다.</value>
+  </data>
+  <data name="Knowledge_NoNoteTalksAboutTheSubject" xml:space="preserve">
+    <value>카드 주제에 관한 노트가 없습니다: 이름을 변경하거나 시작할 노트를 지정하세요.</value>
+  </data>
+  <data name="Knowledge_WasEditedByHandKNoteDoesn" xml:space="preserve">
+    <value>«{0}»이(가) 수동으로 편집되었습니다: KNote는 더 이상 스스로 다시 쓰지 않습니다. «다시 쓰기»로 다시 쓰거나(이전 버전은 기록에 남음), KNote가 절대 변경하지 않는 «People's notes»에 쓰세요.</value>
+  </data>
+  <data name="Knowledge_IsArchivedItIsNotWritten" xml:space="preserve">
+    <value>«{0}»은(는) 보관되었습니다: 다시 작성되지 않습니다.</value>
+  </data>
+  <data name="Knowledge_TheMaintenanceOfTheKnowledgeBase" xml:space="preserve">
+    <value>지식 베이스 유지 관리는 카드를 다시 쓰지 않습니다: «다시 쓰기»는 사람만 요청합니다.</value>
+  </data>
+  <data name="Knowledge_NothingChangedSinceIsUpTo" xml:space="preserve">
+    <value>{0:yyyy-MM-dd HH:mm} 이후 변경된 것이 없습니다: «{1}»은(는) 최신 상태입니다. «다시 작성»하면 모든 노트에서 다시 작성합니다.</value>
+  </data>
+  <data name="Knowledge_ThereIsNoNoteToStart" xml:space="preserve">
+    <value>시작할 노트 #{0}이(가) 없습니다(또는 KNote의 노트입니다).</value>
+  </data>
+  <data name="Knowledge_TheCardNoLongerHasThat" xml:space="preserve">
+    <value>카드에 더 이상 그 모순이 없습니다: 그동안 다시 작성되었습니다.</value>
+  </data>
+  <data name="Knowledge_WasWrittenAgainMeanwhileBringIt" xml:space="preserve">
+    <value>«{0}»이(가) 그동안 다시 작성되었습니다: 다시 업데이트하세요.</value>
+  </data>
+  <data name="Knowledge_LostTheHiddenDataKNoteKeeps" xml:space="preserve">
+    <value>«{0}»이(가) KNote가 시작 부분에 보관하는 숨겨진 데이터를 잃었습니다(사람이 편집함): «다시 쓰기»로 이를 포함해 다시 씁니다.</value>
+  </data>
+  <data name="Knowledge_ChooseACandidateOrASaved" xml:space="preserve">
+    <value>노트를 추가할 후보나 저장된 추출을 선택하세요.</value>
+  </data>
+  <data name="Knowledge_HasAllThoseNotesAlready" xml:space="preserve">
+    <value>«{0}»에는 이미 해당 노트가 모두 있습니다.</value>
+  </data>
+  <data name="Knowledge_HasNotesChosenByPeopleAlready" xml:space="preserve">
+    <value>«{0}»에는 이미 사람이 선택한 노트가 {1}개 있으며, 이는 카드가 읽는 최대치입니다: 더 추가할 수 없습니다.</value>
+  </data>
+  <data name="Knowledge_IsAsKNoteWroteItThere" xml:space="preserve">
+    <value>«{0}»은(는) KNote가 작성한 그대로입니다: 유지할 편집이 없습니다.</value>
+  </data>
+  <data name="Note_TheFolderIsNotOneOf" xml:space="preserve">
+    <value>폴더가 Home의 폴더가 아닙니다.</value>
+  </data>
+  <data name="Note_TheResourceFileCouldnTBe" xml:space="preserve">
+    <value>리소스 파일을 서버에 저장할 수 없습니다(서버 로그 참조: 리소스 폴더에 권한이 없을 수 있음).</value>
+  </data>
+  <data name="Note_TheResourceAndItsFileAre" xml:space="preserve">
+    <value>리소스와 그 파일이 필요합니다.</value>
+  </data>
+  <data name="Note_TheNoteOfTheResourceIs" xml:space="preserve">
+    <value>리소스의 노트가 필요합니다.</value>
+  </data>
+  <data name="Note_TheNameOfTheFileIs" xml:space="preserve">
+    <value>파일 이름이 필요합니다.</value>
+  </data>
+  <data name="Note_TheNoteOfTheResourceDoes" xml:space="preserve">
+    <value>리소스의 노트가 없습니다.</value>
+  </data>
+  <data name="Note_TheFolderOfTheResourcesIs" xml:space="preserve">
+    <value>리소스 폴더가 서버에 구성되지 않았습니다.</value>
+  </data>
+  <data name="Note_TheFileIsTooBigAt" xml:space="preserve">
+    <value>파일이 너무 큽니다: 최대 {0}입니다.</value>
+  </data>
+  <data name="Note_TheFileIsEmpty" xml:space="preserve">
+    <value>파일이 비어 있습니다.</value>
+  </data>
+  <data name="Note_AdditionalTextForTheAlarm" xml:space="preserve">
+    <value>(알람의 추가 텍스트)</value>
+  </data>
+  <data name="Note_ThisTypeOfRelationIsKNote" xml:space="preserve">
+    <value>이 관계 유형은 KNote의 것입니다(제안용): 다른 유형을 선택하세요.</value>
+  </data>
+  <data name="Note_TheseNotesAreAlreadyTracedWith" xml:space="preserve">
+    <value>이 노트들은 이미 같은 유형으로 연결되어 있습니다(관계는 한 번만 추가할 수 있습니다).</value>
+  </data>
+  <data name="Note_TheRangeOfDatesOfThe" xml:space="preserve">
+    <value>달력의 날짜 범위가 올바르지 않습니다.</value>
+  </data>
+  <data name="NoteType_CanTDeleteThisNoteType" xml:space="preserve">
+    <value>이 노트 유형을 삭제할 수 없습니다: 노트 {0}개가 아직 사용 중입니다.</value>
+  </data>
+  <data name="Relations_TheLimitOfTheSuggestedRelations" xml:space="preserve">
+    <value>제안된 관계의 한도가 필요합니다.</value>
+  </data>
+  <data name="Relations_TheNoteIsRequired" xml:space="preserve">
+    <value>노트가 필요합니다.</value>
+  </data>
+  <data name="Relations_TheSuggestionToConfirmIsRequired" xml:space="preserve">
+    <value>확인할 제안이 필요합니다.</value>
+  </data>
+  <data name="Relations_TheSuggestionToDismissIsRequired" xml:space="preserve">
+    <value>무시할 제안이 필요합니다.</value>
+  </data>
+  <data name="ResourceContent_ItIsNotAPhotoKNote" xml:space="preserve">
+    <value>KNote가 설명할 수 있는 사진이 아닙니다(PNG, JPEG, GIF 또는 WEBP).</value>
+  </data>
+  <data name="ResourceContent_ItsDescriptionIsLockedTheAI" xml:space="preserve">
+    <value>설명이 잠겨 있습니다: AI가 변경하지 않습니다.</value>
+  </data>
+  <data name="ResourceContent_TheResourceIsRequired" xml:space="preserve">
+    <value>리소스가 필요합니다.</value>
+  </data>
+  <data name="ResourceContent_TheModelThatWroteTheDescription" xml:space="preserve">
+    <value>설명을 쓴 모델이 필요합니다.</value>
+  </data>
+  <data name="ResourceContent_TheAIGaveNoDescription" xml:space="preserve">
+    <value>AI가 설명을 제공하지 않았습니다.</value>
+  </data>
+  <data name="ResourceContent_ItsDescriptionChangedOrWasLocked" xml:space="preserve">
+    <value>AI가 작성하는 동안 설명이 변경되었거나 잠겼습니다: 작성되지 않았습니다.</value>
+  </data>
+  <data name="ResourceContent_ChooseWhatToProcess" xml:space="preserve">
+    <value>처리할 대상을 선택하세요.</value>
+  </data>
+  <data name="ResourceContent_TheRunIsNotValid" xml:space="preserve">
+    <value>실행이 올바르지 않습니다.</value>
+  </data>
+  <data name="ResourceContent_ItIsNotADocumentKNote" xml:space="preserve">
+    <value>KNote가 읽는 문서가 아닙니다(PDF, DOCX, ODT, TXT 또는 MD).</value>
+  </data>
+  <data name="ResourceContent_ThisInstallationCanTReadDocuments" xml:space="preserve">
+    <value>이 설치는 문서를 읽을 수 없습니다.</value>
+  </data>
+  <data name="ResourceContent_TheResourceAndThePageAre" xml:space="preserve">
+    <value>리소스와 페이지가 필요합니다.</value>
+  </data>
+  <data name="ResourceContent_OnlyThePagesOfAPDF" xml:space="preserve">
+    <value>PDF의 페이지만 확인할 수 있습니다.</value>
+  </data>
+  <data name="ResourceContent_TheResourcesOfKNoteSOwn" xml:space="preserve">
+    <value>KNote 자체 노트의 리소스는 설명하지 않습니다.</value>
+  </data>
+  <data name="ResourceContent_ItIsNotAPhotoPNG" xml:space="preserve">
+    <value>사진이 아닙니다(PNG, JPEG, GIF 또는 WEBP).</value>
+  </data>
+  <data name="ResourceContent_OnlyThePagesOfAPDF2" xml:space="preserve">
+    <value>PDF의 페이지만 받아쓰기됩니다.</value>
+  </data>
+  <data name="ResourceContent_TheTranscriptionIsRequiredEmptyFor" xml:space="preserve">
+    <value>전사 내용이 필요합니다(텍스트가 없는 페이지는 비워 둠).</value>
+  </data>
+  <data name="ResourceContent_ItsFileWasReplacedWhileThe" xml:space="preserve">
+    <value>페이지를 받아쓰는 동안 파일이 교체되었습니다: 보관되지 않았습니다.</value>
+  </data>
+  <data name="ResourceContent_ItsFileWasReplacedWhileIt" xml:space="preserve">
+    <value>읽는 동안 파일이 교체되었습니다: 다시 읽으세요.</value>
+  </data>
+  <data name="ResourceContent_ItsFileWasReplacedWhileIt2" xml:space="preserve">
+    <value>읽는 동안 파일이 교체되었습니다: 다시 시도하세요.</value>
+  </data>
+  <data name="ResourceContent_TheResourceDoesNotExist" xml:space="preserve">
+    <value>리소스가 없습니다.</value>
+  </data>
+  <data name="SavedFilter_TheFilterToSaveIsRequired" xml:space="preserve">
+    <value>저장할 필터가 필요합니다.</value>
+  </data>
+  <data name="SemanticSearch_TheRunOfTheSemanticIndex" xml:space="preserve">
+    <value>의미 인덱스 실행이 필요합니다.</value>
+  </data>
+  <data name="SemanticSearch_TheLimitsOfTheUpdateOf" xml:space="preserve">
+    <value>의미 인덱스 업데이트의 한도가 필요합니다.</value>
+  </data>
+  <data name="SemanticSearch_TheLimitOfTheMaintenanceOf" xml:space="preserve">
+    <value>의미 인덱스 유지 관리의 한도가 필요합니다.</value>
+  </data>
+  <data name="SemanticSearch_TheIndexToRemoveIsRequired" xml:space="preserve">
+    <value>제거할 인덱스가 필요합니다.</value>
+  </data>
+  <data name="SemanticSearch_TheIndexIsTheOneOf" xml:space="preserve">
+    <value>인덱스 {0}은(는) 저장소 임베딩 모델의 인덱스입니다: 제거되지 않고 다시 빌드됩니다.</value>
+  </data>
+  <data name="SemanticSearch_TheTextToSearchIsRequired" xml:space="preserve">
+    <value>검색할 텍스트가 필요합니다.</value>
+  </data>
+  <data name="SemanticSearch_TheTextToSearchIsLonger" xml:space="preserve">
+    <value>검색할 텍스트가 {0}자보다 깁니다.</value>
+  </data>
+  <data name="SemanticSearch_TheModelCouldNotCalculateThe" xml:space="preserve">
+    <value>모델 {0}이(가) 검색 벡터를 계산할 수 없습니다: {1}</value>
+  </data>
+  <data name="SemanticSearchEvaluation_RowTheNoteDoesNotExist" xml:space="preserve">
+    <value>행 {0}: 노트 #{1}이(가) 없습니다.</value>
+  </data>
+  <data name="SemanticSearchEvaluation_TheTestQueryIsRequired" xml:space="preserve">
+    <value>테스트 쿼리가 필요합니다.</value>
+  </data>
+  <data name="SemanticSearchEvaluation_TheTestQueryHasNoExpected" xml:space="preserve">
+    <value>테스트 쿼리에 예상 노트가 없습니다.</value>
+  </data>
+  <data name="SemanticSearchEvaluation_TheReportIsRequired" xml:space="preserve">
+    <value>보고서가 필요합니다.</value>
+  </data>
+  <data name="Summary_TheDocumentIsRequired" xml:space="preserve">
+    <value>문서가 필요합니다.</value>
+  </data>
+  <data name="Summary_TheAIGaveNoSummary" xml:space="preserve">
+    <value>AI가 요약을 제공하지 않았습니다.</value>
+  </data>
+  <data name="Summary_TheModelThatWroteTheSummary" xml:space="preserve">
+    <value>요약을 쓴 모델이 필요합니다.</value>
+  </data>
+  <data name="Summary_TheModelThatTranslatedIsRequired" xml:space="preserve">
+    <value>번역한 모델이 필요합니다.</value>
+  </data>
+  <data name="Summary_ThePartOfTheTranslationIs" xml:space="preserve">
+    <value>번역의 부분이 올바르지 않습니다.</value>
+  </data>
+  <data name="Summary_ThePeriodOfTheSelectionIs" xml:space="preserve">
+    <value>선택 기간이 필요합니다.</value>
+  </data>
+  <data name="Summary_ThePeriodOfTheSummaryIs" xml:space="preserve">
+    <value>요약 기간이 필요합니다.</value>
+  </data>
+  <data name="Summary_TheRequestOfTheExtractionIs" xml:space="preserve">
+    <value>추출 요청이 필요합니다.</value>
+  </data>
+  <data name="Summary_TheConceptsOfTheExtractionAre" xml:space="preserve">
+    <value>추출의 개념이 필요합니다.</value>
+  </data>
+  <data name="Summary_TheModelThatWroteTheExtraction" xml:space="preserve">
+    <value>추출을 쓴 모델이 필요합니다.</value>
+  </data>
+  <data name="Summary_TheDocumentHasNoTextTo" xml:space="preserve">
+    <value>문서에 요약할 텍스트가 없습니다: 스캔한 문서라면 먼저 페이지를 전사하세요.</value>
+  </data>
+  <data name="Summary_TheDocumentWasReplacedWhileIt" xml:space="preserve">
+    <value>처리 중에 문서가 교체되었습니다: 아무것도 저장되지 않았습니다.</value>
+  </data>
+  <data name="Summary_TheLanguageOfTheTranslationIs" xml:space="preserve">
+    <value>번역 언어가 필요합니다.</value>
+  </data>
+  <data name="Summary_TheTranslationIsNotWhereIt" xml:space="preserve">
+    <value>번역이 멈춘 위치에 있지 않습니다(노트나 문서가 변경됨): 다시 시작하세요.</value>
+  </data>
+  <data name="Summary_ItIsNotAnExtractionOf" xml:space="preserve">
+    <value>머리글이 있는 지식 추출이 아닙니다: 업데이트할 수 없습니다.</value>
+  </data>
+  <data name="Summary_TheSchedulesAreNotValid" xml:space="preserve">
+    <value>일정이 올바르지 않습니다.</value>
+  </data>
+  <data name="Summary_ItsFolderNoLongerExists" xml:space="preserve">
+    <value>«{0}»: 해당 폴더가 더 이상 없습니다.</value>
+  </data>
+  <data name="Summary_TheScheduleNoLongerExists" xml:space="preserve">
+    <value>일정이 더 이상 없습니다.</value>
+  </data>
+  <data name="Summary_TheScheduleCouldNotBeMarked" xml:space="preserve">
+    <value>일정을 지금 실행하도록 표시할 수 없습니다: 다시 시도하세요.</value>
+  </data>
+  <data name="Summary_TheJobIsTurnedOffIn" xml:space="preserve">
+    <value>작업 «{0}»이(가) 이 저장소에서 꺼져 있습니다(백그라운드 작업 › 예약됨): 작업을 켜면 실행됩니다.</value>
+  </data>
+  <data name="Summary_ItIsMadeWhenItHas" xml:space="preserve">
+    <value>{0}: 있을 때 만들어집니다.</value>
+  </data>
+  <data name="Summary_ItIsMadeByAtIts" xml:space="preserve">
+    <value>다음 실행 시 {1}분 이내에 {0}에서 만듭니다.</value>
+  </data>
+  <data name="Summary_TheResultOfTheScheduledSummary" xml:space="preserve">
+    <value>예약된 요약의 결과를 보관할 수 없습니다.</value>
+  </data>
+  <data name="SystemValues_TheRepositoryHasNoValid" xml:space="preserve">
+    <value>저장소에 유효한 {0}이(가) 없습니다.</value>
+  </data>
+  <data name="SystemValues_TheRepositoryHasNo" xml:space="preserve">
+    <value>저장소에 {0}이(가) 없습니다.</value>
+  </data>
+  <data name="SystemValues_TheMarkOfTheCitationsIs" xml:space="preserve">
+    <value>인용 표시는 "{0}" 또는 1~{1}개의 문자 뒤에 "#"를 붙인 것입니다(예: KN#).</value>
+  </data>
+  <data name="SystemValues_TheRepositoryNameIsRequired" xml:space="preserve">
+    <value>저장소 이름이 필요합니다.</value>
+  </data>
+  <data name="SystemValues_TheRepositoryNameCannotBeLonger" xml:space="preserve">
+    <value>저장소 이름은 {0}자를 넘을 수 없습니다.</value>
+  </data>
+  <data name="SystemValues_TheRepositorySAIModelsAre" xml:space="preserve">
+    <value>저장소 AI 모델이 필요합니다.</value>
+  </data>
+  <data name="SystemValues_TheSystemValueIsManagedBy" xml:space="preserve">
+    <value>시스템 값 {0}/{1}은(는) {2}이(가) 관리하므로 이 방법으로 변경하거나 삭제할 수 없습니다.</value>
+  </data>
+  <data name="User_UserNotAuthenticated" xml:space="preserve">
+    <value>인증되지 않은 사용자</value>
+  </data>
+  <data name="User_TheUserIsNotRegistered" xml:space="preserve">
+    <value>사용자 '{0}'은(는) 등록되어 있지 않습니다.</value>
+  </data>
+  <data name="User_ThereIsNoUserToSend" xml:space="preserve">
+    <value>링크를 보낼 사용자가 없습니다.</value>
+  </data>
+  <data name="User_TheLinkToSetANew" xml:space="preserve">
+    <value>새 암호를 설정하는 링크가 유효하지 않거나 만료되었습니다. 새 링크를 요청하세요.</value>
+  </data>
+  <data name="User_UsernameIsAlreadyTaken" xml:space="preserve">
+    <value>사용자 이름 "{0}"은(는) 이미 사용 중입니다.</value>
+  </data>
+  <data name="User_EmailIsAlreadyInUse" xml:space="preserve">
+    <value>이메일 "{0}"은(는) 이미 사용 중입니다.</value>
+  </data>
+  <data name="User_ThereIsNoUserSignedIn" xml:space="preserve">
+    <value>로그인한 사용자가 없습니다.</value>
+  </data>
+  <data name="User_TheUserIsDisabledInThe" xml:space="preserve">
+    <value>사용자 '{0}'은(는) 저장소 '{1}'에서 사용 중지되어 있습니다.</value>
+  </data>
+  <data name="User_TheCurrentPasswordIsNotCorrect" xml:space="preserve">
+    <value>현재 암호가 올바르지 않습니다. 이메일을 변경하려면 필요합니다.</value>
+  </data>
+  <data name="User_ThePasswordsAreRequired" xml:space="preserve">
+    <value>암호가 필요합니다.</value>
+  </data>
+  <data name="User_TheCurrentPasswordIsNotCorrect2" xml:space="preserve">
+    <value>현재 암호가 올바르지 않습니다.</value>
+  </data>
+  <data name="User_TheNewPasswordMustBeDifferent" xml:space="preserve">
+    <value>새 암호는 현재 암호와 달라야 합니다.</value>
+  </data>
+  <data name="HistoryPurge_EmptiedOneCopy" xml:space="preserve">
+    <value>노트 1개의 사본 1개를 비웠습니다</value>
+  </data>
+  <data name="HistoryPurge_EmptiedCopiesOfOneNote" xml:space="preserve">
+    <value>노트 1개의 사본 {0}개를 비웠습니다</value>
+  </data>
+  <data name="HistoryPurge_EmptiedCopiesOfNotes" xml:space="preserve">
+    <value>노트 {1}개의 사본 {0}개를 비웠습니다</value>
+  </data>
+  <data name="HistoryPurge_OneDeletedNoteEmptied" xml:space="preserve">
+    <value>삭제된 노트 1개 영구 삭제됨</value>
+  </data>
+  <data name="HistoryPurge_DeletedNotesEmptied" xml:space="preserve">
+    <value>삭제된 노트 {0}개 비움</value>
+  </data>
+  <data name="HistoryPurge_OneJobRowRemoved" xml:space="preserve">
+    <value>작업 행 1개 제거됨</value>
+  </data>
+  <data name="HistoryPurge_JobRowsRemoved" xml:space="preserve">
+    <value>작업 행 {0}개 제거됨</value>
+  </data>
+  <data name="IndexRefresh_OneNoteUpToDate" xml:space="preserve">
+    <value>노트 1개 업데이트됨</value>
+  </data>
+  <data name="IndexRefresh_NotesUpToDate" xml:space="preserve">
+    <value>노트 {0}개 업데이트됨</value>
+  </data>
+  <data name="Outcome_Failed" xml:space="preserve">
+    <value>{0}개 실패</value>
+  </data>
+  <data name="Outcome_FailedNoMessage" xml:space="preserve">
+    <value>실패</value>
+  </data>
+  <data name="Outcome_OneNoteIndexed" xml:space="preserve">
+    <value>노트 1개 색인됨</value>
+  </data>
+  <data name="Outcome_NotesIndexed" xml:space="preserve">
+    <value>노트 {0}개 인덱싱됨</value>
+  </data>
+  <data name="Outcome_OneNoteIndexedAgain" xml:space="preserve">
+    <value>노트 1개 다시 색인됨</value>
+  </data>
+  <data name="Outcome_NotesIndexedAgain" xml:space="preserve">
+    <value>노트 {0}개 다시 인덱싱됨</value>
+  </data>
+  <data name="Outcome_OnePhotoDescribed" xml:space="preserve">
+    <value>사진 1장 설명함</value>
+  </data>
+  <data name="Outcome_PhotosDescribed" xml:space="preserve">
+    <value>사진 {0}장 설명됨</value>
+  </data>
+  <data name="Outcome_OneDocumentRead" xml:space="preserve">
+    <value>문서 1개 읽음</value>
+  </data>
+  <data name="Outcome_DocumentsRead" xml:space="preserve">
+    <value>문서 {0}개 읽음</value>
+  </data>
+  <data name="Outcome_OnePageTranscribed" xml:space="preserve">
+    <value>1페이지 받아쓰기함</value>
+  </data>
+  <data name="Outcome_PagesTranscribed" xml:space="preserve">
+    <value>페이지 {0}개 전사됨</value>
+  </data>
+  <data name="Outcome_OneDocumentSummarized" xml:space="preserve">
+    <value>문서 1개 요약함</value>
+  </data>
+  <data name="Outcome_DocumentsSummarized" xml:space="preserve">
+    <value>문서 {0}개 요약됨</value>
+  </data>
+  <data name="Outcome_Translation" xml:space="preserve">
+    <value>번역</value>
+  </data>
+  <data name="Outcome_PeriodSummary" xml:space="preserve">
+    <value>기간 요약</value>
+  </data>
+  <data name="Outcome_Extraction" xml:space="preserve">
+    <value>추출</value>
+  </data>
+  <data name="Outcome_KnowledgeCard" xml:space="preserve">
+    <value>지식 카드</value>
+  </data>
+  <data name="Outcome_ExtendedSummary" xml:space="preserve">
+    <value>확장 요약</value>
+  </data>
+  <data name="Outcome_WhatOfFile" xml:space="preserve">
+    <value>{0}/{1}</value>
+  </data>
+  <data name="Outcome_WhatNote" xml:space="preserve">
+    <value>{0}: 노트 #{1}</value>
+  </data>
+  <data name="Outcome_WhatNoteCanceled" xml:space="preserve">
+    <value>{0}: 노트 #{1}(취소됨)</value>
+  </data>
+  <data name="History_FolderGoneStaysIn" xml:space="preserve">
+    <value>그 버전의 폴더가 더 이상 없습니다: 노트는 {0}에 남습니다.</value>
+  </data>
+  <data name="History_FolderGoneStaysInItsFolder" xml:space="preserve">
+    <value>그 버전의 폴더가 더 이상 없습니다: 노트는 자신의 폴더에 남습니다.</value>
+  </data>
+  <data name="ChatRoom_OnlyImages" xml:space="preserve">
+    <value>이미지만 보낼 수 있습니다({0}).</value>
+  </data>
+  <data name="User_InUseMessages" xml:space="preserve">
+    <value>알림/메시지 {0}개</value>
+  </data>
+  <data name="User_InUseWindows" xml:space="preserve">
+    <value>열린 노트 창 {0}개</value>
+  </data>
+  <data name="User_InUseTasks" xml:space="preserve">
+    <value>작업 {0}개</value>
+  </data>
+  <data name="User_CannotDeleteInUse" xml:space="preserve">
+    <value>이 사용자를 삭제할 수 없습니다: {0}에서 아직 참조합니다.</value>
+  </data>
+</root>

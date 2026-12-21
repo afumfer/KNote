@@ -17,21 +17,21 @@
 <KntIndexHeader Section="KntSections.QuickSearch">
     <IndexMenu>
         <RadzenMenu>
-            <RadzenMenuItem Text="New note" Icon="post_add"  Click="OnNew"></RadzenMenuItem>
+            <RadzenMenuItem Text="@WebTexts.NoteWebApi_NewNote" Icon="post_add"  Click="OnNew"></RadzenMenuItem>
             @if (ResourcesShown)
             {
                 @* The photos or the documents found (4.6b): their notes, but no printing (the reports are of notes). *@
-                <RadzenMenuItem Text="Edit note ..." Icon="edit" Disabled="@(selectedHit == null)" Click="@(() => OnOpenNote(selectedHit!))"></RadzenMenuItem>
+                <RadzenMenuItem Text="@WebTexts.NotesFilter_EditNote" Icon="edit" Disabled="@(selectedHit == null)" Click="@(() => OnOpenNote(selectedHit!))"></RadzenMenuItem>
                 <NotesUtilsMenu Changed="OnNotesRecovered" />
                 <NotesViewOptionsMenu Grid="null" Changed="StateHasChanged" />
             }
             else
             {
-                <RadzenMenuItem Text="Edit note ..." Icon="edit" Disabled="@(!(notesGrid?.HasCurrent ?? false))" Click="@(() => notesGrid!.EditCurrentAsync())"></RadzenMenuItem>
-                <RadzenMenuItem Text="Delete note ..." Icon="delete" Disabled="@(!(notesGrid?.HasCurrent ?? false) || deleting.IsBusy)" Click="@(() => notesGrid!.DeleteCurrentAsync())"></RadzenMenuItem>
+                <RadzenMenuItem Text="@WebTexts.NotesFilter_EditNote" Icon="edit" Disabled="@(!(notesGrid?.HasCurrent ?? false))" Click="@(() => notesGrid!.EditCurrentAsync())"></RadzenMenuItem>
+                <RadzenMenuItem Text="@WebTexts.NotesFilter_DeleteNote" Icon="delete" Disabled="@(!(notesGrid?.HasCurrent ?? false) || deleting.IsBusy)" Click="@(() => notesGrid!.DeleteCurrentAsync())"></RadzenMenuItem>
                 <NotesUtilsMenu Changed="OnNotesRecovered" />
                 <NotesViewOptionsMenu Grid="notesGrid" Changed="StateHasChanged" />
-                <NotesPrintExportMenu Grid="notesGrid" Request="ReportRequest" ListName="@($"Search: {SearchedText()}")" />
+                <NotesPrintExportMenu Grid="notesGrid" Request="ReportRequest" ListName="@(string.Format(WebTexts.NotesSearch_Search, SearchedText()))" />
             }
         </RadzenMenu>
     </IndexMenu>
@@ -40,7 +40,7 @@
 @* The search box and, below, the notes list taking the height left in the window. *@
 <RadzenStack Gap="0.5rem" class="rz-pt-2" Style="height: calc(100vh - 9.5rem)">
     <RadzenStack Orientation="Orientation.Horizontal" AlignItems="AlignItems.Center" Gap="0.5rem">
-        <RadzenFormField Text="Text search" Variant="Variant.Outlined" Style="flex: 1;">
+        <RadzenFormField Text="@WebTexts.NotesSearch_TextSearch" Variant="Variant.Outlined" Style="flex: 1;">
             <Start><RadzenIcon Icon="search" /></Start>
             <ChildContent>
                 <RadzenTextBox @bind-Value="textSearch" Immediate="true" @onkeypress="@((KeyboardEventArgs e) => TopicKeyPress(e))" />
@@ -50,26 +50,26 @@
         @if (meaningAvailable)
         {
             <RadzenSelectBar @bind-Value="searchMode" TValue="EnumNotesSearchMode" Size="ButtonSize.Medium"
-                             MouseEnter="@(args => tooltipService.Open(args, "Words: the notes with these words. Meaning: the notes that talk about it (the 100 most similar)."))">
+                             MouseEnter="@(args => tooltipService.Open(args, WebTexts.NotesSearch_WordsTheNotesWithTheseWords))">
                 <Items>
-                    <RadzenSelectBarItem Text="Words" Value="EnumNotesSearchMode.Words" />
-                    <RadzenSelectBarItem Text="Meaning" Value="EnumNotesSearchMode.Meaning" />
+                    <RadzenSelectBarItem Text="@WebTexts.NotesSearch_Words" Value="EnumNotesSearchMode.Words" />
+                    <RadzenSelectBarItem Text="@WebTexts.NotesSearch_Meaning" Value="EnumNotesSearchMode.Meaning" />
                 </Items>
             </RadzenSelectBar>
             @* By meaning (4.6b): the notes, or the photos or the documents by their own fragments. *@
             @if (searchMode == EnumNotesSearchMode.Meaning)
             {
                 <RadzenSelectBar @bind-Value="resourceKind" TValue="EnumResourceKind" Size="ButtonSize.Medium"
-                                 MouseEnter="@(args => tooltipService.Open(args, "All: the notes. Photos or Documents: the photos or the documents that talk about it, by their own description and text."))">
+                                 MouseEnter="@(args => tooltipService.Open(args, WebTexts.NotesSearch_AllTheNotesPhotosOrDocuments))">
                     <Items>
-                        <RadzenSelectBarItem Text="All" Value="EnumResourceKind.All" />
-                        <RadzenSelectBarItem Text="Photos" Value="EnumResourceKind.Photos" />
-                        <RadzenSelectBarItem Text="Documents" Value="EnumResourceKind.Documents" />
+                        <RadzenSelectBarItem Text="@KntConst.ResourceKind[EnumResourceKind.All]" Value="EnumResourceKind.All" />
+                        <RadzenSelectBarItem Text="@KntConst.ResourceKind[EnumResourceKind.Photos]" Value="EnumResourceKind.Photos" />
+                        <RadzenSelectBarItem Text="@KntConst.ResourceKind[EnumResourceKind.Documents]" Value="EnumResourceKind.Documents" />
                     </Items>
                 </RadzenSelectBar>
             }
         }
-        <RadzenButton Text="Search" Icon="search" Click="OnSearch" ButtonStyle="ButtonStyle.Primary" />
+        <RadzenButton Text="@WebTexts.NotesSearch_Search2" Icon="search" Click="OnSearch" ButtonStyle="ButtonStyle.Primary" />
     </RadzenStack>
 
     @* The options of the search by words (KNote Atlas 4.6a, as ClientWin's): the topic and the tags always. *@
@@ -78,16 +78,16 @@
         <RadzenStack Orientation="Orientation.Horizontal" AlignItems="AlignItems.Center" Gap="1rem" Wrap="FlexWrap.Wrap">
             <RadzenStack Orientation="Orientation.Horizontal" AlignItems="AlignItems.Center" Gap="0.5rem">
                 <RadzenCheckBox Name="SearchInDescription" TValue="bool" @bind-Value="@inDescription" />
-                <RadzenLabel Text="Search in note description" Component="SearchInDescription" />
+                <RadzenLabel Text="@WebTexts.NotesSearch_SearchInNoteDescription" Component="SearchInDescription" />
             </RadzenStack>
             <RadzenStack Orientation="Orientation.Horizontal" AlignItems="AlignItems.Center" Gap="0.5rem">
                 <RadzenCheckBox Name="SearchInNoteTasks" TValue="bool" @bind-Value="@inTasks" />
-                <RadzenLabel Text="Search in note tasks" Component="SearchInNoteTasks" />
+                <RadzenLabel Text="@WebTexts.NotesSearch_SearchInNoteTasks" Component="SearchInNoteTasks" />
             </RadzenStack>
             <RadzenStack Orientation="Orientation.Horizontal" AlignItems="AlignItems.Center" Gap="0.5rem">
                 <RadzenCheckBox Name="SearchInResources" TValue="bool" @bind-Value="@inResources" />
-                <RadzenLabel Text="Search in resources" Component="SearchInResources"
-                             MouseEnter="@(args => tooltipService.Open(args, "Also in the descriptions of the photos and documents, and in the text of the documents (also the transcriptions of the scanned pages)."))" />
+                <RadzenLabel Text="@WebTexts.NotesSearch_SearchInResources" Component="SearchInResources"
+                             MouseEnter="@(args => tooltipService.Open(args, WebTexts.NotesSearch_AlsoInTheDescriptionsOfThe))" />
             </RadzenStack>
         </RadzenStack>
     }
@@ -356,7 +356,7 @@
     // Creating a note needs Staff (KntAccess, checked with no wait before: it opens a window).
     async Task OnNew()
     {
-        if (await access.CheckAsync(AuthenticationState, EnumRoles.Staff, "Creating notes"))
+        if (await access.CheckAsync(AuthenticationState, EnumRoles.Staff, WebTexts.NotesFilter_CreatingNotes))
             await kntWindows.OpenNewAsync();
     }
 
@@ -390,9 +390,9 @@
     async Task DeleteAsync(NoteMinimalDto item)
     {
         var resultDialog = await dialogService.Confirm(
-            $"Are you sure you want delete note - {@item.Topic} - ({@item.NoteNumber})?",
-            "Delete note",
-            new ConfirmOptions() { OkButtonText = "Yes", CancelButtonText = "No" });
+            string.Format(WebTexts.Index_AreYouSureYouWantDelete, @item.Topic, @item.NoteNumber),
+            WebTexts.NoteWebApi_DeleteNote,
+            new ConfirmOptions() { OkButtonText = WebTexts.FolderDialogs_Yes, CancelButtonText = WebTexts.FolderDialogs_No });
 
         if (resultDialog == true)
         {

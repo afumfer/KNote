@@ -3,6 +3,7 @@
 using KNote.Model;
 using KNote.ClientWin.Utils;
 using KNote.Service.Core;
+using KNote.ClientWin.Resources;
 
 namespace KNote.ClientWin.Core;
 
@@ -118,12 +119,12 @@ abstract public class CtrlBase : IDisposable
     private string AccessDeniedMessage(KntAuthorizeAttribute requirement)
     {
         var roleName = KntConst.Roles[requirement.MinimumRole];
-        var useCase = string.IsNullOrEmpty(ControllerName) ? "This option" : $"'{ControllerName}'";
+        var useCase = string.IsNullOrEmpty(ControllerName) ? WinTexts.CtrlBase_ThisOption : $"'{ControllerName}'";
         var repositoryAlias = AuthorizationResource?.RepositoryRef?.Name;
 
         return requirement.Scope == AuthorizationScope.Repository && repositoryAlias != null
-            ? $"{useCase} requires the role '{roleName}' in the repository '{repositoryAlias}'."
-            : $"{useCase} requires the role '{roleName}'.";
+            ? string.Format(WinTexts.CtrlBase_RequiresTheRoleInTheRepository, useCase, roleName, repositoryAlias)
+            : string.Format(WinTexts.CtrlBase_RequiresTheRole, useCase, roleName);
     }
 
     #endregion
@@ -134,7 +135,7 @@ abstract public class CtrlBase : IDisposable
         if (!CheckAccess())
         {
             result = new Result<EControllerResult>(EControllerResult.Error);
-            result.AddErrorMessage("Access denied.");
+            result.AddErrorMessage(WinTexts.CtrlBase_AccessDenied);
         }
         return result;
     }

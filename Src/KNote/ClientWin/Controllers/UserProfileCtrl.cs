@@ -2,6 +2,7 @@ using KNote.ClientWin.Core;
 using KNote.Model;
 using KNote.Model.Dto;
 using KNote.Service.Core;
+using KNote.ClientWin.Resources;
 
 namespace KNote.ClientWin.Controllers;
 
@@ -17,7 +18,7 @@ public class UserProfileCtrl : CtrlEditorBase<IViewEditor<UserProfileDto>, UserP
 
     public UserProfileCtrl(Store store) : base(store)
     {
-        ControllerName = "My profile";
+        ControllerName = WinTexts.UserProfileForm_Text;
     }
 
     #endregion
@@ -60,7 +61,7 @@ public class UserProfileCtrl : CtrlEditorBase<IViewEditor<UserProfileDto>, UserP
             var resProfile = await service.Users.GetProfileAsync();
             if (!resProfile.IsValid)
             {
-                result.AddListErrorMessage(resProfile.ListErrorMessage);
+                result.AddErrors(resProfile);
                 return result;
             }
 
@@ -92,7 +93,7 @@ public class UserProfileCtrl : CtrlEditorBase<IViewEditor<UserProfileDto>, UserP
 
         var msgVal = Model.GetErrorMessage();
         if (string.IsNullOrEmpty(msgVal) && IsEMailChanged(Model.EMail) && string.IsNullOrEmpty(Model.CurrentPassword))
-            msgVal = "Enter your current password to change the email.";
+            msgVal = WinTexts.UserProfile_EnterYourCurrentPasswordToChange;
         if (!string.IsNullOrEmpty(msgVal))
         {
             View.ShowInfo(msgVal);
@@ -112,13 +113,12 @@ public class UserProfileCtrl : CtrlEditorBase<IViewEditor<UserProfileDto>, UserP
 
         if (operation.Done.Count == 0)
         {
-            View.ShowInfo($"The profile was not saved:{Environment.NewLine}{operation.FailedText()}");
+            View.ShowInfo(string.Format(WinTexts.UserProfile_TheProfileWasNotSaved, Environment.NewLine, operation.FailedText()));
             return false;
         }
 
         if (operation.Failed.Count > 0)
-            View.ShowInfo($"The profile was saved in: {operation.DoneText()}.{Environment.NewLine}{Environment.NewLine}" +
-                $"It was not saved in:{Environment.NewLine}{operation.FailedText()}");
+            View.ShowInfo(string.Format(WinTexts.UserProfile_TheProfileWasSavedInIt, operation.DoneText(), Environment.NewLine, Environment.NewLine, Environment.NewLine, operation.FailedText()));
 
         Model = (operation.ResultOf(Service) ?? operation.Done[0].Result).Entity;
         Model.SetIsDirty(false);

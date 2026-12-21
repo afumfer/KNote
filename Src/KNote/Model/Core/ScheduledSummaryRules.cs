@@ -4,6 +4,7 @@ using System.Globalization;
 using System.Linq;
 using System.Net.Mail;
 using KNote.Model.Dto;
+using KNote.Model.Resources;
 
 namespace KNote.Model.Core;
 
@@ -136,8 +137,11 @@ public static class ScheduledSummaryRules
     /// <summary>«Weekly, Monday at 06:00» or «Monthly, day 1 at 06:00».</summary>
     public static string FrequencyText(ScheduledSummaryDto schedule) =>
         schedule.Frequency == EnumScheduleFrequency.Monthly
-            ? $"Monthly, day {ClampDay(schedule.DayOfMonth)} at {TimeText(schedule.TimeOfDayMinutes)}"
-            : $"Weekly, {schedule.DayOfWeek} at {TimeText(schedule.TimeOfDayMinutes)}";
+            ? string.Format(KntTexts.ScheduledSummary_MonthlyDayAt, ClampDay(schedule.DayOfMonth), TimeText(schedule.TimeOfDayMinutes))
+            : string.Format(KntTexts.ScheduledSummary_WeeklyAt, DayName(schedule.DayOfWeek), TimeText(schedule.TimeOfDayMinutes));
+
+    // The name of a day in the language of the interface.
+    private static string DayName(DayOfWeek day) => CultureInfo.CurrentUICulture.DateTimeFormat.GetDayName(day);
 
     public static string TimeText(int minutes)
     {
@@ -157,20 +161,20 @@ public static class ScheduledSummaryRules
     public static string ResultText(ScheduledSummaryStateDto state, string mark = NoteCitationLinker.DefaultMark)
     {
         if (state == null || state.Result == EnumScheduledSummaryResult.None)
-            return state?.RunNowRequested == true ? "Asked to run now" : "";
+            return state?.RunNowRequested == true ? KntTexts.ScheduledSummary_AskedToRunNow : "";
         var when = state.RunDateTime is DateTime run ? run.ToString("dd/MM/yyyy HH:mm", CultureInfo.InvariantCulture) : "";
         var period = state.PeriodFrom is DateTime from && state.PeriodTo is DateTime to ? $" ({Short(from)} - {Short(to)})" : "";
         var text = state.Result switch
         {
-            EnumScheduledSummaryResult.Running => $"Running since {when}{period}",
-            EnumScheduledSummaryResult.Done => $"Done {when}{period}"
-                + (state.NoteNumber is int number ? $", note {NoteCitationLinker.NormalizeMark(mark) + number}" : "")
-                + (state.EmailedTo > 0 ? $", emailed to {state.EmailedTo}" : ""),
-            _ => $"Failed {when}{period}"
-                + (state.Attempts >= MaxAttempts ? "" : $" (attempt {state.Attempts} of {MaxAttempts})")
+            EnumScheduledSummaryResult.Running => string.Format(KntTexts.ScheduledSummary_RunningSince, when, period),
+            EnumScheduledSummaryResult.Done => string.Format(KntTexts.ScheduledSummary_Done, when, period)
+                + (state.NoteNumber is int number ? string.Format(KntTexts.ScheduledSummary_Note, NoteCitationLinker.NormalizeMark(mark) + number) : "")
+                + (state.EmailedTo > 0 ? string.Format(KntTexts.ScheduledSummary_EmailedTo, state.EmailedTo) : ""),
+            _ => string.Format(KntTexts.ScheduledSummary_Failed, when, period)
+                + (state.Attempts >= MaxAttempts ? "" : string.Format(KntTexts.ScheduledSummary_AttemptOf, state.Attempts, MaxAttempts))
                 + (string.IsNullOrWhiteSpace(state.Error) ? "" : $": {state.Error}")
         };
-        return state.RunNowRequested ? $"{text} · asked to run now" : text;
+        return state.RunNowRequested ? string.Format(KntTexts.ScheduledSummary_AskedToRunNow2, text) : text;
     }
 
     /// <summary>
@@ -181,53 +185,49 @@ public static class ScheduledSummaryRules
         string summaryHtml)
     {
         static string Encode(string text) => System.Net.WebUtility.HtmlEncode(text ?? "");
-        var note = noteNumber is int number ? $", note <b>{Encode(NoteCitationLinker.NormalizeMark(mark) + number)}</b>" : "";
-        return "<!DOCTYPE html><html><head><meta charset=\"utf-8\"></head><body style=\"font-family:Segoe UI,Arial,sans-serif\">"
-            + $"<p style=\"color:#555\">Scheduled summary «{Encode(scheduleName)}» of the repository «{Encode(repositoryName)}», "
-            + $"{Short(from)} - {Short(to)}{note}.</p><hr>"
+        var note = noteNumber is int number ? string.Format(KntTexts.ScheduledSummary_NoteBB, Encode(NoteCitationLinker.NormalizeMark(mark) + number)) : "";
+        return string.Format(KntTexts.ScheduledSummary_DOCTYPEHtmlHtmlHeadMetaCharset, Encode(scheduleName), Encode(repositoryName), Short(from), Short(to), note)
             + summaryHtml + "</body></html>";
     }
 
     // The texts of the section «Scheduled summaries» of KNote Atlas, the same in both apps (B20).
-    public const string Title = "Scheduled summaries";
+    public static string Title => KntTexts.Job_ScheduledSummaries;
 
-    public const string Help = "Period summaries that KNote makes by itself and emails: weekly (the previous week, Monday to Sunday) or "
-        + "monthly (the previous month), at a time of the installation that keeps the job «Scheduled summaries» (Background jobs). "
-        + "A new schedule starts at its next time; «Run now» makes its last period at once. A summary takes the model for minutes: schedule them at night.";
+    public static string Help => KntTexts.ScheduledSummary_PeriodSummariesThatKNoteMakesBy;
 
-    public const string WhoCanUse = "Only a ProjectManager or an Admin schedules summaries.";
+    public static string WhoCanUse => KntTexts.ScheduledSummary_OnlyAProjectManagerOrAnAdmin;
 
-    public const string RunNowAsked = "Asked: it is made in a moment and its result appears here.";
+    public static string RunNowAsked => KntTexts.ScheduledSummary_AskedItIsMadeInA;
 
-    public const string AllFolders = "All folders";
+    public static string AllFolders => KntTexts.ScheduledSummary_AllFolders;
 
-    public const string LoadFailed = "The scheduled summaries could not be read.";
+    public static string LoadFailed => KntTexts.ScheduledSummary_TheScheduledSummariesCouldNotBe;
 
     /// <summary>The model the summaries are made with: the repository's recommended LLM (B18), or why none is made.</summary>
     public static string ModelText(string llmModel) => string.IsNullOrWhiteSpace(llmModel)
-        ? $"{JobTexts.NoRecommendedLlm}: no scheduled summary is made until it has one."
-        : $"Made with the repository's recommended LLM, {llmModel}.";
+        ? string.Format(KntTexts.ScheduledSummary_NoScheduledSummaryIsMadeUntil, JobTexts.NoRecommendedLlm)
+        : string.Format(KntTexts.ScheduledSummary_MadeWithTheRepositorySRecommended, llmModel);
 
     /// <summary>The column «Next time»: when it is made next, or Off.</summary>
     public static string NextText(ScheduledSummaryDto schedule, DateTime now) =>
-        schedule.Enabled ? NextOccurrence(schedule, now).ToString("g") : "Off";
+        schedule.Enabled ? NextOccurrence(schedule, now).ToString("g") : KntTexts.Job_Off;
 
     /// <summary>The column «Email»: why the last one was not sent, or to whom they are sent.</summary>
     public static string EmailText(ScheduledSummaryDto schedule, ScheduledSummaryStateDto state) =>
-        !string.IsNullOrEmpty(state?.EmailError) ? $"Not sent: {state.EmailError}"
-        : schedule.EmailAddresses.Count == 0 ? "Not emailed" : AddressesText(schedule.EmailAddresses);
+        !string.IsNullOrEmpty(state?.EmailError) ? string.Format(KntTexts.ScheduledSummary_NotSent, state.EmailError)
+        : schedule.EmailAddresses.Count == 0 ? KntTexts.ScheduledSummary_NotEmailed : AddressesText(schedule.EmailAddresses);
 
     public static string DeleteQuestion(ScheduledSummaryDto schedule) =>
-        $"Delete the scheduled summary - {schedule.Name} -? The summaries it made are kept.";
+        string.Format(KntTexts.ScheduledSummary_DeleteTheScheduledSummaryTheSummaries, schedule.Name);
 
     /// <summary>The help of the box of the addresses.</summary>
-    public static string AddressesHelp => $"Separated by commas, semicolons or lines; {MaxAddresses} at most. Empty: the summary is only kept in its note.";
+    public static string AddressesHelp => string.Format(KntTexts.ScheduledSummary_SeparatedByCommasSemicolonsOrLines, MaxAddresses);
 
     /// <summary>The subject shown in an empty box: the one of the period that would be made now.</summary>
     public static string SubjectPlaceholder(ScheduledSummaryDto schedule, DateTime now)
     {
         var (from, to) = Period(schedule.Frequency, now);
-        return DefaultSubject(new ScheduledSummaryDto { Name = string.IsNullOrWhiteSpace(schedule.Name) ? "Name" : schedule.Name }, from, to);
+        return DefaultSubject(new ScheduledSummaryDto { Name = string.IsNullOrWhiteSpace(schedule.Name) ? KntTexts.ScheduledSummary_Name : schedule.Name }, from, to);
     }
 
     #endregion
@@ -272,28 +272,31 @@ public static class ScheduledSummaryRules
             return errors;
         var name = schedule.Name?.Trim();
         if (string.IsNullOrEmpty(name))
-            errors.Add("A schedule needs a name.");
+            errors.Add(KntTexts.ScheduledSummary_AScheduleNeedsAName);
         else if (name.Length > MaxNameLength)
-            errors.Add($"The name «{name[..20]}…» is longer than {MaxNameLength} characters.");
+            errors.Add(string.Format(KntTexts.ScheduledSummary_TheNameIsLongerThanCharacters, name[..20], MaxNameLength));
         else if ((others ?? Enumerable.Empty<ScheduledSummaryDto>()).Any(o => !ReferenceEquals(o, schedule)
             && (o.ScheduleId != schedule.ScheduleId || o.ScheduleId == Guid.Empty)
             && string.Equals(o.Name?.Trim(), name, StringComparison.CurrentCultureIgnoreCase)))
-            errors.Add($"There is already a schedule named «{name}».");
-        var label = string.IsNullOrEmpty(name) ? "The schedule" : $"«{name}»";
+            errors.Add(string.Format(KntTexts.ScheduledSummary_ThereIsAlreadyAScheduleNamed, name));
+        var label = string.IsNullOrEmpty(name) ? KntTexts.ScheduledSummary_TheSchedule : $"«{name}»";
         if (!Enum.IsDefined(schedule.Frequency))
-            errors.Add($"{label}: the frequency is not valid.");
+            errors.Add(string.Format(KntTexts.ScheduledSummary_TheFrequencyIsNotValid, label));
         if (schedule.Frequency == EnumScheduleFrequency.Weekly && !Enum.IsDefined(schedule.DayOfWeek))
-            errors.Add($"{label}: the day of the week is not valid.");
+            errors.Add(string.Format(KntTexts.ScheduledSummary_TheDayOfTheWeekIs, label));
         if (schedule.Frequency == EnumScheduleFrequency.Monthly && (schedule.DayOfMonth < MinDayOfMonth || schedule.DayOfMonth > MaxDayOfMonth))
-            errors.Add($"{label}: the day of the month goes from {MinDayOfMonth} to {MaxDayOfMonth}.");
+            errors.Add(string.Format(KntTexts.ScheduledSummary_TheDayOfTheMonthGoes, label, MinDayOfMonth, MaxDayOfMonth));
         if (schedule.TimeOfDayMinutes < 0 || schedule.TimeOfDayMinutes >= 24 * 60)
-            errors.Add($"{label}: the time is not valid.");
+            errors.Add(string.Format(KntTexts.ScheduledSummary_TheTimeIsNotValid, label));
         var addresses = (schedule.EmailAddresses ?? new()).Where(a => !string.IsNullOrWhiteSpace(a)).ToList();
         if (addresses.Count > MaxAddresses)
-            errors.Add($"{label}: {MaxAddresses} email addresses at most.");
+            errors.Add(string.Format(KntTexts.ScheduledSummary_EmailAddressesAtMost, label, MaxAddresses));
         var wrong = addresses.Where(a => !IsValidAddress(a)).ToList();
         if (wrong.Count > 0)
-            errors.Add($"{label}: not valid email address{(wrong.Count == 1 ? "" : "es")}: {string.Join(", ", wrong)}.");
+        {
+            var list = string.Join(", ", wrong);
+            errors.Add(wrong.Count == 1 ? string.Format(KntTexts.ScheduledSummary_NotValidEmailAddress, label, list) : string.Format(KntTexts.ScheduledSummary_NotValidEmailAddresses, label, list));
+        }
         return errors;
     }
 
@@ -303,11 +306,11 @@ public static class ScheduledSummaryRules
         var list = schedules?.Schedules ?? new();
         var errors = new List<string>();
         if (list.Count > MaxSchedules)
-            errors.Add($"{MaxSchedules} schedules at most.");
+            errors.Add(string.Format(KntTexts.ScheduledSummary_SchedulesAtMost, MaxSchedules));
         if (list.Any(s => s == null))
-            errors.Add("A schedule is empty.");
+            errors.Add(KntTexts.ScheduledSummary_AScheduleIsEmpty);
         if (list.Where(s => s != null && s.ScheduleId != Guid.Empty).GroupBy(s => s.ScheduleId).Any(g => g.Count() > 1))
-            errors.Add("Two schedules have the same id.");
+            errors.Add(KntTexts.ScheduledSummary_TwoSchedulesHaveTheSameId);
         foreach (var schedule in list.Where(s => s != null))
             errors.AddRange(Errors(schedule, list.Where(s => s != null && !ReferenceEquals(s, schedule))));
         return errors.Distinct().ToList();

@@ -4,6 +4,7 @@ using KNote.ClientWin.Controllers;
 using KNote.ClientWin.Core;
 using KNote.Model.Dto;
 using KNote.ClientWin.Utils;
+using KNote.ClientWin.Resources;
 
 namespace KNote.ClientWin.Views;
 
@@ -24,6 +25,7 @@ public partial class NoteTypesSelectorForm : KntForm, IViewEmbeddable
     public NoteTypesSelectorForm(NoteTypesSelectorCtrl ctrl)
     {
         InitializeComponent();
+        ApplyTexts();
 
         _ctrl = ctrl;
     }
@@ -45,8 +47,8 @@ public partial class NoteTypesSelectorForm : KntForm, IViewEmbeddable
                 listViewNoteTypes.Items.Add(NoteTypeDtoToListViewItem(type));
             }
             
-            listViewNoteTypes.Columns.Add("Name", LogicalToDeviceUnits(120), HorizontalAlignment.Left);
-            listViewNoteTypes.Columns.Add("Description", LogicalToDeviceUnits(240), HorizontalAlignment.Left);
+            listViewNoteTypes.Columns.Add(WinTexts.AttributeEditor_Name, LogicalToDeviceUnits(120), HorizontalAlignment.Left);
+            listViewNoteTypes.Columns.Add(WinTexts.NoteAttributeEditorForm_LabelDescription, LogicalToDeviceUnits(240), HorizontalAlignment.Left);
         }
     }
 

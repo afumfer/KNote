@@ -4,6 +4,7 @@ using System.ComponentModel.DataAnnotations;
 using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
+using KNote.Model.Resources;
 
 namespace KNote.Model.Dto;
 
@@ -68,7 +69,7 @@ public class FolderInfoDto : SmartModelDtoBase
     }
 
     private string _name;
-    [Required(ErrorMessage = KMSG)]
+    [KntRequired]
     [MaxLength(256)]
     public string Name
     {
@@ -207,7 +208,7 @@ public class FolderInfoDto : SmartModelDtoBase
         if (FolderId == ParentId)
         {
             results.Add(new ValidationResult
-             ("A folder cannot be the parent of itself "
+             (KntTexts.FolderInfo_AFolderCannotBeTheParent
              , new[] { "FolderId", "ParentId" }));
         }
 

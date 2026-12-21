@@ -1,4 +1,5 @@
 using System;
+using KNote.Model.Resources;
 
 namespace KNote.Model;
 
@@ -18,13 +19,13 @@ public static class KntPasswordPolicy
     public static string Validate(string password, string userName = null)
     {
         if (string.IsNullOrWhiteSpace(password))
-            return "Password is required.";
+            return KntTexts.PasswordPolicy_PasswordIsRequired;
         if (password.Length < MinLength)
-            return $"The password must have at least {MinLength} characters.";
+            return string.Format(KntTexts.PasswordPolicy_ThePasswordMustHaveAtLeast, MinLength);
         if (password.Length > MaxLength)
-            return $"The password can't have more than {MaxLength} characters.";
+            return string.Format(KntTexts.PasswordPolicy_ThePasswordCanTHaveMore, MaxLength);
         if (!string.IsNullOrEmpty(userName) && string.Equals(password, userName, StringComparison.OrdinalIgnoreCase))
-            return "The password can't be the user name.";
+            return KntTexts.PasswordPolicy_ThePasswordCanTBeThe;
 
         return null;
     }
