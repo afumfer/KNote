@@ -4257,4 +4257,34 @@
   <data name="AiAssistantWebApi_GetWhatTheAssistantCanDo" xml:space="preserve">
     <value>Leer lo que puede hacer el asistente</value>
   </data>
+  <data name="NotesSearch_WordsPlaceholder" xml:space="preserve">
+    <value>Palabras, "una frase", !excluir o #número</value>
+  </data>
+  <data name="NotesSearch_MeaningPlaceholder" xml:space="preserve">
+    <value>Describe lo que buscas</value>
+  </data>
+  <data name="NotesSearch_SearchBy" xml:space="preserve">
+    <value>Buscar por:</value>
+  </data>
+  <data name="NotesSearch_HowToSearch" xml:space="preserve">
+    <value>Cómo buscar</value>
+  </data>
+  <data name="NotesSearch_HelpNumber" xml:space="preserve">
+    <value>#123 al principio: solo la nota con ese número.</value>
+  </data>
+  <data name="NotesSearch_HelpWords" xml:space="preserve">
+    <value>Varias palabras: las notas que las tienen todas, también como parte de otra palabra (presu encuentra presupuesto). Dan igual las mayúsculas y las tildes.</value>
+  </data>
+  <data name="NotesSearch_HelpPhrase" xml:space="preserve">
+    <value>"Entre comillas": la frase entera.</value>
+  </data>
+  <data name="NotesSearch_HelpNot" xml:space="preserve">
+    <value>!palabra o !"una frase": las notas que no la tienen.</value>
+  </data>
+  <data name="NotesSearch_HelpWhere" xml:space="preserve">
+    <value>Busca siempre en el título y las etiquetas; con las opciones de debajo de la caja, también en la descripción, las tareas y los recursos (sus descripciones y el texto leído de los ficheros).</value>
+  </data>
+  <data name="NotesSearch_HelpMeaning" xml:space="preserve">
+    <value>Por significado: escribe con tus palabras lo que buscas; encuentra las notas que hablan de ello (las 100 más parecidas), aunque usen otras palabras. Aquí no valen #, las comillas ni !.</value>
+  </data>
 </root>

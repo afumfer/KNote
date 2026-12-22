@@ -4321,4 +4321,44 @@
     <value>Get what the assistant can do</value>
     <comment>Title of the notice of an error when reading the guide of the AI assistant.</comment>
   </data>
+  <data name="NotesSearch_WordsPlaceholder" xml:space="preserve">
+    <value>Words, "a phrase", !exclude or #number</value>
+    <comment>Placeholder of the box of the search by words. "…", ! and # are the syntax: keep them.</comment>
+  </data>
+  <data name="NotesSearch_MeaningPlaceholder" xml:space="preserve">
+    <value>Describe what you are looking for</value>
+    <comment>Placeholder of the box of the search by meaning.</comment>
+  </data>
+  <data name="NotesSearch_SearchBy" xml:space="preserve">
+    <value>Search by:</value>
+    <comment>Before the choice of the search mode (Words, Meaning).</comment>
+  </data>
+  <data name="NotesSearch_HowToSearch" xml:space="preserve">
+    <value>How to search</value>
+    <comment>Tooltip of the help button in the search box.</comment>
+  </data>
+  <data name="NotesSearch_HelpNumber" xml:space="preserve">
+    <value>#123 at the start: only the note with that number.</value>
+    <comment>Help of the search by words. #123 is the syntax: keep it.</comment>
+  </data>
+  <data name="NotesSearch_HelpWords" xml:space="preserve">
+    <value>Several words: the notes that have all of them, also as part of another word (budg finds budget). Upper case and accents don't matter.</value>
+    <comment>Help of the search by words. Give an example of the language: part of a word that finds the whole word.</comment>
+  </data>
+  <data name="NotesSearch_HelpPhrase" xml:space="preserve">
+    <value>"In quotes": the whole phrase.</value>
+    <comment>Help of the search by words. The quotes are the syntax: keep them.</comment>
+  </data>
+  <data name="NotesSearch_HelpNot" xml:space="preserve">
+    <value>!word or !"a phrase": the notes that don't have it.</value>
+    <comment>Help of the search by words. ! and the quotes are the syntax: keep them.</comment>
+  </data>
+  <data name="NotesSearch_HelpWhere" xml:space="preserve">
+    <value>It always looks in the title and the tags; with the options below the box, also in the description, the tasks and the resources (their descriptions and the text read from the files).</value>
+    <comment>Help of the search by words: the fields searched.</comment>
+  </data>
+  <data name="NotesSearch_HelpMeaning" xml:space="preserve">
+    <value>By meaning: write in your own words what you are looking for; it finds the notes that talk about it (the 100 most similar), even with other words. #, quotes and ! don't apply.</value>
+    <comment>Help of the search: the search by meaning (only when the repository has a semantic index).</comment>
+  </data>
 </root>

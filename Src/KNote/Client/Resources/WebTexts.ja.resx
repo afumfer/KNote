@@ -4257,4 +4257,34 @@
   <data name="AiAssistantWebApi_GetWhatTheAssistantCanDo" xml:space="preserve">
     <value>アシスタントにできることの取得</value>
   </data>
+  <data name="NotesSearch_WordsPlaceholder" xml:space="preserve">
+    <value>単語、"フレーズ"、!除外、または #番号</value>
+  </data>
+  <data name="NotesSearch_MeaningPlaceholder" xml:space="preserve">
+    <value>探している内容を説明してください</value>
+  </data>
+  <data name="NotesSearch_SearchBy" xml:space="preserve">
+    <value>検索方法:</value>
+  </data>
+  <data name="NotesSearch_HowToSearch" xml:space="preserve">
+    <value>検索のしかた</value>
+  </data>
+  <data name="NotesSearch_HelpNumber" xml:space="preserve">
+    <value>先頭に #123: その番号のノートだけ。</value>
+  </data>
+  <data name="NotesSearch_HelpWords" xml:space="preserve">
+    <value>複数の単語: すべてを含むノート。別の単語の一部でも見つかります (予算 で 予算案 が見つかります)。大文字と小文字、アクセントは区別しません。</value>
+  </data>
+  <data name="NotesSearch_HelpPhrase" xml:space="preserve">
+    <value>"引用符で囲む": フレーズ全体。</value>
+  </data>
+  <data name="NotesSearch_HelpNot" xml:space="preserve">
+    <value>!単語 または !"フレーズ": それを含まないノート。</value>
+  </data>
+  <data name="NotesSearch_HelpWhere" xml:space="preserve">
+    <value>常にタイトルとタグを検索します。ボックスの下のオプションで、説明、タスク、リソース (その説明とファイルから読み取ったテキスト) も検索します。</value>
+  </data>
+  <data name="NotesSearch_HelpMeaning" xml:space="preserve">
+    <value>意味で: 探している内容を自分の言葉で書きます。別の言葉を使っていても、その内容について書かれたノート (似ている上位 100 件) が見つかります。#、引用符、! は使えません。</value>
+  </data>
 </root>

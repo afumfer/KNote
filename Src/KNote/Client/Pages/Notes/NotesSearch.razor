@@ -39,43 +39,45 @@
 
 @* The search box and, below, the notes list taking the height left in the window. *@
 <RadzenStack Gap="0.5rem" class="rz-pt-2" Style="height: calc(100vh - 9.5rem)">
+    @* The box and the action; the options below. Without a floating label: it left 10px above the box (lower than the button)
+       and replaced the placeholder with a blank. *@
     <RadzenStack Orientation="Orientation.Horizontal" AlignItems="AlignItems.Center" Gap="0.5rem">
-        <RadzenFormField Text="@WebTexts.NotesSearch_TextSearch" Variant="Variant.Outlined" Style="flex: 1;">
+        <RadzenFormField @ref="searchField" Variant="Variant.Outlined" AllowFloatingLabel="false" class="knt-search-field" Style="flex: 1;">
             <Start><RadzenIcon Icon="search" /></Start>
             <ChildContent>
-                <RadzenTextBox @bind-Value="textSearch" Immediate="true" @onkeypress="@((KeyboardEventArgs e) => TopicKeyPress(e))" />
+                <RadzenTextBox @bind-Value="textSearch" Immediate="true" @onkeypress="@((KeyboardEventArgs e) => TopicKeyPress(e))"
+                               Placeholder="@(searchMode == EnumNotesSearchMode.Meaning ? WebTexts.NotesSearch_MeaningPlaceholder : WebTexts.NotesSearch_WordsPlaceholder)"
+                               aria-label="@WebTexts.NotesSearch_TextSearch" />
             </ChildContent>
+            <End>
+                <RadzenButton Icon="help_outline" ButtonStyle="ButtonStyle.Base" Variant="Variant.Text" Size="ButtonSize.Small"
+                              class="knt-search-help-button" Click="ShowHelp"
+                              MouseEnter="@(args => tooltipService.Open(args, WebTexts.NotesSearch_HowToSearch))" />
+            </End>
         </RadzenFormField>
-        @* By words (the search of always) or by meaning: only with a semantic index this server can search. *@
-        @if (meaningAvailable)
-        {
-            <RadzenSelectBar @bind-Value="searchMode" TValue="EnumNotesSearchMode" Size="ButtonSize.Medium"
-                             MouseEnter="@(args => tooltipService.Open(args, WebTexts.NotesSearch_WordsTheNotesWithTheseWords))">
-                <Items>
-                    <RadzenSelectBarItem Text="@WebTexts.NotesSearch_Words" Value="EnumNotesSearchMode.Words" />
-                    <RadzenSelectBarItem Text="@WebTexts.NotesSearch_Meaning" Value="EnumNotesSearchMode.Meaning" />
-                </Items>
-            </RadzenSelectBar>
-            @* By meaning (4.6b): the notes, or the photos or the documents by their own fragments. *@
-            @if (searchMode == EnumNotesSearchMode.Meaning)
-            {
-                <RadzenSelectBar @bind-Value="resourceKind" TValue="EnumResourceKind" Size="ButtonSize.Medium"
-                                 MouseEnter="@(args => tooltipService.Open(args, WebTexts.NotesSearch_AllTheNotesPhotosOrDocuments))">
-                    <Items>
-                        <RadzenSelectBarItem Text="@KntConst.ResourceKind[EnumResourceKind.All]" Value="EnumResourceKind.All" />
-                        <RadzenSelectBarItem Text="@KntConst.ResourceKind[EnumResourceKind.Photos]" Value="EnumResourceKind.Photos" />
-                        <RadzenSelectBarItem Text="@KntConst.ResourceKind[EnumResourceKind.Documents]" Value="EnumResourceKind.Documents" />
-                    </Items>
-                </RadzenSelectBar>
-            }
-        }
         <RadzenButton Text="@WebTexts.NotesSearch_Search2" Icon="search" Click="OnSearch" ButtonStyle="ButtonStyle.Primary" />
     </RadzenStack>
 
-    @* The options of the search by words (KNote Atlas 4.6a, as ClientWin's): the topic and the tags always. *@
-    @if (searchMode == EnumNotesSearchMode.Words)
-    {
-        <RadzenStack Orientation="Orientation.Horizontal" AlignItems="AlignItems.Center" Gap="1rem" Wrap="FlexWrap.Wrap">
+    @* The options, as options (not buttons beside Search): by words (the search of always) or by meaning, only with a semantic
+       index this server can search; then those of the mode. *@
+    <RadzenStack Orientation="Orientation.Horizontal" AlignItems="AlignItems.Center" Gap="1rem" Wrap="FlexWrap.Wrap">
+        @if (meaningAvailable)
+        {
+            <RadzenStack Orientation="Orientation.Horizontal" AlignItems="AlignItems.Center" Gap="0.75rem">
+                <RadzenText TextStyle="TextStyle.Body2" class="rz-my-0">@WebTexts.NotesSearch_SearchBy</RadzenText>
+                <RadzenRadioButtonList @bind-Value="searchMode" TValue="EnumNotesSearchMode" Orientation="Orientation.Horizontal" class="knt-search-mode"
+                                       MouseEnter="@(args => tooltipService.Open(args, WebTexts.NotesSearch_WordsTheNotesWithTheseWords))">
+                    <Items>
+                        <RadzenRadioButtonListItem Text="@WebTexts.NotesSearch_Words" Value="EnumNotesSearchMode.Words" />
+                        <RadzenRadioButtonListItem Text="@WebTexts.NotesSearch_Meaning" Value="EnumNotesSearchMode.Meaning" />
+                    </Items>
+                </RadzenRadioButtonList>
+            </RadzenStack>
+            <span class="knt-search-separator"></span>
+        }
+        @if (searchMode == EnumNotesSearchMode.Words)
+        {
+            @* The options of the search by words (KNote Atlas 4.6a, as ClientWin's): the topic and the tags always. *@
             <RadzenStack Orientation="Orientation.Horizontal" AlignItems="AlignItems.Center" Gap="0.5rem">
                 <RadzenCheckBox Name="SearchInDescription" TValue="bool" @bind-Value="@inDescription" />
                 <RadzenLabel Text="@WebTexts.NotesSearch_SearchInNoteDescription" Component="SearchInDescription" />
@@ -89,8 +91,20 @@
                 <RadzenLabel Text="@WebTexts.NotesSearch_SearchInResources" Component="SearchInResources"
                              MouseEnter="@(args => tooltipService.Open(args, WebTexts.NotesSearch_AlsoInTheDescriptionsOfThe))" />
             </RadzenStack>
-        </RadzenStack>
-    }
+        }
+        else
+        {
+            @* By meaning (4.6b): the notes, or the photos or the documents by their own fragments. *@
+            <RadzenRadioButtonList @bind-Value="resourceKind" TValue="EnumResourceKind" Orientation="Orientation.Horizontal"
+                                   MouseEnter="@(args => tooltipService.Open(args, WebTexts.NotesSearch_AllTheNotesPhotosOrDocuments))">
+                <Items>
+                    <RadzenRadioButtonListItem Text="@KntConst.ResourceKind[EnumResourceKind.All]" Value="EnumResourceKind.All" />
+                    <RadzenRadioButtonListItem Text="@KntConst.ResourceKind[EnumResourceKind.Photos]" Value="EnumResourceKind.Photos" />
+                    <RadzenRadioButtonListItem Text="@KntConst.ResourceKind[EnumResourceKind.Documents]" Value="EnumResourceKind.Documents" />
+                </Items>
+            </RadzenRadioButtonList>
+        }
+    </RadzenStack>
 
     @* The notes not up to date (4.6b: why, and «Update index», the full indexing, for an Admin). *@
     @if (ResourcesShown ? resourcesFound != null : meaningPages != null)
@@ -261,6 +275,27 @@
     {
         var user = AuthenticationState.IsCompletedSuccessfully ? AuthenticationState.Result.User : null;
         return user != null && KntAccess.HasRole(user, EnumRoles.Staff) ? kntWindows.OpenEditAsync(hit.NoteId) : kntWindows.OpenViewAsync(hit.NoteId);
+    }
+
+    // How to search (as the search by words is done in the repositories: ExtractNoteNumberSearch, ExtractListTokensSearch), in a
+    // panel under the box (anchored to it: under the button it did not fit and went over the box) that stays until a click elsewhere.
+    private RadzenFormField? searchField;
+
+    private void ShowHelp()
+    {
+        if (searchField == null)
+            return;
+        tooltipService.Open(searchField.Element, _ => @<ul class="knt-search-help">
+            <li>@WebTexts.NotesSearch_HelpWords</li>
+            <li>@WebTexts.NotesSearch_HelpPhrase</li>
+            <li>@WebTexts.NotesSearch_HelpNot</li>
+            <li>@WebTexts.NotesSearch_HelpNumber</li>
+            <li>@WebTexts.NotesSearch_HelpWhere</li>
+            @if (meaningAvailable)
+            {
+                <li>@WebTexts.NotesSearch_HelpMeaning</li>
+            }
+        </ul>, new TooltipOptions { Position = TooltipPosition.Bottom, Duration = null, CloseTooltipOnDocumentClick = true, Style = "max-width: 34rem" });
     }
 
     private void TopicKeyPress(KeyboardEventArgs e)

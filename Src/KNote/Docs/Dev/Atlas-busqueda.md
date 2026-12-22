@@ -98,7 +98,8 @@ de `TestServices`).
   elegida, así que cada una lee su estado al abrirse. La elegida va en la URL (`?tab=models|personalization|index|resources|noise|summary|
   evaluation`) y en `localStorage` (`knt-atlas-tab`); texto e icono de `KntSections`. Una parte nueva es otra pestaña.
   `AtlasSemanticIndex` sigue el progreso con `KntJobWatch`.
-- **Búsqueda** (`NotesSearch.razor`): modo «Words / Meaning» en la URL (`mode=meaning`) y en la clave de la posición de la lista. En
+- **Búsqueda** (`NotesSearch.razor`): modo «Words / Meaning» (`RadzenRadioButtonList` bajo la caja; la caja sin etiqueta flotante, que la bajaba
+  respecto al botón y quitaba el placeholder, con una ayuda de la sintaxis en un tooltip anclado a ella) en la URL (`mode=meaning`) y en la clave de la posición de la lista. En
   «Words», «Search in note description / tasks / resources» **desmarcadas por defecto** (decisión del propietario, aunque en `ClientWin` la de
   la descripción venga marcada), en la URL (`inDescription`, `inTasks`, `inResources`) y en la clave de la lista (`OptionsKeyMark`). En
   «Meaning», «All / Photos / Documents» (`kind`, `KindKeyMark`): con fotos o documentos, `ResourceSearchResults` sustituye a `NotesGrid`

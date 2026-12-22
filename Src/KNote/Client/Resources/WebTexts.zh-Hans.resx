@@ -4257,4 +4257,34 @@
   <data name="AiAssistantWebApi_GetWhatTheAssistantCanDo" xml:space="preserve">
     <value>获取助手能做的事</value>
   </data>
+  <data name="NotesSearch_WordsPlaceholder" xml:space="preserve">
+    <value>词语、"短语"、!排除 或 #编号</value>
+  </data>
+  <data name="NotesSearch_MeaningPlaceholder" xml:space="preserve">
+    <value>描述你要找的内容</value>
+  </data>
+  <data name="NotesSearch_SearchBy" xml:space="preserve">
+    <value>搜索方式：</value>
+  </data>
+  <data name="NotesSearch_HowToSearch" xml:space="preserve">
+    <value>如何搜索</value>
+  </data>
+  <data name="NotesSearch_HelpNumber" xml:space="preserve">
+    <value>开头写 #123：只找该编号的笔记。</value>
+  </data>
+  <data name="NotesSearch_HelpWords" xml:space="preserve">
+    <value>多个词语：同时包含所有词语的笔记，作为其他词语的一部分也算（预算 能找到 预算表）。不区分大小写和重音。</value>
+  </data>
+  <data name="NotesSearch_HelpPhrase" xml:space="preserve">
+    <value>"用引号括起来"：整个短语。</value>
+  </data>
+  <data name="NotesSearch_HelpNot" xml:space="preserve">
+    <value>!词语 或 !"短语"：不包含它的笔记。</value>
+  </data>
+  <data name="NotesSearch_HelpWhere" xml:space="preserve">
+    <value>始终在标题和标签中搜索；勾选搜索框下方的选项后，还会在描述、任务和资源（其描述以及从文件中读取的文本）中搜索。</value>
+  </data>
+  <data name="NotesSearch_HelpMeaning" xml:space="preserve">
+    <value>按含义：用你自己的话写下要找的内容；即使用词不同，也能找到谈论它的笔记（最相似的 100 条）。#、引号和 ! 在此不适用。</value>
+  </data>
 </root>

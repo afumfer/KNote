@@ -4257,4 +4257,34 @@
   <data name="AiAssistantWebApi_GetWhatTheAssistantCanDo" xml:space="preserve">
     <value>Načíst, co umí asistent</value>
   </data>
+  <data name="NotesSearch_WordsPlaceholder" xml:space="preserve">
+    <value>Slova, "fráze", !vyloučit nebo #číslo</value>
+  </data>
+  <data name="NotesSearch_MeaningPlaceholder" xml:space="preserve">
+    <value>Popište, co hledáte</value>
+  </data>
+  <data name="NotesSearch_SearchBy" xml:space="preserve">
+    <value>Hledat podle:</value>
+  </data>
+  <data name="NotesSearch_HowToSearch" xml:space="preserve">
+    <value>Jak hledat</value>
+  </data>
+  <data name="NotesSearch_HelpNumber" xml:space="preserve">
+    <value>#123 na začátku: jen poznámka s tímto číslem.</value>
+  </data>
+  <data name="NotesSearch_HelpWords" xml:space="preserve">
+    <value>Více slov: poznámky, které obsahují všechna, i jako část jiného slova (rozpoč najde rozpočet). Na velikosti písmen a diakritice nezáleží.</value>
+  </data>
+  <data name="NotesSearch_HelpPhrase" xml:space="preserve">
+    <value>"V uvozovkách": celá fráze.</value>
+  </data>
+  <data name="NotesSearch_HelpNot" xml:space="preserve">
+    <value>!slovo nebo !"fráze": poznámky, které je neobsahují.</value>
+  </data>
+  <data name="NotesSearch_HelpWhere" xml:space="preserve">
+    <value>Vždy hledá v názvu a štítcích; s volbami pod polem také v popisu, úkolech a prostředcích (jejich popisech a textu přečteném ze souborů).</value>
+  </data>
+  <data name="NotesSearch_HelpMeaning" xml:space="preserve">
+    <value>Podle významu: popište vlastními slovy, co hledáte; najde poznámky, které o tom pojednávají (100 nejpodobnějších), i jinými slovy. #, uvozovky a ! se nepoužijí.</value>
+  </data>
 </root>

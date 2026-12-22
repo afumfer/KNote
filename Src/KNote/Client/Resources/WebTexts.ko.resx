@@ -4257,4 +4257,34 @@
   <data name="AiAssistantWebApi_GetWhatTheAssistantCanDo" xml:space="preserve">
     <value>어시스턴트 기능 가져오기</value>
   </data>
+  <data name="NotesSearch_WordsPlaceholder" xml:space="preserve">
+    <value>단어, "문구", !제외 또는 #번호</value>
+  </data>
+  <data name="NotesSearch_MeaningPlaceholder" xml:space="preserve">
+    <value>찾고 있는 내용을 설명하세요</value>
+  </data>
+  <data name="NotesSearch_SearchBy" xml:space="preserve">
+    <value>검색 기준:</value>
+  </data>
+  <data name="NotesSearch_HowToSearch" xml:space="preserve">
+    <value>검색 방법</value>
+  </data>
+  <data name="NotesSearch_HelpNumber" xml:space="preserve">
+    <value>맨 앞에 #123: 그 번호의 노트만.</value>
+  </data>
+  <data name="NotesSearch_HelpWords" xml:space="preserve">
+    <value>여러 단어: 모두 포함한 노트. 다른 단어의 일부여도 찾습니다(예산 으로 예산안 을 찾음). 대소문자와 악센트는 구분하지 않습니다.</value>
+  </data>
+  <data name="NotesSearch_HelpPhrase" xml:space="preserve">
+    <value>"따옴표 안": 문구 전체.</value>
+  </data>
+  <data name="NotesSearch_HelpNot" xml:space="preserve">
+    <value>!단어 또는 !"문구": 그것이 없는 노트.</value>
+  </data>
+  <data name="NotesSearch_HelpWhere" xml:space="preserve">
+    <value>항상 제목과 태그에서 찾습니다. 상자 아래 옵션을 켜면 설명, 작업, 리소스(그 설명과 파일에서 읽은 텍스트)에서도 찾습니다.</value>
+  </data>
+  <data name="NotesSearch_HelpMeaning" xml:space="preserve">
+    <value>의미로: 찾는 내용을 자신의 말로 쓰세요. 다른 단어를 쓰더라도 그 내용을 다루는 노트(가장 비슷한 100개)를 찾습니다. #, 따옴표, ! 는 적용되지 않습니다.</value>
+  </data>
 </root>

@@ -376,3 +376,19 @@
     white-space: normal;
     overflow-wrap: break-word;
 }
+
+/* The search box (NotesSearch), as tall as the button beside it: the outlined variant leaves room above for a label it has not. */
+.knt-search-field .rz-form-field-content {
+    margin-top: 0;
+}
+
+/* The help of the search box (NotesSearch), in a tooltip: out of the page, so not in its scoped CSS. */
+.knt-search-help {
+    margin: 0;
+    padding-inline-start: 1.1rem;
+    line-height: 1.4;
+}
+
+    .knt-search-help li + li {
+        margin-top: 0.4rem;
+    }

@@ -4257,4 +4257,34 @@
   <data name="AiAssistantWebApi_GetWhatTheAssistantCanDo" xml:space="preserve">
     <value>Asistanın yapabileceklerini alma</value>
   </data>
+  <data name="NotesSearch_WordsPlaceholder" xml:space="preserve">
+    <value>Kelimeler, "bir ifade", !hariç tut veya #numara</value>
+  </data>
+  <data name="NotesSearch_MeaningPlaceholder" xml:space="preserve">
+    <value>Ne aradığınızı anlatın</value>
+  </data>
+  <data name="NotesSearch_SearchBy" xml:space="preserve">
+    <value>Arama türü:</value>
+  </data>
+  <data name="NotesSearch_HowToSearch" xml:space="preserve">
+    <value>Nasıl aranır</value>
+  </data>
+  <data name="NotesSearch_HelpNumber" xml:space="preserve">
+    <value>Başta #123: yalnızca o numaralı not.</value>
+  </data>
+  <data name="NotesSearch_HelpWords" xml:space="preserve">
+    <value>Birkaç kelime: hepsini içeren notlar, başka bir kelimenin parçası olarak da (bütç, bütçe'yi bulur). Büyük/küçük harf ve aksanlar fark etmez.</value>
+  </data>
+  <data name="NotesSearch_HelpPhrase" xml:space="preserve">
+    <value>"Tırnak içinde": ifadenin tamamı.</value>
+  </data>
+  <data name="NotesSearch_HelpNot" xml:space="preserve">
+    <value>!kelime veya !"bir ifade": onu içermeyen notlar.</value>
+  </data>
+  <data name="NotesSearch_HelpWhere" xml:space="preserve">
+    <value>Her zaman başlıkta ve etiketlerde arar; kutunun altındaki seçeneklerle açıklamada, görevlerde ve kaynaklarda (açıklamalarında ve dosyalardan okunan metinde) de arar.</value>
+  </data>
+  <data name="NotesSearch_HelpMeaning" xml:space="preserve">
+    <value>Anlama göre: aradığınızı kendi kelimelerinizle yazın; başka kelimeler kullansalar da bundan bahseden notları (en benzer 100 not) bulur. #, tırnak ve ! burada geçerli değildir.</value>
+  </data>
 </root>
