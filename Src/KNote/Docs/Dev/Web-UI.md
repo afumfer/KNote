@@ -58,7 +58,8 @@ El sidebar:
 
 - Controles:
   - `RadzenTextBox`, `RadzenTextArea`, `RadzenNumeric`, `RadzenDropDown`, `RadzenDatePicker`, `RadzenPassword`;
-  - `RadzenSwitch` para los booleanos y `RadzenSelectBar` para elegir entre pocas opciones;
+  - `RadzenSwitch` para los booleanos y `RadzenSelectBar` para elegir entre pocas opciones; junto a un botón de acción, opciones con `RadzenRadioButtonList` (un
+    `RadzenSelectBar` al lado de **Buscar** se leía como otro botón: `NotesSearch`);
   - todos con `@bind-Value`, y detrás `<ValidationMessage For="..." />`.
 - El buscador sin mayúsculas, porque las búsquedas de KNote no las distinguen, ni tampoco los acentos en el servidor.
 - `KntField`:

@@ -1131,9 +1131,6 @@
   <data name="NotesFilterParamForm_Text" xml:space="preserve">
     <value>Filtre parametreleri</value>
   </data>
-  <data name="NotesSearchParamForm_LabelHelp" xml:space="preserve">
-    <value>Notun konusunda (ve aşağıda işaretliyse açıklamasında) serbest metin araması.</value>
-  </data>
   <data name="NotesSearchParamForm_CheckSearchInDescription" xml:space="preserve">
     <value>Not açıklamasında ara</value>
   </data>

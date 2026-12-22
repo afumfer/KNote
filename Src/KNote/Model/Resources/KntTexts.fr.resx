@@ -2850,4 +2850,31 @@
   <data name="RelationGraph_More" xml:space="preserve">
     <value>+{0} autres</value>
   </data>
+  <data name="SearchHelp_WordsPlaceholder" xml:space="preserve">
+    <value>Mots, "une phrase", !exclure ou #numéro</value>
+  </data>
+  <data name="SearchHelp_MeaningPlaceholder" xml:space="preserve">
+    <value>Décrivez ce que vous cherchez</value>
+  </data>
+  <data name="SearchHelp_HowToSearch" xml:space="preserve">
+    <value>Comment rechercher</value>
+  </data>
+  <data name="SearchHelp_Words" xml:space="preserve">
+    <value>Plusieurs mots : les notes qui les contiennent tous, aussi comme partie d'un autre mot (budg trouve budget). Les majuscules et les accents n'ont pas d'importance.</value>
+  </data>
+  <data name="SearchHelp_Phrase" xml:space="preserve">
+    <value>"Entre guillemets" : la phrase entière.</value>
+  </data>
+  <data name="SearchHelp_Not" xml:space="preserve">
+    <value>!mot ou !"une phrase" : les notes qui ne le contiennent pas.</value>
+  </data>
+  <data name="SearchHelp_Number" xml:space="preserve">
+    <value>#123 au début : uniquement la note portant ce numéro.</value>
+  </data>
+  <data name="SearchHelp_Where" xml:space="preserve">
+    <value>La recherche porte toujours sur le titre et les étiquettes ; avec les options sous la zone, aussi sur la description, les tâches et les ressources (leurs descriptions et le texte lu dans les fichiers).</value>
+  </data>
+  <data name="SearchHelp_Meaning" xml:space="preserve">
+    <value>Par sens : écrivez avec vos mots ce que vous cherchez ; elle trouve les notes qui en parlent (les 100 plus proches), même avec d'autres mots. #, les guillemets et ! ne s'appliquent pas.</value>
+  </data>
 </root>

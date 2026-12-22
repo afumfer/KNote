@@ -4257,4 +4257,7 @@
   <data name="AiAssistantWebApi_GetWhatTheAssistantCanDo" xml:space="preserve">
     <value>어시스턴트 기능 가져오기</value>
   </data>
+  <data name="NotesSearch_SearchBy" xml:space="preserve">
+    <value>검색 기준:</value>
+  </data>
 </root>

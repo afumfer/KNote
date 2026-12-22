@@ -4257,4 +4257,7 @@
   <data name="AiAssistantWebApi_GetWhatTheAssistantCanDo" xml:space="preserve">
     <value>Načíst, co umí asistent</value>
   </data>
+  <data name="NotesSearch_SearchBy" xml:space="preserve">
+    <value>Hledat podle:</value>
+  </data>
 </root>

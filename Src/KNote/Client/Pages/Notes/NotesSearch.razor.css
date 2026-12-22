@@ -1,0 +1,9 @@
+/* The search box and its options. Only theme variables, so it follows the light/dark theme. */
+
+/* Between the mode and the options of the mode. */
+.knt-search-separator {
+    align-self: stretch;
+    border-inline-start: var(--rz-border-normal);
+}
+
+/* The help is in a tooltip (TooltipService), out of this component: ::deep does not reach it, see knt-theme.css. */

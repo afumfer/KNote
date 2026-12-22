@@ -2850,4 +2850,31 @@
   <data name="RelationGraph_More" xml:space="preserve">
     <value>+{0} weitere</value>
   </data>
+  <data name="SearchHelp_WordsPlaceholder" xml:space="preserve">
+    <value>Wörter, "eine Phrase", !ausschließen oder #Nummer</value>
+  </data>
+  <data name="SearchHelp_MeaningPlaceholder" xml:space="preserve">
+    <value>Beschreiben Sie, was Sie suchen</value>
+  </data>
+  <data name="SearchHelp_HowToSearch" xml:space="preserve">
+    <value>So suchen Sie</value>
+  </data>
+  <data name="SearchHelp_Words" xml:space="preserve">
+    <value>Mehrere Wörter: die Notizen, die alle enthalten, auch als Teil eines anderen Wortes (Budg findet Budget). Groß- und Kleinschreibung und Akzente spielen keine Rolle.</value>
+  </data>
+  <data name="SearchHelp_Phrase" xml:space="preserve">
+    <value>"In Anführungszeichen": die ganze Phrase.</value>
+  </data>
+  <data name="SearchHelp_Not" xml:space="preserve">
+    <value>!Wort oder !"eine Phrase": die Notizen, die es nicht enthalten.</value>
+  </data>
+  <data name="SearchHelp_Number" xml:space="preserve">
+    <value>#123 am Anfang: nur die Notiz mit dieser Nummer.</value>
+  </data>
+  <data name="SearchHelp_Where" xml:space="preserve">
+    <value>Es sucht immer im Titel und in den Schlagwörtern; mit den Optionen unter dem Feld auch in der Beschreibung, den Aufgaben und den Ressourcen (ihren Beschreibungen und dem aus den Dateien gelesenen Text).</value>
+  </data>
+  <data name="SearchHelp_Meaning" xml:space="preserve">
+    <value>Nach Bedeutung: Schreiben Sie in Ihren eigenen Worten, was Sie suchen; es findet die Notizen, die davon handeln (die 100 ähnlichsten), auch mit anderen Wörtern. #, Anführungszeichen und ! gelten hier nicht.</value>
+  </data>
 </root>

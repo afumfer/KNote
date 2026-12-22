@@ -4257,4 +4257,7 @@
   <data name="AiAssistantWebApi_GetWhatTheAssistantCanDo" xml:space="preserve">
     <value>アシスタントにできることの取得</value>
   </data>
+  <data name="NotesSearch_SearchBy" xml:space="preserve">
+    <value>検索方法:</value>
+  </data>
 </root>

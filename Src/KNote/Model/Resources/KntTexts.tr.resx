@@ -2850,4 +2850,31 @@
   <data name="RelationGraph_More" xml:space="preserve">
     <value>+{0} daha</value>
   </data>
+  <data name="SearchHelp_WordsPlaceholder" xml:space="preserve">
+    <value>Kelimeler, "bir ifade", !hariç tut veya #numara</value>
+  </data>
+  <data name="SearchHelp_MeaningPlaceholder" xml:space="preserve">
+    <value>Ne aradığınızı anlatın</value>
+  </data>
+  <data name="SearchHelp_HowToSearch" xml:space="preserve">
+    <value>Nasıl aranır</value>
+  </data>
+  <data name="SearchHelp_Words" xml:space="preserve">
+    <value>Birkaç kelime: hepsini içeren notlar, başka bir kelimenin parçası olarak da (bütç, bütçe'yi bulur). Büyük/küçük harf ve aksanlar fark etmez.</value>
+  </data>
+  <data name="SearchHelp_Phrase" xml:space="preserve">
+    <value>"Tırnak içinde": ifadenin tamamı.</value>
+  </data>
+  <data name="SearchHelp_Not" xml:space="preserve">
+    <value>!kelime veya !"bir ifade": onu içermeyen notlar.</value>
+  </data>
+  <data name="SearchHelp_Number" xml:space="preserve">
+    <value>Başta #123: yalnızca o numaralı not.</value>
+  </data>
+  <data name="SearchHelp_Where" xml:space="preserve">
+    <value>Her zaman başlıkta ve etiketlerde arar; kutunun altındaki seçeneklerle açıklamada, görevlerde ve kaynaklarda (açıklamalarında ve dosyalardan okunan metinde) de arar.</value>
+  </data>
+  <data name="SearchHelp_Meaning" xml:space="preserve">
+    <value>Anlama göre: aradığınızı kendi kelimelerinizle yazın; başka kelimeler kullansalar da bundan bahseden notları (en benzer 100 not) bulur. #, tırnak ve ! burada geçerli değildir.</value>
+  </data>
 </root>

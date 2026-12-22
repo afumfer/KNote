@@ -8,7 +8,6 @@ partial class NotesSearchParamForm
 {
     private void ApplyTexts()
     {
-        labelHelp.Text = WinTexts.NotesSearchParamForm_LabelHelp;
         checkSearchInDescription.Text = WinTexts.NotesSearchParamForm_CheckSearchInDescription;
         checkSearchInNoteTasks.Text = WinTexts.NotesSearchParamForm_CheckSearchInNoteTasks;
         checkSearchInResources.Text = WinTexts.NotesSearchParamForm_CheckSearchInResources;

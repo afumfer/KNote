@@ -4321,4 +4321,8 @@
     <value>Get what the assistant can do</value>
     <comment>Title of the notice of an error when reading the guide of the AI assistant.</comment>
   </data>
+  <data name="NotesSearch_SearchBy" xml:space="preserve">
+    <value>Search by:</value>
+    <comment>Before the choice of the search mode (Words, Meaning).</comment>
+  </data>
 </root>

@@ -4257,4 +4257,7 @@
   <data name="AiAssistantWebApi_GetWhatTheAssistantCanDo" xml:space="preserve">
     <value>Abrufen, was der Assistent kann</value>
   </data>
+  <data name="NotesSearch_SearchBy" xml:space="preserve">
+    <value>Suchen nach:</value>
+  </data>
 </root>
