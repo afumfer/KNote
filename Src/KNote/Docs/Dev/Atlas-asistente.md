@@ -179,15 +179,20 @@ respuesta se cortó. Los tokens de las dos llamadas se suman y lo añadido no qu
   sin archivos no son un límite.
 - **Una herramienta nueva va en un grupo** (`AiAssistantGuide.Catalog`): `AiAssistantGuideToolsTests` falla si una de `GetTools()` no
   está en la guía o si la guía nombra una que no existe.
-- `Markdown` es la guía entera, para la ventana de ayuda; `Intro`, `Groups` (con `Id` para el icono de cada app) y `Footer`, la bienvenida.
+- **Cada ejemplo va con su herramienta** (`Example(Tool, Text)`): sin ella no se ofrece (en un grupo que sigue disponible por otras), para
+  no proponer lo que el asistente no puede hacer ahora.
+- `Markdown` es la guía entera, para la ventana de ayuda (sin título: lo pone la ventana); `About` (qué es el asistente: un chat de uso general con los modelos de IA configurados que además trabaja con KNote; abre la bienvenida y la guía), `Intro`, `Groups` (con `Id` para el icono de la
+  Web) y `Footer`, la bienvenida, que **solo muestra los grupos disponibles con ejemplos**: lo que falta y por qué está en la guía entera.
+- **No va en las instrucciones del modelo**: costaría tokens en cada turno y los modelos pequeños exageran lo que pueden hacer; a «¿qué
+  puedes hacer?» responde con sus herramientas, y la guía es la respuesta fiable.
 
 ## Tests
 
 `Tests/AiAssistantGuideTests`, `Tests/AiActionRulesTests`, `AiAttachmentRulesTests`, `AiImageReducerTests`, `AiDocumentToolRulesTests`, `AiWebSearchTests`,
 `AtlasContextRulesTests`, `AssistantKnowledgeRulesTests`, `AiKnowledgeActionRulesTests`;
 servicio en `Tests/ServiceTests/Ai*Tests`, `AssistantKnowledgeToolsTests` y
-`AtlasContextServiceTests` (herramientas llamadas por nombre, como el modelo); API en `InProcessIntegrationTests/AiActionsInProcessTests`, `AtlasInProcessTests`, `WebSearchInProcessTests`. En `ClientWin.Tests`, los
-de la vista y el `Ctrl`. Con modelos reales: `Pruebas-IA-y-medidas.md`.
+`AtlasContextServiceTests` (herramientas llamadas por nombre, como el modelo) y `AiAssistantGuideToolsTests`; API en `InProcessIntegrationTests/AiActionsInProcessTests`, `AtlasInProcessTests`, `WebSearchInProcessTests`, `AiAssistantInProcessTests`. En `ClientWin.Tests`, los
+de la vista (`AiChatHtmlTests`, también la bienvenida y la guía) y el `Ctrl`. Con modelos reales: `Pruebas-IA-y-medidas.md`.
 
 ## En el `Server` (`AiAssistantController`, `AtlasController`)
 
@@ -228,6 +233,10 @@ de la vista y el `Ctrl`. Con modelos reales: `Pruebas-IA-y-medidas.md`.
   `AiChatView` (`Previews`), porque el mensaje cambia de componente al responderse.
 - **Internet**: `AIAssistant.webSearch` (solo con `SupportsWebSearch`), apagado en `StartSession`; aviso `AiWebSearchRules.Notice`.
   **Razonamiento**: acumulado con los eventos `reasoning` y puesto en el turno al terminar; `AiChatView` lo muestra plegado en un `<details>`.
+- **Guía**: `AIAssistant.LoadGuideAsync` (`GetGuideAsync`, sin avisos, con `KntLatestRequest`) al abrir, al cambiar de proveedor, de sesión
+  o empezar otra. `AiChatView` pinta la bienvenida sin turnos (iconos de `AiGuideIcons`); un ejemplo va a la caja (`ExampleChosen`, con
+  foco) y el enlace o el botón de ayuda de la cabecera abren `AiAssistantGuideDialog` (`ViewMarkdown` con `DisableHtml`). Sin
+  proveedores (`NoProviders`, solo si la lista se leyó bien) la conversación lo dice en lugar de los ejemplos, con el enlace a la guía.
 - **Contexto** (pestaña *AI personalization*, `Pages/Atlas/AtlasPersonalization`): una sección por parte que lee lo suyo (`KntLatestRequest`,
   Retry con `AtlasLoadError`); «What the AI receives» (`AtlasPromptSection`, Staff+, `AiPromptComposer.Summary`). La nota se edita en su
   ventana (`KntWindows.OpenEditAsync`), abierta justo tras la respuesta al crearla; tras crear o rellenar, `Changed` recalcula y con
@@ -271,6 +280,11 @@ de la vista y el `Ctrl`. Con modelos reales: `Pruebas-IA-y-medidas.md`.
   respuesta (`AiChatWebRenderer.ShowActivity`).
 - **Internet**: `WebSearch` (apagada en `RestartAIAssistant` y al abrir una sesión); `RunTurnAsync` añade `AiWebSearch.ToolsFor`; botón
   **Internet** creado en código, solo con `SupportsWebSearch`.
+- **Guía**: `KNoteAIAssistantCtrl.GetGuideAsync` (sin proveedor, como si el modelo no viera imágenes). La bienvenida va en la página del
+  chat (`AiChatHtml.Welcome`, fuera de `#chat`; `append` la quita), y la página empieza arriba (con turnos, por el final) cuando `ShowResultAsync` la carga sin turnos; sus botones envían
+  `knt-example:...` y `knt-guide` → `AiChatWebRenderer.ExampleChosen`/`GuideRequested`. El menú **?** (creado en código, fuera de
+  Options, que se desactiva mientras responde) con F1, y el enlace, abren `Views/AiAssistantGuideForm` (no modal, uno por ventana, sin
+  scripts: `AiChatHtml.GuidePage`).
 - **Contexto en la ventana KNote Atlas** (*AI personalization*): los botones según el rol del comando (`Store.Security.IsAuthorized`); «Open
   in the editor» abre el `NoteEditorCtrl` de siempre y la ventana se refresca con su `SavedEntity`. `Views/AiPromptViewForm` es «See
   KNote's» y, en el asistente, *View* › «What the AI receives».
