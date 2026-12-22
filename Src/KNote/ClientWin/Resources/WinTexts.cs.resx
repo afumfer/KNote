@@ -1131,9 +1131,6 @@
   <data name="NotesFilterParamForm_Text" xml:space="preserve">
     <value>Parametry filtru</value>
   </data>
-  <data name="NotesSearchParamForm_LabelHelp" xml:space="preserve">
-    <value>Fulltextové hledání v tématu poznámky (a v popisu, pokud je níže zaškrtnuto).</value>
-  </data>
   <data name="NotesSearchParamForm_CheckSearchInDescription" xml:space="preserve">
     <value>Hledat v popisu poznámky</value>
   </data>

@@ -2850,4 +2850,31 @@
   <data name="RelationGraph_More" xml:space="preserve">
     <value>+{0} dalších</value>
   </data>
+  <data name="SearchHelp_WordsPlaceholder" xml:space="preserve">
+    <value>Slova, "fráze", !vyloučit nebo #číslo</value>
+  </data>
+  <data name="SearchHelp_MeaningPlaceholder" xml:space="preserve">
+    <value>Popište, co hledáte</value>
+  </data>
+  <data name="SearchHelp_HowToSearch" xml:space="preserve">
+    <value>Jak hledat</value>
+  </data>
+  <data name="SearchHelp_Words" xml:space="preserve">
+    <value>Více slov: poznámky, které obsahují všechna, i jako část jiného slova (rozpoč najde rozpočet). Na velikosti písmen a diakritice nezáleží.</value>
+  </data>
+  <data name="SearchHelp_Phrase" xml:space="preserve">
+    <value>"V uvozovkách": celá fráze.</value>
+  </data>
+  <data name="SearchHelp_Not" xml:space="preserve">
+    <value>!slovo nebo !"fráze": poznámky, které je neobsahují.</value>
+  </data>
+  <data name="SearchHelp_Number" xml:space="preserve">
+    <value>#123 na začátku: jen poznámka s tímto číslem.</value>
+  </data>
+  <data name="SearchHelp_Where" xml:space="preserve">
+    <value>Vždy hledá v názvu a štítcích; s volbami pod polem také v popisu, úkolech a prostředcích (jejich popisech a textu přečteném ze souborů).</value>
+  </data>
+  <data name="SearchHelp_Meaning" xml:space="preserve">
+    <value>Podle významu: popište vlastními slovy, co hledáte; najde poznámky, které o tom pojednávají (100 nejpodobnějších), i jinými slovy. #, uvozovky a ! se nepoužijí.</value>
+  </data>
 </root>

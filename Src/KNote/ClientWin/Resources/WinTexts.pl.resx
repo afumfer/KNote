@@ -1131,9 +1131,6 @@
   <data name="NotesFilterParamForm_Text" xml:space="preserve">
     <value>Parametry filtru</value>
   </data>
-  <data name="NotesSearchParamForm_LabelHelp" xml:space="preserve">
-    <value>Wyszukiwanie dowolnego tekstu w temacie notatki (i w opisie, jeśli zaznaczono poniżej).</value>
-  </data>
   <data name="NotesSearchParamForm_CheckSearchInDescription" xml:space="preserve">
     <value>Szukaj w opisie notatki</value>
   </data>

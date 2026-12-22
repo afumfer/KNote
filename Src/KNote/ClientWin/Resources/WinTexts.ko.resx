@@ -1131,9 +1131,6 @@
   <data name="NotesFilterParamForm_Text" xml:space="preserve">
     <value>필터 매개 변수</value>
   </data>
-  <data name="NotesSearchParamForm_LabelHelp" xml:space="preserve">
-    <value>노트 주제(아래에서 선택한 경우 설명 포함)에서 자유 텍스트 검색.</value>
-  </data>
   <data name="NotesSearchParamForm_CheckSearchInDescription" xml:space="preserve">
     <value>노트 설명에서 검색</value>
   </data>

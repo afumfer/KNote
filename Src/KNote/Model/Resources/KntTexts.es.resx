@@ -2852,4 +2852,31 @@
   <data name="RelationGraph_More" xml:space="preserve">
     <value>+{0} más</value>
   </data>
+  <data name="SearchHelp_WordsPlaceholder" xml:space="preserve">
+    <value>Palabras, "una frase", !excluir o #número</value>
+  </data>
+  <data name="SearchHelp_MeaningPlaceholder" xml:space="preserve">
+    <value>Describe lo que buscas</value>
+  </data>
+  <data name="SearchHelp_HowToSearch" xml:space="preserve">
+    <value>Cómo buscar</value>
+  </data>
+  <data name="SearchHelp_Words" xml:space="preserve">
+    <value>Varias palabras: las notas que las tienen todas, también como parte de otra palabra (presu encuentra presupuesto). Dan igual las mayúsculas y las tildes.</value>
+  </data>
+  <data name="SearchHelp_Phrase" xml:space="preserve">
+    <value>"Entre comillas": la frase entera.</value>
+  </data>
+  <data name="SearchHelp_Not" xml:space="preserve">
+    <value>!palabra o !"una frase": las notas que no la tienen.</value>
+  </data>
+  <data name="SearchHelp_Number" xml:space="preserve">
+    <value>#123 al principio: solo la nota con ese número.</value>
+  </data>
+  <data name="SearchHelp_Where" xml:space="preserve">
+    <value>Busca siempre en el título y las etiquetas; con las opciones de debajo de la caja, también en la descripción, las tareas y los recursos (sus descripciones y el texto leído de los ficheros).</value>
+  </data>
+  <data name="SearchHelp_Meaning" xml:space="preserve">
+    <value>Por significado: escribe con tus palabras lo que buscas; encuentra las notas que hablan de ello (las 100 más parecidas), aunque usen otras palabras. Aquí no valen #, las comillas ni !.</value>
+  </data>
 </root>

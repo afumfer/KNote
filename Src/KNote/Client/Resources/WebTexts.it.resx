@@ -4257,34 +4257,7 @@
   <data name="AiAssistantWebApi_GetWhatTheAssistantCanDo" xml:space="preserve">
     <value>Leggere cosa può fare l'assistente</value>
   </data>
-  <data name="NotesSearch_WordsPlaceholder" xml:space="preserve">
-    <value>Parole, "una frase", !escludere o #numero</value>
-  </data>
-  <data name="NotesSearch_MeaningPlaceholder" xml:space="preserve">
-    <value>Descrivi ciò che cerchi</value>
-  </data>
   <data name="NotesSearch_SearchBy" xml:space="preserve">
     <value>Cerca per:</value>
-  </data>
-  <data name="NotesSearch_HowToSearch" xml:space="preserve">
-    <value>Come cercare</value>
-  </data>
-  <data name="NotesSearch_HelpNumber" xml:space="preserve">
-    <value>#123 all'inizio: solo la nota con quel numero.</value>
-  </data>
-  <data name="NotesSearch_HelpWords" xml:space="preserve">
-    <value>Più parole: le note che le contengono tutte, anche come parte di un'altra parola (bilan trova bilancio). Maiuscole e accenti non contano.</value>
-  </data>
-  <data name="NotesSearch_HelpPhrase" xml:space="preserve">
-    <value>"Tra virgolette": la frase intera.</value>
-  </data>
-  <data name="NotesSearch_HelpNot" xml:space="preserve">
-    <value>!parola o !"una frase": le note che non la contengono.</value>
-  </data>
-  <data name="NotesSearch_HelpWhere" xml:space="preserve">
-    <value>Cerca sempre nel titolo e nei tag; con le opzioni sotto la casella, anche nella descrizione, nelle attività e nelle risorse (le loro descrizioni e il testo letto dai file).</value>
-  </data>
-  <data name="NotesSearch_HelpMeaning" xml:space="preserve">
-    <value>Per significato: scrivi con parole tue ciò che cerchi; trova le note che ne parlano (le 100 più simili), anche con altre parole. #, virgolette e ! non si applicano.</value>
   </data>
 </root>

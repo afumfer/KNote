@@ -1131,9 +1131,6 @@
   <data name="NotesFilterParamForm_Text" xml:space="preserve">
     <value>Parâmetros do filtro</value>
   </data>
-  <data name="NotesSearchParamForm_LabelHelp" xml:space="preserve">
-    <value>Pesquisa de texto livre no tópico da nota (e na descrição, se marcado abaixo).</value>
-  </data>
   <data name="NotesSearchParamForm_CheckSearchInDescription" xml:space="preserve">
     <value>Pesquisar na descrição da nota</value>
   </data>

@@ -2850,4 +2850,31 @@
   <data name="RelationGraph_More" xml:space="preserve">
     <value>+{0} więcej</value>
   </data>
+  <data name="SearchHelp_WordsPlaceholder" xml:space="preserve">
+    <value>Słowa, "fraza", !wyklucz lub #numer</value>
+  </data>
+  <data name="SearchHelp_MeaningPlaceholder" xml:space="preserve">
+    <value>Opisz, czego szukasz</value>
+  </data>
+  <data name="SearchHelp_HowToSearch" xml:space="preserve">
+    <value>Jak szukać</value>
+  </data>
+  <data name="SearchHelp_Words" xml:space="preserve">
+    <value>Kilka słów: notatki, które zawierają je wszystkie, także jako część innego słowa (budż znajdzie budżet). Wielkość liter i znaki diakrytyczne nie mają znaczenia.</value>
+  </data>
+  <data name="SearchHelp_Phrase" xml:space="preserve">
+    <value>"W cudzysłowie": cała fraza.</value>
+  </data>
+  <data name="SearchHelp_Not" xml:space="preserve">
+    <value>!słowo lub !"fraza": notatki, które go nie zawierają.</value>
+  </data>
+  <data name="SearchHelp_Number" xml:space="preserve">
+    <value>#123 na początku: tylko notatka o tym numerze.</value>
+  </data>
+  <data name="SearchHelp_Where" xml:space="preserve">
+    <value>Zawsze szuka w tytule i tagach; z opcjami pod polem także w opisie, zadaniach i zasobach (ich opisach i tekście odczytanym z plików).</value>
+  </data>
+  <data name="SearchHelp_Meaning" xml:space="preserve">
+    <value>Według znaczenia: opisz własnymi słowami, czego szukasz; znajdzie notatki, które o tym mówią (100 najbardziej podobnych), nawet innymi słowami. #, cudzysłowy i ! nie mają tu zastosowania.</value>
+  </data>
 </root>

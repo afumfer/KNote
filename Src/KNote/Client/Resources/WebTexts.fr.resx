@@ -4257,34 +4257,7 @@
   <data name="AiAssistantWebApi_GetWhatTheAssistantCanDo" xml:space="preserve">
     <value>Obtenir ce que l'assistant peut faire</value>
   </data>
-  <data name="NotesSearch_WordsPlaceholder" xml:space="preserve">
-    <value>Mots, "une phrase", !exclure ou #numéro</value>
-  </data>
-  <data name="NotesSearch_MeaningPlaceholder" xml:space="preserve">
-    <value>Décrivez ce que vous cherchez</value>
-  </data>
   <data name="NotesSearch_SearchBy" xml:space="preserve">
     <value>Rechercher par :</value>
-  </data>
-  <data name="NotesSearch_HowToSearch" xml:space="preserve">
-    <value>Comment rechercher</value>
-  </data>
-  <data name="NotesSearch_HelpNumber" xml:space="preserve">
-    <value>#123 au début : uniquement la note portant ce numéro.</value>
-  </data>
-  <data name="NotesSearch_HelpWords" xml:space="preserve">
-    <value>Plusieurs mots : les notes qui les contiennent tous, aussi comme partie d'un autre mot (budg trouve budget). Les majuscules et les accents n'ont pas d'importance.</value>
-  </data>
-  <data name="NotesSearch_HelpPhrase" xml:space="preserve">
-    <value>"Entre guillemets" : la phrase entière.</value>
-  </data>
-  <data name="NotesSearch_HelpNot" xml:space="preserve">
-    <value>!mot ou !"une phrase" : les notes qui ne le contiennent pas.</value>
-  </data>
-  <data name="NotesSearch_HelpWhere" xml:space="preserve">
-    <value>La recherche porte toujours sur le titre et les étiquettes ; avec les options sous la zone, aussi sur la description, les tâches et les ressources (leurs descriptions et le texte lu dans les fichiers).</value>
-  </data>
-  <data name="NotesSearch_HelpMeaning" xml:space="preserve">
-    <value>Par sens : écrivez avec vos mots ce que vous cherchez ; elle trouve les notes qui en parlent (les 100 plus proches), même avec d'autres mots. #, les guillemets et ! ne s'appliquent pas.</value>
   </data>
 </root>

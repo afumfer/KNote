@@ -4257,34 +4257,7 @@
   <data name="AiAssistantWebApi_GetWhatTheAssistantCanDo" xml:space="preserve">
     <value>Abrufen, was der Assistent kann</value>
   </data>
-  <data name="NotesSearch_WordsPlaceholder" xml:space="preserve">
-    <value>Wörter, "eine Phrase", !ausschließen oder #Nummer</value>
-  </data>
-  <data name="NotesSearch_MeaningPlaceholder" xml:space="preserve">
-    <value>Beschreiben Sie, was Sie suchen</value>
-  </data>
   <data name="NotesSearch_SearchBy" xml:space="preserve">
     <value>Suchen nach:</value>
-  </data>
-  <data name="NotesSearch_HowToSearch" xml:space="preserve">
-    <value>So suchen Sie</value>
-  </data>
-  <data name="NotesSearch_HelpNumber" xml:space="preserve">
-    <value>#123 am Anfang: nur die Notiz mit dieser Nummer.</value>
-  </data>
-  <data name="NotesSearch_HelpWords" xml:space="preserve">
-    <value>Mehrere Wörter: die Notizen, die alle enthalten, auch als Teil eines anderen Wortes (Budg findet Budget). Groß- und Kleinschreibung und Akzente spielen keine Rolle.</value>
-  </data>
-  <data name="NotesSearch_HelpPhrase" xml:space="preserve">
-    <value>"In Anführungszeichen": die ganze Phrase.</value>
-  </data>
-  <data name="NotesSearch_HelpNot" xml:space="preserve">
-    <value>!Wort oder !"eine Phrase": die Notizen, die es nicht enthalten.</value>
-  </data>
-  <data name="NotesSearch_HelpWhere" xml:space="preserve">
-    <value>Es sucht immer im Titel und in den Schlagwörtern; mit den Optionen unter dem Feld auch in der Beschreibung, den Aufgaben und den Ressourcen (ihren Beschreibungen und dem aus den Dateien gelesenen Text).</value>
-  </data>
-  <data name="NotesSearch_HelpMeaning" xml:space="preserve">
-    <value>Nach Bedeutung: Schreiben Sie in Ihren eigenen Worten, was Sie suchen; es findet die Notizen, die davon handeln (die 100 ähnlichsten), auch mit anderen Wörtern. #, Anführungszeichen und ! gelten hier nicht.</value>
   </data>
 </root>

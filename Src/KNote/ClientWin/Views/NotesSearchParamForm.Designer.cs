@@ -31,7 +31,7 @@ namespace KNote.ClientWin.Views
         {
             System.ComponentModel.ComponentResourceManager resources = new System.ComponentModel.ComponentResourceManager(typeof(NotesSearchParamForm));
             this.panelForm = new System.Windows.Forms.Panel();
-            this.labelHelp = new System.Windows.Forms.Label();
+            this.linkHowToSearch = new System.Windows.Forms.LinkLabel();
             this.checkSearchInDescription = new System.Windows.Forms.CheckBox();
             this.checkSearchInNoteTasks = new System.Windows.Forms.CheckBox();
             this.checkSearchInResources = new System.Windows.Forms.CheckBox();
@@ -66,7 +66,7 @@ namespace KNote.ClientWin.Views
             this.panelForm.Controls.Add(this.radioSearchWords);
             this.panelForm.Controls.Add(this.radioSearchMeaning);
             this.panelForm.Controls.Add(this.pictureBox1);
-            this.panelForm.Controls.Add(this.labelHelp);
+            this.panelForm.Controls.Add(this.linkHowToSearch);
             this.panelForm.Controls.Add(this.buttonClean);
             this.panelForm.Controls.Add(this.label2);
             this.panelForm.Controls.Add(this.buttonSearch);
@@ -79,16 +79,15 @@ namespace KNote.ClientWin.Views
             this.panelForm.Size = new System.Drawing.Size(437, 338);
             this.panelForm.TabIndex = 0;
             //
-            // labelHelp
+            // linkHowToSearch (its text, KntTexts.SearchHelp_HowToSearch, and its help are set in code)
             //
-            this.labelHelp.Anchor = ((System.Windows.Forms.AnchorStyles)(((System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Left)
-            | System.Windows.Forms.AnchorStyles.Right)));
-            this.labelHelp.ForeColor = System.Drawing.SystemColors.GrayText;
-            this.labelHelp.Location = new System.Drawing.Point(7, 49);
-            this.labelHelp.Name = "labelHelp";
-            this.labelHelp.Size = new System.Drawing.Size(423, 32);
-            this.labelHelp.TabIndex = 3;
-            this.labelHelp.Text = "Free-text search across the note topic (and description, if checked below).";
+            this.linkHowToSearch.AutoSize = true;
+            this.linkHowToSearch.Location = new System.Drawing.Point(7, 52);
+            this.linkHowToSearch.Name = "linkHowToSearch";
+            this.linkHowToSearch.Size = new System.Drawing.Size(0, 15);
+            this.linkHowToSearch.TabIndex = 3;
+            this.linkHowToSearch.TabStop = true;
+            this.linkHowToSearch.LinkClicked += new System.Windows.Forms.LinkLabelLinkClickedEventHandler(this.linkHowToSearch_LinkClicked);
             //
             // checkSearchInDescription
             //
@@ -302,7 +301,7 @@ namespace KNote.ClientWin.Views
 
         #endregion
         private System.Windows.Forms.Panel panelForm;
-        private System.Windows.Forms.Label labelHelp;
+        private System.Windows.Forms.LinkLabel linkHowToSearch;
         private System.Windows.Forms.PictureBox pictureBox1;
         private System.Windows.Forms.Button buttonClean;
         private System.Windows.Forms.Label label2;

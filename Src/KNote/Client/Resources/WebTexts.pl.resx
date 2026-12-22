@@ -4257,34 +4257,7 @@
   <data name="AiAssistantWebApi_GetWhatTheAssistantCanDo" xml:space="preserve">
     <value>Pobieranie możliwości asystenta</value>
   </data>
-  <data name="NotesSearch_WordsPlaceholder" xml:space="preserve">
-    <value>Słowa, "fraza", !wyklucz lub #numer</value>
-  </data>
-  <data name="NotesSearch_MeaningPlaceholder" xml:space="preserve">
-    <value>Opisz, czego szukasz</value>
-  </data>
   <data name="NotesSearch_SearchBy" xml:space="preserve">
     <value>Szukaj według:</value>
-  </data>
-  <data name="NotesSearch_HowToSearch" xml:space="preserve">
-    <value>Jak szukać</value>
-  </data>
-  <data name="NotesSearch_HelpNumber" xml:space="preserve">
-    <value>#123 na początku: tylko notatka o tym numerze.</value>
-  </data>
-  <data name="NotesSearch_HelpWords" xml:space="preserve">
-    <value>Kilka słów: notatki, które zawierają je wszystkie, także jako część innego słowa (budż znajdzie budżet). Wielkość liter i znaki diakrytyczne nie mają znaczenia.</value>
-  </data>
-  <data name="NotesSearch_HelpPhrase" xml:space="preserve">
-    <value>"W cudzysłowie": cała fraza.</value>
-  </data>
-  <data name="NotesSearch_HelpNot" xml:space="preserve">
-    <value>!słowo lub !"fraza": notatki, które go nie zawierają.</value>
-  </data>
-  <data name="NotesSearch_HelpWhere" xml:space="preserve">
-    <value>Zawsze szuka w tytule i tagach; z opcjami pod polem także w opisie, zadaniach i zasobach (ich opisach i tekście odczytanym z plików).</value>
-  </data>
-  <data name="NotesSearch_HelpMeaning" xml:space="preserve">
-    <value>Według znaczenia: opisz własnymi słowami, czego szukasz; znajdzie notatki, które o tym mówią (100 najbardziej podobnych), nawet innymi słowami. #, cudzysłowy i ! nie mają tu zastosowania.</value>
   </data>
 </root>

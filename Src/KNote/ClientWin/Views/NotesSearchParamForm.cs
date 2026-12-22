@@ -6,6 +6,7 @@ using KNote.Model.Dto;
 using KNote.Service.Core;
 using KntIcons;
 using KNote.ClientWin.Resources;
+using KNote.Model.Resources;
 
 namespace KNote.ClientWin.Views;
 
@@ -14,6 +15,10 @@ public partial class NotesSearchParamForm : KntForm, IViewEmbeddable
     #region Private fields
 
     private readonly NotesSearchParamCtrl _ctrl;
+
+    // How to search, under its link: a drop-down that closes with a click elsewhere (as the help of the web search box).
+    private ToolStripDropDown _searchHelp;
+    private Label _searchHelpText;
 
     #endregion
 
@@ -27,8 +32,12 @@ public partial class NotesSearchParamForm : KntForm, IViewEmbeddable
         _ctrl = ctrl;
 
         buttonSearch.SetKntIcon(KntIcon.Search);
+        // Shared with the web search box (KntTexts), as the search they explain.
+        linkHowToSearch.Text = KntTexts.SearchHelp_HowToSearch;
+        UpdatePlaceholder();
         TextsLayout.Fit(panelForm);
         comboRepositories.SelectedIndexChanged += async (s, e) => await RefreshSearchModeAsync();
+        Disposed += (s, e) => _searchHelp?.Dispose();
     }
 
     #endregion
@@ -103,7 +112,10 @@ public partial class NotesSearchParamForm : KntForm, IViewEmbeddable
         checkSearchInNoteTasks.Enabled = radioSearchWords.Checked;
         checkSearchInResources.Enabled = radioSearchWords.Checked;
         comboResourceKind.Enabled = radioSearchMeaning.Checked;
+        UpdatePlaceholder();
     }
+
+    private void linkHowToSearch_LinkClicked(object sender, LinkLabelLinkClickedEventArgs e) => ShowSearchHelp();
 
     private void buttonAccept_Click(object sender, EventArgs e)
     {
@@ -151,6 +163,40 @@ public partial class NotesSearchParamForm : KntForm, IViewEmbeddable
         labelResourceKind.Visible = comboResourceKind.Visible = canSearchByMeaning;
         if (!canSearchByMeaning)
             radioSearchWords.Checked = true;
+        UpdatePlaceholder();
+    }
+
+    // What to write, by the mode chosen.
+    private void UpdatePlaceholder() =>
+        textTextSearch.PlaceholderText = radioSearchMeaning.Visible && radioSearchMeaning.Checked
+            ? KntTexts.SearchHelp_MeaningPlaceholder
+            : KntTexts.SearchHelp_WordsPlaceholder;
+
+    // How the search by words is done in the repositories (ExtractNoteNumberSearch, ExtractListTokensSearch), and the search by
+    // meaning only where the repository chosen has it.
+    private void ShowSearchHelp()
+    {
+        if (_searchHelp == null)
+        {
+            _searchHelpText = new Label
+            {
+                AutoSize = true,
+                MaximumSize = new Size(LogicalToDeviceUnits(420), 0),
+                BackColor = SystemColors.Window,
+                ForeColor = SystemColors.WindowText
+            };
+            _searchHelp = new ToolStripDropDown { Padding = new Padding(LogicalToDeviceUnits(8)), BackColor = SystemColors.Window };
+            _searchHelp.Items.Add(new ToolStripControlHost(_searchHelpText) { Margin = Padding.Empty, Padding = Padding.Empty });
+        }
+
+        var lines = new List<string>
+        {
+            KntTexts.SearchHelp_Words, KntTexts.SearchHelp_Phrase, KntTexts.SearchHelp_Not, KntTexts.SearchHelp_Number, KntTexts.SearchHelp_Where
+        };
+        if (radioSearchMeaning.Visible)
+            lines.Add(KntTexts.SearchHelp_Meaning);
+        _searchHelpText.Text = string.Join(Environment.NewLine, lines.Select(l => "• " + l));
+        _searchHelp.Show(linkHowToSearch, new Point(0, linkHowToSearch.Height));
     }
 
     private void CleanView()

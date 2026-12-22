@@ -99,7 +99,7 @@ de `TestServices`).
   evaluation`) y en `localStorage` (`knt-atlas-tab`); texto e icono de `KntSections`. Una parte nueva es otra pestaña.
   `AtlasSemanticIndex` sigue el progreso con `KntJobWatch`.
 - **Búsqueda** (`NotesSearch.razor`): modo «Words / Meaning» (`RadzenRadioButtonList` bajo la caja; la caja sin etiqueta flotante, que la bajaba
-  respecto al botón y quitaba el placeholder, con una ayuda de la sintaxis en un tooltip anclado a ella) en la URL (`mode=meaning`) y en la clave de la posición de la lista. En
+  respecto al botón y quitaba el placeholder, con una ayuda de la sintaxis en un tooltip anclado a ella, textos `SearchHelp_*` de `KntTexts`) en la URL (`mode=meaning`) y en la clave de la posición de la lista. En
   «Words», «Search in note description / tasks / resources» **desmarcadas por defecto** (decisión del propietario, aunque en `ClientWin` la de
   la descripción venga marcada), en la URL (`inDescription`, `inTasks`, `inResources`) y en la clave de la lista (`OptionsKeyMark`). En
   «Meaning», «All / Photos / Documents» (`kind`, `KindKeyMark`): con fotos o documentos, `ResourceSearchResults` sustituye a `NotesGrid`
@@ -128,7 +128,8 @@ de `TestServices`).
 - **Indexado** (`Core/SemanticIndexJob`, `Store.SemanticIndex`): del `Store`, no del editor (el editor se puede cerrar), como trabajo de la
   mesa `Ai`, con el `ServiceRef` del repositorio (usuario y rol de la app). Publica su progreso en `Store.Events`
   (`SemanticIndexProgressChanged`, en el hilo de la UI, unas pocas veces por segundo). Al cerrar la app se cancela (lo hecho queda).
-- **Búsqueda** (`NotesSearchParamCtrl`): «Words / Meaning» solo si el repositorio puede (`Store.CanSearchByMeaningAsync`: índice con filas y
+- **Búsqueda** (`NotesSearchParamCtrl`): placeholder por modo y enlace «How to search» (un `ToolStripDropDown`, que se cierra al pulsar
+  fuera), con los textos `SearchHelp_*` de `KntTexts`, los mismos que la Web. «Words / Meaning» solo si el repositorio puede (`Store.CanSearchByMeaningAsync`: índice con filas y
   su modelo en esta instalación). `NotesSelectorCtrl` carga con `SemanticSearch.SearchAsync` (`ByMeaning`, `PendingNotes`,
   `UpdateIndexAsync`); «Similarity» y «Fragment» son columnas no enlazadas (`CellFormatting`). Imprimir y exportar no llevan el fragmento y
   se niegan con una lista de recursos. Fotos y documentos: `ResourceSearchHitDto` como filas (`ByResources`, `ResourceHits`,

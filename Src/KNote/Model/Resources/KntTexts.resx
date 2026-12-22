@@ -2930,4 +2930,40 @@
     <value>+{0} more</value>
     <comment>The graph of the relations: a note with more relations than the ones drawn.</comment>
   </data>
+  <data name="SearchHelp_WordsPlaceholder" xml:space="preserve">
+    <value>Words, "a phrase", !exclude or #number</value>
+    <comment>Placeholder of the box of the search by words. "…", ! and # are the syntax: keep them.</comment>
+  </data>
+  <data name="SearchHelp_MeaningPlaceholder" xml:space="preserve">
+    <value>Describe what you are looking for</value>
+    <comment>Placeholder of the box of the search by meaning.</comment>
+  </data>
+  <data name="SearchHelp_HowToSearch" xml:space="preserve">
+    <value>How to search</value>
+    <comment>Tooltip of the help button in the search box (both apps).</comment>
+  </data>
+  <data name="SearchHelp_Words" xml:space="preserve">
+    <value>Several words: the notes that have all of them, also as part of another word (budg finds budget). Upper case and accents don't matter.</value>
+    <comment>Help of the search by words. Give an example of the language: part of a word that finds the whole word.</comment>
+  </data>
+  <data name="SearchHelp_Phrase" xml:space="preserve">
+    <value>"In quotes": the whole phrase.</value>
+    <comment>Help of the search by words. The quotes are the syntax: keep them.</comment>
+  </data>
+  <data name="SearchHelp_Not" xml:space="preserve">
+    <value>!word or !"a phrase": the notes that don't have it.</value>
+    <comment>Help of the search by words. ! and the quotes are the syntax: keep them.</comment>
+  </data>
+  <data name="SearchHelp_Number" xml:space="preserve">
+    <value>#123 at the start: only the note with that number.</value>
+    <comment>Help of the search by words. #123 is the syntax: keep it.</comment>
+  </data>
+  <data name="SearchHelp_Where" xml:space="preserve">
+    <value>It always looks in the title and the tags; with the options below the box, also in the description, the tasks and the resources (their descriptions and the text read from the files).</value>
+    <comment>Help of the search by words: the fields searched.</comment>
+  </data>
+  <data name="SearchHelp_Meaning" xml:space="preserve">
+    <value>By meaning: write in your own words what you are looking for; it finds the notes that talk about it (the 100 most similar), even with other words. #, quotes and ! don't apply.</value>
+    <comment>Help of the search: the search by meaning (only when the repository has a semantic index).</comment>
+  </data>
 </root>

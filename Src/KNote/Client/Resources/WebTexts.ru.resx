@@ -4257,34 +4257,7 @@
   <data name="AiAssistantWebApi_GetWhatTheAssistantCanDo" xml:space="preserve">
     <value>Получение возможностей ассистента</value>
   </data>
-  <data name="NotesSearch_WordsPlaceholder" xml:space="preserve">
-    <value>Слова, "фраза", !исключить или #номер</value>
-  </data>
-  <data name="NotesSearch_MeaningPlaceholder" xml:space="preserve">
-    <value>Опишите, что вы ищете</value>
-  </data>
   <data name="NotesSearch_SearchBy" xml:space="preserve">
     <value>Искать по:</value>
-  </data>
-  <data name="NotesSearch_HowToSearch" xml:space="preserve">
-    <value>Как искать</value>
-  </data>
-  <data name="NotesSearch_HelpNumber" xml:space="preserve">
-    <value>#123 в начале: только заметка с этим номером.</value>
-  </data>
-  <data name="NotesSearch_HelpWords" xml:space="preserve">
-    <value>Несколько слов: заметки, в которых есть все они, в том числе как часть другого слова (бюдж найдёт бюджет). Регистр и диакритические знаки не важны.</value>
-  </data>
-  <data name="NotesSearch_HelpPhrase" xml:space="preserve">
-    <value>"В кавычках": вся фраза целиком.</value>
-  </data>
-  <data name="NotesSearch_HelpNot" xml:space="preserve">
-    <value>!слово или !"фраза": заметки, в которых этого нет.</value>
-  </data>
-  <data name="NotesSearch_HelpWhere" xml:space="preserve">
-    <value>Поиск всегда идёт по заголовку и тегам; с параметрами под полем — также по описанию, задачам и ресурсам (их описаниям и тексту, прочитанному из файлов).</value>
-  </data>
-  <data name="NotesSearch_HelpMeaning" xml:space="preserve">
-    <value>По смыслу: опишите своими словами, что ищете; будут найдены заметки об этом (100 самых похожих), даже если в них другие слова. #, кавычки и ! здесь не действуют.</value>
   </data>
 </root>

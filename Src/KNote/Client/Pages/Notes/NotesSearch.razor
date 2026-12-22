@@ -46,13 +46,13 @@
             <Start><RadzenIcon Icon="search" /></Start>
             <ChildContent>
                 <RadzenTextBox @bind-Value="textSearch" Immediate="true" @onkeypress="@((KeyboardEventArgs e) => TopicKeyPress(e))"
-                               Placeholder="@(searchMode == EnumNotesSearchMode.Meaning ? WebTexts.NotesSearch_MeaningPlaceholder : WebTexts.NotesSearch_WordsPlaceholder)"
+                               Placeholder="@(searchMode == EnumNotesSearchMode.Meaning ? KntTexts.SearchHelp_MeaningPlaceholder : KntTexts.SearchHelp_WordsPlaceholder)"
                                aria-label="@WebTexts.NotesSearch_TextSearch" />
             </ChildContent>
             <End>
                 <RadzenButton Icon="help_outline" ButtonStyle="ButtonStyle.Base" Variant="Variant.Text" Size="ButtonSize.Small"
                               class="knt-search-help-button" Click="ShowHelp"
-                              MouseEnter="@(args => tooltipService.Open(args, WebTexts.NotesSearch_HowToSearch))" />
+                              MouseEnter="@(args => tooltipService.Open(args, KntTexts.SearchHelp_HowToSearch))" />
             </End>
         </RadzenFormField>
         <RadzenButton Text="@WebTexts.NotesSearch_Search2" Icon="search" Click="OnSearch" ButtonStyle="ButtonStyle.Primary" />
@@ -286,14 +286,14 @@
         if (searchField == null)
             return;
         tooltipService.Open(searchField.Element, _ => @<ul class="knt-search-help">
-            <li>@WebTexts.NotesSearch_HelpWords</li>
-            <li>@WebTexts.NotesSearch_HelpPhrase</li>
-            <li>@WebTexts.NotesSearch_HelpNot</li>
-            <li>@WebTexts.NotesSearch_HelpNumber</li>
-            <li>@WebTexts.NotesSearch_HelpWhere</li>
+            <li>@KntTexts.SearchHelp_Words</li>
+            <li>@KntTexts.SearchHelp_Phrase</li>
+            <li>@KntTexts.SearchHelp_Not</li>
+            <li>@KntTexts.SearchHelp_Number</li>
+            <li>@KntTexts.SearchHelp_Where</li>
             @if (meaningAvailable)
             {
-                <li>@WebTexts.NotesSearch_HelpMeaning</li>
+                <li>@KntTexts.SearchHelp_Meaning</li>
             }
         </ul>, new TooltipOptions { Position = TooltipPosition.Bottom, Duration = null, CloseTooltipOnDocumentClick = true, Style = "max-width: 34rem" });
     }

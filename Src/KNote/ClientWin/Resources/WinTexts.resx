@@ -1504,10 +1504,6 @@
     <value>Filter parameters</value>
     <comment>the window of NotesFilterParamForm.</comment>
   </data>
-  <data name="NotesSearchParamForm_LabelHelp" xml:space="preserve">
-    <value>Free-text search across the note topic (and description, if checked below).</value>
-    <comment>labelHelp of NotesSearchParamForm.</comment>
-  </data>
   <data name="NotesSearchParamForm_CheckSearchInDescription" xml:space="preserve">
     <value>Search in note description</value>
     <comment>checkSearchInDescription of NotesSearchParamForm.</comment>
