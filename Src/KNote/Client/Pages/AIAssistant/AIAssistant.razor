@@ -28,6 +28,8 @@
                             Placeholder="@WebTexts.AIAssistant_NoAIProviders" Style="width: 16rem" />
             <RadzenButton Icon="add_comment" ButtonStyle="ButtonStyle.Secondary" Click="NewConversation" Disabled="@streaming"
                           MouseEnter="@(args => tooltipService.Open(args, WebTexts.AIAssistant_NewConversation, new TooltipOptions { Position = TooltipPosition.Left }))" />
+            <RadzenButton Icon="help_outline" ButtonStyle="ButtonStyle.Base" Variant="Variant.Text" Click="ShowGuide"
+                          MouseEnter="@(args => tooltipService.Open(args, WebTexts.AIAssistant_WhatCanTheAssistantDo, new TooltipOptions { Position = TooltipPosition.Left }))" />
             @if (!InWindow)
             {
                 <RadzenButton Icon="open_in_new" ButtonStyle="ButtonStyle.Base" Variant="Variant.Text" Click="OpenInWindow"
@@ -50,7 +52,9 @@
                             PendingAttachments="@sentAttachments" SessionNoteId="@session.NoteId" AttachmentShown="OnAttachmentShown"
                             PendingReasoning="@pendingReasoning.ToString()" Thinking="@thinking"
                             PendingAutomatic="@pendingAutomatic" ActionsAnswered="OnActionsAnswered" ActionsDisabled="@(streaming || runningActions)"
-                            ToolInUse="@toolInUse" CreatedNotes="@createdNotes" ContainerId="@ChatContainerId" />
+                            ToolInUse="@toolInUse" CreatedNotes="@createdNotes" ContainerId="@ChatContainerId"
+                            Guide="@guide" ExampleChosen="OnExampleChosen" GuideRequested="ShowGuide"
+                            ExamplesDisabled="@(streaming || currentProvider == null)" NoProviders="@noProviders" />
             </RadzenSplitterPane>
             <RadzenSplitterPane Size="82px" Min="62px">
                 <div @ref="promptArea" class="ai-prompt-area">
@@ -88,7 +92,7 @@
                     <RadzenButton Icon="attach_file" ButtonStyle="ButtonStyle.Base" Variant="Variant.Text" Click="PickFiles"
                                   Disabled="@(streaming || uploadingFiles || currentProvider == null)"
                                   MouseEnter="@(args => tooltipService.Open(args, WebTexts.AIAssistant_AttachFilesYouCanAlsoPaste, new TooltipOptions { Position = TooltipPosition.Top }))" />
-                    <RadzenTextArea @bind-Value="promptInput" Immediate="true" class="ai-prompt-input"
+                    <RadzenTextArea @ref="promptBox" @bind-Value="promptInput" Immediate="true" class="ai-prompt-input"
                                     Placeholder="@WebTexts.AIAssistant_AskTheAssistantCtrlEnterTo" Disabled="@(streaming || currentProvider == null)"
                                     @onkeydown="OnPromptKeyDown" />
                     @if (streaming)
@@ -126,6 +130,7 @@
     private static readonly TimeSpan RefreshInterval = TimeSpan.FromMilliseconds(100);
 
     private List<AiProviderInfoDto> providers = new();
+    private bool noProviders;
     private AiProviderInfoDto? currentProvider;
     private string? providerAlias;
 
@@ -185,6 +190,12 @@
 
     private bool WebSearchOn => webSearch && currentProvider?.SupportsWebSearch == true;
 
+    // The guide of the assistant for the provider in use (KNote.Ai/AiAssistantGuide): the welcome of an empty conversation
+    // and the help. Read again with each new conversation or provider: what can be done changes (the index, the model...).
+    private AiAssistantGuideDto? guide;
+    private readonly KntLatestRequest guideRequest = new();
+    private RadzenTextArea promptBox = null!;
+
     private string Height => InWindow ? "calc(100vh - 5rem)" : "calc(100vh - 10rem)";
 
     #region Life cycle
@@ -197,16 +208,10 @@
         var resProviders = await store.AiAssistant.GetProvidersAsync();
         if (resProviders.IsValid)
             providers = resProviders.Entity ?? new();
+        // Said in the conversation (AiChatView), where it stays; not when the list could not be read (already notified).
+        noProviders = resProviders.IsValid && providers.Count == 0;
         SetProvider(providers.FirstOrDefault(p => p.IsDefault) ?? providers.FirstOrDefault());
-
-        if (providers.Count == 0)
-            notificationService.Notify(new NotificationMessage
-            {
-                Severity = NotificationSeverity.Warning,
-                Summary = WebTexts.Windows_AIAssistant,
-                Detail = WebTexts.AIAssistant_NoAIProvidersAreConfiguredIn,
-                Duration = 10000
-            });
+        await LoadGuideAsync();
 
         // Also creates, the first time, the note type and folder where the sessions are kept.
         await LoadSessionsAsync();
@@ -246,6 +251,7 @@
     {
         answerCancellation?.Cancel();
         answerCancellation?.Dispose();
+        guideRequest.Dispose();
         sessionsFilter.Changed -= OnSessionsFilterChanged;
 
         try
@@ -674,6 +680,7 @@
             return;
 
         StartSession(new AiChatSessionDto());
+        await LoadGuideAsync();
     }
 
     private async Task OpenSession(Guid noteId)
@@ -702,6 +709,7 @@
                 });
         }
         SetProvider(provider);
+        await LoadGuideAsync();
     }
 
     // A different provider can't continue the conversation: it starts a new one.
@@ -725,6 +733,7 @@
         }
 
         SetProvider(providers.FirstOrDefault(p => p.Alias == alias));
+        await LoadGuideAsync();
     }
 
     // Before leaving the session in the chat: saved, if it has something unsaved.
@@ -754,6 +763,38 @@
     {
         currentProvider = provider;
         providerAlias = provider?.Alias;
+    }
+
+    #endregion
+
+    #region Guide
+
+    // Without it (the Server not reached), the welcome is the sentence of always; asked for by the help, the error is notified.
+    private async Task LoadGuideAsync(bool notifyErrors = false)
+    {
+        var alias = currentProvider?.Alias;
+        var res = await guideRequest.RunAsync(ct => store.AiAssistant.GetGuideAsync(alias, notifyErrors, ct));
+        if (res.Canceled)
+            return;
+        guide = res.Value.IsValid ? res.Value.Entity : null;
+    }
+
+    private async Task ShowGuide()
+    {
+        tooltipService.Close();
+        if (guide == null)
+            await LoadGuideAsync(notifyErrors: true);
+        if (guide == null)
+            return;
+        await dialogService.OpenAsync<AiAssistantGuideDialog>(guide.Title, new Dictionary<string, object?> { { "Guide", guide } },
+            KntDialogs.Framed(KntDialogs.Medium()));
+    }
+
+    // An example of the welcome goes to the prompt box, to be completed or sent as it is.
+    private async Task OnExampleChosen(string example)
+    {
+        promptInput = example;
+        await promptBox.FocusAsync();
     }
 
     #endregion

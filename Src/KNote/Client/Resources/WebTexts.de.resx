@@ -2899,7 +2899,7 @@
     <value>Senden (Strg+Eingabe)</value>
   </data>
   <data name="AIAssistant_NoAIProvidersAreConfiguredIn" xml:space="preserve">
-    <value>Auf dem Server sind keine KI-Anbieter konfiguriert (Abschnitt "ai" seiner Konfiguration).</value>
+    <value>Auf dem Server sind keine KI-Anbieter konfiguriert: Der Assistent kann erst antworten, wenn einer hinzugefügt wird.</value>
   </data>
   <data name="AIAssistant_TheAssistantIsStillAnsweringDo" xml:space="preserve">
     <value>Der Assistent antwortet noch. Möchten Sie gehen und die Antwort verlieren?</value>
@@ -4250,5 +4250,11 @@
   </data>
   <data name="KntReportPreview_Generating" xml:space="preserve">
     <value>Der Bericht wird erstellt ...</value>
+  </data>
+  <data name="AIAssistant_WhatCanTheAssistantDo" xml:space="preserve">
+    <value>Was kann der Assistent?</value>
+  </data>
+  <data name="AiAssistantWebApi_GetWhatTheAssistantCanDo" xml:space="preserve">
+    <value>Abrufen, was der Assistent kann</value>
   </data>
 </root>

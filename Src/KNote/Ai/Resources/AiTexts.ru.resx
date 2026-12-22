@@ -183,4 +183,172 @@
   <data name="ProviderTest_NotAChatModel" xml:space="preserve">
     <value>Модель {0} нельзя использовать как модель чата. ({1})</value>
   </data>
+  <data name="AiAssistantGuide_Title" xml:space="preserve">
+    <value>Что умеет ассистент</value>
+  </data>
+  <data name="AiAssistantGuide_Intro" xml:space="preserve">
+    <value>Я работаю с заметками вашего репозитория. Попробуйте, например:</value>
+  </data>
+  <data name="AiAssistantGuide_IntroRepository" xml:space="preserve">
+    <value>Я работаю с заметками репозитория «{0}». Попробуйте, например:</value>
+  </data>
+  <data name="AiAssistantGuide_Footer" xml:space="preserve">
+    <value>Большинство изменений в ваших заметках ассистент сначала предлагает вам: они выполняются, только если вы их примете.</value>
+  </data>
+  <data name="AiAssistantGuide_MoreLink" xml:space="preserve">
+    <value>Что он умеет, а что нет?</value>
+  </data>
+  <data name="AiAssistantGuide_WorksWith" xml:space="preserve">
+    <value>Ассистент работает с заметками вашего репозитория и с вашими правами.</value>
+  </data>
+  <data name="AiAssistantGuide_WorksWithRepository" xml:space="preserve">
+    <value>Ассистент работает с заметками репозитория «{0}» и с вашими правами.</value>
+  </data>
+  <data name="AiAssistantGuide_NotAvailableNow" xml:space="preserve">
+    <value>{0} (сейчас недоступно)</value>
+  </data>
+  <data name="AiAssistantGuide_FindTitle" xml:space="preserve">
+    <value>Поиск и чтение</value>
+  </data>
+  <data name="AiAssistantGuide_FindDescription" xml:space="preserve">
+    <value>Ищет в ваших заметках по словам или по смыслу, выводит их по папке, типу, тегу или датам и читает их текст, задачи, будильники, файлы и связи.</value>
+  </data>
+  <data name="AiAssistantGuide_FindExample1" xml:space="preserve">
+    <value>Какие у меня есть заметки о бюджете?</value>
+  </data>
+  <data name="AiAssistantGuide_FindExample2" xml:space="preserve">
+    <value>Кратко перескажи заметку #123</value>
+  </data>
+  <data name="AiAssistantGuide_WriteTitle" xml:space="preserve">
+    <value>Запись и упорядочивание</value>
+  </data>
+  <data name="AiAssistantGuide_WriteDescription" xml:space="preserve">
+    <value>Создаёт заметки, дописывает текст в заметку или переписывает её, перемещает заметки, задаёт теги и атрибуты, связывает заметки и создаёт папки.</value>
+  </data>
+  <data name="AiAssistantGuide_WriteExample1" xml:space="preserve">
+    <value>Создай в папке «Проекты» заметку с такими идеями:</value>
+  </data>
+  <data name="AiAssistantGuide_WriteExample2" xml:space="preserve">
+    <value>Добавь тег «срочно» к заметке #123</value>
+  </data>
+  <data name="AiAssistantGuide_TasksTitle" xml:space="preserve">
+    <value>Задачи и будильники</value>
+  </data>
+  <data name="AiAssistantGuide_TasksDescription" xml:space="preserve">
+    <value>Выводит задачи за период, всех или одного человека, и добавляет в заметку задачи, будильники и напоминания по электронной почте.</value>
+  </data>
+  <data name="AiAssistantGuide_TasksExample1" xml:space="preserve">
+    <value>Какие задачи нужно сделать на этой неделе?</value>
+  </data>
+  <data name="AiAssistantGuide_TasksExample2" xml:space="preserve">
+    <value>Напомни мне в пятницу в 9:00 просмотреть заметку #123</value>
+  </data>
+  <data name="AiAssistantGuide_DocumentsTitle" xml:space="preserve">
+    <value>Документы и изображения</value>
+  </data>
+  <data name="AiAssistantGuide_DocumentsDescription" xml:space="preserve">
+    <value>Читает документы, прикреплённые к заметке, смотрит их изображения и те, что вы прикрепите, и в фоновом режиме делает расширенное резюме или перевод документа.</value>
+  </data>
+  <data name="AiAssistantGuide_DocumentsExample1" xml:space="preserve">
+    <value>Что написано в документе заметки #123?</value>
+  </data>
+  <data name="AiAssistantGuide_DocumentsExample2" xml:space="preserve">
+    <value>Переведи документ заметки #123 на английский</value>
+  </data>
+  <data name="AiAssistantGuide_KnowledgeTitle" xml:space="preserve">
+    <value>База знаний</value>
+  </data>
+  <data name="AiAssistantGuide_KnowledgeDescription" xml:space="preserve">
+    <value>Собирает в извлечение то, что ваши заметки говорят о какой-то теме, и предлагает карточку для базы знаний.</value>
+  </data>
+  <data name="AiAssistantGuide_KnowledgeExample1" xml:space="preserve">
+    <value>Извлеки, что мои заметки говорят о резервных копиях</value>
+  </data>
+  <data name="AiAssistantGuide_KnowledgeExample2" xml:space="preserve">
+    <value>Предложи карточку знаний о резервных копиях</value>
+  </data>
+  <data name="AiAssistantGuide_HygieneTitle" xml:space="preserve">
+    <value>Порядок в репозитории</value>
+  </data>
+  <data name="AiAssistantGuide_HygieneDescription" xml:space="preserve">
+    <value>Сообщает, что можно привести в порядок: возможные дубликаты заметок, короткие забытые заметки, почти пустые папки и потерянные файлы. Ничего не меняет.</value>
+  </data>
+  <data name="AiAssistantGuide_HygieneExample1" xml:space="preserve">
+    <value>Дай мне отчёт о гигиене репозитория</value>
+  </data>
+  <data name="AiAssistantGuide_HygieneExample2" xml:space="preserve">
+    <value>Есть ли повторяющиеся заметки?</value>
+  </data>
+  <data name="AiAssistantGuide_InternetTitle" xml:space="preserve">
+    <value>Интернет</value>
+  </data>
+  <data name="AiAssistantGuide_InternetDescription" xml:space="preserve">
+    <value>Если включено «{0}», ищет в интернете и указывает, откуда взят ответ. Без этого отвечает по вашим заметкам и по тому, что знает модель.</value>
+  </data>
+  <data name="AiAssistantGuide_InternetExample1" xml:space="preserve">
+    <value>Что нового в последней версии .NET?</value>
+  </data>
+  <data name="AiAssistantGuide_LimitSearchByMeaning" xml:space="preserve">
+    <value>Поиск по смыслу сейчас недоступен: семантический индекс репозитория не готов. Он ищет по словам.</value>
+  </data>
+  <data name="AiAssistantGuide_LimitChangesNeedRole" xml:space="preserve">
+    <value>Для изменения заметок нужна роль {0}: он может только искать и читать их.</value>
+  </data>
+  <data name="AiAssistantGuide_LimitFoldersNeedRole" xml:space="preserve">
+    <value>Для создания папок нужна роль {0}.</value>
+  </data>
+  <data name="AiAssistantGuide_LimitImages" xml:space="preserve">
+    <value>Модель этого разговора не видит изображения: выберите другую модель, чтобы работать с фотографиями и отсканированными страницами.</value>
+  </data>
+  <data name="AiAssistantGuide_LimitDocumentRuns" xml:space="preserve">
+    <value>Расширенные резюме и переводы документов нельзя запустить из этого разговора.</value>
+  </data>
+  <data name="AiAssistantGuide_LimitExtractions" xml:space="preserve">
+    <value>Извлечения нельзя запустить из этого разговора.</value>
+  </data>
+  <data name="AiAssistantGuide_LimitInternet" xml:space="preserve">
+    <value>ИИ-провайдер этого разговора не умеет искать в интернете.</value>
+  </data>
+  <data name="AiAssistantGuide_ConfirmTitle" xml:space="preserve">
+    <value>Что он просит подтвердить</value>
+  </data>
+  <data name="AiAssistantGuide_Confirm1" xml:space="preserve">
+    <value>Новая заметка или задача создаётся сразу. Любое другое изменение предлагается в карточке, и ничего не делается, пока вы его не примете.</value>
+  </data>
+  <data name="AiAssistantGuide_Confirm2" xml:space="preserve">
+    <value>То, что вы принимаете, выполняет KNote, а не ИИ, и с вашими правами.</value>
+  </data>
+  <data name="AiAssistantGuide_Confirm3" xml:space="preserve">
+    <value>При замене текста заметки прежний текст остаётся в её истории.</value>
+  </data>
+  <data name="AiAssistantGuide_Confirm4" xml:space="preserve">
+    <value>Резюме, переводы и извлечения выполняются в фоновом режиме и могут занять какое-то время.</value>
+  </data>
+  <data name="AiAssistantGuide_OutOfReachTitle" xml:space="preserve">
+    <value>Чего он не делает</value>
+  </data>
+  <data name="AiAssistantGuide_OutOfReach1" xml:space="preserve">
+    <value>Не удаляет заметки, папки и файлы.</value>
+  </data>
+  <data name="AiAssistantGuide_OutOfReach2" xml:space="preserve">
+    <value>Не запускает скрипты и не меняет пользователей, права, типы заметок и настройки.</value>
+  </data>
+  <data name="AiAssistantGuide_OutOfReach3" xml:space="preserve">
+    <value>Видит только репозиторий этого разговора, а не другие.</value>
+  </data>
+  <data name="AiAssistantGuide_OutOfReach3Repository" xml:space="preserve">
+    <value>Видит только репозиторий этого разговора, «{0}», а не другие.</value>
+  </data>
+  <data name="AiAssistantGuide_OutOfReach4" xml:space="preserve">
+    <value>Не помнит ваших других разговоров: каждый начинается заново.</value>
+  </data>
+  <data name="AiAssistantGuide_OutOfReach5" xml:space="preserve">
+    <value>Не видит собственные заметки KNote: сохранённые разговоры, чат-комнату и сохранённые фильтры.</value>
+  </data>
+  <data name="AiAssistantGuide_OutOfReach6" xml:space="preserve">
+    <value>Он может ошибаться: проверяйте его слова по вашим заметкам, которые он цитирует с их номером.</value>
+  </data>
+  <data name="AiAssistantGuide_About" xml:space="preserve">
+    <value>С ассистентом можно общаться на любую тему, как в любом другом чате с ИИ, используя модели ИИ, настроенные в KNote. Кроме того, он знает KNote: может находить ваши заметки и работать с ними за вас в пределах ваших прав.</value>
+  </data>
 </root>

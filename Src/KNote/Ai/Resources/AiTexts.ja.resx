@@ -183,4 +183,172 @@
   <data name="ProviderTest_NotAChatModel" xml:space="preserve">
     <value>モデル {0} はチャット モデルとして使用できません。({1})</value>
   </data>
+  <data name="AiAssistantGuide_Title" xml:space="preserve">
+    <value>アシスタントにできること</value>
+  </data>
+  <data name="AiAssistantGuide_Intro" xml:space="preserve">
+    <value>リポジトリのノートを使って作業します。たとえば次のように試してください:</value>
+  </data>
+  <data name="AiAssistantGuide_IntroRepository" xml:space="preserve">
+    <value>リポジトリ「{0}」のノートを使って作業します。たとえば次のように試してください:</value>
+  </data>
+  <data name="AiAssistantGuide_Footer" xml:space="preserve">
+    <value>アシスタントは、ノートへの変更のほとんどをまず提案します。承認した場合にだけ実行されます。</value>
+  </data>
+  <data name="AiAssistantGuide_MoreLink" xml:space="preserve">
+    <value>できること、できないことは?</value>
+  </data>
+  <data name="AiAssistantGuide_WorksWith" xml:space="preserve">
+    <value>アシスタントは、あなたの権限で、リポジトリのノートを使って作業します。</value>
+  </data>
+  <data name="AiAssistantGuide_WorksWithRepository" xml:space="preserve">
+    <value>アシスタントは、あなたの権限で、リポジトリ「{0}」のノートを使って作業します。</value>
+  </data>
+  <data name="AiAssistantGuide_NotAvailableNow" xml:space="preserve">
+    <value>{0}(現在は利用できません)</value>
+  </data>
+  <data name="AiAssistantGuide_FindTitle" xml:space="preserve">
+    <value>検索と閲覧</value>
+  </data>
+  <data name="AiAssistantGuide_FindDescription" xml:space="preserve">
+    <value>ノートを語句や意味で検索し、フォルダー、種類、タグ、日付で一覧にし、本文、タスク、アラーム、ファイル、関連を読みます。</value>
+  </data>
+  <data name="AiAssistantGuide_FindExample1" xml:space="preserve">
+    <value>予算についてどんなノートがありますか?</value>
+  </data>
+  <data name="AiAssistantGuide_FindExample2" xml:space="preserve">
+    <value>ノート #123 を要約して</value>
+  </data>
+  <data name="AiAssistantGuide_WriteTitle" xml:space="preserve">
+    <value>作成と整理</value>
+  </data>
+  <data name="AiAssistantGuide_WriteDescription" xml:space="preserve">
+    <value>ノートを作成し、ノートに文章を追加したり書き直したりし、ノートを移動し、タグと属性を設定し、ノートを関連付け、フォルダーを作成します。</value>
+  </data>
+  <data name="AiAssistantGuide_WriteExample1" xml:space="preserve">
+    <value>フォルダー「プロジェクト」に次のアイデアでノートを作成して:</value>
+  </data>
+  <data name="AiAssistantGuide_WriteExample2" xml:space="preserve">
+    <value>ノート #123 にタグ「至急」を付けて</value>
+  </data>
+  <data name="AiAssistantGuide_TasksTitle" xml:space="preserve">
+    <value>タスクとアラーム</value>
+  </data>
+  <data name="AiAssistantGuide_TasksDescription" xml:space="preserve">
+    <value>期間内のタスクを全員分または一人分一覧にし、ノートにタスク、アラーム、メールでのリマインダーを追加します。</value>
+  </data>
+  <data name="AiAssistantGuide_TasksExample1" xml:space="preserve">
+    <value>今週が期限のタスクは?</value>
+  </data>
+  <data name="AiAssistantGuide_TasksExample2" xml:space="preserve">
+    <value>金曜日の 9:00 にノート #123 を見直すよう知らせて</value>
+  </data>
+  <data name="AiAssistantGuide_DocumentsTitle" xml:space="preserve">
+    <value>文書と画像</value>
+  </data>
+  <data name="AiAssistantGuide_DocumentsDescription" xml:space="preserve">
+    <value>ノートに添付された文書を読み、その画像やあなたが添付した画像を見て、バックグラウンドで文書の詳しい要約や翻訳を作成します。</value>
+  </data>
+  <data name="AiAssistantGuide_DocumentsExample1" xml:space="preserve">
+    <value>ノート #123 の文書には何が書かれていますか?</value>
+  </data>
+  <data name="AiAssistantGuide_DocumentsExample2" xml:space="preserve">
+    <value>ノート #123 の文書を英語に翻訳して</value>
+  </data>
+  <data name="AiAssistantGuide_KnowledgeTitle" xml:space="preserve">
+    <value>ナレッジベース</value>
+  </data>
+  <data name="AiAssistantGuide_KnowledgeDescription" xml:space="preserve">
+    <value>あるテーマについてノートに書かれていることを抽出にまとめ、ナレッジベースのカードを提案します。</value>
+  </data>
+  <data name="AiAssistantGuide_KnowledgeExample1" xml:space="preserve">
+    <value>バックアップについてノートに書かれていることを抽出して</value>
+  </data>
+  <data name="AiAssistantGuide_KnowledgeExample2" xml:space="preserve">
+    <value>バックアップについてのナレッジカードを提案して</value>
+  </data>
+  <data name="AiAssistantGuide_HygieneTitle" xml:space="preserve">
+    <value>リポジトリの整理</value>
+  </data>
+  <data name="AiAssistantGuide_HygieneDescription" xml:space="preserve">
+    <value>整理できそうなものを示します: 重複の可能性があるノート、忘れられた短いノート、ほぼ空のフォルダー、失われたファイル。何も変更しません。</value>
+  </data>
+  <data name="AiAssistantGuide_HygieneExample1" xml:space="preserve">
+    <value>リポジトリの衛生管理レポートを出して</value>
+  </data>
+  <data name="AiAssistantGuide_HygieneExample2" xml:space="preserve">
+    <value>重複しているノートはありますか?</value>
+  </data>
+  <data name="AiAssistantGuide_InternetTitle" xml:space="preserve">
+    <value>インターネット</value>
+  </data>
+  <data name="AiAssistantGuide_InternetDescription" xml:space="preserve">
+    <value>「{0}」をオンにすると、インターネットで調べて、回答の出典を示します。オフの場合は、ノートとモデルが知っていることから回答します。</value>
+  </data>
+  <data name="AiAssistantGuide_InternetExample1" xml:space="preserve">
+    <value>.NET の最新バージョンの新機能は?</value>
+  </data>
+  <data name="AiAssistantGuide_LimitSearchByMeaning" xml:space="preserve">
+    <value>意味による検索は現在利用できません: リポジトリのセマンティックインデックスの準備ができていません。語句で検索します。</value>
+  </data>
+  <data name="AiAssistantGuide_LimitChangesNeedRole" xml:space="preserve">
+    <value>ノートの変更には {0} ロールが必要です: 検索と閲覧だけができます。</value>
+  </data>
+  <data name="AiAssistantGuide_LimitFoldersNeedRole" xml:space="preserve">
+    <value>フォルダーの作成には {0} ロールが必要です。</value>
+  </data>
+  <data name="AiAssistantGuide_LimitImages" xml:space="preserve">
+    <value>この会話のモデルは画像を認識できません。写真やスキャンしたページを扱うには別のモデルを選んでください。</value>
+  </data>
+  <data name="AiAssistantGuide_LimitDocumentRuns" xml:space="preserve">
+    <value>この会話からは、文書の詳しい要約や翻訳を開始できません。</value>
+  </data>
+  <data name="AiAssistantGuide_LimitExtractions" xml:space="preserve">
+    <value>この会話からは抽出を開始できません。</value>
+  </data>
+  <data name="AiAssistantGuide_LimitInternet" xml:space="preserve">
+    <value>この会話の AI プロバイダーはインターネットを検索できません。</value>
+  </data>
+  <data name="AiAssistantGuide_ConfirmTitle" xml:space="preserve">
+    <value>確認を求められること</value>
+  </data>
+  <data name="AiAssistantGuide_Confirm1" xml:space="preserve">
+    <value>新しいノートやタスクはすぐに作成されます。それ以外の変更はカードで提案され、承認するまで何も実行されません。</value>
+  </data>
+  <data name="AiAssistantGuide_Confirm2" xml:space="preserve">
+    <value>承認した内容は、AI ではなく KNote が、あなたの権限で実行します。</value>
+  </data>
+  <data name="AiAssistantGuide_Confirm3" xml:space="preserve">
+    <value>ノートの本文を置き換えても、以前の本文は履歴に残ります。</value>
+  </data>
+  <data name="AiAssistantGuide_Confirm4" xml:space="preserve">
+    <value>要約、翻訳、抽出はバックグラウンドで実行され、時間がかかることがあります。</value>
+  </data>
+  <data name="AiAssistantGuide_OutOfReachTitle" xml:space="preserve">
+    <value>しないこと</value>
+  </data>
+  <data name="AiAssistantGuide_OutOfReach1" xml:space="preserve">
+    <value>ノート、フォルダー、ファイルを削除しません。</value>
+  </data>
+  <data name="AiAssistantGuide_OutOfReach2" xml:space="preserve">
+    <value>スクリプトを実行したり、ユーザー、権限、ノートの種類、設定を変更したりしません。</value>
+  </data>
+  <data name="AiAssistantGuide_OutOfReach3" xml:space="preserve">
+    <value>この会話のリポジトリだけを参照し、ほかのリポジトリは参照しません。</value>
+  </data>
+  <data name="AiAssistantGuide_OutOfReach3Repository" xml:space="preserve">
+    <value>この会話のリポジトリ「{0}」だけを参照し、ほかのリポジトリは参照しません。</value>
+  </data>
+  <data name="AiAssistantGuide_OutOfReach4" xml:space="preserve">
+    <value>ほかの会話は覚えていません。会話はそれぞれ最初から始まります。</value>
+  </data>
+  <data name="AiAssistantGuide_OutOfReach5" xml:space="preserve">
+    <value>KNote 自身のノート (保存された会話、チャットルーム、保存されたフィルター) は参照しません。</value>
+  </data>
+  <data name="AiAssistantGuide_OutOfReach6" xml:space="preserve">
+    <value>間違えることがあります。回答は、番号で引用されるノートで確かめてください。</value>
+  </data>
+  <data name="AiAssistantGuide_About" xml:space="preserve">
+    <value>ほかの AI チャットと同じように、KNote に設定された AI モデルを使って、アシスタントとどんな話題でもチャットできます。さらにアシスタントは KNote を理解しており、あなたの権限の範囲で、ノートを調べたり、ノートを使った作業をあなたの代わりに行ったりできます。</value>
+  </data>
 </root>

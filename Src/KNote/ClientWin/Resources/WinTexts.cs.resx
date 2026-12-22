@@ -2005,10 +2005,10 @@
     <value>Řadič KNoteAIAssistant</value>
   </data>
   <data name="AIAssistant_NoAIProvidersAreConfiguredYet" xml:space="preserve">
-    <value>Zatím nejsou nakonfigurováni žádní poskytovatelé AI (Settings.Ai.Providers je prázdné). Přidejte alespoň jednu položku do sekce &lt;AiProviderRefs&gt; souboru KNoteData.config (obrazovka pro jejich správu je plánována v pozdější fázi).</value>
+    <value>Zatím nejsou nakonfigurováni žádní poskytovatelé AI. Přidejte alespoň jednoho v nabídce Nástroje › Spravovat poskytovatele AI.</value>
   </data>
   <data name="AIAssistant_OnInitializedKNoteAIAssistantControllerError" xml:space="preserve">
-    <value>Chyba OnInitialized v KNoteAIAssistantController: {0}</value>
+    <value>Chyba při spuštění asistenta AI: {0}</value>
   </data>
   <data name="AIAssistant_KNoteAIAssistantControllerIsNoStarted" xml:space="preserve">
     <value>Řadič KNoteAIAssistant není spuštěn.</value>
@@ -4598,5 +4598,8 @@
   </data>
   <data name="NotesFilterParam_SavedFiltersMenu" xml:space="preserve">
     <value>Uložit, přejmenovat nebo odstranit filtry</value>
+  </data>
+  <data name="AIAssistant_WhatCanTheAssistantDo" xml:space="preserve">
+    <value>Co umí asistent? ...</value>
   </data>
 </root>

@@ -2005,10 +2005,10 @@
     <value>KNoteAIAssistant 控制器</value>
   </data>
   <data name="AIAssistant_NoAIProvidersAreConfiguredYet" xml:space="preserve">
-    <value>尚未配置 AI 提供商（Settings.Ai.Providers 为空）。请在 KNoteData.config 的 &lt;AiProviderRefs&gt; 部分中至少添加一个条目（计划在后续阶段提供相应的维护界面）。</value>
+    <value>尚未配置 AI 提供商。请在“工具 › 管理 AI 提供商”中至少添加一个。</value>
   </data>
   <data name="AIAssistant_OnInitializedKNoteAIAssistantControllerError" xml:space="preserve">
-    <value>KNoteAIAssistantController OnInitialized 错误：{0}</value>
+    <value>启动 AI 助手时出错：{0}</value>
   </data>
   <data name="AIAssistant_KNoteAIAssistantControllerIsNoStarted" xml:space="preserve">
     <value>KNoteAIAssistant 控制器未启动。</value>
@@ -4598,5 +4598,8 @@
   </data>
   <data name="NotesFilterParam_SavedFiltersMenu" xml:space="preserve">
     <value>保存、重命名或删除筛选器</value>
+  </data>
+  <data name="AIAssistant_WhatCanTheAssistantDo" xml:space="preserve">
+    <value>助手能做什么？ ...</value>
   </data>
 </root>

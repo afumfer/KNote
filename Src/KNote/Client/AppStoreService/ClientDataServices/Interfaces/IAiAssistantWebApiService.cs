@@ -26,6 +26,9 @@ public interface IAiAssistantWebApiService
 
     Task<Result<AiModelCapabilitiesDto>> GetCapabilitiesAsync(string providerAlias, CancellationToken cancellationToken = default);
 
+    // What the assistant can do now for a conversation with that provider (null: the default one), in the user's language.
+    Task<Result<AiAssistantGuideDto>> GetGuideAsync(string? providerAlias, bool notifyErrors, CancellationToken cancellationToken = default);
+
     Task<Result<AiChatAttachmentDto>> AddAttachmentAsync(AiChatAttachmentUploadDto attachment, CancellationToken cancellationToken = default);
 
     Task<Result<AiChatAttachmentContentDto>> GetAttachmentPreviewAsync(Guid sessionNoteId, Guid resourceId, CancellationToken cancellationToken = default);

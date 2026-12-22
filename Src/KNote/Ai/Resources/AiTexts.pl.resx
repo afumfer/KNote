@@ -183,4 +183,172 @@
   <data name="ProviderTest_NotAChatModel" xml:space="preserve">
     <value>Modelu {0} nie można użyć jako modelu czatu. ({1})</value>
   </data>
+  <data name="AiAssistantGuide_Title" xml:space="preserve">
+    <value>Co potrafi asystent</value>
+  </data>
+  <data name="AiAssistantGuide_Intro" xml:space="preserve">
+    <value>Pracuję z notatkami Twojego repozytorium. Spróbuj na przykład:</value>
+  </data>
+  <data name="AiAssistantGuide_IntroRepository" xml:space="preserve">
+    <value>Pracuję z notatkami repozytorium «{0}». Spróbuj na przykład:</value>
+  </data>
+  <data name="AiAssistantGuide_Footer" xml:space="preserve">
+    <value>Asystent najpierw proponuje Ci większość zmian w Twoich notatkach: wprowadza się je tylko, jeśli je zaakceptujesz.</value>
+  </data>
+  <data name="AiAssistantGuide_MoreLink" xml:space="preserve">
+    <value>Co potrafi, a czego nie?</value>
+  </data>
+  <data name="AiAssistantGuide_WorksWith" xml:space="preserve">
+    <value>Asystent pracuje z notatkami Twojego repozytorium, z Twoimi uprawnieniami.</value>
+  </data>
+  <data name="AiAssistantGuide_WorksWithRepository" xml:space="preserve">
+    <value>Asystent pracuje z notatkami repozytorium «{0}», z Twoimi uprawnieniami.</value>
+  </data>
+  <data name="AiAssistantGuide_NotAvailableNow" xml:space="preserve">
+    <value>{0} (teraz niedostępne)</value>
+  </data>
+  <data name="AiAssistantGuide_FindTitle" xml:space="preserve">
+    <value>Szukanie i czytanie</value>
+  </data>
+  <data name="AiAssistantGuide_FindDescription" xml:space="preserve">
+    <value>Przeszukuje Twoje notatki według słów lub znaczenia, wyświetla je według folderu, typu, tagu lub dat i czyta ich tekst, zadania, alarmy, pliki i powiązania.</value>
+  </data>
+  <data name="AiAssistantGuide_FindExample1" xml:space="preserve">
+    <value>Jakie mam notatki o budżecie?</value>
+  </data>
+  <data name="AiAssistantGuide_FindExample2" xml:space="preserve">
+    <value>Streść notatkę #123</value>
+  </data>
+  <data name="AiAssistantGuide_WriteTitle" xml:space="preserve">
+    <value>Pisanie i porządkowanie</value>
+  </data>
+  <data name="AiAssistantGuide_WriteDescription" xml:space="preserve">
+    <value>Tworzy notatki, dodaje tekst do notatki lub przepisuje ją, przenosi notatki, ustawia tagi i atrybuty, wiąże notatki i tworzy foldery.</value>
+  </data>
+  <data name="AiAssistantGuide_WriteExample1" xml:space="preserve">
+    <value>Utwórz w folderze «Projekty» notatkę z tymi pomysłami:</value>
+  </data>
+  <data name="AiAssistantGuide_WriteExample2" xml:space="preserve">
+    <value>Dodaj tag «pilne» do notatki #123</value>
+  </data>
+  <data name="AiAssistantGuide_TasksTitle" xml:space="preserve">
+    <value>Zadania i alarmy</value>
+  </data>
+  <data name="AiAssistantGuide_TasksDescription" xml:space="preserve">
+    <value>Wyświetla zadania z danego okresu, wszystkich lub jednej osoby, i dodaje do notatki zadania, alarmy oraz przypomnienia e-mailem.</value>
+  </data>
+  <data name="AiAssistantGuide_TasksExample1" xml:space="preserve">
+    <value>Które zadania mają termin w tym tygodniu?</value>
+  </data>
+  <data name="AiAssistantGuide_TasksExample2" xml:space="preserve">
+    <value>Przypomnij mi w piątek o 9:00, żebym przejrzał notatkę #123</value>
+  </data>
+  <data name="AiAssistantGuide_DocumentsTitle" xml:space="preserve">
+    <value>Dokumenty i obrazy</value>
+  </data>
+  <data name="AiAssistantGuide_DocumentsDescription" xml:space="preserve">
+    <value>Czyta dokumenty dołączone do notatki, ogląda ich obrazy i te, które dołączysz, a w tle tworzy rozszerzone streszczenie lub tłumaczenie dokumentu.</value>
+  </data>
+  <data name="AiAssistantGuide_DocumentsExample1" xml:space="preserve">
+    <value>Co jest w dokumencie notatki #123?</value>
+  </data>
+  <data name="AiAssistantGuide_DocumentsExample2" xml:space="preserve">
+    <value>Przetłumacz dokument notatki #123 na angielski</value>
+  </data>
+  <data name="AiAssistantGuide_KnowledgeTitle" xml:space="preserve">
+    <value>Baza wiedzy</value>
+  </data>
+  <data name="AiAssistantGuide_KnowledgeDescription" xml:space="preserve">
+    <value>Zbiera w ekstrakcji to, co Twoje notatki mówią na dany temat, i proponuje kartę do bazy wiedzy.</value>
+  </data>
+  <data name="AiAssistantGuide_KnowledgeExample1" xml:space="preserve">
+    <value>Wyodrębnij, co moje notatki mówią o kopiach zapasowych</value>
+  </data>
+  <data name="AiAssistantGuide_KnowledgeExample2" xml:space="preserve">
+    <value>Zaproponuj kartę wiedzy o kopiach zapasowych</value>
+  </data>
+  <data name="AiAssistantGuide_HygieneTitle" xml:space="preserve">
+    <value>Porządkowanie repozytorium</value>
+  </data>
+  <data name="AiAssistantGuide_HygieneDescription" xml:space="preserve">
+    <value>Mówi, co można by uporządkować: możliwe duplikaty notatek, krótkie zapomniane notatki, prawie puste foldery i zagubione pliki. Niczego nie zmienia.</value>
+  </data>
+  <data name="AiAssistantGuide_HygieneExample1" xml:space="preserve">
+    <value>Daj mi raport higieny repozytorium</value>
+  </data>
+  <data name="AiAssistantGuide_HygieneExample2" xml:space="preserve">
+    <value>Czy są zduplikowane notatki?</value>
+  </data>
+  <data name="AiAssistantGuide_InternetTitle" xml:space="preserve">
+    <value>Internet</value>
+  </data>
+  <data name="AiAssistantGuide_InternetDescription" xml:space="preserve">
+    <value>Po włączeniu «{0}» szuka w internecie i podaje, skąd pochodzi odpowiedź. Bez tego odpowiada na podstawie Twoich notatek i tego, co wie model.</value>
+  </data>
+  <data name="AiAssistantGuide_InternetExample1" xml:space="preserve">
+    <value>Co nowego w najnowszej wersji .NET?</value>
+  </data>
+  <data name="AiAssistantGuide_LimitSearchByMeaning" xml:space="preserve">
+    <value>Wyszukiwanie według znaczenia jest teraz niedostępne: indeks semantyczny repozytorium nie jest gotowy. Szuka według słów.</value>
+  </data>
+  <data name="AiAssistantGuide_LimitChangesNeedRole" xml:space="preserve">
+    <value>Zmiana notatek wymaga roli {0}: może je tylko wyszukiwać i czytać.</value>
+  </data>
+  <data name="AiAssistantGuide_LimitFoldersNeedRole" xml:space="preserve">
+    <value>Tworzenie folderów wymaga roli {0}.</value>
+  </data>
+  <data name="AiAssistantGuide_LimitImages" xml:space="preserve">
+    <value>Model tej rozmowy nie widzi obrazów: wybierz inny model, aby pracować ze zdjęciami i zeskanowanymi stronami.</value>
+  </data>
+  <data name="AiAssistantGuide_LimitDocumentRuns" xml:space="preserve">
+    <value>Rozszerzonych streszczeń i tłumaczeń dokumentów nie można uruchomić z tej rozmowy.</value>
+  </data>
+  <data name="AiAssistantGuide_LimitExtractions" xml:space="preserve">
+    <value>Ekstrakcji nie można uruchomić z tej rozmowy.</value>
+  </data>
+  <data name="AiAssistantGuide_LimitInternet" xml:space="preserve">
+    <value>Dostawca AI tej rozmowy nie potrafi przeszukiwać internetu.</value>
+  </data>
+  <data name="AiAssistantGuide_ConfirmTitle" xml:space="preserve">
+    <value>O co prosi Cię o potwierdzenie</value>
+  </data>
+  <data name="AiAssistantGuide_Confirm1" xml:space="preserve">
+    <value>Nowa notatka lub zadanie jest tworzone od razu. Każda inna zmiana jest proponowana na karcie i nic się nie dzieje, dopóki jej nie zaakceptujesz.</value>
+  </data>
+  <data name="AiAssistantGuide_Confirm2" xml:space="preserve">
+    <value>To, co zaakceptujesz, wykonuje KNote, a nie AI, z Twoimi uprawnieniami.</value>
+  </data>
+  <data name="AiAssistantGuide_Confirm3" xml:space="preserve">
+    <value>Zastąpienie tekstu notatki zachowuje poprzedni tekst w jej historii.</value>
+  </data>
+  <data name="AiAssistantGuide_Confirm4" xml:space="preserve">
+    <value>Streszczenia, tłumaczenia i ekstrakcje działają w tle i mogą chwilę potrwać.</value>
+  </data>
+  <data name="AiAssistantGuide_OutOfReachTitle" xml:space="preserve">
+    <value>Czego nie robi</value>
+  </data>
+  <data name="AiAssistantGuide_OutOfReach1" xml:space="preserve">
+    <value>Nie usuwa notatek, folderów ani plików.</value>
+  </data>
+  <data name="AiAssistantGuide_OutOfReach2" xml:space="preserve">
+    <value>Nie uruchamia skryptów ani nie zmienia użytkowników, uprawnień, typów notatek ani ustawień.</value>
+  </data>
+  <data name="AiAssistantGuide_OutOfReach3" xml:space="preserve">
+    <value>Widzi tylko repozytorium tej rozmowy, a nie pozostałe.</value>
+  </data>
+  <data name="AiAssistantGuide_OutOfReach3Repository" xml:space="preserve">
+    <value>Widzi tylko repozytorium tej rozmowy, «{0}», a nie pozostałe.</value>
+  </data>
+  <data name="AiAssistantGuide_OutOfReach4" xml:space="preserve">
+    <value>Nie pamięta Twoich innych rozmów: każda zaczyna się od nowa.</value>
+  </data>
+  <data name="AiAssistantGuide_OutOfReach5" xml:space="preserve">
+    <value>Nie widzi własnych notatek KNote: zapisanych rozmów, chat roomu ani zapisanych filtrów.</value>
+  </data>
+  <data name="AiAssistantGuide_OutOfReach6" xml:space="preserve">
+    <value>Może się mylić: sprawdzaj, co mówi, w swoich notatkach, które cytuje z numerem.</value>
+  </data>
+  <data name="AiAssistantGuide_About" xml:space="preserve">
+    <value>Z asystentem możesz rozmawiać o wszystkim, jak w każdym innym czacie AI, korzystając z modeli AI skonfigurowanych w KNote. Zna też KNote: może przeglądać Twoje notatki i pracować z nimi za Ciebie, w granicach Twoich uprawnień.</value>
+  </data>
 </root>

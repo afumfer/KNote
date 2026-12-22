@@ -2899,7 +2899,7 @@
     <value>Gönder (Ctrl+Enter)</value>
   </data>
   <data name="AIAssistant_NoAIProvidersAreConfiguredIn" xml:space="preserve">
-    <value>Sunucuda yapılandırılmış yapay zekâ sağlayıcısı yok (yapılandırmasının "ai" bölümü).</value>
+    <value>Sunucuda yapılandırılmış yapay zekâ sağlayıcısı yok: biri eklenene kadar asistan yanıt veremez.</value>
   </data>
   <data name="AIAssistant_TheAssistantIsStillAnsweringDo" xml:space="preserve">
     <value>Asistan hâlâ yanıtlıyor. Çıkıp yanıtı kaybetmek istiyor musunuz?</value>
@@ -4250,5 +4250,11 @@
   </data>
   <data name="KntReportPreview_Generating" xml:space="preserve">
     <value>Rapor oluşturuluyor ...</value>
+  </data>
+  <data name="AIAssistant_WhatCanTheAssistantDo" xml:space="preserve">
+    <value>Asistan neler yapabilir?</value>
+  </data>
+  <data name="AiAssistantWebApi_GetWhatTheAssistantCanDo" xml:space="preserve">
+    <value>Asistanın yapabileceklerini alma</value>
   </data>
 </root>

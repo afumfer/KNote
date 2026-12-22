@@ -2899,7 +2899,7 @@
     <value>发送(Ctrl+Enter)</value>
   </data>
   <data name="AIAssistant_NoAIProvidersAreConfiguredIn" xml:space="preserve">
-    <value>服务器中未配置 AI 提供商（其配置的 "ai" 部分）。</value>
+    <value>服务器上没有配置 AI 提供商：添加一个之前，助手无法回答。</value>
   </data>
   <data name="AIAssistant_TheAssistantIsStillAnsweringDo" xml:space="preserve">
     <value>助手仍在回答。是否离开并丢失回答?</value>
@@ -4250,5 +4250,11 @@
   </data>
   <data name="KntReportPreview_Generating" xml:space="preserve">
     <value>正在生成报告 ...</value>
+  </data>
+  <data name="AIAssistant_WhatCanTheAssistantDo" xml:space="preserve">
+    <value>助手能做什么？</value>
+  </data>
+  <data name="AiAssistantWebApi_GetWhatTheAssistantCanDo" xml:space="preserve">
+    <value>获取助手能做的事</value>
   </data>
 </root>

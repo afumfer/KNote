@@ -1,0 +1,20 @@
+@inject DialogService dialogService
+
+@* The whole guide of the AI assistant (KNote.Ai/AiAssistantGuide): what it can do now, with examples, what it asks to confirm
+   and what it does not do. Read only; its Markdown comes from the Server, in the user's language. *@
+
+<KntDialogFrame Icon="help_outline" Title="@Guide.Title" Subtitle="@Guide.RepositoryName" OnClose="() => dialogService.Close(null)">
+    <ChildContent>
+        @* The examples cite notes (#123) only as an example: no links. *@
+        <div class="ai-guide">
+            <ViewMarkdown MarkdownContent="@Guide.Markdown" DisableHtml="true" LinkCitations="false" />
+        </div>
+    </ChildContent>
+    <Footer>
+        <RadzenButton Text="@WebTexts.DeletedNotesDialog_Close" ButtonStyle="ButtonStyle.Primary" Click="() => dialogService.Close(null)" />
+    </Footer>
+</KntDialogFrame>
+
+@code {
+    [Parameter][EditorRequired] public AiAssistantGuideDto Guide { get; set; } = null!;
+}

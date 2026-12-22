@@ -4599,4 +4599,7 @@
   <data name="NotesFilterParam_SavedFiltersMenu" xml:space="preserve">
     <value>Guardar, renombrar o borrar filtros</value>
   </data>
+  <data name="AIAssistant_WhatCanTheAssistantDo" xml:space="preserve">
+    <value>¿Qué puede hacer el asistente?...</value>
+  </data>
 </root>

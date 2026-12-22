@@ -2925,8 +2925,8 @@
     <value>Send (Ctrl+Enter)</value>
   </data>
   <data name="AIAssistant_NoAIProvidersAreConfiguredIn" xml:space="preserve">
-    <value>No AI providers are configured in the server (section "ai" of its configuration).</value>
-  </data>
+    <value>No AI providers are configured in the server: the assistant can't answer until one is added.</value>
+  <comment>In the conversation of the AI assistant, in place of its welcome, when the server has no AI providers.</comment></data>
   <data name="AIAssistant_TheAssistantIsStillAnsweringDo" xml:space="preserve">
     <value>The assistant is still answering. Do you want to leave and lose the answer?</value>
   </data>
@@ -4312,5 +4312,13 @@
   </data>
   <data name="KntReportPreview_Generating" xml:space="preserve">
     <value>Generating the report ...</value>
+  </data>
+  <data name="AIAssistant_WhatCanTheAssistantDo" xml:space="preserve">
+    <value>What can the assistant do?</value>
+    <comment>AI assistant: tooltip of the button that opens its guide.</comment>
+  </data>
+  <data name="AiAssistantWebApi_GetWhatTheAssistantCanDo" xml:space="preserve">
+    <value>Get what the assistant can do</value>
+    <comment>Title of the notice of an error when reading the guide of the AI assistant.</comment>
   </data>
 </root>

@@ -2899,7 +2899,7 @@
     <value>送信 (Ctrl+Enter)</value>
   </data>
   <data name="AIAssistant_NoAIProvidersAreConfiguredIn" xml:space="preserve">
-    <value>サーバーに AI プロバイダーが構成されていません (構成の "ai" セクション)。</value>
+    <value>サーバーに AI プロバイダーが構成されていません。追加されるまでアシスタントは応答できません。</value>
   </data>
   <data name="AIAssistant_TheAssistantIsStillAnsweringDo" xml:space="preserve">
     <value>アシスタントはまだ回答中です。終了して回答を失いますか?</value>
@@ -4250,5 +4250,11 @@
   </data>
   <data name="KntReportPreview_Generating" xml:space="preserve">
     <value>レポートを作成中 ...</value>
+  </data>
+  <data name="AIAssistant_WhatCanTheAssistantDo" xml:space="preserve">
+    <value>アシスタントにできることは?</value>
+  </data>
+  <data name="AiAssistantWebApi_GetWhatTheAssistantCanDo" xml:space="preserve">
+    <value>アシスタントにできることの取得</value>
   </data>
 </root>

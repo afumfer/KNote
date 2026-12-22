@@ -72,6 +72,30 @@ public class AiAssistantController : ControllerBase
         return Ok(resApi);
     }
 
+    // The guide of the assistant (KNote.Ai/AiAssistantGuide): what it can do now for the user, with examples, for a conversation
+    // with the provider of that alias (without it, or not configured, the default one). In the language of the request.
+    [HttpGet("guide")]
+    public async Task<IActionResult> GetGuide([FromQuery] string provider, CancellationToken cancellationToken)
+    {
+        try
+        {
+            // The tools offered depend on the roles of the commands, as in a turn (Chat).
+            _service.EnforceAuthorization = true;
+            var providerRef = _providers.Find(provider) ?? _providers.Default;
+            var tools = new KNoteAiTools(_service, ToolsHost());
+            tools.ModelSeesImages = providerRef != null && await AiModelCapabilities.SupportsImagesAsync(providerRef, cancellationToken);
+            var guide = await tools.GetGuideAsync(providerRef?.SupportsWebSearch == true);
+            return Ok(new Result<AiAssistantGuideDto>(guide));
+        }
+        catch (Exception ex)
+        {
+            _logger.LogError(ex, "GetGuide at {dateTime}.", DateTime.Now);
+            var resApi = new Result<AiAssistantGuideDto>();
+            resApi.AddErrorMessage(ex.ToApiErrorMessage());
+            return BadRequest(resApi);
+        }
+    }
+
     // The answer comes as server-sent events (AiChatStreamEventDto, event type = its Type). Anything wrong
     // before it starts is a 400 with a Result, as in every endpoint; once streaming, an Error event.
     [HttpPost("chat")]

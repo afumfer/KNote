@@ -43,6 +43,96 @@ body {
   margin-top: 30vh;
 }
 
+/* ---------- Welcome of an empty conversation: what the assistant can do (AiChatHtml.Welcome) ---------- */
+#welcome ~ #chat:empty::before {
+  content: none;
+}
+
+#welcome {
+  margin-top: 16px;
+}
+
+.welcome-about {
+  max-width: 640px;
+  margin: 0 auto 12px;
+  text-align: center;
+  color: var(--chat-muted);
+}
+
+.welcome-intro {
+  text-align: center;
+  font-weight: 600;
+  margin: 0 0 16px;
+}
+
+.welcome-groups {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+  gap: 14px;
+}
+
+.welcome-group {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.welcome-title {
+  font-size: 0.9em;
+  font-weight: 600;
+  color: var(--chat-muted);
+}
+
+.welcome-group button.example {
+  padding: 6px 10px;
+  border: 1px solid var(--md-table-border);
+  border-radius: 6px;
+  background: transparent;
+  color: inherit;
+  font: inherit;
+  font-size: 0.92em;
+  text-align: left;
+  cursor: pointer;
+}
+
+.welcome-group button.example:hover {
+  border-color: var(--md-link);
+}
+
+.welcome-footer {
+  text-align: center;
+  font-size: 0.9em;
+  color: var(--chat-muted);
+  margin: 16px 0 0;
+}
+
+.welcome-footer + .welcome-footer {
+  margin-top: 4px;
+}
+
+.welcome-footer button.link {
+  padding: 0;
+  border: none;
+  background: transparent;
+  color: var(--md-link);
+  font: inherit;
+  cursor: pointer;
+}
+
+.welcome-footer button.link:hover {
+  text-decoration: underline;
+}
+
+/* ---------- The whole guide (AiChatHtml.GuidePage): what it cannot do now, as a notice ---------- */
+body.guide h2 {
+  font-size: 1.15em;
+}
+
+body.guide blockquote {
+  color: inherit;
+  border-left-color: var(--chat-warning);
+}
+
 /* ---------- Questions: bubble on the right ---------- */
 .msg.user {
   display: flex;

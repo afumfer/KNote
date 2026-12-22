@@ -61,6 +61,23 @@ public partial class KNoteAiTools
         return GetTools().Where(t => !hidden.Contains(t.Name)).ToList();
     }
 
+    // The guide of the assistant (AiAssistantGuide) for the conversation of these tools: from the tools offered now, so set
+    // ModelSeesImages first. supportsWebSearch: the provider's, whether or not the search is turned on.
+    public async Task<AiAssistantGuideDto> GetGuideAsync(bool supportsWebSearch)
+    {
+        var tools = (await GetToolsAsync()).Select(t => t.Name);
+        EnumRoles? role;
+        try
+        {
+            role = await _service.GetCurrentUserRoleAsync();
+        }
+        catch (Exception)
+        {
+            role = null;  // The guide goes on without the note about the folders.
+        }
+        return AiAssistantGuide.Build(tools, role, supportsWebSearch, _service.RepositoryRef?.Name);
+    }
+
     private IEnumerable<AITool> GetQueryTools()
     {
         yield return AIFunctionFactory.Create(FindNotesAboutAsync, new AIFunctionFactoryOptions

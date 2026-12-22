@@ -2005,10 +2005,10 @@
     <value>KNoteAIAssistant Denetleyicisi</value>
   </data>
   <data name="AIAssistant_NoAIProvidersAreConfiguredYet" xml:space="preserve">
-    <value>Henüz yapılandırılmış yapay zekâ sağlayıcısı yok (Settings.Ai.Providers boş). KNoteData.config dosyasının &lt;AiProviderRefs&gt; bölümüne en az bir giriş ekleyin (bunun için bir bakım ekranı sonraki bir aşamada planlanıyor).</value>
+    <value>Henüz yapılandırılmış yapay zekâ sağlayıcısı yok. Araçlar › Yapay zekâ sağlayıcılarını yönet menüsünden en az bir tane ekleyin.</value>
   </data>
   <data name="AIAssistant_OnInitializedKNoteAIAssistantControllerError" xml:space="preserve">
-    <value>KNoteAIAssistantController OnInitialized hatası: {0}</value>
+    <value>Yapay zekâ asistanı başlatılırken hata oluştu: {0}</value>
   </data>
   <data name="AIAssistant_KNoteAIAssistantControllerIsNoStarted" xml:space="preserve">
     <value>KNoteAIAssistant denetleyicisi başlatılmadı.</value>
@@ -4598,5 +4598,8 @@
   </data>
   <data name="NotesFilterParam_SavedFiltersMenu" xml:space="preserve">
     <value>Filtreleri kaydet, yeniden adlandır veya sil</value>
+  </data>
+  <data name="AIAssistant_WhatCanTheAssistantDo" xml:space="preserve">
+    <value>Asistan neler yapabilir? ...</value>
   </data>
 </root>

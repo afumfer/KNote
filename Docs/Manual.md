@@ -245,6 +245,8 @@ The assistant can also work with your notes: ask it to look for notes about some
 
 **Its repository.** The list **Sessions in the repository**, above the sessions panel, shows the repository the assistant works in: where its sessions are, the notes it searches and where it saves the tasks. It lists your repositories where your role is Staff or higher. Choosing another one starts a new conversation (KNote asks first if there is one) and shows that repository's sessions. The window's title and status bar show it too. The assistant opens in the repository you chose last (or, the first time, the one of the active folder).
 
+**What it can do.** You can chat with the assistant about anything, as in any other AI chat, with the AI models configured in KNote; it also knows KNote and works with your notes. An empty conversation starts by saying so, and then shows what the assistant can do in it with KNote, by groups (find and read, write and organize, tasks and alarms, documents and images, knowledge base, tidy up the repository, Internet), each one with some examples: clicking one puts it in the question box, to send it as it is or to change it first. Below, **What can it do, and what not?**, or **? → What can the assistant do? ...** (`F1`) at any moment, opens the whole guide: what each group does, what is not available now and why (the repository has no semantic index, the model doesn't see images, your role doesn't allow it, the provider can't search the Internet...), what it asks you to confirm and what it doesn't do (delete, run scripts, change users or settings, see other repositories or your other conversations). It describes this conversation: its repository, your role and the AI model chosen, so it changes with them.
+
 The conversation can be seen in two ways, chosen with the buttons above it:
 
 | Button | View |
@@ -805,6 +807,8 @@ Once you are signed in, your user name in the top bar opens your menu (on a phon
 **AI Assistant** in the side menu (Staff role or higher) opens the web version of the assistant. Its header shows the list of AI models (configured in the server, see below), the **New conversation** button and the one that opens the assistant in a new window; the **Sessions** panel on the right lists your sessions, as in the desktop app (see *AI assistant sessions*), and the session you are in shows the tokens of its conversation. Drag the bar between the conversation and the question box to make the box taller or shorter.
 
 Write a question in the box at the bottom and click the send button (or press `Ctrl+Enter`). The answer appears as it is written; while it arrives you can stop it with the stop button, and then the question goes back to the box. An answer that fails or that you stop is not part of the conversation and is not saved.
+
+An empty conversation starts with what the assistant can do in it, with examples to try, as in the desktop app (see *What it can do* in *AI assistant (desktop app)*): clicking one puts it in the question box. **What can it do, and what not?**, below them, or the help button of the header at any moment, opens the whole guide. If the server has no AI provider configured, the conversation says so instead of the examples: the assistant can't answer until one is added.
 
 The assistant can search your notes and create tasks, as in the desktop app. A note it creates is saved in the repository's home folder: KNote tells you, and the chat shows a link that opens it in its edit window.
 
