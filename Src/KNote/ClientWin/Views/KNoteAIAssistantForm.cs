@@ -41,6 +41,8 @@ public partial class KNoteAIAssistantForm : KntForm, IViewBase
     private bool _syncingSessions;
     // An answer is being written (StatusProcessing).
     private bool _processing;
+    // «What can the assistant do?», while it is open.
+    private AiAssistantGuideForm _guideForm;
 
     #endregion
 
@@ -71,6 +73,11 @@ public partial class KNoteAIAssistantForm : KntForm, IViewBase
         _ctrl.SessionsFilter.Changed += ShowSessions;
         FormClosed += (_, _) => _ctrl.SessionsFilter.Changed -= ShowSessions;
 
+        // «What can the assistant do?» (F1), in a ? menu of its own as in the main window: help is not an option, and it works while
+        // an answer is being written (the Options menu is off then).
+        var menuGuide = new ToolStripMenuItem(WinTexts.AIAssistant_WhatCanTheAssistantDo, null, (s, e) => ShowGuide()) { ShortcutKeys = Keys.F1 };
+        menuAssistant.Items.Add(new ToolStripMenuItem("&?", null, menuGuide));
+
         _menuShortcuts = MenuItems(menuAssistant.Items)
             .Where(item => item.ShortcutKeys != Keys.None)
             .ToDictionary(item => AiChatHtml.ShortcutText(item.ShortcutKeys));
@@ -78,6 +85,8 @@ public partial class KNoteAIAssistantForm : KntForm, IViewBase
         _chatView.CitationMarkOf = () => _ctrl.ServiceRef?.RepositoryRef?.CitationMark;
         _chatView.ShortcutPressed += ChatView_ShortcutPressed;
         _chatView.ActionsAnswered += ChatView_ActionsAnswered;
+        _chatView.ExampleChosen += ChatView_ExampleChosen;
+        _chatView.GuideRequested += (s, e) => ShowGuide();
         _ctrl.ActivityChanged += Ctrl_ActivityChanged;
         // The citations of notes (#123) of the answers: notes of the assistant's repository.
         kntEditViewResult.LinkHandler = url => NoteCitations.TryOpen(url, this, _ctrl.Store, _ctrl.ServiceRef?.Service, message => ShowInfo(message));
@@ -560,6 +569,64 @@ public partial class KNoteAIAssistantForm : KntForm, IViewBase
         item.PerformClick();
     }
 
+    // An example of the welcome: into the prompt box, to send it as it is or to change it first.
+    private void ChatView_ExampleChosen(object sender, string example)
+    {
+        if (!textPrompt.Enabled)
+            return;
+
+        textPrompt.Text = example;
+        textPrompt.SelectionStart = textPrompt.TextLength;
+        ActiveControl = textPrompt;
+    }
+
+    // The welcome without the guide if it cannot be put together: the conversation is shown anyway.
+    private async Task<AiAssistantGuideDto> GetGuideOrNullAsync()
+    {
+        try
+        {
+            return await _ctrl.GetGuideAsync();
+        }
+        catch (Exception)
+        {
+            return null;
+        }
+    }
+
+    // «What can the assistant do?»: the guide of this moment, in its window (the same one if it is open).
+    private async void ShowGuide()
+    {
+        AiAssistantGuideDto guide;
+        try
+        {
+            guide = await _ctrl.GetGuideAsync();
+        }
+        catch (Exception ex)
+        {
+            KntMessageBox.Show(ex.Message);
+            return;
+        }
+        if (guide == null || IsDisposed)
+            return;
+
+        if (_guideForm == null || _guideForm.IsDisposed)
+        {
+            _guideForm = new AiAssistantGuideForm(_ctrl.Store.KNoteWebViewStyle);
+            _guideForm.Show(this);
+        }
+        else
+            _guideForm.Activate();
+
+        // Nothing modal after it (a WebView2 await): if WebView2 fails, KntEditView has already reported it.
+        try
+        {
+            await _guideForm.ShowGuideAsync(guide);
+        }
+        catch (Exception)
+        {
+        }
+    }
+
     private void menuModel_DropDownOpening(object sender, EventArgs e)
     {
         foreach (ToolStripMenuItem item in menuModel.DropDownItems)
@@ -934,7 +1001,9 @@ public partial class KNoteAIAssistantForm : KntForm, IViewBase
     {
         if (ChatView)
         {
-            await _chatView.LoadAsync(_ctrl.ChatTurns, _ctrl.CurrentProviderRef?.Alias);
+            // An empty conversation starts with what the assistant can do in it.
+            var guide = _ctrl.ChatTurns.Count == 0 ? await GetGuideOrNullAsync() : null;
+            await _chatView.LoadAsync(_ctrl.ChatTurns, _ctrl.CurrentProviderRef?.Alias, guide);
             // Loading the page moves the focus into WebView2: back to the prompt, to type in it (and use the
             // menu shortcuts) right away.
             if (textPrompt.Enabled)

@@ -30,7 +30,8 @@ public static class AiChatHtml
     // notes and in-page ones do nothing; the host opens web and mail links outside the view and takes the citations
     // (NoteCitations). The host's shortcuts
     // (window.kntChatShortcuts, written as ShortcutText does) are posted to it: while the page has the focus,
-    // the keys reach the browser, not the window's menu.
+    // the keys reach the browser, not the window's menu. The welcome of an empty conversation (Welcome) posts the example chosen
+    // and the request of the whole guide, and goes away with the first turn.
     private const string Script = """
         window.kntChat = (() => {
           const chat = document.getElementById('chat');
@@ -55,7 +56,17 @@ public static class AiChatHtml
             e.preventDefault();
             window.chrome.webview.postMessage(shortcut);
           });
+          const leaveWelcome = () => document.getElementById('welcome')?.remove();
           document.addEventListener('click', e => {
+            const example = e.target.closest('[data-example]');
+            if (example && window.chrome?.webview) {
+              window.chrome.webview.postMessage('knt-example:' + example.dataset.example);
+              return;
+            }
+            if (e.target.closest('[data-guide]') && window.chrome?.webview) {
+              window.chrome.webview.postMessage('knt-guide');
+              return;
+            }
             const answer = e.target.closest('[data-answer]');
             if (answer && window.chrome?.webview) {
               const card = answer.closest('.actions-card');
@@ -70,9 +81,12 @@ public static class AiChatHtml
             if (a && !a.getAttribute('href').startsWith('#') && !/^(https?|mailto|knt-note):$/.test(a.protocol))
               e.preventDefault();
           });
-          toBottom();
+          // A conversation opens at its last turn; the welcome of an empty one, from its start.
+          if (!document.getElementById('welcome'))
+            toBottom();
           return {
             append(html) {
+              leaveWelcome();
               chat.insertAdjacentHTML('beforeend', html);
               toBottom();
             },
@@ -86,8 +100,10 @@ public static class AiChatHtml
               const atEnd = text && text.scrollTop + text.clientHeight >= text.scrollHeight - 8;
               if (chat.lastElementChild)
                 chat.lastElementChild.outerHTML = html;
-              else
+              else {
+                leaveWelcome();
                 chat.insertAdjacentHTML('beforeend', html);
+              }
               const after = reasoningOf();
               if (text && after) {
                 after.open = true;
@@ -111,14 +127,19 @@ public static class AiChatHtml
     // answers' text; the chat layout goes on top of it. showModelInfo: the usage line of each answer.
     // hostShortcuts: the keys the page passes on to the host (see ShortcutText).
     // previewOf: an image of a message as a data: url, or null (see UserMessage).
+    // guide: what the assistant can do in this conversation, shown as its welcome while it has no turns (see Welcome).
     public static string Page(IEnumerable<AiChatTurnDto> turns, string providerAlias, string markdownStyle, bool showModelInfo = true,
-        IEnumerable<string> hostShortcuts = null, Func<Guid, string> previewOf = null, string citationMark = NoteCitationLinker.DefaultMark)
+        IEnumerable<string> hostShortcuts = null, Func<Guid, string> previewOf = null, string citationMark = NoteCitationLinker.DefaultMark,
+        AiAssistantGuideDto guide = null)
     {
+        turns = turns.ToList();
         var html = new StringBuilder();
         html.Append("<!DOCTYPE html><html><head><meta charset=\"utf-8\">");
         html.Append(markdownStyle);
         html.Append("<style>").Append(Style).Append("</style></head>");
         html.Append(showModelInfo ? "<body>" : "<body class=\"hide-model-info\">");
+        if (guide != null && !turns.Any())
+            html.Append(Welcome(guide));
         html.Append("<main id=\"chat\">");
         foreach (var turn in turns)
             html.Append(turn.Automatic ? "" : UserMessage(turn.Prompt, turn.Attachments, previewOf)).Append(AssistantMessage(turn, providerAlias, citationMark));
@@ -223,6 +244,57 @@ public static class AiChatHtml
         {
             return false;
         }
+    }
+
+    // The welcome of a conversation without turns: what the assistant can do, by groups, with examples to try (each one puts its
+    // text in the prompt box, see TryReadExample) and a link to the whole guide (GuideMessage). Only the groups available now.
+    public static string Welcome(AiAssistantGuideDto guide)
+    {
+        var html = new StringBuilder("<section id=\"welcome\">");
+        html.Append("<p class=\"welcome-about\">").Append(WebUtility.HtmlEncode(guide.About)).Append("</p>");
+        html.Append("<p class=\"welcome-intro\">").Append(WebUtility.HtmlEncode(guide.Intro)).Append("</p><div class=\"welcome-groups\">");
+        foreach (var group in guide.Groups.Where(g => g.Available && g.Examples.Count > 0))
+        {
+            html.Append("<div class=\"welcome-group\"><div class=\"welcome-title\">").Append(WebUtility.HtmlEncode(group.Title)).Append("</div>");
+            foreach (var example in group.Examples)
+            {
+                var text = WebUtility.HtmlEncode(example);
+                html.Append($"<button type=\"button\" class=\"example\" data-example=\"{text}\">{text}</button>");
+            }
+            html.Append("</div>");
+        }
+        html.Append("</div><p class=\"welcome-footer\">").Append(WebUtility.HtmlEncode(guide.Footer)).Append("</p>");
+        html.Append("<p class=\"welcome-footer\"><button type=\"button\" class=\"link\" data-guide>").Append(WebUtility.HtmlEncode(guide.MoreLink))
+            .Append("</button></p></section>");
+        return html.ToString();
+    }
+
+    private const string ExampleMessagePrefix = "knt-example:";
+
+    // What the page posts when the link of the welcome to the whole guide is clicked.
+    public const string GuideMessage = "knt-guide";
+
+    // An example of the welcome chosen: its text, for the prompt box.
+    public static bool TryReadExample(string message, out string example)
+    {
+        example = null;
+        if (message == null || !message.StartsWith(ExampleMessagePrefix, StringComparison.Ordinal))
+            return false;
+        example = message.Substring(ExampleMessagePrefix.Length);
+        return example.Length > 0;
+    }
+
+    // The whole guide (the window «What can the assistant do?»): its Markdown, with the chat's style sheet, read only and without
+    // scripts. Its texts are KNote's, not the model's.
+    public static string GuidePage(AiAssistantGuideDto guide, string markdownStyle)
+    {
+        var html = new StringBuilder();
+        html.Append("<!DOCTYPE html><html><head><meta charset=\"utf-8\">");
+        html.Append(markdownStyle);
+        html.Append("<style>").Append(Style).Append("</style></head><body class=\"guide\">");
+        html.Append(Markdown.ToHtml(guide.Markdown ?? "", Pipeline));
+        html.Append("</body></html>");
+        return html.ToString();
     }
 
     // Folded above the answer, as plain text: it is written by the model and it can be long.

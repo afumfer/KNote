@@ -2005,10 +2005,10 @@
     <value>Contrôleur KNoteAIAssistant</value>
   </data>
   <data name="AIAssistant_NoAIProvidersAreConfiguredYet" xml:space="preserve">
-    <value>Aucun fournisseur d'IA n'est encore configuré (Settings.Ai.Providers est vide). Ajoutez au moins une entrée dans la section &lt;AiProviderRefs&gt; de KNoteData.config (un écran de gestion est prévu pour une phase ultérieure).</value>
+    <value>Aucun fournisseur d'IA n'est encore configuré. Ajoutez-en au moins un dans Outils › Gérer les fournisseurs d'IA.</value>
   </data>
   <data name="AIAssistant_OnInitializedKNoteAIAssistantControllerError" xml:space="preserve">
-    <value>Erreur OnInitialized de KNoteAIAssistantController : {0}</value>
+    <value>Erreur au démarrage de l'assistant d'IA : {0}</value>
   </data>
   <data name="AIAssistant_KNoteAIAssistantControllerIsNoStarted" xml:space="preserve">
     <value>Le contrôleur KNoteAIAssistant n'est pas démarré.</value>
@@ -4598,5 +4598,8 @@
   </data>
   <data name="NotesFilterParam_SavedFiltersMenu" xml:space="preserve">
     <value>Enregistrer, renommer ou supprimer des filtres</value>
+  </data>
+  <data name="AIAssistant_WhatCanTheAssistantDo" xml:space="preserve">
+    <value>Que peut faire l'assistant ? ...</value>
   </data>
 </root>

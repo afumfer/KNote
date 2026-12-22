@@ -165,6 +165,81 @@ public class AiChatHtmlTests
         Assert.IsFalse(AiChatHtml.AssistantMessage(Turn("q", "The end."), Provider).Contains("class=\"notice\""));
     }
 
+    private static AiAssistantGuideDto Guide() => new()
+    {
+        Title = "What the assistant can do",
+        About = "Chat about anything, & also with your notes.",
+        Intro = "I work with your notes. Try, for example:",
+        Footer = "Most changes are proposed first.",
+        MoreLink = "What can it do, and what not?",
+        RepositoryName = "Work",
+        Groups =
+        [
+            new() { Id = "find", Title = "Find and read", Available = true, Examples = ["What notes do I have about <budget>?", "Summarize note #123"] },
+            new() { Id = "hygiene", Title = "Tidy up", Available = true, Examples = [] },
+            new() { Id = "internet", Title = "Internet", Available = false, Examples = ["Search the news"], Limits = ["No Internet."] }
+        ],
+        Markdown = "## Find and read\n\n- *Summarize note #123*\n\n> No Internet.\n\n<b>raw</b>"
+    };
+
+    [TestMethod]
+    public void Page_NoTurnsWithAGuide_StartsWithTheWelcome_OnlyWithTheGroupsToTry()
+    {
+        var html = AiChatHtml.Page(Array.Empty<AiChatTurnDto>(), Provider, "", guide: Guide());
+
+        StringAssert.Contains(html, "<section id=\"welcome\">");
+        Assert.IsTrue(html.IndexOf("id=\"welcome\"", StringComparison.Ordinal) < html.IndexOf("id=\"chat\"", StringComparison.Ordinal));
+        StringAssert.Contains(html, "<main id=\"chat\"></main>");
+        StringAssert.Contains(html, "<p class=\"welcome-about\">Chat about anything, &amp; also with your notes.</p><p class=\"welcome-intro\">");
+        StringAssert.Contains(html, "I work with your notes. Try, for example:");
+        StringAssert.Contains(html, "Find and read");
+        // The example is a button with its text, encoded, in the button and in what it posts.
+        var example = WebUtility.HtmlEncode("What notes do I have about <budget>?");
+        StringAssert.Contains(html, $"data-example=\"{example}\">{example}</button>");
+        // Without examples or not available now: not in the welcome (the whole guide says why).
+        Assert.IsFalse(html.Contains("Tidy up"));
+        Assert.IsFalse(html.Contains("Search the news"));
+        StringAssert.Contains(html, "Most changes are proposed first.");
+        StringAssert.Contains(html, "data-guide>What can it do, and what not?</button>");
+    }
+
+    [TestMethod]
+    public void Page_WithTurns_HasNoWelcome()
+    {
+        var html = AiChatHtml.Page(new[] { Turn("q", "a") }, Provider, "", guide: Guide());
+
+        Assert.IsFalse(html.Contains("id=\"welcome\""));
+    }
+
+    [TestMethod]
+    public void TryReadExample_ReadsWhatTheWelcomePosts_AndNothingElse()
+    {
+        Assert.IsTrue(AiChatHtml.TryReadExample("knt-example:Summarize note #123", out var example));
+        Assert.AreEqual("Summarize note #123", example);
+        Assert.IsFalse(AiChatHtml.TryReadExample("knt-example:", out _));
+        Assert.IsFalse(AiChatHtml.TryReadExample(AiChatHtml.GuideMessage, out _));
+        Assert.IsFalse(AiChatHtml.TryReadExample("F1", out _));
+        Assert.IsFalse(AiChatHtml.TryReadExample(null, out _));
+        // The page's script posts these same texts.
+        var page = AiChatHtml.Page(Array.Empty<AiChatTurnDto>(), Provider, "");
+        StringAssert.Contains(page, "'knt-example:' + example.dataset.example");
+        StringAssert.Contains(page, $"postMessage('{AiChatHtml.GuideMessage}')");
+    }
+
+    [TestMethod]
+    public void GuidePage_IsTheGuideMarkdown_WithoutScripts_AndWithoutRawHtml()
+    {
+        var html = AiChatHtml.GuidePage(Guide(), "<style>/*md*/</style>");
+
+        StringAssert.Contains(html, "<style>/*md*/</style>");
+        StringAssert.Contains(html, "<body class=\"guide\">");
+        StringAssert.Contains(html, "<h2 id=\"find-and-read\">Find and read</h2>");
+        StringAssert.Contains(html, "<em>Summarize note #123</em>");
+        StringAssert.Contains(html, "<blockquote>");
+        Assert.IsFalse(html.Contains("<script"));
+        Assert.IsFalse(html.Contains("<b>raw</b>"));
+    }
+
     [TestMethod]
     public void ScriptCall_ArgumentIsAnEscapedStringLiteral()
     {

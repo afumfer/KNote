@@ -63,8 +63,14 @@ internal sealed class AiChatWebRenderer : IDisposable
     // The answer to a card of actions. Raised outside the WebView2 callback, as ShortcutPressed.
     public event EventHandler<AiChatHtml.ActionsAnswer> ActionsAnswered;
 
-    // Shows the whole conversation, replacing whatever the view had. providerAlias: the provider of its answers.
-    public async Task LoadAsync(IEnumerable<AiChatTurnDto> turns, string providerAlias)
+    // An example of the welcome chosen (its text), and the link of the welcome to the whole guide. Raised outside the WebView2
+    // callback, as ShortcutPressed.
+    public event EventHandler<string> ExampleChosen;
+    public event EventHandler GuideRequested;
+
+    // Shows the whole conversation, replacing whatever the view had. providerAlias: the provider of its answers. guide: what the
+    // assistant can do, the welcome of a conversation without turns (null: none).
+    public async Task LoadAsync(IEnumerable<AiChatTurnDto> turns, string providerAlias, AiAssistantGuideDto guide = null)
     {
         _providerAlias = providerAlias;
         _repaintTimer.Stop();
@@ -73,7 +79,7 @@ internal sealed class AiChatWebRenderer : IDisposable
         // Completed from the NavigationCompleted callback of WebView2: what follows must not run inside it.
         var pageLoaded = _pageLoaded = new TaskCompletionSource(TaskCreationOptions.RunContinuationsAsynchronously);
 
-        await _editView.ShowNavigationContent(AiChatHtml.Page(turns, providerAlias, _markdownStyle, _showModelInfo, _shortcuts, _previewOf, CitationMark));
+        await _editView.ShowNavigationContent(AiChatHtml.Page(turns, providerAlias, _markdownStyle, _showModelInfo, _shortcuts, _previewOf, CitationMark, guide));
 
         // Out of a possible WebView2 callback before going on: the caller may show a message box (see the
         // WebView2 notes of ClientWin/CLAUDE.md).
@@ -216,7 +222,8 @@ internal sealed class AiChatWebRenderer : IDisposable
         core.WebMessageReceived += Core_WebMessageReceived;
     }
 
-    // The page only posts the host's shortcuts and the answer to a card (see AiChatHtml); anything else is ignored.
+    // The page only posts the host's shortcuts, the answer to a card and what is chosen in the welcome (see AiChatHtml); anything
+    // else is ignored.
     private void Core_WebMessageReceived(object sender, CoreWebView2WebMessageReceivedEventArgs e)
     {
         string shortcut;
@@ -231,6 +238,10 @@ internal sealed class AiChatWebRenderer : IDisposable
 
         if (AiChatHtml.TryReadActionsAnswer(shortcut, out var answer))
             _editView.BeginInvoke(() => ActionsAnswered?.Invoke(this, answer));
+        else if (AiChatHtml.TryReadExample(shortcut, out var example))
+            _editView.BeginInvoke(() => ExampleChosen?.Invoke(this, example));
+        else if (shortcut == AiChatHtml.GuideMessage)
+            _editView.BeginInvoke(() => GuideRequested?.Invoke(this, EventArgs.Empty));
         else if (_shortcuts.Contains(shortcut))
             _editView.BeginInvoke(() => ShortcutPressed?.Invoke(this, shortcut));
     }

@@ -224,10 +224,13 @@ public class KNoteAIAssistantCtrl : CtrlBase
     {
         try
         {
+            // Not an error of the assistant: says only what to do.
             if (AiProviderRefs.Count == 0)
             {
-                var message = WinTexts.AIAssistant_NoAIProvidersAreConfiguredYet;
-                throw new Exception(message);
+                var res = new Result<EControllerResult>(EControllerResult.Error);
+                res.AddErrorMessage(WinTexts.AIAssistant_NoAIProvidersAreConfiguredYet);
+                AIAssistantView.ShowInfo(WinTexts.AIAssistant_NoAIProvidersAreConfiguredYet);
+                return res;
             }
 
             // The provider the user picked last (State.Session.LastAiProviderAlias), else the first one.
@@ -906,6 +909,21 @@ public class KNoteAIAssistantCtrl : CtrlBase
     }
 
     #endregion
+
+    /// <summary>
+    /// What the assistant can do in this conversation (KNote.Ai's AiAssistantGuide): with the repository's tools of this moment, the
+    /// user's role and what the provider can do (images, Internet). Without a provider, as if its model saw no images. Null without
+    /// a repository.
+    /// </summary>
+    public async Task<AiAssistantGuideDto> GetGuideAsync()
+    {
+        if (ServiceRef == null)
+            return null;
+
+        var tools = _tools ?? new KNoteAiTools(ServiceRef.Service, new KNoteAiToolsHost(Store, ServiceRef));
+        tools.ModelSeesImages = _currentProviderRef != null && await AiModelCapabilities.SupportsImagesAsync(_currentProviderRef);
+        return await tools.GetGuideAsync(SupportsWebSearch);
+    }
 
     /// <summary>What the AI receives in this conversation (View › System): the rules, the instructions, the profile and the glossary.</summary>
     public async Task<AiComposedPromptDto> GetSystemPromptAsync() =>

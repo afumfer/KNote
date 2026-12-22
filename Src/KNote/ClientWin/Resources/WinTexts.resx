@@ -2631,11 +2631,11 @@
     <value>KNoteAIAssistant Controller</value>
   </data>
   <data name="AIAssistant_NoAIProvidersAreConfiguredYet" xml:space="preserve">
-    <value>No AI providers are configured yet (Settings.Ai.Providers is empty). Add at least one entry to the &lt;AiProviderRefs&gt; section of KNoteData.config (a maintenance screen for this is planned for a later phase).</value>
-  </data>
+    <value>No AI providers are configured yet. Add at least one in Tools › Manage AI providers.</value>
+  <comment>The AI assistant does not open without providers. "Tools › Manage AI providers" is the path of the menu option (KNoteManagementForm_MenuTools, KNoteManagementForm_MenuAIProviders).</comment></data>
   <data name="AIAssistant_OnInitializedKNoteAIAssistantControllerError" xml:space="preserve">
-    <value>OnInitialized KNoteAIAssistantController error: {0}</value>
-  </data>
+    <value>Error starting the AI assistant: {0}</value>
+  <comment>{0}: the error.</comment></data>
   <data name="AIAssistant_KNoteAIAssistantControllerIsNoStarted" xml:space="preserve">
     <value>KNoteAIAssistant controller is no started.</value>
   </data>
@@ -5290,4 +5290,8 @@
     <value>Save, rename or delete filters</value>
     <comment>Tooltip of the menu of the saved filters.</comment>
   </data>
+  <data name="AIAssistant_WhatCanTheAssistantDo" xml:space="preserve">
+    <value>What can the assistant do? ...</value>
+    
+  <comment>Menu item of the AI assistant window (F1): opens the guide of what the assistant can do</comment></data>
 </root>

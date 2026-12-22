@@ -2005,10 +2005,10 @@
     <value>KNoteAIAssistant コントローラー</value>
   </data>
   <data name="AIAssistant_NoAIProvidersAreConfiguredYet" xml:space="preserve">
-    <value>AI プロバイダーがまだ構成されていません (Settings.Ai.Providers が空です)。KNoteData.config の &lt;AiProviderRefs&gt; セクションに少なくとも 1 つのエントリを追加してください (管理画面は後のフェーズで予定されています)。</value>
+    <value>AI プロバイダーがまだ構成されていません。[ツール] › [AI プロバイダーの管理] で少なくとも 1 つ追加してください。</value>
   </data>
   <data name="AIAssistant_OnInitializedKNoteAIAssistantControllerError" xml:space="preserve">
-    <value>KNoteAIAssistantController の OnInitialized エラー: {0}</value>
+    <value>AI アシスタントの起動中にエラーが発生しました: {0}</value>
   </data>
   <data name="AIAssistant_KNoteAIAssistantControllerIsNoStarted" xml:space="preserve">
     <value>KNoteAIAssistant コントローラーが開始されていません。</value>
@@ -4598,5 +4598,8 @@
   </data>
   <data name="NotesFilterParam_SavedFiltersMenu" xml:space="preserve">
     <value>フィルターを保存、名前変更、削除</value>
+  </data>
+  <data name="AIAssistant_WhatCanTheAssistantDo" xml:space="preserve">
+    <value>アシスタントにできることは? ...</value>
   </data>
 </root>
