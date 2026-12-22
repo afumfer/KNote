@@ -63,6 +63,24 @@ public class AiAssistantInProcessTests
     }
 
     [TestMethod]
+    public async Task GetGuide_GivesWhatTheAssistantCanDo_InTheLanguageOfTheRequest()
+    {
+        using var request = new HttpRequestMessage(HttpMethod.Get, $"api/aiassistant/guide?provider={Uri.EscapeDataString(FakeAlias)}");
+        request.Headers.AcceptLanguage.ParseAdd("es");
+        var httpRes = await _httpClient.SendAsync(request);
+        var body = await httpRes.Content.ReadAsStringAsync();
+        var res = JsonSerializer.Deserialize<Result<AiAssistantGuideDto>>(body, _json);
+
+        Assert.IsTrue(httpRes.IsSuccessStatusCode, body);
+        var guide = res!.Entity;
+        Assert.AreEqual("Qué puede hacer el asistente", guide.Title);
+        Assert.AreEqual(7, guide.Groups.Count);
+        Assert.IsTrue(guide.Groups.Single(g => g.Id == "internet").Available, "OpenAI searches the Internet.");
+        Assert.IsTrue(guide.Groups.Single(g => g.Id == "write").Available);
+        StringAssert.StartsWith(guide.Markdown, "## Qué puede hacer el asistente");
+    }
+
+    [TestMethod]
     public async Task Chat_StreamsTheAnswer_AndCompletesTheTurnWithItsUsage()
     {
         _chatClients.Script = () =>

@@ -183,4 +183,169 @@
   <data name="ProviderTest_NotAChatModel" xml:space="preserve">
     <value>模型 {0} 不能用作聊天模型。({1})</value>
   </data>
+  <data name="AiAssistantGuide_Title" xml:space="preserve">
+    <value>助理能做什麼</value>
+  </data>
+  <data name="AiAssistantGuide_Intro" xml:space="preserve">
+    <value>我使用您的存放庫中的筆記。例如，可以試試：</value>
+  </data>
+  <data name="AiAssistantGuide_IntroRepository" xml:space="preserve">
+    <value>我使用存放庫「{0}」中的筆記。例如，可以試試：</value>
+  </data>
+  <data name="AiAssistantGuide_Footer" xml:space="preserve">
+    <value>助理會先向您提議對筆記的大多數變更：只有您接受後才會執行。</value>
+  </data>
+  <data name="AiAssistantGuide_MoreLink" xml:space="preserve">
+    <value>它能做什麼，不能做什麼？</value>
+  </data>
+  <data name="AiAssistantGuide_WorksWith" xml:space="preserve">
+    <value>助理使用您的權限處理您存放庫中的筆記。</value>
+  </data>
+  <data name="AiAssistantGuide_WorksWithRepository" xml:space="preserve">
+    <value>助理使用您的權限處理存放庫「{0}」中的筆記。</value>
+  </data>
+  <data name="AiAssistantGuide_NotAvailableNow" xml:space="preserve">
+    <value>{0}（目前無法使用）</value>
+  </data>
+  <data name="AiAssistantGuide_FindTitle" xml:space="preserve">
+    <value>尋找和閱讀</value>
+  </data>
+  <data name="AiAssistantGuide_FindDescription" xml:space="preserve">
+    <value>依字詞或含義搜尋您的筆記，依資料夾、類型、標籤或日期列出筆記，並閱讀其內文、工作、鬧鐘、檔案和關聯。</value>
+  </data>
+  <data name="AiAssistantGuide_FindExample1" xml:space="preserve">
+    <value>我有哪些關於預算的筆記？</value>
+  </data>
+  <data name="AiAssistantGuide_FindExample2" xml:space="preserve">
+    <value>摘要筆記 #123</value>
+  </data>
+  <data name="AiAssistantGuide_WriteTitle" xml:space="preserve">
+    <value>撰寫和整理</value>
+  </data>
+  <data name="AiAssistantGuide_WriteDescription" xml:space="preserve">
+    <value>建立筆記，在筆記中加入文字或改寫筆記，移動筆記，設定標籤和屬性，關聯筆記並建立資料夾。</value>
+  </data>
+  <data name="AiAssistantGuide_WriteExample1" xml:space="preserve">
+    <value>在資料夾「專案」中用這些想法建立一則筆記：</value>
+  </data>
+  <data name="AiAssistantGuide_WriteExample2" xml:space="preserve">
+    <value>為筆記 #123 加上標籤「緊急」</value>
+  </data>
+  <data name="AiAssistantGuide_TasksTitle" xml:space="preserve">
+    <value>工作和鬧鐘</value>
+  </data>
+  <data name="AiAssistantGuide_TasksDescription" xml:space="preserve">
+    <value>列出某一期間內所有人或某個人的工作，並在筆記中加入工作、鬧鐘和電子郵件提醒。</value>
+  </data>
+  <data name="AiAssistantGuide_TasksExample1" xml:space="preserve">
+    <value>本週有哪些工作到期？</value>
+  </data>
+  <data name="AiAssistantGuide_TasksExample2" xml:space="preserve">
+    <value>週五 9:00 提醒我檢視筆記 #123</value>
+  </data>
+  <data name="AiAssistantGuide_DocumentsTitle" xml:space="preserve">
+    <value>文件和圖片</value>
+  </data>
+  <data name="AiAssistantGuide_DocumentsDescription" xml:space="preserve">
+    <value>閱讀筆記附帶的文件，查看其中的圖片和您附加的圖片，並在背景為文件產生詳細摘要或譯文。</value>
+  </data>
+  <data name="AiAssistantGuide_DocumentsExample1" xml:space="preserve">
+    <value>筆記 #123 的文件說了什麼？</value>
+  </data>
+  <data name="AiAssistantGuide_DocumentsExample2" xml:space="preserve">
+    <value>把筆記 #123 的文件翻譯成英文</value>
+  </data>
+  <data name="AiAssistantGuide_KnowledgeTitle" xml:space="preserve">
+    <value>知識庫</value>
+  </data>
+  <data name="AiAssistantGuide_KnowledgeDescription" xml:space="preserve">
+    <value>將您的筆記中關於某個主題的內容彙整成一份擷取，並為知識庫提議一張卡片。</value>
+  </data>
+  <data name="AiAssistantGuide_KnowledgeExample1" xml:space="preserve">
+    <value>擷取我的筆記中關於備份的內容</value>
+  </data>
+  <data name="AiAssistantGuide_KnowledgeExample2" xml:space="preserve">
+    <value>提議一張關於備份的知識卡片</value>
+  </data>
+  <data name="AiAssistantGuide_HygieneTitle" xml:space="preserve">
+    <value>整理存放庫</value>
+  </data>
+  <data name="AiAssistantGuide_HygieneDescription" xml:space="preserve">
+    <value>指出可以整理的內容：可能重複的筆記、被遺忘的簡短筆記、幾乎為空的資料夾和遺失的檔案。它不做任何變更。</value>
+  </data>
+  <data name="AiAssistantGuide_HygieneExample1" xml:space="preserve">
+    <value>給我一份存放庫整理報告</value>
+  </data>
+  <data name="AiAssistantGuide_HygieneExample2" xml:space="preserve">
+    <value>有重複的筆記嗎？</value>
+  </data>
+  <data name="AiAssistantGuide_InternetTitle" xml:space="preserve">
+    <value>網際網路</value>
+  </data>
+  <data name="AiAssistantGuide_InternetDescription" xml:space="preserve">
+    <value>開啟「{0}」後，它會在網際網路上查找，並說明答案的來源。未開啟時，它根據您的筆記和模型已知的內容回答。</value>
+  </data>
+  <data name="AiAssistantGuide_InternetExample1" xml:space="preserve">
+    <value>.NET 最新版本有什麼新內容？</value>
+  </data>
+  <data name="AiAssistantGuide_LimitSearchByMeaning" xml:space="preserve">
+    <value>依含義搜尋目前無法使用：存放庫的語意索引尚未就緒。它會依字詞搜尋。</value>
+  </data>
+  <data name="AiAssistantGuide_LimitChangesNeedRole" xml:space="preserve">
+    <value>變更筆記需要 {0} 角色：它只能尋找和閱讀筆記。</value>
+  </data>
+  <data name="AiAssistantGuide_LimitFoldersNeedRole" xml:space="preserve">
+    <value>建立資料夾需要 {0} 角色。</value>
+  </data>
+  <data name="AiAssistantGuide_LimitImages" xml:space="preserve">
+    <value>此對話的模型看不到圖片：要處理照片和掃描頁面，請選擇其他模型。</value>
+  </data>
+  <data name="AiAssistantGuide_LimitDocumentRuns" xml:space="preserve">
+    <value>無法從此對話啟動文件的詳細摘要和翻譯。</value>
+  </data>
+  <data name="AiAssistantGuide_LimitExtractions" xml:space="preserve">
+    <value>無法從此對話啟動擷取。</value>
+  </data>
+  <data name="AiAssistantGuide_LimitInternet" xml:space="preserve">
+    <value>此對話的 AI 提供者無法搜尋網際網路。</value>
+  </data>
+  <data name="AiAssistantGuide_ConfirmTitle" xml:space="preserve">
+    <value>需要您確認的內容</value>
+  </data>
+  <data name="AiAssistantGuide_Confirm1" xml:space="preserve">
+    <value>新筆記或新工作會立即建立。其他任何變更都會在卡片中提議，在您接受之前不會執行任何動作。</value>
+  </data>
+  <data name="AiAssistantGuide_Confirm2" xml:space="preserve">
+    <value>您接受的內容由 KNote 而不是 AI 以您的權限執行。</value>
+  </data>
+  <data name="AiAssistantGuide_Confirm3" xml:space="preserve">
+    <value>取代筆記的文字時，原來的文字會保留在其歷程記錄中。</value>
+  </data>
+  <data name="AiAssistantGuide_Confirm4" xml:space="preserve">
+    <value>摘要、翻譯和擷取在背景執行，可能需要一些時間。</value>
+  </data>
+  <data name="AiAssistantGuide_OutOfReachTitle" xml:space="preserve">
+    <value>它不做的事</value>
+  </data>
+  <data name="AiAssistantGuide_OutOfReach1" xml:space="preserve">
+    <value>不會刪除筆記、資料夾或檔案。</value>
+  </data>
+  <data name="AiAssistantGuide_OutOfReach2" xml:space="preserve">
+    <value>不會執行指令碼，也不會變更使用者、權限、筆記類型或設定。</value>
+  </data>
+  <data name="AiAssistantGuide_OutOfReach3" xml:space="preserve">
+    <value>它只能看到此對話的存放庫，看不到其他存放庫。</value>
+  </data>
+  <data name="AiAssistantGuide_OutOfReach3Repository" xml:space="preserve">
+    <value>它只能看到此對話的存放庫「{0}」，看不到其他存放庫。</value>
+  </data>
+  <data name="AiAssistantGuide_OutOfReach4" xml:space="preserve">
+    <value>它不記得您的其他對話：每次對話都從頭開始。</value>
+  </data>
+  <data name="AiAssistantGuide_OutOfReach5" xml:space="preserve">
+    <value>它看不到 KNote 本身的筆記：已儲存的對話、聊天室或已儲存的篩選器。</value>
+  </data>
+  <data name="AiAssistantGuide_OutOfReach6" xml:space="preserve">
+    <value>它可能會出錯：請對照它依編號引用的筆記核實它所說的內容。</value>
+  </data>
 </root>

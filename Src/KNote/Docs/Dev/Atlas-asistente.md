@@ -168,9 +168,22 @@ respuesta se cortó. Los tokens de las dos llamadas se suman y lo añadido no qu
   sistema lleva siempre `SystemRules`, `SystemRulesOff` o `SystemRulesUnavailable` (**sin ellas el modelo respondía de memoria como si
   hubiera buscado**). Las citas que no están en el texto se añaden como «Sources:».
 
+## La guía del asistente (`Ai/AiAssistantGuide`, `AiAssistantGuideDto`)
+
+- Lo que el asistente puede hacer por la persona, en grupos con ejemplos (buscar y leer, escribir y organizar, tareas, documentos, base
+  de conocimiento, higiene, Internet), lo que pide confirmar y lo que no hace. La bienvenida de una conversación vacía y la ayuda de las
+  dos apps, en el idioma de la interfaz (`AiTexts`).
+- **Sale de las herramientas del momento**: `KNoteAiTools.GetGuideAsync(supportsWebSearch)` toma los nombres de `GetToolsAsync` (así que
+  `ModelSeesImages` va antes) y el rol; un grupo sin ninguna de sus herramientas no está disponible, y lo que falta dice por qué (índice
+  semántico sin preparar, modelo que no ve imágenes, rol, proveedor sin búsqueda en Internet). Un glosario sin términos o una conversación
+  sin archivos no son un límite.
+- **Una herramienta nueva va en un grupo** (`AiAssistantGuide.Catalog`): `AiAssistantGuideToolsTests` falla si una de `GetTools()` no
+  está en la guía o si la guía nombra una que no existe.
+- `Markdown` es la guía entera, para la ventana de ayuda; `Intro`, `Groups` (con `Id` para el icono de cada app) y `Footer`, la bienvenida.
+
 ## Tests
 
-`Tests/AiActionRulesTests`, `AiAttachmentRulesTests`, `AiImageReducerTests`, `AiDocumentToolRulesTests`, `AiWebSearchTests`,
+`Tests/AiAssistantGuideTests`, `Tests/AiActionRulesTests`, `AiAttachmentRulesTests`, `AiImageReducerTests`, `AiDocumentToolRulesTests`, `AiWebSearchTests`,
 `AtlasContextRulesTests`, `AssistantKnowledgeRulesTests`, `AiKnowledgeActionRulesTests`;
 servicio en `Tests/ServiceTests/Ai*Tests`, `AssistantKnowledgeToolsTests` y
 `AtlasContextServiceTests` (herramientas llamadas por nombre, como el modelo); API en `InProcessIntegrationTests/AiActionsInProcessTests`, `AtlasInProcessTests`, `WebSearchInProcessTests`. En `ClientWin.Tests`, los
@@ -185,6 +198,7 @@ de la vista y el `Ctrl`. Con modelos reales: `Pruebas-IA-y-medidas.md`.
 - Adjuntos: `POST sessions/attachments` (antes de enviar; `POST chat` lleva `SessionNoteId` y `Attachments`) y
   `GET sessions/{noteId}/attachments/{resourceId}/preview` (comprueba al dueño). `GET providers/{alias}/capabilities` dice si ve imágenes.
   `webSearchApiKey` igual que `apiKey`; `AiProviderInfoDto.SupportsWebSearch` dice si busca, sin la clave.
+- `GET guide?provider=` (la guía del asistente para ese proveedor o el predeterminado), con `EnforceAuthorization` como un turno.
 - `process_document` y `extract_knowledge` desde el asistente: `ServerAiToolsHost` (con `KntAtlasJobs`, `AiProvidersCatalog`, `KntRepositories` y el usuario de la
   petición) encola el trabajo en el repositorio de la sesión con el modelo sin alias (el LLM recomendado o el predeterminado).
 - `AtlasController` (`api/atlas`): leer, cualquier usuario; crear las notas, ProjectManager y Admin; `compose`, Staff+. Las notas se guardan

@@ -183,4 +183,169 @@
   <data name="ProviderTest_NotAChatModel" xml:space="preserve">
     <value>O modelo {0} não pode ser usado como modelo de chat. ({1})</value>
   </data>
+  <data name="AiAssistantGuide_Title" xml:space="preserve">
+    <value>O que o assistente pode fazer</value>
+  </data>
+  <data name="AiAssistantGuide_Intro" xml:space="preserve">
+    <value>Trabalho com as notas do seu repositório. Experimente, por exemplo:</value>
+  </data>
+  <data name="AiAssistantGuide_IntroRepository" xml:space="preserve">
+    <value>Trabalho com as notas do repositório «{0}». Experimente, por exemplo:</value>
+  </data>
+  <data name="AiAssistantGuide_Footer" xml:space="preserve">
+    <value>O assistente propõe primeiro a maioria das alterações nas suas notas: só são feitas se você aceitá-las.</value>
+  </data>
+  <data name="AiAssistantGuide_MoreLink" xml:space="preserve">
+    <value>O que ele pode e não pode fazer?</value>
+  </data>
+  <data name="AiAssistantGuide_WorksWith" xml:space="preserve">
+    <value>O assistente trabalha com as notas do seu repositório, com as suas permissões.</value>
+  </data>
+  <data name="AiAssistantGuide_WorksWithRepository" xml:space="preserve">
+    <value>O assistente trabalha com as notas do repositório «{0}», com as suas permissões.</value>
+  </data>
+  <data name="AiAssistantGuide_NotAvailableNow" xml:space="preserve">
+    <value>{0} (indisponível no momento)</value>
+  </data>
+  <data name="AiAssistantGuide_FindTitle" xml:space="preserve">
+    <value>Buscar e ler</value>
+  </data>
+  <data name="AiAssistantGuide_FindDescription" xml:space="preserve">
+    <value>Pesquisa suas notas por palavras ou por significado, lista-as por pasta, tipo, etiqueta ou datas e lê o texto, as tarefas, os alarmes, os arquivos e as relações.</value>
+  </data>
+  <data name="AiAssistantGuide_FindExample1" xml:space="preserve">
+    <value>Que notas eu tenho sobre o orçamento?</value>
+  </data>
+  <data name="AiAssistantGuide_FindExample2" xml:space="preserve">
+    <value>Resuma a nota #123</value>
+  </data>
+  <data name="AiAssistantGuide_WriteTitle" xml:space="preserve">
+    <value>Escrever e organizar</value>
+  </data>
+  <data name="AiAssistantGuide_WriteDescription" xml:space="preserve">
+    <value>Cria notas, acrescenta texto a uma nota ou a reescreve, move notas, define etiquetas e atributos, relaciona notas e cria pastas.</value>
+  </data>
+  <data name="AiAssistantGuide_WriteExample1" xml:space="preserve">
+    <value>Crie uma nota na pasta «Projetos» com estas ideias:</value>
+  </data>
+  <data name="AiAssistantGuide_WriteExample2" xml:space="preserve">
+    <value>Adicione a etiqueta «urgente» à nota #123</value>
+  </data>
+  <data name="AiAssistantGuide_TasksTitle" xml:space="preserve">
+    <value>Tarefas e alarmes</value>
+  </data>
+  <data name="AiAssistantGuide_TasksDescription" xml:space="preserve">
+    <value>Lista as tarefas de um período, de todos ou de uma pessoa, e adiciona a uma nota tarefas, alarmes e lembretes por e-mail.</value>
+  </data>
+  <data name="AiAssistantGuide_TasksExample1" xml:space="preserve">
+    <value>Quais tarefas vencem esta semana?</value>
+  </data>
+  <data name="AiAssistantGuide_TasksExample2" xml:space="preserve">
+    <value>Lembre-me na sexta às 9:00 de revisar a nota #123</value>
+  </data>
+  <data name="AiAssistantGuide_DocumentsTitle" xml:space="preserve">
+    <value>Documentos e imagens</value>
+  </data>
+  <data name="AiAssistantGuide_DocumentsDescription" xml:space="preserve">
+    <value>Lê os documentos anexados a uma nota, olha as imagens deles e as que você anexar e faz, em segundo plano, um resumo estendido ou uma tradução de um documento.</value>
+  </data>
+  <data name="AiAssistantGuide_DocumentsExample1" xml:space="preserve">
+    <value>O que diz o documento da nota #123?</value>
+  </data>
+  <data name="AiAssistantGuide_DocumentsExample2" xml:space="preserve">
+    <value>Traduza para o inglês o documento da nota #123</value>
+  </data>
+  <data name="AiAssistantGuide_KnowledgeTitle" xml:space="preserve">
+    <value>Base de conhecimento</value>
+  </data>
+  <data name="AiAssistantGuide_KnowledgeDescription" xml:space="preserve">
+    <value>Reúne em uma extração o que suas notas dizem sobre um assunto e propõe uma ficha para a base de conhecimento.</value>
+  </data>
+  <data name="AiAssistantGuide_KnowledgeExample1" xml:space="preserve">
+    <value>Extraia o que minhas notas dizem sobre os backups</value>
+  </data>
+  <data name="AiAssistantGuide_KnowledgeExample2" xml:space="preserve">
+    <value>Proponha uma ficha de conhecimento sobre os backups</value>
+  </data>
+  <data name="AiAssistantGuide_HygieneTitle" xml:space="preserve">
+    <value>Organizar o repositório</value>
+  </data>
+  <data name="AiAssistantGuide_HygieneDescription" xml:space="preserve">
+    <value>Diz o que poderia ser organizado: possíveis notas duplicadas, notas curtas esquecidas, pastas quase vazias e arquivos perdidos. Não altera nada.</value>
+  </data>
+  <data name="AiAssistantGuide_HygieneExample1" xml:space="preserve">
+    <value>Me dê um relatório de higiene do repositório</value>
+  </data>
+  <data name="AiAssistantGuide_HygieneExample2" xml:space="preserve">
+    <value>Há notas duplicadas?</value>
+  </data>
+  <data name="AiAssistantGuide_InternetTitle" xml:space="preserve">
+    <value>Internet</value>
+  </data>
+  <data name="AiAssistantGuide_InternetDescription" xml:space="preserve">
+    <value>Com «{0}» ativado, pesquisa na Internet e diz de onde vem a resposta. Sem isso, responde com suas notas e com o que o modelo sabe.</value>
+  </data>
+  <data name="AiAssistantGuide_InternetExample1" xml:space="preserve">
+    <value>O que há de novo na versão mais recente do .NET?</value>
+  </data>
+  <data name="AiAssistantGuide_LimitSearchByMeaning" xml:space="preserve">
+    <value>A pesquisa por significado não está disponível no momento: o índice semântico do repositório não está pronto. Ele pesquisa por palavras.</value>
+  </data>
+  <data name="AiAssistantGuide_LimitChangesNeedRole" xml:space="preserve">
+    <value>Alterar notas exige a função {0}: ele só pode buscá-las e lê-las.</value>
+  </data>
+  <data name="AiAssistantGuide_LimitFoldersNeedRole" xml:space="preserve">
+    <value>Criar pastas exige a função {0}.</value>
+  </data>
+  <data name="AiAssistantGuide_LimitImages" xml:space="preserve">
+    <value>O modelo desta conversa não vê imagens: escolha outro modelo para trabalhar com fotos e páginas digitalizadas.</value>
+  </data>
+  <data name="AiAssistantGuide_LimitDocumentRuns" xml:space="preserve">
+    <value>Resumos estendidos e traduções de documentos não podem ser iniciados a partir desta conversa.</value>
+  </data>
+  <data name="AiAssistantGuide_LimitExtractions" xml:space="preserve">
+    <value>Extrações não podem ser iniciadas a partir desta conversa.</value>
+  </data>
+  <data name="AiAssistantGuide_LimitInternet" xml:space="preserve">
+    <value>O provedor de IA desta conversa não pode pesquisar na Internet.</value>
+  </data>
+  <data name="AiAssistantGuide_ConfirmTitle" xml:space="preserve">
+    <value>O que ele pede que você confirme</value>
+  </data>
+  <data name="AiAssistantGuide_Confirm1" xml:space="preserve">
+    <value>Uma nota ou tarefa nova é criada na hora. Qualquer outra alteração é proposta em um cartão, e nada é feito até você aceitá-la.</value>
+  </data>
+  <data name="AiAssistantGuide_Confirm2" xml:space="preserve">
+    <value>O que você aceita é feito pelo KNote, não pela IA, com as suas permissões.</value>
+  </data>
+  <data name="AiAssistantGuide_Confirm3" xml:space="preserve">
+    <value>Substituir o texto de uma nota mantém o texto anterior no histórico dela.</value>
+  </data>
+  <data name="AiAssistantGuide_Confirm4" xml:space="preserve">
+    <value>Resumos, traduções e extrações rodam em segundo plano e podem demorar.</value>
+  </data>
+  <data name="AiAssistantGuide_OutOfReachTitle" xml:space="preserve">
+    <value>O que ele não faz</value>
+  </data>
+  <data name="AiAssistantGuide_OutOfReach1" xml:space="preserve">
+    <value>Não exclui notas, pastas nem arquivos.</value>
+  </data>
+  <data name="AiAssistantGuide_OutOfReach2" xml:space="preserve">
+    <value>Não executa scripts nem altera usuários, permissões, tipos de nota ou as configurações.</value>
+  </data>
+  <data name="AiAssistantGuide_OutOfReach3" xml:space="preserve">
+    <value>Só vê o repositório desta conversa, não os outros.</value>
+  </data>
+  <data name="AiAssistantGuide_OutOfReach3Repository" xml:space="preserve">
+    <value>Só vê o repositório desta conversa, «{0}», não os outros.</value>
+  </data>
+  <data name="AiAssistantGuide_OutOfReach4" xml:space="preserve">
+    <value>Não se lembra das suas outras conversas: cada uma começa do zero.</value>
+  </data>
+  <data name="AiAssistantGuide_OutOfReach5" xml:space="preserve">
+    <value>Não vê as notas próprias do KNote: conversas salvas, o chat room ou filtros salvos.</value>
+  </data>
+  <data name="AiAssistantGuide_OutOfReach6" xml:space="preserve">
+    <value>Ele pode errar: confira o que diz nas suas notas, que ele cita com o número.</value>
+  </data>
 </root>

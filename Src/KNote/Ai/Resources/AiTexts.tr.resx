@@ -183,4 +183,169 @@
   <data name="ProviderTest_NotAChatModel" xml:space="preserve">
     <value>{0} modeli sohbet modeli olarak kullanılamaz. ({1})</value>
   </data>
+  <data name="AiAssistantGuide_Title" xml:space="preserve">
+    <value>Asistanın yapabilecekleri</value>
+  </data>
+  <data name="AiAssistantGuide_Intro" xml:space="preserve">
+    <value>Deponuzdaki notlarla çalışırım. Örneğin şunları deneyin:</value>
+  </data>
+  <data name="AiAssistantGuide_IntroRepository" xml:space="preserve">
+    <value>«{0}» deposundaki notlarla çalışırım. Örneğin şunları deneyin:</value>
+  </data>
+  <data name="AiAssistantGuide_Footer" xml:space="preserve">
+    <value>Asistan, notlarınızdaki değişikliklerin çoğunu önce size önerir: yalnızca kabul ederseniz yapılır.</value>
+  </data>
+  <data name="AiAssistantGuide_MoreLink" xml:space="preserve">
+    <value>Neler yapabilir, neler yapamaz?</value>
+  </data>
+  <data name="AiAssistantGuide_WorksWith" xml:space="preserve">
+    <value>Asistan, deponuzdaki notlarla ve sizin izinlerinizle çalışır.</value>
+  </data>
+  <data name="AiAssistantGuide_WorksWithRepository" xml:space="preserve">
+    <value>Asistan, «{0}» deposundaki notlarla ve sizin izinlerinizle çalışır.</value>
+  </data>
+  <data name="AiAssistantGuide_NotAvailableNow" xml:space="preserve">
+    <value>{0} (şu anda kullanılamıyor)</value>
+  </data>
+  <data name="AiAssistantGuide_FindTitle" xml:space="preserve">
+    <value>Bulma ve okuma</value>
+  </data>
+  <data name="AiAssistantGuide_FindDescription" xml:space="preserve">
+    <value>Notlarınızda kelimelere veya anlama göre arar, onları klasöre, türe, etikete veya tarihlere göre listeler ve metinlerini, görevlerini, alarmlarını, dosyalarını ve ilişkilerini okur.</value>
+  </data>
+  <data name="AiAssistantGuide_FindExample1" xml:space="preserve">
+    <value>Bütçeyle ilgili hangi notlarım var?</value>
+  </data>
+  <data name="AiAssistantGuide_FindExample2" xml:space="preserve">
+    <value>#123 numaralı notu özetle</value>
+  </data>
+  <data name="AiAssistantGuide_WriteTitle" xml:space="preserve">
+    <value>Yazma ve düzenleme</value>
+  </data>
+  <data name="AiAssistantGuide_WriteDescription" xml:space="preserve">
+    <value>Not oluşturur, bir nota metin ekler veya onu yeniden yazar, notları taşır, etiket ve öznitelik atar, notları ilişkilendirir ve klasör oluşturur.</value>
+  </data>
+  <data name="AiAssistantGuide_WriteExample1" xml:space="preserve">
+    <value>«Projeler» klasöründe şu fikirlerle bir not oluştur:</value>
+  </data>
+  <data name="AiAssistantGuide_WriteExample2" xml:space="preserve">
+    <value>#123 numaralı nota «acil» etiketini ekle</value>
+  </data>
+  <data name="AiAssistantGuide_TasksTitle" xml:space="preserve">
+    <value>Görevler ve alarmlar</value>
+  </data>
+  <data name="AiAssistantGuide_TasksDescription" xml:space="preserve">
+    <value>Bir dönemin görevlerini, herkesin veya tek bir kişinin olarak listeler ve bir nota görevler, alarmlar ve e-posta hatırlatıcıları ekler.</value>
+  </data>
+  <data name="AiAssistantGuide_TasksExample1" xml:space="preserve">
+    <value>Bu hafta hangi görevlerin süresi doluyor?</value>
+  </data>
+  <data name="AiAssistantGuide_TasksExample2" xml:space="preserve">
+    <value>Cuma günü saat 9:00'da #123 numaralı notu gözden geçirmemi hatırlat</value>
+  </data>
+  <data name="AiAssistantGuide_DocumentsTitle" xml:space="preserve">
+    <value>Belgeler ve görseller</value>
+  </data>
+  <data name="AiAssistantGuide_DocumentsDescription" xml:space="preserve">
+    <value>Bir nota eklenmiş belgeleri okur, görsellerine ve sizin eklediklerinize bakar, arka planda bir belgenin ayrıntılı özetini veya çevirisini hazırlar.</value>
+  </data>
+  <data name="AiAssistantGuide_DocumentsExample1" xml:space="preserve">
+    <value>#123 numaralı notun belgesinde ne yazıyor?</value>
+  </data>
+  <data name="AiAssistantGuide_DocumentsExample2" xml:space="preserve">
+    <value>#123 numaralı notun belgesini İngilizceye çevir</value>
+  </data>
+  <data name="AiAssistantGuide_KnowledgeTitle" xml:space="preserve">
+    <value>Bilgi tabanı</value>
+  </data>
+  <data name="AiAssistantGuide_KnowledgeDescription" xml:space="preserve">
+    <value>Notlarınızın bir konu hakkında söylediklerini bir çıkarımda toplar ve bilgi tabanı için bir kart önerir.</value>
+  </data>
+  <data name="AiAssistantGuide_KnowledgeExample1" xml:space="preserve">
+    <value>Notlarımın yedeklemeler hakkında söylediklerini çıkar</value>
+  </data>
+  <data name="AiAssistantGuide_KnowledgeExample2" xml:space="preserve">
+    <value>Yedeklemeler hakkında bir bilgi kartı öner</value>
+  </data>
+  <data name="AiAssistantGuide_HygieneTitle" xml:space="preserve">
+    <value>Depoyu düzenleme</value>
+  </data>
+  <data name="AiAssistantGuide_HygieneDescription" xml:space="preserve">
+    <value>Neyin düzenlenebileceğini söyler: olası yinelenen notlar, unutulmuş kısa notlar, neredeyse boş klasörler ve kayıp dosyalar. Hiçbir şeyi değiştirmez.</value>
+  </data>
+  <data name="AiAssistantGuide_HygieneExample1" xml:space="preserve">
+    <value>Bana deponun hijyen raporunu ver</value>
+  </data>
+  <data name="AiAssistantGuide_HygieneExample2" xml:space="preserve">
+    <value>Yinelenen notlar var mı?</value>
+  </data>
+  <data name="AiAssistantGuide_InternetTitle" xml:space="preserve">
+    <value>İnternet</value>
+  </data>
+  <data name="AiAssistantGuide_InternetDescription" xml:space="preserve">
+    <value>«{0}» açıkken internette arar ve yanıtın nereden geldiğini söyler. Kapalıyken notlarınızdan ve modelin bildiklerinden yanıt verir.</value>
+  </data>
+  <data name="AiAssistantGuide_InternetExample1" xml:space="preserve">
+    <value>.NET'in son sürümünde neler yeni?</value>
+  </data>
+  <data name="AiAssistantGuide_LimitSearchByMeaning" xml:space="preserve">
+    <value>Anlama göre arama şu anda kullanılamıyor: deponun anlamsal dizini hazır değil. Kelimelere göre arar.</value>
+  </data>
+  <data name="AiAssistantGuide_LimitChangesNeedRole" xml:space="preserve">
+    <value>Notları değiştirmek için {0} rolü gerekir: yalnızca onları bulup okuyabilir.</value>
+  </data>
+  <data name="AiAssistantGuide_LimitFoldersNeedRole" xml:space="preserve">
+    <value>Klasör oluşturmak için {0} rolü gerekir.</value>
+  </data>
+  <data name="AiAssistantGuide_LimitImages" xml:space="preserve">
+    <value>Bu konuşmanın modeli görselleri göremez: fotoğraflar ve taranmış sayfalarla çalışmak için başka bir model seçin.</value>
+  </data>
+  <data name="AiAssistantGuide_LimitDocumentRuns" xml:space="preserve">
+    <value>Belgelerin ayrıntılı özetleri ve çevirileri bu konuşmadan başlatılamaz.</value>
+  </data>
+  <data name="AiAssistantGuide_LimitExtractions" xml:space="preserve">
+    <value>Çıkarımlar bu konuşmadan başlatılamaz.</value>
+  </data>
+  <data name="AiAssistantGuide_LimitInternet" xml:space="preserve">
+    <value>Bu konuşmanın yapay zekâ sağlayıcısı internette arama yapamaz.</value>
+  </data>
+  <data name="AiAssistantGuide_ConfirmTitle" xml:space="preserve">
+    <value>Onaylamanızı istedikleri</value>
+  </data>
+  <data name="AiAssistantGuide_Confirm1" xml:space="preserve">
+    <value>Yeni bir not veya görev hemen oluşturulur. Diğer her değişiklik bir kartta önerilir ve siz kabul edene kadar hiçbir şey yapılmaz.</value>
+  </data>
+  <data name="AiAssistantGuide_Confirm2" xml:space="preserve">
+    <value>Kabul ettiklerinizi yapay zekâ değil KNote, sizin izinlerinizle yapar.</value>
+  </data>
+  <data name="AiAssistantGuide_Confirm3" xml:space="preserve">
+    <value>Bir notun metnini değiştirmek önceki metni geçmişinde tutar.</value>
+  </data>
+  <data name="AiAssistantGuide_Confirm4" xml:space="preserve">
+    <value>Özetler, çeviriler ve çıkarımlar arka planda çalışır ve biraz sürebilir.</value>
+  </data>
+  <data name="AiAssistantGuide_OutOfReachTitle" xml:space="preserve">
+    <value>Yapmadıkları</value>
+  </data>
+  <data name="AiAssistantGuide_OutOfReach1" xml:space="preserve">
+    <value>Not, klasör veya dosya silmez.</value>
+  </data>
+  <data name="AiAssistantGuide_OutOfReach2" xml:space="preserve">
+    <value>Betik çalıştırmaz; kullanıcıları, izinleri, not türlerini veya ayarları değiştirmez.</value>
+  </data>
+  <data name="AiAssistantGuide_OutOfReach3" xml:space="preserve">
+    <value>Yalnızca bu konuşmanın deposunu görür, diğerlerini görmez.</value>
+  </data>
+  <data name="AiAssistantGuide_OutOfReach3Repository" xml:space="preserve">
+    <value>Yalnızca bu konuşmanın deposunu («{0}») görür, diğerlerini görmez.</value>
+  </data>
+  <data name="AiAssistantGuide_OutOfReach4" xml:space="preserve">
+    <value>Diğer konuşmalarınızı hatırlamaz: her biri sıfırdan başlar.</value>
+  </data>
+  <data name="AiAssistantGuide_OutOfReach5" xml:space="preserve">
+    <value>KNote'un kendi notlarını görmez: kayıtlı konuşmalar, sohbet odası veya kayıtlı filtreler.</value>
+  </data>
+  <data name="AiAssistantGuide_OutOfReach6" xml:space="preserve">
+    <value>Yanılabilir: söylediklerini, numarasıyla alıntıladığı notlarınızdan kontrol edin.</value>
+  </data>
 </root>

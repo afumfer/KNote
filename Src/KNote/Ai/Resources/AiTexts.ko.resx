@@ -183,4 +183,169 @@
   <data name="ProviderTest_NotAChatModel" xml:space="preserve">
     <value>모델 {0}은(는) 채팅 모델로 사용할 수 없습니다. ({1})</value>
   </data>
+  <data name="AiAssistantGuide_Title" xml:space="preserve">
+    <value>어시스턴트가 할 수 있는 일</value>
+  </data>
+  <data name="AiAssistantGuide_Intro" xml:space="preserve">
+    <value>저장소의 노트로 작업합니다. 예를 들어 이렇게 해 보세요:</value>
+  </data>
+  <data name="AiAssistantGuide_IntroRepository" xml:space="preserve">
+    <value>저장소 «{0}»의 노트로 작업합니다. 예를 들어 이렇게 해 보세요:</value>
+  </data>
+  <data name="AiAssistantGuide_Footer" xml:space="preserve">
+    <value>어시스턴트는 노트 변경 대부분을 먼저 제안하며, 수락한 경우에만 실행됩니다.</value>
+  </data>
+  <data name="AiAssistantGuide_MoreLink" xml:space="preserve">
+    <value>할 수 있는 일과 할 수 없는 일은?</value>
+  </data>
+  <data name="AiAssistantGuide_WorksWith" xml:space="preserve">
+    <value>어시스턴트는 사용자의 권한으로 저장소의 노트를 다룹니다.</value>
+  </data>
+  <data name="AiAssistantGuide_WorksWithRepository" xml:space="preserve">
+    <value>어시스턴트는 사용자의 권한으로 저장소 «{0}»의 노트를 다룹니다.</value>
+  </data>
+  <data name="AiAssistantGuide_NotAvailableNow" xml:space="preserve">
+    <value>{0} (지금은 사용할 수 없음)</value>
+  </data>
+  <data name="AiAssistantGuide_FindTitle" xml:space="preserve">
+    <value>찾기와 읽기</value>
+  </data>
+  <data name="AiAssistantGuide_FindDescription" xml:space="preserve">
+    <value>노트를 단어나 의미로 검색하고, 폴더·유형·태그·날짜별로 나열하며, 본문·작업·알람·파일·관계를 읽습니다.</value>
+  </data>
+  <data name="AiAssistantGuide_FindExample1" xml:space="preserve">
+    <value>예산에 관한 노트가 있나요?</value>
+  </data>
+  <data name="AiAssistantGuide_FindExample2" xml:space="preserve">
+    <value>노트 #123을 요약해 줘</value>
+  </data>
+  <data name="AiAssistantGuide_WriteTitle" xml:space="preserve">
+    <value>작성과 정리</value>
+  </data>
+  <data name="AiAssistantGuide_WriteDescription" xml:space="preserve">
+    <value>노트를 만들고, 노트에 텍스트를 추가하거나 다시 쓰며, 노트를 옮기고, 태그와 속성을 설정하고, 노트를 연결하고, 폴더를 만듭니다.</value>
+  </data>
+  <data name="AiAssistantGuide_WriteExample1" xml:space="preserve">
+    <value>«프로젝트» 폴더에 다음 아이디어로 노트를 만들어 줘:</value>
+  </data>
+  <data name="AiAssistantGuide_WriteExample2" xml:space="preserve">
+    <value>노트 #123에 «긴급» 태그를 추가해 줘</value>
+  </data>
+  <data name="AiAssistantGuide_TasksTitle" xml:space="preserve">
+    <value>작업과 알람</value>
+  </data>
+  <data name="AiAssistantGuide_TasksDescription" xml:space="preserve">
+    <value>기간별 작업을 전체 또는 한 사람 기준으로 나열하고, 노트에 작업·알람·이메일 알림을 추가합니다.</value>
+  </data>
+  <data name="AiAssistantGuide_TasksExample1" xml:space="preserve">
+    <value>이번 주에 마감인 작업은?</value>
+  </data>
+  <data name="AiAssistantGuide_TasksExample2" xml:space="preserve">
+    <value>금요일 9:00에 노트 #123을 검토하라고 알려 줘</value>
+  </data>
+  <data name="AiAssistantGuide_DocumentsTitle" xml:space="preserve">
+    <value>문서와 이미지</value>
+  </data>
+  <data name="AiAssistantGuide_DocumentsDescription" xml:space="preserve">
+    <value>노트에 첨부된 문서를 읽고, 그 이미지와 사용자가 첨부한 이미지를 보며, 백그라운드에서 문서의 확장 요약이나 번역을 만듭니다.</value>
+  </data>
+  <data name="AiAssistantGuide_DocumentsExample1" xml:space="preserve">
+    <value>노트 #123의 문서에는 무슨 내용이 있나요?</value>
+  </data>
+  <data name="AiAssistantGuide_DocumentsExample2" xml:space="preserve">
+    <value>노트 #123의 문서를 영어로 번역해 줘</value>
+  </data>
+  <data name="AiAssistantGuide_KnowledgeTitle" xml:space="preserve">
+    <value>지식 베이스</value>
+  </data>
+  <data name="AiAssistantGuide_KnowledgeDescription" xml:space="preserve">
+    <value>어떤 주제에 대해 노트에 적힌 내용을 추출로 모으고, 지식 베이스 카드를 제안합니다.</value>
+  </data>
+  <data name="AiAssistantGuide_KnowledgeExample1" xml:space="preserve">
+    <value>백업에 대해 내 노트에 적힌 내용을 추출해 줘</value>
+  </data>
+  <data name="AiAssistantGuide_KnowledgeExample2" xml:space="preserve">
+    <value>백업에 관한 지식 카드를 제안해 줘</value>
+  </data>
+  <data name="AiAssistantGuide_HygieneTitle" xml:space="preserve">
+    <value>저장소 정리</value>
+  </data>
+  <data name="AiAssistantGuide_HygieneDescription" xml:space="preserve">
+    <value>정리할 수 있는 것을 알려 줍니다: 중복일 수 있는 노트, 잊힌 짧은 노트, 거의 빈 폴더, 잃어버린 파일. 아무것도 바꾸지 않습니다.</value>
+  </data>
+  <data name="AiAssistantGuide_HygieneExample1" xml:space="preserve">
+    <value>저장소 정리 보고서를 보여 줘</value>
+  </data>
+  <data name="AiAssistantGuide_HygieneExample2" xml:space="preserve">
+    <value>중복된 노트가 있나요?</value>
+  </data>
+  <data name="AiAssistantGuide_InternetTitle" xml:space="preserve">
+    <value>인터넷</value>
+  </data>
+  <data name="AiAssistantGuide_InternetDescription" xml:space="preserve">
+    <value>«{0}»을 켜면 인터넷에서 찾아보고 답의 출처를 알려 줍니다. 끄면 노트와 모델이 아는 내용으로 답합니다.</value>
+  </data>
+  <data name="AiAssistantGuide_InternetExample1" xml:space="preserve">
+    <value>.NET 최신 버전의 새로운 점은?</value>
+  </data>
+  <data name="AiAssistantGuide_LimitSearchByMeaning" xml:space="preserve">
+    <value>의미 검색은 지금 사용할 수 없습니다: 저장소의 의미 색인이 준비되지 않았습니다. 단어로 검색합니다.</value>
+  </data>
+  <data name="AiAssistantGuide_LimitChangesNeedRole" xml:space="preserve">
+    <value>노트를 변경하려면 {0} 역할이 필요합니다: 찾기와 읽기만 할 수 있습니다.</value>
+  </data>
+  <data name="AiAssistantGuide_LimitFoldersNeedRole" xml:space="preserve">
+    <value>폴더를 만들려면 {0} 역할이 필요합니다.</value>
+  </data>
+  <data name="AiAssistantGuide_LimitImages" xml:space="preserve">
+    <value>이 대화의 모델은 이미지를 보지 못합니다: 사진과 스캔한 페이지를 다루려면 다른 모델을 선택하세요.</value>
+  </data>
+  <data name="AiAssistantGuide_LimitDocumentRuns" xml:space="preserve">
+    <value>이 대화에서는 문서의 확장 요약과 번역을 시작할 수 없습니다.</value>
+  </data>
+  <data name="AiAssistantGuide_LimitExtractions" xml:space="preserve">
+    <value>이 대화에서는 추출을 시작할 수 없습니다.</value>
+  </data>
+  <data name="AiAssistantGuide_LimitInternet" xml:space="preserve">
+    <value>이 대화의 AI 공급자는 인터넷을 검색할 수 없습니다.</value>
+  </data>
+  <data name="AiAssistantGuide_ConfirmTitle" xml:space="preserve">
+    <value>확인을 요청하는 것</value>
+  </data>
+  <data name="AiAssistantGuide_Confirm1" xml:space="preserve">
+    <value>새 노트나 작업은 바로 만들어집니다. 그 밖의 변경은 카드로 제안되며, 수락할 때까지 아무것도 실행되지 않습니다.</value>
+  </data>
+  <data name="AiAssistantGuide_Confirm2" xml:space="preserve">
+    <value>수락한 내용은 AI가 아니라 KNote가 사용자의 권한으로 실행합니다.</value>
+  </data>
+  <data name="AiAssistantGuide_Confirm3" xml:space="preserve">
+    <value>노트의 텍스트를 바꾸면 이전 텍스트는 기록에 남습니다.</value>
+  </data>
+  <data name="AiAssistantGuide_Confirm4" xml:space="preserve">
+    <value>요약, 번역, 추출은 백그라운드에서 실행되며 시간이 걸릴 수 있습니다.</value>
+  </data>
+  <data name="AiAssistantGuide_OutOfReachTitle" xml:space="preserve">
+    <value>하지 않는 일</value>
+  </data>
+  <data name="AiAssistantGuide_OutOfReach1" xml:space="preserve">
+    <value>노트, 폴더, 파일을 삭제하지 않습니다.</value>
+  </data>
+  <data name="AiAssistantGuide_OutOfReach2" xml:space="preserve">
+    <value>스크립트를 실행하거나 사용자, 권한, 노트 유형, 설정을 변경하지 않습니다.</value>
+  </data>
+  <data name="AiAssistantGuide_OutOfReach3" xml:space="preserve">
+    <value>이 대화의 저장소만 보고 다른 저장소는 보지 않습니다.</value>
+  </data>
+  <data name="AiAssistantGuide_OutOfReach3Repository" xml:space="preserve">
+    <value>이 대화의 저장소 «{0}»만 보고 다른 저장소는 보지 않습니다.</value>
+  </data>
+  <data name="AiAssistantGuide_OutOfReach4" xml:space="preserve">
+    <value>다른 대화는 기억하지 않습니다: 대화마다 처음부터 시작합니다.</value>
+  </data>
+  <data name="AiAssistantGuide_OutOfReach5" xml:space="preserve">
+    <value>KNote 자체 노트(저장된 대화, 채팅방, 저장된 필터)는 보지 않습니다.</value>
+  </data>
+  <data name="AiAssistantGuide_OutOfReach6" xml:space="preserve">
+    <value>틀릴 수 있습니다: 번호로 인용하는 노트에서 내용을 확인하세요.</value>
+  </data>
 </root>

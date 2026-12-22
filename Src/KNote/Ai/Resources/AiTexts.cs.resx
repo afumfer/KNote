@@ -183,4 +183,169 @@
   <data name="ProviderTest_NotAChatModel" xml:space="preserve">
     <value>Model {0} nelze použít jako chatovací model. ({1})</value>
   </data>
+  <data name="AiAssistantGuide_Title" xml:space="preserve">
+    <value>Co umí asistent</value>
+  </data>
+  <data name="AiAssistantGuide_Intro" xml:space="preserve">
+    <value>Pracuji s poznámkami vašeho repozitáře. Zkuste například:</value>
+  </data>
+  <data name="AiAssistantGuide_IntroRepository" xml:space="preserve">
+    <value>Pracuji s poznámkami repozitáře «{0}». Zkuste například:</value>
+  </data>
+  <data name="AiAssistantGuide_Footer" xml:space="preserve">
+    <value>Asistent vám většinu změn vašich poznámek nejdřív navrhne: provedou se, jen pokud je přijmete.</value>
+  </data>
+  <data name="AiAssistantGuide_MoreLink" xml:space="preserve">
+    <value>Co umí a co ne?</value>
+  </data>
+  <data name="AiAssistantGuide_WorksWith" xml:space="preserve">
+    <value>Asistent pracuje s poznámkami vašeho repozitáře a s vašimi oprávněními.</value>
+  </data>
+  <data name="AiAssistantGuide_WorksWithRepository" xml:space="preserve">
+    <value>Asistent pracuje s poznámkami repozitáře «{0}» a s vašimi oprávněními.</value>
+  </data>
+  <data name="AiAssistantGuide_NotAvailableNow" xml:space="preserve">
+    <value>{0} (teď není k dispozici)</value>
+  </data>
+  <data name="AiAssistantGuide_FindTitle" xml:space="preserve">
+    <value>Hledat a číst</value>
+  </data>
+  <data name="AiAssistantGuide_FindDescription" xml:space="preserve">
+    <value>Hledá ve vašich poznámkách podle slov nebo podle významu, vypisuje je podle složky, typu, štítku nebo data a čte jejich text, úkoly, alarmy, soubory a vztahy.</value>
+  </data>
+  <data name="AiAssistantGuide_FindExample1" xml:space="preserve">
+    <value>Jaké poznámky mám o rozpočtu?</value>
+  </data>
+  <data name="AiAssistantGuide_FindExample2" xml:space="preserve">
+    <value>Shrň poznámku #123</value>
+  </data>
+  <data name="AiAssistantGuide_WriteTitle" xml:space="preserve">
+    <value>Psát a uspořádat</value>
+  </data>
+  <data name="AiAssistantGuide_WriteDescription" xml:space="preserve">
+    <value>Vytváří poznámky, přidává do poznámky text nebo ji přepisuje, přesouvá poznámky, nastavuje štítky a atributy, propojuje poznámky a vytváří složky.</value>
+  </data>
+  <data name="AiAssistantGuide_WriteExample1" xml:space="preserve">
+    <value>Vytvoř ve složce «Projekty» poznámku s těmito nápady:</value>
+  </data>
+  <data name="AiAssistantGuide_WriteExample2" xml:space="preserve">
+    <value>Přidej poznámce #123 štítek «naléhavé»</value>
+  </data>
+  <data name="AiAssistantGuide_TasksTitle" xml:space="preserve">
+    <value>Úkoly a alarmy</value>
+  </data>
+  <data name="AiAssistantGuide_TasksDescription" xml:space="preserve">
+    <value>Vypisuje úkoly za určité období, všech nebo jedné osoby, a přidává do poznámky úkoly, alarmy a připomínky e-mailem.</value>
+  </data>
+  <data name="AiAssistantGuide_TasksExample1" xml:space="preserve">
+    <value>Které úkoly mají termín tento týden?</value>
+  </data>
+  <data name="AiAssistantGuide_TasksExample2" xml:space="preserve">
+    <value>Připomeň mi v pátek v 9:00, abych si prošel poznámku #123</value>
+  </data>
+  <data name="AiAssistantGuide_DocumentsTitle" xml:space="preserve">
+    <value>Dokumenty a obrázky</value>
+  </data>
+  <data name="AiAssistantGuide_DocumentsDescription" xml:space="preserve">
+    <value>Čte dokumenty připojené k poznámce, prohlíží si jejich obrázky i ty, které připojíte, a na pozadí vytvoří rozšířené shrnutí nebo překlad dokumentu.</value>
+  </data>
+  <data name="AiAssistantGuide_DocumentsExample1" xml:space="preserve">
+    <value>Co říká dokument poznámky #123?</value>
+  </data>
+  <data name="AiAssistantGuide_DocumentsExample2" xml:space="preserve">
+    <value>Přelož dokument poznámky #123 do angličtiny</value>
+  </data>
+  <data name="AiAssistantGuide_KnowledgeTitle" xml:space="preserve">
+    <value>Znalostní báze</value>
+  </data>
+  <data name="AiAssistantGuide_KnowledgeDescription" xml:space="preserve">
+    <value>Shromáždí do extrakce, co vaše poznámky říkají o určitém tématu, a navrhne kartu pro znalostní bázi.</value>
+  </data>
+  <data name="AiAssistantGuide_KnowledgeExample1" xml:space="preserve">
+    <value>Extrahuj, co moje poznámky říkají o zálohách</value>
+  </data>
+  <data name="AiAssistantGuide_KnowledgeExample2" xml:space="preserve">
+    <value>Navrhni kartu znalostí o zálohách</value>
+  </data>
+  <data name="AiAssistantGuide_HygieneTitle" xml:space="preserve">
+    <value>Úklid repozitáře</value>
+  </data>
+  <data name="AiAssistantGuide_HygieneDescription" xml:space="preserve">
+    <value>Řekne, co by se dalo uklidit: možné duplicitní poznámky, krátké zapomenuté poznámky, téměř prázdné složky a ztracené soubory. Nic nemění.</value>
+  </data>
+  <data name="AiAssistantGuide_HygieneExample1" xml:space="preserve">
+    <value>Dej mi zprávu o hygieně repozitáře</value>
+  </data>
+  <data name="AiAssistantGuide_HygieneExample2" xml:space="preserve">
+    <value>Jsou tu duplicitní poznámky?</value>
+  </data>
+  <data name="AiAssistantGuide_InternetTitle" xml:space="preserve">
+    <value>Internet</value>
+  </data>
+  <data name="AiAssistantGuide_InternetDescription" xml:space="preserve">
+    <value>Se zapnutou volbou «{0}» hledá na internetu a uvádí, odkud odpověď pochází. Bez ní odpovídá z vašich poznámek a z toho, co ví model.</value>
+  </data>
+  <data name="AiAssistantGuide_InternetExample1" xml:space="preserve">
+    <value>Co je nového v nejnovější verzi .NET?</value>
+  </data>
+  <data name="AiAssistantGuide_LimitSearchByMeaning" xml:space="preserve">
+    <value>Hledání podle významu teď není k dispozici: sémantický index repozitáře není připravený. Hledá podle slov.</value>
+  </data>
+  <data name="AiAssistantGuide_LimitChangesNeedRole" xml:space="preserve">
+    <value>Změny poznámek vyžadují roli {0}: může je jen hledat a číst.</value>
+  </data>
+  <data name="AiAssistantGuide_LimitFoldersNeedRole" xml:space="preserve">
+    <value>Vytváření složek vyžaduje roli {0}.</value>
+  </data>
+  <data name="AiAssistantGuide_LimitImages" xml:space="preserve">
+    <value>Model této konverzace nevidí obrázky: pro práci s fotografiemi a naskenovanými stránkami zvolte jiný model.</value>
+  </data>
+  <data name="AiAssistantGuide_LimitDocumentRuns" xml:space="preserve">
+    <value>Rozšířená shrnutí a překlady dokumentů nelze z této konverzace spustit.</value>
+  </data>
+  <data name="AiAssistantGuide_LimitExtractions" xml:space="preserve">
+    <value>Extrakce nelze z této konverzace spustit.</value>
+  </data>
+  <data name="AiAssistantGuide_LimitInternet" xml:space="preserve">
+    <value>Poskytovatel AI této konverzace neumí hledat na internetu.</value>
+  </data>
+  <data name="AiAssistantGuide_ConfirmTitle" xml:space="preserve">
+    <value>Co po vás chce potvrdit</value>
+  </data>
+  <data name="AiAssistantGuide_Confirm1" xml:space="preserve">
+    <value>Nová poznámka nebo úkol se vytvoří hned. Každá jiná změna se navrhne na kartě a nic se neprovede, dokud ji nepřijmete.</value>
+  </data>
+  <data name="AiAssistantGuide_Confirm2" xml:space="preserve">
+    <value>To, co přijmete, provede KNote, ne AI, a s vašimi oprávněními.</value>
+  </data>
+  <data name="AiAssistantGuide_Confirm3" xml:space="preserve">
+    <value>Při nahrazení textu poznámky zůstane předchozí text v její historii.</value>
+  </data>
+  <data name="AiAssistantGuide_Confirm4" xml:space="preserve">
+    <value>Shrnutí, překlady a extrakce běží na pozadí a mohou chvíli trvat.</value>
+  </data>
+  <data name="AiAssistantGuide_OutOfReachTitle" xml:space="preserve">
+    <value>Co nedělá</value>
+  </data>
+  <data name="AiAssistantGuide_OutOfReach1" xml:space="preserve">
+    <value>Nemaže poznámky, složky ani soubory.</value>
+  </data>
+  <data name="AiAssistantGuide_OutOfReach2" xml:space="preserve">
+    <value>Nespouští skripty a nemění uživatele, oprávnění, typy poznámek ani nastavení.</value>
+  </data>
+  <data name="AiAssistantGuide_OutOfReach3" xml:space="preserve">
+    <value>Vidí jen repozitář této konverzace, ne ostatní.</value>
+  </data>
+  <data name="AiAssistantGuide_OutOfReach3Repository" xml:space="preserve">
+    <value>Vidí jen repozitář této konverzace, «{0}», ne ostatní.</value>
+  </data>
+  <data name="AiAssistantGuide_OutOfReach4" xml:space="preserve">
+    <value>Nepamatuje si vaše ostatní konverzace: každá začíná znovu.</value>
+  </data>
+  <data name="AiAssistantGuide_OutOfReach5" xml:space="preserve">
+    <value>Nevidí vlastní poznámky KNote: uložené konverzace, chat room ani uložené filtry.</value>
+  </data>
+  <data name="AiAssistantGuide_OutOfReach6" xml:space="preserve">
+    <value>Může se mýlit: ověřte, co říká, ve svých poznámkách, které cituje s jejich číslem.</value>
+  </data>
 </root>
