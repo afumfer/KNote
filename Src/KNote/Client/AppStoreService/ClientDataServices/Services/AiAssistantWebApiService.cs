@@ -27,6 +27,10 @@ public class AiAssistantWebApiService : BaseService, IAiAssistantWebApiService
         SendAsync<AiModelCapabilitiesDto>(ct => _httpClient.GetAsync($"api/aiassistant/providers/{Uri.EscapeDataString(providerAlias)}/capabilities", ct),
             WebTexts.AiAssistantWebApi_GetWhatTheAIModelCan, notifyErrors: false, cancellationToken: cancellationToken);
 
+    public Task<Result<AiAssistantGuideDto>> GetGuideAsync(string? providerAlias, bool notifyErrors, CancellationToken cancellationToken = default) =>
+        SendAsync<AiAssistantGuideDto>(ct => _httpClient.GetAsync($"api/aiassistant/guide?provider={Uri.EscapeDataString(providerAlias ?? "")}", ct),
+            WebTexts.AiAssistantWebApi_GetWhatTheAssistantCanDo, notifyErrors: notifyErrors, cancellationToken: cancellationToken);
+
     public Task<Result<AiChatAttachmentDto>> AddAttachmentAsync(AiChatAttachmentUploadDto attachment, CancellationToken cancellationToken = default) =>
         SendAsync<AiChatAttachmentDto>(ct => _httpClient.PostAsJsonAsync("api/aiassistant/sessions/attachments", attachment, ct), WebTexts.AiAssistantWebApi_AttachTheFile,
             cancellationToken: cancellationToken);

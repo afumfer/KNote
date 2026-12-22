@@ -348,4 +348,7 @@
   <data name="AiAssistantGuide_OutOfReach6" xml:space="preserve">
     <value>Он может ошибаться: проверяйте его слова по вашим заметкам, которые он цитирует с их номером.</value>
   </data>
+  <data name="AiAssistantGuide_About" xml:space="preserve">
+    <value>С ассистентом можно общаться на любую тему, как в любом другом чате с ИИ, используя модели ИИ, настроенные в KNote. Кроме того, он знает KNote: может находить ваши заметки и работать с ними за вас в пределах ваших прав.</value>
+  </data>
 </root>

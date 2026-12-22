@@ -77,7 +77,7 @@ public class AiAssistantInProcessTests
         Assert.AreEqual(7, guide.Groups.Count);
         Assert.IsTrue(guide.Groups.Single(g => g.Id == "internet").Available, "OpenAI searches the Internet.");
         Assert.IsTrue(guide.Groups.Single(g => g.Id == "write").Available);
-        StringAssert.StartsWith(guide.Markdown, "## Qué puede hacer el asistente");
+        StringAssert.Contains(guide.Markdown, "## Buscar y leer");
     }
 
     [TestMethod]

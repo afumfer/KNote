@@ -348,4 +348,7 @@
   <data name="AiAssistantGuide_OutOfReach6" xml:space="preserve">
     <value>Może się mylić: sprawdzaj, co mówi, w swoich notatkach, które cytuje z numerem.</value>
   </data>
+  <data name="AiAssistantGuide_About" xml:space="preserve">
+    <value>Z asystentem możesz rozmawiać o wszystkim, jak w każdym innym czacie AI, korzystając z modeli AI skonfigurowanych w KNote. Zna też KNote: może przeglądać Twoje notatki i pracować z nimi za Ciebie, w granicach Twoich uprawnień.</value>
+  </data>
 </root>

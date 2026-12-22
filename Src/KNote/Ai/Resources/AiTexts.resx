@@ -407,4 +407,8 @@
     <value>It can be wrong: check what it says against your notes, which it cites with their number.</value>
     <comment>Guide of the AI assistant: what it does not do.</comment>
   </data>
+  <data name="AiAssistantGuide_About" xml:space="preserve">
+    <value>You can chat with the assistant about anything, as in any other AI chat, with the AI models configured in KNote. It also knows KNote: it can look up your notes and work with them for you, within your permissions.</value>
+    <comment>First text of the welcome of an empty conversation and of the guide of the AI assistant: it is a general-purpose chat and also works with KNote.</comment>
+  </data>
 </root>

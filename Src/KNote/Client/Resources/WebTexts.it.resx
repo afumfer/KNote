@@ -2899,7 +2899,7 @@
     <value>Invia (Ctrl+Invio)</value>
   </data>
   <data name="AIAssistant_NoAIProvidersAreConfiguredIn" xml:space="preserve">
-    <value>Nessun provider IA è configurato nel server (sezione "ai" della sua configurazione).</value>
+    <value>Nessun provider IA è configurato sul server: l'assistente non può rispondere finché non ne viene aggiunto uno.</value>
   </data>
   <data name="AIAssistant_TheAssistantIsStillAnsweringDo" xml:space="preserve">
     <value>L'assistente sta ancora rispondendo. Vuoi uscire e perdere la risposta?</value>
@@ -4250,5 +4250,11 @@
   </data>
   <data name="KntReportPreview_Generating" xml:space="preserve">
     <value>Generazione del report ...</value>
+  </data>
+  <data name="AIAssistant_WhatCanTheAssistantDo" xml:space="preserve">
+    <value>Cosa può fare l'assistente?</value>
+  </data>
+  <data name="AiAssistantWebApi_GetWhatTheAssistantCanDo" xml:space="preserve">
+    <value>Leggere cosa può fare l'assistente</value>
   </data>
 </root>

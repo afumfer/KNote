@@ -348,4 +348,7 @@
   <data name="AiAssistantGuide_OutOfReach6" xml:space="preserve">
     <value>틀릴 수 있습니다: 번호로 인용하는 노트에서 내용을 확인하세요.</value>
   </data>
+  <data name="AiAssistantGuide_About" xml:space="preserve">
+    <value>다른 AI 채팅과 마찬가지로 KNote에 구성된 AI 모델로 어떤 주제든 어시스턴트와 대화할 수 있습니다. 또한 어시스턴트는 KNote를 알고 있어서, 권한 범위 안에서 노트를 찾아보고 노트로 하는 작업을 대신해 줄 수 있습니다.</value>
+  </data>
 </root>

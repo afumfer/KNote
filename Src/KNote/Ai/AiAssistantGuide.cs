@@ -79,6 +79,7 @@ public static class AiAssistantGuide
         {
             RepositoryName = repositoryName,
             Title = AiTexts.AiAssistantGuide_Title,
+            About = AiTexts.AiAssistantGuide_About,
             Intro = string.IsNullOrWhiteSpace(repositoryName)
                 ? AiTexts.AiAssistantGuide_Intro
                 : string.Format(AiTexts.AiAssistantGuide_IntroRepository, repositoryName),
@@ -145,18 +146,18 @@ public static class AiAssistantGuide
         }
     }
 
-    // The whole guide, for the help window: the groups, what needs the user's answer and what is out of reach.
+    // The whole guide, for the help window (whose title is Title): the groups, what needs the user's answer and what is out of reach.
     private static string ToMarkdown(AiAssistantGuideDto guide)
     {
         var md = new StringBuilder();
-        md.Append("## ").AppendLine(guide.Title).AppendLine();
+        md.AppendLine(guide.About).AppendLine();
         md.AppendLine(string.IsNullOrWhiteSpace(guide.RepositoryName)
             ? AiTexts.AiAssistantGuide_WorksWith
             : string.Format(AiTexts.AiAssistantGuide_WorksWithRepository, guide.RepositoryName)).AppendLine();
 
         foreach (var group in guide.Groups)
         {
-            md.Append("### ").AppendLine(group.Available ? group.Title : string.Format(AiTexts.AiAssistantGuide_NotAvailableNow, group.Title))
+            md.Append("## ").AppendLine(group.Available ? group.Title : string.Format(AiTexts.AiAssistantGuide_NotAvailableNow, group.Title))
                 .AppendLine();
             md.AppendLine(group.Description).AppendLine();
             foreach (var example in group.Examples)

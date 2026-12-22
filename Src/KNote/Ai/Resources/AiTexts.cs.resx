@@ -348,4 +348,7 @@
   <data name="AiAssistantGuide_OutOfReach6" xml:space="preserve">
     <value>Může se mýlit: ověřte, co říká, ve svých poznámkách, které cituje s jejich číslem.</value>
   </data>
+  <data name="AiAssistantGuide_About" xml:space="preserve">
+    <value>S asistentem si můžete povídat o čemkoli, jako v jakémkoli jiném chatu s AI, s modely AI nastavenými v KNote. Navíc zná KNote: dokáže vyhledat vaše poznámky a pracovat s nimi za vás, v rámci vašich oprávnění.</value>
+  </data>
 </root>

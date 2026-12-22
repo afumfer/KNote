@@ -2899,7 +2899,7 @@
     <value>Odeslat (Ctrl+Enter)</value>
   </data>
   <data name="AIAssistant_NoAIProvidersAreConfiguredIn" xml:space="preserve">
-    <value>Na serveru nejsou nakonfigurováni žádní poskytovatelé AI (sekce "ai" jeho konfigurace).</value>
+    <value>Na serveru nejsou nakonfigurováni žádní poskytovatelé AI: asistent nemůže odpovídat, dokud nebude nějaký přidán.</value>
   </data>
   <data name="AIAssistant_TheAssistantIsStillAnsweringDo" xml:space="preserve">
     <value>Asistent stále odpovídá. Chcete odejít a odpověď ztratit?</value>
@@ -4250,5 +4250,11 @@
   </data>
   <data name="KntReportPreview_Generating" xml:space="preserve">
     <value>Vytváří se sestava ...</value>
+  </data>
+  <data name="AIAssistant_WhatCanTheAssistantDo" xml:space="preserve">
+    <value>Co umí asistent?</value>
+  </data>
+  <data name="AiAssistantWebApi_GetWhatTheAssistantCanDo" xml:space="preserve">
+    <value>Načíst, co umí asistent</value>
   </data>
 </root>

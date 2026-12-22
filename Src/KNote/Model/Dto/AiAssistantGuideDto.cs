@@ -14,6 +14,10 @@ public class AiAssistantGuideDto
     // "What the assistant can do": the title of the help.
     public string Title { get; set; }
 
+    // What the assistant is, first in the welcome and in the guide: a general-purpose chat with the AI models configured in KNote,
+    // that also works with the notes of the repository.
+    public string About { get; set; }
+
     // "I work with the notes of the repository «X». Try, for example:"
     public string Intro { get; set; }
 

@@ -348,4 +348,7 @@
   <data name="AiAssistantGuide_OutOfReach6" xml:space="preserve">
     <value>Er kann sich irren: Prüfe, was er sagt, anhand deiner Notizen, die er mit ihrer Nummer zitiert.</value>
   </data>
+  <data name="AiAssistantGuide_About" xml:space="preserve">
+    <value>Mit dem Assistenten können Sie über alles chatten, wie in jedem anderen KI-Chat, mit den in KNote eingerichteten KI-Modellen. Außerdem kennt er KNote: Er kann Ihre Notizen nachschlagen und im Rahmen Ihrer Berechtigungen für Sie damit arbeiten.</value>
+  </data>
 </root>

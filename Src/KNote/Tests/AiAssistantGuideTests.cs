@@ -122,6 +122,7 @@ public class AiAssistantGuideTests
         var named = Build(repository: "Work");
         var unnamed = Build(repository: null);
 
+        Assert.AreEqual(AiTexts.AiAssistantGuide_About, named.About);
         Assert.AreEqual(string.Format(AiTexts.AiAssistantGuide_IntroRepository, "Work"), named.Intro);
         StringAssert.Contains(named.Markdown, string.Format(AiTexts.AiAssistantGuide_OutOfReach3Repository, "Work"));
         Assert.AreEqual(AiTexts.AiAssistantGuide_Intro, unnamed.Intro);
@@ -134,10 +135,11 @@ public class AiAssistantGuideTests
     {
         var guide = Build(AiAssistantGuide.DescribedTools.Where(t => t != "find_notes_about"), webSearch: false);
 
-        StringAssert.StartsWith(guide.Markdown, "## " + AiTexts.AiAssistantGuide_Title);
+        StringAssert.StartsWith(guide.Markdown, AiTexts.AiAssistantGuide_About, "What the assistant is comes first; the title is the window's.");
+        StringAssert.Contains(guide.Markdown, string.Format(AiTexts.AiAssistantGuide_WorksWithRepository, "Work"));
         foreach (var group in guide.Groups)
         {
-            StringAssert.Contains(guide.Markdown, "### " + (group.Available ? group.Title : string.Format(AiTexts.AiAssistantGuide_NotAvailableNow, group.Title)));
+            StringAssert.Contains(guide.Markdown, "## " + (group.Available ? group.Title : string.Format(AiTexts.AiAssistantGuide_NotAvailableNow, group.Title)));
             foreach (var example in group.Examples)
                 StringAssert.Contains(guide.Markdown, $"- *{example}*");
             foreach (var limit in group.Limits)

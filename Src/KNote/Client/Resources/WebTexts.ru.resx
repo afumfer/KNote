@@ -2899,7 +2899,7 @@
     <value>Отправить (Ctrl+Enter)</value>
   </data>
   <data name="AIAssistant_NoAIProvidersAreConfiguredIn" xml:space="preserve">
-    <value>На сервере не настроены поставщики ИИ (раздел "ai" его конфигурации).</value>
+    <value>На сервере не настроены поставщики ИИ: ассистент не сможет отвечать, пока не будет добавлен хотя бы один.</value>
   </data>
   <data name="AIAssistant_TheAssistantIsStillAnsweringDo" xml:space="preserve">
     <value>Ассистент ещё отвечает. Уйти и потерять ответ?</value>
@@ -4250,5 +4250,11 @@
   </data>
   <data name="KntReportPreview_Generating" xml:space="preserve">
     <value>Создаётся отчёт ...</value>
+  </data>
+  <data name="AIAssistant_WhatCanTheAssistantDo" xml:space="preserve">
+    <value>Что умеет ассистент?</value>
+  </data>
+  <data name="AiAssistantWebApi_GetWhatTheAssistantCanDo" xml:space="preserve">
+    <value>Получение возможностей ассистента</value>
   </data>
 </root>

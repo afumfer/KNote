@@ -348,4 +348,7 @@
   <data name="AiAssistantGuide_OutOfReach6" xml:space="preserve">
     <value>Yanılabilir: söylediklerini, numarasıyla alıntıladığı notlarınızdan kontrol edin.</value>
   </data>
+  <data name="AiAssistantGuide_About" xml:space="preserve">
+    <value>Asistanla, diğer yapay zekâ sohbetlerinde olduğu gibi, KNote'ta yapılandırılmış yapay zekâ modelleriyle her konuda sohbet edebilirsiniz. Ayrıca KNote'u da bilir: izinleriniz dahilinde notlarınıza bakabilir ve sizin yerinize onlarla çalışabilir.</value>
+  </data>
 </root>

@@ -348,4 +348,7 @@
   <data name="AiAssistantGuide_OutOfReach6" xml:space="preserve">
     <value>它可能会出错：请对照它按编号引用的笔记核实它所说的内容。</value>
   </data>
+  <data name="AiAssistantGuide_About" xml:space="preserve">
+    <value>你可以像在其他 AI 聊天中一样，使用 KNote 中配置的 AI 模型与助手聊任何话题。此外，助手了解 KNote：在你的权限范围内，它可以查阅你的笔记，并替你处理这些笔记。</value>
+  </data>
 </root>

@@ -2899,7 +2899,7 @@
     <value>보내기(Ctrl+Enter)</value>
   </data>
   <data name="AIAssistant_NoAIProvidersAreConfiguredIn" xml:space="preserve">
-    <value>서버에 구성된 AI 공급자가 없습니다(구성의 "ai" 섹션).</value>
+    <value>서버에 구성된 AI 공급자가 없습니다. 공급자가 추가될 때까지 어시스턴트는 답변할 수 없습니다.</value>
   </data>
   <data name="AIAssistant_TheAssistantIsStillAnsweringDo" xml:space="preserve">
     <value>어시스턴트가 아직 답변 중입니다. 나가서 답변을 잃으시겠습니까?</value>
@@ -4250,5 +4250,11 @@
   </data>
   <data name="KntReportPreview_Generating" xml:space="preserve">
     <value>보고서 생성 중 ...</value>
+  </data>
+  <data name="AIAssistant_WhatCanTheAssistantDo" xml:space="preserve">
+    <value>어시스턴트는 무엇을 할 수 있나요?</value>
+  </data>
+  <data name="AiAssistantWebApi_GetWhatTheAssistantCanDo" xml:space="preserve">
+    <value>어시스턴트 기능 가져오기</value>
   </data>
 </root>

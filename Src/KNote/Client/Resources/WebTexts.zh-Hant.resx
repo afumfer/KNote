@@ -2899,7 +2899,7 @@
     <value>傳送(Ctrl+Enter)</value>
   </data>
   <data name="AIAssistant_NoAIProvidersAreConfiguredIn" xml:space="preserve">
-    <value>伺服器中未設定 AI 提供者（其設定的 "ai" 區段）。</value>
+    <value>伺服器上沒有設定 AI 提供者：新增一個之前，助理無法回答。</value>
   </data>
   <data name="AIAssistant_TheAssistantIsStillAnsweringDo" xml:space="preserve">
     <value>助理仍在回答。要離開並遺失回答嗎?</value>
@@ -4250,5 +4250,11 @@
   </data>
   <data name="KntReportPreview_Generating" xml:space="preserve">
     <value>正在產生報告 ...</value>
+  </data>
+  <data name="AIAssistant_WhatCanTheAssistantDo" xml:space="preserve">
+    <value>助理能做什麼？</value>
+  </data>
+  <data name="AiAssistantWebApi_GetWhatTheAssistantCanDo" xml:space="preserve">
+    <value>取得助理能做的事</value>
   </data>
 </root>

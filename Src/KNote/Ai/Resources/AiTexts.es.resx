@@ -348,4 +348,7 @@
   <data name="AiAssistantGuide_OutOfReach6" xml:space="preserve">
     <value>Puede equivocarse: comprueba lo que dice con tus notas, que cita con su número.</value>
   </data>
+  <data name="AiAssistantGuide_About" xml:space="preserve">
+    <value>Puedes chatear con el asistente sobre cualquier tema, como en cualquier otro chat de IA, con los modelos de IA que haya configurados en KNote. Además conoce KNote: puede consultar tus notas y trabajar con ellas por ti, dentro de tus permisos.</value>
+  </data>
 </root>

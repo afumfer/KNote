@@ -5,14 +5,56 @@
 @inject KntWindows kntWindows
 
 <div id="@ContainerId" class="ai-chat">
-    @if (Turns.Count == 0 && PendingPrompt == null)
+    @if (Turns.Count == 0 && PendingPrompt == null && NoProviders)
     {
+        @* Without AI providers nothing can be tried: why, instead of the examples; the whole guide still says what it could do. *@
         <div class="ai-empty">
-            <RadzenIcon Icon="smart_toy" />
-            <RadzenText TextStyle="TextStyle.Body1" class="rz-my-0">
-                @WebTexts.AiChatView_AskTheAssistantAnythingItCan
+            <RadzenIcon Icon="smart_toy" class="ai-empty-icon" />
+            <RadzenAlert AlertStyle="AlertStyle.Warning" Shade="Shade.Lighter" Variant="Variant.Flat" AllowClose="false" class="ai-no-providers">
+                @WebTexts.AIAssistant_NoAIProvidersAreConfiguredIn
+            </RadzenAlert>
+            @if (Guide != null)
+            {
+                <RadzenButton Text="@Guide.MoreLink" Icon="help_outline" ButtonStyle="ButtonStyle.Primary" Variant="Variant.Text" Size="ButtonSize.Small"
+                              Click="GuideRequested" />
+            }
+        </div>
+    }
+    else if (Turns.Count == 0 && PendingPrompt == null)
+    {
+        @* The welcome of the guide (what the assistant can do now, with examples to start from); until it arrives, or if it
+           could not be read, the sentence of always. *@
+        <div class="ai-empty">
+            <RadzenIcon Icon="smart_toy" class="ai-empty-icon" />
+            @if (Guide != null)
+            {
+                <RadzenText TextStyle="TextStyle.Body1" class="ai-about rz-my-0">@Guide.About</RadzenText>
+            }
+            <RadzenText TextStyle="TextStyle.Body1" class="@(Guide != null ? "ai-intro rz-my-0" : "rz-my-0")">
+                @(Guide?.Intro ?? WebTexts.AiChatView_AskTheAssistantAnythingItCan)
             </RadzenText>
         </div>
+        @if (Guide != null)
+        {
+            <div class="ai-welcome">
+                @foreach (var group in Guide.Groups.Where(g => g.Available && g.Examples.Count > 0))
+                {
+                    <div class="ai-welcome-group">
+                        <div class="ai-welcome-title"><RadzenIcon Icon="@AiGuideIcons.Of(group.Id)" />@group.Title</div>
+                        @foreach (var example in group.Examples)
+                        {
+                            <RadzenButton Text="@example" ButtonStyle="ButtonStyle.Base" Variant="Variant.Outlined" Size="ButtonSize.Small"
+                                          class="ai-example" Disabled="@ExamplesDisabled" Click="@(() => ExampleChosen.InvokeAsync(example))" />
+                        }
+                    </div>
+                }
+            </div>
+            <div class="ai-welcome-footer">
+                <RadzenText TextStyle="TextStyle.Caption" class="rz-my-0">@Guide.Footer</RadzenText>
+                <RadzenButton Text="@Guide.MoreLink" Icon="help_outline" ButtonStyle="ButtonStyle.Primary" Variant="Variant.Text" Size="ButtonSize.Small"
+                              Click="GuideRequested" />
+            </div>
+        }
     }
 
     @for (var i = 0; i < Turns.Count; i++)
@@ -109,6 +151,15 @@
     [Parameter] public IReadOnlyDictionary<int, List<AiChatStreamEventDto>>? CreatedNotes { get; set; }
 
     [Parameter] public string ContainerId { get; set; } = "aichatcontainer";
+
+    // The guide of the assistant, for the welcome of an empty conversation (null until it arrives): an example chosen goes
+    // to the prompt box, and its link opens the whole guide.
+    [Parameter] public AiAssistantGuideDto? Guide { get; set; }
+    [Parameter] public EventCallback<string> ExampleChosen { get; set; }
+    [Parameter] public EventCallback GuideRequested { get; set; }
+    [Parameter] public bool ExamplesDisabled { get; set; }
+    // The server has no AI providers: the welcome says so instead of offering examples.
+    [Parameter] public bool NoProviders { get; set; }
 
     // The reasoning of the answer arriving was opened: it stays open when the answer is complete, in the turn.
     private bool reasoningOpen;
