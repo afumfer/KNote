@@ -548,7 +548,7 @@
             //
             // menuTools
             // 
-            menuTools.DropDownItems.AddRange(new ToolStripItem[] { menuKntScriptConsole, menuChat, menuAIAssistant, menuAtlas, menuAppInfoAlarms, menuCOMPortServer, menuKNoteLab, menuToolsS2, menuAIProviders, menuToolsS3, menuUser, menuOptions });
+            menuTools.DropDownItems.AddRange(new ToolStripItem[] { menuKntScriptConsole, menuChat, menuAppInfoAlarms, menuCOMPortServer, menuKNoteLab, menuToolsS2, menuAIAssistant, menuAtlas, menuAIProviders, menuToolsS3, menuUser, menuOptions });
             menuTools.Name = "menuTools";
             menuTools.Size = new Size(46, 20);
             menuTools.Text = "&Tools";

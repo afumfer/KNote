@@ -76,15 +76,15 @@ public partial class KNoteManagementForm : KntForm, IViewKNoteManagement
         };
         statusBarManagement.Items.Insert(statusBarManagement.Items.IndexOf(statusLabelUser), _statusLabelSemanticIndex);
 
-        // KNote's background jobs (T.2b): Tools › «Background jobs ...», under «KNote Atlas», and the indicator of the status bar
+        // KNote's background jobs (T.2b): Tools › «Background jobs ...», under «Chat room», and the indicator of the status bar
         // (only while some job runs, T15), which opens the same panel.
         menuBackgroundJobs = new ToolStripMenuItem { Name = "menuBackgroundJobs", Text = JobTexts.PanelMenu };
         menuBackgroundJobs.Click += (s, e) => _ctrl.ShowBackgroundJobs();
-        menuTools.DropDownItems.Insert(menuTools.DropDownItems.IndexOf(menuAtlas) + 1, menuBackgroundJobs);
-        // «Repository hygiene» (KNote Atlas, stage 6), next to it.
+        menuTools.DropDownItems.Insert(menuTools.DropDownItems.IndexOf(menuChat) + 1, menuBackgroundJobs);
+        // «Repository hygiene» (KNote Atlas, stage 6), under «KNote Atlas», with the rest of the AI options.
         var menuRepositoryHygiene = new ToolStripMenuItem { Name = "menuRepositoryHygiene", Text = WinTexts.Management_RepositoryHygiene };
         menuRepositoryHygiene.Click += async (s, e) => await _ctrl.RepositoryHygiene();
-        menuTools.DropDownItems.Insert(menuTools.DropDownItems.IndexOf(menuBackgroundJobs) + 1, menuRepositoryHygiene);
+        menuTools.DropDownItems.Insert(menuTools.DropDownItems.IndexOf(menuAtlas) + 1, menuRepositoryHygiene);
         _statusLabelJobs = new ToolStripStatusLabel
         {
             BorderSides = ToolStripStatusLabelBorderSides.Left,

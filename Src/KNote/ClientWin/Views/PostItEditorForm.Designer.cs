@@ -116,7 +116,7 @@ namespace KNote.ClientWin.Views
             panelFooter.Location = new Point(0, 320);
             panelFooter.Margin = new Padding(3);
             panelFooter.Name = "panelFooter";
-            panelFooter.Size = new Size(479, 20);
+            panelFooter.Size = new Size(479, 16);
             panelFooter.TabIndex = 2;
             // 
             // labelStatus
@@ -126,7 +126,7 @@ namespace KNote.ClientWin.Views
             labelStatus.Location = new Point(0, 0);
             labelStatus.Margin = new Padding(3, 0, 3, 0);
             labelStatus.Name = "labelStatus";
-            labelStatus.Size = new Size(479, 20);
+            labelStatus.Size = new Size(479, 16);
             labelStatus.TabIndex = 2;
             labelStatus.TextAlign = ContentAlignment.MiddleLeft;
             labelStatus.DoubleClick += labelStatus_DoubleClick;
@@ -135,7 +135,7 @@ namespace KNote.ClientWin.Views
             // 
             progressStatus.Anchor = AnchorStyles.Top | AnchorStyles.Right;
             progressStatus.ForeColor = SystemColors.Window;
-            progressStatus.Location = new Point(411, 6);
+            progressStatus.Location = new Point(411, 3);
             progressStatus.Margin = new Padding(3);
             progressStatus.Name = "progressStatus";
             progressStatus.Size = new Size(42, 10);
@@ -148,10 +148,10 @@ namespace KNote.ClientWin.Views
             // 
             picResize.Anchor = AnchorStyles.Bottom | AnchorStyles.Right;
             picResize.Cursor = Cursors.SizeNWSE;
-            picResize.Location = new Point(459, 0);
+            picResize.Location = new Point(463, 0);
             picResize.Margin = new Padding(3);
             picResize.Name = "picResize";
-            picResize.Size = new Size(20, 20);
+            picResize.Size = new Size(16, 16);
             picResize.TabIndex = 5;
             picResize.TabStop = false;
             picResize.MouseDown += picResize_MouseDown;

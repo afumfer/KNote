@@ -454,7 +454,7 @@ public partial class PostItEditorForm : KntForm, IViewPostItEditor<NoteDto>
         // The caption icon is a yellow picked for the title color, the resize grip follows the note's text
         // color: both stay visible on any Post-It colors.
         SetMenuIcon();
-        picResize.SetKntIcon(KntIcon.ResizeGrip, 20,ColorTranslator.FromHtml(_ctrl.WindowPostIt.TextNoteColor));
+        picResize.SetKntIcon(KntIcon.ResizeGrip, 16,ColorTranslator.FromHtml(_ctrl.WindowPostIt.TextNoteColor));
     }
 
     protected override void ControlsToModel()

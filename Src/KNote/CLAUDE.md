@@ -15,8 +15,8 @@ Cada proyecto grande tiene su `CLAUDE.md` (`Service`, `Server`, `Client`, `Clien
 
 ## Soluciones y comandos
 
-Varios `.slnx`; elige el del área en lugar de compilarlo todo: `KNote.slnx` (la app completa), `KNoteTest.slnx` (`Model` +
-`Tests`), `KntRedmine.slnx` (ver `KntRedmineApi/CLAUDE.md`).
+Varios `.slnx`; elige el del área en lugar de compilarlo todo: `KNote.slnx` (la app completa), `KNoteTest.slnx` (`Model`,
+`Server` y `Tests`), `KntRedmine.slnx` (ver `KntRedmineApi/CLAUDE.md`).
 
 ```powershell
 dotnet build KNote.slnx
@@ -33,6 +33,10 @@ No hay CI. El `.editorconfig` solo permite `if` de una línea sin llaves (habitu
 
 ## Tests
 
+- **Qué proyecto de tests va en `KNote.slnx`**: solo el que corre sin nada externo (ni `Server` en marcha, ni BD real, ni
+  secretos), para que «ejecutar todo» en la solución principal no falle por el entorno: hoy `ClientWin.Tests`. `Tests` va en
+  su propia solución porque sus `WebApiIntegrationTests` necesitan un `Server` (y no se arranca con `Development`, ver «Trampas
+  conocidas»). Un proyecto de tests nuevo sigue el mismo criterio.
 - **`Tests/` (`KNoteTest.slnx`)**, backend. Dónde va cada test: reglas puras de `Model/Core` en `Tests/<Regla>Tests`; servicio
   con repositorio real en `Tests/ServiceTests`; paridad Dapper/EF en `Tests/RepositoryParityTests`; API en proceso
   (`WebApplicationFactory`, sin `Server` externo) en `Tests/InProcessIntegrationTests` (ver `Server/CLAUDE.md`).
