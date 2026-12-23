@@ -29,7 +29,7 @@ public partial class FoldersSelectorForm : KntForm, IViewSelector<FolderWithServ
 
         // Same order as the image indexes the tree nodes use: 0 selected folder, 1 folder, 2 repository.
         imageListFolders.SetKntIcons(KntIconProvider.DefaultSize, DeviceDpi,
-            KntIcon.FolderOpen, KntIcon.Folder, KntIcon.Repository);
+            KntIcon.FolderSelected, KntIcon.Folder, KntIcon.Repository);
     }
 
     #endregion 

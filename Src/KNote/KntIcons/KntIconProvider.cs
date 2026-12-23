@@ -18,6 +18,9 @@ public static class KntIconProvider
     /// <summary>Logical (100 %) size of toolbar, menu, tab and tree icons.</summary>
     public const int DefaultSize = 16;
 
+    /// <summary>Opacity of the inside of a filled icon (see <see cref="KntIconGlyph.Filled"/>).</summary>
+    private const float InsideOpacity = 0.35f;
+
     private const string FontResourceName = "KntIcons.FluentSystemIcons-Regular.ttf";
 
     private static readonly PrivateFontCollection Fonts = new();
@@ -137,10 +140,41 @@ public static class KntIconProvider
         graphics.SmoothingMode = SmoothingMode.AntiAlias;
         // Pixel (x, y) covers [x, x + 1]: edges on whole coordinates stay crisp instead of half-covered.
         graphics.PixelOffsetMode = PixelOffsetMode.Half;
+        if (glyph.Filled)
+            FillInside(graphics, path, glyph.Color, pixelSize);
         using var brush = new SolidBrush(glyph.Color);
         graphics.FillPath(brush, path);
 
         return bitmap;
+    }
+
+    /// <summary>
+    /// Paints the whole silhouette of the glyph in a lighter tone of its color, under the outline. Every contour
+    /// is filled solid on its own (the holes of the outline too) and the result is drawn translucent in one go,
+    /// so overlapping contours do not darken.
+    /// </summary>
+    private static void FillInside(Graphics graphics, GraphicsPath glyphPath, Color color, int pixelSize)
+    {
+        using var silhouette = new Bitmap(pixelSize, pixelSize, PixelFormat.Format32bppArgb);
+        using (var silhouetteGraphics = Graphics.FromImage(silhouette))
+        {
+            silhouetteGraphics.SmoothingMode = SmoothingMode.AntiAlias;
+            silhouetteGraphics.PixelOffsetMode = PixelOffsetMode.Half;
+            using var brush = new SolidBrush(color);
+            using var iterator = new GraphicsPathIterator(glyphPath);
+            for (int i = 0; i < iterator.SubpathCount; i++)
+            {
+                using var contour = new GraphicsPath();
+                iterator.NextSubpath(contour, out _);
+                silhouetteGraphics.FillPath(brush, contour);
+            }
+        }
+
+        using var attributes = new ImageAttributes();
+        attributes.SetColorMatrix(new ColorMatrix { Matrix33 = InsideOpacity });
+        graphics.InterpolationMode = InterpolationMode.NearestNeighbor;
+        graphics.DrawImage(silhouette, new Rectangle(0, 0, pixelSize, pixelSize), 0, 0, pixelSize, pixelSize,
+            GraphicsUnit.Pixel, attributes);
     }
 
     private static FontFamily LoadFontFamily()
