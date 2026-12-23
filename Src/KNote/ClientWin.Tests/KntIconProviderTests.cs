@@ -53,6 +53,20 @@ public class KntIconProviderTests
     }
 
     [TestMethod]
+    public void GetBitmap_FilledIcon_PaintsTheInsideOfItsOutline()
+    {
+        var outline = KntIconProvider.GetBitmap(KntIcon.FolderOpen, 16, 96);
+        var filled = KntIconProvider.GetBitmap(KntIcon.FolderSelected, 16, 96);
+
+        int Painted(Bitmap bitmap) =>
+            Enumerable.Range(0, bitmap.Width * bitmap.Height).Count(i => bitmap.GetPixel(i % bitmap.Width, i / bitmap.Width).A > 0);
+
+        // Same glyph: the filled one covers the inside too, in a translucent tone under the opaque outline.
+        Assert.IsTrue(Painted(filled) > Painted(outline) * 1.3, $"filled {Painted(filled)}, outline {Painted(outline)}");
+        Assert.AreEqual(OpaquePixels(outline).Count(), OpaquePixels(filled).Count());
+    }
+
+    [TestMethod]
     public void GetBitmap_ColorOverride_DrawsInThatColor()
     {
         var light = KntIconProvider.GetBitmap(KntIcon.FolderOpen, 16, 96, Color.White);

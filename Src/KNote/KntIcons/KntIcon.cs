@@ -29,6 +29,8 @@ public enum KntIcon
     // Folders and repositories
     Folder,
     FolderOpen,
+    /// <summary>The selected folder of a folder tree: the open folder, filled, so it stands out from the rest.</summary>
+    FolderSelected,
     Repository,
 
     // Users and security

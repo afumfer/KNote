@@ -5,8 +5,10 @@ namespace KntIcons;
 /// <summary>
 /// A glyph of the embedded Fluent UI System Icons font (Regular) in its two design sizes, plus its color.
 /// <see cref="Glyph16"/> is 0 when the font has no 16 px design for that icon (the 20 px one is used instead).
+/// <see cref="Filled"/> also paints the inside of the outline in a lighter tone of the color (the font has only
+/// outlines): it tells a state apart from the same outline-only icon, like the selected folder in a tree.
 /// </summary>
-internal readonly record struct KntIconGlyph(int Glyph16, int Glyph20, Color Color);
+internal readonly record struct KntIconGlyph(int Glyph16, int Glyph20, Color Color, bool Filled = false);
 
 /// <summary>
 /// Maps every <see cref="KntIcon"/> to its glyph. Codepoints come from FluentSystemIcons-Regular.json in
@@ -61,6 +63,7 @@ internal static class KntIconCatalog
         // Folders and repositories
         [KntIcon.Folder] = new(0xE643, 0xF418, Folder),               // folder
         [KntIcon.FolderOpen] = new(0xF42D, 0xF42E, Folder),           // folder_open
+        [KntIcon.FolderSelected] = new(0xF42D, 0xF42E, Folder, Filled: true), // folder_open, filled
         [KntIcon.Repository] = new(0xF0D7, 0xE466, Repository),       // database
 
         // Users and security

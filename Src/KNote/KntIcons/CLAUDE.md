@@ -26,7 +26,9 @@ al tamaño exacto en píxeles del DPI de la app, así que se ve nítido a cualqu
 - `KntIcon` — enum con los iconos **por significado** en la app (`Repository`, `Alarm`, `NewNote`...), no
   por su glifo.
 - `KntIconCatalog` (interno) — `KntIcon` → glifo de 16 px y de 20 px (diseños distintos de la fuente) +
-  color. El comentario de cada entrada es el nombre Fluent del icono.
+  color. El comentario de cada entrada es el nombre Fluent del icono. `Filled: true` pinta además el interior
+  del contorno con el mismo color al 35 % (la fuente solo tiene contornos): sirve para distinguir un estado del
+  mismo icono sin rellenar, como la carpeta seleccionada del árbol (`FolderSelected` frente a `FolderOpen`).
 - `KntIconProvider` — `GetBitmap(icon, logicalSize, dpi, color?)` (caché: los bitmaps son **compartidos,
   nunca los liberes**). `color` sustituye al del catálogo solo donde hace falta, p. ej. un icono claro sobre
   un fondo oscuro.
@@ -44,7 +46,7 @@ fijos serializados en los `.resx`.
 ```csharp
 buttonSave.SetKntIcon(KntIcon.Save);
 imageListFolders.SetKntIcons(KntIconProvider.DefaultSize, DeviceDpi,
-    KntIcon.FolderOpen, KntIcon.Folder, KntIcon.Repository);
+    KntIcon.FolderSelected, KntIcon.Folder, KntIcon.Repository);
 ```
 
 ## Añadir un icono
