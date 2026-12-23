@@ -128,7 +128,9 @@ namespace KNote.ClientWin.Views
             labelStatus.Name = "labelStatus";
             labelStatus.Size = new Size(479, 16);
             labelStatus.TabIndex = 2;
+            labelStatus.SingleLine = true;
             labelStatus.TextAlign = ContentAlignment.MiddleLeft;
+            labelStatus.TextOffsetY = -3;
             labelStatus.DoubleClick += labelStatus_DoubleClick;
             // 
             // progressStatus

@@ -42,6 +42,13 @@ namespace System.Windows.Forms
         [DefaultValue(false)]
         public bool SingleLine { get; set; }
 
+        /// <summary>
+        /// With <see cref="SingleLine"/>, moves the text this many logical pixels down (negative: up) from the center. Centering
+        /// uses the font's whole line height, whose top has room for accents: in a short label the letters look low.
+        /// </summary>
+        [DefaultValue(0)]
+        public int TextOffsetY { get; set; }
+
         protected override void OnPaint(PaintEventArgs e)
         {
             if (!SingleLine)
@@ -59,7 +66,7 @@ namespace System.Windows.Forms
                 flags |= TextFormatFlags.Right;
 
             var color = Enabled ? ForeColor : SystemColors.GrayText;
-            var bounds = new Rectangle(Padding.Left, Padding.Top,
+            var bounds = new Rectangle(Padding.Left, Padding.Top + LogicalToDeviceUnits(TextOffsetY),
                 ClientSize.Width - Padding.Horizontal, ClientSize.Height - Padding.Vertical);
 
             TextRenderer.DrawText(e.Graphics, Text, Font, bounds, color, flags);
